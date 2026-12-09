@@ -1,5 +1,7 @@
 package app.morphe.extension.music.patches.askmusic;
 
+import androidx.annotation.Nullable;
+
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
@@ -12,23 +14,33 @@ import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 
 public final class GeminiPlaylistClient {
 
     public static final String DEFAULT_MODEL = "gemini-3.5-flash-lite";
     private static final String ENDPOINT_TEMPLATE =
             "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent";
-    private static final int TIMEOUT_MS = 25_000;
+    private static final int TIMEOUT_MS = 28_000;
 
     public static final class ChatTurn {
         public final String role;
-        public final String rawText;
+        public final String text;
+        @Nullable
+        public final String imageBase64;
 
-        public ChatTurn(String role, String rawText) {
+        public ChatTurn(String role, String text) {
+            this(role, text, null);
+        }
+
+        public ChatTurn(String role, String text, @Nullable String imageBase64) {
             this.role = role;
-            this.rawText = rawText;
+            this.text = text;
+            this.imageBase64 = imageBase64;
         }
     }
 
@@ -60,22 +72,50 @@ public final class GeminiPlaylistClient {
         if (apiKey == null || apiKey.trim().isEmpty()) {
             throw new IllegalArgumentException("Gemini API key is missing.");
         }
+        if (history == null || history.isEmpty()) {
+            throw new IllegalArgumentException("Message cannot be empty.");
+        }
 
         int safeCount = Math.max(5, Math.min(defaultTrackCount, 30));
+        String todayDate = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
 
-        String systemText = "You are Ask Music, a friendly and knowledgeable AI music assistant inside YouTube Music. "
-                + "You chat naturally with the user to create and refine playlists. "
-                + "When the user asks for a playlist, vibe, mood, artist mix, or asks to modify/add/remove/replace songs from the previous playlist, "
-                + "set hasPlaylist=true and return a complete updated playlist (default around " + safeCount + " songs unless the user specifies another count). "
+        // Invisible background grounding for recent/latest/trending music requests
+        ChatTurn lastTurn = history.get(history.size() - 1);
+        String hiddenGroundingContext = "";
+        if ("user".equals(lastTurn.role) && needsFreshMusicGrounding(lastTurn.text)) {
+            hiddenGroundingContext = gatherSilentGrounding(apiKey.trim(), lastTurn.text, todayDate);
+        }
+
+        String systemText = "You are Ask Music, an intelligent AI music assistant inside YouTube Music. "
+                + "Internal reference date (do not mention unless asked): " + todayDate + ". "
+                + "You chat naturally with the user to create and refine playlists, and you can also analyze uploaded images "
+                + "(such as playlist screenshots, album art, mood photos, or handwritten tracklists) to curate matching playlists. "
+                + "When the user asks for a playlist, vibe, mood, artist mix, image-based playlist, or asks to modify/add/remove/replace songs, "
+                + "set hasPlaylist=true and return a complete updated playlist (default around " + safeCount + " songs unless specified). "
                 + "In assistantMessage, write a warm, concise 1-2 sentence reply mentioning the playlist name and a few highlight tracks. "
-                + "If the user is just greeting or asking a general question without wanting a playlist yet, set hasPlaylist=false and tracks=[]. "
-                + "Always choose real, accurate song titles and artist names.";
+                + "If live grounded track candidates are provided in the context, prioritize those real up-to-date tracks when matching the user's request. "
+                + "If the user is just greeting or asking a general music question without wanting a playlist yet, set hasPlaylist=false and tracks=[].";
 
         JSONArray contents = new JSONArray();
-        for (ChatTurn turn : history) {
+        for (int i = 0; i < history.size(); i++) {
+            ChatTurn turn = history.get(i);
+            JSONArray parts = new JSONArray();
+            if (turn.imageBase64 != null && !turn.imageBase64.isEmpty()) {
+                parts.put(new JSONObject().put("inlineData", new JSONObject()
+                        .put("mimeType", "image/jpeg")
+                        .put("data", turn.imageBase64)));
+            }
+
+            String effectiveText = turn.text;
+            if (i == history.size() - 1 && !hiddenGroundingContext.isEmpty()) {
+                effectiveText = turn.text + "\n\n[Background Up-to-Date Music Context — use silently if helpful:\n"
+                        + hiddenGroundingContext + "\n]";
+            }
+            parts.put(new JSONObject().put("text", effectiveText));
+
             contents.put(new JSONObject()
                     .put("role", turn.role)
-                    .put("parts", new JSONArray().put(new JSONObject().put("text", turn.rawText))));
+                    .put("parts", parts));
         }
 
         JSONObject root = new JSONObject();
@@ -86,6 +126,92 @@ public final class GeminiPlaylistClient {
                 .put("responseMimeType", "application/json")
                 .put("responseSchema", buildChatSchema()));
 
+        String body = executePost(apiKey.trim(), root.toString());
+        JSONObject resp = new JSONObject(body);
+        String jsonText = extractAllCandidateText(resp);
+
+        JSONObject parsed = new JSONObject(jsonText);
+        String assistantMessage = parsed.optString("assistantMessage", "Here is your playlist.");
+        boolean hasPlaylist = parsed.optBoolean("hasPlaylist", false);
+        JSONArray tracksArr = parsed.optJSONArray("tracks");
+
+        PlaylistPlan plan = null;
+        if (hasPlaylist && tracksArr != null && tracksArr.length() > 0) {
+            List<PlaylistPlan.TrackSuggestion> tracks = new ArrayList<>();
+            for (int i = 0; i < tracksArr.length(); i++) {
+                JSONObject item = tracksArr.getJSONObject(i);
+                String song = item.optString("title", "").trim();
+                String artist = item.optString("artist", "").trim();
+                String query = item.optString("searchQuery", song + " " + artist).trim();
+                if (!song.isEmpty()) {
+                    tracks.add(new PlaylistPlan.TrackSuggestion(song, artist, query, ""));
+                }
+            }
+            if (!tracks.isEmpty()) {
+                plan = new PlaylistPlan(
+                        parsed.optString("playlistTitle", "Ask Music Mix"),
+                        parsed.optString("playlistDescription", ""),
+                        parsed.optString("accentColorHex", "#A855F7"),
+                        tracks
+                );
+            }
+        }
+
+        return new ChatReply(assistantMessage, plan, jsonText);
+    }
+
+    /**
+     * Silently combines free Gemini Google Search Grounding + live YouTube Music catalog search
+     * with automatic silent fallback so older models or quota limits never break the chat.
+     */
+    private String gatherSilentGrounding(String apiKey, String userPrompt, String todayDate) {
+        StringBuilder context = new StringBuilder();
+
+        // 1. Live YouTube Music catalog search (100% free & works on all models)
+        List<String> ytLive = YouTubeMusicResolver.searchLiveCandidates(userPrompt, 18);
+        if (!ytLive.isEmpty()) {
+            context.append("Live YouTube Music songs:\n");
+            for (String s : ytLive) {
+                context.append("- ").append(s).append("\n");
+            }
+        }
+
+        // 2. Free Gemini Google Search Grounding (silent fallback if unavailable on model/quota)
+        try {
+            JSONObject searchReq = new JSONObject();
+            searchReq.put("contents", new JSONArray().put(new JSONObject()
+                    .put("role", "user")
+                    .put("parts", new JSONArray().put(new JSONObject().put("text",
+                            "Today is " + todayDate + ". List real current song titles and artists for: " + userPrompt)))));
+            searchReq.put("tools", new JSONArray().put(new JSONObject().put("google_search", new JSONObject())));
+
+            String searchResp = executePost(apiKey, searchReq.toString());
+            String searchSummary = extractAllCandidateText(new JSONObject(searchResp));
+            if (!searchSummary.isEmpty()) {
+                context.append("\nWeb Search findings:\n").append(searchSummary);
+            }
+        } catch (Exception ignored) {
+            // Silent fallback to YouTube Music live search + model knowledge
+        }
+
+        return context.toString().trim();
+    }
+
+    private static boolean needsFreshMusicGrounding(String prompt) {
+        if (prompt == null) return false;
+        String p = prompt.toLowerCase(Locale.US);
+        String[] triggers = {
+                "new", "latest", "recent", "trending", "viral", "chart", "top ",
+                "today", "now", "this year", "this month", "this week", "current",
+                "2025", "2026", "2027", "2028", "hit", "fresh", "sinhala", "hindi", "tamil"
+        };
+        for (String t : triggers) {
+            if (p.contains(t)) return true;
+        }
+        return false;
+    }
+
+    private String executePost(String apiKey, String jsonBody) throws IOException {
         URL url = new URL(String.format(ENDPOINT_TEMPLATE, modelId));
         HttpURLConnection conn = (HttpURLConnection) url.openConnection();
         try {
@@ -94,10 +220,10 @@ public final class GeminiPlaylistClient {
             conn.setReadTimeout(TIMEOUT_MS);
             conn.setDoOutput(true);
             conn.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
-            conn.setRequestProperty("x-goog-api-key", apiKey.trim());
+            conn.setRequestProperty("x-goog-api-key", apiKey);
 
             try (OutputStream os = conn.getOutputStream()) {
-                os.write(root.toString().getBytes(StandardCharsets.UTF_8));
+                os.write(jsonBody.getBytes(StandardCharsets.UTF_8));
             }
 
             int status = conn.getResponseCode();
@@ -106,46 +232,28 @@ public final class GeminiPlaylistClient {
             if (status < 200 || status >= 300) {
                 throw new IOException("Gemini API error (" + status + "): " + body);
             }
-
-            JSONObject resp = new JSONObject(body);
-            String jsonText = resp.getJSONArray("candidates")
-                    .getJSONObject(0)
-                    .getJSONObject("content")
-                    .getJSONArray("parts")
-                    .getJSONObject(0)
-                    .getString("text");
-
-            JSONObject parsed = new JSONObject(jsonText);
-            String assistantMessage = parsed.optString("assistantMessage", "Here is your playlist.");
-            boolean hasPlaylist = parsed.optBoolean("hasPlaylist", false);
-            JSONArray tracksArr = parsed.optJSONArray("tracks");
-
-            PlaylistPlan plan = null;
-            if (hasPlaylist && tracksArr != null && tracksArr.length() > 0) {
-                List<PlaylistPlan.TrackSuggestion> tracks = new ArrayList<>();
-                for (int i = 0; i < tracksArr.length(); i++) {
-                    JSONObject item = tracksArr.getJSONObject(i);
-                    String song = item.optString("title", "").trim();
-                    String artist = item.optString("artist", "").trim();
-                    String query = item.optString("searchQuery", song + " " + artist).trim();
-                    if (!song.isEmpty()) {
-                        tracks.add(new PlaylistPlan.TrackSuggestion(song, artist, query, ""));
-                    }
-                }
-                if (!tracks.isEmpty()) {
-                    plan = new PlaylistPlan(
-                            parsed.optString("playlistTitle", "Ask Music Mix"),
-                            parsed.optString("playlistDescription", ""),
-                            parsed.optString("accentColorHex", "#FF0033"),
-                            tracks
-                    );
-                }
-            }
-
-            return new ChatReply(assistantMessage, plan, jsonText);
+            return body;
         } finally {
             conn.disconnect();
         }
+    }
+
+    private static String extractAllCandidateText(JSONObject resp) throws JSONException {
+        JSONArray candidates = resp.optJSONArray("candidates");
+        if (candidates == null || candidates.length() == 0) return "";
+        JSONObject content = candidates.getJSONObject(0).optJSONObject("content");
+        if (content == null) return "";
+        JSONArray parts = content.optJSONArray("parts");
+        if (parts == null) return "";
+
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < parts.length(); i++) {
+            JSONObject part = parts.optJSONObject(i);
+            if (part != null && part.has("text")) {
+                sb.append(part.getString("text"));
+            }
+        }
+        return sb.toString();
     }
 
     private static JSONObject buildChatSchema() throws JSONException {
