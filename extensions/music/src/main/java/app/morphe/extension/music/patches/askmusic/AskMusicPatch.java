@@ -27,7 +27,7 @@ public final class AskMusicPatch {
             }
             new AskMusicStudioDialog(context, "").show();
         } catch (Exception ex) {
-            Logger.printException(() -> "Failed to open Ask Music Studio", ex);
+            Logger.printException(() -> "Failed to open Ask Music Chat", ex);
         }
     }
 
@@ -40,7 +40,7 @@ public final class AskMusicPatch {
                     + (artistName == null || artistName.trim().isEmpty() ? "" : " - " + artistName.trim());
             new AskMusicStudioDialog(context, seed).show();
         } catch (Exception ex) {
-            Logger.printException(() -> "Failed to open Ask Music Studio from track", ex);
+            Logger.printException(() -> "Failed to open Ask Music Chat from track", ex);
         }
     }
 }
