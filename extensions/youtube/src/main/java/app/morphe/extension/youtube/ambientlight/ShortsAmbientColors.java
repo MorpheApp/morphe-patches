@@ -70,10 +70,6 @@ public final class ShortsAmbientColors {
     private static final int MAX_VIEW_DEPTH = 40;
     private static final int SAMPLE_WIDTH = 24;
     private static final int SAMPLE_HEIGHT = 96;
-    /** A row of the video this dark is a black bar of the video itself, above or below the picture. */
-    private static final int MAX_BAR_CHANNEL = 18;
-    /** The rows of the video, of its height, whose color is that of its top or bottom. */
-    private static final float EDGE_FRACTION = 0.18f;
     /** The strength of the glow next to the video, and at the edge of the screen. */
     private static final int ALPHA_NEAR = 0xD0;
     private static final int ALPHA_FAR = 0x90;
@@ -102,12 +98,52 @@ public final class ShortsAmbientColors {
     private static long movedTime;
     /** The black bars of the video itself, of its height, which the glow is drawn over. */
     private static float topBarFraction, bottomBarFraction;
+    /** Worker thread. */
+    private static final int[] workerPixels = new int[SAMPLE_WIDTH * SAMPLE_HEIGHT];
     /** The bars of the last capture, which the next one has to show again. Worker thread. */
-    private static int lastTopBars, lastBottomBars;
+    private static final int[] lastBars = new int[2];
+    private static final int[] analyzeResult = new int[4];
+    /** The bars of the Shorts opened before are not those of these. */
+    private static volatile boolean resetLastBars = true;
 
     private static boolean hasColors;
     private static int fromTop, fromBottom, toTop, toBottom;
     private static long fadeStart;
+
+    /** The gradients of a drawable, made again only when they change, and not for every frame. */
+    private static final class BarShaderCache {
+        @Nullable
+        private LinearGradient topShader;
+        private int topPictureY = Integer.MIN_VALUE;
+        private int topColor;
+        @Nullable
+        private LinearGradient bottomShader;
+        private int bottomPictureY = Integer.MIN_VALUE;
+        private int bottomWindowY = Integer.MIN_VALUE;
+        private int bottomColor;
+
+        LinearGradient top(int pictureTop, int color) {
+            if (topShader == null || pictureTop != topPictureY || color != topColor) {
+                topPictureY = pictureTop;
+                topColor = color;
+                topShader = new LinearGradient(0, pictureTop, 0, 0,
+                        withAlpha(color, ALPHA_NEAR), withAlpha(color, ALPHA_FAR), Shader.TileMode.CLAMP);
+            }
+            return topShader;
+        }
+
+        LinearGradient bottom(int pictureBottom, int windowBottom, int color) {
+            if (bottomShader == null || pictureBottom != bottomPictureY
+                    || windowBottom != bottomWindowY || color != bottomColor) {
+                bottomPictureY = pictureBottom;
+                bottomWindowY = windowBottom;
+                bottomColor = color;
+                bottomShader = new LinearGradient(0, pictureBottom, 0, windowBottom,
+                        withAlpha(color, ALPHA_NEAR), withAlpha(color, ALPHA_FAR), Shader.TileMode.CLAMP);
+            }
+            return bottomShader;
+        }
+    }
 
     /** Views whose drawables draw the glow. */
     private static final Map<View, Boolean> wrapped = new WeakHashMap<>();
@@ -124,6 +160,7 @@ public final class ShortsAmbientColors {
     private static final List<ScrimLight> scrimLights = new ArrayList<>();
     private static final Map<Class<?>, List<Field>> drawableFields = new HashMap<>();
     private static final Paint glassPaint = new Paint(Paint.DITHER_FLAG);
+    private static final BarShaderCache glassShaders = new BarShaderCache();
 
     private static final Rect windowRect = new Rect();
     private static final int[] windowLocation = new int[2];
@@ -180,11 +217,15 @@ public final class ShortsAmbientColors {
     private static void setOpen(boolean isOpen) {
         open = isOpen && Settings.SHORTS_AMBIENT_MODE.get();
         handler.removeCallbacks(tickRunnable);
+        resetLastBars = true;
         if (open) {
             ticks = 0;
             handler.postDelayed(tickRunnable, START_DELAY_MS);
         } else {
             hasColors = false;
+            topBarFraction = 0f;
+            bottomBarFraction = 0f;
+            videoRect.setEmpty();
             videoRef = new WeakReference<>(null);
             View observed = observedRef.get();
             if (observed != null && observed.getViewTreeObserver().isAlive()) {
@@ -192,8 +233,35 @@ public final class ShortsAmbientColors {
             }
             observedRef = new WeakReference<>(null);
             restoreScrims();
+            restoreOverlaysAndBackgrounds();
             invalidateAll();
         }
+    }
+
+    private static void restoreOverlaysAndBackgrounds() {
+        View decor = statusBarDecorRef.get();
+        if (decor != null && statusBarLight != null) {
+            decor.getOverlay().remove(statusBarLight);
+        }
+        statusBarLight = null;
+        statusBarDecorRef = new WeakReference<>(null);
+
+        for (Map.Entry<View, Drawable> entry : videoOverlays.entrySet()) {
+            View video = entry.getKey();
+            Drawable overlay = entry.getValue();
+            if (video != null && overlay != null) {
+                video.getOverlay().remove(overlay);
+            }
+        }
+        videoOverlays.clear();
+
+        for (View view : wrapped.keySet()) {
+            if (view != null && view.getBackground() instanceof BarLight barLight && barLight.original != null) {
+                view.setBackground(barLight.original);
+                view.invalidate();
+            }
+        }
+        wrapped.clear();
     }
 
     private static boolean isInactive() {
@@ -381,8 +449,8 @@ public final class ShortsAmbientColors {
             if (glowBarRef.get() != bar) glowBarRef = new WeakReference<>(bar);
             if (isInactive()) return;
             Rect barRect = getWindowRect(bar);
-            if (drawBars(canvas, glassPaint, bounds, barRect.left, barRect.top, bar.getRootView().getHeight(),
-                    videoRect.top, videoRect.bottom)) {
+            if (drawBars(canvas, glassPaint, glassShaders, bounds, barRect.left, barRect.top,
+                    bar.getRootView().getHeight(), videoRect.top, videoRect.bottom)) {
                 bar.invalidate();
             }
         } catch (Exception ex) {
@@ -398,6 +466,7 @@ public final class ShortsAmbientColors {
         private final Drawable original;
         private final Field field;
         private final Paint paint = new Paint(Paint.DITHER_FLAG);
+        private final BarShaderCache shaders = new BarShaderCache();
         private final int[] location = new int[2];
 
         ScrimLight(View view, Drawable original, Field field) {
@@ -421,9 +490,10 @@ public final class ShortsAmbientColors {
             original.draw(canvas);
             paint.setXfermode(SRC_ATOP);
             view.getLocationInWindow(location);
-            drawBars(canvas, paint, bounds, location[0], location[1], view.getRootView().getHeight(),
-                    videoRect.top, videoRect.bottom);
+            final boolean fading = drawBars(canvas, paint, shaders, bounds, location[0], location[1],
+                    view.getRootView().getHeight(), videoRect.top, videoRect.bottom);
             canvas.restoreToCount(layer);
+            if (fading) invalidateSelf();
         }
 
         @Override
@@ -559,50 +629,29 @@ public final class ShortsAmbientColors {
 
     /** Worker thread. */
     private static void analyze(Bitmap bitmap) {
-        int[] pixels = new int[SAMPLE_WIDTH * SAMPLE_HEIGHT];
-        bitmap.getPixels(pixels, 0, SAMPLE_WIDTH, 0, 0, SAMPLE_WIDTH, SAMPLE_HEIGHT);
-        // A video narrower than the screen is shown with black bars of its own above and below.
-        int topBars = 0;
-        while (topBars < SAMPLE_HEIGHT && isBarRow(pixels, topBars)) topBars++;
-        // All black, as while the video loads.
-        if (topBars >= SAMPLE_HEIGHT - 4) return;
-        int bottomBars = 0;
-        while (bottomBars < SAMPLE_HEIGHT - topBars && isBarRow(pixels, SAMPLE_HEIGHT - 1 - bottomBars)) bottomBars++;
-        // The bars of a video are as high above it as below it, and stay. A dark part of a
-        // picture that fills the screen is no bar.
-        if (topBars < 2 || bottomBars < 2
-                || Math.abs(topBars - bottomBars) > Math.max(2, Math.max(topBars, bottomBars) / 4)) {
-            topBars = bottomBars = 0;
+        if (resetLastBars) {
+            lastBars[0] = lastBars[1] = 0;
+            resetLastBars = false;
         }
-        final boolean steady = Math.abs(topBars - lastTopBars) <= 1 && Math.abs(bottomBars - lastBottomBars) <= 1;
-        lastTopBars = topBars;
-        lastBottomBars = bottomBars;
-        if (!steady) topBars = bottomBars = 0;
-        final int contentRows = SAMPLE_HEIGHT - topBars - bottomBars;
-        final int rows = Math.max(2, Math.round(contentRows * EDGE_FRACTION));
-        final int top = edgeColor(pixels, topBars, topBars + rows);
-        final int bottom = edgeColor(pixels, SAMPLE_HEIGHT - bottomBars - rows, SAMPLE_HEIGHT - bottomBars);
-        final float topFraction = topBars / (float) SAMPLE_HEIGHT;
-        final float bottomFraction = bottomBars / (float) SAMPLE_HEIGHT;
+        bitmap.getPixels(workerPixels, 0, SAMPLE_WIDTH, 0, 0, SAMPLE_WIDTH, SAMPLE_HEIGHT);
+        if (!AmbientColorMath.analyzeShortsFrame(
+                workerPixels, SAMPLE_WIDTH, SAMPLE_HEIGHT, lastBars, analyzeResult)) {
+            return;
+        }
+        final float topFraction = analyzeResult[0] / (float) SAMPLE_HEIGHT;
+        final float bottomFraction = analyzeResult[1] / (float) SAMPLE_HEIGHT;
+        final int topBarColor = analyzeResult[2];
+        final int bottomBarColor = analyzeResult[3];
         handler.post(() -> {
+            // Read while the video moved, or the Shorts closed since.
+            if (!open || !isSettled()) return;
             if (topFraction != topBarFraction || bottomFraction != bottomBarFraction) {
                 topBarFraction = topFraction;
                 bottomBarFraction = bottomFraction;
                 invalidateAll();
             }
-            setColors(barColor(top), barColor(bottom));
+            setColors(topBarColor, bottomBarColor);
         });
-    }
-
-    private static boolean isBarRow(int[] pixels, int row) {
-        for (int x = 0; x < SAMPLE_WIDTH; x++) {
-            int pixel = pixels[row * SAMPLE_WIDTH + x];
-            if (Color.red(pixel) > MAX_BAR_CHANNEL || Color.green(pixel) > MAX_BAR_CHANNEL
-                    || Color.blue(pixel) > MAX_BAR_CHANNEL) {
-                return false;
-            }
-        }
-        return true;
     }
 
     /**
@@ -627,7 +676,8 @@ public final class ShortsAmbientColors {
      *
      * @return If the glow is still fading.
      */
-    private static boolean drawBars(Canvas canvas, Paint paint, Rect bounds, int viewWindowX, int viewWindowY,
+    private static boolean drawBars(Canvas canvas, Paint paint, BarShaderCache shaders,
+                                    Rect bounds, int viewWindowX, int viewWindowY,
                                     int windowBottom, int videoTop, int videoBottom) {
         final float fraction = fraction();
         final int top = mix(fromTop, toTop, fraction);
@@ -642,18 +692,16 @@ public final class ShortsAmbientColors {
         canvas.translate(-viewWindowX, -viewWindowY);
         // Above the picture, strongest next to it.
         if (pictureTop > 0) {
-            paint.setShader(new LinearGradient(0, pictureTop, 0, 0,
-                    withAlpha(top, ALPHA_NEAR), withAlpha(top, ALPHA_FAR), Shader.TileMode.CLAMP));
+            paint.setShader(shaders.top(pictureTop, top));
             canvas.drawRect(viewWindowX + bounds.left, 0, viewWindowX + bounds.right, pictureTop, paint);
         }
         // Below it, down to the bottom of the screen behind the navigation bar.
         if (pictureBottom < windowBottom) {
-            paint.setShader(new LinearGradient(0, pictureBottom, 0, windowBottom,
-                    withAlpha(bottom, ALPHA_NEAR), withAlpha(bottom, ALPHA_FAR), Shader.TileMode.CLAMP));
+            paint.setShader(shaders.bottom(pictureBottom, windowBottom, bottom));
             canvas.drawRect(viewWindowX + bounds.left, pictureBottom, viewWindowX + bounds.right, windowBottom, paint);
         }
         canvas.restore();
-        return fraction < 1f;
+        return fraction < 1f && (fromTop != toTop || fromBottom != toBottom);
     }
 
     /**
@@ -678,6 +726,10 @@ public final class ShortsAmbientColors {
     private static final class StatusBarLight extends Drawable {
         private final WeakReference<View> decorRef;
         private final Paint paint = new Paint(Paint.DITHER_FLAG);
+        @Nullable
+        private LinearGradient cachedShader;
+        private int cachedInset = -1;
+        private int cachedColor;
 
         StatusBarLight(View decor) {
             decorRef = new WeakReference<>(decor);
@@ -697,10 +749,15 @@ public final class ShortsAmbientColors {
             paint.setShader(null);
             paint.setColor(Color.BLACK);
             canvas.drawRect(bounds.left, 0, bounds.right, inset, paint);
-            paint.setShader(new LinearGradient(0, inset, 0, 0,
-                    withAlpha(top, ALPHA_NEAR), withAlpha(top, ALPHA_FAR), Shader.TileMode.CLAMP));
+            if (cachedShader == null || inset != cachedInset || top != cachedColor) {
+                cachedInset = inset;
+                cachedColor = top;
+                cachedShader = new LinearGradient(0, inset, 0, 0,
+                        withAlpha(top, ALPHA_NEAR), withAlpha(top, ALPHA_FAR), Shader.TileMode.CLAMP);
+            }
+            paint.setShader(cachedShader);
             canvas.drawRect(bounds.left, 0, bounds.right, inset, paint);
-            if (fraction < 1f) invalidateSelf();
+            if (fraction < 1f && fromTop != toTop) invalidateSelf();
         }
 
         @Override
@@ -735,6 +792,7 @@ public final class ShortsAmbientColors {
     private static final class VideoBarsLight extends Drawable {
         private final WeakReference<View> videoRef;
         private final Paint paint = new Paint(Paint.DITHER_FLAG);
+        private final BarShaderCache shaders = new BarShaderCache();
         private final int[] location = new int[2];
 
         VideoBarsLight(View video) {
@@ -747,8 +805,8 @@ public final class ShortsAmbientColors {
             if (video == null || isInactive() || video != ShortsAmbientColors.videoRef.get()) return;
             if ((topBarFraction == 0 && bottomBarFraction == 0) || !isSettled()) return;
             video.getLocationInWindow(location);
-            if (drawBars(canvas, paint, getBounds(), location[0], location[1], video.getRootView().getHeight(),
-                    location[1], location[1] + video.getHeight())) {
+            if (drawBars(canvas, paint, shaders, getBounds(), location[0], location[1],
+                    video.getRootView().getHeight(), location[1], location[1] + video.getHeight())) {
                 invalidateSelf();
             }
         }
@@ -768,36 +826,11 @@ public final class ShortsAmbientColors {
         }
     }
 
-    /** The average color of the rows, where the more colorful pixels count more. */
-    private static int edgeColor(int[] pixels, int fromRow, int toRow) {
-        float weight = 0, red = 0, green = 0, blue = 0;
-        float[] hsv = new float[3];
-        for (int y = fromRow; y < toRow; y++) {
-            for (int x = 0; x < SAMPLE_WIDTH; x++) {
-                int pixel = pixels[y * SAMPLE_WIDTH + x];
-                Color.colorToHSV(pixel, hsv);
-                float w = 0.15f + hsv[1] * hsv[2];
-                weight += w;
-                red += Color.red(pixel) * w;
-                green += Color.green(pixel) * w;
-                blue += Color.blue(pixel) * w;
-            }
-        }
-        if (weight <= 0) return Color.BLACK;
-        return Color.rgb(Math.round(red / weight), Math.round(green / weight), Math.round(blue / weight));
-    }
-
-    /** A dark and rich color, which a gray video leaves gray. */
-    private static int barColor(int color) {
-        float[] hsv = new float[3];
-        Color.colorToHSV(color, hsv);
-        hsv[1] = Math.min(0.85f, hsv[1] * 1.25f);
-        hsv[2] = Math.max(0.1f, Math.min(0.5f, hsv[2] * 0.75f));
-        return Color.HSVToColor(hsv);
-    }
-
     private static void setColors(int top, int bottom) {
         if (!open) return;
+        if (!AmbientColorMath.shouldUpdateShortsColors(hasColors, toTop, toBottom, top, bottom)) {
+            return;
+        }
         final float fraction = fraction();
         if (hasColors) {
             fromTop = mix(fromTop, toTop, fraction);
@@ -830,18 +863,11 @@ public final class ShortsAmbientColors {
     }
 
     private static int mix(int from, int to, float fraction) {
-        if (fraction >= 1f) return to;
-        if (fraction <= 0f) return from;
-        return Color.argb(
-                Math.round(Color.alpha(from) + (Color.alpha(to) - Color.alpha(from)) * fraction),
-                Math.round(Color.red(from) + (Color.red(to) - Color.red(from)) * fraction),
-                Math.round(Color.green(from) + (Color.green(to) - Color.green(from)) * fraction),
-                Math.round(Color.blue(from) + (Color.blue(to) - Color.blue(from)) * fraction));
+        return AmbientColorMath.mix(from, to, fraction);
     }
 
     private static int withAlpha(int color, int alpha) {
-        alpha = Math.max(0, Math.min(255, alpha)) * Color.alpha(color) / 255;
-        return (color & 0x00FFFFFF) | (alpha << 24);
+        return AmbientColorMath.withAlpha(color, alpha);
     }
 
     /**
@@ -853,6 +879,7 @@ public final class ShortsAmbientColors {
         @Nullable
         private final ColorDrawable original;
         private final Paint paint = new Paint(Paint.DITHER_FLAG);
+        private final BarShaderCache shaders = new BarShaderCache();
         private final int[] location = new int[2];
 
         BarLight(View view, ColorDrawable background) {
@@ -872,8 +899,8 @@ public final class ShortsAmbientColors {
             View view = viewRef.get();
             if (view == null || isInactive()) return;
             view.getLocationInWindow(location);
-            if (drawBars(canvas, paint, bounds, location[0], location[1], view.getRootView().getHeight(),
-                    videoRect.top, videoRect.bottom)) {
+            if (drawBars(canvas, paint, shaders, bounds, location[0], location[1],
+                    view.getRootView().getHeight(), videoRect.top, videoRect.bottom)) {
                 invalidateSelf();
             }
         }

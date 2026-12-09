@@ -98,13 +98,15 @@ public final class PageAmbientColors {
     /** The toolbar is drawn again after a page is shown, once the app has set its backgrounds. */
     private static final long[] TOOLBAR_REDRAW_DELAYS_MS = {150, 500};
 
+    /** The eased fall off of the glow: where its strength is the percentage given. */
+    private static final float[] VERTICAL_STOPS = {0f, 0.12f, 0.27f, 0.43f, 0.59f, 0.74f, 0.88f, 1f};
+    private static final int[] VERTICAL_STRENGTHS = {100, 88, 68, 46, 27, 13, 4, 0};
+    private static final float[] CORNER_STOPS = {0f, 0.5f, 1f};
+    private static final float[] ACCENT_STOPS = {0f, 0.55f, 1f};
     /** How far down the window the glow reaches, of its height. */
     private static final float REACH = 0.86f;
     /** Width of the readback of the page, in pixels. */
     private static final int SAMPLE_WIDTH = 48;
-    private static final int HUE_BINS = 24;
-    /** A pixel this close to the glow as it was drawn shows the glow, and not an image. */
-    private static final int GLOW_DISTANCE = 48;
     /** A new color closer than this to the one shown is not worth a change. */
     private static final int MIN_COLOR_CHANGE = 40;
     /** A background color this close to the page color is taken for the page color. */
@@ -520,7 +522,18 @@ public final class PageAmbientColors {
     public static void clearBrowseId() {
         if (!ENABLED) return;
         shownPage = Page.NONE;
-        Utils.runOnMainThread(PageAmbientColors::invalidateToolbarSoon);
+        Utils.runOnMainThread(() -> {
+            // The page under the search results no longer glows, and its glow does not show there.
+            currentFragmentRef = new WeakReference<>(null);
+            handoverFragmentRef = new WeakReference<>(null);
+            handler.removeCallbacks(checkHandoverRunnable);
+            updateStatusBar(false);
+            for (PageLight light : lights.values()) {
+                light.onCurrentChanged();
+            }
+            invalidateToolbar();
+            invalidateToolbarSoon();
+        });
     }
 
     /**
@@ -667,8 +680,7 @@ public final class PageAmbientColors {
                 return color;
             }
             lithoSeeThrough.put(drawable, Boolean.TRUE);
-            // A drawable keeps the color it has when it is given the color 0.
-            return replacement == 0 ? color & 0x00FFFFFF : replacement;
+            return AmbientColorMath.seeThroughLithoColor(color, replacement);
         } catch (Exception ex) {
             Logger.printException(() -> "getLithoColor failure", ex);
             return color;
@@ -806,42 +818,17 @@ public final class PageAmbientColors {
         return null;
     }
 
-    /**
-     * The glow color of an image color: deep and rich on a dark page, pale on a light one.
-     */
-    private static int glowColor(int color, boolean dark) {
-        float[] hsv = new float[3];
-        Color.colorToHSV(color, hsv);
-        if (dark) {
-            hsv[1] = Math.max(0.5f, Math.min(0.88f, hsv[1] * 1.35f));
-            hsv[2] = 0.52f;
-        } else {
-            hsv[1] = Math.max(0.14f, Math.min(0.32f, hsv[1] * 0.45f));
-            hsv[2] = 1f;
-        }
-        return Color.HSVToColor(hsv);
-    }
-
     private static int mix(int from, int to, float fraction) {
-        if (fraction >= 1f) return to;
-        if (fraction <= 0f) return from;
-        return Color.argb(
-                Math.round(Color.alpha(from) + (Color.alpha(to) - Color.alpha(from)) * fraction),
-                Math.round(Color.red(from) + (Color.red(to) - Color.red(from)) * fraction),
-                Math.round(Color.green(from) + (Color.green(to) - Color.green(from)) * fraction),
-                Math.round(Color.blue(from) + (Color.blue(to) - Color.blue(from)) * fraction));
+        return AmbientColorMath.mix(from, to, fraction);
     }
 
     private static int distance(int first, int second) {
-        return Math.abs(Color.red(first) - Color.red(second))
-                + Math.abs(Color.green(first) - Color.green(second))
-                + Math.abs(Color.blue(first) - Color.blue(second));
+        return AmbientColorMath.distance(first, second);
     }
 
     /** The color with its alpha scaled by the alpha given. */
     private static int withAlpha(int color, int alpha) {
-        alpha = Math.max(0, Math.min(255, alpha)) * Color.alpha(color) / 255;
-        return (color & 0x00FFFFFF) | (alpha << 24);
+        return AmbientColorMath.withAlpha(color, alpha);
     }
 
     /**
@@ -871,6 +858,20 @@ public final class PageAmbientColors {
         private final Paint accentPaint = new Paint(Paint.DITHER_FLAG);
         private int shaderPrimary, shaderAccent, shaderWidth, shaderHeight;
         private boolean shaderDark;
+        // The shaders copy these.
+        private final int[] verticalColors = new int[VERTICAL_STOPS.length];
+        private final int[] radialColors = new int[3];
+        private final Matrix shaderMatrix = new Matrix();
+
+        /** Reused between samples, one of which is read back at a time. */
+        private boolean sampling;
+        @Nullable
+        private Bitmap sampleBitmap, expectedBitmap;
+        @Nullable
+        private Canvas expectedCanvas;
+        private int[] samplePixels = new int[0];
+        private int[] glowPixels = new int[0];
+        private final int[] sampledPageColors = new int[2];
 
         private final Runnable clearRunnable = this::clearPageBackgrounds;
         /** Token of the delayed first samples of the page. */
@@ -939,6 +940,8 @@ public final class PageAmbientColors {
             this.page = page;
             pageSetTime = SystemClock.uptimeMillis();
             sampledColors = false;
+            // The banner of a channel shown before is not where the banner of this one is.
+            bannerTop = -1;
             View root = rootRef.get();
             if (root == null) return;
             if (root.getBackground() != this) {
@@ -962,9 +965,15 @@ public final class PageAmbientColors {
                 }
             } else {
                 listen(false);
+                if (!sampling) releaseSampleBitmaps();
                 restoreBackgrounds();
             }
             invalidateSelf();
+        }
+
+        private void releaseSampleBitmaps() {
+            sampleBitmap = expectedBitmap = null;
+            expectedCanvas = null;
         }
 
         private void listen(boolean listen) {
@@ -1235,22 +1244,24 @@ public final class PageAmbientColors {
                 final int strength = dark ? 0xB8 : 0xA8;
                 // An eased fall off, so that the glow has no visible end.
                 // A long and soft fall off over most of the screen, with the same strength at the top.
+                for (int i = 0; i < VERTICAL_STOPS.length; i++) {
+                    verticalColors[i] = withAlpha(primary, strength * VERTICAL_STRENGTHS[i] / 100);
+                }
                 verticalPaint.setShader(new LinearGradient(0, 0, 0, reach,
-                        new int[]{withAlpha(primary, strength), withAlpha(primary, strength * 88 / 100),
-                                withAlpha(primary, strength * 68 / 100), withAlpha(primary, strength * 46 / 100),
-                                withAlpha(primary, strength * 27 / 100), withAlpha(primary, strength * 13 / 100),
-                                withAlpha(primary, strength * 4 / 100), withAlpha(primary, 0)},
-                        new float[]{0f, 0.12f, 0.27f, 0.43f, 0.59f, 0.74f, 0.88f, 1f}, Shader.TileMode.CLAMP));
+                        verticalColors, VERTICAL_STOPS, Shader.TileMode.CLAMP));
                 // Brighter in the top left corner, as light falling in.
-                int bright = brighter(primary, dark);
+                int bright = AmbientColorMath.brighter(primary, dark);
                 // Both lights end above the end of the glow, also on a wide screen,
                 // so that they are not cut off there.
                 float cornerX = width * 0.08f;
                 float cornerRadius = Math.max(width * 0.9f, reach * 0.7f);
+                radialColors[0] = withAlpha(bright, 0x70);
+                radialColors[1] = withAlpha(bright, 0x2A);
+                radialColors[2] = withAlpha(bright, 0);
                 RadialGradient corner = new RadialGradient(cornerX, 0, cornerRadius,
-                        new int[]{withAlpha(bright, 0x70), withAlpha(bright, 0x2A), withAlpha(bright, 0)},
-                        new float[]{0f, 0.5f, 1f}, Shader.TileMode.CLAMP);
-                corner.setLocalMatrix(verticalScale(cornerX, 0, Math.min(1f, reach * 0.85f / cornerRadius)));
+                        radialColors, CORNER_STOPS, Shader.TileMode.CLAMP);
+                shaderMatrix.setScale(1f, Math.min(1f, reach * 0.85f / cornerRadius), cornerX, 0);
+                corner.setLocalMatrix(shaderMatrix);
                 cornerPaint.setShader(corner);
                 if (accent == primary) {
                     accentPaint.setShader(null);
@@ -1258,12 +1269,14 @@ public final class PageAmbientColors {
                     float accentX = width * 0.98f;
                     float accentY = reach * 0.08f;
                     float accentRadius = width * 0.85f;
+                    radialColors[0] = withAlpha(accent, strength * 50 / 100);
+                    radialColors[1] = withAlpha(accent, strength * 16 / 100);
+                    radialColors[2] = withAlpha(accent, 0);
                     RadialGradient accentLight = new RadialGradient(accentX, accentY, accentRadius,
-                            new int[]{withAlpha(accent, strength * 50 / 100), withAlpha(accent, strength * 16 / 100),
-                                    withAlpha(accent, 0)},
-                            new float[]{0f, 0.55f, 1f}, Shader.TileMode.CLAMP);
-                    accentLight.setLocalMatrix(verticalScale(accentX, accentY,
-                            Math.min(1f, (reach * 0.8f - accentY) / accentRadius)));
+                            radialColors, ACCENT_STOPS, Shader.TileMode.CLAMP);
+                    shaderMatrix.setScale(1f, Math.min(1f, (reach * 0.8f - accentY) / accentRadius),
+                            accentX, accentY);
+                    accentLight.setLocalMatrix(shaderMatrix);
                     accentPaint.setShader(accentLight);
                 }
             }
@@ -1288,27 +1301,11 @@ public final class PageAmbientColors {
             }
             canvas.restore();
 
-            if (animate && fraction < 1f) {
+            // A fade between equal colors draws nothing new.
+            if (animate && fraction < 1f && (fromPrimary != toPrimary || fromAccent != toAccent)) {
                 invalidateSelf();
                 invalidateToolbar();
             }
-        }
-
-        private static Matrix verticalScale(float x, float y, float scale) {
-            Matrix matrix = new Matrix();
-            matrix.setScale(1f, scale, x, y);
-            return matrix;
-        }
-
-        private static int brighter(int color, boolean dark) {
-            float[] hsv = new float[3];
-            Color.colorToHSV(color, hsv);
-            if (dark) {
-                hsv[2] = Math.min(1f, hsv[2] * 1.4f);
-            } else {
-                hsv[1] = Math.min(1f, hsv[1] * 1.3f);
-            }
-            return Color.HSVToColor(Color.alpha(color), hsv);
         }
 
         @Override
@@ -1373,6 +1370,7 @@ public final class PageAmbientColors {
          */
         private void sample() {
             try {
+                if (sampling) return;
                 View root = rootRef.get();
                 if (root == null || !isLit() || !isCurrent() || !root.isShown()) return;
                 if (PlayerType.getCurrent().isMaximizedOrFullscreen()) return;
@@ -1424,26 +1422,37 @@ public final class PageAmbientColors {
                 final int sampleWidth = SAMPLE_WIDTH;
                 final int sampleHeight = Math.max(8, Math.min(160,
                         Math.round(SAMPLE_WIDTH * rect.height() / (float) rect.width())));
-                Bitmap bitmap = Bitmap.createBitmap(sampleWidth, sampleHeight, Bitmap.Config.ARGB_8888);
+                if (sampleBitmap == null || sampleBitmap.getHeight() != sampleHeight) {
+                    sampleBitmap = Bitmap.createBitmap(sampleWidth, sampleHeight, Bitmap.Config.ARGB_8888);
+                    expectedBitmap = Bitmap.createBitmap(sampleWidth, sampleHeight, Bitmap.Config.ARGB_8888);
+                    expectedCanvas = new Canvas(expectedBitmap);
+                }
+                final Bitmap bitmap = sampleBitmap;
+                final Bitmap expected = expectedBitmap;
                 // What the glow looks like there now, so that it is not taken for an image.
-                Bitmap expected = Bitmap.createBitmap(sampleWidth, sampleHeight, Bitmap.Config.ARGB_8888);
-                Canvas canvas = new Canvas(expected);
-                canvas.drawColor(ThemeUtils.getAppBackgroundColor());
+                Canvas canvas = expectedCanvas;
+                canvas.save();
+                canvas.drawColor(ThemeUtils.getAppBackgroundColor(), PorterDuff.Mode.SRC);
                 canvas.scale(sampleWidth / (float) rect.width(), sampleHeight / (float) rect.height());
                 drawGlow(canvas, new Rect(0, 0, rect.width(), rect.height()), rect.left, rect.top, false);
+                canvas.restore();
 
+                sampling = true;
                 PixelCopy.request(window, new Rect(rect), bitmap, result -> {
+                    sampling = false;
                     try {
+                        if (!isLit()) {
+                            releaseSampleBitmaps();
+                            return;
+                        }
                         if (result != PixelCopy.SUCCESS || page != sampledPage || !isCurrent()) return;
                         analyze(bitmap, expected);
                     } catch (Exception ex) {
                         Logger.printException(() -> "analyze failure", ex);
-                    } finally {
-                        bitmap.recycle();
-                        expected.recycle();
                     }
                 }, handler);
             } catch (Exception ex) {
+                sampling = false;
                 Logger.printException(() -> "sample failure", ex);
             }
         }
@@ -1451,68 +1460,19 @@ public final class PageAmbientColors {
         private void analyze(Bitmap bitmap, Bitmap expected) {
             final int width = bitmap.getWidth();
             final int height = bitmap.getHeight();
-            int[] pixels = new int[width * height];
-            int[] glowPixels = new int[width * height];
-            bitmap.getPixels(pixels, 0, width, 0, 0, width, height);
-            expected.getPixels(glowPixels, 0, width, 0, 0, width, height);
-
-            float[] weights = new float[HUE_BINS];
-            float[] reds = new float[HUE_BINS];
-            float[] greens = new float[HUE_BINS];
-            float[] blues = new float[HUE_BINS];
-            float[] hsv = new float[3];
-            float total = 0;
-            for (int y = 0; y < height; y++) {
-                // The images higher up count more, as the glow is there.
-                float rowWeight = 1.5f - y / (float) height;
-                for (int x = 0; x < width; x++) {
-                    int i = y * width + x;
-                    int pixel = pixels[i];
-                    if (distance(pixel, glowPixels[i]) < GLOW_DISTANCE) continue;
-                    Color.colorToHSV(pixel, hsv);
-                    // Dark pixels are mostly the glow itself, which would keep its old color.
-                    if (hsv[1] < 0.18f || hsv[2] < 0.28f) continue;
-                    // Vivid colors stand out more than large dull areas.
-                    float weight = hsv[1] * hsv[1] * hsv[2] * rowWeight;
-                    int bin = Math.min(HUE_BINS - 1, (int) (hsv[0] / 360f * HUE_BINS));
-                    weights[bin] += weight;
-                    reds[bin] += Color.red(pixel) * weight;
-                    greens[bin] += Color.green(pixel) * weight;
-                    blues[bin] += Color.blue(pixel) * weight;
-                    total += weight;
-                }
+            final int count = width * height;
+            if (samplePixels.length != count) {
+                samplePixels = new int[count];
+                glowPixels = new int[count];
             }
-
-            // Too little color, as with gray images or images still loading.
-            // A channel without a banner has only its small avatar among the dark page.
-            if (total < pixels.length * (page == Page.CHANNEL ? 0.003f : 0.01f)) {
+            bitmap.getPixels(samplePixels, 0, width, 0, 0, width, height);
+            expected.getPixels(glowPixels, 0, width, 0, 0, width, height);
+            if (!AmbientColorMath.pageColors(samplePixels, glowPixels, width, height,
+                    page == Page.CHANNEL, Utils.isDarkModeEnabled(), sampledPageColors)) {
                 return;
             }
-
-            float[] scores = new float[HUE_BINS];
-            int top = 0;
-            for (int bin = 0; bin < HUE_BINS; bin++) {
-                scores[bin] = weights[bin]
-                        + 0.6f * (weights[(bin + 1) % HUE_BINS] + weights[(bin + HUE_BINS - 1) % HUE_BINS]);
-                if (scores[bin] > scores[top]) top = bin;
-            }
-            int accent = -1;
-            for (int bin = 0; bin < HUE_BINS; bin++) {
-                int apart = Math.abs(bin - top);
-                apart = Math.min(apart, HUE_BINS - apart);
-                if (apart >= HUE_BINS / 6 && scores[bin] >= scores[top] * 0.5f
-                        && (accent < 0 || scores[bin] > scores[accent])) {
-                    accent = bin;
-                }
-            }
-
-            boolean dark = Utils.isDarkModeEnabled();
-            int primary = glowColor(averageColor(top, weights, reds, greens, blues), dark);
-            int accentColor = accent >= 0
-                    ? glowColor(averageColor(accent, weights, reds, greens, blues), dark)
-                    : primary;
             sampledColors = true;
-            setColors(primary, accentColor);
+            setColors(sampledPageColors[0], sampledPageColors[1]);
         }
 
         /** The page had no colors of its own, and does not keep those of the page before. */
@@ -1526,20 +1486,6 @@ public final class PageAmbientColors {
             fadeStart = SystemClock.uptimeMillis();
             invalidateSelf();
             invalidateToolbar();
-        }
-
-        private static int averageColor(int bin, float[] weights, float[] reds, float[] greens, float[] blues) {
-            float weight = 0, red = 0, green = 0, blue = 0;
-            for (int offset = -1; offset <= 1; offset++) {
-                int index = (bin + offset + HUE_BINS) % HUE_BINS;
-                float factor = offset == 0 ? 1f : 0.5f;
-                weight += weights[index] * factor;
-                red += reds[index] * factor;
-                green += greens[index] * factor;
-                blue += blues[index] * factor;
-            }
-            if (weight <= 0) return Color.GRAY;
-            return Color.rgb(Math.round(red / weight), Math.round(green / weight), Math.round(blue / weight));
         }
 
         private void setColors(int primary, int accent) {
