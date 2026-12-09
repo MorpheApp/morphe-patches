@@ -225,25 +225,25 @@ public final class QuickButtonsPatch {
     private static final Map<Function0<?>, String> postDetailClickIds =
             Collections.synchronizedMap(new WeakHashMap<>());
 
-    private static final int MAX_TRACKED_SAVED_POSTS = 128;
+    private static final int MAX_TRACKED_SAVED_POSTS = 512;
     private static final String POST_ID_PREFIX = "t3_";
 
+    /**
+     * @param awaitingSnapshot If the state is from a save or unsave, and a post model
+     *                         with the same saved state was not seen since.
+     */
     private record SavedPostState(boolean saved, boolean awaitingSnapshot) {}
 
     /**
      * Compose reads these states when drawing Save, so a saved-state update redraws the icon.
      */
-    private static volatile LruCache<String, MutableState> savedPostStates = newSavedPostStates();
-
-    private static LruCache<String, MutableState> newSavedPostStates() {
-        return new LruCache<>(MAX_TRACKED_SAVED_POSTS) {
-            @Override
-            @Nullable
-            protected MutableState create(String postId) {
-                return (MutableState) ComposeUtils.newMutableState(null);
-            }
-        };
-    }
+    private static final LruCache<String, MutableState> savedPostStates =
+            new LruCache<>(MAX_TRACKED_SAVED_POSTS) {
+                @Override
+                protected MutableState create(String postId) {
+                    return (MutableState) ComposeUtils.newMutableState(null);
+                }
+            };
 
     /**
      * Followed state of posts changed on the post page, as {@link Link#getFollowed()} is not updated.
@@ -456,13 +456,16 @@ public final class QuickButtonsPatch {
         return action;
     }
 
+    /**
+     * @return If the post of the click is saved, or null if the post is not known.
+     */
     @Nullable
     private static Boolean getSavedState(@Nullable QuickButtonClick click) {
         String postId = click == null ? null : getPostId(click.target());
-        MutableState state = postId == null ? null : savedPostStates.get(normalizePostId(postId));
-        if (state == null) {
+        if (postId == null) {
             return null;
         }
+        MutableState state = savedPostStates.get(normalizePostId(postId));
         return state.patch_getValue() instanceof SavedPostState saved && saved.saved();
     }
 
@@ -635,28 +638,32 @@ public final class QuickButtonsPatch {
         }
 
         try {
-            updateSavedPostState(savedPostStates, link.getId(), link.getSaved(), false);
+            updateSavedPostState(link.getId(), link.getSaved(), false);
         } catch (Exception ex) {
             Logger.printException(() -> "onPostLink failure", ex);
         }
     }
 
-    /** Injection point. Resolves preview posts through Reddit's normal background batch. */
-    public static boolean skipFeedPostFetch(boolean skip) {
-        return skip && !hasSaveButton();
+    /**
+     * Injection point. Keeps the secondary fetch of the full posts of post previews,
+     * as only the full posts have the saved state.
+     */
+    public static boolean isPostPreviewSecondaryFetchRemoved(boolean original) {
+        return original && !hasSaveButton();
     }
 
-    /** Injection point. Publishes saved state from the full posts fetched for the feed. */
-    public static void onFeedPostLinks(Object session, List<?> posts) {
-        LruCache<String, MutableState> states = savedPostStates;
-        if (session != states || !hasSaveButton()) {
+    /**
+     * Injection point. Publishes the saved state of the full posts fetched for a feed.
+     */
+    public static void onFeedPostLinks(List<?> posts) {
+        if (!hasSaveButton()) {
             return;
         }
 
         try {
             for (Object post : posts) {
                 if (post instanceof Link link) {
-                    updateSavedPostState(states, link.getId(), link.getSaved(), false);
+                    updateSavedPostState(link.getId(), link.getSaved(), false);
                 }
             }
         } catch (Exception ex) {
@@ -667,27 +674,23 @@ public final class QuickButtonsPatch {
     /**
      * Injection point. Called after Reddit successfully saves or unsaves a post.
      */
-    public static void onLinkSaveCompleted(Object session, String postId, boolean saved) {
-        LruCache<String, MutableState> states = savedPostStates;
-        if (session != states || !hasSaveButton()) {
+    public static void onLinkSaveCompleted(String postId, boolean saved) {
+        if (!hasSaveButton()) {
             return;
         }
 
         try {
-            updateSavedPostState(states, postId, saved, true);
+            updateSavedPostState(postId, saved, true);
         } catch (Exception ex) {
             Logger.printException(() -> "onLinkSaveCompleted failure", ex);
         }
     }
 
-    /** Injection point. A new Reddit session needs its own saved states. */
-    public static void resetSavedPostSession() {
-        savedPostStates = newSavedPostStates();
-    }
-
-    /** Injection point. In-flight actions retain the session in which they started. */
-    public static Object getSavedPostSession() {
-        return savedPostStates;
+    /**
+     * Injection point. Called when the active account changes, as saved states are per account.
+     */
+    public static void clearSavedPostStates() {
+        savedPostStates.evictAll();
     }
 
     private static boolean hasSaveButton() {
@@ -695,15 +698,11 @@ public final class QuickButtonsPatch {
                 || Settings.QUICK_BUTTON_2.get() == QuickButton.SAVE;
     }
 
-    private static void updateSavedPostState(LruCache<String, MutableState> states,
-                                             @Nullable String postId, boolean saved, boolean fromMutation) {
+    private static void updateSavedPostState(@Nullable String postId, boolean saved, boolean fromMutation) {
         if (postId == null) {
             return;
         }
-        MutableState state = states.get(normalizePostId(postId));
-        if (state == null) {
-            return;
-        }
+        MutableState state = savedPostStates.get(normalizePostId(postId));
         synchronized (state) {
             // A model created before a successful request can arrive after its completion.
             if (!fromMutation && state.patch_getValue() instanceof SavedPostState previous

@@ -1,5 +1,6 @@
 /*
  * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/6124
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -12,7 +13,6 @@ import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.InstructionLocation.MatchBeforeWithin
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
@@ -21,7 +21,6 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.string
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
-import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.layout.flair.PostsToLoadFingerprint
@@ -30,15 +29,12 @@ import app.morphe.patches.reddit.nsfw.PostUnitViewStateFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
 
 private const val LINK_TYPE = "Lcom/reddit/domain/model/Link;"
 private const val PUBLISH_LINK = "$EXTENSION_CLASS->onPostLink(${LINK_TYPE})V"
-private const val FEED_LINK_FETCH_CONTINUATION =
-    $$"Lcom/reddit/feeds/impl/data/RedditFeedLinkRepository$fetchAndPersistLinks$1;"
 
 private val feedActionBarType
     get() = FeedRepostClickFingerprint.instructionMatches[1].fieldReference.definingClass
@@ -52,10 +48,31 @@ private object GraphQlFeedPostLinkFingerprint : Fingerprint(
     )
 )
 
-/** The optional preview fragment containing the viewer's saved flag. */
-private object PostPreviewActionInfoFingerprint : Fingerprint(
+/** The post of a GraphQL post preview. */
+private object PostPreviewComponentToStringFingerprint : Fingerprint(
     name = "toString",
-    strings = listOf("PostPreviewActionHandlerInfoFragment(__typename=", ", isSaved=")
+    filters = listOf(
+        string("PostPreviewComponentFragment(id="),
+        string(", post="),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            location = MatchAfterWithin(5)
+        )
+    )
+)
+
+/** The optional fragment of a GraphQL post preview with the saved state of the post. */
+private object PostPreviewPostToStringFingerprint : Fingerprint(
+    name = "toString",
+    filters = listOf(
+        string(", postPreviewActionHandlerInfoFragment="),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            location = MatchAfterWithin(5)
+        )
+    )
 )
 
 /** Builds the feed action bar for a post already represented as a Link. */
@@ -65,13 +82,13 @@ private object LinkFeedActionBarFingerprint : Fingerprint(
     filters = listOf(methodCall(definingClass = { feedActionBarType }, name = "<init>"))
 )
 
-/** Reads the full posts returned by Reddit's background feed request. */
+/** Reads the full posts returned by the secondary fetch of a feed page. */
 private object FetchFeedLinksFingerprint : Fingerprint(
     definingClass = "Lcom/reddit/feeds/impl/data/",
     filters = listOf(
         fieldAccess(
             opcode = Opcode.IGET_OBJECT,
-            definingClass = FEED_LINK_FETCH_CONTINUATION,
+            definingClass = $$"Lcom/reddit/feeds/impl/data/RedditFeedLinkRepository$fetchAndPersistLinks$1;",
             name = "result"
         ),
         methodCall(smali = "Lcom/reddit/domain/model/listing/Listing;->getChildren()Ljava/util/List;"),
@@ -114,7 +131,7 @@ private object BuildPostDetailActionBarSectionFingerprint : Fingerprint(
     )
 )
 
-/** Updates the repository's cached Link after the request and local mutation both succeed. */
+/** Updates the cached Link of the repository after a save or unsave succeeds. */
 private fun saveCompletionFingerprint(operation: String) = Fingerprint(
     definingClass = "Lcom/reddit/link/impl/data/repository/RedditLinkRepository\$$operation\$2\$1;",
     name = "invokeSuspend",
@@ -148,7 +165,7 @@ private object ActivateRedditSessionFingerprint : Fingerprint(
 internal fun hookSavedPostState() {
     ActivateRedditSessionFingerprint.method.addInstructions(
         0,
-        "invoke-static {}, $EXTENSION_CLASS->resetSavedPostSession()V"
+        "invoke-static {}, $EXTENSION_CLASS->clearSavedPostStates()V"
     )
 
     hookFeedPreviewSaveState()
@@ -161,30 +178,15 @@ internal fun hookSavedPostState() {
     hookFeedLinkFetch()
 
     listOf("save" to 1, "unSave" to 0).forEach { (operation, saved) ->
-        val fingerprint = saveCompletionFingerprint(operation)
-        val coroutineClass = fingerprint.classDef
-        val linkId = fingerprint.instructionMatches.last()
-        val session = addSavedPostSessionField(coroutineClass.type)
-        val publishMutation = coroutineClass.addMethod(
-            name = "patch_publishSaveMutation",
-            accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
-            parameters = listOf(coroutineClass.type, "Z"),
-            smali = """
-                iget-object v0, p0, $session
-                iget-object v1, p0, ${linkId.fieldReference}
-                invoke-static { v0, v1, p1 }, $EXTENSION_CLASS->onLinkSaveCompleted(Ljava/lang/Object;Ljava/lang/String;Z)V
-                return-void
-            """
-        )
-        fingerprint.method.apply {
-            // The compiler may overwrite the receiver while loading the link ID.
-            val coroutineRegister = linkId.getInstruction<TwoRegisterInstruction>().registerB
-            addInstructions(
-                linkId.index,
+        saveCompletionFingerprint(operation).let {
+            val linkId = it.instructionMatches.last()
+            val linkIdRegister = linkId.getInstruction<TwoRegisterInstruction>().registerA
+            it.method.addInstructions(
+                linkId.index + 1,
                 """
-                    move-object/from16 t0, v$coroutineRegister
+                    move-object/from16 t0, v$linkIdRegister
                     const/16 t1, $saved
-                    invoke-static/range { t0 .. t1 }, $publishMutation
+                    invoke-static/range { t0 .. t1 }, $EXTENSION_CLASS->onLinkSaveCompleted(Ljava/lang/String;Z)V
                 """
             )
         }
@@ -193,18 +195,9 @@ internal fun hookSavedPostState() {
 
 private fun hookFeedPreviewSaveState() = GraphQlFeedPostLinkFingerprint.let {
     val (_, mapperCall, linkResult) = it.instructionMatches
-    val mapper = mapperCall.getMethodCalled()
-    val previewType = mapper.parameterTypes.last().toString()
-    val actionInfoType = PostPreviewActionInfoFingerprint.originalClassDef.type
-    val mapperFields = mapper.instructions.asSequence()
-        .filter { instruction -> instruction.opcode == Opcode.IGET_OBJECT }
-        .map { instruction -> (instruction as ReferenceInstruction).reference as FieldReference }
-        .distinct()
-        .toList()
-    val actionInfoField = mapperFields.single { field -> field.type == actionInfoType }
-    val postField = mapperFields.single { field ->
-        field.definingClass == previewType && field.type == actionInfoField.definingClass
-    }
+    val previewType = mapperCall.methodReference.parameterTypes.last().toString()
+    val postField = PostPreviewComponentToStringFingerprint.instructionMatches.last().fieldReference
+    val actionInfoField = PostPreviewPostToStringFingerprint.instructionMatches.last().fieldReference
 
     val previewRegister = mapperCall.instruction.registersUsed.last()
     val linkRegister = linkResult.getInstruction<OneRegisterInstruction>().registerA
@@ -212,7 +205,7 @@ private fun hookFeedPreviewSaveState() = GraphQlFeedPostLinkFingerprint.let {
         throw PatchException("The preview mapper overwrites the post preview with its result")
     }
 
-    // The mapper defaults Link.saved to false when the action info fragment is absent.
+    // The mapper sets Link.saved to false if the preview has no action info fragment.
     val publish = it.classDef.addMethod(
         name = "patch_publishPreviewSaveState",
         accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
@@ -237,87 +230,28 @@ private fun hookFeedPreviewSaveState() = GraphQlFeedPostLinkFingerprint.let {
 }
 
 private fun hookFeedLinkFetch() {
-    // Include previews in Reddit's existing batch request when they have Save buttons.
+    // Post previews have no saved state until the secondary fetch loads their full posts.
+    // Other patches also change this flag, and then the fingerprint no longer matches again.
     PostsToLoadFingerprint.let {
         val flag = it.instructionMatches.last()
         val register = flag.getInstruction<OneRegisterInstruction>().registerA
         it.method.addInstructionsAtControlFlowLabel(
             flag.index,
             """
-                invoke-static { v$register }, $EXTENSION_CLASS->skipFeedPostFetch(Z)Z
+                invoke-static { v$register }, $EXTENSION_CLASS->isPostPreviewSecondaryFetchRemoved(Z)Z
                 move-result v$register
             """
         )
     }
 
-    val session = addSavedPostSessionField(FEED_LINK_FETCH_CONTINUATION)
-    val publish = mutableClassDefBy(FEED_LINK_FETCH_CONTINUATION).addMethod(
-        name = "patch_publishFeedLinks",
-        accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
-        parameters = listOf(FEED_LINK_FETCH_CONTINUATION, "Ljava/util/List;"),
-        smali = """
-            iget-object v0, p0, $session
-            invoke-static { v0, p1 }, $EXTENSION_CLASS->onFeedPostLinks(Ljava/lang/Object;Ljava/util/List;)V
-            return-void
-        """
-    )
     FetchFeedLinksFingerprint.let {
-        val continuation = it.instructionMatches.first()
-        val posts = it.instructionMatches.last()
-        val continuationRegister = continuation.getInstruction<TwoRegisterInstruction>().registerB
-        val postsRegister = posts.getInstruction<OneRegisterInstruction>().registerA
-        it.method.apply {
-            // The incoming continuation parameter is no longer used once the coroutine is resolved.
-            // Keep the resolved continuation there throughout this invocation.
-            val implementation = implementation!!
-            val incomingContinuation = implementation.registerCount - 1
-            if (implementation.instructions.drop(continuation.index).any {
-                    incomingContinuation in it.registersUsed
-                }
-            ) {
-                throw PatchException("The feed fetch still uses its incoming continuation register")
-            }
-            val continuationParameter = "p${incomingContinuation - p0Register}"
-            addInstructions(
-                posts.index + 1,
-                """
-                    move-object/from16 t0, $continuationParameter
-                    move-object/from16 t1, v$postsRegister
-                    invoke-static/range { t0 .. t1 }, $publish
-                """
-            )
-            // The resume paths all run through this read of the continuation's result.
-            addInstructionsAtControlFlowLabel(
-                continuation.index,
-                "move-object/16 $continuationParameter, v$continuationRegister"
-            )
-        }
+        val postsRegister = it.instructionMatches.last().getInstruction<OneRegisterInstruction>().registerA
+        it.method.addInstructions(
+            it.instructionMatches.last().index + 1,
+            "invoke-static/range { v$postsRegister .. v$postsRegister }, " +
+                    "$EXTENSION_CLASS->onFeedPostLinks(Ljava/util/List;)V"
+        )
     }
-}
-
-/** Records the account session when Reddit creates a coroutine that can outlive it. */
-private fun addSavedPostSessionField(coroutineType: String): FieldReference {
-    val session = ImmutableField(
-        coroutineType, "patch_savedPostSession", "Ljava/lang/Object;",
-        AccessFlags.PRIVATE.value, null, null, null
-    ).toMutable()
-    mutableClassDefBy(coroutineType).fields.add(session)
-
-    val constructor = Fingerprint(
-        definingClass = coroutineType,
-        name = "<init>",
-        filters = listOf(opcode(Opcode.RETURN_VOID))
-    )
-    constructor.method.addInstructions(
-        constructor.instructionMatches.single().index,
-        """
-            move-object/from16 t0, p0
-            invoke-static {}, $EXTENSION_CLASS->getSavedPostSession()Ljava/lang/Object;
-            move-result-object t1
-            iput-object t1, t0, $session
-        """
-    )
-    return session
 }
 
 /**
