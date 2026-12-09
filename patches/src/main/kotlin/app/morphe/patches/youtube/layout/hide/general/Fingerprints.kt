@@ -324,6 +324,42 @@ internal object SearchResultsChipBarFingerprint : Fingerprint(
 )
 
 /**
+ * Binds a chip cloud renderer shown as an item of a list, such as the filter bar
+ * at the top of the search results (server A/B test).
+ * The last two matches add the chip cloud to the container of the item.
+ */
+internal object ChipCloudPresenterBindFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("L", "Ljava/lang/Object;"),
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            definingClass = "Landroid/widget/FrameLayout;",
+            name = "removeAllViews"
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            definingClass = "Landroid/widget/HorizontalScrollView;",
+            name = "removeAllViews",
+            location = MatchAfterWithin(3)
+        ),
+        string("chipCloudController"),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            definingClass = "Landroid/widget/FrameLayout;",
+            name = "addView",
+            parameters = listOf("Landroid/view/View;")
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            definingClass = "Landroid/widget/FrameLayout;",
+            name = "addView",
+            parameters = listOf("Landroid/view/View;")
+        )
+    )
+)
+
+/**
  * 21.11+
  *
  * Resolves against each class found by [ShowFloatingMicrophoneButtonParentFingerprint].

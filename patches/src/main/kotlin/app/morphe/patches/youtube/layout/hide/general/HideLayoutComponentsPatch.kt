@@ -1043,6 +1043,21 @@ val hideLayoutComponentsPatch = patch(
             }
         }
 
+        // The search results can also show the filter bar as a chip cloud item of the results list.
+        ChipCloudPresenterBindFingerprint.let {
+            it.method.apply {
+                it.instructionMatches.takeLast(2).forEach { match ->
+                    val addViewInstruction = match.getInstruction<FiveRegisterInstruction>()
+
+                    replaceInstruction(
+                        match.index,
+                        "invoke-static { v${addViewInstruction.registerC}, v${addViewInstruction.registerD} }, " +
+                                "$LAYOUT_COMPONENTS_FILTER->hideInSearch(Landroid/widget/FrameLayout;Landroid/view/View;)V"
+                    )
+                }
+            }
+        }
+
         mapOf(
             RelatedChipCloudFingerprint to 2,
             RelatedChipCloudMirrorClassFingerprint to 4,

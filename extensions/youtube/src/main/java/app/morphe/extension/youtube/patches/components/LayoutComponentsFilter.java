@@ -1887,6 +1887,22 @@ public final class LayoutComponentsFilter extends Filter {
 
     /**
      * Injection point.
+     * <p>
+     * The chip cloud of a list item, such as the filter bar shown as the first item of the search results.
+     * The item clears its container every time it is bound, so a chip cloud that is not added leaves it empty.
+     */
+    public static void hideInSearch(FrameLayout container, View chipCloud) {
+        if (Settings.HIDE_FILTER_BAR_IN_SEARCH.get()
+                && NavigationBar.isSearchBarActive()
+                && !PlayerType.getCurrent().isMaximizedOrFullscreen()) {
+            return;
+        }
+
+        container.addView(chipCloud);
+    }
+
+    /**
+     * Injection point.
      */
     public static void hideLatestVideosButton(View view) {
         Utils.hideViewUnderCondition(Settings.HIDE_LATEST_VIDEOS_BUTTON.get(), view);
