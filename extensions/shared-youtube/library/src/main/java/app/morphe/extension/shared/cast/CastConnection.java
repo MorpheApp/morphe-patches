@@ -7,6 +7,8 @@
 
 package app.morphe.extension.shared.cast;
 
+import android.annotation.SuppressLint;
+
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
@@ -21,6 +23,7 @@ import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.SocketTimeoutException;
 import java.security.GeneralSecurityException;
+import java.security.cert.CertificateException;
 import java.security.cert.X509Certificate;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -563,16 +566,20 @@ public final class CastConnection implements Closeable {
         }
     }
 
-    @SuppressWarnings("CustomX509TrustManager")
+    @SuppressLint("CustomX509TrustManager")
     private static final class TrustAllManager implements X509TrustManager {
-        @SuppressWarnings("TrustAllX509TrustManager")
         @Override
-        public void checkClientTrusted(X509Certificate[] chain, String authType) {
+        public void checkClientTrusted(X509Certificate[] chain, String authType) throws CertificateException {
+            throw new CertificateException("Client authentication is not supported");
         }
 
-        @SuppressWarnings("TrustAllX509TrustManager")
+        @SuppressLint("TrustAllX509TrustManager")
         @Override
-        public void checkServerTrusted(X509Certificate[] chain, String authType) {
+        public void checkServerTrusted(X509Certificate[] chain, String authType) throws CertificateException {
+            // Cast receivers present self-signed certificates that cannot be verified against public CAs.
+            if (chain == null || chain.length == 0) {
+                throw new CertificateException("Server certificate chain is empty");
+            }
         }
 
         @Override

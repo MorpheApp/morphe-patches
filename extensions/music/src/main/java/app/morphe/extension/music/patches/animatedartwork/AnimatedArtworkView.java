@@ -34,6 +34,7 @@ import android.view.ViewParent;
 import android.view.ViewTreeObserver;
 import android.widget.ImageView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.io.File;
@@ -85,20 +86,19 @@ final class AnimatedArtworkView extends TextureView
      */
     private static final class PlayerBackgroundScrimDrawable extends Drawable {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final LinearGradient gradient = new LinearGradient(0, 0, 0, 1,
-                new int[]{
-                        0x55000000, 0x36000000, Color.TRANSPARENT, Color.TRANSPARENT,
-                        0x2A000000, 0x4D000000, 0x66000000
-                },
-                new float[]{0f, 0.06f, 0.20f, 0.48f, 0.58f, 0.76f, 1f},
-                Shader.TileMode.CLAMP);
 
         PlayerBackgroundScrimDrawable() {
-            paint.setShader(gradient);
+            paint.setShader(new LinearGradient(0, 0, 0, 1,
+                    new int[]{
+                            0x55000000, 0x36000000, Color.TRANSPARENT, Color.TRANSPARENT,
+                            0x2A000000, 0x4D000000, 0x66000000
+                    },
+                    new float[]{0f, 0.06f, 0.20f, 0.48f, 0.58f, 0.76f, 1f},
+                    Shader.TileMode.CLAMP));
         }
 
         @Override
-        public void draw(Canvas canvas) {
+        public void draw(@NonNull Canvas canvas) {
             Rect bounds = getBounds();
             if (bounds.isEmpty()) return;
 
@@ -121,6 +121,7 @@ final class AnimatedArtworkView extends TextureView
             invalidateSelf();
         }
 
+        @Deprecated
         @Override
         public int getOpacity() {
             return PixelFormat.TRANSLUCENT;
@@ -257,7 +258,7 @@ final class AnimatedArtworkView extends TextureView
      * @return If this view plays the file over the thumbnail.
      */
     boolean shows(@Nullable ImageView thumbnail, @Nullable File file, boolean playerBackground) {
-        return this.thumbnail == thumbnail && this.file.equals(file)
+        return thumbnail != null && this.thumbnail == thumbnail && this.file.equals(file)
                 && this.playerBackground == playerBackground && getParent() == thumbnail.getParent();
     }
 
@@ -452,7 +453,7 @@ final class AnimatedArtworkView extends TextureView
     }
 
     @Override
-    public void onSurfaceTextureAvailable(SurfaceTexture surfaceTexture, int width, int height) {
+    public void onSurfaceTextureAvailable(@NonNull SurfaceTexture surfaceTexture, int width, int height) {
         try {
             if (file.exists()) {
                 startPlayer(surfaceTexture);
@@ -468,18 +469,18 @@ final class AnimatedArtworkView extends TextureView
     }
 
     @Override
-    public void onSurfaceTextureSizeChanged(SurfaceTexture surfaceTexture, int width, int height) {
+    public void onSurfaceTextureSizeChanged(@NonNull SurfaceTexture surfaceTexture, int width, int height) {
         applyCenterCrop();
     }
 
     @Override
-    public boolean onSurfaceTextureDestroyed(SurfaceTexture surfaceTexture) {
+    public boolean onSurfaceTextureDestroyed(@NonNull SurfaceTexture surfaceTexture) {
         releasePlayer();
         return true;
     }
 
     @Override
-    public void onSurfaceTextureUpdated(SurfaceTexture surfaceTexture) {
+    public void onSurfaceTextureUpdated(@NonNull SurfaceTexture surfaceTexture) {
     }
 
     private void startPlayer(SurfaceTexture surfaceTexture) throws IOException {
