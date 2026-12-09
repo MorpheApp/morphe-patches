@@ -1,9 +1,9 @@
 syntax = "proto3";
 
-package app.morphe.extension.youtube.cast;
+package app.morphe.extension.shared.cast;
 
 option optimize_for = LITE_RUNTIME;
-option java_package = "app.morphe.extension.youtube.cast";
+option java_package = "app.morphe.extension.shared.cast";
 option java_outer_classname = "CastChannel";
 
 // Message of the Cast v2 protocol, sent over TLS on port 8009 after a 4 byte big endian length.

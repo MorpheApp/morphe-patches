@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.music.patches.sonos;
+package app.morphe.extension.music.patches.casting;
 
 import static app.morphe.extension.shared.StringRef.str;
 
@@ -38,6 +38,8 @@ final class SonosSoapClient {
      */
     private static final long PLAY_DELAY_MILLIS = 150;
     private static final int MAX_VOLUME = 100;
+    private static final int SECONDS_PER_MINUTE = 60;
+    private static final int SECONDS_PER_HOUR = 60 * SECONDS_PER_MINUTE;
 
     /**
      * A single thread, so the commands reach the speaker in the order they are sent.
@@ -58,8 +60,8 @@ final class SonosSoapClient {
                     + "<CurrentURIMetaData>" + (track == null ? "" : escapeXml(didl(streamUrl, track)))
                     + "</CurrentURIMetaData>"
                     + "</u:SetAVTransportURI>";
-            if (send(device.avTransportControlUrl, AV_TRANSPORT, "SetAVTransportURI", setUri) == null) {
-                Utils.showToastLong(str("morphe_music_sonos_cast_connection_failed", device.name));
+            if (send(device.avTransportControlUrl(), AV_TRANSPORT, "SetAVTransportURI", setUri) == null) {
+                Utils.showToastLong(str("morphe_music_casting_connection_failed", device.name()));
                 return;
             }
 
@@ -70,19 +72,19 @@ final class SonosSoapClient {
                 return;
             }
 
-            send(device.avTransportControlUrl, AV_TRANSPORT, "Play",
+            send(device.avTransportControlUrl(), AV_TRANSPORT, "Play",
                     "<u:Play xmlns:u=\"" + AV_TRANSPORT + "\"><InstanceID>0</InstanceID><Speed>1</Speed></u:Play>");
         });
     }
 
     static void stop(SonosDevice device) {
-        executor.execute(() -> send(device.avTransportControlUrl, AV_TRANSPORT, "Stop",
+        executor.execute(() -> send(device.avTransportControlUrl(), AV_TRANSPORT, "Stop",
                 "<u:Stop xmlns:u=\"" + AV_TRANSPORT + "\"><InstanceID>0</InstanceID></u:Stop>"));
     }
 
     static void setVolume(SonosDevice device, int volume) {
         final int clampedVolume = Math.max(0, Math.min(MAX_VOLUME, volume));
-        executor.execute(() -> send(device.renderingControlUrl, RENDERING_CONTROL, "SetVolume",
+        executor.execute(() -> send(device.renderingControlUrl(), RENDERING_CONTROL, "SetVolume",
                 "<u:SetVolume xmlns:u=\"" + RENDERING_CONTROL + "\">"
                         + "<InstanceID>0</InstanceID><Channel>Master</Channel>"
                         + "<DesiredVolume>" + clampedVolume + "</DesiredVolume>"
@@ -109,7 +111,7 @@ final class SonosSoapClient {
 
     @Nullable
     private static Integer readVolume(SonosDevice device) {
-        final String response = send(device.renderingControlUrl, RENDERING_CONTROL, "GetVolume",
+        final String response = send(device.renderingControlUrl(), RENDERING_CONTROL, "GetVolume",
                 "<u:GetVolume xmlns:u=\"" + RENDERING_CONTROL + "\">"
                         + "<InstanceID>0</InstanceID><Channel>Master</Channel>"
                         + "</u:GetVolume>");
@@ -133,7 +135,7 @@ final class SonosSoapClient {
      */
     @Nullable
     static String getTransportState(SonosDevice device) {
-        final String response = send(device.avTransportControlUrl, AV_TRANSPORT, "GetTransportInfo",
+        final String response = send(device.avTransportControlUrl(), AV_TRANSPORT, "GetTransportInfo",
                 "<u:GetTransportInfo xmlns:u=\"" + AV_TRANSPORT + "\"><InstanceID>0</InstanceID></u:GetTransportInfo>");
         return extractTag(response, "CurrentTransportState");
     }
@@ -145,9 +147,37 @@ final class SonosSoapClient {
      */
     @Nullable
     static String getSourceUri(SonosDevice device) {
-        final String response = send(device.avTransportControlUrl, AV_TRANSPORT, "GetMediaInfo",
+        final String response = send(device.avTransportControlUrl(), AV_TRANSPORT, "GetMediaInfo",
                 "<u:GetMediaInfo xmlns:u=\"" + AV_TRANSPORT + "\"><InstanceID>0</InstanceID></u:GetMediaInfo>");
         return extractTag(response, "CurrentURI");
+    }
+
+    /**
+     * Blocks until the speaker answers.
+     *
+     * @return Seconds of the current stream played, in whole seconds, or null if the request failed.
+     */
+    @Nullable
+    static Double getPlayedSeconds(SonosDevice device) {
+        final String response = send(device.avTransportControlUrl(), AV_TRANSPORT, "GetPositionInfo",
+                "<u:GetPositionInfo xmlns:u=\"" + AV_TRANSPORT + "\"><InstanceID>0</InstanceID></u:GetPositionInfo>");
+        final String relTime = extractTag(response, "RelTime");
+        if (relTime == null) {
+            return null;
+        }
+
+        // H:MM:SS
+        final String[] parts = relTime.split(":");
+        if (parts.length != 3) {
+            return null;
+        }
+        try {
+            return (double) (Integer.parseInt(parts[0]) * SECONDS_PER_HOUR
+                    + Integer.parseInt(parts[1]) * SECONDS_PER_MINUTE + Integer.parseInt(parts[2]));
+        } catch (NumberFormatException ex) {
+            Logger.printInfo(() -> "Invalid position: " + relTime, ex);
+            return null;
+        }
     }
 
     private static String didl(String streamUrl, TrackInfo track) {

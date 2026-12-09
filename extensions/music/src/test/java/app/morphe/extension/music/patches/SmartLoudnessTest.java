@@ -261,18 +261,18 @@ public class SmartLoudnessTest {
     }
 
     @Test
-    public void enablingSonosWithoutAnActiveSpeakerKeepsLocalNormalization() {
+    public void enablingCastingWithoutAnActiveSpeakerKeepsLocalNormalization() {
         var track = new TestTrack(7);
         Object sink = new Object();
         try {
-            Settings.SONOS_CAST.save(true);
+            Settings.CASTING.save(true);
             Settings.SMART_LOUDNESS.save(true);
             SmartLoudnessPatch.onNormalization(player(sink), -9.0f, 0.0f, 2);
             assertTrue(SmartLoudnessPatch.setVolume(sink, track, 0.5f));
             assertEquals(0.5 * scale(-5), track.volume, EPSILON);
         } finally {
             SmartLoudnessPatch.releaseAudioTrack(track);
-            Settings.SONOS_CAST.save(false);
+            Settings.CASTING.save(false);
             Settings.SMART_LOUDNESS.save(false);
         }
     }

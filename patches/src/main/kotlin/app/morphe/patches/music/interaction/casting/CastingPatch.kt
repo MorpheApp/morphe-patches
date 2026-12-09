@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.patches.music.interaction.sonos
+package app.morphe.patches.music.interaction.casting
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
@@ -18,18 +18,19 @@ import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.music.shared.MdxMediaRouteButtonPerformClickFingerprint
 import app.morphe.patches.shared.misc.mediasession.addSetMetadataWithSessionHook
+import app.morphe.patches.shared.misc.mediasession.addSetPlaybackStateHook
 import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.util.fiveRegisters
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
-private const val EXTENSION_CLASS = "Lapp/morphe/extension/music/patches/sonos/SonosCastPatch;"
+private const val EXTENSION_CLASS = "Lapp/morphe/extension/music/patches/casting/CastingPatch;"
 
 @Suppress("unused")
-val sonosCastPatch = patch(
-    name = "Sonos Cast",
-    description = "Adds an option to stream the audio to Sonos and other UPnP speakers on the same Wi-Fi " +
-            "network from the Cast button."
+val castingPatch = patch(
+    name = "Casting",
+    description = "Adds an option to cast without ads to Cast devices, and to stream the audio to Sonos " +
+            "and other UPnP speakers on the same Wi-Fi network, from the Cast button."
 ) {
     dependsOn(
         sharedExtensionPatch,
@@ -41,7 +42,7 @@ val sonosCastPatch = patch(
 
     execute {
         PreferenceScreen.PLAYER.addPreferences(
-            SwitchPreference("morphe_music_sonos_cast", summary = true)
+            SwitchPreference("morphe_music_casting", summary = true)
         )
 
         // Show the Cast button even with no Cast devices, as speakers can still be available.
@@ -97,8 +98,8 @@ val sonosCastPatch = patch(
         // Keep playing on the speaker when another app plays on the phone.
         AudioFocusChangeFingerprint.method.addInstructions(
             0,
-            """
-                invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->deferAudioFocusChange(Landroid/media/AudioManager${'$'}OnAudioFocusChangeListener;I)Z
+            $$"""
+                invoke-static/range { p0 .. p1 }, $$EXTENSION_CLASS->deferAudioFocusChange(Landroid/media/AudioManager$OnAudioFocusChangeListener;I)Z
                 move-result v0
                 if-eqz v0, :handle
                 return-void
@@ -110,5 +111,8 @@ val sonosCastPatch = patch(
         addSetMetadataWithSessionHook(
             "$EXTENSION_CLASS->onSetMetadata(Landroid/media/session/MediaSession;Landroid/media/MediaMetadata;)V"
         )
+
+        // Restart the stream on the speaker after a seek.
+        addSetPlaybackStateHook("$EXTENSION_CLASS->onSetPlaybackState(Landroid/media/session/PlaybackState;)V")
     }
 }

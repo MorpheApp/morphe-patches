@@ -5,11 +5,10 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.music.patches.sonos;
+package app.morphe.extension.music.patches.casting;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.content.Context;
 import android.graphics.Bitmap;
 import android.media.AudioAttributes;
 import android.media.AudioManager;
@@ -18,9 +17,7 @@ import android.media.MediaMetadata;
 import android.media.VolumeProvider;
 import android.media.session.MediaController;
 import android.media.session.MediaSession;
-import android.net.wifi.WifiManager;
-import android.os.Build;
-import android.os.PowerManager;
+import android.media.session.PlaybackState;
 
 import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
@@ -29,6 +26,8 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.lang.ref.WeakReference;
 import java.nio.ByteBuffer;
+import java.util.ArrayDeque;
+import java.util.Collections;
 import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.concurrent.Executors;
@@ -40,11 +39,12 @@ import java.util.function.IntConsumer;
 import app.morphe.extension.music.patches.SmartLoudnessPatch;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.cast.StreamingLocks;
 
 /**
  * The connection to a speaker.
  */
-final class SonosCastManager {
+final class SpeakerManager {
 
     private static final long POLL_INTERVAL_MILLIS = 2000;
     /**
@@ -59,24 +59,54 @@ final class SonosCastManager {
     private static final int VOLUME_STEPS = 20;
     private static final int PERCENT_PER_VOLUME_STEP = MAX_VOLUME / VOLUME_STEPS;
     private static final int COVER_JPEG_QUALITY = 90;
-    private static final String LOCK_TAG = "Morphe:SonosCast";
+    private static final String LOCK_TAG = "Morphe:Casting";
     /**
      * How long the wake lock is held if it is not renewed. Every poll renews it, so it only times out
      * if polling stops without a disconnect.
      */
     private static final long WAKE_LOCK_TIMEOUT_MILLIS = TimeUnit.MINUTES.toMillis(1);
+    /**
+     * Lags measured in a row, of which the lowest is used. The time a speaker reports played can be
+     * rounded down to the second, which makes a single measurement too high.
+     */
+    private static final int LAG_SAMPLES = 5;
+    /**
+     * Time a speaker plays after loading the stream before its lag is measured, as it plays less
+     * than it gets while it starts.
+     */
+    private static final double LAG_MEASURE_AFTER_SECONDS = 2;
+    /**
+     * More lag than any speaker buffers, such as when a speaker reports no time played.
+     */
+    private static final long MAX_LAG_MILLIS = 10_000;
+    /**
+     * A position this far from where the playback should be is a seek.
+     */
+    private static final long SEEK_TOLERANCE_MILLIS = 1500;
+    /**
+     * Waits for more seeks, such as while dragging the seekbar, and for the position to stay where it
+     * moved to. Around a track change, the position can briefly be that of the previous track again.
+     */
+    private static final long SEEK_RELOAD_DELAY_MILLIS = 500;
+    /**
+     * A position nearer the start is the start of a track, which is not a seek.
+     */
+    private static final long TRACK_START_MILLIS = 3000;
 
     private static final ScheduledExecutorService pollExecutor = Executors.newSingleThreadScheduledExecutor();
 
     @Nullable
-    private static volatile SonosDevice activeDevice;
-    @Nullable
-    private static volatile String serverUrl;
+    private static volatile Speaker activeDevice;
     @Nullable
     private static ScheduledFuture<?> pollTask;
+    /**
+     * Loads the stream again from the mark, after a seek or a track change. Only used on the poll thread.
+     */
+    @Nullable
+    private static ScheduledFuture<?> reloadTask;
     private static int stoppedPolls;
     /**
-     * If the speaker played the stream since connecting. Until then it can still report the URI it
+     * If the speaker played the stream since connecting. Until then, it can still report the URI it
      * played before, which is not another app taking over.
      */
     private static boolean streamSeen;
@@ -125,8 +155,22 @@ final class SonosCastManager {
 
     @Nullable
     private static volatile MediaMetadata metadata;
+    /**
+     * Title and artist of the track the phone plays, to notice track changes. Only used on the thread
+     * the app updates its media session on.
+     */
     @Nullable
-    private static volatile TrackInfo sentTrack;
+    private static String playingTrackKey;
+    @Nullable
+    private static volatile PlaybackState playbackState;
+    /**
+     * How far the speaker plays behind the stream, or -1 if not known yet.
+     */
+    private static volatile long speakerLagMillis = -1;
+    /**
+     * Only used on the poll thread.
+     */
+    private static final ArrayDeque<Long> lagSamples = new ArrayDeque<>();
     private static int coverVersion;
 
     private static final PcmConverter converter = new PcmConverter();
@@ -146,13 +190,9 @@ final class SonosCastManager {
     private static final Map<AudioTrack, Float> playerVolumes = new WeakHashMap<>();
 
     @Nullable
-    private static WifiManager.WifiLock highPerfWifiLock;
-    @Nullable
-    private static WifiManager.WifiLock lowLatencyWifiLock;
-    @Nullable
-    private static volatile PowerManager.WakeLock wakeLock;
+    private static volatile StreamingLocks locks;
 
-    private SonosCastManager() {
+    private SpeakerManager() {
     }
 
     static boolean isConnected() {
@@ -160,7 +200,7 @@ final class SonosCastManager {
     }
 
     @Nullable
-    static SonosDevice getActiveDevice() {
+    static Speaker getActiveDevice() {
         return activeDevice;
     }
 
@@ -178,38 +218,39 @@ final class SonosCastManager {
         volumeListener = listener;
     }
 
-    static void connect(SonosDevice device) {
-        final SonosDevice previousDevice = activeDevice;
+    static void connect(Speaker device) {
+        final Speaker previousDevice = activeDevice;
         if (previousDevice != null) {
             // Switch speakers without giving the playback back to the phone in between.
-            SonosSoapClient.stop(previousDevice);
+            previousDevice.stop();
             stopStreaming(previousDevice);
         }
 
-        final String url;
         try {
-            url = LocalStreamServer.start(device.ip);
+            LocalStreamServer.start(device.ip());
         } catch (IOException ex) {
             Logger.printInfo(() -> "Could not start the stream server", ex);
-            Utils.showToastLong(str("morphe_music_sonos_cast_connection_failed", device.name));
+            Utils.showToastLong(str("morphe_music_casting_connection_failed", device.name()));
             restorePhone();
             return;
         }
 
         Logger.printInfo(() -> "Connecting to " + device);
-        serverUrl = url;
         activeDevice = device;
         speakerVolume = UNKNOWN_VOLUME;
-        sentTrack = null;
         stoppedPolls = 0;
         streamSeen = false;
+        speakerLagMillis = -1;
+        pollExecutor.execute(SpeakerManager::resetLag);
 
         applyPlayerVolumes(true);
-        SmartLoudnessPatch.onSonosRouteChanged();
-        acquireLocks(Utils.getContext());
+        SmartLoudnessPatch.onSpeakerRouteChanged();
+        final StreamingLocks streamingLocks = new StreamingLocks(Utils.getContext(), LOCK_TAG);
+        streamingLocks.acquire(WAKE_LOCK_TIMEOUT_MILLIS);
+        locks = streamingLocks;
         syncSessionPlayback();
 
-        sendTrackIfChanged(true);
+        sendTrack();
         // Read the volume now, as the volume keys do nothing until it is known.
         pollExecutor.execute(() -> {
             try {
@@ -218,14 +259,14 @@ final class SonosCastManager {
                 Logger.printException(() -> "pollVolume failure", ex);
             }
         });
-        pollTask = pollExecutor.scheduleWithFixedDelay(SonosCastManager::poll,
+        pollTask = pollExecutor.scheduleWithFixedDelay(SpeakerManager::poll,
                 POLL_INTERVAL_MILLIS, POLL_INTERVAL_MILLIS, TimeUnit.MILLISECONDS);
     }
 
     static void disconnect() {
-        final SonosDevice device = activeDevice;
+        final Speaker device = activeDevice;
         if (device != null) {
-            SonosSoapClient.stop(device);
+            device.stop();
             stopStreaming(device);
             restorePhone();
         }
@@ -234,7 +275,7 @@ final class SonosCastManager {
     /**
      * Disconnects without stopping the speaker, which now plays for another app.
      */
-    private static void onSpeakerTakenOver(SonosDevice device) {
+    private static void onSpeakerTakenOver(Speaker device) {
         stopStreaming(device);
         final MediaSession session = mediaSession;
         if (session != null) {
@@ -243,16 +284,40 @@ final class SonosCastManager {
         restorePhone();
     }
 
-    private static void stopStreaming(SonosDevice device) {
+    /**
+     * The speaker ended the playback by itself, such as a Cast device whose receiver app was closed,
+     * or could not play the stream.
+     *
+     * @param pause If the phone pauses, as when another app takes over the speaker.
+     */
+    static void onSpeakerLost(Speaker device, boolean pause) {
+        Utils.runOnMainThread(() -> {
+            if (device != activeDevice) {
+                return;
+            }
+            if (pause) {
+                onSpeakerTakenOver(device);
+            } else {
+                stopStreaming(device);
+                restorePhone();
+            }
+        });
+    }
+
+    private static void stopStreaming(Speaker device) {
         Logger.printInfo(() -> "Disconnecting from " + device);
         activeDevice = null;
-        serverUrl = null;
         if (pollTask != null) {
             pollTask.cancel(false);
             pollTask = null;
         }
+        pollExecutor.execute(SpeakerManager::cancelReload);
         LocalStreamServer.stop();
-        releaseLocks();
+        final StreamingLocks streamingLocks = locks;
+        if (streamingLocks != null) {
+            locks = null;
+            streamingLocks.release();
+        }
     }
 
     /**
@@ -263,7 +328,7 @@ final class SonosCastManager {
         deliverDeferredFocusChange();
         syncSessionPlayback();
         applyPlayerVolumes(false);
-        SmartLoudnessPatch.onSonosRouteChanged();
+        SmartLoudnessPatch.onSpeakerRouteChanged();
     }
 
     private static void deliverDeferredFocusChange() {
@@ -289,10 +354,10 @@ final class SonosCastManager {
     }
 
     static void setSpeakerVolume(int volume) {
-        final SonosDevice device = activeDevice;
+        final Speaker device = activeDevice;
         if (device != null) {
             updateSpeakerVolume(volume);
-            SonosSoapClient.setVolume(device, volume);
+            device.setVolume(volume);
         }
     }
 
@@ -339,7 +404,7 @@ final class SonosCastManager {
             }
 
             final MediaController.PlaybackInfo info = session.getController().getPlaybackInfo();
-            if (info == null || info.getPlaybackType() != MediaController.PlaybackInfo.PLAYBACK_TYPE_LOCAL) {
+            if (info.getPlaybackType() != MediaController.PlaybackInfo.PLAYBACK_TYPE_LOCAL) {
                 return;
             }
             localAudioAttributes = info.getAudioAttributes();
@@ -405,18 +470,97 @@ final class SonosCastManager {
         }
 
         metadata = newMetadata;
-        final SonosDevice device = activeDevice;
-        if (device != null) {
-            pollExecutor.execute(() -> {
+        final String trackKey = getTitle(newMetadata) + '\n' + getArtist(newMetadata);
+        if (trackKey.equals(playingTrackKey)) {
+            return;
+        }
+        playingTrackKey = trackKey;
+        final Speaker device = activeDevice;
+        if (device != null && device.loadsEachTrack()) {
+            // The speaker plays the end of the previous track from its buffer first.
+            LocalStreamServer.markStart();
+            final long lag = Math.max(0, speakerLagMillis);
+            scheduleReload(lag, lag, null);
+        }
+    }
+
+    /**
+     * Loads the stream again after a seek, so the speaker does not play the audio it buffered before.
+     */
+    static void onPlaybackState(PlaybackState state) {
+        final PlaybackState previous = playbackState;
+        playbackState = state;
+        // Another queue item is a track change, which the metadata handles.
+        if (!isConnected() || previous == null || state.getPosition() < TRACK_START_MILLIS
+                || state.getActiveQueueItemId() != previous.getActiveQueueItemId()
+                || isAt(state, previous)) {
+            return;
+        }
+
+        Logger.printDebug(() -> "Seek from " + previous.getPosition() + " ms to " + state.getPosition()
+                + " ms, state: " + state.getState() + " queue item: " + state.getActiveQueueItemId());
+        LocalStreamServer.markStart();
+        scheduleReload(SEEK_RELOAD_DELAY_MILLIS, 0, state);
+    }
+
+    /**
+     * @return If the playback is where it would be had it continued from the earlier state.
+     */
+    private static boolean isAt(PlaybackState state, PlaybackState earlier) {
+        if (state.getActiveQueueItemId() != earlier.getActiveQueueItemId()) {
+            return false;
+        }
+        final long elapsed = earlier.getState() == PlaybackState.STATE_PLAYING
+                ? (long) ((state.getLastPositionUpdateTime() - earlier.getLastPositionUpdateTime())
+                * earlier.getPlaybackSpeed())
+                : 0;
+        return Math.abs(state.getPosition() - (earlier.getPosition() + elapsed)) <= SEEK_TOLERANCE_MILLIS;
+    }
+
+    /**
+     * Loads the stream again, beginning at the last mark. Replaces a reload that is still waiting.
+     *
+     * @param maxLagMillis The most audio from the mark the speaker gets at once.
+     * @param seek         The playback state after a seek, which is skipped if the playback did not
+     *                     stay there, or null for a track change.
+     */
+    private static void scheduleReload(long delayMillis, long maxLagMillis, @Nullable PlaybackState seek) {
+        final Speaker device = activeDevice;
+        if (device == null) {
+            return;
+        }
+        pollExecutor.execute(() -> {
+            cancelReload();
+            reloadTask = pollExecutor.schedule(() -> {
                 try {
+                    reloadTask = null;
+                    final PlaybackState current = playbackState;
+                    if (seek != null && current != null && !isAt(current, seek)) {
+                        Logger.printDebug(() -> "Playback did not stay at " + seek.getPosition() + " ms");
+                        return;
+                    }
                     if (device == activeDevice && !disconnectIfTakenOver(device)) {
-                        sendTrackIfChanged(false);
+                        LocalStreamServer.playFromMark(maxLagMillis);
+                        resetLag();
+                        sendTrack();
                     }
                 } catch (Exception ex) {
-                    Logger.printException(() -> "Track update failure", ex);
+                    Logger.printException(() -> "Reload failure", ex);
                 }
-            });
+            }, delayMillis, TimeUnit.MILLISECONDS);
+        });
+    }
+
+    private static void cancelReload() {
+        if (reloadTask != null) {
+            reloadTask.cancel(false);
+            reloadTask = null;
         }
+    }
+
+    private static String getTitle(MediaMetadata metadata) {
+        final String title = metadata.getString(MediaMetadata.METADATA_KEY_TITLE);
+        return (title != null) ? title : "";
     }
 
     @Nullable
@@ -427,12 +571,10 @@ final class SonosCastManager {
 
     /**
      * Starts the stream with the current track, so the speaker apps show it.
-     *
-     * @param force Start the stream even if the track has not changed.
      */
-    private static synchronized void sendTrackIfChanged(boolean force) {
-        final SonosDevice device = activeDevice;
-        final String url = serverUrl;
+    private static synchronized void sendTrack() {
+        final Speaker device = activeDevice;
+        final String url = LocalStreamServer.getStreamUrl();
         if (device == null || url == null) {
             return;
         }
@@ -440,26 +582,20 @@ final class SonosCastManager {
         final MediaMetadata currentMetadata = metadata;
         TrackInfo track = null;
         if (currentMetadata != null) {
-            final String metadataTitle = currentMetadata.getString(MediaMetadata.METADATA_KEY_TITLE);
-            final String title = (metadataTitle != null) ? metadataTitle : "";
+            final String title = getTitle(currentMetadata);
             final String metadataArtist = getArtist(currentMetadata);
             final String artist = (metadataArtist != null) ? metadataArtist : "";
-            final TrackInfo previous = sentTrack;
-            if (!force && previous != null && title.equals(previous.title()) && artist.equals(previous.artist())) {
-                return;
-            }
-            track = new TrackInfo(title, artist, getAlbumArtUrl(currentMetadata, url));
-            sentTrack = track;
+            track = new TrackInfo(title, artist, getAlbumArtUrl(currentMetadata));
         }
 
-        SonosSoapClient.playStream(device, LocalStreamServer.getStreamUrl(url), track);
+        device.playStream(url, track);
     }
 
     /**
      * @return The URL of the cover, or null if the track has none.
      */
     @Nullable
-    private static String getAlbumArtUrl(MediaMetadata metadata, String serverUrl) {
+    private static String getAlbumArtUrl(MediaMetadata metadata) {
         for (String key : new String[]{MediaMetadata.METADATA_KEY_ALBUM_ART_URI, MediaMetadata.METADATA_KEY_ART_URI}) {
             final String uri = metadata.getString(key);
             if (uri != null && uri.startsWith("http")) {
@@ -480,15 +616,15 @@ final class SonosCastManager {
         final ByteArrayOutputStream jpeg = new ByteArrayOutputStream();
         bitmap.compress(Bitmap.CompressFormat.JPEG, COVER_JPEG_QUALITY, jpeg);
         LocalStreamServer.setCoverArt(jpeg.toByteArray());
-        return LocalStreamServer.getCoverUrl(serverUrl, ++coverVersion);
+        return LocalStreamServer.getCoverUrl(++coverVersion);
     }
 
     /**
      * Reads the volume that was changed in a speaker app or with the speaker buttons.
      */
-    private static void pollVolume(SonosDevice device) {
+    private static void pollVolume(Speaker device) {
         final int previousVolume = speakerVolume;
-        final Integer volume = SonosSoapClient.getVolume(device);
+        final Integer volume = device.getVolume();
         final boolean volumeSetDuringRead = previousVolume != speakerVolume;
         if (volume != null && volume != previousVolume && !volumeSetDuringRead && device == activeDevice) {
             updateSpeakerVolume(volume);
@@ -501,14 +637,17 @@ final class SonosCastManager {
      *
      * @return If another app plays on the speaker, which then disconnects on the main thread.
      */
-    private static boolean disconnectIfTakenOver(SonosDevice device) {
-        final String url = serverUrl;
-        final String sourceUri = SonosSoapClient.getSourceUri(device);
-        if (url != null && LocalStreamServer.getStreamUrl(url).equals(sourceUri)) {
+    private static boolean disconnectIfTakenOver(Speaker device) {
+        final String url = LocalStreamServer.getStreamUrl();
+        if (url == null) {
+            return false;
+        }
+        final Speaker.Source source = device.getSource(url);
+        if (source == Speaker.Source.STREAM) {
             streamSeen = true;
             return false;
         }
-        if (!streamSeen || sourceUri == null || sourceUri.isEmpty()) {
+        if (!streamSeen || source == Speaker.Source.NONE) {
             return false;
         }
 
@@ -523,24 +662,27 @@ final class SonosCastManager {
 
     private static void poll() {
         try {
-            final SonosDevice device = activeDevice;
+            final Speaker device = activeDevice;
             if (device == null) {
                 return;
             }
-            renewWakeLock();
+            final StreamingLocks streamingLocks = locks;
+            if (streamingLocks != null) {
+                // Only moves the timeout of the wake lock.
+                streamingLocks.acquire(WAKE_LOCK_TIMEOUT_MILLIS);
+            }
             pollVolume(device);
+            measureLag(device);
             if (disconnectIfTakenOver(device)) {
                 return;
             }
 
             // The speaker stops playing when the connection drops.
-            final String state = SonosSoapClient.getTransportState(device);
-            final boolean isStopped = "STOPPED".equals(state) || "NO_MEDIA_PRESENT".equals(state);
-            if (isStopped && !LocalStreamServer.hasClients()) {
+            if (device.isStopped() && !LocalStreamServer.hasClients()) {
                 if (++stoppedPolls >= STOPPED_POLLS_BEFORE_RESTART) {
                     stoppedPolls = 0;
                     Logger.printInfo(() -> "Restarting the stream on " + device);
-                    sendTrackIfChanged(true);
+                    sendTrack();
                 }
             } else {
                 stoppedPolls = 0;
@@ -551,50 +693,34 @@ final class SonosCastManager {
     }
 
     /**
-     * Keeps Wi-Fi fast and the CPU awake, so the stream does not stall while the screen is off.
+     * Measures how far the speaker plays behind the stream, from the audio sent and the time it played.
      */
-    @SuppressWarnings("deprecation")
-    private static void acquireLocks(Context context) {
-        final WifiManager wifiManager = context.getSystemService(WifiManager.class);
-        // Works in the background, but does nothing on Android 14 and later.
-        highPerfWifiLock = wifiManager.createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, LOCK_TAG);
-        highPerfWifiLock.setReferenceCounted(false);
-        highPerfWifiLock.acquire();
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            // Only works while the app is in the foreground.
-            lowLatencyWifiLock = wifiManager.createWifiLock(WifiManager.WIFI_MODE_FULL_LOW_LATENCY, LOCK_TAG);
-            lowLatencyWifiLock.setReferenceCounted(false);
-            lowLatencyWifiLock.acquire();
+    private static void measureLag(Speaker device) {
+        final Double played = device.getPlayedSeconds();
+        final Double sent = LocalStreamServer.getSentSeconds();
+        if (played == null || sent == null || played < LAG_MEASURE_AFTER_SECONDS) {
+            return;
+        }
+        final long lag = Math.round((sent - played) * 1000);
+        if (lag < 0 || lag > MAX_LAG_MILLIS) {
+            return;
         }
 
-        final PowerManager.WakeLock lock = context.getSystemService(PowerManager.class)
-                .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, LOCK_TAG);
-        lock.setReferenceCounted(false);
-        lock.acquire(WAKE_LOCK_TIMEOUT_MILLIS);
-        wakeLock = lock;
-    }
-
-    private static void renewWakeLock() {
-        final PowerManager.WakeLock lock = wakeLock;
-        if (lock != null) {
-            // Not reference counted, so this only moves the timeout.
-            lock.acquire(WAKE_LOCK_TIMEOUT_MILLIS);
+        lagSamples.addLast(lag);
+        if (lagSamples.size() > LAG_SAMPLES) {
+            lagSamples.removeFirst();
+        }
+        final long lowest = Collections.min(lagSamples);
+        if (lowest != speakerLagMillis) {
+            speakerLagMillis = lowest;
+            Logger.printDebug(() -> "Speaker lag: " + lowest + " ms");
         }
     }
 
-    private static void releaseLocks() {
-        if (highPerfWifiLock != null) {
-            highPerfWifiLock.release();
-            highPerfWifiLock = null;
-        }
-        if (lowLatencyWifiLock != null) {
-            lowLatencyWifiLock.release();
-            lowLatencyWifiLock = null;
-        }
-        final PowerManager.WakeLock lock = wakeLock;
-        if (lock != null) {
-            wakeLock = null;
-            lock.release();
-        }
+    /**
+     * The lag changes when the speaker loads the stream again. The last one is used until a new one is measured.
+     */
+    private static void resetLag() {
+        lagSamples.clear();
     }
 }

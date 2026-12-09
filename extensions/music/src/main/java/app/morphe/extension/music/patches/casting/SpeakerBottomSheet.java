@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.music.patches.sonos;
+package app.morphe.extension.music.patches.casting;
 
 import static app.morphe.extension.shared.StringRef.str;
 import static app.morphe.extension.shared.ui.Dim.dp;
@@ -23,7 +23,7 @@ import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewTreeObserver;
+import android.view.Window;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -33,11 +33,13 @@ import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.cast.CastDeviceFinder;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
 
 /**
@@ -45,7 +47,7 @@ import app.morphe.extension.shared.ui.SheetBottomDialog;
  * <p>
  * YouTube Music is always dark, so the colors are fixed.
  */
-final class SonosCastBottomSheet {
+final class SpeakerBottomSheet {
 
     private static final int SHEET_COLOR = 0xFF212121;
     private static final int ROW_COLOR = 0xFF2C2C2C;
@@ -71,7 +73,6 @@ final class SonosCastBottomSheet {
     private static final int LOCAL_NETWORK_REQUEST_CODE = 0x534F;
 
     private final Context context;
-    private final View castButton;
     private final SheetBottomDialog.SlideDialog dialog;
     private final TextView statusView;
     private final LinearLayout deviceList;
@@ -80,13 +81,14 @@ final class SonosCastBottomSheet {
     @Nullable
     private TextView volumeLabel;
     private boolean awaitingPermission;
+    @Nullable
+    private CastDeviceFinder castDeviceFinder;
 
     static void show(View castButton) {
-        new SonosCastBottomSheet(castButton).open();
+        new SpeakerBottomSheet(castButton).open();
     }
 
-    private SonosCastBottomSheet(View castButton) {
-        this.castButton = castButton;
+    private SpeakerBottomSheet(View castButton) {
         context = castButton.getContext();
 
         LinearLayout sheet = SheetBottomDialog.createMainLayout(context, SHEET_COLOR);
@@ -95,20 +97,24 @@ final class SonosCastBottomSheet {
         dialog.setOnDismissListener(d -> {
             SonosDiscovery.setListener(null);
             SonosDiscovery.stopSearch();
-            SonosCastManager.setVolumeListener(null);
+            if (castDeviceFinder != null) {
+                castDeviceFinder.stop();
+                castDeviceFinder = null;
+            }
+            SpeakerManager.setVolumeListener(null);
         });
 
-        sheet.addView(text(str("morphe_music_sonos_cast_sheet_title"), 19, PRIMARY_TEXT_COLOR, true),
+        sheet.addView(text(str("morphe_music_casting_sheet_title"), 19, PRIMARY_TEXT_COLOR, true),
                 withMargins(dp(16), 0));
         statusView = text("", 13, SECONDARY_TEXT_COLOR, false);
         sheet.addView(statusView, withMargins(dp(2), dp(12)));
 
-        SonosDevice activeDevice = SonosCastManager.getActiveDevice();
+        Speaker activeDevice = SpeakerManager.getActiveDevice();
         if (activeDevice != null) {
             sheet.addView(activeDeviceCard(activeDevice), withMargins(0, dp(16)));
         }
 
-        TextView header = text(str("morphe_music_sonos_cast_speakers_header"), 12, SECONDARY_TEXT_COLOR, true);
+        TextView header = text(str("morphe_music_casting_speakers_header"), 12, SECONDARY_TEXT_COLOR, true);
         header.setAllCaps(true);
         sheet.addView(header, withMargins(0, dp(8)));
 
@@ -118,37 +124,39 @@ final class SonosCastBottomSheet {
         scrollView.addView(deviceList);
         sheet.addView(scrollView, matchWidth());
 
-        View googleCastRow = row(ICON_CAST, str("morphe_music_sonos_cast_google_cast"),
-                str("morphe_music_sonos_cast_google_cast_summary"), chevron());
+        View googleCastRow = row(ICON_CAST, str("morphe_music_casting_google_cast"),
+                str("morphe_music_casting_google_cast_summary"), chevron());
         googleCastRow.setOnClickListener(v -> {
             dialog.dismiss();
-            SonosCastManager.disconnect();
-            castButton.post(() -> SonosCastPatch.openCastDialog(castButton));
+            SpeakerManager.disconnect();
+            castButton.post(() -> CastingPatch.openCastDialog(castButton));
         });
         sheet.addView(googleCastRow, withMargins(dp(8), 0));
     }
 
     private void open() {
-        showDevices(SonosDiscovery.getDevices());
-        SonosDiscovery.setListener(devices -> Utils.runOnMainThread(() -> showDevices(devices)));
-        SonosCastManager.setVolumeListener(this::showVolume);
+        showDevices();
+        SonosDiscovery.setListener(devices -> Utils.runOnMainThread(this::showDevices));
+        SpeakerManager.setVolumeListener(this::showVolume);
 
         awaitingPermission = requestLocalNetworkPermission();
         if (awaitingPermission) {
-            // Search again once the permission dialog closes.
-            dialog.getWindow().getDecorView().getViewTreeObserver().addOnWindowFocusChangeListener(
-                    new ViewTreeObserver.OnWindowFocusChangeListener() {
-                        @Override
-                        public void onWindowFocusChanged(boolean hasFocus) {
+            final Window window = dialog.getWindow();
+            if (window != null) {
+                // Search again once the permission dialog closes.
+                window.getDecorView().getViewTreeObserver().addOnWindowFocusChangeListener(
+                        hasFocus -> {
                             if (hasFocus && awaitingPermission) {
                                 awaitingPermission = false;
                                 SonosDiscovery.startSearch();
+                                startCastDeviceSearch();
                             }
-                        }
-                    });
+                        });
+            }
         }
 
         SonosDiscovery.startSearch();
+        startCastDeviceSearch();
         dialog.show();
     }
 
@@ -171,60 +179,75 @@ final class SonosCastBottomSheet {
         return true;
     }
 
-    private void showDevices(List<SonosDevice> devices) {
-        SonosDevice activeDevice = SonosCastManager.getActiveDevice();
+    /**
+     * Cast devices play the stream without ads, as the Default Media Receiver plays only the audio of the phone.
+     */
+    private void startCastDeviceSearch() {
+        if (castDeviceFinder != null) {
+            castDeviceFinder.stop();
+        }
+        castDeviceFinder = new CastDeviceFinder(context, true, device -> {
+            CastSpeaker.onFound(device);
+            showDevices();
+        });
+        castDeviceFinder.start();
+    }
+
+    private void showDevices() {
+        List<Speaker> devices = new ArrayList<>(SonosDiscovery.getDevices());
+        devices.addAll(CastSpeaker.getFound());
+        Speaker activeDevice = SpeakerManager.getActiveDevice();
         if (activeDevice != null) {
-            statusView.setText(str("morphe_music_sonos_cast_casting_to", activeDevice.name));
+            statusView.setText(str("morphe_music_casting_to", activeDevice.name()));
         } else {
             statusView.setText(str(devices.isEmpty()
-                    ? "morphe_music_sonos_cast_searching"
-                    : "morphe_music_sonos_cast_choose_speaker"));
+                    ? "morphe_music_casting_searching"
+                    : "morphe_music_casting_choose_speaker"));
         }
 
         deviceList.removeAllViews();
-        for (SonosDevice device : devices) {
-            final boolean isActive = activeDevice != null && activeDevice.udn.equals(device.udn);
-            String subtitle = device.modelName.isEmpty()
-                    ? device.ip
-                    : device.modelName + " · " + device.ip;
+        for (Speaker device : devices) {
+            final boolean isActive = activeDevice != null && activeDevice.id().equals(device.id());
+            String subtitle = device.description();
             View trailing = isActive
-                    ? text(str("morphe_music_sonos_cast_active"), 12, ACCENT_COLOR, true)
+                    ? text(str("morphe_music_casting_active"), 12, ACCENT_COLOR, true)
                     : chevron();
-            View row = row(ICON_SPEAKER, device.name, subtitle, trailing);
+            View row = row(iconName(device), device.name(), subtitle, trailing);
             if (isActive) {
                 ((GradientDrawable) row.getBackground()).setStroke(dp(1), ACCENT_COLOR);
             } else {
                 row.setOnClickListener(v -> {
                     dialog.dismiss();
-                    SonosCastManager.connect(device);
+                    SpeakerManager.connect(device);
                 });
             }
             deviceList.addView(row, withMargins(0, dp(8)));
         }
     }
 
-    private View activeDeviceCard(SonosDevice device) {
+    private View activeDeviceCard(Speaker device) {
         LinearLayout card = new LinearLayout(context);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setBackground(roundedBackground(ROW_COLOR, 12));
         card.setPadding(dp(14), dp(14), dp(14), dp(10));
 
-        TextView disconnect = text(str("morphe_music_sonos_cast_disconnect"), 13, DISCONNECT_COLOR, true);
+        TextView disconnect = text(str("morphe_music_casting_disconnect"), 13, DISCONNECT_COLOR, true);
         disconnect.setBackground(roundedBackground(ICON_BACKGROUND_COLOR, 14));
         disconnect.setPadding(dp(12), dp(6), dp(12), dp(6));
         disconnect.setOnClickListener(v -> {
             dialog.dismiss();
-            SonosCastManager.disconnect();
+            SpeakerManager.disconnect();
         });
 
-        card.addView(rowContent(ICON_SPEAKER, device.name, str("morphe_music_sonos_cast_connected"),
+        card.addView(rowContent(iconName(device), device.name(),
+                str("morphe_music_casting_connected"),
                 ACCENT_COLOR, disconnect), matchWidth());
 
         LinearLayout volumeRow = new LinearLayout(context);
         volumeRow.setGravity(Gravity.CENTER_VERTICAL);
         volumeRow.addView(icon(ICON_VOLUME, SECONDARY_TEXT_COLOR), new LinearLayout.LayoutParams(dp(20), dp(20)));
 
-        final int volume = Math.max(0, SonosCastManager.getSpeakerVolume());
+        final int volume = Math.max(0, SpeakerManager.getSpeakerVolume());
         SeekBar seekBar = new SeekBar(context);
         seekBar.setMax(MAX_VOLUME);
         seekBar.setProgress(volume);
@@ -242,7 +265,7 @@ final class SonosCastBottomSheet {
             public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
                 if (fromUser) {
                     label.setText(volumeText(progress));
-                    SonosCastManager.setSpeakerVolume(progress);
+                    SpeakerManager.setSpeakerVolume(progress);
                 }
             }
 
@@ -269,6 +292,10 @@ final class SonosCastBottomSheet {
 
     private static String volumeText(int volume) {
         return volume + "%";
+    }
+
+    private static String iconName(Speaker device) {
+        return device instanceof CastSpeaker ? ICON_CAST : ICON_SPEAKER;
     }
 
     private View row(String iconName, String title, String subtitle, View trailing) {

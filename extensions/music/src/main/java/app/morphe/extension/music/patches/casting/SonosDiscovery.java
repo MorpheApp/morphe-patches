@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.music.patches.sonos;
+package app.morphe.extension.music.patches.casting;
 
 import androidx.annotation.Nullable;
 
@@ -18,11 +18,16 @@ import java.io.StringReader;
 import java.net.DatagramPacket;
 import java.net.DatagramSocket;
 import java.net.HttpURLConnection;
+import java.net.Inet4Address;
 import java.net.InetAddress;
+import java.net.NetworkInterface;
+import java.net.SocketException;
 import java.net.SocketTimeoutException;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Enumeration;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -30,6 +35,10 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.requests.Requester;
@@ -75,13 +84,22 @@ final class SonosDiscovery {
      */
     private static final Set<String> requestedLocations = ConcurrentHashMap.newKeySet();
     private static final ExecutorService executor = Executors.newCachedThreadPool();
+    /**
+     * Probes the subnet. Its threads end once probing is done.
+     */
+    private static final ThreadPoolExecutor probeExecutor = new ThreadPoolExecutor(
+            PROBE_THREADS, PROBE_THREADS, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue<>());
+
+    static {
+        probeExecutor.allowCoreThreadTimeOut(true);
+    }
 
     @Nullable
     private static volatile Listener listener;
     /**
      * Changes for each search, which ends the tasks of the previous one.
      */
-    private static volatile int searchId;
+    private static final AtomicInteger searchId = new AtomicInteger();
 
     private SonosDiscovery() {
     }
@@ -95,14 +113,14 @@ final class SonosDiscovery {
     }
 
     static void startSearch() {
-        final int id = ++searchId;
+        final int id = searchId.incrementAndGet();
         requestedLocations.clear();
         executor.execute(() -> searchSsdp(id));
         executor.execute(() -> probeSubnet(id));
     }
 
     static void stopSearch() {
-        searchId++;
+        searchId.incrementAndGet();
     }
 
     private static void searchSsdp(int id) {
@@ -120,7 +138,7 @@ final class SonosDiscovery {
 
             final byte[] buffer = new byte[SSDP_MAX_RESPONSE_BYTES];
             final long endMillis = System.currentTimeMillis() + SSDP_LISTEN_MILLIS;
-            while (id == searchId && System.currentTimeMillis() < endMillis) {
+            while (id == searchId.get() && System.currentTimeMillis() < endMillis) {
                 final DatagramPacket packet = new DatagramPacket(buffer, buffer.length);
                 try {
                     socket.receive(packet);
@@ -155,7 +173,7 @@ final class SonosDiscovery {
         }
 
         executor.execute(() -> {
-            if (id != searchId) {
+            if (id != searchId.get()) {
                 return;
             }
             try {
@@ -169,18 +187,17 @@ final class SonosDiscovery {
     private static void probeSubnet(int id) {
         final String localIp;
         try {
-            localIp = LocalStreamServer.getLocalIpAddress(null);
+            localIp = getLocalIpAddress();
         } catch (IOException ex) {
             Logger.printInfo(() -> "No local network to probe", ex);
             return;
         }
 
         final String subnet = localIp.substring(0, localIp.lastIndexOf('.') + 1);
-        final ExecutorService probePool = Executors.newFixedThreadPool(PROBE_THREADS);
         for (int host = 1; host <= LAST_HOST_ADDRESS; host++) {
             final String location = "http://" + subnet + host + ":" + SONOS_PORT + SONOS_DESCRIPTION_PATH;
-            probePool.execute(() -> {
-                if (id != searchId || !requestedLocations.add(location)) {
+            probeExecutor.execute(() -> {
+                if (id != searchId.get() || !requestedLocations.add(location)) {
                     return;
                 }
                 try {
@@ -191,7 +208,6 @@ final class SonosDiscovery {
                 }
             });
         }
-        probePool.shutdown();
     }
 
     private static String fetch(String url, int timeoutMillis) throws IOException {
@@ -223,7 +239,7 @@ final class SonosDiscovery {
         }
 
         Logger.printDebug(() -> "Found speaker: " + device);
-        devices.put(device.udn, device);
+        devices.put(device.udn(), device);
 
         final Listener currentListener = listener;
         if (currentListener != null) {
@@ -306,5 +322,26 @@ final class SonosDiscovery {
                 new URL(baseUrl, avTransportControlUrl).toString(),
                 new URL(baseUrl, renderingControlUrl).toString()
         );
+    }
+
+    /**
+     * @return The private IPv4 address of this phone.
+     */
+    private static String getLocalIpAddress() throws SocketException {
+        final Enumeration<NetworkInterface> networkInterfaces = NetworkInterface.getNetworkInterfaces();
+        if (networkInterfaces == null) {
+            throw new SocketException("No network interfaces");
+        }
+        for (NetworkInterface networkInterface : Collections.list(networkInterfaces)) {
+            if (networkInterface.isLoopback() || !networkInterface.isUp()) {
+                continue;
+            }
+            for (InetAddress address : Collections.list(networkInterface.getInetAddresses())) {
+                if (address instanceof Inet4Address && address.isSiteLocalAddress()) {
+                    return address.getHostAddress();
+                }
+            }
+        }
+        throw new SocketException("Not connected to a local network");
     }
 }
