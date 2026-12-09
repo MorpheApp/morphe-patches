@@ -1374,6 +1374,30 @@ internal fun getLegacyPenHtml2149Fingerprint(penType: String, italicField: Field
         )
     ) {}
 
+/**
+ * Flag of the caption text builder: append the text of a window without copying it,
+ * and decode it when it is shown instead of when the track is parsed.
+ */
+internal const val LAZY_CAPTION_TEXT_FLAG = 45881104L
+
+/** Caption text builder constructor, which reads [LAZY_CAPTION_TEXT_FLAG]. 21.46+ */
+internal object LazyCaptionTextFlagFingerprint : Fingerprint(
+    name = "<init>",
+    filters = listOf(literal(LAZY_CAPTION_TEXT_FLAG)),
+)
+
+/**
+ * Older flag of the caption text builder: link the text of a window to its earlier text
+ * instead of copying it, and decode it when it is shown.
+ */
+internal const val LINKED_CAPTION_TEXT_FLAG = 45788117L
+
+/** Caption text builder constructor, which reads [LINKED_CAPTION_TEXT_FLAG]. 21.23 - 21.45 */
+internal object LinkedCaptionTextFlagFingerprint : Fingerprint(
+    name = "<init>",
+    filters = listOf(literal(LINKED_CAPTION_TEXT_FLAG)),
+)
+
 /** Normalizes the legacy caption HTML before it is decoded. */
 internal object LegacyCaptionHtmlNormalizerFingerprint : Fingerprint(
     returnType = "Ljava/lang/CharSequence;",
@@ -1382,7 +1406,7 @@ internal object LegacyCaptionHtmlNormalizerFingerprint : Fingerprint(
 )
 
 /**
- * Decoders of the legacy caption HTML. YouTube 21.46+ no longer uses [android.text.Html].
+ * Decoders of the legacy caption HTML. YouTube 21.46+ no longer uses `android.text.Html`.
  */
 internal fun getLegacyCaptionHtmlDecoderFingerprint(normalizer: Method) = object : Fingerprint(
     filters = listOf(
@@ -1425,7 +1449,7 @@ internal object CaptionRowDrawFingerprint : Fingerprint(
     )
 )
 
-/** Edge type of a caption row, read when choosing the layout to draw. */
+/** Caption row edge type, read when choosing the layout to draw. */
 internal object CaptionRowEdgeTypeFingerprint : Fingerprint(
     classFingerprint = CaptionRowLayoutFingerprint,
     returnType = "Landroid/text/StaticLayout;",
@@ -1547,7 +1571,7 @@ internal fun getAlternateCaptionPresenterFingerprint(cueType: String) = object :
 ) {}
 
 /**
- * Non scrolling branch of the caption sampler, which searches the text history of a window
+ * Non-scrolling branch of the caption sampler, which searches the text history of a window
  * and then reads the text of the found cue and of the last cue with the same time.
  */
 internal fun getCaptionSamplerTextReadsFingerprint(sampler: Method) = methodFiltersFingerprint(
@@ -1589,16 +1613,16 @@ internal fun getCaptionTextHistoryConstructorFingerprint(historyType: String) = 
     name = "<init>",
     returnType = "V",
     filters = listOf(
-        methodCall(smali = $$"Lj$/util/DesugarCollections;->unmodifiableList(Ljava/util/List;)Ljava/util/List;"),
+        methodCall(smali = "Lj$/util/DesugarCollections;->unmodifiableList(Ljava/util/List;)Ljava/util/List;"),
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
         fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = "Ljava/util/List;",
             location = MatchAfterImmediately()),
-        methodCall(smali = $$"Lj$/util/DesugarCollections;->unmodifiableList(Ljava/util/List;)Ljava/util/List;",
+        methodCall(smali = "Lj$/util/DesugarCollections;->unmodifiableList(Ljava/util/List;)Ljava/util/List;",
             location = MatchAfterImmediately()),
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
         fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = "Ljava/util/List;",
             location = MatchAfterImmediately()),
-        methodCall(smali = $$"Lj$/util/DesugarCollections;->unmodifiableList(Ljava/util/List;)Ljava/util/List;",
+        methodCall(smali = "Lj$/util/DesugarCollections;->unmodifiableList(Ljava/util/List;)Ljava/util/List;",
             location = MatchAfterImmediately()),
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
         fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = "Ljava/util/List;",
@@ -1687,9 +1711,13 @@ internal fun getOverlayAttachFingerprint(legacyGate: Method, indexed: Boolean) =
         methodCall(reference = legacyGate),
         methodCall(name = "removeView", parameters = listOf("Landroid/view/View;")),
         if (indexed) {
-            methodCall(name = "addView", parameters = listOf("Landroid/view/View;", "I", "Landroid/view/ViewGroup\$LayoutParams;"))
+            methodCall(name = "addView", parameters = listOf("Landroid/view/View;", "I",
+                $$"Landroid/view/ViewGroup$LayoutParams;"
+            ))
         } else {
-            methodCall(name = "addView", parameters = listOf("Landroid/view/View;", "Landroid/view/ViewGroup\$LayoutParams;"))
+            methodCall(name = "addView", parameters = listOf("Landroid/view/View;",
+                $$"Landroid/view/ViewGroup$LayoutParams;"
+            ))
         }
     )
 ) {}
