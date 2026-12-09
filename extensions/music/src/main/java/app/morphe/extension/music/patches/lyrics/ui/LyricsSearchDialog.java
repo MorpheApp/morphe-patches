@@ -158,6 +158,39 @@ final class LyricsSearchDialog {
             }
         });
 
+                // Botón para importar un archivo .ttml local para la canción actual
+        String currentVideoId = VideoInformation.getVideoId();
+        if (currentVideoId != null && !currentVideoId.isEmpty()) {
+            TextView importTtmlButton = new TextView(context);
+            callbacks.styleButton(importTtmlButton);
+            LinearLayout.LayoutParams importParams = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT);
+            importParams.topMargin = Dim.dp16;
+            content.addView(importTtmlButton, importParams);
+
+            importTtmlButton.setText(str("morphe_music_lyrics_import_ttml"));
+            importTtmlButton.setOnClickListener(view -> {
+                TTMLFilePicker.pickTTMLFile(uri -> {
+                    if (uri == null) return;
+                    Utils.runOnBackgroundThread(() -> {
+                        Lyrics imported = ImportedLyricsStore.importFromUri(currentVideoId, uri);
+                        Utils.runOnMainThread(() -> {
+                            if (imported != null) {
+                                manager.publishPreferred(imported);
+                                Utils.showToastShort(str("morphe_music_lyrics_import_ttml_success"));
+                                if (dialogRef[0] != null) {
+                                    dialogRef[0].dismissImmediately();
+                                }
+                            } else {
+                                Utils.showToastShort(str("morphe_music_lyrics_import_ttml_invalid"));
+                            }
+                        });
+                    });
+                });
+            });
+        }
+
         final SlideDialog[] dialogRef = new SlideDialog[1];
 
         // Sits with the terms rather than in the button row, which this dialog leaves empty: it
