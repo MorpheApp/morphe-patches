@@ -853,6 +853,11 @@ public final class LyricsManager {
      * the queue is seeded from the 2nd item onward (the current best is skipped).
      */
     public void fetchNextCandidate() {
+        String videoId = currentTrack != null ? currentTrack.videoId() : null;
+if (videoId != null && !videoId.isEmpty()) {
+    ImportedLyricsStore.deleteImported(videoId);
+}
+        
         Utils.verifyOnMainThread();
         TrackInfo track = currentTrack;
         if (track == null) {
