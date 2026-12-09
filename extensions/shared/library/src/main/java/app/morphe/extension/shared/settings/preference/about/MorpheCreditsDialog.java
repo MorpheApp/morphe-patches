@@ -18,6 +18,7 @@ import android.icu.text.DateIntervalFormat;
 import android.icu.text.PluralRules;
 import android.icu.util.DateInterval;
 import android.icu.util.ULocale;
+import android.net.Uri;
 
 import androidx.annotation.Nullable;
 
@@ -25,12 +26,9 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.net.URLEncoder;
-import java.nio.charset.StandardCharsets;
 import java.text.FieldPosition;
 import java.text.NumberFormat;
 import java.time.Instant;
-import java.time.LocalDate;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -541,7 +539,7 @@ class MorpheCreditsDialog extends AboutWebViewDialog {
         if (first != null) {
             // A day early, as GitHub dates a commit in the time zone it was made in.
             query.append(" author-date:>=")
-                    .append(LocalDate.ofInstant(first, ZoneOffset.UTC).minusDays(1));
+                    .append(first.atOffset(ZoneOffset.UTC).toLocalDate().minusDays(1));
         }
         if (contribution.repos().isEmpty()) {
             query.append(" org:").append(GITHUB_ORGANIZATION);
@@ -550,7 +548,7 @@ class MorpheCreditsDialog extends AboutWebViewDialog {
                 query.append(" repo:").append(GITHUB_ORGANIZATION).append('/').append(repo);
             }
         }
-        return "https://github.com/search?q=" + URLEncoder.encode(query.toString(), StandardCharsets.UTF_8)
+        return "https://github.com/search?q=" + Uri.encode(query.toString())
                 + "&type=commits&s=author-date&o=desc";
     }
 
