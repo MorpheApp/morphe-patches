@@ -237,6 +237,7 @@ public final class GlassCapsuleDrawable extends Drawable {
     private float shaderBottom = Float.NaN;
     private float shaderLeft = Float.NaN;
     private float shaderRight = Float.NaN;
+    private float shaderRadius = Float.NaN;
 
     @ColorInt
     private int fillColor;
@@ -496,14 +497,15 @@ public final class GlassCapsuleDrawable extends Drawable {
     }
 
     private void updateShaders() {
+        final float radius = host.getCornerRadius(capsule);
         if (capsule.top == shaderTop && capsule.bottom == shaderBottom
-                && capsule.left == shaderLeft && capsule.right == shaderRight) return;
+                && capsule.left == shaderLeft && capsule.right == shaderRight && radius == shaderRadius) return;
         shaderTop = capsule.top;
         shaderBottom = capsule.bottom;
         shaderLeft = capsule.left;
         shaderRight = capsule.right;
+        shaderRadius = radius;
 
-        final float radius = host.getCornerRadius(capsule);
         capsulePath.reset();
         capsulePath.addRoundRect(capsule, radius, radius, Path.Direction.CW);
 
@@ -617,17 +619,10 @@ public final class GlassCapsuleDrawable extends Drawable {
         final float tabLeft = GlassNavigationBarLayout.getLeftIn(tab, root != null ? root : view);
         if (Float.isNaN(tabLeft)) return;
 
-        final float minLeft = capsule.left + INDICATOR_INSET;
-        final float maxRight = capsule.right - INDICATOR_INSET;
-        float targetLeft = tabLeft + INDICATOR_INSET;
-        float targetRight = tabLeft + tab.getWidth() - INDICATOR_INSET;
-        if (targetRight - targetLeft > INDICATOR_MAX_WIDTH) {
-            final float center = (targetLeft + targetRight) / 2;
-            targetLeft = center - INDICATOR_MAX_WIDTH / 2f;
-            targetRight = center + INDICATOR_MAX_WIDTH / 2f;
-        }
-        targetLeft = Math.max(targetLeft, minLeft);
-        targetRight = Math.min(targetRight, maxRight);
+        final float indicatorTop = Math.max(capsule.top, host.getIndicatorTop(capsule));
+        getIndicatorBounds(tabLeft, tab.getWidth(), capsule, indicatorTop, scratch);
+        final float targetLeft = scratch.left;
+        final float targetRight = scratch.right;
 
         float left = targetLeft;
         float right = targetRight;
@@ -638,8 +633,7 @@ public final class GlassCapsuleDrawable extends Drawable {
         }
         if (right - left <= 0) return;
 
-        final float indicatorTop = Math.max(capsule.top, host.getIndicatorTop(capsule));
-        scratch.set(left, indicatorTop + INDICATOR_INSET, right, capsule.bottom - INDICATOR_INSET);
+        scratch.set(left, scratch.top, right, scratch.bottom);
         if (scratch.height() <= 0) return;
         // The corners follow the corners of the capsule, half the height with a round capsule.
         final float radius = getIndicatorRadius(host.getCornerRadius(capsule), scratch.height());
@@ -648,6 +642,26 @@ public final class GlassCapsuleDrawable extends Drawable {
         lastIndicatorLeft = left;
         lastIndicatorRight = right;
         lastIndicatorValid = true;
+    }
+
+    /**
+     * The selected button indicator of a button, also used for the touch feedback of the buttons.
+     *
+     * @param tabLeft  The left of the button, in the coordinates of the capsule.
+     * @param tabWidth The width of the button.
+     * @param top      The top of the part of the capsule the buttons are in.
+     * @param out      Set to the indicator.
+     */
+    public static void getIndicatorBounds(float tabLeft, float tabWidth, RectF capsule, float top, RectF out) {
+        float left = tabLeft + INDICATOR_INSET;
+        float right = tabLeft + tabWidth - INDICATOR_INSET;
+        if (right - left > INDICATOR_MAX_WIDTH) {
+            final float center = (left + right) / 2;
+            left = center - INDICATOR_MAX_WIDTH / 2f;
+            right = center + INDICATOR_MAX_WIDTH / 2f;
+        }
+        out.set(Math.max(left, capsule.left + INDICATOR_INSET), top + INDICATOR_INSET,
+                Math.min(right, capsule.right - INDICATOR_INSET), capsule.bottom - INDICATOR_INSET);
     }
 
     /**

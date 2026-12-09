@@ -299,3 +299,26 @@ internal object TopBarMenuItemImageViewFingerprint : Fingerprint(
         )
     )
 )
+
+/**
+ * Sets the icon of every navigation button, the filled icon for the selected one. The app shows which button
+ * is selected only with its icon, and the tab layout selects a tab only when it is tapped,
+ * so no tab is selected after the app starts.
+ */
+internal object NavigationButtonIconsFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Ljava/lang/String;"),
+    filters = listOf(
+        methodCall(smali = "Ljava/lang/String;->equals(Ljava/lang/Object;)Z"),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        resourceLiteral(ResourceType.ID, "icon"),
+        methodCall(
+            smali = "Landroid/view/View;->findViewById(I)Landroid/view/View;",
+            location = MatchAfterWithin(5)
+        ),
+        checkCast("Landroid/widget/ImageView;", location = MatchAfterWithin(5)),
+        methodCall(smali = "Ljava/util/EnumMap;->containsKey(Ljava/lang/Object;)Z"),
+        methodCall(smali = "Landroid/widget/ImageView;->setImageResource(I)V")
+    )
+)
