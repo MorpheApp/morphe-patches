@@ -11,10 +11,10 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import androidx.annotation.Nullable;
 
-import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
 
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.music.shared.QueueAddEndpoints;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
@@ -80,17 +80,6 @@ public final class PlaylistTrackTapPatch {
     private static final int WATCH_ENDPOINT_PARAMS_FIELD = 5;
     private static final int WATCH_ENDPOINT_PLAYLIST_SET_VIDEO_ID_FIELD = 13;
 
-    /**
-     * Field numbers of the QueueAddEndpoint and QueueTarget protos.
-     */
-    private static final int QUEUE_ADD_ENDPOINT_QUEUE_TARGET_FIELD = 1;
-    private static final int QUEUE_ADD_ENDPOINT_INSERT_POSITION_FIELD = 2;
-    private static final int QUEUE_TARGET_VIDEO_ID_FIELD = 1;
-    /**
-     * QueueInsertPosition.INSERT_AT_END
-     */
-    private static final int QUEUE_INSERT_POSITION_AT_END = 2;
-
     private static final int WIRE_TYPE_VARINT = 0;
     private static final int WIRE_TYPE_FIXED64 = 1;
     private static final int WIRE_TYPE_LENGTH_DELIMITED = 2;
@@ -131,7 +120,7 @@ public final class PlaylistTrackTapPatch {
             }
 
             Logger.printDebug(() -> "Adding to queue video: " + fields.videoId + " of playlist: " + fields.playlistId);
-            Object queueAddCommand = command.patch_createQueueAddCommand(buildQueueAddEndpoint(fields.videoId));
+            Object queueAddCommand = command.patch_createQueueAddCommand(QueueAddEndpoints.videoAtEnd(fields.videoId));
             Utils.showToastShort(str("morphe_music_playlist_track_tap_added_to_queue"));
             return queueAddCommand;
         } catch (Exception ex) {
@@ -196,35 +185,5 @@ public final class PlaylistTrackTapPatch {
 
     private static String readString(byte[] data, int offset, int length) {
         return new String(data, offset, length, StandardCharsets.UTF_8);
-    }
-
-    /**
-     * @return Serialized QueueAddEndpoint that appends the video to the end of the queue.
-     */
-    private static byte[] buildQueueAddEndpoint(String videoId) {
-        ByteArrayOutputStream queueTarget = new ByteArrayOutputStream();
-        writeLengthDelimited(queueTarget, QUEUE_TARGET_VIDEO_ID_FIELD,
-                videoId.getBytes(StandardCharsets.UTF_8));
-
-        ByteArrayOutputStream queueAddEndpoint = new ByteArrayOutputStream();
-        writeLengthDelimited(queueAddEndpoint, QUEUE_ADD_ENDPOINT_QUEUE_TARGET_FIELD,
-                queueTarget.toByteArray());
-        writeVarint(queueAddEndpoint, (QUEUE_ADD_ENDPOINT_INSERT_POSITION_FIELD << 3) | WIRE_TYPE_VARINT);
-        writeVarint(queueAddEndpoint, QUEUE_INSERT_POSITION_AT_END);
-        return queueAddEndpoint.toByteArray();
-    }
-
-    private static void writeLengthDelimited(ByteArrayOutputStream stream, int field, byte[] value) {
-        writeVarint(stream, (field << 3) | WIRE_TYPE_LENGTH_DELIMITED);
-        writeVarint(stream, value.length);
-        stream.write(value, 0, value.length);
-    }
-
-    private static void writeVarint(ByteArrayOutputStream stream, int value) {
-        while ((value & ~0x7F) != 0) {
-            stream.write((value & 0x7F) | 0x80);
-            value >>>= 7;
-        }
-        stream.write(value);
     }
 }

@@ -7,15 +7,23 @@
 
 package app.morphe.patches.music.misc.musiclinks
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
+import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.xml.XmlElement
+import app.morphe.patches.music.interaction.playlisttracktap.CommandResolverFingerprint
+import app.morphe.patches.music.interaction.playlisttracktap.createQueueAddCommandSmali
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 
 private const val EXTENSION_ACTIVITY =
     "app.morphe.extension.music.patches.musiclinks.OpenMusicLinksActivity"
+private const val EXTENSION_QUEUE_CLASS = "Lapp/morphe/extension/music/patches/musiclinks/MusicLinksQueue;"
+private const val EXTENSION_RESOLVER_INTERFACE =
+    $$"Lapp/morphe/extension/music/patches/musiclinks/MusicLinksQueue$CommandResolver;"
 
 /**
  * Android cannot verify that the app owns the domains of the services, so the user turns the
@@ -25,7 +33,7 @@ private const val EXTENSION_ACTIVITY =
 @Suppress("unused")
 val openMusicLinksPatch = patch(
     name = "Open other music player links",
-    description = "Opens Spotify, Apple Music and Deezer song, album and artist links in YouTube Music. " +
+    description = "Opens Spotify, Apple Music and Deezer song, album, artist and playlist links in YouTube Music. " +
         "The links must be turned on in the \"Open by default\" settings of the app. " +
         "Root installation is not supported.",
     // The share menu lists the app for all shared text, including text without a link.
@@ -40,6 +48,31 @@ val openMusicLinksPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
 
     execute {
+        // region Let the extension add the songs of a playlist link after the first ones to the queue,
+        // with the command of the 'Add to queue' menu item.
+
+        val resolveMethod = CommandResolverFingerprint.method
+        val commandClass = resolveMethod.parameterTypes.first()
+
+        mutableClassDefBy(resolveMethod.definingClass).addPatchInterface(
+            EXTENSION_RESOLVER_INTERFACE,
+            "patch_addToQueue",
+            createQueueAddCommandSmali("p1") + """
+                check-cast v0, $commandClass
+                invoke-static { }, Ljava/util/Collections;->emptyMap()Ljava/util/Map;
+                move-result-object v1
+                invoke-virtual { p0, v0, v1 }, $resolveMethod
+                return-void
+            """
+        )
+
+        resolveMethod.addInstructions(
+            0,
+            "invoke-static { p0 }, $EXTENSION_QUEUE_CLASS->setCommandResolver($EXTENSION_RESOLVER_INTERFACE)V"
+        )
+
+        // endregion
+
         resourceXml("AndroidManifest.xml").use { manifest ->
             manifest.elements("application").first().appendChild("activity") {
                 setAttribute("android:name", EXTENSION_ACTIVITY)
@@ -51,14 +84,13 @@ val openMusicLinksPatch = patch(
                 // Opens on top of the app with the link instead of bringing YouTube Music forward.
                 setAttribute("android:taskAffinity", "")
 
-                // Spotify song, album and artist links, such as open.spotify.com/track/<id>
-                // or open.spotify.com/intl-fr/album/<id>. Playlist links of all services stay with
-                // the app of the service or the browser.
+                // Spotify song, album, artist and playlist links, such as open.spotify.com/track/<id>
+                // or open.spotify.com/intl-fr/album/<id>.
                 addIntentFilter(
                     "android.intent.action.VIEW",
                     browsable = true,
                     listOf("android:scheme" to "https", "android:host" to "open.spotify.com") +
-                        listOf("track", "album", "artist").flatMap { type ->
+                        listOf("track", "album", "artist", "playlist").flatMap { type ->
                             listOf(
                                 "android:pathPrefix" to "/$type/",
                                 "android:pathPattern" to "/intl-.*/$type/.*"
@@ -71,7 +103,7 @@ val openMusicLinksPatch = patch(
                     "android.intent.action.VIEW",
                     browsable = true,
                     listOf("android:scheme" to "https", "android:host" to "music.apple.com") +
-                        listOf("song", "album", "artist").map { type ->
+                        listOf("song", "album", "artist", "playlist").map { type ->
                             "android:pathPattern" to "/.*/$type/.*"
                         }
                 )
@@ -84,7 +116,7 @@ val openMusicLinksPatch = patch(
                         "android:scheme" to "https",
                         "android:host" to "deezer.com",
                         "android:host" to "www.deezer.com"
-                    ) + listOf("track", "album", "artist").flatMap { type ->
+                    ) + listOf("track", "album", "artist", "playlist").flatMap { type ->
                         listOf(
                             "android:pathPrefix" to "/$type/",
                             "android:pathPattern" to "/.*/$type/.*"
@@ -92,7 +124,7 @@ val openMusicLinksPatch = patch(
                     }
                 )
 
-                // Short links. They can also lead to a playlist,
+                // Short links. They can also lead to another page, such as a podcast,
                 // which the extension then hands back to the app of the service or the browser.
                 addIntentFilter(
                     "android.intent.action.VIEW",
@@ -100,8 +132,19 @@ val openMusicLinksPatch = patch(
                     listOf(
                         "android:scheme" to "https",
                         "android:host" to "spotify.link",
-                        "android:host" to "spotify.app.link",
-                        "android:host" to "link.deezer.com"
+                        "android:host" to "spotify.app.link"
+                    )
+                )
+
+                // Deezer share links, such as link.deezer.com/s/<id>. Other links of the host, such as
+                // the log in buttons of the Deezer site, stay with the browser.
+                addIntentFilter(
+                    "android.intent.action.VIEW",
+                    browsable = true,
+                    listOf(
+                        "android:scheme" to "https",
+                        "android:host" to "link.deezer.com",
+                        "android:pathPrefix" to "/s/"
                     )
                 )
 

@@ -13,6 +13,8 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -21,7 +23,8 @@ import app.morphe.extension.music.patches.musiclinks.MusicLinks.ItemType;
 import app.morphe.extension.shared.requests.Requester;
 
 /**
- * Apple Music links. The title and artist come from the public iTunes lookup endpoint.
+ * Apple Music links. The title and artist come from the public iTunes lookup endpoint. The songs
+ * of a playlist come from its page.
  */
 final class AppleMusicLinks {
 
@@ -38,6 +41,16 @@ final class AppleMusicLinks {
     private static final int ID_GROUP = 3;
     private static final int ALBUM_SONG_ID_GROUP = 4;
 
+    /** A playlist link, such as music.apple.com/us/playlist/todays-hits/pl.f4d106fed2bd41149aaacabb233eb5eb */
+    private static final Pattern PLAYLIST_LINK = Pattern.compile(
+            "https?://music\\.apple\\.com/([a-z]{2})/playlist/(?:[^/?#]+/)?pl\\.[\\w-]+");
+
+    /** Structured data of the playlist page, with the link of each song. */
+    private static final Pattern PLAYLIST_PAGE_DATA = Pattern.compile(
+            "<script id=schema:music-playlist type=\"application/ld\\+json\">(.+?)</script>", Pattern.DOTALL);
+    /** The song ID is the end of the song link. */
+    private static final Pattern SONG_ID = Pattern.compile("/(\\d+)$");
+
     /** The country of the link is required, as the lookup only finds items sold in the given country. */
     private static final String LOOKUP_URL = "https://itunes.apple.com/lookup?id=%s&country=%s";
 
@@ -45,10 +58,14 @@ final class AppleMusicLinks {
     }
 
     /**
-     * @return Type, title and artist of the link. Null if it is not an Apple Music song, album or artist link.
+     * @return Type, title and artist of the link. Null if it is not an Apple Music song, album, artist
+     *         or playlist link.
      */
     @Nullable
     static Item read(String link) throws Exception {
+        Matcher playlist = PLAYLIST_LINK.matcher(link);
+        if (playlist.lookingAt()) return readPlaylist(playlist.group(), playlist.group(COUNTRY_GROUP));
+
         Matcher item = ITEM_LINK.matcher(link);
         if (!item.lookingAt()) return null;
 
@@ -68,6 +85,32 @@ final class AppleMusicLinks {
             case TRACK -> Item.of(type, result.getString("trackName"), artist);
             case ALBUM -> Item.of(type, result.getString("collectionName"), artist);
             case ARTIST -> Item.of(type, artist, null);
+            // Playlist links have their own pattern, and are read before.
+            case PLAYLIST -> throw new IllegalStateException(link);
         };
+    }
+
+    private static Item readPlaylist(String playlistUrl, String country) throws Exception {
+        Matcher data = PLAYLIST_PAGE_DATA.matcher(
+                Requester.parseStringAndDisconnect(MusicLinks.openConnection(playlistUrl)));
+        if (!data.find()) throw new IOException("No data on playlist page: " + playlistUrl);
+
+        JSONArray tracks = new JSONObject(data.group(1)).getJSONArray("track");
+        List<String> songIds = new ArrayList<>();
+        for (int i = 0; i < tracks.length(); i++) {
+            Matcher songId = SONG_ID.matcher(tracks.getJSONObject(i).getString("url"));
+            if (songId.find()) songIds.add(songId.group(1));
+        }
+        if (songIds.isEmpty()) throw new IOException("No songs on playlist page: " + playlistUrl);
+
+        // One lookup finds the artists of all songs, in the order of the IDs.
+        JSONArray results = Requester.parseJSONObjectAndDisconnect(MusicLinks.openConnection(
+                String.format(LOOKUP_URL, String.join(",", songIds), country))).getJSONArray("results");
+        List<String> queries = new ArrayList<>();
+        for (int i = 0; i < results.length(); i++) {
+            JSONObject song = results.getJSONObject(i);
+            queries.add(Item.query(song.getString("trackName"), song.getString("artistName")));
+        }
+        return new Item(ItemType.PLAYLIST, queries);
     }
 }
