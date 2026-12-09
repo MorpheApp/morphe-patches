@@ -641,6 +641,29 @@ public final class QuickButtonsPatch {
         }
     }
 
+    /** Injection point. Resolves preview posts through Reddit's normal background batch. */
+    public static boolean skipFeedPostFetch(boolean skip) {
+        return skip && !hasSaveButton();
+    }
+
+    /** Injection point. Publishes saved state from the full posts fetched for the feed. */
+    public static void onFeedPostLinks(Object session, List<?> posts) {
+        LruCache<String, MutableState> states = savedPostStates;
+        if (session != states || !hasSaveButton()) {
+            return;
+        }
+
+        try {
+            for (Object post : posts) {
+                if (post instanceof Link link) {
+                    updateSavedPostState(states, link.getId(), link.getSaved(), false);
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onFeedPostLinks failure", ex);
+        }
+    }
+
     /**
      * Injection point. Called after Reddit successfully saves or unsaves a post.
      */
