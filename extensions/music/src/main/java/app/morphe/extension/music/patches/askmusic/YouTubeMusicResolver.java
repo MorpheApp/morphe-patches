@@ -21,10 +21,16 @@ import androidx.annotation.Nullable;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.BufferedReader;
 import java.io.InputStream;
+import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -49,10 +55,60 @@ public final class YouTubeMusicResolver {
 
     private YouTubeMusicResolver() {}
 
-    /**
-     * Fetches live up-to-date song candidates directly from YouTube Music search
-     * so even older AI models know newly released songs.
-     */
+    public static List<String> searchITunesCatalog(String query, int maxResults) {
+        Set<String> results = new LinkedHashSet<>();
+        try {
+            String encoded = URLEncoder.encode(query, "UTF-8");
+
+            String albumJson = fetchText("https://itunes.apple.com/search?term=" + encoded + "&entity=album&limit=2");
+            if (!albumJson.isEmpty()) {
+                JSONArray albums = new JSONObject(albumJson).optJSONArray("results");
+                if (albums != null && albums.length() > 0) {
+                    long collectionId = albums.getJSONObject(0).optLong("collectionId", 0);
+                    if (collectionId > 0) {
+                        String lookupJson = fetchText("https://itunes.apple.com/lookup?id=" + collectionId + "&entity=song");
+                        if (!lookupJson.isEmpty()) {
+                            JSONArray items = new JSONObject(lookupJson).optJSONArray("results");
+                            if (items != null) {
+                                for (int i = 0; i < items.length() && results.size() < maxResults; i++) {
+                                    JSONObject item = items.optJSONObject(i);
+                                    if (item != null && "track".equals(item.optString("wrapperType"))) {
+                                        String track = item.optString("trackName", "").trim();
+                                        String artist = item.optString("artistName", "").trim();
+                                        String album = item.optString("collectionName", "").trim();
+                                        if (!track.isEmpty()) {
+                                            results.add(track + " — " + artist + (album.isEmpty() ? "" : " [Album: " + album + "]"));
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            String songJson = fetchText("https://itunes.apple.com/search?term=" + encoded + "&entity=song&limit=15");
+            if (!songJson.isEmpty()) {
+                JSONArray songs = new JSONObject(songJson).optJSONArray("results");
+                if (songs != null) {
+                    for (int i = 0; i < songs.length() && results.size() < maxResults; i++) {
+                        JSONObject item = songs.optJSONObject(i);
+                        if (item == null) continue;
+                        String track = item.optString("trackName", "").trim();
+                        String artist = item.optString("artistName", "").trim();
+                        String album = item.optString("collectionName", "").trim();
+                        if (!track.isEmpty()) {
+                            results.add(track + " — " + artist + (album.isEmpty() ? "" : " [Album: " + album + "]"));
+                        }
+                    }
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printDebug(() -> "iTunes catalog lookup skipped: " + ex.getMessage());
+        }
+        return new ArrayList<>(results);
+    }
+
     public static List<String> searchLiveCandidates(String query, int maxResults) {
         List<String> candidates = new ArrayList<>();
         try {
@@ -73,6 +129,27 @@ public final class YouTubeMusicResolver {
             Logger.printDebug(() -> "Live candidate search skipped: " + ex.getMessage());
         }
         return candidates;
+    }
+
+    private static String fetchText(String url) {
+        HttpURLConnection conn = null;
+        try {
+            conn = Requester.openConnection(url);
+            conn.setConnectTimeout(5_000);
+            conn.setReadTimeout(6_000);
+            if (conn.getResponseCode() < 200 || conn.getResponseCode() >= 300) return "";
+            try (BufferedReader br = new BufferedReader(
+                    new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8))) {
+                StringBuilder sb = new StringBuilder();
+                String line;
+                while ((line = br.readLine()) != null) sb.append(line);
+                return sb.toString();
+            }
+        } catch (Exception ignored) {
+            return "";
+        } finally {
+            if (conn != null) conn.disconnect();
+        }
     }
 
     @Nullable
