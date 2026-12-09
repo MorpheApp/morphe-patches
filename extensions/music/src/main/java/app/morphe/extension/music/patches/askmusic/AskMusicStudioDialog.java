@@ -4,6 +4,7 @@ import android.app.Dialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
@@ -21,10 +22,11 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ProgressBar;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -43,13 +45,20 @@ public final class AskMusicStudioDialog {
     private final List<GeminiPlaylistClient.ChatTurn> chatHistory = new ArrayList<>();
 
     private Dialog dialog;
+    private AskMusicGlowViews.AuraGlowBackgroundDrawable auraBg;
+    private AskMusicGlowViews.GlowingPillDrawable inputGlowBg;
     private ScrollView chatScroll;
     private LinearLayout chatContainer;
     private LinearLayout emptyStateView;
+    private LinearLayout pendingImageBar;
+    private ImageView pendingImageThumb;
     private EditText inputBox;
-    private TextView sendBtn;
     private LinearLayout typingRow;
+    private TextView typingLabel;
     private boolean isBusy = false;
+
+    @Nullable private Bitmap pendingImageBitmap;
+    @Nullable private String pendingImageBase64;
 
     public AskMusicStudioDialog(Context context, String seedTrack) {
         this.context = context;
@@ -62,7 +71,8 @@ public final class AskMusicStudioDialog {
 
         LinearLayout shell = new LinearLayout(context);
         shell.setOrientation(LinearLayout.VERTICAL);
-        shell.setBackgroundColor(Color.parseColor("#0E0E10"));
+        auraBg = new AskMusicGlowViews.AuraGlowBackgroundDrawable(context, 22);
+        shell.setBackground(auraBg);
 
         shell.addView(buildTopBar());
 
@@ -74,27 +84,30 @@ public final class AskMusicStudioDialog {
         chatContainer.setPadding(pad, dp(8), pad, dp(16));
         chatScroll.addView(chatContainer);
 
-        LinearLayout.LayoutParams scrollLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f);
-        shell.addView(chatScroll, scrollLp);
+        shell.addView(chatScroll, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
         shell.addView(buildBottomInputBar());
 
         dialog.setContentView(shell);
-        dialog.setOnDismissListener(d -> executor.shutdownNow());
+        dialog.setOnDismissListener(d -> {
+            if (auraBg != null) auraBg.stop();
+            if (inputGlowBg != null) inputGlowBg.stop();
+            executor.shutdownNow();
+        });
 
         if (dialog.getWindow() != null) {
-            int heightPx = (int) (context.getResources().getDisplayMetrics().heightPixels * 0.88f);
+            int heightPx = (int) (context.getResources().getDisplayMetrics().heightPixels * 0.89f);
             dialog.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT, heightPx);
             dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
-            dialog.getWindow().setBackgroundDrawable(roundedBg("#0E0E10", 20, "#232329"));
+            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
         }
 
         renderEmptyState();
         dialog.show();
 
         if (!initialSeed.isEmpty()) {
-            sendMessage("Create a 15-song playlist inspired by " + initialSeed);
+            sendMessage("Create a 15-song playlist inspired by " + initialSeed, null, null);
         }
     }
 
@@ -106,7 +119,7 @@ public final class AskMusicStudioDialog {
 
         TextView title = new TextView(context);
         title.setText("✦ Ask Music");
-        title.setTextColor(Color.parseColor("#F4F4F5"));
+        title.setTextColor(Color.WHITE);
         title.setTextSize(18);
         title.setTypeface(Typeface.DEFAULT_BOLD);
         bar.addView(title, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
@@ -135,34 +148,80 @@ public final class AskMusicStudioDialog {
     private View buildBottomInputBar() {
         LinearLayout wrapper = new LinearLayout(context);
         wrapper.setOrientation(LinearLayout.VERTICAL);
-        wrapper.setPadding(dp(12), dp(6), dp(12), dp(14));
-        wrapper.setBackgroundColor(Color.parseColor("#0E0E10"));
+        wrapper.setPadding(dp(12), dp(4), dp(12), dp(14));
 
+        // Attached image preview bar (hidden until user picks an image)
+        pendingImageBar = new LinearLayout(context);
+        pendingImageBar.setOrientation(LinearLayout.HORIZONTAL);
+        pendingImageBar.setGravity(Gravity.CENTER_VERTICAL);
+        pendingImageBar.setPadding(dp(10), dp(6), dp(10), dp(6));
+        pendingImageBar.setBackground(roundedBg("#261B36", 14, "#6D28D9"));
+        pendingImageBar.setVisibility(View.GONE);
+
+        pendingImageThumb = new ImageView(context);
+        pendingImageThumb.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        pendingImageThumb.setBackground(roundedBg("#18181D", 8, null));
+        pendingImageThumb.setClipToOutline(true);
+        pendingImageBar.addView(pendingImageThumb, new LinearLayout.LayoutParams(dp(42), dp(42)));
+
+        TextView imgLabel = new TextView(context);
+        imgLabel.setText("Image attached for Gemini");
+        imgLabel.setTextColor(Color.parseColor("#F5D0FE"));
+        imgLabel.setTextSize(12);
+        LinearLayout.LayoutParams ilLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        ilLp.leftMargin = dp(10);
+        pendingImageBar.addView(imgLabel, ilLp);
+
+        TextView removeImg = new TextView(context);
+        removeImg.setText("✕");
+        removeImg.setTextColor(Color.WHITE);
+        removeImg.setTextSize(14);
+        removeImg.setPadding(dp(8), dp(4), dp(4), dp(4));
+        removeImg.setOnClickListener(v -> clearPendingImage());
+        pendingImageBar.addView(removeImg);
+
+        LinearLayout.LayoutParams pibLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        pibLp.bottomMargin = dp(8);
+        wrapper.addView(pendingImageBar, pibLp);
+
+        // Animated glowing Gemini pill bar
         LinearLayout pill = new LinearLayout(context);
         pill.setOrientation(LinearLayout.HORIZONTAL);
         pill.setGravity(Gravity.CENTER_VERTICAL);
-        pill.setPadding(dp(10), dp(6), dp(8), dp(6));
-        pill.setBackground(roundedBg("#1E1F23", 28, "#303138"));
+        pill.setPadding(dp(8), dp(6), dp(8), dp(6));
+        inputGlowBg = new AskMusicGlowViews.GlowingPillDrawable(context, 28);
+        pill.setBackground(inputGlowBg);
 
-        TextView plusBtn = new TextView(context);
-        plusBtn.setText("+");
-        plusBtn.setTextColor(Color.parseColor("#E4E4E7"));
-        plusBtn.setTextSize(22);
-        plusBtn.setGravity(Gravity.CENTER);
-        plusBtn.setPadding(dp(10), dp(2), dp(10), dp(4));
-        plusBtn.setOnClickListener(v -> showApiKeyDialog());
-        pill.addView(plusBtn);
+        TextView keyBtn = new TextView(context);
+        keyBtn.setText("+");
+        keyBtn.setTextColor(Color.parseColor("#E9D5FF"));
+        keyBtn.setTextSize(21);
+        keyBtn.setGravity(Gravity.CENTER);
+        keyBtn.setPadding(dp(9), dp(2), dp(7), dp(4));
+        keyBtn.setOnClickListener(v -> showApiKeyDialog());
+        pill.addView(keyBtn);
+
+        TextView photoBtn = new TextView(context);
+        photoBtn.setText("📷");
+        photoBtn.setTextSize(17);
+        photoBtn.setGravity(Gravity.CENTER);
+        photoBtn.setPadding(dp(6), dp(4), dp(8), dp(4));
+        photoBtn.setOnClickListener(v -> pickImage());
+        pill.addView(photoBtn);
 
         inputBox = new EditText(context);
         inputBox.setHint("Ask Gemini");
-        inputBox.setHintTextColor(Color.parseColor("#8E9199"));
+        inputBox.setHintTextColor(Color.parseColor("#A193B8"));
         inputBox.setTextColor(Color.WHITE);
         inputBox.setTextSize(15);
         inputBox.setMaxLines(4);
         inputBox.setBackgroundColor(Color.TRANSPARENT);
-        inputBox.setPadding(dp(6), dp(8), dp(8), dp(8));
+        inputBox.setPadding(dp(4), dp(8), dp(8), dp(8));
         inputBox.setImeOptions(EditorInfo.IME_ACTION_SEND);
-        inputBox.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
+        inputBox.setInputType(InputType.TYPE_CLASS_TEXT
+                | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES
+                | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
         inputBox.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_SEND) {
                 triggerSend();
@@ -172,37 +231,63 @@ public final class AskMusicStudioDialog {
         });
         pill.addView(inputBox, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
-        sendBtn = new TextView(context);
+        TextView sendBtn = new TextView(context);
         sendBtn.setText("↑");
-        sendBtn.setTextColor(Color.parseColor("#0E0E10"));
+        sendBtn.setTextColor(Color.WHITE);
         sendBtn.setTextSize(18);
         sendBtn.setTypeface(Typeface.DEFAULT_BOLD);
         sendBtn.setGravity(Gravity.CENTER);
-        sendBtn.setBackground(roundedBg("#A8C7FA", 20, null));
-        LinearLayout.LayoutParams sLp = new LinearLayout.LayoutParams(dp(38), dp(38));
+        GradientDrawable sendGrad = new GradientDrawable(
+                GradientDrawable.Orientation.TL_BR,
+                new int[]{Color.parseColor("#9333EA"), Color.parseColor("#EC4899")});
+        sendGrad.setCornerRadius(dp(20));
+        sendBtn.setBackground(sendGrad);
         sendBtn.setOnClickListener(v -> triggerSend());
-        pill.addView(sendBtn, sLp);
+        pill.addView(sendBtn, new LinearLayout.LayoutParams(dp(38), dp(38)));
 
         wrapper.addView(pill);
         return wrapper;
+    }
+
+    private void pickImage() {
+        if (isBusy) return;
+        ImagePickerFragment.launch(context, (bmp, base64) -> {
+            if (!dialog.isShowing()) return;
+            if (bmp != null && base64 != null) {
+                pendingImageBitmap = bmp;
+                pendingImageBase64 = base64;
+                pendingImageThumb.setImageBitmap(bmp);
+                pendingImageBar.setVisibility(View.VISIBLE);
+            } else {
+                Toast.makeText(context, "No image selected", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void clearPendingImage() {
+        pendingImageBitmap = null;
+        pendingImageBase64 = null;
+        if (pendingImageBar != null) {
+            pendingImageBar.setVisibility(View.GONE);
+        }
     }
 
     private void renderEmptyState() {
         chatContainer.removeAllViews();
         emptyStateView = new LinearLayout(context);
         emptyStateView.setOrientation(LinearLayout.VERTICAL);
-        emptyStateView.setPadding(dp(4), dp(24), dp(4), dp(12));
+        emptyStateView.setPadding(dp(4), dp(22), dp(4), dp(12));
 
         TextView greet = new TextView(context);
         greet.setText("What should we listen to?");
-        greet.setTextColor(Color.parseColor("#E3E3E3"));
+        greet.setTextColor(Color.WHITE);
         greet.setTextSize(22);
         greet.setTypeface(Typeface.DEFAULT_BOLD);
         emptyStateView.addView(greet);
 
         TextView hint = new TextView(context);
-        hint.setText("Chat with Gemini to build and refine a playable YouTube Music playlist.");
-        hint.setTextColor(Color.parseColor("#9AA0A6"));
+        hint.setText("Chat with Gemini or upload a photo to build a playable YouTube Music playlist.");
+        hint.setTextColor(Color.parseColor("#C4B5FD"));
         hint.setTextSize(14);
         LinearLayout.LayoutParams hLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -214,8 +299,12 @@ public final class AskMusicStudioDialog {
             Button setupBtn = new Button(context);
             setupBtn.setText("Set Gemini API Key First 🔑");
             setupBtn.setAllCaps(false);
-            setupBtn.setTextColor(Color.parseColor("#0E0E10"));
-            setupBtn.setBackground(roundedBg("#A8C7FA", 18, null));
+            setupBtn.setTextColor(Color.WHITE);
+            GradientDrawable g = new GradientDrawable(
+                    GradientDrawable.Orientation.LEFT_RIGHT,
+                    new int[]{Color.parseColor("#9333EA"), Color.parseColor("#EC4899")});
+            g.setCornerRadius(dp(18));
+            setupBtn.setBackground(g);
             setupBtn.setOnClickListener(v -> showApiKeyDialog());
             LinearLayout.LayoutParams bLp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -225,18 +314,18 @@ public final class AskMusicStudioDialog {
 
         String[] suggestions = {
                 "Create a playlist for night drive",
-                "90s Sinhala romantic classics",
+                "Latest trending Sinhala hits",
                 "Chill lo-fi beats for deep focus",
                 "High energy workout songs"
         };
         for (String s : suggestions) {
             TextView chip = new TextView(context);
             chip.setText("✦  " + s);
-            chip.setTextColor(Color.parseColor("#E3E3E3"));
+            chip.setTextColor(Color.parseColor("#F5F3FF"));
             chip.setTextSize(14);
             chip.setPadding(dp(16), dp(13), dp(16), dp(13));
-            chip.setBackground(roundedBg("#17171B", 16, "#2A2A32"));
-            chip.setOnClickListener(v -> sendMessage(s));
+            chip.setBackground(roundedBg("#181523", 16, "#4C1D95"));
+            chip.setOnClickListener(v -> sendMessage(s, null, null));
             LinearLayout.LayoutParams cLp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             cLp.bottomMargin = dp(10);
@@ -249,17 +338,25 @@ public final class AskMusicStudioDialog {
     private void resetChat() {
         if (isBusy) return;
         chatHistory.clear();
+        clearPendingImage();
         renderEmptyState();
     }
 
     private void triggerSend() {
+        if (isBusy) return;
         String text = inputBox.getText().toString().trim();
-        if (text.isEmpty() || isBusy) return;
+        Bitmap bmp = pendingImageBitmap;
+        String b64 = pendingImageBase64;
+        if (text.isEmpty() && b64 == null) return;
+        if (text.isEmpty()) {
+            text = "Analyze this image and create a matching YouTube Music playlist.";
+        }
         inputBox.setText("");
-        sendMessage(text);
+        clearPendingImage();
+        sendMessage(text, bmp, b64);
     }
 
-    private void sendMessage(String userMessage) {
+    private void sendMessage(String userMessage, @Nullable Bitmap previewBmp, @Nullable String imageBase64) {
         String apiKey = Settings.ASK_MUSIC_GEMINI_API_KEY.get().trim();
         if (apiKey.isEmpty()) {
             Toast.makeText(context, "Please set your Gemini API key first (+)", Toast.LENGTH_LONG).show();
@@ -271,8 +368,8 @@ public final class AskMusicStudioDialog {
             chatContainer.removeView(emptyStateView);
         }
 
-        addUserBubble(userMessage);
-        chatHistory.add(new GeminiPlaylistClient.ChatTurn("user", userMessage));
+        addUserBubble(userMessage, previewBmp);
+        chatHistory.add(new GeminiPlaylistClient.ChatTurn("user", userMessage, imageBase64));
         showTypingIndicator();
         isBusy = true;
 
@@ -308,20 +405,31 @@ public final class AskMusicStudioDialog {
         });
     }
 
-    private void addUserBubble(String text) {
+    private void addUserBubble(String text, @Nullable Bitmap previewBmp) {
         LinearLayout row = new LinearLayout(context);
-        row.setOrientation(LinearLayout.HORIZONTAL);
+        row.setOrientation(LinearLayout.VERTICAL);
         row.setGravity(Gravity.END);
+
+        if (previewBmp != null) {
+            ImageView img = new ImageView(context);
+            img.setImageBitmap(previewBmp);
+            img.setScaleType(ImageView.ScaleType.CENTER_CROP);
+            img.setBackground(roundedBg("#261B36", 14, "#7C3AED"));
+            img.setClipToOutline(true);
+            LinearLayout.LayoutParams iLp = new LinearLayout.LayoutParams(dp(160), dp(120));
+            iLp.bottomMargin = dp(6);
+            row.addView(img, iLp);
+        }
 
         TextView bubble = new TextView(context);
         bubble.setText(text);
-        bubble.setTextColor(Color.parseColor("#E3E3E3"));
+        bubble.setTextColor(Color.WHITE);
         bubble.setTextSize(15);
         bubble.setPadding(dp(16), dp(11), dp(16), dp(11));
-        bubble.setBackground(roundedBg("#24262B", 20, null));
+        bubble.setBackground(roundedBg("#2A1F3D", 20, "#5B21B6"));
         bubble.setMaxWidth(dp(290));
-
         row.addView(bubble);
+
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(8);
@@ -333,7 +441,7 @@ public final class AskMusicStudioDialog {
     private void addGeminiReply(GeminiPlaylistClient.ChatReply reply) {
         TextView msg = new TextView(context);
         msg.setText(reply.assistantMessage);
-        msg.setTextColor(Color.parseColor("#E3E3E3"));
+        msg.setTextColor(Color.parseColor("#F5F3FF"));
         msg.setTextSize(15);
         msg.setLineSpacing(0, 1.25f);
         LinearLayout.LayoutParams mLp = new LinearLayout.LayoutParams(
@@ -350,7 +458,7 @@ public final class AskMusicStudioDialog {
     private View buildYouTubeMusicCard(PlaylistPlan plan) {
         LinearLayout card = new LinearLayout(context);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(roundedBg("#18181D", 18, "#2C2C35"));
+        card.setBackground(roundedBg("#161221", 18, "#4C1D95"));
         int pad = dp(14);
         card.setPadding(pad, pad, pad, pad);
 
@@ -373,7 +481,7 @@ public final class AskMusicStudioDialog {
 
         TextView brandName = new TextView(context);
         brandName.setText("YouTube Music");
-        brandName.setTextColor(Color.parseColor("#E3E3E3"));
+        brandName.setTextColor(Color.WHITE);
         brandName.setTextSize(13);
         brandName.setTypeface(Typeface.DEFAULT_BOLD);
         LinearLayout.LayoutParams bnLp = new LinearLayout.LayoutParams(
@@ -383,7 +491,7 @@ public final class AskMusicStudioDialog {
         card.addView(brandRow);
 
         View div = new View(context);
-        div.setBackgroundColor(Color.parseColor("#2A2A32"));
+        div.setBackgroundColor(Color.parseColor("#33224A"));
         LinearLayout.LayoutParams dLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1));
         dLp.topMargin = dp(10);
         dLp.bottomMargin = dp(12);
@@ -395,10 +503,9 @@ public final class AskMusicStudioDialog {
 
         ImageView mainCover = new ImageView(context);
         mainCover.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        mainCover.setBackground(roundedBg("#272730", 12, null));
+        mainCover.setBackground(roundedBg("#271F3A", 12, null));
         mainCover.setClipToOutline(true);
-        String firstVid = findFirstVideoId(plan.getTracks());
-        YouTubeMusicResolver.loadThumbnail(firstVid, bmp -> {
+        YouTubeMusicResolver.loadThumbnail(findFirstVideoId(plan.getTracks()), bmp -> {
             if (bmp != null) mainCover.setImageBitmap(bmp);
         });
         headerRow.addView(mainCover, new LinearLayout.LayoutParams(dp(72), dp(72)));
@@ -420,7 +527,7 @@ public final class AskMusicStudioDialog {
 
         TextView pMeta = new TextView(context);
         pMeta.setText("Playlist • " + plan.getTracks().size() + " songs");
-        pMeta.setTextColor(Color.parseColor("#9AA0A6"));
+        pMeta.setTextColor(Color.parseColor("#D8B4FE"));
         pMeta.setTextSize(13);
         LinearLayout.LayoutParams pmLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -433,7 +540,7 @@ public final class AskMusicStudioDialog {
         if (!plan.getDescription().isEmpty()) {
             TextView desc = new TextView(context);
             desc.setText(plan.getDescription());
-            desc.setTextColor(Color.parseColor("#BDC1C6"));
+            desc.setTextColor(Color.parseColor("#E9D5FF"));
             desc.setTextSize(13);
             desc.setMaxLines(2);
             desc.setEllipsize(TextUtils.TruncateAt.END);
@@ -455,7 +562,7 @@ public final class AskMusicStudioDialog {
         if (plan.getTracks().size() > 5) {
             TextView showAllBtn = new TextView(context);
             showAllBtn.setText("Show all " + plan.getTracks().size() + " songs ▾");
-            showAllBtn.setTextColor(Color.parseColor("#A8C7FA"));
+            showAllBtn.setTextColor(Color.parseColor("#F472B6"));
             showAllBtn.setTextSize(13);
             showAllBtn.setGravity(Gravity.CENTER);
             showAllBtn.setPadding(0, dp(8), 0, dp(6));
@@ -480,8 +587,12 @@ public final class AskMusicStudioDialog {
         playBtn.setText("▶  Play Playlist");
         playBtn.setAllCaps(false);
         playBtn.setTypeface(Typeface.DEFAULT_BOLD);
-        playBtn.setTextColor(Color.parseColor("#0E0E10"));
-        playBtn.setBackground(roundedBg("#FFFFFF", 20, null));
+        playBtn.setTextColor(Color.WHITE);
+        GradientDrawable playGrad = new GradientDrawable(
+                GradientDrawable.Orientation.LEFT_RIGHT,
+                new int[]{Color.parseColor("#9333EA"), Color.parseColor("#EC4899")});
+        playGrad.setCornerRadius(dp(20));
+        playBtn.setBackground(playGrad);
         playBtn.setOnClickListener(v -> {
             Toast.makeText(context, "Loading playlist in YouTube Music...", Toast.LENGTH_SHORT).show();
             executor.execute(() -> {
@@ -496,7 +607,7 @@ public final class AskMusicStudioDialog {
         saveBtn.setText("Save");
         saveBtn.setAllCaps(false);
         saveBtn.setTextColor(Color.WHITE);
-        saveBtn.setBackground(roundedBg("#272730", 20, "#3F3F4B"));
+        saveBtn.setBackground(roundedBg("#261D38", 20, "#6D28D9"));
         saveBtn.setOnClickListener(v -> savePlaylistDual(plan));
 
         LinearLayout.LayoutParams pLp = new LinearLayout.LayoutParams(0, dp(42), 2f);
@@ -526,7 +637,7 @@ public final class AskMusicStudioDialog {
 
             ImageView thumb = new ImageView(context);
             thumb.setScaleType(ImageView.ScaleType.CENTER_CROP);
-            thumb.setBackground(roundedBg("#272730", 8, null));
+            thumb.setBackground(roundedBg("#271F3A", 8, null));
             thumb.setClipToOutline(true);
             YouTubeMusicResolver.loadThumbnail(track.getResolvedVideoId(), bmp -> {
                 if (bmp != null) thumb.setImageBitmap(bmp);
@@ -549,7 +660,7 @@ public final class AskMusicStudioDialog {
 
             TextView tArtist = new TextView(context);
             tArtist.setText("Song • " + track.getArtist());
-            tArtist.setTextColor(Color.parseColor("#9AA0A6"));
+            tArtist.setTextColor(Color.parseColor("#C4B5FD"));
             tArtist.setTextSize(12);
             tArtist.setMaxLines(1);
             tArtist.setEllipsize(TextUtils.TruncateAt.END);
@@ -559,7 +670,7 @@ public final class AskMusicStudioDialog {
 
             TextView playIcon = new TextView(context);
             playIcon.setText("▶");
-            playIcon.setTextColor(Color.parseColor("#9AA0A6"));
+            playIcon.setTextColor(Color.parseColor("#F472B6"));
             playIcon.setTextSize(12);
             playIcon.setPadding(dp(8), dp(4), dp(4), dp(4));
             row.addView(playIcon);
@@ -608,7 +719,7 @@ public final class AskMusicStudioDialog {
         LinearLayout box = new LinearLayout(context);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(dp(18), dp(18), dp(18), dp(18));
-        box.setBackground(roundedBg("#18181D", 16, "#2C2C35"));
+        box.setBackground(roundedBg("#161221", 16, "#7C3AED"));
 
         TextView title = new TextView(context);
         title.setText("Ask Music Setup");
@@ -619,12 +730,12 @@ public final class AskMusicStudioDialog {
 
         EditText keyInput = new EditText(context);
         keyInput.setHint("Paste Gemini API Key (Google AI Studio)");
-        keyInput.setHintTextColor(Color.parseColor("#71717A"));
+        keyInput.setHintTextColor(Color.parseColor("#8B7AA8"));
         keyInput.setText(Settings.ASK_MUSIC_GEMINI_API_KEY.get());
         keyInput.setTextColor(Color.WHITE);
         keyInput.setSingleLine(true);
         keyInput.setPadding(dp(12), dp(10), dp(12), dp(10));
-        keyInput.setBackground(roundedBg("#0E0E10", 10, "#3F3F46"));
+        keyInput.setBackground(roundedBg("#0E0B14", 10, "#4C1D95"));
         LinearLayout.LayoutParams kLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         kLp.topMargin = dp(12);
@@ -633,8 +744,12 @@ public final class AskMusicStudioDialog {
         Button saveBtn = new Button(context);
         saveBtn.setText("Save Key");
         saveBtn.setAllCaps(false);
-        saveBtn.setTextColor(Color.parseColor("#0E0E10"));
-        saveBtn.setBackground(roundedBg("#A8C7FA", 12, null));
+        saveBtn.setTextColor(Color.WHITE);
+        GradientDrawable g = new GradientDrawable(
+                GradientDrawable.Orientation.LEFT_RIGHT,
+                new int[]{Color.parseColor("#9333EA"), Color.parseColor("#EC4899")});
+        g.setCornerRadius(dp(12));
+        saveBtn.setBackground(g);
         saveBtn.setOnClickListener(v -> {
             Settings.ASK_MUSIC_GEMINI_API_KEY.save(keyInput.getText().toString().trim());
             Toast.makeText(context, "Gemini API key saved!", Toast.LENGTH_SHORT).show();
@@ -659,17 +774,18 @@ public final class AskMusicStudioDialog {
         typingRow.setGravity(Gravity.CENTER_VERTICAL);
         typingRow.setPadding(dp(4), dp(8), dp(4), dp(12));
 
-        ProgressBar pb = new ProgressBar(context);
-        typingRow.addView(pb, new LinearLayout.LayoutParams(dp(20), dp(20)));
+        AskMusicGlowViews.GeminiThinkingView thinkingView = new AskMusicGlowViews.GeminiThinkingView(context);
+        typingRow.addView(thinkingView, new LinearLayout.LayoutParams(dp(42), dp(42)));
 
-        TextView tv = new TextView(context);
-        tv.setText("Thinking with Gemini...");
-        tv.setTextColor(Color.parseColor("#A8C7FA"));
-        tv.setTextSize(14);
+        typingLabel = new TextView(context);
+        typingLabel.setText("Thinking with Gemini...");
+        typingLabel.setTextColor(Color.parseColor("#F472B6"));
+        typingLabel.setTextSize(14);
+        typingLabel.setTypeface(Typeface.DEFAULT_BOLD);
         LinearLayout.LayoutParams tLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         tLp.leftMargin = dp(10);
-        typingRow.addView(tv, tLp);
+        typingRow.addView(typingLabel, tLp);
 
         chatContainer.addView(typingRow);
         scrollToBottom();
@@ -677,8 +793,8 @@ public final class AskMusicStudioDialog {
 
     private void updateTypingText(String text) {
         mainHandler.post(() -> {
-            if (typingRow != null && typingRow.getChildCount() > 1 && typingRow.getChildAt(1) instanceof TextView tv) {
-                tv.setText(text);
+            if (typingLabel != null) {
+                typingLabel.setText(text);
             }
         });
     }
@@ -688,6 +804,7 @@ public final class AskMusicStudioDialog {
             chatContainer.removeView(typingRow);
         }
         typingRow = null;
+        typingLabel = null;
     }
 
     private void addErrorBubble(String error) {
@@ -720,10 +837,10 @@ public final class AskMusicStudioDialog {
     private TextView makeIconPill(String label) {
         TextView tv = new TextView(context);
         tv.setText(label);
-        tv.setTextColor(Color.parseColor("#E4E4E7"));
+        tv.setTextColor(Color.parseColor("#F5F3FF"));
         tv.setTextSize(12);
         tv.setPadding(dp(11), dp(6), dp(11), dp(6));
-        tv.setBackground(roundedBg("#1E1F23", 14, "#303138"));
+        tv.setBackground(roundedBg("#221A33", 14, "#5B21B6"));
         return tv;
     }
 
@@ -732,7 +849,7 @@ public final class AskMusicStudioDialog {
         try {
             gd.setColor(Color.parseColor(fillHex));
         } catch (Exception e) {
-            gd.setColor(Color.parseColor("#18181D"));
+            gd.setColor(Color.parseColor("#161221"));
         }
         gd.setCornerRadius(dp(radiusDp));
         if (strokeHex != null) {
