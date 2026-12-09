@@ -184,7 +184,7 @@ internal object AudioSinkApplyVolumeFingerprint : Fingerprint(
             methodCall(smali = "$AUDIO_TRACK->setVolume(F)I"),
             // Casting patch.
             methodCall(
-                smali = "Lapp/morphe/extension/music/patches/sonos/SonosCastPatch;->setVolume(${AUDIO_TRACK}F)I"
+                smali = "Lapp/morphe/extension/music/patches/casting/CastingPatch;->setVolume(${AUDIO_TRACK}F)I"
             ),
             location = MatchAfterImmediately(),
         ),

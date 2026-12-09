@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.patches.music.interaction.sonos
+package app.morphe.patches.music.interaction.casting
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
@@ -24,7 +24,7 @@ import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.util.fiveRegisters
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
-private const val EXTENSION_CLASS = "Lapp/morphe/extension/music/patches/sonos/SonosCastPatch;"
+private const val EXTENSION_CLASS = "Lapp/morphe/extension/music/patches/casting/CastingPatch;"
 
 @Suppress("unused")
 val castingPatch = patch(

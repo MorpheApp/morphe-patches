@@ -46,7 +46,7 @@ import java.util.Locale;
 import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.function.BooleanSupplier;
 
-import app.morphe.extension.music.patches.sonos.SonosCastPatch;
+import app.morphe.extension.music.patches.casting.CastingPatch;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.AudioVideoModeAccess;
 import app.morphe.extension.shared.Logger;
@@ -1842,12 +1842,12 @@ public class CrossfadePatch {
             if (isAudioRoutedToCast()) return false;
             // The Casting patch shows its speaker sheet first, and its Google Cast entry clicks again.
             // The disclaimer waits for that click, whichever of the two hooks runs first.
-            if (SonosCastPatch.showsSpeakerSheetOnClick()) return false;
+            if (CastingPatch.showsSpeakerSheetOnClick()) return false;
 
             Activity activity = findActivity(castButton.getContext());
             if (activity == null || activity.isFinishing() || activity.isDestroyed()) return false;
 
-            showCastDisclaimer(activity, castButton, SonosCastPatch.isOpeningCastDialog());
+            showCastDisclaimer(activity, castButton, CastingPatch.isOpeningCastDialog());
             return true;
         } catch (Exception e) {
             logWarn(() -> "Cast disclaimer: could not show", e);
@@ -1865,7 +1865,7 @@ public class CrossfadePatch {
         castDisclaimerBypass = true;
         try {
             if (fromSpeakerSheet) {
-                SonosCastPatch.openCastDialog(castButton);
+                CastingPatch.openCastDialog(castButton);
             } else {
                 castButton.performClick();
             }
@@ -3328,7 +3328,7 @@ public class CrossfadePatch {
         // The Casting patch streams the audio of one player to the speaker, not through a cast route.
         // A crossfade would cut the end of every song there, and the speaker ignores the player
         // volume, so no fade is heard either.
-        if (SonosCastPatch.isStreamingToSpeaker()) return true;
+        if (CastingPatch.isStreamingToSpeaker()) return true;
 
         if (Build.VERSION.SDK_INT < 28) return false;
 

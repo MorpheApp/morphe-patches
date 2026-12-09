@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.music.patches.sonos;
+package app.morphe.extension.music.patches.casting;
 
 import static app.morphe.extension.shared.StringRef.str;
 
@@ -44,7 +44,7 @@ import app.morphe.extension.shared.cast.StreamingLocks;
 /**
  * The connection to a speaker.
  */
-final class SonosCastManager {
+final class SpeakerManager {
 
     private static final long POLL_INTERVAL_MILLIS = 2000;
     /**
@@ -59,7 +59,7 @@ final class SonosCastManager {
     private static final int VOLUME_STEPS = 20;
     private static final int PERCENT_PER_VOLUME_STEP = MAX_VOLUME / VOLUME_STEPS;
     private static final int COVER_JPEG_QUALITY = 90;
-    private static final String LOCK_TAG = "Morphe:SonosCast";
+    private static final String LOCK_TAG = "Morphe:Casting";
     /**
      * How long the wake lock is held if it is not renewed. Every poll renews it, so it only times out
      * if polling stops without a disconnect.
@@ -192,7 +192,7 @@ final class SonosCastManager {
     @Nullable
     private static volatile StreamingLocks locks;
 
-    private SonosCastManager() {
+    private SpeakerManager() {
     }
 
     static boolean isConnected() {
@@ -241,10 +241,10 @@ final class SonosCastManager {
         stoppedPolls = 0;
         streamSeen = false;
         speakerLagMillis = -1;
-        pollExecutor.execute(SonosCastManager::resetLag);
+        pollExecutor.execute(SpeakerManager::resetLag);
 
         applyPlayerVolumes(true);
-        SmartLoudnessPatch.onSonosRouteChanged();
+        SmartLoudnessPatch.onSpeakerRouteChanged();
         final StreamingLocks streamingLocks = new StreamingLocks(Utils.getContext(), LOCK_TAG);
         streamingLocks.acquire(WAKE_LOCK_TIMEOUT_MILLIS);
         locks = streamingLocks;
@@ -259,7 +259,7 @@ final class SonosCastManager {
                 Logger.printException(() -> "pollVolume failure", ex);
             }
         });
-        pollTask = pollExecutor.scheduleWithFixedDelay(SonosCastManager::poll,
+        pollTask = pollExecutor.scheduleWithFixedDelay(SpeakerManager::poll,
                 POLL_INTERVAL_MILLIS, POLL_INTERVAL_MILLIS, TimeUnit.MILLISECONDS);
     }
 
@@ -311,7 +311,7 @@ final class SonosCastManager {
             pollTask.cancel(false);
             pollTask = null;
         }
-        pollExecutor.execute(SonosCastManager::cancelReload);
+        pollExecutor.execute(SpeakerManager::cancelReload);
         LocalStreamServer.stop();
         final StreamingLocks streamingLocks = locks;
         if (streamingLocks != null) {
@@ -328,7 +328,7 @@ final class SonosCastManager {
         deliverDeferredFocusChange();
         syncSessionPlayback();
         applyPlayerVolumes(false);
-        SmartLoudnessPatch.onSonosRouteChanged();
+        SmartLoudnessPatch.onSpeakerRouteChanged();
     }
 
     private static void deliverDeferredFocusChange() {
@@ -479,8 +479,8 @@ final class SonosCastManager {
         if (device != null && device.loadsEachTrack()) {
             // The speaker plays the end of the previous track from its buffer first.
             LocalStreamServer.markStart();
-            final long lag = speakerLagMillis;
-            scheduleReload(Math.max(0, lag), lag, null);
+            final long lag = Math.max(0, speakerLagMillis);
+            scheduleReload(lag, lag, null);
         }
     }
 

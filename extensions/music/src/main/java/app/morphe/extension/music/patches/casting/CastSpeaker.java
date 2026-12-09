@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.music.patches.sonos;
+package app.morphe.extension.music.patches.casting;
 
 import static app.morphe.extension.shared.StringRef.str;
 
@@ -171,7 +171,7 @@ final class CastSpeaker implements Speaker {
             if (pendingLoad.get() == null && !stopped) {
                 Logger.printInfo(() -> "Receiver app closed on " + this);
                 closeConnection();
-                SonosCastManager.onSpeakerLost(this, true);
+                SpeakerManager.onSpeakerLost(this, true);
             }
         } catch (IOException | JSONException ex) {
             Logger.printInfo(() -> "Could not cast to " + this, ex);
@@ -184,7 +184,7 @@ final class CastSpeaker implements Speaker {
     private void onFailed() {
         closeConnection();
         Utils.showToastLong(str("morphe_music_casting_connection_failed", name()));
-        SonosCastManager.onSpeakerLost(this, false);
+        SpeakerManager.onSpeakerLost(this, false);
     }
 
     private static CastConnection.Media media(Load load) {

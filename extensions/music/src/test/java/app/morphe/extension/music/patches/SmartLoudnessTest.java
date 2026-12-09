@@ -261,7 +261,7 @@ public class SmartLoudnessTest {
     }
 
     @Test
-    public void enablingSonosWithoutAnActiveSpeakerKeepsLocalNormalization() {
+    public void enablingCastingWithoutAnActiveSpeakerKeepsLocalNormalization() {
         var track = new TestTrack(7);
         Object sink = new Object();
         try {

@@ -5,13 +5,13 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.music.patches.sonos;
+package app.morphe.extension.music.patches.casting;
 
-import static app.morphe.extension.music.patches.sonos.PcmConverter.OUTPUT_BITS_PER_SAMPLE;
-import static app.morphe.extension.music.patches.sonos.PcmConverter.OUTPUT_BYTES_PER_FRAME;
-import static app.morphe.extension.music.patches.sonos.PcmConverter.OUTPUT_BYTES_PER_SECOND;
-import static app.morphe.extension.music.patches.sonos.PcmConverter.OUTPUT_CHANNELS;
-import static app.morphe.extension.music.patches.sonos.PcmConverter.OUTPUT_SAMPLE_RATE;
+import static app.morphe.extension.music.patches.casting.PcmConverter.OUTPUT_BITS_PER_SAMPLE;
+import static app.morphe.extension.music.patches.casting.PcmConverter.OUTPUT_BYTES_PER_FRAME;
+import static app.morphe.extension.music.patches.casting.PcmConverter.OUTPUT_BYTES_PER_SECOND;
+import static app.morphe.extension.music.patches.casting.PcmConverter.OUTPUT_CHANNELS;
+import static app.morphe.extension.music.patches.casting.PcmConverter.OUTPUT_SAMPLE_RATE;
 import static app.morphe.extension.shared.cast.LocalHttpServer.STATUS_NOT_FOUND;
 import static app.morphe.extension.shared.cast.LocalHttpServer.STATUS_OK;
 import static app.morphe.extension.shared.cast.LocalHttpServer.writeHead;
@@ -145,9 +145,9 @@ final class LocalStreamServer {
         stop();
 
         LocalHttpServer httpServer = new LocalHttpServer(InetAddress.getByName(speakerIp), null,
-                "morphe-sonos-stream", LocalStreamServer::handle);
+                "morphe-casting-stream", LocalStreamServer::handle);
         server = httpServer;
-        new Thread(() -> pumpLoop(httpServer), "morphe-sonos-pump").start();
+        new Thread(() -> pumpLoop(httpServer), "morphe-casting-pump").start();
     }
 
     static synchronized void stop() {

@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.music.patches.sonos;
+package app.morphe.extension.music.patches.casting;
 
 import android.media.AudioManager;
 import android.media.AudioTrack;
@@ -22,14 +22,14 @@ import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 
 @SuppressWarnings("unused")
-public final class SonosCastPatch {
+public final class CastingPatch {
 
     /**
      * Set while the Google Cast entry of the speaker sheet clicks the Cast button.
      */
     private static boolean openingCastDialog;
 
-    private SonosCastPatch() {
+    private CastingPatch() {
     }
 
     /**
@@ -53,7 +53,7 @@ public final class SonosCastPatch {
                 return false;
             }
 
-            SonosCastBottomSheet.show(castButton);
+            SpeakerBottomSheet.show(castButton);
             return true;
         } catch (Exception ex) {
             Logger.printException(() -> "onCastButtonClick failure", ex);
@@ -81,7 +81,7 @@ public final class SonosCastPatch {
      * player's audio is streamed, so Crossfade turns itself off like when casting.
      */
     public static boolean isStreamingToSpeaker() {
-        return Settings.CASTING.get() && SonosCastManager.isConnected();
+        return Settings.CASTING.get() && SpeakerManager.isConnected();
     }
 
     /**
@@ -100,7 +100,7 @@ public final class SonosCastPatch {
      * Injection point. Replaces the AudioTrack write of the ExoPlayer audio sink.
      */
     public static int writeAudio(AudioTrack track, ByteBuffer buffer, int sizeInBytes, int writeMode) {
-        if (!SonosCastManager.isConnected()) {
+        if (!SpeakerManager.isConnected()) {
             return track.write(buffer, sizeInBytes, writeMode);
         }
 
@@ -111,7 +111,7 @@ public final class SonosCastPatch {
                 ByteBuffer audio = buffer.duplicate();
                 audio.position(position);
                 audio.limit(position + written);
-                SonosCastManager.onAudioWritten(track, audio);
+                SpeakerManager.onAudioWritten(track, audio);
             } catch (Exception ex) {
                 Logger.printException(() -> "writeAudio failure", ex);
             }
@@ -127,14 +127,14 @@ public final class SonosCastPatch {
             return track.setVolume(volume);
         }
 
-        return track.setVolume(SonosCastManager.onPlayerVolume(track, volume));
+        return track.setVolume(SpeakerManager.onPlayerVolume(track, volume));
     }
 
     /**
      * Injection point.
      */
     public static boolean deferAudioFocusChange(AudioManager.OnAudioFocusChangeListener listener, int focusChange) {
-        return SonosCastManager.deferAudioFocusChange(listener, focusChange);
+        return SpeakerManager.deferAudioFocusChange(listener, focusChange);
     }
 
     /**
@@ -146,7 +146,7 @@ public final class SonosCastPatch {
         }
 
         try {
-            SonosCastManager.onMetadata(session, metadata);
+            SpeakerManager.onMetadata(session, metadata);
         } catch (Exception ex) {
             Logger.printException(() -> "onSetMetadata failure", ex);
         }
@@ -161,7 +161,7 @@ public final class SonosCastPatch {
         }
 
         try {
-            SonosCastManager.onPlaybackState(state);
+            SpeakerManager.onPlaybackState(state);
         } catch (Exception ex) {
             Logger.printException(() -> "onSetPlaybackState failure", ex);
         }

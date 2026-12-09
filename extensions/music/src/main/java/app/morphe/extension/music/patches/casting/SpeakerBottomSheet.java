@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.music.patches.sonos;
+package app.morphe.extension.music.patches.casting;
 
 import static app.morphe.extension.shared.StringRef.str;
 import static app.morphe.extension.shared.ui.Dim.dp;
@@ -47,7 +47,7 @@ import app.morphe.extension.shared.ui.SheetBottomDialog;
  * <p>
  * YouTube Music is always dark, so the colors are fixed.
  */
-final class SonosCastBottomSheet {
+final class SpeakerBottomSheet {
 
     private static final int SHEET_COLOR = 0xFF212121;
     private static final int ROW_COLOR = 0xFF2C2C2C;
@@ -85,10 +85,10 @@ final class SonosCastBottomSheet {
     private CastDeviceFinder castDeviceFinder;
 
     static void show(View castButton) {
-        new SonosCastBottomSheet(castButton).open();
+        new SpeakerBottomSheet(castButton).open();
     }
 
-    private SonosCastBottomSheet(View castButton) {
+    private SpeakerBottomSheet(View castButton) {
         context = castButton.getContext();
 
         LinearLayout sheet = SheetBottomDialog.createMainLayout(context, SHEET_COLOR);
@@ -101,7 +101,7 @@ final class SonosCastBottomSheet {
                 castDeviceFinder.stop();
                 castDeviceFinder = null;
             }
-            SonosCastManager.setVolumeListener(null);
+            SpeakerManager.setVolumeListener(null);
         });
 
         sheet.addView(text(str("morphe_music_casting_sheet_title"), 19, PRIMARY_TEXT_COLOR, true),
@@ -109,7 +109,7 @@ final class SonosCastBottomSheet {
         statusView = text("", 13, SECONDARY_TEXT_COLOR, false);
         sheet.addView(statusView, withMargins(dp(2), dp(12)));
 
-        Speaker activeDevice = SonosCastManager.getActiveDevice();
+        Speaker activeDevice = SpeakerManager.getActiveDevice();
         if (activeDevice != null) {
             sheet.addView(activeDeviceCard(activeDevice), withMargins(0, dp(16)));
         }
@@ -128,8 +128,8 @@ final class SonosCastBottomSheet {
                 str("morphe_music_casting_google_cast_summary"), chevron());
         googleCastRow.setOnClickListener(v -> {
             dialog.dismiss();
-            SonosCastManager.disconnect();
-            castButton.post(() -> SonosCastPatch.openCastDialog(castButton));
+            SpeakerManager.disconnect();
+            castButton.post(() -> CastingPatch.openCastDialog(castButton));
         });
         sheet.addView(googleCastRow, withMargins(dp(8), 0));
     }
@@ -137,7 +137,7 @@ final class SonosCastBottomSheet {
     private void open() {
         showDevices();
         SonosDiscovery.setListener(devices -> Utils.runOnMainThread(this::showDevices));
-        SonosCastManager.setVolumeListener(this::showVolume);
+        SpeakerManager.setVolumeListener(this::showVolume);
 
         awaitingPermission = requestLocalNetworkPermission();
         if (awaitingPermission) {
@@ -196,7 +196,7 @@ final class SonosCastBottomSheet {
     private void showDevices() {
         List<Speaker> devices = new ArrayList<>(SonosDiscovery.getDevices());
         devices.addAll(CastSpeaker.getFound());
-        Speaker activeDevice = SonosCastManager.getActiveDevice();
+        Speaker activeDevice = SpeakerManager.getActiveDevice();
         if (activeDevice != null) {
             statusView.setText(str("morphe_music_casting_to", activeDevice.name()));
         } else {
@@ -212,13 +212,13 @@ final class SonosCastBottomSheet {
             View trailing = isActive
                     ? text(str("morphe_music_casting_active"), 12, ACCENT_COLOR, true)
                     : chevron();
-            View row = row(device instanceof CastSpeaker ? ICON_CAST : ICON_SPEAKER, device.name(), subtitle, trailing);
+            View row = row(iconName(device), device.name(), subtitle, trailing);
             if (isActive) {
                 ((GradientDrawable) row.getBackground()).setStroke(dp(1), ACCENT_COLOR);
             } else {
                 row.setOnClickListener(v -> {
                     dialog.dismiss();
-                    SonosCastManager.connect(device);
+                    SpeakerManager.connect(device);
                 });
             }
             deviceList.addView(row, withMargins(0, dp(8)));
@@ -236,10 +236,10 @@ final class SonosCastBottomSheet {
         disconnect.setPadding(dp(12), dp(6), dp(12), dp(6));
         disconnect.setOnClickListener(v -> {
             dialog.dismiss();
-            SonosCastManager.disconnect();
+            SpeakerManager.disconnect();
         });
 
-        card.addView(rowContent(device instanceof CastSpeaker ? ICON_CAST : ICON_SPEAKER, device.name(),
+        card.addView(rowContent(iconName(device), device.name(),
                 str("morphe_music_casting_connected"),
                 ACCENT_COLOR, disconnect), matchWidth());
 
@@ -247,7 +247,7 @@ final class SonosCastBottomSheet {
         volumeRow.setGravity(Gravity.CENTER_VERTICAL);
         volumeRow.addView(icon(ICON_VOLUME, SECONDARY_TEXT_COLOR), new LinearLayout.LayoutParams(dp(20), dp(20)));
 
-        final int volume = Math.max(0, SonosCastManager.getSpeakerVolume());
+        final int volume = Math.max(0, SpeakerManager.getSpeakerVolume());
         SeekBar seekBar = new SeekBar(context);
         seekBar.setMax(MAX_VOLUME);
         seekBar.setProgress(volume);
@@ -265,7 +265,7 @@ final class SonosCastBottomSheet {
             public void onProgressChanged(SeekBar bar, int progress, boolean fromUser) {
                 if (fromUser) {
                     label.setText(volumeText(progress));
-                    SonosCastManager.setSpeakerVolume(progress);
+                    SpeakerManager.setSpeakerVolume(progress);
                 }
             }
 
@@ -292,6 +292,10 @@ final class SonosCastBottomSheet {
 
     private static String volumeText(int volume) {
         return volume + "%";
+    }
+
+    private static String iconName(Speaker device) {
+        return device instanceof CastSpeaker ? ICON_CAST : ICON_SPEAKER;
     }
 
     private View row(String iconName, String title, String subtitle, View trailing) {

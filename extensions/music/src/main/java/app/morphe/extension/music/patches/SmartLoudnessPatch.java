@@ -22,7 +22,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.WeakHashMap;
 
-import app.morphe.extension.music.patches.sonos.SonosCastPatch;
+import app.morphe.extension.music.patches.casting.CastingPatch;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -126,7 +126,7 @@ public final class SmartLoudnessPatch {
     private static boolean canAdjust() {
         return Settings.SMART_LOUDNESS.get()
                 && !Settings.DISABLE_LOUDNESS_NORMALIZATION.get()
-                && !SonosCastPatch.isStreamingToSpeaker();
+                && !CastingPatch.isStreamingToSpeaker();
     }
 
     public static int target() {
@@ -203,7 +203,7 @@ public final class SmartLoudnessPatch {
      * Injection point.
      * Called from the Casting patch when the speaker connects or disconnects.
      */
-    public static void onSonosRouteChanged() {
+    public static void onSpeakerRouteChanged() {
         if (!Settings.SMART_LOUDNESS.get()) return;
         Utils.runOnMainThread(SmartLoudnessPatch::refreshOutputs);
     }
@@ -494,7 +494,7 @@ public final class SmartLoudnessPatch {
         }
 
         boolean writeVolume() {
-            if (SonosCastPatch.setVolume(track, pendingVolume) != AudioTrack.SUCCESS) return false;
+            if (CastingPatch.setVolume(track, pendingVolume) != AudioTrack.SUCCESS) return false;
             appliedVolume = pendingVolume;
             return true;
         }

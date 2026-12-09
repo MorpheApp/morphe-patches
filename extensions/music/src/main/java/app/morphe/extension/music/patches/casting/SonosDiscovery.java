@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.music.patches.sonos;
+package app.morphe.extension.music.patches.casting;
 
 import androidx.annotation.Nullable;
 
@@ -85,8 +85,7 @@ final class SonosDiscovery {
     private static final Set<String> requestedLocations = ConcurrentHashMap.newKeySet();
     private static final ExecutorService executor = Executors.newCachedThreadPool();
     /**
-     * Bounded pool for probing the subnet, whose threads time out once scanning ends.
-     * Avoids a per-search ExecutorService, whose try-with-resources close() requires API 36.
+     * Probes the subnet. Its threads end once probing is done.
      */
     private static final ThreadPoolExecutor probeExecutor = new ThreadPoolExecutor(
             PROBE_THREADS, PROBE_THREADS, 60L, TimeUnit.SECONDS, new LinkedBlockingQueue<>());
