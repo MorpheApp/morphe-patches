@@ -1,6 +1,10 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/654
+ * https://github.com/MorpheApp/morphe-patches/pull/1275
+ * https://github.com/MorpheApp/morphe-patches/pull/4696
+ * https://github.com/MorpheApp/morphe-patches/pull/5546
+ * https://github.com/MorpheApp/morphe-patches/pull/6164
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -91,6 +95,7 @@ private val hideShortsComponentsResourcePatch = patch {
                     if (is_20_51_or_greater) {
                         add(SwitchPreference("morphe_disable_shorts_horizontal_swiping"))
                     }
+                    add(SwitchPreference("morphe_disable_shorts_vertical_swiping"))
                     add(SwitchPreference("morphe_hide_shorts_live_streams", titleKey = "morphe_hide_live_streams_title"))
                     // 20.26 receives no content type, so posts cannot be found.
                     if (is_20_51_or_greater) {
@@ -387,6 +392,38 @@ val hideShortsComponentsPatch = patch(
                     """
                         invoke-static { v$register }, $EXTENSION_FILTER->allowDoubleTapToLike(Z)Z
                         move-result v$register
+                    """
+                )
+            }
+        }
+
+        // endregion
+
+        // region Disable vertical swiping.
+
+        // Only touches see a pager that cannot scroll vertically. Scrolls that the app starts,
+        // such as autoplay going to the next Short, check the layout manager as well and still work.
+        arrayOf(
+            RecyclerViewOnInterceptTouchEventFingerprint,
+            RecyclerViewOnTouchEventFingerprint
+        ).forEach { fingerprint ->
+            fingerprint.method.apply {
+                val recyclerViewRegister = getInstruction<TwoRegisterInstruction>(
+                    fingerprint.instructionMatches[2].index
+                ).registerB
+                val moveResultIndex = fingerprint.instructionMatches[4].index
+                val canScrollVerticallyRegister =
+                    getInstruction<OneRegisterInstruction>(moveResultIndex).registerA
+
+                addInstructions(
+                    moveResultIndex + 1,
+                    """
+                        instance-of t0, v$recyclerViewRegister, $REEL_RECYCLER_VIEW_CLASS
+                        if-eqz t0, :not_shorts_pager
+                        invoke-static { v$canScrollVerticallyRegister }, $EXTENSION_FILTER->allowVerticalSwiping(Z)Z
+                        move-result v$canScrollVerticallyRegister
+                        :not_shorts_pager
+                        nop
                     """
                 )
             }
