@@ -427,6 +427,11 @@ public class Settings extends SharedYouTubeSettings {
     public static final EnumSetting<ClientType> SPOOF_VIDEO_STREAMS_CLIENT_TYPE = new EnumSetting<>("morphe_spoof_video_streams_client_type", ClientType.TV_SABR, true, parent(SPOOF_VIDEO_STREAMS));
     public static final BooleanSetting PLAY_ALBUMS_SONGS = new BooleanSetting("morphe_music_play_album_songs", FALSE, true);
 
+    // Gradient effects
+    public static final BooleanSetting DISABLE_PLAYER_BACKGROUND_GRADIENT = new BooleanSetting("morphe_music_disable_player_background_gradient", FALSE, true);
+    public static final BooleanSetting DISABLE_HOME_TAB_GRADIENT = new BooleanSetting("morphe_music_disable_home_tab_gradient", FALSE, true);
+    public static final BooleanSetting DISABLE_HEADER_GRADIENT = new BooleanSetting("morphe_music_disable_header_gradient", FALSE);
+
     // Player
     public static final BooleanSetting AB_LOOP = new BooleanSetting("morphe_music_ab_loop", FALSE);
     public static final BooleanSetting APPLE_MUSIC_ARTWORK = new BooleanSetting("morphe_music_apple_music_artwork", FALSE, true);

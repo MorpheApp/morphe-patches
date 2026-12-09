@@ -299,6 +299,16 @@ Pausing crossfade to watch a music video can leave some videos black. Pausing cr
     <string name="morphe_music_disable_auto_captions_title">Disable auto captions</string>
     <string name="morphe_music_disable_auto_captions_summary">Captions are not enabled automatically when a video starts, including captions the video enables by default</string>
 
+    <!-- layout.gradienteffects.gradientEffectsPatch -->
+    <string name="morphe_music_gradient_effects_screen_title">Gradient effects</string>
+    <string name="morphe_music_gradient_effects_screen_summary">Disable the gradient backgrounds of the player, the Home tab and the headers</string>
+    <string name="morphe_music_disable_player_background_gradient_title">Disable player background gradient</string>
+    <string name="morphe_music_disable_player_background_gradient_summary">The player background is the app background color instead of a gradient of the album art colors</string>
+    <string name="morphe_music_disable_home_tab_gradient_title">Disable Home tab gradient</string>
+    <string name="morphe_music_disable_home_tab_gradient_summary">The colored gradient at the top of the Home tab is hidden</string>
+    <string name="morphe_music_disable_header_gradient_title">Disable playlist and album header gradient</string>
+    <string name="morphe_music_disable_header_gradient_summary">The blurred artwork and gradient behind playlist and album headers are hidden</string>
+
     <!-- interaction.audioducking.disableAudioDuckingPatch -->
     <string name="morphe_music_disable_audio_ducking_title">Disable audio ducking</string>
     <string name="morphe_music_disable_audio_ducking_summary">Volume is not lowered when another app plays a short sound, such as a notification</string>
