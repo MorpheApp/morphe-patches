@@ -229,6 +229,15 @@ public final class DeArrowTitleIcon {
     }
 
     /**
+     * @return The text without the icon added by this class, such as to match the text with the titles of the video.
+     */
+    public static CharSequence removeIcon(CharSequence text) {
+        return hasIcon(text)
+                ? text.subSequence(Math.min(text.length(), ICON_PLACEHOLDER.length() + ICON_SEPARATOR.length()), text.length())
+                : text;
+    }
+
+    /**
      * The icon is shown only after {@link #setIconSpans(Spannable, boolean, ClickableSpan)}
      * is called with the text, so spans of the entire title can be applied to the icon first.
      *

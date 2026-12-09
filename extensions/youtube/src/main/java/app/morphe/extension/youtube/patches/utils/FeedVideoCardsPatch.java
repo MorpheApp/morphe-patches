@@ -54,6 +54,7 @@ import app.morphe.extension.youtube.patches.FeedViewCountPatch;
 import app.morphe.extension.youtube.patches.PostImageDownloadPatch;
 import app.morphe.extension.youtube.patches.PostTranslatePatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.patches.dearrow.DeArrowTitleIcon;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
 
@@ -1091,7 +1092,8 @@ public final class FeedVideoCardsPatch {
         if (textContent != null) {
             for (CharSequence text : textContent.getTextItems()) {
                 if (text != null) {
-                    String item = normalizeText(text);
+                    // The titles of the video are known without the DeArrow icon.
+                    String item = normalizeText(DeArrowTitleIcon.removeIcon(text));
                     if (isVideoText(item) && !texts.contains(item)) {
                         texts.add(item);
                     }
