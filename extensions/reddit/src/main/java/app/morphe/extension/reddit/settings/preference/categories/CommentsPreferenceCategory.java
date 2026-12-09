@@ -49,6 +49,10 @@ public class CommentsPreferenceCategory extends ConditionalPreferenceCategory {
         if (HideCommentFlairsAndBadgesPatch.isPatchIncluded()) {
             addPreference(new BooleanSettingPreference(
                     context,
+                    Settings.HIDE_COMMENT_AVATARS
+            ));
+            addPreference(new BooleanSettingPreference(
+                    context,
                     Settings.HIDE_COMMENT_USER_FLAIRS
             ));
             addPreference(new BooleanSettingPreference(
