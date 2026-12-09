@@ -3,6 +3,7 @@
  * https://github.com/MorpheApp/morphe-patches/pull/5082
  * https://github.com/MorpheApp/morphe-patches/pull/5858
  * https://github.com/MorpheApp/morphe-patches/pull/6001
+ * https://github.com/MorpheApp/morphe-patches/pull/6024
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -84,6 +85,8 @@ public final class AnimatedArtworkPatch {
 
     private static final boolean ENABLED = Settings.SPOTIFY_CANVAS.get() || Settings.APPLE_MUSIC_ARTWORK.get()
             || Settings.YANDEX_MUSIC_VIDEO_SHOT.get();
+
+    private static final boolean GLASS_ACTION_BUTTONS = Settings.GLASS_ACTION_BUTTONS.get();
 
     private static final String CACHE_FOLDER_NAME = "apple_music_artwork";
     private static final int MAX_CACHED_ARTWORKS = 40;
@@ -200,6 +203,7 @@ public final class AnimatedArtworkPatch {
      * @param thumbnail Artwork of the player.
      */
     public static void setPlayerThumbnail(ImageView thumbnail) {
+        if (GLASS_ACTION_BUTTONS) GlassActionButtons.setPlayerThumbnail(thumbnail);
         if (!ENABLED) return;
 
         try {
