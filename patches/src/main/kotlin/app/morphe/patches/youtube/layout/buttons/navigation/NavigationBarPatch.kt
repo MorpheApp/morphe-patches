@@ -249,7 +249,7 @@ val navigationBarPatch = patch(
             SwitchPreference("morphe_show_settings_button"),
             SwitchPreference("morphe_show_settings_button_type", summary = true),
             SwitchPreference("morphe_you_button_account_switcher", summary = true),
-            SwitchPreference("morphe_hide_you_button"),
+            SwitchPreference("morphe_hide_you_button", summary = true),
             NonInteractivePreference(
                 "morphe_navigation_buttons_order",
                 tag = "app.morphe.extension.youtube.settings.preference.NavigationButtonsOrderPreference",
