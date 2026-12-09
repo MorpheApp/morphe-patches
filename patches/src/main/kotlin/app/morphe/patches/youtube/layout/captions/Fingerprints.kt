@@ -1374,6 +1374,30 @@ internal fun getLegacyPenHtml2149Fingerprint(penType: String, italicField: Field
         )
     ) {}
 
+/**
+ * Flag of the caption text builder: append the text of a window to a shared buffer
+ * and decode it when it is shown, instead of when the track is parsed.
+ */
+internal const val LAZY_CAPTION_TEXT_FLAG = 45881104L
+
+/** Caption text builder constructor, which reads [LAZY_CAPTION_TEXT_FLAG]. 21.46+ */
+internal object LazyCaptionTextFlagFingerprint : Fingerprint(
+    name = "<init>",
+    filters = listOf(literal(LAZY_CAPTION_TEXT_FLAG)),
+)
+
+/**
+ * Older flag of the caption text builder: link the text of a window to its earlier text
+ * instead of copying it, and decode it when it is shown.
+ */
+internal const val LINKED_CAPTION_TEXT_FLAG = 45788117L
+
+/** Caption text builder constructor, which reads [LINKED_CAPTION_TEXT_FLAG]. 21.23 - 21.45 */
+internal object LinkedCaptionTextFlagFingerprint : Fingerprint(
+    name = "<init>",
+    filters = listOf(literal(LINKED_CAPTION_TEXT_FLAG)),
+)
+
 /** Normalizes the legacy caption HTML before it is decoded. */
 internal object LegacyCaptionHtmlNormalizerFingerprint : Fingerprint(
     returnType = "Ljava/lang/CharSequence;",

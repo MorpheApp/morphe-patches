@@ -27,11 +27,13 @@ import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_15_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_46_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
+import app.morphe.util.insertLiteralOverride
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -435,6 +437,7 @@ private fun hookPublisherPen() {
     }
 
     hookLegacyHtmlDecoders()
+    useLazyCaptionText()
 
     // Read the authored attributes after the last native attribute.
     getTimedTextAttributeFieldFingerprint(definition, "bo", "I").let {
@@ -573,6 +576,25 @@ private fun hookOutlineSpan() {
         }
         extension.methods.remove(stub)
         extension.methods.add(factory)
+    }
+}
+
+/**
+ * A caption window that adds its text over time keeps a copy of all of its earlier text for
+ * every new line, and each copy is decoded when the track is parsed. A long track then takes
+ * hundreds of megabytes, more with the restored pen styles, and can run out of memory.
+ */
+private fun useLazyCaptionText() {
+    // 21.46+ replaces the linked text with a shared buffer, and caches the decoded text.
+    val fingerprint = when {
+        is_21_46_or_greater -> LazyCaptionTextFlagFingerprint
+        is_21_23_or_greater -> LinkedCaptionTextFlagFingerprint
+        else -> return
+    }
+
+    fingerprint.let {
+        // Overrides every read of the flag. 21.49 reads the lazy text flag twice.
+        it.method.insertLiteralOverride(it.instructionMatches.first().index, true)
     }
 }
 
