@@ -16,6 +16,8 @@ import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.patch.classDefBy
+import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
 import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -393,6 +395,34 @@ internal object PaneFragmentOnResumeBefore2051Fingerprint : Fingerprint(
             parameters = listOf("Ljava/lang/Object;"),
             location = InstructionLocation.MatchAfterImmediately()
         )
+    )
+)
+
+/**
+ * 21.44+ When a browse page, such as Home, resumes, it gives the container of the pages the background
+ * color the server sends for the page, or the background of the theme again if there is none.
+ */
+internal object BrowsePageServerBackgroundColorFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        literal(45874937L),
+        resourceLiteral(ResourceType.ID, "pane_fragment_container"),
+        methodCall(smali = "Landroid/view/View;->setBackgroundColor(I)V")
+    )
+)
+
+/**
+ * 21.49+ When the search results resume, they give the container of the pages the background
+ * color the server sends for them, or the background of the theme again if there is none.
+ */
+internal object SearchResultsServerBackgroundColorFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        literal(45906445L),
+        resourceLiteral(ResourceType.ID, "pane_fragment_container"),
+        methodCall(smali = "Landroid/view/View;->setBackgroundColor(I)V")
     )
 )
 

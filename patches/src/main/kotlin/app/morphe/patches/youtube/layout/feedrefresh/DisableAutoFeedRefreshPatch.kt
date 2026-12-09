@@ -52,6 +52,9 @@ private const val EXTENSION_PANE_FRAGMENT_INTERFACE =
 private const val EXTENSION_SHORTS_PANE_FRAGMENT_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/DisableAutoFeedRefreshPatch$ShortsPaneFragment;"
 
+private const val EXTENSION_SERVER_BACKGROUND_COLOR_PAGE_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/DisableAutoFeedRefreshPatch$ServerBackgroundColorPage;"
+
 private const val EXTENSION_TABS_BAR_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/DisableAutoFeedRefreshPatch$TabsBar;"
 
@@ -404,6 +407,22 @@ internal val keepPagesPatch = patch(
                         $showsToolbarButtons
                         return-void
                     """
+                )
+            }
+        }
+
+        // When a page resumes, it gives the container of the pages the background color the server sends
+        // for it, such as the gray of Home with the light theme, after its page style set the background
+        // of the theme. A page shown again was not paused, so it sets the color again after its page style.
+        if (is_21_44_or_greater) {
+            buildList {
+                add(BrowsePageServerBackgroundColorFingerprint)
+                if (is_21_49_or_greater) add(SearchResultsServerBackgroundColorFingerprint)
+            }.forEach { fingerprint ->
+                fingerprint.classDef.addPatchInterface(
+                    EXTENSION_SERVER_BACKGROUND_COLOR_PAGE_INTERFACE,
+                    "patch_setServerBackgroundColor",
+                    fingerprint.method
                 )
             }
         }

@@ -23,6 +23,7 @@ import java.util.WeakHashMap;
 import java.util.concurrent.TimeUnit;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.NavigationBar;
 
@@ -134,6 +135,17 @@ public class DisableAutoFeedRefreshPatch {
      * Page of the Shorts player.
      */
     public interface ShortsPaneFragment {
+    }
+
+    /**
+     * Page that gives the container of the pages the background color the server sends for it.
+     */
+    public interface ServerBackgroundColorPage {
+        /**
+         * Gives the container of the pages the background color the server sends for the page,
+         * as the page does when it resumes.
+         */
+        void patch_setServerBackgroundColor();
     }
 
     /**
@@ -482,6 +494,12 @@ public class DisableAutoFeedRefreshPatch {
                     transaction.patch_runOnCommit(() -> tabsBarState.restore(paneFragment));
                 }
                 transaction.patch_runOnCommit(paneFragment::patch_onShown);
+                // The page style sets the background of the theme while the page is shown, and the page sets
+                // the color of the server after it, as when it resumes.
+                if (pageShown instanceof ServerBackgroundColorPage serverBackgroundColorPage) {
+                    transaction.patch_runOnCommit(() -> Utils.runOnMainThread(
+                            serverBackgroundColorPage::patch_setServerBackgroundColor));
+                }
                 action = "Showing the hidden page again";
             } else if (keepShownPage) {
                 if (backStack == null) {
