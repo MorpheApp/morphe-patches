@@ -13,12 +13,16 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
-import app.morphe.patcher.util.findFreeRegister
+import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.smali.ExternalLabel
+import app.morphe.patches.reddit.layout.flair.ClassicPostElementToStringFingerprint
 import app.morphe.patches.reddit.misc.version.is_2026_47_0_or_greater
 import app.morphe.util.setExtensionIsPatchIncluded
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.immutable.ImmutableField
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/HidePostHeaderElementsPatch;"
@@ -68,34 +72,106 @@ internal fun hidePostHeaderElements() {
     hideCardUsername()
     hideCompactUsername()
     hideCompactHeaderRow()
+    hideCompactWebsiteSeparator()
 
-    // Mod and admin badges of the author, which the data of the posts then does not get.
+    // Mod and admin badges of the author. The data of every post header in the feeds is created
+    // with these constructors, whichever data the app loaded the post from.
     listOf(
-        MetadataHeaderElementMapperFingerprint,
-        ClassicPostElementMapperFingerprint
-    ).forEach { it.hideModRoleIndicators() }
+        MetadataHeaderElementToStringFingerprint,
+        ClassicPostElementToStringFingerprint
+    ).forEach(::hideModRoleIndicators)
 
     setExtensionIsPatchIncluded(EXTENSION_CLASS)
 }
 
 /**
- * Replaces the mod and admin badges, which the matched filters read, with null if the extension
- * hides them.
+ * Removes the mod and admin badges of the author, if the extension hides them, in the constructor
+ * of the class of [toStringFingerprint].
  */
-private fun Fingerprint.hideModRoleIndicators() {
-    // The admin badge, then the mod badge, after the status indicator. From the last change
-    // to the first, so the indexes stay valid.
-    listOf(instructionMatches[2], instructionMatches[1]).forEach { match ->
-        val register = match.getInstruction<OneRegisterInstruction>().registerA
+private fun hideModRoleIndicators(toStringFingerprint: Fingerprint) {
+    // The field that toString shows after the name of the badges.
+    val badgesField = ModRoleIndicatorsToStringFingerprint(toStringFingerprint)
+        .instructionMatches.last().fieldReference
 
-        method.addInstructions(
-            match.index + 1,
+    ModRoleIndicatorsConstructorFingerprint(badgesField).let {
+        val badgesMatch = it.instructionMatches.first()
+        val register = badgesMatch.getInstruction<TwoRegisterInstruction>().registerA
+
+        it.method.addInstructionsAtControlFlowLabel(
+            badgesMatch.index,
             """
-                invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->getModBadge(Ljava/lang/Object;)Ljava/lang/Object;
+                invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->getModRoleIndicators(Ljava/util/List;)Ljava/util/List;
                 move-result-object v$register
-                check-cast v$register, $MOD_ROLE_INDICATOR_CLASS
             """
         )
+    }
+}
+
+/**
+ * Hides the separator before the website of link posts in the compact view if the header shows
+ * no label before it, as the username is hidden.
+ */
+private fun hideCompactWebsiteSeparator() {
+    // The website is the second parameter of the header row and of the website. The scope
+    // before it is not wide, so the website is in p1.
+    val websiteType = CompactPostHeaderRowFingerprint.originalMethod.parameterTypes[1].toString()
+    CompactPostHeaderWebsiteFingerprint.requireParameter(0, "L")
+    CompactPostHeaderWebsiteFingerprint.requireParameter(1, websiteType)
+
+    // Tells the website if it is shown without the separator.
+    val hideSeparatorField = "$websiteType->patch_hideSeparator:Z"
+    mutableClassDefBy(websiteType).fields.add(
+        ImmutableField(
+            websiteType,
+            "patch_hideSeparator",
+            "Z",
+            AccessFlags.PUBLIC.value,
+            null,
+            null,
+            null
+        ).toMutable()
+    )
+
+    // The header content sets it before it shows the website, from the label before it.
+    CompactPostHeaderContentFingerprint.let {
+        val labelField = it.instructionMatches.first().fieldReference
+        val labelTextField = CompactPostHeaderRowFingerprint.instructionMatches.first().fieldReference
+
+        it.method.apply {
+            val websiteIndex = it.instructionMatches.last().index
+            // Parameters: scope, website, and more.
+            val websiteRegister = getInstruction(websiteIndex).registersUsed[1]
+
+            addInstructionsAtControlFlowLabel(
+                websiteIndex,
+                """
+                    move-object/from16 t0, p0
+                    iget-object t0, t0, $labelField
+                    iget-object t0, t0, $labelTextField
+                    invoke-static { t0 }, $EXTENSION_CLASS->hideCompactWebsiteSeparator(Ljava/lang/String;)Z
+                    move-result t0
+                    move-object/from16 t1, v$websiteRegister
+                    iput-boolean t0, t1, $hideSeparatorField
+                """
+            )
+        }
+    }
+
+    // The website skips the separator before its tag.
+    CompactPostHeaderWebsiteFingerprint.let {
+        it.method.apply {
+            val separatorIndex = it.instructionMatches.last().index
+
+            addInstructionsAtControlFlowLabel(
+                separatorIndex,
+                """
+                    move-object/from16 t0, p1
+                    iget-boolean t0, t0, $hideSeparatorField
+                    if-nez t0, :hide_separator
+                """,
+                ExternalLabel("hide_separator", getInstruction(separatorIndex + 1))
+            )
+        }
     }
 }
 
@@ -105,14 +181,12 @@ private fun Fingerprint.hideModRoleIndicators() {
  */
 private fun Fingerprint.hideIconCall(index: Int, hideIcon: String) {
     method.apply {
-        val freeRegister = findFreeRegister(index)
-
         addInstructionsAtControlFlowLabel(
             index,
             """
                 $hideIcon
-                move-result v$freeRegister
-                if-nez v$freeRegister, :hide_icon
+                move-result t0
+                if-nez t0, :hide_icon
             """,
             ExternalLabel("hide_icon", getInstruction(index + 1))
         )

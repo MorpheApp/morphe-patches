@@ -9,13 +9,14 @@ package app.morphe.patches.reddit.layout.post
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
-import app.morphe.patcher.checkCast
+import app.morphe.patcher.InstructionLocation.MatchBeforeWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import app.morphe.patches.reddit.layout.flair.ClassicPostElementToStringFingerprint
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
 /**
  * Icon of a post header in the feeds, which shows the subreddit icon or the avatar of the user.
@@ -154,40 +155,6 @@ internal object CreditBarHeaderEnabledFingerprint : Fingerprint(
     )
 )
 
-internal const val MOD_ROLE_INDICATOR_CLASS = "Lcom/reddit/feeds/model/PostMetadataModRoleIndicator;"
-
-private fun modRoleIndicatorFilter(name: String) = fieldAccess(
-    opcode = Opcode.SGET_OBJECT,
-    definingClass = MOD_ROLE_INDICATOR_CLASS,
-    name = name
-)
-
-/**
- * Creates the data of a post header in the feeds with the card view, with the mod and admin
- * badges of the author from the status indicators of the post.
- */
-internal object MetadataHeaderElementMapperFingerprint : Fingerprint(
-    returnType = { MetadataHeaderElementToStringFingerprint.originalClassDef.type },
-    filters = listOf(
-        checkCast("Lcom/reddit/type/PostStatusIndicatorType;"),
-        modRoleIndicatorFilter("MODERATOR"),
-        modRoleIndicatorFilter("ADMIN")
-    )
-)
-
-/**
- * Creates the data of a post in the feeds with the compact view, with the mod and admin
- * badges of the author from the status indicators of the post.
- */
-internal object ClassicPostElementMapperFingerprint : Fingerprint(
-    returnType = { ClassicPostElementToStringFingerprint.originalClassDef.type },
-    filters = listOf(
-        checkCast("Lcom/reddit/type/PostStatusIndicatorType;"),
-        modRoleIndicatorFilter("MODERATOR"),
-        modRoleIndicatorFilter("ADMIN")
-    )
-)
-
 /**
  * Header of a post in the feeds with the compact view: the label, the post age and more,
  * and the menu button. The first parameter is the label.
@@ -203,5 +170,72 @@ internal object CompactPostHeaderRowFingerprint : Fingerprint(
             type = "Ljava/lang/String;"
         ),
         string("post_classic_header")
+    )
+)
+
+/**
+ * Website of a link post in the header of a post in the feeds with the compact view,
+ * after a separator. Parameters: scope, website, and more.
+ */
+internal object CompactPostHeaderWebsiteFingerprint : Fingerprint(
+    isStatic = true,
+    returnType = "V",
+    filters = listOf(
+        string("post_classic_domain"),
+        // The separator before the website.
+        methodCall(
+            returnType = "V",
+            opcodes = listOf(Opcode.INVOKE_STATIC, Opcode.INVOKE_STATIC_RANGE),
+            location = MatchBeforeWithin(20)
+        )
+    )
+)
+
+/**
+ * Content of the header of a post in the feeds with the compact view: the label, the post age,
+ * the website of link posts and more.
+ */
+internal object CompactPostHeaderContentFingerprint : Fingerprint(
+    name = "invoke",
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;", "Ljava/lang/Object;"),
+    filters = listOf(
+        // Label of the header.
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = { MetadataHeaderElementLabelFingerprint.originalMethod.returnType }
+        ),
+        methodCall(reference = { CompactPostHeaderWebsiteFingerprint.originalMethod })
+    )
+)
+
+/**
+ * toString of the data of a post header in the feeds, which shows the mod and admin badges
+ * of the author.
+ */
+internal class ModRoleIndicatorsToStringFingerprint(toStringFingerprint: Fingerprint) : Fingerprint(
+    classFingerprint = toStringFingerprint,
+    name = "toString",
+    filters = listOf(
+        string(", modRoleIndicators="),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Ljava/util/List;",
+            location = MatchAfterWithin(10)
+        )
+    )
+)
+
+/**
+ * Constructor of the data of a post header in the feeds, which sets the mod and admin badges
+ * of the author.
+ */
+internal class ModRoleIndicatorsConstructorFingerprint(badgesField: FieldReference) : Fingerprint(
+    definingClass = badgesField.definingClass,
+    name = "<init>",
+    filters = listOf(
+        fieldAccess(badgesField, Opcode.IPUT_OBJECT)
     )
 )
