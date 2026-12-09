@@ -1,6 +1,10 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/654
+ * https://github.com/MorpheApp/morphe-patches/pull/1275
+ * https://github.com/MorpheApp/morphe-patches/pull/4696
+ * https://github.com/MorpheApp/morphe-patches/pull/5546
+ * https://github.com/MorpheApp/morphe-patches/pull/6164
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -87,11 +91,11 @@ private val hideShortsComponentsResourcePatch = patch {
             PreferenceCategory(
                 titleKey = "morphe_shorts_feed_category_title",
                 preferences = buildSet {
-                    add(SwitchPreference("morphe_disable_shorts_vertical_swiping"))
                     // 20.26 has no horizontal carousels of Shorts.
                     if (is_20_51_or_greater) {
                         add(SwitchPreference("morphe_disable_shorts_horizontal_swiping"))
                     }
+                    add(SwitchPreference("morphe_disable_shorts_vertical_swiping"))
                     add(SwitchPreference("morphe_hide_shorts_live_streams", titleKey = "morphe_hide_live_streams_title"))
                     // 20.26 receives no content type, so posts cannot be found.
                     if (is_20_51_or_greater) {
@@ -395,38 +399,37 @@ val hideShortsComponentsPatch = patch(
 
         // endregion
 
-        ReelLayoutManagerCanScrollVerticallyFingerprint.method.addInstructions(
-            0,
-            """
-                invoke-static { }, $EXTENSION_FILTER->disableVerticalSwiping()Z
-                move-result v0
-                if-eqz v0, :scroll_allowed
-                const/4 v0, 0x0
-                return v0
-                :scroll_allowed
-                nop
-            """
-        )
+        // region Disable vertical swiping.
 
-        SwipeRefreshLayoutCanChildScrollUpFingerprint.let {
-            val targetField = it.instructionMatches.first().fieldReference
+        // Only touches see a pager that cannot scroll vertically. Scrolls that the app starts,
+        // such as autoplay going to the next Short, check the layout manager as well and still work.
+        arrayOf(
+            RecyclerViewOnInterceptTouchEventFingerprint,
+            RecyclerViewOnTouchEventFingerprint
+        ).forEach { fingerprint ->
+            fingerprint.method.apply {
+                val recyclerViewRegister = getInstruction<TwoRegisterInstruction>(
+                    fingerprint.instructionMatches[2].index
+                ).registerB
+                val moveResultIndex = fingerprint.instructionMatches[4].index
+                val canScrollVerticallyRegister =
+                    getInstruction<OneRegisterInstruction>(moveResultIndex).registerA
 
-            it.method.addInstructions(
-                0,
-                """
-                    invoke-static { }, $EXTENSION_FILTER->disableVerticalSwiping()Z
-                    move-result v0
-                    if-eqz v0, :refresh_allowed
-                    iget-object v0, p0, $targetField
-                    instance-of v0, v0, $REEL_RECYCLER_VIEW_CLASS
-                    if-eqz v0, :refresh_allowed
-                    const/4 v0, 0x1
-                    return v0
-                    :refresh_allowed
-                    nop
-                """
-            )
+                addInstructions(
+                    moveResultIndex + 1,
+                    """
+                        instance-of t0, v$recyclerViewRegister, $REEL_RECYCLER_VIEW_CLASS
+                        if-eqz t0, :not_shorts_pager
+                        invoke-static { v$canScrollVerticallyRegister }, $EXTENSION_FILTER->allowVerticalSwiping(Z)Z
+                        move-result v$canScrollVerticallyRegister
+                        :not_shorts_pager
+                        nop
+                    """
+                )
+            }
         }
+
+        // endregion
 
         // region Filter the Shorts sequence.
 

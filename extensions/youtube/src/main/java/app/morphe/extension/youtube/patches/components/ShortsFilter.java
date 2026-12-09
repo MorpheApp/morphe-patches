@@ -1,6 +1,9 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/4
+ * https://github.com/MorpheApp/morphe-patches/pull/654
+ * https://github.com/MorpheApp/morphe-patches/pull/4696
+ * https://github.com/MorpheApp/morphe-patches/pull/4422
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -832,8 +835,14 @@ public final class ShortsFilter extends Filter {
         return originalValue && !Settings.DISABLE_SHORTS_DOUBLE_TAP_TO_LIKE.get();
     }
 
-    public static boolean disableVerticalSwiping() {
-        return Settings.DISABLE_SHORTS_VERTICAL_SWIPING.get();
+    /**
+     * Injection point.
+     *
+     * @param originalValue If the layout manager of the Shorts pager can scroll vertically.
+     * @return If a touch can drag or fling the Shorts pager vertically.
+     */
+    public static boolean allowVerticalSwiping(boolean originalValue) {
+        return originalValue && !Settings.DISABLE_SHORTS_VERTICAL_SWIPING.get();
     }
 
     /**
