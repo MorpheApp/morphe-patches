@@ -170,6 +170,15 @@ val forceAnimationsPatch = patch(
         }
 
         FloatingMenuPopupWindowShowFingerprint.matchAll(1..2).forEach { match ->
+            // The view the popup is shown on is the button that opens the menu.
+            val showCall = match.instructionMatches[1]
+            val (showPopupRegister, anchorRegister) = showCall.instruction.registersUsed
+            match.method.addInstruction(
+                showCall.index,
+                "invoke-static { v$showPopupRegister, v$anchorRegister }, $EXTENSION_CLASS->" +
+                        "setFloatingMenuAnchor(Landroid/widget/PopupWindow;Landroid/view/View;)V"
+            )
+
             val constructorCall = match.instructionMatches.first()
             val popupRegister = constructorCall.instruction.registersUsed[0]
             match.method.addInstruction(
