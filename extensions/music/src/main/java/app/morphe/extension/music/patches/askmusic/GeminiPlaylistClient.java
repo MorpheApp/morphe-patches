@@ -19,6 +19,9 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 
 public final class GeminiPlaylistClient {
 
@@ -48,11 +51,14 @@ public final class GeminiPlaylistClient {
         public final String assistantMessage;
         public final PlaylistPlan playlistPlan;
         public final String rawModelJson;
+        public final String memoryToSave;
 
-        public ChatReply(String assistantMessage, PlaylistPlan playlistPlan, String rawModelJson) {
+        public ChatReply(String assistantMessage, PlaylistPlan playlistPlan,
+                         String rawModelJson, String memoryToSave) {
             this.assistantMessage = assistantMessage;
             this.playlistPlan = playlistPlan;
             this.rawModelJson = rawModelJson;
+            this.memoryToSave = memoryToSave == null ? "" : memoryToSave.trim();
         }
     }
 
@@ -66,7 +72,7 @@ public final class GeminiPlaylistClient {
         this.modelId = (modelId == null || modelId.trim().isEmpty()) ? DEFAULT_MODEL : modelId.trim();
     }
 
-    public ChatReply chat(String apiKey, List<ChatTurn> history, int defaultTrackCount)
+    public ChatReply chat(String apiKey, List<ChatTurn> history, int defaultTrackCount, String personalMemoryBlock)
             throws IOException, JSONException {
 
         if (apiKey == null || apiKey.trim().isEmpty()) {
@@ -79,22 +85,30 @@ public final class GeminiPlaylistClient {
         int safeCount = Math.max(5, Math.min(defaultTrackCount, 30));
         String todayDate = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
 
-        // Conversation-aware silent grounding for factual accuracy & latest music
         ChatTurn lastTurn = history.get(history.size() - 1);
         String hiddenGroundingContext = "";
         if ("user".equals(lastTurn.role) && shouldRunGrounding(lastTurn.text, history.size())) {
-            hiddenGroundingContext = gatherSilentGrounding(apiKey.trim(), history, lastTurn.text, todayDate);
+            String searchQuery = resolveSearchQuery(apiKey.trim(), history, lastTurn.text);
+            hiddenGroundingContext = gatherParallelGrounding(apiKey.trim(), history, searchQuery, todayDate);
         }
 
-        String systemText = "You are Ask Music, an accurate AI music assistant inside YouTube Music. "
+        String memorySection = (personalMemoryBlock == null || personalMemoryBlock.trim().isEmpty())
+                ? ""
+                : "\n[User Personal Memory — always apply these saved tastes, preferences, and facts:\n"
+                + personalMemoryBlock.trim() + "\n]";
+
+        String systemText = "You are Ask Music, an accurate and personalized AI music assistant inside YouTube Music. "
                 + "Internal reference date (do not mention unless asked): " + todayDate + ". "
-                + "CRITICAL ACCURACY RULE: NEVER invent, guess, or hallucinate song titles or artists. "
-                + "When asked about a specific movie, album, OST, or soundtrack, ONLY include real songs verified in the search results or that you are 100% certain belong to that exact movie/album. "
-                + "If verified search results list more songs from that movie/album, include ALL verified songs accurately. "
-                + "TEXT-ONLY LIST RULE: If the user explicitly asks for ONLY a name list / text list (e.g. 'only name list', 'just names', 'list only', 'without playlist'), "
-                + "set hasPlaylist=false, tracks=[], and put the complete numbered list of verified song names and artists inside assistantMessage. "
-                + "PLAYLIST MODE: Otherwise, when creating or refining a playable playlist (default around " + safeCount + " songs unless asking for a specific movie/album or count), "
-                + "set hasPlaylist=true and return the curated tracks. Keep assistantMessage concise and natural.";
+                + memorySection
+                + "\nCRITICAL ACCURACY RULE: NEVER invent, guess, or hallucinate song titles or artists. "
+                + "When asked about a specific movie, album, OST, or soundtrack, ONLY include real songs verified in the search/catalog context or that you are 100% certain belong to that exact movie/album. "
+                + "If verified catalog/search results list songs from that movie/album, include ALL verified matching songs accurately. "
+                + "\nTEXT-ONLY LIST RULE: If the user asks for ONLY a name list / text list (e.g. 'only name list', 'just names', 'list only', 'without playlist'), "
+                + "set hasPlaylist=false, tracks=[], and put the clean numbered list of verified songs in assistantMessage. "
+                + "\nPLAYLIST MODE: Otherwise, when creating or updating a playable playlist (default around " + safeCount + " songs unless asking for a specific movie/album or count), "
+                + "set hasPlaylist=true and return the curated tracks. "
+                + "\nPERSONAL MEMORY RULE: If the user tells you a preference, taste, favorite artist/language, exclusion rule, or factual note to remember "
+                + "(e.g. 'remember...', 'I love...', 'no remixes', or a notable topic they searched), summarize it in 1 short sentence in memoryToSave (otherwise leave memoryToSave empty string).";
 
         JSONArray contents = new JSONArray();
         for (int i = 0; i < history.size(); i++) {
@@ -108,7 +122,7 @@ public final class GeminiPlaylistClient {
 
             String effectiveText = turn.text;
             if (i == history.size() - 1 && !hiddenGroundingContext.isEmpty()) {
-                effectiveText = turn.text + "\n\n[Verified Background Search Facts — follow strictly and do NOT invent unverified songs:\n"
+                effectiveText = turn.text + "\n\n[Verified Live Catalog & Search Facts — use strictly and do NOT invent unverified songs:\n"
                         + hiddenGroundingContext + "\n]";
             }
             parts.put(new JSONObject().put("text", effectiveText));
@@ -132,6 +146,7 @@ public final class GeminiPlaylistClient {
 
         JSONObject parsed = new JSONObject(jsonText);
         String assistantMessage = parsed.optString("assistantMessage", "Here is what I found.");
+        String memoryToSave = parsed.optString("memoryToSave", "").trim();
         boolean hasPlaylist = parsed.optBoolean("hasPlaylist", false);
         JSONArray tracksArr = parsed.optJSONArray("tracks");
 
@@ -157,28 +172,89 @@ public final class GeminiPlaylistClient {
             }
         }
 
-        return new ChatReply(assistantMessage, plan, jsonText);
+        return new ChatReply(assistantMessage, plan, jsonText, memoryToSave);
     }
 
-    /**
-     * Runs conversation-aware Google Search Grounding first (so follow-ups like "that movie" resolve properly),
-     * and falls back to live YouTube Music catalog search if Google Search is unavailable.
-     */
-    private String gatherSilentGrounding(String apiKey, List<ChatTurn> history, String latestPrompt, String todayDate) {
-        StringBuilder context = new StringBuilder();
+    private String resolveSearchQuery(String apiKey, List<ChatTurn> history, String rawLatest) {
+        if (history.size() <= 1 && rawLatest.length() <= 45) {
+            return rawLatest;
+        }
+        try {
+            JSONArray qContents = new JSONArray();
+            int start = Math.max(0, history.size() - 4);
+            for (int i = start; i < history.size(); i++) {
+                ChatTurn t = history.get(i);
+                qContents.put(new JSONObject()
+                        .put("role", t.role)
+                        .put("parts", new JSONArray().put(new JSONObject().put("text", t.text))));
+            }
+            JSONObject req = new JSONObject();
+            req.put("systemInstruction", new JSONObject().put("parts", new JSONArray().put(
+                    new JSONObject().put("text",
+                            "Extract ONLY a concise 2-6 word music/movie/artist search query representing what the latest user message is asking about (resolving pronouns like 'that movie' from earlier messages). Return plain words only, no punctuation or explanation."))));
+            req.put("contents", qContents);
 
-        // 1. Free Google Search Grounding with recent conversation context
+            String resp = executePost(apiKey, req.toString());
+            String extracted = extractAllCandidateText(new JSONObject(resp)).trim();
+            if (!extracted.isEmpty() && extracted.length() < 80) {
+                return extracted;
+            }
+        } catch (Exception ignored) {
+        }
+        return rawLatest;
+    }
+
+    private String gatherParallelGrounding(String apiKey, List<ChatTurn> history, String searchQuery, String todayDate) {
+        ExecutorService pool = Executors.newFixedThreadPool(3);
+        try {
+            Future<List<String>> itunesFuture = pool.submit(() ->
+                    YouTubeMusicResolver.searchITunesCatalog(searchQuery, 20));
+            Future<List<String>> ytmFuture = pool.submit(() ->
+                    YouTubeMusicResolver.searchLiveCandidates(searchQuery, 15));
+            Future<String> webFuture = pool.submit(() ->
+                    runGoogleSearchGrounding(apiKey, history, searchQuery, todayDate));
+
+            StringBuilder sb = new StringBuilder();
+            try {
+                String web = webFuture.get();
+                if (web != null && !web.isEmpty()) {
+                    sb.append("Google Web Search verified facts:\n").append(web).append("\n\n");
+                }
+            } catch (Exception ignored) {}
+
+            try {
+                List<String> itunes = itunesFuture.get();
+                if (itunes != null && !itunes.isEmpty()) {
+                    sb.append("Official Music Catalog (iTunes) results for '").append(searchQuery).append("':\n");
+                    for (String s : itunes) sb.append("- ").append(s).append("\n");
+                    sb.append("\n");
+                }
+            } catch (Exception ignored) {}
+
+            try {
+                List<String> ytm = ytmFuture.get();
+                if (ytm != null && !ytm.isEmpty()) {
+                    sb.append("Live YouTube Music results for '").append(searchQuery).append("':\n");
+                    for (String s : ytm) sb.append("- ").append(s).append("\n");
+                }
+            } catch (Exception ignored) {}
+
+            return sb.toString().trim();
+        } finally {
+            pool.shutdownNow();
+        }
+    }
+
+    private String runGoogleSearchGrounding(String apiKey, List<ChatTurn> history, String searchQuery, String todayDate) {
         try {
             JSONArray searchContents = new JSONArray();
             int startIdx = Math.max(0, history.size() - 4);
             for (int i = startIdx; i < history.size(); i++) {
                 ChatTurn t = history.get(i);
-                String text = t.text;
-                if (i == history.size() - 1) {
-                    text = "Today is " + todayDate + ". Using Google Search, verify and list ALL real song titles and artists "
-                            + "for this request (especially if it refers to a movie, album, soundtrack, or recent releases mentioned earlier). "
-                            + "Do not guess or make up any song: " + t.text;
-                }
+                String text = (i == history.size() - 1)
+                        ? "Today is " + todayDate + ". Using Google Search, list ALL real verified songs and singers for: "
+                        + searchQuery + " (User asked: " + t.text + "). Only list real songs."
+                        : t.text;
                 searchContents.put(new JSONObject()
                         .put("role", t.role)
                         .put("parts", new JSONArray().put(new JSONObject().put("text", text))));
@@ -189,26 +265,10 @@ public final class GeminiPlaylistClient {
             searchReq.put("tools", new JSONArray().put(new JSONObject().put("google_search", new JSONObject())));
 
             String searchResp = executePost(apiKey, searchReq.toString());
-            String searchSummary = extractAllCandidateText(new JSONObject(searchResp));
-            if (!searchSummary.isEmpty()) {
-                context.append("Verified Web Search results:\n").append(searchSummary);
-            }
+            return extractAllCandidateText(new JSONObject(searchResp)).trim();
         } catch (Exception ignored) {
-            // Silent fallback below
+            return "";
         }
-
-        // 2. Fallback / supplement with Live YouTube Music search if Google Search returned nothing
-        if (context.length() == 0 && !isPronounFollowUp(latestPrompt)) {
-            List<String> ytLive = YouTubeMusicResolver.searchLiveCandidates(latestPrompt, 15);
-            if (!ytLive.isEmpty()) {
-                context.append("Live YouTube Music songs:\n");
-                for (String s : ytLive) {
-                    context.append("- ").append(s).append("\n");
-                }
-            }
-        }
-
-        return context.toString().trim();
     }
 
     private static boolean shouldRunGrounding(String prompt, int historySize) {
@@ -217,14 +277,7 @@ public final class GeminiPlaylistClient {
         if (p.equals("hi") || p.equals("hello") || p.equals("hey")) {
             return false;
         }
-        // Always ground follow-up turns and factual/music/movie/latest queries
         return historySize > 1 || p.length() > 4;
-    }
-
-    private static boolean isPronounFollowUp(String prompt) {
-        String p = prompt.toLowerCase(Locale.US);
-        return p.contains("that movie") || p.contains("this movie")
-                || p.contains("that album") || p.contains("those songs");
     }
 
     private String executePost(String apiKey, String jsonBody) throws IOException {
@@ -285,6 +338,8 @@ public final class GeminiPlaylistClient {
 
         JSONObject props = new JSONObject()
                 .put("assistantMessage", new JSONObject().put("type", "STRING"))
+                .put("memoryToSave", new JSONObject().put("type", "STRING")
+                        .put("description", "Short 1-sentence preference or music fact to remember long-term, or empty string if none"))
                 .put("hasPlaylist", new JSONObject().put("type", "BOOLEAN"))
                 .put("playlistTitle", new JSONObject().put("type", "STRING"))
                 .put("playlistDescription", new JSONObject().put("type", "STRING"))
@@ -296,6 +351,7 @@ public final class GeminiPlaylistClient {
                 .put("properties", props)
                 .put("required", new JSONArray()
                         .put("assistantMessage")
+                        .put("memoryToSave")
                         .put("hasPlaylist")
                         .put("playlistTitle")
                         .put("playlistDescription")
