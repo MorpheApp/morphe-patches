@@ -1875,7 +1875,7 @@ public class FeedCardLayoutPatch {
      * The accessibility label of the converted videos ends with an invisible character,
      * to find the cards in lists that have other items.
      */
-    private static boolean isCardLabel(@Nullable CharSequence label) {
+    public static boolean isCardLabel(@Nullable CharSequence label) {
         return endsWith(label, CARD_LABEL_MARKER);
     }
 

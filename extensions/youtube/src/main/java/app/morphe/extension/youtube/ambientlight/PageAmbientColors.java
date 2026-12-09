@@ -130,6 +130,8 @@ public final class PageAmbientColors {
     private static final int BLUR_BELOW_THUMBNAIL = 1;
     /** Further down, the image is the background of the metadata of the card. */
     private static final int BLUR_BEHIND_METADATA = 2;
+    /** Litho has not mounted the thumbnail, which is above the top of the list. */
+    private static final int BLUR_UNKNOWN = 3;
 
     private static final Handler handler = new Handler(Looper.getMainLooper());
     private static final Map<Object, Page> fragmentPages = new WeakHashMap<>();
@@ -848,6 +850,8 @@ public final class PageAmbientColors {
         private final Drawable original;
         private Page page = Page.NONE;
         private boolean scrollSamplePending;
+        /** The page scrolled since the last frame. */
+        private boolean scrolled;
         /** The window position of the banner of a channel when it was first found, or else -1. */
         private int bannerTop = -1;
 
@@ -1043,6 +1047,11 @@ public final class PageAmbientColors {
                             isOverlay(view));
                     if (overlay != null) view.setBackground(overlay);
                 }
+                // Litho mounts the images of a row while the list scrolls, without a layout.
+                if (scrolled) {
+                    scrolled = false;
+                    fadeThumbnailBlurs(root, root, 0);
+                }
                 updateLithoDrawables(root);
                 redrawMoved(root);
             } catch (Exception ex) {
@@ -1059,6 +1068,7 @@ public final class PageAmbientColors {
          * A feed follows the images in view while it is scrolled, and not only once it stopped.
          */
         private void onScrolled() {
+            scrolled = true;
             View root = rootRef.get();
             if (page != Page.FEED || root == null || !root.isShown() || !isCurrent()) return;
             if (!scrollSamplePending) {
@@ -1586,12 +1596,23 @@ public final class PageAmbientColors {
     private static void fadeThumbnailBlur(ImageView view, View root) {
         if (thumbnailBlurs.containsKey(view) || view.getForeground() != null) return;
         final int kind = thumbnailBlurKind(view, root);
-        if (kind == BLUR_NONE) return;
+        if (kind == BLUR_NONE || kind == BLUR_UNKNOWN) return;
         ThumbnailBlurFade fade = new ThumbnailBlurFade(view, kind);
         thumbnailBlurs.put(view, fade);
         view.setForeground(fade);
         // The fade takes away from what the view draws, and not from the page under it.
         view.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+    }
+
+    private static void fadeThumbnailBlurs(View view, View root, int depth) {
+        if (depth > MAX_PAGE_DEPTH || view.getVisibility() != View.VISIBLE) return;
+        if (view instanceof ImageView image) {
+            fadeThumbnailBlur(image, root);
+        } else if (view instanceof ViewGroup group) {
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                fadeThumbnailBlurs(group.getChildAt(i), root, depth + 1);
+            }
+        }
     }
 
     /** Litho uses its image views again for other images. */
@@ -1600,6 +1621,8 @@ public final class PageAmbientColors {
             if (view == null || !isInside(view, root)) continue;
             ThumbnailBlurFade fade = thumbnailBlurs.get(view);
             final int kind = thumbnailBlurKind(view, root);
+            // The image keeps its fade while its thumbnail is above the top of the list.
+            if (kind == BLUR_UNKNOWN) continue;
             if (kind != BLUR_NONE) {
                 if (fade != null && fade.kind != kind) {
                     fade.kind = kind;
@@ -1621,6 +1644,9 @@ public final class PageAmbientColors {
 
     /**
      * An image as wide as the page and much less high, below a thumbnail of the same row.
+     * Litho mounts only what the list shows, so the thumbnail of a row that starts above the top
+     * of the list is not there. The converted cards have no blurred image of the thumbnail, only
+     * the avatar glow behind the metadata.
      */
     private static int thumbnailBlurKind(ImageView view, View root) {
         final int width = view.getWidth();
@@ -1631,17 +1657,24 @@ public final class PageAmbientColors {
             return BLUR_NONE;
         }
         View row = view;
+        View list;
+        boolean inCard = false;
         while (true) {
-            View parent = parentOf(row);
-            if (parent == null || parent == root) return BLUR_NONE;
-            if (parent instanceof RecyclerView) break;
-            row = parent;
+            if (FeedCardLayoutPatch.isCardLabel(row.getContentDescription())) inCard = true;
+            list = parentOf(row);
+            if (list == null || list == root) return BLUR_NONE;
+            if (list instanceof RecyclerView) break;
+            row = list;
         }
         int[] location = new int[2];
         view.getLocationInWindow(location);
         final int top = location[1];
         View thumbnail = findThumbnailAbove(row, view, top, width);
-        if (thumbnail == null) return BLUR_NONE;
+        if (thumbnail == null) {
+            ViewGroup group = (ViewGroup) list;
+            if (row.getTop() >= (group.getClipToPadding() ? group.getPaddingTop() : 0)) return BLUR_NONE;
+            return inCard ? BLUR_BEHIND_METADATA : BLUR_UNKNOWN;
+        }
         thumbnail.getLocationInWindow(location);
         return top - (location[1] + thumbnail.getHeight()) <= THUMBNAIL_BLUR_GAP
                 ? BLUR_BELOW_THUMBNAIL
