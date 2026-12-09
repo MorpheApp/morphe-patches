@@ -1574,6 +1574,15 @@ public final class LyricsManager {
         final TrackInfo track = LyricsMatch.withEffectiveDuration(trackParam, segs);
         final boolean suppressed = applyRememberedPreference(id, track);
 
+        // Revisar si existe un archivo TTML importado manualmente para este videoId
+Lyrics imported = ImportedLyricsStore.loadImported(preferenceVideoId);
+if (imported != null && !imported.isEmpty()) {
+    publishFromLookup(id, imported);
+    if (!suppressed) {
+        return; // Usa el archivo importado y evita buscar en proveedores externos
+    }
+}
+        
         // Local files take priority: read embedded LYRICS/LYRIC tags before hitting providers.
         if (Settings.LYRICS_USE_EMBEDDED.get()) {
             Uri embeddedUri = localUriFor(track);
