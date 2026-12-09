@@ -117,7 +117,7 @@ public final class LocalPlaylistAdapter implements MusicBackendAdapter {
         }
     }
 
-    private void writeAllRaw(JSONArray array) throws IOException {
+    private void writeAllRaw(JSONArray array) throws IOException, JSONException {
         File parent = storageFile.getParentFile();
         if (parent != null && !parent.exists()) {
             parent.mkdirs();
