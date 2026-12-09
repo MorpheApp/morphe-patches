@@ -18,6 +18,7 @@ import android.util.LruCache;
 
 import androidx.annotation.Nullable;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.InputStream;
@@ -49,8 +50,64 @@ public final class YouTubeMusicResolver {
     private YouTubeMusicResolver() {}
 
     /**
-     * Resolves videoIds for all tracks in parallel using Morphe's built-in WebRequests search.
+     * Fetches live up-to-date song candidates directly from YouTube Music search
+     * so even older AI models know newly released songs.
      */
+    public static List<String> searchLiveCandidates(String query, int maxResults) {
+        List<String> candidates = new ArrayList<>();
+        try {
+            JSONObject request = new JSONObject()
+                    .put("query", query)
+                    .put("params", SONGS_FILTER);
+            JSONObject results = requestWebRemix(SEARCH_URL, request);
+            List<JSONObject> rows = new ArrayList<>();
+            collectRenderers(results, "musicResponsiveListItemRenderer", rows);
+
+            for (int i = 0; i < rows.size() && candidates.size() < maxResults; i++) {
+                String label = extractRowLabel(rows.get(i));
+                if (label != null && !label.isEmpty()) {
+                    candidates.add(label);
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printDebug(() -> "Live candidate search skipped: " + ex.getMessage());
+        }
+        return candidates;
+    }
+
+    @Nullable
+    private static String extractRowLabel(JSONObject row) {
+        try {
+            JSONArray flexCols = row.optJSONArray("flexColumns");
+            if (flexCols == null || flexCols.length() == 0) return null;
+
+            String title = readFlexColumnText(flexCols.optJSONObject(0));
+            String subtitle = flexCols.length() > 1 ? readFlexColumnText(flexCols.optJSONObject(1)) : "";
+            if (title.isEmpty()) return null;
+            return subtitle.isEmpty() ? title : (title + " — " + subtitle);
+        } catch (Exception ignored) {
+            return null;
+        }
+    }
+
+    private static String readFlexColumnText(@Nullable JSONObject col) {
+        if (col == null) return "";
+        JSONObject renderer = col.optJSONObject("musicResponsiveListItemFlexColumnRenderer");
+        if (renderer == null) return "";
+        JSONObject textObj = renderer.optJSONObject("text");
+        if (textObj == null) return "";
+        JSONArray runs = textObj.optJSONArray("runs");
+        if (runs == null) return "";
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < runs.length(); i++) {
+            JSONObject run = runs.optJSONObject(i);
+            if (run != null) {
+                sb.append(run.optString("text", ""));
+            }
+        }
+        return sb.toString().trim();
+    }
+
     public static int resolveAllTracks(List<PlaylistPlan.TrackSuggestion> tracks) {
         if (tracks == null || tracks.isEmpty()) return 0;
 
@@ -107,9 +164,6 @@ public final class YouTubeMusicResolver {
         }
     }
 
-    /**
-     * Loads and plays all resolved tracks inside YouTube Music as a temporary playable queue.
-     */
     public static void playPlaylistInApp(Context context, PlaylistPlan plan) {
         List<String> ids = new ArrayList<>();
         for (PlaylistPlan.TrackSuggestion t : plan.getTracks()) {
