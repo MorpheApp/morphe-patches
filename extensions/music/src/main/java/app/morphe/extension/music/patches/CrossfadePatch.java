@@ -1237,7 +1237,7 @@ public class CrossfadePatch {
     private static float pauseFadeLevel = 1.0f;
     /**
      * A resumed player takes a moment to produce audio, longer over Bluetooth, so the fade in
-     * holds the volume at zero until the position moves. Otherwise the ramp ends before it is heard.
+     * holds the volume at zero until the position moves. Otherwise, the ramp ends before it is heard.
      */
     private static boolean pauseFadeWaitingForAudio = false;
     private static long pauseFadeResumePositionMs = 0;
@@ -1840,7 +1840,7 @@ public class CrossfadePatch {
             }
             // A running cast opens its controller, which needs no warning.
             if (isAudioRoutedToCast()) return false;
-            // Sonos Cast shows its speaker sheet first, and its Google Cast entry clicks again.
+            // The Casting patch shows its speaker sheet first, and its Google Cast entry clicks again.
             // The disclaimer waits for that click, whichever of the two hooks runs first.
             if (SonosCastPatch.showsSpeakerSheetOnClick()) return false;
 
@@ -1858,7 +1858,7 @@ public class CrossfadePatch {
     /**
      * Repeats the held-back click, so the device picker the person asked for opens.
      *
-     * @param fromSpeakerSheet If the click came from the Google Cast entry of the Sonos Cast speaker
+     * @param fromSpeakerSheet If the click came from the Google Cast entry of the Casting speaker
      *                         sheet. Clicking again the plain way would show that sheet again.
      */
     static void continueToCastDialog(View castButton, boolean fromSpeakerSheet) {
@@ -3325,7 +3325,7 @@ public class CrossfadePatch {
      * play commands, and strict ones drop the connection (#1549).
      */
     private static boolean isAudioRoutedToCast() {
-        // Sonos Cast streams the audio of one player to the speaker, not through a cast route.
+        // The Casting patch streams the audio of one player to the speaker, not through a cast route.
         // A crossfade would cut the end of every song there, and the speaker ignores the player
         // volume, so no fade is heard either.
         if (SonosCastPatch.isStreamingToSpeaker()) return true;

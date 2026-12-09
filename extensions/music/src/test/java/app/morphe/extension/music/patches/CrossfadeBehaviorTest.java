@@ -26,7 +26,7 @@ import app.morphe.extension.music.patches.sonos.SonosCastPatch;
 import app.morphe.extension.music.settings.Settings;
 
 /**
- * Crossfade behaviour outside the pause fade: repeat-one restarts, skips that must not
+ * Crossfade behavior outside the pause fade: repeat-one restarts, skips that must not
  * crossfade, how it gives way to other patches, the casting disclaimer, the fade curves, and
  * which pauses count as asked for.
  */
@@ -41,7 +41,7 @@ public class CrossfadeBehaviorTest {
     public void setUp() {
         resetState();
         setSettings(true, true);
-        Settings.SONOS_CAST.save(false);
+        Settings.CASTING.save(false);
         Settings.AB_LOOP.save(false);
         setLoopRange(-1, -1);
     }
@@ -116,7 +116,7 @@ public class CrossfadeBehaviorTest {
     @Test
     public void sonosCastCountsAsCastingOnlyWhenOnAndConnected() {
         assertFalse(SonosCastPatch.isStreamingToSpeaker());
-        Settings.SONOS_CAST.save(true);
+        Settings.CASTING.save(true);
         assertFalse("Not connected to a speaker", SonosCastPatch.isStreamingToSpeaker());
         assertFalse("So crossfade is not treated as casting",
                 (boolean) call("isAudioRoutedToCast", new Class<?>[0]));
@@ -153,7 +153,7 @@ public class CrossfadeBehaviorTest {
 
         assertEquals(1, button.clicks);
         assertTrue(button.bypassDuringClick);
-        // Otherwise Sonos Cast shows its speaker sheet again, and the Cast dialog never opens.
+        // Otherwise the Casting patch shows its speaker sheet again, and the Cast dialog never opens.
         assertTrue("Sonos lets the click open the Cast dialog", button.sonosOpeningDuringClick);
         assertFalse(SonosCastPatch.isOpeningCastDialog());
     }

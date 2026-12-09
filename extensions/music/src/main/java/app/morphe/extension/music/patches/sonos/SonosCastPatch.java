@@ -11,6 +11,7 @@ import android.media.AudioManager;
 import android.media.AudioTrack;
 import android.media.MediaMetadata;
 import android.media.session.MediaSession;
+import android.media.session.PlaybackState;
 import android.view.View;
 
 import androidx.annotation.Nullable;
@@ -38,7 +39,7 @@ public final class SonosCastPatch {
      * @return If the Cast buttons are shown.
      */
     public static boolean isCastButtonAvailable(boolean isAvailable) {
-        return isAvailable || Settings.SONOS_CAST.get();
+        return isAvailable || Settings.CASTING.get();
     }
 
     /**
@@ -64,7 +65,7 @@ public final class SonosCastPatch {
      * If a Cast button click now shows the speaker sheet instead of the Cast dialog.
      */
     public static boolean showsSpeakerSheetOnClick() {
-        return Settings.SONOS_CAST.get() && !openingCastDialog;
+        return Settings.CASTING.get() && !openingCastDialog;
     }
 
     /**
@@ -80,7 +81,7 @@ public final class SonosCastPatch {
      * player's audio is streamed, so Crossfade turns itself off like when casting.
      */
     public static boolean isStreamingToSpeaker() {
-        return Settings.SONOS_CAST.get() && SonosCastManager.isConnected();
+        return Settings.CASTING.get() && SonosCastManager.isConnected();
     }
 
     /**
@@ -122,7 +123,7 @@ public final class SonosCastPatch {
      * Injection point. Replaces the AudioTrack volume change of the ExoPlayer audio sink.
      */
     public static int setVolume(AudioTrack track, float volume) {
-        if (!Settings.SONOS_CAST.get()) {
+        if (!Settings.CASTING.get()) {
             return track.setVolume(volume);
         }
 
@@ -140,7 +141,7 @@ public final class SonosCastPatch {
      * Injection point.
      */
     public static void onSetMetadata(MediaSession session, @Nullable MediaMetadata metadata) {
-        if (!Settings.SONOS_CAST.get()) {
+        if (!Settings.CASTING.get()) {
             return;
         }
 
@@ -148,6 +149,21 @@ public final class SonosCastPatch {
             SonosCastManager.onMetadata(session, metadata);
         } catch (Exception ex) {
             Logger.printException(() -> "onSetMetadata failure", ex);
+        }
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void onSetPlaybackState(PlaybackState state) {
+        if (!Settings.CASTING.get()) {
+            return;
+        }
+
+        try {
+            SonosCastManager.onPlaybackState(state);
+        } catch (Exception ex) {
+            Logger.printException(() -> "onSetPlaybackState failure", ex);
         }
     }
 }

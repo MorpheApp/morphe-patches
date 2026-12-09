@@ -182,7 +182,7 @@ internal object AudioSinkApplyVolumeFingerprint : Fingerprint(
         fieldAccess(type = AUDIO_TRACK, opcode = Opcode.IGET_OBJECT, location = MatchAfterWithin(3)),
         anyInstruction(
             methodCall(smali = "$AUDIO_TRACK->setVolume(F)I"),
-            // Sonos Cast patch.
+            // Casting patch.
             methodCall(
                 smali = "Lapp/morphe/extension/music/patches/sonos/SonosCastPatch;->setVolume(${AUDIO_TRACK}F)I"
             ),

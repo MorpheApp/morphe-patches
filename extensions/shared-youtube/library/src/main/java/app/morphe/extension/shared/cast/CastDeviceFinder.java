@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.youtube.cast;
+package app.morphe.extension.shared.cast;
 
 import android.app.Activity;
 import android.content.Context;
@@ -14,6 +14,7 @@ import android.net.nsd.NsdManager;
 import android.net.nsd.NsdServiceInfo;
 import android.os.Build;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
@@ -31,9 +32,10 @@ import app.morphe.extension.shared.Utils;
 /**
  * Finds Cast devices on the local network with DNS service discovery.
  */
-final class CastDeviceFinder {
+public final class CastDeviceFinder {
 
-    record CastDevice(String name, InetAddress host, int port) {
+    public record CastDevice(String name, InetAddress host, int port) {
+        @NonNull
         @Override
         public String toString() {
             return name;
@@ -72,7 +74,7 @@ final class CastDeviceFinder {
      *
      * @return If the app may find and reach the devices.
      */
-    static boolean hasLocalNetworkPermission(Context context) {
+    public static boolean hasLocalNetworkPermission(Context context) {
         return Build.VERSION.SDK_INT < ANDROID_17
                 || context.checkSelfPermission(ACCESS_LOCAL_NETWORK) == PackageManager.PERMISSION_GRANTED;
     }
@@ -83,7 +85,7 @@ final class CastDeviceFinder {
      * @param onGranted Runs on the main thread once the user allows it. The result goes to the activity of the
      *                  app, so the permission is checked until the user answers.
      */
-    static void requestLocalNetworkPermission(Runnable onGranted) {
+    public static void requestLocalNetworkPermission(Runnable onGranted) {
         Activity activity = Utils.getActivity();
         if (activity == null) {
             Logger.printException(() -> "No activity to request the local network permission");
@@ -106,6 +108,7 @@ final class CastDeviceFinder {
     }
 
     private final NsdManager manager;
+    private final boolean includeSpeakers;
     private final Consumer<CastDevice> onFound;
     /**
      * Services waiting to be resolved. Older Android versions resolve one service at a time.
@@ -157,20 +160,22 @@ final class CastDeviceFinder {
     };
 
     /**
-     * @param onFound Called on the main thread for each device found.
+     * @param includeSpeakers If devices without video output, such as speakers and speaker groups, are found too.
+     * @param onFound         Called on the main thread for each device found.
      */
-    CastDeviceFinder(Context context, Consumer<CastDevice> onFound) {
+    public CastDeviceFinder(Context context, boolean includeSpeakers, Consumer<CastDevice> onFound) {
         manager = (NsdManager) context.getSystemService(Context.NSD_SERVICE);
+        this.includeSpeakers = includeSpeakers;
         this.onFound = onFound;
     }
 
-    void start() {
+    public void start() {
         Utils.verifyOnMainThread();
         discovering = true;
         manager.discoverServices(SERVICE_TYPE, NsdManager.PROTOCOL_DNS_SD, discoveryListener);
     }
 
-    void stop() {
+    public void stop() {
         Utils.verifyOnMainThread();
         if (stopped) {
             return;
@@ -312,7 +317,7 @@ final class CastDeviceFinder {
      */
     private void onResolved(NsdServiceInfo service, @Nullable InetAddress host) {
         resolving = false;
-        if (!stopped && host != null && hasVideoOutput(service)) {
+        if (!stopped && host != null && (includeSpeakers || hasVideoOutput(service))) {
             onFound.accept(new CastDevice(getName(service), host, service.getPort()));
         }
         resolveNext();

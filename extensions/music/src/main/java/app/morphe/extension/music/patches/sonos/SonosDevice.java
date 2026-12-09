@@ -8,30 +8,74 @@
 package app.morphe.extension.music.patches.sonos;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
 /**
  * A Sonos speaker or other UPnP media renderer.
+ *
+ * @param udn Unique device name from the device description.
  */
-final class SonosDevice {
+record SonosDevice(String ip, String name, String udn, String modelName,
+                   String avTransportControlUrl, String renderingControlUrl) implements Speaker {
 
-    final String ip;
-    final String name;
+    @Override
+    public String id() {
+        return udn;
+    }
+
+    @Override
+    public String description() {
+        return modelName.isEmpty() ? ip : modelName + " · " + ip;
+    }
+
     /**
-     * Unique device name from the device description.
+     * The speaker apps show the track.
      */
-    final String udn;
-    final String modelName;
-    final String avTransportControlUrl;
-    final String renderingControlUrl;
+    @Override
+    public boolean loadsEachTrack() {
+        return true;
+    }
 
-    SonosDevice(String ip, String name, String udn, String modelName,
-                String avTransportControlUrl, String renderingControlUrl) {
-        this.ip = ip;
-        this.name = name;
-        this.udn = udn;
-        this.modelName = modelName;
-        this.avTransportControlUrl = avTransportControlUrl;
-        this.renderingControlUrl = renderingControlUrl;
+    @Override
+    public void playStream(String streamUrl, @Nullable TrackInfo track) {
+        SonosSoapClient.playStream(this, streamUrl, track);
+    }
+
+    @Override
+    public void stop() {
+        SonosSoapClient.stop(this);
+    }
+
+    @Override
+    public void setVolume(int volume) {
+        SonosSoapClient.setVolume(this, volume);
+    }
+
+    @Nullable
+    @Override
+    public Integer getVolume() {
+        return SonosSoapClient.getVolume(this);
+    }
+
+    @Override
+    public Source getSource(String streamUrl) {
+        final String sourceUri = SonosSoapClient.getSourceUri(this);
+        if (sourceUri == null || sourceUri.isEmpty()) {
+            return Source.NONE;
+        }
+        return streamUrl.equals(sourceUri) ? Source.STREAM : Source.OTHER;
+    }
+
+    @Override
+    public boolean isStopped() {
+        final String state = SonosSoapClient.getTransportState(this);
+        return "STOPPED".equals(state) || "NO_MEDIA_PRESENT".equals(state);
+    }
+
+    @Nullable
+    @Override
+    public Double getPlayedSeconds() {
+        return SonosSoapClient.getPlayedSeconds(this);
     }
 
     @NonNull

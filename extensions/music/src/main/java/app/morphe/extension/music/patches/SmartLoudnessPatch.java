@@ -111,7 +111,7 @@ public final class SmartLoudnessPatch {
                 || Settings.SMART_LOUDNESS_SONG_BOOST.key.equals(key)
                 || Settings.CROSSFADE_ENABLED.key.equals(key)
                 || Settings.DISABLE_LOUDNESS_NORMALIZATION.key.equals(key)
-                || Settings.SONOS_CAST.key.equals(key)) {
+                || Settings.CASTING.key.equals(key)) {
             refreshOutputs();
         }
     };
@@ -201,7 +201,7 @@ public final class SmartLoudnessPatch {
 
     /**
      * Injection point.
-     * Called from the Sonos Cast patch when the speaker connects or disconnects.
+     * Called from the Casting patch when the speaker connects or disconnects.
      */
     public static void onSonosRouteChanged() {
         if (!Settings.SMART_LOUDNESS.get()) return;
@@ -510,7 +510,7 @@ public final class SmartLoudnessPatch {
             final float boostDb = songBoostDb(songBoostPercent());
             songBoostGainMb = Build.VERSION.SDK_INT >= Build.VERSION_CODES.P
                     && !postGainUnavailable && track.getChannelCount() <= 2 ? Math.round(boostDb * 100.0f) : 0;
-            // Keep target attenuation with post-gain. Otherwise use the standard
+            // Keep target attenuation with post-gain. Otherwise, use the standard
             // Smart Loudness path, including its combined boost on unsupported sessions.
             final float volumeAdjustmentDb = songBoostGainMb > 0 ? adjustmentDb : adjustmentDb + boostDb;
             volumeScale = dbToLinear(Math.min(0.0f, volumeAdjustmentDb));

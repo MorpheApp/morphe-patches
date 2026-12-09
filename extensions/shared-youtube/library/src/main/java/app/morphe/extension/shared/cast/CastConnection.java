@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.youtube.cast;
+package app.morphe.extension.shared.cast;
 
 import androidx.annotation.Nullable;
 
@@ -31,7 +31,7 @@ import javax.net.ssl.TrustManager;
 import javax.net.ssl.X509TrustManager;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.youtube.cast.CastChannel.CastMessage;
+import app.morphe.extension.shared.cast.CastChannel.CastMessage;
 
 /**
  * Sender side of the Cast v2 protocol, used to play media on the Default Media Receiver.
@@ -39,27 +39,29 @@ import app.morphe.extension.youtube.cast.CastChannel.CastMessage;
  * The Default Media Receiver is hosted by Google, needs no registration and plays a DASH manifest
  * or a file from a url. Unlike the YouTube receiver, it does not show ads.
  */
-final class CastConnection implements Closeable {
+public final class CastConnection implements Closeable {
 
     /**
      * The media to load: the title and image the receiver shows, and the position to start at.
      *
+     * @param artist        Artist of a song, which the receiver shows below the title, or null for a video.
+     * @param live          If the media is a live stream without an end, which the receiver cannot seek.
      * @param textTracks    Captions the receiver can show.
-     * @param activeTrackId Id of the captions to show, or {@link #NO_TRACK}.
+     * @param activeTrackId ID of the captions to show, or {@link #NO_TRACK}.
      */
-    record Media(String title, String imageUrl, double startSeconds, List<TextTrack> textTracks,
-                 int activeTrackId) {
+    public record Media(String title, @Nullable String artist, @Nullable String imageUrl, double startSeconds,
+                        boolean live, List<TextTrack> textTracks, int activeTrackId) {
     }
 
     /**
      * WebVTT captions.
      */
-    record TextTrack(int id, String url, String language) {
+    public record TextTrack(int id, String url, String language) {
     }
 
-    static final int NO_TRACK = -1;
+    public static final int NO_TRACK = -1;
 
-    interface Listener {
+    public interface Listener {
         /**
          * Called on the reader thread with each media status.
          */
@@ -91,6 +93,7 @@ final class CastConnection implements Closeable {
     private static final int PROTOCOL_VERSION_CASTV2_1_0 = 0;
     private static final int PAYLOAD_TYPE_STRING = 0;
     private static final int METADATA_TYPE_GENERIC = 0;
+    private static final int METADATA_TYPE_MUSIC_TRACK = 3;
 
     private static final int CONNECT_TIMEOUT_MILLISECONDS = 10_000;
     /**
@@ -121,7 +124,7 @@ final class CastConnection implements Closeable {
     private String transportId;
     @Nullable
     private String sessionId;
-    private volatile int mediaSessionId;
+    private final AtomicInteger mediaSessionId = new AtomicInteger();
     private volatile double volumeLevel = 1;
     private volatile boolean closed;
     /**
@@ -135,7 +138,7 @@ final class CastConnection implements Closeable {
      */
     private int activeLoadRequestId = -1;
 
-    CastConnection(InetAddress host, int port) throws IOException {
+    public CastConnection(InetAddress host, int port) throws IOException {
         try {
             // Cast devices use a self-signed certificate. Senders authenticate the device
             // with a separate challenge, which is not needed to play media.
@@ -155,21 +158,14 @@ final class CastConnection implements Closeable {
     /**
      * Volume of the device, from 0 to 1, as last reported.
      */
-    double getVolumeLevel() {
+    public double getVolumeLevel() {
         return volumeLevel;
-    }
-
-    /**
-     * Address of this device on the network of the Cast device.
-     */
-    InetAddress getLocalAddress() {
-        return socket.getLocalAddress();
     }
 
     /**
      * Starts the Default Media Receiver and connects to it. Blocks until it runs.
      */
-    void launch() throws IOException, JSONException {
+    public void launch() throws IOException, JSONException {
         send(RECEIVER_ID, NAMESPACE_CONNECTION, new JSONObject().put("type", "CONNECT"));
         send(RECEIVER_ID, NAMESPACE_RECEIVER, new JSONObject()
                 .put("type", "LAUNCH")
@@ -200,22 +196,19 @@ final class CastConnection implements Closeable {
      *
      * @return If the receiver plays the media, or false if it cannot play it.
      */
-    boolean loadAndWait(String url, String contentType, Media media, Listener listener)
+    public boolean loadAndWait(String url, String contentType, Media media, Listener listener)
             throws IOException, JSONException {
         final int loadRequestId = requestId.getAndIncrement();
         // Media loaded into a running receiver app replaces the media of the previous load.
-        final int previousSessionId = mediaSessionId;
+        final int previousSessionId = mediaSessionId.get();
         send(transportId, NAMESPACE_MEDIA, new JSONObject()
                 .put("type", "LOAD")
                 .put("requestId", loadRequestId)
                 .put("media", new JSONObject()
                         .put("contentId", url)
                         .put("contentType", contentType)
-                        .put("streamType", "BUFFERED")
-                        .put("metadata", new JSONObject()
-                                .put("metadataType", METADATA_TYPE_GENERIC)
-                                .put("title", media.title())
-                                .put("images", new JSONArray().put(new JSONObject().put("url", media.imageUrl()))))
+                        .put("streamType", media.live() ? "LIVE" : "BUFFERED")
+                        .put("metadata", metadata(media))
                         .put("tracks", textTracks(media.textTracks())))
                 .put("activeTrackIds", activeTrackIds(media.activeTrackId()))
                 .put("autoplay", true)
@@ -245,7 +238,7 @@ final class CastConnection implements Closeable {
                     if (previousSessionId != 0 && status.optInt("mediaSessionId") == previousSessionId) {
                         continue;
                     }
-                    mediaSessionId = status.optInt("mediaSessionId", mediaSessionId);
+                    updateMediaSessionId(status);
                     listener.onMediaStatus(status);
                     String state = status.optString("playerState");
                     if (state.equals("PLAYING") || state.equals("PAUSED")) {
@@ -275,15 +268,29 @@ final class CastConnection implements Closeable {
     /**
      * Shows the captions, or no captions for {@link #NO_TRACK}.
      */
-    void setActiveTextTrack(int trackId) throws IOException, JSONException {
-        if (transportId == null || mediaSessionId == 0) {
+    public void setActiveTextTrack(int trackId) throws IOException, JSONException {
+        final int sessionId = mediaSessionId.get();
+        if (transportId == null || sessionId == 0) {
             return;
         }
         send(transportId, NAMESPACE_MEDIA, new JSONObject()
                 .put("type", "EDIT_TRACKS_INFO")
-                .put("mediaSessionId", mediaSessionId)
+                .put("mediaSessionId", sessionId)
                 .put("requestId", requestId.getAndIncrement())
                 .put("activeTrackIds", activeTrackIds(trackId)));
+    }
+
+    private static JSONObject metadata(Media media) throws JSONException {
+        JSONObject metadata = new JSONObject().put("title", media.title());
+        if (media.artist() == null) {
+            metadata.put("metadataType", METADATA_TYPE_GENERIC);
+        } else {
+            metadata.put("metadataType", METADATA_TYPE_MUSIC_TRACK).put("artist", media.artist());
+        }
+        if (media.imageUrl() != null) {
+            metadata.put("images", new JSONArray().put(new JSONObject().put("url", media.imageUrl())));
+        }
+        return metadata;
     }
 
     private static JSONArray textTracks(List<TextTrack> tracks) throws JSONException {
@@ -312,30 +319,43 @@ final class CastConnection implements Closeable {
      * Makes {@link #readUntilClosed} or {@link #loadAndWait} return, such as to load another video into the
      * receiver app.
      */
-    void stopReading() {
+    public void stopReading() {
         stopReading = true;
     }
 
-    boolean isClosed() {
+    public boolean isClosed() {
         return closed;
     }
 
-    void play() throws IOException, JSONException {
+    public void play() throws IOException, JSONException {
         sendMediaCommand("PLAY", null);
     }
 
-    void pause() throws IOException, JSONException {
+    public void pause() throws IOException, JSONException {
         sendMediaCommand("PAUSE", null);
     }
 
-    void seek(double seconds) throws IOException, JSONException {
+    public void seek(double seconds) throws IOException, JSONException {
         sendMediaCommand("SEEK", seconds);
+    }
+
+    /**
+     * Asks for the media status, which {@link #readUntilClosed} passes to its listener.
+     */
+    public void requestStatus() throws IOException, JSONException {
+        if (transportId == null) {
+            return;
+        }
+        // Without a media session id, which changes with each load.
+        send(transportId, NAMESPACE_MEDIA, new JSONObject()
+                .put("type", "GET_STATUS")
+                .put("requestId", requestId.getAndIncrement()));
     }
 
     /**
      * Sets the volume of the device, from 0 to 1.
      */
-    void setVolume(double level) throws IOException, JSONException {
+    public void setVolume(double level) throws IOException, JSONException {
         send(RECEIVER_ID, NAMESPACE_RECEIVER, new JSONObject()
                 .put("type", "SET_VOLUME")
                 .put("volume", new JSONObject().put("level", level))
@@ -345,7 +365,7 @@ final class CastConnection implements Closeable {
     /**
      * Closes the receiver app, which returns the device to its idle screen.
      */
-    void stopReceiverApp() throws IOException, JSONException {
+    public void stopReceiverApp() throws IOException, JSONException {
         if (sessionId == null) {
             return;
         }
@@ -359,7 +379,7 @@ final class CastConnection implements Closeable {
      * Reads messages until the receiver app or the connection closes, or until {@link #stopReading}.
      * Blocks the calling thread.
      */
-    void readUntilClosed(Listener listener) {
+    public void readUntilClosed(Listener listener) {
         try {
             while (!closed) {
                 if (stopReading) {
@@ -378,7 +398,7 @@ final class CastConnection implements Closeable {
                         JSONArray statuses = payload.optJSONArray("status");
                         if (statuses != null && statuses.length() > 0) {
                             JSONObject status = statuses.getJSONObject(0);
-                            mediaSessionId = status.optInt("mediaSessionId", mediaSessionId);
+                            updateMediaSessionId(status);
                             listener.onMediaStatus(status);
                         }
                     }
@@ -423,8 +443,11 @@ final class CastConnection implements Closeable {
         }
         JSONObject status = receiverStatus.getJSONObject("status");
         @Nullable JSONObject volume = status.optJSONObject("volume");
-        if (volume != null && volume.has("level")) {
-            volumeLevel = volume.optDouble("level", volumeLevel);
+        if (volume != null) {
+            final double level = volume.optDouble("level", Double.NaN);
+            if (!Double.isNaN(level)) {
+                volumeLevel = level;
+            }
         }
         JSONArray apps = status.optJSONArray("applications");
         if (apps != null) {
@@ -442,17 +465,24 @@ final class CastConnection implements Closeable {
     }
 
     private void sendMediaCommand(String type, @Nullable Double currentTime) throws IOException, JSONException {
-        if (transportId == null || mediaSessionId == 0) {
+        final int sessionId = mediaSessionId.get();
+        if (transportId == null || sessionId == 0) {
             return;
         }
         JSONObject command = new JSONObject()
                 .put("type", type)
-                .put("mediaSessionId", mediaSessionId)
+                .put("mediaSessionId", sessionId)
                 .put("requestId", requestId.getAndIncrement());
         if (currentTime != null) {
             command.put("currentTime", currentTime);
         }
         send(transportId, NAMESPACE_MEDIA, command);
+    }
+
+    private void updateMediaSessionId(JSONObject status) {
+        if (status.has("mediaSessionId")) {
+            mediaSessionId.updateAndGet(current -> status.optInt("mediaSessionId", current));
+        }
     }
 
     private void pingIfDue() throws IOException, JSONException {
