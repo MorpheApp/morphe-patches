@@ -2,6 +2,7 @@
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/3287
  * https://github.com/MorpheApp/morphe-patches/pull/3451
+ * https://github.com/MorpheApp/morphe-patches/pull/6157
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -10,6 +11,7 @@ package app.morphe.patches.youtube.layout.player.icons
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.decode
@@ -24,8 +26,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.filePathOption
 import app.morphe.patcher.patch.resourceFile
 import app.morphe.patches.util.resource.copyXmlResource
-import app.morphe.patcher.resource.ResourceType
-import app.morphe.patcher.resource.resourceId
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
@@ -39,13 +40,10 @@ import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
 import app.morphe.util.findInstructionIndicesReversed
 import app.morphe.util.fiveRegisters
-import app.morphe.util.indexOfFirstInstructionReversed
+import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.inputStreamFromBundledResource
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import java.io.File
 import java.util.logging.Logger
@@ -438,48 +436,26 @@ private val playerButtonIconStylePatch = patch {
         mutableClassDefBy(MDX_ENTRY_POINT_BUTTON_CLASS).hookIconsSetFromCode()
 
         PlayPauseButtonStateFingerprint.method.apply {
-            val play = resourceId(ResourceType.STRING, "accessibility_play")
-            val pause = resourceId(ResourceType.STRING, "accessibility_pause")
-            val replay = resourceId(ResourceType.STRING, "accessibility_replay")
-            val states = setOf(play, pause, replay)
-
-            findInstructionIndicesReversed(
-                methodCall(
-                    opcode = Opcode.INVOKE_VIRTUAL,
-                    definingClass = "Landroid/widget/ImageView;",
-                    name = "setImageDrawable"
-                )
-            ).forEach { index ->
-                // Every state first sets its content description, which tells what the button shows.
-                val stateIndex = indexOfFirstInstructionReversed(index) {
-                    this is WideLiteralInstruction && wideLiteral in states
-                }
-                if (stateIndex < 0) return@forEach
-                val state = getInstruction<WideLiteralInstruction>(stateIndex).wideLiteral
-                val call = getInstruction<FiveRegisterInstruction>(index)
-
-                // The morph animations are animated vector drawables, the still icons are plain drawables.
-                fun animated(): Boolean {
-                    val fieldIndex = indexOfFirstInstructionReversed(index) {
-                        opcode == Opcode.IGET_OBJECT && (this as TwoRegisterInstruction).registerA == call.registerD
-                    }
-                    return fieldIndex >= 0 && getInstruction(fieldIndex).getReference<FieldReference>()?.type !=
-                            "Landroid/graphics/drawable/Drawable;"
-                }
-
-                val hook = when (state) {
-                    play -> if (animated()) "setPauseToPlay" else "setPlay"
-                    pause -> if (animated()) "setPlayToPause" else "setPause"
-                    else -> "setReplay"
-                }
-
-                // The app may use the drawable register again after this call, so it is left untouched.
-                replaceInstruction(
-                    index,
-                    "invoke-static { ${fiveRegisters(index)} }, $EXTENSION_PLAY_PAUSE_ICONS->$hook" +
-                            "(Landroid/widget/ImageView;Landroid/graphics/drawable/Drawable;)V"
-                )
+            // Every branch ends by storing the new state, once the icon and its content description are set.
+            // Older targets set the icon here and newer ones in a helper, so this one point covers both.
+            val stateIndex = indexOfFirstInstructionReversedOrThrow {
+                opcode == Opcode.IPUT_OBJECT &&
+                        getReference<FieldReference>()?.type == parameterTypes.first().toString()
             }
+            val imageViewField = instructions.firstNotNullOfOrNull { instruction ->
+                if (instruction.opcode != Opcode.IGET_OBJECT) return@firstNotNullOfOrNull null
+                instruction.getReference<FieldReference>()?.takeIf {
+                    it.definingClass == definingClass && it.type == "Landroid/widget/ImageView;"
+                }
+            } ?: throw PatchException("Could not find the play button field")
+
+            addInstructionsAtControlFlowLabel(
+                stateIndex,
+                """
+                    iget-object t0, p0, $imageViewField
+                    invoke-static { t0 }, $EXTENSION_PLAY_PAUSE_ICONS->onStateChanged(Landroid/widget/ImageView;)V
+                """
+            )
         }
     }
 }
