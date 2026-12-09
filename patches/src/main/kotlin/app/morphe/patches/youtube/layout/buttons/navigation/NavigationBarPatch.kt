@@ -54,6 +54,7 @@ import app.morphe.patches.youtube.misc.navigation.PivotBarDispatchTouchEventFing
 import app.morphe.patches.youtube.misc.navigation.SearchResultsFragmentOnCreateViewFingerprint
 import app.morphe.patches.youtube.misc.navigation.SetEnumMapFingerprint
 import app.morphe.patches.youtube.misc.navigation.addBottomBarContainerHook
+import app.morphe.patches.youtube.misc.navigation.addBrowseResponseTabsHook
 import app.morphe.patches.youtube.misc.navigation.hookNavigationButtonCreated
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_31_or_greater
@@ -857,20 +858,9 @@ val navigationBarPatch = patch(
             // Show only the selected tab of the Home and Subscriptions feeds.
             // The tab protos are filtered instead of the browse response,
             // because the response would lose the proto extensions if it's parsed again.
-            BrowseResponseTabsFingerprint.let {
-                it.method.apply {
-                    val streamIndex = it.instructionMatches[1].index
-                    val tabsRegister = getInstruction<FiveRegisterInstruction>(streamIndex).registerC
-
-                    addInstructions(
-                        streamIndex,
-                        """
-                            invoke-static { v$tabsRegister }, $EXTENSION_SUBSCRIPTIONS_CLASS->filterBrowseTabs(Ljava/util/List;)Ljava/util/List;
-                            move-result-object v$tabsRegister
-                        """
-                    )
-                }
-            }
+            addBrowseResponseTabsHook(
+                "$EXTENSION_SUBSCRIPTIONS_CLASS->filterBrowseTabs(Ljava/util/List;)Ljava/util/List;"
+            )
 
             OfflineNavigationBarSubscriptionsFeatureFlagFingerprint.let {
                 it.method.insertLiteralOverride(

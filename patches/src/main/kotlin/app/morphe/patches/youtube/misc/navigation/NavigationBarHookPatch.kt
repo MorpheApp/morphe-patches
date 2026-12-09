@@ -93,6 +93,32 @@ fun hookNavigationButtonCreated(extensionClassDescriptor: String) {
 }
 
 /**
+ * Calls the extension method with the tab protos of every browse response, before the tabs are
+ * converted to the tabs that are shown. The tabs that are removed from the list are not shown.
+ * Only for YouTube 21.35 and newer.
+ *
+ * @param descriptor Static extension method with a List parameter, that returns the List of tabs to show.
+ */
+fun addBrowseResponseTabsHook(descriptor: String) {
+    BrowseResponseTabsFingerprint.let {
+        // Other patches can add hooks to the same call, which shifts its index.
+        it.clearMatch()
+        it.method.apply {
+            val streamIndex = it.instructionMatches[1].index
+            val tabsRegister = getInstruction<FiveRegisterInstruction>(streamIndex).registerC
+
+            addInstructions(
+                streamIndex,
+                """
+                    invoke-static { v$tabsRegister }, $descriptor
+                    move-result-object v$tabsRegister
+                """
+            )
+        }
+    }
+}
+
+/**
  * Method of the browse page that calls the hooks of [addBrowseIdHook], with the browse id in v0.
  */
 private lateinit var browseIdMethodRef: WeakReference<MutableMethod>
