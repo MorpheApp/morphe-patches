@@ -7,7 +7,7 @@
 
 package app.morphe.extension.music.patches;
 
-import android.util.Log;
+import androidx.annotation.Nullable;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -18,8 +18,26 @@ import app.morphe.extension.shared.Utils;
 @SuppressWarnings("unused")
 public class RememberShuffleStatePatch {
 
+    /**
+     * Implemented by the shuffle controller during patching.
+     */
+    public interface ShuffleController {
+        /**
+         * @return The number of tracks the queue has loaded.
+         */
+        int patch_getQueueSize();
+
+        /**
+         * Turns shuffle on and shuffles the tracks of the queue.
+         */
+        void patch_shuffleTracks();
+    }
+
     /** Ordinal of SHUFFLE_ALL in the app's shuffle state enum. */
     private static final int SHUFFLE_ALL_ORDINAL = 1;
+
+    /** Shuffling fewer tracks does nothing. */
+    private static final int MINIMUM_TRACKS_TO_SHUFFLE = 2;
 
     /** Lets the playback queue get fully established first. */
     private static final long SHUFFLE_DELAY_MILLISECONDS = 500;
@@ -37,16 +55,30 @@ public class RememberShuffleStatePatch {
      */
     private static int shuffledQueueGeneration = -1;
 
+    @Nullable
+    private static ShuffleController shuffleController;
+
+    /**
+     * Injection point.
+     */
+    public static void setShuffleController(@Nullable ShuffleController controller) {
+        shuffleController = controller;
+    }
+
     /**
      * Injection point.
      */
     public static void saveShuffleState(Enum<?> shuffleState) {
-        if (Settings.REMEMBER_SHUFFLE_STATE.get()) {
-            final boolean shuffleOn = shuffleState.ordinal() == SHUFFLE_ALL_ORDINAL;
-            Settings.SAVED_SHUFFLE_STATE.save(shuffleOn);
-            if (shuffleOn) {
-                shuffledQueueGeneration = queueGeneration.get();
+        try {
+            if (Settings.REMEMBER_SHUFFLE_STATE.get()) {
+                final boolean shuffleOn = shuffleState.ordinal() == SHUFFLE_ALL_ORDINAL;
+                Settings.SAVED_SHUFFLE_STATE.save(shuffleOn);
+                if (shuffleOn) {
+                    shuffledQueueGeneration = queueGeneration.get();
+                }
             }
+        } catch (Exception ex) {
+            Logger.printException(() -> "saveShuffleState failure", ex);
         }
     }
 
@@ -98,7 +130,7 @@ public class RememberShuffleStatePatch {
                 return;
             }
 
-            // Without the shuffle button the next track tries again.
+            // Before the queue loads its tracks, the next track tries again.
             if (shuffleTracks()) {
                 shuffledQueueGeneration = generation;
             }
@@ -108,13 +140,15 @@ public class RememberShuffleStatePatch {
     }
 
     /**
-     * Injection point.
-     *
-     * @return If the queue is shuffled. Does nothing if it already is.
+     * @return If the tracks are shuffled. False if the queue has not loaded its tracks yet.
      */
-    public static boolean shuffleTracks() {
-        // Method is modified during patching.
-        Log.d("Morphe: RememberShuffle", "Tracks are shuffled");
-        return false;
+    private static boolean shuffleTracks() {
+        ShuffleController controller = shuffleController;
+        if (controller == null || controller.patch_getQueueSize() < MINIMUM_TRACKS_TO_SHUFFLE) {
+            return false;
+        }
+
+        controller.patch_shuffleTracks();
+        return true;
     }
 }

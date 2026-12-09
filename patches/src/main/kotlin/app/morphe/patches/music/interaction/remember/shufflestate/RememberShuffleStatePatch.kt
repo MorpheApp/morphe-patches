@@ -7,15 +7,9 @@
 
 package app.morphe.patches.music.interaction.remember.shufflestate
 
-import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.methodCall
-import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.getReference
-import app.morphe.patcher.util.numberOfParameterRegistersLogical
+import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.playservice.versionCheckPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
@@ -24,20 +18,12 @@ import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.music.video.information.musicVideoIdHook
 import app.morphe.patches.music.video.information.musicVideoInformationPatch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
-import app.morphe.util.addStaticFieldToExtension
-import app.morphe.util.cloneMutable
-import app.morphe.util.indexOfFirstInstruction
-import app.morphe.util.indexOfFirstInstructionOrThrow
-import app.morphe.util.indexOfFirstInstructionReversedOrThrow
-import app.morphe.util.toPublicAccessFlags
-import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodParameter
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/music/patches/RememberShuffleStatePatch;"
+private const val EXTENSION_SHUFFLE_CONTROLLER =
+    $$"Lapp/morphe/extension/music/patches/RememberShuffleStatePatch$ShuffleController;"
 
 val rememberShuffleStatePatch = patch(
     name = "Remember shuffle state",
@@ -57,119 +43,60 @@ val rememberShuffleStatePatch = patch(
             SwitchPreference("morphe_music_remember_shuffle_state")
         )
 
-        val enumClass = ShuffleEnumFingerprint.method.definingClass
+        ShuffleOnClickFingerprint.let {
+            val stateMatch = it.instructionMatches[1]
+            val stateRegister = stateMatch.getInstruction<OneRegisterInstruction>().registerA
 
-        ShuffleOnClickFingerprint.let { fingerprint ->
-            val onClickMethod = fingerprint.method
-            val shuffleButtonUiClass = onClickMethod.definingClass
-
-            val startIndex = fingerprint.instructionMatches.first().index
-
-            val enumMethodIndex = onClickMethod.indexOfFirstInstructionReversedOrThrow(
-                startIndex,
-                methodCall(opcode = Opcode.INVOKE_VIRTUAL, returnType = enumClass)
+            it.method.addInstruction(
+                stateMatch.index + 1,
+                "invoke-static { v$stateRegister }, $EXTENSION_CLASS->saveShuffleState(Ljava/lang/Enum;)V"
             )
+        }
 
-            val enumRegister = onClickMethod.getInstruction<OneRegisterInstruction>(enumMethodIndex + 1).registerA
-            val enumIndex = enumMethodIndex + 2
+        ShuffleControllerSetStateFingerprint.let {
+            val queueManagerField = it.instructionMatches[0].fieldReference
+            val queueTracksMethod = it.instructionMatches[1].methodReference
+            val shuffleAllField = ShuffleEnumFingerprint.instructionMatches[2].fieldReference
 
-            val enumMethodRef = onClickMethod.getInstruction(enumMethodIndex).getReference<MethodReference>()!!
-            val getStateMethodName = enumMethodRef.name
-            val shuffleClass = enumMethodRef.definingClass
-
-            onClickMethod.addInstruction(
-                enumIndex,
-                "invoke-static { v$enumRegister }, $EXTENSION_CLASS->saveShuffleState(Ljava/lang/Enum;)V"
-            )
-
-            val invokeInterfaceInst = onClickMethod.getInstruction<ReferenceInstruction>(
-                onClickMethod.indexOfFirstInstructionOrThrow(
-                    Opcode.INVOKE_INTERFACE
+            it.classDef.apply {
+                addPatchInterface(
+                    EXTENSION_SHUFFLE_CONTROLLER,
+                    "patch_getQueueSize",
+                    """
+                        iget-object v0, p0, $queueManagerField
+                        check-cast v0, ${queueTracksMethod.definingClass}
+                        const/4 v1, 0x0
+                        invoke-virtual { v0, v1 }, $queueTracksMethod
+                        move-result-object v0
+                        invoke-interface { v0 }, ${queueTracksMethod.returnType}->size()I
+                        move-result v0
+                        return v0
+                    """
                 )
-            )
 
-            val providerMethodRef = invokeInterfaceInst.reference as MethodReference
-            val providerClass = providerMethodRef.definingClass
-            val providerMethodName = providerMethodRef.name
-
-            val shuffleButtonUiMutableClass = mutableClassDefBy(shuffleButtonUiClass)
-            val shuffleButtonUiInit = shuffleButtonUiMutableClass.methods.first { it.name == "<init>" }
-
-            val returnIndex = shuffleButtonUiInit.indexOfFirstInstruction(Opcode.RETURN_VOID)
-            shuffleButtonUiInit.addInstructions(
-                returnIndex,
-                """
-                    invoke-interface {p2}, $providerClass->$providerMethodName()Ljava/lang/Object;
-                    move-result-object v0
-                    check-cast v0, $shuffleClass
-                    sput-object v0, $EXTENSION_CLASS->shuffleClass:$shuffleClass
-                """
-            )
-
-            addStaticFieldToExtension(
-                className = EXTENSION_CLASS,
-                methodName = "shuffleTracks",
-                fieldName = "shuffleClass",
-                objectClass = shuffleClass,
-                smaliInstructions = """
-                    if-eqz v0, :ignore
-                    
-                    invoke-virtual { v0 }, $shuffleClass->$getStateMethodName()$enumClass
-                    move-result-object v1
-                    
-                    invoke-virtual { v1 }, Ljava/lang/Enum;->ordinal()I
-                    move-result v1
-                    
-                    add-int/lit8 v1, v1, -0x1
-                    if-eqz v1, :shuffled
-
-                    sget-object v1, $enumClass->b:$enumClass
-                    invoke-virtual { v0, v1 }, $shuffleClass->shuffleTracks($enumClass)V
-
-                    :shuffled
-                    const/4 v0, 0x1
-                    return v0
-
-                    :ignore
-                    const/4 v0, 0x0
-                    return v0
-                """
-            )
-
-            val shuffleMethodFingerprint = Fingerprint(
-                definingClass = shuffleClass,
-                returnType = "V",
-                filters = listOf(
-                    methodCall(
-                        opcode = Opcode.INVOKE_VIRTUAL,
-                        definingClass = enumClass,
-                        name = "ordinal"
-                    ),
-                    methodCall(opcode = Opcode.INVOKE_VIRTUAL, name = "post")
-                )
-            )
-
-            val clonedMethod = shuffleMethodFingerprint.method.let {
-                it.cloneMutable(
-                    accessFlags = it.accessFlags.toPublicAccessFlags(),
-                    name = "shuffleTracks",
-                    additionalRegisters = 1,
-                    parameters = listOf(
-                        ImmutableMethodParameter(enumClass, emptySet(), "enumClass")
-                    )
+                // Sets the state even if it is already on, as the state can be on while the
+                // tracks are not shuffled.
+                addPatchInterface(
+                    EXTENSION_SHUFFLE_CONTROLLER,
+                    "patch_shuffleTracks",
+                    """
+                        sget-object v0, $shuffleAllField
+                        invoke-virtual { p0, v0 }, ${it.originalMethod}
+                        return-void
+                    """
                 )
             }
+        }
 
-            val ordinalIndex =  shuffleMethodFingerprint.instructionMatches.first().index +
-                    clonedMethod.numberOfParameterRegistersLogical // Cloning adjusts match indexes.
-            val ordinalRegister = clonedMethod.getInstruction<FiveRegisterInstruction>(ordinalIndex).registerC
+        ShuffleControllerConstructorFingerprint.let {
+            // The constructor reuses the p0 register, so the controller is taken from the field write.
+            val fieldMatch = it.instructionMatches.first()
+            val controllerRegister = fieldMatch.getInstruction<TwoRegisterInstruction>().registerB
 
-            clonedMethod.addInstruction(
-                ordinalIndex,
-                "move-object/from16 v$ordinalRegister, p1"
+            it.method.addInstruction(
+                fieldMatch.index + 1,
+                "invoke-static { v$controllerRegister }, $EXTENSION_CLASS->setShuffleController($EXTENSION_SHUFFLE_CONTROLLER)V"
             )
-
-            mutableClassDefBy(shuffleClass).methods.add(clonedMethod)
         }
 
         // Adding to or removing from a shuffled queue makes the app turn shuffle off and keep
