@@ -23,11 +23,11 @@ libass-jni = "0.1.2"
 litertlm = "0.19.1"
 mlkit-genai-prompt = "1.0.0-beta5"
 morphe-patcher = "2.8.2"
-morphe-patches-library = "2.3.5"
+morphe-patches-library = "2.4.0"
 pngtastic = "1.8"
 protobuf = "0.10.1"
 protoc = "4.36.2"
-quackjs-java = "0.1.4"
+quackjs-java = "0.2.0"
 smali = "a68ae1212f"
 
 [libraries]
@@ -45,17 +45,17 @@ json = { module = "org.json:json", version.ref = "json" }
 junit = { module = "junit:junit", version.ref = "junit" }
 junit-jupiter-engine = { module = "org.junit.jupiter:junit-jupiter-engine", version.ref = "junit-jupiter" }
 kxml2 = { module = "net.sf.kxml:kxml2", version.ref = "kxml2" }
-libass-jni = { module = "app.morphe:libass-jni", version.ref = "libass-jni" }
+libass-jni = { module = "io.github.morpheapp:libass-jni", version.ref = "libass-jni" }
 litertlm-android = { module = "com.google.ai.edge.litertlm:litertlm-android", version.ref = "litertlm" }
 mlkit-genai-prompt = { module = "com.google.mlkit:genai-prompt", version.ref = "mlkit-genai-prompt" }
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
-morphe-patches-library = { module = "app.morphe:morphe-patches-library", version.ref = "morphe-patches-library" }
-morphe-extensions-library = { module = "app.morphe:morphe-extensions-library", version.ref = "morphe-patches-library" }
+morphe-patches-library = { module = "io.github.morpheapp:morphe-patches-library", version.ref = "morphe-patches-library" }
+morphe-extensions-library = { module = "io.github.morpheapp:morphe-extensions-library", version.ref = "morphe-patches-library" }
 morphe-patcher = { module = "io.github.morpheapp:morphe-patcher", version.ref = "morphe-patcher" }
 pngtastic = { module = "com.github.depsypher:pngtastic", version.ref = "pngtastic" }
 protobuf-javalite = { module = "com.google.protobuf:protobuf-javalite", version.ref = "protoc" }
 protobuf-protoc = { module = "com.google.protobuf:protoc", version.ref = "protoc" }
-quackjs-java = { module = "app.morphe:quackjs-java", version.ref = "quackjs-java" }
+quackjs-java = { module = "io.github.morpheapp:quackjs-java", version.ref = "quackjs-java" }
 smali = { module = "com.github.MorpheApp.smali:smali", version.ref = "smali" }
 
 [plugins]

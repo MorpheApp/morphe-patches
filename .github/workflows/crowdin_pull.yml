@@ -57,8 +57,6 @@ jobs:
 
       # Step 2: Run string checks on the crowdin branch
       - name: Check strings on crowdin
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew checkStringResources
 
       # Step 3: Checkout dev branch to prepare for merging
