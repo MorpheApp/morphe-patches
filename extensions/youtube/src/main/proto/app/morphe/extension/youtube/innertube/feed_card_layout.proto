@@ -669,6 +669,11 @@ message InnertubeCommand {
     SignInEndpoint signInEndpoint = 49706687;
     // Opens the Save to playlist panel of the video.
     AddToPlaylistEndpoint addToPlaylistEndpoint = 69487224;
+    // Opens a panel of the video, such as the comments of the comment button of the cards sent by YouTube.
+    ShowEngagementPanelEndpoint showEngagementPanelEndpoint = 138681778;
+}
+
+message ShowEngagementPanelEndpoint {
 }
 
 message WatchEndpoint {

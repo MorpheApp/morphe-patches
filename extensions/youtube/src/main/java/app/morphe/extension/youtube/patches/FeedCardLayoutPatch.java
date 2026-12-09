@@ -271,9 +271,9 @@ public class FeedCardLayoutPatch {
     private static final Pattern TEMPLATE_SUFFIX_PATTERN = Pattern.compile("(?!-js-)[^|]*");
 
     /**
-     * Title text style of the cards (regular weight).
+     * Title text style of the cards (medium weight), the one of the cards sent by YouTube.
      */
-    private static final int CARD_TITLE_STYLE = 29;
+    private static final int CARD_TITLE_STYLE = 4;
     /**
      * Corner radius of the cards, in dp.
      */
@@ -329,6 +329,11 @@ public class FeedCardLayoutPatch {
     private static final int BUTTON_STYLE_MONO = 9;
     private static final int BUTTON_TYPE_TEXT = 3;
     private static final int BUTTON_SIZE_COMPACT = 2;
+    /**
+     * Size and icon style of the action buttons of the cards sent by YouTube, which draw the bold icons larger.
+     */
+    private static final int ACTION_BUTTON_SIZE = 1;
+    private static final int ACTION_BUTTON_ICON_STYLE = 1;
     private static final int THUMBNAIL_BADGE_STYLE_DEFAULT = 1;
     private static final int THUMBNAIL_BADGE_STYLE_LIVE = 2;
     private static final int THUMBNAIL_PROGRESS_BAR_STYLE_EDGE = 3;
@@ -499,7 +504,7 @@ public class FeedCardLayoutPatch {
     private static final long TEMPLATE_CHECK_INTERVAL_MILLIS = 60_000;
 
     @Nullable
-    private static Icons icons;
+    private static Icons actionButtonIcons;
     /**
      * Whether the elements are converted cards, by the bytes of the converted element, which the list items keep.
      * The arrays are compared by identity.
@@ -794,23 +799,53 @@ public class FeedCardLayoutPatch {
     }
 
     /**
-     * Icons of the action buttons. The bold icons are not available on older versions of the app.
+     * Icons of the action buttons, the bold ones of the cards sent by YouTube.
+     * The bold icons are not available on older versions of the app.
      */
     @SuppressWarnings("ClassCanBeRecord")
     private static final class Icons {
+        final boolean bold;
         final String like;
         final String liked;
         final String comment;
         final String save;
         final String saved;
 
-        Icons(String like, String liked, String comment, String save, String saved) {
+        Icons(boolean bold, String like, String liked, String comment, String save, String saved) {
+            this.bold = bold;
             this.like = like;
             this.liked = liked;
             this.comment = comment;
             this.save = save;
             this.saved = saved;
         }
+    }
+
+    private static Icons getIcons() {
+        if (actionButtonIcons == null) {
+            if (ResourceUtils.getDrawableIdentifier("yt_outline_experimental_thumb_up_black_24") != 0
+                    && ResourceUtils.getDrawableIdentifier("yt_outline_experimental_text_bubble_black_24") != 0
+                    && ResourceUtils.getDrawableIdentifier("yt_outline_experimental_bookmark_black_24") != 0) {
+                actionButtonIcons = new Icons(
+                        true,
+                        "yt_outline_experimental_thumb_up_black_24",
+                        "yt_fill_experimental_thumb_up_black_24",
+                        "yt_outline_experimental_text_bubble_black_24",
+                        "yt_outline_experimental_bookmark_black_24",
+                        "yt_fill_experimental_bookmark_black_24"
+                );
+            } else {
+                actionButtonIcons = new Icons(
+                        false,
+                        "yt_outline_thumb_up_black_24",
+                        "yt_fill_thumb_up_black_24",
+                        "yt_outline_message_bubble_left_black_24",
+                        "yt_outline_bookmark_black_24",
+                        "yt_fill_bookmark_black_24"
+                );
+            }
+        }
+        return actionButtonIcons;
     }
 
     /**
@@ -1163,34 +1198,13 @@ public class FeedCardLayoutPatch {
 
                         InnertubeCommandHolder menuOnTap = InnertubeCommandHolder.parseFrom(data.getMenuOnTap());
                         metadata.setMenuButton(ButtonViewModelHolder.newBuilder()
-                                .setButtonViewModel(button("MORE_VERT", data.getMenuAccessibilityText(), menuOnTap)));
+                                .setButtonViewModel(button("MORE_VERT", data.getMenuAccessibilityText(), menuOnTap,
+                                        false)));
 
                         // The comment button opens the video with the comments, which are opened when the watch page
                         // is loaded, and the save button saves the video to 'Watch later'.
                         if (ACTION_BUTTONS && !isPlaylist) {
-                            if (icons == null) {
-                                // The bold icons are not available on older versions of the app.
-                                if (ResourceUtils.getDrawableIdentifier("yt_delhi_thumbs_up_not_filled_24dp") != 0
-                                        && ResourceUtils.getDrawableIdentifier("yt_delhi_comment_24dp") != 0
-                                        && ResourceUtils.getDrawableIdentifier("yt_delhi_bookmark_not_filled_24dp")
-                                        != 0) {
-                                    icons = new Icons(
-                                            "yt_delhi_thumbs_up_not_filled_24dp",
-                                            "yt_delhi_thumbs_up_filled_24dp",
-                                            "yt_delhi_comment_24dp",
-                                            "yt_delhi_bookmark_not_filled_24dp",
-                                            "yt_delhi_bookmark_filled_24dp"
-                                    );
-                                } else {
-                                    icons = new Icons(
-                                            "yt_outline_thumb_up_black_24",
-                                            "yt_fill_thumb_up_black_24",
-                                            "yt_outline_message_bubble_left_black_24",
-                                            "yt_outline_bookmark_black_24",
-                                            "yt_fill_bookmark_black_24"
-                                    );
-                                }
-                            }
+                            Icons icons = getIcons();
 
                             // The command of the 'Save to Watch later' item of the menu.
                             // Without the item, such as in some menus, the button opens the menu.
@@ -1214,9 +1228,10 @@ public class FeedCardLayoutPatch {
                                             .setLikeButtonViewModel(LikeButtonViewModel.newBuilder()
                                                     .setToggleButtonViewModel(toggleButton(
                                                             button(icons.like, "",
-                                                                    likeCommand(contentId, LIKE_STATUS_LIKE)),
+                                                                    likeCommand(contentId, LIKE_STATUS_LIKE), true),
                                                             button(icons.liked, "",
-                                                                    likeCommand(contentId, LIKE_STATUS_INDIFFERENT))))
+                                                                    likeCommand(contentId, LIKE_STATUS_INDIFFERENT),
+                                                                    true)))
                                                     .setLikeStatusEntityKey(entityKey)
                                                     .setLikeStatusEntity(LikeStatusEntity.newBuilder()
                                                             .setKey(entityKey)
@@ -1226,12 +1241,12 @@ public class FeedCardLayoutPatch {
                                             .setButtonViewModel(button(icons.comment,
                                                     COMMENTS_TITLE.toString()
                                                             + COMMENT_BUTTON_LABEL_MARKER,
-                                                    InnertubeCommandHolder.parseFrom(data.getOnTap()))))
+                                                    InnertubeCommandHolder.parseFrom(data.getOnTap()), true)))
                                     .addActionButtons(ActionButton.newBuilder()
                                             .setAddToPlaylistButtonViewModel(AddToPlaylistButtonViewModel.newBuilder()
                                                     .setToggleButtonViewModel(toggleButton(
-                                                            button(icons.save, "", saveOnTap),
-                                                            button(icons.saved, "", saveOnTap)))
+                                                            button(icons.save, "", saveOnTap, true),
+                                                            button(icons.saved, "", saveOnTap, true)))
                                                     .setAddToPlaylistEntityKey(saveEntityKey)));
                         }
 
@@ -2992,7 +3007,7 @@ public class FeedCardLayoutPatch {
      * the Shorts and the Premium promotion, have no padding and fill the width with the list.
      * They get the padding and the labels of the converted cards, whatever their content type.
      * The cards of an older A/B test already have their padding. Every card gets the style
-     * of the converted cards, see withCardStyle().
+     * of the converted cards, see withCardStyle() and withCardTitleAndIcons().
      *
      * @return The converted card, or null if the card is not changed.
      */
@@ -3007,6 +3022,13 @@ public class FeedCardLayoutPatch {
             model = withStyle.getModel();
             card = model.getLockupModel();
             converted = withStyle;
+        }
+        LockupModel withTitleAndIcons = withCardTitleAndIcons(card);
+        if (withTitleAndIcons != null) {
+            card = withTitleAndIcons;
+            model = model.toBuilder().setLockupModel(card).build();
+            componentType = componentType.toBuilder().setModel(model).build();
+            converted = componentType;
         }
         LockupViewModel lockupViewModel = card.getViewModel().getLockupViewModel();
         RendererContext rendererContext = lockupViewModel.getRendererContext();
@@ -3054,6 +3076,57 @@ public class FeedCardLayoutPatch {
                     .build();
         }
         return converted;
+    }
+
+    /**
+     * The videos and the playlists that YouTube sends as cards get the title style of the converted cards,
+     * and the buttons of the videos get the bold icons of the converted cards, whatever style YouTube sends.
+     * The buttons are found by their type: the like and the save toggle buttons, and the comment button,
+     * which opens the comments panel. The other buttons keep their icons.
+     *
+     * @return The card with the title style and the icons, or null if the card is not changed.
+     */
+    @Nullable
+    private static LockupModel withCardTitleAndIcons(LockupModel card) {
+        LockupViewModel lockupViewModel = card.getViewModel().getLockupViewModel();
+        final int contentType = lockupViewModel.getContentType();
+        if (contentType != LOCKUP_CONTENT_TYPE_VIDEO && contentType != LOCKUP_CONTENT_TYPE_PLAYLIST) {
+            return null;
+        }
+
+        LockupMetadataViewModel metadata = lockupViewModel.getMetadata().getLockupMetadataViewModel();
+        LockupMetadataViewModel.Builder forced = metadata.toBuilder()
+                .setTitleStyle(TextStyle.newBuilder().setStyle(CARD_TITLE_STYLE));
+        if (contentType == LOCKUP_CONTENT_TYPE_VIDEO) {
+            Icons icons = getIcons();
+            for (int i = 0; i < metadata.getActionButtonsCount(); i++) {
+                ActionButton button = metadata.getActionButtons(i);
+                if (button.hasLikeButtonViewModel()) {
+                    LikeButtonViewModel like = button.getLikeButtonViewModel();
+                    forced.setActionButtons(i, button.toBuilder().setLikeButtonViewModel(like.toBuilder()
+                            .setToggleButtonViewModel(withActionIcons(like.getToggleButtonViewModel(),
+                                    icons.like, icons.liked))));
+                } else if (button.hasAddToPlaylistButtonViewModel()) {
+                    AddToPlaylistButtonViewModel save = button.getAddToPlaylistButtonViewModel();
+                    forced.setActionButtons(i, button.toBuilder().setAddToPlaylistButtonViewModel(save.toBuilder()
+                            .setToggleButtonViewModel(withActionIcons(save.getToggleButtonViewModel(),
+                                    icons.save, icons.saved))));
+                } else if (button.getButtonViewModel().getOnTap().getInnertubeCommand()
+                        .hasShowEngagementPanelEndpoint()) {
+                    forced.setActionButtons(i, button.toBuilder().setButtonViewModel(setActionIcon(
+                            button.getButtonViewModel().toBuilder(), icons.comment)));
+                }
+            }
+        }
+        LockupMetadataViewModel forcedMetadata = forced.build();
+        if (forcedMetadata.equals(metadata)) {
+            return null;
+        }
+        return card.toBuilder()
+                .setViewModel(card.getViewModel().toBuilder().setLockupViewModel(lockupViewModel.toBuilder()
+                        .setMetadata(lockupViewModel.getMetadata().toBuilder()
+                                .setLockupMetadataViewModel(forcedMetadata))))
+                .build();
     }
 
     /**
@@ -3256,15 +3329,51 @@ public class FeedCardLayoutPatch {
 
     /**
      * Icon button without a background.
+     *
+     * @param actionButton If it is an action button of a card, such as the like button, see setActionIcon().
      */
-    private static ButtonViewModel button(String iconName, String accessibilityText, InnertubeCommandHolder onTap) {
-        return ButtonViewModel.newBuilder()
-                .setIconName(iconName)
+    private static ButtonViewModel button(String iconName, String accessibilityText, InnertubeCommandHolder onTap,
+                                          boolean actionButton) {
+        ButtonViewModel.Builder button = ButtonViewModel.newBuilder()
                 .setAccessibilityText(accessibilityText)
                 .setOnTap(onTap)
                 .setStyle(BUTTON_STYLE_MONO)
-                .setType(BUTTON_TYPE_TEXT)
-                .setButtonSize(BUTTON_SIZE_COMPACT)
+                .setType(BUTTON_TYPE_TEXT);
+        if (actionButton) {
+            setActionIcon(button, iconName);
+        } else {
+            button.setIconName(iconName).setButtonSize(BUTTON_SIZE_COMPACT);
+        }
+        return button.build();
+    }
+
+    /**
+     * Sets the icon of an action button of a card. The bold icons have the size and the icon style
+     * of the action buttons of the cards sent by YouTube, which draw them larger.
+     */
+    private static ButtonViewModel.Builder setActionIcon(ButtonViewModel.Builder button, String iconName) {
+        button.setIconName(iconName);
+        if (getIcons().bold) {
+            button.setButtonSize(ACTION_BUTTON_SIZE).setIconStyle(ACTION_BUTTON_ICON_STYLE);
+        } else {
+            button.setButtonSize(BUTTON_SIZE_COMPACT).clearIconStyle();
+        }
+        return button;
+    }
+
+    /**
+     * Sets the icons of a toggle button of a card, such as the like button.
+     */
+    private static ToggleButtonViewModelHolder withActionIcons(ToggleButtonViewModelHolder holder,
+                                                               String iconName, String toggledIconName) {
+        ToggleButtonViewModel toggle = holder.getToggleButtonViewModel();
+        return holder.toBuilder().setToggleButtonViewModel(toggle.toBuilder()
+                        .setDefaultButtonViewModel(toggle.getDefaultButtonViewModel().toBuilder()
+                                .setButtonViewModel(setActionIcon(toggle.getDefaultButtonViewModel()
+                                        .getButtonViewModel().toBuilder(), iconName)))
+                        .setToggledButtonViewModel(toggle.getToggledButtonViewModel().toBuilder()
+                                .setButtonViewModel(setActionIcon(toggle.getToggledButtonViewModel()
+                                        .getButtonViewModel().toBuilder(), toggledIconName))))
                 .build();
     }
 
