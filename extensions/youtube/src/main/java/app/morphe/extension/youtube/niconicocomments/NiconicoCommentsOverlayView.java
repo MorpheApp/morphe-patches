@@ -54,6 +54,8 @@ final class NiconicoCommentsOverlayView extends View {
      */
     private static final int PIP_MIN_FONT_SIZE_SP = 10;
     private static final int MEMBERSHIP_COLOR = Color.rgb(43, 166, 64);
+    /** Text darker than this has a white outline instead of a black one. */
+    private static final int DARK_TEXT_MAX_LUMINANCE = 64;
     private static final long EMOJI_PREFETCH_MS = 1_000;
     private static final int EMOJI_CONNECT_TIMEOUT_MS = 5_000;
     private static final int EMOJI_READ_TIMEOUT_MS = 10_000;
@@ -189,38 +191,16 @@ final class NiconicoCommentsOverlayView extends View {
     }
 
     /**
-     * Parses a #RRGGBB or #AARRGGBB hex color into an opaque ARGB color, or returns {@code fallbackColor}
-     * if the input is not a valid hex color. Opacity is controlled separately by the opacity setting.
-     */
-    static int parseFontColor(@Nullable String hexColor, int fallbackColor) {
-        if (hexColor == null) {
-            return fallbackColor;
-        }
-        String trimmed = hexColor.trim();
-        if (trimmed.startsWith("#")) {
-            trimmed = trimmed.substring(1);
-        }
-        if (trimmed.length() != 6 && trimmed.length() != 8) {
-            return fallbackColor;
-        }
-        try {
-            long parsed = Long.parseLong(trimmed, 16);
-            return 0xFF000000 | (int) (parsed & 0xFFFFFF);
-        } catch (NumberFormatException ex) {
-            return fallbackColor;
-        }
-    }
-
-    /**
      * Uses a white outline for very dark text colors so they stay readable over dark video scenes,
      * and a black outline otherwise.
      */
     static int strokeColorFor(int color) {
-        int r = (color >> 16) & 0xFF;
-        int g = (color >> 8) & 0xFF;
-        int b = color & 0xFF;
-        int luminance = (299 * r + 587 * g + 114 * b) / 1000;
-        return luminance < 64 ? 0xFFFFFFFF : 0xFF000000;
+        final int r = (color >> 16) & 0xFF;
+        final int g = (color >> 8) & 0xFF;
+        final int b = color & 0xFF;
+        // Perceived brightness (ITU-R BT.601 weights), from 0 to 255.
+        final int luminance = (299 * r + 587 * g + 114 * b) / 1000;
+        return luminance < DARK_TEXT_MAX_LUMINANCE ? Color.WHITE : Color.BLACK;
     }
 
     void setCommentOpacityPercent(int nextOpacityPercent) {
@@ -509,6 +489,7 @@ final class NiconicoCommentsOverlayView extends View {
     protected void onWindowVisibilityChanged(int visibility) {
         super.onWindowVisibilityChanged(visibility);
         if (visibility == VISIBLE) {
+            // Applies the settings changed while the settings were open.
             NiconicoCommentsController.updateViewState();
         }
     }

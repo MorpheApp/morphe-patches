@@ -13,6 +13,7 @@ package app.morphe.extension.youtube.niconicocomments;
 
 import android.app.Activity;
 import android.content.res.Configuration;
+import android.graphics.Color;
 import android.os.SystemClock;
 import android.view.View;
 import android.view.ViewGroup;
@@ -24,6 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Consumer;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
@@ -68,7 +70,6 @@ public final class NiconicoCommentsController {
         }
     }
 
-    private static final int DEFAULT_FONT_COLOR = 0xFFFFFFFF;
     private static final long SEEK_THRESHOLD_MS = 12_000;
     private static final Object SOURCE_LOCK = new Object();
     private static final Object VIDEO_CLOCK_LOCK = new Object();
@@ -82,6 +83,7 @@ public final class NiconicoCommentsController {
     private static WeakReference<ViewGroup> overlayRootRef = new WeakReference<>(null);
     private static WeakReference<NiconicoCommentsOverlayView> overlayViewRef = new WeakReference<>(null);
 
+    /** Increased when the comments are cleared, so comments still being filtered or translated are dropped. */
     private static final AtomicInteger commentGeneration = new AtomicInteger();
     private static volatile String currentVideoId = "";
     private static volatile PlayerType playerType = PlayerType.NONE;
@@ -89,8 +91,9 @@ public final class NiconicoCommentsController {
     private static volatile boolean videoPlaying;
     // Main thread only.
     private static boolean observersRegistered;
-    private static boolean hasSourceConfigHash;
-    private static int lastSourceConfigHash;
+    /** Settings that change the comments the chat source loads, or null before the first view update. */
+    @Nullable
+    private static Integer sourceConfigHash;
 
     // Guarded by VIDEO_CLOCK_LOCK.
     private static long sampledVideoTimeMs = -1;
@@ -124,21 +127,17 @@ public final class NiconicoCommentsController {
                 return;
             }
 
+            // Comments of an earlier generation were loaded before the comments were cleared.
             final int generation = commentGeneration.get();
+            Consumer<List<NiconicoComment>> addComments = readyComments -> view.post(() -> {
+                if (generation == commentGeneration.get() && isAcceptingComments(videoId, liveSpreadWindowMs)) {
+                    view.addComments(readyComments, liveSpreadWindowMs);
+                }
+            });
             if (Settings.NICONICO_COMMENTS_TRANSLATE.get()) {
-                NiconicoCommentTranslator.translateBatchAsync(shownComments, translatedComments -> view.post(() -> {
-                    if (generation == commentGeneration.get()
-                            && isAcceptingComments(videoId, liveSpreadWindowMs)) {
-                        view.addComments(translatedComments, liveSpreadWindowMs);
-                    }
-                }));
+                NiconicoCommentTranslator.translateBatchAsync(shownComments, addComments);
             } else {
-                view.post(() -> {
-                    if (generation == commentGeneration.get()
-                            && isAcceptingComments(videoId, liveSpreadWindowMs)) {
-                        view.addComments(shownComments, liveSpreadWindowMs);
-                    }
-                });
+                addComments.accept(shownComments);
             }
         }
 
@@ -466,29 +465,27 @@ public final class NiconicoCommentsController {
                 && isPlayerShowingComments() && !currentVideoId.isEmpty());
         view.setVideoPlaying(videoPlaying);
 
-        final int nextSourceConfigHash = sourceConfigHash();
-        if (hasSourceConfigHash && nextSourceConfigHash != lastSourceConfigHash) {
-            lastSourceConfigHash = nextSourceConfigHash;
+        // Loaded comments have the previous filter and translation, so the chat is loaded again.
+        final int nextSourceConfigHash = getSourceConfigHash();
+        final boolean sourceConfigChanged = sourceConfigHash != null && sourceConfigHash != nextSourceConfigHash;
+        sourceConfigHash = nextSourceConfigHash;
+        if (sourceConfigChanged) {
             restartChatSource(view);
-        } else {
-            lastSourceConfigHash = nextSourceConfigHash;
-            hasSourceConfigHash = true;
         }
     }
 
     private static int getFontColor() {
-        String raw = Settings.NICONICO_COMMENTS_FONT_COLOR.get();
-        int parsed = NiconicoCommentsOverlayView.parseFontColor(raw, 0);
-        if (parsed != 0) {
-            return parsed;
+        try {
+            // Opacity has its own setting.
+            return Color.parseColor(Settings.NICONICO_COMMENTS_FONT_COLOR.get()) | 0xFF000000;
+        } catch (IllegalArgumentException ex) {
+            Logger.printException(() -> "Invalid comment font color", ex);
+            Settings.NICONICO_COMMENTS_FONT_COLOR.resetToDefault();
+            return Color.parseColor(Settings.NICONICO_COMMENTS_FONT_COLOR.defaultValue);
         }
-        Logger.printInfo(() -> "Invalid Niconico comment font color: " + raw);
-        Settings.NICONICO_COMMENTS_FONT_COLOR.resetToDefault();
-        return NiconicoCommentsOverlayView.parseFontColor(
-                Settings.NICONICO_COMMENTS_FONT_COLOR.defaultValue, DEFAULT_FONT_COLOR);
     }
 
-    private static int sourceConfigHash() {
+    private static int getSourceConfigHash() {
         return Objects.hash(
                 Settings.NICONICO_COMMENTS_FILTER.get(),
                 Settings.NICONICO_COMMENTS_TRANSLATE.get(),

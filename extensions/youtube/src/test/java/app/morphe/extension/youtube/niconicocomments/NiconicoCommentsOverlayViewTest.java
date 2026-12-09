@@ -28,18 +28,6 @@ public class NiconicoCommentsOverlayViewTest {
     }
 
     @Test
-    public void parsesValidHexFontColorsAndFallsBackOnInvalid() {
-        assertEquals(0xFFFFFFFF, NiconicoCommentsOverlayView.parseFontColor("#FFFFFF", 0));
-        assertEquals(0xFF38BDF8, NiconicoCommentsOverlayView.parseFontColor("#38bdf8", 0));
-        assertEquals(0xFF00FF00, NiconicoCommentsOverlayView.parseFontColor("00FF00", 0));
-        // Alpha is stripped so opacity stays controlled by the opacity slider.
-        assertEquals(0xFF123456, NiconicoCommentsOverlayView.parseFontColor("#00123456", 0));
-        assertEquals(0, NiconicoCommentsOverlayView.parseFontColor("#FFF", 0));
-        assertEquals(0, NiconicoCommentsOverlayView.parseFontColor("not-a-color", 0));
-        assertEquals(0, NiconicoCommentsOverlayView.parseFontColor(null, 0));
-    }
-
-    @Test
     public void choosesContrastingStrokeColor() {
         assertEquals(0xFF000000, NiconicoCommentsOverlayView.strokeColorFor(0xFFFFFFFF));
         assertEquals(0xFF000000, NiconicoCommentsOverlayView.strokeColorFor(0xFFFFEE00));

@@ -7,6 +7,8 @@
 
 package app.morphe.extension.youtube.niconicocomments;
 
+import androidx.annotation.Nullable;
+
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
@@ -43,30 +45,15 @@ final class NiconicoCommentFilter {
     /**
      * Removes custom and Unicode emojis from a comment, returning null if no text remains.
      */
+    @Nullable
     static NiconicoComment toTextOnly(NiconicoComment comment) {
-        StringBuilder text = new StringBuilder();
-        for (NiconicoComment.Segment segment : comment.segments()) {
-            if (segment.isEmoji()) {
-                if (text.length() > 0) {
-                    text.append(' ');
-                }
-                continue;
-            }
-            String stripped = stripUnicodeEmojis(segment.text);
-            if (!stripped.isEmpty()) {
-                if (text.length() > 0) {
-                    text.append(' ');
-                }
-                text.append(stripped);
-            }
-        }
-        String cleaned = collapseWhitespace(text);
-        if (cleaned.isEmpty()) {
+        String text = stripUnicodeEmojis(getText(comment));
+        if (text.isEmpty()) {
             return null;
         }
         return new NiconicoComment(
                 comment.id(),
-                cleaned,
+                text,
                 comment.membership(),
                 comment.backgroundColor(),
                 comment.videoOffsetMs()
@@ -78,54 +65,51 @@ final class NiconicoCommentFilter {
      */
     static boolean isEmojiOnly(NiconicoComment comment) {
         boolean hasEmoji = false;
+        final boolean[] foundEmoji = new boolean[1];
         for (NiconicoComment.Segment segment : comment.segments()) {
             if (segment.isEmoji()) {
                 hasEmoji = true;
-                continue;
-            }
-            String text = segment.text;
-            final int length = text.length();
-            for (int i = 0; i < length; ) {
-                final int keycapEnd = keycapSequenceEnd(text, i);
-                if (keycapEnd > i) {
-                    hasEmoji = true;
-                    i = keycapEnd;
-                    continue;
-                }
-                final int cp = text.codePointAt(i);
-                final int next = i + Character.charCount(cp);
-                if (isEmojiPresentationSymbol(cp, text, next)) {
-                    hasEmoji = true;
-                    i = next + 1;
-                    continue;
-                }
-                if (isEmojiModifierOrJoiner(cp)) {
-                    i = next;
-                    continue;
-                }
-                if (isBaseEmoji(cp)) {
-                    hasEmoji = true;
-                    i = next;
-                    continue;
-                }
-                if (!Character.isWhitespace(cp)) {
-                    return false;
-                }
-                i = next;
+            } else if (removeEmojis(segment.text, foundEmoji).isEmpty()) {
+                hasEmoji |= foundEmoji[0];
+            } else {
+                return false;
             }
         }
         return hasEmoji;
     }
 
     /**
+     * @return The text of the comment with whitespace collapsed, and a space in place of each custom emoji.
+     */
+    static String getText(NiconicoComment comment) {
+        StringBuilder text = new StringBuilder();
+        for (NiconicoComment.Segment segment : comment.segments()) {
+            text.append(segment.isEmoji() ? " " : segment.text);
+        }
+        return collapseWhitespace(text);
+    }
+
+    /**
      * Removes Unicode emojis and their modifiers/joiners from plain text.
      */
     static String stripUnicodeEmojis(String text) {
+        return removeEmojis(text, null);
+    }
+
+    /**
+     * @param foundEmoji If not null, its first element is set to whether the text has an emoji.
+     *                   Modifiers and joiners alone are not emojis.
+     * @return The text with each emoji replaced by a space, modifiers and joiners removed,
+     *         and whitespace collapsed.
+     */
+    private static String removeEmojis(String text, @Nullable boolean[] foundEmoji) {
+        boolean hasEmoji = false;
         final int length = text.length();
         StringBuilder out = new StringBuilder(length);
         for (int i = 0; i < length; ) {
             final int keycapEnd = keycapSequenceEnd(text, i);
             if (keycapEnd > i) {
+                hasEmoji = true;
                 out.append(' ');
                 i = keycapEnd;
                 continue;
@@ -133,26 +117,27 @@ final class NiconicoCommentFilter {
             final int cp = text.codePointAt(i);
             final int next = i + Character.charCount(cp);
             if (isEmojiPresentationSymbol(cp, text, next)) {
+                hasEmoji = true;
                 out.append(' ');
                 i = next + 1;
-                continue;
-            }
-            if (isEmojiModifierOrJoiner(cp)) {
+            } else if (isEmojiModifierOrJoiner(cp)) {
                 i = next;
-                continue;
-            }
-            if (isBaseEmoji(cp)) {
+            } else if (isBaseEmoji(cp)) {
+                hasEmoji = true;
                 out.append(' ');
                 i = next;
-                continue;
+            } else {
+                out.appendCodePoint(cp);
+                i = next;
             }
-            out.appendCodePoint(cp);
-            i = next;
+        }
+        if (foundEmoji != null) {
+            foundEmoji[0] = hasEmoji;
         }
         return collapseWhitespace(out);
     }
 
-    static String collapseWhitespace(CharSequence text) {
+    private static String collapseWhitespace(CharSequence text) {
         return WHITESPACE_RUN.matcher(text).replaceAll(" ").trim();
     }
 

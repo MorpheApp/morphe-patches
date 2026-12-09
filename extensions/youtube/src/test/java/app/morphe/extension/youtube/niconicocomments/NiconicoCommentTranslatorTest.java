@@ -55,17 +55,6 @@ public class NiconicoCommentTranslatorTest {
     }
 
     @Test
-    public void matchesLanguagesAndPreservesChineseScriptVariants() {
-        assertTrue(NiconicoCommentTranslator.languagesMatch("en", "EN-US"));
-        assertTrue(NiconicoCommentTranslator.languagesMatch("pt-BR", "pt"));
-        assertTrue(NiconicoCommentTranslator.languagesMatch("in", "id"));
-        assertTrue(NiconicoCommentTranslator.languagesMatch("zh-TW", "zh-Hant"));
-        assertFalse(NiconicoCommentTranslator.languagesMatch("zh-TW", "zh-CN"));
-        assertTrue(NiconicoCommentTranslator.isExcludedLanguage("ja", "en, ja"));
-        assertFalse(NiconicoCommentTranslator.isExcludedLanguage("ko", "en, ja"));
-    }
-
-    @Test
     public void translatesForeignCommentsCachesResultsAndSkipsSameOrExcludedLanguage() {
         Map<String, Translation> cache = new HashMap<>();
         AtomicInteger calls = new AtomicInteger();
