@@ -1,0 +1,311 @@
+package app.morphe.extension.music.patches.askmusic;
+
+import android.animation.ValueAnimator;
+import android.content.Context;
+import android.graphics.Canvas;
+import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.LinearGradient;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.Path;
+import android.graphics.PixelFormat;
+import android.graphics.RadialGradient;
+import android.graphics.Rect;
+import android.graphics.RectF;
+import android.graphics.Shader;
+import android.graphics.SweepGradient;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+import android.view.animation.LinearInterpolator;
+
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+public final class AskMusicGlowViews {
+
+    private AskMusicGlowViews() {}
+
+    /**
+     * Animated deep purple & pink aura glow background for the chat window.
+     */
+    public static final class AuraGlowBackgroundDrawable extends Drawable {
+        private final Paint basePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint purplePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint pinkPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint borderPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Matrix matrix1 = new Matrix();
+        private final Matrix matrix2 = new Matrix();
+        private final RectF rectF = new RectF();
+        private final float cornerRadiusPx;
+        private final ValueAnimator animator;
+
+        private RadialGradient purpleShader;
+        private RadialGradient pinkShader;
+        private int cachedW = -1;
+        private int cachedH = -1;
+        private float phase = 0f;
+
+        public AuraGlowBackgroundDrawable(Context context, int cornerRadiusDp) {
+            float density = context.getResources().getDisplayMetrics().density;
+            this.cornerRadiusPx = cornerRadiusDp * density;
+
+            basePaint.setColor(Color.parseColor("#0B0A10"));
+            borderPaint.setStyle(Paint.Style.STROKE);
+            borderPaint.setStrokeWidth(1.2f * density);
+            borderPaint.setColor(Color.parseColor("#44A855F7"));
+
+            animator = ValueAnimator.ofFloat(0f, 1f);
+            animator.setDuration(7000);
+            animator.setRepeatCount(ValueAnimator.INFINITE);
+            animator.setRepeatMode(ValueAnimator.REVERSE);
+            animator.setInterpolator(new LinearInterpolator());
+            animator.addUpdateListener(a -> {
+                phase = (float) a.getAnimatedValue();
+                invalidateSelf();
+            });
+            animator.start();
+        }
+
+        @Override
+        public void draw(@NonNull Canvas canvas) {
+            Rect b = getBounds();
+            int w = b.width();
+            int h = b.height();
+            if (w <= 0 || h <= 0) return;
+
+            if (w != cachedW || h != cachedH) {
+                cachedW = w;
+                cachedH = h;
+                float r = Math.max(w, h) * 0.65f;
+                purpleShader = new RadialGradient(
+                        0f, 0f, r,
+                        new int[]{Color.parseColor("#555B21B6"), Color.parseColor("#227C3AED"), Color.TRANSPARENT},
+                        new float[]{0f, 0.48f, 1f},
+                        Shader.TileMode.CLAMP);
+                pinkShader = new RadialGradient(
+                        0f, 0f, r * 0.9f,
+                        new int[]{Color.parseColor("#4CDB2777"), Color.parseColor("#1EF472B6"), Color.TRANSPARENT},
+                        new float[]{0f, 0.45f, 1f},
+                        Shader.TileMode.CLAMP);
+                purplePaint.setShader(purpleShader);
+                pinkPaint.setShader(pinkShader);
+            }
+
+            rectF.set(b);
+            int save = canvas.save();
+            Path clip = new Path();
+            clip.addRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, Path.Direction.CW);
+            canvas.clipPath(clip);
+
+            canvas.drawRect(rectF, basePaint);
+
+            double angle = phase * Math.PI * 2.0;
+            float px = (float) (w * (0.28 + 0.30 * Math.sin(angle)));
+            float py = (float) (h * (0.18 + 0.16 * Math.cos(angle)));
+            matrix1.setTranslate(px, py);
+            purpleShader.setLocalMatrix(matrix1);
+            canvas.drawRect(rectF, purplePaint);
+
+            float kx = (float) (w * (0.75 - 0.30 * Math.sin(angle)));
+            float ky = (float) (h * (0.82 - 0.18 * Math.cos(angle)));
+            matrix2.setTranslate(kx, ky);
+            pinkShader.setLocalMatrix(matrix2);
+            canvas.drawRect(rectF, pinkPaint);
+
+            canvas.restoreToCount(save);
+            canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, borderPaint);
+        }
+
+        public void stop() {
+            animator.cancel();
+        }
+
+        @Override public void setAlpha(int alpha) {}
+        @Override public void setColorFilter(@Nullable ColorFilter colorFilter) {}
+        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
+    }
+
+    /**
+     * Animated purple-pink glowing border for the floating "Ask Gemini" input pill.
+     */
+    public static final class GlowingPillDrawable extends Drawable {
+        private final Paint fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint borderPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Matrix matrix = new Matrix();
+        private final RectF rectF = new RectF();
+        private final float radiusPx;
+        private final float strokePx;
+        private final ValueAnimator animator;
+
+        private SweepGradient sweepShader;
+        private int cachedW = -1;
+        private int cachedH = -1;
+        private float angleDeg = 0f;
+
+        public GlowingPillDrawable(Context context, int radiusDp) {
+            float density = context.getResources().getDisplayMetrics().density;
+            this.radiusPx = radiusDp * density;
+            this.strokePx = 1.6f * density;
+
+            fillPaint.setColor(Color.parseColor("#181622"));
+            borderPaint.setStyle(Paint.Style.STROKE);
+            borderPaint.setStrokeWidth(strokePx);
+
+            animator = ValueAnimator.ofFloat(0f, 360f);
+            animator.setDuration(4200);
+            animator.setRepeatCount(ValueAnimator.INFINITE);
+            animator.setInterpolator(new LinearInterpolator());
+            animator.addUpdateListener(a -> {
+                angleDeg = (float) a.getAnimatedValue();
+                invalidateSelf();
+            });
+            animator.start();
+        }
+
+        @Override
+        public void draw(@NonNull Canvas canvas) {
+            Rect b = getBounds();
+            int w = b.width();
+            int h = b.height();
+            if (w <= 0 || h <= 0) return;
+
+            float cx = w / 2f;
+            float cy = h / 2f;
+            if (w != cachedW || h != cachedH) {
+                cachedW = w;
+                cachedH = h;
+                sweepShader = new SweepGradient(
+                        cx, cy,
+                        new int[]{
+                                Color.parseColor("#9333EA"),
+                                Color.parseColor("#EC4899"),
+                                Color.parseColor("#C084FC"),
+                                Color.parseColor("#DB2777"),
+                                Color.parseColor("#9333EA")
+                        },
+                        null);
+                borderPaint.setShader(sweepShader);
+            }
+
+            matrix.setRotate(angleDeg, cx, cy);
+            sweepShader.setLocalMatrix(matrix);
+
+            float inset = strokePx / 2f;
+            rectF.set(b.left + inset, b.top + inset, b.right - inset, b.bottom - inset);
+            canvas.drawRoundRect(rectF, radiusPx, radiusPx, fillPaint);
+            canvas.drawRoundRect(rectF, radiusPx, radiusPx, borderPaint);
+        }
+
+        public void stop() {
+            animator.cancel();
+        }
+
+        @Override public void setAlpha(int alpha) {}
+        @Override public void setColorFilter(@Nullable ColorFilter colorFilter) {}
+        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
+    }
+
+    /**
+     * Gemini thinking animation: glowing purple-pink aura with spinning & twinkling stars.
+     */
+    public static final class GeminiThinkingView extends View {
+        private final Paint glowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint mainStarPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint miniStarPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Path starPath = new Path();
+        private ValueAnimator animator;
+        private float progress = 0f;
+
+        public GeminiThinkingView(Context context) {
+            super(context);
+            mainStarPaint.setStyle(Paint.Style.FILL);
+            miniStarPaint.setStyle(Paint.Style.FILL);
+        }
+
+        @Override
+        protected void onAttachedToWindow() {
+            super.onAttachedToWindow();
+            if (animator == null) {
+                animator = ValueAnimator.ofFloat(0f, 1f);
+                animator.setDuration(2400);
+                animator.setRepeatCount(ValueAnimator.INFINITE);
+                animator.setInterpolator(new LinearInterpolator());
+                animator.addUpdateListener(a -> {
+                    progress = (float) a.getAnimatedValue();
+                    invalidate();
+                });
+                animator.start();
+            }
+        }
+
+        @Override
+        protected void onDetachedFromWindow() {
+            super.onDetachedFromWindow();
+            if (animator != null) {
+                animator.cancel();
+                animator = null;
+            }
+        }
+
+        @Override
+        protected void onDraw(@NonNull Canvas canvas) {
+            int w = getWidth();
+            int h = getHeight();
+            if (w <= 0 || h <= 0) return;
+
+            float cx = w / 2f;
+            float cy = h / 2f;
+            float baseR = Math.min(w, h) * 0.45f;
+            double rad = progress * Math.PI * 2.0;
+
+            // Pulsing purple-pink aura
+            float glowRadius = baseR * (0.95f + 0.15f * (float) Math.sin(rad * 2.0));
+            glowPaint.setShader(new RadialGradient(
+                    cx, cy, glowRadius,
+                    new int[]{Color.parseColor("#88EC4899"), Color.parseColor("#559333EA"), Color.TRANSPARENT},
+                    new float[]{0f, 0.55f, 1f},
+                    Shader.TileMode.CLAMP));
+            canvas.drawCircle(cx, cy, glowRadius, glowPaint);
+
+            // Rotating central Gemini 4-point star
+            float mainR = baseR * (0.48f + 0.08f * (float) Math.sin(rad * 2.0));
+            mainStarPaint.setShader(new LinearGradient(
+                    cx - mainR, cy - mainR, cx + mainR, cy + mainR,
+                    Color.parseColor("#C084FC"), Color.parseColor("#F472B6"),
+                    Shader.TileMode.CLAMP));
+
+            canvas.save();
+            canvas.rotate(progress * 360f, cx, cy);
+            drawSparkle(canvas, cx, cy, mainR, mainStarPaint);
+            canvas.restore();
+
+            // 3 orbiting twinkling mini-stars
+            for (int i = 0; i < 3; i++) {
+                double orbitAngle = rad + (i * (Math.PI * 2.0 / 3.0));
+                float ox = cx + (float) Math.cos(orbitAngle) * (baseR * 0.72f);
+                float oy = cy + (float) Math.sin(orbitAngle) * (baseR * 0.72f);
+                float twinkle = 0.45f + 0.55f * (float) Math.abs(Math.sin(rad * 2.0 + i));
+                miniStarPaint.setColor(i % 2 == 0 ? Color.parseColor("#F472B6") : Color.parseColor("#C084FC"));
+                miniStarPaint.setAlpha((int) (255 * twinkle));
+
+                canvas.save();
+                canvas.rotate(-progress * 360f, ox, oy);
+                drawSparkle(canvas, ox, oy, baseR * 0.18f * (0.7f + 0.5f * twinkle), miniStarPaint);
+                canvas.restore();
+            }
+        }
+
+        private void drawSparkle(Canvas canvas, float cx, float cy, float r, Paint paint) {
+            float inner = r * 0.24f;
+            starPath.reset();
+            starPath.moveTo(cx, cy - r);
+            starPath.quadTo(cx + inner, cy - inner, cx + r, cy);
+            starPath.quadTo(cx + inner, cy + inner, cx, cy + r);
+            starPath.quadTo(cx - inner, cy + inner, cx - r, cy);
+            starPath.quadTo(cx - inner, cy - inner, cx, cy - r);
+            starPath.close();
+            canvas.drawPath(starPath, paint);
+        }
+    }
+}
