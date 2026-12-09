@@ -26,8 +26,10 @@ import android.widget.ImageView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.youtube.settings.Settings;
 
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -58,37 +60,46 @@ public final class PlayPauseIcons {
     private static final int DESCRIPTION_REPLAY =
             ResourceUtils.getIdentifier(ResourceType.STRING, "accessibility_replay");
 
+    // The app icons are kept when no style is selected.
+    private static final boolean STYLED = Settings.PLAYER_ICON_STYLE.get() != PlayerIcons.Style.AUTO;
+
     /**
      * Injection point. Called after the app has set the icon and the content description of a new state.
      */
     public static void onStateChanged(ImageView view) {
-        Drawable original = view.getDrawable();
-        CharSequence description = view.getContentDescription();
-        if (original == null || description == null) return;
+        if (!STYLED) return;
 
-        // The content description is the only part of the state that is the same on every target.
-        Context context = view.getContext();
-        final String toName;
-        final String fromName;
-        if (TextUtils.equals(description, context.getText(DESCRIPTION_PLAY))) {
-            toName = PLAY;
-            fromName = PAUSE;
-        } else if (TextUtils.equals(description, context.getText(DESCRIPTION_PAUSE))) {
-            toName = PAUSE;
-            fromName = PLAY;
-        } else if (TextUtils.equals(description, context.getText(DESCRIPTION_REPLAY))) {
-            toName = REPLAY;
-            fromName = null;
-        } else {
-            return;
+        try {
+            Drawable original = view.getDrawable();
+            CharSequence description = view.getContentDescription();
+            if (original == null || description == null) return;
+
+            // The content description is the only part of the state that is the same on every target.
+            Context context = view.getContext();
+            final String toName;
+            final String fromName;
+            if (TextUtils.equals(description, context.getText(DESCRIPTION_PLAY))) {
+                toName = PLAY;
+                fromName = PAUSE;
+            } else if (TextUtils.equals(description, context.getText(DESCRIPTION_PAUSE))) {
+                toName = PAUSE;
+                fromName = PLAY;
+            } else if (TextUtils.equals(description, context.getText(DESCRIPTION_REPLAY))) {
+                toName = REPLAY;
+                fromName = null;
+            } else {
+                return;
+            }
+
+            // The app morphs the icon only between play and pause. Its animation starts on the next frame,
+            // so whether it runs cannot be read from the drawable yet.
+            final String lastState = lastStates.put(view, toName);
+            final boolean morphing = fromName != null && fromName.equals(lastState);
+            Drawable styled = icon(original, morphing ? fromName : null, toName);
+            if (styled != original) view.setImageDrawable(styled);
+        } catch (Exception ex) {
+            Logger.printException(() -> "onStateChanged failure", ex);
         }
-
-        // The app morphs the icon only between play and pause. Its animation starts on the next frame,
-        // so whether it runs cannot be read from the drawable yet.
-        final String lastState = lastStates.put(view, toName);
-        final boolean morphing = fromName != null && fromName.equals(lastState);
-        Drawable styled = icon(original, morphing ? fromName : null, toName);
-        if (styled != original) view.setImageDrawable(styled);
     }
 
     /**

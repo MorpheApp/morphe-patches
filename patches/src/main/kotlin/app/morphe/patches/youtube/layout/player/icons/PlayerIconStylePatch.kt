@@ -11,7 +11,6 @@ package app.morphe.patches.youtube.layout.player.icons
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.decode
@@ -40,7 +39,6 @@ import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
 import app.morphe.util.findInstructionIndicesReversed
 import app.morphe.util.fiveRegisters
-import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.inputStreamFromBundledResource
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
@@ -456,22 +454,11 @@ private val playerButtonIconStylePatch = patch {
         PlayerCaptionsButtonFingerprint.classDef.hookIconsSetFromCode()
         mutableClassDefBy(MDX_ENTRY_POINT_BUTTON_CLASS).hookIconsSetFromCode()
 
-        PlayPauseButtonStateFingerprint.method.apply {
-            // Every branch ends by storing the new state, once the icon and its content description are set.
-            // Older targets set the icon here and newer ones in a helper, so this one point covers both.
-            val stateIndex = indexOfFirstInstructionReversedOrThrow {
-                opcode == Opcode.IPUT_OBJECT &&
-                        getReference<FieldReference>()?.type == parameterTypes.first().toString()
-            }
-            val imageViewField = instructions.firstNotNullOfOrNull { instruction ->
-                if (instruction.opcode != Opcode.IGET_OBJECT) return@firstNotNullOfOrNull null
-                instruction.getReference<FieldReference>()?.takeIf {
-                    it.definingClass == definingClass && it.type == "Landroid/widget/ImageView;"
-                }
-            } ?: throw PatchException("Could not find the play button field")
-
-            addInstructionsAtControlFlowLabel(
-                stateIndex,
+        PlayPauseButtonStateFingerprint.let {
+            val imageViewField = it.instructionMatches.first().instruction.getReference<FieldReference>()
+            // Older targets set the icon here and newer ones in a helper, so storing the state covers both.
+            it.method.addInstructionsAtControlFlowLabel(
+                it.instructionMatches.last().index,
                 """
                     iget-object t0, p0, $imageViewField
                     invoke-static { t0 }, $EXTENSION_PLAY_PAUSE_ICONS->onStateChanged(Landroid/widget/ImageView;)V
