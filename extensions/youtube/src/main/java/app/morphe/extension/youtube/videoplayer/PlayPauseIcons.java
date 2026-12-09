@@ -16,7 +16,6 @@ import android.graphics.ColorFilter;
 import android.graphics.PixelFormat;
 import android.graphics.PorterDuff;
 import android.graphics.Rect;
-import android.graphics.drawable.Animatable;
 import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
 import android.text.TextUtils;
@@ -29,6 +28,9 @@ import androidx.annotation.Nullable;
 
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
+
+import java.util.Map;
+import java.util.WeakHashMap;
 
 /**
  * Applies the player icon style to the app's play, pause and replay button, and to the minimal miniplayer.
@@ -45,6 +47,9 @@ public final class PlayPauseIcons {
 
     private PlayPauseIcons() {
     }
+
+    // The last state of each play button, the button itself does not keep it.
+    private static final Map<ImageView, String> lastStates = new WeakHashMap<>();
 
     private static final int DESCRIPTION_PLAY =
             ResourceUtils.getIdentifier(ResourceType.STRING, "accessibility_play");
@@ -78,8 +83,10 @@ public final class PlayPauseIcons {
             return;
         }
 
-        // The still icon can be the morph animation that was not started, only a running one is a state change.
-        final boolean morphing = original instanceof Animatable animatable && animatable.isRunning();
+        // The app morphs the icon only between play and pause. Its animation starts on the next frame,
+        // so whether it runs cannot be read from the drawable yet.
+        final String lastState = lastStates.put(view, toName);
+        final boolean morphing = fromName != null && fromName.equals(lastState);
         Drawable styled = icon(original, morphing ? fromName : null, toName);
         if (styled != original) view.setImageDrawable(styled);
     }
