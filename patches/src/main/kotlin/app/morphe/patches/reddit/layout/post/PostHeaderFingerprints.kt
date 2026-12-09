@@ -200,6 +200,12 @@ internal object CompactPostHeaderContentFingerprint : Fingerprint(
     returnType = "Ljava/lang/Object;",
     parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;", "Ljava/lang/Object;"),
     filters = listOf(
+        // Label of the header.
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = { MetadataHeaderElementLabelFingerprint.originalMethod.returnType }
+        ),
         methodCall(reference = { CompactPostHeaderWebsiteFingerprint.originalMethod })
     )
 )
@@ -226,13 +232,10 @@ internal class ModRoleIndicatorsToStringFingerprint(toStringFingerprint: Fingerp
  * Constructor of the data of a post header in the feeds, which sets the mod and admin badges
  * of the author.
  */
-internal class ModRoleIndicatorsConstructorFingerprint(
-    toStringFingerprint: Fingerprint,
-    badgesField: () -> FieldReference
-) : Fingerprint(
-    classFingerprint = toStringFingerprint,
+internal class ModRoleIndicatorsConstructorFingerprint(badgesField: FieldReference) : Fingerprint(
+    definingClass = badgesField.definingClass,
     name = "<init>",
     filters = listOf(
-        fieldAccess(reference = badgesField, opcodes = listOf(Opcode.IPUT_OBJECT))
+        fieldAccess(badgesField, Opcode.IPUT_OBJECT)
     )
 )

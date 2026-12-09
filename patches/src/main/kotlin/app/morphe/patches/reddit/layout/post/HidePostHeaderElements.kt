@@ -13,7 +13,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.smali.ExternalLabel
@@ -91,11 +90,10 @@ internal fun hidePostHeaderElements() {
  */
 private fun hideModRoleIndicators(toStringFingerprint: Fingerprint) {
     // The field that toString shows after the name of the badges.
-    val badgesFingerprint = ModRoleIndicatorsToStringFingerprint(toStringFingerprint)
+    val badgesField = ModRoleIndicatorsToStringFingerprint(toStringFingerprint)
+        .instructionMatches.last().fieldReference
 
-    ModRoleIndicatorsConstructorFingerprint(toStringFingerprint) {
-        badgesFingerprint.instructionMatches.last().fieldReference
-    }.let {
+    ModRoleIndicatorsConstructorFingerprint(badgesField).let {
         val badgesMatch = it.instructionMatches.first()
         val register = badgesMatch.getInstruction<TwoRegisterInstruction>().registerA
 
@@ -136,12 +134,11 @@ private fun hideCompactWebsiteSeparator() {
 
     // The header content sets it before it shows the website, from the label before it.
     CompactPostHeaderContentFingerprint.let {
-        val labelType = MetadataHeaderElementLabelFingerprint.originalMethod.returnType
-        val labelField = it.originalClassDef.fields.single { field -> field.type == labelType }
+        val labelField = it.instructionMatches.first().fieldReference
         val labelTextField = CompactPostHeaderRowFingerprint.instructionMatches.first().fieldReference
 
         it.method.apply {
-            val websiteIndex = it.instructionMatches.first().index
+            val websiteIndex = it.instructionMatches.last().index
             // Parameters: scope, website, and more.
             val websiteRegister = getInstruction(websiteIndex).registersUsed[1]
 
@@ -149,7 +146,7 @@ private fun hideCompactWebsiteSeparator() {
                 websiteIndex,
                 """
                     move-object/from16 t0, p0
-                    iget-object t0, t0, ${it.originalClassDef.type}->${labelField.name}:$labelType
+                    iget-object t0, t0, $labelField
                     iget-object t0, t0, $labelTextField
                     invoke-static { t0 }, $EXTENSION_CLASS->hideCompactWebsiteSeparator(Ljava/lang/String;)Z
                     move-result t0
@@ -184,14 +181,12 @@ private fun hideCompactWebsiteSeparator() {
  */
 private fun Fingerprint.hideIconCall(index: Int, hideIcon: String) {
     method.apply {
-        val freeRegister = findFreeRegister(index)
-
         addInstructionsAtControlFlowLabel(
             index,
             """
                 $hideIcon
-                move-result v$freeRegister
-                if-nez v$freeRegister, :hide_icon
+                move-result t0
+                if-nez t0, :hide_icon
             """,
             ExternalLabel("hide_icon", getInstruction(index + 1))
         )
