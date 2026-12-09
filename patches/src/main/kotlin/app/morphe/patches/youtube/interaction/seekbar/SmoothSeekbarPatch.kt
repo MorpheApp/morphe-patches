@@ -84,10 +84,23 @@ val smoothSeekbarPatch = patch(
                 val copyIndex = it.instructionMatches.last().index
                 val playedRectRegister = getInstruction<OneRegisterInstruction>(copyIndex).registerA
 
+                // The later index first, so the earlier one is not shifted.
                 addInstruction(
                     copyIndex + 1,
                     "invoke-static { v$seekbarRegister, v$playedRectRegister }, $EXTENSION_CLASS->" +
                             "setPlayedRect(Landroid/view/View;Landroid/graphics/Rect;)V"
+                )
+
+                // The buffered part is drawn from a copy, which moves with a transition,
+                // as the seekbar also limits the thumb to the buffered part it keeps.
+                val bufferedIndex = it.instructionMatches[1].index
+                val bufferedRectRegister = getInstruction<TwoRegisterInstruction>(bufferedIndex).registerA
+                addInstructions(
+                    bufferedIndex,
+                    """
+                        invoke-static { v$seekbarRegister, v$bufferedRectRegister }, $EXTENSION_CLASS->getBufferedRect(Landroid/view/View;Landroid/graphics/Rect;)Landroid/graphics/Rect;
+                        move-result-object v$bufferedRectRegister
+                    """
                 )
             }
         }

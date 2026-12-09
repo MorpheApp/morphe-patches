@@ -424,8 +424,8 @@ internal object PreciseSeekingRecyclerViewFingerprint : Fingerprint (
 
 /**
  * Where a progress update of the player seekbar copies the played part for drawing.
- * The first instruction match reads the drawing state of the seekbar,
- * and the last one sets the copy of the played part.
+ * The first instruction match reads the drawing state of the seekbar, the second one sets the buffered part
+ * for drawing, which is the one the seekbar keeps, and the last one sets the copy of the played part.
  */
 internal object SeekbarCopyPlayedRectFingerprint : Fingerprint(
     classFingerprint = SeekbarFingerprint,
