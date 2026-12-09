@@ -54,6 +54,7 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.youtube.patches.FeedCardLayoutPatch;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.PlayerType;
@@ -643,7 +644,12 @@ public final class PageAmbientColors {
             final int pageColor = ThemeUtils.getAppBackgroundColor();
             // The page color, a darker one, and a slightly raised one, which is drawn as a
             // translucent fill, as the Enhanced ambient mode does on the watch page.
-            final int replacement = AmbientLightMath.seeThroughColor(color, pageColor, pageColor);
+            // The cards of the feed card layout have the page color with the light theme,
+            // and they stay opaque instead, otherwise they blend into the page.
+            final int seeThrough = AmbientLightMath.seeThroughColor(color, pageColor, pageColor);
+            final int replacement = seeThrough == 0 && FeedCardLayoutPatch.cardBackgrounds.containsKey(drawable)
+                    ? color
+                    : seeThrough;
             if (Looper.myLooper() != Looper.getMainLooper()) {
                 if (replacement != color) {
                     final Drawable pending = drawable;
