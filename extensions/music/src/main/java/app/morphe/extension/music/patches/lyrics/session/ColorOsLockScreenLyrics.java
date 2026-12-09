@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6158
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -8,7 +8,6 @@
 package app.morphe.extension.music.patches.lyrics.session;
 
 import android.content.Context;
-import android.content.res.Configuration;
 import android.media.MediaMetadata;
 import android.media.session.MediaController;
 import android.media.session.MediaSession;
@@ -60,6 +59,9 @@ public final class ColorOsLockScreenLyrics {
     private static final int LYRIC_TYPE_LINE_TIMED = 0;
 
     private static volatile boolean published;
+    /** The ROM does not change while the app runs; reading it needs reflection. */
+    @Nullable
+    private static Boolean oplusRom;
 
     private ColorOsLockScreenLyrics() {
     }
@@ -69,21 +71,18 @@ public final class ColorOsLockScreenLyrics {
         if (context == null || !Settings.LYRICS_COLOROS_LOCKSCREEN.get()) {
             return false;
         }
-        return isOplusRom(context) && isTablet(context);
+        return isOplusRom() && isTablet(context);
     }
 
-    static boolean isOplusRom(Context context) {
-        try {
-            if (isOplusBrand(Build.BRAND, Build.MANUFACTURER)) {
-                return true;
-            }
-            if (!systemProperty("ro.oplus.os.public_version").isEmpty()) {
-                return true;
-            }
-            return !systemProperty("ro.build.version.opporom").isEmpty();
-        } catch (Throwable ex) {
-            return false;
+    private static boolean isOplusRom() {
+        Boolean cached = oplusRom;
+        if (cached == null) {
+            cached = isOplusBrand(Build.BRAND, Build.MANUFACTURER)
+                    || !systemProperty("ro.oplus.os.public_version").isEmpty()
+                    || !systemProperty("ro.build.version.opporom").isEmpty();
+            oplusRom = cached;
         }
+        return cached;
     }
 
     /** Pure brand check, split out for tests. */
@@ -93,13 +92,8 @@ public final class ColorOsLockScreenLyrics {
         return OPLUS_BRANDS.contains(b) || OPLUS_BRANDS.contains(m);
     }
 
-    static boolean isTablet(Context context) {
-        try {
-            Configuration configuration = context.getResources().getConfiguration();
-            return isTabletWidth(configuration == null ? 0 : configuration.smallestScreenWidthDp);
-        } catch (Throwable ex) {
-            return false;
-        }
+    private static boolean isTablet(Context context) {
+        return isTabletWidth(context.getResources().getConfiguration().smallestScreenWidthDp);
     }
 
     /** Pure width check, split out for tests. */
@@ -112,7 +106,8 @@ public final class ColorOsLockScreenLyrics {
             Class<?> props = Class.forName("android.os.SystemProperties");
             String value = (String) props.getMethod("get", String.class).invoke(null, key);
             return value == null ? "" : value;
-        } catch (Throwable ignored) {
+        } catch (Exception ex) {
+            Logger.printDebug(() -> "Could not read system property " + key, ex);
             return "";
         }
     }
@@ -213,6 +208,7 @@ public final class ColorOsLockScreenLyrics {
             info.put("provider", provider == null ? "" : provider);
             return info.toString();
         } catch (Exception ex) {
+            Logger.printException(() -> "lyricInfoJson failure", ex);
             return null;
         }
     }
@@ -342,28 +338,16 @@ public final class ColorOsLockScreenLyrics {
 
     @Nullable
     private static MediaMetadata sessionMetadata(MediaSession session) {
-        try {
-            MediaController controller = session.getController();
-            return controller == null ? null : controller.getMetadata();
-        } catch (Throwable ex) {
-            return null;
-        }
+        MediaController controller = session.getController();
+        return controller == null ? null : controller.getMetadata();
     }
 
     @Nullable
     private static String getString(@Nullable MediaMetadata metadata, String key) {
-        try {
-            return metadata == null ? null : metadata.getString(key);
-        } catch (Throwable ex) {
-            return null;
-        }
+        return metadata == null ? null : metadata.getString(key);
     }
 
     private static long getLong(@Nullable MediaMetadata metadata, String key) {
-        try {
-            return metadata == null ? 0L : metadata.getLong(key);
-        } catch (Throwable ex) {
-            return 0L;
-        }
+        return metadata == null ? 0L : metadata.getLong(key);
     }
 }

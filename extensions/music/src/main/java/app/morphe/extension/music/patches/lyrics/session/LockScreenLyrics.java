@@ -187,12 +187,7 @@ public final class LockScreenLyrics {
             return;
         }
 
-        Context context = null;
-        try {
-            context = Utils.getContext();
-        } catch (Throwable ignored) {
-        }
-        if (ColorOsLockScreenLyrics.isSupported(context)) {
+        if (ColorOsLockScreenLyrics.isSupported(Utils.getContext())) {
             boolean pushed = false;
             try {
                 pushed = pushColorOs(session);
@@ -334,23 +329,9 @@ public final class LockScreenLyrics {
             artistName = "";
         }
 
-        String songId = "";
-        try {
-            String videoId = VideoInformation.getVideoId();
-            if (videoId != null) {
-                songId = videoId;
-            }
-        } catch (Throwable ignored) {
-        }
-
-        String provider = "";
-        try {
-            Context context = Utils.getContext();
-            if (context != null && context.getPackageName() != null) {
-                provider = context.getPackageName();
-            }
-        } catch (Throwable ignored) {
-        }
+        String songId = VideoInformation.getVideoId();
+        Context context = Utils.getContext();
+        String provider = context != null ? context.getPackageName() : "";
 
         return ColorOsLockScreenLyrics.publish(
                 session, original, lineLrc, translationLyric, songName, artistName, songId, provider);

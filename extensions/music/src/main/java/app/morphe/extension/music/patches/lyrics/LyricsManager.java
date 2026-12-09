@@ -2223,6 +2223,7 @@ public final class LyricsManager {
             try {
                 refined = LyricsFilter.filterLyricsEmbedding(prepared);
             } catch (Throwable ex) {
+                Logger.printException(() -> "scheduleEmbeddingRefinement failure", ex);
                 return;
             }
             if (refined == prepared) {
