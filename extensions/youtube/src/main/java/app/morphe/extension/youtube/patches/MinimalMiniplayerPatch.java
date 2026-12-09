@@ -1623,6 +1623,19 @@ public final class MinimalMiniplayerPatch {
     }
 
     /**
+     * The room the video of type 1 has in the glass bar while the player slides. It grows as far as the player
+     * is dragged towards the bar, as the contents fade in, so the video does not shrink at once when the player
+     * becomes the bar.
+     */
+    private static int slideVideoPadding(int width, int height) {
+        final float fadeStartHeight = width * 9 / 16f;
+        return GLASS_VIDEO_PADDING > 0 && fadeStartHeight > BAR_HEIGHT
+                ? Math.round(GLASS_VIDEO_PADDING * Math.min(1f,
+                        Math.max(0f, (fadeStartHeight - height) / (fadeStartHeight - BAR_HEIGHT))))
+                : 0;
+    }
+
+    /**
      * The room around the video of type 1, only while the player holds the bar shape.
      */
     private static int videoPadding(int height) {
@@ -2075,13 +2088,7 @@ public final class MinimalMiniplayerPatch {
 
         slideClipped = besideVideo;
         if (besideVideo) {
-            // The room the video has in the glass bar grows as far as the player is dragged towards the bar,
-            // as the contents fade in, so the video does not shrink at once when the player becomes the bar.
-            final float fadeStartHeight = width * 9 / 16f;
-            final int padding = GLASS_VIDEO_PADDING > 0 && fadeStartHeight > BAR_HEIGHT
-                    ? Math.round(GLASS_VIDEO_PADDING * Math.min(1f,
-                            Math.max(0f, (fadeStartHeight - height) / (fadeStartHeight - BAR_HEIGHT))))
-                    : 0;
+            final int padding = slideVideoPadding(width, height);
             final int paddedVideoWidth = videoWidthFor(height - 2 * padding);
             if (ViewDirection.isRightToLeft(watchPlayer)) {
                 slideClipBounds.set(width - paddedVideoWidth - padding, padding, width - padding, height - padding);
@@ -2169,9 +2176,12 @@ public final class MinimalMiniplayerPatch {
             controlsHeight = Math.max(BAR_HEIGHT, height);
             fadeStartHeight = expandedPlayerHeight > 0 ? expandedPlayerHeight : width * 9 / 16f;
         } else {
-            // The text begins where the video ends, as in the bar.
+            // The text begins where the video ends, as in the bar. The video is drawn with the room it has
+            // in the bar, so the text ends up where the bar has it once the player becomes the bar.
             final int textStart = GLASS_VIDEO_PADDING + videoWidthFor(BAR_HEIGHT - 2 * GLASS_VIDEO_PADDING);
-            controlsWidth = width - Math.max(0, videoWidthFor(height) - textStart);
+            final int padding = slideVideoPadding(width, height);
+            final int videoEnd = padding + videoWidthFor(height - 2 * padding);
+            controlsWidth = width - Math.max(0, videoEnd - textStart);
             controlsHeight = BAR_HEIGHT;
             fadeStartHeight = width * 9 / 16f;
         }
