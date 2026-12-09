@@ -638,6 +638,14 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting SMART_DOWNLOADS_LIKE_BOOST = new BooleanSetting("morphe_music_smart_downloads_like_boost", TRUE, parent(SMART_DOWNLOADS));
     public static final BooleanSetting SMART_DOWNLOADS_BATTERY_GUARD = new BooleanSetting("morphe_music_smart_downloads_battery_guard", TRUE, parent(SMART_DOWNLOADS));
 
+    // Ask Music
+    public static final BooleanSetting ASK_MUSIC_ENABLED = new BooleanSetting("morphe_music_ask_music_enabled", TRUE, true);
+    public static final StringSetting ASK_MUSIC_GEMINI_API_KEY = new StringSetting("morphe_music_ask_music_gemini_api_key", "", false, parent(ASK_MUSIC_ENABLED));
+    public static final StringSetting ASK_MUSIC_GEMINI_MODEL = new StringSetting("morphe_music_ask_music_gemini_model", "gemini-3.5-flash-lite", false, parent(ASK_MUSIC_ENABLED));
+    public static final IntegerSetting ASK_MUSIC_DEFAULT_TRACK_COUNT = new IntegerSetting("morphe_music_ask_music_default_track_count", 15, false, parent(ASK_MUSIC_ENABLED));
+    public static final StringSetting ASK_MUSIC_YT_API_KEY = new StringSetting("morphe_music_ask_music_yt_api_key", "", false, parent(ASK_MUSIC_ENABLED));
+    public static final StringSetting ASK_MUSIC_YT_OAUTH_TOKEN = new StringSetting("morphe_music_ask_music_yt_oauth_token", "", false, parent(ASK_MUSIC_ENABLED));
+    public static final StringSetting ASK_MUSIC_YT_PRIVACY = new StringSetting("morphe_music_ask_music_yt_privacy", "private", false, parent(ASK_MUSIC_ENABLED));
     // Video
     public static final BooleanSetting VIDEO_EFFECT_MENU = new BooleanSetting("morphe_music_video_effect_menu", TRUE);
     public static final BooleanSetting MODERN_VIDEO_QUALITY_MENU = new BooleanSetting("morphe_music_modern_video_quality_menu", TRUE);
@@ -750,7 +758,9 @@ public class Settings extends SharedYouTubeSettings {
                 5, 100, 5, "%"));
         SeekBarPreference.register(new SeekBarConfig(PLAYBACK_SPEED,
                 25, 300, 5, "%"));
-
+        SeekBarPreference.register(new SeekBarConfig(ASK_MUSIC_DEFAULT_TRACK_COUNT,
+                5, 30, 1, " songs"));
+        
         // Must run before any code reads a SegmentCategory setting.
         MusicSponsorBlockConfig.install();
     }
