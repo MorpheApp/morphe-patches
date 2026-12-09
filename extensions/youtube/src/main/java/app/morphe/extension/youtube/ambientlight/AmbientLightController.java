@@ -26,6 +26,8 @@ import android.graphics.Rect;
 import android.graphics.Shader;
 import android.graphics.Xfermode;
 import android.graphics.drawable.Drawable;
+import android.media.MediaCodec;
+import android.media.MediaFormat;
 import android.os.Build;
 import android.os.Handler;
 import android.os.HandlerThread;
@@ -46,6 +48,7 @@ import android.widget.FrameLayout;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
+import java.nio.ByteBuffer;
 import java.nio.ShortBuffer;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -53,8 +56,11 @@ import java.util.Collections;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.WeakHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
@@ -104,6 +110,35 @@ public final class AmbientLightController {
     }
 
     private static final long CAPTURE_INTERVAL_MS = 66;
+
+    /**
+     * Fewer captures of the video, for less work. Each new light then comes in over the one before it in
+     * steps on the GPU, so the light changes as often as it does without this and follows the video a little
+     * later. A scene cut would be seen late between two captures, so a frame that is likely one is captured
+     * as it goes to the screen.
+     */
+    public enum BatterySaving {
+        OFF(CAPTURE_INTERVAL_MS, 1),
+        BALANCED(2 * CAPTURE_INTERVAL_MS, 2),
+        MAXIMUM(3 * CAPTURE_INTERVAL_MS, 3);
+
+        /** Milliseconds from one capture to the next. */
+        final long captureInterval;
+        /** In how many frames a new light comes in. */
+        final int steps;
+
+        BatterySaving(long captureInterval, int steps) {
+            this.captureInterval = captureInterval;
+            this.steps = steps;
+        }
+    }
+
+    /**
+     * Read once, as the codec hooks must follow every frame of a decoder from its start.
+     */
+    private static final BatterySaving BATTERY_SAVING = ENABLED
+            ? Settings.ENHANCED_AMBIENT_MODE_BATTERY_SAVING.get() : BatterySaving.OFF;
+
     private static final long STILL_CAPTURE_INTERVAL_MS = 500;
     /** Failed captures in a row after which capturing slows down, as with DRM protected video. */
     private static final int CAPTURE_FAILURES_BEFORE_BACKOFF = 8;
@@ -199,8 +234,58 @@ public final class AmbientLightController {
     private static boolean observerRegistered;
     private static boolean active;
     private static boolean tickScheduled;
-    private static volatile boolean captureInFlight;
+    /** The timer on the main thread starts captures, and so does the thread of the player for a scene cut. */
+    private static final AtomicBoolean captureInFlight = new AtomicBoolean();
     private static final AtomicInteger captureFailures = new AtomicInteger();
+
+    /** Per-video-decoder coded frame state, supporting multiple simultaneous decoders and AVC B-frames. */
+    private static final class CodecState {
+        @Nullable
+        String readMime;
+        float inputPeak;
+        final CodedFrameQueue queue = new CodedFrameQueue();
+
+        CodecState(@Nullable String readMime) {
+            this.readMime = readMime;
+        }
+    }
+
+    private static final Object codedLock = new Object();
+    /** Active video decoders mapped to their PTS-ordered frame queues. Guarded by {@link #codedLock}. */
+    private static final Map<MediaCodec, CodecState> videoCodecs = new WeakHashMap<>();
+    /** Non-video or encoder codecs ignored on subsequent inputs. Guarded by {@link #codedLock}. */
+    private static final Set<MediaCodec> otherCodecs = Collections.newSetFromMap(new WeakHashMap<>());
+    private static final float INPUT_PEAK_DECAY = 0.98f;
+    /** Where the kind of a frame cannot be read, a frame this much larger than the peak is likely a cut. */
+    private static final float LARGE_FRAME_RATIO = 2f;
+    /** A coded frame of fewer bytes holds no new picture. */
+    private static final int MIN_PICTURE_BYTES = 1_500;
+    /** The codec may queue a frame a moment after it was told to release it. */
+    private static final long CUT_CAPTURE_DELAY_MS = 6;
+    /** A frame is released to the screen less than this before it is shown. */
+    private static final long MAX_RELEASE_AHEAD_NS = 250_000_000;
+    /** If the capture in flight is of a frame that is likely a scene cut. */
+    private static volatile boolean captureOfCut;
+    /** When the frame of such a capture is shown, on the clock of System.nanoTime(). */
+    private static volatile long captureShownAt;
+    /** The coded size of the frame of such a capture. */
+    private static volatile int captureCodedSize;
+    /** When such a frame is shown that was released while a capture was in flight, or 0. */
+    private static final AtomicLong pendingCut = new AtomicLong();
+    private static volatile int pendingCutSize;
+    /**
+     * The coded size of the last key frame whose capture found nothing new, or 0. A video of a still
+     * picture repeats its key frame every few seconds, nearly to the byte.
+     */
+    private static volatile int stillKeySize;
+    /** If the newest light is shown at once, and not in steps. Worker thread. */
+    private static boolean snapLight;
+    /** The layout and the light the surface shows, for the steps to the next one. Worker thread. */
+    @Nullable
+    private static Layout steppedLayout;
+    private static int steppedVersion = -1;
+    /** Counts the lights that come in by steps, so that the steps of a light end with the next one. Worker thread. */
+    private static int stepRun;
     private static long lastPageScan;
     private static volatile int pageColor;
     private static volatile int appPageColor;
@@ -648,6 +733,7 @@ public final class AmbientLightController {
         strength = FULL_STRENGTH;
         entryAlpha = FULL_STRENGTH;
         entryFadeStart = 0;
+        pendingCut.set(0);
         SeeThroughPage.restore();
         // The next video must not start from the black bars and colors of this one.
         if (worker != null) worker.post(AmbientLightController::resetPicture);
@@ -658,6 +744,10 @@ public final class AmbientLightController {
      */
     private static void resetPicture() {
         drawnLayout = null;
+        steppedLayout = null;
+        steppedVersion = -1;
+        stepRun++;
+        stillKeySize = 0;
         resetSmoothing = true;
         hasLastPicture = false;
         bitmapLightVersion = -1;
@@ -1119,8 +1209,9 @@ public final class AmbientLightController {
             if (failing && !playing) return;
 
             final long interval = failing ? FAILED_CAPTURE_INTERVAL_MS
-                    : stillCaptures.get() >= STILL_CAPTURES_BEFORE_SLOWDOWN ? STILL_CAPTURE_INTERVAL_MS : CAPTURE_INTERVAL_MS;
-            if (!captureInFlight) capture(video, current);
+                    : stillCaptures.get() >= STILL_CAPTURES_BEFORE_SLOWDOWN ? STILL_CAPTURE_INTERVAL_MS
+                    : saving().captureInterval;
+            if (!captureInFlight.get()) capture(video, current);
 
             tickScheduled = true;
             mainHandler.postDelayed(tickRunnable, interval);
@@ -1146,8 +1237,8 @@ public final class AmbientLightController {
 
         Bitmap bitmap = readback;
         // Created when the light starts, before the first tick.
-        if (bitmap == null) return;
-        captureInFlight = true;
+        if (bitmap == null || !captureInFlight.compareAndSet(false, true)) return;
+        captureOfCut = false;
         if (video instanceof SurfaceView) {
             // Before Android 14 the request blocks until the copy is finished.
             worker().post(() -> copySurface((SurfaceView) video, bitmap, current));
@@ -1155,9 +1246,63 @@ public final class AmbientLightController {
             ((TextureView) video).getBitmap(bitmap);
             worker().post(() -> {
                 process(bitmap, current);
-                captureInFlight = false;
+                onCaptureEnded();
             });
         }
+    }
+
+    /**
+     * Battery saving. Thread of the player. A frame that is likely a scene cut was released to the screen:
+     * its picture is captured now, in place of up to a capture interval later.
+     */
+    private static void captureCut(long shownAt, int size, boolean again) {
+        View video = videoRef.get();
+        Layout current = layout;
+        Bitmap bitmap = readback;
+        Handler handler = worker;
+        if (!(video instanceof SurfaceView surface) || current == null || !current.hasLight() || bitmap == null
+                || handler == null || captureFailures.get() >= CAPTURE_FAILURES_BEFORE_BACKOFF) return;
+        if (!captureInFlight.compareAndSet(false, true)) {
+            pendingCutSize = size;
+            pendingCut.set(shownAt);
+            if (!again && !captureInFlight.get()) {
+                final long pending = pendingCut.getAndSet(0);
+                if (pending != 0) captureCut(pending, pendingCutSize, true);
+            }
+            return;
+        }
+        captureOfCut = true;
+        captureShownAt = shownAt;
+        captureCodedSize = size;
+        handler.postDelayed(() -> copySurface(surface, bitmap, current), CUT_CAPTURE_DELAY_MS);
+    }
+
+    /**
+     * Worker thread.
+     */
+    private static void onCaptureEnded() {
+        captureInFlight.set(false);
+        final long shownAt = pendingCut.getAndSet(0);
+        if (shownAt != 0) captureCut(shownAt, pendingCutSize, false);
+    }
+
+    /**
+     * Main thread. A capture for a scene cut has found a new picture, and stands for the next capture of the timer.
+     */
+    private static void tickAfterCut() {
+        if (!active) return;
+        mainHandler.removeCallbacks(tickRunnable);
+        tickScheduled = true;
+        mainHandler.postDelayed(tickRunnable, saving().captureInterval);
+    }
+
+    /**
+     * Any thread. A new light comes in by steps only where the surface can mix two lights,
+     * and not while the window draws the light.
+     */
+    private static BatterySaving saving() {
+        LightSurface surface = lightSurface;
+        return surface != null && surface.mixesLights() && !veiled ? BATTERY_SAVING : BatterySaving.OFF;
     }
 
     /**
@@ -1179,7 +1324,7 @@ public final class AmbientLightController {
                 } else {
                     captureFailures.incrementAndGet();
                 }
-                captureInFlight = false;
+                onCaptureEnded();
             }, worker());
         } catch (IllegalArgumentException ex) {
             Logger.printDebug(() -> "Video surface went away during the capture");
@@ -1189,7 +1334,126 @@ public final class AmbientLightController {
 
     private static void onCaptureFailed() {
         captureFailures.incrementAndGet();
-        captureInFlight = false;
+        pendingCut.set(0);
+        captureInFlight.set(false);
+    }
+
+    /**
+     * Injection point. Thread of the player. A coded frame goes into a codec. For video decoders,
+     * each codec keeps its own PTS-ordered queue so multiple simultaneous decoders and AVC/HEVC
+     * B-frame reordering stay aligned with released output frames.
+     */
+    public static void onCodecInput(MediaCodec codec, int index, int offset, int size, long presentationTimeUs,
+                                    int flags) {
+        try {
+            if (BATTERY_SAVING == BatterySaving.OFF || size <= 0
+                    || (flags & MediaCodec.BUFFER_FLAG_CODEC_CONFIG) != 0) {
+                return;
+            }
+            CodecState state;
+            synchronized (codedLock) {
+                state = videoCodecs.get(codec);
+                if (state == null && otherCodecs.contains(codec)) return;
+            }
+            if (state == null) {
+                String mime = null;
+                try {
+                    if (!codec.getCodecInfo().isEncoder()) mime = codec.getInputFormat().getString(MediaFormat.KEY_MIME);
+                } catch (RuntimeException ex) {
+                    Logger.printDebug(() -> "Codec does not report its input format", ex);
+                }
+                synchronized (codedLock) {
+                    if (mime == null || !mime.startsWith("video/")) {
+                        otherCodecs.add(codec);
+                        return;
+                    }
+                    state = videoCodecs.get(codec);
+                    if (state == null) {
+                        state = new CodecState(CodedFrame.canRead(mime) ? mime : null);
+                        videoCodecs.put(codec, state);
+                    }
+                }
+                stillKeySize = 0;
+            }
+
+            int kind = CodedFrame.UNKNOWN;
+            final String mime = state.readMime;
+            if (mime != null) {
+                if (size < MIN_PICTURE_BYTES) {
+                    kind = CodedFrame.OTHER;
+                } else {
+                    try {
+                        ByteBuffer data = codec.getInputBuffer(index);
+                        if (data != null) kind = CodedFrame.kind(mime, data, offset, size);
+                    } catch (RuntimeException ex) {
+                        // Frames of this codec are then told apart by their size.
+                        Logger.printDebug(() -> "Codec input buffer cannot be read", ex);
+                        state.readMime = null;
+                    }
+                }
+            }
+            synchronized (codedLock) {
+                final boolean isCut = kind == CodedFrame.UNKNOWN
+                        ? state.inputPeak > 0f && size >= MIN_PICTURE_BYTES && size > state.inputPeak * LARGE_FRAME_RATIO
+                        : kind == CodedFrame.KEY;
+                state.queue.enqueue(presentationTimeUs, isCut, size);
+                state.inputPeak = Math.max(size, state.inputPeak * INPUT_PEAK_DECAY);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onCodecInput failure", ex);
+        }
+    }
+
+    /**
+     * Injection point. Thread of the player. A video frame is released to the screen at {@code releaseTime}.
+     */
+    public static void onVideoFrameReleased(MediaCodec codec, int index, long releaseTime) {
+        try {
+            if (BATTERY_SAVING == BatterySaving.OFF) return;
+            final boolean cut;
+            final int size;
+            synchronized (codedLock) {
+                CodecState state = videoCodecs.get(codec);
+                if (state == null || !state.queue.dequeue()) return;
+                cut = state.queue.lastCut;
+                size = state.queue.lastSize;
+            }
+            if (!cut || saving() == BatterySaving.OFF) return;
+            if (CodedFrameQueue.isRepeatedStillKey(size, stillKeySize)) return;
+            captureCut(releaseTime, size, false);
+        } catch (Exception ex) {
+            Logger.printException(() -> "onVideoFrameReleased failure", ex);
+        }
+    }
+
+    /**
+     * Injection point. Thread of the player. A frame released without a timestamp (dropped/skipped).
+     */
+    public static void onOutputBufferReleased(MediaCodec codec, int index, boolean render) {
+        try {
+            if (BATTERY_SAVING == BatterySaving.OFF) return;
+            synchronized (codedLock) {
+                CodecState state = videoCodecs.get(codec);
+                if (state != null) state.queue.dequeue();
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onOutputBufferReleased failure", ex);
+        }
+    }
+
+    /**
+     * Injection point. Thread of the player. A codec flushes its buffered frames, as after a seek.
+     */
+    public static void onCodecFlushed(MediaCodec codec) {
+        try {
+            if (BATTERY_SAVING == BatterySaving.OFF) return;
+            synchronized (codedLock) {
+                CodecState state = videoCodecs.get(codec);
+                if (state != null) state.queue.clear();
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onCodecFlushed failure", ex);
+        }
     }
 
     /**
@@ -1239,6 +1503,16 @@ public final class AmbientLightController {
 
             final int difference = AmbientLightMath.difference(near, pictureColors);
             final boolean unchanged = difference <= UNCHANGED_DIFFERENCE;
+            final boolean ofCut = captureOfCut;
+            snapLight = ofCut || difference >= SCENE_CUT_DIFFERENCE;
+            if (ofCut) {
+                if (unchanged) {
+                    stillKeySize = captureCodedSize;
+                } else {
+                    mainHandler.post(AmbientLightController::tickAfterCut);
+                }
+            }
+            if (!unchanged) stillKeySize = 0;
             final boolean emptySurface = redraw;
             redraw = false;
             final float blur = SeekBarPreference.clampToRange(Settings.ENHANCED_AMBIENT_MODE_BLUR) / 100f;
@@ -1268,7 +1542,8 @@ public final class AmbientLightController {
                 // The user wants a light that takes its time. The light of a scene cut comes in over that time too.
                 keep = AmbientLightMath.keptShare(now - lastBlend, smoothing);
             } else {
-                keep = difference >= SCENE_CUT_DIFFERENCE ? 0f : SMOOTHING_KEEP / 256f;
+                // A light that comes in by steps is smooth without blending the previous picture.
+                keep = difference >= SCENE_CUT_DIFFERENCE || saving() != BatterySaving.OFF ? 0f : SMOOTHING_KEEP / 256f;
             }
             lastBlend = now;
             AmbientLightMath.blend(nearExact, pictureColors, keep, near);
@@ -1592,15 +1867,41 @@ public final class AmbientLightController {
         final int coverColor = coverAlpha << 24 | (pageColor & 0xFFFFFF);
         // A dimmed light shows what is under it. The bars of the player are not white on a light page.
         final int barColor = AmbientLightMath.luma(pageColor) < 128 ? pageColor : Color.BLACK;
-        final boolean drawn = surface.draw(lightPaint, halfFloats, lightVersion, current.regions(), scaleX, scaleY,
+        final BatterySaving saving = saving();
+        final int version = lightVersion;
+        final boolean newLight = version != steppedVersion;
+        final boolean inSteps = saving.steps > 1 && !veiled && current == steppedLayout && !snapLight;
+        long shownAt = 0;
+        if (newLight && captureOfCut && !veiled && captureShownAt - System.nanoTime() < MAX_RELEASE_AHEAD_NS) {
+            shownAt = captureShownAt;
+        }
+        final boolean drawn = surface.draw(lightPaint, halfFloats, version, current.regions(), scaleX, scaleY,
                 LIGHT_COLUMNS, current.gridHeight(), pageColor, barColor, coverColor,
-                () -> ensureLightBitmap(current.gridHeight()));
+                inSteps ? 1f / saving.steps : 1f, shownAt, () -> ensureLightBitmap(current.gridHeight()));
+        if (drawn) {
+            steppedLayout = current;
+            steppedVersion = version;
+            if (newLight && inSteps) scheduleSteps(surface, saving);
+        }
         if (drawn && veiled) {
             shownBuffers = buffers;
             shownLayout = current;
             mainHandler.post(unveilRunnable);
         }
         return drawn;
+    }
+
+    /**
+     * Worker thread. Schedules interpolated GPU frames between sparse captures.
+     */
+    private static void scheduleSteps(LightSurface surface, BatterySaving saving) {
+        final int run = ++stepRun;
+        for (int step = 2; step <= saving.steps; step++) {
+            final float share = step / (float) saving.steps;
+            worker().postDelayed(() -> {
+                if (run == stepRun) surface.step(share);
+            }, (step - 1) * saving.captureInterval / saving.steps);
+        }
     }
 
     /**
