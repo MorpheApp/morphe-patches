@@ -35,9 +35,9 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v2.6.0-dev.6](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.6.0-dev.6)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;300 patches total
+> **[v2.6.0-dev.7](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.6.0-dev.7)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;303 patches total
 <details>
-<summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;69 patches</summary>
+<summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;70 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -65,7 +65,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Disable auto captions](#disable-auto-captions) | Adds an option to disable captions from being automatically enabled. |  |
 | [Disable dislike redirection](#disable-dislike-redirection) | Adds an option to prevent skipping to the next track when the dislike button is pressed. |  |
 | [Disable swipe to change track](#disable-swipe-to-change-track) | Adds options to disable changing the track by swiping left or right on the player or the miniplayer. |  |
-| [Discord Rich Presence](#discord-rich-presence) | Adds an option to show the playing track on your Discord profile. |  |
+| [Discord Rich Presence](#discord-rich-presence) | Adds an option to show the playing song or video on your Discord profile. |  |
 | [Downloads](#downloads) | Adds support to download songs, albums, and playlists using the in-app download button, either inside YouTube Music or with an external downloader app, and exports songs and videos saved by the app to the device. |  |
 | [Enable audio/video switch](#enable-audio-video-switch) | Adds an option to switch between the song and the music video of a track without YouTube Music Premium, and for tracks the app has no other version for. |  |
 | [Enable debugging](#enable-debugging) | Adds options for debugging and exporting Morphe logs to the clipboard. |  |
@@ -76,6 +76,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Force portrait orientation](#force-portrait-orientation) | Adds an option to keep the app in portrait orientation when the device is rotated. |  |
 | [Glass menus](#glass-menus) | Adds an option to show the menus as frosted glass, with the content behind the menu blurred. This patch works on Android 12 and newer. |  |
 | [GmsCore support](#gmscore-support) | Allows the app to work without root by using a different package name when patched using a GmsCore instead of Google Play Services. |  |
+| [Gradient effects](#gradient-effects) | Adds options to disable gradient background effects in the player, Home tab, and playlist or album headers. |  |
 | [Hide ads](#hide-ads) | Adds options to hide fullscreen ads, Premium promotions and video ads. |  |
 | [Hide flyout menu components](#hide-flyout-menu-components) | Adds options to hide individual items from the player and queue flyout menus. |  |
 | [Hide layout components](#hide-layout-components) | Adds options to hide general layout components. |  |
@@ -86,7 +87,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Navigation bar](#navigation-bar) | Adds options to hide and change the bottom navigation bar (such as the Upgrade button) and the upper navigation toolbar. |  |
 | [Network proxy](#network-proxy) | Adds settings to route supported network requests through an HTTP or HTTPS proxy. Including this patch may cause connectivity problems on certain devices |  |
 | [No automatic mix](#no-automatic-mix) | Adds an option to play a single song without filling the queue with a mix. The mix becomes autoplay songs instead, so the autoplay setting decides whether it plays. |  |
-| [Open other music player links](#open-other-music-player-links) | Opens Spotify, Apple Music and Deezer song, album and artist links in YouTube Music. The links must be turned on in the "Open by default" settings of the app. Root installation is not supported. |  |
+| [Open other music player links](#open-other-music-player-links) | Opens Spotify, Apple Music and Deezer song, album, artist and playlist links in YouTube Music. The links must be turned on in the "Open by default" settings of the app. Root installation is not supported. |  |
 | [Open system share sheet](#open-system-share-sheet) | Adds an option to always open the system share sheet instead of the in-app share sheet. |  |
 | [Pause when muted](#pause-when-muted) | Adds an option to pause playback when the system volume is muted, and to resume it when the volume is raised. |  |
 | [Play album songs](#play-album-songs) | Adds an option to play the songs of albums instead of their music videos. |  |
@@ -120,7 +121,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 </details>
 
 <details>
-<summary>📦 YouTube&nbsp;&nbsp;•&nbsp;&nbsp;137 patches</summary>
+<summary>📦 YouTube&nbsp;&nbsp;•&nbsp;&nbsp;139 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -172,6 +173,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Disable scrolling speed limit](#disable-scrolling-speed-limit) | Adds an option to remove limits of how fast the home and subscription feed can be scrolled. |  |
 | [Disable sign in to TV popup](#disable-sign-in-to-tv-popup) | Adds options to disable the popups asking to sign into or connect to a TV on the same local network. |  |
 | [Disable video codecs](#disable-video-codecs) | Adds options to disable or force HDR, and to disable VP9 or AV1 codecs. |  |
+| [Discord Rich Presence](#discord-rich-presence) | Adds an option to show the playing song or video on your Discord profile. |  |
 | [Double tap to seek](#double-tap-to-seek) | Adds additional double-tap to seek values to the YouTube settings menu. |  |
 | [Download post images](#download-post-images) | Adds a button and a menu item to download the images and GIFs of posts. |  |
 | [Downloads](#downloads) | Adds support to download videos with an external downloader app using the in-app download button or a video player action button, adds an option to download videos in-app, and exports saved videos to the device. |  |
@@ -229,6 +231,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Playback speed](#playback-speed) | Adds options to customize available playback speeds, set a default playback speed, and show a speed dialog button in the video player. |  |
 | [Player icon style](#player-icon-style) | Adds an option to change the style of the player button icons. | • Custom icons |
 | [Playlist button](#playlist-button) | Adds an option to display a button in the video player that opens the playlist panel. |  |
+| [Playlist cleanup](#playlist-cleanup) | Adds an item to the menus of playlists and to the settings that removes many videos of a playlist at once. |  |
 | [Playlist improvements](#playlist-improvements) | Adds options to widen playlist drag handles, reorder videos by long press, hide removal confirmations, and restore the old button that opens the playlist below the player. |  |
 | [Playlist search](#playlist-search) | Adds a button to playlist pages to search the videos of that playlist. |  |
 | [PoToken provider](#potoken-provider) | Adds option to get PoToken using an external PoToken minter app. |  |
@@ -304,8 +307,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Disable screenshot popup](#disable-screenshot-popup) | Adds an option to disable the popup that appears when taking a screenshot. |  |
 | [Disable trackers](#disable-trackers) | Disables the AppsFlyer attribution SDK and Firebase Analytics, Crashlytics and Sessions data collection. |  |
 | [Double-tap to upvote](#double-tap-to-upvote) | Adds an option to upvote a post in the feed by double-tapping it. This patch works with Reddit 2026.24.0 and newer. |  |
-| [Download all from gallery](#download-all-from-gallery) | Adds an option to download every item of a gallery post with the Download button of the share sheet. This patch works with Reddit 2026.44.0 and newer. |  |
-| [Download location](#download-location) | Adds options to choose the folder and file name of downloaded images and videos, which can use the subreddit, author, post id, index and account, and can be set per account. |  |
+| [Downloads](#downloads) | Adds options to choose the folder and file name of downloaded images and videos, to download videos that Reddit offers no download for, such as the videos of some subreddits and videos in comments, and to download every item of a gallery post. Downloading videos in comments works with Reddit 2026.37.0 and newer, and downloading every item of a gallery works with Reddit 2026.44.0 and newer. |  |
 | [Enable debugging](#enable-debugging) | Adds options for exporting Morphe logs and for blocking or forcing Reddit experiments. |  |
 | [Feed auto-scroll](#feed-auto-scroll) | Adds an option to slowly scroll the feed on screen automatically. |  |
 | [Feed media max height](#feed-media-max-height) | Adds an option to change the maximum height of images, videos and galleries in the feed. |  |
@@ -361,6 +363,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Settings in sidebar](#settings-in-sidebar) | Adds an option to show the Morphe settings at the top of the sidebar. |  |
 | [Share post content](#share-post-content) | Adds an option to share the image, video or text of a post instead of its link when using app shortcuts or "Share via..." in the share sheet. |  |
 | [Show flairs in home feed](#show-flairs-in-home-feed) | Adds an option to show post flair badges in the home feed. This patch works with Reddit 2026.24.0 and newer. |  |
+| [Show post text in feed](#show-post-text-in-feed) | Adds an option to show the text of image, gallery and video posts below the media in feeds, like the preview text of text posts. This patch works with Reddit 2026.24.0 and newer. |  |
 | [Snap feed scrolling](#snap-feed-scrolling) | Adds an option to make each flick on a feed glide to the next or previous post. This patch works with Reddit 2026.37.0 and newer. |  |
 | [Spoof signature](#spoof-signature) | Spoofs the signature of the app to fix notification issues. |  |
 | [Start as guest](#start-as-guest) | Skips the forced startup login screen using Reddit's native guest browsing mode. |  |
