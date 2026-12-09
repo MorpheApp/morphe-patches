@@ -40,6 +40,21 @@ public class AlbumShuffleOrderTest {
     }
 
     @Test
+    public void aServerShuffleCanChangeTheButtonBeforeTheQueueArrives() {
+        List<String> original = List.of("one", "two", "three", "four", "five");
+        List<String> partial = List.of("three", "five");
+        List<String> shuffled = List.of("three", "five", "two", "four", "one");
+
+        assertTrue(AlbumShuffleOrder.awaitingReplacement(original, original, true));
+        assertTrue(AlbumShuffleOrder.awaitingReplacement(original, partial, true));
+        assertTrue(AlbumShuffleOrder.awaitingReplacement(original, partial, false));
+        assertFalse(AlbumShuffleOrder.awaitingReplacement(original, shuffled, true));
+        assertFalse(AlbumShuffleOrder.awaitingReplacement(original, original, false));
+        assertEquals(List.of("one", "two", "three", "five", "four"),
+                AlbumShuffleOrder.excludeStarted(original, shuffled, "three", Set.of("one", "two", "three")));
+    }
+
+    @Test
     public void nativeMovesNeverPickUpThePlayingItem() {
         Random random = new Random(763);
         List<String> desired = List.of("a", "b", "c", "d", "e", "f", "g", "h");

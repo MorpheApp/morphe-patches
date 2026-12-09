@@ -37,8 +37,8 @@ public final class AlbumShufflePatch {
     private static final int SHUFFLE_OFF = 0;
     private static final int SHUFFLE_ALL = 1;
     private static final int RESPONSE_HISTORY_LIMIT = 16;
-    private static final int SETTLE_MILLISECONDS = 400;
-    private static final int MAX_RETRIES = 2;
+    private static final int QUEUE_POLL_MILLISECONDS = 250;
+    private static final int MAX_QUEUE_POLLS = 20;
     private static final Map<String, String> playlists = Collections.synchronizedMap(new LinkedHashMap<>());
     private static final AtomicInteger clicks = new AtomicInteger();
     private static volatile QueueAccess queue;
@@ -86,6 +86,14 @@ public final class AlbumShufflePatch {
         if (!Settings.SHUFFLE_UNPLAYED_ALBUMS.get()) {
             return;
         }
+        try {
+            captureShuffleClick();
+        } catch (Exception ex) {
+            Logger.printException(() -> "onShuffleClick failure", ex);
+        }
+    }
+
+    private static void captureShuffleClick() {
         int state = RememberShuffleStatePatch.albumShuffleOrdinal();
         if (state != SHUFFLE_OFF && state != SHUFFLE_ALL) {
             return;
@@ -93,42 +101,54 @@ public final class AlbumShufflePatch {
         int ticket = clicks.incrementAndGet();
         QueueAccess access = queue;
         String video = VideoInformation.getVideoId();
+        if (access == null) {
+            return;
+        }
+        // The native click can replace the queue before the queued callback runs.
+        List<String> before = readOrder(access, video);
+        if (before == null) {
+            return;
+        }
         runOnQueue(access, () -> {
-            List<String> before = readOrder(access, video);
-            if (before == null || !inAlbum(access, video, before)) {
+            if (ticket != clicks.get() || !inAlbum(access, video, before)) {
                 return;
             }
             if (state == SHUFFLE_OFF) {
                 if (!started.isEmpty()) {
-                    afterShuffle(access, before, video, ticket, SHUFFLE_ALL, MAX_RETRIES);
+                    awaitQueueChange(access, before, video, ticket, SHUFFLE_ALL,
+                            new HashSet<>(started), MAX_QUEUE_POLLS);
                 }
             } else if (unshuffled != null) {
-                afterShuffle(access, before, video, ticket, SHUFFLE_OFF, MAX_RETRIES);
+                awaitQueueChange(access, before, video, ticket, SHUFFLE_OFF,
+                        Collections.emptySet(), MAX_QUEUE_POLLS);
             }
         });
     }
 
-    private static void afterShuffle(QueueAccess access, List<String> before, String video,
-                                     int ticket, int target, int retries) {
+    private static void awaitQueueChange(QueueAccess access, List<String> before, String video,
+                                         int ticket, int target, Set<String> heard, int remainingPolls) {
         Utils.runOnMainThreadDelayed(() -> {
-            if (ticket != clicks.get() || access != queue || !Settings.SHUFFLE_UNPLAYED_ALBUMS.get()) {
+            if (ticket != clicks.get() || access != queue || !video.equals(VideoInformation.getVideoId()) ||
+                    !Settings.SHUFFLE_UNPLAYED_ALBUMS.get()) {
                 return;
             }
-            if (RememberShuffleStatePatch.albumShuffleOrdinal() != target) {
-                if (retries > 0) {
-                    afterShuffle(access, before, video, ticket, target, retries - 1);
-                }
-                return;
-            }
+            boolean stateChanged = RememberShuffleStatePatch.albumShuffleOrdinal() == target;
             runOnQueue(access, () -> {
-                List<String> after = readOrder(access, video);
-                if (ticket != clicks.get() || after == null || !AlbumShuffleOrder.sameItems(before, after) ||
-                        !inAlbum(access, video, after)) {
+                if (ticket != clicks.get() || !video.equals(VideoInformation.getVideoId()) ||
+                        owner != access || album == null || !album.equals(playlists.get(video))) {
+                    return;
+                }
+                List<String> after = stateChanged ? readOrder(access, video) : null;
+                // Server shuffle can update the button before returning the new order.
+                if (AlbumShuffleOrder.awaitingReplacement(before, after, remainingPolls > 1)) {
+                    if (remainingPolls > 1) {
+                        awaitQueueChange(access, before, video, ticket, target, heard, remainingPolls - 1);
+                    }
                     return;
                 }
                 if (target == SHUFFLE_ALL) {
                     unshuffled = before;
-                    reorder(access, AlbumShuffleOrder.excludeStarted(before, after, video, started), video);
+                    reorder(access, AlbumShuffleOrder.excludeStarted(before, after, video, heard), video);
                 } else {
                     List<String> original = unshuffled;
                     unshuffled = null;
@@ -137,7 +157,7 @@ public final class AlbumShufflePatch {
                     }
                 }
             });
-        }, SETTLE_MILLISECONDS);
+        }, QUEUE_POLL_MILLISECONDS);
     }
 
     private static boolean inAlbum(QueueAccess access, String video, List<String> order) {
@@ -207,5 +227,4 @@ public final class AlbumShufflePatch {
             Logger.printException(() -> "Album shuffle queue executor unavailable", ex);
         }
     }
-
 }

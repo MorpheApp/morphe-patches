@@ -21,6 +21,10 @@ final class AlbumShuffleOrder {
                 unique.equals(new HashSet<>(right));
     }
 
+    static boolean awaitingReplacement(List<String> before, List<String> after, boolean canWait) {
+        return after == null || !sameItems(before, after) || canWait && before.equals(after);
+    }
+
     static List<String> excludeStarted(List<String> original, List<String> shuffled, String current, Set<String> started) {
         if (!sameItems(original, shuffled) || !original.contains(current)) {
             return shuffled;
