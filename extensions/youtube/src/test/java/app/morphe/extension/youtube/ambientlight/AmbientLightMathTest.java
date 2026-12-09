@@ -544,4 +544,169 @@ public class AmbientLightMathTest {
         assertEquals(satG / satB, brightWarm[1] / brightWarm[2], 0.002f);
         assertTrue(brightWarm[0] < satR);
     }
+
+    @Test
+    public void fusedBlendAndLinearizeMatchesSeparateSteps() {
+        int w = 48, h = 27;
+        int[] pic = scene(5);
+        float[] exactA = new float[w * h * 3];
+        float[] exactB = new float[w * h * 3];
+        for (int i = 0; i < exactA.length; i++) {
+            exactA[i] = exactB[i] = (i * 17) % 255;
+        }
+        for (float keep : new float[]{0f, 0.25f, 0.75f, 0.96f}) {
+            int[] nearA = new int[w * h];
+            int[] nearB = new int[w * h];
+            float[] nearLinA = new float[w * h * 3];
+            float[] nearLinB = new float[w * h * 3];
+            int[] farA = new int[w * 2];
+            int[] farB = new int[w * 2];
+            float[] farLinA = new float[w * 2 * 3];
+            float[] farLinB = new float[w * 2 * 3];
+
+            AmbientLightMath.blendAndLinearize(exactA, pic, keep, w, h, nearA, nearLinA, farA, farLinA);
+
+            AmbientLightMath.blend(exactB, pic, keep, nearB);
+            AmbientLightMath.downsample(nearB, w, new int[]{0, 0, w, h}, farB, w, 2);
+            AmbientLightMath.toLinear(nearB, nearLinB);
+            AmbientLightMath.toLinear(farB, farLinB);
+
+            assertArrayEquals(nearB, nearA);
+            assertArrayEquals(farB, farA);
+            assertArrayEquals(nearLinB, nearLinA, 1e-7f);
+            assertArrayEquals(farLinB, farLinA, 1e-7f);
+        }
+    }
+
+    private static float decodeHalfFloat(short h) {
+        int bits = h & 0xFFFF;
+        if (bits == 0) return 0f;
+        int exp = (bits >>> 10) & 0x1F;
+        int mant = bits & 0x3FF;
+        if (exp == 0) return (float) Math.scalb((double) mant, -24);
+        return Float.intBitsToFloat(((exp + 112) << 23) | (mant << 13));
+    }
+
+    @Test
+    public void computeLightMatchesReferencePipelineWithinOneLevelAcrossAllLayouts() {
+        int picW = 48, picH = 27, farW = 48, farH = 2, lightW = 64;
+        int[] pic = scene(7);
+        int[] far = new int[farW * farH];
+        AmbientLightMath.downsample(pic, picW, new int[]{0, 0, picW, picH}, far, farW, farH);
+        float[] nearLin = new float[picW * picH * 3];
+        float[] farLin = new float[farW * farH * 3];
+        AmbientLightMath.toLinear(pic, nearLin);
+        AmbientLightMath.toLinear(far, farLin);
+
+        int[][] layouts = {
+                // winW, winH, v0, v1, v2, v3, p0, p1, p2, p3, hasPanel, pan0, pan2
+                {1080, 2400, 0, 150, 1080, 758, 0, 150, 1080, 758, 0, 0, 0},       // Portrait
+                {2400, 1080, 240, 0, 2160, 1080, 0, 0, 2400, 1080, 0, 0, 0},       // Landscape
+                {2400, 1080, 80, 0, 1480, 1080, 0, 0, 2400, 1080, 1, 1560, 2400},  // Landscape + Panel
+                {2400, 1080, 0, -180, 2400, 1260, 0, 0, 2400, 1080, 1, 1560, 2400},// Zoomed + Panel (#6036)
+                {2176, 1812, 48, 96, 1408, 861, 48, 96, 1408, 861, 0, 0, 0},       // Tablet
+        };
+        float[] blurs = {0f, 0.25f, 1.0f};
+        int[] pageColors = {DARK_PAGE, LIGHT_PAGE, 0xFF001029};
+
+        double maxErr255 = 0.0;
+        double sumErr255 = 0.0;
+        long visibleSamples = 0;
+
+        for (int[] lc : layouts) {
+            int winW = lc[0], winH = lc[1];
+            int h = Math.max(2, lightW * winH / winW);
+            int[] video = {lc[2], lc[3], lc[4], lc[5]};
+            int[] player = {lc[6], lc[7], lc[8], lc[9]};
+            int[] panel = lc[10] != 0 ? new int[]{lc[11], 0, lc[12], winH} : null;
+            int visibleLeft = video[0];
+            int visibleRight = video[2];
+            if (panel != null) {
+                if (panel[0] + panel[2] >= player[0] + player[2]) {
+                    visibleRight = Math.max(visibleLeft, Math.min(visibleRight, panel[0]));
+                } else {
+                    visibleLeft = Math.min(visibleRight, Math.max(visibleLeft, panel[2]));
+                }
+            }
+            float[] gridVideo = {
+                    visibleLeft * (lightW / (float) winW),
+                    video[1] * (h / (float) winH),
+                    visibleRight * (lightW / (float) winW),
+                    video[3] * (h / (float) winH)
+            };
+            int hiddenFrom = Math.max(0, (int) Math.ceil(gridVideo[0] + 2f));
+            int hiddenTo = Math.min(lightW, (int) Math.ceil(gridVideo[2] - 2f));
+
+            for (float blur : blurs) {
+                for (int pageColor : pageColors) {
+                    boolean darkPage = AmbientLightMath.luma(pageColor) < 128;
+                    float[] pageLin = new float[3];
+                    AmbientLightMath.toLinear(pageColor, pageLin);
+
+                    int cFirst = panel != null ? h : video[3] * h / winH;
+                    int cTop = panel != null ? 0 : player[1] * h / winH;
+                    int cLeft = panel != null ? 0 : player[0] * lightW / winW;
+                    int cRight = panel != null ? panel[0] * lightW / winW : player[2] * lightW / winW;
+
+                    // Reference pipeline
+                    float[] refLight = new float[lightW * h * 3];
+                    AmbientLightMath.render(nearLin, picW, picH, farLin, farW, farH,
+                            video, winW, winH, blur, refLight, lightW, h);
+                    AmbientLightMath.soften(refLight, new float[refLight.length], new float[refLight.length],
+                            lightW, h, gridVideo, pageLin, blur);
+                    float refCover = AmbientLightMath.readabilityCover(
+                            refLight, lightW, h, cFirst, cTop, cLeft, cRight, darkPage);
+
+                    // Fused computeLight pipeline
+                    float[] workLight = new float[lightW * h * 3];
+                    float[] workSoft = new float[lightW * h * 3];
+                    float[] workScratch = new float[lightW * h * 3];
+                    short[] halfOut = new short[lightW * h * 4];
+                    short[] presentedHalf = new short[lightW * h * 4];
+                    AmbientLightMath.fillAlpha(halfOut);
+                    AmbientLightMath.fillAlpha(presentedHalf);
+                    float[] outCover = new float[1];
+
+                    boolean firstVisible = AmbientLightMath.computeLight(
+                            nearLin, picW, picH, farLin, farW, farH,
+                            video, winW, winH, gridVideo, pageLin, blur,
+                            workLight, workSoft, workScratch, halfOut, presentedHalf,
+                            lightW, h, false, 0.4f / 255f,
+                            true, cFirst, cTop, cLeft, cRight, darkPage, outCover);
+                    assertTrue(firstVisible);
+                    assertEquals(refCover, outCover[0], 1e-6f);
+
+                    for (int y = 0; y < h; y++) {
+                        boolean hidRow = hiddenFrom < hiddenTo && y >= gridVideo[1] + 2f && y < gridVideo[3] - 2f;
+                        for (int x = 0; x < lightW; x++) {
+                            if (hidRow && x >= hiddenFrom && x < hiddenTo) continue;
+                            int s = (y * lightW + x) * 3;
+                            int d = (y * lightW + x) * 4;
+                            for (int c = 0; c < 3; c++) {
+                                float exact = (float) Math.sqrt(Math.max(0f, Math.min(1f, refLight[s + c])));
+                                double err = Math.abs(decodeHalfFloat(halfOut[d + c]) - exact) * 255.0;
+                                if (err > maxErr255) maxErr255 = err;
+                                sumErr255 += err;
+                                visibleSamples++;
+                            }
+                        }
+                    }
+
+                    // Identical second frame against presentedHalf must report visible == false.
+                    System.arraycopy(halfOut, 0, presentedHalf, 0, halfOut.length);
+                    boolean repeatVisible = AmbientLightMath.computeLight(
+                            nearLin, picW, picH, farLin, farW, farH,
+                            video, winW, winH, gridVideo, pageLin, blur,
+                            workLight, workSoft, workScratch, halfOut, presentedHalf,
+                            lightW, h, false, 0.4f / 255f,
+                            false, 0, 0, 0, 0, darkPage, outCover);
+                    assertFalse(repeatVisible);
+                }
+            }
+        }
+
+        assertTrue("Max error exceeded 1.0/255: " + maxErr255, maxErr255 <= 1.0);
+        assertTrue("Mean error exceeded 0.15/255: " + (sumErr255 / visibleSamples),
+                (sumErr255 / visibleSamples) <= 0.15);
+    }
 }

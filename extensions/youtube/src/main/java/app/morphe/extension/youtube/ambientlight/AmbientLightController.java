@@ -412,12 +412,12 @@ public final class AmbientLightController {
     private static int[] coverVideo = new int[0];
     /** If a panel was open over the page when the cover was last chosen. */
     private static boolean coverPanel;
-    private static float[] encodedLight = new float[0];
-    private static float[] presentedLight = new float[0];
     private static float[] lightSoft = new float[0];
     private static float[] lightScratch = new float[0];
-    private static short[] halfFloats = new short[0];
-    /** Counts the lights in {@link #halfFloats}. Worker thread. */
+    private static short[] workHalfFloats = new short[0];
+    private static short[] presentedHalfFloats = new short[0];
+    private static final float[] outCoverScratch = new float[1];
+    /** Counts the lights in {@link #presentedHalfFloats}. Worker thread. */
     private static int lightVersion;
     /** The {@link #lightVersion} last copied into {@link #lightBitmaps}, or -1. Worker thread. */
     private static int bitmapLightVersion = -1;
@@ -1475,12 +1475,12 @@ public final class AmbientLightController {
                     pictureColors, PICTURE_WIDTH, PICTURE_HEIGHT);
 
             // A device cannot convert a converted capture again, so two such steps in a row are
-            // the video getting brighter.
-            brighterCaptures = hasLastPicture && AmbientLightMath.isConverted(lastCapture, pictureColors)
-                    ? brighterCaptures + 1 : 0;
+            // the video getting brighter. When convertedCaptures == 0, lastPicture equals lastCapture.
+            final boolean captureConverted = hasLastPicture && AmbientLightMath.isConverted(lastCapture, pictureColors);
+            brighterCaptures = captureConverted ? brighterCaptures + 1 : 0;
             final boolean converted = hasLastPicture && brighterCaptures < 2
                     && convertedCaptures < MAX_CONVERTED_CAPTURES
-                    && AmbientLightMath.isConverted(lastPicture, pictureColors);
+                    && (convertedCaptures == 0 ? captureConverted : AmbientLightMath.isConverted(lastPicture, pictureColors));
             System.arraycopy(pictureColors, 0, lastCapture, 0, lastCapture.length);
             if (converted) {
                 convertedCaptures++;
@@ -1516,12 +1516,9 @@ public final class AmbientLightController {
             final boolean emptySurface = redraw;
             redraw = false;
             final float blur = SeekBarPreference.clampToRange(Settings.ENHANCED_AMBIENT_MODE_BLUR) / 100f;
-            if (unchanged && current == drawnLayout && blur == madeBlur) {
+            if (unchanged && current == drawnLayout && blur == madeBlur && SeeThroughPage.hasPanel() == coverPanel) {
                 stillCaptures.incrementAndGet();
-                // A panel that opens or closes over a picture that stays the same changes the cover.
-                final boolean coverMoved = SeeThroughPage.hasPanel() == coverPanel
-                        || light.length != LIGHT_COLUMNS * current.gridHeight() * LIGHT_CHANNELS
-                        ? stepCover() : chooseCover(current, LIGHT_COLUMNS, current.gridHeight());
+                final boolean coverMoved = stepCover();
                 if (!coverMoved && !emptySurface) {
                     settled = true;
                 } else if (!present(current)) {
@@ -1546,13 +1543,10 @@ public final class AmbientLightController {
                 keep = difference >= SCENE_CUT_DIFFERENCE || saving() != BatterySaving.OFF ? 0f : SMOOTHING_KEEP / 256f;
             }
             lastBlend = now;
-            AmbientLightMath.blend(nearExact, pictureColors, keep, near);
+            AmbientLightMath.blendAndLinearize(nearExact, pictureColors, keep,
+                    PICTURE_WIDTH, PICTURE_HEIGHT, near, nearLinear, far, farLinear);
             resetSmoothing = false;
             madeBlur = blur;
-            AmbientLightMath.downsample(near, PICTURE_WIDTH, FULL_PICTURE, far, FAR_WIDTH, FAR_HEIGHT);
-
-            AmbientLightMath.toLinear(near, nearLinear);
-            AmbientLightMath.toLinear(far, farLinear);
             final int width = LIGHT_COLUMNS;
             final int height = current.gridHeight();
             final int length = width * height * LIGHT_CHANNELS;
@@ -1561,9 +1555,17 @@ public final class AmbientLightController {
                 lightSoft = new float[length];
                 lightScratch = new float[length];
             }
-            AmbientLightMath.render(nearLinear, PICTURE_WIDTH, PICTURE_HEIGHT, farLinear, FAR_WIDTH, FAR_HEIGHT,
-                    current.video(), current.windowWidth(), current.windowHeight(), blur, light, width, height);
-            AmbientLightMath.toLinear(pageColor, pageLinear);
+            final int halfLength = width * height * BITMAP_CHANNELS;
+            if (workHalfFloats.length != halfLength) {
+                workHalfFloats = new short[halfLength];
+                presentedHalfFloats = new short[halfLength];
+                AmbientLightMath.fillAlpha(workHalfFloats);
+                AmbientLightMath.fillAlpha(presentedHalfFloats);
+                bitmapLightVersion = -1;
+            }
+
+            final int currentPageColor = pageColor;
+            AmbientLightMath.toLinear(currentPageColor, pageLinear);
             final float toGridX = width / (float) current.windowWidth();
             final float toGridY = height / (float) current.windowHeight();
             int visibleLeft = current.video()[0];
@@ -1581,31 +1583,68 @@ public final class AmbientLightController {
             gridVideo[1] = current.video()[1] * toGridY;
             gridVideo[2] = visibleRight * toGridX;
             gridVideo[3] = current.video()[3] * toGridY;
-            AmbientLightMath.soften(light, lightSoft, lightScratch, width, height, gridVideo, pageLinear, blur);
-            final boolean coverMoved = chooseCover(current, width, height);
 
-            if (encodedLight.length != length) {
-                encodedLight = new float[length];
-                presentedLight = new float[length];
+            // Prepare readabilityCover region so computeLight streams cover inline while rows are hot.
+            coverPanel = SeeThroughPage.hasPanel();
+            final boolean darkPage = AmbientLightMath.luma(currentPageColor) < 128;
+            final boolean readableText = Settings.ENHANCED_AMBIENT_MODE_READABLE_TEXT.get();
+            final boolean needCover;
+            final boolean updateCover;
+            int coverFirstRow = 0;
+            int coverPlayerTop = 0;
+            int coverPlayerLeft = 0;
+            int coverPlayerRight = 0;
+            if (!readableText && !coverPanel) {
+                needCover = false;
+                updateCover = true;
+                wantedCover = 0f;
+            } else if (panel != null) {
+                needCover = true;
+                updateCover = true;
+                final int panelLeft = panel[0] * width / current.windowWidth();
+                final int panelRight = (panel[2] * width + current.windowWidth() - 1) / current.windowWidth();
+                final boolean atEnd = isPanelAtEnd(panel, current.player());
+                coverFirstRow = height;
+                coverPlayerTop = 0;
+                coverPlayerLeft = atEnd ? 0 : panelRight;
+                coverPlayerRight = atEnd ? panelLeft : width;
+            } else if (SeeThroughPage.contentAlpha() == 0f) {
+                needCover = false;
+                updateCover = false;
+            } else {
+                needCover = true;
+                updateCover = true;
+                final int[] player = current.player();
+                coverFirstRow = current.video()[3] * height / current.windowHeight();
+                coverPlayerTop = player[1] * height / current.windowHeight();
+                coverPlayerLeft = player[0] * width / current.windowWidth();
+                coverPlayerRight = player[2] * width / current.windowWidth();
             }
-            final int halfLength = width * height * BITMAP_CHANNELS;
-            if (halfFloats.length != halfLength) {
-                halfFloats = new short[halfLength];
-                AmbientLightMath.fillAlpha(halfFloats);
-                bitmapLightVersion = -1;
+
+            final boolean forceVisible = current != drawnLayout;
+            final boolean visible = AmbientLightMath.computeLight(
+                    nearLinear, PICTURE_WIDTH, PICTURE_HEIGHT, farLinear, FAR_WIDTH, FAR_HEIGHT,
+                    current.video(), current.windowWidth(), current.windowHeight(),
+                    gridVideo, pageLinear, blur,
+                    light, lightSoft, lightScratch,
+                    workHalfFloats, presentedHalfFloats, width, height,
+                    forceVisible, MIN_VISIBLE_CHANGE,
+                    needCover, coverFirstRow, coverPlayerTop, coverPlayerLeft, coverPlayerRight,
+                    darkPage, outCoverScratch);
+            if (needCover) {
+                wantedCover = outCoverScratch[0];
             }
-            final float change = AmbientLightMath.encodeToHalfFloats(light, encodedLight, presentedLight, halfFloats,
-                    width, height, gridVideo);
-            final boolean visible = current != drawnLayout || change >= MIN_VISIBLE_CHANGE;
+            final boolean coverMoved = updateCover && applyWantedCover(current);
+
             if (!visible && !coverMoved && !emptySurface) {
                 if (ready) onLightShown();
                 return;
             }
 
             if (visible) {
-                float[] shown = encodedLight;
-                encodedLight = presentedLight;
-                presentedLight = shown;
+                short[] shown = workHalfFloats;
+                workHalfFloats = presentedHalfFloats;
+                presentedHalfFloats = shown;
                 lightVersion++;
                 // Only copy into a Bitmap / create a BitmapShader when the window or Canvas actually needs it.
                 LightSurface surface = lightSurface;
@@ -1626,12 +1665,12 @@ public final class AmbientLightController {
     }
 
     /**
-     * Worker thread. Copies {@link #halfFloats} into the double-buffered RGBA_F16 Bitmap and updates
+     * Worker thread. Copies {@link #presentedHalfFloats} into the double-buffered RGBA_F16 Bitmap and updates
      * {@link #lightPaint} / {@link #newestLightBitmap} lazily (only when veiled or Canvas fallback).
      */
     private static void materializeLightBitmap(int height) {
         final int width = LIGHT_COLUMNS;
-        if (halfFloats.length != width * height * BITMAP_CHANNELS) return;
+        if (presentedHalfFloats.length != width * height * BITMAP_CHANNELS) return;
         // The window can still be drawing the last bitmap.
         final int index = nextLightBitmap;
         nextLightBitmap = 1 - index;
@@ -1640,7 +1679,7 @@ public final class AmbientLightController {
             bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.RGBA_F16);
             lightBitmaps[index] = bitmap;
         }
-        bitmap.copyPixelsFromBuffer(ShortBuffer.wrap(halfFloats));
+        bitmap.copyPixelsFromBuffer(ShortBuffer.wrap(presentedHalfFloats));
         // A shader keeps the pixels the bitmap had when the shader was created.
         lightPaint.setShader(new BitmapShader(bitmap, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP));
         newestLightBitmap = bitmap;
@@ -1875,7 +1914,7 @@ public final class AmbientLightController {
         if (newLight && captureOfCut && !veiled && captureShownAt - System.nanoTime() < MAX_RELEASE_AHEAD_NS) {
             shownAt = captureShownAt;
         }
-        final boolean drawn = surface.draw(lightPaint, halfFloats, version, current.regions(), scaleX, scaleY,
+        final boolean drawn = surface.draw(lightPaint, presentedHalfFloats, version, current.regions(), scaleX, scaleY,
                 LIGHT_COLUMNS, current.gridHeight(), pageColor, barColor, coverColor,
                 inSteps ? 1f / saving.steps : 1f, shownAt, () -> ensureLightBitmap(current.gridHeight()));
         if (drawn) {
@@ -1936,35 +1975,12 @@ public final class AmbientLightController {
     }
 
     /**
-     * Worker thread. Chooses the cover for the light of this capture.
+     * Worker thread. Steps or snaps {@link #cover} towards {@link #wantedCover} depending on
+     * whether the video moved since the last cover update.
      *
      * @return If the cover changed.
      */
-    private static boolean chooseCover(Layout current, int width, int height) {
-        // A panel over the page, such as the comments, is there to be read.
-        coverPanel = SeeThroughPage.hasPanel();
-        int[] panel = current.panel();
-        final boolean darkPage = AmbientLightMath.luma(pageColor) < 128;
-        if (!Settings.ENHANCED_AMBIENT_MODE_READABLE_TEXT.get() && !coverPanel) {
-            wantedCover = 0f;
-        } else if (panel != null) {
-            // The text is in the panel, which lies next to the video over the height of the
-            // window. What the panel leaves free counts as the player.
-            final int panelLeft = panel[0] * width / current.windowWidth();
-            final int panelRight = (panel[2] * width + current.windowWidth() - 1) / current.windowWidth();
-            final boolean atEnd = isPanelAtEnd(panel, current.player());
-            wantedCover = AmbientLightMath.readabilityCover(light, width, height, height, 0,
-                    atEnd ? 0 : panelRight, atEnd ? panelLeft : width, darkPage);
-        } else if (SeeThroughPage.contentAlpha() == 0f) {
-            // Without the content of the page there is nothing below the video to choose the cover
-            // for. The cover of before stays, and is chosen again when the content is back.
-            return false;
-        } else {
-            int[] player = current.player();
-            wantedCover = AmbientLightMath.readabilityCover(light, width, height,
-                    current.video()[3] * height / current.windowHeight(), player[1] * height / current.windowHeight(),
-                    player[0] * width / current.windowWidth(), player[2] * width / current.windowWidth(), darkPage);
-        }
+    private static boolean applyWantedCover(Layout current) {
         // The cover follows the light of a video that stays in its place with a delay, so that
         // scene cuts do not pump. A video that has moved, as on its way back from fullscreen or
         // the miniplayer, has other light below it, and that light has its own cover at once.
