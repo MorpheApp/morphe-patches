@@ -602,4 +602,26 @@ The ID of the video you watch is sent to the Return YouTube Dislike API, and you
     <string name="morphe_videos">Videos</string>
     <string name="morphe_vote_downvote">Downvote</string>
     <string name="morphe_vote_upvote">Upvote</string>
+
+    <!-- interaction.discordrpc.discordRpcPatch -->
+    <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+    <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+    <string name="morphe_discord_rpc_enabled_title">Enable Discord Rich Presence</string>
+    <string name="morphe_discord_rpc_account_title">Discord account</string>
+    <string name="morphe_discord_rpc_account_login_failed">Could not log in to Discord: %s</string>
+    <string name="morphe_discord_rpc_account_no_browser">Could not log in to Discord, no web browser is installed</string>
+    <string name="morphe_discord_rpc_account_summary_discord_app">Not needed, the Discord app on this device shows your activity. Tap to log in anyway</string>
+    <string name="morphe_discord_rpc_account_summary_logged_in">Logged in as %s</string>
+    <string name="morphe_discord_rpc_account_summary_logged_out">Not logged in. Tap to log in</string>
+    <string name="morphe_discord_rpc_account_log_out">Log out</string>
+    <string name="morphe_discord_rpc_account_logged_out_toast">Logged out</string>
+    <string name="morphe_discord_rpc_activity_name_title">Activity name</string>
+    <string name="morphe_discord_rpc_button_label_title">Button label</string>
+    <string name="morphe_discord_rpc_details_template_title">First line</string>
+    <string name="morphe_discord_rpc_display_category_title">Display</string>
+    <string name="morphe_discord_rpc_hide_when_paused_title">Hide when paused</string>
+    <string name="morphe_discord_rpc_show_buttons_title">Show button</string>
+    <string name="morphe_discord_rpc_show_timestamps_title">Show timestamps</string>
+    <string name="morphe_discord_rpc_state_template_title">Second line</string>
+    <string name="morphe_discord_rpc_templates_category_title">Text</string>
 </resources>

@@ -10,10 +10,10 @@ package app.morphe.extension.youtube.settings.assistant;
 import android.app.Activity;
 import android.content.Intent;
 
+import androidx.annotation.Nullable;
+
 import java.util.List;
 import java.util.Set;
-
-import androidx.annotation.Nullable;
 
 import app.morphe.extension.assistant.ActivitySettingsAssistantHost;
 import app.morphe.extension.assistant.BuiltInSetting;
@@ -42,7 +42,7 @@ public final class YouTubeSettingsAssistantHost extends ActivitySettingsAssistan
             "youtube", "video", "videos", "short", "shorts", "player", "playback",
             "quality", "subtitle", "subtitles", "caption", "captions", "channel",
             "playlist", "comment", "feed", "sponsor", "dislike", "thumbnail",
-            "title", "miniplayer", "seekbar", "gesture", "swipe"
+            "title", "miniplayer", "seekbar", "gesture", "swipe", "discord"
     );
 
     private static final List<String> EXTRA_STOP_WORDS = List.of("youtube");

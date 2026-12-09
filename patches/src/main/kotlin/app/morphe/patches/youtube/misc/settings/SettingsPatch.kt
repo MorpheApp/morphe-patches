@@ -569,6 +569,12 @@ object PreferenceScreen : BasePreferenceScreen(
         group = INTEGRATIONS,
         legacyKey = "morphe_settings_screen_07_return_youtube_dislike"
     )
+    val DISCORD_RPC = rootScreen(
+        key = "morphe_discord_rpc_screen",
+        icon = "discord_rpc",
+        sorting = Sorting.UNSORTED,
+        group = INTEGRATIONS
+    )
     val GENERAL = rootScreen(
         key = "morphe_general_screen",
         appIcon = "@drawable/yt_outline_gear_vd_theme_24",

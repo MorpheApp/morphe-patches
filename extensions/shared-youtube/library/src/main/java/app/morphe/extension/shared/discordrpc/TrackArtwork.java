@@ -5,7 +5,9 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.music.patches.discordrpc;
+package app.morphe.extension.shared.discordrpc;
+
+import static app.morphe.extension.shared.patches.AppCheckPatch.IS_YOUTUBE_MUSIC;
 
 import androidx.annotation.Nullable;
 
@@ -23,7 +25,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 
 /**
- * Finds the artwork of a track as a public image URL, which the media session does not have.
+ * Finds the artwork of a track or video as a public image URL, which the media session does not have.
  */
 final class TrackArtwork {
 
@@ -36,11 +38,15 @@ final class TrackArtwork {
     }
 
     /**
-     * @return The largest square thumbnail, which is the album art of songs.
-     * Video thumbnail if there is none or the request fails.
+     * @return On YouTube Music, the largest square thumbnail, which is the album art of songs.
+     * Video thumbnail if there is none or the request fails, and on YouTube.
      */
     static String getThumbnailUrl(String videoId) {
         Utils.verifyOffMainThread();
+        // Unlike hqdefault this thumbnail has no black bars above and below the video,
+        // and unlike maxresdefault it exists for every video.
+        if (!IS_YOUTUBE_MUSIC) return "https://i.ytimg.com/vi/" + videoId + "/mqdefault.jpg";
+
         try {
             HttpURLConnection connection = Requester.openConnection(PLAYER_URL);
             connection.setRequestMethod("POST");

@@ -5,7 +5,9 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.music.patches.discordrpc;
+package app.morphe.extension.shared.discordrpc;
+
+import static app.morphe.extension.shared.patches.AppCheckPatch.IS_YOUTUBE_MUSIC;
 
 import android.net.Uri;
 import android.util.Base64;
@@ -25,10 +27,10 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 
-import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 
 /**
  * OAuth2 authorization of the Discord application, with PKCE since the app can not keep a client secret.
@@ -39,8 +41,12 @@ public final class DiscordAuth {
 
     /**
      * Registered with the Discord application. {@link DiscordLoginRedirectActivity} receives it.
+     * Each app has its own, so the browser does not ask which app to open when both are installed.
+     * Must match the redirect of the Discord Rich Presence patch.
      */
-    public static final String REDIRECT_URI = "morphediscord://oauth2/callback";
+    public static final String REDIRECT_URI = IS_YOUTUBE_MUSIC
+            ? "morphediscord://oauth2/callback"
+            : "morphediscord://oauth2/youtube";
 
     private static final String AUTHORIZE_URL = "https://discord.com/oauth2/authorize";
     private static final String TOKEN_URL = "https://discord.com/api/v10/oauth2/token";
@@ -65,7 +71,7 @@ public final class DiscordAuth {
     }
 
     public static boolean isLoggedIn() {
-        return !Settings.DISCORD_RPC_REFRESH_TOKEN.get().isEmpty();
+        return !SharedYouTubeSettings.DISCORD_RPC_REFRESH_TOKEN.get().isEmpty();
     }
 
     /**
@@ -77,8 +83,8 @@ public final class DiscordAuth {
     static String startAuthorization() {
         String verifier = randomBase64(VERIFIER_BYTES);
         String state = randomBase64(STATE_BYTES);
-        Settings.DISCORD_RPC_LOGIN_STATE.save(state);
-        Settings.DISCORD_RPC_LOGIN_VERIFIER.save(verifier);
+        SharedYouTubeSettings.DISCORD_RPC_LOGIN_STATE.save(state);
+        SharedYouTubeSettings.DISCORD_RPC_LOGIN_VERIFIER.save(verifier);
         String url = Uri.parse(AUTHORIZE_URL).buildUpon()
                 .appendQueryParameter("client_id", DiscordApi.APPLICATION_ID)
                 .appendQueryParameter("response_type", "code")
@@ -102,15 +108,15 @@ public final class DiscordAuth {
         Utils.verifyOffMainThread();
         final String verifier;
         synchronized (DiscordAuth.class) {
-            String state = Settings.DISCORD_RPC_LOGIN_STATE.get();
+            String state = SharedYouTubeSettings.DISCORD_RPC_LOGIN_STATE.get();
             // Another login page, or a redirect that did not come from Discord.
             if (state.isEmpty() || !state.equals(redirect.getQueryParameter("state"))) {
                 throw new IOException("State mismatch");
             }
-            verifier = Settings.DISCORD_RPC_LOGIN_VERIFIER.get();
+            verifier = SharedYouTubeSettings.DISCORD_RPC_LOGIN_VERIFIER.get();
             // The authorization can be completed only once.
-            Settings.DISCORD_RPC_LOGIN_STATE.resetToDefault();
-            Settings.DISCORD_RPC_LOGIN_VERIFIER.resetToDefault();
+            SharedYouTubeSettings.DISCORD_RPC_LOGIN_STATE.resetToDefault();
+            SharedYouTubeSettings.DISCORD_RPC_LOGIN_VERIFIER.resetToDefault();
         }
         String error = redirect.getQueryParameter("error");
         if (error != null) {
@@ -137,11 +143,11 @@ public final class DiscordAuth {
     @Nullable
     static synchronized String getAccessToken() {
         Utils.verifyOffMainThread();
-        String refreshToken = Settings.DISCORD_RPC_REFRESH_TOKEN.get();
+        String refreshToken = SharedYouTubeSettings.DISCORD_RPC_REFRESH_TOKEN.get();
         if (refreshToken.isEmpty()) return null;
 
-        String accessToken = Settings.DISCORD_RPC_ACCESS_TOKEN.get();
-        final long expiresAt = Settings.DISCORD_RPC_TOKEN_EXPIRY.get();
+        String accessToken = SharedYouTubeSettings.DISCORD_RPC_ACCESS_TOKEN.get();
+        final long expiresAt = SharedYouTubeSettings.DISCORD_RPC_TOKEN_EXPIRY.get();
         final long now = System.currentTimeMillis();
         if (!accessToken.isEmpty() && now < expiresAt - REFRESH_BEFORE_EXPIRY_MS) {
             return accessToken;
@@ -150,7 +156,7 @@ public final class DiscordAuth {
         try {
             saveTokens(requestTokens("grant_type=refresh_token&refresh_token=" + encode(refreshToken)));
             Logger.printDebug(() -> "Discord access token refreshed");
-            return Settings.DISCORD_RPC_ACCESS_TOKEN.get();
+            return SharedYouTubeSettings.DISCORD_RPC_ACCESS_TOKEN.get();
         } catch (InvalidGrantException ex) {
             // The user removed the authorization in the Discord settings.
             Logger.printInfo(() -> "Discord authorization is no longer valid", ex);
@@ -167,7 +173,7 @@ public final class DiscordAuth {
      * Makes the next {@link #getAccessToken()} refresh the token, after Discord refused it.
      */
     static synchronized void invalidateAccessToken() {
-        Settings.DISCORD_RPC_TOKEN_EXPIRY.resetToDefault();
+        SharedYouTubeSettings.DISCORD_RPC_TOKEN_EXPIRY.resetToDefault();
     }
 
     /**
@@ -176,7 +182,7 @@ public final class DiscordAuth {
     public static void logOut() {
         final String refreshToken;
         synchronized (DiscordAuth.class) {
-            refreshToken = Settings.DISCORD_RPC_REFRESH_TOKEN.get();
+            refreshToken = SharedYouTubeSettings.DISCORD_RPC_REFRESH_TOKEN.get();
             clearTokens();
         }
         if (refreshToken.isEmpty()) return;
@@ -197,17 +203,17 @@ public final class DiscordAuth {
     }
 
     private static void saveTokens(JSONObject tokens) throws JSONException {
-        Settings.DISCORD_RPC_ACCESS_TOKEN.save(tokens.getString("access_token"));
-        Settings.DISCORD_RPC_REFRESH_TOKEN.save(tokens.getString("refresh_token"));
-        Settings.DISCORD_RPC_TOKEN_EXPIRY.save(System.currentTimeMillis()
+        SharedYouTubeSettings.DISCORD_RPC_ACCESS_TOKEN.save(tokens.getString("access_token"));
+        SharedYouTubeSettings.DISCORD_RPC_REFRESH_TOKEN.save(tokens.getString("refresh_token"));
+        SharedYouTubeSettings.DISCORD_RPC_TOKEN_EXPIRY.save(System.currentTimeMillis()
                 + tokens.getLong("expires_in") * 1000);
     }
 
     private static void clearTokens() {
-        Settings.DISCORD_RPC_ACCESS_TOKEN.resetToDefault();
-        Settings.DISCORD_RPC_REFRESH_TOKEN.resetToDefault();
-        Settings.DISCORD_RPC_TOKEN_EXPIRY.resetToDefault();
-        Settings.DISCORD_RPC_USER_NAME.resetToDefault();
+        SharedYouTubeSettings.DISCORD_RPC_ACCESS_TOKEN.resetToDefault();
+        SharedYouTubeSettings.DISCORD_RPC_REFRESH_TOKEN.resetToDefault();
+        SharedYouTubeSettings.DISCORD_RPC_TOKEN_EXPIRY.resetToDefault();
+        SharedYouTubeSettings.DISCORD_RPC_USER_NAME.resetToDefault();
     }
 
     private static final class InvalidGrantException extends IOException {

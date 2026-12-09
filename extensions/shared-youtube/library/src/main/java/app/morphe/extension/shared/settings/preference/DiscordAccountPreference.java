@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.music.settings.preference;
+package app.morphe.extension.shared.settings.preference;
 
 import static app.morphe.extension.shared.StringRef.str;
 
@@ -14,12 +14,12 @@ import android.content.SharedPreferences;
 import android.preference.Preference;
 import android.util.AttributeSet;
 
-import app.morphe.extension.music.patches.discordrpc.DiscordAuth;
-import app.morphe.extension.music.patches.discordrpc.DiscordLoginActivity;
-import app.morphe.extension.music.patches.discordrpc.DiscordRpcPatch;
-import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.discordrpc.DiscordAuth;
+import app.morphe.extension.shared.discordrpc.DiscordLoginActivity;
+import app.morphe.extension.shared.discordrpc.DiscordRpcPatch;
 import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.ui.CustomDialog;
 
 /**
@@ -33,8 +33,8 @@ public class DiscordAccountPreference extends Preference {
      * Shared preferences keep listeners as weak references, so this field keeps it.
      */
     private final SharedPreferences.OnSharedPreferenceChangeListener accountListener = (preferences, key) -> {
-        if (Settings.DISCORD_RPC_REFRESH_TOKEN.key.equals(key)
-                || Settings.DISCORD_RPC_USER_NAME.key.equals(key)) {
+        if (SharedYouTubeSettings.DISCORD_RPC_REFRESH_TOKEN.key.equals(key)
+                || SharedYouTubeSettings.DISCORD_RPC_USER_NAME.key.equals(key)) {
             updateSummary();
         }
     };
@@ -69,17 +69,17 @@ public class DiscordAccountPreference extends Preference {
     private void updateSummary() {
         final String summary;
         if (DiscordAuth.isLoggedIn()) {
-            summary = str("morphe_music_discord_rpc_account_summary_logged_in", getUserName());
+            summary = str("morphe_discord_rpc_account_summary_logged_in", getUserName());
         } else if (DiscordRpcPatch.isDiscordAppInstalled()) {
-            summary = str("morphe_music_discord_rpc_account_summary_discord_app");
+            summary = str("morphe_discord_rpc_account_summary_discord_app");
         } else {
-            summary = str("morphe_music_discord_rpc_account_summary_logged_out");
+            summary = str("morphe_discord_rpc_account_summary_logged_out");
         }
         setSummary(summary);
     }
 
     private static String getUserName() {
-        String name = Settings.DISCORD_RPC_USER_NAME.get();
+        String name = SharedYouTubeSettings.DISCORD_RPC_USER_NAME.get();
         return name.isEmpty() ? "Discord" : name;
     }
 
@@ -91,12 +91,12 @@ public class DiscordAccountPreference extends Preference {
         }
 
         new CustomDialog.Builder(getContext())
-                .setTitle(str("morphe_music_discord_rpc_account_title"))
-                .setMessage(str("morphe_music_discord_rpc_account_summary_logged_in", getUserName()))
-                .setOkButton(str("morphe_music_scrobbling_log_out"), () -> {
+                .setTitle(str("morphe_discord_rpc_account_title"))
+                .setMessage(str("morphe_discord_rpc_account_summary_logged_in", getUserName()))
+                .setOkButton(str("morphe_discord_rpc_account_log_out"), () -> {
                     DiscordAuth.logOut();
                     onLoginChanged();
-                    Utils.showToastShort(str("morphe_music_scrobbling_logged_out_toast"));
+                    Utils.showToastShort(str("morphe_discord_rpc_account_logged_out_toast"));
                 })
                 .setCancelButton(() -> {
                 })

@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.patches.music.misc.mediasession
+package app.morphe.patches.shared.misc.mediasession
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
@@ -49,7 +49,7 @@ internal fun addSetPlaybackStateHook(extensionMethod: String) {
 }
 
 internal val mediaSessionHookPatch = patch(
-    description = "Hooks the metadata and the playback state that YouTube Music gives to its media session."
+    description = "Hooks the metadata and the playback state that the app gives to its media session."
 ) {
     finalize {
         MediaSessionSetMetadataFingerprint.addHooks(setMetadataHooks)
