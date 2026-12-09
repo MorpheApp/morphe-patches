@@ -23,7 +23,7 @@ libass-jni = "0.1.2"
 litertlm = "0.19.1"
 mlkit-genai-prompt = "1.0.0-beta5"
 morphe-patcher = "2.8.2"
-morphe-patches-library = "2.3.4"
+morphe-patches-library = "2.3.5"
 pngtastic = "1.8"
 protobuf = "0.10.1"
 protoc = "4.36.2"
@@ -51,7 +51,7 @@ mlkit-genai-prompt = { module = "com.google.mlkit:genai-prompt", version.ref = "
 kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "kotlinx-coroutines" }
 morphe-patches-library = { module = "app.morphe:morphe-patches-library", version.ref = "morphe-patches-library" }
 morphe-extensions-library = { module = "app.morphe:morphe-extensions-library", version.ref = "morphe-patches-library" }
-morphe-patcher = { module = "app.morphe:morphe-patcher", version.ref = "morphe-patcher" }
+morphe-patcher = { module = "io.github.morpheapp:morphe-patcher", version.ref = "morphe-patcher" }
 pngtastic = { module = "com.github.depsypher:pngtastic", version.ref = "pngtastic" }
 protobuf-javalite = { module = "com.google.protobuf:protobuf-javalite", version.ref = "protoc" }
 protobuf-protoc = { module = "com.google.protobuf:protoc", version.ref = "protoc" }
