@@ -8,6 +8,12 @@ how to get started.
 If you are using an agent to review or refactor your code, please provide this file to your agent
 for reviews.
 
+## Contributing new patches
+
+Before opening a pull request that adds a new patch, first search the [existing issues](https://github.com/MorpheApp/morphe-patches/issues?q=is%3Aissue).
+If none covers your idea, [open a feature request](https://github.com/MorpheApp/morphe-patches/issues/new?labels=Feature+request&template=feature_request.yml)
+to discuss the idea before you start coding. Bug fixes and small improvements do not need an issue first.
+
 ## Patch guidelines
 
 ### Disabled patches do nothing
