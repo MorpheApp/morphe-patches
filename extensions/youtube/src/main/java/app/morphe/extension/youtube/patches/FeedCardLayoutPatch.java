@@ -880,10 +880,15 @@ public class FeedCardLayoutPatch {
                     // layouts with the avatar glow instead, a background that fades from the colors of the avatar
                     // of the channel into the card, as the fade of RenderNext. The rest of the style of the server
                     // is kept, such as the rounded corners.
+                    // The label of the card ends with the marker of the converted cards, so the background of the
+                    // card is found and keeps its color, see getCardColor().
                     LockupModel card = model.getLockupModel();
                     ElementsExperiments experiments = card.getContext().getElementsExperiments();
                     CardLayoutExperiments cardExperiments = experiments.getCardLayoutExperiments();
                     if (isCard && cardExperiments.getEnableBlurredBottomBackground()) {
+                        LockupViewModel lockupViewModel = card.getViewModel().getLockupViewModel();
+                        RendererContext rendererContext = lockupViewModel.getRendererContext();
+                        AccessibilityContext accessibility = rendererContext.getAccessibilityContext();
                         return element.toBuilder()
                                 .setType(element.getType().toBuilder().setComponentType(componentType.toBuilder()
                                         .setModel(model.toBuilder().setLockupModel(card.toBuilder()
@@ -892,7 +897,13 @@ public class FeedCardLayoutPatch {
                                                                 .setCardLayoutExperiments(cardExperiments.toBuilder()
                                                                         .clearEnableBlurredBottomBackground()
                                                                         .setEnableColorSampledBackground(true)
-                                                                        .setEnableMetadataBackground(true))))))))
+                                                                        .setEnableMetadataBackground(true))))
+                                                .setViewModel(card.getViewModel().toBuilder()
+                                                        .setLockupViewModel(lockupViewModel.toBuilder()
+                                                                .setRendererContext(rendererContext.toBuilder()
+                                                                        .setAccessibilityContext(accessibility.toBuilder()
+                                                                                .setLabel(accessibility.getLabel()
+                                                                                        + CARD_LABEL_MARKER)))))))))
                                 .build()
                                 .toByteArray();
                     }
@@ -1610,27 +1621,32 @@ public class FeedCardLayoutPatch {
      */
     public static int getCardColor(Drawable drawable, int color) {
         try {
-            if (CARD_LAYOUT && Color.alpha(color) == 255) {
+            // With the default layout, only the cards that YouTube sends are found, by the marker that
+            // setFeedCardLayout() adds to their label, and they keep their own outline.
+            if (feedShowsCards() && Color.alpha(color) == 255) {
                 boolean inCard = false;
                 View view = getDrawableView(drawable);
                 while (view != null) {
                     // The card can be drawn before it's added to the list.
                     if (isCardLabel(view.getContentDescription())) {
-                        // The label can be on a view inside the list item, which the padding of the card
-                        // already moves in, so the outline is set on the list item, or on the column of a row of cards.
-                        View item = view;
-                        View column = view;
-                        while (item.getParent() instanceof View parentView && !(parentView instanceof RecyclerView)) {
-                            column = item;
-                            item = parentView;
+                        if (CARD_LAYOUT) {
+                            // The label can be on a view inside the list item, which the padding of the card already
+                            // moves in, so the outline is set on the list item, or on the column of a row of cards.
+                            View item = view;
+                            View column = view;
+                            while (item.getParent() instanceof View parentView
+                                    && !(parentView instanceof RecyclerView)) {
+                                column = item;
+                                item = parentView;
+                            }
+                            setCardOutline(isCardRow(item) ? column : item, CARD_OUTLINE);
                         }
-                        setCardOutline(isCardRow(item) ? column : item, CARD_OUTLINE);
                         inCard = true;
                         break;
                     }
                     ViewParent parent = view.getParent();
                     if (parent instanceof RecyclerView recyclerView) {
-                        if (recyclerView.getId() == getFeedId()) {
+                        if (CARD_LAYOUT && recyclerView.getId() == getFeedId()) {
                             // The background is mounted before the content of the item,
                             // so a bar of chips is found only after the item is mounted.
                             if (view instanceof ViewGroup group && group.getChildCount() == 0) {
