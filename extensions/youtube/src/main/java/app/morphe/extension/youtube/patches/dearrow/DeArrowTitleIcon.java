@@ -31,13 +31,14 @@ import app.morphe.extension.youtube.settings.Settings;
 /**
  * Shows the DeArrow icon before the titles submitted to DeArrow,
  * so they can be told apart from the titles of the uploader. The icon is also shown before the title
- * of a video whose thumbnail is replaced with its DeArrow thumbnail, where titles are replaced.
+ * of a video whose thumbnail is replaced with its DeArrow thumbnail or a still capture,
+ * where titles are replaced.
  * <p>
  * The icon is the DeArrow icon of the settings, tinted with the color of the title
  * so it matches the theme.
  * <p>
  * Tapping the icon shows the original title and thumbnail of the video instead, with a faded icon,
- * and tapping it again shows the DeArrow title and thumbnail. If only the thumbnail is from DeArrow,
+ * and tapping it again shows the DeArrow title and thumbnail. If only the thumbnail is replaced,
  * then only the thumbnail is changed.
  */
 public final class DeArrowTitleIcon {
@@ -45,9 +46,14 @@ public final class DeArrowTitleIcon {
     private static final boolean SHOW_ICON = DeArrowPatch.DeArrowTitlesAvailability.usingDeArrowTitlesAnywhere()
             && Settings.DEARROW_TITLES_ICON.get();
 
-    private static final boolean SHOW_THUMBNAIL_ICON =
-            DeArrowPatch.DeArrowThumbnailsAvailability.usingDeArrowThumbnailsAnywhere()
-                    && Settings.DEARROW_TITLES_ICON.get();
+    private static final boolean SHOW_THUMBNAIL_ICON = DeArrowPatch.replacesThumbnailsAnywhere()
+            && Settings.DEARROW_TITLES_ICON.get();
+
+    /**
+     * If the DeArrow thumbnails must be fetched to know if the icon is shown for a thumbnail.
+     */
+    private static final boolean FETCH_THUMBNAILS = SHOW_THUMBNAIL_ICON
+            && DeArrowPatch.DeArrowThumbnailsAvailability.usingDeArrowThumbnailsAnywhere();
 
     /**
      * Bullseye character that the icon is drawn over. The text of the title is not used to find the icon,
@@ -119,10 +125,10 @@ public final class DeArrowTitleIcon {
      * Does not start fetching the DeArrow thumbnail. Can be called on any thread.
      *
      * @return If the icon is shown before the title of the video because its thumbnail
-     *         is replaced with its DeArrow thumbnail for the current navigation.
+     *         is replaced with its DeArrow thumbnail or a still capture for the current navigation.
      */
     public static boolean isShownForThumbnail(String videoId) {
-        return SHOW_THUMBNAIL_ICON && DeArrowPatch.showsDeArrowThumbnailForCurrentNavigation(videoId);
+        return SHOW_THUMBNAIL_ICON && DeArrowPatch.replacesThumbnailForCurrentNavigation(videoId);
     }
 
     /**
@@ -130,7 +136,7 @@ public final class DeArrowTitleIcon {
      * so it's known if the icon is shown when the title is shown. Must be called off the main thread.
      */
     public static void fetchThumbnailIfNeeded(String videoId) {
-        if (SHOW_THUMBNAIL_ICON) {
+        if (FETCH_THUMBNAILS) {
             DeArrowBrandingRequest.fetchThumbnailTime(videoId, DeArrowPatch.DEARROW_BRANDING_TIMEOUT_MILLISECONDS);
         }
     }
