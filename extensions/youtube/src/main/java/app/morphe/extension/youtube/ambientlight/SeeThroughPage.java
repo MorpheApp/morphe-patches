@@ -108,20 +108,21 @@ final class SeeThroughPage {
         REPLACING_LAYER_PAINT.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC));
     }
 
-    private static View[] clearedViews = new View[32];
-    private static Drawable[] clearedDrawables = new Drawable[32];
-    private static int[] clearedAlphas = new int[32];
-    private static int clearedCount;
-    private static final IdentityHashMap<View, Integer> clearedIndex = new IdentityHashMap<>();
+    private record Saved(Drawable drawable, int alpha) {
+        void restore() {
+            drawable.setAlpha(alpha);
+        }
+    }
+
+    private static final IdentityHashMap<View, Saved> cleared = new IdentityHashMap<>();
     /** The page whose background was replaced. Weak, so a closed page is not kept. */
     private static WeakReference<View> hostRef = new WeakReference<>(null);
     @Nullable
     private static Drawable hostBackground;
     private static WeakReference<ViewGroup> stickyHeaderContainerRef = new WeakReference<>(null);
-    private static WeakReference<RecyclerView> watchListRef = new WeakReference<>(null);
-    /** Zero-allocation O(1) identity tracker for visible list items and sticky headers. */
-    private static final AmbientLightPolicy.IdentitySnapshot<View> listSnapshot =
-            new AmbientLightPolicy.IdentitySnapshot<>();
+    /** The headers and the items of the list that are shown, and those of the frame before. */
+    private static List<View> listItems = new ArrayList<>();
+    private static List<View> listItemsBefore = new ArrayList<>();
     /** The color the page was last cleared for. */
     private static int pageColor;
     /** The page color of the app itself, see {@link AmbientLightMath#seeThroughColor}. */
@@ -132,7 +133,6 @@ final class SeeThroughPage {
     private static WeakReference<View> pageInfoPanelRef = new WeakReference<>(null);
     @Nullable
     private static Drawable pageInfoPanelBackground;
-    private static int searchedInfoPanelWidth = -1;
     /** If the content of the page is fading, which is when YouTube draws black under it. */
     private static boolean pageContentFading;
     private static boolean pageContentVisible = true;
@@ -140,9 +140,7 @@ final class SeeThroughPage {
     private static float pageLightAlpha = 1f;
     /** The light over the backdrop of the page, which keeps its own background. */
     private static WeakReference<LightDrawable> pageBackdropLightRef = new WeakReference<>(null);
-    @SuppressWarnings("unchecked")
-    private static final WeakReference<View>[] systemBarBackgrounds =
-            new WeakReference[SYSTEM_BAR_BACKGROUND_IDS.length];
+    private static final List<WeakReference<View>> systemBarBackgrounds = new ArrayList<>(2);
     private static WeakReference<ViewGroup> panelWrapperRef = new WeakReference<>(null);
     private static WeakReference<ViewGroup> playerPanelHolderRef = new WeakReference<>(null);
     /** The views of the panels that show the light in place of their background, with that background. */
@@ -157,7 +155,6 @@ final class SeeThroughPage {
     private static volatile boolean playerPanelShown;
     /** If a panel that shows the light lies over the player, as when it is dragged up to fill the screen. */
     private static volatile boolean panelOverPlayer;
-    private static boolean panelSubtreeDirty = true;
     /** The player, or the view of the page that holds it. */
     private static WeakReference<View> playerRef = new WeakReference<>(null);
     private static final int[] panelLocation = new int[2];
@@ -170,134 +167,89 @@ final class SeeThroughPage {
     private static final Rect contentLightBounds = new Rect();
     private static final Rect backdropBounds = new Rect();
     private static final Rect listClipBounds = new Rect();
-    private static final Rect setClipScratch = new Rect();
-
-    static void onLayoutChanged() {
-        panelSubtreeDirty = true;
-    }
+    private static final Rect listClipScratch = new Rect();
 
     /**
      * Clears the page around {@code player}. Run again when the page has changed.
-     *
-     * @return If any view background, panel light, or detached entry changed during this scan.
      */
-    static boolean apply(View page, View player, int pageColor, int appPageColor) {
-        boolean changed = false;
-        if (hostRef.get() != page || SeeThroughPage.pageColor != pageColor || SeeThroughPage.appPageColor != appPageColor) {
+    static void apply(View page, View player, int pageColor, int appPageColor) {
+        // A new color of the theme clears the page again, as what was cleared was chosen for the old color.
+        if (hostRef.get() != page || pageColor != SeeThroughPage.pageColor
+                || appPageColor != SeeThroughPage.appPageColor) {
             restore();
             hostRef = new WeakReference<>(page);
             hostBackground = page.getBackground();
             page.setBackground(new LightDrawable(page));
-            changed = true;
         }
         // Views can detach when a panel moves between the watch page and fullscreen, and reattach
         // later. Restoring their drawables before dropping them lets them be lit again if they return.
-        for (int i = 0; i < clearedCount; ) {
-            if (!clearedViews[i].isAttachedToWindow()) {
-                clearedDrawables[i].setAlpha(clearedAlphas[i]);
-                removeClearedAt(i);
-                changed = true;
-            } else {
-                i++;
+        for (Iterator<Map.Entry<View, Saved>> iterator = cleared.entrySet().iterator(); iterator.hasNext(); ) {
+            Map.Entry<View, Saved> entry = iterator.next();
+            if (!entry.getKey().isAttachedToWindow()) {
+                entry.getValue().restore();
+                iterator.remove();
             }
         }
-        changed |= evictDetachedPanelViews();
+        for (Iterator<Map.Entry<View, Drawable>> iterator = panelBackgrounds.entrySet().iterator(); iterator.hasNext(); ) {
+            Map.Entry<View, Drawable> entry = iterator.next();
+            View view = entry.getKey();
+            if (!view.isAttachedToWindow()) {
+                Drawable background = view.getBackground();
+                if (background instanceof PanelLight || background instanceof RoundLight) {
+                    view.setBackground(entry.getValue());
+                }
+                iterator.remove();
+            }
+        }
+        panelRowLights.keySet().removeIf(view -> !view.isAttachedToWindow());
         SeeThroughPage.pageColor = pageColor;
         SeeThroughPage.appPageColor = appPageColor;
         playerRef = new WeakReference<>(player);
         ViewGroup panelWrapper = panelWrapperRef.get();
         if (PANEL_WRAPPER_ID != 0 && (panelWrapper == null || !panelWrapper.isAttachedToWindow())) {
-            ViewGroup found = page.findViewById(PANEL_WRAPPER_ID) instanceof ViewGroup vg ? vg : null;
-            if (found != panelWrapper) {
-                panelWrapperRef = new WeakReference<>(found);
-                changed = true;
-            }
+            panelWrapperRef = new WeakReference<>(page.findViewById(PANEL_WRAPPER_ID) instanceof ViewGroup found ? found : null);
         }
         ViewGroup playerPanelHolder = playerPanelHolderRef.get();
         if (PLAYER_PANEL_HOLDER_ID != 0 && (playerPanelHolder == null || !playerPanelHolder.isAttachedToWindow())) {
-            ViewGroup found = player.findViewById(PLAYER_PANEL_HOLDER_ID) instanceof ViewGroup vg ? vg : null;
-            if (found != playerPanelHolder) {
-                playerPanelHolderRef = new WeakReference<>(found);
-                changed = true;
-            }
+            playerPanelHolderRef = new WeakReference<>(
+                    player.findViewById(PLAYER_PANEL_HOLDER_ID) instanceof ViewGroup found ? found : null);
         }
-        changed |= clearBackgrounds(page, player, page.getWidth() / 3, pageColor, 0);
-        changed |= lightPageContent(page);
-        changed |= lightPageInfoPanel(page);
-        changed |= lightPageBackdrop(page, player);
-        changed |= lightPanels(true, true);
-        panelSubtreeDirty = false;
+        clearBackgrounds(page, player, page.getWidth() / 3, pageColor, 0);
+        lightPageContent(page);
+        lightPageInfoPanel(page);
+        lightPageBackdrop(page, player);
+        lightPanels(true);
         View playlistBar = playlistBarRef.get();
         if (PLAYLIST_BAR_ID != 0 && (playlistBar == null || !playlistBar.isAttachedToWindow())) {
-            View found = page.findViewById(PLAYLIST_BAR_ID);
-            if (found != playlistBar) {
-                playlistBarRef = new WeakReference<>(found);
-                changed = true;
-            }
+            playlistBarRef = new WeakReference<>(page.findViewById(PLAYLIST_BAR_ID));
         }
-        changed |= lightPlaylistBar();
+        lightPlaylistBar();
 
-        ViewGroup sticky = stickyHeaderContainerRef.get();
-        if (STICKY_HEADER_CONTAINER_ID != 0 && (sticky == null || !sticky.isAttachedToWindow())) {
-            if (page.findViewById(STICKY_HEADER_CONTAINER_ID) instanceof ViewGroup container && sticky != container) {
-                stickyHeaderContainerRef = new WeakReference<>(container);
-                watchListRef = new WeakReference<>(null);
-                changed = true;
-            }
+        if (STICKY_HEADER_CONTAINER_ID != 0 && page.findViewById(STICKY_HEADER_CONTAINER_ID) instanceof ViewGroup container
+                && stickyHeaderContainerRef.get() != container) {
+            stickyHeaderContainerRef = new WeakReference<>(container);
         }
 
         for (ViewParent parent = page.getParent(); parent instanceof View; parent = parent.getParent()) {
-            changed |= clear((View) parent);
+            clear((View) parent);
         }
         View root = page.getRootView();
-        for (int i = 0; i < SYSTEM_BAR_BACKGROUND_IDS.length; i++) {
-            WeakReference<View> ref = systemBarBackgrounds[i];
-            View bar = ref == null ? null : ref.get();
-            if (bar == null || !bar.isAttachedToWindow()) {
-                bar = root.findViewById(SYSTEM_BAR_BACKGROUND_IDS[i]);
-                systemBarBackgrounds[i] = bar == null ? null : new WeakReference<>(bar);
-            }
-            changed |= clear(bar);
+        systemBarBackgrounds.clear();
+        for (int id : SYSTEM_BAR_BACKGROUND_IDS) {
+            View bar = root.findViewById(id);
+            clear(bar);
+            if (bar != null) systemBarBackgrounds.add(new WeakReference<>(bar));
         }
-        return changed;
     }
 
-    private static boolean evictDetachedPanelViews() {
-        boolean changed = false;
-        if (!panelBackgrounds.isEmpty()) {
-            for (Iterator<Map.Entry<View, Drawable>> iterator = panelBackgrounds.entrySet().iterator(); iterator.hasNext(); ) {
-                Map.Entry<View, Drawable> entry = iterator.next();
-                View view = entry.getKey();
-                if (!view.isAttachedToWindow()) {
-                    Drawable background = view.getBackground();
-                    if (background instanceof PanelLight || background instanceof RoundLight) {
-                        view.setBackground(entry.getValue());
-                    }
-                    iterator.remove();
-                    changed = true;
-                }
-            }
-        }
-        if (!panelRowLights.isEmpty()) {
-            changed |= panelRowLights.keySet().removeIf(view -> !view.isAttachedToWindow());
-        }
-        return changed;
-    }
-
-    private static boolean lightPageContent(View page) {
-        if (PAGE_CONTENT_ID == 0) return false;
-        View existing = pageContentRef.get();
-        if (existing != null && existing.isAttachedToWindow() && existing.getBackground() instanceof LightDrawable) {
-            return false;
-        }
-        View content = page.findViewById(PAGE_CONTENT_ID);
-        if (content == null || content.getBackground() instanceof LightDrawable) return false;
+    private static void lightPageContent(View page) {
+        View content = PAGE_CONTENT_ID == 0 ? null : page.findViewById(PAGE_CONTENT_ID);
+        if (content == null || content.getBackground() instanceof LightDrawable) return;
 
         restorePageContent();
         pageContentRef = new WeakReference<>(content);
         pageContentBackground = content.getBackground();
         content.setBackground(new LightDrawable(content));
-        return true;
     }
 
     private static void restorePageContent() {
@@ -307,24 +259,14 @@ final class SeeThroughPage {
         pageContentBackground = null;
     }
 
-    private static boolean lightPageInfoPanel(View page) {
-        if (PAGE_INFO_PANEL_ID == 0) return false;
-        View existing = pageInfoPanelRef.get();
-        if (existing != null && existing.isAttachedToWindow() && existing.getBackground() instanceof LightDrawable) {
-            return false;
-        }
-        if (existing == null && page.getWidth() == searchedInfoPanelWidth) {
-            return false;
-        }
-        searchedInfoPanelWidth = page.getWidth();
-        View panel = page.findViewById(PAGE_INFO_PANEL_ID);
-        if (panel == null || panel.getBackground() instanceof LightDrawable) return false;
+    private static void lightPageInfoPanel(View page) {
+        View panel = PAGE_INFO_PANEL_ID == 0 ? null : page.findViewById(PAGE_INFO_PANEL_ID);
+        if (panel == null || panel.getBackground() instanceof LightDrawable) return;
 
         restorePageInfoPanel();
         pageInfoPanelRef = new WeakReference<>(panel);
         pageInfoPanelBackground = panel.getBackground();
         panel.setBackground(new LightDrawable(panel));
-        return true;
     }
 
     private static void restorePageInfoPanel() {
@@ -332,34 +274,25 @@ final class SeeThroughPage {
         if (panel != null) panel.setBackground(pageInfoPanelBackground);
         pageInfoPanelRef = new WeakReference<>(null);
         pageInfoPanelBackground = null;
-        searchedInfoPanelWidth = -1;
     }
 
-    private static boolean lightPageBackdrop(View page, View player) {
-        if (PAGE_BACKDROP_ID == 0) return false;
-        LightDrawable light = pageBackdropLightRef.get();
-        View existing = light == null ? null : light.view;
-        if (existing != null && existing.isAttachedToWindow()
-                && page instanceof ViewGroup eg && isChildBefore(eg, existing, player)
-                && isChildBefore(eg, existing, pageContentRef.get())) {
-            return false;
-        }
-        View backdrop = page.findViewById(PAGE_BACKDROP_ID);
+    private static void lightPageBackdrop(View page, View player) {
+        View backdrop = PAGE_BACKDROP_ID == 0 ? null : page.findViewById(PAGE_BACKDROP_ID);
         // The light on the backdrop is under the views that are drawn after the backdrop. It
         // must not cover the player and the content of the page.
         if (backdrop != null && !(page instanceof ViewGroup group && isChildBefore(group, backdrop, player)
                 && isChildBefore(group, backdrop, pageContentRef.get()))) {
             backdrop = null;
         }
-        if (backdrop == existing) return false;
+        LightDrawable light = pageBackdropLightRef.get();
+        if (backdrop == (light == null ? null : light.view)) return;
 
         restorePageBackdrop();
-        if (backdrop == null) return true;
+        if (backdrop == null) return;
         light = new LightDrawable(backdrop);
         // An overlay is drawn over what the view draws, and under the views that come after it.
         backdrop.getOverlay().add(light);
         pageBackdropLightRef = new WeakReference<>(light);
-        return true;
     }
 
     /**
@@ -367,41 +300,30 @@ final class SeeThroughPage {
      * and the content of the page is still drawn under it. So a panel does not turn see-through:
      * it shows the light in place of each of its backgrounds, which removes what is under it.
      *
-     * @param lists        If the items of the lists are looked at too.
-     * @param scanSubtrees If already-lit panel subtrees should be traversed to depth 48.
+     * @param lists If the items of the lists are looked at too.
      */
-    private static boolean lightPanels(boolean lists, boolean scanSubtrees) {
-        final boolean[] changedOut = {false};
-        final boolean onPage = lightPanels(panelWrapperRef.get(), false, lists, scanSubtrees, changedOut);
+    private static void lightPanels(boolean lists) {
+        final boolean onPage = lightPanels(panelWrapperRef.get(), false, lists);
         // The panel of the player lies over the light around the video, and is lit in the same way.
-        final boolean inPlayer = lightPanels(playerPanelHolderRef.get(), true, lists, scanSubtrees, changedOut);
-        final boolean anyPanel = onPage || inPlayer;
-        if (anyPanel != panelShown || inPlayer != playerPanelShown) {
-            final boolean wasShown = panelShown;
-            panelShown = anyPanel;
+        final boolean inPlayer = lightPanels(playerPanelHolderRef.get(), true, lists);
+        if ((onPage || inPlayer) != panelShown || inPlayer != playerPanelShown) {
+            panelShown = onPage || inPlayer;
             playerPanelShown = inPlayer;
-            if (wasShown && !anyPanel) {
-                evictDetachedPanelViews();
-            }
             AmbientLightController.onPanelChanged();
-            changedOut[0] = true;
         }
-        return changedOut[0];
     }
 
     /**
      * @param inPlayer If the panels are a part of the player. Such a panel lies next to the video.
      * @return If a panel of the wrapper shows the light.
      */
-    private static boolean lightPanels(@Nullable ViewGroup wrapper, boolean inPlayer, boolean lists,
-                                       boolean scanSubtrees, boolean[] changedOut) {
+    private static boolean lightPanels(@Nullable ViewGroup wrapper, boolean inPlayer, boolean lists) {
         View player = inPlayer ? null : playerRef.get();
         boolean shown = false;
         boolean overPlayer = false;
         for (int i = 0; wrapper != null && wrapper.isShown() && i < wrapper.getChildCount(); i++) {
             if (!(wrapper.getChildAt(i) instanceof ViewGroup panel) || panel.getVisibility() != View.VISIBLE) continue;
             Drawable background = panel.getBackground();
-            boolean newlyWrapped = false;
             // The view that holds the panel below another one while they slide has a see-through color.
             // What it holds, and the shade over it, would be black.
             if (background == null || (background instanceof ColorDrawable color && Color.alpha(color.getColor()) == 0)) {
@@ -409,20 +331,12 @@ final class SeeThroughPage {
                 panel.setBackground(new PanelLight(panel, pageColor));
                 // What the panel shows was drawn before the panel had the light.
                 invalidateBackgrounds(panel, 0);
-                newlyWrapped = true;
-                changedOut[0] = true;
             } else if (!(background instanceof ColorDrawable color) || !isOpaquePageColor(color.getColor())) {
                 // Not a panel as this class knows it. It stays as it is.
                 continue;
-            } else if (!(background instanceof PanelLight)) {
-                newlyWrapped = true;
             }
-            if (scanSubtrees || newlyWrapped) {
-                // A panel of a tablet is as wide as a column.
-                changedOut[0] |= lightPanel(panel, null, panel.getWidth() / 3, lists, 0);
-            } else {
-                refreshPanelLayers();
-            }
+            // A panel of a tablet is as wide as a column.
+            lightPanel(panel, null, panel.getWidth() / 3, lists, 0);
             shown = true;
             if (player != null && player.isShown()) {
                 panel.getLocationInWindow(panelLocation);
@@ -434,30 +348,18 @@ final class SeeThroughPage {
         return shown;
     }
 
-    private static void refreshPanelLayers() {
-        for (int i = panelLayers.size() - 1; i >= 0; i--) {
-            View layer = panelLayers.get(i).get();
-            if (layer == null) {
-                panelLayers.remove(i);
-            } else if (layer.getLayerType() == View.LAYER_TYPE_HARDWARE) {
-                layer.setLayerPaint(REPLACING_LAYER_PAINT);
-            }
-        }
-    }
-
     /**
      * The bar that opens the playlist shows the light too, with round corners, and still hides
      * the list that scrolls under it.
      */
-    private static boolean lightPlaylistBar() {
+    private static void lightPlaylistBar() {
         View bar = playlistBarRef.get();
         if (bar == null || !(bar.getBackground() instanceof GradientDrawable gradient) || gradient instanceof RoundLight
                 || gradient.getColor() == null || !isOpaquePageColor(gradient.getColor().getDefaultColor())) {
-            return false;
+            return;
         }
         playlistBarBackground = gradient;
         bar.setBackground(new RoundLight(bar, gradient));
-        return true;
     }
 
     /**
@@ -598,10 +500,9 @@ final class SeeThroughPage {
     /**
      * @param layer The closest view around this one that YouTube draws into a layer of its own, or null.
      */
-    private static boolean lightPanel(View view, @Nullable View layer, int minWidth, boolean lists, int depth) {
-        if (depth > MAX_DEPTH || view.getVisibility() != View.VISIBLE) return false;
+    private static void lightPanel(View view, @Nullable View layer, int minWidth, boolean lists, int depth) {
+        if (depth > MAX_DEPTH || view.getVisibility() != View.VISIBLE) return;
 
-        boolean changed = false;
         if (view.getLayerType() == View.LAYER_TYPE_HARDWARE) layer = view;
         Drawable background = view.getBackground();
         if (view.getWidth() >= minWidth) {
@@ -610,18 +511,16 @@ final class SeeThroughPage {
                 panelBackgrounds.put(view, background);
                 background = new PanelLight(view, color.getColor());
                 view.setBackground(background);
-                changed = true;
             } else if (background instanceof GradientDrawable gradient && !(background instanceof RoundLight)
                     && hasPageColor(gradient)) {
                 if (LIVE_CHAT_POLL_ID != 0 && view.getId() == LIVE_CHAT_POLL_ID && gradient.getColor() != null) {
                     // The poll would show the chat under it through a see-through background.
                     panelBackgrounds.put(view, background);
                     view.setBackground(new RoundLight(view, gradient));
-                    changed = true;
                 } else {
                     // The backgrounds with round corners lie next to each other, and over the light of
                     // the panel. The shade at the top of the description fades into the color of the page.
-                    changed |= clear(view);
+                    clear(view);
                 }
             }
         }
@@ -633,14 +532,13 @@ final class SeeThroughPage {
             replaceWithLayer(layer);
         }
         if (background instanceof PanelLight && view.getParent() instanceof ViewGroup parent && holdsList(view)) {
-            changed |= lightStuckHeaders(parent, view, minWidth);
+            lightStuckHeaders(parent, view, minWidth);
         }
         if (view instanceof ViewGroup group && (lists || !(view instanceof RecyclerView))) {
             for (int i = 0; i < group.getChildCount(); i++) {
-                changed |= lightPanel(group.getChildAt(i), layer, minWidth, lists, depth + 1);
+                lightPanel(group.getChildAt(i), layer, minWidth, lists, depth + 1);
             }
         }
-        return changed;
     }
 
     /**
@@ -678,8 +576,7 @@ final class SeeThroughPage {
      *
      * @param list The view that holds the list. The headers are drawn after it.
      */
-    private static boolean lightStuckHeaders(ViewGroup parent, View list, int minWidth) {
-        boolean changed = false;
+    private static void lightStuckHeaders(ViewGroup parent, View list, int minWidth) {
         for (int i = parent.indexOfChild(list) + 1; i < parent.getChildCount(); i++) {
             View header = parent.getChildAt(i);
             if (header.getVisibility() == View.VISIBLE && header.getBackground() == null
@@ -688,10 +585,8 @@ final class SeeThroughPage {
                     && header.getHeight() * 2 < parent.getHeight() && header.getTop() <= list.getTop() + 1) {
                 panelBackgrounds.put(header, null);
                 header.setBackground(new PanelLight(header, pageColor));
-                changed = true;
             }
         }
-        return changed;
     }
 
     private static void replaceWithLayer(View layer) {
@@ -901,9 +796,8 @@ final class SeeThroughPage {
      */
     static boolean keep() {
         // The system gives the bars another background when the player enters or leaves fullscreen.
-        for (int i = 0; i < systemBarBackgrounds.length; i++) {
-            WeakReference<View> bar = systemBarBackgrounds[i];
-            if (bar != null) clear(bar.get());
+        for (WeakReference<View> bar : systemBarBackgrounds) {
+            clear(bar.get());
         }
         View content = pageContentRef.get();
         final boolean contentVisible = content == null || content.getVisibility() == View.VISIBLE;
@@ -922,29 +816,26 @@ final class SeeThroughPage {
         }
         View page = hostRef.get();
         final int minPageWidth = page == null ? 0 : page.getWidth() / 3;
-        for (int i = 0; i < clearedCount; ) {
-            View view = clearedViews[i];
-            if (!view.isAttachedToWindow()) {
-                clearedDrawables[i].setAlpha(clearedAlphas[i]);
-                removeClearedAt(i);
+        for (Iterator<Map.Entry<View, Saved>> iterator = cleared.entrySet().iterator(); iterator.hasNext(); ) {
+            Map.Entry<View, Saved> entry = iterator.next();
+            View view = entry.getKey();
+            Saved saved = entry.getValue();
+            Drawable background = view.getBackground();
+            if (background == saved.drawable) {
+                if (background.getAlpha() != 0) background.setAlpha(0);
                 continue;
             }
-            Drawable saved = clearedDrawables[i];
-            Drawable currentBg = view.getBackground();
-            if (currentBg == saved) {
-                if (saved.getAlpha() != 0) saved.setAlpha(0);
-                i++;
+            // The view has another background now. The old one gets its alpha back, as YouTube
+            // can use it again, and the new one is cleared if it has the color of the page.
+            saved.restore();
+            if (page != null && background != null && isPageBackground(view, background, minPageWidth, pageColor)) {
+                entry.setValue(hide(view, background));
             } else {
-                saved.setAlpha(clearedAlphas[i]);
-                removeClearedAt(i);
-                if (page != null && currentBg != null && isPageBackground(view, currentBg, minPageWidth, pageColor)) {
-                    clear(view);
-                }
+                iterator.remove();
             }
         }
         // A panel opens, and changes what it shows, while the page stays as it is.
-        lightPanels(false, panelSubtreeDirty);
-        panelSubtreeDirty = false;
+        lightPanels(false);
         lightPlaylistBar();
         // The headers that stick to the top of the list, such as the filter chips, are see-through too,
         // so the list is not drawn below them.
@@ -954,16 +845,12 @@ final class SeeThroughPage {
             return contentAppeared;
         }
 
-        RecyclerView list = watchListRef.get();
-        if (list == null || list.getParent() != container) {
-            list = null;
-            for (int i = 0; i < container.getChildCount(); i++) {
-                if (container.getChildAt(i) instanceof RecyclerView child) {
-                    list = child;
-                    break;
-                }
+        RecyclerView list = null;
+        for (int i = 0; i < container.getChildCount(); i++) {
+            if (container.getChildAt(i) instanceof RecyclerView child) {
+                list = child;
+                break;
             }
-            watchListRef = new WeakReference<>(list);
         }
         if (list == null) {
             setListClip(null, 0);
@@ -973,16 +860,17 @@ final class SeeThroughPage {
         // YouTube shows the filter chips as an item of the list first and then as a header that
         // sticks, each with the color of the page as its background. What shows up in the list is
         // cleared before it is drawn, and not only when the page is cleared again.
-        listSnapshot.beginFrame();
-        final int listChildCount = list.getChildCount();
-        for (int i = 0; i < listChildCount; i++) {
+        List<View> before = listItems;
+        listItems = listItemsBefore;
+        listItemsBefore = before;
+        listItems.clear();
+        for (int i = 0; i < list.getChildCount(); i++) {
             clearIfNew(list.getChildAt(i), page, minPageWidth);
         }
 
         final float listTop = list.getY();
         float headersBottom = listTop;
-        final int containerChildCount = container.getChildCount();
-        for (int i = 0; i < containerChildCount; i++) {
+        for (int i = 0; i < container.getChildCount(); i++) {
             View header = container.getChildAt(i);
             if (header == list || header.getVisibility() != View.VISIBLE || header.getHeight() == 0) continue;
             clearIfNew(header, page, minPageWidth);
@@ -993,7 +881,6 @@ final class SeeThroughPage {
                 headersBottom = top + header.getHeight();
             }
         }
-        listSnapshot.endFrame();
         setListClip(list, (int) (headersBottom - listTop));
         return contentAppeared;
     }
@@ -1001,13 +888,14 @@ final class SeeThroughPage {
     private static void clearIfNew(View item, @Nullable View page, int minPageWidth) {
         if (item.getVisibility() != View.VISIBLE) return;
 
-        if (listSnapshot.recordAndCheckIsNew(item) && page != null) {
+        listItems.add(item);
+        if (page != null && !listItemsBefore.contains(item)) {
             clearBackgrounds(item, null, minPageWidth, pageColor, 0);
         }
     }
 
     /**
-     * Runs for every frame, so nothing is allocated while the clip stays the same.
+     * Runs for every frame, so nothing is allocated.
      */
     private static void setListClip(@Nullable View list, int top) {
         View clippedList = clippedListRef.get();
@@ -1017,12 +905,11 @@ final class SeeThroughPage {
         }
         if (list == null || top <= 0) return;
 
-        final int width = list.getWidth();
-        final int height = list.getHeight();
         if (!list.getClipBounds(listClipBounds) || listClipBounds.top != top
-                || listClipBounds.right != width || listClipBounds.bottom != height) {
-            setClipScratch.set(0, top, width, height);
-            list.setClipBounds(setClipScratch);
+                || listClipBounds.right != list.getWidth() || listClipBounds.bottom != list.getHeight()) {
+            // The view copies the bounds.
+            listClipScratch.set(0, top, list.getWidth(), list.getHeight());
+            list.setClipBounds(listClipScratch);
         }
         if (clippedList != list) {
             clippedListRef = new WeakReference<>(list);
@@ -1030,28 +917,24 @@ final class SeeThroughPage {
     }
 
     static void restore() {
-        for (int i = 0; i < clearedCount; i++) {
-            clearedDrawables[i].setAlpha(clearedAlphas[i]);
-            clearedViews[i].invalidate();
-            clearedViews[i] = null;
-            clearedDrawables[i] = null;
+        for (Map.Entry<View, Saved> entry : cleared.entrySet()) {
+            entry.getValue().restore();
+            entry.getKey().invalidate();
         }
-        clearedCount = 0;
-        clearedIndex.clear();
-        Arrays.fill(systemBarBackgrounds, null);
+        cleared.clear();
+        systemBarBackgrounds.clear();
         pageLightAlpha = 1f;
         pageContentAlpha = 1f;
         pageContentFading = false;
         pageContentVisible = true;
-        panelSubtreeDirty = true;
         restorePageContent();
         restorePageInfoPanel();
         restorePageBackdrop();
         restorePanels();
         setListClip(null, 0);
         stickyHeaderContainerRef = new WeakReference<>(null);
-        watchListRef = new WeakReference<>(null);
-        listSnapshot.clear();
+        listItems.clear();
+        listItemsBefore.clear();
         View host = hostRef.get();
         if (host != null) {
             host.setBackground(hostBackground);
@@ -1060,23 +943,21 @@ final class SeeThroughPage {
         hostBackground = null;
     }
 
-    private static boolean clearBackgrounds(View view, @Nullable View player, int minWidth, int pageColor, int depth) {
+    private static void clearBackgrounds(View view, View player, int minWidth, int pageColor, int depth) {
         // The panels show the light in their own way.
         if (view == player || view == panelWrapperRef.get() || depth > MAX_DEPTH || view.getVisibility() != View.VISIBLE) {
-            return false;
+            return;
         }
 
-        boolean changed = false;
         Drawable background = view.getBackground();
         if (background != null && isPageBackground(view, background, minWidth, pageColor)) {
-            changed = clear(view);
+            clear(view);
         }
         if (view instanceof ViewGroup group) {
             for (int i = 0; i < group.getChildCount(); i++) {
-                changed |= clearBackgrounds(group.getChildAt(i), player, minWidth, pageColor, depth + 1);
+                clearBackgrounds(group.getChildAt(i), player, minWidth, pageColor, depth + 1);
             }
         }
-        return changed;
     }
 
     /**
@@ -1092,58 +973,25 @@ final class SeeThroughPage {
                 && AmbientLightMath.seeThroughColor(((ColorDrawable) background).getColor(), pageColor, appPageColor) == 0;
     }
 
-    private static boolean clear(@Nullable View view) {
+    private static void clear(@Nullable View view) {
         Drawable background = view == null ? null : view.getBackground();
-        if (background == null) return false;
+        if (background == null) return;
 
-        Integer existingIdx = clearedIndex.get(view);
-        if (existingIdx != null) {
-            final int idx = existingIdx;
-            if (clearedDrawables[idx] == background) {
-                if (background.getAlpha() != 0) {
-                    background.setAlpha(0);
-                    return true;
-                }
-                return false;
-            }
-            clearedDrawables[idx].setAlpha(clearedAlphas[idx]);
-            Drawable mutable = background.mutate();
-            clearedDrawables[idx] = mutable;
-            clearedAlphas[idx] = mutable.getAlpha();
-            mutable.setAlpha(0);
-            view.invalidate();
-            return true;
+        Saved saved = cleared.get(view);
+        if (saved != null) {
+            if (saved.drawable == background) return;
+            // The background that was cleared before is no longer shown, and gets its alpha back.
+            saved.restore();
         }
-
-        Drawable mutable = background.mutate();
-        if (clearedCount == clearedViews.length) {
-            final int nextCap = clearedCount * 2;
-            clearedViews = Arrays.copyOf(clearedViews, nextCap);
-            clearedDrawables = Arrays.copyOf(clearedDrawables, nextCap);
-            clearedAlphas = Arrays.copyOf(clearedAlphas, nextCap);
-        }
-        final int idx = clearedCount++;
-        clearedViews[idx] = view;
-        clearedDrawables[idx] = mutable;
-        clearedAlphas[idx] = mutable.getAlpha();
-        clearedIndex.put(view, idx);
-        mutable.setAlpha(0);
-        view.invalidate();
-        return true;
+        cleared.put(view, hide(view, background));
     }
 
-    private static void removeClearedAt(int idx) {
-        clearedIndex.remove(clearedViews[idx]);
-        final int last = --clearedCount;
-        if (idx != last) {
-            View moved = clearedViews[last];
-            clearedViews[idx] = moved;
-            clearedDrawables[idx] = clearedDrawables[last];
-            clearedAlphas[idx] = clearedAlphas[last];
-            clearedIndex.put(moved, idx);
-        }
-        clearedViews[last] = null;
-        clearedDrawables[last] = null;
+    private static Saved hide(View view, Drawable background) {
+        Drawable mutable = background.mutate();
+        Saved saved = new Saved(mutable, mutable.getAlpha());
+        mutable.setAlpha(0);
+        view.invalidate();
+        return saved;
     }
 
     /**
