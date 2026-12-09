@@ -11,9 +11,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
-import app.morphe.patches.music.misc.mediasession.addSetMetadataHook
-import app.morphe.patches.music.misc.mediasession.addSetPlaybackStateHook
-import app.morphe.patches.music.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
@@ -21,6 +18,9 @@ import app.morphe.patches.music.video.information.musicVideoInformationPatch
 import app.morphe.patches.shared.layout.returnyoutubedislike.EndpointServiceNameFingerprint
 import app.morphe.patches.shared.layout.returnyoutubedislike.LikeEndpointParserFingerprint
 import app.morphe.patches.shared.layout.returnyoutubedislike.RequestParameterCheckFingerprint
+import app.morphe.patches.shared.misc.mediasession.addSetMetadataHook
+import app.morphe.patches.shared.misc.mediasession.addSetPlaybackStateHook
+import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting

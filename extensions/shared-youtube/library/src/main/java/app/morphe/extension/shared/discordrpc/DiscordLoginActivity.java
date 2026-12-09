@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.music.patches.discordrpc;
+package app.morphe.extension.shared.discordrpc;
 
 import static app.morphe.extension.shared.StringRef.str;
 
@@ -20,9 +20,9 @@ import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
 
-import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 
 /**
  * Opens the Discord login page in the browser, and completes the login with its redirect.
@@ -113,7 +113,7 @@ public class DiscordLoginActivity extends Activity {
             waiting = new WeakReference<>(this);
         } catch (ActivityNotFoundException ex) {
             Logger.printInfo(() -> "No browser for the Discord login", ex);
-            Utils.showToastLong(str("morphe_music_discord_rpc_account_no_browser"));
+            Utils.showToastLong(str("morphe_discord_rpc_account_no_browser"));
             finish();
         }
     }
@@ -143,22 +143,22 @@ public class DiscordLoginActivity extends Activity {
             try {
                 DiscordAuth.completeAuthorization(redirect);
                 try {
-                    Settings.DISCORD_RPC_USER_NAME.save(DiscordApi.fetchUserName(
-                            Settings.DISCORD_RPC_ACCESS_TOKEN.get()));
+                    SharedYouTubeSettings.DISCORD_RPC_USER_NAME.save(DiscordApi.fetchUserName(
+                            SharedYouTubeSettings.DISCORD_RPC_ACCESS_TOKEN.get()));
                 } catch (Exception ex) {
                     // Only the account summary shows the name.
                     Logger.printInfo(() -> "Could not fetch the Discord user name", ex);
                 }
                 Utils.runOnMainThread(() -> {
                     DiscordRpcPatch.onLoginChanged();
-                    String name = Settings.DISCORD_RPC_USER_NAME.get();
-                    Utils.showToastShort(str("morphe_music_discord_rpc_account_summary_logged_in",
+                    String name = SharedYouTubeSettings.DISCORD_RPC_USER_NAME.get();
+                    Utils.showToastShort(str("morphe_discord_rpc_account_summary_logged_in",
                             name.isEmpty() ? "Discord" : name));
                 });
             } catch (Exception ex) {
                 Logger.printInfo(() -> "Discord login failed", ex);
                 Utils.runOnMainThread(() -> Utils.showToastLong(
-                        str("morphe_music_discord_rpc_account_login_failed", ex.getMessage())));
+                        str("morphe_discord_rpc_account_login_failed", ex.getMessage())));
             }
         });
     }

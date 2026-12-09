@@ -5,9 +5,8 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.music.patches.discordrpc;
+package app.morphe.extension.shared.discordrpc;
 
-import android.media.MediaMetadata;
 import android.media.session.PlaybackState;
 import android.os.SystemClock;
 
@@ -17,56 +16,22 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.Map;
-import java.util.Objects;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
-import app.morphe.extension.music.settings.Settings;
-import app.morphe.extension.music.shared.TrackMetadataCleanup;
-import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 
 /**
- * Shows the playing track as the Discord presence.
+ * Shows the playing track or video as the Discord presence.
  * <p>
  * Playback changes arrive on the main thread. The presence is sent from a single
  * executor thread, which also runs the gateway.
  */
 final class DiscordRpcManager {
-
-    static final class Track {
-        final String title;
-        final String artist;
-        final String album;
-        final String videoId;
-        final long durationMs;
-
-        Track(String title, String artist, String album, String videoId, long durationMs) {
-            this.title = title;
-            this.artist = artist;
-            this.album = album;
-            this.videoId = videoId;
-            this.durationMs = durationMs;
-        }
-
-        @Override
-        public boolean equals(Object other) {
-            if (!(other instanceof Track track)) return false;
-            return durationMs == track.durationMs
-                    && title.equals(track.title)
-                    && artist.equals(track.artist)
-                    && album.equals(track.album)
-                    && videoId.equals(track.videoId);
-        }
-
-        @Override
-        public int hashCode() {
-            return Objects.hash(title, artist, album, videoId, durationMs);
-        }
-    }
 
     /**
      * What the presence shows. Written on the main thread, read on the executor.
@@ -133,8 +98,6 @@ final class DiscordRpcManager {
 
     // Main thread.
     @Nullable
-    private MediaMetadata currentMetadata;
-    @Nullable
     private Track track;
     private boolean playing;
     private long startTimeMs;
@@ -171,44 +134,8 @@ final class DiscordRpcManager {
      */
     private boolean refreshedAfterRefusal;
 
-    DiscordRpcManager() {
-        VideoInformation.addVideoIdListener(videoId -> Utils.runOnMainThread(() -> {
-            MediaMetadata metadata = currentMetadata;
-            if (active && metadata != null) {
-                onSetMetadata(metadata);
-            }
-        }));
-    }
-
-    void onSetMetadata(MediaMetadata metadata) {
+    void onTrackChanged(Track newTrack) {
         Utils.verifyOnMainThread();
-        currentMetadata = metadata;
-
-        String title = metadata.getString(MediaMetadata.METADATA_KEY_TITLE);
-        String artist = metadata.getString(MediaMetadata.METADATA_KEY_ARTIST);
-        // The app also sets metadata without an artist while a track plays. That is not a new track.
-        if (title == null || artist == null) return;
-        String album = metadata.getString(MediaMetadata.METADATA_KEY_ALBUM);
-        if (album == null) album = "";
-
-        if (Settings.DISCORD_RPC_METADATA_CLEANUP.get()) {
-            title = TrackMetadataCleanup.normalizeWhitespace(TrackMetadataCleanup.removeTitleClutter(title));
-            artist = TrackMetadataCleanup.normalizeWhitespace(TrackMetadataCleanup.removeArtistClutter(artist));
-            album = TrackMetadataCleanup.normalizeWhitespace(TrackMetadataCleanup.removeAlbumClutter(album));
-        }
-        if (title.isBlank() || artist.isBlank()) return;
-
-        // The metadata has no media id. The video id listener reads the metadata again
-        // if the video id of the track arrives after it.
-        final String videoId = VideoInformation.getVideoId();
-        if (videoId.isEmpty()) return;
-
-        long durationMs = metadata.getLong(MediaMetadata.METADATA_KEY_DURATION);
-        if (durationMs <= 0) {
-            durationMs = VideoInformation.getVideoLength();
-        }
-
-        Track newTrack = new Track(title, artist, album, videoId, durationMs);
         if (!newTrack.equals(track)) {
             track = newTrack;
             publish();
@@ -340,7 +267,7 @@ final class DiscordRpcManager {
             State current = state;
             Track currentTrack = current.track;
             JSONObject activity = null;
-            if (currentTrack != null && (current.playing || !Settings.DISCORD_RPC_HIDE_WHEN_PAUSED.get())) {
+            if (currentTrack != null && (current.playing || !SharedYouTubeSettings.DISCORD_RPC_HIDE_WHEN_PAUSED.get())) {
                 final String videoId = currentTrack.videoId;
                 // The Discord app takes the artwork URL, the gateway an asset key of it.
                 String image = (useApp ? artworkUrls : artworkAssets).get(videoId);
@@ -349,7 +276,7 @@ final class DiscordRpcManager {
                     lookUpArtwork(currentTrack, token);
                     return;
                 }
-                activity = DiscordPresence.listening(currentTrack, current.playing,
+                activity = DiscordPresence.activity(currentTrack, current.playing,
                         current.startTimeMs, image, useApp);
             }
 

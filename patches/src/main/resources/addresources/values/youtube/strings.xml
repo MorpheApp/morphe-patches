@@ -130,6 +130,24 @@ Second \"item\" text"</string>
     <string name="morphe_share_copy_link_button_success">Link copied to clipboard</string>
     <string name="morphe_share_copy_link_with_timestamp_button_success">Link with timestamp copied to clipboard</string>
 
+    <!-- interaction.discordrpc.discordRpcPatch -->
+    <string name="morphe_discord_rpc_screen_ai_hint">Shows the video you are watching on your Discord user profile status</string>
+    <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence shows the playing video on your Discord profile
+
+If the Discord app is installed on this device, it shows the video on the account it is logged in to. Otherwise, log in with your Discord account
+
+If the video does not show, turn on \"Share your detected activities with others\" in the Activity Privacy settings of Discord
+
+To keep it working during background playback, set the battery usage of YouTube to \"Unrestricted\""</string>
+    <string name="morphe_discord_rpc_activity_name_entry_author">Channel name</string>
+    <string name="morphe_discord_rpc_activity_name_entry_title">Video title</string>
+    <string name="morphe_discord_rpc_button_label_summary">Text of the button that opens the video</string>
+    <string name="morphe_discord_rpc_details_template_summary">Placeholders: {video.name}, {channel.name}</string>
+    <string name="morphe_discord_rpc_hide_when_paused_summary">Remove the video from your profile while playback is paused</string>
+    <string name="morphe_discord_rpc_show_buttons_summary">Show a button that opens the video in YouTube</string>
+    <string name="morphe_discord_rpc_show_timestamps_summary">Show the elapsed and remaining time of the video</string>
+    <string name="morphe_discord_rpc_state_template_summary">Placeholders: {video.name}, {channel.name}</string>
+
     <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
     <string name="morphe_disable_chapter_skip_double_tap_title">Disable double-tap chapter skip</string>
     <string name="morphe_disable_chapter_skip_double_tap_summary">Disables the two-finger double-tap gesture that skips chapters, which may be accidentally triggered with one finger</string>

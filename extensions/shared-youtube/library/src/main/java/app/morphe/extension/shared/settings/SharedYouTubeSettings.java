@@ -11,6 +11,7 @@ import static app.morphe.extension.shared.settings.Setting.parentsAll;
 import java.util.EnumSet;
 
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.discordrpc.DiscordRpcPatch.ActivityName;
 import app.morphe.extension.shared.patches.BaseAppRefreshRatePatch.AppRefreshType;
 import app.morphe.extension.shared.patches.BaseAppRefreshRatePatch.RefreshRateType;
 import app.morphe.extension.shared.patches.CustomBrandingPatch;
@@ -177,12 +178,48 @@ public class SharedYouTubeSettings extends BaseSettings {
     public static final LongSetting GMS_CORE_UPDATE_DIALOG_LAST_SHOWN = new LongSetting("morphe_gms_core_update_dialog_last_shown", 0L, false, false);
     public static final StringSetting GMS_CORE_IGNORED_CONFLICTS = new StringSetting("morphe_gms_core_conflict_dialog_ignored", "", false, false);
 
+    // Discord Rich Presence
+    public static final BooleanSetting DISCORD_RPC_ENABLED = new BooleanSetting("morphe_discord_rpc_enabled", FALSE, true);
+    public static final EnumSetting<ActivityName> DISCORD_RPC_ACTIVITY_NAME = new EnumSetting<>("morphe_discord_rpc_activity_name",
+            IS_YOUTUBE_MUSIC ? ActivityName.YT_MUSIC_MORPHE : ActivityName.YOUTUBE_MORPHE, false, parent(DISCORD_RPC_ENABLED));
+    public static final StringSetting DISCORD_RPC_DETAILS_TEMPLATE = new StringSetting("morphe_discord_rpc_details_template",
+            IS_YOUTUBE_MUSIC ? "{song.name}" : "{video.name}", false, parent(DISCORD_RPC_ENABLED));
+    public static final StringSetting DISCORD_RPC_STATE_TEMPLATE = new StringSetting("morphe_discord_rpc_state_template",
+            IS_YOUTUBE_MUSIC ? "{artist.name}" : "{channel.name}", false, parent(DISCORD_RPC_ENABLED));
+    public static final BooleanSetting DISCORD_RPC_HIDE_WHEN_PAUSED = new BooleanSetting("morphe_discord_rpc_hide_when_paused", TRUE, false, parent(DISCORD_RPC_ENABLED));
+    // YouTube Music only.
+    public static final BooleanSetting DISCORD_RPC_SHOW_ALBUM = new BooleanSetting("morphe_discord_rpc_show_album", FALSE, false, parent(DISCORD_RPC_ENABLED));
+    public static final BooleanSetting DISCORD_RPC_SHOW_BUTTONS = new BooleanSetting("morphe_discord_rpc_show_buttons", TRUE, false, parent(DISCORD_RPC_ENABLED));
+    public static final StringSetting DISCORD_RPC_BUTTON_LABEL = new StringSetting("morphe_discord_rpc_button_label",
+            IS_YOUTUBE_MUSIC ? "Listen on YouTube Music" : "Watch on YouTube", false, parentsAll(DISCORD_RPC_ENABLED, DISCORD_RPC_SHOW_BUTTONS));
+    public static final BooleanSetting DISCORD_RPC_SHOW_TIMESTAMPS = new BooleanSetting("morphe_discord_rpc_show_timestamps", TRUE, false, parent(DISCORD_RPC_ENABLED));
+    public static final StringSetting DISCORD_RPC_ACCESS_TOKEN = new StringSetting("morphe_discord_rpc_access_token", "", false, false);
+    public static final StringSetting DISCORD_RPC_REFRESH_TOKEN = new StringSetting("morphe_discord_rpc_refresh_token", "", false, false);
+    public static final LongSetting DISCORD_RPC_TOKEN_EXPIRY = new LongSetting("morphe_discord_rpc_token_expiry", 0L, false, false);
+    public static final StringSetting DISCORD_RPC_USER_NAME = new StringSetting("morphe_discord_rpc_user_name", "", false, false);
+    public static final StringSetting DISCORD_RPC_LOGIN_STATE = new StringSetting("morphe_discord_rpc_login_state", "", false, false);
+    public static final StringSetting DISCORD_RPC_LOGIN_VERIFIER = new StringSetting("morphe_discord_rpc_login_verifier", "", false, false);
+
     // Migration
     private static final BooleanSetting DEPRECATED_SANITIZE_URL_QUERY = new BooleanSetting("morphe_sanitize_url_query", TRUE);
     private static final BooleanSetting DEPRECATED_VIDEO_QUALITY_PRIORITIZE = new BooleanSetting("morphe_video_quality_prioritize", TRUE);
     private static final BooleanSetting DEPRECATED_DISABLE_DRC_AUDIO = new BooleanSetting("morphe_disable_drc_audio", FALSE);
     private static final BooleanSetting DEPRECATED_DEBUG_PROTOBUFFER = new BooleanSetting("morphe_debug_protobuffer", FALSE, false, false);
     private static final EnumSetting<SplashScreenAnimationStyle> DEPRECATED_SPLASH_SCREEN_ANIMATION_STYLE = new EnumSetting<>("morphe_splash_screen_animation_style", SplashScreenAnimationStyle.FPS_60_ONE_SECOND);
+    // Discord Rich Presence settings of YouTube Music, before the patch was shared.
+    private static final BooleanSetting DEPRECATED_MUSIC_DISCORD_RPC_ENABLED = new BooleanSetting("morphe_music_discord_rpc_enabled", FALSE);
+    private static final StringSetting DEPRECATED_MUSIC_DISCORD_RPC_ACTIVITY_NAME = new StringSetting("morphe_music_discord_rpc_activity_name", "");
+    private static final StringSetting DEPRECATED_MUSIC_DISCORD_RPC_DETAILS_TEMPLATE = new StringSetting("morphe_music_discord_rpc_details_template", "{song.name}");
+    private static final StringSetting DEPRECATED_MUSIC_DISCORD_RPC_STATE_TEMPLATE = new StringSetting("morphe_music_discord_rpc_state_template", "{artist.name}");
+    private static final BooleanSetting DEPRECATED_MUSIC_DISCORD_RPC_HIDE_WHEN_PAUSED = new BooleanSetting("morphe_music_discord_rpc_hide_when_paused", TRUE);
+    private static final BooleanSetting DEPRECATED_MUSIC_DISCORD_RPC_SHOW_ALBUM = new BooleanSetting("morphe_music_discord_rpc_show_album", FALSE);
+    private static final BooleanSetting DEPRECATED_MUSIC_DISCORD_RPC_SHOW_BUTTONS = new BooleanSetting("morphe_music_discord_rpc_show_buttons", TRUE);
+    private static final StringSetting DEPRECATED_MUSIC_DISCORD_RPC_BUTTON_LABEL = new StringSetting("morphe_music_discord_rpc_button_label", "Listen on YouTube Music");
+    private static final BooleanSetting DEPRECATED_MUSIC_DISCORD_RPC_SHOW_TIMESTAMPS = new BooleanSetting("morphe_music_discord_rpc_show_timestamps", TRUE);
+    private static final StringSetting DEPRECATED_MUSIC_DISCORD_RPC_ACCESS_TOKEN = new StringSetting("morphe_music_discord_rpc_access_token", "", false, false);
+    private static final StringSetting DEPRECATED_MUSIC_DISCORD_RPC_REFRESH_TOKEN = new StringSetting("morphe_music_discord_rpc_refresh_token", "", false, false);
+    private static final LongSetting DEPRECATED_MUSIC_DISCORD_RPC_TOKEN_EXPIRY = new LongSetting("morphe_music_discord_rpc_token_expiry", 0L, false, false);
+    private static final StringSetting DEPRECATED_MUSIC_DISCORD_RPC_USER_NAME = new StringSetting("morphe_music_discord_rpc_user_name", "", false, false);
 
     static {
         SeekBarPreference.register(new SeekBarConfig(GLASS_MENUS_OPACITY,
@@ -217,6 +254,36 @@ public class SharedYouTubeSettings extends BaseSettings {
                     : SplashScreenAnimationStyle.MORPHE_COLOR);
         }
         migrateOldSettingToNew(DEPRECATED_SPLASH_SCREEN_ANIMATION_STYLE, SPLASH_SCREEN_STYLE);
+
+        migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_ENABLED, DISCORD_RPC_ENABLED);
+        migrateMusicDiscordActivityName();
+        migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_DETAILS_TEMPLATE, DISCORD_RPC_DETAILS_TEMPLATE);
+        migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_STATE_TEMPLATE, DISCORD_RPC_STATE_TEMPLATE);
+        migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_HIDE_WHEN_PAUSED, DISCORD_RPC_HIDE_WHEN_PAUSED);
+        migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_SHOW_ALBUM, DISCORD_RPC_SHOW_ALBUM);
+        migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_SHOW_BUTTONS, DISCORD_RPC_SHOW_BUTTONS);
+        migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_BUTTON_LABEL, DISCORD_RPC_BUTTON_LABEL);
+        migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_SHOW_TIMESTAMPS, DISCORD_RPC_SHOW_TIMESTAMPS);
+        migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_ACCESS_TOKEN, DISCORD_RPC_ACCESS_TOKEN);
+        migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_REFRESH_TOKEN, DISCORD_RPC_REFRESH_TOKEN);
+        migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_TOKEN_EXPIRY, DISCORD_RPC_TOKEN_EXPIRY);
+        migrateOldSettingToNew(DEPRECATED_MUSIC_DISCORD_RPC_USER_NAME, DISCORD_RPC_USER_NAME);
+    }
+
+    /**
+     * The activity names from the track were named ARTIST and SONG_TITLE.
+     */
+    private static void migrateMusicDiscordActivityName() {
+        if (DEPRECATED_MUSIC_DISCORD_RPC_ACTIVITY_NAME.isSetToDefault()) return;
+
+        String name = DEPRECATED_MUSIC_DISCORD_RPC_ACTIVITY_NAME.get();
+        ActivityName activityName = switch (name) {
+            case "ARTIST" -> ActivityName.AUTHOR;
+            case "SONG_TITLE" -> ActivityName.TITLE;
+            default -> ActivityName.valueOf(name);
+        };
+        DISCORD_RPC_ACTIVITY_NAME.save(activityName);
+        DEPRECATED_MUSIC_DISCORD_RPC_ACTIVITY_NAME.resetToDefault();
     }
 
     @SuppressWarnings("SameReturnValue")

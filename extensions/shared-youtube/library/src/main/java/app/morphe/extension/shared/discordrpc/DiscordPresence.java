@@ -5,7 +5,9 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.music.patches.discordrpc;
+package app.morphe.extension.shared.discordrpc;
+
+import static app.morphe.extension.shared.patches.AppCheckPatch.IS_YOUTUBE_MUSIC;
 
 import androidx.annotation.Nullable;
 
@@ -13,7 +15,7 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.StringSetting;
 
 /**
@@ -24,7 +26,16 @@ final class DiscordPresence {
 
     private static final int OPCODE_PRESENCE_UPDATE = 3;
     private static final int ACTIVITY_TYPE_LISTENING = 2;
-    private static final String TRACK_URL = "https://music.youtube.com/watch?v=";
+    private static final int ACTIVITY_TYPE_WATCHING = 3;
+    /**
+     * "Listening to" a song on YouTube Music, "Watching" a video on YouTube.
+     */
+    private static final int ACTIVITY_TYPE = IS_YOUTUBE_MUSIC
+            ? ACTIVITY_TYPE_LISTENING
+            : ACTIVITY_TYPE_WATCHING;
+    private static final String TRACK_URL = IS_YOUTUBE_MUSIC
+            ? "https://music.youtube.com/watch?v="
+            : "https://www.youtube.com/watch?v=";
 
     // Field limits of Discord activities.
     private static final int MAX_TEXT_LENGTH = 128;
@@ -38,12 +49,12 @@ final class DiscordPresence {
      *              or the image URL for the local Discord app.
      * @param local If the activity is for the local Discord app.
      */
-    static JSONObject listening(DiscordRpcManager.Track track, boolean playing, long startTimeMs,
+    static JSONObject activity(Track track, boolean playing, long startTimeMs,
                                 @Nullable String image, boolean local) throws JSONException {
         final String trackUrl = TRACK_URL + track.videoId;
         JSONObject activity = new JSONObject()
-                .put("name", truncate(Settings.DISCORD_RPC_ACTIVITY_NAME.get().getText(track), MAX_TEXT_LENGTH))
-                .put("type", ACTIVITY_TYPE_LISTENING)
+                .put("name", truncate(SharedYouTubeSettings.DISCORD_RPC_ACTIVITY_NAME.get().getText(track), MAX_TEXT_LENGTH))
+                .put("type", ACTIVITY_TYPE)
                 // Makes the first line a link to the track.
                 .put("details_url", trackUrl);
         if (!local) {
@@ -52,11 +63,11 @@ final class DiscordPresence {
         }
 
         putIfNotBlank(activity, "details", renderTemplate(
-                Settings.DISCORD_RPC_DETAILS_TEMPLATE, track));
+                SharedYouTubeSettings.DISCORD_RPC_DETAILS_TEMPLATE, track));
         putIfNotBlank(activity, "state", renderTemplate(
-                Settings.DISCORD_RPC_STATE_TEMPLATE, track));
+                SharedYouTubeSettings.DISCORD_RPC_STATE_TEMPLATE, track));
 
-        if (playing && Settings.DISCORD_RPC_SHOW_TIMESTAMPS.get()) {
+        if (playing && SharedYouTubeSettings.DISCORD_RPC_SHOW_TIMESTAMPS.get()) {
             JSONObject timestamps = new JSONObject().put("start", startTimeMs);
             if (track.durationMs > 0) {
                 timestamps.put("end", startTimeMs + track.durationMs);
@@ -66,16 +77,16 @@ final class DiscordPresence {
 
         if (image != null) {
             JSONObject assets = new JSONObject().put("large_image", image);
-            if (Settings.DISCORD_RPC_SHOW_ALBUM.get()) {
+            if (SharedYouTubeSettings.DISCORD_RPC_SHOW_ALBUM.get()) {
                 putIfNotBlank(assets, "large_text", track.album);
             }
             activity.put("assets", assets);
         }
 
-        if (Settings.DISCORD_RPC_SHOW_BUTTONS.get() && !track.videoId.isEmpty()) {
-            String label = Settings.DISCORD_RPC_BUTTON_LABEL.get();
+        if (SharedYouTubeSettings.DISCORD_RPC_SHOW_BUTTONS.get() && !track.videoId.isEmpty()) {
+            String label = SharedYouTubeSettings.DISCORD_RPC_BUTTON_LABEL.get();
             if (label.isBlank()) {
-                label = Settings.DISCORD_RPC_BUTTON_LABEL.defaultValue;
+                label = SharedYouTubeSettings.DISCORD_RPC_BUTTON_LABEL.defaultValue;
             }
             label = truncate(label, MAX_BUTTON_LABEL_LENGTH);
             if (local) {
@@ -113,19 +124,19 @@ final class DiscordPresence {
     }
 
     /**
-     * Fills in the placeholders {song.name}, {artist.name} and {album.name}.
-     * A blank template uses the default template.
+     * Fills in the placeholders {song.name}, {artist.name} and {album.name} of YouTube Music,
+     * and {video.name} and {channel.name} of YouTube. A blank template uses the default template.
      */
-    private static String renderTemplate(
-            StringSetting setting,
-            DiscordRpcManager.Track track) {
+    private static String renderTemplate(StringSetting setting, Track track) {
         String template = setting.get();
         if (template.isBlank()) {
             template = setting.defaultValue;
         }
         return template
                 .replace("{song.name}", track.title)
-                .replace("{artist.name}", track.artist)
+                .replace("{video.name}", track.title)
+                .replace("{artist.name}", track.author)
+                .replace("{channel.name}", track.author)
                 .replace("{album.name}", track.album);
     }
 
