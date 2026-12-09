@@ -1,5 +1,6 @@
 /*
  * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/6138
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -33,8 +34,8 @@ import app.morphe.extension.shared.Utils;
  * the first request after the device has started takes about ten seconds, because YTM first has to get its
  * tokens, and it does get its answer. So a request is not given up on for being slow. It is given up on when:
  * <ul>
- * <li>the device has no network and the request cannot be answered without one, or the network is lost while
- * the request waits. Android says so at once, there is nothing to wait for;</li>
+ * <li>the request cannot be answered without a network, and the device has none or loses it while the request
+ * waits. Android says so at once, there is nothing to wait for;</li>
  * <li>part of the answer has arrived and {@link #COLLECT_MS} have passed since. What has arrived is then
  * delivered instead of being held back for the rest;</li>
  * <li>YTM has neither answered nor failed the request after {@link #STALLED_MS}. This only keeps Android Auto
@@ -43,13 +44,13 @@ import app.morphe.extension.shared.Utils;
  */
 final class AndroidAutoDeadline {
     /** How long a request goes on collecting once part of its answer has arrived. */
-    static final long COLLECT_MS = 8_000;
+    private static final long COLLECT_MS = 8_000;
     /** After this long without any answer the request is taken to be one that YTM will never complete. */
-    static final long STALLED_MS = 30_000;
+    private static final long STALLED_MS = 30_000;
 
-    @GuardedBy("waiting")
-    private static final Set<AndroidAutoDeadline> waiting = new HashSet<>();
-    @GuardedBy("waiting")
+    @GuardedBy("waitingForNetwork")
+    private static final Set<AndroidAutoDeadline> waitingForNetwork = new HashSet<>();
+    @GuardedBy("waitingForNetwork")
     private static boolean watchingNetwork;
 
     private final boolean needsNetwork;
@@ -70,49 +71,45 @@ final class AndroidAutoDeadline {
 
     /** Starts the wait. Can be called on any thread. */
     void start() {
-        if (!waitsForAnswer(needsNetwork, hasNetwork())) {
-            mainHandler.post(giveUp);
-            return;
+        if (needsNetwork) {
+            if (!hasNetwork()) {
+                mainHandler.post(giveUp);
+                return;
+            }
+            synchronized (waitingForNetwork) {
+                waitingForNetwork.add(this);
+                watchNetwork();
+            }
         }
-        synchronized (waiting) {
-            waiting.add(this);
-            watchNetwork();
-        }
-        mainHandler.postDelayed(giveUp, waitAfter(false));
+        mainHandler.postDelayed(giveUp, STALLED_MS);
     }
 
     /** Part of the answer has arrived. Can be called on any thread, and more than once. */
     void answerArrived() {
         if (!answered.compareAndSet(false, true) || ended.get()) return;
         mainHandler.removeCallbacks(giveUp);
-        mainHandler.postDelayed(giveUp, waitAfter(true));
+        mainHandler.postDelayed(giveUp, COLLECT_MS);
     }
 
     /** The request has completed. Can be called on any thread. */
     void cancel() {
         ended.set(true);
         mainHandler.removeCallbacks(giveUp);
-        synchronized (waiting) {
-            waiting.remove(this);
-        }
+        stopWaitingForNetwork();
     }
 
     private void giveUp() {
         if (!ended.compareAndSet(false, true)) return;
-        synchronized (waiting) {
-            waiting.remove(this);
-        }
+        stopWaitingForNetwork();
         expire.run();
     }
 
-    /** @return Whether a request that is about to start has anything to wait for. */
-    static boolean waitsForAnswer(boolean needsNetwork, boolean hasNetwork) {
-        return hasNetwork || !needsNetwork;
-    }
-
-    /** @return How long to wait before the request is given up on. */
-    static long waitAfter(boolean answered) {
-        return answered ? COLLECT_MS : STALLED_MS;
+    private void stopWaitingForNetwork() {
+        if (needsNetwork) {
+            synchronized (waitingForNetwork) {
+                waitingForNetwork.remove(this);
+            }
+        }
     }
 
     /**
@@ -134,8 +131,11 @@ final class AndroidAutoDeadline {
         }
     }
 
-    /** Requests that wait when the network is lost are completed with what they have, and not left to stall. */
-    @GuardedBy("waiting")
+    /**
+     * Requests that need the network and still wait when it is lost are completed with what they have,
+     * and not left to stall.
+     */
+    @GuardedBy("waitingForNetwork")
     @SuppressLint("MissingPermission")
     private static void watchNetwork() {
         if (watchingNetwork) return;
@@ -147,8 +147,8 @@ final class AndroidAutoDeadline {
                         @Override
                         public void onLost(@NonNull Network network) {
                             List<AndroidAutoDeadline> lost;
-                            synchronized (waiting) {
-                                lost = new ArrayList<>(waiting);
+                            synchronized (waitingForNetwork) {
+                                lost = new ArrayList<>(waitingForNetwork);
                             }
                             for (AndroidAutoDeadline deadline : lost) deadline.giveUp();
                         }

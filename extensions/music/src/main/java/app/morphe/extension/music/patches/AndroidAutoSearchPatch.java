@@ -178,8 +178,7 @@ public final class AndroidAutoSearchPatch {
                 return;
             }
             CompletableFuture.allOf(catalog, uploads).whenComplete((ignored, error) -> finishAvailableResults());
-            catalog.whenComplete((ignored, error) -> deadline.answerArrived());
-            uploads.whenComplete((ignored, error) -> deadline.answerArrived());
+            CompletableFuture.anyOf(catalog, uploads).whenComplete((ignored, error) -> deadline.answerArrived());
             request(false, null, catalog);
             request(true, null, uploads);
         }
