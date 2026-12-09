@@ -832,6 +832,10 @@ public final class ShortsFilter extends Filter {
         return originalValue && !Settings.DISABLE_SHORTS_DOUBLE_TAP_TO_LIKE.get();
     }
 
+    public static boolean disableVerticalSwiping() {
+        return Settings.DISABLE_SHORTS_VERTICAL_SWIPING.get();
+    }
+
     /**
      * Injection point.
      * Removes the live streams, posts, promotions and surveys from the Shorts sequence, because hiding

@@ -87,6 +87,7 @@ private val hideShortsComponentsResourcePatch = patch {
             PreferenceCategory(
                 titleKey = "morphe_shorts_feed_category_title",
                 preferences = buildSet {
+                    add(SwitchPreference("morphe_disable_shorts_vertical_swiping"))
                     // 20.26 has no horizontal carousels of Shorts.
                     if (is_20_51_or_greater) {
                         add(SwitchPreference("morphe_disable_shorts_horizontal_swiping"))
@@ -393,6 +394,39 @@ val hideShortsComponentsPatch = patch(
         }
 
         // endregion
+
+        ReelLayoutManagerCanScrollVerticallyFingerprint.method.addInstructions(
+            0,
+            """
+                invoke-static { }, $EXTENSION_FILTER->disableVerticalSwiping()Z
+                move-result v0
+                if-eqz v0, :scroll_allowed
+                const/4 v0, 0x0
+                return v0
+                :scroll_allowed
+                nop
+            """
+        )
+
+        SwipeRefreshLayoutCanChildScrollUpFingerprint.let {
+            val targetField = it.instructionMatches.first().fieldReference
+
+            it.method.addInstructions(
+                0,
+                """
+                    invoke-static { }, $EXTENSION_FILTER->disableVerticalSwiping()Z
+                    move-result v0
+                    if-eqz v0, :refresh_allowed
+                    iget-object v0, p0, $targetField
+                    instance-of v0, v0, $REEL_RECYCLER_VIEW_CLASS
+                    if-eqz v0, :refresh_allowed
+                    const/4 v0, 0x1
+                    return v0
+                    :refresh_allowed
+                    nop
+                """
+            )
+        }
 
         // region Filter the Shorts sequence.
 
