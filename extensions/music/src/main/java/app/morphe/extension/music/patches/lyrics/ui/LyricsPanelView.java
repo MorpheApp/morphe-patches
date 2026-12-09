@@ -930,7 +930,7 @@ public final class LyricsPanelView extends FrameLayout
                                 && Math.abs(distanceX) > 15 * density) {
                             offsetState.beginOffsetGesture(e1.getX(),
                                     LyricsManager.getInstance().getTemporaryOffsetMs());
-                            showOffsetRuler();
+                            showOffsetAdjustUi();
                             return true;
                         }
                         return false;
@@ -1257,9 +1257,8 @@ public final class LyricsPanelView extends FrameLayout
         scheduleHideOffsetRuler();
     }
 
-    private void showOffsetRuler() {
-        handler.removeCallbacks(hideOffsetRulerRunnable);
-        offsetRulerView.setOffsetMs(LyricsManager.getInstance().getTemporaryOffsetMs());
+    /** The swipe hint covers the button row, so it is shown only while the offset is dragged. */
+    private void showOffsetAdjustUi() {
         if (buttonRow.getVisibility() == VISIBLE && offsetState.hideButtonRowForOffset()) {
             buttonRow.setVisibility(GONE);
         }
@@ -1269,11 +1268,20 @@ public final class LyricsPanelView extends FrameLayout
             offsetSliderBarView.setVisibility(VISIBLE);
             offsetSliderBarView.animate().alpha(1f).setDuration(200).start();
         }
+        showOffsetRuler();
+    }
+
+    /** The ruler sits below the button row and leaves the buttons usable. */
+    private void showOffsetRuler() {
+        handler.removeCallbacks(hideOffsetRulerRunnable);
+        offsetRulerView.setOffsetMs(LyricsManager.getInstance().getTemporaryOffsetMs());
+        // A fade-out still running would hide the ruler again when it ends.
+        offsetRulerView.animate().cancel();
         if (offsetRulerView.getVisibility() != VISIBLE) {
             offsetRulerView.setAlpha(0f);
             offsetRulerView.setVisibility(VISIBLE);
-            offsetRulerView.animate().alpha(1f).setDuration(200).start();
         }
+        offsetRulerView.animate().alpha(1f).setDuration(200).start();
     }
 
     private void restoreOffsetRulerIfNeeded() {
