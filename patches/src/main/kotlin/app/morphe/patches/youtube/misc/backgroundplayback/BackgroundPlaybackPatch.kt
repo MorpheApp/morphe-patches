@@ -18,6 +18,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.misc.fix.bitmap.fixRecycledBitmapPatch
@@ -46,8 +47,12 @@ import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionOrThrow
 import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.util.MethodUtil
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/BackgroundPlaybackPatch;"
@@ -189,6 +194,67 @@ val backgroundPlaybackPatch = patch(
                                 """
                             )
                         }
+                }
+            }
+
+            // The media library reloads the video to recover from a playback error, such as the decoder
+            // that fails to start again after the screen is unlocked, and the reload always starts playback,
+            // even if the video was paused (https://github.com/MorpheApp/morphe-patches/issues/6154).
+            // The extension keeps the video paused under the same condition as the flag above.
+            val loadMethod = PlayerLoadVideoFingerprint.originalMethod
+            val recoveryMethod = PlaybackRecoveryFingerprint.originalMethod
+
+            PlaybackRecoveryReloadFingerprint.method.apply {
+                findInstructionIndicesReversedOrThrow {
+                    getReference<MethodReference>() == recoveryMethod
+                }.forEach { recoveryIndex ->
+                    // The reload, with the same method as the player.
+                    val reloadIndex = indexOfFirstInstructionOrThrow(recoveryIndex) {
+                        opcode == Opcode.INVOKE_INTERFACE && getReference<MethodReference>()?.let {
+                            MethodUtil.methodSignaturesMatch(it, loadMethod)
+                        } == true
+                    }
+                    val requestRegister = getInstruction<FiveRegisterInstruction>(reloadIndex).registerD
+
+                    addInstructionsAtControlFlowLabel(
+                        reloadIndex,
+                        "invoke-static { v$requestRegister }, $EXTENSION_CLASS->" +
+                                "setPlaybackRecoveryRequest(Ljava/lang/Object;)V"
+                    )
+                }
+            }
+
+            PlayerLoadVideoFingerprint.let {
+                it.method.apply {
+                    val playWhenReadyField = PlayerSetPlayWhenReadyFingerprint.instructionMatches.first().fieldReference
+                    val resumeAfterSeekField = PlayerSetPlayWhenReadyFingerprint.instructionMatches[4].fieldReference
+                    val index = it.instructionMatches[1].index
+                    val playWhenReadyInstruction = getInstruction<TwoRegisterInstruction>(index)
+                    val playWhenReadyRegister = playWhenReadyInstruction.registerA
+                    val stateRegister = playWhenReadyInstruction.registerB
+                    val playerRegister = getInstruction<FiveRegisterInstruction>(index + 1).registerC
+
+                    // Before the load request overwrites the state of the previous load.
+                    addInstructions(
+                        index,
+                        """
+                            if-eqz v$playWhenReadyRegister, :no_playback_start
+                            iget-boolean v$playWhenReadyRegister, v$stateRegister, $playWhenReadyField
+                            if-nez v$playWhenReadyRegister, :was_playing
+                            iget-boolean v$playWhenReadyRegister, v$stateRegister, $resumeAfterSeekField
+                            :was_playing
+                            invoke-static { v$playerRegister, v$playWhenReadyRegister }, $EXTENSION_CLASS->isPlaybackStartAllowed(Ljava/lang/Object;Z)Z
+                            move-result v$playWhenReadyRegister
+                            :no_playback_start
+                            nop
+                        """
+                    )
+
+                    addInstructions(
+                        0,
+                        "invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->" +
+                                "setPlayerLoadRequest(Ljava/lang/Object;Ljava/lang/Object;)V"
+                    )
                 }
             }
         }

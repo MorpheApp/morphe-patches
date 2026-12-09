@@ -162,6 +162,75 @@ internal object BackgroundPlaybackSettingConstructorFingerprint : Fingerprint(
     }
 )
 
+/**
+ * Sets if the player plays when ready: the only call of setPlayWhenReady of ExoPlayer in the player.
+ */
+internal object PlayerSetPlayWhenReadyFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("Z", "Z"),
+    filters = listOf(
+        // Requested play when ready state.
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN, type = "Z"),
+        fieldAccess(opcode = Opcode.IPUT_BOOLEAN, type = "Z"),
+        opcode(Opcode.IF_EQZ, location = MatchAfterImmediately()),
+        opcode(Opcode.CONST_4, location = MatchAfterImmediately()),
+        // Resume after seek state, cleared when playback starts.
+        fieldAccess(opcode = Opcode.IPUT_BOOLEAN, type = "Z", location = MatchAfterImmediately()),
+        methodCall(
+            definingClass = "Landroidx/media3/exoplayer/ExoPlayer;",
+            returnType = "V",
+            parameters = listOf("Z")
+        )
+    )
+)
+
+/**
+ * Loads a video in the player of [PlayerSetPlayWhenReadyFingerprint], and sets the requested
+ * play when ready state from the load request.
+ */
+internal object PlayerLoadVideoFingerprint : Fingerprint(
+    returnType = "L",
+    parameters = listOf("L"),
+    filters = listOf(
+        string("loadVideo."),
+        fieldAccess(
+            opcode = Opcode.IPUT_BOOLEAN,
+            reference = { PlayerSetPlayWhenReadyFingerprint.instructionMatches.first().fieldReference }
+        ),
+        // Applies the state to ExoPlayer.
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            returnType = "V",
+            parameters = listOf("L"),
+            location = MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * Starts the reload that recovers from a playback error: logs the error and stops the player.
+ */
+internal object PlaybackRecoveryFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("L", "L", "L"),
+    filters = listOf(
+        string("sabr.fallback"),
+        string("c.")
+    )
+)
+
+/**
+ * Calls [PlaybackRecoveryFingerprint] and reloads the video with a load request that starts playback.
+ */
+internal object PlaybackRecoveryReloadFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(reference = { PlaybackRecoveryFingerprint.originalMethod })
+    )
+)
+
 internal object AutomaticPlaybackPausedInFlyoutFeatureFlagFingerprint : Fingerprint(
     filters = listOf(
         literal(45741823L)
