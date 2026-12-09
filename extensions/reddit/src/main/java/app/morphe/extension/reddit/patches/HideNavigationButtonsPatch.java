@@ -22,6 +22,7 @@ import java.util.Set;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.Utils;
 
 @SuppressWarnings("unused")
 public final class HideNavigationButtonsPatch {
@@ -213,7 +214,13 @@ public final class HideNavigationButtonsPatch {
         if (TAB_PROFILE.equals(name)) {
             return NavigationProfileButtonPatch.isPatchIncluded();
         }
-        return !TAB_HOME.equals(name);
+        return !TAB_HOME.equals(name) && !NavigationShortcuts.AUTO_SCROLL_ID.equals(name);
+    }
+
+    private static boolean isAutoScrollTabEnabled() {
+        return FeedAutoScrollPatch.isPatchIncluded()
+                && FeedAutoScrollPatch.isEnabled()
+                && !Utils.isTablet();
     }
 
     @Nullable
@@ -354,8 +361,12 @@ public final class HideNavigationButtonsPatch {
     private static void computeTabLists(Collection<String> appOrder,
                                         List<String> outVisible,
                                         List<String> outRemoved) {
+        final boolean autoScrollEnabled = isAutoScrollTabEnabled();
         for (Map.Entry<String, Boolean> entry : parseSetting().entrySet()) {
             String name = entry.getKey();
+            if (NavigationShortcuts.AUTO_SCROLL_ID.equals(name) && !autoScrollEnabled) {
+                continue;
+            }
             if (appOrder.contains(name)) {
                 (entry.getValue() ? outRemoved : outVisible).add(name);
             }
@@ -367,10 +378,15 @@ public final class HideNavigationButtonsPatch {
         }
 
         // Tabs the setting doesn't mention keep their app position relative to their neighbors.
+        boolean appendAutoScroll = false;
         List<String> appList = new ArrayList<>(appOrder);
         for (int i = 0, size = appList.size(); i < size; i++) {
             String tab = appList.get(i);
             if (outVisible.contains(tab) || outRemoved.contains(tab)) {
+                continue;
+            }
+            if (NavigationShortcuts.AUTO_SCROLL_ID.equals(tab)) {
+                appendAutoScroll = autoScrollEnabled;
                 continue;
             }
             if (extra.contains(tab)) {
@@ -389,6 +405,9 @@ public final class HideNavigationButtonsPatch {
                 insertAt = outVisible.indexOf(appList.get(next));
             }
             outVisible.add(insertAt < 0 ? outVisible.size() : insertAt, tab);
+        }
+        if (appendAutoScroll) {
+            outVisible.add(NavigationShortcuts.AUTO_SCROLL_ID);
         }
     }
 
@@ -472,8 +491,12 @@ public final class HideNavigationButtonsPatch {
 
             // Any tab UI model can create the shortcut tab models.
             if (models.length > 0) {
+                final boolean autoScrollEnabled = isAutoScrollTabEnabled();
                 for (Object shortcutModel : NavigationShortcuts.getModels(models[0])) {
                     String name = getTabName(shortcutModel);
+                    if (NavigationShortcuts.AUTO_SCROLL_ID.equals(name) && !autoScrollEnabled) {
+                        continue;
+                    }
                     if (!listed.contains(name) && added.add(name)) {
                         result.add(shortcutModel);
                     }
@@ -541,6 +564,8 @@ public final class HideNavigationButtonsPatch {
             navigationScreenRef = new WeakReference<>(screen);
             navigationParams = params;
 
+            final boolean autoScrollEnabled = isAutoScrollTabEnabled();
+            boolean droppedAutoScroll = false;
             Map<String, Integer> seenOffered = new LinkedHashMap<>();
             Map<String, Object> itemsByName = new LinkedHashMap<>();
             List<Object> unmappedItems = new ArrayList<>();
@@ -548,6 +573,10 @@ public final class HideNavigationButtonsPatch {
                 if (item instanceof NavigationTabInterface tabItem) {
                     String name = getTabName(item);
                     if (name != null) {
+                        if (NavigationShortcuts.AUTO_SCROLL_ID.equals(name) && !autoScrollEnabled) {
+                            droppedAutoScroll = true;
+                            continue;
+                        }
                         // The icon getter is only added with the profile button.
                         if (TAB_PROFILE.equals(name) && NavigationProfileButtonPatch.isPatchIncluded()) {
                             profileTabModel = item;
@@ -572,21 +601,35 @@ public final class HideNavigationButtonsPatch {
             synchronized (extraTabs) {
                 hasExtraTabs = !extraTabs.isEmpty();
             }
-            if (!hasExtraTabs && Settings.NAVIGATION_BAR_TABS.get().isEmpty()) {
+            if (!droppedAutoScroll && !hasExtraTabs && Settings.NAVIGATION_BAR_TABS.get().isEmpty()) {
                 return tabs;
             }
 
             List<String> visibleNames = new ArrayList<>(seenOffered.size());
             computeTabLists(seenOffered.keySet(), visibleNames, new ArrayList<>());
 
-            // A saved list can have more buttons than the bar holds. Home is always kept.
+            // A saved list can have more buttons than the bar holds. Home and auto-scroll are always kept.
             int maxVisible = Math.max(1, getMaxVisibleTabs(visibleNames.contains(TAB_SEARCH)) - unmappedItems.size());
-            if (visibleNames.size() > maxVisible) {
+            final boolean hasAutoScroll = visibleNames.contains(NavigationShortcuts.AUTO_SCROLL_ID);
+            final int countableSize = visibleNames.size() - (hasAutoScroll ? 1 : 0);
+            if (countableSize > maxVisible) {
                 boolean hasHome = visibleNames.contains(TAB_HOME);
-                visibleNames = new ArrayList<>(visibleNames.subList(0, maxVisible));
-                if (hasHome && !visibleNames.contains(TAB_HOME)) {
-                    visibleNames.set(maxVisible - 1, TAB_HOME);
+                List<String> capped = new ArrayList<>(visibleNames.size());
+                int keptCountable = 0;
+                int lastCountableIndex = -1;
+                for (String name : visibleNames) {
+                    if (NavigationShortcuts.AUTO_SCROLL_ID.equals(name)) {
+                        capped.add(name);
+                    } else if (keptCountable < maxVisible) {
+                        lastCountableIndex = capped.size();
+                        capped.add(name);
+                        keptCountable++;
+                    }
                 }
+                if (hasHome && !capped.contains(TAB_HOME) && lastCountableIndex >= 0) {
+                    capped.set(lastCountableIndex, TAB_HOME);
+                }
+                visibleNames = capped;
             }
 
             List<Object> result = new ArrayList<>(visibleNames.size() + unmappedItems.size());

@@ -12,10 +12,12 @@ import android.content.Context;
 import android.os.SystemClock;
 import android.view.Choreographer;
 import android.view.View;
+import android.view.ViewConfiguration;
 
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.reddit.patches.FeedHookPatch.VisibilityFlow;
+import app.morphe.extension.reddit.settings.RedditActivityHook;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
 
@@ -49,6 +51,7 @@ public final class FeedAutoScrollPatch {
     private static final long MAX_FRAME_GAP_MS = 100;
 
     private static final float MILLIS_PER_SECOND = 1000f;
+    private static final long NO_TOUCH_STOP = -1L;
 
     @Nullable
     private static VisibilityFlow activeFlow;
@@ -58,6 +61,7 @@ public final class FeedAutoScrollPatch {
     private static long startTimeMs;
     private static long lastFrameTimeMs;
     private static float scrolledDistancePx;
+    private static long lastTouchStopDownTimeMs = NO_TOUCH_STOP;
 
     private static final Choreographer.FrameCallback FRAME_CALLBACK = new Choreographer.FrameCallback() {
         @Override
@@ -151,6 +155,40 @@ public final class FeedAutoScrollPatch {
 
         Choreographer.getInstance().removeFrameCallback(FRAME_CALLBACK);
         FeedAutoScrollButton.onScrollStateChanged();
+    }
+
+    static void stopByTouch(long downTime) {
+        if (isScrolling()) {
+            lastTouchStopDownTimeMs = downTime;
+            stop();
+        }
+    }
+
+    static void toggleFromNavBar() {
+        try {
+            if (isScrolling()) {
+                stop();
+                return;
+            }
+            if (!isEnabled()) {
+                return;
+            }
+            if (lastTouchStopDownTimeMs != NO_TOUCH_STOP) {
+                final long elapsed = SystemClock.uptimeMillis() - lastTouchStopDownTimeMs;
+                lastTouchStopDownTimeMs = NO_TOUCH_STOP;
+                final long tapWindow = ViewConfiguration.getLongPressTimeout()
+                        + ViewConfiguration.getTapTimeout();
+                if (elapsed >= 0 && elapsed < tapWindow) {
+                    return;
+                }
+            }
+            Activity activity = RedditActivityHook.getFrontActivity();
+            if (activity != null) {
+                start(activity);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "toggleFromNavBar failure", ex);
+        }
     }
 
     /**
