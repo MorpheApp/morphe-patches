@@ -47,6 +47,8 @@ import app.morphe.extension.youtube.holdgesture.HoldGestureController.LauncherSl
 import app.morphe.extension.youtube.holdgesture.HoldGestureController.Sensitivity;
 import app.morphe.extension.youtube.holdgesture.HoldGestureController.SpeedStep;
 import app.morphe.extension.youtube.holdgesture.LauncherAction;
+import app.morphe.extension.youtube.niconicocomments.NiconicoCommentsController.CommentFilter;
+import app.morphe.extension.youtube.niconicocomments.NiconicoCommentsController.TranslateDeepLAvailability;
 import app.morphe.extension.youtube.patches.AddToQueuePatch.NativeQueueAvailability;
 import app.morphe.extension.youtube.patches.AddToQueuePatch.NotLocalQueueAvailability;
 import app.morphe.extension.youtube.patches.AddToQueuePatch.QueueType;
@@ -839,6 +841,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting NICONICO_COMMENTS_SHOWN = new BooleanSetting("morphe_niconico_comments_shown", TRUE);
     public static final BooleanSetting NICONICO_COMMENTS_PIP = new BooleanSetting("morphe_niconico_comments_pip", TRUE, parent(NICONICO_COMMENTS));
     public static final IntegerSetting NICONICO_COMMENTS_FONT_SIZE = new IntegerSetting("morphe_niconico_comments_font_size", 20, parent(NICONICO_COMMENTS));
+    public static final StringSetting NICONICO_COMMENTS_FONT_COLOR = new StringSetting("morphe_niconico_comments_font_color", "#FFFFFF", parent(NICONICO_COMMENTS));
     public static final IntegerSetting NICONICO_COMMENTS_OPACITY = new IntegerSetting("morphe_niconico_comments_opacity", 100, parent(NICONICO_COMMENTS));
     public static final IntegerSetting NICONICO_COMMENTS_TRAVEL_DURATION = new IntegerSetting("morphe_niconico_comments_travel_duration", 7, parent(NICONICO_COMMENTS));
     public static final IntegerSetting NICONICO_COMMENTS_DISPLAY_AREA = new IntegerSetting("morphe_niconico_comments_display_area", 100, parent(NICONICO_COMMENTS));
@@ -848,11 +851,18 @@ public class Settings extends SharedYouTubeSettings {
     public static final IntegerSetting NICONICO_COMMENTS_PORTRAIT_TRAVEL_DURATION = new IntegerSetting("morphe_niconico_comments_portrait_travel_duration", 7, parentsAll(NICONICO_COMMENTS, NICONICO_COMMENTS_PORTRAIT, NICONICO_COMMENTS_SEPARATE_PORTRAIT));
     public static final IntegerSetting NICONICO_COMMENTS_PORTRAIT_DISPLAY_AREA = new IntegerSetting("morphe_niconico_comments_portrait_display_area", 100, parentsAll(NICONICO_COMMENTS, NICONICO_COMMENTS_PORTRAIT, NICONICO_COMMENTS_SEPARATE_PORTRAIT));
     public static final BooleanSetting NICONICO_COMMENTS_HIDE_CROWDED = new BooleanSetting("morphe_niconico_comments_hide_crowded", FALSE, parent(NICONICO_COMMENTS));
+    public static final EnumSetting<CommentFilter> NICONICO_COMMENTS_FILTER = new EnumSetting<>("morphe_niconico_comments_filter", CommentFilter.ALL, parent(NICONICO_COMMENTS));
     /** Max comment length slider value that shows all comments. */
     public static final int NICONICO_COMMENTS_MAX_LENGTH_NO_LIMIT = 100;
     public static final IntegerSetting NICONICO_COMMENTS_MAX_LENGTH = new IntegerSetting("morphe_niconico_comments_max_length", NICONICO_COMMENTS_MAX_LENGTH_NO_LIMIT, parent(NICONICO_COMMENTS));
     public static final int NICONICO_COMMENTS_MAX_REFRESH_RATE_NO_LIMIT = 150;
     public static final IntegerSetting NICONICO_COMMENTS_MAX_REFRESH_RATE = new IntegerSetting("morphe_niconico_comments_max_refresh_rate", NICONICO_COMMENTS_MAX_REFRESH_RATE_NO_LIMIT, parent(NICONICO_COMMENTS));
+    public static final BooleanSetting NICONICO_COMMENTS_TRANSLATE = new BooleanSetting("morphe_niconico_comments_translate", FALSE, parent(NICONICO_COMMENTS));
+    public static final StringSetting NICONICO_COMMENTS_TRANSLATE_LANGUAGE = new StringSetting("morphe_niconico_comments_translate_language", "default", parentsAll(NICONICO_COMMENTS, NICONICO_COMMENTS_TRANSLATE));
+    public static final StringSetting NICONICO_COMMENTS_TRANSLATE_EXCLUDE = new StringSetting("morphe_niconico_comments_translate_exclude", "", parentsAll(NICONICO_COMMENTS, NICONICO_COMMENTS_TRANSLATE));
+    public static final EnumSetting<TranslationProvider> NICONICO_COMMENTS_TRANSLATE_PROVIDER = new EnumSetting<>("morphe_niconico_comments_translate_provider", TranslationProvider.GOOGLE, parentsAll(NICONICO_COMMENTS, NICONICO_COMMENTS_TRANSLATE));
+    public static final StringSetting NICONICO_COMMENTS_TRANSLATE_DEEPL_API_KEY = new StringSetting("morphe_niconico_comments_translate_deepl_api_key", "", new TranslateDeepLAvailability());
+    public static final EnumSetting<TranslationStyle> NICONICO_COMMENTS_TRANSLATE_STYLE = new EnumSetting<>("morphe_niconico_comments_translate_style", TranslationStyle.TRANSLATED_ONLY, parentsAll(NICONICO_COMMENTS, NICONICO_COMMENTS_TRANSLATE));
     public static final BooleanSetting NICONICO_COMMENTS_LIVE_STREAMS = new BooleanSetting("morphe_niconico_comments_live_streams", TRUE, parent(NICONICO_COMMENTS));
     public static final BooleanSetting NICONICO_COMMENTS_LIVE_PREMIERES = new BooleanSetting("morphe_niconico_comments_live_premieres", TRUE, parent(NICONICO_COMMENTS));
     public static final BooleanSetting NICONICO_COMMENTS_ENDED_PREMIERES = new BooleanSetting("morphe_niconico_comments_ended_premieres", TRUE, parent(NICONICO_COMMENTS));

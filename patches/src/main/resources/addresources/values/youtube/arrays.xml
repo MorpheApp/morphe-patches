@@ -1398,6 +1398,18 @@
         <item>TRANSLATED_AND_ORIGINAL</item>
     </string-array>
 
+    <!-- layout.niconicocomments.niconicoCommentsPatch -->
+    <string-array name="morphe_niconico_comments_filter_entries">
+        <item>@string/morphe_niconico_comments_filter_all</item>
+        <item>@string/morphe_niconico_comments_filter_text_only</item>
+        <item>@string/morphe_niconico_comments_filter_emoji_only</item>
+    </string-array>
+    <string-array name="morphe_niconico_comments_filter_entry_values">
+        <item>ALL</item>
+        <item>TEXT_ONLY</item>
+        <item>EMOJI_ONLY</item>
+    </string-array>
+
     <!-- interaction.pictureinpicture.changePipActionsPatch -->
     <string-array name="morphe_pip_action_entries">
         <item>@string/morphe_pip_action_entry_default</item>
