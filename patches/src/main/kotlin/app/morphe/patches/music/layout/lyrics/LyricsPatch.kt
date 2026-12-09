@@ -125,7 +125,7 @@ val lyricsPatch = patch(
                 copyResources(
                     "lyricsfullscreenbutton",
                     ResourceGroup("drawable",
-                        "morphe_duet_swap.xml",
+                        "morphe_duet_palette.xml",
                         "morphe_fullscreen_enter.xml",
                         "morphe_fullscreen_exit.xml")
                 )
@@ -206,8 +206,9 @@ val lyricsPatch = patch(
                 preferences = setOf(
                     NonInteractivePreference(
                         key = "morphe_music_lyrics_text_size",
+                        titleKey = "morphe_music_lyrics_text_size_title",
                         summaryKey = "morphe_music_lyrics_text_size_summary",
-                        tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
+                        tag = "app.morphe.extension.music.settings.preference.LyricsTextSizeColorPreference",
                         selectable = true,
                         dependency = "morphe_music_lyrics_enabled"
                     ),
@@ -275,22 +276,6 @@ val lyricsPatch = patch(
                         titleKey = "morphe_music_lyrics_panel_bg_title",
                         summaryKey = "morphe_music_lyrics_panel_bg_summary",
                         tag = "app.morphe.extension.music.settings.preference.LyricsBackgroundPreference",
-                        selectable = true,
-                        dependency = "morphe_music_lyrics_enabled"
-                    ),
-                    NonInteractivePreference(
-                        key = "morphe_music_lyrics_text_color_slot",
-                        titleKey = "morphe_music_lyrics_text_color_title",
-                        summaryKey = "morphe_music_lyrics_text_color_summary",
-                        tag = "app.morphe.extension.music.settings.preference.LyricsTextColorPreference",
-                        selectable = true,
-                        dependency = "morphe_music_lyrics_enabled"
-                    ),
-                    NonInteractivePreference(
-                        key = "morphe_music_lyrics_duet_colors_enabled",
-                        titleKey = "morphe_music_lyrics_duet_colors_title",
-                        summaryKey = "morphe_music_lyrics_duet_colors_summary",
-                        tag = "app.morphe.extension.music.settings.preference.LyricsDuetColorsPreference",
                         selectable = true,
                         dependency = "morphe_music_lyrics_enabled"
                     ),

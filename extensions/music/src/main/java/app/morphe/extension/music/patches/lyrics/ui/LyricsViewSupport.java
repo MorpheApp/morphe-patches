@@ -48,7 +48,7 @@ import app.morphe.extension.music.settings.preference.LyricsTargetLanguagePrefer
 import app.morphe.extension.shared.ui.Dim;
 
 /** All of it is static and reads no state of its own, which is why it lives outside the view. */
-final class LyricsViewSupport {
+public final class LyricsViewSupport {
 
     /** Lines other than the active one shrink a little, on top of dimming. */
     static float ACTIVE_LINE_SCALE = 1.0f;
@@ -477,24 +477,41 @@ final class LyricsViewSupport {
         return Math.max(0, Math.min(maxScroll, rawTargetY));
     }
 
-    static int lineTextSizeSp(boolean isBackground, int textSize) {
+    public static int lineTextSizeSp(boolean isBackground, int textSize) {
         return isBackground
                 ? Math.round(textSize * BACKGROUND_TEXT_SIZE_FACTOR)
                 : textSize;
     }
 
+    static int currentTextSizeSp(boolean fullscreen) {
+        boolean separate = Settings.LYRICS_TEXT_COLOR_SEPARATE.get();
+        return (fullscreen && separate ? Settings.LYRICS_FULLSCREEN_TEXT_SIZE : Settings.LYRICS_TEXT_SIZE).get();
+    }
+
     static int sectionTagTextSizeSp() {
-        return Math.round(Settings.LYRICS_TEXT_SIZE.get() * SECTION_TAG_TEXT_SIZE_FACTOR);
+        return sectionTagTextSizeSp(Settings.LYRICS_TEXT_SIZE.get());
+    }
+
+    static int sectionTagTextSizeSp(int textSizeSp) {
+        return Math.round(textSizeSp * SECTION_TAG_TEXT_SIZE_FACTOR);
     }
 
     static int scaledPixels(@NonNull Context context, float factor) {
+        return scaledPixels(context, factor, Settings.LYRICS_TEXT_SIZE.get());
+    }
+
+    static int scaledPixels(@NonNull Context context, float factor, int textSizeSp) {
         return Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP,
-                Settings.LYRICS_TEXT_SIZE.get() * factor,
+                textSizeSp * factor,
                 context.getResources().getDisplayMetrics()));
     }
 
     static int sectionTagPaddingHorizontal(@NonNull Context context) {
         return scaledPixels(context, LyricsPanelView.SECTION_TAG_PADDING_HORIZONTAL_FACTOR);
+    }
+
+    static int sectionTagPaddingHorizontal(@NonNull Context context, int textSizeSp) {
+        return scaledPixels(context, LyricsPanelView.SECTION_TAG_PADDING_HORIZONTAL_FACTOR, textSizeSp);
     }
 
     static int sectionDotInset(@NonNull Context context) {

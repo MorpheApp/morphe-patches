@@ -34,7 +34,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.Dim;
 
 public final class LyricsSpanBuilder {
-    static final float TRANSLATION_RELATIVE_SIZE = 0.7f;
+    public static final float TRANSLATION_RELATIVE_SIZE = 0.7f;
     static final float MAIN_LINE_SPACING = 1.22f;
 
     /**
