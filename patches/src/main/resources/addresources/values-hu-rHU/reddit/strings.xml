@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Bejegyzési részlet csúsztatásának kikapcsolása</string>
   <string name="morphe_disable_post_detail_swipe_summary">A bejegyzésben az oldalirányú csúsztatás már nem nyitja meg a következő vagy az előző bejegyzést</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Mutassa a bejegyzés szövegét a hírfolyamban</string>
+  <string name="morphe_show_post_text_in_feed_summary">Megjeleníti a kép-, galéria- és videobejegyzések szövegét a média alatt a hírfolyamokban</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Bejegyzés szövegének sorai</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">A média alatt megjelenített bejegyzésszöveg sorainak maximális száma</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Rejtett profilok keresése</string>
   <string name="morphe_search_hidden_profiles_summary">Lehetővé teszi, hogy a profilkeresés megtalálja azon profilok bejegyzéseit, amelyek elrejtik a bejegyzéseiket vagy kommentjeiket</string>
@@ -557,7 +562,9 @@ Ez az alkalmazásban nem kapcsolható ki. Csak az alkalmazás adatainak törlés
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Emlékezzen az összecsukott hozzászólásokra</string>
   <string name="morphe_remember_collapsed_comments_summary">Az összecsukott hozzászólások összecsukva maradnak a bejegyzés újranyitásakor</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Videóletöltések engedélyezése</string>
+  <string name="morphe_allow_video_downloads_summary">Mutassa a Letöltés opciót olyan videóknál, amelyekhez a Reddit nem kínál letöltést, például bizonyos subreddit Videóknál és a kommentekben szereplő videóknál</string>
   <string name="morphe_download_all_dialog_message">Csak az éppen megtekintett elemet mentsük el, vagy a galéria minden elemét?</string>
   <string name="morphe_download_all_all">Összes %s</string>
   <string name="morphe_download_all_done">%s elem mentve</string>
@@ -567,7 +574,6 @@ Ez az alkalmazásban nem kapcsolható ki. Csak az alkalmazás adatainak törlés
   <string name="morphe_download_all_partial">%2$s elemből %1$s mentve</string>
   <string name="morphe_download_all_started">%s elem letöltése</string>
   <string name="morphe_download_all_this_one">Csak ezt</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Letöltési hely</string>
   <string name="morphe_download_location_account_anonymous">Anonim (nincs bejelentkezve vagy inkognitóban)</string>
   <string name="morphe_download_location_account_current">%s (jelenlegi)</string>
@@ -676,7 +682,7 @@ A régebbi verzió használatához &lt;b&gt;törölnie&lt;/b&gt; kell a Redditet
   <string name="morphe_filters_saved">Frissítse a hírfolyamot a változtatások alkalmazásához</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">pl. tegye átlátszóvá az alsó sávot, állítsa le a videók automatikus lejátszását</string>
-  <string name="morphe_settings_assistant_offtopic_note">Csak olyan beállításokat találok, amelyekkel a %1$s alkalmazás testreszabható és módosítható. Próbáljon ki olyasmit, mint a \"elrejtett szponzorált bejegyzések\" vagy a \"tegye átlátszóvá a sávot\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Csak olyan beállításokat találok, amelyekkel a %1$s alkalmazás testre szabható és módosítható. Próbálj ki olyasmit, mint a \"elrejtett szponzorált bejegyzések\" vagy a \"átlátszó sáv\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Megnyit egy szerkesztőt: húzza a gombokat az újrarendezéshez, koppintson a Törlésre egyre isrejtéshez, használja a Hozzáadás funkciót a Keresés, Csevegés, Létrehozás vagy Beérek sélyme visszaadásához, vagy adjon hozzá egy közösségi gyorsirányítót. A mentés után indítsa újra a Redditet.</string>
   <string name="morphe_finer_text_size_ai_hint">Megnyitja a Reddit szömexméret-csúszkóját finomabb lépésekkel 85% és 200% között.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Sötét mód</string>
@@ -687,7 +693,7 @@ A régebbi verzió használatához &lt;b&gt;törölnie&lt;/b&gt; kell a Redditet
   <string name="morphe_reddit_builtin_auto_dark_mode_does">Követi a telefonod sötét módját, vagy vált nappali és éjszakai időre.</string>
   <string name="morphe_reddit_builtin_themes_title">Világos és sötét téma</string>
   <string name="morphe_reddit_builtin_themes_path">Beállítások &gt; Sötét mód &gt; Világos téma / Sötét téma</string>
-  <string name="morphe_reddit_builtin_themes_does">Kiválasztja a Reddit színtémáját, például az Éjszakai vagy az Éjféli (AMOLED) témát.</string>
+  <string name="morphe_reddit_builtin_themes_does">Kiválasztja a Reddit szín témáját, például az Éjszakai vagy az Éjféli (AMOLED) témát.</string>
   <string name="morphe_reddit_builtin_default_view_title">Alapértelmezett nézet</string>
   <string name="morphe_reddit_builtin_default_view_path">Beállítások &gt; Nézeti beállítások &gt; Alapértelmezett nézet</string>
   <string name="morphe_reddit_builtin_default_view_does">A hírfolyamokat nagy kártyákként vagy kompakt sorokként jeleníti meg.</string>

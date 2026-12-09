@@ -268,6 +268,15 @@ Crossfaden keskeyttäminen musiikkivideon katsomiseksi voi jättää jotkin vide
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Poista automaattiset tekstitykset käytöstä</string>
   <string name="morphe_music_disable_auto_captions_summary">Kuvatekstejä ei oteta käyttöön automaattisesti videon alkaessa, mukaan lukien videot, joissa kuvatekstit ovat oletuksena käytössä</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">Liukuväritehosteet</string>
+  <string name="morphe_music_gradient_effects_screen_summary">Poista soittimen, Kotivälilehden ja otsikoiden liukuväritaustat käytöstä</string>
+  <string name="morphe_music_disable_player_background_gradient_title">Poista soittimen taustan liukuväri käytöstä</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">Soittimen taustana on sovelluksen taustaväri albumikuvan värien liukuvärin sijaan</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">Poista Kotivälilehden liukuväri käytöstä</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">Kotivälilehden yläreunan värillinen liukuväri piilotetaan</string>
+  <string name="morphe_music_disable_header_gradient_title">Poista soittolistojen ja albumien otsikkogradientti</string>
+  <string name="morphe_music_disable_header_gradient_summary">Soittolistojen ja albumien otsikoiden takana oleva sumennettu kansikuva ja gradientti piilotetaan</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">Poista äänen vaimennus käytöstä</string>
   <string name="morphe_music_disable_audio_ducking_summary">Äänenvoimakkuutta ei alenneta, kun toinen sovellus toistaa lyhyen äänen, kuten ilmoituksen</string>
@@ -415,6 +424,10 @@ Crossfaden keskeyttäminen musiikkivideon katsomiseksi voi jättää jotkin vide
   <string name="morphe_music_navigation_bar_glass_summary">Näyttää navigointipalkin kelluvana, pyöristettynä ja läpikuultavana kapselina</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Lasisen navigointipalkin koko ja tyyli</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Säädä lasisen navigointipalkin korkeutta, leveyttä, painikkeiden väliä, läpinäkyvyyttä ja reunan kirkkautta esikatselun avulla. Painikkeet, jotka eivät mahdu näytön leveyssuuntaan, piilotetaan</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">Täysilevyinen lasinen navigointipalkki</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">Venyttää lasisen navigointipalkin sen koon mukaan asetettuun leveyteen, yhtä leveäksi kuin minisoitin 100 %:ssa, myös muutamalla painikkeella</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">Pyöreä lasinen navigointipalkki</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">Antaa lasiselle navigointipalkille pyöreät päät lasisen minimisoidun soittimen kulmien sijaan</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Lasin sumentaminen</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">Kuinka paljon lasisen navigointipalkin takana oleva sivu on sumennettu (Android 12 ja uudemmat). Arvolla 0 sivu näkyy terävänä, ja ennen Android 12 -versiota sivu on peitetty</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Vaalea lasi</string>
@@ -515,6 +528,27 @@ Crossfaden keskeyttäminen musiikkivideon katsomiseksi voi jättää jotkin vide
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling synkronoi YouTube Music -käyttösi automaattisesti Last.fm- tai ListenBrainz-profiiliisi.
 
 Varmistaaksesi, että scrobbling synkronoidaan taustatoiston aikana, varmista, että YouTube Musiikin sovelluksen akun käyttö on asetettu arvoon \"Rajoittamaton\"."</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Näyttää Discord-käyttäjäprofiilisi tilassa kappaleen, jota kuuntelet</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence näyttää soittavan kappaleen Discord-profiilissasi
+
+Jos Discord-sovellus on asennettu tälle laitteelle, se näyttää kappaleen tilillä, johon on kirjauduttu sisään. Muussa tapauksessa kirjaudu sisään Discord-tililläsi
+
+Jos kappaletta ei näy, ota käyttöön \"Jaa havaitut toimintasi muiden kanssa\" Discorden toiminnan yksityisyysasetuksista
+
+Jotta toiminto pysyy käytössä taustatoiston aikana, aseta YouTube Musicin akun käyttö kohtaan \"Rajoittamaton\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Artisti</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Kappaleen nimi</string>
+  <string name="morphe_discord_rpc_button_label_summary">Painikkeen teksti, joka avaa kappaleen</string>
+  <string name="morphe_discord_rpc_details_template_summary">Paikkamerkit: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Poista kappale profiilistasi, kun toisto on tauolla</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Siivoa metadata</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Poista ylimääräiset tiedot, kuten \"Official Video\", \"Remastered\" ja \"- Topic\"</string>
+  <string name="morphe_discord_rpc_show_album_title">Näytä albumin nimi</string>
+  <string name="morphe_discord_rpc_show_album_summary">Näytä albumin nimi kansikuvan kanssa</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Näytä painike, joka avaa kappaleen YouTube Musicissa</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Näytä kappaleen kulunut ja jäljellä oleva aika</string>
+  <string name="morphe_discord_rpc_state_template_summary">Paikkamerkit: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Ohita sellaisten artistien kappaleet, jotka yhteisö on raportoinut tekoälyksi</string>
@@ -1159,49 +1193,18 @@ Crossfaden aktivoiminen muuttaa nämä asetukset puolestasi. Sovellus käynnisty
   <string name="morphe_music_crossfade_setup_dialog_potoken">Ulkoista PoToken-tarjoajaa (PotHelper) ei käytetä, kun \"Spoof video streams\" on päällä.</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Määritä crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Ristihäivytys vaatii \'Spoof video streams\' -paikkauksen. Paikkaa sovellus uudelleen tämän sisällyttämällä.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">Näyttää Discord-käyttäjäprofiilisi tilassa kappaleen, jota kuuntelet</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence näyttää toistettavan kappaleen Discord-profiilissasi
-
-Jos Discord-sovellus on asennettu tälle laitteelle, se näyttää kappaleen tilillä, jolla on kirjauduttu sisään. Muussa tapauksessa kirjaudu sisään Discord-tililläsi
-
-Jos kappaletta ei näy, ota käyttöön \"Jaa havaitut toimintasi muiden kanssa\" Discordinkin toiminnan yksityisyysasetuksista
-
-Jotta toiminto pysyy käytössä taustatoiston aikana, aseta YouTube Musicin akun käyttö kohtaan \"Rajoittamaton\""</string>
-  <string name="morphe_music_discord_rpc_account_title">Discord-tili</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">Kirjautuminen Discordiin epäonnistui: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Kirjautuminen Discordiin epäonnistui, koska selainta ei ole asennettu</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Ei tarvita, tämän laitteen Discord-sovellus näyttää kappaleen. Napauta kirjautuaksesi silti</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">Sisäänkirjautuneena nimellä %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Ei kirjauduttu sisään. Napauta kirjautuaksesi</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">Aktiivisuuden nimi</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Artisti</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Kappaleen nimi</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Painikkeen teksti</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Painikkeen teksti, joka avaa kappaleen</string>
-  <string name="morphe_music_discord_rpc_details_template_title">Ensimmäinen rivi</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Paikkamerkit: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Näyttö</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Ota Discord Rich Presence käyttöön</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Piilota tauon aikana</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Poista kappale profiilistasi toiston ollessa tauolla</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Siivoa metadata</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Poista ylimääräiset tiedot, kuten \"Official Video\", \"Remastered\" ja \"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Näytä albumin nimi</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Näytä albumin nimi kansikuvan kanssa</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Näytä-painike</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Näytä painike, joka avaa kappaleen YouTube Musicissa</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Näytä aikaleimat</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Näytä kappaleen kulunut ja jäljellä oleva aika</string>
-  <string name="morphe_music_discord_rpc_state_template_title">Toinen rivi</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Paikkamerkit: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Teksti</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Animoi synkronoidut sanat sulavasti</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Korostaa jokaisen sanan pehmeällä pyyhkäisyllä, hehkulla ja pienellä kohotuksella sen tullessa lauletuksi. Kytke pois päältä säästääksesi akkua tai saadaksesi terävän täytön hitaammilla laitteilla</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Toista YouTube Musicissa</string>
   <string name="morphe_music_open_music_links_searching">Etsitään YouTube Musicista</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">Vain %1$d %2$d kappaleesta soittolistalla voidaan toistaa</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">%1$d kpl %2$d kappaleesta ladattu</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">Soittolista ladattu: %1$d kpl %2$d kappaleesta löytyi</string>
   <string name="morphe_music_open_music_links_not_found">Ei löytynyt YouTube Musicista</string>
   <string name="morphe_music_open_music_links_no_link">Spotify-, Apple Music- tai Deezer-linkkiä ei löytynyt</string>
   <string name="morphe_music_background_audio_video_search_title">Hae taustalla</string>

@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">غیرفعال‌کردن کشیدن در جزئیات پست</string>
   <string name="morphe_disable_post_detail_swipe_summary">کشیدن به طرفین در یک پست دیگر پست بعدی یا قبلی را باز نمی‌کند</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">نمایش متن پست در فید</string>
+  <string name="morphe_show_post_text_in_feed_summary">نمایش متن پست‌های تصویری، گالری و ویدئویی در زیر رسانه در فیدها</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">خطوط متن پست</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">حداکثر تعداد خطوط متن پست که در زیر رسانه نمایش داده می‌شود</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">جستجوی پروفایل‌های مخفی</string>
   <string name="morphe_search_hidden_profiles_summary">باعث می‌شود جستجوی پروفایل، پست‌های پروفایل‌هایی که پست‌ها یا نظرات خود را مخفی کرده‌اند نیز پیدا کند</string>
@@ -557,7 +562,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">به‌خاطر سپردن دیدگاه‌های جمع‌شده</string>
   <string name="morphe_remember_collapsed_comments_summary">دیدگاه‌هایی که جمع می‌کنید، هنگام باز کردن دوباره پست، جمع‌شده باقی می‌مانند</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">اجازه دانلود ویدیوها</string>
+  <string name="morphe_allow_video_downloads_summary">نمایش گزینه دانلود برای ویدیوهایی که ردیت امکان دانلود آن‌ها را فراهم نکرده است، مانند ویدیوهای برخی از ساب‌ردیت‌ها و ویدیوهای موجود در کامنت‌ها</string>
   <string name="morphe_download_all_dialog_message">فقط موردی را که در حال مشاهده آن هستید ذخیره کنید یا تمام موارد گالری را؟</string>
   <string name="morphe_download_all_all">همه %s</string>
   <string name="morphe_download_all_done">%s مورد ذخیره شد</string>
@@ -567,7 +574,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">%1$s از %2$s مورد ذخیره شد</string>
   <string name="morphe_download_all_started">در حال دانلود %s مورد</string>
   <string name="morphe_download_all_this_one">فقط همین یکی</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">محل دانلود</string>
   <string name="morphe_download_location_account_anonymous">ناشناس (خروج یا حالت مخفی)</string>
   <string name="morphe_download_location_account_current">%s (فعلی)</string>
@@ -676,7 +682,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">برای اعمال تغییرات، فید را رفرش کنید</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">مثلاً شفاف کردن نوار پایین، متوقف کردن پخش خودکار ویدیوها</string>
-  <string name="morphe_settings_assistant_offtopic_note">من فقط تنظیماتی برای شخصی‌سازی و مود کردن اپلیکیشن %1$s پیدا می‌کنم. چیزی شبیه به \"مخفی کردن پست‌های تبلیغاتی\" یا \"شفاف کردن نوار\" را امتحان کنید.</string>
+  <string name="morphe_settings_assistant_offtopic_note">من فقط تنظیماتی برای شخصی‌سازی و مود کردن برنامه %1$s پیدا می‌کنم. چیزی شبیه به \"پنهان کردن پست‌های تبلیغاتی\" یا \"شفاف کردن نوار\" را امتحان کنید.</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">باز کردن یک ویرایشگر: دکمه‌ها را برای تغییر ترتیب بکشید، برای مخفی کردن یکی روی Remove ضربه بزنید، از Add برای بازگرداندن Search، Chat، Create یا Inbox، یا افزودن یک میان‌بر جامعه استفاده کنید. پس از ذخیره‌سازی، Reddit را ری‌استارت کنید.</string>
   <string name="morphe_finer_text_size_ai_hint">لغزنده اندازه متن ردیت را با گام‌های دقیق‌تر از ۸۵٪ تا ۲۰۰٪ باز می‌کند.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">حالت تیره</string>
@@ -687,7 +693,7 @@ Second \"item\" text"</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_does">از حالت تیره گوشی شما پیروی می‌کند یا در هنگام طلوع و غروب خورشید تغییر می‌کند.</string>
   <string name="morphe_reddit_builtin_themes_title">پوسته‌های روشن و تیره</string>
   <string name="morphe_reddit_builtin_themes_path">تنظیمات &gt; حالت تیره &gt; پوسته روشن / پوسته تیره</string>
-  <string name="morphe_reddit_builtin_themes_does">پوسته رنگی ردیت را انتخاب می‌کند، مانند Night یا Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">تم رنگی ردیت را انتخاب می‌کند، مانند Night یا Midnight (AMOLED).</string>
   <string name="morphe_reddit_builtin_default_view_title">نمای پیش‌فرض</string>
   <string name="morphe_reddit_builtin_default_view_path">تنظیمات &gt; گزینه‌های نما &gt; نمای پیش‌فرض</string>
   <string name="morphe_reddit_builtin_default_view_does">فیدها را به صورت کارت‌های بزرگ یا ردیف‌های فشرده نمایش می‌دهد.</string>

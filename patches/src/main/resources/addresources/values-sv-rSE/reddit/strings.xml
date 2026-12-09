@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Inaktivera svepning i inläggsvy</string>
   <string name="morphe_disable_post_detail_swipe_summary">Att svepa i sidled i ett inlägg öppnar inte längre nästa eller föregående inlägg</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Visa inläggstext i flödet</string>
+  <string name="morphe_show_post_text_in_feed_summary">Visar texten för bild-, galleri- och videoinlägg under media i flöden</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Rader för inläggstext</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Maximalt antal rader av inläggstext som visas under media</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Sök dolda profiler</string>
   <string name="morphe_search_hidden_profiles_summary">Gör att profilsökningen hittar inlägg från profiler som döljer sina inlägg eller kommentarer</string>
@@ -557,7 +562,9 @@ Detta kan inte stängas av i appen. Endast rensning av appdata ångrar detta."</
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Kom ihåg hopfällda kommentarer</string>
   <string name="morphe_remember_collapsed_comments_summary">Kommentarer du fäller ihop förblir hopfällda när du öppnar inlägget igen</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Tillåt videonedladdningar</string>
+  <string name="morphe_allow_video_downloads_summary">Visa Nedladdning för videor som Reddit inte erbjuder nedladdning för, såsom videor i vissa subreddits och videor i kommentarer</string>
   <string name="morphe_download_all_dialog_message">Spara endast objektet du tittar på, eller alla objekt i galleriet?</string>
   <string name="morphe_download_all_all">Alla %s</string>
   <string name="morphe_download_all_done">%s objekt sparade</string>
@@ -567,7 +574,6 @@ Detta kan inte stängas av i appen. Endast rensning av appdata ångrar detta."</
   <string name="morphe_download_all_partial">Sparade %1$s av %2$s objekt</string>
   <string name="morphe_download_all_started">Laddar ned %s objekt</string>
   <string name="morphe_download_all_this_one">Endast detta</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Nedladdningsplats</string>
   <string name="morphe_download_location_account_anonymous">Anonym (utloggad eller inkognito)</string>
   <string name="morphe_download_location_account_current">%s (aktuell)</string>
@@ -676,7 +682,7 @@ För att använda en äldre version måste du &lt;b&gt;avinstallera&lt;/b&gt; Re
   <string name="morphe_filters_saved">Uppdatera flödet för att tillämpa ändringarna</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">t.ex. gör den nedre raden genomskinlig, stoppa automatisk uppspelning av videor</string>
-  <string name="morphe_settings_assistant_offtopic_note">Jag hittar bara inställningar för att anpassa och modda %1$s-appen. Prova något som \"dölj sponsrade inlägg\" eller \"gör raden genomskinlig\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Jag hittar bara inställningar för att anpassa och modda %1$s-appen. Prova något i stil med \"dölj sponsrade inlägg\" eller \"gör fältet genomskinligt\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Öppnar en redigerare: dra knappar för att ändra ordning, tryck på Ta bort för att dölja en, använd Lägg till för att ta tillbaka Sök, Chatt, Skapa eller Inkorg, eller lägg till en genväg till en community. Starta om Reddit efter att ha sparat.</string>
   <string name="morphe_finer_text_size_ai_hint">Öppnar Reddits reglage för textstorlek med finare steg från 85 % till 200 %.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Mörkt läge</string>

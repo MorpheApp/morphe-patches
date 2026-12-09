@@ -116,6 +116,11 @@ Išeksportuokite nustatymus į failą, kad išsaugotumėte visus, arba kopijuoki
   <string name="morphe_settings_about_contributors_period_menu">Laiko tarpis</string>
   <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
   <string name="morphe_settings_about_contributors_count">%s vartotojų</string>
+  <!-- Card that opens when a contributor is tapped, with what they committed in the period picked -->
+  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
+  <string name="morphe_settings_about_contributor_commits_one">+%s commitas</string>
+  <string name="morphe_settings_about_contributor_commits">+%s commitai</string>
+  <string name="morphe_settings_about_contributor_profile">\"GitHub profilis\"</string>
   <!-- People who donate to Morphe -->
   <string name="morphe_settings_about_supporters">Rėmėjai</string>
   <string name="morphe_settings_about_supporters_summary">Rėmėjai „Open Collective“</string>

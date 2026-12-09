@@ -548,4 +548,25 @@ Katsomasi videon tunnus lähetetään Return YouTube Dislike -rajapintaan, ja ty
   <string name="morphe_videos">Videot</string>
   <string name="morphe_vote_downvote">Vastusta</string>
   <string name="morphe_vote_upvote">Kannata</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Ota Discord Rich Presence käyttöön</string>
+  <string name="morphe_discord_rpc_account_title">Discord-tili</string>
+  <string name="morphe_discord_rpc_account_login_failed">Kirjautuminen Discordiin epäonnistui: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Kirjautuminen Discordiin epäonnistui, koska selainta ei ole asennettu</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">Ei tarvita, tämän laitteen Discord-sovellus näyttää toimintasi. Napauta kirjautuaksesi silti sisään</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">Sisäänkirjautuneena käyttäjänä %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">Ei kirjautuneena. Napauta kirjautuaksesi sisään</string>
+  <string name="morphe_discord_rpc_account_log_out">Kirjaudu ulos</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">Kirjauduttu ulos</string>
+  <string name="morphe_discord_rpc_activity_name_title">Aktiviteetin nimi</string>
+  <string name="morphe_discord_rpc_button_label_title">Painikkeen teksti</string>
+  <string name="morphe_discord_rpc_details_template_title">Ensimmäinen rivi</string>
+  <string name="morphe_discord_rpc_display_category_title">Näyttö</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">Piilota tauon aikana</string>
+  <string name="morphe_discord_rpc_show_buttons_title">Näytä painike</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">Näytä aikaleimat</string>
+  <string name="morphe_discord_rpc_state_template_title">Toinen rivi</string>
+  <string name="morphe_discord_rpc_templates_category_title">Teksti</string>
 </resources>

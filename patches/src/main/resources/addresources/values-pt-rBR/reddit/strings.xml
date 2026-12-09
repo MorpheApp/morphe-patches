@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Desativar deslize nos detalhes da publicação</string>
   <string name="morphe_disable_post_detail_swipe_summary">Deslizar lateralmente em uma publicação não abrirá mais a próxima ou a anterior</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Mostrar texto da postagem no feed</string>
+  <string name="morphe_show_post_text_in_feed_summary">Mostra o texto de postagens de imagem, galeria e vídeo abaixo da mídia nos feeds</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Linhas de texto da postagem</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Número máximo de linhas de texto da postagem exibidas abaixo da mídia</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Pesquisar perfis ocultos</string>
   <string name="morphe_search_hidden_profiles_summary">Faz com que a busca de perfis encontre as postagens de perfis que ocultam suas postagens ou comentários</string>
@@ -557,7 +562,9 @@ Isso não pode ser desativado no aplicativo. Somente a limpeza dos dados do apli
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Lembrar comentários recolhidos</string>
   <string name="morphe_remember_collapsed_comments_summary">Comentários que você recolhe permanecem recolhidos ao reabrir a publicação</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Permitir downloads de vídeo</string>
+  <string name="morphe_allow_video_downloads_summary">Mostrar Download para vídeos que o Reddit não oferece download, como os vídeos de alguns subreddits e vídeos em comentários</string>
   <string name="morphe_download_all_dialog_message">Salvar apenas o item que você está visualizando ou todos os itens da galeria?</string>
   <string name="morphe_download_all_all">Todos os %s</string>
   <string name="morphe_download_all_done">%s itens salvos</string>
@@ -567,7 +574,6 @@ Isso não pode ser desativado no aplicativo. Somente a limpeza dos dados do apli
   <string name="morphe_download_all_partial">Salvos %1$s de %2$s itens</string>
   <string name="morphe_download_all_started">Baixando %s itens</string>
   <string name="morphe_download_all_this_one">Apenas este</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Local de download</string>
   <string name="morphe_download_location_account_anonymous">Anônimo (desconectado ou modo incógnito)</string>
   <string name="morphe_download_location_account_current">%s (atual)</string>
@@ -676,7 +682,7 @@ Para usar uma versão mais antiga, você deve &lt;b&gt;desinstalar&lt;/b&gt; o R
   <string name="morphe_filters_saved">Atualize o feed para aplicar as alterações</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">ex: deixar a barra inferior transparente, impedir a reprodução automática de vídeos</string>
-  <string name="morphe_settings_assistant_offtopic_note">Eu só encontro configurações para personalizar e modificar o app %1$s. Tente algo como \"ocultar publicações promovidas\" ou \"deixar a barra transparente\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Eu só encontro configurações para personalizar e modificar o app %1$s. Tente algo como \"ocultar posts promovidos\" ou \"tornar a barra transparente\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Abre um editor: arraste os botões para reordenar, toque em Remover para ocultar um, use Adicionar para trazer de volta a Busca, Chat, Criar ou Caixa de Entrada, ou adicione um atalho de comunidade. Reinicie o Reddit após salvar.</string>
   <string name="morphe_finer_text_size_ai_hint">Abre o controle deslizante de tamanho de texto do Reddit com etapas mais precisas de 85% a 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Modo escuro</string>

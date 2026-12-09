@@ -122,6 +122,23 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">反轉「複製影片連結」按鈕的輕觸和長按操作</string>
   <string name="morphe_share_copy_link_button_success">已將網址複製到剪貼簿</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">已將帶時間戳的連結複製到剪貼簿</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">在您的 Discord 用戶設定狀態中顯示您正在觀看的影片</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence 會在您的 Discord 個人檔案中顯示正在播放的影片
+
+如果此裝置已安裝 Discord 應用程式，則會在登入的帳戶上顯示影片。否則，請登入您的 Discord 帳戶
+
+如果未顯示影片，請在 Discord 的「活動隱私」設定中開啟「與他人分享偵測到的活動」
+
+若要在背景播放期間保持運作，請將 YouTube 的電池使用量設定為「不受限制」"</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">頻道名稱</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">影片標題</string>
+  <string name="morphe_discord_rpc_button_label_summary">開啟影片按鈕的文字</string>
+  <string name="morphe_discord_rpc_details_template_summary">佔位符：{video.name}、{channel.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">當播放暫停時，從您的個人資料中移除影片</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">顯示一個可在 YouTube 中開啟影片的按鈕</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">顯示影片已播放及剩餘時間</string>
+  <string name="morphe_discord_rpc_state_template_summary">佔位符：{video.name}、{channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">停用按兩下跳過章節功能</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">停用雙指輕點跳過章節的動作，這可能會因為單指操作而意外觸發</string>
@@ -342,6 +359,37 @@ Second \"item\" text"</string>
   <!-- interaction.playlistpanel.playlistPanelButtonPatch -->
   <string name="morphe_playlist_panel_button_title">顯示播放清單按鈕</string>
   <string name="morphe_playlist_panel_button_summary">點擊以開啟播放清單面板。僅在播放播放清單時顯示</string>
+  <!-- interaction.playlistcleanup.playlistCleanupPatch -->
+  <string name="morphe_playlist_cleanup_title">顯示播放清單清理</string>
+  <string name="morphe_playlist_cleanup_summary">在您的播放清單選單中新增一個選項，可一次移除播放清單中的多個影片</string>
+  <string name="morphe_playlist_cleanup_menu_item">清理播放清單</string>
+  <string name="morphe_playlist_cleanup_open_title">清理播放清單</string>
+  <string name="morphe_playlist_cleanup_open_summary">選擇您的其中一個播放清單，例如「稍後觀看」，並一次移除其中的多個影片</string>
+  <string name="morphe_playlist_cleanup_choose">選擇播放清單</string>
+  <string name="morphe_playlist_cleanup_loading_playlists">正在載入您的播放清單……</string>
+  <string name="morphe_playlist_cleanup_load_playlists_failed">無法載入您的播放清單</string>
+  <string name="morphe_playlist_cleanup_not_logged_in">請登入以清理您的播放清單</string>
+  <string name="morphe_playlist_cleanup_not_editable">只有您自己的播放清單可以被清理</string>
+  <string name="morphe_playlist_cleanup_message">%1$s 包含 %2$s 部影片。「最前面」和「最後面」是指播放清單頁面上顯示的順序。</string>
+  <string name="morphe_playlist_cleanup_keep_first">保留最前面的影片，刪除其餘部分</string>
+  <string name="morphe_playlist_cleanup_keep_number">要保留的影片數量：</string>
+  <string name="morphe_playlist_cleanup_keep_last">保留最後面的影片，刪除其餘部分</string>
+  <string name="morphe_playlist_cleanup_remove_watched">移除已觀看影片</string>
+  <string name="morphe_playlist_cleanup_remove_watched_number">觀看影片的百分比至少為：</string>
+  <string name="morphe_playlist_cleanup_remove_unavailable">移除私有和已刪除的影片</string>
+  <string name="morphe_playlist_cleanup_remove_shorts">移除 Shorts</string>
+  <string name="morphe_playlist_cleanup_remove_all">移除所有影片</string>
+  <string name="morphe_playlist_cleanup_preview">移除 %2$s 部影片中的 %1$s 部</string>
+  <string name="morphe_playlist_cleanup_remove">移除</string>
+  <string name="morphe_playlist_cleanup_confirm">要從 %3$s 中移除 %2$s 部影片中的 %1$s 部嗎？此操作無法復原。</string>
+  <string name="morphe_playlist_cleanup_progress">已移除 %2$s 部影片中的 %1$s 部</string>
+  <string name="morphe_playlist_cleanup_stop">停止</string>
+  <string name="morphe_playlist_cleanup_done">已移除 %s 部影片。請重新整理播放清單以查看變更</string>
+  <string name="morphe_playlist_cleanup_loading">正在載入播放清單……</string>
+  <string name="morphe_playlist_cleanup_load_failed">無法載入整個播放清單</string>
+  <string name="morphe_playlist_cleanup_empty">此播放清單沒有影片</string>
+  <string name="morphe_playlist_cleanup_nothing">沒有相符的影片</string>
+  <string name="morphe_playlist_cleanup_running">播放清單清理正在執行中</string>
   <!-- interaction.playlistsearch.playlistSearchPatch -->
   <string name="morphe_playlist_search_title">在播放清單中搜尋</string>
   <string name="morphe_playlist_search_summary">在播放清單頁面上新增第二個搜尋按鈕，以便僅搜尋該播放清單</string>
@@ -973,7 +1021,7 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">首頁分頁</string>
   <string name="morphe_dearrow_titles_icon_title">顯示 DeArrow 圖示</string>
-  <string name="morphe_dearrow_titles_icon_summary">在具有群眾外包標題或縮圖的影片標題上顯示 DeArrow 圖示。點擊圖示以顯示原始標題和縮圖</string>
+  <string name="morphe_dearrow_titles_icon_summary">在具有群眾外包標題或縮圖，或靜態擷取縮圖的影片標題上顯示 DeArrow 圖標。點擊該圖標可顯示原始標題和縮圖</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">個人中心分頁</string>
   <string name="morphe_dearrow_titles_player_title">播放器的播放清單與推薦影片</string>
@@ -1105,6 +1153,10 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <string name="morphe_disable_fullscreen_ambient_mode_title">在全螢幕狀態下停用微光效果</string>
   <string name="morphe_enhanced_ambient_mode_title">增強型微光效果</string>
   <string name="morphe_enhanced_ambient_mode_summary">使用影片色彩照亮整個觀看頁面及黑邊，以取代微光效果</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_title">省電</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_1">關閉</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_2">平衡</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_3">最大化</string>
   <string name="morphe_enhanced_ambient_mode_blur_title">燈光模糊</string>
   <string name="morphe_enhanced_ambient_mode_blur_summary">影片旁燈光的模糊程度。設定為 0 時，將保持影片的形狀</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_title">調暗持續時間</string>
@@ -1195,6 +1247,10 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
           This button usually appears in the Home feed for refreshing the feed. -->
   <string name="morphe_hide_latest_videos_button_title">隱藏「最新影片」按鈕</string>
   <string name="morphe_hide_latest_videos_button_summary">隱藏首頁動態消息頂部的藍色「最新影片」橫幅</string>
+  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
+          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
+  <string name="morphe_hide_live_chat_replay_button_title">隱藏「直播聊天重播」按鈕</string>
+  <string name="morphe_hide_live_chat_replay_button_summary">隱藏全螢幕模式下的聊天重播按鈕</string>
   <string name="morphe_hide_live_streams_title">隱藏直播</string>
   <string name="morphe_hide_live_streams_summary">隱藏首頁動態和搜尋結果中目前正在直播的影片</string>
   <string name="morphe_hide_medical_panels_title">隱藏醫療資訊面板</string>
@@ -1329,6 +1385,7 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <string name="morphe_hide_news_menu_title">隱藏「新聞」選單</string>
   <string name="morphe_hide_playables_menu_title">隱藏「遊戲角落」</string>
   <string name="morphe_hide_podcasts_menu_title">隱藏「播客」選單</string>
+  <string name="morphe_hide_posts_menu_title">隱藏貼文選單</string>
   <string name="morphe_hide_privacy_tos_footer_title">隱藏法律和隱私權頁尾</string>
   <string name="morphe_hide_shopping_menu_title">隱藏「購物」選單</string>
   <string name="morphe_hide_sports_menu_title">隱藏「體育」選單</string>
@@ -1468,16 +1525,16 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <string name="morphe_hide_live_chat_donators_bar_title">隱藏捐贈者列</string>
   <string name="morphe_hide_live_chat_gift_animation_and_cards_title">隱藏禮物動畫與卡片</string>
   <string name="morphe_hide_live_chat_gift_button_title">隱藏禮物按鈕</string>
-  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
-          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
-  <string name="morphe_hide_live_chat_replay_button_title">隱藏「直播聊天重播」按鈕</string>
-  <string name="morphe_hide_live_chat_replay_button_summary">隱藏全螢幕模式下的聊天重播按鈕</string>
   <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">隱藏捲動到底部按鈕</string>
   <string name="morphe_hide_live_chat_timed_reactions_title">隱藏直播即時反應</string>
   <string name="morphe_hide_live_chat_timed_reactions_summary">隱藏讓使用者在即時聊天中使用表情符號做出回應的按鈕</string>
   <string name="morphe_hide_live_chat_tooltips_title">隱藏工具提示</string>
   <string name="morphe_hide_live_chat_tooltips_summary">隱藏顯示在聊天輸入欄附近的工具提示彈出視窗，例如僅限訂閱者的聊天通知</string>
   <string name="morphe_hide_live_chat_top_fans_button_title">隱藏「頂級粉絲」按鈕</string>
+  <!-- 'All messages' and 'Top messages' should be translated using the same localized wording YouTube displays
+          for the live chat filter options in the menu at the top of the live chat. -->
+  <string name="morphe_show_live_chat_all_messages_title">顯示「所有訊息」</string>
+  <string name="morphe_show_live_chat_all_messages_summary">即時聊天開啟時顯示「所有訊息」而非「熱門訊息」</string>
   <string name="morphe_post_buttons_screen_summary">選擇社群貼文下方按鈕的佈局以及要隱藏哪些按鈕</string>
   <string name="morphe_hide_post_comments_preview_title">隱藏評論預覽</string>
   <string name="morphe_hide_post_comments_preview_summary">隱藏貼文下方的評論預覽</string>

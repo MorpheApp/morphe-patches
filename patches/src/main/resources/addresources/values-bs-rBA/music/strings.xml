@@ -268,6 +268,15 @@ Pauziranje crossfade-a radi gledanja muzičkog spota može ostaviti neke video z
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Onemogući automatske titlove</string>
   <string name="morphe_music_disable_auto_captions_summary">Titlovi se neće automatski uključiti pri početku videozapisa, uključujući i titlove koje videozapisi omogućuju po zadanim postavkama</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">Gradijentni efekti</string>
+  <string name="morphe_music_gradient_effects_screen_summary">Onemogući gradijentne pozadine plejera, početne kartice i zaglavlja</string>
+  <string name="morphe_music_disable_player_background_gradient_title">Onemogući gradijent pozadine plejera</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">Pozadina plejera postaje boja pozadine aplikacije umjesto gradijenta boja omota albuma</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">Onemogući gradijent početne kartice</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">Obojeni gradijent na vrhu početne kartice je sakriven</string>
+  <string name="morphe_music_disable_header_gradient_title">Onemogući gradijent zaglavlja plejliste i albuma</string>
+  <string name="morphe_music_disable_header_gradient_summary">Zamućeni umjetnički rad i gradijent iza zaglavlja plejlista i albuma su skriveni</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">Onemogući prigušivanje zvuka</string>
   <string name="morphe_music_disable_audio_ducking_summary">Glasnoća se neće smanjiti kada druga aplikacija pusti kratak zvuk, kao što je obavijest</string>
@@ -415,6 +424,10 @@ Pauziranje crossfade-a radi gledanja muzičkog spota može ostaviti neke video z
   <string name="morphe_music_navigation_bar_glass_summary">Prikazuje navigacijsku traku kao plutajuću, zaobljenu, polutransparentnu kapsulu</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Veličina i stil staklene navigacijske trake</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Prilagodite visinu, širinu, razmak između dugmadi, prozirnost i svjetlinu ruba staklene navigacijske trake, uz pregled. Dugmad koja ne stanu u širinu ekrana su skrivena</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">Staklena navigacijska traka pune širine</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">Proširuje staklenu navigacijsku traku na širinu postavljenu u njenoj veličini, široko kao minimizovani plejer na 100%, također sa nekoliko dugmadi</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">Okrugla staklena navigacijska traka</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">Dodaje staklenom navigacijskom baru zaobljene krajeve, umjesto uglova kao kod staklenog minimenija</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Zamućenje stakla</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">Koliko je stranica iza staklene navigacijske trake zamućena (Android 12 i noviji). Na 0 stranica je vidljiva jasno, a prije Androida 12 stranica je prekrivena</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Svijetlo staklo</string>
@@ -515,6 +528,27 @@ Pauziranje crossfade-a radi gledanja muzičkog spota može ostaviti neke video z
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling automatski sinhronizuje vašu upotrebu YouTube Music-a sa vašim Last.fm ili ListenBrainz profilom
 
 Kako biste osigurali da se scrobbling sinhronizuje tokom reprodukcije u pozadini, provjerite da li je upotreba baterije aplikacije YouTube Music postavljena na \"Neograničeno\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Prikazuje pjesmu koju slušate na statusu vašeg Discord korisničkog profila</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence prikazuje pjesmu koja se reproducira na vašem Discord profilu
+
+Ako je Discord aplikacija instalirana na ovom uređaju, prikazat će pjesmu na računu na koji je prijavljen. U suprotnom, prijavite se sa svojim Discord računom
+
+Ako se pjesma ne prikazuje, uključite \"Dijelite svoje detektovane aktivnosti s drugima\" u postavkama privatnosti aktivnosti na Discordu
+
+Da bi funkcija radila tokom reprodukcije u pozadini, postavite potrošnju baterije za YouTube Music na \"Neograničeno\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Izvođač</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Naslov pjesme</string>
+  <string name="morphe_discord_rpc_button_label_summary">Tekst dugmeta koje otvara pjesmu</string>
+  <string name="morphe_discord_rpc_details_template_summary">Placeholderi: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Ukloni pjesmu sa vašeg profila dok je reprodukcija pauzirana</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Očisti metapodatke</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Ukloni nepotrebne nazive kao što su \"Official Video\", \"Remastered\" i \"- Topic\"</string>
+  <string name="morphe_discord_rpc_show_album_title">Prikaži naziv albuma</string>
+  <string name="morphe_discord_rpc_show_album_summary">Prikaži naziv albuma uz omot</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Prikaži dugme koje otvara traku u YouTube Music</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Prikaži proteklo i preostalo vrijeme trajanja trake</string>
+  <string name="morphe_discord_rpc_state_template_summary">Placeholderi: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Preskači pjesme izvođača koje je zajednica prijavila kao AI</string>
@@ -1158,49 +1192,18 @@ Uključivanje crossfade-a će promijeniti ove postavke za vas. Aplikacija će se
   <string name="morphe_music_crossfade_setup_dialog_potoken">Eksterni PoToken provajder (PotHelper) se ne koristi dok je \'Spoof video streams\' uključeno.</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Postavite crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Za Crossfade je potreban patch \'Spoof video streams\'. Ponovo patch-ujte aplikaciju sa uključenim patch-om.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">Prikazuje pjesmu koju slušate na statusu vašeg Discord korisničkog profila</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence prikazuje pjesmu koja se pušta na vašem Discord profilu
-
-Ako je Discord aplikacija instalirana na ovom uređaju, prikazat će pjesmu na računu na koji je prijavljena. U suprotnom, prijavite se sa svojim Discord računom
-
-Ako se pjesma ne prikazuje, uključite \"Dijelite svoje detektirane aktivnosti s drugima\" u postavkama privatnosti aktivnosti na Discordu
-
-Da bi ovo radilo tokom reprodukcije u pozadini, postavite potrošnju baterije za YouTube Music na \"Neograničeno\""</string>
-  <string name="morphe_music_discord_rpc_account_title">Discord račun</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">Nije moguće prijaviti se na Discord: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Nije moguće prijaviti se na Discord, web pregledač nije instaliran</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Nije potrebno, Discord aplikacija na ovom uređaju prikazuje traku. Dodirnite da se ipak prijavite</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">Prijavljeni ste kao %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Niste prijavljeni. Dodirnite da se prijavite</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">Naziv aktivnosti</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Izvođač</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Naslov pjesme</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Naziv dugmeta</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Tekst dugmeta koje otvara traku</string>
-  <string name="morphe_music_discord_rpc_details_template_title">Prva linija</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Placeholderi: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Prikaz</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Omogući Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Sakrij kada je pauzirano</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Ukloni traku sa svog profila dok je reprodukcija pauzirana</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Očisti metapodatke</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Ukloni nepotrebne nazive kao što su \"Official Video\", \"Remastered\" i \"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Prikaži naziv albuma</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Prikaži naziv albuma uz omot</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Prikaži dugme</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Prikaži dugme koje otvara traku u YouTube Music</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Prikaži vremenske oznake</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Prikaži proteklo i preostalo vrijeme trajanja pjesme</string>
-  <string name="morphe_music_discord_rpc_state_template_title">Druga linija</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Placeholderi: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Tekst</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Glatka animacija sinhronizovanih riječi</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Ističe svaku riječ mekim prelazom, sjajem i blagim podizanjem dok se pjeva. Isključite kako biste uštedjeli bateriju ili za oštrije prikazivanje na sporijim uređajima</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Pusti na YouTube Music</string>
   <string name="morphe_music_open_music_links_searching">Pretraživanje YouTube Music</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">Mogu se pustiti samo prvih %1$d od %2$d pjesama iz plejliste</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">%1$d od %2$d pjesama učitano</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">Plejlista učitana: pronađeno %1$d od %2$d pjesama</string>
   <string name="morphe_music_open_music_links_not_found">Nije pronađeno na YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Nije pronađen link za Spotify, Apple Music ili Deezer</string>
   <string name="morphe_music_background_audio_video_search_title">Pretraživanje u pozadini</string>

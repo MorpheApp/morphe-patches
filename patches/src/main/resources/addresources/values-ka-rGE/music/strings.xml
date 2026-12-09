@@ -268,6 +268,15 @@ crossfade-ის შეჩერებამ მუსიკალური ვ�
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">ავტომატური სუბტიტრების გამორთვა</string>
   <string name="morphe_music_disable_auto_captions_summary">ვიდეოს დაწყებისას სუბტიტრები ავტომატურად არ ჩაირთვება, მათ შორის ის სუბტიტრებიც, რომლებიც ვიდეოში ნაგულისხმევია</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">გრადიენტული ეფექტები</string>
+  <string name="morphe_music_gradient_effects_screen_summary">გათიშეთ პლეიერის, მთავარი ჩანართისა და ჰედერების გრადიენტული ფონი</string>
+  <string name="morphe_music_disable_player_background_gradient_title">პლეიერის ფონის გრადიენტის გათიშვა</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">პლეიერის ფონი არის აპლიკაციის ფონის ფერი და არა ალბომის გარეკანის ფერების გრადიენტი</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">მთავარი ჩანართის გრადიენტის გათიშვა</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">მთავარი ჩანართის ზედა ნაწილში ფერადი გრადიენტი மறைებულია</string>
+  <string name="morphe_music_disable_header_gradient_title">ფლეილისტისა და ალბომის ჰედერის გრადიენტის გათიშვა</string>
+  <string name="morphe_music_disable_header_gradient_summary">ფლეილისტისა და ალბომის ჰედერების უკან არსებული ბუნდოვანი ხელოვნება და გრადიენტი დამალულია</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">გათიშეთ აუდიო დაქინგი</string>
   <string name="morphe_music_disable_audio_ducking_summary">ხმა არ დაიკლებს, როდესაც სხვა აპლიკაცია გაიტანს მოკლე ბგერს, მაგალითად, შეტყობინებას</string>
@@ -415,6 +424,10 @@ crossfade-ის შეჩერებამ მუსიკალური ვ�
   <string name="morphe_music_navigation_bar_glass_summary">აჩვენებს ნავიგაციის პანელს როგორც მცურავ, მომრგვალებულ, ნახევრად გამჭვირვალე კაფსულას</string>
   <string name="morphe_music_navigation_bar_glass_size_title">მინისებრი ნავიგაციის პანელის ზომა და სტილი</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">დაარეგულირეთ მინისებრი ნავიგაციის პანელის სიმაღლე, სიგანე, ღილაკების დაცილება, გამჭვირვალობა და კიდის სიკაშკაშე, წინასწარი ნახვით. ღილაკები, რომლებიც არ ეტევა ეკრანის სიგანეში, იმალება</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">მინის ნავიგაციის პანელი სრული სიგანის გადმივობით</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">გაფართოებს მინის ნავიგაციის პანელს მის ზომაში მითითებულ სიგანემდე, რაც 100%-ზე მინიპლეიერის სიგანის ტოლია, ასევე რამდენიმე ღილაკით</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">მრგვალი მინის ნავიგაციის პანელი</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">ანიჭებს შუშის навіგაციის პანელს მომრგვალებულ ბოლოებს, ნაცვლად კუთხეებისა, როგორც ეს შუშის მინი-პლეიერშია</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">მინისებრი ბლური</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">რამდენად არის გაბუნდოვანილი შუშის ნავიგაციის პანელის უკან მდებარე გვერდი (Android 12 და უფრო ახალ ვერსიებში). 0-ის შემთხვევაში გვერდი ჩანს მკვეთრად, ხოლო Android 12-მდე გვერდი დაფარულია</string>
   <string name="morphe_music_navigation_bar_glass_light_title">მსუბუქი შუშა</string>
@@ -515,6 +528,27 @@ crossfade-ის შეჩერებამ მუსიკალური ვ�
   <string name="morphe_music_scrobbling_about_summary">"ავტომატურად სინქრონიზებს თქვენს YouTube Music-ის გამოყენებას Last.fm-ის ან ListenBrainz-ის პროფილთან
 
 იმისათვის, რომ ფონურ რეჟიმში დაკვრისას scrobbling სინქრონიზებული იყოს, დარწმუნდით, რომ YouTube Music-ის აპლიკაციის ბატარეის გამოყენება დაყენებულია როგორც \"შეზღუდვების გარეშე\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">აჩვენებს სულს, რომელსაც უსმენთ თქვენი Discord-ის მომხმარებლის პროფილის სტატუსში</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence აჩვენებს უკმულებელ ტრექს თქვენს Discord-ის პროფილზე
+
+თუ Discord-ის აპლიკაცია დაინსტალირებულია ამ მოწყობილობაზე, ის აჩვენებს ტრექს იმ ანგარიშზე, რომელზეც ავტორიზებული ხართ. წინააღმდეგ შემთხვევაში, შეйდით თქვენი Discord-ის ანგარიშით
+
+თუ ტრეკი არ ჩანს, ჩართეთ \"Share your detected activities with others\" Discord-ის Activity Privacy პარამეტრებში
+
+იმისათვის, რომ ფუნქცია მუშაობდეს ფონურ რეჟიმში დაკვრისას, YouTube Music-ის ელემენტის მოხმარება დააყენეთ მნიშვნელობაზე \"Unrestricted\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">არტისტი</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">სიმღერის სათაური</string>
+  <string name="morphe_discord_rpc_button_label_summary">ღილაკის ტექსტი, რომელიც ხსნის ტრექს</string>
+  <string name="morphe_discord_rpc_details_template_summary">პლეისჰოლდერები: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">წაშალეთ ტრეკი თქვენი პროფილებიდან დაკვრის პაუზის დროს</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">მეტამონაცემების გასუფთავება</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">წაშალეთ ზედმეტი ინფორმაცია, როგორიცაა \"Official Video\", \"Remastered\" და \"- Topic\"</string>
+  <string name="morphe_discord_rpc_show_album_title">ალბომის სახელის ჩვენება</string>
+  <string name="morphe_discord_rpc_show_album_summary">ალბომის სახელის ჩვენება გრაფიკასთან ერთად</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">ღილაკის ჩვენება, რომელიც ხსნის ტრექს YouTube Music-ში</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">ტრეკის გავლილი და დარჩენილი დროის ჩვენება</string>
+  <string name="morphe_discord_rpc_state_template_summary">პლეისჰოლდერები: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">გამოტოვეთ იმ შემსრულებლების ტრეკები, რომლებიც საზოგადოებამ AI-დ აღნიშნა</string>
@@ -1159,49 +1193,18 @@ Crossfade-ის ჩართვა თქვენთვის შეცვლ�
   <string name="morphe_music_crossfade_setup_dialog_potoken">PoToken-ის გარე პროვაიდერი (PotHelper) არ გამოიყენება, როდესაც ჩართულია \"ვიდეო ნაკადების იმიტაცია\".</string>
   <string name="morphe_music_crossfade_setup_dialog_title">crossfade-ის გამართვა</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade-ს სჭირდება \'Spoof video streams\' პატჩი. დააპატჩეთ აპლიკაცია თავიდან ამის ჩართვით.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">აჩვენებს სიმღერას, რომელსაც უსმენთ, თქვენი Discord-ის მომხმარებლის პროფილის სტატუსში</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence თქვენს Discord პროფილზე აჩვენებს დაკვრილი ტრეკის შესახებ ინფორმაციას
-
-თუ ამ მოწყობილობაზე დაინსტალირებულია Discord-ის აპლიკაცია, ის აჩვენებს ტრეკს იმ ანგარიშზე, რომელზეც მომხმარებელი ავტორიზირებულია. წინააღმდეგ შემთხვევაში, გაიარეთ ავტორიზაცია თქვენი Discord ანგარიშით
-
-თუ ტრეკი არ ჩანს, ჩართეთ \"Share your detected activities with others\" Discord-ის Activity Privacy პარამეტრებში
-
-იმისათვის, რომ ფუნქცია მუშაობდეს ფონურ რეჟიმში დაკვრისას, YouTube Music-ის ელემენტის ელემენტის მოხმარება დააყენეთ როგორც \"Unrestricted\""</string>
-  <string name="morphe_music_discord_rpc_account_title">Discord-ის ანგარიში</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">Discord-ში შესვლა ვერ მოხერხდა: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Discord-ში შესვლა ვერ მოხერხდა, ვებბრაუზერი არ არის დაინსტალირებული</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">არ არის საჭირო, ამ მოწყობილობაზე დაინსტალირებული Discord-ის აპლიკაცია აჩვენებს ტრეკს. შესასვლელად მაინც შეეხებით</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">შესულია როგორც %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">არ ხართ ავტორიზებული. შესასვლელად შეეხებით</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">აქტივობის სახელი</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">শিল্পী</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">სიმღერის სათაური</string>
-  <string name="morphe_music_discord_rpc_button_label_title">ღილაკის დასახელება</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">ღილაკის ტექსტი, რომელიც ხსნის ტრეკს</string>
-  <string name="morphe_music_discord_rpc_details_template_title">პირველი ხაზი</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">პლეისჰოლდერები: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">გამოჩენა</string>
-  <string name="morphe_music_discord_rpc_enabled_title">ჩართეთ Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">დამალეთ პაუზის დროს</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">წაშალეთ ტრეკი თქვენი პროფილისგან დაკვრის პაუზის დროს</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">მეტამონაცემების გასუფთავება</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">წაშალეთ ზედმეტი ინფორმაცია, როგორიცაა \"Official Video\", \"Remastered\" და \"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_show_album_title">ალბომის სახელის ჩვენება</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">აჩვენეთ ალბომის სახელი გრაფიკულ გამოსახულებასთან ერთად</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">ღილაკის ჩვენება</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">აჩვენეთ ღილაკი, რომელიც ხსნის ტრექს YouTube Music-ში</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">დროის აღნიშვნების ჩვენება</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">აჩვენეთ ტრეკის გასული და დარჩენილი დრო</string>
-  <string name="morphe_music_discord_rpc_state_template_title">მეორე ხაზი</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">ప్ლეისჰოლდერები: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">ტექსტი</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">სინქრონიზებული სიტყვების გლუვი ანიმაცია</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">თითოეულ სიტყვას სინგირებისას ახლავს რბილი გადასვლა, განათება და მსუბუქი ამაღლება. გამორთეთ ელემენტის დასაზოგად ან უფრო ნელი მოწყობილობების შემთხვევაში მკვეთრი შევსებისთვის</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">განათიბეთ YouTube Music-ზე</string>
   <string name="morphe_music_open_music_links_searching">YouTube Music-ზე ძებნა</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">ప్ლეილისტის %2$d სიმღერიდან მხოლოდ პირველი %1$d სიმღერა შეიძლება იქნეს</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">ჩატვირთულია %1$d სიმღერა %2$d-დან</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">ప్ლეილისტი ჩატვირთულია: ნაპოვნია %1$d სიმღერა %2$d-დან</string>
   <string name="morphe_music_open_music_links_not_found">ვერ მოიძებნა YouTube Music-ზე</string>
   <string name="morphe_music_open_music_links_no_link">Spotify-ის, Apple Music-ის ან Deezer-ის ბმული ვერ მოიძებნა</string>
   <string name="morphe_music_background_audio_video_search_title">ძებნა ფონურ რეჟიმში</string>

@@ -268,6 +268,15 @@ Pozastavení crossfade kvůli sledování hudebního videa může zanechat někt
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Zakázat automatické titulky</string>
   <string name="morphe_music_disable_auto_captions_summary">Titulky se při spuštění videa neaktivují automaticky, včetně titulků, které jsou ve videu aktivovány ve výchozím nastavení</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">Gradientové efekty</string>
+  <string name="morphe_music_gradient_effects_screen_summary">Zakáže gradientové pozadí přehrávače, karty Domů a záhlaví</string>
+  <string name="morphe_music_disable_player_background_gradient_title">Zakázat gradient pozadí přehrávače</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">Pozadí přehrávače je v barvě pozadí aplikace namísto gradientu barev obalu alba</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">Zakázat gradient karty Domů</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">Barevný gradient v horní části karty Domů je skryt</string>
+  <string name="morphe_music_disable_header_gradient_title">Zakázat přechod v záhlaví seznamů skladeb a alb</string>
+  <string name="morphe_music_disable_header_gradient_summary">Rozmazané obalové grafiky a přechody za záhlavími seznamů skladeb a alb jsou skryty</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">Zakázat potlačení zvuku</string>
   <string name="morphe_music_disable_audio_ducking_summary">Hlasitost se nesníží, když jiná aplikace přehráje krátký zvuk, například oznámení</string>
@@ -415,6 +424,10 @@ Pozastavení crossfade kvůli sledování hudebního videa může zanechat někt
   <string name="morphe_music_navigation_bar_glass_summary">Zobrazuje navigační lištu jako plovoucí, zaoblenou, poloprůhlednou kapsli</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Velikost a styl skleněné navigační lišty</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Upravte výšku, šířku, rozestupy tlačítek, průhlednost a jas okrajů skleněné navigační lišty s náhledem. Tlačítka, která se nevejdou do šířky obrazovky, jsou skryta</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">Skleněná navigační lišta s plnou šířkou</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">Roztáhne skleněnou navigační lištu na šířku nastavenou v jejím velikosti, stejně široce jako miniplayer při 100 %, rovněž s několika tlačítky</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">Kulatá skleněná navigační lišta</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">Dodá skleněné navigační liště zaoblené konce namísto rohů, jako mají skleněné mini přehrávače</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Rozostření skla</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">Jak moc je rozostřená stránka za skleněným navigačním panelem (Android 12 a novější). Při hodnotě 0 je stránka vidět ostře a ve verzích před Androidem 12 je stránka zakryta</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Světlé sklo</string>
@@ -515,6 +528,27 @@ Pozastavení crossfade kvůli sledování hudebního videa může zanechat někt
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling automaticky synchronizuje vaše používání YouTube Music s vaším profilem Last.fm nebo ListenBrainz.
 
 Pro zajištění synchronizace scrobblingu během přehrávání na pozadí se ujistěte, že využití baterie aplikace YouTube Music je nastaveno na \"Neomezené\"."</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Zobrazí sklad, který posloucháte, ve stavu vašeho uživatelského profilu na Discordu</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence zobrazuje přehrávaný sklad ve vašem profilu na Discordu
+
+Pokud je aplikace Discord v tomto zařízení nainstalována, zobrazí sklad na účtu, na kterém je přihlášena. V opačném případě se přihlaste svým účtem Discord
+
+Pokud se sklad nezobrazuje, zapněte možnost \"Sdílet detekované aktivity s ostatními\" v nastavení soukromí aktivit na Discordu
+
+Pro zajištění funkčnosti během přehrávání na pozadí nastavte využití baterie pro YouTube Music na \"Neomezené\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Umělec</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Název skladby</string>
+  <string name="morphe_discord_rpc_button_label_summary">Text tlačítka, které otevře skladbu</string>
+  <string name="morphe_discord_rpc_details_template_summary">Zástupné symboly: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Odstraní skladbu z vašeho profilu, když je přehrávání pozastaveno</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Vyčištění metadat</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Odstraní zbytečnosti jako \"Official Video\", \"Remastered“ a \"- Topic\"</string>
+  <string name="morphe_discord_rpc_show_album_title">Zobrazit název alba</string>
+  <string name="morphe_discord_rpc_show_album_summary">Zobrazit název alba společně s obalem</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Zobrazit tlačítko, které otevře skladbu v YouTube Music</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Zobrazit uplynulý a zbývající čas skladby</string>
+  <string name="morphe_discord_rpc_state_template_summary">Zástupné symboly: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Přeskakovat skladby interpretů, které komunita nahlásila jako AI</string>
@@ -1159,49 +1193,18 @@ Zapnutím prolínání se tato nastavení změní automaticky. Po opuštění na
   <string name="morphe_music_crossfade_setup_dialog_potoken">Externí poskytovatel PoToken (PotHelper) se nepoužívá, když je zapnuta funkce \"Simulovat videostreamy\".</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Nastavit prolínání</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Prolínání vyžaduje patch \"Spoof video streams\". Patch aplikaci znovu i s tímto patchem.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">Zobrazí skladbu, kterou právě posloucháte, ve stavu vašeho uživatelského profilu na Discordu</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence zobrazuje přehrávanou skladbu ve vašem profilu na Discordu
-
-Pokud je v tomto zařízení nainstalována aplikace Discord, zobrazí se skladba na účtu, na kterém je přihlášeno. V opačném případě se přihlaste svým účtem Discord
-
-Pokud se skladba nezobrazuje, zapněte v nastavení soukromí aktivit v Discordu možnost \"Sdílet detekované aktivity s ostatními\"
-
-Aby funkce fungovala i při přehrávání na pozadí, nastavte spotřebu baterie aplikace YouTube Music na \"Neomezenou\""</string>
-  <string name="morphe_music_discord_rpc_account_title">Účet Discord</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">K přihlášení k Discordu nebylo možné připojit: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">K přihlášení k Discordu nebylo možné připojit, není nainstalován žádný webový prohlížeč</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Není potřeba, aplikace Discord v tomto zařízení skladbu zobrazuje. Klepnutím se přesto přihlásíte</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">Přihlášeno jako %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Nepřihlášeno. Klepnutím se přihlásíte</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">Název aktivity</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Umělec</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Název skladby</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Štítek tlačítka</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Text tlačítka, které otevře skladbu</string>
-  <string name="morphe_music_discord_rpc_details_template_title">První řádek</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Zástupné symboly: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Zobrazení</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Zapnout Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Skrýt při pozastavení</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Odstraní skladbu z vašeho profilu, když je přehrávání pozastaveno</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Vyčištění metadat</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Odstraní zbytečnosti jako \"Official Video\", \"Remastered“ a \"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Zobrazit název alba</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Zobrazit název alba spolu s obalem</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Zobrazit tlačítko</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Zobrazit tlačítko, které otevře skladbu v YouTube Music</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Zobrazit časová razítka</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Zobrazit uplynulý a zbývající čas skladby</string>
-  <string name="morphe_music_discord_rpc_state_template_title">Druhá řádka</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Zástupné symboly: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Text</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Plynulá animace synchronizovaných slov</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Zvýrazňuje každé slovo jemným přejem, zářením a mírným zdvižením v okamžiku, kdy je zpíváno. Vypněte pro úsporu baterie nebo pro ostré vyplnění na pomalejších zařízeních</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Přehrát na YouTube Music</string>
   <string name="morphe_music_open_music_links_searching">Hledání v YouTube Music</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">Lze přehrát pouze prvních %1$d z %2$d skladeb seznamu přehrávání</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">Načteno %1$d z %2$d skladeb</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">Seznam přehrávání načten: nalezeno %1$d z %2$d skladeb</string>
   <string name="morphe_music_open_music_links_not_found">Na YouTube Music nenalezeno</string>
   <string name="morphe_music_open_music_links_no_link">Nenalezen žádný odkaz na Spotify, Apple Music ani Deezer</string>
   <string name="morphe_music_background_audio_video_search_title">Hledat na pozadí</string>

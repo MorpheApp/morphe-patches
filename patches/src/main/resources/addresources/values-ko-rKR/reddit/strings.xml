@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">게시물 상세 페이지 스와이프 비활성화</string>
   <string name="morphe_disable_post_detail_swipe_summary">게시물에서 옆으로 스와이프해도 더 이상 다음 또는 이전 게시물이 열리지 않습니다</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">피드에 게시물 텍스트 표시</string>
+  <string name="morphe_show_post_text_in_feed_summary">피드에서 이미지, 갤러리 및 동영상 게시물의 텍스트를 미디어 아래에 표시합니다</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">게시물 텍스트 줄 수</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">미디어 아래에 표시될 게시물 텍스트의 최대 줄 수</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">숨겨진 프로필 검색</string>
   <string name="morphe_search_hidden_profiles_summary">게시물이나 댓글을 숨긴 프로필의 게시물도 프로필 검색에서 찾을 수 있게 합니다</string>
@@ -557,7 +562,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">접힌 댓글 기억하기</string>
   <string name="morphe_remember_collapsed_comments_summary">댓글을 접어 놓으면 게시물을 다시 열어도 해당 댓글이 접힌 상태로 유지됩니다</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">비디오 다운로드 허용</string>
+  <string name="morphe_allow_video_downloads_summary">일부 서브레딧의 비디오나 댓글 내 비디오와 같이 Reddit에서 다운로드를 제공하지 않는 비디오에 대해서도 다운로드 표시</string>
   <string name="morphe_download_all_dialog_message">현재 보고 있는 항목만 저장할까요, 아니면 갤러리의 모든 항목을 저장할까요?</string>
   <string name="morphe_download_all_all">%s 모두</string>
   <string name="morphe_download_all_done">%s 개의 항목이 저장됨</string>
@@ -567,7 +574,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">%2$s 개의 항목 중 %1$s 개 저장됨</string>
   <string name="morphe_download_all_started">%s 개의 항목을 다운로드 중</string>
   <string name="morphe_download_all_this_one">이 항목만</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">다운로드 위치</string>
   <string name="morphe_download_location_account_anonymous">익명 (로그아웃 또는 시크릿 모드)</string>
   <string name="morphe_download_location_account_current">%s (현재)</string>
@@ -672,7 +678,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">변경 사항을 적용하려면 피드를 새로 고침하세요</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">예: 하단 바를 투명하게 만들기, 비디오 자동 재생 중지</string>
-  <string name="morphe_settings_assistant_offtopic_note">%1$s 앱을 커스터마이징하고 모딩하는 설정만 찾을 수 있습니다. \"홍보 게시물 숨기기\" 또는 \"바를 투명하게 만들기\"와 같은 내용을 시도해 보세요.</string>
+  <string name="morphe_settings_assistant_offtopic_note">%1$s 앱을 커스텀하고 모딩하는 설정만 찾을 수 있습니다. \"홍보 게시물 숨기기\"나 \"바를 투명하게 만들기\"와 같은 내용을 입력해 보세요.</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">편집기를 엽니다. 버튼을 드래그하여 순서를 변경하고, \'제거\'를 탭하여 숨기거나, \'추가\'를 사용하여 검색, 채팅, 만들기 또는 받은 편지함을 다시 가져오거나 커뮤니티 바로가기를 추가하세요. 저장 후 Reddit을 재시작하세요.</string>
   <string name="morphe_finer_text_size_ai_hint">85%에서 200%까지 더 세밀한 단계로 Reddit의 텍스트 크기 슬라이더를 엽니다.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">다크 모드</string>
@@ -683,7 +689,7 @@ Second \"item\" text"</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_does">휴대전화의 다크 모드 설정을 따르거나 일출 및 일몰 시간에 맞춰 전환합니다.</string>
   <string name="morphe_reddit_builtin_themes_title">밝은 테마 및 어두운 테마</string>
   <string name="morphe_reddit_builtin_themes_path">설정 &gt; 다크 모드 &gt; 밝은 테마 / 어두운 테마</string>
-  <string name="morphe_reddit_builtin_themes_does">Night 또는 Midnight (AMOLED)와 같은 Reddit의 색상 테마를 선택합니다.</string>
+  <string name="morphe_reddit_builtin_themes_does">야간 또는 미드나잇(AMOLED)과 같은 Reddit의 색상 테마를 선택합니다.</string>
   <string name="morphe_reddit_builtin_default_view_title">기본 보기</string>
   <string name="morphe_reddit_builtin_default_view_path">설정 &gt; 보기 옵션 &gt; 기본 보기</string>
   <string name="morphe_reddit_builtin_default_view_does">피드를 큰 카드 또는 콤팩트한 행으로 표시합니다.</string>

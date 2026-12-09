@@ -122,6 +122,23 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Membalikkan tindakan ketuk dan ketuk-dan-tahan untuk tombol \'Salin tautan video\'</string>
   <string name="morphe_share_copy_link_button_success">Tautan disalin ke papan klip</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Tautan dengan tanda waktu disalin ke papan klip</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Menampilkan video yang Anda tonton pada status profil pengguna Discord Anda</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence menampilkan video yang sedang diputar pada profil Discord Anda
+
+Jika aplikasi Discord terinstal di perangkat ini, video akan ditampilkan pada akun yang sedang masuk. Jika tidak, masuklah dengan akun Discord Anda
+
+Jika video tidak muncul, aktifkan \"Bagikan aktivitas yang terdeteksi dengan orang lain\" di pengaturan Privasi Aktivitas Discord
+
+Agar tetap berfungsi selama pemutaran latar belakang, atur penggunaan baterai YouTube ke \"Tidak dibatasi\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Nama channel</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Judul video</string>
+  <string name="morphe_discord_rpc_button_label_summary">Teks tombol yang membuka video</string>
+  <string name="morphe_discord_rpc_details_template_summary">Placeholder: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Hapus video dari profil Anda saat pemutaran dijeda</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Tampilkan tombol yang membuka video di YouTube</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Tampilkan waktu yang telah berlalu dan sisa waktu video</string>
+  <string name="morphe_discord_rpc_state_template_summary">Placeholder: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Nonaktifkan lewati bab dengan ketuk dua kali</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Menonaktifkan gerakan ketuk dua jari yang melewati bab, yang mungkin terpicu secara tidak sengaja dengan satu jari</string>
@@ -344,6 +361,37 @@ Info: Mungkin tidak berfungsi pada siaran langsung"</string>
   <!-- interaction.playlistpanel.playlistPanelButtonPatch -->
   <string name="morphe_playlist_panel_button_title">Tampilkan tombol Daftar Putar</string>
   <string name="morphe_playlist_panel_button_summary">Ketuk untuk membuka panel daftar putar. Hanya ditampilkan saat memutar daftar putar</string>
+  <!-- interaction.playlistcleanup.playlistCleanupPatch -->
+  <string name="morphe_playlist_cleanup_title">Tampilkan pembersihan daftar putar</string>
+  <string name="morphe_playlist_cleanup_summary">Menambahkan item ke menu daftar putar Anda yang menghapus banyak video dari daftar putar sekaligus</string>
+  <string name="morphe_playlist_cleanup_menu_item">Bersihkan daftar putar</string>
+  <string name="morphe_playlist_cleanup_open_title">Bersihkan daftar putar</string>
+  <string name="morphe_playlist_cleanup_open_summary">Pilih salah satu daftar putar Anda, seperti Tonton nanti, dan hapus banyak videonya sekaligus</string>
+  <string name="morphe_playlist_cleanup_choose">Pilih playlist</string>
+  <string name="morphe_playlist_cleanup_loading_playlists">Memuat playlist Anda…</string>
+  <string name="morphe_playlist_cleanup_load_playlists_failed">Tidak dapat memuat playlist Anda</string>
+  <string name="morphe_playlist_cleanup_not_logged_in">Masuk untuk membersihkan playlist Anda</string>
+  <string name="morphe_playlist_cleanup_not_editable">Hanya playlist Anda sendiri yang dapat dibersihkan</string>
+  <string name="morphe_playlist_cleanup_message">%1$s memiliki %2$s video. Pertama dan terakhir mengacu pada urutan yang ditampilkan di halaman playlist.</string>
+  <string name="morphe_playlist_cleanup_keep_first">Simpan video pertama, hapus sisanya</string>
+  <string name="morphe_playlist_cleanup_keep_number">Jumlah video yang akan disimpan:</string>
+  <string name="morphe_playlist_cleanup_keep_last">Simpan video terakhir, hapus sisanya</string>
+  <string name="morphe_playlist_cleanup_remove_watched">Hapus video yang telah ditonton</string>
+  <string name="morphe_playlist_cleanup_remove_watched_number">Menonton setidaknya persentase video ini:</string>
+  <string name="morphe_playlist_cleanup_remove_unavailable">Hapus video privat dan yang dihapus</string>
+  <string name="morphe_playlist_cleanup_remove_shorts">Hapus Shorts</string>
+  <string name="morphe_playlist_cleanup_remove_all">Hapus semua video</string>
+  <string name="morphe_playlist_cleanup_preview">Menghapus %1$s dari %2$s video</string>
+  <string name="morphe_playlist_cleanup_remove">Hapus</string>
+  <string name="morphe_playlist_cleanup_confirm">Hapus %1$s dari %2$s video dari %3$s? Tindakan ini tidak dapat dibatalkan.</string>
+  <string name="morphe_playlist_cleanup_progress">Menghapus %1$s dari %2$s video</string>
+  <string name="morphe_playlist_cleanup_stop">Hentikan</string>
+  <string name="morphe_playlist_cleanup_done">Menghapus %s video. Segarkan daftar putar untuk melihat perubahannya</string>
+  <string name="morphe_playlist_cleanup_loading">Memuat daftar putar…</string>
+  <string name="morphe_playlist_cleanup_load_failed">Tidak dapat memuat seluruh daftar putar</string>
+  <string name="morphe_playlist_cleanup_empty">Daftar putar ini tidak memiliki video</string>
+  <string name="morphe_playlist_cleanup_nothing">Tidak ada video yang cocok</string>
+  <string name="morphe_playlist_cleanup_running">Pembersihan daftar putar sedang berjalan</string>
   <!-- interaction.playlistsearch.playlistSearchPatch -->
   <string name="morphe_playlist_search_title">Telusuri di dalam daftar putar</string>
   <string name="morphe_playlist_search_summary">Menambahkan tombol pencarian kedua pada halaman daftar putar untuk mencari hanya di daftar putar tersebut</string>
@@ -975,7 +1023,7 @@ Video diminta dengan awalan pendek dari ID video yang di-hash, sehingga server t
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">Tab Beranda</string>
   <string name="morphe_dearrow_titles_icon_title">Tampilkan ikon DeArrow</string>
-  <string name="morphe_dearrow_titles_icon_summary">Menampilkan ikon DeArrow pada judul video dengan judul atau thumbnail hasil crowdsourcing. Ketuk ikon untuk menampilkan judul dan thumbnail asli</string>
+  <string name="morphe_dearrow_titles_icon_summary">Menampilkan ikon DeArrow pada judul video dengan judul atau thumbnail crowdsourced, atau thumbnail tangkapan diam. Ketuk ikon untuk menampilkan judul dan thumbnail asli</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Tab Anda</string>
   <string name="morphe_dearrow_titles_player_title">Daftar putar &amp; rekomendasi pemutar</string>
@@ -1076,20 +1124,21 @@ Perubahan mencakup:
   <string name="morphe_change_form_factor_entry_4">Otomotif</string>
   <string name="morphe_change_form_factor_user_dialog_message">"Perubahan meliputi:
 
-Tata letak Tablet
+Tata letak tablet
 • Postingan komunitas disembunyikan
-• Pengaturan pemutaran di feed tidak tersedia
+• Setelan pemutaran di feed tidak tersedia
 • Tombol Remix dan tombol Suara tidak tersedia di Shorts
 • Hamparan 'Video lainnya' mungkin tidak tersedia
-• Bilah tindakan video lama yang tidak diciutkan ditampilkan
+• Bilah tindakan video lama yang tidak diciutkan akan ditampilkan
+• Item menu flyout mungkin tidak berfungsi dengan benar
 
 Tata letak Otomotif
 • Feed diatur berdasarkan topik dan saluran
-• Pengaturan pemutaran di feed tidak tersedia
+• Setelan pemutaran di feed tidak tersedia
 • Tombol Remix dan tombol Suara tidak tersedia di Shorts
 • Hamparan 'Video lainnya' mungkin tidak tersedia
 • Shorts terbuka di pemutar reguler
-• Bilah tindakan video lama yang tidak diciutkan ditampilkan"</string>
+• Bilah tindakan video lama yang tidak diciutkan akan ditampilkan"</string>
   <string name="morphe_change_form_factor_car_display_title">Tata letak otomotif pada layar mobil</string>
   <string name="morphe_change_form_factor_car_display_any_title">Gunakan pada layar eksternal apa pun</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_title">Sembunyikan bilah navigasi secara otomatis pada tampilan mobil</string>
@@ -1097,7 +1146,7 @@ Tata letak Otomotif
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">Berapa lama bilah navigasi tetap muncul setelah ditampilkan atau disentuh</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
   <string name="morphe_ambient_mode_screen_title">Mode pencahayaan sinematik </string>
-  <string name="morphe_ambient_mode_screen_ai_hint">Pengaturan untuk cahaya berwarna di sekitar pemutar video dan perilaku kecerahan</string>
+  <string name="morphe_ambient_mode_screen_ai_hint">Setelan untuk cahaya berwarna di sekitar pemutar video dan perilaku kecerahan</string>
   <string name="morphe_ambient_mode_screen_summary">Kelola visibilitas Mode pencahayaan sinematik dan batasan penggunaan baterai</string>
   <string name="morphe_bypass_ambient_mode_restrictions_title">Abaikan batasan Mode pencahayaan sinematik </string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">Mengizinkan Mode pencahayaan sinematik tetap aktif saat mode hemat baterai diaktifkan</string>
@@ -1106,6 +1155,10 @@ Tata letak Otomotif
   <string name="morphe_disable_fullscreen_ambient_mode_title">Nonaktifkan Mode pencahayaan sinematik dalam layar penuh</string>
   <string name="morphe_enhanced_ambient_mode_title">Mode pencahayaan sinematik yang ditingkatkan</string>
   <string name="morphe_enhanced_ambient_mode_summary">Menerangi seluruh halaman tontonan dan bilah hitam dengan video, sebagai pengganti Mode pencahayaan sinematik</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_title">Penghematan baterai</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_1">Nonaktif</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_2">Seimbang</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_3">Maksimum</string>
   <string name="morphe_enhanced_ambient_mode_blur_title">Blur cahaya</string>
   <string name="morphe_enhanced_ambient_mode_blur_summary">Seberapa banyak cahaya di sekitar video dikaburkan. Dengan nilai 0, bentuk video akan tetap terjaga</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_title">Durasi redup</string>
@@ -1196,6 +1249,10 @@ Setelan → Pemutaran (atau Pemutaran Otomatis) → Putar video berikutnya secar
           This button usually appears in the Home feed for refreshing the feed. -->
   <string name="morphe_hide_latest_videos_button_title">Sembunyikan tombol \'Video terbaru\'</string>
   <string name="morphe_hide_latest_videos_button_summary">Menyembunyikan spanduk biru \'Video terbaru\' yang muncul di bagian atas feed Beranda</string>
+  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
+          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
+  <string name="morphe_hide_live_chat_replay_button_title">Sembunyikan tombol \'Putar ulang live chat\'</string>
+  <string name="morphe_hide_live_chat_replay_button_summary">Menyembunyikan tombol putar ulang chat dalam mode layar penuh</string>
   <string name="morphe_hide_live_streams_title">Sembunyikan siaran langsung</string>
   <string name="morphe_hide_live_streams_summary">Menyembunyikan video yang sedang ditayangkan langsung di feed beranda dan hasil penelusuran</string>
   <string name="morphe_hide_medical_panels_title">Sembunyikan panel medis</string>
@@ -1330,6 +1387,7 @@ Setelan → Pemutaran (atau Pemutaran Otomatis) → Putar video berikutnya secar
   <string name="morphe_hide_news_menu_title">Sembunyikan menu Berita</string>
   <string name="morphe_hide_playables_menu_title">Sembunyikan menu Dapat dimainkan</string>
   <string name="morphe_hide_podcasts_menu_title">Sembunyikan menu Podcast</string>
+  <string name="morphe_hide_posts_menu_title">Sembunyikan menu Postingan</string>
   <string name="morphe_hide_privacy_tos_footer_title">Sembunyikan footer hukum dan privasi</string>
   <string name="morphe_hide_shopping_menu_title">Sembunyikan menu Belanja</string>
   <string name="morphe_hide_sports_menu_title">Sembunyikan menu Olahraga</string>
@@ -1469,16 +1527,16 @@ Batasan:
   <string name="morphe_hide_live_chat_donators_bar_title">Sembunyikan bilah donatur</string>
   <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Sembunyikan animasi dan kartu hadiah</string>
   <string name="morphe_hide_live_chat_gift_button_title">Sembunyikan tombol Hadiah</string>
-  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
-          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
-  <string name="morphe_hide_live_chat_replay_button_title">Sembunyikan tombol \'Putar ulang live chat\'</string>
-  <string name="morphe_hide_live_chat_replay_button_summary">Menyembunyikan tombol putar ulang chat dalam mode layar penuh</string>
   <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Sembunyikan tombol gulir ke bawah</string>
   <string name="morphe_hide_live_chat_timed_reactions_title">Sembunyikan reaksi terjadwal</string>
   <string name="morphe_hide_live_chat_timed_reactions_summary">Menyembunyikan tombol yang memungkinkan pengguna memberikan reaksi dengan emoji di live chat</string>
   <string name="morphe_hide_live_chat_tooltips_title">Sembunyikan tooltip</string>
   <string name="morphe_hide_live_chat_tooltips_summary">Menyembunyikan pop-up tooltip yang muncul di dekat bilah input chat, seperti pemberitahuan chat khusus subscriber</string>
   <string name="morphe_hide_live_chat_top_fans_button_title">Sembunyikan tombol \'Penggemar teratas\'</string>
+  <!-- 'All messages' and 'Top messages' should be translated using the same localized wording YouTube displays
+          for the live chat filter options in the menu at the top of the live chat. -->
+  <string name="morphe_show_live_chat_all_messages_title">Tampilkan \'Semua pesan\'</string>
+  <string name="morphe_show_live_chat_all_messages_summary">Obrolan langsung terbuka dengan \'Semua pesan\' bukan \'Pesan teratas\'</string>
   <string name="morphe_post_buttons_screen_summary">Pilih tata letak tombol di bawah postingan komunitas dan tombol mana yang ingin disembunyikan</string>
   <string name="morphe_hide_post_comments_preview_title">Sembunyikan pratinjau komentar</string>
   <string name="morphe_hide_post_comments_preview_summary">Menyembunyikan pratinjau komentar di bawah postingan</string>
@@ -1694,8 +1752,8 @@ Untuk menampilkan menu 'Trek Audio', ubah 'Palsukan aliran video' ke klien apa p
   <string name="morphe_niconico_comments_portrait_travel_duration_title">Durasi perjalanan dalam potret</string>
   <string name="morphe_niconico_comments_portrait_travel_duration_summary">Berapa detik waktu yang dibutuhkan komentar untuk melintasi layar dalam mode potret</string>
   <string name="morphe_niconico_comments_reset_title">Atur ulang setelan ini?</string>
-  <string name="morphe_niconico_comments_separate_portrait_title">Pengaturan terpisah untuk potret</string>
-  <string name="morphe_niconico_comments_separate_portrait_summary">Gunakan ukuran font, durasi perjalanan, dan area tampilan yang berbeda dalam mode potret. Saat diaktifkan, pengaturan akan dimulai dari nilai saat ini</string>
+  <string name="morphe_niconico_comments_separate_portrait_title">Setelan terpisah untuk potret</string>
+  <string name="morphe_niconico_comments_separate_portrait_summary">Gunakan ukuran font, durasi perjalanan, dan area tampilan yang berbeda dalam mode potret. Saat diaktifkan, setelan akan dimulai dari nilai saat ini</string>
   <string name="morphe_niconico_comments_timed_comments_title">Tampilkan komentar terjadwal</string>
   <string name="morphe_niconico_comments_timed_comments_summary">Pada video tanpa chat, komentar teratas yang mengandung waktu seperti 1:23 akan ditampilkan pada waktu tersebut</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Tampilkan komentar terjadwal dengan putar ulang obrolan</string>
@@ -2054,7 +2112,7 @@ Daftar diunduh dari GitHub dan video difilter di perangkat Anda"</string>
   <string name="morphe_ghost_play_external_links_open_ghost_hint">Tidak memengaruhi riwayat tontonan atau rekomendasi</string>
   <string name="morphe_ghost_play_external_links_open_normally_hint">Tersimpan ke riwayat tontonan Anda seperti biasa</string>
   <string name="morphe_ghost_play_external_links_remember">Ingat pilihan saya</string>
-  <string name="morphe_ghost_play_external_links_remembered_toast">Tersimpan. Anda dapat mengubah ini di pengaturan mode Ghost</string>
+  <string name="morphe_ghost_play_external_links_remembered_toast">Tersimpan. Anda dapat mengubah ini di setelan mode Ghost</string>
   <string name="morphe_ghost_play_flyout_action">Putar dalam mode Ghost</string>
   <string name="morphe_ghost_play_flyout_button_title">Tampilkan di menu video</string>
   <string name="morphe_ghost_play_flyout_button_summary">Menambahkan \"Putar dalam mode Ghost\" ke menu titik tiga pada video</string>

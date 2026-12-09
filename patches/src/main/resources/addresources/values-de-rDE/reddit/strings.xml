@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Post-Detail-Swipe deaktivieren</string>
   <string name="morphe_disable_post_detail_swipe_summary">Durch seitliches Wischen in einem Post wird nicht mehr der nächste oder vorherige Post geöffnet</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Beitragstext im Feed anzeigen</string>
+  <string name="morphe_show_post_text_in_feed_summary">Zeigt den Text von Bild-, Galerie- und Videobeiträgen unter den Medien in Feeds an</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Beitragstext-Zeilen</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Maximale Anzahl an Zeilen des Beitragstexts, die unter den Medien angezeigt werden</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Versteckte Profile suchen</string>
   <string name="morphe_search_hidden_profiles_summary">Bewirkt, dass die Profilsuche Beiträge von Profilen findet, die ihre Beiträge oder Kommentare ausblenden</string>
@@ -557,7 +562,9 @@ Dies kann nicht in der App deaktiviert werden. Nur das Löschen der App-Daten ma
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Eingeklappte Kommentare merken</string>
   <string name="morphe_remember_collapsed_comments_summary">Kommentare, die du einklappst, bleiben eingeklappt, wenn du den Beitrag wieder öffnest</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Video-Downloads zulassen</string>
+  <string name="morphe_allow_video_downloads_summary">Download-Option für Videos anzeigen, für die Reddit normalerweise keinen Download anbietet, wie z. B. Videos in einigen Subreddits und Videos in Kommentaren</string>
   <string name="morphe_download_all_dialog_message">Nur das aktuell angezeigte Element oder alle Elemente in der Galerie speichern?</string>
   <string name="morphe_download_all_all">Alle %s</string>
   <string name="morphe_download_all_done">%s Elemente gespeichert</string>
@@ -567,7 +574,6 @@ Dies kann nicht in der App deaktiviert werden. Nur das Löschen der App-Daten ma
   <string name="morphe_download_all_partial">%1$s von %2$s Elementen gespeichert</string>
   <string name="morphe_download_all_started">%s Elemente werden heruntergeladen</string>
   <string name="morphe_download_all_this_one">Nur dieses</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Download-Ordner</string>
   <string name="morphe_download_location_account_anonymous">Anonym (abgemeldet oder Inkognito)</string>
   <string name="morphe_download_location_account_current">%s (aktuell)</string>
@@ -676,7 +682,7 @@ Um eine ältere Version zu verwenden, musst du Reddit &lt;b&gt;deinstallieren&lt
   <string name="morphe_filters_saved">Aktualisieren Sie den Feed, um die Änderungen zu übernehmen</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">z. B. die untere Leiste transparent machen, Video-Autoplay stoppen</string>
-  <string name="morphe_settings_assistant_offtopic_note">Ich finde nur Einstellungen zum Anpassen und Modden der %1$s-App. Versuche es mit etwas wie \"gesponserte Beiträge ausblenden\" oder \"Leiste transparent machen\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ich finde nur Einstellungen, um die %1$s-App anzupassen und zu modden. Versuche es mit etwas wie \"gesponserte Beiträge ausblenden\" oder \"Leiste transparent machen\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Öffnet einen Editor: Ziehe Buttons zum Neuordnen, tippe auf Entfernen, um einen auszublenden, nutze Hinzufügen, um Suche, Chat, Erstellen oder Posteingang wiederherzustellen, oder füge eine Community-Verknüpfung hinzu. Starte Reddit nach dem Speichern neu.</string>
   <string name="morphe_finer_text_size_ai_hint">Öffnet den Schieberegler für die Textgröße von Reddit mit feineren Schritten von 85% bis 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Dunkelmodus</string>
@@ -687,7 +693,7 @@ Um eine ältere Version zu verwenden, musst du Reddit &lt;b&gt;deinstallieren&lt
   <string name="morphe_reddit_builtin_auto_dark_mode_does">Folgt dem Dunkelmodus Ihres Telefons oder wechselt bei Sonnenaufgang und Sonnenuntergang.</string>
   <string name="morphe_reddit_builtin_themes_title">Helles Design und dunkles Design</string>
   <string name="morphe_reddit_builtin_themes_path">Einstellungen &gt; Dunkelmodus &gt; Helles Design / Dunkles Design</string>
-  <string name="morphe_reddit_builtin_themes_does">Wählt das Farbschema von Reddit aus, z. B. Nacht oder Mitternacht (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">Wählt das Farbschema von Reddit, wie z. B. Nacht oder Mitternacht (AMOLED).</string>
   <string name="morphe_reddit_builtin_default_view_title">Standardansicht</string>
   <string name="morphe_reddit_builtin_default_view_path">Einstellungen &gt; Ansichtsoptionen &gt; Standardansicht</string>
   <string name="morphe_reddit_builtin_default_view_does">Zeigt Feeds als große Karten oder kompakte Zeilen an.</string>

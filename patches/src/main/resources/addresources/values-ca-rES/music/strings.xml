@@ -268,6 +268,15 @@ Pausar el crossfade per veure un vídeo musical pot deixar alguns vídeos en neg
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Desactivar els subtítols automàtics</string>
   <string name="morphe_music_disable_auto_captions_summary">Els subtítols no s\'activen automàticament quan comença un vídeo, inclosos els subtítols que el vídeo activa per defecte</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">Efectes de degradat</string>
+  <string name="morphe_music_gradient_effects_screen_summary">Desactiva els fons degradats del reproductor, la pestanya d\'Inici i els encapçalaments</string>
+  <string name="morphe_music_disable_player_background_gradient_title">Desactiva el degradat del fons del reproductor</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">El fons del reproductor és el color de fons de l\'aplicació en lloc d\'un degradat dels colors de la portada de l\'àlbum</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">Desactiva el degradat de la pestanya d\'Inici</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">El degradat de color a la part superior de la pestanya d\'Inici està ocult</string>
+  <string name="morphe_music_disable_header_gradient_title">Desactiva el degradat del capçalot de la llista de reproducció i de l\'àlbum</string>
+  <string name="morphe_music_disable_header_gradient_summary">L\'art esborrat i el degradat darrere dels capçalots de la llista de reproducció i de l\'àlbum estan ocults</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">Desactiva l\'atenuació d\'àudio</string>
   <string name="morphe_music_disable_audio_ducking_summary">El volum no baixa quan una altra aplicació reprodua un so curt, com una notificació</string>
@@ -415,6 +424,10 @@ Pausar el crossfade per veure un vídeo musical pot deixar alguns vídeos en neg
   <string name="morphe_music_navigation_bar_glass_summary">Mostra la barra de navegació com una càpsula flotant, arrodonida i translúcida</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Mida i estil de la barra de navegació de vidre</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Ajusta l\'alçada, l\'amplada, l\'espaiat dels botons, l\'opacitat i la brillantor del ratge de la barra de navegació de vidre, amb una vista prèvia. Els botons que no caben a l\'amplada de la pantalla s\'oculten</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">Barra de navegació de vidre a tot l\'amplada</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">Estén la barra de navegació de vidre fins a l\'amplada establerta a la seva mida, tan ampla com el miniplayer al 100%, també amb pocs botons</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">Barra de navegació de vidre arrodonida</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">Dona extrems arrodonits a la barra de navegació de vidre, en lloc de cantonades com el reproductor minimitzat de vidre</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Desenfocament de vidre</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">Quant es a desenfocada la pàgina darrere de la barra de navigació de vidre (Android 12 i posteriors). A 0 la pàgina es veu nítida, i abans d\'Android 12 la pàgina està coberta</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Vidre clar</string>
@@ -515,6 +528,27 @@ Pausar el crossfade per veure un vídeo musical pot deixar alguns vídeos en neg
   <string name="morphe_music_scrobbling_about_summary">"El scrobbling sincronitza automàticament el teu ús de YouTube Music amb el teu perfil de Last.fm o ListenBrainz
 
 Per assegurar que el scrobbling es sincronitzi durant la reproducció en segon pla, assegura't que l'ús de la bateria de l'aplicació de YouTube Music estigui configurat com a \"Sense restriccions\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Mostra la cançó que estàs escoltant al teu estat del perfil d\'usuari de Discord</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence mostra la pista que s'està reproduint al teu perfil de Discord
+
+Si l'aplicació de Discord està instal·lada en aquest dispositiu, mostra la pista al compte en què s'ha iniciat la sessió. Si no és així, inicia la sessió amb el teu compte de Discord
+
+Si la pista no apareix, activa \"Comparteix les teves activitats detectades amb altres\" a la configuració de Privacitat de l'activitat de Discord
+
+Perquè segueixi funcionant durant la reproducció en segon pla, configura l'ús de la bateria de YouTube Music com a \"Sense restriccions\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Artista</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Títol de la cançó</string>
+  <string name="morphe_discord_rpc_button_label_summary">Text del botó que obre la pista</string>
+  <string name="morphe_discord_rpc_details_template_summary">Marcadors de posició: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Elimina la pista del teu perfil mentre la reproducció està en pausa</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Netejar metadades</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Elimina elements superfluos com \"Official Video\", \"Remastered\" i \"- Topic\"</string>
+  <string name="morphe_discord_rpc_show_album_title">Mostra el nom de l\'àlbum</string>
+  <string name="morphe_discord_rpc_show_album_summary">Mostra el nom de l\'àlbum amb la portada</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Mostra un botó que obre la cançó a YouTube Music</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Mostra el temps transcorregut i el restant de la cançó</string>
+  <string name="morphe_discord_rpc_state_template_summary">Marcadors de posició: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Salta les cançons d\'artistes que la comunitat ha marcat com a IA</string>
@@ -1159,49 +1193,18 @@ Activar el crossfade canvia aquests ajusts per a tu. L'aplicació es reiniciarà
   <string name="morphe_music_crossfade_setup_dialog_potoken">El proveïdor extern de PoToken (PotHelper) no s\'utilitza mentre \'Simular fluxos de vídeo\' està activat.</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Configura el crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">El crossfade requereix el patch \'Spoof video streams\'. Torna a patchejar l\'aplicació incloent-lo.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">Mostra la cançó que estàs escoltant a l\'estat del teu perfil d\'usuari de Discord</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence mostra la cançó que s'està reproduint al teu perfil de Discord
-
-Si l'aplicació de Discord està instal·lada en aquest dispositiu, mostra la cançó al compte on s'ha iniciat la sessió. En cas contrari, inicia la sessió amb el teu compte de Discord
-
-Si la cançó no apareix, activa \"Comparteix les teves activitats detectades amb altres\" a la configuració de Privacitat de l'Activitat de Discord
-
-Perquè continuï funcionant durant la reproducció en segon pla, configura l'ús de la bateria de YouTube Music com a \"Sense restriccions\""</string>
-  <string name="morphe_music_discord_rpc_account_title">Compte de Discord</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">No s\'ha pogut connectar a Discord: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">No s\'ha pogut connectar a Discord, no hi ha cap navegador web instal·lat</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">No és necessari, l\'aplicació de Discord en aquest dispositiu mostra la cançó. Toqueu per connectar-vos de totes maneres</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">Connectat com a %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">No està connectat. Toqueu per connectar-vos</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">Nom de l\'activitat</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Artista</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Títol de la cançó</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Etiqueta del botó</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Text del botó que obre la pista</string>
-  <string name="morphe_music_discord_rpc_details_template_title">Primera línia</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Marcadors de posició: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Visualització</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Habilita Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Ocultar quan estigui en pausa</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Elimina la cançó del teu perfil mentre la reproducció estigui en pausa</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Netejar metadades</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Elimina elements superfluos com \"Official Video\", \"Remastered\" i \"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Mostrar el nom de l\'àlbum</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Mostra el nom de l\'àlbum amb la portada</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Mostrar botó</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Mostra un botó que obre la cançó a YouTube Music</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Mostrar marques de temps</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Mostra el temps transcorregut i el restant de la pista</string>
-  <string name="morphe_music_discord_rpc_state_template_title">Segona línia</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Marcadors de posició: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Text</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Anima les paraules sincronitzades amb suavitat</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Ressalta cada paraula amb un barrid suau, un resplendor i un lleuger elevament mentre es canta. Desactiva\'ho per estalviar bateria o per a un ompliment nítid en dispositius més lentos</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Reprodueix a YouTube Music</string>
   <string name="morphe_music_open_music_links_searching">Cercant a YouTube Music</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">Només es poden reproduir els primers %1$d dels %2$d temes de la llista de reproducció</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">%1$d de %2$d temes carregats</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">Llista de reproducció carregada: s\'han trobat %1$d de %2$d temes</string>
   <string name="morphe_music_open_music_links_not_found">No s\'ha trobat a YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">No s\'ha trobat cap enllaç de Spotify, Apple Music o Deezer</string>
   <string name="morphe_music_background_audio_video_search_title">Cerca en segon pla</string>

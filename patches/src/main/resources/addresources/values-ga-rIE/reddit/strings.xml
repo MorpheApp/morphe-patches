@@ -196,11 +196,11 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
   <string name="morphe_glass_navigation_bar_preset_entry_harmony_os">HarmonyOS</string>
-  <string name="morphe_glass_navigation_bar_preset_entry_my_preset">Mo rotacht</string>
-  <string name="morphe_glass_navigation_bar_preset_save">Sábháil mar Mo rotacht</string>
-  <string name="morphe_glass_navigation_bar_preset_remove">Bain Mo rotacht</string>
-  <string name="morphe_glass_navigation_bar_preset_saved">Sábháilte mar Mo rotacht</string>
-  <string name="morphe_glass_navigation_bar_preset_removed">Bainte Mo rotacht</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_my_preset">Mo réamhshocrú</string>
+  <string name="morphe_glass_navigation_bar_preset_save">Sábháil mar Mo réamhshocrú</string>
+  <string name="morphe_glass_navigation_bar_preset_remove">Bain Mo réamhshocrú</string>
+  <string name="morphe_glass_navigation_bar_preset_saved">Sábháilte mar Mo réamhshocrú</string>
+  <string name="morphe_glass_navigation_bar_preset_removed">Baineadh Mo réamhshocrú</string>
   <string name="morphe_glass_navigation_bar_readability_title">Inléiteacht</string>
   <string name="morphe_glass_navigation_bar_readability_summary">Déanann sé an leathanach a éadromú taobh thiar de ghloine reoite éadrom, agus a dhorchú taobh thiar de ghloine dhorcha, ionas go bhfanann deilbhíní agus lipéid soiléir.</string>
   <string name="morphe_glass_navigation_bar_refraction_title">Athraonadh</string>
@@ -212,9 +212,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Is cnaipe cruinn é an cuardach atá suite in aice leis an mbarra nascleanúna, nó faoin mbarra taoibh ar tháibléid. Chun é a chur taobh istigh den bharra, cuir an Cuardach leis tríd an mbarra nascleanúna a chur in eagar.</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Tá an cuardach ag barr an bhaile</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Cuardaigh</string>
-  <string name="morphe_glass_navigation_bar_search_side_title">Taobh an chnaip cuardaigh</string>
-  <string name="morphe_glass_navigation_bar_search_side_entry_right">Deas</string>
-  <string name="morphe_glass_navigation_bar_search_side_entry_left">Cleamhain</string>
+  <string name="morphe_glass_navigation_bar_search_side_title">Taobh an chnaipe cuardaigh</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_right">Ar dheis</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_left">Ar chlé</string>
   <string name="morphe_glass_navigation_bar_shine_title">Lonraigh</string>
   <string name="morphe_glass_navigation_bar_shine_summary">Solas ag bualadh le himeall an ghloine, níos gile ag na coirnéil, le lonradh bog feadh an chiumhais uachtair</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Taispeáin lipéid</string>
@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Díchumasaigh svaidhpeáil sonraí an phoist</string>
   <string name="morphe_disable_post_detail_swipe_summary">Ní osclaíonn swipeáil ar thaobh i bpostáil an chéad phostáil eile nó an phostáil roimhe sin a thuilleadh</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Taispeis téacs postála sa phlé</string>
+  <string name="morphe_show_post_text_in_feed_summary">Taispeis téacs postála íomhánna, gailearaí agus físeán faoi na meáin i pléanna</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Línte téacs postála</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Uimhireacht uasmhéid línte téacs postála a thaispeánfar faoi na meáin</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Cuardaigh próifílí i bhfolach</string>
   <string name="morphe_search_hidden_profiles_summary">Cuireann sé ar chumas an chuardaigh phróifíle teacht ar phoist ó phróifílí a cheolaíonn a gcuid post nó tráchtanna</string>
@@ -557,7 +562,9 @@ Ní féidir é seo a mhúchadh san aip. Ní féidir é a chur ar ceal ach trí s
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Cuimhnigh ar thráchtanna fillte</string>
   <string name="morphe_remember_collapsed_comments_summary">Fanann tráchtanna a fhilleann tú fillte nuair a athosclaíonn tú an post</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Ceadaigh íoslódálacha físeáin</string>
+  <string name="morphe_allow_video_downloads_summary">Taispeáin Íoslódáil do fhíseáin nach cuireann Reddit rohbar, mar shampla físeáin i gcuid subreddits agus físeáin i tráchtanna</string>
   <string name="morphe_download_all_dialog_message">An sábhálfaidh tú an mhír atá á féachaint agat amháin, nó gach mír sa ghailearaí?</string>
   <string name="morphe_download_all_all">Gach %s</string>
   <string name="morphe_download_all_done">%s mír sábháilte</string>
@@ -567,7 +574,6 @@ Ní féidir é seo a mhúchadh san aip. Ní féidir é a chur ar ceal ach trí s
   <string name="morphe_download_all_partial">Sábháladh %1$s de na %2$s mír</string>
   <string name="morphe_download_all_started">Ag íoslódáil %s mír</string>
   <string name="morphe_download_all_this_one">An ceann seo</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Suíomh íoslódála</string>
   <string name="morphe_download_location_account_anonymous">Gan ainm (logáilte amach nó i mód incognito)</string>
   <string name="morphe_download_location_account_current">%s (reatha)</string>

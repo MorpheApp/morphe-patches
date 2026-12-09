@@ -268,6 +268,15 @@ Second \"item\" text"</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Изключване на автоматичните субтитри</string>
   <string name="morphe_music_disable_auto_captions_summary">Субтитрите не се активират автоматично при стартиране на видео, включително и субтитрите, които видеото активира по подразбиране</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">Градиентни ефекти</string>
+  <string name="morphe_music_gradient_effects_screen_summary">Деактивира градиентните фонове на плейъра, раздела „Начало“ и заглавните части</string>
+  <string name="morphe_music_disable_player_background_gradient_title">Деактивиране на градиентния фон на плейъра</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">Фонът на плейъра е с цвета на фона на приложението вместо с градиент от цветовете на обложката на албума</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">Деактивиране на градиента в раздела „Начало“</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">Цветният градиент в горната част на раздела „Начало“ е скрит</string>
+  <string name="morphe_music_disable_header_gradient_title">Деактивиране на градиента в заглавната част на плейлисти и албуми</string>
+  <string name="morphe_music_disable_header_gradient_summary">Замъгленият арт и градиентът зад заглавните части на плейлистите и албумите са скрити</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">Деактивиране на аудио затишаването</string>
   <string name="morphe_music_disable_audio_ducking_summary">Силата на звука не се намалява, когато друго приложение възпроизвежда кратък звук, например известие</string>
@@ -415,6 +424,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_summary">Показва лентата за навигация като плаваща, заоблена, полупрозрачна капсула</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Размер и стил на стъклената лента за навигация</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Регулирайте височината, ширината, разстоянието между бутоните, прозрачността и яркостта на ръба на стъклената лента за навигация, с предварителен преглед. Бутоните, които не се събират в ширината на екрана, се скриват</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">Навигационна лента със стъклен ефект с пълна ширина</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">Разтяга навигационната лента със стъклен ефект до ширината, зададена в нейния размер, колкото широкият миниплейър при 100%, също и с няколко бутона</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">Закръглена навигационна лента със стъклен ефект</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">Придава заоблени краища на стъклената навигационна лента, вместо ъгли като при стъкления минимизиран плейър</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Стъклено размиване</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">Доколко е размита страницата зад стъклената навигационна лента (Android 12 и по-късни). При 0 страницата се вижда ясно, а преди Android 12 страницата е покрита</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Светло стъкло</string>
@@ -515,6 +528,27 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling автоматично синхронизира използването на YouTube Music с вашия профил в Last.fm или ListenBrainz
 
 За да сте сигурни, че scrobbling е синхронизиран по време на възпроизвеждане във фонов режим, се уверете, че използването на батерията от приложението YouTube Music е зададено на \"Без ограничения\"."</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Показва песента, която слушате, в статуса на вашия потребителски профил в Discord</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence показва възпроизвежданата песен във вашия профил в Discord
+
+Ако приложението Discord е инсталирано на това устройство, тя се показва в профила, в който е вписан. В противен случай влезте с вашия акаунт в Discord
+
+Ако песента не се показва, включете \"Споделяйте откритите си дейности с другите\" в настройките за поверителност на дейностите в Discord
+
+За да продължи да работи по време на възпроизвеждане във фонов режим, настройте използването на батерията на YouTube Music на \"Неограничено\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Изпълнител</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Заглавие на песента</string>
+  <string name="morphe_discord_rpc_button_label_summary">Текст на бутона, който отваря песента</string>
+  <string name="morphe_discord_rpc_details_template_summary">Мяста за попълване: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Премахва песента от вашия профил, докато възпроизвеждането е спряно</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Почистване на метаданните</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Премахване на излишни елементи като \"Official Video\", \"Remastered\" и \"- Topic\"</string>
+  <string name="morphe_discord_rpc_show_album_title">Показване на името на албума</string>
+  <string name="morphe_discord_rpc_show_album_summary">Показване на името на албума заедно с обложката</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Показване на бутон, който отваря песента в YouTube Music</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Показване на изминалото и оставащото време от песента</string>
+  <string name="morphe_discord_rpc_state_template_summary">Резервации: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Пропускай песни на изпълнители, докладвани от общността като AI</string>
@@ -1159,49 +1193,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_setup_dialog_potoken">Външният доставчик на PoToken (PotHelper) не се използва, докато \"Имитиране на видео потоци\" е включено.</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Настройка на преливане</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">За преливането е необходимият пач \'Spoof video streams\'. Пачнете приложението отново, като го включите.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">Показва песента, която слушате, в статуса на вашия потребителски профил в Discord</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence показва възпроизвежданата песен във вашия профил в Discord
-
-Ако приложението Discord е инсталирано на това устройство, песента се показва в профила, в който е вписан потребителят. В противен случай влезте с вашия Discord акаунт
-
-Ако песента не се показва, включете \"Споделяне на откритите ви дейности с другите\" в настройките за поверителност на дейностите в Discord
-
-За да работи функцията по време на възпроизвеждане във фонов режим, настройте използването на батерията на YouTube Music на \"Неограничено\""</string>
-  <string name="morphe_music_discord_rpc_account_title">Discord акаунт</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">Не успяхме да влезем в Discord: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Не успяхме да влезем в Discord, не е инсталиран уеб браузър</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Не е необходимо, приложението Discord на това устройство показва песента. Докоснете, за да влезете въпреки това</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">Вписани като %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Не сте вписани. Докоснете, за да влезете</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">Име на активността</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Изпълнител</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Заглавие на песента</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Етикет на бутона</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Текст на бутона, който отваря песента</string>
-  <string name="morphe_music_discord_rpc_details_template_title">Първи ред</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Мястозапълнители: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Показване</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Активиране на Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Скриване при пауза</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Премахване на песента от профила ви, докато възпроизвеждането е на пауза</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Почистване на метаданните</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Премахване на излишни елементи като \"Official Video\", \"Remastered\" и \"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Покажи името на албума</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Показва името на албума заедно с изображението</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Показване на бутон</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Показване на бутон, който отваря песента в YouTube Music</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Покажи времеви отпечатъци</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Показва изминалото и оставащото време от прописта</string>
-  <string name="morphe_music_discord_rpc_state_template_title">Втора линия</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Мястозапълнители: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Текст</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Плавно анимиране на синхронизираните думи</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Подчертава всяка дума с меко плъзгане, сияние и леко повдигане, докато се пее. Изключете, за да спестите батерия или за по-рязко запълване при по-бавни устройства</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Възпроизвеждане в YouTube Music</string>
   <string name="morphe_music_open_music_links_searching">Търсене в YouTube Music</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">Могат да бъдат възпроизведени само първите %1$d от %2$d песни от плейлиста</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">Заредени %1$d от %2$d песни</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">Плейлистът е зареден: намерени %1$d от %2$d песни</string>
   <string name="morphe_music_open_music_links_not_found">Не е намерено в YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Не е намерена връзка към Spotify, Apple Music или Deezer</string>
   <string name="morphe_music_background_audio_video_search_title">Търсене във фонов режим</string>

@@ -122,6 +122,23 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">«Видео шилтемесин көчүрүү» баскычынын басуу жана басып туруу аракеттерин тескери кылат</string>
   <string name="morphe_share_copy_link_button_success">Шилтеме буферге көчүрүлдү</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Убакыт белгиси бар шилтеме буферге көчүрүлдү</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Сиз көрүп жаткан видеону Discord колдонуучу профилиңиздин статусунда көрсөтөт</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence ойноп жаткан видеону сиздин Discord профилиңизде көрсөтөт
+
+Эгер бул түзүлүшкө Discord тиркемеси орнотулган болсо, ал кирген аккаунтта видеону көрсөтөт. Болбосо, Discord аккаунтуңуз менен кириңиз
+
+Эгер видео көрүнбөсө, Discord'дун Activity Privacy жөндөөлөрүнөн \"Share your detected activities with others\" функциясын күйгүзүңүз
+
+Фондук ойнотуу учурунда иштешин камсыз кылуу үчүн, YouTube'дун батареяны колдонуусун \"Unrestricted\" деп коюңуз"</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Каналдын аталышы</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Видеонун аталышы</string>
+  <string name="morphe_discord_rpc_button_label_summary">Видеону ача турган баскычтын тексти</string>
+  <string name="morphe_discord_rpc_details_template_summary">Плейсхолдерлер: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Ойнотуу токтотулганда видеону профилиңизден алып салыңыз</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Видеону YouTube\'да ачкан баскычты көрсөтүү</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Видеонун өткөн жана калган убактысын көрсөтүү</string>
+  <string name="morphe_discord_rpc_state_template_summary">Плейсхолдерлер: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Бөлүмдөрдү эки жолу басып өткөрүүнү өчүрүү</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Бөлүмдөрдү өткөрүп жиберүүчү эки манжа менен эки жолу басуу жестрин өчүрөт, ал бир манжа менен кокустан иштеп кетиши мүмкүн</string>
@@ -344,6 +361,37 @@ Second \"item\" text"</string>
   <!-- interaction.playlistpanel.playlistPanelButtonPatch -->
   <string name="morphe_playlist_panel_button_title">Плейлистти көрсөтүү баскычы</string>
   <string name="morphe_playlist_panel_button_summary">Плейлист панелин ачуу үчүн басыңыз. Плейлистти ойнотуп жатканда гана көрсөтүлөт</string>
+  <!-- interaction.playlistcleanup.playlistCleanupPatch -->
+  <string name="morphe_playlist_cleanup_title">Плейлистти тазалоону көрсөтүү</string>
+  <string name="morphe_playlist_cleanup_summary">Плейлисттериңиздин менюларына бир эле учурда көптөгөн видеолорду өчүрүүчү элементти кошот</string>
+  <string name="morphe_playlist_cleanup_menu_item">Плейлистти тазалоо</string>
+  <string name="morphe_playlist_cleanup_open_title">Плейлистти тазалоо</string>
+  <string name="morphe_playlist_cleanup_open_summary">Плейлисттериңиздин бирин, мисалы, \"Кейин көрүү\" сыяктуусун тандаңыз жана андагы көптөгөн видеолорду бир эле учурда өчүрүңүз</string>
+  <string name="morphe_playlist_cleanup_choose">Плейлистти тандаңыз</string>
+  <string name="morphe_playlist_cleanup_loading_playlists">Плейлисттериңиз жүктөлүүдө…</string>
+  <string name="morphe_playlist_cleanup_load_playlists_failed">Плейлисттериңизди жүктөө мүмкүн болгон жок</string>
+  <string name="morphe_playlist_cleanup_not_logged_in">Плейлисттериңизди тазалоо үчүн кириңиз</string>
+  <string name="morphe_playlist_cleanup_not_editable">Жалгыз өзүңүздүн плейлисттериңизди гана тазалоого болот</string>
+  <string name="morphe_playlist_cleanup_message">%1$s плейлистте %2$s видео бар. Биринчи жана акыркы дегенде плейлист баракчасындагы тартип жөнүндө сөз болот.</string>
+  <string name="morphe_playlist_cleanup_keep_first">Биринчи видеолорду калтырып, калганын өчүрүү</string>
+  <string name="morphe_playlist_cleanup_keep_number">Калтырыла турган видеолордун саны:</string>
+  <string name="morphe_playlist_cleanup_keep_last">Акыркы видеолорду калтырып, калганын өчүрүү</string>
+  <string name="morphe_playlist_cleanup_remove_watched">Көрүлгөн видеолорду өчүрүү</string>
+  <string name="morphe_playlist_cleanup_remove_watched_number">Видеонун кеминде бул пайызы көрүлдү:</string>
+  <string name="morphe_playlist_cleanup_remove_unavailable">Жеке жана өчүрүлгөн видеолорду алып салуу</string>
+  <string name="morphe_playlist_cleanup_remove_shorts">Shorts видеолорун алып салуу</string>
+  <string name="morphe_playlist_cleanup_remove_all">Бардык видеолорду алып салуу</string>
+  <string name="morphe_playlist_cleanup_preview">%2$s видеонун %1$s бөлүгү алынат</string>
+  <string name="morphe_playlist_cleanup_remove">Алып салуу</string>
+  <string name="morphe_playlist_cleanup_confirm">%3$s интерфейсинен %2$s видеонун %1$s бөлүгүн алып салайынбы? Бул аракетти кайтаруу мүмкүн эмес.</string>
+  <string name="morphe_playlist_cleanup_progress">%2$s видеонун %1$s бөлүгү алынды</string>
+  <string name="morphe_playlist_cleanup_stop">Токтотуу</string>
+  <string name="morphe_playlist_cleanup_done">%s видео өчүрүлдү. Өзгөртүүлөрдү көрүү үчүн плейлистти жаңылаңыз</string>
+  <string name="morphe_playlist_cleanup_loading">Плейлист жүктөлүүдө…</string>
+  <string name="morphe_playlist_cleanup_load_failed">Плейлистти толугу менен жүктөө мүмкүн болгон жок</string>
+  <string name="morphe_playlist_cleanup_empty">Бул плейлистте видеолор жок</string>
+  <string name="morphe_playlist_cleanup_nothing">Дал келген видеолор жок</string>
+  <string name="morphe_playlist_cleanup_running">Плейлистти тазалоо процесси учурда жүрүп жатат</string>
   <!-- interaction.playlistsearch.playlistSearchPatch -->
   <string name="morphe_playlist_search_title">Плейлисттин ичинен издөө</string>
   <string name="morphe_playlist_search_summary">Плейлист баракчаларына ушул плейлисттин ичинен гана издөө үчүн экинчи издөө баскычын кошот</string>
@@ -975,7 +1023,7 @@ Android жеткиликтүүлүк жөндөөлөрү жана баяпчы�
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">Башкы бет</string>
   <string name="morphe_dearrow_titles_icon_title">DeArrow белгисин көрсөтүү</string>
-  <string name="morphe_dearrow_titles_icon_summary">Коллектив тарабынан түзүлгөн аталышы же кичи-сүрөтү бар видеолордун аталыштарында DeArrow белгисин көрсөтөт. Түпкү аталышын жана кичи-сүрөтүн көрсөтүү үчүн белгини басыңыз</string>
+  <string name="morphe_dearrow_titles_icon_summary">Көпчүлүк тарабынан түзүлгөн аталышы же миниатюрасы, же кадрдан алынган миниатюрасы бар видеолордун аталышында DeArrow белгисин көрсөтөт. Түпкү аталышын жана миниатюрасын көрүү үчүн белгини басыңыз</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Сиз</string>
   <string name="morphe_dearrow_titles_player_title">Плеердин плейлисттери &amp; сунуштар</string>
@@ -1107,6 +1155,10 @@ Android жеткиликтүүлүк жөндөөлөрү жана баяпчы�
   <string name="morphe_disable_fullscreen_ambient_mode_title">Толук экранда Ambient режимин өчүрүү</string>
   <string name="morphe_enhanced_ambient_mode_title">Жақшыртылган Ambient режими</string>
   <string name="morphe_enhanced_ambient_mode_summary">Ambient режиминин ордуна бүткүл көрүү бетин жана кара тилкелерди видео менен жарыктандырат</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_title">Батареяны үнөмдөө</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_1">Өчүк</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_2">Баланс</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_3">Максималдуу</string>
   <string name="morphe_enhanced_ambient_mode_blur_title">Жарыкты бүлөңдөө</string>
   <string name="morphe_enhanced_ambient_mode_blur_summary">Видеонун жанындагы жарыктын канчалык бүлөңдөлөрү. 0 болгондо, ал видеонун формаларын сактайт</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_title">Карартуу узатылышы</string>
@@ -1197,6 +1249,10 @@ Android жеткиликтүүлүк жөндөөлөрү жана баяпчы�
           This button usually appears in the Home feed for refreshing the feed. -->
   <string name="morphe_hide_latest_videos_button_title">\"Акыркы видеолор\" баскычын жашыруу</string>
   <string name="morphe_hide_latest_videos_button_summary">Башкы лентанын жогору жагында пайда болгон көк түстөгү \'Акыркы видеолор\' баннерин жашырат</string>
+  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
+          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
+  <string name="morphe_hide_live_chat_replay_button_title">\"Түз эфирдеги чаттагы кайталоо\" баскычын жашыруу</string>
+  <string name="morphe_hide_live_chat_replay_button_summary">Толук экрандуу режимдеги чатты кайра ойнотуу баскычын жашырат</string>
   <string name="morphe_hide_live_streams_title">Түз эфирлерди жашыруу</string>
   <string name="morphe_hide_live_streams_summary">Башкы лентада жана издөө натыйжаларында учурда түз эфирде болгон видеолорду жашырат</string>
   <string name="morphe_hide_medical_panels_title">Медициналык панелдерди жашыруу</string>
@@ -1331,6 +1387,7 @@ Android жеткиликтүүлүк жөндөөлөрү жана баяпчы�
   <string name="morphe_hide_news_menu_title">Жаңылыктар менюсун жашыруу</string>
   <string name="morphe_hide_playables_menu_title">Playables менюсун жашыруу</string>
   <string name="morphe_hide_podcasts_menu_title">Подкасттар менюсун жашыруу</string>
+  <string name="morphe_hide_posts_menu_title">Посттор менюсун жашыруу</string>
   <string name="morphe_hide_privacy_tos_footer_title">Юридикалык жана купуялуулук төмөнкү бөлүктөрүн жашыруу</string>
   <string name="morphe_hide_shopping_menu_title">Соода менюсун жашыруу</string>
   <string name="morphe_hide_sports_menu_title">Спорт менюсун жашыруу</string>
@@ -1466,16 +1523,16 @@ Android жеткиликтүүлүк жөндөөлөрү жана баяпчы�
   <string name="morphe_hide_live_chat_donators_bar_title">Донорлордун панелин жашыруу</string>
   <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Белектердин анимациясын жана карталарын жашыруу</string>
   <string name="morphe_hide_live_chat_gift_button_title">Белек баскычын жашыруу</string>
-  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
-          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
-  <string name="morphe_hide_live_chat_replay_button_title">\"Түз эфирдеги чаттагы кайталоо\" баскычын жашыруу</string>
-  <string name="morphe_hide_live_chat_replay_button_summary">Толук экрандуу режимдеги чатты кайра ойнотуу баскычын жашырат</string>
   <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Төмөн карай жылдыруу баскычын жашыруу</string>
   <string name="morphe_hide_live_chat_timed_reactions_title">Убактылуу реакцияларды жашыруу</string>
   <string name="morphe_hide_live_chat_timed_reactions_summary">Колдонуучуларга түз эфирдеги чатта эмодзилер менен реакция жасоого мүмкүндүк берген баскычты жашырат</string>
   <string name="morphe_hide_live_chat_tooltips_title">Көрсөтмөлөрдү жашыруу</string>
   <string name="morphe_hide_live_chat_tooltips_summary">Чаттын киргизүү панелинин жанында көрсөтүлгөн көрсөтмө терезелерин, мисалы, жазылуучулар үчүн гана чат эскертмесин жашырат</string>
   <string name="morphe_hide_live_chat_top_fans_button_title">\'Эң мыкты күйөлдөр\' баскычын жашыруу</string>
+  <!-- 'All messages' and 'Top messages' should be translated using the same localized wording YouTube displays
+          for the live chat filter options in the menu at the top of the live chat. -->
+  <string name="morphe_show_live_chat_all_messages_title">\"Бардык билдирүүлөр\"н көрсөтүү</string>
+  <string name="morphe_show_live_chat_all_messages_summary">Түз эфирдеги чат \"Топтдук билдирүүлөр\"нун ордуна \"Бардык билдирүүлөр\" менен ачылат</string>
   <string name="morphe_post_buttons_screen_summary">Коомчулук постторунун астындагы баскычтардын жайгашуусун жана кайсы баскычтарды жашырууну тандаңыз</string>
   <string name="morphe_hide_post_comments_preview_title">Комментарийлердин алдын көрүүнү жашыруу</string>
   <string name="morphe_hide_post_comments_preview_summary">Посттордун астындагы комментарийлердин алдын көрүүнү жашырат</string>

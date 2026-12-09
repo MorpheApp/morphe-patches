@@ -268,6 +268,15 @@ Müzik videosu izlemek için çapraz geçişi duraklatmak bazı videoların siya
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Otomatik altyazıları devre dışı bırak</string>
   <string name="morphe_music_disable_auto_captions_summary">Videonun varsayılan olarak etkinleştirdiği altyazılar da dahil olmak üzere, bir video başladığında altyazılar otomatik olarak etkinleştirilmez</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">Gradyan efektleri</string>
+  <string name="morphe_music_gradient_effects_screen_summary">Oynatıcının, Ana sekmesinin ve üstbilgilerin gradyan arka planlarını devre dışı bırak</string>
+  <string name="morphe_music_disable_player_background_gradient_title">Oynatıcı arka plan gradyanını devre dışı bırak</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">Oynatıcı arka planı, albüm kapağı renklerinin gradyanı yerine uygulama arka plan rengi olur</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">Ana sekme gradyanını devre dışı bırak</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">Ana sekmenin üst kısmındaki renkli gradyan gizlenir</string>
+  <string name="morphe_music_disable_header_gradient_title">Çalma listesi ve albüm başlığı gradyanını devre dışı bırak</string>
+  <string name="morphe_music_disable_header_gradient_summary">Çalma listesi ve albüm başlıklarının arkasındaki bulanık kapak resmi ve gradyan gizlenir</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">Ses kısılmasını devre dışı bırak</string>
   <string name="morphe_music_disable_audio_ducking_summary">Bir bildirim gibi başka bir uygulama kısa bir ses çaldığında ses seviyesi düşürülmez</string>
@@ -415,6 +424,10 @@ Müzik videosu izlemek için çapraz geçişi duraklatmak bazı videoların siya
   <string name="morphe_music_navigation_bar_glass_summary">Gezinme çubuğunu yüzen, yuvarlak, yarı saydam bir kapsül olarak gösterir</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Cam navigasyon çubuğu boyutu ve stili</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Cam navigasyon çubuğunun yüksekliğini, genişliğini, düğme aralığını, opaklığını ve kenar parlaklığını önizleme ile ayarlayın. Ekran genişliğine sığmayan düğmeler gizlenir</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">Tam genişlikte cam gezinme çubuğu</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">Cam gezinme çubuğunu, boyutunda belirlenen genişliğe, %100\'de mini oynatıcı kadar genişliğe yayar, ayrıca birkaç düğme içerir</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">Yuvarlak cam gezinme çubuğu</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">Cam navigasyon çubuğuna, cam mini oynatıcıdaki köşeler yerine yuvarlak uçlar verir</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Cam bulanıklığı</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">Cam navigasyon çubuğunun arkasındaki sayfanın ne kadar bulanıklaştırılacağı (Android 12 ve sonrası). 0 değerinde sayfa net görünür, Android 12 öncesinde ise sayfa kapalıdır</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Açık renkli cam</string>
@@ -515,6 +528,27 @@ Müzik videosu izlemek için çapraz geçişi duraklatmak bazı videoların siya
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling, YouTube Music kullanımınızı Last.fm veya ListenBrainz profilinizle otomatik olarak senkronize eder
 
 Scrobbling'in arka planda çalma sırasında senkronize olduğundan emin olmak için, YouTube Music'in uygulama pil kullanımının \"Kısıtlanmamış\" olarak ayarlandığından emin olun"</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Discord kullanıcı profili durumunuzda dinlediğiniz şarkıyı gösterir</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence, çalınan parçayı Discord profilinizde gösterir
+
+Discord uygulaması bu cihaza yüklüyse, parçayı oturum açılmış olan hesapta gösterir. Aksi takdirde Discord hesabınızla giriş yapın
+
+Parça görünmüyorsa, Discord'un Etkinlik Gizliliği ayarlarından \"Algılanan etkinliklerini başkalarıyla paylaş\" seçeneğini açın
+
+Arka planda oynatma sırasında çalışmaya devam etmesi için YouTube Music'in pil kullanımını \"Kısıtlanmamış\" olarak ayarlayın"</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Sanatçı</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Şarkı başlığı</string>
+  <string name="morphe_discord_rpc_button_label_summary">Parçayı açan butonun metni</string>
+  <string name="morphe_discord_rpc_details_template_summary">Yer tutucular: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Oynatma duraklatıldığında parçayı profilinizden kaldırın</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Üst verileri temizle</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" ve \"- Topic\" gibi gereksiz ifadeleri kaldır</string>
+  <string name="morphe_discord_rpc_show_album_title">Albüm adını göster</string>
+  <string name="morphe_discord_rpc_show_album_summary">Albüm adını kapak resmiyle birlikte göster</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Parçayı YouTube Music\'te açan bir düğme göster</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Parçanın geçen ve kalan süresini göster</string>
+  <string name="morphe_discord_rpc_state_template_summary">Yer tutucular: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Topluluğun yapay zeka olarak bildirdiği sanatçıların parçalarını atla</string>
@@ -1159,49 +1193,18 @@ Crossfade'i açmak, bu ayarları sizin için değiştirir. Ayarlardan çıktığ
   <string name="morphe_music_crossfade_setup_dialog_potoken">\'Video akışlarını taklit et\' açıkken harici PoToken sağlayıcısı (PotHelper) kullanılmaz.</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Crossfade\'i ayarla</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Çapraz geçiş için \'Video akışlarını taklit et\' yaması gerekiyor. Uygulamayı bu yamayı da ekleyerek tekrar yamalayın.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">Dinlediğiniz şarkıyı Discord kullanıcı profili durumunuzda gösterir</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Zengin Varlık, çalan parçayı Discord profilinizde gösterir
-
-Eğer Discord uygulaması bu cihaza yüklüyse, parçayı oturum açtığı hesapta gösterir. Aksi takdirde, Discord hesabınızla giriş yapın
-
-Parça görünmüyorsa, Discord'un Etkinlik Gizliliği ayarlarından \"Tespit edilen etkinliklerinizi başkalarıyla paylaşın\" seçeneğini açın
-
-Arka planda oynatma sırasında çalışmaya devam etmesi için YouTube Music'in pil kullanımını \"Kısıtlanmamış\" olarak ayarlayın"</string>
-  <string name="morphe_music_discord_rpc_account_title">Discord hesabı</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">Discord oturumu açılamadı: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Discord oturumu açılamadı, yüklü bir web tarayıcısı yok</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Gerekli değil, bu cihazdaki Discord uygulaması parçayı gösteriyor. Yine de oturum açmak için dokunun</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">%s olarak oturum açıldı</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Oturum açılmadı. Oturum açmak için dokunun</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">Etkinlik adı</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Sanatçı</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Şarkı başlığı</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Buton etiketi</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Parçayı açan butonun metni</string>
-  <string name="morphe_music_discord_rpc_details_template_title">İlk satır</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Yer tutucular: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Görüntüleme</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presence\'ı etkinleştir</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Duraklatıldığında gizle</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Oynatma duraklatıldığında parçayı profilinden kaldır</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Üst verileri temizle</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" ve \"- Topic\" gibi gereksiz ifadeleri kaldır</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Albüm adını göster</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Albüm adını kapak resmiyle birlikte göster</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Düğmeyi göster</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Parçayı YouTube Music\'te açan bir düğme göster</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Zaman damgalarını göster</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Parçanın geçen ve kalan süresini göster</string>
-  <string name="morphe_music_discord_rpc_state_template_title">İkinci satır</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Yer tutucular: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Metin</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Senkronize edilen kelimeleri pürüzsüzce hareketlendir</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Söylendiği sırada her kelimeyi yumuşak bir geçiş, parlama ve hafif bir yükselme ile vurgular. Pil tasarrufu yapmak veya daha yavaş cihazlarda keskin bir dolgu sağlamak için kapatın</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">YouTube Music\'te oynat</string>
   <string name="morphe_music_open_music_links_searching">YouTube Music\'te aranıyor</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">Çalma listesindeki %2$d şarkıdan yalnızca ilk %1$d şarkı oynatılabilir</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">%2$d şarkıdan %1$d tanesi yüklendi</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">Çalma listesi yüklendi: %2$d şarkıdan %1$d tanesi bulundu</string>
   <string name="morphe_music_open_music_links_not_found">YouTube Music\'te bulunamadı</string>
   <string name="morphe_music_open_music_links_no_link">Spotify, Apple Music veya Deezer bağlantısı bulunamadı</string>
   <string name="morphe_music_background_audio_video_search_title">Arka planda ara</string>

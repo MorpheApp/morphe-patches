@@ -268,6 +268,15 @@ Second \"item\" text"</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">ऑटो कैप्शन अक्षम करें</string>
   <string name="morphe_music_disable_auto_captions_summary">वीडियो शुरू होने पर कैप्शन स्वचालित रूप से सक्षम नहीं होते हैं, जिसमें वे कैप्शन भी शामिल हैं जिन्हें वीडियो डिफ़ॉल्ट रूप से सक्षम करता है</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">ग्रेडिएंट इफेक्ट्स</string>
+  <string name="morphe_music_gradient_effects_screen_summary">प्लेयर, होम टैब और हेडर के ग्रेडिएंट बैकग्राउंड को डिसेबल करें</string>
+  <string name="morphe_music_disable_player_background_gradient_title">प्लेयर बैकग्राउंड ग्रेडिएंट डिसेबल करें</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">प्लेयर बैकग्राउंड, एल्बम आर्ट रंगों के ग्रेडिएंट के बजाय ऐप बैकग्राउंड कलर होता है</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">होम टैब ग्रेडिएंट डिसेबल करें</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">होम टैब के शीर्ष पर रंगीन ग्रेडिएंट छिपा दिया जाता है</string>
+  <string name="morphe_music_disable_header_gradient_title">प्लेलिस्ट और एल्बम हेडर ग्रेडिएंट को अक्षम करें</string>
+  <string name="morphe_music_disable_header_gradient_summary">प्लेलिस्ट और एल्बम हेडर के पीछे का धुंधला आर्टवर्क और ग्रेडिएंट छिपा दिए जाते हैं</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">ऑडियो डकिंग अक्षम करें</string>
   <string name="morphe_music_disable_audio_ducking_summary">जब कोई अन्य ऐप छोटी ध्वनि बजाता है, जैसे कि अधिसूचना, तो वॉल्यूम कम नहीं होता है</string>
@@ -415,6 +424,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_summary">नेविगेशन बार को एक फ्लोटिंग, राउंडेड, ट्रांसलूसेंट कैप्सूल के रूप में दिखाता है</string>
   <string name="morphe_music_navigation_bar_glass_size_title">ग्लास नेविगेशन बार का आकार और स्टाइल</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">ग्लास नेविगेशन बार की ऊंचाई, चौड़ाई, बटन स्पेसिंग, अपारदर्शिता और रिम ब्राइटनेस को प्रिव्यू के साथ एडजस्ट करें। वे बटन जो स्क्रीन की चौड़ाई में फिट नहीं होते, वे छिप जाते हैं</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">पूर्ण चौड़ाई वाला ग्लास नेविगेशन बार</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">ग्लास नेविगेशन बार को इसके आकार में निर्धारित चौड़ाई तक फैलाता है, 100% पर मिनीप्लेयर जितना चौड़ा, कुछ बटनों के साथ भी</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">गोल ग्लास नेविगेशन बार</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">ग्लास नेविगेशन बार को ग्लास मिनीप्लेयर की तरह कोनों के बजाय गोल किनारे देता है</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">ग्लास ब्लर</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">ग्लास नेविगेशन बार के पीछे का पेज कितना धुंधला है (Android 12 और उसके बाद)। 0 पर पेज स्पष्ट रूप से दिखता है, और Android 12 से पहले पेज ढका रहता है</string>
   <string name="morphe_music_navigation_bar_glass_light_title">लाइट ग्लास</string>
@@ -515,6 +528,27 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"स्क्रोबलिंग स्वचालित रूप से आपके YouTube Music उपयोग को आपके Last.fm या ListenBrainz प्रोफ़ाइल के साथ सिंक करता है
 
 यह सुनिश्चित करने के लिए कि बैकग्राउंड प्लेबैक के दौरान स्क्रोबलिंग सिंक हो, सुनिश्चित करें कि YouTube Music के ऐप बैटरी उपयोग को \"अनियंत्रित\" पर सेट किया गया है।"</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">आपके Discord यूज़र प्रोफ़ाइल स्टेटस पर वह गाना दिखाता है जिसे आप सुन रहे हैं</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence आपके Discord प्रोफ़ाइल पर चल रहे ट्रैक को दिखाता है
+
+यदि इस डिवाइस पर Discord ऐप इंस्टॉल है, तो यह उस अकाउंट पर ट्रैक दिखाता है जिसमें लॉगिन किया गया है। अन्यथा, अपने Discord अकाउंट से लॉगिन करें
+
+यदि ट्रैक दिखाई नहीं देता है, तो Discord की Activity Privacy सेटिंग्स में \"Share your detected activities with others\" को चालू करें
+
+बैकग्राउंड प्लेबैक के दौरान इसे चालू रखने के लिए, YouTube Music के बैटरी उपयोग को \"Unrestricted\" पर सेट करें"</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">आर्टिस्ट</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">गाने का नाम</string>
+  <string name="morphe_discord_rpc_button_label_summary">उस बटन का टेक्स्ट जो ट्रैक को खोलता है</string>
+  <string name="morphe_discord_rpc_details_template_summary">प्लेसहोल्डर्स: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">प्लेबैक पॉज़ होने पर अपने प्रोफ़ाइल से ट्रैक हटा दें</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">मेटाडेटा साफ़ करें</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" और \"- Topic\" जैसी अनावश्यक चीज़ों को हटा दें</string>
+  <string name="morphe_discord_rpc_show_album_title">एल्बम का नाम दिखाएं</string>
+  <string name="morphe_discord_rpc_show_album_summary">आर्टवर्क के साथ एल्बम का नाम दिखाएं</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">एक बटन दिखाएं जो YouTube Music में ट्रैक खोलता है</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">ट्रैक का बीता हुआ और शेष समय दिखाएं</string>
+  <string name="morphe_discord_rpc_state_template_summary">प्लेसहोल्डर्स: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">उन कलाकारों के ट्रैक छोड़ें जिन्हें समुदाय ने AI के रूप में रिपोर्ट किया है</string>
@@ -1154,49 +1188,18 @@ SponsorBlock सेगमेंट रिकॉर्ड करने के ल
   <string name="morphe_music_crossfade_setup_dialog_potoken">जब \'Spoof video streams\' चालू होता है, तब बाहरी PoToken प्रदाता (PotHelper) का उपयोग नहीं किया जाता है।</string>
   <string name="morphe_music_crossfade_setup_dialog_title">क्रॉसफ़ेड सेटअप करें</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade के लिए \'Spoof video streams\' पैच की आवश्यकता है। कृपया इसे शामिल करके ऐप को फिर से पैच करें।</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">यह आपके Discord यूज़र प्रोफ़ाइल स्टेटस पर वह गाना दिखाता है जिसे आप सुन रहे हैं</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence आपके Discord प्रोफ़ाइल पर चल रहे ट्रैक को दिखाता है
-
-यदि इस डिवाइस पर Discord ऐप इंस्टॉल है, तो यह उस अकाउंट पर ट्रैक दिखाता है जिसमें लॉग इन किया गया है। अन्यथा, अपने Discord अकाउंट से लॉग इन करें
-
-यदि ट्रैक दिखाई नहीं देता है, तो Discord की Activity Privacy सेटिंग्स में \"Share your detected activities with others\" को चालू करें
-
-बैकग्राउंड प्लेबैक के दौरान इसे चालू रखने के लिए, YouTube Music के बैटरी उपयोग को \"Unrestricted\" पर सेट करें"</string>
-  <string name="morphe_music_discord_rpc_account_title">Discord अकाउंट</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">Discord में लॉग इन नहीं किया जा सका: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Discord में लॉग इन नहीं किया जा सका, कोई वेब ब्राउज़र इंस्टॉल नहीं है</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">ज़रूरी नहीं है, इस डिवाइस पर Discord ऐप ट्रैक दिखाता है। फिर भी लॉग इन करने के लिए टैप करें</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">%s के रूप में लॉग इन किया गया</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">लॉग इन नहीं है। लॉग इन करने के लिए टैप करें</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">गतिविधि का नाम</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">आर्टिस्ट</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">गाने का नाम</string>
-  <string name="morphe_music_discord_rpc_button_label_title">बटन लेबल</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">उस बटन का टेक्स्ट जो ट्रैक खोलता है</string>
-  <string name="morphe_music_discord_rpc_details_template_title">पहली पंक्ति</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">प्लेसहोल्डर्स: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">डिस्प्ले</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presence सक्षम करें</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">पॉज़ होने पर छुपाएं</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">प्लेबैक पॉज़ होने पर अपनी प्रोफ़ाइल से ट्रैक हटा दें</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">मेटाडेटा साफ़ करें</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" और \"- Topic\" जैसी अनावश्यक चीज़ों को हटा दें</string>
-  <string name="morphe_music_discord_rpc_show_album_title">एल्बम का नाम दिखाएं</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">आर्टवर्क के साथ एल्बम का नाम दिखाएं</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">बटन दिखाएं</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">एक ऐसा बटन दिखाएं जो ट्रैक को YouTube Music में खोलता है</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">टाइमस्टैम्प दिखाएं</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">ट्रैक का बीता हुआ और शेष समय दिखाएं</string>
-  <string name="morphe_music_discord_rpc_state_template_title">दूसरी पंक्ति</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">प्लेसहोल्डर्स: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">टेक्स्ट</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">सिंक किए गए शब्दों को सुचारू रूप से एनिमेट करें</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">गाने के दौरान प्रत्येक शब्द को सॉफ्ट स्वीप, ग्लो और थोड़े लिफ्ट के साथ हाईलाइट करता है। बैटरी बचाने के लिए या धीमी डिवाइसों पर शार्प फिल के लिए इसे बंद करें</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">YouTube Music पर चलाएं</string>
   <string name="morphe_music_open_music_links_searching">YouTube Music पर खोजा जा रहा है</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">प्लेलिस्ट के %2$d गानों में से केवल पहले %1$d गाने चलाए जा सकते हैं</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">%2$d गानों में से %1$d लोड हुए</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">प्लेलिस्ट लोड हो गई: %2$d गानों में से %1$d गाने मिले</string>
   <string name="morphe_music_open_music_links_not_found">YouTube Music पर नहीं मिला</string>
   <string name="morphe_music_open_music_links_no_link">कोई Spotify, Apple Music या Deezer लिंक नहीं मिला</string>
   <string name="morphe_music_background_audio_video_search_title">बैकग्राउंड में खोजें</string>

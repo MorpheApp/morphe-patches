@@ -268,6 +268,15 @@ Second \"item\" text"</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">停用自動產生的字幕</string>
   <string name="morphe_music_disable_auto_captions_summary">當影片開始播放時，不會自動啟用字幕，包括影片預設啟用的字幕</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">漸層效果</string>
+  <string name="morphe_music_gradient_effects_screen_summary">停用播放器、主頁分頁以及標題的漸層背景</string>
+  <string name="morphe_music_disable_player_background_gradient_title">停用播放器背景漸層</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">播放器背景將顯示為應用程式背景顏色，而非專輯封面的漸層色</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">停用主頁分頁漸層</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">隱藏主頁分頁頂部的彩色漸層</string>
+  <string name="morphe_music_disable_header_gradient_title">停用播放清單和專輯標題漸層</string>
+  <string name="morphe_music_disable_header_gradient_summary">隱藏播放清單和專輯標題後方的模糊封面及漸層</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">停用音量自動降低</string>
   <string name="morphe_music_disable_audio_ducking_summary">當其他應用程式播放短暫聲音（例如通知）時，不會降低音量</string>
@@ -415,6 +424,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_summary">將導覽列顯示為浮動、圓角且半透明的膠囊形狀</string>
   <string name="morphe_music_navigation_bar_glass_size_title">玻璃導航欄的大小與樣式</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">調整玻璃導航欄的高度、寬度、按鈕間距、不透明度和邊框亮度，並提供預覽。超出螢幕寬度的按鈕將被隱藏</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">全寬玻璃效果導覽列</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">將玻璃效果導覽列延伸至其設定的寬度，在 100% 時與迷你播放器一樣寬，且僅包含少量按鈕</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">圓角玻璃效果導覽列</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">讓玻璃導覽列呈現圓角，而非像玻璃迷你播放器那樣的直角</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">玻璃模糊</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">玻璃導航欄後方頁面的模糊程度 (Android 12 及更高版本)。設定為 0 時頁面清晰可見，在 Android 12 之前的版本中頁面則被遮蓋</string>
   <string name="morphe_music_navigation_bar_glass_light_title">淺色玻璃</string>
@@ -515,6 +528,27 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"聆聽記錄會自動將您的 YouTube Music 使用情況與您的 Last.fm 或 ListenBrainz 個人資料同步
 
 為了確保在背景播放期間同步聆聽記錄，請確保 YouTube Music 的應用程式電池使用量設定為「無限制」。"</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">在您的 Discord 用戶設定狀態中顯示您正在收聽的歌曲</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence 會在您的 Discord 設定檔上顯示正在播放的曲目
+
+如果此裝置已安裝 Discord 應用程式，它將在已登入的帳戶上顯示曲目。否則，請登入您的 Discord 帳戶
+
+如果未顯示曲目，請在 Discord 的「活動隱私」設定中開啟「與他人分享您偵測到的活動」
+
+若要使其在背景播放期間持續運作，請將 YouTube Music 的電池使用量設定為「不受限制」"</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">藝人</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">歌曲標題</string>
+  <string name="morphe_discord_rpc_button_label_summary">開啟曲目的按鈕文字</string>
+  <string name="morphe_discord_rpc_details_template_summary">預留位置：{song.name}、{artist.name}、{album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">在播放暫停時從您的設定檔中移除曲目</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">清理元資料</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">移除如 \"Official Video」、「Remastered」及 \"- Topic\" 等冗餘資訊</string>
+  <string name="morphe_discord_rpc_show_album_title">顯示專輯名稱</string>
+  <string name="morphe_discord_rpc_show_album_summary">與封面圖案一同顯示專輯名稱</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">顯示一個可在 YouTube Music 中開啟該曲目的按鈕</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">顯示曲目的已播放時間和剩餘時間</string>
+  <string name="morphe_discord_rpc_state_template_summary">預留位置：{song.name}、{artist.name}、{album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">跳過社群回報為 AI 的藝人曲目</string>
@@ -1159,49 +1193,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_setup_dialog_potoken">當「模擬影片串流」開啟時，將不會使用外部 PoToken 提供者 (PotHelper)。</string>
   <string name="morphe_music_crossfade_setup_dialog_title">設定淡入淡出</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">交叉淡入淡出需要 \"偽裝影片串流\" 修補。請重新為應用程式安裝包含該修補的修補擋。</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">在您的 Discord 使用者設定檔狀態中顯示您正在聆聽的歌曲</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence 會在您的 Discord 個人資料上顯示正在播放的曲目
-
-如果此裝置已安裝 Discord 應用程式，它將在已登入的帳戶上顯示曲目。否則，請登入您的 Discord 帳戶
-
-如果未顯示曲目，請在 Discord 的「活動隱私」設定中開啟「與他人分享您偵測到的活動」
-
-若要使其在背景播放期間持續運作，請將 YouTube Music 的電池使用量設定為「不受限制」"</string>
-  <string name="morphe_music_discord_rpc_account_title">Discord 帳戶</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">無法登入 Discord：%s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">無法登入 Discord，未安裝網頁瀏覽器</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">不需要，此裝置上的 Discord 應用程式會顯示曲目。點擊仍要登入</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">以 %s 登入</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">尚未登入。點擊以登入</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">活動名稱</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">藝人</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">歌曲標題</string>
-  <string name="morphe_music_discord_rpc_button_label_title">按鈕標籤</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">開啟軌道的按鈕文字</string>
-  <string name="morphe_music_discord_rpc_details_template_title">第一行</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">佔位符：{song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">顯示</string>
-  <string name="morphe_music_discord_rpc_enabled_title">啟用 Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">暫停時隱藏</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">在播放暫停時，從您的個人資料中移除該曲目</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">清理元資料</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">移除如 \"Official Video」、「Remastered」及 \"- Topic\" 等冗餘資訊</string>
-  <string name="morphe_music_discord_rpc_show_album_title">顯示專輯名稱</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">與封面圖案一同顯示專輯名稱</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">顯示按鈕</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">顯示可在 YouTube Music 中開啟該曲目的按鈕</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">顯示時間戳記</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">顯示曲目的已播放時間和剩餘時間</string>
-  <string name="morphe_music_discord_rpc_state_template_title">第二行</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">佔位符：{song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">文字</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">平滑地動畫同步單字</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">在演唱時，以柔和的掃描、光暈和輕微提升來突出顯示每個單字。關閉此功能可節省電量，或在較慢的裝置上使用清晰的填充</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">在 YouTube Music 上播放</string>
   <string name="morphe_music_open_music_links_searching">正在搜尋 YouTube Music</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">播放清單中 %2$d 首歌曲僅能播放前 %1$d 首</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">已載入 %1$d 首，共 %2$d 首歌曲</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">播放清單已載入：找到 %2$d 首歌曲中的 %1$d 首</string>
   <string name="morphe_music_open_music_links_not_found">在 YouTube Music 上找不到</string>
   <string name="morphe_music_open_music_links_no_link">找不到 Spotify、Apple Music 或 Deezer 連結</string>
   <string name="morphe_music_background_audio_video_search_title">背景搜尋</string>

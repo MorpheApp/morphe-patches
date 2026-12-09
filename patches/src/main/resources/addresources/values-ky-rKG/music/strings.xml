@@ -268,6 +268,15 @@ Second \"item\" text"</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Автоматикалык субтитрлерди өчүрүү</string>
   <string name="morphe_music_disable_auto_captions_summary">Видео башталганда, анын ичинде видеодо стандарттуу түрдө иштетилген субтитрлер дагы автоматтык түрдө иштетилбейт</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">Градиент эффекттери</string>
+  <string name="morphe_music_gradient_effects_screen_summary">Плеердин, Башкы бет өтмөгүнүн жана темалардын градиенттик фонун өчүрүү</string>
+  <string name="morphe_music_disable_player_background_gradient_title">Плеердин фондук градиентин өчүрүү</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">Плеердин фону альбомдун сүрөтүнүн түстөрүнүн градиентинин ордуна колдонмонун фон түсүндө болот</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">Башкы бет өтмөгүнүн градиентин өчүрүү</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">Башкы бет өтмөгүнүн жогору жагындагы түстүү градиент жашырылат</string>
+  <string name="morphe_music_disable_header_gradient_title">Плейлисттин жана альбомдун темасынын градиентин өчүрүү</string>
+  <string name="morphe_music_disable_header_gradient_summary">Плейлисттердин жана альбомдордун башкы бөлүктөрүнүн артындагы бүдөмүк сүрөттөр жана градиенттер жашырылган</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">Аудио duckingди өчүрүү</string>
   <string name="morphe_music_disable_audio_ducking_summary">Башка колдонмо кыска үндү, мисалы, билдирүүнү ойноткондо, үн төмөндөбөйт</string>
@@ -415,6 +424,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_summary">Навигациялык панелдиK floating, тегеректелген, жарым-жартылай тунук капсула катары көрсөтөт</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Айнек навигациялык панелдин өлчөмү жана стили</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Айнек навигациялык панелдин бийиктигин, туурасын, баскычтардын аралыгын, тунуктугун жана четтеринин жарыктыгын алдын ала көрүү мүмкүнчүлүгү менен жөнгө салыңыз. Экрандын туурайына сыймаган баскычтар жашырылат</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">Толук тууралуу айнек навигациялык панель</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">Айнек навигациялык панелди анын өлчөмүндө белгиленген туурага чейин созулат, 100% өлчөмүндө кичинекей плеердей кең болот, ошондой эле бир нече баскычтары болот</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">Тегерек айнек навигациялык панель</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">Айнек сыяктуу миниплеердин бурчтарынан айырмаланып, айнек навигациялык панелдин учтарын тегеректейт</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Айнектин бүдөмүктөтүүсү</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">Айнек сыяктуу навигациялык панелдин артындагы беттин канчалык бүдөмүктөлөрү (Android 12 жана андан кийинки версиялары). 0 болгондо бет так көрүнөт, ал эми Android 12ге чейинки версияларда бет жабылып турат</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Жеңил айнек</string>
@@ -515,6 +528,27 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling сиздин YouTube Music колдонууңузду Last.fm же ListenBrainz профилиңиз менен автоматтык түрдө синхрондойт
 
 Фондук ойнотуу учурунда scrobbling синхрондолгонун камсыз кылуу үчүн, YouTube Music колдонмосунун батареяны колдонуу жөндөөлөрү \"Чектөөсүз\" деп коюлганын текшериңиз"</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Сиз угуп жаткан ырды Discord колдонуучу профилиңиздин статусунда көрсөтөт</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence ойноп жаткан тректи сиздин Discord профилиңизде көрсөтөт
+
+Эгерде бул түзүлүшкө Discord тиркемеси орнотулган болсо, ал кирген аккаунтта тректи көрсөтөт. Болбосо, Discord аккаунтуңуз менен кириңиз
+
+Эгерде трек көрүнбөсө, Discord'дун Иш-аракеттердин купуялуулук жөндөөлөрүнөн \"Share your detected activities with others\" функциясын күйгүзүңүз
+
+Фондук ойнотуу учурунда иштешин камсыз кылуу үчүн, YouTube Music'тин батареяны колдонуусун \"Unrestricted\" деп коюңуз"</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Аткаруучу</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Ырдын аталышы</string>
+  <string name="morphe_discord_rpc_button_label_summary">Тректи ача турган баскычтын тексти</string>
+  <string name="morphe_discord_rpc_details_template_summary">Плейсхолдерлер: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Ойнотуу токтотулганда тректи профилиңизден алып салыңыз</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Метамаалыматтарды тазалоо</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" жана \"- Topic\" сыяктуу керексиз маалыматтарды алып салыңыз</string>
+  <string name="morphe_discord_rpc_show_album_title">Альбомдун аттарын көрсөтүү</string>
+  <string name="morphe_discord_rpc_show_album_summary">Альбомдун атын сүрөтү менен көрсөтүү</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Тректи YouTube Music\'те ача турган баскычты көрсөтүү</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Тректин өткөн жана калган убактысын көрсөтүү</string>
+  <string name="morphe_discord_rpc_state_template_summary">Плейсхолдерлер: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Коомчулук тарабынан AI деп билдирилген артисттердин тректерин өткөрүп жиберүү</string>
@@ -1159,49 +1193,18 @@ SponsorBlock сегментинин жазылышы үчүн төмөндү э�
   <string name="morphe_music_crossfade_setup_dialog_potoken">\"Видео агымдарын имитациялоо\" күйгүзүлгөндө сырткы PoToken sağlayıcıсы (PotHelper) колдонулбайт.</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Кросфейдди жөндөө</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Кроссфейд үчүн \'Spoof video streams\' патчы керек. Тиркемени бул патч менен кайра патчтаңыз.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">Сиз угуп жаткан ырды Discord колдонуучу профилиңиздин статусунда көрсөтөт</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence сиздин Discord профилиңизде ойноп жаткан тректи көрсөтөт
-
-Эгерде бул түзүлүшкө Discord тиркемеси орнотулган болсо, ал кирген аккаунтта тректи көрсөтөт. Болбосо, Discord аккаунтуңуз менен кириңиз
-
-Эгерде трек көрүнбөй жатса, Discord'дун Активдүүлүк купуялуулук жөндөөлөрүндө \"Share your detected activities with others\" функциясын күйгүзүңүз
-
-Фондук ойнотуу учурунда иштешин камсыз кылуу үчүн, YouTube Music'тин батареяны колдонуусун \"Чектөөсүз\" деп коюңуз"</string>
-  <string name="morphe_music_discord_rpc_account_title">Discord аккаунту</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">Discord\'ко кирүү мүмкүн болгон жок: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Discord\'ко кирүү мүмкүн болгон жок, веб-браузер орнотулган эмес</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Керек эмес, бул түзүлүштөгү Discord тиркемеси тректи көрсөтөт. Баары бир кирүү үчүн басыңыз</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">%s катары кирди</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Кирбеген. Кирүү үчүн басыңыз</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">Активдүүлүктүн аталышы</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Аткаруучу</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Ырдын аталышы</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Кнопканын аталышы</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Тректи ача турган кнопканын тексти</string>
-  <string name="morphe_music_discord_rpc_details_template_title">Биринчи сап</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Плейсхолдерлер: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Көрсөтүү</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presence функциясын күйгүзүү</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Токтотулганда жашыруу</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Оynтуу токтотулганда тректи профилиңизден алып салыңыз</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Метамаалыматтарды тазалоо</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" жана \"- Topic\" сыяктуу керексиз маалыматтарды алып салыңыз</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Альбомдун аталышын көрсөтүү</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Альбомдун аталышын сүрөтү менен көрсөтүү</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Баскычты көрсөтүү</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Тректи YouTube Music\'те ача турган баскычты көрсөтүү</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Убакыт белгилерин көрсөтүү</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Тректин өткөн жана калган убактысын көрсөтүү</string>
-  <string name="morphe_music_discord_rpc_state_template_title">Экинчи сап</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Плейсхолдерлер: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Текст</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Синхрондолгон сөздөрдү жумшак анимациялоо</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Ар бир сөздү ырдаган учурда жумшак жылышы, жаркырашы жана бир аз көтөрүлүшү менен белгилейт. Батареяны үнөмдөө үчүн же жайыраак түзүлүштөрдө так толтуруу үчүн өчүрүңүз</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">YouTube Music\'те унатыңыз</string>
   <string name="morphe_music_open_music_links_searching">YouTube Music\'тен издеп жатат</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">Плейлисттеги %2$d ырдын алгачкы %1$d гана ойнотула алат</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">%2$d ырдын %1$d ыры жүктөлдү</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">Плейлист жүктөлдү: %2$d ырдын %1$d ыры табылды</string>
   <string name="morphe_music_open_music_links_not_found">YouTube Music\'тен табылган жок</string>
   <string name="morphe_music_open_music_links_no_link">Spotify, Apple Music же Deezer шилтемеси табылган жок</string>
   <string name="morphe_music_background_audio_video_search_title">Фондо издөө</string>

@@ -122,6 +122,23 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Omvänder tryck- och tryck-och-håll-åtgärderna för knappen \'Kopiera videolänk\'</string>
   <string name="morphe_share_copy_link_button_success">Länk kopierad till urklipp</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Länk med tidsstämpel kopierad till urklipp</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Visar videon du tittar på i din Discord-användarprofilsstatus</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence visar den spelade videon på din Discord-profil
+
+Om Discord-appen är installerad på den här enheten visas videon på det konto som är inloggat. Annars, logga in med ditt Discord-konto
+
+Om videon inte visas, aktivera \"Dela dina upptäckta aktiviteter med andra\" i Discords inställningar för integritet för aktiviteter
+
+För att behålla funktionen under uppspelning i bakgrunden, ställ in batterianvändningen för YouTube till \"Obegränsad\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Kanalnamn</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Videotitel</string>
+  <string name="morphe_discord_rpc_button_label_summary">Text för knappen som öppnar videon</string>
+  <string name="morphe_discord_rpc_details_template_summary">Platshållare: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Ta bort videon från din profil när uppspelningen är pausad</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Visa en knapp som öppnar videon i YouTube</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Visa videons förflutna och återstående tid</string>
+  <string name="morphe_discord_rpc_state_template_summary">Platshållare: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Inaktivera dubbeltryck för att hoppa över kapitel</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Inaktiverar tvåfingrets dubbeltrycksgest som hoppar över kapitel, vilket kan aktiveras av misstag med ett finger</string>
@@ -344,6 +361,37 @@ Information: Kanske inte fungerar i livestreamar"</string>
   <!-- interaction.playlistpanel.playlistPanelButtonPatch -->
   <string name="morphe_playlist_panel_button_title">Visa knappen Spellista</string>
   <string name="morphe_playlist_panel_button_summary">Tryck för att öppna spellistepanelen. Visas endast när en spellista spelas upp</string>
+  <!-- interaction.playlistcleanup.playlistCleanupPatch -->
+  <string name="morphe_playlist_cleanup_title">Visa rensning av spellista</string>
+  <string name="morphe_playlist_cleanup_summary">Lägger till ett alternativ i menyerna för dina spellistor som tar bort många videor från spellistan samtidigt</string>
+  <string name="morphe_playlist_cleanup_menu_item">Rensa spellista</string>
+  <string name="morphe_playlist_cleanup_open_title">Rensa en spellista</string>
+  <string name="morphe_playlist_cleanup_open_summary">Välj en av dina spellistor, till exempel Se senare, och ta bort många av dess videor samtidigt</string>
+  <string name="morphe_playlist_cleanup_choose">Välj en spellista</string>
+  <string name="morphe_playlist_cleanup_loading_playlists">Laddar dina spellistor…</string>
+  <string name="morphe_playlist_cleanup_load_playlists_failed">Det gick inte att läsa in dina spellistor</string>
+  <string name="morphe_playlist_cleanup_not_logged_in">Logga in för att rensa dina spellistor</string>
+  <string name="morphe_playlist_cleanup_not_editable">Endast dina egna spellistor kan rensas</string>
+  <string name="morphe_playlist_cleanup_message">%1$s har %2$s videor. Första och sista avser ordningen som visas på spellistans sida.</string>
+  <string name="morphe_playlist_cleanup_keep_first">Behåll de första videorna, ta bort resten</string>
+  <string name="morphe_playlist_cleanup_keep_number">Antal videor som ska behållas:</string>
+  <string name="morphe_playlist_cleanup_keep_last">Behåll de sista videorna, ta bort resten</string>
+  <string name="morphe_playlist_cleanup_remove_watched">Ta bort sedda videor</string>
+  <string name="morphe_playlist_cleanup_remove_watched_number">Sedda minst denna procent av videon:</string>
+  <string name="morphe_playlist_cleanup_remove_unavailable">Ta bort privata och raderade videor</string>
+  <string name="morphe_playlist_cleanup_remove_shorts">Ta bort Shorts</string>
+  <string name="morphe_playlist_cleanup_remove_all">Ta bort alla videor</string>
+  <string name="morphe_playlist_cleanup_preview">Tar bort %1$s av %2$s videor</string>
+  <string name="morphe_playlist_cleanup_remove">Ta bort</string>
+  <string name="morphe_playlist_cleanup_confirm">Ta bort %1$s av %2$s videor från %3$s? Detta kan inte ångras.</string>
+  <string name="morphe_playlist_cleanup_progress">Tog bort %1$s av %2$s videor</string>
+  <string name="morphe_playlist_cleanup_stop">Stoppa</string>
+  <string name="morphe_playlist_cleanup_done">Tog bort %s videor. Uppdatera spellistan för att se ändringen</string>
+  <string name="morphe_playlist_cleanup_loading">Laddar spellista…</string>
+  <string name="morphe_playlist_cleanup_load_failed">Kunde inte ladda hela spellistan</string>
+  <string name="morphe_playlist_cleanup_empty">Den här spellistan har inga videor</string>
+  <string name="morphe_playlist_cleanup_nothing">Inga matchande videor</string>
+  <string name="morphe_playlist_cleanup_running">En rensning av spellistan pågår redan</string>
   <!-- interaction.playlistsearch.playlistSearchPatch -->
   <string name="morphe_playlist_search_title">Sök i spellista</string>
   <string name="morphe_playlist_search_summary">Lägger till en andra sökknapp på spellistesidor för att endast söka i den spellistan</string>
@@ -975,7 +1023,7 @@ Videor begärs med ett kort prefix av den hashade videons ID, så servern kan in
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">Fliken Hem</string>
   <string name="morphe_dearrow_titles_icon_title">Visa DeArrow-ikonen</string>
-  <string name="morphe_dearrow_titles_icon_summary">Visar DeArrow-ikonen på titlar av videor med en crowdsourcad titel eller miniatyrbild. Tryck på ikonen för att visa den ursprungliga titeln och miniatyrbilden</string>
+  <string name="morphe_dearrow_titles_icon_summary">Visar DeArrow-ikonen på titlarna för videor med en crowdsourcad titel eller miniatyrbild, eller en stillbildsminiatyr. Tryck på ikonen för att visa originaltiteln och miniatyrbilden</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Fliken Du</string>
   <string name="morphe_dearrow_titles_player_title">Spellistor och rekommendationer i spelaren</string>
@@ -1107,6 +1155,10 @@ Billayout
   <string name="morphe_disable_fullscreen_ambient_mode_title">Inaktivera Ambientljus i helskärm</string>
   <string name="morphe_enhanced_ambient_mode_title">Förbättrat Ambientljus</string>
   <string name="morphe_enhanced_ambient_mode_summary">Lyser upp hela visningssidan och svarta fält med videon, istället för Ambientljus</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_title">Batterisparläge</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_1">Av</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_2">Balanserad</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_3">Maximal</string>
   <string name="morphe_enhanced_ambient_mode_blur_title">Suddigt ljus</string>
   <string name="morphe_enhanced_ambient_mode_blur_summary">Hur mycket ljuset bredvid videon ska suddas ut. Med 0 behålls videons former</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_title">Dämpningens varaktighet</string>
@@ -1197,6 +1249,10 @@ Inställningar → Uppspelning (eller Autouppspelning) → Autouppspela nästa v
           This button usually appears in the Home feed for refreshing the feed. -->
   <string name="morphe_hide_latest_videos_button_title">Dölj knappen Senaste videorna</string>
   <string name="morphe_hide_latest_videos_button_summary">Döljer den blå Senaste videorna-bannern som visas högst upp i hemflödet</string>
+  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
+          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
+  <string name="morphe_hide_live_chat_replay_button_title">Dölj knappen Återuppspelning av livechatt</string>
+  <string name="morphe_hide_live_chat_replay_button_summary">Döljer knappen för återuppspelning av chatt i helskärm</string>
   <string name="morphe_hide_live_streams_title">Dölj direktsändningar</string>
   <string name="morphe_hide_live_streams_summary">Döljer videor som sänds live just nu i hemflödet och sökresultaten</string>
   <string name="morphe_hide_medical_panels_title">Dölj medicinska paneler</string>
@@ -1331,6 +1387,7 @@ Inställningar → Uppspelning (eller Autouppspelning) → Autouppspela nästa v
   <string name="morphe_hide_news_menu_title">Dölj menyn Nyheter</string>
   <string name="morphe_hide_playables_menu_title">Dölj menyn Playables</string>
   <string name="morphe_hide_podcasts_menu_title">Dölj menyn Podcaster</string>
+  <string name="morphe_hide_posts_menu_title">Dölj menyn Inlägg</string>
   <string name="morphe_hide_privacy_tos_footer_title">Dölj juridiska sidfötter och sidfötter om integritet</string>
   <string name="morphe_hide_shopping_menu_title">Dölj menyn Shopping</string>
   <string name="morphe_hide_sports_menu_title">Dölj menyn Sport</string>
@@ -1470,16 +1527,16 @@ Begränsningar:
   <string name="morphe_hide_live_chat_donators_bar_title">Dölj donatorfält</string>
   <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Dölj gåvoanimationer och kort</string>
   <string name="morphe_hide_live_chat_gift_button_title">Dölj knappen Gåva</string>
-  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
-          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
-  <string name="morphe_hide_live_chat_replay_button_title">Dölj knappen Återuppspelning av livechatt</string>
-  <string name="morphe_hide_live_chat_replay_button_summary">Döljer knappen för återuppspelning av chatt i helskärm</string>
   <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Dölj knappen scrolla till botten</string>
   <string name="morphe_hide_live_chat_timed_reactions_title">Dölj tidsbaserade reaktioner</string>
   <string name="morphe_hide_live_chat_timed_reactions_summary">Döljer knappen som låter användare reagera med emojis i livechatten</string>
   <string name="morphe_hide_live_chat_tooltips_title">Dölj verktygstips</string>
   <string name="morphe_hide_live_chat_tooltips_summary">Döljer verktygstipsfönster som visas nära chattfältet, till exempel meddelandet om chatt endast för prenumeranter</string>
   <string name="morphe_hide_live_chat_top_fans_button_title">Dölj knappen \"Toppfläktar\"</string>
+  <!-- 'All messages' and 'Top messages' should be translated using the same localized wording YouTube displays
+          for the live chat filter options in the menu at the top of the live chat. -->
+  <string name="morphe_show_live_chat_all_messages_title">Visa \"Alla meddelanden\"</string>
+  <string name="morphe_show_live_chat_all_messages_summary">Livechatten öppnas med \"Alla meddelanden\" istället för \"Toppmeddelanden\"</string>
   <string name="morphe_post_buttons_screen_summary">Välj layout för knapparna under communityinläggen och vilka knappar som ska döljas</string>
   <string name="morphe_hide_post_comments_preview_title">Dölj förhandsgranskning av kommentarer</string>
   <string name="morphe_hide_post_comments_preview_summary">Döljer förhandsgranskningen av kommentarerna under inläggen</string>

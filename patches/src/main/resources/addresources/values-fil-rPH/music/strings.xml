@@ -268,6 +268,15 @@ Ang pag-pause ng crossfade para manood ng music video ay maaaring mag-iwan ng il
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">I-disable ang auto caption</string>
   <string name="morphe_music_disable_auto_captions_summary">Hindi awtomatikong nai-enable ang mga caption kapag nagsimula ang isang video, kabilang ang mga caption na nai-enable ng video by default</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">Mga gradient effect</string>
+  <string name="morphe_music_gradient_effects_screen_summary">I-disable ang mga gradient background ng player, ng Home tab at ng mga header</string>
+  <string name="morphe_music_disable_player_background_gradient_title">I-disable ang gradient ng background ng player</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">Ang background ng player ay kulay ng background ng app sa halip na gradient ng mga kulay ng album art</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">I-disable ang gradient ng Home tab</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">Nakatago ang colored gradient sa itaas ng Home tab</string>
+  <string name="morphe_music_disable_header_gradient_title">I-disable ang gradient ng header ng playlist at album</string>
+  <string name="morphe_music_disable_header_gradient_summary">Nakatago ang malabong artwork at gradient sa likod ng mga header ng playlist at album</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">I-disable ang audio ducking</string>
   <string name="morphe_music_disable_audio_ducking_summary">Hindi bababa ang volume kapag may ibang app na nagpatugtog ng maikling tunog, gaya ng notification</string>
@@ -415,6 +424,10 @@ Ang pag-pause ng crossfade para manood ng music video ay maaaring mag-iwan ng il
   <string name="morphe_music_navigation_bar_glass_summary">Ipinapakita ang navigation bar bilang isang floating, rounded, at translucent na capsule</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Laki at istilo ng glass navigation bar</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">I-adjust ang taas, lapad, spacing ng button, opacity at liwanag ng rim ng glass navigation bar, na may preview. Ang mga button na hindi kasya sa lapad ng screen ay itatago</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">Full width glass navigation bar</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">Pinapahaba ang glass navigation bar sa lapad na itinakda sa size nito, kasinglapad ng miniplayer sa 100%, pati na rin ang ilang mga button</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">Round glass navigation bar</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">Binibigyan nito ang glass navigation bar ng mga round end, sa halip na mga kanto gaya ng sa glass miniplayer</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Glass blur</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">Kung gaano kalabo ang pahina sa likod ng glass navigation bar (Android 12 at mas bago). Sa 0, malinaw na nakikita ang pahina, at bago ang Android 12, natatakpan ang pahina</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Maliwanag na salamin</string>
@@ -515,6 +528,27 @@ Ang pag-pause ng crossfade para manood ng music video ay maaaring mag-iwan ng il
   <string name="morphe_music_scrobbling_about_summary">"Awtomatikong sini-sync ng Scrobbling ang iyong paggamit ng YouTube Music sa iyong profile ng Last.fm o ListenBrainz.
 
 Para matiyak na naka-sync ang scrobbling habang nagpe-play sa background, siguraduhing ang paggamit ng baterya ng app ng YouTube Music ay nakatakda sa \"Walang Pagbabawal\"."</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Ipinapakita ang kantang pinakikinggan mo sa status ng iyong Discord user profile</string>
+  <string name="morphe_discord_rpc_about_summary">"Ipinapakita ng Discord Rich Presence ang tinutugtog na track sa iyong Discord profile
+
+Kung naka-install ang Discord app sa device na ito, ipapakita nito ang track sa account na naka-log in. Kung hindi, mag-log in gamit ang iyong Discord account
+
+Kung hindi lumalabas ang track, i-on ang \"Ibahagi ang iyong mga natukoy na aktibidad sa iba\" sa Activity Privacy settings ng Discord
+
+Para mapanatili itong gumagana habang naka-background playback, itakda ang battery usage ng YouTube Music sa \"Unrestricted\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Artist</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Pamagat ng kanta</string>
+  <string name="morphe_discord_rpc_button_label_summary">Teksto ng button na nagbubukas ng track</string>
+  <string name="morphe_discord_rpc_details_template_summary">Mga Placeholder: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Alisin ang track mula sa iyong profile habang naka-pause ang playback</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Linisin ang metadata</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Alisin ang mga kalat gaya ng \"Official Video\", \"Remastered\" at \"- Topic\"</string>
+  <string name="morphe_discord_rpc_show_album_title">Ipakita ang pangalan ng album</string>
+  <string name="morphe_discord_rpc_show_album_summary">Ipakita ang pangalan ng album kasama ang artwork</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Magpakita ng button na nagbubukas ng track sa YouTube Music</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Ipakita ang lumipas at natitirang oras ng track</string>
+  <string name="morphe_discord_rpc_state_template_summary">Mga Placeholder: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Laktawan ang mga track ng mga artist na iniulat ng komunidad bilang AI</string>
@@ -1154,49 +1188,18 @@ Ang pag-on ng crossfade ay babaguhin ang mga setting na ito para sa iyo. Magre-r
   <string name="morphe_music_crossfade_setup_dialog_potoken">Ang external PoToken provider (PotHelper) ay hindi ginagamit habang naka-on ang \'Spoof video streams\'.</string>
   <string name="morphe_music_crossfade_setup_dialog_title">I-set up ang crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Kailangan ng Crossfade ang patch na \'Spoof video streams\'. I-patch muli ang app kasama ito.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">Ipinapakita ang kantang pinapakinggan mo sa iyong Discord user profile status</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Ipinapakita ng Discord Rich Presence ang tinutugtog na track sa iyong Discord profile
-
-Kung nakainstal ang app ng Discord sa device na ito, ipapakita nito ang track sa account na naka-log in. Kung hindi, mag-log in gamit ang iyong account sa Discord
-
-Kung hindi lumalabas ang track, i-on ang \"Ibahagi ang iyong mga natukoy na aktibidad sa iba\" sa Activity Privacy settings ng Discord
-
-Upang mapanatili itong gumagana habang naka-playback sa background, i-set ang battery usage ng YouTube Music sa \"Unrestricted\""</string>
-  <string name="morphe_music_discord_rpc_account_title">Account ng Discord</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">Hindi makapag-log in sa Discord: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Hindi makapag-log in sa Discord, walang naka-install na web browser</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Hindi kailangan, ipinapakita ng Discord app sa device na ito ang track. I-tap pa rin para mag-log in</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">Naka-log in bilang %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Hindi naka-log in. I-tap para mag-log in</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">Pangalan ng aktibidad</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Artist</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Pamagat ng kanta</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Label ng button</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Teksto ng button na nagbubukas ng track</string>
-  <string name="morphe_music_discord_rpc_details_template_title">Unang linya</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Mga Placeholder: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Display</string>
-  <string name="morphe_music_discord_rpc_enabled_title">I-enable ang Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Itago kapag naka-pause</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Alisin ang track mula sa iyong profile habang naka-pause ang playback</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Linisin ang metadata</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Alisin ang mga kalat gaya ng \"Official Video\", \"Remastered\" at \"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Ipakita ang pangalan ng album</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Ipakita ang pangalan ng album kasama ang artwork</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Ipakita ang button</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Magpakita ng button na nagbubukas ng track sa YouTube Music</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Ipakita ang mga timestamp</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Ipakita ang lumipas at natitirang oras ng track</string>
-  <string name="morphe_music_discord_rpc_state_template_title">Ikalawang linya</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Mga Placeholder: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Teksto</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">I-animate nang swabe ang mga synced na salita</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Binibigyang-diin ang bawat salita gamit ang soft sweep, glow, at bahagyang pag-angat habang kinakanta. I-off para makatipid sa baterya o para sa sharp fill sa mga mas mabagal na device</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">I-play sa YouTube Music</string>
   <string name="morphe_music_open_music_links_searching">Naghahanap sa YouTube Music</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">Ang unang %1$d lamang sa %2$d na mga kanta ng playlist ang maaaring i-play</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">%1$d sa %2$d na mga kanta ang na-load</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">Na-load ang playlist: %1$d sa %2$d na mga kanta ang nahanap</string>
   <string name="morphe_music_open_music_links_not_found">Hindi nahanap sa YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Walang nahanap na link ng Spotify, Apple Music o Deezer</string>
   <string name="morphe_music_background_audio_video_search_title">Maghanap sa background</string>

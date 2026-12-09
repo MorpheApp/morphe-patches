@@ -548,4 +548,25 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_videos">Видеоклипове</string>
   <string name="morphe_vote_downvote">Отхвърли</string>
   <string name="morphe_vote_upvote">Одобри</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Разреши Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_account_title">Акаунт в Discord</string>
+  <string name="morphe_discord_rpc_account_login_failed">Не успяхме да влезем в Discord: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Не успяхме да влезем в Discord, тъй като не е инсталиран уеб браузър</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">Не е необходимо, приложението на Discord на това устройство показва активността ви. Докоснете, за да влезете въпреки това</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">Влезен като %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">Не сте влезли. Докоснете, за да влезете</string>
+  <string name="morphe_discord_rpc_account_log_out">Изход</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">Излезте от профила</string>
+  <string name="morphe_discord_rpc_activity_name_title">Име на дейността</string>
+  <string name="morphe_discord_rpc_button_label_title">Етикет на бутона</string>
+  <string name="morphe_discord_rpc_details_template_title">Първи ред</string>
+  <string name="morphe_discord_rpc_display_category_title">Показване</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">Скриване при пауза</string>
+  <string name="morphe_discord_rpc_show_buttons_title">Показване на бутон</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">Показване на времеви отпечатъци</string>
+  <string name="morphe_discord_rpc_state_template_title">Втори ред</string>
+  <string name="morphe_discord_rpc_templates_category_title">Текст</string>
 </resources>

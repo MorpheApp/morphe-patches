@@ -268,6 +268,15 @@ Crossfade pausatzeak musika bideo bat ikusteko zenbait bideo beltz utz ditzake. 
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Desaktibatu bertakarizko azpianarriak</string>
   <string name="morphe_music_disable_auto_captions_summary">Bideo bat hasten denean azpianarriak automatikoki aktibatuko ez dira, bideoak lehenetsi izaten dituen azpianarriak barne</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">Gradiente efektuak</string>
+  <string name="morphe_music_gradient_effects_screen_summary">Desaktibu playback-aren, Home-fitxategiaren eta goiko headerren fondo-gradienteak</string>
+  <string name="morphe_music_disable_player_background_gradient_title">Desaktibu playback-aren fondo-gradientea</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">Playback-aren fondoa aplikazioaren fondo-kolorea da, album-portretako koloreen gradientea izan ordez</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">Desaktibu Home-fitxategiaren gradientea</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">Home-fitxategiaren goiko kolore-gradientea ezkutatzen da</string>
+  <string name="morphe_music_disable_header_gradient_title">Desaktibu zerrenda eta album headerren gradientea</string>
+  <string name="morphe_music_disable_header_gradient_summary">Playlist eta albumeko nagusien atzean dagoen obra difuminatua eta gradientea ezkututa daude</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">Desaktibu audio-ducking-a</string>
   <string name="morphe_music_disable_audio_ducking_summary">Bolumena ez da jaitsi beste aplikazio batek soinua labur bat txalgatu zuenean, adibidez, jakinarazpen bat</string>
@@ -415,6 +424,10 @@ Crossfade pausatzeak musika bideo bat ikusteko zenbait bideo beltz utz ditzake. 
   <string name="morphe_music_navigation_bar_glass_summary">Nabigazio-barra kapsula flotante, birbildu eta transluzentzatzat erakutsi</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Nabigazio barra beiraren tamaina eta estiloa</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Doitu nabigazio barra beiraren altuera, zabalera, botoien arteko espazioa, opazitatea eta ertsaren distira, aurrebistarekin. Pantailaren zabalerara egokitzen ez diren botoiak ezkutatzen dira</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">Nabigazio barra beirazkoa zabalera osoan doa</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">Lusitu beirazko nabigazio barra bere tamainean ezarritako zabalerara, %100ean miniplayerraren hain zabalera, botoi gutxiez ere</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">Nabigazio barra beirazkoa birbildua</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">Bidaibarra beiratuanko beirratu-barrari amaierak birbilduk ematen dizkio, miniplayer beiratuanen bezalako eskinen ordez</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Beiraren blurra</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">Zenbat blurratuta dagoen nabigazio-barraren kristaluaren atzean dagoen orria (Android 12 eta berriagoak). 0an orria zuzen agertzen da, eta Android 12 baino lehen orria estaltuta dago</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Kristal argia</string>
@@ -515,6 +528,27 @@ Crossfade pausatzeak musika bideo bat ikusteko zenbait bideo beltz utz ditzake. 
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling-ak automatikoki sinkronizatzen du zure YouTube Music erabilerak zure Last.fm edo ListenBrainz profilarekin
 
 Atzealdean erreproduktu duten bitartean scrobbling-a sinkronizatua dagoela ziurtatzeko, ziurtatu YouTube Music aplikazioaren bateria-erabilera \"Muga gabe\" konfiguratuta dagoela"</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Zure Discord profilaren egoeran entzuten ari zaren abestia erakutsiro</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence-k playbackeko tracka erakusten du zure Discord profilean
+
+Discord aplikazioa instalatuta badago gailu honetan, saioa hasitako kontuan erakutsiko du tracka. Bestela, saioa hasi zure Discord kontuarekin
+
+Tracka ez bada erakutsi, aktibu \"Share your detected activities with others\" aukera Discord-en Jarduera Pribatutasun konfigurazioan
+
+Atzealdean erreproduzitzen ari den bitartean funtzionatzeari jarraitzeko, YouTube Music-en bateria erabilera \"Unrestricted\" gisa konfigura"</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Artista</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Abestiaren izena</string>
+  <string name="morphe_discord_rpc_button_label_summary">Tracka irekitzen duen botoiaren testua</string>
+  <string name="morphe_discord_rpc_details_template_summary">Leku-betzaideak: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Kendikatu pista zure profiletik erreprodukzioa paused dagoen bitartean</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Garbitu metadatuak</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Kendu \"Bideo Ofiziala\", \"Remastered\" eta \"- Topic\" bezalako elementu gogorrak</string>
+  <string name="morphe_discord_rpc_show_album_title">Albumearen izena erakutsi</string>
+  <string name="morphe_discord_rpc_show_album_summary">Albumearen izena erakutsi irudian</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Pista YouTube Music-en irekitzen duen botoi bat erakutsi</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Pistaren igaroen eta geratzen diren denborak erakutsi</string>
+  <string name="morphe_discord_rpc_state_template_summary">Leku-betetzaileak: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Komunitateak AI gisa salatu dituen artisten abestiak saltatu</string>
@@ -1159,49 +1193,18 @@ Crossfade gaituசெய்தும் aukera hauek zurebeharra moldatzen ditu.
   <string name="morphe_music_crossfade_setup_dialog_potoken">PoToken hornitzaile externala (PotHelper) ez da erabiltzen \"Spoof video streams\" gaituta dagoen bitartean.</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Konfigura crossfade-a</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade-tek \'Spoof video streams\' patch-a behar du. Patchatu berriro aplikazioa hori barne izanik.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">Entzuten ari zaren abestia Discord-eko zure profil-estatusuan erakusten du</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence-k zure Discord profilean erreproduzitzen ari den pista erakusten du
-
-Discord aplikazioa gailu honetan instalatuta badago, saioa hasitako kontuan erakusten du pista. Bestela, saioa hasi zure Discord kontuarekin
-
-Track-a ez bada agertzen, aktiba \"Zure aitutako jarduerak besteekin partekatu\" aukera Discord-en Jarduera Pribatutasun konfigurazioan
-
-Atzealdean erreproduzitzen ari den bitartean funtzionatzen jarraitzeko, YouTube Music-en bateria erabilera \" Mugikabea\" gisa ezarri"</string>
-  <string name="morphe_music_discord_rpc_account_title">Discord kontua</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">Discord-en saioa ezin izan da hasi: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Discord-en saioa ezin izan da hasi, web aialatzaik ez dago instalatuta</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Ez da beharrezkoa, gailu honetako Discord aplikazioak tracka erakusten du. Sakatu saioa hasteko hala ere</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">%s gisa saioa hasita</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Saioa hasita ez da. Sakatu saioa hasteko</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">Jardueraren izena</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Artista</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Abestien izenburua</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Botoi txartela</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Kantuari sartzen duen botoiaren testua</string>
-  <string name="morphe_music_discord_rpc_details_template_title">Lehen lerroa</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Lehenestariak: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Bistaratzea</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Aktiba Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Ezagutu pausean dagoen bitartean</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Kendu pista zure profiletik erreprodukzioa pausean dagoen bitartean</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Garbitu metadatuak</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Kendu \"Bideo Ofiziala\", \"Remastered\" eta \"- Topic\" bezalako elementu gogorrak</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Erakutsi albumaren izena</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Erakutsi albumaren izena artelanarekin</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Erakutsi botoia</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Erakutsi pista YouTube Music-en irekitzen duen botoia</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Erakutsi denbora-zigiluak</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Erakutsi pistaren igaroen eta geratzen diren denbora</string>
-  <string name="morphe_music_discord_rpc_state_template_title">Bigarren lerroa</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Leheneginak: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Testua</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Anima sinkronizatuko hitzak modu leunetan</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Hitz bakoitza nabMentoratzen du irrisa leun batekin, distirekin eta altxapen txiki batekin abestu zuenean. Desaktibu bateria aurrezteko edo gailu motelagoetan betetze zuzenago bat izateko</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">YouTube Music-en erreproduzi</string>
   <string name="morphe_music_open_music_links_searching">YouTube Music bilatzen</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">Playlistaren %2$d abestuen lehen %1$d soilik erreproduzitu daitezke</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">%2$d abestuetatik %1$d kargatuta</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">Playlista kargatuta: %2$d abestuetatik %1$d aurkituta</string>
   <string name="morphe_music_open_music_links_not_found">Ez da YouTube Music-en aurkitu</string>
   <string name="morphe_music_open_music_links_no_link">Ez da Spotify, Apple Music edo Deezer estekarik aurkitu</string>
   <string name="morphe_music_background_audio_video_search_title">Bilatu atzeko planoan</string>

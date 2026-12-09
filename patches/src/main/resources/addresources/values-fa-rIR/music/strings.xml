@@ -268,6 +268,15 @@ Second \"item\" text"</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">غیرفعال کردن زیرنویس خودکار</string>
   <string name="morphe_music_disable_auto_captions_summary">با شروع ویدیو، زیرنویس‌ها به‌طور خودکار فعال نمی‌شوند؛ این مورد شامل زیرنویس‌هایی که ویدیو به‌صورت پیش‌فرض فعال می‌کند نیز می‌شود</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">افکت‌های گرادینت</string>
+  <string name="morphe_music_gradient_effects_screen_summary">غیرفعال کردن پس‌زمینه‌های گرادینت پلیر، زبانه خانه و هدرها</string>
+  <string name="morphe_music_disable_player_background_gradient_title">غیرفعال کردن گرادینت پس‌زمینه پلیر</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">پس‌زمینه پلیر به جای گرادینتی از رنگ‌های کاور آلبوم، دارای رنگ پس‌زمینه برنامه است</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">غیرفعال کردن گرادینت زبانه خانه</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">گرادینت رنگی در بالای زبانه خانه مخفی می‌شود</string>
+  <string name="morphe_music_disable_header_gradient_title">غیرفعال کردن گرادینت هدر لیست پخش و آلبوم</string>
+  <string name="morphe_music_disable_header_gradient_summary">آثار هنری تار و گرادینت پشت سرآیندهای لیست پخش و آلبوم پنهان می‌شوند</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">غیرفعال کردن کاهش صدای خودکار</string>
   <string name="morphe_music_disable_audio_ducking_summary">هنگام پخش صدای کوتاه توسط برنامه‌های دیگر، مانند اعلان‌ها، میزان صدا کاهش نمی‌یابد</string>
@@ -415,6 +424,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_summary">نوار پیمایش را به صورت یک کپسول شناور، گرد و نیمه‌شفاف نمایش می‌دهد</string>
   <string name="morphe_music_navigation_bar_glass_size_title">اندازه و استایل نوار ناوبری شیشه‌ای</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">تنظیم ارتفاع، عرض، فاصله دکمه‌ها، شفافیت و روشنایی لبه‌های نوار ناوبری شیشه‌ای به‌همراه پیش‌نمایش. دکمه‌هایی که در عرض صفحه جا نشوند، پنهان می‌شوند</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">نوار پیمایش شیشه‌ای با عرض کامل</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">نوار پیمایش شیشه‌ای را تا عرض تعیین‌شده در اندازه آن گسترش می‌دهد، به‌طوری که در ۱۰۰٪ به اندازه پخش‌کننده کوچک شده باشد و همچنین دکمه‌های کمی داشته باشد</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">نوار پیمایش شیشه‌ای گرد</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">به نوار ناوبری شیشه‌ای، به جای گوشه‌هایی مانند مینی‌پلیر شیشه‌ای، لبه‌های گرد می‌دهد</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">تاری شیشه</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">میزان تاری صفحه‌ی پشت نوار ناوبری شیشه‌ای (اندروید ۱۲ و بالاتر). در مقدار ۰، صفحه به‌صورت شفاف نمایش داده می‌شود و در نسخه‌های پیش از اندروید ۱۲، صفحه پوشانده می‌شود</string>
   <string name="morphe_music_navigation_bar_glass_light_title">شیشه روشن</string>
@@ -515,6 +528,27 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"اسکروبلینگ استفادهٔ شما از YouTube Music را به‌طور خودکار با نمایهٔ Last.fm یا ListenBrainz همگام می‌کند
 
 برای اطمینان از همگام‌شدن اسکروبلینگ هنگام پخش در پس‌زمینه، مصرف باتری برنامهٔ YouTube Music را روی «بدون محدودیت» تنظیم کنید"</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">آهنگی را که گوش می‌دهید در وضعیت پروفایل کاربری دیسکورد شما نمایش می‌دهد</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence آهنگ در حال پخش را در پروفایل دیسکورد شما نمایش می‌دهد
+
+اگر اپلیکیشن دیسکورد روی این دستگاه نصب باشد، آهنگ را در حسابی که وارد شده است نمایش می‌دهد. در غیر این صورت، با حساب دیسکورد خود وارد شوید
+
+اگر آهنگ نمایش داده نمی‌شود، گزینه \"Share your detected activities with others\" را در تنظیمات Activity Privacy دیسکورد فعال کنید
+
+برای فعال نگه داشتن آن در هنگام پخش در پس‌زمینه، مصرف باتری YouTube Music را روی \"Unrestricted\" تنظیم کنید"</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">هنرمند</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">عنوان آهنگ</string>
+  <string name="morphe_discord_rpc_button_label_summary">متن دکمه‌ای که آهنگ را باز می‌کند</string>
+  <string name="morphe_discord_rpc_details_template_summary">جایگزین‌ها: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">حذف ترک از پروفایل شما در زمانی که پخش متوقف شده است</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">پاک‌سازی فراداده</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">حذف موارد زائد مانند \"Official Video\"، \"Remastered\" و \"- Topic\"</string>
+  <string name="morphe_discord_rpc_show_album_title">نمایش نام آلبوم</string>
+  <string name="morphe_discord_rpc_show_album_summary">نمایش نام آلبوم به همراه اثر هنری</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">نمایش دکمه‌ای که ترک را در YouTube Music باز می‌کند</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">نمایش زمان سپری شده و باقی‌مانده از ترک</string>
+  <string name="morphe_discord_rpc_state_template_summary">جای‌گذاران: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">رد کردن قطعات هنرمندانی که جامعه به عنوان AI گزارش کرده‌اند</string>
@@ -1159,49 +1193,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_setup_dialog_potoken">زمانی که \"Spoof video streams\" فعال است، از ارائه‌دهنده خارجی PoToken (PotHelper) استفاده نمی‌شود.</string>
   <string name="morphe_music_crossfade_setup_dialog_title">تنظیم محو متقاطع</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">برای کراس‌فید به پچ \'Spoof video streams\' نیاز است. برنامه را دوباره به همراه این پچ پچ کنید.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">آهنگی را که در حال گوش دادن به آن هستید در وضعیت پروفایل کاربری دیسکورد شما نمایش می‌دهد</string>
-  <string name="morphe_music_discord_rpc_about_summary">"قابلیت Discord Rich Presence آهنگ در حال پخش را در پروفایل دیسکورد شما نمایش می‌دهد
-
-اگر اپلیکیشن دیسکورد روی این دستگاه نصب باشد، آهنگ را در حسابی که وارد شده است نمایش می‌دهد. در غیر این صورت، با حساب دیسکورد خود وارد شوید
-
-اگر آهنگ نمایش داده نمی‌شود، در تنظیمات Activity Privacy دیسکورد، گزینه \"Share your detected activities with others\" را فعال کنید
-
-برای فعال ماندن این قابلیت در هنگام پخش در پس‌زمینه، مصرف باتری YouTube Music را روی \"Unrestricted\" قرار دهید"</string>
-  <string name="morphe_music_discord_rpc_account_title">حساب دیسکورد</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">ورود به دیسکورد امکان‌پذیر نبود: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">ورود به دیسکورد امکان‌پذیر نبود، هیچ مرورگر وب نصب نشده است</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">نیازی نیست، اپلیکیشن دیسکورد در این دستگاه آهنگ را نمایش می‌دهد. با این حال برای ورود ضربه بزنید</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">ورود با نام %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">وارد نشده‌اید. برای ورود ضربه بزنید</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">نام فعالیت</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">هنرمند</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">عنوان آهنگ</string>
-  <string name="morphe_music_discord_rpc_button_label_title">برچسب دکمه</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">متن دکمه‌ای که قطعه را باز می‌کند</string>
-  <string name="morphe_music_discord_rpc_details_template_title">خط اول</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">جای‌گذاری‌ها: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">نمایش</string>
-  <string name="morphe_music_discord_rpc_enabled_title">فعال‌سازی Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">پنهان کردن هنگام توقف</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">حذف آهنگ از پروفایل شما در زمانی که پخش متوقف شده است</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">پاک‌سازی فراداده</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">حذف موارد زائد مانند \"Official Video\"، \"Remastered\" و \"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_show_album_title">نمایش نام آلبوم</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">نمایش نام آلبوم به همراه اثر هنری</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">نمایش دکمه</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">نمایش دکمه‌ای که آهنگ را در YouTube Music باز می‌کند</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">نمایش برچسب‌های زمانی</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">نمایش زمان سپری شده و باقی‌مانده از قطعه</string>
-  <string name="morphe_music_discord_rpc_state_template_title">خط دوم</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">جای‌گذاری‌ها: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">متن</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">انیمیشن نرم کلمات همگام‌سازی شده</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">هر کلمه را با یک حرکت نرم، درخشش و کمی بالا بردن صدا هنگام خواندن، هایلایت می‌کند. برای صرفه‌جویی در مصرف باتری یا برای پر کردن دقیق صدا در دستگاه‌های کندتر، آن را خاموش کنید.</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">پخش در YouTube Music</string>
   <string name="morphe_music_open_music_links_searching">در حال جستجو در YouTube Music</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">تنها %1$d آهنگ اول از %2$d آهنگ لیست پخش قابل پخش است</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">%1$d از %2$d آهنگ بارگذاری شد</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">لیست پخش بارگذاری شد: %1$d از %2$d آهنگ یافت شد</string>
   <string name="morphe_music_open_music_links_not_found">در YouTube Music یافت نشد</string>
   <string name="morphe_music_open_music_links_no_link">هیچ لینکی برای Spotify، Apple Music یا Deezer یافت نشد</string>
   <string name="morphe_music_background_audio_video_search_title">جست‌وجو در پس‌زمینه</string>

@@ -122,6 +122,23 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Αντιστρέφει τις ενέργειες πατήματος και πατήματος-κρατήματος του κουμπιού \'Αντιγραφή συνδέσμου βίντεο\'</string>
   <string name="morphe_share_copy_link_button_success">Η διεύθυνση URL αντιγράφηκε στο πρόχειρο</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Η διεύθυνση URL με χρονοσήμανση αντιγράφηκε στο πρόχειρο</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Εμφανίζει το βίντεο που παρακολουθείτε στην κατάσταση του προφίλ χρήστη σας στο Discord</string>
+  <string name="morphe_discord_rpc_about_summary">"Το Discord Rich Presence εμφανίζει το βίντεο που αναπαράγεται στο προφίλ σας στο Discord
+
+Εάν η εφαρμογή Discord είναι εγκατεστημένη σε αυτή τη συσκευή, εμφανίζει το βίντεο στον λογαριασμό στον οποίο είναι συνδεδεμένη. Διαφορετικά, συνδεθείτε με τον λογαριασμό σας στο Discord
+
+Εάν το βίντεο δεν εμφανίζεται, ενεργοποιήστε την επιλογή \"Κοινοποιήστε τις εντοπισμένες δραστηριότητές σας με άλλους\" στις ρυθμίσεις Απορρήτου Δραστηριότητας του Discord
+
+Για να συνεχίσει να λειτουργεί κατά την αναπαραγωγή στο παρασκήνιο, ορίστε τη χρήση μπαταρίας του YouTube στο \"Χωρίς περιορισμούς\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Όνομα καναλιού</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Τίτλος βίντεο</string>
+  <string name="morphe_discord_rpc_button_label_summary">Κείμενο του κουμπιού που ανοίγει το βίντεο</string>
+  <string name="morphe_discord_rpc_details_template_summary">Δεδομένα: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Αφαίρεση του βίντεο από το προφίλ σας κατά τη διάρκεια της αναστάσης της αναπαραγωγής</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Εμφάνιση κουμπιού που ανοίγει το βίντεο στο YouTube</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Εμφάνιση του παρέλθοντος και του εναπομείναντος χρόνου του βίντεο</string>
+  <string name="morphe_discord_rpc_state_template_summary">Υποδείγματα: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Απενεργοποιήστε την παράλειψη κεφαλαίων με διπλό πάτημα</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Απενεργοποιεί τη χειρονομία διπλού αγγίγματος με δύο δάχτυλα που παραλείπει κεφάλαια, η οποία μπορεί να ενεργοποιηθεί κατά λάθος με ένα δάχτυλο</string>
@@ -344,6 +361,37 @@ Second \"item\" text"</string>
   <!-- interaction.playlistpanel.playlistPanelButtonPatch -->
   <string name="morphe_playlist_panel_button_title">Εμφάνιση κουμπιού «Λίστα αναπαραγωγής»</string>
   <string name="morphe_playlist_panel_button_summary">Πατήστε για να ανοίξετε το πάνελ της λίστας αναπαραγωγής. Εμφανίζεται μόνο κατά την αναπαραγωγή λίστας αναπαραγωγής</string>
+  <!-- interaction.playlistcleanup.playlistCleanupPatch -->
+  <string name="morphe_playlist_cleanup_title">Εμφάνιση καθαρισμού λίστας αναπαραγωγής</string>
+  <string name="morphe_playlist_cleanup_summary">Προσθέτει ένα στοιχείο στα μενού των λιστών αναπαραγωγής που αφαιρεί πολλά βίντεο της λίστας αναπαραγωγής ταυτόχρονα</string>
+  <string name="morphe_playlist_cleanup_menu_item">Καθαρισμός λίστας αναπαραγωγής</string>
+  <string name="morphe_playlist_cleanup_open_title">Καθαρισμός λίστας αναπαραγωγής</string>
+  <string name="morphe_playlist_cleanup_open_summary">Επιλέξτε μία από τις λίστες αναπαραγωγής, όπως η λίστα \"Προσθήκη στην προβολή αργότερα\", και αφαιρέστε πολλά από τα βίντεό της ταυτόχρονα</string>
+  <string name="morphe_playlist_cleanup_choose">Επιλέξτε μια λίστα αναπαραγωγής</string>
+  <string name="morphe_playlist_cleanup_loading_playlists">Φόρτωση των λιστών αναπαραγωγής σας…</string>
+  <string name="morphe_playlist_cleanup_load_playlists_failed">Δεν ήταν δυνατή η φόρτωση των λιστών αναπαραγωγής σας</string>
+  <string name="morphe_playlist_cleanup_not_logged_in">Συνδεθείτε για να καθαρίσετε τις λίστες αναπαραγωγής σας</string>
+  <string name="morphe_playlist_cleanup_not_editable">Μόνο οι δικές σας λίστες αναπαραγωγής μπορούν να καθαριστούν</string>
+  <string name="morphe_playlist_cleanup_message">Το %1$s έχει %2$s βίντεο. Τα πρώτα και τα τελευταία αναφέρονται στη σειρά που εμφανίζεται στη σελίδα της λίστας αναπαραγωγής.</string>
+  <string name="morphe_playlist_cleanup_keep_first">Διατήρηση των πρώτων βίντεο, αφαίρεση των υπόλοιπων</string>
+  <string name="morphe_playlist_cleanup_keep_number">Αριθμός βίντεο προς διατήρηση:</string>
+  <string name="morphe_playlist_cleanup_keep_last">Διατήρηση των τελευταίων βίντεο, αφαίρεση των υπόλοιπων</string>
+  <string name="morphe_playlist_cleanup_remove_watched">Αφαίρεση προβολών βίντεο</string>
+  <string name="morphe_playlist_cleanup_remove_watched_number">Προσβλέφθηκε τουλάχιστον αυτό το ποσοστό του βίντεο:</string>
+  <string name="morphe_playlist_cleanup_remove_unavailable">Αφαίρεση ιδιωτικών και διαγραμμένων βίντεο</string>
+  <string name="morphe_playlist_cleanup_remove_shorts">Αφαίρεση Shorts</string>
+  <string name="morphe_playlist_cleanup_remove_all">Αφαίρεση όλων των βίντεο</string>
+  <string name="morphe_playlist_cleanup_preview">Αφαιρεί %1$s από τα %2$s βίντεο</string>
+  <string name="morphe_playlist_cleanup_remove">Αφαίρεση</string>
+  <string name="morphe_playlist_cleanup_confirm">Αφαίρεση %1$s από τα %2$s βίντεο από το %3$s; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.</string>
+  <string name="morphe_playlist_cleanup_progress">Αφαιρέθηκαν %1$s από τα %2$s βίντεο</string>
+  <string name="morphe_playlist_cleanup_stop">Διακοπή</string>
+  <string name="morphe_playlist_cleanup_done">Αφαιρέθηκαν %s βίντεο. Ανανεώστε τη λίστα αναπαραγωγής για να δείτε την αλλαγή</string>
+  <string name="morphe_playlist_cleanup_loading">Φόρτωση λίστας αναπαραγωγής…</string>
+  <string name="morphe_playlist_cleanup_load_failed">Δεν ήταν δυνατή η φόρτωση ολόκληρης της λίστας αναπαραγωγής</string>
+  <string name="morphe_playlist_cleanup_empty">Αυτή η λίστα αναπαραγωγής δεν έχει βίντεο</string>
+  <string name="morphe_playlist_cleanup_nothing">Δεν βρέθηκαν αντιστοιχίவுகள் βίντεο</string>
+  <string name="morphe_playlist_cleanup_running">Εκτελείται ήδη καθαρισμός λίστας αναπαραγωγής</string>
   <!-- interaction.playlistsearch.playlistSearchPatch -->
   <string name="morphe_playlist_search_title">Αναζήτηση εντός λίστας αναπαραγωγής</string>
   <string name="morphe_playlist_search_summary">Προσθέτει ένα δεύτερο κουμπί αναζήτησης στις σελίδες λίστας αναπαραγωγής για αναζήτηση μόνο σε αυτή τη λίστα</string>
@@ -975,7 +1023,7 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">Καρτέλα «Αρχική»</string>
   <string name="morphe_dearrow_titles_icon_title">Εμφάνιση εικονιδίου DeArrow</string>
-  <string name="morphe_dearrow_titles_icon_summary">Εμφανίζει το εικονίδιο DeArrow στους τίτλους βιντεοκλίπ με τίτλο ή μικρογραφία από την κοινότητα. Πατήστε το εικονίδιο για να δείτε τον αρχικό τίτλο και τη μικρογραφία</string>
+  <string name="morphe_dearrow_titles_icon_summary">Εμφανίζει το εικονίδιο DeArrow στους τίτλους βίντεο με τίτλο ή μικρογραφία από την κοινότητα, ή μια μικρογραφία από στιγμιότυπο. Πατήστε το εικονίδιο για να εμφανίσετε τον αρχικό τίτλο και τη μικρογραφία</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Καρτέλα «Εσείς»</string>
   <string name="morphe_dearrow_titles_player_title">Λίστες αναπαραγωγής &amp; προτάσεις</string>
@@ -1107,6 +1155,10 @@ Second \"item\" text"</string>
   <string name="morphe_disable_fullscreen_ambient_mode_title">Απενεργοποίηση λειτουργίας περιβάλλοντος σε πλήρη οθόνη</string>
   <string name="morphe_enhanced_ambient_mode_title">Βελτιωμένη λειτουργία περιβάλλοντος</string>
   <string name="morphe_enhanced_ambient_mode_summary">Φωτίζει ολόκληρη τη σελίδα προβολής και τις μαύρες μπάρες με το βίντεο, αντί για τη Λειτουργία περιβάλλοντος</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_title">Εξοικονόμηση μπαταρίας</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_1">Ανενεργό</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_2">Ισορροπημένη</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_3">Μέγιστη</string>
   <string name="morphe_enhanced_ambient_mode_blur_title">Θόλωμα φωτισμού</string>
   <string name="morphe_enhanced_ambient_mode_blur_summary">Πόσο θολώνεται ο φωτισμός δίπλα στο βίντεο. Με τιμή 0, διατηρούνται τα σχήματα του βίντεο</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_title">Διάρκεια σκ затемnienia</string>
@@ -1197,6 +1249,10 @@ Second \"item\" text"</string>
           This button usually appears in the Home feed for refreshing the feed. -->
   <string name="morphe_hide_latest_videos_button_title">Απόκρυψη κουμπιού \"Τελευταία βίντεο\"</string>
   <string name="morphe_hide_latest_videos_button_summary">Απόκρυψη της μπλε μπάρας «Πιο πρόσφατα βίντεο» που εμφανίζεται στο πάνω μέρος της Κεντρικής σελίδας</string>
+  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
+          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
+  <string name="morphe_hide_live_chat_replay_button_title">Απόκρυψη κουμπιού «Επανάληψη συζήτησης ζωντανής μετάδοσης»</string>
+  <string name="morphe_hide_live_chat_replay_button_summary">Απόκρυψη του κουμπιού επανάληψης συνομιλίας στην πλήρη οθόνη</string>
   <string name="morphe_hide_live_streams_title">Απόκρυψη ζωντανών μεταδόσεων</string>
   <string name="morphe_hide_live_streams_summary">Αποκρύπτει βίντεο που είναι ζωντανά τώρα στην αρχική ροή και στα αποτελέσματα αναζήτησης</string>
   <string name="morphe_hide_medical_panels_title">Πάνελ ιατρικών πληροφοριών</string>
@@ -1331,6 +1387,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_news_menu_title">Απόκρυψη μενού \"Ειδήσεις\"</string>
   <string name="morphe_hide_playables_menu_title">Απόκρυψη μενού \"Playables\"</string>
   <string name="morphe_hide_podcasts_menu_title">Απόκρυψη μενού \"Podcast\"</string>
+  <string name="morphe_hide_posts_menu_title">Απόκρυψη μενού «Αναρτήσεις»</string>
   <string name="morphe_hide_privacy_tos_footer_title">Απόκρυψη υποσέλιδων με νομικές πληροφορίες και απορρήτου</string>
   <string name="morphe_hide_shopping_menu_title">Απόκρυψη μενού \"Αγορές\"</string>
   <string name="morphe_hide_sports_menu_title">Απόκρυψη μενού \"Αθλήματα\"</string>
@@ -1470,16 +1527,16 @@ Second \"item\" text"</string>
   <string name="morphe_hide_live_chat_donators_bar_title">Απόκρυψη γραμμής δωρητών</string>
   <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Απόκρυψη animation και καρτών δώρων</string>
   <string name="morphe_hide_live_chat_gift_button_title">Απόκρυψη κουμπιού δώρου</string>
-  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
-          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
-  <string name="morphe_hide_live_chat_replay_button_title">Απόκρυψη κουμπιού «Επανάληψη συζήτησης ζωντανής μετάδοσης»</string>
-  <string name="morphe_hide_live_chat_replay_button_summary">Απόκρυψη του κουμπιού επανάληψης συνομιλίας στην πλήρη οθόνη</string>
   <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Απόκρυψη κουμπιού κύλισης στο κάτω μέρος</string>
   <string name="morphe_hide_live_chat_timed_reactions_title">Συγχρονισμένες αντιδράσεις</string>
   <string name="morphe_hide_live_chat_timed_reactions_summary">Αποκρύπτει το κουμπί που επιτρέπει στους χρήστες να αντιδρούν με emoji στη ζωντανή συνομιλία</string>
   <string name="morphe_hide_live_chat_tooltips_title">Απόκρυψη συμβουλευτικών πληροφοριών</string>
   <string name="morphe_hide_live_chat_tooltips_summary">Αποκρύπτει τα αναδυόμενα παράθυρα συμβουλευτικών πληροφοριών που εμφανίζονται κοντά στη γραμμή εισαγωγής της συνομιλίας, όπως η ειδοποίηση για συνομιλία μόνο για συνδρομητές</string>
   <string name="morphe_hide_live_chat_top_fans_button_title">Απόκρυψη κουμπιού \'Κορυφαίοι θαυμαστές\'</string>
+  <!-- 'All messages' and 'Top messages' should be translated using the same localized wording YouTube displays
+          for the live chat filter options in the menu at the top of the live chat. -->
+  <string name="morphe_show_live_chat_all_messages_title">Εμφάνιση \"Όλων των μηνυμάτων\"</string>
+  <string name="morphe_show_live_chat_all_messages_summary">Η ζωντανή συνομιλία ανοίγει με \"Όλα τα μηνύματα\" αντί για \"Κορυφαία μηνύματα\"</string>
   <string name="morphe_post_buttons_screen_summary">Επιλέξτε τη διάταξη των κουμπιών κάτω από τις αναρτήσεις της κοινότητας και ποια κουμπιά να αποκρυφθούν</string>
   <string name="morphe_hide_post_comments_preview_title">Απόκρυψη προεπισκόπησης σχολίων</string>
   <string name="morphe_hide_post_comments_preview_summary">Αποκρύπτει την προεπισκόπηση των σχολίων κάτω από τις αναρτήσεις</string>

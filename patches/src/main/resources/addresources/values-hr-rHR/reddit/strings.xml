@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Onemogući prevlačenje detalja posta</string>
   <string name="morphe_disable_post_detail_swipe_summary">Prevlačenje u stranu u postu više ne otvara sljedeći ili prethodni post</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Prikaži tekst objave u feedu</string>
+  <string name="morphe_show_post_text_in_feed_summary">Prikazuje tekst objava s slikama, galerijama i videozapisima ispod medija u feedovima</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Redovi teksta objave</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Maksimalan broj redova teksta objave koji se prikazuju ispod medija</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Pretraži skrivene profile</string>
   <string name="morphe_search_hidden_profiles_summary">Omogućuje pretraživanje profila kako bi se pronašli postovi profila koji skrivaju svoje objave ili komentare</string>
@@ -557,7 +562,9 @@ Ovo se ne može isključiti u aplikaciji. Samo brisanje podataka aplikacije poni
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Zapamti sklopljene komentare</string>
   <string name="morphe_remember_collapsed_comments_summary">Komentari koje sklopite ostaju sklopljeni kada ponovno otvorite objavu</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Dopusti preuzimanje videozapisa</string>
+  <string name="morphe_allow_video_downloads_summary">Prikaži Preuzmi za videozapise za koje Reddit ne nudi preuzimanje, kao što su videozapisi s nekih subreddita i videozapisi u komentarima</string>
   <string name="morphe_download_all_dialog_message">Spremiti samo stavku koju pregledavate ili sve stavke u galeriji?</string>
   <string name="morphe_download_all_all">Sve %s</string>
   <string name="morphe_download_all_done">%s stavaka spremljeno</string>
@@ -567,7 +574,6 @@ Ovo se ne može isključiti u aplikaciji. Samo brisanje podataka aplikacije poni
   <string name="morphe_download_all_partial">Spremljeno %1$s od %2$s stavaka</string>
   <string name="morphe_download_all_started">Preuzimanje %s stavaka</string>
   <string name="morphe_download_all_this_one">Samo ovu</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Lokacija preuzimanja</string>
   <string name="morphe_download_location_account_anonymous">Anonimni (odjavljen ili anonimno)</string>
   <string name="morphe_download_location_account_current">%s (trenutno)</string>
@@ -676,7 +682,7 @@ Da biste koristili stariju verziju, morate &lt;b&gt;deinstalirati&lt;/b&gt; Redd
   <string name="morphe_filters_saved">Osvježite feed kako biste primijenili promjene</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">npr. učinite donju traku prozirnom, zaustavite automatsko reproduciranje videa</string>
-  <string name="morphe_settings_assistant_offtopic_note">Pronađem samo postavke za prilagodbu i modifikaciju aplikacije %1$s. Isprobajte nešto poput \"sakrij promovirane objave\" ili \"učini traku prozirnom\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Pronađem samo postavke za prilagodbu i modifikaciju aplikacije %1$s. Pokušajte s nečim poput \"sakrij promotivne objave\" ili \"učini traku prozirnom\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Otvara urednik: povucite gumbe za promjenu redoslijeda, dodirnite Ukloni za skrivanje jednog, koristite Dodaj za vraćanje Pretraživanja, Chata, Kreiranja ili Inboxa, ili dodajte prečac za zajednicu. Ponovno pokrenite Reddit nakon spremanja.</string>
   <string name="morphe_finer_text_size_ai_hint">Otvara klizač za veličinu teksta u Redditu s preciznijim koracima od 85% do 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Tamni način rada</string>
@@ -687,7 +693,7 @@ Da biste koristili stariju verziju, morate &lt;b&gt;deinstalirati&lt;/b&gt; Redd
   <string name="morphe_reddit_builtin_auto_dark_mode_does">Prati tamni način rada vašeg telefona ili se prebacuje pri izlasku i zalasku sunca.</string>
   <string name="morphe_reddit_builtin_themes_title">Svijetla tema i tamna tema</string>
   <string name="morphe_reddit_builtin_themes_path">Postavke &gt; Tamni način &gt; Svijetla tema / Tamna tema</string>
-  <string name="morphe_reddit_builtin_themes_does">Odabire temu boja Reddita, kao što su Night ili Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">Odabire Redditovu temu boja, kao što su Night ili Midnight (AMOLED).</string>
   <string name="morphe_reddit_builtin_default_view_title">Zadan prikaz</string>
   <string name="morphe_reddit_builtin_default_view_path">Postavke &gt; Opcije prikaza &gt; Zadan prikaz</string>
   <string name="morphe_reddit_builtin_default_view_does">Prikazuje feedove kao velike kartice ili kompaktne redove.</string>

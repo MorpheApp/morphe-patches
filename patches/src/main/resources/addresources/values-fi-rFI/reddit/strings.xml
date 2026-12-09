@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Poista julkaisun tietojen pyyhkäisy käytöstä</string>
   <string name="morphe_disable_post_detail_swipe_summary">Sivuttaispyyhkäisy julkaisussa ei enää avaa seuraavaa tai edellistä julkaisua</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Näytä julkaisun teksti syötteessä</string>
+  <string name="morphe_show_post_text_in_feed_summary">Näyttää kuva-, galleria- ja videojulkaisujen tekstin median alapuolella syötteissä</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Julkaisun tekstirivit</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Median alapuolella näytettävien julkaisun tekstirivien enimmäismäärä</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Hae piilotettuja profiileja</string>
   <string name="morphe_search_hidden_profiles_summary">Tekee profiilihauista sellaisia, että ne löytävät sellaisten profiilien julkaisut, jotka piilottavat julkaisunsa tai kommenttinsa</string>
@@ -557,7 +562,9 @@ Tätä ei voi kytkeä pois päältä sovelluksessa. Vain sovelluksen tietojen ty
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Muista tiivistetyt kommentit</string>
   <string name="morphe_remember_collapsed_comments_summary">Tiivistämäsi kommentit pysyvät tiivistettyinä, kun avaat postauksen uudelleen</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Salli videoiden lataukset</string>
+  <string name="morphe_allow_video_downloads_summary">Näytä Lataa-painike videoille, joita Reddit ei tarjoa ladattavaksi, kuten joidenkin subredditien videoille ja kommenteissa oleville videoille</string>
   <string name="morphe_download_all_dialog_message">Tallenna vain tarkastelemasi kohde vai kaikki gallerian kohteet?</string>
   <string name="morphe_download_all_all">Kaikki %s</string>
   <string name="morphe_download_all_done">%s kohdetta tallennettu</string>
@@ -567,7 +574,6 @@ Tätä ei voi kytkeä pois päältä sovelluksessa. Vain sovelluksen tietojen ty
   <string name="morphe_download_all_partial">Tallennettu %1$s / %2$s kohteesta</string>
   <string name="morphe_download_all_started">Ladataan %s kohdetta</string>
   <string name="morphe_download_all_this_one">Tämä</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Latauspaikka</string>
   <string name="morphe_download_location_account_anonymous">Nimetön (kirjautumatta tai incognito-tilassa)</string>
   <string name="morphe_download_location_account_current">%s (nykyinen)</string>
@@ -676,7 +682,7 @@ Käyttääksesi vanhempaa versiota, sinun on &lt;b&gt;poistettava&lt;/b&gt; Redd
   <string name="morphe_filters_saved">Päivitä syöte, jotta muutokset tulevat voimaan</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">esim. tee alapalkista läpinäkyvä, estä videoiden automaattinen toisto</string>
-  <string name="morphe_settings_assistant_offtopic_note">Löydän vain asetuksia %1$s-sovelluksen mukauttamiseen ja modaukseen. Kokeile esimerkiksi \"piilota mainostetut postaukset\" tai \"tee palkista läpinäkyvä\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Löydän vain asetuksia %1$s-sovelluksen mukauttamiseen ja modifiointiin. Kokeile esimerkiksi \"piilota mainostetut postaukset\" tai \"tee palkista läpinäkyvä\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Avaa editori: vedä painikkeita järjestääksesi ne, napauta Poista piilottaaksesi yhden, käytä Lisää tuodaksesi takaisin Haun, Chatit, Luo tai Postilaatikon tai lisätäksesi yhteisön pikanäppäimen. Käynnistä Reddit uudelleen tallennuksen jälkeen.</string>
   <string name="morphe_finer_text_size_ai_hint">Avaa Redditin tekstikoon liukusäätimen hienommilla askeleilla välillä 85 %–200 %.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Tumma tila</string>

@@ -548,4 +548,25 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_videos">ویدئوها</string>
   <string name="morphe_vote_downvote">رأی منفی</string>
   <string name="morphe_vote_upvote">رأی مثبت</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">فعال کردن Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_account_title">حساب Discord</string>
+  <string name="morphe_discord_rpc_account_login_failed">خطا در ورود به Discord: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">خطا در ورود به Discord، هیچ مرورگر وب نصب نشده است</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">نیازی نیست، اپلیکیشن Discord در این دستگاه فعالیت شما را نمایش می‌دهد. برای ورود به هر حال ضربه بزنید</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">وارد شده به عنوان %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">وارد نشده‌اید. برای ورود ضربه بزنید</string>
+  <string name="morphe_discord_rpc_account_log_out">خروج</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">خارج شدید</string>
+  <string name="morphe_discord_rpc_activity_name_title">نام فعالیت</string>
+  <string name="morphe_discord_rpc_button_label_title">برچسب دکمه</string>
+  <string name="morphe_discord_rpc_details_template_title">خط اول</string>
+  <string name="morphe_discord_rpc_display_category_title">نمایش</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">پنهان کردن هنگام توقف</string>
+  <string name="morphe_discord_rpc_show_buttons_title">نمایش دکمه</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">نمایش برچسب‌های زمانی</string>
+  <string name="morphe_discord_rpc_state_template_title">خط دوم</string>
+  <string name="morphe_discord_rpc_templates_category_title">متن</string>
 </resources>

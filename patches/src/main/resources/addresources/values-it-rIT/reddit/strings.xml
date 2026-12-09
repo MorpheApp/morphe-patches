@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Disattiva swipe dettagli post</string>
   <string name="morphe_disable_post_detail_swipe_summary">Scorrere lateralmente in un post non aprirà più il post successivo o precedente</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Mostra il testo del post nel feed</string>
+  <string name="morphe_show_post_text_in_feed_summary">Mostra il testo dei post di immagini, gallerie e video sotto i contenuti multimediali nei feed</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Righe di testo del post</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Numero massimo di righe di testo del post visualizzate sotto i contenuti multimediali</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Cerca profili nascosti</string>
   <string name="morphe_search_hidden_profiles_summary">Permette alla ricerca dei profili di trovare i post di profili che nascondono i propri post o commenti</string>
@@ -557,7 +562,9 @@ Questa opzione non può essere disattivata dall'app. Solo la cancellazione dei d
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Ricorda i commenti compressi</string>
   <string name="morphe_remember_collapsed_comments_summary">I commenti che comprimi restano compressi quando riapri il post</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Consenti download video</string>
+  <string name="morphe_allow_video_downloads_summary">Mostra l\'opzione Download per i video per i quali Reddit non offre il download, come i video di alcuni subreddit e i video nei commenti</string>
   <string name="morphe_download_all_dialog_message">Salvare solo l\'elemento che stai visualizzando o tutti gli elementi della galleria?</string>
   <string name="morphe_download_all_all">Tutti i %s</string>
   <string name="morphe_download_all_done">%s elementi salvati</string>
@@ -567,7 +574,6 @@ Questa opzione non può essere disattivata dall'app. Solo la cancellazione dei d
   <string name="morphe_download_all_partial">Salvati %1$s di %2$s elementi</string>
   <string name="morphe_download_all_started">Download di %s elementi in corso</string>
   <string name="morphe_download_all_this_one">Solo questo</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Posizione di download</string>
   <string name="morphe_download_location_account_anonymous">Anonimo (disconnesso o in modalità incognito)</string>
   <string name="morphe_download_location_account_current">%s (attuale)</string>
@@ -687,7 +693,7 @@ Per utilizzare una versione precedente, devi &lt;b&gt;disinstallare&lt;/b&gt; Re
   <string name="morphe_reddit_builtin_auto_dark_mode_does">Segue la modalità scura del telefono oppure cambia all\'alba e al tramonto.</string>
   <string name="morphe_reddit_builtin_themes_title">Tema chiaro e Tema scuro</string>
   <string name="morphe_reddit_builtin_themes_path">Impostazioni &gt; Modalità scura &gt; Tema chiaro / Tema scuro</string>
-  <string name="morphe_reddit_builtin_themes_does">Sceglie il tema colore di Reddit, come Notte o Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">Sceglie il tema colore di Reddit, come Notte o Mezzanotte (AMOLED).</string>
   <string name="morphe_reddit_builtin_default_view_title">Vista predefinita</string>
   <string name="morphe_reddit_builtin_default_view_path">Impostazioni &gt; Opzioni di visualizzazione &gt; Vista predefinita</string>
   <string name="morphe_reddit_builtin_default_view_does">Mostra i feed come schede grandi o righe compatte.</string>

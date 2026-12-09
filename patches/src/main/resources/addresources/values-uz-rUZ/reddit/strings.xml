@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Post tafsilotlarini surishni o\'chirish</string>
   <string name="morphe_disable_post_detail_swipe_summary">Postda yon tomonga surish endi keyingi yoki oldingi postni ochmaydi</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Post matnini lentada ko\'rsatish</string>
+  <string name="morphe_show_post_text_in_feed_summary">Rasm, galereya va video postlarning matnini lentadagi media ostida ko\'rsatadi</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Post matni satrlari</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Media ostida ko\'rsatiladigan post matnining maksimal satrlar soni</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Yashirin profillarni qidirish</string>
   <string name="morphe_search_hidden_profiles_summary">Profil qidiruvi orqali postlari yoki izohlari yashirilgan profillarning postlarini topish imkonini beradi</string>
@@ -557,7 +562,9 @@ Buni ilova ichida qayta yoqib bo\"lmaydi. Faqat ilova ma\"lumotlarini tozalash o
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Yig\'ilgan izohlarni eslab qolish</string>
   <string name="morphe_remember_collapsed_comments_summary">Siz yig\'gan izohlar postni qayta ochganingizda yig\'ilgan holda qoladi</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Videolarni yuklab olishga ruxsat berish</string>
+  <string name="morphe_allow_video_downloads_summary">Reddit yuklab olish imkonini bermaydigan videolar uchun, masalan, ba\'zi sub-redditlar va izohlardagi videolar uchun \"Yuklab olish\"ni ko\'rsatish</string>
   <string name="morphe_download_all_dialog_message">Faqat ko\'rayotgan elementingizni yoki galereyadagi barcha elementlarni saqlamoqchisiz?</string>
   <string name="morphe_download_all_all">Barcha %s</string>
   <string name="morphe_download_all_done">%s ta element saqlandi</string>
@@ -567,7 +574,6 @@ Buni ilova ichida qayta yoqib bo\"lmaydi. Faqat ilova ma\"lumotlarini tozalash o
   <string name="morphe_download_all_partial">%2$s ta elementdan %1$s tasi saqlandi</string>
   <string name="morphe_download_all_started">%s ta element yuklab olinmoqda</string>
   <string name="morphe_download_all_this_one">Faqat shuni</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Yuklab olish joyi</string>
   <string name="morphe_download_location_account_anonymous">Anonim (tizimdan chiqqan yoki inkognito rejimida)</string>
   <string name="morphe_download_location_account_current">%s (hozirgi)</string>
@@ -676,7 +682,7 @@ Eski versiyadan foydalanish uchun, Reddit ilovasini &lt;b&gt;o'chirishingiz&lt;/
   <string name="morphe_filters_saved">Oïzgarishlarni qo´llash uchun lentani yangilang</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">masalan, pastki panelni shaffof qilish, videolarning avtomatik ijrosini to\'xtatish</string>
-  <string name="morphe_settings_assistant_offtopic_note">Men faqat %1$s ilovasini sozlash va modifikatsiya qilish sozlamalarini topaman. Masalan, \"reklama postlarini yashirish\" yoki \"panelni shaffof qilish\" kabi narsalarni sinab ko\'ring.</string>
+  <string name="morphe_settings_assistant_offtopic_note">Men faqat %1$s ilovasini sozlash va modifikatsiya qilish uchun sozlamalarni topaman. Masalan, \"reklama postlarini yashirish\" yoki \"panelni shaffof qilish\" kabi narsalarni sinab ko\'ring.</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Tahrirlovchini ochadi: tugmalarni tartibini o\'zgartirish uchun suring, yashirish uchun \"O\'chirish\" tugmasini bosing, Qidiruv, Chat, Yaratish yoki Inbox\'ni qaytarish uchun \"Qo\'shish\"dan foydalaning yoki hamjamiyat qisqa yo\'llarini qo\'shing. Saqlagandan so\'ng Redditni qayta ishga tushiring.</string>
   <string name="morphe_finer_text_size_ai_hint">Reddit\'ning matn hajmi slayderini 85% dan 200% gacha bo\'lgan aniqroq qadamlar bilan ochadi.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Tungi rejim</string>
@@ -687,7 +693,7 @@ Eski versiyadan foydalanish uchun, Reddit ilovasini &lt;b&gt;o'chirishingiz&lt;/
   <string name="morphe_reddit_builtin_auto_dark_mode_does">Telefoningizning tungi rejimiga moslashadi yoki quyosh chiqishi va botishi vaqtida almashadi.</string>
   <string name="morphe_reddit_builtin_themes_title">Yorug\' mavzu va Tungi mavzu</string>
   <string name="morphe_reddit_builtin_themes_path">Sozlamalar &gt; Tungi rejim &gt; Yorugư mavzu / Tungi mavzu</string>
-  <string name="morphe_reddit_builtin_themes_does">Redditning ranglar mavzusini, masalan, Night yoki Midnight (AMOLED) tanlaydi.</string>
+  <string name="morphe_reddit_builtin_themes_does">Reddit\'ning rang mavzusini, masalan, Night yoki Midnight (AMOLED) mavzusini tanlaydi.</string>
   <string name="morphe_reddit_builtin_default_view_title">Standart koưrinish</string>
   <string name="morphe_reddit_builtin_default_view_path">Sozlamalar &gt; Koưrinish variantlari &gt; Standart koưrinish</string>
   <string name="morphe_reddit_builtin_default_view_does">Lentalarni katta kartochkalar yoki ixcham qatorlar koưrinishida koưrsatadi.</string>

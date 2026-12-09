@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Zima kutelezesha maelezo ya chapisho</string>
   <string name="morphe_disable_post_detail_swipe_summary">Kutelezesha pembeni katika chapisho hakufungui tena chapisho linalofuata au lililotangulia</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Onyesha maandishi ya chapisho kwenye feed</string>
+  <string name="morphe_show_post_text_in_feed_summary">Huonyesha maandishi ya chapisho la picha, nyumba ya picha na video chini ya media kwenye feed</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Mistari ya maandishi ya chapisho</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Idadi ya juu ya mistari ya maandishi ya chapisho inayonyeshwa chini ya media</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Tafuta wasifu uliofichwa</string>
   <string name="morphe_search_hidden_profiles_summary">Hufanya utafutaji wa wasifu upate machapisho ya wasifu wanaoficha machapisho au maoni yao</string>
@@ -557,7 +562,9 @@ Hii haiwezi kuzimwa ndani ya programu. Kufuta data ya programu pekee ndiko kunak
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Kumbuka maoni yaliyofupishwa</string>
   <string name="morphe_remember_collapsed_comments_summary">Maoni unayofupisha yanabaki yakiwa yamefupishwa unapofungua tena chapisho</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Ruhusu kupakua video</string>
+  <string name="morphe_allow_video_downloads_summary">Onyesha Pakua kwa video ambazo Reddit haitoi uwezo wa kupakua, kama vile video za baadhi ya subreddits na video kwenye maoni</string>
   <string name="morphe_download_all_dialog_message">Hifadhi kipengele unachokitazama pekee, au kila kipengele katika galari?</string>
   <string name="morphe_download_all_all">Zote %s</string>
   <string name="morphe_download_all_done">Vipengele %s vimehifadhiwa</string>
@@ -567,7 +574,6 @@ Hii haiwezi kuzimwa ndani ya programu. Kufuta data ya programu pekee ndiko kunak
   <string name="morphe_download_all_partial">Vimehifadhiwa %1$s kati ya vipengele %2$s</string>
   <string name="morphe_download_all_started">Inapakua vipengele %s</string>
   <string name="morphe_download_all_this_one">Hiki kimoja</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Mahali pa kupakulia</string>
   <string name="morphe_download_location_account_anonymous">Hutambuliki (hajaingia au umo katika hali ya siri)</string>
   <string name="morphe_download_location_account_current">%s (ya sasa)</string>
@@ -676,7 +682,7 @@ Ili kutumia toleo la zamani, lazima &lt;b&gt;uondoe&lt;/b&gt; Reddit na kisha us
   <string name="morphe_filters_saved">Refresh feed ili kutumia mabadiliko</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">k.m. ifanye baa ya chini ionekane, zuia video kuanza kucheza zenyewe</string>
-  <string name="morphe_settings_assistant_offtopic_note">Ninapata tu mipangilio ya kubinafsisha na kurekebisha programu ya %1$s. Jaribu kitu kama \"ficha machapisho ya matangazo\" au \"ifanye baa ionekane\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ninapata mipangilio ya kubinafsisha na kurekebisha programu ya %1$s pekee. Jaribu kitu kama \"ficha machapisho yaliyopromotiwa\" au \"fanya baa iwe ya kurembesha\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Inafungua mhariri: buruta vitufe ili kubadilisha mpangilio, gusa Ondoa ili kuficha kimoja, tumia Ongeza ili kurudisha Tafuta, Chat, Unda au Sanduku la Barua, au ongeza njia ya mkato ya jamii. Anzisha upya Reddit baada ya kuhifadhi.</string>
   <string name="morphe_finer_text_size_ai_hint">Hufungua kiderezi cha ukubwa wa maandishi cha Reddit chenye hatua ndogo zaidi kuanzia 85% hadi 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Hali ya giza</string>
@@ -687,7 +693,7 @@ Ili kutumia toleo la zamani, lazima &lt;b&gt;uondoe&lt;/b&gt; Reddit na kisha us
   <string name="morphe_reddit_builtin_auto_dark_mode_does">Hufuata hali ya giza ya simu yako au hubadilika wakati wa kuchomoza na kuzama kwa jua.</string>
   <string name="morphe_reddit_builtin_themes_title">Mandhari ya mwanga na Mandhari ya giza</string>
   <string name="morphe_reddit_builtin_themes_path">Mipangilio &gt; Hali ya giza &gt; Mandhari ya mwanga / Mandhari ya giza</string>
-  <string name="morphe_reddit_builtin_themes_does">Huchagua mandhari ya rangi ya Reddit, kama vile Usiku au Usiku wa Manane (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">Huchagua mandhari ya rangi ya Reddit, kama vile Night au Midnight (AMOLED).</string>
   <string name="morphe_reddit_builtin_default_view_title">Muonekano wa chaguo-msingi</string>
   <string name="morphe_reddit_builtin_default_view_path">Mipangilio &gt; Chaguzi za muonekano &gt; Muonekano wa chaguo-msingi</string>
   <string name="morphe_reddit_builtin_default_view_does">Huonyesha feed kama kadi kubwa au mistari fupi.</string>

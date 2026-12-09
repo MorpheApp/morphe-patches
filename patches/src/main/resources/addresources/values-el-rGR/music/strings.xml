@@ -268,6 +268,15 @@ Second \"item\" text"</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Απενεργοποίηση αυτόματων υπότιτλων</string>
   <string name="morphe_music_disable_auto_captions_summary">Οι υπότιτλοι δεν ενεργοποιούνται αυτόματα όταν ξεκινά ένα βίντεο, συμπεριλαμβανομένων των υπότιτλων που ενεργοποιεί το βίντεο εξ الاρχής</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">Εφέ κλίσης χρωμάτων</string>
+  <string name="morphe_music_gradient_effects_screen_summary">Απενεργοποίηση των φόντων με κλίση χρωμάτων του παίκτη, της καρτέλας Αρχική και των κεφαλίδων</string>
+  <string name="morphe_music_disable_player_background_gradient_title">Απενεργοποίηση κλίσης χρωμάτων φόντου παίκτη</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">Το φόντο του παίκτη είναι το χρώμα φόντου της εφαρμογής αντί για κλίση χρωμάτων από το εξώφυλλο του άλμπουμ</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">Απενεργοποίηση κλίσης χρωμάτων καρτέλας Αρχική</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">Η έγχρωμη κλίση χρωμάτων στο πάνω μέρος της καρτέλας Αρχική είναι κρυμμένη</string>
+  <string name="morphe_music_disable_header_gradient_title">Απενεργοποίηση του κλίμενου χρώματος στην κεφαλίδα λίστας αναπαραγωγής και άλμπου</string>
+  <string name="morphe_music_disable_header_gradient_summary">Το θολό εξώφυλλο και το κλίμενο χρώμα πίσω από τις κεφαλίδες λίστας αναπαραγωγής και άλμπου είναι κρυμμένα</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">Απενεργοποίηση της μείωσης έντασης ήχου</string>
   <string name="morphe_music_disable_audio_ducking_summary">Η ένταση δεν μειώνεται όταν μια άλλη εφαρμογή αναπαράγει έναν σύντομο ήχο, όπως μια ειδοποίηση</string>
@@ -415,6 +424,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_summary">Εμφανίζει τη γραμμή πλοήγησης ως μια επιπλεόμενη, στρογγυλεμένη, ημιδιαφανής κάψουλα</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Μέγεθος και στυλ γυάλινης γραμμής πλοήγησης</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Προσαρμόστε το ύψος, το πλάτος, την απόσταση των κουμπιών, τη διαφάνεια και τη φωτεινότητα του περιγράμματος της γυάλινης γραμμής πλοήγησης, με προεπισκόπηση. Τα κουμπιά που δεν χωράνε στο πλάτος της οθόνης κρύβονται</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">Γυάλινη γραμμή πλοήγησης πλήρους πλάτους</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">Εκτείνει τη γυάλινη γραμμή πλοήγησης στο πλάτος που έχει οριστεί στο μέγεθός της, τόσο πλατιά όσο ο miniplayer στο 100%, επίσης με λίγα κουμπιά</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">Στρογγυλή γυάλινη γραμμή πλοήγησης</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">Δίνει στη γυάλινη γραμμή πλοήγησης στρογγυλεμένες άκρες, αντί για γωνίες όπως ο γυάλινος ελαχιστοποιημένος παίκτης</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Θόλωμα γυαλιού</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">Πόσο θολή είναι η σελίδα πίσω από τη γυάλινη γραμμή πλοήγησης (Android 12 και μεταγενέστερα). Στο 0 η σελίδα εμφανίζεται καθαρά, και πριν από το Android 12 η σελίδα είναι καλυμμένη</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Φως γυαλιού</string>
@@ -515,6 +528,27 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"Το scrobbling συγχρονίζει αυτόματα τη χρήση του YouTube Music με το προφίλ σας στο Last.fm ή ListenBrainz.
 
 Για να διασφαλίσετε ότι το scrobbling συγχρονίζεται κατά την αναπαραγωγή στο παρασκήνιο, βεβαιωθείτε ότι η χρήση μπαταρίας της εφαρμογής YouTube Music έχει ρυθμιστεί σε \"Μη περιορισμένη\"."</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Εμφανίζει το τραγούδι που ακούτε στην κατάσταση του προφίλ χρήστη σας στο Discord</string>
+  <string name="morphe_discord_rpc_about_summary">"Το Discord Rich Presence εμφανίζει το κομμάτι που αναπαράγεται στο προφίλ σας στο Discord
+
+Εάν η εφαρμογή Discord είναι εγκατεστημένη σε αυτή τη συσκευή, εμφανίζει το κομμάτι στον λογαριασμό στον οποίο είναι συνδεδεμένη. Διαφορετικά, συνδεθείτε με τον λογαριασμό σας στο Discord
+
+Εάν το κομμάτι δεν εμφανίζεται, ενεργοποιήστε την επιλογή \"Κοινοποίηση των ανιχνευμένων δραστηριοτήτων σας με άλλους\" στις ρυθμίσεις Απορρήτου Δραστηριότητας του Discord
+
+Για να συνεχίσει να λειτουργεί κατά τη διάρκεια της αναπαραγωγής στο φόντο, ορίστε τη χρήση μπαταρίας του YouTube Music στο \"Χωρίς περιορισμούς\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Καλλιτέχνης</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Τίτλος τραγουδιού</string>
+  <string name="morphe_discord_rpc_button_label_summary">Κείμενο του κουμπιού που ανοίγει το κομμάτι</string>
+  <string name="morphe_discord_rpc_details_template_summary">Δεδομένα υποκατάστασης: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Αφαίρεση του κομματιού από το προφίλ σας όταν η αναπαραγωγή είναι σε παύση</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Καθαρισμός μεταδεδομένων</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Αφαίρεση περιττών στοιχείων όπως \"Official Video\", \"Remastered\" και \"- Topic\"</string>
+  <string name="morphe_discord_rpc_show_album_title">Εμφάνιση ονόματος άλμπου</string>
+  <string name="morphe_discord_rpc_show_album_summary">Εμφάνιση του ονόματος του άλμπου μαζί με το εξώφυλλο</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Εμφάνιση κουμπιού που ανοίγει το κομμάτι στο YouTube Music</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Εμφάνιση του écoulμένου και του εναπομένοντος χρόνου του κομματιού</string>
+  <string name="morphe_discord_rpc_state_template_summary">Υποδείγματα: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Παράλειψη κομματιών καλλιτεχνών που η κοινότητα ανέφερε ως AI</string>
@@ -1159,49 +1193,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_setup_dialog_potoken">Ο εξωτερικός πάροχος PoToken (PotHelper) δεν χρησιμοποιείται όταν η επιλογή \"Προσποίηση ροών βίντεο\" είναι ενεργοποιημένη.</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Ρύθμιση σταδιακής μετάβασης</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Το Crossfade απαιτεί το patch \'Spoof video streams\'. Κάντε ξανά patch την εφαρμογή συμπεριλαμβάνοντάς το.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">Εμφανίζει το τραγούδι που ακούτε στην κατάσταση του προφίλ χρήστη σας στο Discord</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Το Discord Rich Presence εμφανίζει το κομμάτι που αναπαράγεται στο προφίλ σας στο Discord
-
-Εάν η εφαρμογή Discord είναι εγκατεστημένη σε αυτή τη συσκευή, εμφανίζει το κομμάτι στον λογαριασμό στον οποίο είναι συνδεδεμένη. Διαφορετικά, συνδεθείτε με τον λογαριασμό σας στο Discord
-
-Εάν το κομμάτι δεν εμφανίζεται, ενεργοποιήστε την επιλογή \"Κοινοποιήστε τις ανιχνευμένες δραστηριότητές σας με άλλους\" στις ρυθμίσεις Απόρρηθου Δραστηριότητας του Discord
-
-Για να συνεχίσει να λειτουργεί κατά τη διάρκεια της αναπαραγωγής στο παρασκήνιο, ορίστε τη χρήση μπαταρίας του YouTube Music σε \"Χωρίς περιορισμούς\""</string>
-  <string name="morphe_music_discord_rpc_account_title">Λογαριασμός Discord</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">Δεν ήταν δυνατή η σύνδεση στο Discord: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Δεν ήταν δυνατή η σύνδεση στο Discord, δεν είναι εγκατεστημένος κάποιος περιηγητής ιστού</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Δεν είναι απαραίτητο, η εφαρμογή Discord σε αυτή τη συσκευή εμφανίζει το κομμάτι. Πατήστε για σύνδεση ούτως ή άλλως</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">Συνδεδεμένος ως %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Δεν είστε συνδεδεμένος. Πατήστε για σύνδεση</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">Όνομα δραστηριότητας</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Καλλιτέχνης</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Τίτλος τραγουδιού</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Ετικέτα κουμπιού</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Κείμενο του κουμπιού που ανοίγει το κομμάτι</string>
-  <string name="morphe_music_discord_rpc_details_template_title">Πρώτη γραμμή</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Υποδείγματα: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Προβολή</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Ενεργοποίηση του Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Απόκρυψη κατά την αναμονή</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Αφαίρεση του κομματιού από το προφίλ σας κατά τη διάρκεια της αναμονής της αναπαραγωγής</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Καθαρισμός μεταδεδομένων</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Αφαίρεση περιττών στοιχείων όπως \"Official Video\", \"Remastered\" και \"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Εμφάνιση ονόματος άλμπου</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Εμφάνιση του ονόματος του άλμπου μαζί με το εξώφυλλο</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Κουμπί εμφάνισης</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Εμφάνιση κουμπιού που ανοίγει το κομμάτι στο YouTube Music</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Εμφάνιση χρονικών σημείων</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Εμφάνιση του écoulμένου και του εναπομείναντος χρόνου του κομματιού</string>
-  <string name="morphe_music_discord_rpc_state_template_title">Δεύτερη γραμμή</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Υποδείγματα: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Κείμενο</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Ομαλή animation συγχρονισμένων λέξεων</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Υπογραμμίζει κάθε λέξη με μια απαλή κίνηση, λάμψη και ελαφρά ανύψωση καθώς τραγουδιέται. Απενεργοποιήστε για εξοικονόμηση μπαταρίας ή για πιο απότομη γέμισμα σε πιο αργές συσκευές</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Αναπαραγωγή στο YouTube Music</string>
   <string name="morphe_music_open_music_links_searching">Αναζήτηση στο YouTube Music</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">Μπορούν να αναπαραχθούν μόνο τα πρώτα %1$d από τα %2$d τραγούδια της λίστας αναπαραγωγής</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">Φόρτωση %1$d από %2$d τραγουδιών</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">Η λίστα αναπαραγωγής φορτώθηκε: βρέθηκαν %1$d από %2$d τραγούδια</string>
   <string name="morphe_music_open_music_links_not_found">Δεν βρέθηκε στο YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Δεν βρέθηκε σύνδεσμος Spotify, Apple Music ή Deezer</string>
   <string name="morphe_music_background_audio_video_search_title">Αναζήτηση στο παρασκήνιο</string>

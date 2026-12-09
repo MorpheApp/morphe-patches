@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Отключить смахивание в открытом посте</string>
   <string name="morphe_disable_post_detail_swipe_summary">Смахивание в стороны внутри поста больше не открывает следующий или предыдущий пост</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Показывать текст поста в ленте</string>
+  <string name="morphe_show_post_text_in_feed_summary">Показывает текст постов с изображениями, галереями и видео под медиафайлами в лентах</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Строки текста поста</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Максимальное количество строк текста поста, отображаемых под медиафайлами</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Поиск скрытых профилей</string>
   <string name="morphe_search_hidden_profiles_summary">Позволяет поиску по профилям находить посты пользователей, которые скрывают свои публикации или комментарии</string>
@@ -557,7 +562,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Запоминать свёрнутые комментарии</string>
   <string name="morphe_remember_collapsed_comments_summary">Свёрнутые комментарии остаются свёрнутыми при повторном открытии поста</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Разрешить загрузку видео</string>
+  <string name="morphe_allow_video_downloads_summary">Показывать кнопку «Загрузить» для видео, для которых Reddit не предоставляет возможности загрузки, например, для видео в некоторых сабреддитах и видео в комментариях</string>
   <string name="morphe_download_all_dialog_message">Сохранить только текущий объект или все объекты из галереи?</string>
   <string name="morphe_download_all_all">Все %s</string>
   <string name="morphe_download_all_done">Сохранено объектов: %s</string>
@@ -567,7 +574,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">Сохранено %1$s из %2$s объектов</string>
   <string name="morphe_download_all_started">Загрузка объектов: %s</string>
   <string name="morphe_download_all_this_one">Только этот</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Папка для загрузки</string>
   <string name="morphe_download_location_account_anonymous">Анонимный (не авторизован или инкогнито)</string>
   <string name="morphe_download_location_account_current">%s (текущий)</string>
@@ -687,7 +693,7 @@ Second \"item\" text"</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_does">Следует настройкам темного режима вашего телефона или переключается на рассвете и закате.</string>
   <string name="morphe_reddit_builtin_themes_title">Светлая и темная темы</string>
   <string name="morphe_reddit_builtin_themes_path">Настройки &gt; Темный режим &gt; Светлая тема / Темная тема</string>
-  <string name="morphe_reddit_builtin_themes_does">Выбирает цветовую тему Reddit, например, Ночную или Полуночную (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">Выбирает цветовую тему Reddit, например, Night или Midnight (AMOLED).</string>
   <string name="morphe_reddit_builtin_default_view_title">Вид по умолчанию</string>
   <string name="morphe_reddit_builtin_default_view_path">Настройки &gt; Параметры вида &gt; Вид по умолчанию</string>
   <string name="morphe_reddit_builtin_default_view_does">Отображает ленты в виде больших карточек или компактных строк.</string>

@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">投稿詳細のスワイプを無効にする</string>
   <string name="morphe_disable_post_detail_swipe_summary">投稿内で横にスワイプしても、次または前の投稿は開かなくなります</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">フィードに投稿テキストを表示</string>
+  <string name="morphe_show_post_text_in_feed_summary">フィード内のメディアの下に、画像、ギャラリー、動画投稿のテキストを表示します</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">投稿テキストの行数</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">メディアの下に表示される投稿テキストの最大行数</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">非公開プロフィールの検索</string>
   <string name="morphe_search_hidden_profiles_summary">投稿やコメントを非表示にしているプロフィールの投稿を、プロフィール検索で見つけられるようにします</string>
@@ -557,7 +562,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">閉じたコメントを記憶</string>
   <string name="morphe_remember_collapsed_comments_summary">閉じたコメントを記憶し、再度投稿を開いたときに閉じた状態で表示します</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">ビデオのダウンロードを許可する</string>
+  <string name="morphe_allow_video_downloads_summary">一部のサブレディットのビデオやコメント内のビデオなど、Redditがダウンロードを提供していないビデオに対して「ダウンロード」を表示します</string>
   <string name="morphe_download_all_dialog_message">表示中のアイテムのみを保存しますか？それともギャラリー内のすべてのアイテムを保存しますか？</string>
   <string name="morphe_download_all_all">すべての %s</string>
   <string name="morphe_download_all_done">%s 個のアイテムを保存しました</string>
@@ -567,7 +574,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">%2$s 個のアイテム中 %1$s 個を保存しました</string>
   <string name="morphe_download_all_started">%s 個のアイテムをダウンロード中</string>
   <string name="morphe_download_all_this_one">これのみ</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">ダウンロード先</string>
   <string name="morphe_download_location_account_anonymous">匿名（ログアウトまたはシークレットモード）</string>
   <string name="morphe_download_location_account_current">%s (現在)</string>
@@ -676,7 +682,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">変更を適用するにはフィードを更新してください</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">例：ボトムバーを透過させる、ビデオの自動再生を停止するなど</string>
-  <string name="morphe_settings_assistant_offtopic_note">%1$sアプリのカスタマイズや改造に関する設定のみを検索しています。「プロモーション投稿を非表示にする」や「バーを透過させる」などを試してください。</string>
+  <string name="morphe_settings_assistant_offtopic_note">%1$sアプリをカスタマイズして改造するための設定しか見つかりませんでした。「プロモーション投稿を非表示にする」や「バーを透過させる」などの内容を試してください。</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">エディタを開きます。ボタンをドラッグして並べ替え、「削除」をタップして非表示にし、「追加」を使用して検索、チャット、作成、受信トレイを戻すか、コミュニティのショートカットを追加します。保存後、Redditを再起動してください。</string>
   <string name="morphe_finer_text_size_ai_hint">85%から200%まで、より細かなステップで調整可能なRedditのテキストサイズスライダーを開きます。</string>
   <string name="morphe_reddit_builtin_dark_mode_title">ダークモード</string>
@@ -687,7 +693,7 @@ Second \"item\" text"</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_does">スマートフォンのダークモード設定に従うか、日の出と日の入りに合わせて切り替わります。</string>
   <string name="morphe_reddit_builtin_themes_title">ライトテーマとダークテーマ</string>
   <string name="morphe_reddit_builtin_themes_path">設定 &gt; ダークモード &gt; ライトテーマ / ダークテーマ</string>
-  <string name="morphe_reddit_builtin_themes_does">NightやMidnight (AMOLED)など、Redditの配色テーマを選択します。</string>
+  <string name="morphe_reddit_builtin_themes_does">ナイトやミッドナイト (AMOLED) など、Redditのカラーテーマを選択します。</string>
   <string name="morphe_reddit_builtin_default_view_title">デフォルトのビュー</string>
   <string name="morphe_reddit_builtin_default_view_path">設定 &gt; 表示オプション &gt; デフォルトのビュー</string>
   <string name="morphe_reddit_builtin_default_view_does">フィードを大きなカード形式またはコンパクトな行形式で表示します。</string>

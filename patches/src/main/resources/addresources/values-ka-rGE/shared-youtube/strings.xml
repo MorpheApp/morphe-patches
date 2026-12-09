@@ -548,4 +548,25 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_videos">ვიდეოები</string>
   <string name="morphe_vote_downvote">დაბოროტება</string>
   <string name="morphe_vote_upvote">გაბოროტება</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">ჩართეთ Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_account_title">Discord-ის ანგარიში</string>
+  <string name="morphe_discord_rpc_account_login_failed">Discord-ში ავტორიზაცია ვერ მოხერხდა: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Discord-ში ავტორიზაცია ვერ მოხერხდა, ვებბრაუზერი არ არის დაინსტალირებული</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">არ არის საჭირო, ამ მოწყობილობაზე Discord-ის აპლიკაცია აჩვენებს თქვენს აქტივობას. ავტორიზაციისთვის დააჭირეთ აქ</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">ავტორიზებულია როგორც %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">არ არის ავტორიზებული. ავტორიზაციისთვის დააჭირეთ აქ</string>
+  <string name="morphe_discord_rpc_account_log_out">გასვლა</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">გასვლა შესრულდა</string>
+  <string name="morphe_discord_rpc_activity_name_title">აქტივობის სახელი</string>
+  <string name="morphe_discord_rpc_button_label_title">ღილაკის წარწერა</string>
+  <string name="morphe_discord_rpc_details_template_title">პირველი ხაზი</string>
+  <string name="morphe_discord_rpc_display_category_title">ჩვენება</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">დამალე პაუზის დროს</string>
+  <string name="morphe_discord_rpc_show_buttons_title">ღილაკის ჩვენება</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">დროის აღნიშვნების ჩვენება</string>
+  <string name="morphe_discord_rpc_state_template_title">მეორე ხაზი</string>
+  <string name="morphe_discord_rpc_templates_category_title">ტექსტი</string>
 </resources>

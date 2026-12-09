@@ -268,6 +268,15 @@ Hvis du sætter crossfade på pause for at se en musikvideo, kan nogle videoer f
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Deaktivér auto-billedtekster</string>
   <string name="morphe_music_disable_auto_captions_summary">Undertekster aktiveres ikke automatisk, når en video starter, herunder undertekster, som videoen aktiverer som standard</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">Gradienteffekter</string>
+  <string name="morphe_music_gradient_effects_screen_summary">Deaktiver gradientbaggrunde for afspilleren, Hjem-fanen og overskrifterne</string>
+  <string name="morphe_music_disable_player_background_gradient_title">Deaktiver gradientbaggrund for afspiller</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">Afspillerens baggrund er appens baggrundsfarve i stedet for en gradient af albumcoverets farver</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">Deaktiver gradient for Hjem-fane</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">Den farvede gradient øverst på Hjem-fanen skjules</string>
+  <string name="morphe_music_disable_header_gradient_title">Deaktiver gradient i overskrift for spilleliste og album</string>
+  <string name="morphe_music_disable_header_gradient_summary">Det slørede coverbillede og gradienten bag overskrifter for spilleliste og album skjules</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">Deaktivér audio ducking</string>
   <string name="morphe_music_disable_audio_ducking_summary">Lydstyrken sænkes ikke, når en anden app afspiller en kort lyd, såsom en meddelelse</string>
@@ -415,6 +424,10 @@ Hvis du sætter crossfade på pause for at se en musikvideo, kan nogle videoer f
   <string name="morphe_music_navigation_bar_glass_summary">Viser navigationsbjælken som en flydende, afrundet, gennemsigtig kapsel</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Glass-navigationslinjens størrelse og stil</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Juster højden, bredden, knapafstanden, gennemsigtigheden og kanten af glass-navigationslinjen med en forhåndsvisning. Knapper, der ikke passer i skærmens bredde, skjules</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">Glasnavigationsbjælke i fuld bredde</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">Strækker glasnavigationsbjælken til den bredde, der er indstillet i dens størrelse, lige så bred som miniplayeren ved 100 %, også med få knapper</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">Rund glasnavigationsbjælke</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">Giver den gennemsigtige navigationslinje runde ender i stedet for hjørner som i miniplayeren</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Glass-sløring</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">Hvor meget siden bag den gennemsigtige navigationslinje er sløret (Android 12 og nyere). Ved 0 vises siden skarpt, og før Android 12 er siden dækket</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Lyst glas</string>
@@ -515,6 +528,27 @@ Hvis du sætter crossfade på pause for at se en musikvideo, kan nogle videoer f
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling synkroniserer automatisk din YouTube Music-brug med din Last.fm- eller ListenBrainz-profil
 
 For at sikre, at scrobbling synkroniseres under afspilning i baggrunden, skal du sikre dig, at YouTube Musics app-batteriforbrug er indstillet til \"Ubegrænset\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Viser den sang, du lytter til, på din Discord-brugerprofilstatus</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence viser det afspillede nummer på din Discord-profil
+
+Hvis Discord-appen er installeret på denne enhed, vises nummeret på den konto, der er logget ind på. Log ellers ind med din Discord-konto
+
+Hvis nummeret ikke vises, skal du slå \"Del dine registrerede aktiviteter med andre\" til i privatlivsindstillingerne for aktivitet i Discord
+
+For at holde det kørende under afspilning i baggrunden skal batteriforbruget for YouTube Music indstilles til \"Ubegrænset\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Kunstner</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Sangtitel</string>
+  <string name="morphe_discord_rpc_button_label_summary">Tekst på knappen, der åbner nummeret</string>
+  <string name="morphe_discord_rpc_details_template_summary">Pladsholdere: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Fjern nummeret fra din profil, mens afspilningen er sat på pause</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Ryd op i metadata</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Fjern rod såsom \"Official Video\", \"Remastered\" og \"- Topic\"</string>
+  <string name="morphe_discord_rpc_show_album_title">Vis albumnavn</string>
+  <string name="morphe_discord_rpc_show_album_summary">Vis albumnavnet sammen med coverbilledet</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Vis en knap, der åbner nummeret i YouTube Music</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Vis forløbet og resterende tid for nummeret</string>
+  <string name="morphe_discord_rpc_state_template_summary">Pladsholdere: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Spring numre over fra kunstnere, som fællesskabet har rapporteret som AI</string>
@@ -1159,49 +1193,18 @@ Aktivering af crossfade ændrer disse indstillinger for dig. Appen genstarter, n
   <string name="morphe_music_crossfade_setup_dialog_potoken">Den eksterne PoToken-udbyder (PotHelper) bruges ikke, mens \"Spoof video streams\" er aktiveret.</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Opsæt crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade kræver patchen \'Spoof video streams\'. Patch appen igen med denne inkluderet.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">Viser den sang, du lytter til, på din Discord-brugerprofilstatus</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence viser det afspillede nummer på din Discord-profil
-
-Hvis Discord-appen er installeret på denne enhed, vises nummeret på den konto, der er logget ind på. Log ellers ind med din Discord-konto
-
-Hvis nummeret ikke vises, skal du slå \"Del dine registrerede aktiviteter med andre\" til i privatlivsindstillingerne for aktiviteter i Discord
-
-For at holde det kørende under afspilning i baggrunden skal batteriforbruget for YouTube Music indstilles til \"Ubegrænset\""</string>
-  <string name="morphe_music_discord_rpc_account_title">Discord-konto</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">Kunne ikke logge inn på Discord: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Kunne ikke logge inn på Discord, ingen nettleser er installert</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Ikke nødvendig, Discord-appen på denne enheten viser sporet. Trykk for å logge inn uansett</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">Logget inn som %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Ikke logget inn. Trykk for å logge inn</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">Aktivitetsnavn</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Kunstner</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Sangtitel</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Knaptekst</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Tekst på knappen, der åbner nummeret</string>
-  <string name="morphe_music_discord_rpc_details_template_title">Første linje</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Pladsholdere: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Skærm</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Aktiver Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Skjul når pauset</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Fjern sporet fra din profil, mens afspilningen er pauset</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Ryd op i metadata</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Fjern rod såsom \"Official Video\", \"Remastered\" og \"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Vis albumnavn</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Vis albumnavnet sammen med coverbilledet</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Vis knap</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Vis en knap, der åbner sporet i YouTube Music</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Vis tidsstempler</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Vis den forløbne og resterende tid for nummeret</string>
-  <string name="morphe_music_discord_rpc_state_template_title">Anden linje</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Pladsholdere: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Tekst</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Animer synkroniserede ord jævnt</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Fremhæver hvert ord med en blød fejning, glød og et let løft, mens det bliver sunget. Slå fra for at spare batteri eller for en skarp udfyldning på langsommere enheder</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Afspil på YouTube Music</string>
   <string name="morphe_music_open_music_links_searching">Søger på YouTube Music</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">Kun de første %1$d ud af %2$d sange på playlisten kan afspilles</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">%1$d ud af %2$d sange indlæst</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">Playlist indlæst: %1$d ud af %2$d sange fundet</string>
   <string name="morphe_music_open_music_links_not_found">Ikke fundet på YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Intet Spotify-, Apple Music- eller Deezer-link fundet</string>
   <string name="morphe_music_background_audio_video_search_title">Søg i baggrunden</string>

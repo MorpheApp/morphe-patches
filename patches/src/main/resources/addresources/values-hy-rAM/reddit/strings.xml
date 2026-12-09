@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Անջատել հրապարակման մանրամասների սահումը</string>
   <string name="morphe_disable_post_detail_swipe_summary">Հրապարակման մեջ կողմնակի սահումն այլևս չի բացի հաջորդ կամ նախորդ հրապարակումը</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Ցուցադրել գրառման տեքստը ленտայում</string>
+  <string name="morphe_show_post_text_in_feed_summary">Ցուցադրում է նկարների, պատկերասրահների և տեսանյութերի գրառումների տեքստը մեդիայի ներքևում լենտաներում</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Գրառման տեքստի տողերը</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Մեդիայի ներքևում ցուցադրվող գրառման տեքստի տողերի առավելագույն քանակը</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Փնտրել թաքցված պրոֆիլները</string>
   <string name="morphe_search_hidden_profiles_summary">Թույլ է տալիս պրոֆիլների որոնման ժամանակ գտնել այն պրոֆիլների գրառումները, որոնք թաքցնում են իրենց գրառումները կամ մեկնաբանությունները</string>
@@ -557,7 +562,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Հիշել փակված մեկնաբանությունները</string>
   <string name="morphe_remember_collapsed_comments_summary">Ձեր փակած մեկնաբանությունները կմնան փակ, երբ նորից բացեք հրապարակումը</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Թույլատրել տեսանյութերի ներբեռնումը</string>
+  <string name="morphe_allow_video_downloads_summary">Ցույց տալ «Ներբեռնել» տարբերակը այն տեսանյութերի համար, որոնց համար Reddit-ը ներբեռնում չի առաջարկում, օրինակ՝ որոշ subreddits-ների տեսանյութերի և մեկնաբանություններում տեղադրված տեսանյութերի համար</string>
   <string name="morphe_download_all_dialog_message">Պահպանե՞լ միայն դիտվող տարրը, թե՞ պատկերասրահի բոլոր տարրերը։</string>
   <string name="morphe_download_all_all">Բոլոր %s-երը</string>
   <string name="morphe_download_all_done">%s տարր պահպանված է</string>
@@ -567,7 +574,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">Պահպանված է %1$s-ը %2$s տարրերից</string>
   <string name="morphe_download_all_started">Ներբեռնվում է %s տարր</string>
   <string name="morphe_download_all_this_one">Միայն սա</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Ներբեռնման վայրը</string>
   <string name="morphe_download_location_account_anonymous">Անանուն (դուրս է եկել կամ ինկոգնիտո ռեժիմում)</string>
   <string name="morphe_download_location_account_current">%s (ընթացիկ)</string>
@@ -676,7 +682,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">Թարմացրեք ленտան՝ փոփոխությունները կիրառելու համար</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">օր. դարձրեք ներքևի զուգնիշը թափանցիկ, կանգնեցրեք տեսանյութերի ավտոմատ միացումը</string>
-  <string name="morphe_settings_assistant_offtopic_note">Ես գտնում եմ միայն %1$s հավելվածը հարմարեցնելու և մոդիֆիկացնելու կարգավորումներ: Փորձեք օրինակ՝ \"թաքցնել գովազդային հրապարակումները\" կամ \"դարձնել զուգնիշը թափանցիկ\":</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ես գտնում եմ միայն %1$s հավելվածի հարմարեցման և մոդիֆիկացման կարգավորումներ: Փորձեք օրինակ \"թաքցնել գովազդային գրառումները\" կամ \"դարձնել զողովը թափանցիկ\":</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Բացում է խմբագրիչը. քաշեք կոճ botãoները՝ հերթականությունը փոխելու համար, սեղմեք «Հեռացնել»՝ մեկը թաքցնելու, օգտագործեք «Ավելացնել»՝ Search, Chat, Create կամ Inbox-ը վերադարձնելու կամ համայնքի կապի հապարակում ավելացնելու համար: Պահպանելուց հետո վերագործարկեք Reddit-ը:</string>
   <string name="morphe_finer_text_size_ai_hint">Բացում է Reddit-ի տեքստի չափսի սահիչը՝ ավելի մանր քայլերով՝ 85%-ից մինչև 200%:</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Մութ ռեժիմ</string>
@@ -687,7 +693,7 @@ Second \"item\" text"</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_does">Հետևում է ձեր հեռախոսի մութ ռեժիմին կամ փոխվում է արևի throughout և մայրման ժամանակ:</string>
   <string name="morphe_reddit_builtin_themes_title">Լուսավոր թեման և Մութ թեման</string>
   <string name="morphe_reddit_builtin_themes_path">Կարգավորումներ &gt; Մութ ռեժիմ &gt; Լուսավոր թեմա / Մութ թեմա</string>
-  <string name="morphe_reddit_builtin_themes_does">Ընտրում է Reddit-ի գույների թեման, օրինակ՝ Night կամ Midnight (AMOLED):</string>
+  <string name="morphe_reddit_builtin_themes_does">Ընտրում է Reddit-ի գունային թեման, օրինակ՝ Night կամ Midnight (AMOLED):</string>
   <string name="morphe_reddit_builtin_default_view_title">Լռելյայն տեսք</string>
   <string name="morphe_reddit_builtin_default_view_path">Կարգավորումներ &gt; Տեսքի տարբերակներ &gt; Լռելյայն տեսք</string>
   <string name="morphe_reddit_builtin_default_view_does">Ցուցադրում է լրահոսերը մեծ քարտերի կամ կոմպակտ տողերի տեսքով:</string>

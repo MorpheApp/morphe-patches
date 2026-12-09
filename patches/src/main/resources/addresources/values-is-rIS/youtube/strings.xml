@@ -122,6 +122,23 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Snýr við aðgerðum ýtt og ýtt-og-haldið á hnappinum \'Afrita hlekk á myndskeið\'</string>
   <string name="morphe_share_copy_link_button_success">Hlekkur afritaður á klippiborðið</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Hlekkur með tímamerki afritaður á klippiborðið</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Sýnir myndskeiðið sem þú ert að horfa á í stöðu notandaprófíls þíns á Discord</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence sýnir myndskeiðið sem spilast er á Discord-prófílnum þínum
+
+Ef Discord-appið er uppsett á þessu tæki sýnir það myndskeiðið á því reikningi sem er skráð inn. Að contrário, skráðu þig inn með Discord-reikninginn þinn
+
+Ef myndskeiðið birtist ekki, sláðu á \"Share your detected activities with others\" í Activity Privacy stillingum Discord
+
+Til að halda þessu virku við spilun í bakgrunni, stilltu rafhlutunotkun YouTube á \"Unrestricted\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Hefna rásar</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Titill myndskeiðs</string>
+  <string name="morphe_discord_rpc_button_label_summary">Texti hnappsins sem opnar myndskeiðið</string>
+  <string name="morphe_discord_rpc_details_template_summary">Staðgötur: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Fjarlæg myndbandið af prófílnum þegar spilunin er stöðvuð</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Sýna hnapp sem opnar myndbandið í YouTube</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Sýna liðinn og eftirstandandi tíma myndbandsins</string>
+  <string name="morphe_discord_rpc_state_template_summary">Plásshaldar: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Slökkva á að sleppa kafla með tvísmelli</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Slökkva á tvísmelli með tveimur fingrum sem sleppir köflum, en það gæti óvart virkjast með einum fingri</string>
@@ -344,6 +361,37 @@ Athugið: Virkar ekki alltaf í beinum streymum"</string>
   <!-- interaction.playlistpanel.playlistPanelButtonPatch -->
   <string name="morphe_playlist_panel_button_title">Sýna Spilunarlista-hnappinn</string>
   <string name="morphe_playlist_panel_button_summary">Snerta til að opna spilunarlistapanninn. Sýnt aðeins þegar spilunarlisti er í gangi</string>
+  <!-- interaction.playlistcleanup.playlistCleanupPatch -->
+  <string name="morphe_playlist_cleanup_title">Sýna hreinsun spilunalista</string>
+  <string name="morphe_playlist_cleanup_summary">Bætir valmuni við valmyndir spilunalistanna þinna sem fjarlægir mörgum myndblendum úr spilunalista í einu</string>
+  <string name="morphe_playlist_cleanup_menu_item">Hreinsa spilunalista</string>
+  <string name="morphe_playlist_cleanup_open_title">Hreinsa spilunalista</string>
+  <string name="morphe_playlist_cleanup_open_summary">Veldu einn af spilunalistunum þínum, eins og Horfa síðar, og fjarlæg mörgum myndblendum úr honum í einu</string>
+  <string name="morphe_playlist_cleanup_choose">Veldu spilunarlista</string>
+  <string name="morphe_playlist_cleanup_loading_playlists">Hleður spilunarlistum þínum…</string>
+  <string name="morphe_playlist_cleanup_load_playlists_failed">Gat ekki hlaðið spilunarlistum þínum</string>
+  <string name="morphe_playlist_cleanup_not_logged_in">Skráðu þig inn til að hreinsa spilunarlista þína</string>
+  <string name="morphe_playlist_cleanup_not_editable">Aðeins hægt er að hreinsa eigna spilunarlista</string>
+  <string name="morphe_playlist_cleanup_message">%1$s hefur %2$s myndbönd. Fyrst og síðast vísar til röðunar sem sýnd er á spilunarlistasíðunni.</string>
+  <string name="morphe_playlist_cleanup_keep_first">Hald því fyrsta myndbandinu, fjarlægðu önnur</string>
+  <string name="morphe_playlist_cleanup_keep_number">Fjöldi myndbanda til að halda:</string>
+  <string name="morphe_playlist_cleanup_keep_last">Hald því síðasta myndskeiðunum, fjarlægðu önnur</string>
+  <string name="morphe_playlist_cleanup_remove_watched">Fjarlægja horfin myndskeið</string>
+  <string name="morphe_playlist_cleanup_remove_watched_number">Horft á að minnsta kosti þetta hlutfall af myndskeiðinu:</string>
+  <string name="morphe_playlist_cleanup_remove_unavailable">Fjarlægja einkalég og eyðileg myndskeið</string>
+  <string name="morphe_playlist_cleanup_remove_shorts">Fjarlægja Shorts</string>
+  <string name="morphe_playlist_cleanup_remove_all">Fjarlægja öll myndskeið</string>
+  <string name="morphe_playlist_cleanup_preview">Fjarlægir %1$s af %2$s myndböndum</string>
+  <string name="morphe_playlist_cleanup_remove">Fjarlægja</string>
+  <string name="morphe_playlist_cleanup_confirm">Fjarlæg %1$s af %2$s myndböndum úr %3$s? Þetta má ekki taka aftur.</string>
+  <string name="morphe_playlist_cleanup_progress">Fjarlægt %1$s af %2$s myndböndum</string>
+  <string name="morphe_playlist_cleanup_stop">Stöðva</string>
+  <string name="morphe_playlist_cleanup_done">Fjarlægt %s myndböndum. Endurnýrtu spilunarlistann til að sjá breytingarnar</string>
+  <string name="morphe_playlist_cleanup_loading">Hleður spilunarlista…</string>
+  <string name="morphe_playlist_cleanup_load_failed">Gat ekki hlaðið öllum spilunarlistanum</string>
+  <string name="morphe_playlist_cleanup_empty">Þessi spilunarlisti hefur engin myndbönd</string>
+  <string name="morphe_playlist_cleanup_nothing">Engin myndbönd samsvara</string>
+  <string name="morphe_playlist_cleanup_running">Hreinsun spilunalista er þegar í gangi</string>
   <!-- interaction.playlistsearch.playlistSearchPatch -->
   <string name="morphe_playlist_search_title">Leita í spilunarlista</string>
   <string name="morphe_playlist_search_summary">Bætir við öðrum leitarhnappi á spilunarlistasíðum til að leita aðeins í þeim spilunarlista</string>
@@ -975,7 +1023,7 @@ Myndskeið eru beðin um með stuttu forskeyti af dulkóðuðu myndskeiðsauðke
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">Heimaflipi</string>
   <string name="morphe_dearrow_titles_icon_title">Sýna DeArrow-táknið</string>
-  <string name="morphe_dearrow_titles_icon_summary">Sýnir DeArrow tákninu á titlum myndbanda með titla eða þumblínustelu sem safnað er með almenningi. Ýttu á táknið til að sýna upprunalegan titla og þumblínu</string>
+  <string name="morphe_dearrow_titles_icon_summary">Sýnir DeArrow tákn á titlum myndbanda með titli eða thumbnail sem safnað er frá fjöldanum, eða thumbnail sem er tekið úr myndbandinu. Ýttu á táknið til að sýna upprunalegan titil og thumbnail</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Þú-flipi</string>
   <string name="morphe_dearrow_titles_player_title">Spilunarlistar &amp; tillögur spilara</string>
@@ -1107,6 +1155,10 @@ Bílaútlit
   <string name="morphe_disable_fullscreen_ambient_mode_title">Slökkva á umhverfisstillingu í fullskjá</string>
   <string name="morphe_enhanced_ambient_mode_title">Uppbætt Ambient-stilling</string>
   <string name="morphe_enhanced_ambient_mode_summary">Lýsir upp allri horfunsíðunni og svörtum ramma með litum myndbandsins í stað Ambient-stillingar</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_title">Rafsparnaður</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_1">Slökkt</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_2">Jafnvægi</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_3">Hámarkaður</string>
   <string name="morphe_enhanced_ambient_mode_blur_title">Óskýrleiki ljóss</string>
   <string name="morphe_enhanced_ambient_mode_blur_summary">Hversu mikið ljósið við hliðina á myndbandinu er óskýrt. Með 0 varðveitir það lögun myndbandsins</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_title">Tíma dökknunar</string>
@@ -1197,6 +1249,10 @@ Stillingar → Spilun (eða Sjálfvirk spilun) → Sjálfvirk spilun næsta mynd
           This button usually appears in the Home feed for refreshing the feed. -->
   <string name="morphe_hide_latest_videos_button_title">Fela hnappinn „Nýjustu myndbönd“</string>
   <string name="morphe_hide_latest_videos_button_summary">Felur bláa borðann „Nýjustu myndbönd“ sem birtist efst í heimastreymi</string>
+  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
+          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
+  <string name="morphe_hide_live_chat_replay_button_title">Fela hnappinn \'Endursending lifandi spjalls\'</string>
+  <string name="morphe_hide_live_chat_replay_button_summary">Felur hnappinn fyrir endurspilun spjallsins í fullskjá</string>
   <string name="morphe_hide_live_streams_title">Fela beint streymi</string>
   <string name="morphe_hide_live_streams_summary">Felur myndbönd sem eru í beinni núna á forsíðu og í leitarniðurstöðum</string>
   <string name="morphe_hide_medical_panels_title">Fela lækningaspjöld</string>
@@ -1331,6 +1387,7 @@ Stillingar → Spilun (eða Sjálfvirk spilun) → Sjálfvirk spilun næsta mynd
   <string name="morphe_hide_news_menu_title">Fela valmynd Frétta</string>
   <string name="morphe_hide_playables_menu_title">Fela valmynd Spilanlegs efnis</string>
   <string name="morphe_hide_podcasts_menu_title">Fela valmynd Hlaðvarpa</string>
+  <string name="morphe_hide_posts_menu_title">Fela valmynd færslna</string>
   <string name="morphe_hide_privacy_tos_footer_title">Fela lagalega og persónuverndarfótnótu</string>
   <string name="morphe_hide_shopping_menu_title">Fela valmynd Verslunar</string>
   <string name="morphe_hide_sports_menu_title">Fela valmynd Íþrótta</string>
@@ -1470,16 +1527,16 @@ Takmarkanir:
   <string name="morphe_hide_live_chat_donators_bar_title">Fela stiku yfir styrktaraðila</string>
   <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Fela gjafahreyfingu og spjöld</string>
   <string name="morphe_hide_live_chat_gift_button_title">Fela gjafahnappinn</string>
-  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
-          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
-  <string name="morphe_hide_live_chat_replay_button_title">Fela hnappinn \'Endursending lifandi spjalls\'</string>
-  <string name="morphe_hide_live_chat_replay_button_summary">Felur hnappinn fyrir endurspilun spjallsins í fullskjá</string>
   <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Fela hnapp til að skruna niður</string>
   <string name="morphe_hide_live_chat_timed_reactions_title">Fela tímasettar viðbrögð</string>
   <string name="morphe_hide_live_chat_timed_reactions_summary">Felur hnappinn sem gerir notendum kleift að bregðast við með emojium í beinu spjalli</string>
   <string name="morphe_hide_live_chat_tooltips_title">Fela tólumál</string>
   <string name="morphe_hide_live_chat_tooltips_summary">Felur sprettiglugga sem birtast nálægt spjallstikunni, eins og tilkynningu um spjall eingöngu fyrir áskrifendur</string>
   <string name="morphe_hide_live_chat_top_fans_button_title">Fela hnappinn \'Bestu aðhyarlar\'</string>
+  <!-- 'All messages' and 'Top messages' should be translated using the same localized wording YouTube displays
+          for the live chat filter options in the menu at the top of the live chat. -->
+  <string name="morphe_show_live_chat_all_messages_title">Sýna \"öll skilaboð\"</string>
+  <string name="morphe_show_live_chat_all_messages_summary">Beinspjall opnast með \"öll skilaboð\" í stað \"top skilaboð\"</string>
   <string name="morphe_post_buttons_screen_summary">Veldu uppsetningu hnappa neðan við færslur samfélagsins og hvaða hnappa skal fela</string>
   <string name="morphe_hide_post_comments_preview_title">Fela forskoðun athugasemda</string>
   <string name="morphe_hide_post_comments_preview_summary">Felur forskoðun athugasemda undir færslum</string>

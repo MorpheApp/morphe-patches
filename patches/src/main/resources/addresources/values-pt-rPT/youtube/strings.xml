@@ -122,6 +122,23 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Inverte as ações de tocar e de tocar e manter do botão \'Copiar link do vídeo\'</string>
   <string name="morphe_share_copy_link_button_success">Link copiado para a área de transferência</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Link com timestamp copiado para a área de transferência</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Mostra o vídeo que você está assistindo no status do seu perfil de usuário do Discord</string>
+  <string name="morphe_discord_rpc_about_summary">"O Discord Rich Presence mostra o vídeo em reprodução no seu perfil do Discord
+
+Se o aplicativo do Discord estiver instalado neste dispositivo, ele mostrará o vídeo na conta na qual está logado. Caso contrário, faça login com sua conta do Discord
+
+Se o vídeo não aparecer, ative \"Compartilhar suas atividades detectadas com outros\" nas configurações de Privacidade de Atividade do Discord
+
+Para manter o funcionamento durante a reprodução em segundo plano, defina o uso da bateria do YouTube como \"Sem restrições\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Nome do canal</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Título do vídeo</string>
+  <string name="morphe_discord_rpc_button_label_summary">Texto do botão que abre o vídeo</string>
+  <string name="morphe_discord_rpc_details_template_summary">Espaços reservados: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Remova o vídeo do seu perfil enquanto a reprodução estiver pausada</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Mostre um botão que abre o vídeo no YouTube</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Mostre o tempo decorrido e o tempo restante do vídeo</string>
+  <string name="morphe_discord_rpc_state_template_summary">Espaços reservados: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Desativar salto de capítulo com toque duplo</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Desativa o gesto de toque duplo com dois dedos que salta capítulos, o que pode ser acionado acidentalmente com um dedo</string>
@@ -344,6 +361,37 @@ Informação: Pode não funcionar em transmissões em direto"</string>
   <!-- interaction.playlistpanel.playlistPanelButtonPatch -->
   <string name="morphe_playlist_panel_button_title">Botão Mostrar Playlist</string>
   <string name="morphe_playlist_panel_button_summary">Toque para abrir o painel da playlist. Exibido apenas ao reproduzir uma playlist</string>
+  <!-- interaction.playlistcleanup.playlistCleanupPatch -->
+  <string name="morphe_playlist_cleanup_title">Mostrar limpeza de playlist</string>
+  <string name="morphe_playlist_cleanup_summary">Adiciona um item aos menus de suas playlists que remove muitos vídeos da playlist de uma vez</string>
+  <string name="morphe_playlist_cleanup_menu_item">Limpar playlist</string>
+  <string name="morphe_playlist_cleanup_open_title">Limpar uma playlist</string>
+  <string name="morphe_playlist_cleanup_open_summary">Escolha uma de suas playlists, como \"Assistir mais tarde\", e remova muitos de seus vídeos de uma vez</string>
+  <string name="morphe_playlist_cleanup_choose">Escolha uma playlist</string>
+  <string name="morphe_playlist_cleanup_loading_playlists">Carregando as suas playlists…</string>
+  <string name="morphe_playlist_cleanup_load_playlists_failed">Não foi possível carregar as suas playlists</string>
+  <string name="morphe_playlist_cleanup_not_logged_in">Inicie sessão para limpar as suas playlists</string>
+  <string name="morphe_playlist_cleanup_not_editable">Apenas as suas próprias playlists podem ser limpas</string>
+  <string name="morphe_playlist_cleanup_message">%1$s tem %2$s vídeos. O primeiro e o último referem-se à ordem mostrada na página da playlist.</string>
+  <string name="morphe_playlist_cleanup_keep_first">Manter os primeiros vídeos, remover o resto</string>
+  <string name="morphe_playlist_cleanup_keep_number">Número de vídeos a manter:</string>
+  <string name="morphe_playlist_cleanup_keep_last">Manter os últimos vídeos, remover o resto</string>
+  <string name="morphe_playlist_cleanup_remove_watched">Remover vídeos assistidos</string>
+  <string name="morphe_playlist_cleanup_remove_watched_number">Assistiu a pelo menos esta porcentagem do vídeo:</string>
+  <string name="morphe_playlist_cleanup_remove_unavailable">Remover vídeos privados e excluídos</string>
+  <string name="morphe_playlist_cleanup_remove_shorts">Remover Shorts</string>
+  <string name="morphe_playlist_cleanup_remove_all">Remover todos os vídeos</string>
+  <string name="morphe_playlist_cleanup_preview">Remove %1$s de %2$s vídeos</string>
+  <string name="morphe_playlist_cleanup_remove">Remover</string>
+  <string name="morphe_playlist_cleanup_confirm">Remover %1$s de %2$s vídeos de %3$s? Isso não pode ser desfeito.</string>
+  <string name="morphe_playlist_cleanup_progress">Removidos %1$s de %2$s vídeos</string>
+  <string name="morphe_playlist_cleanup_stop">Parar</string>
+  <string name="morphe_playlist_cleanup_done">Removidos %s vídeos. Atualize a playlist para ver a alteração</string>
+  <string name="morphe_playlist_cleanup_loading">A carregar playlist…</string>
+  <string name="morphe_playlist_cleanup_load_failed">Não foi possível carregar a playlist completa</string>
+  <string name="morphe_playlist_cleanup_empty">Esta playlist não tem vídeos</string>
+  <string name="morphe_playlist_cleanup_nothing">Nenhum vídeo correspondente</string>
+  <string name="morphe_playlist_cleanup_running">Já existe uma limpeza de playlist a decorrer</string>
   <!-- interaction.playlistsearch.playlistSearchPatch -->
   <string name="morphe_playlist_search_title">Pesquisar na playlist</string>
   <string name="morphe_playlist_search_summary">Adiciona um segundo botão de pesquisa nas páginas de playlist para pesquisar apenas nessa playlist</string>
@@ -975,7 +1023,7 @@ Os vídeos são pedidos por um prefixo curto do ID de vídeo com hash, por isso 
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">Separador principal</string>
   <string name="morphe_dearrow_titles_icon_title">Mostrar ícone DeArrow</string>
-  <string name="morphe_dearrow_titles_icon_summary">Exibe o ícone do DeArrow nos títulos de vídeos com título ou miniatura provenientes de crowdsourcing. Toque no ícone para exibir o título e a miniatura originais</string>
+  <string name="morphe_dearrow_titles_icon_summary">Mostra o ícone do DeArrow nos títulos de vídeos com título ou miniatura provenientes de crowdsourcing, ou uma miniatura de captura estática. Toque no ícone para mostrar o título e a miniatura originais</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Separador Você</string>
   <string name="morphe_dearrow_titles_player_title">Playlists &amp; recomendações do player</string>
@@ -1107,6 +1155,10 @@ Layout para automóvel
   <string name="morphe_disable_fullscreen_ambient_mode_title">Desativar modo ambiente em ecrã inteiro</string>
   <string name="morphe_enhanced_ambient_mode_title">Modo ambiente aprimorado</string>
   <string name="morphe_enhanced_ambient_mode_summary">Ilumina toda a página de exibição e as barras pretas com o vídeo, em vez do Modo ambiente</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_title">Economia de bateria</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_1">Desativado</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_2">Equilibrado</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_3">Máximo</string>
   <string name="morphe_enhanced_ambient_mode_blur_title">Desfoque da luz</string>
   <string name="morphe_enhanced_ambient_mode_blur_summary">Quanto a luz ao lado do vídeo é desfocada. Com 0, ela mantém as formas do vídeo</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_title">Duração do escurecimento</string>
@@ -1197,6 +1249,10 @@ Definições → Reprodução (ou Reprodução automática) → Reproduzir o ví
           This button usually appears in the Home feed for refreshing the feed. -->
   <string name="morphe_hide_latest_videos_button_title">Ocultar botão \'Vídeos recentes\'</string>
   <string name="morphe_hide_latest_videos_button_summary">Oculta o banner azul \'Vídeos mais recentes\' que aparece no topo do feed inicial</string>
+  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
+          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
+  <string name="morphe_hide_live_chat_replay_button_title">Ocultar o botão \"Reprodução ao vivo\"</string>
+  <string name="morphe_hide_live_chat_replay_button_summary">Oculta o botão de repetição do chat no modo de ecrã inteiro</string>
   <string name="morphe_hide_live_streams_title">Ocultar transmissões ao vivo</string>
   <string name="morphe_hide_live_streams_summary">Oculta vídeos que estão ao vivo agora no feed inicial e nos resultados de pesquisa</string>
   <string name="morphe_hide_medical_panels_title">Ocultar painéis médicos</string>
@@ -1331,6 +1387,7 @@ Definições → Reprodução (ou Reprodução automática) → Reproduzir o ví
   <string name="morphe_hide_news_menu_title">Ocultar menu de Notícias</string>
   <string name="morphe_hide_playables_menu_title">Ocultar menu Playables</string>
   <string name="morphe_hide_podcasts_menu_title">Ocultar menu de Podcasts</string>
+  <string name="morphe_hide_posts_menu_title">Ocultar menu de Publicações</string>
   <string name="morphe_hide_privacy_tos_footer_title">Ocultar rodapés de termos legais e de privacidade</string>
   <string name="morphe_hide_shopping_menu_title">Ocultar menu de Compras</string>
   <string name="morphe_hide_sports_menu_title">Ocultar menu de Esportes</string>
@@ -1470,16 +1527,16 @@ Limitações:
   <string name="morphe_hide_live_chat_donators_bar_title">Ocultar barra de doadores</string>
   <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Ocultar animação e cartões de oferta</string>
   <string name="morphe_hide_live_chat_gift_button_title">Ocultar botão de Oferta</string>
-  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
-          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
-  <string name="morphe_hide_live_chat_replay_button_title">Ocultar o botão \"Reprodução ao vivo\"</string>
-  <string name="morphe_hide_live_chat_replay_button_summary">Oculta o botão de repetição do chat no modo de ecrã inteiro</string>
   <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Ocultar botão de deslocação para baixo</string>
   <string name="morphe_hide_live_chat_timed_reactions_title">Ocultar reações cronometradas</string>
   <string name="morphe_hide_live_chat_timed_reactions_summary">Oculta o botão que permite aos utilizadores reagir com emojis no chat ao vivo</string>
   <string name="morphe_hide_live_chat_tooltips_title">Ocultar dicas</string>
   <string name="morphe_hide_live_chat_tooltips_summary">Oculta pop-ups de dicas exibidas perto da barra de entrada do chat, como o aviso de chat exclusivo para inscritos</string>
   <string name="morphe_hide_live_chat_top_fans_button_title">Ocultar botão \"Principais fãs\"</string>
+  <!-- 'All messages' and 'Top messages' should be translated using the same localized wording YouTube displays
+          for the live chat filter options in the menu at the top of the live chat. -->
+  <string name="morphe_show_live_chat_all_messages_title">Mostrar \"Todas as mensagens\"</string>
+  <string name="morphe_show_live_chat_all_messages_summary">O chat ao vivo abre com \"Todas as mensagens\" em vez de \"Principais mensagens\"</string>
   <string name="morphe_post_buttons_screen_summary">Escolha o layout dos botões abaixo dos posts da comunidade e quais botões ocultar</string>
   <string name="morphe_hide_post_comments_preview_title">Ocultar pré-visualização de comentários</string>
   <string name="morphe_hide_post_comments_preview_summary">Oculta a pré-visualização dos comentários abaixo das postagens</string>

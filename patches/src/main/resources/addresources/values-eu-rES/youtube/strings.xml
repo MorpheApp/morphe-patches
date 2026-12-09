@@ -122,6 +122,23 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Alderantzikatzen ditu \'Kopiatu bideo esteka\' botoiaren sakatu eta sakatu-eta-eutsi ekintzak</string>
   <string name="morphe_share_copy_link_button_success">Esteka arbelera kopiatu da</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Denbora-zigiluarekin esteka arbelera kopiatu da</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Zure Discord profilaren egoeran ikusten ari zarenen bideoa erakutsi</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence-k bideo erreproduzitzen ari dena erakusten du zure Discord profilean
+
+Discord aplikazioa instalatuta badago gailu honetan, saioa hasitako kontuan erakutsiko du bideoa. Bestela, saioa hasi zure Discord kontuarekin
+
+Bideoa ez bada ikusten, aktibu \"Partekatu detektatutako jarduerak besteekin\" aukera Discord-en Jarduera Pribatutasun konfigurazioan
+
+Atzealdean erreproduzitzen ari den bitartean funtzionatzen jarraitzeko, YouTube-en bateria erabilera \"Mugikabea\" gisa konfiguratu"</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Kanalaren izena</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Bideoaren izenburua</string>
+  <string name="morphe_discord_rpc_button_label_summary">Bideoa irekitzen duen botoiaren testua</string>
+  <string name="morphe_discord_rpc_details_template_summary">Plaseloadoreak: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Kendu bideoa zure profilestik erreprodukzioa pausedu den bitartean</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Erakutsi bidea YouTube-en irekitzen duen botoi bat</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Erakutsi videoko igaro den eta geratzen den denbora</string>
+  <string name="morphe_discord_rpc_state_template_summary">Lehenkariau: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Desaktibatu bi-sakatze kapitulu saltoa</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Kapituluak saltatzen dituen bi hatzeko bi-sakatze keinua desaktibatzen du, hatz bakarrarekin ustekabean aktibatu daitekeelako</string>
@@ -344,6 +361,37 @@ Info: Agian ez da funtzionatuko zuzeneko emankizunetan"</string>
   <!-- interaction.playlistpanel.playlistPanelButtonPatch -->
   <string name="morphe_playlist_panel_button_title">Erakutsi Playlist botoia</string>
   <string name="morphe_playlist_panel_button_summary">Sakatu playlist panela irekitzeko. Playlist bat erreproduzitzen denean soilik agertzen da</string>
+  <!-- interaction.playlistcleanup.playlistCleanupPatch -->
+  <string name="morphe_playlist_cleanup_title">Erakutsi zerrenden garbiketa</string>
+  <string name="morphe_playlist_cleanup_summary">Zerrenden menuetara elementu bat gehitzen du, zerrendako bideo asko behinเดียว ezabatzeko</string>
+  <string name="morphe_playlist_cleanup_menu_item">Garbitu zerrenda</string>
+  <string name="morphe_playlist_cleanup_open_title">Garbitu zerrenda bat</string>
+  <string name="morphe_playlist_cleanup_open_summary">Aukeratu zure zerrendetako bat, adibidez, Gero ikusi, eta kendu bideo asko behinเดียว</string>
+  <string name="morphe_playlist_cleanup_choose">Aukeratu zerrenda bat</string>
+  <string name="morphe_playlist_cleanup_loading_playlists">Zure zerrendak kargatzen ari zahitu...</string>
+  <string name="morphe_playlist_cleanup_load_playlists_failed">Ezin izan izan da zure zerrendak kargatu</string>
+  <string name="morphe_playlist_cleanup_not_logged_in">Sartu zure kontuan zerrendak garbitzeko</string>
+  <string name="morphe_playlist_cleanup_not_editable">Zure zerrendak bakarrik garbitu daitezke</string>
+  <string name="morphe_playlist_cleanup_message">%1$s-k %2$s bideo ditu. Lehenengoak eta azkenak zerrenda orrialdean agertzen den ordena dute.</string>
+  <string name="morphe_playlist_cleanup_keep_first">Gorde lehen bideoak, kendu gainerakoak</string>
+  <string name="morphe_playlist_cleanup_keep_number">Gorde beharreko bideoen kopurua:</string>
+  <string name="morphe_playlist_cleanup_keep_last">Gorde azken bideoak, kendu gainerakoak</string>
+  <string name="morphe_playlist_cleanup_remove_watched">Kendu ikusitako bideoak</string>
+  <string name="morphe_playlist_cleanup_remove_watched_number">Bideoaren ehuneko hau gutxienez ikusia:</string>
+  <string name="morphe_playlist_cleanup_remove_unavailable">Kendu bideo pribatuak eta ezabatuak</string>
+  <string name="morphe_playlist_cleanup_remove_shorts">Kendu Shorts-ak</string>
+  <string name="morphe_playlist_cleanup_remove_all">Kendu bideo guztiak</string>
+  <string name="morphe_playlist_cleanup_preview">%2$s bideoetatik %1$s kentzen ditu</string>
+  <string name="morphe_playlist_cleanup_remove">Kendu</string>
+  <string name="morphe_playlist_cleanup_confirm">%3$s-tik %2$s bideoko %1$s kendu? Ezin da honek atzera itzuli.</string>
+  <string name="morphe_playlist_cleanup_progress">%2$s bideoko %1$s kendu dira</string>
+  <string name="morphe_playlist_cleanup_stop">Gelditu</string>
+  <string name="morphe_playlist_cleanup_done">%s bideo kendu dira. Egin berri zerrenda aldaketa ikusteko</string>
+  <string name="morphe_playlist_cleanup_loading">Zerrenda kargatzen...</string>
+  <string name="morphe_playlist_cleanup_load_failed">Ezin izan da zerrenda osoa kargatu</string>
+  <string name="morphe_playlist_cleanup_empty">Zerrenda honek ez du bideorik</string>
+  <string name="morphe_playlist_cleanup_nothing">Ez dago bat datorren bideorik</string>
+  <string name="morphe_playlist_cleanup_running">Zerrenda garbitze prozesua martxan dago</string>
   <!-- interaction.playlistsearch.playlistSearchPatch -->
   <string name="morphe_playlist_search_title">Bilatu zerrendan</string>
   <string name="morphe_playlist_search_summary">Bigarren bilaketa botoi bat gehitzen du zerrenda orrialdeetan, zerrenda horretan bakarrik bilatzeko</string>
@@ -975,7 +1023,7 @@ Bideoak bideo-ID hash-atutako prefixo labur baten bidez eskatzen dira, beraz, ze
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">Hasiera fitxa</string>
   <string name="morphe_dearrow_titles_icon_title">DeArrow ikona erakutsi</string>
-  <string name="morphe_dearrow_titles_icon_summary">DeArrow-ren ikona erakutsi bidebekideek sortutako izenburua edo miniaturea duten bideoen izenburuan. Tapatu ikona izenburu eta miniature originalak erakutsetan</string>
+  <string name="morphe_dearrow_titles_icon_summary">Crowdsourced izen edo miniaturea, edo capture-still miniaturea duten bideoen izenetan DeArrow ikonoa erakutsi. Ikonoan sakatu izen eta miniature jatorrizkoa erakusteko</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Zu fitxa</string>
   <string name="morphe_dearrow_titles_player_title">Erreproduzigailuko zerrendak &amp; gomendioak</string>
@@ -1107,6 +1155,10 @@ Automobilen diseinua
   <string name="morphe_disable_fullscreen_ambient_mode_title">Desaktibu Ambient modua pantaila osoan</string>
   <string name="morphe_enhanced_ambient_mode_title">Ambient modu hobetua</string>
   <string name="morphe_enhanced_ambient_mode_summary">Ikusi-orrialde osoa eta barra beltzak bideoarekin argitzen ditu, Ambient moduko ordez</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_title">Bateriagoizpena informes</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_1">Itzalita</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_2">Korektua</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_3">Maximoa</string>
   <string name="morphe_enhanced_ambient_mode_blur_title">Argia difuminatua</string>
   <string name="morphe_enhanced_ambient_mode_blur_summary">Bideoaren ondoan dagoen argia zein guztiz difuminatzen den. 0-rekin, bideoko formak mantentzen ditu</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_title">Iluntze-iraupena</string>
@@ -1197,6 +1249,10 @@ Ezarpenak → Erreprodukzioa (edo Autoplay) → Hurrengo bideoa automatikoki err
           This button usually appears in the Home feed for refreshing the feed. -->
   <string name="morphe_hide_latest_videos_button_title">Ezkutatu \'Azken bideoak\' botoia</string>
   <string name="morphe_hide_latest_videos_button_summary">Home feed-aren goiko aldean agertzen den \'Azken bideoak\' banner urdina ezkutatzen du</string>
+  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
+          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
+  <string name="morphe_hide_live_chat_replay_button_title">Ezkutatu \'Zuzeneko txataren berrikuspena\' botoia</string>
+  <string name="morphe_hide_live_chat_replay_button_summary">Txat berrerreproduzio botoia ezkutatzen du pantaila osoko moduan</string>
   <string name="morphe_hide_live_streams_title">Ezkutatu zuzeneko emisioak</string>
   <string name="morphe_hide_live_streams_summary">Hasierako feed-en eta bilaketa emaitzetan orain zuzenekoak diren bideoak ezkutatzen ditu</string>
   <string name="morphe_hide_medical_panels_title">Ezkutatu panel medikoak</string>
@@ -1331,6 +1387,7 @@ Ezarpenak → Erreprodukzioa (edo Autoplay) → Hurrengo bideoa automatikoki err
   <string name="morphe_hide_news_menu_title">Ezkutatu Albisteen menua</string>
   <string name="morphe_hide_playables_menu_title">Ezkutatu Playables menua</string>
   <string name="morphe_hide_podcasts_menu_title">Ezkutatu Podcast menua</string>
+  <string name="morphe_hide_posts_menu_title">Ezkutatu Postu menua</string>
   <string name="morphe_hide_privacy_tos_footer_title">Ezkutatu lege eta pribatutasun oinak</string>
   <string name="morphe_hide_shopping_menu_title">Ezkutatu Erosketen menua</string>
   <string name="morphe_hide_sports_menu_title">Ezkutatu Kirolen menua</string>
@@ -1470,16 +1527,16 @@ Mugaak:
   <string name="morphe_hide_live_chat_donators_bar_title">Ezkutatu dohainaileen barra</string>
   <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Ezkutatu opari animazioa eta txartelak</string>
   <string name="morphe_hide_live_chat_gift_button_title">Ezkutatu Opari botoia</string>
-  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
-          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
-  <string name="morphe_hide_live_chat_replay_button_title">Ezkutatu \'Zuzeneko txataren berrikuspena\' botoia</string>
-  <string name="morphe_hide_live_chat_replay_button_summary">Txat berrerreproduzio botoia ezkutatzen du pantaila osoko moduan</string>
   <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Ezkutatu behera scroll egiteko botoia</string>
   <string name="morphe_hide_live_chat_timed_reactions_title">Ezkutatu denborizatutako erreakzioak</string>
   <string name="morphe_hide_live_chat_timed_reactions_summary">Zuzeneko txatean emotikonoekin erreakzionatzeko aukera ematen duen botoia ezkutatzen du</string>
   <string name="morphe_hide_live_chat_tooltips_title">Ezkutatu aholku-txotelak</string>
   <string name="morphe_hide_live_chat_tooltips_summary">Txat sarrera barraren ondoan agertzen diren tresna-aholku gainjarriak ezkutatzen ditu, adibidez harpidedunentzako txat oharra</string>
   <string name="morphe_hide_live_chat_top_fans_button_title">Ezkutatu \'Fan nagusiak\' botoia</string>
+  <!-- 'All messages' and 'Top messages' should be translated using the same localized wording YouTube displays
+          for the live chat filter options in the menu at the top of the live chat. -->
+  <string name="morphe_show_live_chat_all_messages_title">Erakutsi \'Mezu guztiak\'</string>
+  <string name="morphe_show_live_chat_all_messages_summary">Zuzeneko txata \'Mezu guztiak\' opsiorekin irekitzen da \'Mezu nagusiak\' opzioaren ordez</string>
   <string name="morphe_post_buttons_screen_summary">Aukeratu komunitate argitalpenen azpian dauden botoien diseinua eta zein botoi ezkutatu</string>
   <string name="morphe_hide_post_comments_preview_title">Ezkutatu iruzkinen aurrebista</string>
   <string name="morphe_hide_post_comments_preview_summary">Argitalpenen azpian dauden iruzkinen aurrebista ezkutatzen du</string>

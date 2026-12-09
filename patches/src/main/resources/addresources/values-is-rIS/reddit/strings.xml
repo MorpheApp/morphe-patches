@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Óvirkja glíðun í smáatriðum færsluna</string>
   <string name="morphe_disable_post_detail_swipe_summary">Glíðun til hliðna í færslu opnar ekki lengur næstu eða fyrri færslu</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Sýna texta færslna í straumi</string>
+  <string name="morphe_show_post_text_in_feed_summary">Sýnir texta mynda, gallería og myndbandsfærslna neðan við miðla í straumum</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Línur texta færslna</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Hæmarsstaða línna af texta færslna sýndra neðan við miðla</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Leita falnastra prófíla</string>
   <string name="morphe_search_hidden_profiles_summary">Gerir leit að prófílum ableika að finna færslur hjá prófílum sem fela færslur eða athugasemdir sínar</string>
@@ -557,7 +562,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Muna samandregnar athugasemdir</string>
   <string name="morphe_remember_collapsed_comments_summary">Athugasemdir sem þú dregur saman haldast samandregnar þegar þú opnar færsluna aftur</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Leyfa myndniðrun</string>
+  <string name="morphe_allow_video_downloads_summary">Sýna niðurhyljun fyrir myndbönd sem Reddit býður ekki niðurhyljun fyrir, eins og myndbönd á sumum undirfasa og myndbönd í athugasmdum</string>
   <string name="morphe_download_all_dialog_message">Vistaðu aðeins hlutinn sem þú ert að skoða, eða alla hluti í gallerinu?</string>
   <string name="morphe_download_all_all">Öll %s</string>
   <string name="morphe_download_all_done">%s hlutir vistuðir</string>
@@ -567,7 +574,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">Vistaðir %1$s af %2$s hlutum</string>
   <string name="morphe_download_all_started">Sæki %s hluti</string>
   <string name="morphe_download_all_this_one">Þennan einan</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Niðurhalsstaðsetning</string>
   <string name="morphe_download_location_account_anonymous">Nafnlaus (ekki innskráð eða huliðsstilling)</string>
   <string name="morphe_download_location_account_current">%s (núverandi)</string>
@@ -676,7 +682,7 @@ Til að nota eldri útgáfu þarftu að &lt;b&gt;fjarlægja&lt;/b&gt; Reddit og 
   <string name="morphe_filters_saved">Endurnýrðu feed-ið til að beita breytingunum</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">t.d. gera neðra slána gegnsæja, stöðva sjálfspilun myndbanda</string>
-  <string name="morphe_settings_assistant_offtopic_note">Ég finn aðeins stillingar til að sérsniða og breyta %1$s forritinu. Prófaðu eitthvað eins og \"fela kynnt innlegg\" eða \"gera slána gegnsæja\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ég finn aðeins stillingar til að sérsniða og breyta %1$s appinu. Prófðu eitthvað eins og \"fela kynnt færslur\" eða \"gera slasa gegnsæla\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Opnar ritstjórn: draga hnappa til að endurskipuleggja, smella á Fجirra til að fela einn, nota Bæta við til að fá Leitar, Spjall, Búa til eða Innkassa aftur, eða bæta við flýttileið fyrir samfélag. Endurræsa Reddit eftir að hafa vistað.</string>
   <string name="morphe_finer_text_size_ai_hint">Opnar stærðarstika texta hjá Reddit með nákvæmari skrefum frá 85% til 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Myrkur hamur</string>

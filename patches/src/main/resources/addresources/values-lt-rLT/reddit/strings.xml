@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Išjungti įrašų detalių braukymą</string>
   <string name="morphe_disable_post_detail_swipe_summary">Braukiant šoniniu kryptimi įraše, nebebus atidaromas kitas arba ankstesnis įrašas</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Rodyti įrašo tekstą feed\'e</string>
+  <string name="morphe_show_post_text_in_feed_summary">Rodo nuotraukų, galerijų ir vaizdo įrašų tekstą žemiau medijos feed\'uose</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Įrašo teksto eilutės</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Maksimalus žemiau medijos rodomų įrašo teksto eilučių skaičius</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Ieškoti paslėptų profilių</string>
   <string name="morphe_search_hidden_profiles_summary">Leidžia profilių paieškai rasti įrašus iš profilių, kurie slepia savo įrašus ar komentarus</string>
@@ -557,7 +562,9 @@ Programėlėje šios funkcijos įjungti nebebus galima. Galima atkurti tik išva
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Įsiminti suskleistus komentarus</string>
   <string name="morphe_remember_collapsed_comments_summary">Komentarai, kuriuos suskleidžiate, lieka suskleisti, kai vėl atidarote įrašą</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Leisti vaizdo atsisiuntimą</string>
+  <string name="morphe_allow_video_downloads_summary">Rodyti atsisiuntimo funkciją vaizdo įrašams, kurių „Reddit“ neleidžia atsisiųsti, pavyzdžiui, kai kurių subredditų vaizdo įrašams ir komentaruose esantiems vaizdo įrašams</string>
   <string name="morphe_download_all_dialog_message">Išsaugoti tik peržiūrimą elementą ar visus galerijos elementus?</string>
   <string name="morphe_download_all_all">Visus %s</string>
   <string name="morphe_download_all_done">%s elementų išsaugėta</string>
@@ -567,7 +574,6 @@ Programėlėje šios funkcijos įjungti nebebus galima. Galima atkurti tik išva
   <string name="morphe_download_all_partial">Išsaugėta %1$s iš %2$s elementų</string>
   <string name="morphe_download_all_started">Atsiunčiamas %s elementų</string>
   <string name="morphe_download_all_this_one">Tik šį</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Atsisiuntimo vieta</string>
   <string name="morphe_download_location_account_anonymous">Anoniminis (neprisijungęs arba inkognito režimu)</string>
   <string name="morphe_download_location_account_current">%s (dabartinis)</string>
@@ -676,7 +682,7 @@ Norėdami naudoti senesnę versiją, turite &lt;b&gt;pašalinti&lt;/b&gt; „Red
   <string name="morphe_filters_saved">Atnaujinkite naujienų srautą, kad pritaikytumėte pakeitimus</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">pvz., padarykite apatinę juostą skaidrią, sustabdykite vaizdo įrašų automatinį paleidimą</string>
-  <string name="morphe_settings_assistant_offtopic_note">Randu tik nustatymus, leidžiančius pritaikyti ir modifikuoti %1$s programėlę. Pabandykite įvesti kažką panašaus į \"slėpti reklamuojamus įrašus\" arba \"padaryti juostą skaidrią\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Randu tik nustatymus, leidžiančius pritaikyti ir modifikuoti %1$s programėlę. Pabandykite įvesti ką nors panašaus į \"slėpti reklamuojamus įrašus\" arba \"padaryti juostą skaidrią\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Atidaro redaktorius: vilkite mygtukus, kad pakeistumėte tvarką, bakstelėkite „Pašalinti“, kad paslėptumėte vieną, naudokite „Pridėti“, kad grąžintumėte Paiešką, Chat\'ą, Kūrimą arba Inboksą, arba pridėkite bendruomenės shortcut\'ą. Išsaugojus, perkraukite „Reddit“.</string>
   <string name="morphe_finer_text_size_ai_hint">Atidaro „Reddit“ teksto dydžio slaidikliumą su tikslesniais žingsniais nuo 85 % iki 200 %.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Tamsus režimas</string>

@@ -268,6 +268,15 @@ Second \"item\" text"</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">自動字幕表示を無効化</string>
   <string name="morphe_music_disable_auto_captions_summary">ビデオ開始時に字幕が自動的に有効にならなくなります。ビデオでデフォルトで有効に設定されている字幕も含まれます</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">グラデーションエフェクト</string>
+  <string name="morphe_music_gradient_effects_screen_summary">プレイヤー、ホームタブ、およびヘッダーのグラデーション背景を無効にします</string>
+  <string name="morphe_music_disable_player_background_gradient_title">プレイヤーの背景グラデーションを無効化</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">プレイヤーの背景が、アルバムアートの色のグラデーションではなく、アプリの背景色になります</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">ホームタブのグラデーションを無効化</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">ホームタブ上部のカラーグラデーションが非表示になります</string>
+  <string name="morphe_music_disable_header_gradient_title">プレイリストとアルバムヘッダーのグラデーションを無効化</string>
+  <string name="morphe_music_disable_header_gradient_summary">プレイリストとアルバムヘッダーの背後にあるぼかしたアートワークとグラデーションが非表示になります</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">オーディオダッキングを無効化</string>
   <string name="morphe_music_disable_audio_ducking_summary">通知などの短い音が他のアプリで再生されたときに、音量が下がらなくなります</string>
@@ -415,6 +424,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_summary">ナビゲーション バーを、フローティングで丸みを帯びた半透明のカプセルとして表示します</string>
   <string name="morphe_music_navigation_bar_glass_size_title">ガラス風ナビゲーション バーのサイズとスタイル</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">プレビューを見ながら、ガラス風ナビゲーション バーの高さ、幅、ボタンの間隔、不透明度、縁の明るさを調整します。画面幅に収まらないボタンは非表示になります</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">フル幅のガラス風ナビゲーション バー</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">ガラス風ナビゲーション バーをサイズ設定の幅まで広げます。100% のときはミニプレーヤーと同じ幅になり、ボタン数も少なくなります</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">丸みを帯びたガラス風ナビゲーション バー</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">ガラス風ナビゲーション バーの端を、ガラス風ミニプレーヤーのような角張った形状ではなく、丸みを帯びた形状にします</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">ガラスのぼかし</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">ガラス風ナビゲーション バーの背後にあるページのぼかし具合（Android 12 以降）。0 の場合、ページが鮮明に表示されます。Android 12 以前のバージョンではページが覆われます</string>
   <string name="morphe_music_navigation_bar_glass_light_title">ライトグラス</string>
@@ -515,6 +528,27 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"Scrobble は、YouTube Music で再生した楽曲を Last.fm または ListenBrainz のプロフィールに記録する機能です
 
 バックグラウンドで再生した楽曲を Scrobble するには、デバイスの設定で YouTube Music を「バックグラウンド実行時に電池を使用可能」にしてください"</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Discordのユーザープロファイルステータスに、現在聴いている曲を表示します</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presenceは、Discordのプロファイルに再生中のトラックを表示します
+
+このデバイスにDiscordアプリがインストールされている場合は、ログインしているアカウントにトラックを表示します。そうでない場合は、Discordアカウントでログインしてください
+
+トラックが表示されない場合は、Discordの「アクティビティのプライバシー」設定で「検出したアクティビティを他のユーザーと共有する」をオンにしてください
+
+バックグラウンド再生中も動作させるには、YouTube Musicのバッテリー使用量を「制限なし」に設定してください"</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">アーティスト</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">曲名</string>
+  <string name="morphe_discord_rpc_button_label_summary">トラックを開くボタンのテキスト</string>
+  <string name="morphe_discord_rpc_details_template_summary">プレースホルダー: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">再生が一時停止されている間、プロフィールからトラックを削除します</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">メタデータから不要なテキストを除去</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\"、\"Remastered\"、\"- Topic\"などの不要な情報を削除します</string>
+  <string name="morphe_discord_rpc_show_album_title">アルバム名を表示</string>
+  <string name="morphe_discord_rpc_show_album_summary">アルバム名とアートワークを表示</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">YouTube Musicでトラックを開くボタンを表示</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">トラックの経過時間と残り時間を表示</string>
+  <string name="morphe_discord_rpc_state_template_summary">プレースホルダー: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">コミュニティによってAIであると報告されたアーティストのトラックをスキップします</string>
@@ -1160,49 +1194,18 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_crossfade_setup_dialog_potoken">「ビデオストリームを偽装」がオンの間は、外部PoTokenプロバイダー（PotHelper）は使用されません。</string>
   <string name="morphe_music_crossfade_setup_dialog_title">クロスフェードの設定</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">クロスフェードには「Spoof video streams」パッチが必要です。このパッチを含めて、アプリを再度パッチしてください。</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">現在聴いている曲をDiscordのユーザープロフィールステータスに表示します</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presenceは、Discordのプロフィールに再生中のトラックを表示します
-
-このデバイスにDiscordアプリがインストールされている場合は、ログインしているアカウントにトラックが表示されます。そうでない場合は、Discordアカウントでログインしてください
-
-トラックが表示されない場合は、Discordのアクティビティプライバシー設定で「検出されたアクティビティを他のユーザーに共有する」をオンにしてください
-
-バックグラウンド再生中も動作させるには、YouTube Musicのバッテリー使用量を「制限なし」に設定してください"</string>
-  <string name="morphe_music_discord_rpc_account_title">Discordアカウント</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">Discordにログインできませんでした: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">ウェブブラウザがインストールされていないため、Discordにログインできませんでした</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">このデバイスのDiscordアプリでトラックが表示されるため、不要です。それでもログインする場合はタップしてください</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">%s としてログイン中</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">ログインしていません。タップしてログインしてください</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">アクティビティ名</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">アーティスト</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">曲名</string>
-  <string name="morphe_music_discord_rpc_button_label_title">ボタンのラベル</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">トラックを開くボタンのテキスト</string>
-  <string name="morphe_music_discord_rpc_details_template_title">1行目</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">プレースホルダー: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">表示</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presenceを有効にする</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">一時停止中に非表示</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">再生が一時停止している間、プロフィールからトラックを削除します</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">メタデータから不要なテキストを除去</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\"、\"Remastered\"、\"- Topic\"などの不要な情報を削除します</string>
-  <string name="morphe_music_discord_rpc_show_album_title">アルバム名を表示</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">アルバム名とアートワークを表示します</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">ボタンを表示</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">YouTube Musicでトラックを開くボタンを表示します</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">タイムスタンプを表示</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">トラックの経過時間と残り時間を表示します</string>
-  <string name="morphe_music_discord_rpc_state_template_title">2行目</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">プレースホルダー: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">テキスト</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">同期した単語をスムーズにアニメーションさせる</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">歌われるタイミングに合わせて、各単語をソフトなスイープ、グロー、およびわずかなリフトでハイライトします。バッテリーを節約する場合や、低スペックデバイスでシャープな塗りつぶしを希望する場合はオフにしてください</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">YouTube Music で再生</string>
   <string name="morphe_music_open_music_links_searching">YouTube Music を検索中</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">プレイリストの%2$d曲中、最初の%1$d曲のみ再生可能です</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">%2$d曲中%1$d曲を読み込み済み</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">プレイリストを読み込みました：%2$d曲中%1$d曲が見つかりました</string>
   <string name="morphe_music_open_music_links_not_found">YouTube Music で見つかりませんでした</string>
   <string name="morphe_music_open_music_links_no_link">Spotify、Apple Music、または Deezer のリンクが見つかりませんでした</string>
   <string name="morphe_music_background_audio_video_search_title">バックグラウンドで検索</string>

@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Swipe bij postdetails uitschakelen</string>
   <string name="morphe_disable_post_detail_swipe_summary">Door zijwaarts te swipen in een post wordt het volgende of vorige bericht niet meer geopend</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Toon posttekst in feed</string>
+  <string name="morphe_show_post_text_in_feed_summary">Toont de tekst van afbeelding-, galerij- en videoposts onder de media in feeds</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Regels posttekst</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Maximaal aantal regels posttekst dat onder de media wordt getoond</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Verborgen profielen zoeken</string>
   <string name="morphe_search_hidden_profiles_summary">Zorgt ervoor dat de profielzoekfunctie berichten vindt van profielen die hun berichten of reacties verbergen</string>
@@ -557,7 +562,9 @@ Dit kan niet in de app worden uitgeschakeld. Alleen het wissen van de appgegeven
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Samengevouwen reacties onthouden</string>
   <string name="morphe_remember_collapsed_comments_summary">Reacties die je samenvouwt, blijven samengevouwen wanneer je het bericht opnieuw opent</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Sta videodownloads toe</string>
+  <string name="morphe_allow_video_downloads_summary">Toon Download voor video\'s waarvoor Reddit geen download aanbiedt, zoals de video\'s van sommige subreddits en video\'s in reacties</string>
   <string name="morphe_download_all_dialog_message">Alleen het item dat je bekijkt opslaan, of alle items in de galerij?</string>
   <string name="morphe_download_all_all">Alle %s</string>
   <string name="morphe_download_all_done">%s items opgeslagen</string>
@@ -567,7 +574,6 @@ Dit kan niet in de app worden uitgeschakeld. Alleen het wissen van de appgegeven
   <string name="morphe_download_all_partial">%1$s van de %2$s items opgeslagen</string>
   <string name="morphe_download_all_started">%s items downloaden</string>
   <string name="morphe_download_all_this_one">Deze één</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Downloadlocatie</string>
   <string name="morphe_download_location_account_anonymous">Anoniem (uitgelogd of incognito modus)</string>
   <string name="morphe_download_location_account_current">%s (huidig)</string>
@@ -676,7 +682,7 @@ Om een oudere versie te gebruiken, moet je Reddit &lt;b&gt;deïnstalleren&lt;/b&
   <string name="morphe_filters_saved">Vernieuw de feed om de wijzigingen toe te passen</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">bijv. maak de onderste balk transparant, stop het automatisch afspelen van video\'s</string>
-  <string name="morphe_settings_assistant_offtopic_note">Ik vind alleen instellingen om de %1$s-app aan te passen en te modden. Probeer iets als \"verberg gesponsorde berichten\" of \"maak de balk transparant\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ik vind alleen instellingen om de %1$s-app aan te passen en te modden. Probeer iets als \"promotieberichten verbergen\" of \"maak de balk transparant\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Opent een editor: sleep knoppen om de volgorde te wijzigen, tik op Verwijderen om er een te verbergen, gebruik Toevoegen om Zoeken, Chat, Maak of Inbox terug te brengen, of voeg een snelkoppeling naar een community toe. Start Reddit opnieuw op na het opslaan.</string>
   <string name="morphe_finer_text_size_ai_hint">Opent de schuifregelaar voor tekstgrootte van Reddit met fijnere stappen van 85% tot 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Donkere modus thanked</string>
@@ -687,7 +693,7 @@ Om een oudere versie te gebruiken, moet je Reddit &lt;b&gt;deïnstalleren&lt;/b&
   <string name="morphe_reddit_builtin_auto_dark_mode_does">Volgt de donkere modus van je telefoon of schakelt bij zonsopgang en zonsondergang.</string>
   <string name="morphe_reddit_builtin_themes_title">Licht thema en donker thema</string>
   <string name="morphe_reddit_builtin_themes_path">Instellingen &gt; Donkere modus &gt; Licht thema / Donker thema</string>
-  <string name="morphe_reddit_builtin_themes_does">Kiest het kleurthema van Reddit, zoals Night of Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">Kiest het kleurenthema van Reddit, zoals Nacht of Middernacht (AMOLED).</string>
   <string name="morphe_reddit_builtin_default_view_title">Standaardweergave</string>
   <string name="morphe_reddit_builtin_default_view_path">Instellingen &gt; Weergave-opties &gt; Standaardweergave</string>
   <string name="morphe_reddit_builtin_default_view_does">Toont feeds als grote kaarten of compacte rijen.</string>

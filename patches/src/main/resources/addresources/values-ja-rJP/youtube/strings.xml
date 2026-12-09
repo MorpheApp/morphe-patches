@@ -122,6 +122,23 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">「動画のリンクをコピー」ボタンのタップと長押しの動作を入れ替えます</string>
   <string name="morphe_share_copy_link_button_success">リンクをコピーしました</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">タイムスタンプ付きリンクをコピーしました</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">視聴中の動画をDiscordのユーザープロフィールステータスに表示します</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presenceは、再生中の動画をDiscordのプロフィールに表示します
+
+このデバイスにDiscordアプリがインストールされている場合は、ログイン中のアカウントに動画が表示されます。そうでない場合は、Discordアカウントでログインしてください
+
+動画が表示されない場合は、Discordの「アクティビティのプライバシー」設定で「検出したアクティビティを他のユーザーと共有する」をオンにしてください
+
+バックグラウンド再生中も動作させるには、YouTubeのバッテリー使用量を「制限なし」に設定してください"</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">チャンネル名</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">動画タイトル</string>
+  <string name="morphe_discord_rpc_button_label_summary">動画を開くボタンのテキスト</string>
+  <string name="morphe_discord_rpc_details_template_summary">プレースホルダー: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">再生が一時停止している間、プロフィールからビデオを削除します</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">YouTubeでビデオを開くボタンを表示します</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">ビデオの経過時間と残り時間を表示します</string>
+  <string name="morphe_discord_rpc_state_template_summary">プレースホルダー: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">ダブルタップによるチャプター スキップを無効化</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">チャプターをスキップする、二本指でのダブルタップ ジェスチャーを無効にします。このジェスチャーが有効の場合、一本指でのダブルタップ ジェスチャーが二本指だと誤認識され、意図せずチャプターをスキップしてしまう場合があります</string>
@@ -344,6 +361,37 @@ Second \"item\" text"</string>
   <!-- interaction.playlistpanel.playlistPanelButtonPatch -->
   <string name="morphe_playlist_panel_button_title">「プレイリストを表示」ボタンを表示</string>
   <string name="morphe_playlist_panel_button_summary">タップしてプレイリストパネルを開きます。プレイリストを再生しているときのみ表示されます</string>
+  <!-- interaction.playlistcleanup.playlistCleanupPatch -->
+  <string name="morphe_playlist_cleanup_title">プレイリストのクリーンアップを表示</string>
+  <string name="morphe_playlist_cleanup_summary">プレイリストのメニューに、複数の動画を一度に削除できる項目を追加します</string>
+  <string name="morphe_playlist_cleanup_menu_item">プレイリストをクリーンアップ</string>
+  <string name="morphe_playlist_cleanup_open_title">プレイリストをクリーンアップ</string>
+  <string name="morphe_playlist_cleanup_open_summary">「後で見る」などのプレイリストを選択し、複数の動画を一度に削除します</string>
+  <string name="morphe_playlist_cleanup_choose">プレイリストを選択してください</string>
+  <string name="morphe_playlist_cleanup_loading_playlists">プレイリストを読み込んでいます…</string>
+  <string name="morphe_playlist_cleanup_load_playlists_failed">プレイリストを読み込めませんでした</string>
+  <string name="morphe_playlist_cleanup_not_logged_in">プレイリストを整理するにはサインインしてください</string>
+  <string name="morphe_playlist_cleanup_not_editable">自分のプレイリストのみ整理できます</string>
+  <string name="morphe_playlist_cleanup_message">%1$s には %2$s 本の動画があります。「最初」と「最後」はプレイリストページに表示される順序に基づいています。</string>
+  <string name="morphe_playlist_cleanup_keep_first">最初の動画を残し、それ以外を削除する</string>
+  <string name="morphe_playlist_cleanup_keep_number">残す動画の数:</string>
+  <string name="morphe_playlist_cleanup_keep_last">最後の動画を残し、それ以外を削除する</string>
+  <string name="morphe_playlist_cleanup_remove_watched">視聴済み動画を削除</string>
+  <string name="morphe_playlist_cleanup_remove_watched_number">動画の少なくともこの割合を視聴済みとした場合:</string>
+  <string name="morphe_playlist_cleanup_remove_unavailable">非公開および削除済みの動画を削除</string>
+  <string name="morphe_playlist_cleanup_remove_shorts">ショートを削除</string>
+  <string name="morphe_playlist_cleanup_remove_all">すべての動画を削除</string>
+  <string name="morphe_playlist_cleanup_preview">%2$s本の動画のうち%1$s本を削除します</string>
+  <string name="morphe_playlist_cleanup_remove">削除</string>
+  <string name="morphe_playlist_cleanup_confirm">%3$sから%2$s本中%1$s本の動画を削除しますか？この操作は取り消せません。</string>
+  <string name="morphe_playlist_cleanup_progress">%2$s本中%1$s本の動画を削除しました</string>
+  <string name="morphe_playlist_cleanup_stop">停止</string>
+  <string name="morphe_playlist_cleanup_done">%s本の動画を削除しました。変更を反映させるにはプレイリストを更新してください</string>
+  <string name="morphe_playlist_cleanup_loading">プレイリストを読み込み中…</string>
+  <string name="morphe_playlist_cleanup_load_failed">プレイリストを完全に読み込めませんでした</string>
+  <string name="morphe_playlist_cleanup_empty">このプレイリストに動画はありません</string>
+  <string name="morphe_playlist_cleanup_nothing">一致する動画はありません</string>
+  <string name="morphe_playlist_cleanup_running">プレイリストのクリーンアップは既に実行中です</string>
   <!-- interaction.playlistsearch.playlistSearchPatch -->
   <string name="morphe_playlist_search_title">プレイリスト内を検索</string>
   <string name="morphe_playlist_search_summary">プレイリストページに2つ目の検索ボタンを追加し、そのプレイリストのみを検索できるようにします</string>
@@ -975,7 +1023,7 @@ Androidのユーザー補助設定や、配信者が意図的に配置した設�
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">ホームタブ</string>
   <string name="morphe_dearrow_titles_icon_title">DeArrow アイコンを表示</string>
-  <string name="morphe_dearrow_titles_icon_summary">クラウドソーシングで作成されたタイトルやサムネイルが設定されている動画のタイトルに、DeArrow アイコンが表示されます。アイコンをタップすると、元のタイトルとサムネイルが表示されます</string>
+  <string name="morphe_dearrow_titles_icon_summary">クラウドソーシングによるタイトルやサムネイル、または静止画キャプチャのサムネイルを持つ動画のタイトルに DeArrow アイコンを表示します。アイコンをタップすると、元のタイトルとサムネイルが表示されます</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">マイページタブ</string>
   <string name="morphe_dearrow_titles_player_title">プレーヤーのプレイリスト &amp; 関連動画</string>
@@ -1107,6 +1155,10 @@ Automotive レイアウト
   <string name="morphe_disable_fullscreen_ambient_mode_title">全画面表示中のアンビエント モードを無効化</string>
   <string name="morphe_enhanced_ambient_mode_title">強化版アンビエント モード</string>
   <string name="morphe_enhanced_ambient_mode_summary">アンビエント モードの代わりに、動画に合わせて再生ページ全体と黒いバーを照らします</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_title">バッテリー節約</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_1">オフ</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_2">バランス</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_3">最大</string>
   <string name="morphe_enhanced_ambient_mode_blur_title">ライトのぼかし</string>
   <string name="morphe_enhanced_ambient_mode_blur_summary">ビデオの横のライトをどの程度ぼかすか設定します。0に設定すると、ビデオの形状が保持されます</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_title">暗くする時間</string>
@@ -1156,8 +1208,8 @@ Automotive レイアウト
   <string name="morphe_hide_auto_generated_chapters_title">自動生成されたチャプターを非表示</string>
   <string name="morphe_hide_channel_bar_title">チャンネルバーを非表示</string>
   <string name="morphe_hide_channel_bar_ai_hint">ビデオプレーヤーの下にあるクリエイターのアバター、名前、およびチャンネル登録行を削除します</string>
-  <string name="morphe_hide_channel_buttons_title">チャンネルボタンを非表示</string>
-  <string name="morphe_hide_channel_buttons_summary">検索結果のチャンネル プロフィールから「登録」「チャンネルを見る」「コミュニティ」「YouTube Music」などのボタンを非表示にします</string>
+  <string name="morphe_hide_channel_buttons_title">チャンネル ボタンを非表示</string>
+  <string name="morphe_hide_channel_buttons_summary">検索結果に表示されるチャンネル プロフィールの「チャンネル登録」「チャンネルを表示」「コミュニティ」「YouTube Music」などのボタンを非表示にします</string>
   <string name="morphe_hide_channel_watermark_title">チャンネルの透かしを非表示</string>
   <string name="morphe_hide_chapters_button_title">チャプターボタンを非表示</string>
   <string name="morphe_hide_community_posts_title">コミュニティ投稿を非表示</string>
@@ -1197,6 +1249,10 @@ Automotive レイアウト
           This button usually appears in the Home feed for refreshing the feed. -->
   <string name="morphe_hide_latest_videos_button_title">「新着動画」ボタンを非表示</string>
   <string name="morphe_hide_latest_videos_button_summary">ホームフィードの最上部に表示される青色の「新着動画」バナーを非表示にします</string>
+  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
+          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
+  <string name="morphe_hide_live_chat_replay_button_title">「チャットのリプレイ」ボタンを非表示</string>
+  <string name="morphe_hide_live_chat_replay_button_summary">全画面表示モードでの「チャットのリプレイ」ボタンを非表示にします</string>
   <string name="morphe_hide_live_streams_title">ライブ配信を非表示</string>
   <string name="morphe_hide_live_streams_summary">ホームフィードと検索結果で現在ライブ配信中の動画を非表示にします</string>
   <string name="morphe_hide_medical_panels_title">医療情報パネルを非表示</string>
@@ -1331,6 +1387,7 @@ Automotive レイアウト
   <string name="morphe_hide_news_menu_title">「ニュース」を非表示</string>
   <string name="morphe_hide_playables_menu_title">「ゲームルーム」を非表示</string>
   <string name="morphe_hide_podcasts_menu_title">「ポッドキャスト」を非表示</string>
+  <string name="morphe_hide_posts_menu_title">「投稿」を非表示</string>
   <string name="morphe_hide_privacy_tos_footer_title">最下部の規約とプライバシーに関する項目を非表示</string>
   <string name="morphe_hide_shopping_menu_title">「ショッピング」を非表示</string>
   <string name="morphe_hide_sports_menu_title">「スポーツ」を非表示</string>
@@ -1470,16 +1527,16 @@ Automotive レイアウト
   <string name="morphe_hide_live_chat_donators_bar_title">ドネーションバーを非表示</string>
   <string name="morphe_hide_live_chat_gift_animation_and_cards_title">ギフト アニメーションとギフトカードを非表示</string>
   <string name="morphe_hide_live_chat_gift_button_title">ギフトボタンを非表示</string>
-  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
-          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
-  <string name="morphe_hide_live_chat_replay_button_title">「チャットのリプレイ」ボタンを非表示</string>
-  <string name="morphe_hide_live_chat_replay_button_summary">全画面表示モードでの「チャットのリプレイ」ボタンを非表示にします</string>
   <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">最下部までスクロールボタンを非表示</string>
   <string name="morphe_hide_live_chat_timed_reactions_title">Timed Reaction を非表示</string>
   <string name="morphe_hide_live_chat_timed_reactions_summary">ライブチャットで絵文字を使ってリアクションする機能のボタンを非表示にします</string>
   <string name="morphe_hide_live_chat_tooltips_title">ツールチップを非表示</string>
   <string name="morphe_hide_live_chat_tooltips_summary">チャット入力欄付近に吹き出し形式のポップアップで表示される、チャンネル登録者のみモードのライブ配信にチャットを送信する際の注意事項などの、チャットに関するヒントを非表示にします</string>
   <string name="morphe_hide_live_chat_top_fans_button_title">「トップファン」ボタンを非表示</string>
+  <!-- 'All messages' and 'Top messages' should be translated using the same localized wording YouTube displays
+          for the live chat filter options in the menu at the top of the live chat. -->
+  <string name="morphe_show_live_chat_all_messages_title">「すべてのメッセージ」を表示</string>
+  <string name="morphe_show_live_chat_all_messages_summary">ライブチャットを「上位のメッセージ」ではなく「すべてのメッセージ」で開く</string>
   <string name="morphe_post_buttons_screen_summary">コミュニティ投稿の下に表示されるボタンのレイアウトと、非表示にするボタンを選択してください</string>
   <string name="morphe_hide_post_comments_preview_title">コメントプレビューを非表示</string>
   <string name="morphe_hide_post_comments_preview_summary">投稿の下にあるコメントのプレビューを非表示にします</string>

@@ -268,6 +268,15 @@ Mettere in pausa il crossfade per guardare un video musicale può lasciare neri 
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Disabilita i sottotitoli automatici </string>
   <string name="morphe_music_disable_auto_captions_summary">I sottotitoli non vengono attivati automaticamente all\'avvio di un video, inclusi i sottotitoli attivati per impostazione predefinita dal video</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">Effetti sfumati</string>
+  <string name="morphe_music_gradient_effects_screen_summary">Disattiva gli sfondi sfumati del player, della scheda Home e delle intestazioni</string>
+  <string name="morphe_music_disable_player_background_gradient_title">Disattiva sfumatura sfondo player</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">Lo sfondo del player assume il colore di sfondo dell\'app invece di una sfumatura basata sui colori della copertina dell\'album</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">Disattiva sfumatura scheda Home</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">La sfumatura colorata nella parte superiore della scheda Home viene nascosta</string>
+  <string name="morphe_music_disable_header_gradient_title">Disabilita sfumatura intestazione playlist e album</string>
+  <string name="morphe_music_disable_header_gradient_summary">L\'immagine di copertina sfocata e la sfumatura dietro le intestazioni di playlist e album vengono nascoste</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">Disabilita l\'attenuazione audio</string>
   <string name="morphe_music_disable_audio_ducking_summary">Il volume non viene abbassato quando un\'altra app riproduce un suono breve, come una notifica</string>
@@ -415,6 +424,10 @@ Mettere in pausa il crossfade per guardare un video musicale può lasciare neri 
   <string name="morphe_music_navigation_bar_glass_summary">Mostra la barra di navigazione come una capsula fluttuante, arrotondata e traslucida</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Dimensioni e stile della barra di navigazione in vetro</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Regola l\'altezza, la larghezza, la spaziatura dei pulsanti, l\'opacità e la luminosità del bordo della barra di navigazione in vetro, con un\'anteprima. I pulsanti che non rientrano nella larghezza dello schermo vengono nascosti</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">Barra di navigazione in vetro a larghezza intera</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">Estende la barra di navigazione in vetro alla larghezza impostata nelle sue dimensioni, ampia quanto il miniplayer al 100%, anche con pochi pulsanti</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">Barra di navigazione in vetro arrotondata</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">Rende le estremità della barra di navigazione in vetro arrotondate, invece che angolari come nel miniplayer in vetro</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Sfocatura vetro</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">Quanto la pagina dietro la barra di navigazione in vetro è sfocata (Android 12 e versioni successive). A 0 la pagina appare nitida, e prima di Android 12 la pagina è coperta</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Vetro chiaro</string>
@@ -515,6 +528,27 @@ Mettere in pausa il crossfade per guardare un video musicale può lasciare neri 
   <string name="morphe_music_scrobbling_about_summary">"Lo scrobbling sincronizza automaticamente il tuo utilizzo di YouTube Music con il tuo profilo Last.fm o ListenBrainz
 
 Per garantire che lo scrobbling sia sincronizzato durante la riproduzione in background, assicurati che l'utilizzo della batteria dell'app YouTube Music sia impostato su \"Illimitato\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Mostra la canzone che stai ascoltando nello stato del tuo profilo utente Discord</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence mostra la traccia in riproduzione sul tuo profilo Discord
+
+Se l'app di Discord è installata su questo dispositivo, mostra la traccia sull'account in cui è effettuato l'accesso. In caso contrario, accedi con il tuo account Discord
+
+Se la traccia non viene mostrata, attiva \"Condividi le tue attività rilevate con altri\" nelle impostazioni di Privacy dell'attività di Discord
+
+Per mantenerlo attivo durante la riproduzione in background, imposta l'uso della batteria di YouTube Music su \"Nessuna restrizione\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Artista</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Titolo del brano</string>
+  <string name="morphe_discord_rpc_button_label_summary">Testo del pulsante che apre la traccia</string>
+  <string name="morphe_discord_rpc_details_template_summary">Segnaposto: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Rimuovi la traccia dal tuo profilo quando la riproduzione è in pausa</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Pulisci metadati</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Rimuove elementi superflui come \"Official Video\", \"Remastered\" e \"- Topic\"</string>
+  <string name="morphe_discord_rpc_show_album_title">Mostra nome album</string>
+  <string name="morphe_discord_rpc_show_album_summary">Mostra il nome dell\'album con la copertina</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Mostra un pulsante che apre la traccia in YouTube Music</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Mostra il tempo trascorso e rimanente della traccia</string>
+  <string name="morphe_discord_rpc_state_template_summary">Segnaposto: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Salta i brani di artisti segnalati dalla community come IA</string>
@@ -1154,49 +1188,18 @@ L'attivazione della dissolvenza incrociata modificherà queste impostazioni per 
   <string name="morphe_music_crossfade_setup_dialog_potoken">Il provider PoToken esterno (PotHelper) non viene utilizzato quando \"Simula flussi video\" è attivo.</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Configura dissolvenza incrociata</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">La dissolvenza incrociata richiede la patch \"Spoof video streams\". Patcha nuovamente l\'app includendola.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">Mostra la canzone che stai ascoltando nello stato del tuo profilo utente Discord</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence mostra la traccia in riproduzione sul tuo profilo Discord
-
-Se l'app di Discord è installata su questo dispositivo, mostrerà la traccia sull'account in cui è stata effettuata l'accesso. In caso contrario, accedi con il tuo account Discord
-
-Se la traccia non viene mostrata, attiva \"Condividi le tue attività rilevate con altri\" nelle impostazioni di Privacy dell'attività di Discord
-
-Per mantenerlo attivo durante la riproduzione in background, imposta l'utilizzo della batteria di YouTube Music su \"Senza restrizioni\""</string>
-  <string name="morphe_music_discord_rpc_account_title">Account Discord</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">Impossibile accedere a Discord: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Impossibile accedere a Discord, nessun browser web è installato</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Non necessario, l\'app Discord su questo dispositivo mostra la traccia. Tocca per accedere comunque</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">Accesso come %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Non connesso. Tocca per accedere</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">Nome attività</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Artista</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Titolo del brano</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Etichetta del pulsante</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Testo del pulsante che apre la traccia</string>
-  <string name="morphe_music_discord_rpc_details_template_title">Prima riga</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Segnaposto: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Visualizzazione</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Abilita Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Nascondi durante la pausa</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Rimuove la traccia dal tuo profilo quando la riproduzione è in pausa</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Pulisci metadati</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Rimuove elementi superflui come \"Official Video\", \"Remastered\" e \"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Mostra nome album</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Mostra il nome dell\'album con la copertina</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Mostra pulsante</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Mostra un pulsante che apre la traccia in YouTube Music</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Mostra timestamp</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Mostra il tempo trascorso e rimanente della traccia</string>
-  <string name="morphe_music_discord_rpc_state_template_title">Seconda riga</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Segnaposto: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Testo</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Anima le parole sincronizzate in modo fluido</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Evidenzia ogni parola con un passaggio morbido, un bagliore e un leggero sollevamento mentre viene cantata. Disattiva per risparmiare batteria o per un riempimento netto su dispositivi più lenti</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Riproduci su YouTube Music</string>
   <string name="morphe_music_open_music_links_searching">Ricerca su YouTube Music</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">Possono essere riprodotte solo le prime %1$d delle %2$d canzoni della playlist</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">%1$d su %2$d canzoni caricate</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">Playlist caricata: trovate %1$d canzoni su %2$d</string>
   <string name="morphe_music_open_music_links_not_found">Non trovato su YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Nessun link di Spotify, Apple Music o Deezer trovato</string>
   <string name="morphe_music_background_audio_video_search_title">Cerca in background</string>

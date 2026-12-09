@@ -268,6 +268,15 @@ Second \"item\" text"</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Avtomatik titrləri qapat</string>
   <string name="morphe_music_disable_auto_captions_summary">Video başladıqda standart aktiv olanlar da daxil olmaqla, titrlər avtomatik açılmır</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">Qradient effektləri</string>
+  <string name="morphe_music_gradient_effects_screen_summary">Pleyerin, Ana səhifə tabının və başlıqların qradient arxa planlarını söndürün</string>
+  <string name="morphe_music_disable_player_background_gradient_title">Pleyerin arxa plan qradientini söndür</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">Pleyerin arxa planı albom şəklinin rəng qradienti əvəzinə tətbiqin arxa plan rəngi olur</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">Ana səhifə tabının qradientini söndür</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">Ana səhifə tabının yuxarı hissəsindəki rəngli qradient gizlədilir</string>
+  <string name="morphe_music_disable_header_gradient_title">Pleylist və albom başlığının qradientini söndür</string>
+  <string name="morphe_music_disable_header_gradient_summary">Pleylist və albom başlıqlarının arxasındakı bulanıq təsvir və qradient gizlədilir</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">Səsin azaldılmasını qapat</string>
   <string name="morphe_music_disable_audio_ducking_summary">Bildiriş kimi digər tətbiq qısa səs səsləndirdikdə səs səviyyəsi aşağı salınmır</string>
@@ -415,6 +424,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_summary">Fəaliyyət zolağını üzən, yuvarlaq, yarımşəffaf kapsul kimi göstərir</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Şüşə fəaliyyət zolağının ölçüsü və üslubu</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Şüşə fəaliyyət zolağının hündürlüyünü, enini, düymə boşluğunu, qeyri-şəffaflıq və çərçivənin parlaqlığını önizləmə ilə tənzimlə. Ekranın eninə uyuşmayan düymələr gizlədilir</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">Tam genişlikli şüşə fəaliyyət zolağı</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">Şüşə fəaliyyət zolağını ölçüsündə təyin edilmiş genişliyə qədər uzadır, 100% zamanı miniplayer qədər geniş olur və bir neçə düyməyə malik olur</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">Dəyirmi şüşə fəaliyyət zolağı</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">Şüşə fəaliyyət zolağına şüşə kiçik oynadıcıdakı kimi künclər əvəzinə dairəvi kənarlar verir</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Şüşə bulanıqlığı</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">Şüşə fəaliyyət zolağının arxasındakı səhifənin bulanıqlıq dərəcəsi (Android 12 və sonrakı). 0 olduqda səhifə tam aydın görünür, Android 12-dən əvvəl isə səhifə örtülür</string>
   <string name="morphe_music_navigation_bar_glass_light_title">İşıqlı şüşə</string>
@@ -515,6 +528,27 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"Analiz avtomatik şəkildə YouTube Music istifadənizi Last.fm və ya ListenBrainz profilinizlə sinxronlaşdırır
 
 Fon səsləndirmə zamanı analiz sinxronlaşdırılmasına əmin olmaq üçün YouTube Music tətbiqinin batareya istifadəsini \"Məhdudiyyətsiz\" olaraq təyin etdiyinizə əmin olun"</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Discord istifadəçi profil statusunuzda dinlədiyiniz mahnını göstərir</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence oynadılan treki Discord profilinizdə göstərir
+
+​Discord tətbiqi bu cihazda quraşdırılıbsa, daxil olduğu hesabda treki göstərir. Əks halda, Discord hesabınıza daxil olun
+
+​Trek görünmürsə, Discord-un Fəaliyyət Məxfiliyi tənzimləmələrində \"Aşkar edilmiş fəaliyyətlərinizi başqaları ilə paylaşını\" aktiv edin
+
+​Fonda oynatma zamanı işləməyə davam etməsi üçün YouTube Music-in batareya istifadəsini \"Məhdudiyyətsiz\" olaraq təyin edin"</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">İfaçı</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Mahnı başlığı</string>
+  <string name="morphe_discord_rpc_button_label_summary">Treki açan düymənin mətni</string>
+  <string name="morphe_discord_rpc_details_template_summary">Dəyişənlər: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Oynatma dayandırılarkən treki profilinizdən silin</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Şərhi məlumatı təmizlə</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" və \"- Topic\" kimi artıq əlavələri sil</string>
+  <string name="morphe_discord_rpc_show_album_title">Albom adını göstər</string>
+  <string name="morphe_discord_rpc_show_album_summary">Albom adını üzlük ilə göstər</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">YouTube Music-də treki açan düyməni göstər</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Trekin keçən və qalan vaxtını göstər</string>
+  <string name="morphe_discord_rpc_state_template_summary">Dəyişənlər: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">İcmanın süni intellekt kimi bildirdiyi sənətçilərin treklərini ötür</string>
@@ -1158,49 +1192,18 @@ Mahnı sözləri Morphe ilə əlaqəsi, sponsorluğu və ya təsdiqi olmayan ü�
   <string name="morphe_music_crossfade_setup_dialog_potoken">\'Video yayımlarını saxtalaşdır\' aktiv olduqda xarici PoToken provayderi (PotHelper) istifadə edilmir.</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Çarpaz soldurmanı tənzimlə</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Çarpaz soldurma \'Spoof video streams\' yamağı tələb edir. Tətbiqi bu daxil olmaqla təkrar yamaqla.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">Discord istifadəçi profil statusunuzda dinlədiyiniz mahnını göstərir</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence oynadılan treki Discord profilinizdə göstərir
-
-​Discord tətbiqi bu cihazda quraşdırılıbsa, daxil olduğu hesabda treki göstərir. Əks halda, Discord hesabınıza daxil olun
-
-​Trek görünmürsə, Discord-un Fəaliyyət Məxfiliyi tənzimləmələrində \"Aşkar edilmiş fəaliyyətlərinizi başqaları ilə paylaşını\" aktiv edin
-
-​Fonda oynatma zamanı işləməyə davam etməsi üçün YouTube Music-in batareya istifadəsini \"Məhdudiyyətsiz\" olaraq təyin edin"</string>
-  <string name="morphe_music_discord_rpc_account_title">Discord hesabı</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">Discord-a daxil olmaq olmadı: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Discord-a daxil olmaq olmadı, veb brauzer quraşdırılmayıb</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Lazım deyil, bu cihazdakı Discord tətbiqi treki göstərir. Yenə də daxil olmaq üçün toxun</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">%s olaraq daxil oldun</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Daxil olmamısınız. Daxil olmaq üçün toxun</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">Fəaliyyət adı</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">İfaçı</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Mahnı başlığı</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Düymə etiketi</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Treki açan düymənin mətni</string>
-  <string name="morphe_music_discord_rpc_details_template_title">Birinci sətir</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Dəyişənlər: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Görüntü</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presence-i Aktivləşdir</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Dayandırıldıqda gizlət</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Oynatma dayandırılarkən treki profilinizdən silin</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Şərhi məlumatı təmizlə</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" və \"- Topic\" kimi artıq əlavələri sil</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Albom adını göstər</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Albom adını üzlük ilə göstər</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Düyməni göstər</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">YouTube Music-də treki açan düyməni göstər</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Vaxt möhürlərini göstər</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Trekin keçən və qalan vaxtını göstər</string>
-  <string name="morphe_music_discord_rpc_state_template_title">İkinci sətir</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Dəyişənlər: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Mətn</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Sinxronlaşdırılmış sözləri hamar şəkildə animasiya et</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Oxunarkən hər bir sözü yavaş dalğa, parıltı və cüzi qalxma ilə vurğulayır. Batareyaya qənaət etmək və ya zəif cihazlarda kəskin doldurma üçün qapat</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">YouTube Music-də Oynat</string>
   <string name="morphe_music_open_music_links_searching">YouTube Music-i Axtarır</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">Pleylistdəki %2$d mahnıdan yalnız ilk %1$d-i oxudula bilər</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">%2$d mahnıdan %1$d-i yükləndi</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">Pleylist yükləndi: %2$d mahnıdan %1$d-i tapıldı</string>
   <string name="morphe_music_open_music_links_not_found">YouTube Music-də tapılmadı</string>
   <string name="morphe_music_open_music_links_no_link">Spotify, Apple Music və ya Deezer linki tapılmadı</string>
   <string name="morphe_music_background_audio_video_search_title">Fonda axtarış</string>

@@ -268,6 +268,15 @@ Að gera hlé á crossfade til að horfa á tónlistarmyndband getur skilið sum
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Slökkva á sjálfvirkum texta</string>
   <string name="morphe_music_disable_auto_captions_summary">Textar verða ekki virkir sjálfkrafa þegar myndband hefst, þar á meðal textar sem myndbandið virkar sjálfgeims</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">Litaþættir</string>
+  <string name="morphe_music_gradient_effects_screen_summary">Slökkva á litaþættum bakgrunnsins í spilanum, á Heima-reglunni og í fyrirsögnum</string>
+  <string name="morphe_music_disable_player_background_gradient_title">Slökkva á litaþættum bakgrunns spilara</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">Bakgrunnur spilara er bakgrunnslit appsins í stað litaþætta frá albúmmynd</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">Slökkva á litaþættum Heima-reglunnar</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">Litaðir litaþættir efst á Heima-reglunni eru faldir</string>
+  <string name="morphe_music_disable_header_gradient_title">Slökkva á litaþættum fyrirsagna spilunalista og albúma</string>
+  <string name="morphe_music_disable_header_gradient_summary">Slóðuð verk og litaleiðingar á bak við fyrirsagnir spilunalista og albúma eru faldin</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">Öðugga hljóðlækkun</string>
   <string name="morphe_music_disable_audio_ducking_summary">Hljóðstyrkurinn lækkar ekki þegar önnur forrit spila stutt hljóð, eins og tilkynningar</string>
@@ -415,6 +424,10 @@ Að gera hlé á crossfade til að horfa á tónlistarmyndband getur skilið sum
   <string name="morphe_music_navigation_bar_glass_summary">Sýnir eigumreglustikuna sem flotandi, lögða og gjágæga capsule</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Stærð og stíll glerleiðsögustikunnar</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Stilltu hæð, breidd, hnappabil, gagnsæi og birtu randa glerleiðsögustikunnar með forskoðun. Hnappar sem komast ekki fyrir í breidd skjásins eru faldir</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">Glerleiðsögustika í fullbreidd</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">Teygir glerleiðsögustikuna að þeirri breidd sem sett er í stærð hennar, jaf breið og smáspilarinn við 100%, einnig með fáum hnappum</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">Rund glerleiðsögustika</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">Ger gegnumæða stýristikuna með runda enda í stað hornanna eins og á gegnumæða lágmarkaspilanum</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Gler-slærð</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">Hversu mikið síðan á bak við gegnsæja stýristikuna er óskýr (Android 12 og nýrri). Ef virði er 0 sýnist síðan skýrt og fyrir Android 12 er síðan hulin</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Ljós gler</string>
@@ -515,6 +528,27 @@ Að gera hlé á crossfade til að horfa á tónlistarmyndband getur skilið sum
   <string name="morphe_music_scrobbling_about_summary">"Skrobbun samstillir sjálfkrafa notkun þína á YouTube Music við prófílinn þinn á Last.fm eða ListenBrainz
 
 Til að tryggja að skrobbun samstillist við spilun í bakgrunni skaltu ganga úr skugga um að rafhlöðunotkun YouTube Music sé stillt á \"Ótakmarkað\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Sýnir lagið sem þú ert að hlusta á á stöðu notandaprófíls þíns á Discord</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence sýnir spilandi lag á Discord-prófílnum þínum
+
+Ef Discord-forritinu er uppsett á þessu tæki sýnir það lagið á því reikningi sem er skráð inn. Annars skaltu skrá þig inn með Discord-reikning þinn
+
+Ef lagið birtist ekki, sláðu á \"Share your detected activities with others\" í Activity Privacy stillingum Discord
+
+Til að halda þessu virku við spilun í bakgrunni, stilltu rafhlutunotkun YouTube Music á \"Unrestricted\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Listamaður</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Titill lags</string>
+  <string name="morphe_discord_rpc_button_label_summary">Texti hnappans sem opnar lagið</string>
+  <string name="morphe_discord_rpc_details_template_summary">Staðsetningar: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Fjarlæga lagnina af prófílnum þegar spilunin er stöðvuð</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Hreinsa lýsigögn</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Hreinsa óþarfa upplýsingar eins og \"Official Video\", \"Remastered\" og \"- Topic\"</string>
+  <string name="morphe_discord_rpc_show_album_title">Sýna heiti albums</string>
+  <string name="morphe_discord_rpc_show_album_summary">Sýna heiti albums með lomotónum</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Sýna hnapp sem opnar lagnina í YouTube Music</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Sýna liðinn og eftirstandandi tíma lagnarinnar</string>
+  <string name="morphe_discord_rpc_state_template_summary">Hlutfallar: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Hoppa yfir lög eftir listamenn sem samfélagið hefur tilkynnt sem gervigreind</string>
@@ -1159,49 +1193,18 @@ Með því að virkja crossfade breytast þessar stillingar fyrir þig. Appið e
   <string name="morphe_music_crossfade_setup_dialog_potoken">Utanvert PoToken veggefir (PotHelper) er ekki notaður á meðan \'Herma eftir myndstreymingu\' er virkt.</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Setja upp crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade þarf \'Spoof video streams\' patchið. Patchið appið aftur með því.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">Sýnir laginu sem þú ert að hlusta á í stöðu notandaprófíls þín á Discord</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence sýnir lagið sem spilar á Discord-prófílnum þínum
-
-Ef Discord-appið er uppsett á þessu tæki sýnir það lagið á þeirri aðgerð sem skráð er inn. Að annan vegna, skráðu þig inn með Discord-aðgerð þinni
-
-Ef lagið birtist ekki, sláðu á \"Share your detected activities with others\" í Activity Privacy stillingum Discord
-
-Til að halda þessu virku við spilun í bakgrunni, stilltu rafhlutunotkun YouTube Music á \"Unrestricted\""</string>
-  <string name="morphe_music_discord_rpc_account_title">Discord-reikningur</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">Gat ekki skráð sig inn á Discord: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Gat ekki skráð sig inn á Discord, enginn vefupplýsingabrautari er uppsettur</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Ekki þörf á því, Discord-appið á þessu tæki sýnir lágnumérið. Ýttu til að skrá þig samt inn</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">Innskráð sem %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Ekki innskráð. Ýttu til að skrá þig inn</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">Hefni starfseminnar</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Listamaður</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Titill lagsins</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Merging hnappa</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Texti á hnappanum sem opnar lagið</string>
-  <string name="morphe_music_discord_rpc_details_template_title">Fyrsta lína</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Staðgötvari: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Sýning</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Virkja Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Fela þegar fryst</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Fjarlægja lagið af prófílnum þegar spilunin er fryst</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Hreinsa lýsigögn</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Hreinsa óþarfa upplýsingar eins og \"Official Video\", \"Remastered\" og \"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Sýna albúmsheiti</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Sýna albúmsheiti með albúmsmynd</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Sýna hnapp</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Sýna hnapp sem opnar lagið í YouTube Music</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Sýna tíðni</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Sýna liðinn og eftirstandandi tíma lagsins</string>
-  <string name="morphe_music_discord_rpc_state_template_title">Önnur lína</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Gildi: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Texti</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Anímera samstillt orð smjöðlega</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Hágæfir hverju orði með mjúkum sveiflu, glóa og örlitlu lyftingu þegar það er sungið. Slökktu til að spara rafhlöðu eða fyrir skarplegra fyllingu á hægari tækjum</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Spila á YouTube Music</string>
   <string name="morphe_music_open_music_links_searching">Leita í YouTube Music</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">Aðeins má spila fyrstu %1$d af %2$d lögunum í spilunalista</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">%1$d af %2$d lögum hlaðin</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">Spilunalisti hlaðinn: %1$d af %2$d lögum fundin</string>
   <string name="morphe_music_open_music_links_not_found">Fannst ekki á YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Enginn tengill fannst hjá Spotify, Apple Music eða Deezer</string>
   <string name="morphe_music_background_audio_video_search_title">Leita í bakgrunni</string>

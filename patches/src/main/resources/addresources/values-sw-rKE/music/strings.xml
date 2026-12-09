@@ -268,6 +268,15 @@ Kusitisha crossfade ili kutazama video ya muziki kunaweza kuacha baadhi ya video
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Zima maelezo ya kiotomatiki</string>
   <string name="morphe_music_disable_auto_captions_summary">Maelezo hayawezeshwi kiotomatiki video inapoanza, ikiwa ni pamoja na maelezo ambayo video inawasha kama chaguo-msingi</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">Athari za gradient</string>
+  <string name="morphe_music_gradient_effects_screen_summary">Zima mandhari ya gradient ya kidchezaji, tabo ya Nyumbani na vichwa vya habari</string>
+  <string name="morphe_music_disable_player_background_gradient_title">Zima gradient ya mandhari ya kidchezaji</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">Mandhari ya kidchezaji ni rangi ya mandhari ya programu badala ya gradient ya rangi za picha ya albamu</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">Zima gradient ya tabo ya Nyumbani</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">Gradient ya rangi juu ya tabo ya Nyumbani imefichwa</string>
+  <string name="morphe_music_disable_header_gradient_title">Zima gradient ya kichwa cha orodha ya nyimbo na albamu</string>
+  <string name="morphe_music_disable_header_gradient_summary">Sanaa iliyofifia na rangi zinazobadilika nyuma ya vichwa vya orodha ya nyimbo na albamu vimefichwa</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">Zima audio ducking</string>
   <string name="morphe_music_disable_audio_ducking_summary">Sauti haipunguzwi wakati programu nyingine inapocheza sauti fupi, kama vile taarifa</string>
@@ -415,6 +424,10 @@ Kusitisha crossfade ili kutazama video ya muziki kunaweza kuacha baadhi ya video
   <string name="morphe_music_navigation_bar_glass_summary">Inaonyesha chujio la usafirishaji kama kapsuli inayoelea, yenye ncha za mviringo na inayopitisha mwanga</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Ukubwa na mtindo wa baa ya urambazaji ya kioo</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Rekebisha urefu, upana, nafasi ya vitufe, wezeshi na mng\'ao wa ukingo wa baa ya urambazaji ya kioo, pamoja na onyesho la kukagua. Vitufe visivyoendana na upana wa skrini hufichwa</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">Upau wa urambazaji wa kioo wa upana kamili</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">Hupanua upau wa urambazaji wa kioo hadi upana uliowekwa katika ukubwa wake, upana kama miniplayer ikiwa katika 100%, pia ikiwa na vitufe vichache</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">Upau wa urambazaji wa kioo wa mviringo</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">Inafanya mwisho wa baa ya urambazaji ya kioo kuwa ya mviringo, badala ya pembe kama kwenye miniplayer ya kioo</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Ukungu wa kioo</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">Kiasi gani ukurasa nyuma ya baa ya urambazaji ya kioo imefifishwa (Android 12 na baadaye). Katika 0 ukurasa unaonekana wazi, na kabla ya Android 12 ukurasa umefunikwa</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Kioo chepesi</string>
@@ -515,6 +528,27 @@ Kusitisha crossfade ili kutazama video ya muziki kunaweza kuacha baadhi ya video
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling husawazisha kiotomatiki matumizi yako ya YouTube Music na wasifu wako wa Last.fm au ListenBrainz
 
 Ili kuhakikisha scrobbling inasawazishwa wakati wa uchezaji wa nyuma, hakikisha kuwa matumizi ya betri ya programu ya YouTube Music yamewekwa kuwa \"Haina vizuizi\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Inaonyesha wimbo unaosikiliza kwenye hali ya wasifu wako wa mtumiaji wa Discord</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence inaonyesha nyimbo inayocheza kwenye wasifu wako wa Discord
+
+Ikiwa programu ya Discord imesakinishwa kwenye kifaa hiki, inaonyesha wimbo kwenye akaunti ambayo imeingia. Vinginevyo, ingia kwa akaunti yako ya Discord
+
+Ikiwa wimbo hauonekani, washa \"Share your detected activities with others\" kwenye mipangilio ya Faragha ya Shughuli za Discord
+
+Ili kuifanya iendelee kufanya kazi wakati wa uchezaji wa nyuma, weka matumizi ya betri ya YouTube Music kuwa \"Unrestricted\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Msanii</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Kichwa cha wimbo</string>
+  <string name="morphe_discord_rpc_button_label_summary">Maandishi ya kitufe kinachofungua wimbo</string>
+  <string name="morphe_discord_rpc_details_template_summary">Vitu vinavyowekwa: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Ondoa wimbo kwenye wasifu wako wakati uchezaji umesitishwa</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Safisha metadata</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Ondoa mambo yasiyo ya lazima kama \"Official Video\", \"Remastered\" na \"- Topic\"</string>
+  <string name="morphe_discord_rpc_show_album_title">Onyesha jina la albamu</string>
+  <string name="morphe_discord_rpc_show_album_summary">Onyesha jina la albamu pamoja na picha ya jalada</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Onyesha kitufe kinachofungua wimbo katika YouTube Music</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Onyesha muda uliopita na uliobaki wa wimbo</string>
+  <string name="morphe_discord_rpc_state_template_summary">Weka mbadala: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Ruka nyimbo za wasanii ambao jamii imewaripoti kama AI</string>
@@ -1159,49 +1193,18 @@ Kuwasha crossfade hubadilisha mipangilio hii kwa ajili yako. Programu inaanza up
   <string name="morphe_music_crossfade_setup_dialog_potoken">Mtoa huduma wa nje wa PoToken (PotHelper) hatumiki wakati \'Spoof video streams\' ikiwa imewashwa.</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Sanidi crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade inahitaji patch ya \'Spoof video streams\'. Patch app tena ikiwa imejumuishwa.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">Inaonyesha wimbo unaosikiliza kwenye hali ya wasifu wa mtumiaji wa Discord</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence inaonyesha nyimbo inayocheza kwenye wasifu wako wa Discord
-
-Ikiwa programu ya Discord imewekwa kwenye kifaa hiki, inaonyesha wimbo kwenye akaunti iliyoingizwa. Vinginevyo, ingia kwa akaunti yako ya Discord
-
-Ikiwa wimbo hauonyeshi, washa \"Share your detected activities with others\" katika mipangilio ya Activity Privacy ya Discord
-
-Ili kuendelea kufanya kazi wakati wa uchezaji wa nyuma, weka matumizi ya betri ya YouTube Music kuwa \"Unrestricted\""</string>
-  <string name="morphe_music_discord_rpc_account_title">Akaunti ya Discord</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">Hakuwezekana kuingia kwenye Discord: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Hakuwezekana kuingia kwenye Discord, hakuna kivinjari cha wavuti kilichosakinishwa</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Haitihitajiki, programu ya Discord kwenye kifaa hiki inaonyesha wimbo. Gusa ili kuingia vyovyote</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">Umeingia kama %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Hujaingia. Gusa ili kuingia</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">Jina la shughuli</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Msanii</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Kichwa cha wimbo</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Label ya kitufe</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Maandishi ya kitufe kinachofungua wimbo</string>
-  <string name="morphe_music_discord_rpc_details_template_title">Mstari wa kwanza</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Weka nafasi: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Kionyesho</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Washa Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Ficha wakati imesitishwa</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Ondoa wimbo kwenye wasifu wako wakati uchezaji umesitishwa</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Safisha metadata</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Ondoa mambo yasiyo ya lazima kama \"Official Video\", \"Remastered\" na \"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Onyesha jina la albamu</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Onyesha jina la albamu pamoja na picha ya jalada</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Onyesha kitufe</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Onyesha kitufe kinachofungua wimbo kwenye YouTube Music</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Onyesha muda</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Onyesha muda uliopita na uliobaki wa wimbo</string>
-  <string name="morphe_music_discord_rpc_state_template_title">Mstari wa pili</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Viashiria: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Maandishi</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Animate maneno yaliyosawazishwa kwa ulaini</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Huangazia kila neno kwa mswaki laini, mng\'ao, na kuinuliwa kidogo linapoimbwa. Zima ili kuokoa betri au kwa ujazishaji mkali kwenye vifaa vya polepole</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Cheza kwenye YouTube Music</string>
   <string name="morphe_music_open_music_links_searching">Inatafuta kwenye YouTube Music</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">Ni nyimbo %1$d tu za kwanza kati ya %2$d za orodha ya nyimbo zinazoweza kuchezwa</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">Nyimbo %1$d kati ya %2$d zimepakia</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">Orodha ya nyimbo imepakia: nyimbo %1$d kati ya %2$d zimepatikana</string>
   <string name="morphe_music_open_music_links_not_found">Haipatikani kwenye YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Hakuna kiungo cha Spotify, Apple Music au Deezer kilichopatikana</string>
   <string name="morphe_music_background_audio_video_search_title">Tafuta nyuma ya programu</string>

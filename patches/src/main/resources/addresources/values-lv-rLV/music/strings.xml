@@ -268,6 +268,15 @@ Pāreju apturēšana mūzikas video skatīšanai var izraisīt melnu ekrānu da�
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Atslēgt automātiskos subtitrus</string>
   <string name="morphe_music_disable_auto_captions_summary">Sākot skatīt video, subtitrus neieslēgt automātiski, tostarp tādus subtitrus, kurus video ieslēg pēc noklusējuma</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">Gradienta efekti</string>
+  <string name="morphe_music_gradient_effects_screen_summary">Aizliegt gradienta fonus atskaņotājam, Sākuma cilnei un galvenajām sadaļām</string>
+  <string name="morphe_music_disable_player_background_gradient_title">Aizliegt atskaņotāja fona gradientu</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">Atskaņotāja fons ir lietotnes fona krāsa, nevis albuma vrsla krāsu gradients</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">Aizliegt Sākuma cilnes gradientu</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">Krāsainais gradients Sākuma cilnes augšdaļā tiek slēpts</string>
+  <string name="morphe_music_disable_header_gradient_title">Aizliegt saraksta un albuma galvenās sadaļas gradientu</string>
+  <string name="morphe_music_disable_header_gradient_summary">Izpludināta mākslas darba attēla izmyglēšana un gradients aiz atskaņošanas saraksta un albuma galvenēm ir slēpts</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">Aizliegt audio dzīmēlēšanu</string>
   <string name="morphe_music_disable_audio_ducking_summary">Skaļums netiek samazināts, kad cita lietotne atskaņo īsu skaņu, piemēram, paziņojumu</string>
@@ -415,6 +424,10 @@ Pāreju apturēšana mūzikas video skatīšanai var izraisīt melnu ekrānu da�
   <string name="morphe_music_navigation_bar_glass_summary">Rāda navigācijas joslu kā pel floating, noapaļotas, puscaurspīdīgas kapsulas</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Stikla navigācijas joslas izmērs un stils</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Sareguliet stikla navigācijas joslas augstumu, platumu, pogu atstarumu, caurspīdīgumu un malas spilgtumu ar priekšskatu. Pogas, kas nepieliekas ekrāna platumā, tiek slēptas</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">Pilna platuma stikla navigācijas josla</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">Izstiepj stikla navigācijas joslu līdz tās izmēra iestatījumā norādītajam platumam, kas pie 100% ir tik plašs cik miniplayeris, tajā ir arī dažas pogas</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">Apaļa stikla navigācijas josla</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">Piešķir stikla navigācijas joslas galiem apaļveidu, nevis stūri, kā tas ir stikla minimizētajam atskaņotājam</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Stikla izpludinājums</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">Cik stipri ir izplūruma efekts lapai aiz stikla navigācijas joslas (Android 12 un jaunākās versijas). Pie 0 lapa izskatās skaidri, bet versijās pirms Android 12 lapa ir pārsegta</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Gaisšs stikls</string>
@@ -515,6 +528,27 @@ Pāreju apturēšana mūzikas video skatīšanai var izraisīt melnu ekrānu da�
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling automātiski sinhronizē jūsu YouTube Music lietojumu ar jūsu Last.fm vai ListenBrainz profilu
 
 Lai nodrošinātu, ka scrobbling tiek sinhronizēts fona atskaņošanas laikā, pārliecinieties, ka YouTube Music lietotnes akumulatora lietojums ir iestatīts uz \"Bez ierobežojumiem\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Rāda dziesmu, kuru klausāties, jūsu Discord lietotāja profila statusā</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence rāda atskaņotā izpildījuma trekā jūsu Discord profilā
+
+Ja šajā ierīcē ir instalēta Discord lietotne, tā rāda treku tajā kontā, kurā ir pieslēgts lietotājs. Pretējā gadījumā pieslēdzieties ar savu Discord kontu
+
+Ja treks netiek rādīts, Discord aktivitātes privātuma iestatījumos ieslēdziet \"Kopīgo savas noteiktās aktivitātes ar citiem\"
+
+Lai tas darītu arī fona atskaņojuma laikā, YouTube Music akumulatora izmantošanu iestati uz \"Bezierobežojuma\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Mākslinieks</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Dziesmas nosaukums</string>
+  <string name="morphe_discord_rpc_button_label_summary">Pogas teksts, kas atver treku</string>
+  <string name="morphe_discord_rpc_details_template_summary">Vietnecerāji: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Noņem treku no jūsu profila, kamēr atskaņojums ir apturēts</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Notīrīt metadatumus</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Noņemt liekus elementus, piemēram, \"Official Video\", \"Remastered\" un \"- Topic\"</string>
+  <string name="morphe_discord_rpc_show_album_title">Rādīt albuma nosaukumu</string>
+  <string name="morphe_discord_rpc_show_album_summary">Rādīt albuma nosaukumu kopā ar vrsēli</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Rādīt pogu, kas atver treku YouTube Music</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Rādīt treka iztecēto un atlikušo laiku</string>
+  <string name="morphe_discord_rpc_state_template_summary">Aizvietotnes: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Izlaist trekus, kurus kopiena ir ziņojusi kā AI mākslinieku</string>
@@ -1159,49 +1193,18 @@ Iespējojot crossfade, šie iestatījumi tiks mainīti jūsu vietā. Iejot no ie
   <string name="morphe_music_crossfade_setup_dialog_potoken">Ārējais PoToken nodrošinātājs (PotHelper) netiek izmantots, kamēr \'Spoof video streams\' ir iespējots.</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Iestatīt crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Krosfeidam ir nepieciešams pats \'Spoof video streams\'. Atjaunojiet lietotnes patu, iekļaujot to.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">Rāda dziesmu, kuru klausāties, jūsu Discord lietotāja profila statusā</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence rāda atskaņotā trekā jūsu Discord profilā
-
-Ja šajā ierīcē ir instalēta Discord lietotne, tā rāda treku tajā kontā, kurā ir pieslēgts lietotājs. Pretējā gadījumā pieslēdzieties ar savu Discord kontu
-
-Ja treks netiek rādīts, Discord aktivitātes privātuma iestatījumos ieslēdziet \"Kopīgot savas noteiktās aktivitātes ar citiem\"
-
-Lai tas turpinātu darboties fona atskaņošanas laikā, YouTube Music akumulatora izmantošanu iestati uz \"Bez ierobežojumiem\""</string>
-  <string name="morphe_music_discord_rpc_account_title">Discord konts</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">Neizdevās pierakstīties Discord: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Neizdevās pierakstīties Discord, nav instalēta tīmekļa pārlūka</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Nav nepieciešams, šīs ierīces Discord lietotne rāda iz tracksuitu. Pieskarieties, lai tomēr pierakstītos</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">Pierakstīts kā %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Nav pierakstīts. Pieskarieties, lai pierakstītos</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">Aktīvității nosaukums</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Mākslinieks</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Dziesmas nosaukums</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Pogas apraksts</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Pogas teksts, kas atver treku</string>
-  <string name="morphe_music_discord_rpc_details_template_title">Pirmā rindas</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Rezervētāji: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Rādīt</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Ienablekt Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Slēpt, kad ir uzpauzēts</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Noņemt gludņu no sava profila, kamēr atskaņošana ir uzpauzēta</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Notīrīt metadatumus</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Noņemt liekus elementus, piemēram, \"Official Video\", \"Remastered\" un \"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Rādīt albuma nosaukumu</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Rādīt albuma nosaukumu kopā ar vāršanumu</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Rādīt pogu</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Rādīt pogu, kas atver gludņu YouTube Music</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Rādīt laika zīmes</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Rādīt trekam iztekējošo un atlikušo laiku</string>
-  <string name="morphe_music_discord_rpc_state_template_title">Otrā rindā</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Rezervācijas: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Teksts</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Gluds sinhronizēto vārdu animēšana</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Izceļ katru vārdu ar mīkstu pāreju, mirdzēšanu un nelielu pacelšanu dziesmā. Izslēdziet, lai ietaupītu akumulatora uzlādi vai lai nodrošinātu precīzāku attēlošanu lēnakās ierīcēs</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Atskaņot YouTube Music</string>
   <string name="morphe_music_open_music_links_searching">Meklē YouTube Music</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">Var atskaņot tikai pirmo %1$d no %2$d saraksta dziesmām</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">Ielādētas %1$d no %2$d dziesmām</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">Saraksts ielādēts: atrastas %1$d no %2$d dziesmām</string>
   <string name="morphe_music_open_music_links_not_found">Netika atrasts YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Spotify, Apple Music vai Deezer saites netika atrasta</string>
   <string name="morphe_music_background_audio_video_search_title">Meklēt fonā</string>

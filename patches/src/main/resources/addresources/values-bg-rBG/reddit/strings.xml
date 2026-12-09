@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Деактивиране на плъзгането в детайлите на публикация</string>
   <string name="morphe_disable_post_detail_swipe_summary">Плъзгането настрани в публикация вече не отваря следващата или предходната публикация</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Показване на текста на публикацията във фийда</string>
+  <string name="morphe_show_post_text_in_feed_summary">Показва текста на публикации с изображения, галерии и видеоклипове под медийното съдържание във фийдовете</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Редове с текст на публикацията</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Максимален брой редове от текста на публикацията, показвани под медийното съдържание</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Търсене на скрити профили</string>
   <string name="morphe_search_hidden_profiles_summary">Позволява търсенето на профили да намира публикации на профили, които крият своите публикации или коментари</string>
@@ -557,7 +562,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Запомняне на свитите коментари</string>
   <string name="morphe_remember_collapsed_comments_summary">Коментарите, които свиеш, остават свити, когато отвориш отново публикацията</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Разрели изтегляне на видеоклипове</string>
+  <string name="morphe_allow_video_downloads_summary">Показвайте „Изтегляне“ за видеоклипове, за които Reddit не предлага изтегляне, като например видеоклипове в някои subreddit-ове и видеоклипове в коментари</string>
   <string name="morphe_download_all_dialog_message">Да запишете само елемента, който разглеждате, или всички елементи в галерията?</string>
   <string name="morphe_download_all_all">Всички %s</string>
   <string name="morphe_download_all_done">Записани са %s елемента</string>
@@ -567,7 +574,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">Записани са %1$s от %2$s елемента</string>
   <string name="morphe_download_all_started">Изтегляне на %s елемента</string>
   <string name="morphe_download_all_this_one">Само този</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Местоположение за изтегляне</string>
   <string name="morphe_download_location_account_anonymous">Анонимен (излязъл или в режим инкогнито)</string>
   <string name="morphe_download_location_account_current">%s (актуално)</string>
@@ -676,7 +682,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">Освежете фийда, за да приложите промените</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">напр. направете долната лента прозрачна, спрете автоматичното възпроизвеждане на видеоклипове</string>
-  <string name="morphe_settings_assistant_offtopic_note">Намирам само настройки за персонализиране и модификация на приложението %1$s. Опитайте нещо като \"скрий promoted публикации\" или \"направи лентата прозрачна\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Намирам само настройки за персонализиране и модификация на приложението %1$s. Опитайте нещо като \"скрий промотирани публикации\" или \"направи лентата прозрачна\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Отваря редактор: плъзгайте бутоните за пренареждане, докоснете „Премахване“, за да скриете един, използвайте „Добавяне“, за да върнете Търсене, Чат, Създаване или Входящи, или добавете преки пътища към общности. Рестартирайте Reddit след записването.</string>
   <string name="morphe_finer_text_size_ai_hint">Отваря плъзгача за размер на текста на Reddit с по-фини стъпки от 85% до 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Тъмен режим</string>
@@ -687,7 +693,7 @@ Second \"item\" text"</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_does">Следи тъмния режим на телефона ви или превключва при изгрев и залез.</string>
   <string name="morphe_reddit_builtin_themes_title">Светла тема и тъмна тема</string>
   <string name="morphe_reddit_builtin_themes_path">Настройки &gt; Тъмен режим &gt; Светла тема / Тъмна тема</string>
-  <string name="morphe_reddit_builtin_themes_does">Избира цвемовата тема на Reddit, като например Night или Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">Избира цветната тема на Reddit, като например Night или Midnight (AMOLED).</string>
   <string name="morphe_reddit_builtin_default_view_title">Изглед по подразбиране</string>
   <string name="morphe_reddit_builtin_default_view_path">Настройки &gt; Опции за изглед &gt; Изглед по подразбиране</string>
   <string name="morphe_reddit_builtin_default_view_does">Показва фидовете като големи карти или компактни редове.</string>

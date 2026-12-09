@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Deaktiveer vee-beweging vir plasing-besonderhede</string>
   <string name="morphe_disable_post_detail_swipe_summary">Sykantse vee-bewegings in \'n plasing maak nie meer die volgende of vorige plasing oop nie</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Wys plasteks in voer</string>
+  <string name="morphe_show_post_text_in_feed_summary">Wys die teks van beeld-, galery- en videoplase onder die media in voere</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Plastekslyne</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Maksimum aantal lyne plasteks wat onder die media gewys word</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Soek versteekte profiele</string>
   <string name="morphe_search_hidden_profiles_summary">Maak dit moontlik dat die profielsoektog die plasinge van profiele vind wat hul plasinge of kommentare verberg</string>
@@ -557,7 +562,9 @@ Dit kan nie in die toepassing afgeskakel word nie. Slegs die skoonmaak van toepa
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Onthou ingevoude kommentare</string>
   <string name="morphe_remember_collapsed_comments_summary">Kommentare wat jy invou, bly ingevou wanneer jy die plasing weer oopmaak</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Laat video-aflaaiings toe</string>
+  <string name="morphe_allow_video_downloads_summary">Wys \'Aflaai\' vir video\'s waarvoor Reddit geen aflaai-opsie bied nie, soos video\'s van sommige subreddits en video\'s in kommentaar</string>
   <string name="morphe_download_all_dialog_message">Stoor slegs die item wat jy bekyk, of elke item in die galery?</string>
   <string name="morphe_download_all_all">Alle %s</string>
   <string name="morphe_download_all_done">%s items gestoor</string>
@@ -567,7 +574,6 @@ Dit kan nie in die toepassing afgeskakel word nie. Slegs die skoonmaak van toepa
   <string name="morphe_download_all_partial">%1$s van %2$s items gestoor</string>
   <string name="morphe_download_all_started">Laai %s items af</string>
   <string name="morphe_download_all_this_one">Hierdie een</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Aflaaiplek</string>
   <string name="morphe_download_location_account_anonymous">Anoniem (uitgeteken of incognito)</string>
   <string name="morphe_download_location_account_current">%s (huidig)</string>
@@ -676,7 +682,7 @@ Om 'n ouer weergawe te gebruik, moet jy Reddit &lt;b&gt;deïnstalleer&lt;/b&gt; 
   <string name="morphe_filters_saved">Ververs die voer om die veranderings toe te pas</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">bv. maak die onderste balk deursigtig, stop video\'s om outomaties te speel</string>
-  <string name="morphe_settings_assistant_offtopic_note">Ek vind slegs instellings om die %1$s-toepassing te pas en te mod. Probeer iets soos \"steek bevorderde plasinge\" of \"maak die balk deursigtig\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ek vind slegs instellings om die %1$s-toepassing aan te pas en te modifiseer. Probeer iets soos \"steek bevorderde plasings\" of \"maak die balk deursigtig\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Maak \'n redigeerder oop: sleep knoppies om te herrangskik, tik Verwyder om een te versteek, gebruik Voeg by om Soek, Kletskamer, Skep of Inboks terug te bring, of voeg \'n gemeenskapskortpad by. Herbegin Reddit na stoor.</string>
   <string name="morphe_finer_text_size_ai_hint">Maak Reddit se teksgrootte-skuifbalk oop met fyner stappe vanaf 85% tot 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Donkermodus</string>

@@ -268,6 +268,15 @@ Second \"item\" text"</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">ปิดใช้งานคำบรรยายอัตโนมัติ</string>
   <string name="morphe_music_disable_auto_captions_summary">คำบรรยายจะไม่ถูกเปิดใช้งานโดยอัตโนมัติเมื่อวิดีโอเริ่มเล่น รวมถึงคำบรรยายที่วิดีโอเปิดใช้งานเป็นค่าเริ่มต้นด้วย</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">เอฟเฟกต์ไล่เฉดสี</string>
+  <string name="morphe_music_gradient_effects_screen_summary">ปิดการใช้งานพื้นหลังไล่เฉดสีของเครื่องเล่น, แท็บหน้าแรก และส่วนหัว</string>
+  <string name="morphe_music_disable_player_background_gradient_title">ปิดการไล่เฉดสีพื้นหลังเครื่องเล่น</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">พื้นหลังเครื่องเล่นจะเป็นสีพื้นหลังของแอปแทนที่จะเป็นสีไล่เฉดตามหน้าปกอัลบั้ม</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">ปิดการไล่เฉดสีแท็บหน้าแรก</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">ซ่อนการไล่เฉดสีที่ด้านบนของแท็บหน้าแรก</string>
+  <string name="morphe_music_disable_header_gradient_title">ปิดใช้งานการไล่ระดับสีของส่วนหัวเพลย์ลิสต์และอัลบั้ม</string>
+  <string name="morphe_music_disable_header_gradient_summary">ซ่อนภาพหน้าปกที่เบลอและการไล่ระดับสีด้านหลังส่วนหัวของเพลย์ลิสต์และอัลบั้ม</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">ปิดใช้งานการลดระดับเสียงอัตโนมัติ</string>
   <string name="morphe_music_disable_audio_ducking_summary">ระดับเสียงจะไม่ลดลงเมื่อแอปอื่นเล่นเสียงสั้นๆ เช่น การแจ้งเตือน</string>
@@ -415,6 +424,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_summary">แสดงแถบนำทางเป็นแคปซูลโปร่งแสง ขอบมน และลอยตัว</string>
   <string name="morphe_music_navigation_bar_glass_size_title">ขนาดและสไตล์ของแถบนำทางแบบกระจก</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">ปรับความสูง ความกว้าง ระยะห่างของปุ่ม ความโปร่งใส และความสว่างของขอบแถบนำทางแบบกระจก พร้อมตัวอย่างแสดงผล ปุ่มที่ไม่พอดีกับความกว้างของหน้าจอจะถูกซ่อนไว้</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">แถบนำทางแบบกระจกความกว้างเต็มหน้าจอ</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">ขยายแถบนำทางแบบกระจกให้มีความกว้างตามที่ตั้งค่าไว้ในขนาดของแถบ ซึ่งจะกว้างเท่ากับมินิเพลเยอร์ที่ 100% และมีปุ่มเพียงไม่กี่ปุ่ม</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">แถบนำทางแบบกระจกทรงมน</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">ทำให้แถบนำทางแบบกระจกมีปลายมน แทนที่จะเป็นมุมเหมือนในมินิเพลเยอร์แบบกระจก</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">ความเบลอของกระจก</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">ระดับความเบลอของหน้าเพจที่อยู่หลังแถบนำทางแบบกระจก (Android 12 และรุ่นที่ใหม่กว่า) หากตั้งค่าเป็น 0 หน้าเพจจะแสดงผลอย่างชัดเจน และสำหรับเวอร์ชันก่อน Android 12 หน้าเพจจะถูกปิดทับ</string>
   <string name="morphe_music_navigation_bar_glass_light_title">กระจกสีอ่อน</string>
@@ -515,6 +528,27 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"การ scrobbling จะซิงค์การใช้งาน YouTube Music ของคุณกับโปรไฟล์ Last.fm หรือ ListenBrainz โดยอัตโนมัติ
 
 เพื่อให้แน่ใจว่าการ scrobbling จะซิงค์ระหว่างการเล่นในเบื้องหลัง ตรวจสอบให้แน่ใจว่าการใช้แบตเตอรี่ของแอป YouTube Music ถูกตั้งค่าเป็น \"ไม่จำกัด\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">แสดงเพลงที่คุณกำลังฟังอยู่บนสถานะโปรไฟล์ผู้ใช้ Discord ของคุณ</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence จะแสดงแทร็กที่กำลังเล่นบนโปรไฟล์ Discord ของคุณ
+
+หากติดตั้งแอป Discord ในอุปกรณ์นี้ จะแสดงแทร็กบนบัญชีที่เข้าสู่ระบบไว้ มิฉะนั้น ให้เข้าสู่ระบบด้วยบัญชี Discord ของคุณ
+
+หากแทร็กไม่แสดง ให้เปิด \"แชร์กิจกรรมที่ตรวจพบกับผู้อื่น\" ในการตั้งค่าความเป็นส่วนตัวของกิจกรรมใน Discord
+
+เพื่อให้ทำงานได้ในระหว่างการเล่นพื้นหลัง ให้ตั้งค่าการใช้แบตเตอรี่ของ YouTube Music เป็น \"ไม่จำกัด\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">ศิลปิน</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">ชื่อเพลง</string>
+  <string name="morphe_discord_rpc_button_label_summary">ข้อความของปุ่มที่จะเปิดแทร็ก</string>
+  <string name="morphe_discord_rpc_details_template_summary">ตัวสำรอง: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">นำแทร็กออกจากโปรไฟล์ของคุณในขณะที่หยุดการเล่นชั่วคราว</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">ล้างข้อมูลเมตา</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">ลบส่วนเกิน เช่น \"Official Video\", \"Remastered\" และ \"- Topic\"</string>
+  <string name="morphe_discord_rpc_show_album_title">แสดงชื่ออัลบั้ม</string>
+  <string name="morphe_discord_rpc_show_album_summary">แสดงชื่ออัลบั้มพร้อมกับภาพหน้าปก</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">แสดงปุ่มที่เปิดแทร็กใน YouTube Music</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">แสดงเวลาที่ผ่านไปและเวลาที่เหลือของแทร็ก</string>
+  <string name="morphe_discord_rpc_state_template_summary">ตัวแทน: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">ข้ามแทร็กของศิลปินที่ชุมชนรายงานว่าเป็น AI</string>
@@ -1159,49 +1193,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_setup_dialog_potoken">ผู้ให้บริการ PoToken ภายนอก (PotHelper) จะไม่ถูกใช้งานในขณะที่เปิด \'ปลอมแปลงสตรีมวิดีโอ\' อยู่</string>
   <string name="morphe_music_crossfade_setup_dialog_title">ตั้งค่าการจางไขว้</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">การจางไขว้จำเป็นต้องใช้แพตช์ \'ปลอมแปลงสตรีมวิดีโอ\' กรุณาแพตช์แอปอีกครั้งโดยรวมแพตช์นี้เข้าด้วยกัน</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">แสดงเพลงที่คุณกำลังฟังอยู่บนสถานะโปรไฟล์ผู้ใช้ Discord ของคุณ</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence จะแสดงแทร็กที่กำลังเล่นบนโปรไฟล์ Discord ของคุณ
-
-หากมีการติดตั้งแอป Discord ในอุปกรณ์นี้ จะแสดงแทร็กในบัญชีที่เข้าสู่ระบบอยู่ มิฉะนั้น ให้เข้าสู่ระบบด้วยบัญชี Discord ของคุณ
-
-หากแทร็กไม่แสดง ให้เปิด \"แชร์กิจกรรมที่ตรวจพบกับผู้อื่น\" ในการตั้งค่าความเป็นส่วนตัวของกิจกรรมของ Discord
-
-เพื่อให้ทำงานได้ในระหว่างการเล่นพื้นหลัง ให้ตั้งค่าการใช้แบตเตอรี่ของ YouTube Music เป็น \"ไม่จำกัด\""</string>
-  <string name="morphe_music_discord_rpc_account_title">บัญชี Discord</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">ไม่สามารถเข้าสู่ระบบ Discord ได้: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">ไม่สามารถเข้าสู่ระบบ Discord ได้ เนื่องจากไม่ได้ติดตั้งเว็บเบราว์เซอร์</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">ไม่จำเป็น เนื่องจากแอป Discord ในอุปกรณ์นี้แสดงแทร็กอยู่แล้ว แตะเพื่อเข้าสู่ระบบอยู่ดี</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">เข้าสู่ระบบในชื่อ %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">ยังไม่ได้เข้าสู่ระบบ แตะเพื่อเข้าสู่ระบบ</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">ชื่อกิจกรรม</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">ศิลปิน</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">ชื่อเพลง</string>
-  <string name="morphe_music_discord_rpc_button_label_title">ป้ายกำกับปุ่ม</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">ข้อความของปุ่มที่ใช้เปิดแทร็ก</string>
-  <string name="morphe_music_discord_rpc_details_template_title">บรรทัดแรก</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">ตัวสำรอง: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">การแสดงผล</string>
-  <string name="morphe_music_discord_rpc_enabled_title">เปิดใช้งาน Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">ซ่อนเมื่อหยุดชั่วคราว</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">นำเพลงออกจากโปรไฟล์ของคุณขณะที่หยุดการเล่นชั่วคราว</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">ล้างข้อมูลเมตา</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">ลบส่วนเกิน เช่น \"Official Video\", \"Remastered\" และ \"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_show_album_title">แสดงชื่ออัลบั้ม</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">แสดงชื่ออัลบั้มพร้อมกับภาพหน้าปก</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">แสดงปุ่ม</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">แสดงปุ่มที่เปิดเพลงใน YouTube Music</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">แสดงการประทับเวลา</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">แสดงเวลาที่ผ่านไปและเวลาที่เหลือของแทร็ก</string>
-  <string name="morphe_music_discord_rpc_state_template_title">บรรทัดที่สอง</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">ตัวสำรอง: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">ข้อความ</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">สร้างแอนิเมชันคำที่ซิงค์กันอย่างราบรื่น</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">ไฮไลต์แต่ละคำด้วยการกวาดที่นุ่มนวล ความเปล่งประกาย และการยกขึ้นเล็กน้อยในขณะที่ร้อง ปิดเพื่อประหยัดแบตเตอรี่หรือเพื่อให้แสดงผลแบบคมชัดในอุปกรณ์ที่ช้ากว่า</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">เล่นบน YouTube Music</string>
   <string name="morphe_music_open_music_links_searching">กำลังค้นหาใน YouTube Music</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">เล่นได้เฉพาะ %1$d เพลงแรก จากทั้งหมด %2$d เพลงของเพลย์ลิสต์</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">โหลดเพลงแล้ว %1$d จาก %2$d เพลง</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">โหลดเพลย์ลิสต์แล้ว: พบ %1$d จาก %2$d เพลง</string>
   <string name="morphe_music_open_music_links_not_found">ไม่พบใน YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">ไม่พบลิงก์ Spotify, Apple Music หรือ Deezer</string>
   <string name="morphe_music_background_audio_video_search_title">ค้นหาในพื้นหลัง</string>

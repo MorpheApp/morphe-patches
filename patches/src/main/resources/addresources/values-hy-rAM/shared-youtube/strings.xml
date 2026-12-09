@@ -548,4 +548,25 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_videos">Տեսանյութեր</string>
   <string name="morphe_vote_downvote">Բացասական ձայն</string>
   <string name="morphe_vote_upvote">Դրական ձայն</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Միացնել Discord Rich Presence-ը</string>
+  <string name="morphe_discord_rpc_account_title">Discord հաշիվ</string>
+  <string name="morphe_discord_rpc_account_login_failed">Չհաջողվեց մուտք գործել Discord. %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Չհաջողվեց մուտք գործել Discord, տեղադրված վեբ բրաուզեր չկա</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">Անհրաժեշտ չէ, այս սարքի Discord հավելվածը ցույց է տալիս ձեր գործունեությունը: Հպեք՝ միևնույն է մուտք գործելու համար</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">Մուտք եք գործել որպես %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">Չեք մուտք գործել: Մուտք գործելու համար հպեք</string>
+  <string name="morphe_discord_rpc_account_log_out">Դուրս գալ</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">Դուք դուրս եկաք</string>
+  <string name="morphe_discord_rpc_activity_name_title">Գործունեության անվանումը</string>
+  <string name="morphe_discord_rpc_button_label_title">Կոճակի պիտակը</string>
+  <string name="morphe_discord_rpc_details_template_title">Առաջին տողը</string>
+  <string name="morphe_discord_rpc_display_category_title">Ցուցադրում</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">Թաքցնել դադարեցման ժամանակ</string>
+  <string name="morphe_discord_rpc_show_buttons_title">Ցուցադրել կոճակը</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">Ցուցադրել ժամանակային նշումները</string>
+  <string name="morphe_discord_rpc_state_template_title">Երկրորդ տող</string>
+  <string name="morphe_discord_rpc_templates_category_title">Տեքստ</string>
 </resources>

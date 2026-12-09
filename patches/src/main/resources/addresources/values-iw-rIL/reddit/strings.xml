@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">בטל החלקה בפירוט פוסט</string>
   <string name="morphe_disable_post_detail_swipe_summary">החלקה לצדדים בפוסט לא תפתח יותר את הפוסט הבא או הקודם</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">הצג טקסט של פוסט בפיד</string>
+  <string name="morphe_show_post_text_in_feed_summary">מציג את הטקסט של פוסטים מסוג תמונה, גלריה ווידאו מתחת למדיה בפידים</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">שורות טקסט של פוסט</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">המספר המקסימלי של שורות טקסט של פוסט המוצגות מתחת למדיה</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">חיפוש פרופילים נסתרים</string>
   <string name="morphe_search_hidden_profiles_summary">גורם לחיפוש פרופילים למצוא פוסטים של פרופילים שמסתירים את הפוסטים או התגובות שלהם</string>
@@ -557,7 +562,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">זכור תגובות מכווצות</string>
   <string name="morphe_remember_collapsed_comments_summary">תגובות שכיווצת יישארו מכווצות כשתפתח מחדש את הפוסט</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">אפשר הורדת סרטונים</string>
+  <string name="morphe_allow_video_downloads_summary">הצג הורדה עבור סרטונים ש-Reddit אינה מציעה עבורם הורדה, כגון סרטונים של חלק מהסאב-רדיטים וסרטונים בתגובות</string>
   <string name="morphe_download_all_dialog_message">שמור רק את הפריט שבו אתם צופים, או את כל הפריטים בגלריה?</string>
   <string name="morphe_download_all_all">את כל %s</string>
   <string name="morphe_download_all_done">%s פריטים נשמרו</string>
@@ -567,7 +574,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">נשמרו %1$s מתוך %2$s פריטים</string>
   <string name="morphe_download_all_started">מוריד %s פריטים</string>
   <string name="morphe_download_all_this_one">רק את זה</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">מיקום הורדה</string>
   <string name="morphe_download_location_account_anonymous">אלמוני (לא מחובר או גלישה בסתר)</string>
   <string name="morphe_download_location_account_current">%s (נוכחי)</string>
@@ -676,7 +682,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">רענן את הפיד כדי להחיל את השינויים</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">למשל: הפיכת הסרגל התחתון לשקוף, עצירת הפעלה אוטומטית של סרטונים</string>
-  <string name="morphe_settings_assistant_offtopic_note">אני מוצא רק הגדרות להתאמה אישית ומודים של אפליקציית %1$s. נסה משהו כמו \"הסתר פוסטים מקודמים\" או \"הפוך את הסרגל לשקוף\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">אני מוצא רק הגדרות להתאמה אישית ושינוי של אפליקציית %1$s. נסה משהו כמו \"הסתר פוסטים מקודמים\" או \"הפוך את הסרגל לשקוף\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">פותח עורך: גררו כפתורים כדי לשנות את הסדר, הקישו על \"הסר\" כדי להסתיר אחד, השתמשו ב-\"הוסף\" כדי להחזיר את החיפוש, הצ\'אט, היצירה או תיבת הדואר, או הוסיפו קיצור דרך לקהילה. הפעילו מחדש את Reddit לאחר השמירה.</string>
   <string name="morphe_finer_text_size_ai_hint">פותח את סרגל גודל הטקסט של Reddit עם שלבים מדויקים יותר מ-85% עד 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">מצב כהה</string>

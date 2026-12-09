@@ -268,6 +268,15 @@ Wstrzymanie przenikania, aby obejrzeć teledysk, może skutkować czarnym ekrane
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Wyłącz automatyczne napisy</string>
   <string name="morphe_music_disable_auto_captions_summary">Napisy nie są włączane automatycznie po rozpoczęciu filmu, w tym również napisy włączane przez film domyślnie</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">Efekty gradientu</string>
+  <string name="morphe_music_gradient_effects_screen_summary">Wyłącz gradientowe tła odtwarzacza, karty Start oraz nagłówków</string>
+  <string name="morphe_music_disable_player_background_gradient_title">Wyłącz gradient tła odtwarzacza</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">Tłem odtwarzacza jest kolor tła aplikacji zamiast gradientu kolorów okładki albumu</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">Wyłącz gradient karty Start</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">Kolorowy gradient u góry karty Start jest ukryty</string>
+  <string name="morphe_music_disable_header_gradient_title">Wyłącz gradient nagłówka playlisty i albumu</string>
+  <string name="morphe_music_disable_header_gradient_summary">Rozmyta okładka i gradient za nagłówkami playlisty i albumu są ukryte</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">Wyłącz wyciszanie dźwięku</string>
   <string name="morphe_music_disable_audio_ducking_summary">Głośność nie jest obniżana, gdy inna aplikacja odtwarza krótki dźwięk, na przykład powiadomienie</string>
@@ -415,6 +424,10 @@ Wstrzymanie przenikania, aby obejrzeć teledysk, może skutkować czarnym ekrane
   <string name="morphe_music_navigation_bar_glass_summary">Wyświetla pasek nawigacji jako pływającą, zaokrągloną, półprzezroczystą kapsułę</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Rozmiar i styl szklanego paska nawigacji</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Dostosuj wysokość, szerokość, odstępy między przyciskami, krycie oraz jasność krawędzi szklanego paska nawigacji za pomocą podglądu. Przyciski, które nie mieszczą się na szerokości ekranu, są ukrywane</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">Pełnowymiarowy szklany pasek nawigacji</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">Rozciąga szklany pasek nawigacji do szerokości ustawionej w jego rozmiarze, tak szeroko jak miniplayer przy 100%, również z kilkoma przyciskami</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">Zaokrąglony szklany pasek nawigacji</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">Nadaje szklanemu paskowi nawigacji zaokrąglone końce zamiast narożników takich jak w szklanym miniodtwarzaczu</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Rozmycie szkła</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">Stopień rozmycia strony za szklanym paskiem nawigacji (Android 12 i nowsze). Przy wartości 0 strona prześwituje ostro, a w wersjach starszych niż Android 12 jest zasłonięta</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Jasne szkło</string>
@@ -515,6 +528,27 @@ Wstrzymanie przenikania, aby obejrzeć teledysk, może skutkować czarnym ekrane
   <string name="morphe_music_scrobbling_about_summary">"Scrobblowanie automatycznie synchronizuje Twoją aktywność w YouTube Music z profilem Last.fm lub ListenBrainz
 
 Aby zapewnić ciągłość synchronizacji podczas odtwarzania w tle, upewnij się, że zużycie baterii dla aplikacji YouTube Music jest ustawione na \"Bez ograniczeń\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Wyświetla słuchany utwór w statusie Twojego profilu użytkownika Discord</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence wyświetla odtwarzany utwór na Twoim profilu Discord
+
+​Jeśli aplikacja Discord jest zainstalowana na tym urządzeniu, utwór jest wyświetlany na koncie, na którym jest ona zalogowana. W przeciwnym razie zaloguj się na swoje konto Discord
+
+​Jeśli utwór się nie wyświetla, włącz opcję \"Udostępniaj moją aktywność\" w ustawieniach treści i społeczności na Discordzie
+
+​Aby działało podczas odtwarzania w tle, ustaw zużycie baterii dla aplikacji YouTube Music na \"Bez ograniczeń\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Wykonawca</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Tytuł utworu</string>
+  <string name="morphe_discord_rpc_button_label_summary">Tekst przycisku otwierającego utwór</string>
+  <string name="morphe_discord_rpc_details_template_summary">Zmienne: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Usuwa utwór z profilu, gdy odtwarzanie jest wstrzymane</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Oczyszczaj metadane</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Usuwa zbędne dopiski, takie jak \"Official Video\", \"Remastered\" i \"- Topic\"</string>
+  <string name="morphe_discord_rpc_show_album_title">Pokaż nazwę albumu</string>
+  <string name="morphe_discord_rpc_show_album_summary">Wyświetla nazwę albumu wraz z okładką</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Wyświetla przycisk otwierający utwór w YouTube Music</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Wyświetla upływający i pozostały czas utworu</string>
+  <string name="morphe_discord_rpc_state_template_summary">Zmienne: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Pomijaj utwory wykonawców zgłoszonych przez społeczność jako AI</string>
@@ -1159,49 +1193,18 @@ Teksty pochodzą z zewnętrznych usług, które nie są powiązane z Morphe, prz
   <string name="morphe_music_crossfade_setup_dialog_potoken">Zewnętrzny dostawca PoToken (PotHelper) nie jest używany, gdy włączone jest \"Fałszowanie strumieni filmów\".</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Skonfiguruj przenikanie</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Przenikanie wymaga modyfikacji \"Fałszowanie strumieni filmów\". Zmodyfikuj aplikację ponownie z jej uwzględnieniem.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">Wyświetla słuchany utwór w statusie Twojego profilu użytkownika Discord</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence wyświetla odtwarzany utwór na Twoim profilu Discord
-
-​Jeśli aplikacja Discord jest zainstalowana na tym urządzeniu, utwór jest wyświetlany na koncie, na którym jest ona zalogowana. W przeciwnym razie zaloguj się na swoje konto Discord
-
-​Jeśli utwór się nie wyświetla, włącz opcję \"Udostępniaj moją aktywność\" w ustawieniach treści i społeczności na Discordzie
-
-​Aby działało podczas odtwarzania w tle, ustaw zużycie baterii dla aplikacji YouTube Music na \"Bez ograniczeń\""</string>
-  <string name="morphe_music_discord_rpc_account_title">Konto Discord</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">Nie udało się zalogować do Discorda: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Nie udało się zalogować do Discorda, brak zainstalowanej przeglądarki internetowej</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Niepotrzebne, aplikacja Discord na tym urządzeniu wyświetla utwór. Dotknij, aby mimo to się zalogować</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">Zalogowano jako %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Nie zalogowano. Dotknij, aby się zalogować</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">Nazwa aktywności</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Wykonawca</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Tytuł utworu</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Etykieta przycisku</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Tekst przycisku otwierającego utwór</string>
-  <string name="morphe_music_discord_rpc_details_template_title">Pierwszy wers</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Zmienne: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Wyświetlanie</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Włącz Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Ukryj po wstrzymaniu</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Usuwa utwór z profilu, gdy odtwarzanie jest wstrzymane</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Oczyszczaj metadane</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Usuwa zbędne dopiski, takie jak \"Official Video\", \"Remastered\" i \"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Pokaż nazwę albumu</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Wyświetla nazwę albumu wraz z okładką</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Pokaż przycisk</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Wyświetla przycisk otwierający utwór w YouTube Music</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Pokaż znaczniki czasu</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Wyświetla upływający i pozostały czas utworu</string>
-  <string name="morphe_music_discord_rpc_state_template_title">Drugi wers</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Zmienne: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Tekst</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Płynna animacja zsynchronizowanych słów</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Podświetla każde śpiewane słowo płynnym przejściem, poświatą i lekkim uniesieniem. Wyłącz, aby oszczędzać baterię lub uzyskać ostre wypełnienie na wolniejszych urządzeniach</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Odtwórz w YouTube Music</string>
   <string name="morphe_music_open_music_links_searching">Wyszukiwanie w YouTube Music</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">Można odtworzyć tylko pierwsze %1$d z %2$d utworów z listy odtwarzania</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">Wczytano %1$d z %2$d utworów</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">Lista odtwarzania wczytana: znaleziono %1$d z %2$d utworów</string>
   <string name="morphe_music_open_music_links_not_found">Nie znaleziono w YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Nie znaleziono linku Spotify, Apple Music ani Deezer</string>
   <string name="morphe_music_background_audio_video_search_title">Szukaj w tle</string>

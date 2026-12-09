@@ -548,4 +548,25 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_videos">Відео</string>
   <string name="morphe_vote_downvote">Голосувати проти</string>
   <string name="morphe_vote_upvote">Голосувати за</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Увімкнути Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_account_title">Обліковий запис Discord</string>
+  <string name="morphe_discord_rpc_account_login_failed">Не вдалося увійти в Discord: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Не вдалося увійти в Discord, веббраузер не встановлено</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">Не потрібно: застосунок Discord на цьому пристрої показує вашу активність. Натисніть, щоб усе одно увійти</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">Увійшли як %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">Не авторизовано. Натисніть, щоб увійти</string>
+  <string name="morphe_discord_rpc_account_log_out">Вийти</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">Вихід виконано</string>
+  <string name="morphe_discord_rpc_activity_name_title">Назва активності</string>
+  <string name="morphe_discord_rpc_button_label_title">Підпис кнопки</string>
+  <string name="morphe_discord_rpc_details_template_title">Перший рядок</string>
+  <string name="morphe_discord_rpc_display_category_title">Відображення</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">Приховати під час паузи</string>
+  <string name="morphe_discord_rpc_show_buttons_title">Показувати кнопку</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">Показувати позначки часу</string>
+  <string name="morphe_discord_rpc_state_template_title">Другий рядок</string>
+  <string name="morphe_discord_rpc_templates_category_title">Текст</string>
 </resources>

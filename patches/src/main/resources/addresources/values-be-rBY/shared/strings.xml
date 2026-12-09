@@ -116,6 +116,11 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_contributors_period_menu">Перыяд часу</string>
   <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
   <string name="morphe_settings_about_contributors_count">%s карыстальнікаў</string>
+  <!-- Card that opens when a contributor is tapped, with what they committed in the period picked -->
+  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
+  <string name="morphe_settings_about_contributor_commits_one">+%s каміт</string>
+  <string name="morphe_settings_about_contributor_commits">+%s камітоў</string>
+  <string name="morphe_settings_about_contributor_profile">Профіль GitHub</string>
   <!-- People who donate to Morphe -->
   <string name="morphe_settings_about_supporters">Падтрымліваючыя</string>
   <string name="morphe_settings_about_supporters_summary">Спонсары ў Open Collective</string>

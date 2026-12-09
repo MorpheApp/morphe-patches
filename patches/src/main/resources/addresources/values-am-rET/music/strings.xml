@@ -268,6 +268,15 @@ Second \"item\" text"</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">ራስ-ሰር የግርጌ ማስታወሻዎችን አጥፋ</string>
   <string name="morphe_music_disable_auto_captions_summary">ቪዲዮ ሲጀምር የግርጌ ማስታወሻዎች በራስ-ሰር አይነቁም፣ ይህም ቪዲዮው በነባሪ የሚያነቃቸውን የግርጌ ማስታወሻዎችን ይጨምራል</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">የግራዲየን ተፅእኖዎች</string>
+  <string name="morphe_music_gradient_effects_screen_summary">የተጫዋቹን፣ የቤት ጽህፈት የትዊባን እና የራስጌዎቹን የግራዲየን ዳራዎች ያጥፋ</string>
+  <string name="morphe_music_disable_player_background_gradient_title">የተጫዋቹን የዳራ ግራዲየን ያጥፋ</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">የተጫዋቹ ዳራ ከአልበም ምስል ቀለሞች ግራዲየን ይልቅ የ probabilities መተግበሪያ የዳራ ቀለም ይሆናል</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">የቤት ጽህፈት የትዊባን ግራዲየን ያጥፋ</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">በቤት ጽህፈት የትዊባ አናት ላይ ያለው ባለቀለም ግራዲየን ይደበቃል</string>
+  <string name="morphe_music_disable_header_gradient_title">የብሮይስት እና የአልበም ራስጌ ግራዲየን ያጥፋ</string>
+  <string name="morphe_music_disable_header_gradient_summary">ከየዘፈን ዝርዝር እና ከአልበም ርዕሶች በስተጀርባ የሚታዩት የደበዘዙ የጥበብ ስራዎች እና የግራዲየን ቀለሞች ተደብቀዋል</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">የድምፅ ዳኪንግን አጥፋ</string>
   <string name="morphe_music_disable_audio_ducking_summary">ሌላ መተግበሪያ እንደ ማሳወቂያ ያለ አጭር ድምፅ ሲያጫውት የድምፅ መጠን አይቀንስም</string>
@@ -415,6 +424,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_summary">የአሰሳ አሞሌውን እንደ ተንሳፋሪ፣ ክብ እና ግልጽ ካፕሱል ያሳያል</string>
   <string name="morphe_music_navigation_bar_glass_size_title">የብርጭቆ ናቪጌሽን ባር መጠን እና ስታይል</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">የብርጭቆ ናቪጌሽን ባርን ቁመት፣ ስፋት፣ የቁልፎች ክፍተት፣ ግልጽነት እና የጠርዙን ብርሃን በቅድመ እይታ ያስተካክሉ። በስክሪኑ ስፋት ውስጥ የማይገቡ ቁልፎች ይደበቃሉ</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">ሙሉ ስፋት ያለው የብርጭቆ አሰሳ አሞሌ</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">የብርጭቆ አሰሳ አሞሌውን በስፋቱ ላይ በተቀመጠው መጠን ያሰፋዋል፣ በ100% ሲሆን እንደ ሚኒ-ፕሌየር ስፋት ይኖረዋል፣ እንዲሁም ጥቂት ቁልፎችን ይይዛል</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">ክብ የብርጭቆ አሰሳ አሞሌ</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">እንደ ዝቅተኛው ተጫዋች ማዕዘኖች ፋንታ ለብርጭቆው የካርታ አሰሳ አሞሌ ክብ ጫፎችን ይሰጣል</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">የብርጭቆ ብዥታ</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">ከመስታወት የናቪጌሽን ባር በስተጀርባ ያለው ገጽ ምን ያህል እንደሚደበቅ ይወስናል (Android 12 እና ከዚያ በኋላ)። በ 0 ላይ ገጹ በግልጽ ይታያል፣ ከ Android 12 በፊት ግን ገጹ ተሸፍኖ ነው የሚታየው</string>
   <string name="morphe_music_navigation_bar_glass_light_title">ቀለል ያለ ብርጭቆ</string>
@@ -515,6 +528,27 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling የ YouTube Music አጠቃቀምዎን ከ Last.fm ወይም ListenBrainz ፕሮፋይልዎ ጋር በራስ-ሰር ያመሳምራል
 
 በስተጀርባ በሚደረግ ስርጭት ወቅት scrobbling መመሳሰሉን ለማረጋገጥ፣ የ YouTube Music የባትሪ አጠቃቀም \"Unrestricted\" መሆኑን ያረጋግጡ"</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">በDiscord የተጠቃሚ ፕሮፋይል ሁኔታዎ ላይ እየሰሙት ያለውን ዘፈን ያሳያል</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence በDiscord ፕሮፋይልዎ ላይ እየተጫወተ ያለውን ትራክ ያሳያል
+
+የDiscord መተግበሪያ በዚህ መሳሪያ ላይ ተጫኖ ከሆነ፣ በገባበት አካውንት ላይ ትራኩን ያሳያል። ካልሆነ ግን በDiscord አካውንትዎ ይግቡ
+
+ትራኩ ካልታየ፣ በDiscord የActivity Privacy ቅንብሮች ውስጥ \"Share your detected activities with others\" የሚለውን ያብሩ
+
+በጀርባ በሚያጫውቱበት ጊዜ እንዲሰራ፣ የYouTube Music የባትሪ አጠቃቀምን ወደ \"Unrestricted\" ይቀይሩ"</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">አርቲስት</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">የዘፈኑ ርዕስ</string>
+  <string name="morphe_discord_rpc_button_label_summary">ትራኩን የሚከፍተው የቁልፉ ጽሁፍ</string>
+  <string name="morphe_discord_rpc_details_template_summary">የቦታ ማስያዣዎች፦ {song.name}፣ {artist.name}፣ {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">playback በሚቆምበት ጊዜ ትራኩን ከፕሮፋይልዎ ላይ ያስወግዱ</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">ሜታዳታን አጽዳ</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">እንደ \"Official Video\"፣ \"Remastered\" እና \"- Topic\" ያሉ የማይፈለጉ ጽሁፎችን ያስወግድ</string>
+  <string name="morphe_discord_rpc_show_album_title">የአልበሙን ስም አሳይ</string>
+  <string name="morphe_discord_rpc_show_album_summary">የአልበሙን ስም ከሥነ-ጥበቡ ጋር አሳይ</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">ትራኩን በ YouTube Music ውስጥ የሚከፍት ቁልፍ አሳይ</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">የትራኩን ያለፈውን እና የቀረውን ጊዜ አሳይ</string>
+  <string name="morphe_discord_rpc_state_template_summary">የቦታ ማስያዣዎች፦ {song.name}፣ {artist.name}፣ {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">ማህበረሰቡ በAI ተሰርተዋል ብለው ሪፖርት ያደረጓቸውን የጥበብ ሰዎች ሙዚቃዎች ዝለል</string>
@@ -1159,49 +1193,18 @@ crossfade ማብራት እነዚህን ቅንብሮች ለእርስዎ ይቀይ
   <string name="morphe_music_crossfade_setup_dialog_potoken">\'Spoof video streams\' በርቶ ባለበት ወቅት የውጭ PoToken አቅራቢ (PotHelper) ጥቅም ላይ አይውልም።</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Crossfade ያዘጋጁ</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade \'የቪዲዮ ስትሪሞችን ማስመስል\' ፓች ያስፈልገዋል። ፓቹን አጠቃልሎ መተግበሪያውን እንደገና ፓች ያድርጉት።</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">በDiscord የተጠቃሚ ፕሮፋይል ሁኔታዎ ላይ የሚያዳምጡትን ዘፈን ያሳያል</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence በመጫወት ላይ ያለውን ትራክ በDiscord ፕሮፋይልዎ ላይ ያሳያል
-
-የDiscord መተግበሪያ በዚህ መሳሪያ ላይ ከተጫነ፣ በገባበት አካውንት ላይ ትራኩን ያሳያል። ካልሆነ ግን በDiscord አካውንትዎ ይግቡ
-
-ትራኩ ካልታየ፣ በDiscord የActivity Privacy ቅንብሮች ውስጥ \"Share your detected activities with others\" የሚለውን ያብሩ
-
-በስተጀርባ በሚጫወትበት ጊዜ እንዲሰራ፣ የYouTube Music የባትሪ አጠቃቀምን ወደ \"Unrestricted\" ይቀይሩ"</string>
-  <string name="morphe_music_discord_rpc_account_title">የDiscord አካውንት</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">ወደ Discord መግባት አልተቻለም: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">ወደ Discord መግባት አልተቻለም፣ ምንም የዌብ ብሮውዘር አልተጫነም</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">አያስፈልግም፣ በዚህ መሳሪያ ላይ ያለው የDiscord መተግበሪያ ትራኩን ያሳያል። ለማንኛውም ለመግባት ይንኩ</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">እንደ %s ገብተዋል</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">አልገቡም። ለመግባት ይንኩ</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">የእንቅስቃሴ ስም</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">አርቲስት</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">የዘፈኑ ርዕስ</string>
-  <string name="morphe_music_discord_rpc_button_label_title">የቁልፍ ስያሜ</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">ሙዚቃውን የሚከፍተው የቁልፍ ጽሁፍ</string>
-  <string name="morphe_music_discord_rpc_details_template_title">የመጀመሪያው መስመር</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">ቦታ ማስያዣዎች፦ {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">ማሳያ</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presence ያግብሩ</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">ሲቆም ይደበቅ</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">playback ሲቆም ትራኩን ከፕሮፋይሉ ላይ ያስወግድ</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">ሜታዳታን አጽዳ</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">እንደ \"Official Video\"፣ \"Remastered\" እና \"- Topic\" ያሉ የማይፈለጉ ጽሁፎችን ያስወግድ</string>
-  <string name="morphe_music_discord_rpc_show_album_title">የአልበም ስም አሳይ</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">የአልበሙን ስም ከሥነ-ጥበቡ ጋር አሳይ</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">ቁልፍ አሳይ</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">ትራኩን በ YouTube Music ውስጥ የሚከፍት ቁልፍን ያሳያ</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">የጊዜ ምልክቶችን አሳይ</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">የሙዚቃው ያለፈውን እና የቀረውን ጊዜ አሳይ</string>
-  <string name="morphe_music_discord_rpc_state_template_title">ሁለተኛ መስመር</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">ቦታ ማስያዣዎች፦ {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">ጽሁፍ</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">የተቀናጁ ቃላትን በለሰለሰ ሁኔታ አንቀሳቅስ</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">እያንዳንዱ ቃል ሲዘመር በለስላሳ sweep፣ በብርሃን እና በትንሽ ከፍታ ያጎላል። ባትሪ ለመቆጠብ ወይም ዝቅተኛ አቅም ላላቸው መሳሪያዎች ለፈጣን ሙላት አጥፋው</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">በYouTube Music ላይ ይጫወቱ</string>
   <string name="morphe_music_open_music_links_searching">YouTube Music ላይ በመፈለግ ላይ ነው</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">ከ%2$d የዘፈኖች ዝርዝር ውስጥ የመጀመሪያዎቹ %1$d ብቻ ሊጫወቱ ይችላሉ</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">ከ%2$d ዘፈኖች ውስጥ %1$d ተጭነዋል</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">የዘፈኖች ዝርዝር ተጭኗል፦ ከ%2$d ዘፈኖች ውስጥ %1$d ተገኝተዋል</string>
   <string name="morphe_music_open_music_links_not_found">በYouTube Music ላይ አልተገኘም</string>
   <string name="morphe_music_open_music_links_no_link">የSpotify፣ የApple Music ወይም የDeezer ሊንክ አልተገኘም</string>
   <string name="morphe_music_background_audio_video_search_title">በጀርባ መፈለግ</string>

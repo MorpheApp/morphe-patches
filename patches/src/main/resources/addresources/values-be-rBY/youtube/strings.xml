@@ -122,6 +122,23 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Змяняе дзеянні пры націсканні і зацісканні кнопкі \"Капіяваць спасылку на відэа\"</string>
   <string name="morphe_share_copy_link_button_success">Спасылка скопіявана ў буфер абмена</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Спасылка з меткай часу скапіявана ў буфер абмена</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Паказвае відэа, якое вы глядзіце, у статусе вашага профіля карыстальніка Discord</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence паказвае відэа, якое праграваецца, у вашым профілі Discord
+
+Калі праграма Discord усталявана на гэтай прыладнасці, яна паказвае відэа ў тым акаўнте, у які ўвайшоў карыстальнік. У іншым выпадку ўвайдзіце ў свой акаўнт Discord
+
+Калі відэа не паказваецца, уключыце \"Дзяліцца выяўленымі дзеяннямі з іншымі\" ў наладах прыватнасці Activity у Discord
+
+Каб функцыя працавала падчас прагравання ў фоне, усталюйце выкарыстанне батарэі для YouTube як \"Без абмежаванняў\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Назва канала</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Назва відэа</string>
+  <string name="morphe_discord_rpc_button_label_summary">Тэкст кнопкі, якая адкрывае відэа</string>
+  <string name="morphe_discord_rpc_details_template_summary">Плейсхолдары: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Выдаліць відэа з вашага профіля, пакуль праграванне прыпаўлена</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Паказваць кнопку, якая адкрывае відэа ў YouTube</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Паказваць працяглы час і час, што застаўся да канца відэа</string>
+  <string name="morphe_discord_rpc_state_template_summary">Плейсхолдары: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Адключаць прапуск главы па двайным націсканні</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Адключае жэст падвойнага пастукання двума пальцамі для пераскоку па раздзелах, які можа быць выпадкова актываваны адным пальцам</string>
@@ -344,6 +361,37 @@ Second \"item\" text"</string>
   <!-- interaction.playlistpanel.playlistPanelButtonPatch -->
   <string name="morphe_playlist_panel_button_title">Паказваць кнопку \"Плэйліст\"</string>
   <string name="morphe_playlist_panel_button_summary">Націсніце, каб адкрыць панэль плэйліста. Паказваецца толькі пры прайграванні плэйліста</string>
+  <!-- interaction.playlistcleanup.playlistCleanupPatch -->
+  <string name="morphe_playlist_cleanup_title">Паказваць ачыстку плэйліста</string>
+  <string name="morphe_playlist_cleanup_summary">Дадае пункт у меню вашых плэйлістаў, які дазваляе адначасова выдаліць шмат відэа з плэйліста</string>
+  <string name="morphe_playlist_cleanup_menu_item">Ачысціць плэйліст</string>
+  <string name="morphe_playlist_cleanup_open_title">Ачысціць плэйліст</string>
+  <string name="morphe_playlist_cleanup_open_summary">Выберыце адзін з вашых плэйлістаў, напрыклад, \"Глядзець пазней\", і выдаліце шмат відэа з яго адначасова</string>
+  <string name="morphe_playlist_cleanup_choose">Выберыце плэйліст</string>
+  <string name="morphe_playlist_cleanup_loading_playlists">Загрузка вашых плэйлістаў…</string>
+  <string name="morphe_playlist_cleanup_load_playlists_failed">Не ўдалося загрузіць вашы плэйлісты</string>
+  <string name="morphe_playlist_cleanup_not_logged_in">Увайдзіце, каб ачысціць вашы плэйлісты</string>
+  <string name="morphe_playlist_cleanup_not_editable">Ачысціць можна толькі ўласныя плэйлісты</string>
+  <string name="morphe_playlist_cleanup_message">У %1$s %2$s відэаў. Першыя і апошнія адносяцца да парадку, паказанага на старонцы плэйліста.</string>
+  <string name="morphe_playlist_cleanup_keep_first">Захаваць першыя відэа, астатняе выдаліць</string>
+  <string name="morphe_playlist_cleanup_keep_number">Колькасць відэа для захавання:</string>
+  <string name="morphe_playlist_cleanup_keep_last">Захаваць апошнія відэа, астатняе выдаліць</string>
+  <string name="morphe_playlist_cleanup_remove_watched">Выдаліць праглядзеныя відэавочы</string>
+  <string name="morphe_playlist_cleanup_remove_watched_number">Праглядзена як мінімум гэты працэнт відэа:</string>
+  <string name="morphe_playlist_cleanup_remove_unavailable">Выдаліць прыватныя і выдаленыя відэавочы</string>
+  <string name="morphe_playlist_cleanup_remove_shorts">Выдаліць Shorts</string>
+  <string name="morphe_playlist_cleanup_remove_all">Выдаліць усе відэавочы</string>
+  <string name="morphe_playlist_cleanup_preview">Выдаляецца %1$s з %2$s відэавочы</string>
+  <string name="morphe_playlist_cleanup_remove">Выдаліць</string>
+  <string name="morphe_playlist_cleanup_confirm">Выдаліць %1$s з %2$s відэавочы з %3$s? Гэта нельга будзе скасаваць.</string>
+  <string name="morphe_playlist_cleanup_progress">Выдалена %1$s з %2$s відэавочы</string>
+  <string name="morphe_playlist_cleanup_stop">Спыніць</string>
+  <string name="morphe_playlist_cleanup_done">Выдалена %s відэаў. Абнавіце плэйліст, каб убачыць змены</string>
+  <string name="morphe_playlist_cleanup_loading">Загрузка плэйліста…</string>
+  <string name="morphe_playlist_cleanup_load_failed">Не ўдалося загрузіць увесь плэйліст</string>
+  <string name="morphe_playlist_cleanup_empty">У гэтым плэйлісце няма відэа</string>
+  <string name="morphe_playlist_cleanup_nothing">Няма супадзенняў па відэа</string>
+  <string name="morphe_playlist_cleanup_running">Ачыстка плэйліста ўжо выконваецца</string>
   <!-- interaction.playlistsearch.playlistSearchPatch -->
   <string name="morphe_playlist_search_title">Пошук у плэйлісце</string>
   <string name="morphe_playlist_search_summary">Дадае другую кнопку пошуку на старонках плэйлістаў, каб шукаць толькі ў гэтым плэйлісце</string>
@@ -975,7 +1023,7 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">Галоўная ўкладка</string>
   <string name="morphe_dearrow_titles_icon_title">Паказваць іконку DeArrow</string>
-  <string name="morphe_dearrow_titles_icon_summary">Паказвае значок DeArrow у загалоўках відэа з калектыўнымі загалоўкамі або мініятурамі. Націсніце на значок, каб паказаць арыгінальны загаловак і мініятуру</string>
+  <string name="morphe_dearrow_titles_icon_summary">Паказвае значок DeArrow у загалоўках відэа з імямі або мініятурамі, створанымі супольнасцю, альбо з мініятурамі-скрыншотамі. Націсніце на значок, каб паказаць арыгінальны загаловак і мініятуру</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Вы</string>
   <string name="morphe_dearrow_titles_player_title">Плэйлісты &amp; рэкамендацыі плэера</string>
@@ -1107,6 +1155,10 @@ Second \"item\" text"</string>
   <string name="morphe_disable_fullscreen_ambient_mode_title">Адключаць рэжым Ambient у паўнаэкранным рэжыме</string>
   <string name="morphe_enhanced_ambient_mode_title">Палепшаны рэжым Ambient</string>
   <string name="morphe_enhanced_ambient_mode_summary">Падсвечвае ўсю старонку прагляду і чорныя палосы колерам відэа замест рэжыму Ambient</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_title">Эканомія зарада</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_1">Выкл.</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_2">Збалансаваны</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_3">Максімальны</string>
   <string name="morphe_enhanced_ambient_mode_blur_title">Размыццё святла</string>
   <string name="morphe_enhanced_ambient_mode_blur_summary">Насколько размытае святло побач з відэа. Пры значэнні 0 захоўваюцца формы відэа</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_title">Працяглосць ціміравання</string>
@@ -1197,6 +1249,10 @@ Second \"item\" text"</string>
           This button usually appears in the Home feed for refreshing the feed. -->
   <string name="morphe_hide_latest_videos_button_title">Схаваць кнопку \"Новыя відэа\"</string>
   <string name="morphe_hide_latest_videos_button_summary">Схаваць сіні банер \"Новыя відэа\", які з\'яўляецца ў верхняй частцы галоўнай стужкі</string>
+  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
+          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
+  <string name="morphe_hide_live_chat_replay_button_title">Схаваць кнопку \"Паўтор чата ў прамым эфіры\"</string>
+  <string name="morphe_hide_live_chat_replay_button_summary">Хавае кнопку паўтору чата ў паўнаэкранным рэжыме</string>
   <string name="morphe_hide_live_streams_title">Хаваць прамыя трансляцыі</string>
   <string name="morphe_hide_live_streams_summary">Хавае відэа, якія ідуць у прамым эфіры зараз, у стужцы галоўнай старонкі і выніках пошуку</string>
   <string name="morphe_hide_medical_panels_title">Схаваць медыцынскія панэлі</string>
@@ -1331,6 +1387,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_news_menu_title">Схаваць меню \"Навіны\"</string>
   <string name="morphe_hide_playables_menu_title">Схаваць меню \"Playables\"</string>
   <string name="morphe_hide_podcasts_menu_title">Схаваць меню «Падкасты»</string>
+  <string name="morphe_hide_posts_menu_title">Схаваць меню \"Пасты\"</string>
   <string name="morphe_hide_privacy_tos_footer_title">Схаваць ніжнія калантытулы з юрыдычнай інфармацыяй і прыватнасцю</string>
   <string name="morphe_hide_shopping_menu_title">Схаваць меню «Пакупкі»</string>
   <string name="morphe_hide_sports_menu_title">Схаваць меню «Спорт»</string>
@@ -1470,16 +1527,16 @@ Second \"item\" text"</string>
   <string name="morphe_hide_live_chat_donators_bar_title">Схаваць панэль данатараў</string>
   <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Схаваць анімацыю і карткі падарункаў</string>
   <string name="morphe_hide_live_chat_gift_button_title">Схаваць кнопку падарунка</string>
-  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
-          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
-  <string name="morphe_hide_live_chat_replay_button_title">Схаваць кнопку \"Паўтор чата ў прамым эфіры\"</string>
-  <string name="morphe_hide_live_chat_replay_button_summary">Хавае кнопку паўтору чата ў паўнаэкранным рэжыме</string>
   <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Схаваць кнопку пракруткі ўніз</string>
   <string name="morphe_hide_live_chat_timed_reactions_title">Схаваць часовыя рэакцыі</string>
   <string name="morphe_hide_live_chat_timed_reactions_summary">Схаваць кнопку, якая дазваляе карыстальнікам рэагаваць смайлікамі ў жывым чаце</string>
   <string name="morphe_hide_live_chat_tooltips_title">Схаваць падказкі</string>
   <string name="morphe_hide_live_chat_tooltips_summary">Схаваць ўсплываючыя падказкі, якія паказваюцца каля паля ўводу чата, напрыклад, паведамленне аб чаце толькі для падпісчыкаў</string>
   <string name="morphe_hide_live_chat_top_fans_button_title">Схаваць кнопку \"Найлепшыя фанаты\"</string>
+  <!-- 'All messages' and 'Top messages' should be translated using the same localized wording YouTube displays
+          for the live chat filter options in the menu at the top of the live chat. -->
+  <string name="morphe_show_live_chat_all_messages_title">Паказваць \"Усе паведамленні\"</string>
+  <string name="morphe_show_live_chat_all_messages_summary">Жывы чат адкрываецца з \"Усімі паведамленнямі\" замест \"Найлепшых паведамленняў\"</string>
   <string name="morphe_post_buttons_screen_summary">Выберыце размяшчэнне кнопак пад пастамі супольнасці і тое, якія кнопкі трэба схаваць</string>
   <string name="morphe_hide_post_comments_preview_title">Схаваць папярэдні прагляд каментарыяў</string>
   <string name="morphe_hide_post_comments_preview_summary">Хавае папярэдні прагляд каментарыяў пад пастамі</string>

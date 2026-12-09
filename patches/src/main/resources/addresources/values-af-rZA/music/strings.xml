@@ -268,6 +268,15 @@ As jy oorgangsvervaging onderbreek om 'n musiekvideo te kyk, kan sommige video's
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Deaktiveer outomatiese onderskrifte</string>
   <string name="morphe_music_disable_auto_captions_summary">Onderskrifte word nie outomaties geaktiveer wanneer \'n video begin nie, insluitend onderskrifte wat die video by verstaan geaktiveer</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">Gradiënt-effekte</string>
+  <string name="morphe_music_gradient_effects_screen_summary">Deaktiveer die gradiënt-agtergronde van die speler, die Tuiste-tab en die opskrifte</string>
+  <string name="morphe_music_disable_player_background_gradient_title">Deaktiveer speler-agtergrondgradiënt</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">Die speler-agtergrond is die toepassing se agtergrondkleur in plaas van \'n gradiënt van die albumkunskleure</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">Deaktiveer Tuiste-tab gradiënt</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">Die gekleurde gradiënt bo-aan die Tuiste-tab word versteek</string>
+  <string name="morphe_music_disable_header_gradient_title">Deaktiveer speellys- en albumkop-gradiënt</string>
+  <string name="morphe_music_disable_header_gradient_summary">Die vervaagde kunswerk en gradiënt agter speellys- en albumkoppe word versteek</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">Deaktiveer klank-ducking</string>
   <string name="morphe_music_disable_audio_ducking_summary">Volume word nie verlaag wanneer \'n ander toepassing \'n kort klank speel nie, soos \'n kennisgewing</string>
@@ -415,6 +424,10 @@ As jy oorgangsvervaging onderbreek om 'n musiekvideo te kyk, kan sommige video's
   <string name="morphe_music_navigation_bar_glass_summary">Wys die navigasiebalk as \'n drywende, afgeronde, semi-deursigtige kapsule</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Glas-navigasiebalk-grootte en styl</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Pas die hoogte, die breedte, die knoppie-spasiëring, die opasiteit en die randhelderheid van die glas-navigasiebalk aan, met \'n voorbehoud. Knoppies wat nie in die breedte van die skerm pas nie, word versteek</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">Volbreë glas-navigasiebalk</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">Rek die glas-navigasiebalk tot die breedte wat in die grootte gestel is, so breed soos die geminimeerde speler by 100%, ook met enkele knoppies</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">Ronde glas-navigasiebalk</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">Gee die glas navigasiebalk ronde punte, in plaas van hoeke soos die glas geminimeerde speler</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Glas-waas</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">Hoeveel die bladsy agter die glas-navigasiebalk vervaag is (Android 12 en later). By 0 is die bladsy skerp sigbaar, en voor Android 12 is die bladsy bedek</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Ligglas</string>
@@ -515,6 +528,27 @@ As jy oorgangsvervaging onderbreek om 'n musiekvideo te kyk, kan sommige video's
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling sinkroniseer outomaties jou YouTube Music gebruik met jou Last.fm of ListenBrainz profiel
 
 Om te verseker dat scrobbling tydens agtergrondweergawe gesinkroniseer word, verseker dat YouTube Music se app-batterygebruik op \"Onbeperk\" gestel is."</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Wys die liedjie waarna jy luister op jou Discord-gebruikersprofielstatus</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence wys die snit wat speel op jou Discord-profiel
+
+As die Discord-toepassing op hierdie toestel geïnstalleer is, wys dit die snit op die rekening waarmee dit aangemeld is. Teken andersins in met jou Discord-rekening
+
+As die snit nie wys nie, skakel \"Deel jou opgemerkte aktiwiteite met ander\" in die Aktiwiteitsprivaatheidsinstellings van Discord aan
+
+Om dit tydens agtergrondterugspeeling te laat werk, stel die batterygebruik van YouTube Music op \"Onbeperk\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Kunstenaar</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Liedjie-titel</string>
+  <string name="morphe_discord_rpc_button_label_summary">Teks van die knoppie wat die snit oopmaak</string>
+  <string name="morphe_discord_rpc_details_template_summary">Knoppies: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Verwyder die snit van jou profiel terwyl terugspeeling gepouseer is</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Maak metadata skoon</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Verwyder rommel soos \"Official Video\", \"Remastered\" en \"- Topic\"</string>
+  <string name="morphe_discord_rpc_show_album_title">Wys albumnaam</string>
+  <string name="morphe_discord_rpc_show_album_summary">Wys die albumnaam saam met die kunswerk</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Wys \'n knoppie wat die snit in YouTube Music oopmaak</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Wys die vervloeiene en oorblywende tyd van die snit</string>
+  <string name="morphe_discord_rpc_state_template_summary">Kiesers: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Slaan snitte van kunstenaars oor wat deur die gemeenskap as KI aangemeld is</string>
@@ -1159,49 +1193,18 @@ Deur kruisverdof aan te skakel, word hierdie instellings vir jou verander. Die t
   <string name="morphe_music_crossfade_setup_dialog_potoken">Die eksterne PoToken-verskaffer (PotHelper) word nie gebruik terwyl \'Spoof video streams\' aan is nie.</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Stel kruisverdof op</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Kruisverdof benodig die \'Spoof video streams\'-pleister. Pleister die toepassing weer met dit ingesluit.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">Wys die liedjie waarna jy luister op jou Discord-gebruikersprofielstatus</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence wys die snit wat speel op jou Discord-profiel
-
-As die Discord-toepassing op hierdie toestel geïnstalleer is, wys dit die snit op die rekening waarmee dit aangemeld is. Teken andersins in met jou Discord-rekening
-
-As die snit nie wys nie, skakel \"Share your detected activities with others\" aan in die Activity Privacy-instellings van Discord
-
-Om dit tydens agtergrondterugspeeling te laat werk, stel die batterygebruik van YouTube Music op \"Unrestricted\""</string>
-  <string name="morphe_music_discord_rpc_account_title">Discord-rekening</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">Kon nie by Discord aanmeld nie: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Kon nie by Discord aanmeld nie, geen webblaaier is geïnstalleer nie</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Nie nodig nie, die Discord-toepassing op hierdie toestel wys die snit. Tik om tog aan te meld</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">Tegenaanvaar as %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Nie aangemeld nie. Tik om aan te meld</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">Aktiwiteitsnaam</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Kunstenaar</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Liedtitel</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Knoppie-etiket</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Teks van die knoppie wat die snit oopmaak</string>
-  <string name="morphe_music_discord_rpc_details_template_title">Eerste reël</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Plekhouers: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Vertoon</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Aktiveer Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Steek weg wanneer gepouseer</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Verwyder die snit vanaf jou profiel terwyl terugspeel gepouseer is</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Maak metadata skoon</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Verwyder rommel soos \"Official Video\", \"Remastered\" en \"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Wys albumnaam</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Wys die albumnaam saam met die kunswerk</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Wys knoppie</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Wys \'n knoppie wat die snit in YouTube Music oopmaak</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Wys tydstempels</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Wys die verloopte en oorblywende tyd van die snit</string>
-  <string name="morphe_music_discord_rpc_state_template_title">Tweede lyn</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Plekhouers: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Teks</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Animeer gesinkroniseerde woorde glad</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Lig elke woord met \'n sagte vee, gloed en ligte ligging terwyl dit gesing word. Skakel af om battery te bespaar of vir \'n skerp vul op stadiger toestelle</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Speel op YouTube Music</string>
   <string name="morphe_music_open_music_links_searching">Soek op YouTube Music</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">Slegs die eerste %1$d van die %2$d liedjies van die spelys kan gespeel word</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">%1$d van %2$d liedjies gelaai</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">Spelys gelaai: %1$d van %2$d liedjies gevind</string>
   <string name="morphe_music_open_music_links_not_found">Nie gevind op YouTube Music nie</string>
   <string name="morphe_music_open_music_links_no_link">Geen Spotify-, Apple Music- of Deezer-skakel gevind nie</string>
   <string name="morphe_music_background_audio_video_search_title">Soek in die agtergrond</string>

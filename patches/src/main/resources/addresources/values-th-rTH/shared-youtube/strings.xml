@@ -548,4 +548,25 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_videos">วิดีโอ</string>
   <string name="morphe_vote_downvote">โหวตลง</string>
   <string name="morphe_vote_upvote">โหวตขึ้น</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">เปิดใช้งาน Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_account_title">บัญชี Discord</string>
+  <string name="morphe_discord_rpc_account_login_failed">ไม่สามารถเข้าสู่ระบบ Discord ได้: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">ไม่สามารถเข้าสู่ระบบ Discord ได้ เนื่องจากไม่ได้ติดตั้งเว็บเบราว์เซอร์</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">ไม่จำเป็น เนื่องจากแอป Discord บนอุปกรณ์นี้แสดงกิจกรรมของคุณอยู่แล้ว แตะเพื่อเข้าสู่ระบบอยู่ดี</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">เข้าสู่ระบบในชื่อ %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">ยังไม่ได้เข้าสู่ระบบ แตะเพื่อเข้าสู่ระบบ</string>
+  <string name="morphe_discord_rpc_account_log_out">ออกจากระบบ</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">ออกจากระบบแล้ว</string>
+  <string name="morphe_discord_rpc_activity_name_title">ชื่อกิจกรรม</string>
+  <string name="morphe_discord_rpc_button_label_title">ป้ายกำกับปุ่ม</string>
+  <string name="morphe_discord_rpc_details_template_title">บรรทัดแรก</string>
+  <string name="morphe_discord_rpc_display_category_title">การแสดงผล</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">ซ่อนเมื่อหยุดชั่วคราว</string>
+  <string name="morphe_discord_rpc_show_buttons_title">แสดงปุ่ม</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">แสดงประทับเวลา</string>
+  <string name="morphe_discord_rpc_state_template_title">บรรทัดที่สอง</string>
+  <string name="morphe_discord_rpc_templates_category_title">ข้อความ</string>
 </resources>

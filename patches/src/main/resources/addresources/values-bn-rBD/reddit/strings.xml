@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">পোস্ট ডিটেইল সোয়াইপ নিষ্ক্রিয় করুন</string>
   <string name="morphe_disable_post_detail_swipe_summary">একটি পোস্টের পাশে সোয়াইপ করলে এখন আর পরবর্তী বা পূর্ববর্তী পোস্ট খুলবে না</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">ফিডে পোস্টের টেক্সট দেখান</string>
+  <string name="morphe_show_post_text_in_feed_summary">ফিডে মিডিয়ার নিচে ইমেজ, গ্যালারি এবং ভিডিও পোস্টের টেক্সট দেখায়</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">পোস্ট টেক্সটের লাইন সংখ্যা</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">মিডিয়ার নিচে প্রদর্শিত পোস্ট টেক্সটের সর্বোচ্চ লাইনের সংখ্যা</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">লুকানো প্রোফাইল খুঁজুন</string>
   <string name="morphe_search_hidden_profiles_summary">প্রোফাইল অনুসন্ধানটিকে এমন প্রোফাইলের পোস্টগুলো খুঁজে পেতে সাহায্য করে যারা তাদের পোস্ট বা মন্তব্য লুকিয়ে রাখে</string>
@@ -557,7 +562,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">ভাঁজ করা মন্তব্য মনে রাখুন</string>
   <string name="morphe_remember_collapsed_comments_summary">আপনি যে মন্তব্যগুলি ভাঁজ করেন, পোস্টটি আবার খুললে সেগুলি ভাঁজ করা অবস্থায় থাকে</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">ভিডিও ডাউনলোড করার অনুমতি দিন</string>
+  <string name="morphe_allow_video_downloads_summary">যেসব ভিডিওর জন্য Reddit কোনো ডাউনলোড সুবিধা দেয় না, যেমন কিছু সাবরেডিট এবং কমেন্টের ভিডিওগুলোর জন্য ডাউনলোড অপশনটি দেখান</string>
   <string name="morphe_download_all_dialog_message">শুধুমাত্র আপনি যা দেখছেন তা সেভ করবেন, নাকি গ্যালারির প্রতিটি আইটেম?</string>
   <string name="morphe_download_all_all">সব %s</string>
   <string name="morphe_download_all_done">%s টি আইটেম সেভ করা হয়েছে</string>
@@ -567,7 +574,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">%2$s টি আইটেমের মধ্যে %1$s টি সেভ করা হয়েছে</string>
   <string name="morphe_download_all_started">%s টি আইটেম ডাউনলোড করা হচ্ছে</string>
   <string name="morphe_download_all_this_one">এটি একটি</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">ডাউনলোড লোকেশন</string>
   <string name="morphe_download_location_account_anonymous">অনামিক (লগ আউট বা ইনকোগনিটো)</string>
   <string name="morphe_download_location_account_current">%s (বর্তমান)</string>
@@ -676,7 +682,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">পরিবর্তনগুলো প্রয়োগ করতে ফিডটি রিফ্রেশ করুন</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">যেমন: বটম বারটি স্বচ্ছ করুন, ভিডিওর অটো-প্লে বন্ধ করুন</string>
-  <string name="morphe_settings_assistant_offtopic_note">আমি শুধুমাত্র %1$s অ্যাপটি কাস্টমাইজ এবং মোড করার সেটিংস খুঁজে পাই। \"প্রোমোট করা পোস্ট হাইড করুন\" বা \"বারটি স্বচ্ছ করুন\" এর মতো কিছু চেষ্টা করুন।</string>
+  <string name="morphe_settings_assistant_offtopic_note">আমি শুধুমাত্র %1$s অ্যাপটি কাস্টমাইজ এবং মোড করার সেটিংস খুঁজে পাই। \"প্রোমোট করা পোস্ট লুকাও\" বা \"বারটি স্বচ্ছ করো\"-র মতো কিছু চেষ্টা করুন।</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">একটি এডিটর ওপেন করে: বোতামগুলো ড্র্যাগ করে ক্রম পরিবর্তন করুন, কোনোটি হাইড করতে Remove-এ ট্যাপ করুন, Search, Chat, Create বা Inbox ফিরিয়ে আনতে Add ব্যবহার করুন, অথবা একটি কমিউনিটি শর্টকাট যোগ করুন। সেভ করার পর Reddit রিস্টার্ট করুন।</string>
   <string name="morphe_finer_text_size_ai_hint">৮৫% থেকে ২০০% পর্যন্ত আরও সূক্ষ্ম ধাপসহ Reddit-এর টেক্সট সাইজ স্লাইডার খোলে।</string>
   <string name="morphe_reddit_builtin_dark_mode_title">ডার্ক মোড</string>
@@ -687,7 +693,7 @@ Second \"item\" text"</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_does">আপনার ফোনের ডার্ক মোড অনুসরণ করে অথবা সূর্যোদয় এবং সূর্যাস্তের সময় পরিবর্তন হয়।</string>
   <string name="morphe_reddit_builtin_themes_title">লাইট থিম এবং ডার্ক থিম</string>
   <string name="morphe_reddit_builtin_themes_path">সেটিংস &gt; ডার্ক মোড &gt; লাইট থিম / ডার্ক থিম</string>
-  <string name="morphe_reddit_builtin_themes_does">Reddit-এর কালার থিম নির্বাচন করে, যেমন Night বা Midnight (AMOLED)।</string>
+  <string name="morphe_reddit_builtin_themes_does">রেডিটের কালার থিম নির্বাচন করে, যেমন নাইট বা মিডনাইট (AMOLED)।</string>
   <string name="morphe_reddit_builtin_default_view_title">ডিফল্ট ভিউ</string>
   <string name="morphe_reddit_builtin_default_view_path">সেটিংস &gt; ভিউ অপশন &gt; ডিফল্ট ভিউ</string>
   <string name="morphe_reddit_builtin_default_view_does">ফিডগুলোকে বড় কার্ড অথবা কম্প্যাক্ট রো হিসেবে দেখায়।</string>

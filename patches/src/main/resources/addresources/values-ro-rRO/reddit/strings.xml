@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Dezactivează glisarea în detaliile postării</string>
   <string name="morphe_disable_post_detail_swipe_summary">Glisarea laterală într-o postare nu mai deschide postarea următoare sau anterioară</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Afișează textul postării în feed</string>
+  <string name="morphe_show_post_text_in_feed_summary">Afișează textul postărilor cu imagini, galerii și videoclipuri sub conținutul multimedia în feed-uri</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Linii de text ale postării</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Numărul maxim de linii de text ale postării afișate sub conținutul multimedia</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Căutare profiluri ascunse</string>
   <string name="morphe_search_hidden_profiles_summary">Face ca căutarea de profil să găsească postările profilurilor care își ascund postările sau comentariile</string>
@@ -557,7 +562,9 @@ Această setare nu poate fi modificată în aplicație. Doar ștergerea datelor 
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Ține minte comentariile restrânse</string>
   <string name="morphe_remember_collapsed_comments_summary">Comentariile pe care le restrângi rămân restrânse când redeschizi postarea</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Permite descărcarea videoclipurilor</string>
+  <string name="morphe_allow_video_downloads_summary">Afișează opțiunea de Descărcare pentru videoclipurile pentru care Reddit nu oferă descărcare, cum ar fi videoclipurile din unele subreddit-uri și videoclipurile din comentarii</string>
   <string name="morphe_download_all_dialog_message">Să salvez doar elementul pe care îl vizualizezi sau toate elementele din galerie?</string>
   <string name="morphe_download_all_all">Toate %s</string>
   <string name="morphe_download_all_done">%s elemente salvate</string>
@@ -567,7 +574,6 @@ Această setare nu poate fi modificată în aplicație. Doar ștergerea datelor 
   <string name="morphe_download_all_partial">S-au salvat %1$s din %2$s elemente</string>
   <string name="morphe_download_all_started">Se descarcă %s elemente</string>
   <string name="morphe_download_all_this_one">Doar acesta</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Locație descărcare</string>
   <string name="morphe_download_location_account_anonymous">Anonim (deconectat sau mod incognito)</string>
   <string name="morphe_download_location_account_current">%s (curent)</string>
@@ -687,7 +693,7 @@ Pentru a utiliza o versiune mai veche, trebuie să &lt;b&gt;dezinstalați&lt;/b&
   <string name="morphe_reddit_builtin_auto_dark_mode_does">Urmează modul întunecat al telefonului tău sau comută la răsărit și apus.</string>
   <string name="morphe_reddit_builtin_themes_title">Temă luminoasă și temă întunecată</string>
   <string name="morphe_reddit_builtin_themes_path">Setări &gt; Mod întunecat &gt; Temă luminoasă / Temă întunecată</string>
-  <string name="morphe_reddit_builtin_themes_does">Alege tema de culori a Reddit, cum ar fi Night sau Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">Alege tema de culoare a Reddit, cum ar fi Night sau Midnight (AMOLED).</string>
   <string name="morphe_reddit_builtin_default_view_title">Vizualizare implicită</string>
   <string name="morphe_reddit_builtin_default_view_path">Setări &gt; Opțiuni de vizualizare &gt; Vizualizare implicită</string>
   <string name="morphe_reddit_builtin_default_view_does">Afișează feed-urile ca carduri mari sau rânduri compacte.</string>

@@ -341,6 +341,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">பதிவு விவர ஸ்வைப்பை முடக்கு</string>
   <string name="morphe_disable_post_detail_swipe_summary">பதிவில் பக்கவாட்டில் ஸ்வைப்பு செய்வது இனி அடுத்த அல்லது முந்தைய பதிவைத் திறக்காது</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">ஃபீடில் பதிவின் உரையைக்காட்டு</string>
+  <string name="morphe_show_post_text_in_feed_summary">ஃபீட்களில் மீடியாவிற்கு கீழே படம், கேலரி மற்றும் வீடியோ பதிவுகளின் உரையைக்காட்டுகிறது</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">பதிவு உரை வரிகள்</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">மீடியாவிற்கு கீழே காட்டப்படும் பதிவு உரையின் அதிகபட்ச வரிகளின் எண்ணிக்கை</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">மறைக்கப்பட்ட சுயவிவரங்களைத் தேடு</string>
   <string name="morphe_search_hidden_profiles_summary">தங்கள் பதிவுகள் அல்லது கருத்துகளை மறைத்திருக்கும் சுயவிவரங்களின் பதிவுகளைத் தேட இது உதவுகிறது</string>
@@ -509,7 +514,9 @@ Second \"item\" text"</string>
   <string name="morphe_disable_home_feed_auto_refresh_title">ஹோம் ஃபீட் தானியங்கி புதுப்பிப்பை முடக்கு</string>
   <string name="morphe_disable_home_feed_auto_refresh_summary">சிறிது நேரத்திற்குப் பிறகு செயலிக்குத் திரும்பும்போது, ஹோம் ஃபீட் இனி தானாகப் புதுப்பிக்கப்பட்டு அதன் உச்சிக்கு நகராது. இழுத்து புதுப்பிக்கும் வசதி இன்னும் செயல்படும்</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">வீடியோ பதிவிறக்கங்களை அனுமதி</string>
+  <string name="morphe_allow_video_downloads_summary">சில சப்ரெடிட்களின் வீடியோக்கள் மற்றும் கருத்துக்களில் உள்ள வீடியோக்கள் என, ரெடிட் பதிவிறக்கத்தை வழங்காத வீடியோக்களுக்கு பதிவிறக்கத்தைக் காட்டு</string>
   <string name="morphe_download_all_dialog_message">நீங்கள் பார்க்கும் உருப்படியை மட்டும் சேமிக்க வேண்டுமா, அல்லது கேலரியில் உள்ள அனைத்து உருப்படிகளையும் சேமிக்க வேண்டுமா?</string>
   <string name="morphe_download_all_all">அனைத்து %s</string>
   <string name="morphe_download_all_done">%s உருப்படிகள் சேமிக்கப்பட்டன</string>
@@ -519,7 +526,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">%2$s உருப்படிகளில் %1$s சேமிக்கப்பட்டன</string>
   <string name="morphe_download_all_started">%s உருப்படிகள் பதிவிறக்கப்படுகின்றன</string>
   <string name="morphe_download_all_this_one">இதை மட்டும்</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">பதிவிறக்க இடம்</string>
   <string name="morphe_download_location_account_anonymous">பெயர் தெரியாத பயனர் (உள்நுழையவில்லை அல்லது இன்காக்னிட்டோ)</string>
   <string name="morphe_download_location_account_current">%s (தற்போதைய)</string>
@@ -620,7 +626,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">மாற்றங்களைப் பயன்படுத்த ஃபீடைப் புதுப்பிக்கவும்</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">உதாரணமாக: கீழ் பட்டையை வெளிப்படையாக மாற்றுவது, வீடியோக்கள் தானாக இயங்குவதை நிறுத்துவது</string>
-  <string name="morphe_settings_assistant_offtopic_note">%1$s செயலியைத் தனிப்பயனாக்கவும் மற்றும் மாற்றி அமைக்கவும் தேவையான அமைப்புகளை மட்டுமே என்னால் கண்டறிய முடிகிறது. \"promoted பதிவுகளை மறைக்கவும்\" அல்லது \"பட்டையை வெளிப்படையாக மாற்றவும்\" என்பது போன்றவற்றை முயற்சிக்கவும்.</string>
+  <string name="morphe_settings_assistant_offtopic_note">%1$s செயலியைத் தனிப்பயனாக்கவும் மாற்றியமைக்கவும் தேவையான அமைப்புகளை மட்டுமே என்னால் கண்டறிய முடிகிறது. \" promoted பதிவுகளை மறை\" அல்லது \"பாயை வெளிப்படையானதாக ஆக்கு\" என்பது போன்றவற்றை முயற்சிக்கவும்.</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">ஒரு எடிட்டரைத் திறக்கிறது: வரிசையை மாற்ற பட்டன்களை இழுக்கவும், ஒன்றை மறைக்க Remove என்பதைத் தட்டவும், Search, Chat, Create அல்லது Inbox ஆகியவற்றை மீண்டும் கொண்டு வர Add-ஐப் பயன்படுத்தவும், அல்லது ஒரு கம்யூனிட்டி ஷார்ட்கட்டைச் சேர்க்கவும். சேமித்த பிறகு Reddit-ஐ மீண்டும் தொடங்கவும்.</string>
   <string name="morphe_finer_text_size_ai_hint">85% முதல் 200% வரை நுணுக்கமான நிலைகளைக் கொண்ட Reddit-இன் உரை அளவு ஸ்லைடரைத் திறக்கிறது.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">இருண்ட பயன்முறை</string>
@@ -631,7 +637,7 @@ Second \"item\" text"</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_does">உங்கள் தொலைபேசியின் இருண்ட பயன்முறையைப் பின்பற்றுகிறது அல்லது சூரிய உதயம் மற்றும் மறைவின் போது மாறுகிறது.</string>
   <string name="morphe_reddit_builtin_themes_title">வெளிச்சமான தீம் மற்றும் இருண்ட தீம்</string>
   <string name="morphe_reddit_builtin_themes_path">அமைப்புகள் &gt; இருண்ட பயன்முறை &gt; வெளிச்சப் பயன்முறை / இருண்ட பயன்முறை</string>
-  <string name="morphe_reddit_builtin_themes_does">இரவு அல்லது மிட்நைட் (AMOLED) போன்ற ரெடிட்டின் வண்ணக் கருப்பொருளைத் தேர்ந்தெடுக்கிறது.</string>
+  <string name="morphe_reddit_builtin_themes_does">Night அல்லது Midnight (AMOLED) போன்ற Reddit-ன் வண்ணக் கருப்பொருளைத் தேர்வு செய்கிறது.</string>
   <string name="morphe_reddit_builtin_default_view_title">இயல்பான காட்சி</string>
   <string name="morphe_reddit_builtin_default_view_path">அமைப்புகள் &gt; காட்சி விருப்பங்கள் &gt; இயல்பான காட்சி</string>
   <string name="morphe_reddit_builtin_default_view_does">ஃபீட்களை பெரிய கார்டுகளாக அல்லது சுருக்கமான வரிசைகளாகக் காட்டுகிறது.</string>

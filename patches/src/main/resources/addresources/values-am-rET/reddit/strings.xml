@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">የፖስት ዝርዝር ስዋይፕን አጥፋ</string>
   <string name="morphe_disable_post_detail_swipe_summary">በፖስት ውስጥ ወደ ጎን ስዋይፕ ማድረግ ከእንግዲህ ቀጣዩን ወይም የቀድሞውን ፖስት አይከፍትም</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">የፖስት ጽሁፍን በፊድ ላይ አሳይ</string>
+  <string name="morphe_show_post_text_in_feed_summary">የምስል፣ የጋለሪ እና የቪዲዮ ፖስቶች ጽሁፍ በፊዶች ውስጥ ከሚዲያው በታች እንዲታይ ያደርጋል</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">የፖስት ጽሁፍ መስመሮች</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">ከሚዲያው በታች የሚታየው የፖስት ጽሁፍ ከፍተኛው የመስመሮች ብዛት</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">የተሰወሩ ፕሮፋይሎችን ፈልግ</string>
   <string name="morphe_search_hidden_profiles_summary">የፕሮፋይል ፍለጋ ፖስቶቻቸውን ወይም አስተያየቶቻቸውን የደበቁ ፕሮፋይሎችን ፖስቶች እንዲያገኝ ያደርጋል</string>
@@ -557,7 +562,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">የተዘጉ አስተያየቶችን አስታውስ</string>
   <string name="morphe_remember_collapsed_comments_summary">የዘጉዋቸው አስተያየቶች ፖስቱን እንደገና ሲከፍቱት እንደተዘጉ ይቆያሉ</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">የቪዲዮ ማውረድ እንዲፈቀድ አድርግ</string>
+  <string name="morphe_allow_video_downloads_summary">Reddit ማውረጃ የማይሰጥባቸውን ቪዲዮዎች፣ ለምሳሌ የአንዳንድ subreddits ቪዲዮዎች እና በኮሜንቶች ውስጥ ያሉ ቪዲዮዎች ላይ \"አውርድ\" የሚለውን ያሳይ</string>
   <string name="morphe_download_all_dialog_message">እያዩት ያለውን ነገር ብቻ ያስቀምጡ ወይንስ በጋለሪው ውስጥ ያሉትን ሁሉ?</string>
   <string name="morphe_download_all_all">ሁሉንም %s</string>
   <string name="morphe_download_all_done">%s ነገሮች ተቀምጠዋል</string>
@@ -567,7 +574,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">ከ%2$s ነገሮች ውስጥ %1$s ተቀምጠዋል</string>
   <string name="morphe_download_all_started">%s ነገሮች እየወረዱ ነው</string>
   <string name="morphe_download_all_this_one">ይህንን ብቻ</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">የማውረጃ ቦታ</string>
   <string name="morphe_download_location_account_anonymous">ስም አልተገለጸም (ወደ ውስጥ አልገቡም ወይም በኢንኮግኒቶ ሁኔታ ላይ ናቸው)</string>
   <string name="morphe_download_location_account_current">%s (የአሁኑ)</string>
@@ -676,7 +682,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">ለውጦቹን ተግባራዊ ለማድረግ ፊዱን ያድሱ</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">ለምሳሌ፦ የታችኛው ባር ግልጽ እንዲሆን ማድረግ፣ ቪዲዮዎች በራሳቸው እንዳይጀምሩ ማድረግ</string>
-  <string name="morphe_settings_assistant_offtopic_note">የ %1$s አፕሊኬሽንን ለማበጀት እና ለማሻሻል የሚያስችሉ ቅንብሮችን ብቻ ነው የማገኘው። እንደ \"የተرويج ፖስቶችን ደብቅ\" ወይም \"ባሩን ግልጽ አድርገው\" የሚሉትን ይሞክሩ።</string>
+  <string name="morphe_settings_assistant_offtopic_note">የ %1$s መተግበሪያን ለማስተካከል እና ለመቀየር የሚያስችሉ ቅንብሮችን ብቻ ነው የማገኘው። እንደ \"የተሸፈኑ ልጥፎችን ደብቅ\" ወይም \"ባሩን ግልጽ አድርገው\" ያሉትን ይሞክሩ።</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">ኤዲተርን ይከፍታል፦ የቁልፎቹን ቅደም ተከተል ለመቀየር ይጎትቷቸው፣ አንዱን ለመደበቅ አስወግድ የሚለውን ይጫኑ፣ ፍለጋን፣ ቻትን፣ ፈጠራን ወይም ኢንቦክስን ለመመለስ ጨምር የሚለውን ይጠቀሙ፣ ወይም የኮሙኒቲ አቋራጭ ይጨምሩ። ካስቀመጡ በኋላ Redditን እንደገና ያስጀምሩ።</string>
   <string name="morphe_finer_text_size_ai_hint">የReddit የጽሑፍ መጠንን ከ85% እስከ 200% በዝርዝር ደረጃዎች የሚቀያየር ስላይደር ይከፍታል።</string>
   <string name="morphe_reddit_builtin_dark_mode_title">ጥቁር ሞድ</string>

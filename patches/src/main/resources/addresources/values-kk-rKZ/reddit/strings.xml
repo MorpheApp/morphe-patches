@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Жазба мәліметтерін сырғытуды өшіру</string>
   <string name="morphe_disable_post_detail_swipe_summary">Жазбада бүйірге сырғыту келесі немесе алдыңғы жазбаны ашпайды</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Жарияланым мәтінін лентада көрсету</string>
+  <string name="morphe_show_post_text_in_feed_summary">Ленталардағы сурет, галерея және бейне жарияланымдарының мәтінін медиа файлдың астында көрсетеді</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Жарияланым мәтінінің жолдары</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Медиа файлдың астында көрсетілетін жарияланым мәтінінің ең көп жол саны</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Жасырылған профильдерді іздеу</string>
   <string name="morphe_search_hidden_profiles_summary">Профильді іздеу кезінде жазбалары немесе пікірлері жасырылған профильдердің жазбаларын табуға мүмкіндік береді</string>
@@ -557,7 +562,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Жинақталған пікірлерді есте сақтау</string>
   <string name="morphe_remember_collapsed_comments_summary">Жинақталған пікірлер жазбаны қайта ашқанда жинақталған күйінде қалады</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Бейнелерді жүктеуге рұқсат беру</string>
+  <string name="morphe_allow_video_downloads_summary">Reddit жүктеу мүмкіндігін ұсынбаған бейнелер үшін, мысалы, кейбір сабреддиттердегі және пікірлердегі бейнелер үшін «Жүктеу» батырмасын көрсету</string>
   <string name="morphe_download_all_dialog_message">Тек қарап отырған элементіңізді сақтайсыз ба, әлде галереядағы барлық элементтерді ме?</string>
   <string name="morphe_download_all_all">Барлығы %s</string>
   <string name="morphe_download_all_done">%s элемент сақталды</string>
@@ -567,7 +574,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">%2$s элементтің %1$s бөлігі сақталды</string>
   <string name="morphe_download_all_started">%s элемент жүктелуде</string>
   <string name="morphe_download_all_this_one">Осы біреуі</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Жүктеу орны</string>
   <string name="morphe_download_location_account_anonymous">Анонимді (кіріс жасалмаған немесе инкогнито)</string>
   <string name="morphe_download_location_account_current">%s (ағымдағы)</string>
@@ -676,7 +682,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">Өзгерістерді қолдану үшін лентаны жаңартыңыз</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">мысалы, төменгі панельді мөлдір жасаңыз, бейнелердің автоматты түрде ойнатылуын тоқтатыңыз</string>
-  <string name="morphe_settings_assistant_offtopic_note">Мен тек %1$s қосымшасын баптау және модификациялау параметрлерін табамын. \"Жарнамалық жазбаларды жасыру\" немесе \"панельді мөлдір жасау\" сияқты нәрселерді байқап көріңіз.</string>
+  <string name="morphe_settings_assistant_offtopic_note">Мен тек %1$s қолданбасын теңшеу және модификациялау үшін параметрлерді табамын. \"жарнамалық жазбаларды жасыру\" немесе \"жолақты мөлдір ету\" сияқты нәрселерді байқап көріңіз.</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Редакторды ашады: реттеу үшін батырмаларды сүйреңіз, жасыру үшін \"Жою\" түймесін басыңыз, \"Іздеу\", \"Чат\", \"Құрастыру\" немесе \"Кіріс жәшігін\" қайтару үшін \"Қосу\" функциясын пайдаланыңыз немесе қауымдастыққа жылдам сілтеме қосыңыз. Сақтағаннан кейін Reddit-ті қайта іске қосыңыз.</string>
   <string name="morphe_finer_text_size_ai_hint">Reddit-тің мәтін өлшемі слайдерін 85%-дан 200%-ға дейінгі дәлірек қадамдармен ашады.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Қою режим</string>
@@ -687,7 +693,7 @@ Second \"item\" text"</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_does">Телефоныңыздың қою режиміне сәйкес келеді немесе күн шығымы мен батуына байланысты ауысады.</string>
   <string name="morphe_reddit_builtin_themes_title">Ашық тақырып және Қою тақырып</string>
   <string name="morphe_reddit_builtin_themes_path">Баптаулар &gt; Қараңғы режим &gt; Ашық тақырып / Қараңғы тақырып</string>
-  <string name="morphe_reddit_builtin_themes_does">Reddit-тің түс тақырыбын, мысалы, Түнгі немесе Түнгі (AMOLED) таңдайды.</string>
+  <string name="morphe_reddit_builtin_themes_does">Reddit-тің түс тақырыбын, мысалы, Night немесе Midnight (AMOLED) таңдайды.</string>
   <string name="morphe_reddit_builtin_default_view_title">Әдепкі көрініс</string>
   <string name="morphe_reddit_builtin_default_view_path">Баптаулар &gt; Көрініс параметрлері &gt; Әдепкі көрініс</string>
   <string name="morphe_reddit_builtin_default_view_does">Ленталарды үлкен карточкалар немесе ықшам жолдар түрінде көрсетеді.</string>

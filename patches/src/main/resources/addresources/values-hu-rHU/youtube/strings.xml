@@ -122,6 +122,23 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Megfordítja a \"Videolink másolása\" gomb megérintésének és hosszan nyomva tartásának funkcióit</string>
   <string name="morphe_share_copy_link_button_success">Link másolva a vágólapra</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">A videó időbélyeggel ellátott linkje másolva a vágólapra</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Megmutatja a nézett videót a Discord felhasználói profilod állapotában</string>
+  <string name="morphe_discord_rpc_about_summary">"A Discord Rich Presence megjeleníti a lejátszási videót a Discord profilodon
+
+Ha a Discord alkalmazás telepítve van ezen a készüléken, a videót azon a fiókon mutatja, amely be van jelentkezve. Ellenkező esetben jelentkezz be a Discord fiókoddal
+
+Ha a videó nem jelenik meg, kapcsold be a \"Oszted az észlelt tevékenységeidet másokkal\" opciót a Discord tevékenységi adatvédelmi beállításaiban
+
+A háttérben történő lejátszás közbeni működéshez állítsd a YouTube akkumulátorhasználatát \"Korlátlan\" lehetőségre"</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Csatorna neve</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Videó címe</string>
+  <string name="morphe_discord_rpc_button_label_summary">A videót megnyitó gomb szövege</string>
+  <string name="morphe_discord_rpc_details_template_summary">Helyőrzők: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Eltünteti a videót a profilodból, amíg a lejátszítás szünetben van</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Mutasson egy gombot, amely megnyitja a videót a YouTube-on</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Mutassa a videó lejátszott és hátralévő idejét</string>
+  <string name="morphe_discord_rpc_state_template_summary">Helyőrzők: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Fejezetugrás dupla koppintással letiltása</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Letiltja a kétujjas dupla koppintásos fejezetugrást, amely véletlenül egy ujjal is aktiválódhat</string>
@@ -344,6 +361,37 @@ Figyelem: Lehet, hogy az élő közvetítéseknél nem működik"</string>
   <!-- interaction.playlistpanel.playlistPanelButtonPatch -->
   <string name="morphe_playlist_panel_button_title">Lejátszási lista megjelenítése gomb</string>
   <string name="morphe_playlist_panel_button_summary">Koppintson a lejátszási lista paneljének megnyitásához. Csak lejátszási lista lejátszása esetén jelenik meg</string>
+  <!-- interaction.playlistcleanup.playlistCleanupPatch -->
+  <string name="morphe_playlist_cleanup_title">Lejátszlista-tisztítás megjelenítése</string>
+  <string name="morphe_playlist_cleanup_summary">Olyan elemet ad a lejátszlistáid menüjéhez, amely lehetővé teszi, hogy egyszerre több videót is törölj a lejátszlistából</string>
+  <string name="morphe_playlist_cleanup_menu_item">Lejátszlista tisztítása</string>
+  <string name="morphe_playlist_cleanup_open_title">Lejátszlista tisztítása</string>
+  <string name="morphe_playlist_cleanup_open_summary">Válassz egy lejátszlistát, például a Később megnézem listát, és törölj egyszerre több videót belőle</string>
+  <string name="morphe_playlist_cleanup_choose">Válasszon egy lejátszási listát</string>
+  <string name="morphe_playlist_cleanup_loading_playlists">Lejátszási listák betöltése…</string>
+  <string name="morphe_playlist_cleanup_load_playlists_failed">Nem sikerült betölteni a lejátszási listákat</string>
+  <string name="morphe_playlist_cleanup_not_logged_in">Jelentkezzen be a lejátszási listák tisztításához</string>
+  <string name="morphe_playlist_cleanup_not_editable">Csak a saját lejátszási listáik tisztíthatók</string>
+  <string name="morphe_playlist_cleanup_message">A %1$s listában %2$s videó van. Az első és az utolsó a lejátszási lista oldalon megjelenített sorrendre utal.</string>
+  <string name="morphe_playlist_cleanup_keep_first">Tartsa meg az első videókat, a többit törölje</string>
+  <string name="morphe_playlist_cleanup_keep_number">Megtartandó videók száma:</string>
+  <string name="morphe_playlist_cleanup_keep_last">Tartsa meg az utolsó videókat, a többit törölje</string>
+  <string name="morphe_playlist_cleanup_remove_watched">Megnézett videók törlése</string>
+  <string name="morphe_playlist_cleanup_remove_watched_number">A videó legalább ennek a százalékát nézték meg:</string>
+  <string name="morphe_playlist_cleanup_remove_unavailable">Privát és törölt videók eltávolítása</string>
+  <string name="morphe_playlist_cleanup_remove_shorts">Shorts eltávolítása</string>
+  <string name="morphe_playlist_cleanup_remove_all">Összes videó eltávolítása</string>
+  <string name="morphe_playlist_cleanup_preview">%1$s videót távolít el a %2$s videóból</string>
+  <string name="morphe_playlist_cleanup_remove">Eltávolítás</string>
+  <string name="morphe_playlist_cleanup_confirm">%1$s videót távolíts el a %2$s videóból a %3$s listából? Ez a művelet visszafordíthatatlan.</string>
+  <string name="morphe_playlist_cleanup_progress">%1$s videót eltávolítva a %2$s videóból</string>
+  <string name="morphe_playlist_cleanup_stop">Leállítás</string>
+  <string name="morphe_playlist_cleanup_done">%s videó törölve. Frissítse a lejátszási listát a változások megjelenítéséhez</string>
+  <string name="morphe_playlist_cleanup_loading">Lejátszási lista betöltése…</string>
+  <string name="morphe_playlist_cleanup_load_failed">A lejátszási lista nem lett teljesen betöltve</string>
+  <string name="morphe_playlist_cleanup_empty">Ebben a lejátszási listában nincsenek videók</string>
+  <string name="morphe_playlist_cleanup_nothing">Nincs egyező videó</string>
+  <string name="morphe_playlist_cleanup_running">A lejátszási lista tisztítása már folyamatban van</string>
   <!-- interaction.playlistsearch.playlistSearchPatch -->
   <string name="morphe_playlist_search_title">Keresés a lejátszási lista内で</string>
   <string name="morphe_playlist_search_summary">Második kereső gombot ad hozzá a lejátszási lista oldalakra, hogy csak az adott listában keresse</string>
@@ -975,7 +1023,7 @@ A videókat a hash-elt videóazonosító rövid előtagjával kérik le, így a 
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">Kezdőlap</string>
   <string name="morphe_dearrow_titles_icon_title">DeArrow ikon megjelenítése</string>
-  <string name="morphe_dearrow_titles_icon_summary">Megjeleníti a DeArrow ikont azon videók cimlerinde, amelyek crowdsourced címmal vagy bélyegképpel rendelkeznek. Koppints az ikonra az eredeti cím és bélyegkép megjelenítéséhez</string>
+  <string name="morphe_dearrow_titles_icon_summary">Megjeleníti a DeArrow ikont azon videók cimlerinde, amelyek crowdsourced cimmet vagy bélyegképet, illetve egy rögzített képbélyegképet használnak. Koppintson az ikonra az eredeti cim és bélyegkép megjelenítéséhez</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Te lap</string>
   <string name="morphe_dearrow_titles_player_title">Lejátszó lejátszási listák &amp; ajánlások</string>
@@ -1107,6 +1155,10 @@ Autós elrendezés
   <string name="morphe_disable_fullscreen_ambient_mode_title">Ambient mód letiltása teljes képernyős módban</string>
   <string name="morphe_enhanced_ambient_mode_title">Fejlesztett Mozifilmes világítás</string>
   <string name="morphe_enhanced_ambient_mode_summary">A Mozifilmes világítás helyett a videó színei világítják meg az egész megtekintési oldalt és a fekete sávokat</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_title">Akkumulátor-megtakarítás</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_1">Ki</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_2">Egyensúlyos</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_3">Maximális</string>
   <string name="morphe_enhanced_ambient_mode_blur_title">Fény elmosódása</string>
   <string name="morphe_enhanced_ambient_mode_blur_summary">Mennyire legyen elmosódva a videk melletti fény. 0 esetén megmaradnak a videó formái</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_title">Sötkitési időtartam</string>
@@ -1197,6 +1249,10 @@ Beállítások → Lejátszás (vagy Automatikus lejátszás) → Következő vi
           This button usually appears in the Home feed for refreshing the feed. -->
   <string name="morphe_hide_latest_videos_button_title">„Legújabb videók” gomb elrejtése</string>
   <string name="morphe_hide_latest_videos_button_summary">A Kezdőlap tetején megjelenő kék „Legújabb videók” sáv elrejtése</string>
+  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
+          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
+  <string name="morphe_hide_live_chat_replay_button_title">„Élő csevegés ismétlése” gomb elrejtése</string>
+  <string name="morphe_hide_live_chat_replay_button_summary">Az élő csevegés ismétlése gomb elrejtése teljes képernyős módban</string>
   <string name="morphe_hide_live_streams_title">Élő közvetítések elrejtése</string>
   <string name="morphe_hide_live_streams_summary">Elrejti a jelenleg élő videókat a kezdőlapi hírfolyamban és a keresési találatokban</string>
   <string name="morphe_hide_medical_panels_title">Egészségügyi információs panelek elrejtése</string>
@@ -1331,6 +1387,7 @@ Beállítások → Lejátszás (vagy Automatikus lejátszás) → Következő vi
   <string name="morphe_hide_news_menu_title">Hírek menü elrejtése</string>
   <string name="morphe_hide_playables_menu_title">Lejátszható elemek menü elrejtése</string>
   <string name="morphe_hide_podcasts_menu_title">Podcastok menü elrejtése</string>
+  <string name="morphe_hide_posts_menu_title">Bejegyzések menü elrejtése</string>
   <string name="morphe_hide_privacy_tos_footer_title">Rejtse el a jogi és adatvédelmi láblécet</string>
   <string name="morphe_hide_shopping_menu_title">Vásárlás menü elrejtése</string>
   <string name="morphe_hide_sports_menu_title">Sport menü elrejtése</string>
@@ -1470,16 +1527,16 @@ Korlátozások:
   <string name="morphe_hide_live_chat_donators_bar_title">Adományozósáv elrejtése</string>
   <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Ajándékanimációk és kártyák elrejtése</string>
   <string name="morphe_hide_live_chat_gift_button_title">Ajándék gomb elrejtése</string>
-  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
-          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
-  <string name="morphe_hide_live_chat_replay_button_title">„Élő csevegés ismétlése” gomb elrejtése</string>
-  <string name="morphe_hide_live_chat_replay_button_summary">Az élő csevegés ismétlése gomb elrejtése teljes képernyős módban</string>
   <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Lelapító gomb elrejtése</string>
   <string name="morphe_hide_live_chat_timed_reactions_title">Időzített reakciók elrejtése</string>
   <string name="morphe_hide_live_chat_timed_reactions_summary">Elrejti azt a gombot, amely lehetővé teszi a felhasználók számára, hogy emojikkal reagáljanak az élő chaten</string>
   <string name="morphe_hide_live_chat_tooltips_title">Súgók elrejtése</string>
   <string name="morphe_hide_live_chat_tooltips_summary">Elrejti a csevegő beviteli sáv közelében megjelenő súgó buborékokat, például a csak feliratkozottaknak szóló csevegési értesítést</string>
   <string name="morphe_hide_live_chat_top_fans_button_title">Rejtsd el a „Legjobb rajongók” gombot</string>
+  <!-- 'All messages' and 'Top messages' should be translated using the same localized wording YouTube displays
+          for the live chat filter options in the menu at the top of the live chat. -->
+  <string name="morphe_show_live_chat_all_messages_title">Mutassa az \"Összes üzenet\" opciót</string>
+  <string name="morphe_show_live_chat_all_messages_summary">Az élő csevegés az \"Összes üzenet\" opcióval nyílik meg a \"Legfontosabb üzenetek\" helyett</string>
   <string name="morphe_post_buttons_screen_summary">Válassza ki a közösségi bejegyzések alatti gombok elrendezését, és azt, hogy mely gombokat rejtsük el</string>
   <string name="morphe_hide_post_comments_preview_title">Kommentek előnézetének elrejtése</string>
   <string name="morphe_hide_post_comments_preview_summary">Elrejti a bejegyzések alatti kommentek előnézetét</string>

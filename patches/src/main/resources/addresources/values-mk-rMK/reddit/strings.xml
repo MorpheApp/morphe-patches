@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Оневозможи лизгање за деталите на објавата</string>
   <string name="morphe_disable_post_detail_swipe_summary">Лизгањето настрана во објава повеќе нема да ја отвори следната или претходната објава</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Прикажи го текстот на објавата во фидот</string>
+  <string name="morphe_show_post_text_in_feed_summary">Го прикажува текстот на објави со слики, галерија и видео под медиумот во фидовите</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Линии на текст на објавата</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Максимален број на линии од текстот на објавата кои се прикажуваат под медиумот</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Пребарај скриени профили</string>
   <string name="morphe_search_hidden_profiles_summary">Овозможува пребарувањето на профили да ги најде објавите на профили кои ги кријат своите објави или коментари</string>
@@ -557,7 +562,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Запомни склопени коментари</string>
   <string name="morphe_remember_collapsed_comments_summary">Коментарите што ги склопите остануваат склопени кога повторно ќе ја отворите објавата</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Дозволи преземање видеа</string>
+  <string name="morphe_allow_video_downloads_summary">Прикажи Преземи за видеа за кои Reddit не нуди преземање, како што се видеата од некои subreddits и видеата во коментарите</string>
   <string name="morphe_download_all_dialog_message">Да ја зачуваме само ставката што ја гледате или сите ставки во галеријата?</string>
   <string name="morphe_download_all_all">Сите %s</string>
   <string name="morphe_download_all_done">Зачувани %s ставки</string>
@@ -567,7 +574,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">Зачувани %1$s од %2$s ставки</string>
   <string name="morphe_download_all_started">Преземање на %s ставки</string>
   <string name="morphe_download_all_this_one">Само оваа</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Локација за преземање</string>
   <string name="morphe_download_location_account_anonymous">Анонимно (одјавен или инкогнито)</string>
   <string name="morphe_download_location_account_current">%s (тековен)</string>
@@ -676,7 +682,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">Освежете го фидот за да се применат промените</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">на пр. направи ја долната лента проѕирна, запреј ги видеата автоматски да се репродуцираат</string>
-  <string name="morphe_settings_assistant_offtopic_note">Наоѓам само поставки за прилагодување и модификување на апликацијата %1$s. Обиди се со нешто како \"скрии промовирани објави\" или \"направи ја лентата проѕирна\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Наоѓам само поставки за прилагодување и модификување на апликацијата %1$s. Обидете се со нешто како \"скрии промовирани објави\" или \"направи ја лентата проѕирна\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Отвора уредувач: влечи ги копчињата за да ги промениш редоследот, доприј на \"Отстрани\" за да скриеш едно, користи \"Додај\" за да ги вратиш Пребарување, Чет, Креирај или Inbox, или додај кратенка до заедница. Рестартирај го Reddit по зачувувањето.</string>
   <string name="morphe_finer_text_size_ai_hint">Го отвора клизачот за големина на текстот на Reddit со попрецизни чекори од 85% до 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Темен режим</string>
@@ -687,7 +693,7 @@ Second \"item\" text"</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_does">Го следи темниот режим на вашиот телефон или се менува при изгрејсонце и зајдисонце.</string>
   <string name="morphe_reddit_builtin_themes_title">Светла тема и темна тема</string>
   <string name="morphe_reddit_builtin_themes_path">Подесувања &gt; Темно ниво &gt; Светла тема / Темна тема</string>
-  <string name="morphe_reddit_builtin_themes_does">Ја избира темата на бои на Reddit, како што се Night или Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">Го избира темата на боите на Reddit, како што се Night или Midnight (AMOLED).</string>
   <string name="morphe_reddit_builtin_default_view_title">Претпоставен приказ</string>
   <string name="morphe_reddit_builtin_default_view_path">Подесувања &gt; Опции за приказ &gt; Претпоставен приказ</string>
   <string name="morphe_reddit_builtin_default_view_does">Ги прикажува фидовите како големи картички или компактни редови.</string>

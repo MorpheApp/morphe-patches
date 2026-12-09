@@ -122,6 +122,23 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Obrne delovanje tapnite in tapnite-in-pridržite gumba \'Kopiraj povezavo do videoposnetka\'</string>
   <string name="morphe_share_copy_link_button_success">Povezava kopirana v odložišče</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Povezava s časovnim žigom kopirana v odložišče</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Prikaže video, ki ga gledate, v statusu vašega uporabniškega profila Discord</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence prikaže predvajani video na vašem profilu Discord
+
+Če je aplikacija Discord nameščena na to napravo, bo video prikazan na računu, v katerega je prijavljen uporabnik. V nasprotnem primeru se prijavite s svojim računom Discord
+
+Če se video ne prikaže, v nastavitvah zasebnosti aktivnosti v Discordu vklopite \"Deli svoje zaznane aktivnosti z drugimi\"
+
+Da bo funkcija delovala tudi med predvajanjem v ozadju, nastavite uporabo baterije za YouTube na \"Brez omejitev\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Ime kanala</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Naslov videa</string>
+  <string name="morphe_discord_rpc_button_label_summary">Besedilo gumba, ki odpre video</string>
+  <string name="morphe_discord_rpc_details_template_summary">Zastopniki: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Odstrani video s profila, ko je predvajanje zaustavljeno</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Prikaži gumb, ki odpre video v YouTube</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Prikaži preteklo in preostalo obdobje videa</string>
+  <string name="morphe_discord_rpc_state_template_summary">Zastopniki: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Onemogoči preskok poglavja z dvojnim dotikom</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Onemogoči gesto dvojnega tapkanja s prstom, ki preskoči poglavja, ki bi se jo lahko pomotoma sprožila s prstom</string>
@@ -344,6 +361,37 @@ Opozorilo: morda ne deluje na prenosih v živo"</string>
   <!-- interaction.playlistpanel.playlistPanelButtonPatch -->
   <string name="morphe_playlist_panel_button_title">Prikaži gumb za seznam predvajanja</string>
   <string name="morphe_playlist_panel_button_summary">Tapnite za odprtje panela s seznamom predvajanja. Prikaže se samo med predvajanjem seznama predvajanja</string>
+  <!-- interaction.playlistcleanup.playlistCleanupPatch -->
+  <string name="morphe_playlist_cleanup_title">Prikaži čiščenje seznama predvajanja</string>
+  <string name="morphe_playlist_cleanup_summary">K menijem vaših seznamov predvajanja doda možnost, ki omogoča hkrati odstranitev več videoposnetkov iz seznama predvajanja</string>
+  <string name="morphe_playlist_cleanup_menu_item">Čisti seznam predvajanja</string>
+  <string name="morphe_playlist_cleanup_open_title">Čiščenje seznama predvajanja</string>
+  <string name="morphe_playlist_cleanup_open_summary">Izberite enega svojih seznamov predvajanja, na primer »Pozneje oglej«, in hkrati odstranite več njegovih videoposnetkov</string>
+  <string name="morphe_playlist_cleanup_choose">Izberite seznam predvajanja</string>
+  <string name="morphe_playlist_cleanup_loading_playlists">Nalaganje seznamov predvajanja…</string>
+  <string name="morphe_playlist_cleanup_load_playlists_failed">Ni bilo mogoče naložiti seznamov predvajanja</string>
+  <string name="morphe_playlist_cleanup_not_logged_in">Prijavite se, da očistite svoje sezname predvajanja</string>
+  <string name="morphe_playlist_cleanup_not_editable">Očistiti lahko lahko samo lastne sezname predvajanja</string>
+  <string name="morphe_playlist_cleanup_message">%1$s ima %2$s videov. Prvi in zadnji se nanašata na vrstni red, prikazan na strani seznama predvajanja.</string>
+  <string name="morphe_playlist_cleanup_keep_first">Obdržite prve videoposnetke, ostale odstranite</string>
+  <string name="morphe_playlist_cleanup_keep_number">Število videoposnetkov za obdržanje:</string>
+  <string name="morphe_playlist_cleanup_keep_last">Obdržite zadnje videoposnetke, ostale odstranite</string>
+  <string name="morphe_playlist_cleanup_remove_watched">Odstrani ogledane videoposnetke</string>
+  <string name="morphe_playlist_cleanup_remove_watched_number">Ogledan vsaj ta odstotek videa:</string>
+  <string name="morphe_playlist_cleanup_remove_unavailable">Odstrani zasebne in izbrisane videoposnetke</string>
+  <string name="morphe_playlist_cleanup_remove_shorts">Odstrani Shorts</string>
+  <string name="morphe_playlist_cleanup_remove_all">Odstrani vse videoposnetke</string>
+  <string name="morphe_playlist_cleanup_preview">Odstrani %1$s od %2$s videoposnetkov</string>
+  <string name="morphe_playlist_cleanup_remove">Odstrani</string>
+  <string name="morphe_playlist_cleanup_confirm">Odstrani %1$s od %2$s videoposnetkov iz %3$s? Tega ni mogoče razviti.</string>
+  <string name="morphe_playlist_cleanup_progress">Odstranjenih %1$s od %2$s videoposnetkov</string>
+  <string name="morphe_playlist_cleanup_stop">Ustavi</string>
+  <string name="morphe_playlist_cleanup_done">Odstranjenih %s videoposnetkov. Osvežite seznam predvajanja, da vidite spremembe</string>
+  <string name="morphe_playlist_cleanup_loading">Nalaganje seznama predvajanja…</string>
+  <string name="morphe_playlist_cleanup_load_failed">Ni bilo mogoče naložiti celotnega seznama predvajanja</string>
+  <string name="morphe_playlist_cleanup_empty">Ta seznam predvajanja nima videoposnetkov</string>
+  <string name="morphe_playlist_cleanup_nothing">Ni ustreznih videoposnetkov</string>
+  <string name="morphe_playlist_cleanup_running">Čiščenje seznama predvajanja je že v teku</string>
   <!-- interaction.playlistsearch.playlistSearchPatch -->
   <string name="morphe_playlist_search_title">Išči v seznamu predvajanja</string>
   <string name="morphe_playlist_search_summary">Na stranih seznamov predvajanja doda drugi gumb za iskanje, ki išče samo v tistem seznamu predvajanja</string>
@@ -975,7 +1023,7 @@ Videoposnetki so zahtevani s kratko predpono zgoščenega ID-ja videoposnetka, t
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">Zavihek Domov</string>
   <string name="morphe_dearrow_titles_icon_title">Prikaži ikono DeArrow</string>
-  <string name="morphe_dearrow_titles_icon_summary">V naslovih videov s crowdsourcanim naslovom ali sličico prikaže ikono DeArrow. Dotaknite se ikone za prikaz izvirnega naslova in sličice</string>
+  <string name="morphe_dearrow_titles_icon_summary">V naslovih videov s crowdsourcanim naslovom ali sličico oziroma sličico z zajetim kadrom prikaže ikono DeArrow. Dotaknite se ikone za prikaz izvirnega naslova in sličice</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Zavihek Vi</string>
   <string name="morphe_dearrow_titles_player_title">Seznami predvajanja &amp; priporočila v predvajalniku</string>
@@ -1107,6 +1155,10 @@ Razporeditev za avtomobile
   <string name="morphe_disable_fullscreen_ambient_mode_title">Onemogočite način Ambient v polnem zaslonu</string>
   <string name="morphe_enhanced_ambient_mode_title">Izboljšan okoljski način</string>
   <string name="morphe_enhanced_ambient_mode_summary">Namesto okoljskega načina osvetli celotno stran s posnetkom in črne robove z videoposnetkom</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_title">Varčevanje baterije</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_1">Izklopljeno</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_2">Uravnoteženo</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_3">Maksimalno</string>
   <string name="morphe_enhanced_ambient_mode_blur_title">Zameglitev svetlobe</string>
   <string name="morphe_enhanced_ambient_mode_blur_summary">Koliko je svetloba ob videu zamegljena. Z vrednostjo 0 ohranja oblike videa</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_title">Trajanje zatemnjenja</string>
@@ -1197,6 +1249,10 @@ Nastavitve → Predvajanje (ali Samodejno predvajanje) → Samodejno predvajanje
           This button usually appears in the Home feed for refreshing the feed. -->
   <string name="morphe_hide_latest_videos_button_title">Skrij gumb \'Nedavni videi\'</string>
   <string name="morphe_hide_latest_videos_button_summary">Skrije modri pas s \'Najnovejšimi videoposnetki\', ki se pojavi na vrhu domače strani</string>
+  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
+          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
+  <string name="morphe_hide_live_chat_replay_button_title">Skrij gumb \'Ponovitev klepetalnice\'</string>
+  <string name="morphe_hide_live_chat_replay_button_summary">Skrije gumb za predvajanje ponovitve klepeta v celozaslonskem načinu</string>
   <string name="morphe_hide_live_streams_title">Skrij prenose v živo</string>
   <string name="morphe_hide_live_streams_summary">Skrije videoposnetke, ki so trenutno v živo, v domačem viru in rezultatih iskanja</string>
   <string name="morphe_hide_medical_panels_title">Skrij zdravstvene plošče</string>
@@ -1331,6 +1387,7 @@ Nastavitve → Predvajanje (ali Samodejno predvajanje) → Samodejno predvajanje
   <string name="morphe_hide_news_menu_title">Skrij meni Novice</string>
   <string name="morphe_hide_playables_menu_title">Skrij meni Predvajalniki</string>
   <string name="morphe_hide_podcasts_menu_title">Skrij meni Podcasti</string>
+  <string name="morphe_hide_posts_menu_title">Skrij meni objav</string>
   <string name="morphe_hide_privacy_tos_footer_title">Skrij pravne informacije in informacije o zasebnosti v nogi strani</string>
   <string name="morphe_hide_shopping_menu_title">Skrij meni Nakupovanje</string>
   <string name="morphe_hide_sports_menu_title">Skrij meni Šport</string>
@@ -1470,16 +1527,16 @@ Omejitve:
   <string name="morphe_hide_live_chat_donators_bar_title">Skrij vrstico donatorjev</string>
   <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Skrij animacije in kartice daril</string>
   <string name="morphe_hide_live_chat_gift_button_title">Skrij gumb Darilo</string>
-  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
-          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
-  <string name="morphe_hide_live_chat_replay_button_title">Skrij gumb \'Ponovitev klepetalnice\'</string>
-  <string name="morphe_hide_live_chat_replay_button_summary">Skrije gumb za predvajanje ponovitve klepeta v celozaslonskem načinu</string>
   <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Skrij gumb za pomaknitev navzdol</string>
   <string name="morphe_hide_live_chat_timed_reactions_title">Skrij časovne reakcije</string>
   <string name="morphe_hide_live_chat_timed_reactions_summary">Skrije gumb, ki uporabnikom omogoča, da v klepetu v živo reagirajo z emojiji</string>
   <string name="morphe_hide_live_chat_tooltips_title">Skrij pomožne napiske</string>
   <string name="morphe_hide_live_chat_tooltips_summary">Skrije pojavna okna s pomožnimi napiski, ki se prikazujejo poleg vrstice za vnos klepeta, kot je obvestilo o klepetu samo za naročnike</string>
   <string name="morphe_hide_live_chat_top_fans_button_title">Skrij gumb \'Najboljši oboželjenci\'</string>
+  <!-- 'All messages' and 'Top messages' should be translated using the same localized wording YouTube displays
+          for the live chat filter options in the menu at the top of the live chat. -->
+  <string name="morphe_show_live_chat_all_messages_title">Prikaži \"Vsa sporočila\"</string>
+  <string name="morphe_show_live_chat_all_messages_summary">Klepet v živo se odpre z možnostjo \"Vsa sporočila\" namesto \"Najboljša sporočila\"</string>
   <string name="morphe_post_buttons_screen_summary">Izberite postavitev gumbov pod objavami skupnosti in gumbe, ki jih želite skriti</string>
   <string name="morphe_hide_post_comments_preview_title">Skrij predogled komentarjev</string>
   <string name="morphe_hide_post_comments_preview_summary">Skrije predogled komentarjev pod objavami</string>

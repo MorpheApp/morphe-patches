@@ -57,7 +57,7 @@ Second \"item\" text"</string>
 • تظهر الإعدادات الرئيسية فوق الإعدادات الفرعية المعطلة"</string>
   <string name="morphe_settings_search_empty_history_title">سجل البحث فارغ</string>
   <string name="morphe_settings_search_empty_history_summary">لحفظ سجل البحث، اكتب استعلام بحث واضغط على Enter</string>
-  <string name="morphe_settings_search_history_title">عرض سجل بحث الإعدادات</string>
+  <string name="morphe_settings_search_history_title">إظهار سجل بحث الإعدادات</string>
   <string name="morphe_settings_name_title">اسم إعدادات Morphe</string>
   <string name="morphe_settings_name_default_item">الافتراضي</string>
   <string name="morphe_settings_name_entry_2">الإضافات</string>
@@ -73,7 +73,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_new_indicator_clear_summary">إزالة النقطة من كل الإعدادات والخيارات الجديدة</string>
   <string name="morphe_settings_new_indicator_clear_dialog_title">تحديد كل الإعدادات كمُشاهدة؟</string>
   <string name="morphe_settings_new_indicator_clear_dialog_message">تتم إزالة النقطة من كل الإعدادات والخيارات الجديدة. ستظل الإعدادات المضافة في التحديثات المستقبلية مميزة.</string>
-  <string name="morphe_show_menu_icons_title">عرض أيقونات إعدادات Morphe</string>
+  <string name="morphe_show_menu_icons_title">إظهار أيقونات إعدادات Morphe</string>
   <string name="morphe_settings_menu_copy_path">تم نسخ: %s</string>
   <string name="morphe_language_title">لغة Morphe</string>
   <string name="morphe_language_ai_hint">استخدام التطبيق بلغة مختلفة عن لغة الهاتف</string>
@@ -116,6 +116,11 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_contributors_period_menu">الفترة الزمنية</string>
   <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
   <string name="morphe_settings_about_contributors_count">%s مستخدمًا</string>
+  <!-- Card that opens when a contributor is tapped, with what they committed in the period picked -->
+  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
+  <string name="morphe_settings_about_contributor_commits_one">+%s اعتماد</string>
+  <string name="morphe_settings_about_contributor_commits">+%s اعتماد</string>
+  <string name="morphe_settings_about_contributor_profile">الملف الشخصي على GitHub</string>
   <!-- People who donate to Morphe -->
   <string name="morphe_settings_about_supporters">الداعمون</string>
   <string name="morphe_settings_about_supporters_summary">الداعمون على Open Collective</string>

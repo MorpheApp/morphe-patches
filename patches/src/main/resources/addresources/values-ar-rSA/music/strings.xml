@@ -268,6 +268,15 @@ Second \"item\" text"</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">تعطيل الترجمة التلقائية</string>
   <string name="morphe_music_disable_auto_captions_summary">لن يتم تفعيل الشروحات تلقائيًا عند بدء تشغيل الفيديو، بما في ذلك الشروحات التي يفعلها الفيديو بشكل افتراضي</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">تأثيرات التدرج</string>
+  <string name="morphe_music_gradient_effects_screen_summary">تعطيل خلفيات التدرج للمشغل، وعلامة تبويب الصفحة الرئيسية، والرؤوس</string>
+  <string name="morphe_music_disable_player_background_gradient_title">تعطيل تدرج خلفية المشغل</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">تكون خلفية المشغل بلون خلفية التطبيق بدلاً من تدرج ألوان غلاف الألبوم</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">تعطيل تدرج علامة تبويب الصفحة الرئيسية</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">يتم إخفاء التدرج الملون في أعلى علامة تبويب الصفحة الرئيسية</string>
+  <string name="morphe_music_disable_header_gradient_title">تعطيل تدرج رأس قائمة التشغيل والألبوم</string>
+  <string name="morphe_music_disable_header_gradient_summary">يتم إخفاء العمل الفني المموّه والتدرج خلف رؤوس قوائم التشغيل والألبومات</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">تعطيل خفض الصوت التلقائي</string>
   <string name="morphe_music_disable_audio_ducking_summary">لن يتم خفض مستوى الصوت عند تشغيل تطبيق آخر لصوت قصير، مثل التنبيهات</string>
@@ -415,6 +424,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_summary">يعرض شريط التنقل ككبسولة عائمة ومستديرة وشبه شفافة</string>
   <string name="morphe_music_navigation_bar_glass_size_title">حجم ونمط شريط التنقل الزجاجي</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">ضبط الارتفاع، والعرض، وتباعد الأزرار، والشفافية وسطوع الحافة لشريط التنقل الزجاجي، مع معاينة. يتم إخفاء الأزرار التي لا تتناسب مع عرض الشاشة</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">شريط تنقل زجاجي بكامل العرض</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">يقوم بتوسيع شريط التنقل الزجاجي إلى العرض المحدد في حجمه، ليكون بعرض المشغل المصغر عند نسبة 100%، مع وجود أزرار قليلة أيضاً</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">شريط تنقل زجاجي دائري</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">يجعل أطراف شريط التنقل الزجاجي دائرية، بدلًا من الزوايا كما في المشغل المصغر الزجاجي</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">تغبيش الزجاج</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">مدى تمويه الصفحة خلف شريط التنقل الزجاجي (Android 12 والإصدارات الأحدث). عند القيمة 0 تظهر الصفحة بوضوح، وقبل Android 12 تكون الصفحة مغطاة</string>
   <string name="morphe_music_navigation_bar_glass_light_title">زجاج فاتح</string>
@@ -515,6 +528,27 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"يقوم التتبع التلقائي بمزامنة استخدامك لـ YouTube Music مع ملف تعريف Last.fm أو ListenBrainz الخاص بك.
 
 لضمان مزامنة التتبع أثناء التشغيل في الخلفية، تأكد من تعيين استخدام تطبيق YouTube Music للبطارية على \"غير مقيد\"."</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">يعرض الأغنية التي تستمع إليها في حالة ملف تعريف المستخدم الخاص بك على Discord</string>
+  <string name="morphe_discord_rpc_about_summary">"تعرض ميزة Discord Rich Presence المقطع الذي يتم تشغيله في ملف تعريف Discord الخاص بك
+
+إذا كان تطبيق Discord مثبتاً على هذا الجهاز، فسيظهر المقطع في الحساب الذي تم تسجيل الدخول إليه. خلاف ذلك، قم بتسجيل الدخول باستخدام حساب Discord الخاص بك
+
+إذا لم يظهر المقطع، فقم بتفعيل \"مشاركة أنشطتك المكتشفة مع الآخرين\" في إعدادات خصوصية النشاط في Discord
+
+لضمان استمرار عملها أثناء التشغيل في الخلفية، اضبط استخدام البطارية لـ YouTube Music على \"غير مقيد\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">الفنان</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">عنوان الأغنية</string>
+  <string name="morphe_discord_rpc_button_label_summary">نص الزر الذي يفتح المقطع</string>
+  <string name="morphe_discord_rpc_details_template_summary">العناصر النائبة: {song.name}، {artist.name}، {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">إزالة المقطع من ملفك الشخصي عند إيقاف التشغيل مؤقتًا</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">تنظيف البيانات الوصفية</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">إزالة الفوضى مثل \"Official Video\" و\"Remastered\" و\"- Topic\"</string>
+  <string name="morphe_discord_rpc_show_album_title">عرض اسم الألبوم</string>
+  <string name="morphe_discord_rpc_show_album_summary">عرض اسم الألبوم مع غلاف العمل الفني</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">عرض زر يفتح المقطع في YouTube Music</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">عرض الوقت المنقضي والمتبقي من المقطع</string>
+  <string name="morphe_discord_rpc_state_template_summary">عناصر نائبة: {song.name}، {artist.name}، {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">تخطي مقاطع الفنانين الذين أبلغ المجتمع عن كونهم يعملون بالذكاء الاصطناعي</string>
@@ -1159,49 +1193,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_setup_dialog_potoken">لا يتم استخدام مزود PoToken الخارجي (PotHelper) أثناء تفعيل \"محاكاة تدفقات الفيديو\".</string>
   <string name="morphe_music_crossfade_setup_dialog_title">إعداد التلاشي المتقاطع</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">يتطلب التلاشي المتداخل رقعة \"تزييف تدفقات الفيديو\". قم بتثبيت رقعة التطبيق مرة أخرى مع تضمينها.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">يعرض الأغنية التي تستمع إليها في حالة ملف تعريف المستخدم الخاص بك على Discord</string>
-  <string name="morphe_music_discord_rpc_about_summary">"تعرض خاصية Discord Rich Presence المسار الذي يتم تشغيله على ملفك الشخصي في Discord
-
-إذا كان تطبيق Discord مثبتًا على هذا الجهاز، فسيتم عرض المسار على الحساب المسجل به الدخول. خلاف ذلك، قم بتسجيل الدخول باستخدام حساب Discord الخاص بك
-
-إذا لم يتم عرض المسار، فقم بتفعيل \"مشاركة أنشطتك المكتشفة مع الآخرين\" في إعدادات خصوصية النشاط في Discord
-
-لضمان استمرار عملها أثناء التشغيل في الخلفية، قم بتعيين استخدام البطارية لتطبيق YouTube Music على \"غير مقيد\""</string>
-  <string name="morphe_music_discord_rpc_account_title">حساب Discord</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">تعذر تسجيل الدخول إلى Discord: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">تعذر تسجيل الدخول إلى Discord، لا يوجد متصفح ويب مثبت</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">غير مطلوب، يعرض تطبيق Discord على هذا الجهاز المقطع. اضغط لتسجيل الدخول على أي حال</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">تم تسجيل الدخول باسم %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">لم يتم تسجيل الدخول. اضغط لتسجيل الدخول</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">اسم النشاط</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">الفنان</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">عنوان الأغنية</string>
-  <string name="morphe_music_discord_rpc_button_label_title">تسمية الزر</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">نص الزر الذي يفتح المقطع الصوتي</string>
-  <string name="morphe_music_discord_rpc_details_template_title">السطر الأول</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">عناصر نائبة: {song.name}، {artist.name}، {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">العرض</string>
-  <string name="morphe_music_discord_rpc_enabled_title">تفعيل Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">إخفاء عند الإيقاف المؤقت</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">إزالة المقطع من ملفك الشخصي أثناء إيقاف التشغيل مؤقتًا</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">تنظيف البيانات الوصفية</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">إزالة الفوضى مثل \"Official Video\" و\"Remastered\" و\"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_show_album_title">عرض اسم الألبوم</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">عرض اسم الألبوم مع الغلاف</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">عرض الزر</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">عرض زر يفتح المقطع في YouTube Music</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">إظهار الطوابع الزمنية</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">إظهار الوقت المنقضي والمتبقي من المقطع</string>
-  <string name="morphe_music_discord_rpc_state_template_title">السطر الثاني</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">عناصر نائبة: {song.name}، {artist.name}، {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">النص</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">تحريك الكلمات المتزامنة بسلاسة</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">يبرز كل كلمة بمسحة ناعمة وتوهج ورفع طفيف أثناء غنائها. قم بإيقاف التشغيل لتوفير البطارية أو للحصول على تعبئة حادة على الأجهزة الأبطأ</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">تشغيل على YouTube Music</string>
   <string name="morphe_music_open_music_links_searching">جارٍ البحث في YouTube Music</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">يمكن تشغيل أول %1$d فقط من أصل %2$d أغنية في قائمة التشغيل</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">تم تحميل %1$d من أصل %2$d أغنية</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">تم تحميل قائمة التشغيل: تم العثور على %1$d من أصل %2$d أغنية</string>
   <string name="morphe_music_open_music_links_not_found">لم يتم العثور عليه في YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">لم يتم العثور على رابط Spotify أو Apple Music أو Deezer</string>
   <string name="morphe_music_background_audio_video_search_title">البحث في الخلفية</string>

@@ -116,6 +116,11 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_contributors_period_menu">기간</string>
   <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
   <string name="morphe_settings_about_contributors_count">%s명의 사용자</string>
+  <!-- Card that opens when a contributor is tapped, with what they committed in the period picked -->
+  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
+  <string name="morphe_settings_about_contributor_commits_one">+%s 커밋</string>
+  <string name="morphe_settings_about_contributor_commits">+%s 커밋</string>
+  <string name="morphe_settings_about_contributor_profile">GitHub 프로필</string>
   <!-- People who donate to Morphe -->
   <string name="morphe_settings_about_supporters">후원해 주신 분들</string>
   <string name="morphe_settings_about_supporters_summary">Open Collective 후원자</string>

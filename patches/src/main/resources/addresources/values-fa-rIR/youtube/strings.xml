@@ -122,6 +122,23 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">عملیات ضربه‌زدن و لمس طولانی دکمهٔ «کپی پیوند ویدئو» را معکوس می‌کند</string>
   <string name="morphe_share_copy_link_button_success">پیوند در کلیپ‌بورد کپی شد</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">پیوند همراه با زمان‌نما در کلیپ‌بورد کپی شد</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">ویدیویی را که تماشا می‌کنید در وضعیت پروفایل کاربری دیسکورد شما نمایش می‌دهد</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence ویدیوی در حال پخش را در پروفایل دیسکورد شما نمایش می‌دهد
+
+اگر اپلیکیشن دیسکورد روی این دستگاه نصب باشد، ویدیو را در حسابی که وارد شده است نشان می‌دهد. در غیر این صورت، با حساب دیسکورد خود وارد شوید
+
+اگر ویدیو نمایش داده نمی‌شود، در تنظیمات حریم خصوصی فعالیت‌های دیسکورد، گزینه \"Share your detected activities with others\" را فعال کنید
+
+برای فعال ماندن این قابلیت در هنگام پخش در پس‌زمینه، مصرف باتری YouTube را روی \"Unrestricted\" قرار دهید"</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">نام کانال</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">عنوان ویدیو</string>
+  <string name="morphe_discord_rpc_button_label_summary">متن دکمه‌ای که ویدیو را باز می‌کند</string>
+  <string name="morphe_discord_rpc_details_template_summary">جایگزین‌ها: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">در هنگام توقف پخش، ویدیو را از پروفایل خود حذف کنید</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">نمایش دکمه‌ای که ویدیو را در YouTube باز می‌کند</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">نمایش زمان سپری شده و باقی‌مانده از ویدیو</string>
+  <string name="morphe_discord_rpc_state_template_summary">جای‌گذارها: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">غیرفعال‌کردن ردکردن فصل با دو ضربه</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">حرکت دوضربه‌ای با دو انگشت برای ردکردن فصل‌ها را غیرفعال می‌کند؛ این حرکت ممکن است تصادفاً با یک انگشت فعال شود</string>
@@ -344,6 +361,37 @@ Second \"item\" text"</string>
   <!-- interaction.playlistpanel.playlistPanelButtonPatch -->
   <string name="morphe_playlist_panel_button_title">نمایش دکمهٔ فهرست پخش</string>
   <string name="morphe_playlist_panel_button_summary">برای باز کردن پنل فهرست پخش ضربه بزنید. فقط هنگام پخش یک فهرست پخش نمایش داده می‌شود</string>
+  <!-- interaction.playlistcleanup.playlistCleanupPatch -->
+  <string name="morphe_playlist_cleanup_title">نمایش پاکسازی لیست پخش</string>
+  <string name="morphe_playlist_cleanup_summary">گزینه‌ای را به منوهای لیست‌های پخش شما اضافه می‌کند که بسیاری از ویدیوهای لیست پخش را به‌طور هم‌زمان حذف می‌کند</string>
+  <string name="morphe_playlist_cleanup_menu_item">پاکسازی لیست پخش</string>
+  <string name="morphe_playlist_cleanup_open_title">پاکسازی یک لیست پخش</string>
+  <string name="morphe_playlist_cleanup_open_summary">یکی از لیست‌های پخش خود، مانند \"ملاقات‌های بعدی\" را انتخاب کرده و بسیاری از ویدیوهای آن را به‌طور هم‌زمان حذف کنید</string>
+  <string name="morphe_playlist_cleanup_choose">یک لیست پخش را انتخاب کنید</string>
+  <string name="morphe_playlist_cleanup_loading_playlists">در حال بارگذاری لیست‌های پخش شما…</string>
+  <string name="morphe_playlist_cleanup_load_playlists_failed">بارگذاری لیست‌های پخش شما امکان‌پذیر نبود</string>
+  <string name="morphe_playlist_cleanup_not_logged_in">برای پاک‌سازی لیست‌های پخش خود وارد شوید</string>
+  <string name="morphe_playlist_cleanup_not_editable">تنها لیست‌های پخش خودتان قابل پاک‌سازی هستند</string>
+  <string name="morphe_playlist_cleanup_message">%1$s دارای %2$s ویدیو است. اول و آخر به ترتیبی که در صفحه لیست پخش نمایش داده شده اشاره دارد.</string>
+  <string name="morphe_playlist_cleanup_keep_first">ویدیوهای اول را نگه دارید و بقیه را حذف کنید</string>
+  <string name="morphe_playlist_cleanup_keep_number">تعداد ویدیوهایی که باید نگه داشته شوند:</string>
+  <string name="morphe_playlist_cleanup_keep_last">ویدیوهای آخر را نگه دارید و بقیه را حذف کنید</string>
+  <string name="morphe_playlist_cleanup_remove_watched">حذف ویدئوهای تماشا شده</string>
+  <string name="morphe_playlist_cleanup_remove_watched_number">تماشای حداقل این درصد از ویدئو:</string>
+  <string name="morphe_playlist_cleanup_remove_unavailable">حذف ویدئوهای خصوصی و حذف شده</string>
+  <string name="morphe_playlist_cleanup_remove_shorts">حذف Shorts</string>
+  <string name="morphe_playlist_cleanup_remove_all">حذف تمام ویدئوها</string>
+  <string name="morphe_playlist_cleanup_preview">حذف %1$s از %2$s ویدئو</string>
+  <string name="morphe_playlist_cleanup_remove">حذف</string>
+  <string name="morphe_playlist_cleanup_confirm">حذف %1$s از %2$s ویدیو از %3$s؟ این عملیات قابل بازگشت نیست.</string>
+  <string name="morphe_playlist_cleanup_progress">%1$s از %2$s ویدیو حذف شد</string>
+  <string name="morphe_playlist_cleanup_stop">توقف</string>
+  <string name="morphe_playlist_cleanup_done">%s ویدیو حذف شد. برای مشاهده تغییرات، لیست پخش را رفرش کنید</string>
+  <string name="morphe_playlist_cleanup_loading">در حال بارگذاری لیست پخش…</string>
+  <string name="morphe_playlist_cleanup_load_failed">بارگذاری کامل لیست پخش امکان‌پذیر نبود</string>
+  <string name="morphe_playlist_cleanup_empty">این لیست پخش هیچ ویدیویی ندارد</string>
+  <string name="morphe_playlist_cleanup_nothing">هیچ ویدیویی یافت نشد</string>
+  <string name="morphe_playlist_cleanup_running">یک عملیات پاک‌سازی لیست پخش در حال حاضر در حال اجرا است</string>
   <!-- interaction.playlistsearch.playlistSearchPatch -->
   <string name="morphe_playlist_search_title">جست‌وجو در لیست پخش</string>
   <string name="morphe_playlist_search_summary">یک دکمه جست‌وجوی دوم را به صفحات لیست پخش اضافه می‌کند تا فقط در همان لیست پخش جست‌وجو شود</string>
@@ -975,7 +1023,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">برگه خانه</string>
   <string name="morphe_dearrow_titles_icon_title">نمایش آیکون DeArrow</string>
-  <string name="morphe_dearrow_titles_icon_summary">آیکون DeArrow را روی عنوان ویدیوهایی که عنوان یا تصویر بندانگشتی آن‌ها توسط کاربران تامین شده است، نمایش می‌دهد. برای نمایش عنوان و تصویر بندانگشتی اصلی، روی آیکون ضربه بزنید</string>
+  <string name="morphe_dearrow_titles_icon_summary">آیکون DeArrow را روی عنوان ویدیوهایی که دارای عنوان یا تصویر بندانگشتی جمع‌سپاری شده، یا تصویر بندانگشتی ثبت‌شده از ویدیو هستند، نمایش می‌دهد. برای مشاهده عنوان و تصویر بندانگشتی اصلی روی آیکون ضربه بزنید</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">برگه شما</string>
   <string name="morphe_dearrow_titles_player_title">فهرست‌های پخش و پیشنهادها در پخش‌کننده</string>
@@ -1106,6 +1154,10 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_disable_fullscreen_ambient_mode_title">غیرفعال‌کردن حالت محیطی در تمام‌صفحه</string>
   <string name="morphe_enhanced_ambient_mode_title">حالت محیطی پیشرفته</string>
   <string name="morphe_enhanced_ambient_mode_summary">به جای حالت محیطی، تمام صفحه تماشا و نوارهای سیاه را با رنگ ویدیو روشن می‌کند</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_title">صرفه‌جویی در باتری</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_1">خاموش</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_2">متعادل</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_3">حداکثر</string>
   <string name="morphe_enhanced_ambient_mode_blur_title">تاری نور</string>
   <string name="morphe_enhanced_ambient_mode_blur_summary">میزان تاری نوری که در کنار ویدیو قرار دارد. با مقدار ۰، اشکال ویدیو حفظ می‌شوند</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_title">مدت زمان کم‌نوری</string>
@@ -1196,6 +1248,10 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
           This button usually appears in the Home feed for refreshing the feed. -->
   <string name="morphe_hide_latest_videos_button_title">پنهان‌کردن دکمهٔ «ویدئوهای جدید»</string>
   <string name="morphe_hide_latest_videos_button_summary">بنر آبی «ویدئوهای جدید» را که بالای خوراک خانه ظاهر می‌شود پنهان می‌کند</string>
+  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
+          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
+  <string name="morphe_hide_live_chat_replay_button_title">پنهان‌کردن دکمهٔ «بازپخش گفت‌وگوی زنده»</string>
+  <string name="morphe_hide_live_chat_replay_button_summary">دکمهٔ بازپخش گفت‌وگو را در حالت تمام‌صفحه پنهان می‌کند</string>
   <string name="morphe_hide_live_streams_title">پنهان کردن پخش‌های زنده</string>
   <string name="morphe_hide_live_streams_summary">ویدیوهایی را که هم‌اکنون به‌صورت زنده پخش می‌شوند در فید خانه و نتایج جستجو پنهان می‌کند</string>
   <string name="morphe_hide_medical_panels_title">پنهان‌کردن پنل‌های پزشکی</string>
@@ -1330,6 +1386,7 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_hide_news_menu_title">پنهان‌کردن منوی اخبار</string>
   <string name="morphe_hide_playables_menu_title">پنهان‌کردن منوی Playables</string>
   <string name="morphe_hide_podcasts_menu_title">پنهان‌کردن منوی پادکست‌ها</string>
+  <string name="morphe_hide_posts_menu_title">پنهان‌کردن منوی پست‌ها</string>
   <string name="morphe_hide_privacy_tos_footer_title">پنهان‌کردن پاورقی‌های حقوقی و حریم خصوصی</string>
   <string name="morphe_hide_shopping_menu_title">پنهان‌کردن منوی خرید</string>
   <string name="morphe_hide_sports_menu_title">پنهان‌کردن منوی ورزش</string>
@@ -1469,16 +1526,16 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_hide_live_chat_donators_bar_title">پنهان‌کردن نوار اهداکنندگان</string>
   <string name="morphe_hide_live_chat_gift_animation_and_cards_title">پنهان‌کردن انیمیشن و کارت‌های هدیه</string>
   <string name="morphe_hide_live_chat_gift_button_title">پنهان‌کردن دکمهٔ هدیه</string>
-  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
-          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
-  <string name="morphe_hide_live_chat_replay_button_title">پنهان‌کردن دکمهٔ «بازپخش گفت‌وگوی زنده»</string>
-  <string name="morphe_hide_live_chat_replay_button_summary">دکمهٔ بازپخش گفت‌وگو را در حالت تمام‌صفحه پنهان می‌کند</string>
   <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">پنهان کردن دکمه پیمایش به پایین چت زنده</string>
   <string name="morphe_hide_live_chat_timed_reactions_title">پنهان‌کردن واکنش‌های زمان‌دار</string>
   <string name="morphe_hide_live_chat_timed_reactions_summary">دکمه‌ای که به کاربران اجازه می‌دهد در گفت‌وگوی زنده با ایموجی واکنش نشان دهند را پنهان می‌کند</string>
   <string name="morphe_hide_live_chat_tooltips_title">پنهان‌کردن تولتیپ‌ها</string>
   <string name="morphe_hide_live_chat_tooltips_summary">پنجره‌های راهنمای نزدیک نوار ورودی گفت‌وگو، مانند اعلان گفت‌وگوی فقط مشترکان، را پنهان می‌کند</string>
   <string name="morphe_hide_live_chat_top_fans_button_title">پنهان‌کردن دکمهٔ «طرفداران برتر»</string>
+  <!-- 'All messages' and 'Top messages' should be translated using the same localized wording YouTube displays
+          for the live chat filter options in the menu at the top of the live chat. -->
+  <string name="morphe_show_live_chat_all_messages_title">نمایش \"همه پیام‌ها\"</string>
+  <string name="morphe_show_live_chat_all_messages_summary">چت زنده به‌جای \"برترین پیام‌ها\" با \"همه پیام‌ها\" باز می‌شود</string>
   <string name="morphe_post_buttons_screen_summary">چیدمان دکمه‌های زیر پست‌های جامعه و اینکه کدام دکمه‌ها پنهان شوند را انتخاب کنید</string>
   <string name="morphe_hide_post_comments_preview_title">پنهان‌کردن پیش‌نمایش دیدگاه‌ها</string>
   <string name="morphe_hide_post_comments_preview_summary">پیش‌نمایش دیدگاه‌های زیر پست‌ها را پنهان می‌کند</string>

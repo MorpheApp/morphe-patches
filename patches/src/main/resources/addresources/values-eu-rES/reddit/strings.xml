@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Desaktibatu postu-detalleko irraspena</string>
   <string name="morphe_disable_post_detail_swipe_summary">Postu batean alboz irrastea ez du hurrengo edo aurreko postuaIreki</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Erakutsi postuaren testua feed-ean</string>
+  <string name="morphe_show_post_text_in_feed_summary">Irudi, galeria eta bideo postuen testua erakutsi mediatzat feed-etan</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Postuaren testu-lerroak</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Mediatzat erakutsiko diren postu-testu lerroen kopuru maximoa</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Bilatu profil ezkutukoak</string>
   <string name="morphe_search_hidden_profiles_summary">Profilen bilaketak profilu ezarpenak edo komentarioak ezkutatzen dituztenen postak aurkitzea ahalbidetzen du</string>
@@ -557,7 +562,9 @@ Aplikazioan ezin da haudesgaitu. Aplikazioaren datuak garbitzeak bakarrik undo e
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Gogoratu itxitako iruzkinak</string>
   <string name="morphe_remember_collapsed_comments_summary">Itxi dituzun iruzkinak itxita geratzen dira postua berriro irekitzean</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Bideo deskargapenak onartu</string>
+  <string name="morphe_allow_video_downloads_summary">Deskarga aukera erakutsi Redditek deskarga eskaintzen ez dituen bideoei, adibidez, 일부 subreddit-etako bideoei eta yorumtariko bideoei</string>
   <string name="morphe_download_all_dialog_message">Ikusi ari zaren elementua soilik gordetzea, ala galeriako elementu guztiak?</string>
   <string name="morphe_download_all_all">%s guztiak</string>
   <string name="morphe_download_all_done">%s elementuak gorde dira</string>
@@ -567,7 +574,6 @@ Aplikazioan ezin da haudesgaitu. Aplikazioaren datuak garbitzeak bakarrik undo e
   <string name="morphe_download_all_partial">%2$s elementutatik %1$s gorde dira</string>
   <string name="morphe_download_all_started">%s elementuak deskargatzen</string>
   <string name="morphe_download_all_this_one">Hau bakarrik</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Deskarga kokapena</string>
   <string name="morphe_download_location_account_anonymous">Anonimoa (saioa itxita edo inkognitoan)</string>
   <string name="morphe_download_location_account_current">%s (oraingoa)</string>
@@ -676,7 +682,7 @@ Bertsio zaharragoa erabiltzeko, Reddit &lt;b&gt;desinstalatu&lt;/b&gt; behar duz
   <string name="morphe_filters_saved">Aktualizatu feed-a aldaketak aplikatzeko</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">adib. egin beheko barra garduna, stop bideoen autoplaya</string>
-  <string name="morphe_settings_assistant_offtopic_note">%1$s aplikazioa pertsonalizatzeko eta modifikatzeko arauak bakarrik aurkitzen ditut. Saiatu \"ezagutu postak ezkutatu\" edo \"egin barra garduna\" bezalako zerbait.</string>
+  <string name="morphe_settings_assistant_offtopic_note">%1$s aplikazioa pertsonalizatzeko eta modifikatzeko arau Soilik aurkitzen ditut. Probatu \"postu sustapenak ezkutatu\" edo \"barra 투명 egin\" bezalako zerbait.</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Editatzailea irekitzen du: arrastatu botoiak ordena aldatzeko, sakatu Kendu bat ezkutatzeko, erabili Gehitu Bilaketa, Txat, Sortu edo Sarrera berreskuratzeko, edo komunitate-bilakaia bat gehitu. Reddit berrantzarazi gorde ondoren.</string>
   <string name="morphe_finer_text_size_ai_hint">Ireki Redditren testu-tamainako irpuskaileak %85tik %200ra arteko urrats zehatzagoekin.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Modo iluna</string>

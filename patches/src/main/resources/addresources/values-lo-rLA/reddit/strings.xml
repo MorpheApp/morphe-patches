@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">ປິດການປັດລາຍລະອຽດຂອງໂພສ</string>
   <string name="morphe_disable_post_detail_swipe_summary">ການປັດໄປທາງຂ້າງໃນໂພສຈະບໍ່ເປີດໂພສຖັດໄປ ຫຼື ໂພສກ່ອນໜ້ານີ້ອີກຕໍ່ໄປ</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">ສະແດງຂໍ້ຄວາມຂອງໂພສໃນຟີດ</string>
+  <string name="morphe_show_post_text_in_feed_summary">ສະແດງຂໍ້ຄວາມຂອງໂພສຮູບພາບ, ແກ Lເລີຣີ ແລະ ວິດີໂອ ໄວ້ກ້ອງສື່ໃນຟີດ</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">ແຖວຂໍ້ຄວາມຂອງໂພສ</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">ຈຳນວນແຖວສູງສຸດຂອງຂໍ້ຄວາມໂພສທີ່ສະແດງໄວ້ກ້ອງສື່</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">ຄົ້ນຫາໂປຣໄຟລ໌ທີ່ຖືກຊ່ອນ</string>
   <string name="morphe_search_hidden_profiles_summary">ເຮັດໃຫ້ການຄົ້ນຫາໂປຣໄຟລ໌ສາມາດຊອກຫາໂພສຂອງໂປຣໄຟລ໌ທີ່ເຊື່ອງໂພສ ຫຼື ຄອມເມັ້ນຂອງພວກເຂົາໄດ້</string>
@@ -557,7 +562,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">ຈື່ຈຳຄຳຄິດເຫັນທີ່ຖືກຍຸບ</string>
   <string name="morphe_remember_collapsed_comments_summary">ຄຳຄິດເຫັນທີ່ທ່ານຍຸບຈະຍັງຄົງຖືກຍຸບຢູ່ ເມື່ອທ່ານເປີດໂພສຄືນໃໝ່</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">ອະນຸຍາດໃຫ້ດາວໂຫຼດວິດີໂອ</string>
+  <string name="morphe_allow_video_downloads_summary">ສະແດງປຸ່ມດາວໂຫຼດສຳລັບວິດີໂອທີ່ Reddit ບໍ່ມີໃຫ້ດາວໂຫຼດ, ເຊັ່ນ: ວິດີໂອຂອງບາງ subreddit ແລະ ວິດີໂອໃນຄອມເມັ້ນ</string>
   <string name="morphe_download_all_dialog_message">ບັນທຶກສະເພາະລາຍການທີ່ທ່ານກຳລັງເບິ່ງ, ຫຼື ທຸກລາຍການໃນແກ Lເລີຣີ?</string>
   <string name="morphe_download_all_all">ທັງໝົດ %s</string>
   <string name="morphe_download_all_done">ບັນທຶກ %s ລາຍການແລ້ວ</string>
@@ -567,7 +574,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">ບັນທຶກແລ້ວ %1$s ຈາກ %2$s ລາຍການ</string>
   <string name="morphe_download_all_started">ກຳລັງດາວໂຫຼດ %s ລາຍການ</string>
   <string name="morphe_download_all_this_one">ລາຍການນີ້</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">ສະຖານທີ່ດາວໂຫຼດ</string>
   <string name="morphe_download_location_account_anonymous">ບໍ່ລະບຸຕົວຕົນ (ອອກຈາກລະບົບ ຫຼື ໂໝດບໍ່ລະບຸຕົວຕົນ)</string>
   <string name="morphe_download_location_account_current">%s (ປັດຈຸບັນ)</string>
@@ -676,7 +682,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">ຣີເຟຣຊ feed ເພື່ອໃຊ້ການປ່ຽນແປງ</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">ຕົວຢ່າງ: ເຮັດໃຫ້ແຖບລຸ່ມໂປ່ງໃສ, ຢຸດການຫຼິ້ນວິດີໂອອັດຕະໂນມັດ</string>
-  <string name="morphe_settings_assistant_offtopic_note">ຂ້ອຍພົບພຽງແຕ່ການຕັ້ງຄ່າເພື່ອປັບແຕ່ງ ແລະ ດັດແກ້ແອັບ %1$s ເທົ່ານັ້ນ. ລອງໃຊ້ຄຳສັ່ງເຊັ່ນ \"ເຊື່ອງໂພສທີ່ໂຄສະນາ\" ຫຼື \"ເຮັດໃຫ້ແຖບໂປ່ງໃສ\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">ຂ້ອຍພົບພຽງແຕ່ການຕັ້ງຄ່າເພື່ອປັບແຕ່ງ ແລະ ດັດແກ້ແອັບ %1$s ເທົ່ານັ້ນ. ລອງໃຊ້ຄຳສັ່ງເຊັ່ນ \"ເຊື່ອງໂພສທີ່ໄດ້ຮັບການໂປຣໂມດ\" ຫຼື \"ເຮັດໃຫ້ແຖບໂປ່ງໃສ\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">ເປີດຕົວແກ້ໄຂ: ລາກປຸ່ມເພື່ອຈັດລຳດັບໃໝ່, ແຕະ 移除 ເພື່ອເຊື່ອງ, ໃຊ້ ເພີ່ມ ເພື່ອເອົາ ການຄົ້ນຫາ, ແຊັດ, ສ້າງ ຫຼື ກ່ອງຂໍ້ຄວາມ ກັບຄືນມາ, ຫຼື ເພີ່ມທາງລັດຊຸມຊົນ. ເປີດ Reddit ໃໝ່ຫຼັງຈາກບັນທຶກ.</string>
   <string name="morphe_finer_text_size_ai_hint">ເປີດແຖບເລື່ອນຂະໜາດຕົວອັກສອນຂອງ Reddit ດ້ວຍຂັ້ນຕອນທີ່ລະອຽດກວ່າ ຕັ້ງແຕ່ 85% ຫາ 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">ໂໝດມືດ</string>
@@ -687,7 +693,7 @@ Second \"item\" text"</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_does">ເຮັດຕາມໂໝດມືດຂອງໂທລະສັບຂອງທ່ານ ຫຼື ສະຫຼັບໃນເວລາຕາເວັນຂຶ້ນ ແລະ ຕາເວັນຕົກ.</string>
   <string name="morphe_reddit_builtin_themes_title">ຮູບແບບແຈ້ງ ແລະ ຮູບແບບມືດ</string>
   <string name="morphe_reddit_builtin_themes_path">ການຕັ້ງຄ່າ &gt; ໂໝດມືດ &gt; thememືດ / themeສະຫວ່າງ</string>
-  <string name="morphe_reddit_builtin_themes_does">ເລືອກ theme ສີຂອງ Reddit, ເຊັ່ນ Night ຫຼື Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">ເລືອກຮູບແບບສີຂອງ Reddit, ເຊັ່ນ Night ຫຼື Midnight (AMOLED).</string>
   <string name="morphe_reddit_builtin_default_view_title">ມຸມມອງເລີ່ມຕົ້ນ</string>
   <string name="morphe_reddit_builtin_default_view_path">ການຕັ້ງຄ່າ &gt; ຕົວເລືອກມຸມມອງ &gt; ມຸມມອງເລີ່ມຕົ້ນ</string>
   <string name="morphe_reddit_builtin_default_view_does">ສະແດງ feed ເປັນກາດຂະໜາດໃຫຍ່ ຫຼື ແຖວແບບກະທັດຮັດ.</string>

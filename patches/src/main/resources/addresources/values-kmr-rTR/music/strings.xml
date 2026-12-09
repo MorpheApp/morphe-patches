@@ -268,6 +268,15 @@ Rawestandina crossfade ji bo temaşekirina vîdyoyeke muzîkê dikare hin vîdyo
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Vegera nivîsên otomatîk asteng bike</string>
   <string name="morphe_music_disable_auto_captions_summary">Dema vîdyoyek dest pê dike, nivîs nayên vekirin bi şêweyekî otomatîk, evle jî nivîsên ku vîdyoyê bi awayê defolt vekiriye têderdikevin</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">Bandorên gradient</string>
+  <string name="morphe_music_gradient_effects_screen_summary">Paşbinguhên gradient ên player, tabê Sêrutê û sernavan bêkar bike</string>
+  <string name="morphe_music_disable_player_background_gradient_title">Gradienta paşbinguha playerê bêkar bike</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">Paşbinguha playerê li şûna gradientek ji rengên hunera albûmê, rengê paşbinguha appê ye</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">Gradienta tabê Sêrutê bêkar bike</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">Gradienta rengîn a li serê tabê Sêrutê veşartî ye</string>
+  <string name="morphe_music_disable_header_gradient_title">Gradienta sernavên playlist û albûman bêkar bike</string>
+  <string name="morphe_music_disable_header_gradient_summary">Hunandana blur û gradienta li pişt sernavên playlist û albûman veşartî ne</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">Audio ducking bêkar bike</string>
   <string name="morphe_music_disable_audio_ducking_summary">Dema aplikasyoneke din dengê kurt dikişîne, wekî agahdarkirinê, sedan nayê kêmkirin</string>
@@ -415,6 +424,10 @@ Rawestandina crossfade ji bo temaşekirina vîdyoyeke muzîkê dikare hin vîdyo
   <string name="morphe_music_navigation_bar_glass_summary">Şirîta navbareyê wekî kapsûlekî şefaf,leli ûleliya şefaf nîşan dide</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Mezîbûn û stîla şirîta navîgasyona şûşeyî</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Bilendî, width, spaceya butonan, opacity û ronahiya çarmandana şirîta navîgasyona şûşeyî bi pêşkeftneyekê régler bike. Butonên ku di widtha ekranê de nayên girtin, veşartî ne</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">Barê navîgasyonê yê şûşeya bi tevahîlehiya width</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">Barê navîgasyonê yê şûşeyê berhev dike wekî width ê ku di mezinahiya wê de hatiye danîn, li hemberî miniplayerê di 100% de, herwiha bi çend bişkokan</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">Barê navîgasyonê yê şûşeya gilger</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">Li şûna qunceyan mîna miniplayerê şûşê, sirên şûşê yên şirîtanê navîgasyonê digire</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Bluriya şûşeyî</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">Kaç rû rûpela pişt şirîta navbeyna şûşeyî hatiye blurkirin (Android 12 û paşê). Li ser 0 rûpel bi şêweyekî zelal xuya dibe, û beriya Android 12 rûpel hatiye girtin</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Şefafiya ronahî</string>
@@ -515,6 +528,27 @@ Rawestandina crossfade ji bo temaşekirina vîdyoyeke muzîkê dikare hin vîdyo
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling bi xwezayî karanîna YouTube Music ya we bi profîla we ya Last.fm an ListenBrainz re hevdeng dike.
 
 Ji bo ku bêyî astengiyê scrobbling li ser lîstikên paşnavê were hevdengkirin, pê ewle bibin ku karanîna pîlê ya YouTube Music wek \"Nerêkûkirî\" hatî destnîşankirin."</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Stranê ku hûn guhdar dikin li ser statusa profîla bikarhêner a Discord nîşan dide</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence tracka ku tê lîstkirin li ser profîla we ya Discord nîşan dide
+
+Ger appa Discord li ser vê amûrê hatibe sazkirin, ew trackê li ser hesabê ku tê de têketiye nîşan dide. Dinya, bi hesaba xwe ya Discord têkeve
+
+Ger track nêrêxe, di mîhengên Privacy ya Activity ya Discord de \"Share your detected activities with others\" veke
+
+Ji bo ku di lîstkirina li piştperde de bekar bimîne, bikaranîna bataryayê ya YouTube Music bînin ser \"Unrestricted\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Hunermend</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Sernavê stranê</string>
+  <string name="morphe_discord_rpc_button_label_summary">Teksta butonê ya ku trackê vedike</string>
+  <string name="morphe_discord_rpc_details_template_summary">Placeholder: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Dema lîstina trackî hatibû rawestandin, trackê ji profîla xwe rake</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Metadata paqij bike</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Têkiliyên bêwexe wekî \"Official Video\", \"Remastered\" û \"- Topic\" rake</string>
+  <string name="morphe_discord_rpc_show_album_title">Navê albûmê nîşan bide</string>
+  <string name="morphe_discord_rpc_show_album_summary">Navê albûmê bi wêneya wê re nîşan bide</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Bişkokekê nîşan bide ku trackê di YouTube Music de veke</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Dema derbasbûyî û ya mayî ya trackê nîşan bide</string>
+  <string name="morphe_discord_rpc_state_template_summary">Placeholder: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Trackên hunermendan ku civakê wekî AI ragihandine derbas bike</string>
@@ -1159,49 +1193,18 @@ Veşandina crossfade van mîhengên ji bo we diguhert. App wê vefireye gava hû
   <string name="morphe_music_crossfade_setup_dialog_potoken">Derkêverê PoToken ê derve (PotHelper) nayê bikaran gava \'Spoof video streams\' vekirî be.</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Crossfade saz bike</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Ji bo Crossfade patchê \'Spoof video streams\' pêwîst e. Appê dîsa bi wê re patch bike.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">Strana ku tu guhdar î li ser statusa profîla xwe ya Discord nîşan dide</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence tracka ku tê lîstinkirin li ser profîla te ya Discord nîşan dide
-
-Heke appa Discord li ser vê ampirê hatibe sazkirin, ew trackê li ser hesabê ku tê de hatine têketin nîşan dide. Wesa nebe, bi hesaba xwe ya Discord têkeve
-
-Heke track nîşan nede, di mîhengên Privacy ya Activity ya Discord de \"Share your detected activities with others\" veke
-
-Ji bo ku di lîstinkirina li piştperdeyê de dewam bike, bikaranîna bataryayê ya YouTube Music bike \"Unrestricted\""</string>
-  <string name="morphe_music_discord_rpc_account_title">Hesaba Discord</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">Neşiyayî ketin Discord: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Neşiyayî ketin Discord, tu browserên web tune ne</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Pêdivî nîn e, appa Discord li ser vê ampirê trackê nîşan dide. Ji her halê ve ji bo têketinê bitikîne</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">Wek %s têketin</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Nehatine ketin. Ji bo têketinê bitikîne</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">Navê aktivîteyê</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Hunermend</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Sernavê stranê</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Navê bişkopeyê</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Nivîsa bişkopeyê ya ku trackê vedike</string>
-  <string name="morphe_music_discord_rpc_details_template_title">Hêla yekem</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Placeholder: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Nîşandan</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presence çalak bike</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Gava rawestaye veşêre</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Gava lîstina trackê rawestaye, wê ji profileya xwe rake</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Metadata paqij bike</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Têkiliyên bêwexe wekî \"Official Video\", \"Remastered\" û \"- Topic\" rake</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Navê albûmê nîşan bide</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Navê albûmê bi hunera wê re nîşan bide</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Bişkoja nîşan bide</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Bişkojekê nîşan bide ku trackê di YouTube Music de veke</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Demîşekên wextî nîşan bide</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Dema derbasbûyî û ya mayî ya trackê nîşan bide</string>
-  <string name="morphe_music_discord_rpc_state_template_title">Hêla duyem</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Placeholder: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Tekst</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Peydaniyên hevseng bi awayekî nerm animate bike</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Her peyvekî bi şûveyek nerm, ronahî û hinekî bilindkirinê nîşan dide gava ku tê stran kirin. Ji bo parastina bataryayê yan jî ji bo tijekirineke tûj li ser amûrên hêdî, vegire</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Li ser YouTube Music bipilîne</string>
   <string name="morphe_music_open_music_links_searching">Li YouTube Music digere</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">Tenê %1$d ji %2$d stranên lîsteya stranê dikarin bên lêxwendin</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">%1$d ji %2$d stran hatin barkirin</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">Lîsteya stranê hat barkirin: %1$d ji %2$d stran hatin dîtin</string>
   <string name="morphe_music_open_music_links_not_found">Li ser YouTube Music nehat dîtin</string>
   <string name="morphe_music_open_music_links_no_link">Tu linkên Spotify, Apple Music an Deezer nehatin dîtin</string>
   <string name="morphe_music_background_audio_video_search_title">Di paşperdê de bigere</string>

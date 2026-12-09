@@ -213,8 +213,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Szukaj znajduje się u góry strony głównej</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Szukaj</string>
   <string name="morphe_glass_navigation_bar_search_side_title">Strona przycisku Szukaj</string>
-  <string name="morphe_glass_navigation_bar_search_side_entry_right">Prawo</string>
-  <string name="morphe_glass_navigation_bar_search_side_entry_left">Lewo</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_right">Prawa</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_left">Lewa</string>
   <string name="morphe_glass_navigation_bar_shine_title">Połysk</string>
   <string name="morphe_glass_navigation_bar_shine_summary">Światło odbijające się na krawędzi szkła, jaśniejsze w rogach, z delikatną poświatą wzdłuż górnej krawędzi</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Pokaż etykiety</string>
@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Wyłącz przesuwanie w widoku posta</string>
   <string name="morphe_disable_post_detail_swipe_summary">Przesuwanie w bok wewnątrz posta nie otwiera już następnego ani poprzedniego posta</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Pokazuj tekst posta w feedzie</string>
+  <string name="morphe_show_post_text_in_feed_summary">Pokazuje tekst postów z obrazami, galeriami i wideo poniżej mediów w feedach</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Linie tekstu posta</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Maksymalna liczba linii tekstu posta wyświetlanych poniżej mediów</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Przeszukuj ukryte profile</string>
   <string name="morphe_search_hidden_profiles_summary">Sprawia, że wyszukiwanie na profilu znajduje posty profili, które ukrywają swoje posty lub komentarze</string>
@@ -557,7 +562,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Zapamiętuj zwinięte komentarze</string>
   <string name="morphe_remember_collapsed_comments_summary">Komentarze, które zwiniesz, pozostają zwinięte po ponownym otwarciu posta</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Zezwól na pobieranie wideo</string>
+  <string name="morphe_allow_video_downloads_summary">Pokaż opcję pobierania dla filmów, dla których Reddit nie oferuje pobierania, takich jak filmy z niektórych subredditów i filmy w komentarzach</string>
   <string name="morphe_download_all_dialog_message">Zapisać tylko aktualnie wyświetlany element, czy wszystkie elementy w galerii?</string>
   <string name="morphe_download_all_all">Wszystkie (%s)</string>
   <string name="morphe_download_all_done">Zapisano elementów: %s</string>
@@ -567,7 +574,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">Zapisano %1$s z %2$s elementów</string>
   <string name="morphe_download_all_started">Pobieranie elementów: %s</string>
   <string name="morphe_download_all_this_one">Tylko ten</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Lokalizacja pobierania</string>
   <string name="morphe_download_location_account_anonymous">Anonimowe (wylogowano lub tryb incognito)</string>
   <string name="morphe_download_location_account_current">%s (bieżące)</string>

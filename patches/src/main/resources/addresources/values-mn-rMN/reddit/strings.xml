@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Постын дэлгэрэнгүйг гүйлгэхийг идэвхгүй болгох</string>
   <string name="morphe_disable_post_detail_swipe_summary">Пост дотор хажуу тийш гүйлгэхэд дараах эсвэл өмнөх пост нээгдэхгүй болно</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Постын текстийг фийд дээр харуулах</string>
+  <string name="morphe_show_post_text_in_feed_summary">Зураг, галерей болон видео постын текстийг фийд дээрх медиа файлын доор харуулна</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Постын текстийн мөр</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Медиа файлын доор харуулах постын текстийн мөрийн дээд тоо</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Нууцлагдсан профайлуудыг хайх</string>
   <string name="morphe_search_hidden_profiles_summary">Профайл хайлт хийхэд пост болон сэтгэгдлээ нуусан профайлуудын постуудыг олох боломжийг олгоно</string>
@@ -557,7 +562,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Нугалаа сэтгэгдлийг санаж байх</string>
   <string name="morphe_remember_collapsed_comments_summary">Таны нугалсан сэтгэгдлүүд постыг дахин нээх үед нугалсан хэвээр байна</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Видео татаж авахыг зөвшөөрөх</string>
+  <string name="morphe_allow_video_downloads_summary">Зарим subreddits болон сэтгэгдэл дэх видео шиг Reddit-ээс татаж авах боломжгүй видеонуудад \"Татаж авах\" товчлуурыг харуулах</string>
   <string name="morphe_download_all_dialog_message">Зөвхөн үзэж буй зүйлээ хадгалах уу, эсвэл галерейн бүх зүйлсийг хадгалах уу?</string>
   <string name="morphe_download_all_all">Бүх %s</string>
   <string name="morphe_download_all_done">%s зүйл хадгалагдлаа</string>
@@ -567,7 +574,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">%2$s зүйлийн %1$s-ыг хадгаллаа</string>
   <string name="morphe_download_all_started">%s зүйл татаж байна</string>
   <string name="morphe_download_all_this_one">Зөвхөн үүнийг</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Татаж авах байршил</string>
   <string name="morphe_download_location_account_anonymous">Нэрээ нууцлах (гаралтын цонх эсвэл нэвтрээгүй)</string>
   <string name="morphe_download_location_account_current">%s (одоогийнх)</string>
@@ -676,7 +682,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">Өөрчлөлтийг хэрэглэхийн тулд фийдийг шинэчлээрэй</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">жишээ нь: доод хэсгийн барыг тунгалаг болгох, видео автоматаар тоглуулахыг зогсоох</string>
-  <string name="morphe_settings_assistant_offtopic_note">Би зөвхөн %1$s аппликейшнийг тохируулах болон өөрчлөх тохиргоонуудыг олдог. \"Сурталчилгааны постуудыг нуух\" эсвэл \"барыг тунгалаг болгох\" гэх мэт зүйлийг туршаад үзээрэй.</string>
+  <string name="morphe_settings_assistant_offtopic_note">Би зөвхөн %1$s аппликейшнийг тохируулах болон өөрчлөх тохиргоонуудыг олж чаддаг. \"сурталчилгааг нуух\" эсвэл \"барыг тунгалаг болгох\" гэх мэт зүйлсийг туршаад үзээрэй.</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Засварлагчийг нээнэ: товчнуудыг чирж дарааллыг өөрчлөх, устгахын тулд \"Устгах\" дээр дарах, Хайлт, Чат, Бүтээх эсвэл Оролтын хайрцгийг буцаан гарах эсвэл нийгэмлэгийн дэнлүүг нэмэхийн тулд \"Нэмэх\"-ийг ашиглана уу. Хадгалсны дараа Reddit-ийг дахин ачааллана уу.</string>
   <string name="morphe_finer_text_size_ai_hint">Reddit-ийн текстийн хэмжээг 85%-аас 200% хүртэл нарийвчлан тохируулах глэйдерийг нээнэ.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Харанхуй горим</string>

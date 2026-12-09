@@ -548,4 +548,25 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_videos">Βίντεο</string>
   <string name="morphe_vote_downvote">Αρνητική ψήφος</string>
   <string name="morphe_vote_upvote">Θετική ψήφος</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Ενεργοποίηση Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_account_title">Λογαριασμός Discord</string>
+  <string name="morphe_discord_rpc_account_login_failed">Δεν ήταν δυνατή η σύνδεση στο Discord: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Δεν ήταν δυνατή η σύνδεση στο Discord, δεν είναι εγκατεστημένος κάποιος ιστός περιήγησης</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">Δεν είναι απαραίτητο, η εφαρμογή Discord σε αυτή τη συσκευή εμφανίζει τη δραστηριότητά σας. Πατήστε για σύνδεση ούτως ή άλλως</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">Συνδεδεμένος ως %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">Δεν είστε συνδεδεμένος. Πατήστε για σύνδεση</string>
+  <string name="morphe_discord_rpc_account_log_out">Αποσύνδεση</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">Αποσυνδεθήκατε</string>
+  <string name="morphe_discord_rpc_activity_name_title">Όνομα δραστηριότητας</string>
+  <string name="morphe_discord_rpc_button_label_title">Ετικέτα κουμπιού</string>
+  <string name="morphe_discord_rpc_details_template_title">Πρώτη γραμμή</string>
+  <string name="morphe_discord_rpc_display_category_title">Προβολή</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">Απόκρυψη κατά την αναμονή</string>
+  <string name="morphe_discord_rpc_show_buttons_title">Εμφάνιση κουμπιού</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">Εμφάνιση χρονοσημαντών</string>
+  <string name="morphe_discord_rpc_state_template_title">Δεύτερη γραμμή</string>
+  <string name="morphe_discord_rpc_templates_category_title">Κείμενο</string>
 </resources>

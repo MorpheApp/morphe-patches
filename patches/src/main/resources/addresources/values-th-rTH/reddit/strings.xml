@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">ปิดใช้งานการปัดรายละเอียดโพสต์</string>
   <string name="morphe_disable_post_detail_swipe_summary">การปัดไปด้านข้างในโพสต์จะไม่เปิดโพสต์ถัดไปหรือโพสต์ก่อนหน้าอีกต่อไป</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">แสดงข้อความของโพสต์ในฟีด</string>
+  <string name="morphe_show_post_text_in_feed_summary">แสดงข้อความของโพสต์ที่เป็นรูปภาพ แกลเลอรี และวิดีโอไว้ใต้สื่อในฟีด</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">จำนวนบรรทัดข้อความของโพสต์</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">จำนวนบรรทัดสูงสุดของข้อความโพสต์ที่แสดงใต้สื่อ</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">ค้นหาโปรไฟล์ที่ซ่อนอยู่</string>
   <string name="morphe_search_hidden_profiles_summary">ทำให้การค้นหาโปรไฟล์ค้นหาโพสต์ของโปรไฟล์ที่ซ่อนโพสต์หรือความคิดเห็นของตนเองได้</string>
@@ -557,7 +562,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">จดจำความคิดเห็นที่ยุบไว้</string>
   <string name="morphe_remember_collapsed_comments_summary">ความคิดเห็นที่คุณยุบไว้จะยังคงยุบอยู่เมื่อคุณเปิดโพสต์อีกครั้ง</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">อนุญาตให้ดาวน์โหลดวิดีโอ</string>
+  <string name="morphe_allow_video_downloads_summary">แสดงปุ่มดาวน์โหลดสำหรับวิดีโอที่ Reddit ไม่อนุญาตให้ดาวน์โหลด เช่น วิดีโอของบาง subreddit และวิดีโอในความคิดเห็น</string>
   <string name="morphe_download_all_dialog_message">บันทึกเฉพาะรายการที่คุณกำลังดูอยู่ หรือทุกรายการในแกลเลอรี?</string>
   <string name="morphe_download_all_all">%s ทั้งหมด</string>
   <string name="morphe_download_all_done">บันทึก %s รายการแล้ว</string>
@@ -567,7 +574,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">บันทึกแล้ว %1$s จาก %2$s รายการ</string>
   <string name="morphe_download_all_started">กำลังดาวน์โหลด %s รายการ</string>
   <string name="morphe_download_all_this_one">รายการนี้</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">ตำแหน่งที่ดาวน์โหลด</string>
   <string name="morphe_download_location_account_anonymous">ผู้ใช้ทั่วไป (ออกจากระบบหรือโหมดไม่ระบุตัวตน)</string>
   <string name="morphe_download_location_account_current">%s (ปัจจุบัน)</string>
@@ -676,7 +682,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">รีเฟรชฟีดเพื่อใช้การเปลี่ยนแปลง</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">เช่น ทำให้แถบด้านล่างโปร่งใส, หยุดการเล่นวิดีโออัตโนมัติ</string>
-  <string name="morphe_settings_assistant_offtopic_note">ฉันพบเพียงการตั้งค่าสำหรับปรับแต่งและม็อดแอป %1$s ลองใช้คำอย่าง \"ซ่อนโพสต์ที่ได้รับการโปรโมต\" หรือ \"ทำให้แถบโปร่งใส\"</string>
+  <string name="morphe_settings_assistant_offtopic_note">ฉันพบเพียงการตั้งค่าสำหรับปรับแต่งและดัดแปลงแอป %1$s เท่านั้น ลองใช้คำอย่าง \"ซ่อนโพสต์ที่ได้รับการโปรโมต\" หรือ \"ทำให้แถบโปร่งใส\" ดูนะ</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">เปิดตัวแก้ไข: ลากปุ่มเพื่อจัดลำดับใหม่, แตะ Remove เพื่อซ่อน, ใช้ Add เพื่อนำ Search, Chat, Create หรือ Inbox กลับมา หรือเพิ่มทางลัดชุมชน ให้รีสตาร์ท Reddit หลังจากบันทึก</string>
   <string name="morphe_finer_text_size_ai_hint">เปิดแถบเลื่อนขนาดข้อความของ Reddit ด้วยขั้นตอนที่ละเอียดขึ้นตั้งแต่ 85% ถึง 200%</string>
   <string name="morphe_reddit_builtin_dark_mode_title">โหมดมืด</string>

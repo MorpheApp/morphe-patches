@@ -116,6 +116,11 @@ Exporta los ajustes a un archivo para guardarlos todos, o copia sin los ajustes 
   <string name="morphe_settings_about_contributors_period_menu">Periodo de tiempo</string>
   <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
   <string name="morphe_settings_about_contributors_count">%s usuarios</string>
+  <!-- Card that opens when a contributor is tapped, with what they committed in the period picked -->
+  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
+  <string name="morphe_settings_about_contributor_commits_one">+%s commit</string>
+  <string name="morphe_settings_about_contributor_commits">+%s commits</string>
+  <string name="morphe_settings_about_contributor_profile">Perfil de GitHub</string>
   <!-- People who donate to Morphe -->
   <string name="morphe_settings_about_supporters">Colaboradores</string>
   <string name="morphe_settings_about_supporters_summary">Patrocinadores en Open Collective</string>

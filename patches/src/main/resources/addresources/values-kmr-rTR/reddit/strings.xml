@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Swipekirina hûrgulyên postê bêkar bike</string>
   <string name="morphe_disable_post_detail_swipe_summary">Bi swipekirina li pevê postekî êdî postên din ên pêşîn an paşîn nayên vekirin</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Nivîsa postê di feedê de nîşan bide</string>
+  <string name="morphe_show_post_text_in_feed_summary">Nivîsa postên wêne, galeryê û vîdyoyê di feedan de li jêr medyayê nîşan dide</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Hêllên nivîsa postê</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Hejmara herî zêde ya hêllên nivîsa postê ku li jêr medyayê tê nîşandan</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Lêgerîna profîlên veşartî</string>
   <string name="morphe_search_hidden_profiles_summary">Dikele li lêgerîna profîlan, postên wan yên veşartî an komentên wan jî bibîne</string>
@@ -557,7 +562,9 @@ Ev di hundirê sepanê de nayê vekirin. Tenê paqijkirina daneyên sepanê wê 
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Komentên qelskirî bîranîn bike</string>
   <string name="morphe_remember_collapsed_comments_summary">Komentên ku we qels kirine, gava hûn postê dîsa vedikin, qels dimînin</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Daşên daxistina vîdyoyan bideste bîne</string>
+  <string name="morphe_allow_video_downloads_summary">Ji bo vîdyoyên ku Reddit daxistinê nayê dabînkirin, wek vîdyoyên hin subredditan û vîdyoyên di komentaran de, \'Daxistinê\' nîşan bide</string>
   <string name="morphe_download_all_dialog_message">Tenê tiştê ku tu lê dinêrî, an her tiştên di galeryê de tomarkirin?</string>
   <string name="morphe_download_all_all">Hemû %s</string>
   <string name="morphe_download_all_done">%s tişt hatin tomarkirin</string>
@@ -567,7 +574,6 @@ Ev di hundirê sepanê de nayê vekirin. Tenê paqijkirina daneyên sepanê wê 
   <string name="morphe_download_all_partial">%1$s ji %2$s tiştan hatin tomarkirin</string>
   <string name="morphe_download_all_started">Tên daxistina %s tiştan</string>
   <string name="morphe_download_all_this_one">Tenê ev</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Cihê daxistinê</string>
   <string name="morphe_download_location_account_anonymous">Bênav (derketine yan incognito)</string>
   <string name="morphe_download_location_account_current">%s (niha)</string>
@@ -676,7 +682,7 @@ Ji bo bikaranîna versiyoneke kevin, divê hûn Reddit &lt;b&gt;jêderkeşin&lt;
   <string name="morphe_filters_saved">Ji bo sepandina guhertinan, feedê nû bike</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">mînak: şirîteya xwarê şefaf bike, autoplaykirina vîdyoyan rawestîne</string>
-  <string name="morphe_settings_assistant_offtopic_note">Ez tenê mîhengên ji bo customizekirin û modkirina appa %1$s dibînim. Tiştekî wekî \"postên reklama bike veşêre\" an \"şirîteyê şefaf bike\" biceribîne.</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ez tenê mîhengên ji bo kişandina û modkirina appa %1$s dibînim. Tشتek mîna \"postên pêşniyarkirî veşêre\" an \"barê şefaf bike\" biceribîne.</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Edîterekî vedike: bi kişandina bişkan rêzbike, li Remove bitikîne da ku yekê veşêre, Add bikar bîne da ku Search, Chat, Create yan Inbox bîne ve, an jî kurtbaşekî civatê zêde bike. Piştî savekirinê Reddit restart bike.</string>
   <string name="morphe_finer_text_size_ai_hint">Sliderê mezinahiya nivîsê yê Reddit vedike bi gavên hîn hûrtir ji 85% heta 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Moda tarî</string>
@@ -687,7 +693,7 @@ Ji bo bikaranîna versiyoneke kevin, divê hûn Reddit &lt;b&gt;jêderkeşin&lt;
   <string name="morphe_reddit_builtin_auto_dark_mode_does">Li gorî moda tarî ya telefona te dimeşe yan jî di hilat û şiya rojê de diguherê.</string>
   <string name="morphe_reddit_builtin_themes_title">Temayên ronahî û tarî</string>
   <string name="morphe_reddit_builtin_themes_path">Mîhengler &gt; Moda tariya &gt; Temayê ronî / Temayê tari</string>
-  <string name="morphe_reddit_builtin_themes_does">Temayê rengê Redditê dibêje, wekî Şev an Nîvşevê (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">Tema rengê Redditê dibijêre, mîna Night an Midnight (AMOLED).</string>
   <string name="morphe_reddit_builtin_default_view_title">Dîtina xwerû</string>
   <string name="morphe_reddit_builtin_default_view_path">Mîhengler &gt; Veçirkên dîtinê &gt; Dîtina xwerû</string>
   <string name="morphe_reddit_builtin_default_view_does">Fîdanan wekî kartên mezin an rêzên kompak nîşan dide.</string>

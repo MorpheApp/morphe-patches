@@ -122,6 +122,23 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Keert de tik- en ingedrukte acties van de knop \'Videolink kopiëren\' om</string>
   <string name="morphe_share_copy_link_button_success">Link naar klembord gekopieerd</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Link met tijdstempel naar klembord gekopieerd</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Toont de video die je bekijkt in je Discord-gebruikersprofielstatus</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence toont de afgespeelde video op je Discord-profiel
+
+Als de Discord-app op dit apparaat is geïnstalleerd, wordt de video getoond op het account waarop is ingelogd. Log anders in met je Discord-account
+
+Als de video niet wordt getoond, schakel dan \"Deel je gedetecteerde activiteiten met anderen\" in onder de privacyinstellingen voor activiteiten van Discord
+
+Om dit tijdens het afspelen op de achtergrond te laten werken, moet het batterijgebruik van YouTube worden ingesteld op \"Onbeperkt\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Kanaalnaam</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Videotitel</string>
+  <string name="morphe_discord_rpc_button_label_summary">Tekst van de knop die de video opent</string>
+  <string name="morphe_discord_rpc_details_template_summary">Placeholders: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Verwijder de video uit je profiel terwijl het afspelen is gepauzeerd</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Toon een knop die de video opent in YouTube</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Toon de verstreken en resterende tijd van de video</string>
+  <string name="morphe_discord_rpc_state_template_summary">Placeholders: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Schakel dubbeltik hoofdstuk overslaan uit</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Schakelt de dubbele tik met twee vingers uit die hoofdstukken overslaat, wat per ongeluk met één vinger kan worden geactiveerd</string>
@@ -344,6 +361,37 @@ Info: Werkt mogelijk niet op livestreams"</string>
   <!-- interaction.playlistpanel.playlistPanelButtonPatch -->
   <string name="morphe_playlist_panel_button_title">Toon Afspeellijst-knop</string>
   <string name="morphe_playlist_panel_button_summary">Tik om het afspeellijstpaneel te openen. Alleen zichtbaar bij het afspelen van een afspeellijst</string>
+  <!-- interaction.playlistcleanup.playlistCleanupPatch -->
+  <string name="morphe_playlist_cleanup_title">Toon afspeellijst-opschoning</string>
+  <string name="morphe_playlist_cleanup_summary">Voegt een item toe aan de menu\'s van je afspeellijsten waarmee je veel video\'s van de afspeellijst in één keer kunt verwijderen</string>
+  <string name="morphe_playlist_cleanup_menu_item">Afspeellijst opschonen</string>
+  <string name="morphe_playlist_cleanup_open_title">Een afspeellijst opschonen</string>
+  <string name="morphe_playlist_cleanup_open_summary">Kies een van je afspeellijsten, zoals Later bekijken, en verwijder veel van de video\'s in één keer</string>
+  <string name="morphe_playlist_cleanup_choose">Kies een afspeellijst</string>
+  <string name="morphe_playlist_cleanup_loading_playlists">Je afspeellijsten worden geladen…</string>
+  <string name="morphe_playlist_cleanup_load_playlists_failed">Je afspeellijsten konden niet worden geladen</string>
+  <string name="morphe_playlist_cleanup_not_logged_in">Meld je aan om je afspeellijsten op te schonen</string>
+  <string name="morphe_playlist_cleanup_not_editable">Alleen je eigen afspeellijsten kunnen worden opgeschoond</string>
+  <string name="morphe_playlist_cleanup_message">%1$s heeft %2$s video×s. Eerste en laatste verwijzen naar de volgorde die op de afspeellijstpagina wordt weergegeven.</string>
+  <string name="morphe_playlist_cleanup_keep_first">Houd de eerste video×s, verwijder de rest</string>
+  <string name="morphe_playlist_cleanup_keep_number">Aantal video×s om te behouden:</string>
+  <string name="morphe_playlist_cleanup_keep_last">Houd de laatste video×s, verwijder de rest</string>
+  <string name="morphe_playlist_cleanup_remove_watched">Verwijder bekeken video×s</string>
+  <string name="morphe_playlist_cleanup_remove_watched_number">Minstens dit percentage van de video bekeken:</string>
+  <string name="morphe_playlist_cleanup_remove_unavailable">Privé- en verwijderde video\'s verwijderen</string>
+  <string name="morphe_playlist_cleanup_remove_shorts">Verwijder Shorts</string>
+  <string name="morphe_playlist_cleanup_remove_all">Alle video\'s verwijderen</string>
+  <string name="morphe_playlist_cleanup_preview">Verwijdert %1$s van de %2$s video\'s</string>
+  <string name="morphe_playlist_cleanup_remove">Verwijderen</string>
+  <string name="morphe_playlist_cleanup_confirm">%1$s van de %2$s video\'s uit %3$s verwijderen? Dit kan niet ongedaan worden gemaakt.</string>
+  <string name="morphe_playlist_cleanup_progress">%1$s van de %2$s video\'s verwijderd</string>
+  <string name="morphe_playlist_cleanup_stop">Stop</string>
+  <string name="morphe_playlist_cleanup_done">%s video\'s verwijderd. Vernieuw de afspeellijst om de wijziging te zien</string>
+  <string name="morphe_playlist_cleanup_loading">Afspeellijst laden…</string>
+  <string name="morphe_playlist_cleanup_load_failed">Kon de volledige afspeellijst niet laden</string>
+  <string name="morphe_playlist_cleanup_empty">Deze afspeellijst bevat geen video\'s</string>
+  <string name="morphe_playlist_cleanup_nothing">Geen overeenkomende video\'s</string>
+  <string name="morphe_playlist_cleanup_running">Er wordt al een opschoning van de afspeellijst uitgevoerd</string>
   <!-- interaction.playlistsearch.playlistSearchPatch -->
   <string name="morphe_playlist_search_title">Zoeken in afspeellijst</string>
   <string name="morphe_playlist_search_summary">Voegt een tweede zoekknop toe op afspeellijstpagina\'s om alleen in die afspeellijst te zoeken</string>
@@ -975,7 +1023,7 @@ Video's worden opgevraagd via een kort voorvoegsel van de gehashte video-ID, zod
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">\"Home\"-tabblad</string>
   <string name="morphe_dearrow_titles_icon_title">DeArrow-pictogram weergeven</string>
-  <string name="morphe_dearrow_titles_icon_summary">Toont het DeArrow-pictogram bij de titels van video\'s met een crowdsourced titel of thumbnail. Tik op het pictogram om de oorspronkelijke titel en thumbnail te tonen</string>
+  <string name="morphe_dearrow_titles_icon_summary">Toont het DeArrow-pictogram bij de titels van video\'s met een door de community gemaakte titel of thumbnail, of een stilstaand beeld. Tik op het pictogram om de originele titel en thumbnail te tonen</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">\"Jij\"-tabblad</string>
   <string name="morphe_dearrow_titles_player_title">Afspeellijsten en aanbevelingen in de speler</string>
@@ -1107,6 +1155,10 @@ Auto-indeling
   <string name="morphe_disable_fullscreen_ambient_mode_title">Schakel de ambientmodus in volledig scherm uit</string>
   <string name="morphe_enhanced_ambient_mode_title">Verbeterde sfeervolle modus</string>
   <string name="morphe_enhanced_ambient_mode_summary">Verlicht de hele videopagina en de zwarte balken met de video, in plaats van de sfeervolle modus</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_title">Batterijbesparing</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_1">Uit</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_2">Gebalanceerd</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_3">Maximaal</string>
   <string name="morphe_enhanced_ambient_mode_blur_title">Lichtvervaging</string>
   <string name="morphe_enhanced_ambient_mode_blur_summary">Hoeveel het licht naast de video wordt vervaagd. Met 0 blijven de vormen van de video behouden</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_title">Dimduur</string>
@@ -1197,6 +1249,10 @@ Instellingen → Weergave (of automatisch afspelen) → Volgende video automatis
           This button usually appears in the Home feed for refreshing the feed. -->
   <string name="morphe_hide_latest_videos_button_title">Verberg \'Laatste video\'s\' knop</string>
   <string name="morphe_hide_latest_videos_button_summary">Verbergt de blauwe \'Nieuwste video\'s\'-banner die bovenaan de Home-feed verschijnt</string>
+  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
+          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
+  <string name="morphe_hide_live_chat_replay_button_title">Verberg \'Live chat replay\' knop</string>
+  <string name="morphe_hide_live_chat_replay_button_summary">Verbergt de knop voor het afspelen van de chat in de volledig schermmodus</string>
   <string name="morphe_hide_live_streams_title">Livestreams verbergen</string>
   <string name="morphe_hide_live_streams_summary">Verbergt video\'s die nu live zijn in de homefeed en zoekresultaten.</string>
   <string name="morphe_hide_medical_panels_title">Medische panelen verbergen</string>
@@ -1331,6 +1387,7 @@ Instellingen → Weergave (of automatisch afspelen) → Volgende video automatis
   <string name="morphe_hide_news_menu_title">Verberg Nieuws menu</string>
   <string name="morphe_hide_playables_menu_title">Verberg Speelbare items menu</string>
   <string name="morphe_hide_podcasts_menu_title">Verberg Podcasts menu</string>
+  <string name="morphe_hide_posts_menu_title">Verberg Berichten menu</string>
   <string name="morphe_hide_privacy_tos_footer_title">Verberg juridische en privacy-voetnoten</string>
   <string name="morphe_hide_shopping_menu_title">Verberg Shopping menu</string>
   <string name="morphe_hide_sports_menu_title">Verberg Sport menu</string>
@@ -1470,16 +1527,16 @@ Beperkingen:
   <string name="morphe_hide_live_chat_donators_bar_title">Donateursbalk verbergen</string>
   <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Cadeau-animatie en kaarten verbergen</string>
   <string name="morphe_hide_live_chat_gift_button_title">Verberg Cadeau-knop</string>
-  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
-          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
-  <string name="morphe_hide_live_chat_replay_button_title">Verberg \'Live chat replay\' knop</string>
-  <string name="morphe_hide_live_chat_replay_button_summary">Verbergt de knop voor het afspelen van de chat in de volledig schermmodus</string>
   <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Knop \'naar beneden scrollen\' verbergen</string>
   <string name="morphe_hide_live_chat_timed_reactions_title">Verberg getimede reacties</string>
   <string name="morphe_hide_live_chat_timed_reactions_summary">Verbergt de knop waarmee gebruikers met emoji\'s kunnen reageren in de livechat</string>
   <string name="morphe_hide_live_chat_tooltips_title">Tooltips verbergen</string>
   <string name="morphe_hide_live_chat_tooltips_summary">Verbergt tooltip-pop-ups die bij de chat-invoerbalk worden weergegeven, zoals de melding over chat voor abonnees</string>
   <string name="morphe_hide_live_chat_top_fans_button_title">\'Topfans\' knop verbergen</string>
+  <!-- 'All messages' and 'Top messages' should be translated using the same localized wording YouTube displays
+          for the live chat filter options in the menu at the top of the live chat. -->
+  <string name="morphe_show_live_chat_all_messages_title">Toon \"Alle berichten\"</string>
+  <string name="morphe_show_live_chat_all_messages_summary">Livechat opent met \"Alle berichten\" in plaats van \"Belangrijkste berichten\"</string>
   <string name="morphe_post_buttons_screen_summary">Kies de lay-out van de knoppen onder de communityberichten en welke knoppen moeten worden verborgen</string>
   <string name="morphe_hide_post_comments_preview_title">Voorvertoning van reacties verbergen</string>
   <string name="morphe_hide_post_comments_preview_summary">Verbergt de voorvertoning van de reacties onder de berichten</string>

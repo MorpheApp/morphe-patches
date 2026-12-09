@@ -122,6 +122,23 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Kääntää \'Kopioi videolinkki\'-painikkeen napautus- ja pitkäpainallustoiminnot</string>
   <string name="morphe_share_copy_link_button_success">Linkki kopioitu leikepöydälle</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Linkki aikaleimalla kopioitu leikepöydälle</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Näyttää Discord-profiilisi tilassa videon, jota katsot</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence näyttää toistettavan videon Discord-profiilissasi
+
+Jos Discord-sovellus on asennettu tähän laitteeseen, se näyttää videon tilillä, jolla on kirjauduttu sisään. Muussa tapauksessa kirjaudu sisään Discord-tilillesi
+
+Jos video ei näy, kytke \"Jaa havaitut toimintasi muiden kanssa\" Discordiin Activity Privacy -asetuksista
+
+Jotta toiminto pysyy käytössä taustatoiston aikana, aseta YouTuben akun käyttö asetukseksi \"Rajoittamaton\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Kanavan nimi</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Videon otsikko</string>
+  <string name="morphe_discord_rpc_button_label_summary">Videon avaavan painikkeen teksti</string>
+  <string name="morphe_discord_rpc_details_template_summary">Paikkamerkit: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Poista video profiilistasi, kun toisto on tauolla</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Näytä painike, joka avaa videon YouTubessa</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Näytä videon kulunut ja jäljellä oleva aika</string>
+  <string name="morphe_discord_rpc_state_template_summary">Paikkamerkit: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Estää kaksinkertaisella napautuksella siirtymisen vahingossa seuraavaan tai edelliseen lukuun</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Poistaa käytöstä kaksoisnapautusliikkeen, joka ohittaa luvut, mikä voi vahingossa laukaistua yhdellä sormella</string>
@@ -344,6 +361,37 @@ Tieto: Ei välttämättä toimi suoratoistoissa"</string>
   <!-- interaction.playlistpanel.playlistPanelButtonPatch -->
   <string name="morphe_playlist_panel_button_title">Näytä Soittolista-painike</string>
   <string name="morphe_playlist_panel_button_summary">Napauta avataksesi soittolistan paneelin. Näytetään vain, kun soitat soittolistaa</string>
+  <!-- interaction.playlistcleanup.playlistCleanupPatch -->
+  <string name="morphe_playlist_cleanup_title">Näytä soittolistan siivous</string>
+  <string name="morphe_playlist_cleanup_summary">Lisää soittolistojesi valikoihin toiminto, jolla voi poistaa useita videoita soittolistalta kerralla</string>
+  <string name="morphe_playlist_cleanup_menu_item">Siivoa soittolista</string>
+  <string name="morphe_playlist_cleanup_open_title">Siivoa soittolista</string>
+  <string name="morphe_playlist_cleanup_open_summary">Valitse yksi soittolistoistasi, kuten Katso myöhemmin, ja poista useita sen videoita kerralla</string>
+  <string name="morphe_playlist_cleanup_choose">Valitse soittolista</string>
+  <string name="morphe_playlist_cleanup_loading_playlists">Ladataan soittolistoja…</string>
+  <string name="morphe_playlist_cleanup_load_playlists_failed">Soittolistoja ei voitu ladata</string>
+  <string name="morphe_playlist_cleanup_not_logged_in">Kirjaudu sisään siivotaksesi soittolistojasi</string>
+  <string name="morphe_playlist_cleanup_not_editable">Vain omia soittolistoja voi siivota</string>
+  <string name="morphe_playlist_cleanup_message">%1$s sisältää %2$s videota. Ensimmäinen ja viimeinen viittaavat soittolistasivulla näkyvään järjestykseen.</string>
+  <string name="morphe_playlist_cleanup_keep_first">Pidä ensimmäiset videot, poista loput</string>
+  <string name="morphe_playlist_cleanup_keep_number">Säilytettävien videoiden määrä:</string>
+  <string name="morphe_playlist_cleanup_keep_last">Pidä viimeiset videot, poista loput</string>
+  <string name="morphe_playlist_cleanup_remove_watched">Poista katsotut videot</string>
+  <string name="morphe_playlist_cleanup_remove_watched_number">Katsottu vähintään tämä prosenttiosuus videosta:</string>
+  <string name="morphe_playlist_cleanup_remove_unavailable">Poista yksityiset ja poistetut videot</string>
+  <string name="morphe_playlist_cleanup_remove_shorts">Poista Shorts-videot</string>
+  <string name="morphe_playlist_cleanup_remove_all">Poista kaikki videot</string>
+  <string name="morphe_playlist_cleanup_preview">Poistaa %1$s %2$s videosta</string>
+  <string name="morphe_playlist_cleanup_remove">Poista</string>
+  <string name="morphe_playlist_cleanup_confirm">Poistetaanko %1$s %2$s videota kohteesta %3$s? Tätä ei voi peruuttaa.</string>
+  <string name="morphe_playlist_cleanup_progress">Poistettu %1$s %2$s videosta</string>
+  <string name="morphe_playlist_cleanup_stop">Keskeytä</string>
+  <string name="morphe_playlist_cleanup_done">Poistettu %s videota. Päivitä soittolista nähdäksesi muutokset</string>
+  <string name="morphe_playlist_cleanup_loading">Ladataan soittolistaa…</string>
+  <string name="morphe_playlist_cleanup_load_failed">Koko soittolistaa ei voitu ladata</string>
+  <string name="morphe_playlist_cleanup_empty">Tällä soittolistalla ei ole videoita</string>
+  <string name="morphe_playlist_cleanup_nothing">Ei vastaavia videoita</string>
+  <string name="morphe_playlist_cleanup_running">Soittolistan puhdistus on jo käynnissä</string>
   <!-- interaction.playlistsearch.playlistSearchPatch -->
   <string name="morphe_playlist_search_title">Hae soittolistasta</string>
   <string name="morphe_playlist_search_summary">Lisää soittolistasivuille toinen hakupainike, jolla voi hakea vain kyseisestä soittolistasta</string>
@@ -975,7 +1023,7 @@ Videoita pyydetään lyhyellä etuliitteellä hajautetusta video-ID:stä, joten 
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">Koti-välilehti</string>
   <string name="morphe_dearrow_titles_icon_title">Näytä DeArrow-kuvake</string>
-  <string name="morphe_dearrow_titles_icon_summary">Näyttää DeArrow-kuvakkeen videoiden otsikoissa, joissa on yhteisön luoma otsikko tai pikkukuva. Napauta kuvaketta näyttääksesi alkuperäisen otsikon ja pikkukuvan</string>
+  <string name="morphe_dearrow_titles_icon_summary">Näyttää DeArrow-kuvakkeen sellaisten videoiden otsikoissa, joissa on yhteisön luoma otsikko tai pikkukuva tai videokaappaus pikkukuvana. Napauta kuvaketta näyttääksesi alkuperäisen otsikon ja pikkukuvan</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Sinä-välilehti</string>
   <string name="morphe_dearrow_titles_player_title">Soittimen soittolistat ja suositukset</string>
@@ -1107,6 +1155,10 @@ Auton asettelu
   <string name="morphe_disable_fullscreen_ambient_mode_title">Poista Elokuvatila käytöstä kokoruututilassa</string>
   <string name="morphe_enhanced_ambient_mode_title">Parannettu Elokuvatila</string>
   <string name="morphe_enhanced_ambient_mode_summary">Valaisee koko katselusivun ja mustat palkit videon mukaan Elokuvatilan sijaan</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_title">Akun säästö</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_1">Pois</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_2">Tasapainoinen</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_3">Enimmäinen</string>
   <string name="morphe_enhanced_ambient_mode_blur_title">Valon sumennus</string>
   <string name="morphe_enhanced_ambient_mode_blur_summary">Kuinka paljon videon vieressä oleva valo sumennetaan. Arvolla 0 videon muodot säilyvät</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_title">Himmennyskesto</string>
@@ -1197,6 +1249,10 @@ Asetukset → Toisto (tai Automaattinen toisto) → Toista seuraava video"</stri
           This button usually appears in the Home feed for refreshing the feed. -->
   <string name="morphe_hide_latest_videos_button_title">Piilota \"Uusimmat videot\" -nappi</string>
   <string name="morphe_hide_latest_videos_button_summary">Piilottaa sinisen \"Uusimmat videot\" -bannerin, joka näkyy Aloitusnäytön yläreunassa</string>
+  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
+          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
+  <string name="morphe_hide_live_chat_replay_button_title">Piilota \'Livechatin uudelleentoisto\'\' -painike</string>
+  <string name="morphe_hide_live_chat_replay_button_summary">Piilottaa chat-toiston painikkeen koko näytön tilassa</string>
   <string name="morphe_hide_live_streams_title">Piilota suorat lähetykset</string>
   <string name="morphe_hide_live_streams_summary">Piilottaa parhaillaan suorana olevat videot etusivun syötteessä ja hakutuloksissa.</string>
   <string name="morphe_hide_medical_panels_title">Piilota lääketieteelliset paneelit</string>
@@ -1331,6 +1387,7 @@ Asetukset → Toisto (tai Automaattinen toisto) → Toista seuraava video"</stri
   <string name="morphe_hide_news_menu_title">Piilota Uutiset-valikko</string>
   <string name="morphe_hide_playables_menu_title">Piilota Pelattavat-valikko</string>
   <string name="morphe_hide_podcasts_menu_title">Piilota Podcastit-valikko</string>
+  <string name="morphe_hide_posts_menu_title">Piilota julkaisujen valikko</string>
   <string name="morphe_hide_privacy_tos_footer_title">Piilota juridiset tiedot ja tietosuojalinkit</string>
   <string name="morphe_hide_shopping_menu_title">Piilota Ostokset-valikko</string>
   <string name="morphe_hide_sports_menu_title">Piilota Urheilu-valikko</string>
@@ -1470,16 +1527,16 @@ Rajoitukset:
   <string name="morphe_hide_live_chat_donators_bar_title">Piilota lahjoittajapalkki</string>
   <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Piilota lahja-animaatiot ja -kortit</string>
   <string name="morphe_hide_live_chat_gift_button_title">Piilota lahjapainike</string>
-  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
-          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
-  <string name="morphe_hide_live_chat_replay_button_title">Piilota \'Livechatin uudelleentoisto\'\' -painike</string>
-  <string name="morphe_hide_live_chat_replay_button_summary">Piilottaa chat-toiston painikkeen koko näytön tilassa</string>
   <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Piilota vieritä alas -painike</string>
   <string name="morphe_hide_live_chat_timed_reactions_title">Piilota ajoitetut reaktiot</string>
   <string name="morphe_hide_live_chat_timed_reactions_summary">Piilottaa painikkeen, jonka avulla käyttäjät voivat reagoida emojeilla live-chatissa</string>
   <string name="morphe_hide_live_chat_tooltips_title">Piilota työkaluvihjeet</string>
   <string name="morphe_hide_live_chat_tooltips_summary">Piilottaa chatin syöttöpalkin lähellä näkyvät työkaluvihjeet, kuten tilaajille varatun chatin ilmoituksen</string>
   <string name="morphe_hide_live_chat_top_fans_button_title">Piilota \"Huippufanit\"-painike</string>
+  <!-- 'All messages' and 'Top messages' should be translated using the same localized wording YouTube displays
+          for the live chat filter options in the menu at the top of the live chat. -->
+  <string name="morphe_show_live_chat_all_messages_title">Näytä \"Kaikki viestit\"</string>
+  <string name="morphe_show_live_chat_all_messages_summary">Live-chat avautuu asetuksella \"Kaikki viestit\" \"Suosituimmat viestit\" -asetuksen sijaan</string>
   <string name="morphe_post_buttons_screen_summary">Valitse yhteisöpostauksien alapuolella olevien painikkeiden asettelu ja mitkä painikkeet piilotetaan</string>
   <string name="morphe_hide_post_comments_preview_title">Piilota kommenttien esikatselu</string>
   <string name="morphe_hide_post_comments_preview_summary">Piilottaa julkaisujen alla olevien kommenttien esikatselun</string>

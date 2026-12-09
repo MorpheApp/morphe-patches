@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Zakázat přejíždění v detailech příspěvku</string>
   <string name="morphe_disable_post_detail_swipe_summary">Boční přejíždění v příspěvku již neotevře následující nebo předchozí příspěvek</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Zobrazovat text příspěvku ve feedu</string>
+  <string name="morphe_show_post_text_in_feed_summary">Zobrazuje text příspěvků s obrázkem, galerií a videem pod danými médii ve feedech</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Řádky textu příspěvku</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Maximální počet řádků textu příspěvku zobrazených pod médii</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Hledat skryté profily</string>
   <string name="morphe_search_hidden_profiles_summary">Umožňuje vyhledávání profilů najít příspěvky profilů, které své příspěvky nebo komentáře skrývají</string>
@@ -557,7 +562,9 @@ V aplikaci již nebude možné tuto funkci vypnout. Změna je možná pouze vyma
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Pamatovat si sbalené komentáře</string>
   <string name="morphe_remember_collapsed_comments_summary">Komentáře, které sbalíte, zůstanou sbalené, když příspěvek znovu otevřete</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Povolit stahování videí</string>
+  <string name="morphe_allow_video_downloads_summary">Zobrazit možnost Stáhnout u videí, pro která Reddit nenabízí stahování, například u videí v některých subredditech a videí v komentářích</string>
   <string name="morphe_download_all_dialog_message">Uložit pouze položku, kterou právě prohlížíte, nebo všechny položky v galerii?</string>
   <string name="morphe_download_all_all">Všechna %s</string>
   <string name="morphe_download_all_done">Uloženo %s položek</string>
@@ -567,7 +574,6 @@ V aplikaci již nebude možné tuto funkci vypnout. Změna je možná pouze vyma
   <string name="morphe_download_all_partial">Uloženo %1$s z %2$s položek</string>
   <string name="morphe_download_all_started">Stahování %s položek</string>
   <string name="morphe_download_all_this_one">Tuto</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Umístění stahování</string>
   <string name="morphe_download_location_account_anonymous">Anonymní (odhlášen nebo anonymní režim)</string>
   <string name="morphe_download_location_account_current">%s (aktuální)</string>
@@ -676,7 +682,7 @@ Chcete-li použít starší verzi, musíte Reddit &lt;b&gt;odinstalovat&lt;/b&gt
   <string name="morphe_filters_saved">Pro aplikaci změn aktualizujte feed</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">např. udělejte spodní lištu průhlednou, zastavte automatické přehrávání videí</string>
-  <string name="morphe_settings_assistant_offtopic_note">Hledám pouze nastavení pro přizpůsobení a modování aplikace %1$s. Zkuste něco jako \"skrýt propagované příspěvky\" nebo \"udělat lištu průhlednou\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Hledám pouze nastavení pro přizpůsobení a modifikaci aplikace %1$s. Zkuste například \"skrýt doporučené příspěvky\" nebo \"učinit lištu průhlednou\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Otevře editor: tlačítka přetahujte pro změnu pořadí, klepněte na Odstranit pro skrytí, použijte Přidat pro vrácení Vyhledávání, Chatu, Vytvoření nebo Doručené, nebo pro přidání zkratky k komunitě. Po uložení Reddit restartujte.</string>
   <string name="morphe_finer_text_size_ai_hint">Otevře posuvník velikosti textu v Redditu s jemnějšími kroky od 85 % do 200 %.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Tmavý režim</string>

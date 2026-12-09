@@ -122,6 +122,23 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Odwraca działanie dotknięcia i przytrzymania dla przycisku \"Kopiuj link do filmu\"</string>
   <string name="morphe_share_copy_link_button_success">Skopiowano link do schowka</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Skopiowano link z czasem do schowka</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Wyświetla oglądane wideo w statusie Twojego profilu użytkownika Discord</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence wyświetla odtwarzane wideo na Twoim profilu Discord
+
+Jeśli aplikacja Discord jest zainstalowana na tym urządzeniu, wideo jest wyświetlane na koncie, na którym jest ona zalogowana. W przeciwnym razie zaloguj się na swoje konto Discord
+
+Jeśli wideo się nie wyświetla, włącz opcję \"Udostępniaj moją aktywność\" w ustawieniach treści i społeczności na Discordzie
+
+Aby działało podczas odtwarzania w tle, ustaw zużycie baterii dla aplikacji YouTube na \"Bez ograniczeń\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Nazwa kanału</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Tytuł filmu</string>
+  <string name="morphe_discord_rpc_button_label_summary">Tekst przycisku otwierającego film</string>
+  <string name="morphe_discord_rpc_details_template_summary">Zmienne: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Usuwa film z profilu, gdy odtwarzanie jest wstrzymane</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Wyświetla przycisk otwierający film w YouTube</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Wyświetla upływający i pozostały czas filmu</string>
+  <string name="morphe_discord_rpc_state_template_summary">Zmienne: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Wyłącz pominięcie rozdziału podwójnym dotknięciem</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Wyłącza gest podwójnego dotknięcia dwoma palcami do pomijania rozdziałów, który bywa przypadkowo wywoływany jednym palcem</string>
@@ -344,6 +361,37 @@ Uwaga: Może nie działać na transmisjach na żywo"</string>
   <!-- interaction.playlistpanel.playlistPanelButtonPatch -->
   <string name="morphe_playlist_panel_button_title">Pokaż przycisk Playlista</string>
   <string name="morphe_playlist_panel_button_summary">Dotknij, aby otworzyć panel playlisty. Wyświetlany tylko podczas odtwarzania playlisty</string>
+  <!-- interaction.playlistcleanup.playlistCleanupPatch -->
+  <string name="morphe_playlist_cleanup_title">Pokaż czyszczenie playlisty</string>
+  <string name="morphe_playlist_cleanup_summary">Dodaje do menu Twoich playlist opcję, która pozwala na jednorazowe usunięcie wielu filmów z playlisty</string>
+  <string name="morphe_playlist_cleanup_menu_item">Wyczyść playlistę</string>
+  <string name="morphe_playlist_cleanup_open_title">Wyczyść playlistę</string>
+  <string name="morphe_playlist_cleanup_open_summary">Wybierz jedną ze swoich playlist, np. \"Do obejrzenia później\", i usuń z niej wiele filmów jednocześnie</string>
+  <string name="morphe_playlist_cleanup_choose">Wybierz playlistę</string>
+  <string name="morphe_playlist_cleanup_loading_playlists">Ładowanie Twoich playlist…</string>
+  <string name="morphe_playlist_cleanup_load_playlists_failed">Nie udało się załadować Twoich playlist</string>
+  <string name="morphe_playlist_cleanup_not_logged_in">Zaloguj się, aby wyczyścić swoje playlisty</string>
+  <string name="morphe_playlist_cleanup_not_editable">Można wyczyścić tylko własne playlisty</string>
+  <string name="morphe_playlist_cleanup_message">%1$s ma %2$s filmów. Pierwszy i ostatni odnoszą się do kolejności wyświetlanej na stronie playlisty.</string>
+  <string name="morphe_playlist_cleanup_keep_first">Zachowaj pierwsze filmy, usuń resztę</string>
+  <string name="morphe_playlist_cleanup_keep_number">Liczba filmów do zachowania:</string>
+  <string name="morphe_playlist_cleanup_keep_last">Zachowaj ostatnie filmy, usuń resztę</string>
+  <string name="morphe_playlist_cleanup_remove_watched">Usuń obejrzane filmy</string>
+  <string name="morphe_playlist_cleanup_remove_watched_number">Obejrzano co najmniej ten procent filmu:</string>
+  <string name="morphe_playlist_cleanup_remove_unavailable">Usuń filmy prywatne i usunięte</string>
+  <string name="morphe_playlist_cleanup_remove_shorts">Usuń Shorts</string>
+  <string name="morphe_playlist_cleanup_remove_all">Usuń wszystkie filmy</string>
+  <string name="morphe_playlist_cleanup_preview">Usuwa %1$s z %2$s filmów</string>
+  <string name="morphe_playlist_cleanup_remove">Usuń</string>
+  <string name="morphe_playlist_cleanup_confirm">Usunąć %1$s z %2$s filmów z %3$s? Tej operacji nie można cofnąć.</string>
+  <string name="morphe_playlist_cleanup_progress">Usunięto %1$s z %2$s filmów</string>
+  <string name="morphe_playlist_cleanup_stop">Zatrzymaj</string>
+  <string name="morphe_playlist_cleanup_done">Usunięto %s filmów. Odśwież playlistę, aby zobaczyć zmiany</string>
+  <string name="morphe_playlist_cleanup_loading">Ładowanie playlisty…</string>
+  <string name="morphe_playlist_cleanup_load_failed">Nie udało się załadować całej playlisty</string>
+  <string name="morphe_playlist_cleanup_empty">Ta playlista nie zawiera żadnych filmów</string>
+  <string name="morphe_playlist_cleanup_nothing">Brak pasujących filmów</string>
+  <string name="morphe_playlist_cleanup_running">Czyszczenie playlisty jest już w toku</string>
   <!-- interaction.playlistsearch.playlistSearchPatch -->
   <string name="morphe_playlist_search_title">Szukaj na playliście</string>
   <string name="morphe_playlist_search_summary">Dodaje drugi przycisk wyszukiwania na stronach playlist, pozwalający przeszukać tylko daną playlistę</string>
@@ -835,10 +883,10 @@ Efekty karaoke i animacje podążają za czasem dostarczonym z napisami. Nieobs�
   <string name="morphe_caption_appearance_monospace">O stałej szerokości</string>
   <string name="morphe_caption_appearance_condensed">Zwężona</string>
   <string name="morphe_caption_appearance_custom_font_remove_hint">Przytrzymaj, aby usunąć czcionkę</string>
-  <string name="morphe_caption_appearance_custom_font_remove_title">Usunąć %s?</string>
-  <string name="morphe_caption_appearance_custom_font_remove_message">Usunąć tę czcionkę ze wszystkich profili napisów? Profile jej używające będą korzystać z czcionki domyślnej.</string>
-  <string name="morphe_caption_appearance_custom_font_remove_failed">Nie udało się usunąć czcionki.</string>
-  <string name="morphe_caption_appearance_custom_font_invalid">Nie udało się załadować czcionki. Wybierz poprawny plik TTF lub OTF.</string>
+  <string name="morphe_caption_appearance_custom_font_remove_title">Usunąć \"%s\"?</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">Usunąć tę czcionkę ze wszystkich profili napisów? Profile korzystające z niej użyją domyślnej czcionki</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">Nie udało się usunąć czcionki</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">Nie udało się wczytać czcionki. Wybierz prawidłowy plik TTF lub OTF</string>
   <string name="morphe_caption_appearance_hard_shadow">Ostry cień</string>
   <string name="morphe_caption_appearance_soft_shadow">Miękki cień</string>
   <string name="morphe_caption_appearance_white">Biały</string>
@@ -975,7 +1023,7 @@ Transkrypcja musi być dostępna. Pliki SRT i WebVTT wykorzystują jej dostępne
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">Zakładka Główna</string>
   <string name="morphe_dearrow_titles_icon_title">Pokaż ikonę DeArrow</string>
-  <string name="morphe_dearrow_titles_icon_summary">Wyświetla ikonę DeArrow przy tytułach filmów z tytułem lub miniaturką zgłoszonymi przez społeczność. Dotknij ikony, aby pokazać oryginalny tytuł i miniaturkę</string>
+  <string name="morphe_dearrow_titles_icon_summary">Wyświetla ikonę DeArrow przy tytułach filmów z tytułem lub miniaturką zgłoszonymi przez społeczność lub miniaturką będącą klatką z filmu. Dotknij ikony, aby pokazać oryginalny tytuł i miniaturkę</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Zakładka Ty</string>
   <string name="morphe_dearrow_titles_player_title">Playlisty i rekomendacje w odtwarzaczu</string>
@@ -1107,16 +1155,20 @@ Układ samochodowy
   <string name="morphe_disable_fullscreen_ambient_mode_title">Wyłącz oświetlenie kinowe w trybie pełnoekranowym</string>
   <string name="morphe_enhanced_ambient_mode_title">Ulepszony tryb oświetlenia kinowego</string>
   <string name="morphe_enhanced_ambient_mode_summary">Podświetla całą stronę odtwarzania oraz czarne pasy kolorami z filmu, zastępując standardowy tryb oświetlenia kinowego</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_title">Oszczędzanie baterii</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_1">Wyłączono</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_2">Zrównoważony</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_3">Maksymalny</string>
   <string name="morphe_enhanced_ambient_mode_blur_title">Rozmycie podświetlenia</string>
   <string name="morphe_enhanced_ambient_mode_blur_summary">Określa stopień rozmycia podświetlenia obok filmu. Przy wartości 0 zachowuje ono kształty z filmu</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_title">Czas przyciemnienia</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">Określa, jak długo podświetlenie pozostaje przyciemnione po zakończeniu przewijania. Przy wartości 0 przyciemnienie działa tylko w trakcie przewijania i ustępuje natychmiast po jego zatrzymaniu</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">Przyciemniaj podczas przewijania</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">Przyciemnia podświetlenie podczas przewijania lub dotykania strony</string>
-  <string name="morphe_enhanced_ambient_mode_placement_title">Wyświetlaj światło w</string>
-  <string name="morphe_enhanced_ambient_mode_placement_entry_1">Strona odtwarzania i pełny ekran</string>
-  <string name="morphe_enhanced_ambient_mode_placement_entry_2">Tylko strona odtwarzania</string>
-  <string name="morphe_enhanced_ambient_mode_placement_entry_3">Tylko pełny ekran</string>
+  <string name="morphe_enhanced_ambient_mode_placement_title">Pokazuj światło na</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_1">Stronie odtwarzania i pełnym ekranie</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_2">Tylko na stronie odtwarzania</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_3">Tylko na pełnym ekranie</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_title">Zachowaj czytelność tekstu</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_summary">Przyciemnia podświetlenie przy jasnych filmach, aby tekst na stronie pozostał czytelny</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">Wygładzanie podświetlenia</string>
@@ -1196,6 +1248,10 @@ To ustawienie działa tylko wtedy, gdy autoodtwarzanie jest wyłączone. Możesz
           This button usually appears in the Home feed for refreshing the feed. -->
   <string name="morphe_hide_latest_videos_button_title">Ukryj przycisk \"Najnowsze filmy\"</string>
   <string name="morphe_hide_latest_videos_button_summary">Ukrywa niebieski baner \"Najnowsze filmy\" pojawiający się na górze strony głównej</string>
+  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
+          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
+  <string name="morphe_hide_live_chat_replay_button_title">Ukryj przycisk \"Powtórka czatu na żywo\"</string>
+  <string name="morphe_hide_live_chat_replay_button_summary">Ukrywa przycisk powtórki czatu w trybie pełnoekranowym</string>
   <string name="morphe_hide_live_streams_title">Ukryj transmisje na żywo</string>
   <string name="morphe_hide_live_streams_summary">Ukrywa trwające transmisje na żywo na stronie głównej i w wynikach wyszukiwania</string>
   <string name="morphe_hide_medical_panels_title">Ukryj panele medyczne</string>
@@ -1330,6 +1386,7 @@ To ustawienie działa tylko wtedy, gdy autoodtwarzanie jest wyłączone. Możesz
   <string name="morphe_hide_news_menu_title">Ukryj menu Wiadomości</string>
   <string name="morphe_hide_playables_menu_title">Ukryj menu Pokój gier</string>
   <string name="morphe_hide_podcasts_menu_title">Ukryj menu Podcasty</string>
+  <string name="morphe_hide_posts_menu_title">Ukryj menu Posty</string>
   <string name="morphe_hide_privacy_tos_footer_title">Ukryj stopki z informacjami prawnymi i prywatnością</string>
   <string name="morphe_hide_shopping_menu_title">Ukryj menu Zakupy</string>
   <string name="morphe_hide_sports_menu_title">Ukryj menu Sport</string>
@@ -1469,16 +1526,16 @@ Ograniczenia:
   <string name="morphe_hide_live_chat_donators_bar_title">Ukryj pasek darczyńców</string>
   <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Ukryj animację i karty prezentów</string>
   <string name="morphe_hide_live_chat_gift_button_title">Ukryj przycisk Prezent</string>
-  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
-          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
-  <string name="morphe_hide_live_chat_replay_button_title">Ukryj przycisk \"Powtórka czatu na żywo\"</string>
-  <string name="morphe_hide_live_chat_replay_button_summary">Ukrywa przycisk powtórki czatu w trybie pełnoekranowym</string>
   <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Ukryj przycisk przewijania na dół</string>
   <string name="morphe_hide_live_chat_timed_reactions_title">Ukryj reakcje czasowe</string>
   <string name="morphe_hide_live_chat_timed_reactions_summary">Ukrywa przycisk pozwalający użytkownikom reagować emotikonami na czacie na żywo</string>
   <string name="morphe_hide_live_chat_tooltips_title">Ukryj podpowiedzi</string>
   <string name="morphe_hide_live_chat_tooltips_summary">Ukrywa dymki z podpowiedziami wyświetlane obok pola wprowadzania czatu, takie jak powiadomienie o czacie tylko dla subskrybentów</string>
   <string name="morphe_hide_live_chat_top_fans_button_title">Ukryj przycisk \"Najlepsi odbiorcy\"</string>
+  <!-- 'All messages' and 'Top messages' should be translated using the same localized wording YouTube displays
+          for the live chat filter options in the menu at the top of the live chat. -->
+  <string name="morphe_show_live_chat_all_messages_title">Pokaż \"Wszystkie wiadomości\"</string>
+  <string name="morphe_show_live_chat_all_messages_summary">Czat na żywo otwiera się z opcją \"Wszystkie wiadomości\" zamiast \"Najważniejsze wiadomości\"</string>
   <string name="morphe_post_buttons_screen_summary">Zdecyduj, jaki ma być układ przycisków pod postami społeczności oraz które przyciski ukryć</string>
   <string name="morphe_hide_post_comments_preview_title">Ukryj podgląd komentarzy</string>
   <string name="morphe_hide_post_comments_preview_summary">Ukrywa podgląd komentarzy pod postami</string>
@@ -1965,11 +2022,11 @@ Lista jest pobierana z GitHuba, a filmy są filtrowane na Twoim urządzeniu"</st
   <string name="morphe_shorts_disable_background_playback_title">Wyłącz odtwarzanie w tle</string>
   <!-- misc.dailylimit.dailyVideoLimitPatch -->
   <string name="morphe_daily_video_limit_screen_title">Dzienny limit filmów</string>
-  <string name="morphe_daily_video_limit_screen_summary">Ukryj kanały Strona główna i Subskrypcje po obejrzeniu określonej liczby filmów w ciągu dnia</string>
+  <string name="morphe_daily_video_limit_screen_summary">Ukryj stronę główną i Subskrypcje po obejrzeniu określonej liczby filmów w ciągu dnia</string>
   <string name="morphe_daily_video_limit_enabled_title">Włącz dzienny limit filmów</string>
-  <string name="morphe_daily_video_limit_enabled_summary">Kanały Strona główna i Subskrypcje zostaną ukryte po osiągnięciu dziennego limitu. Filmy, które są odtwarzane tylko w kanale, nie są wliczane</string>
-  <string name="morphe_daily_video_limit_max_title">Maksymalna liczba filmów na dzień</string>
-  <string name="morphe_daily_video_limit_max_summary">Maksymalna liczba unikalnych filmów do obejrzenia dziennie przed ukryciem kanałów z treściami. Resetuje się automatycznie o północy</string>
+  <string name="morphe_daily_video_limit_enabled_summary">Strona główna i Subskrypcje są ukrywane po osiągnięciu dziennego limitu. Filmy odtwarzane wyłącznie w kartach nie są zliczane</string>
+  <string name="morphe_daily_video_limit_max_title">Maksymalna liczba filmów dziennie</string>
+  <string name="morphe_daily_video_limit_max_summary">Maksymalna liczba unikalnych filmów do obejrzenia dziennie przed ukryciem kart. Resetuje się automatycznie o północy</string>
   <string name="morphe_daily_video_limit_reached_message">Osiągnięto dzienny limit filmów (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">Zapisuj powiadomienia push</string>
@@ -2086,7 +2143,7 @@ Lista jest pobierana z GitHuba, a filmy są filtrowane na Twoim urządzeniu"</st
   <string name="morphe_ghost_play_mode_active_summary">Gdy włączone, każdy film otwarty normalnie z kanałów, powiązanych filmów lub wyszukiwania odtwarza się w trybie ducha bez używania menu z trzema kropkami, a wyszukiwania nie są zapisywane w historii wyszukiwania</string>
   <string name="morphe_ghost_play_persist_mode_title">Zapamiętaj tryb ducha po ponownym uruchomieniu</string>
   <string name="morphe_ghost_play_persist_mode_summary">Utrzymuje włączony tryb ducha nawet po zamknięciu i ponownym otwarciu YouTube</string>
-  <string name="morphe_ghost_play_player_button_action_title">Działanie przycisku odtwarzacza</string>
+  <string name="morphe_ghost_play_player_button_action_title">Akcja przycisku w odtwarzaczu</string>
   <string name="morphe_ghost_play_player_button_action_entry_toggle">Przełącz tryb ducha</string>
   <string name="morphe_ghost_play_player_button_action_entry_save">Zapisz w historii oglądania</string>
   <string name="morphe_ghost_play_player_button_title">Pokaż przycisk trybu ducha</string>
@@ -2095,10 +2152,12 @@ Lista jest pobierana z GitHuba, a filmy są filtrowane na Twoim urządzeniu"</st
   <string name="morphe_ghost_play_quick_channel_manage_btn">Lista (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Automatyczny tryb ducha wyłączony dla tego kanału</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Automatyczny tryb ducha włączony dla tego kanału</string>
+  <string name="morphe_ghost_play_quick_history_sub">Filmy: %s · wznów lub zapisz w YouTube</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">Filmy: %s · dotknij, aby wznowić w trybie ducha</string>
   <string name="morphe_ghost_play_quick_power_hint">Dotknij, aby przełączyć tryb ducha</string>
   <string name="morphe_ghost_play_quick_save_btn">Zapisz</string>
   <string name="morphe_ghost_play_quick_save_history_title">Zapisz w historii oglądania</string>
-  <string name="morphe_ghost_play_quick_saved_btn">Zapisane ✓</string>
+  <string name="morphe_ghost_play_quick_saved_btn">Zapisano ✓</string>
   <string name="morphe_ghost_play_quick_saved_history_title">Zapisano w historii oglądania</string>
   <string name="morphe_ghost_play_quick_saving_btn">Zapisywanie…</string>
   <string name="morphe_ghost_play_quick_timer_title">Czasowy tryb ducha</string>

@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">পোষ্টৰ সৰু সৰু বিৱৰণৰ সোয়াইপ নিষ্ক্ৰীয় কৰক</string>
   <string name="morphe_disable_post_detail_swipe_summary">পোষ্টটোত দুয়ো দিশলৈ সোয়াইপ কৰিলে এতিয়া আগৰ বা পিছৰ পোষ্টটো খোল নহয়</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">ফীডত পষ্টৰ টেক্সট দেখুৱাওক</string>
+  <string name="morphe_show_post_text_in_feed_summary">ফীডত মিডিয়াৰ তলত ছবি, গ্যালৰী আৰু ভিডিঅ\' পষ্টৰ টেক্সট দেখুৱায়</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">পষ্ট টেক্সটৰ শাৰী</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">মিডিয়াৰ তলত দেখুওৱা পষ্ট টেক্সটৰ শাৰীৰ সৰ্বাধিক সংখ্যা</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">লুকাই থকা প্ৰফাইলসমূহ সন্ধান কৰক</string>
   <string name="morphe_search_hidden_profiles_summary">প্ৰফাইল সন্ধানৰ জৰিয়তে সেইবোৰ প্ৰফাইলৰ পোষ্টবোৰ বিচাৰি উলিয়াব যিয়ে তেওঁলোকৰ পোষ্ট বা মন্তব্যবোৰ লুকুৱাই ৰাখে</string>
@@ -557,7 +562,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">সংকুচিত কমেন্টবোৰ মনত ৰাখক</string>
   <string name="morphe_remember_collapsed_comments_summary">আপুনি যিবোৰ মন্তব্য সংকুচিত কৰে, সেইবোৰ পোষ্টটো পুনৰ খোলাৰ পিছতো সংকুচিত হৈ থাকে</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">ভিডিঅ\' ডাউনলোডৰ অনুমতি দিয়ক</string>
+  <string name="morphe_allow_video_downloads_summary">যিবোৰ ভিডিঅ\'ৰ বাবে Reddit-এ ডাউনলোডৰ সুবিধা নিদিয়ে, যেনে কিছুমান subreddit-ৰ ভিডিঅ\' আৰু কমেণ্টৰ ভিডিঅ\', সেইবোৰৰ বাবে Download দেখুৱাওক</string>
   <string name="morphe_download_all_dialog_message">আপুনি কেৱল চাই থকা আইটেমটো সংৰক্ষণ কৰিব নে গেলাৰীৰ প্ৰতিটো আইটেম সংৰক্ষণ কৰিব?</string>
   <string name="morphe_download_all_all">সকলো %s</string>
   <string name="morphe_download_all_done">%s টা আইটেম সংৰক্ষণ কৰা হৈছে</string>
@@ -567,7 +574,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">%2$s টা আইটেমৰ ভিতৰত %1$s টা সংৰক্ষণ কৰা হৈছে</string>
   <string name="morphe_download_all_started">%s টা আইটেম ডাউনলোড কৰা হৈছে</string>
   <string name="morphe_download_all_this_one">এইটো এটা</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">ডাউনলোড স্থান</string>
   <string name="morphe_download_location_account_anonymous">অনামিক (লগ আউট কৰা বা ইনকগনিটো)</string>
   <string name="morphe_download_location_account_current">%s (বৰ্তমান)</string>
@@ -676,7 +682,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">পৰিবৰ্তনসমূহ প্ৰয়োগ কৰিবলৈ ফিডটো ৰিফ্ৰেছ কৰক</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">উদাহৰণস্বৰূপে: তলৰ বাৰখন see-through কৰক, ভিডিঅ\'ৰ autoplay বন্ধ কৰক</string>
-  <string name="morphe_settings_assistant_offtopic_note">মই কেৱল %1$s app-টো কাস্টমাইজ আৰু mod কৰিবলৈ settings বোৰহে বিচাৰি পাওঁ। \"hide promoted posts\" বা \"make the bar see-through\" ৰ দৰে কিবা চেষ্টা কৰক।</string>
+  <string name="morphe_settings_assistant_offtopic_note">মই কেৱল %1$s এপটো কাস্টমাইজ আৰু মড কৰিবলৈ ছেটিংচবোৰহে বিচাৰি পাওঁ। \"hide promoted posts\" বা \"make the bar see-through\"ৰ দৰে কিবা চেষ্টা কৰক।</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">এটা editor খোলা হ\'ব: বাটনবোৰৰ ক্ৰম সলনি কৰিবলৈ drag কৰক, কোনো এটা লুকুৱাবলৈ Remove টেপ কৰক, Search, Chat, Create বা Inbox পুনৰ আনিবলৈ Add ব্যৱহাৰ কৰক, অথবা এটা community shortcut যোগ কৰক। সংৰক্ষণ কৰাৰ পিছত Reddit পুনৰ আৰম্ভ কৰক।</string>
   <string name="morphe_finer_text_size_ai_hint">Reddit-ৰ টেক্সট আকাৰৰ স্লাইডৰটো ৮৫% ৰ পৰা ২০০% লৈ অধিক সূক্ষ্ম পদক্ষেপৰ সৈতে খোলা কৰে।</string>
   <string name="morphe_reddit_builtin_dark_mode_title">ডাৰ্ক মোড</string>
@@ -687,7 +693,7 @@ Second \"item\" text"</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_does">আপোনাৰ ফোনৰ ডাৰ্ক মোড অনুকৰণ কৰে অথবা সূৰ্যোদয় আৰু সূৰ্যাস্তৰ সময়ত পৰিৱৰ্তন হয়।</string>
   <string name="morphe_reddit_builtin_themes_title">লাইট থিম আৰু ডাৰ্ক থিম</string>
   <string name="morphe_reddit_builtin_themes_path">Settings &gt; Dark mode &gt; Light theme / Dark theme</string>
-  <string name="morphe_reddit_builtin_themes_does">Reddit-ৰ ৰঙৰ থিম বাছনি কৰে, যেনে Night বা Midnight (AMOLED)।</string>
+  <string name="morphe_reddit_builtin_themes_does">Reddit-ৰ কালৰ থিম বাছনি কৰে, যেনে Night বা Midnight (AMOLED)।</string>
   <string name="morphe_reddit_builtin_default_view_title">ডিফল্ট দৃশ্য</string>
   <string name="morphe_reddit_builtin_default_view_path">Settings &gt; View options &gt; Default view</string>
   <string name="morphe_reddit_builtin_default_view_does">ফিডবোৰক ডাঙৰ কাৰ্ড বা কম্পেক্ট ৰ’ৰ হিচাপে দেখুৱায়।</string>

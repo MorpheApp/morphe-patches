@@ -27,7 +27,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_ads_title">إخفاء إعلانات الموجز</string>
   <!-- font.customFontPatch -->
   <string name="morphe_custom_font_title">خط مخصص</string>
-  <string name="morphe_custom_font_summary">حمّل ملف خط TTF أو OTF مخصص من المسار أدناه. وتمكين هذا يؤدي أيضًا إلى إيقاف تشغيل خط النظام</string>
+  <string name="morphe_custom_font_summary">حمّل ملف خط TTF أو OTF مخصص من المسار أدناه. وتفعيل هذا يؤدي أيضًا إلى إيقاف تشغيل خط النظام</string>
   <string name="morphe_custom_font_failed_to_load">فشل تحميل الخط المخصص. اختر ملفًا مختلفًا</string>
   <string name="morphe_custom_font_file_path_title">ملف الخط المخصص</string>
   <string name="morphe_custom_font_file_path_summary">انقر لاختيار ملف خط TTF أو OTF</string>
@@ -39,7 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_finer_text_size_summary">الإعدادات ← إمكانية الوصول ← زيادة حجم النص تتغير من 85% إلى 200% بخطوات أكثر دقة</string>
   <!-- font.forceSystemFontPatch -->
   <string name="morphe_force_system_font_title">فرض خط النظام</string>
-  <string name="morphe_force_system_font_summary">استخدم خط النظام الخاص بالجهاز بدلًا من Reddit Sans أو Roboto. وتمكين هذا يؤدي أيضًا إلى إيقاف تشغيل الخط المخصص</string>
+  <string name="morphe_force_system_font_summary">استخدم خط النظام الخاص بالجهاز بدلًا من Reddit Sans أو Roboto. وتفعيل هذا يؤدي أيضًا إلى إيقاف تشغيل الخط المخصص</string>
   <!-- layout.answers.hideAnswersPreviewPatch -->
   <string name="morphe_hide_answers_preview_title">إخفاء معاينة الإجابات</string>
   <string name="morphe_hide_answers_preview_summary">إخفاء معاينة إجابات Reddit في أعلى نتائج البحث</string>
@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">تعطيل السحب في تفاصيل المنشور</string>
   <string name="morphe_disable_post_detail_swipe_summary">لن يؤدي السحب جانبيًا في المنشور بعد الآن إلى فتح المنشور التالي أو السابق</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">إظهار نص المنشور في الخلاصات</string>
+  <string name="morphe_show_post_text_in_feed_summary">يُظهر نص منشورات الصور والمعرض والفيديو أسفل الوسائط في الخلاصات</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">أسطر نص المنشور</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">أقصى عدد من أسطر نص المنشور التي تظهر أسفل الوسائط</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">البحث عن الملفات الشخصية المخفية</string>
   <string name="morphe_search_hidden_profiles_summary">يجعل البحث في الملف الشخصي يجد منشورات الملفات الشخصية التي تخفي منشوراتها أو تعليقاتها</string>
@@ -557,7 +562,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">تذكّر التعليقات المطوية</string>
   <string name="morphe_remember_collapsed_comments_summary">التعليقات التي تطويها تبقى مطوية عند إعادة فتح المنشور</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">السماح بتنزيل مقاطع الفيديو</string>
+  <string name="morphe_allow_video_downloads_summary">إظهار خيار التنزيل لمقاطع الفيديو التي لا يوفر Reddit إمكانية تنزيلها، مثل مقاطع الفيديو في بعض المجتمعات الفرعية ومقاطع الفيديو في التعليقات</string>
   <string name="morphe_download_all_dialog_message">هل تريد حفظ العنصر الذي تشاهده فقط، أم جميع العناصر الموجودة في المعرض؟</string>
   <string name="morphe_download_all_all">الكل %s</string>
   <string name="morphe_download_all_done">تم حفظ %s من العناصر</string>
@@ -567,7 +574,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">تم حفظ %1$s من أصل %2$s من العناصر</string>
   <string name="morphe_download_all_started">جارٍ تنزيل %s من العناصر</string>
   <string name="morphe_download_all_this_one">هذا العنصر فقط</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">موضع التنزيل</string>
   <string name="morphe_download_location_account_anonymous">مجهول (غير مسجّل الدخول أو وضع التصفح الخفي)</string>
   <string name="morphe_download_location_account_current">%s (حالي)</string>
@@ -676,7 +682,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">حدث موجز الأخبار لتطبيق التغييرات</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">مثلاً: جعل الشريط السفلي شفافاً، إيقاف التشغيل التلقائي لمقاطع الفيديو</string>
-  <string name="morphe_settings_assistant_offtopic_note">أجد فقط إعدادات لتخصيص وتعديل تطبيق %1$s. جرّب شيئًا مثل \"إخفاء المنشورات المروّجة\" أو \"جعل الشريط شفافًا\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">أجد فقط إعدادات لتخصيص وتعديل تطبيق %1$s. جرّب شيئًا مثل \"إخفاء المنشورات المروجة\" أو \"جعل الشريط شفافاً\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">يفتح محرراً: اسحب الأزرار لإعادة الترتيب، واضغط على \"إزالة\" لإخفاء أحدها، واستخدم \"إضافة\" لاستعادة البحث، أو الدردشة، أو الإنشاء، أو البريد الوارد، أو إضافة اختصار للمجتمع. أعد تشغيل Reddit بعد الحفظ.</string>
   <string name="morphe_finer_text_size_ai_hint">يفتح شريط تمرير حجم النص في Reddit بخطوات أدق من 85% إلى 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">الوضع الداكن</string>

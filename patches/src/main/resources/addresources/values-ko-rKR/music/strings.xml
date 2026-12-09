@@ -268,6 +268,15 @@ Second \"item\" text"</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">자동 자막 비활성화하기</string>
   <string name="morphe_music_disable_auto_captions_summary">동영상이 기본적으로 활성화하는 자막을 포함하여, 동영상이 시작될 때 자막이 자동으로 활성화되지 않습니다</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">그라데이션 효과</string>
+  <string name="morphe_music_gradient_effects_screen_summary">플레이어, 홈 탭 및 헤더의 그라데이션 배경을 비활성화합니다</string>
+  <string name="morphe_music_disable_player_background_gradient_title">플레이어 배경 그라데이션 비활성화하기</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">플레이어 배경이 앨범 아트 색상의 그라데이션 대신 앱 배경색으로 표시됩니다</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">홈 탭 그라데이션 비활성화하기</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">홈 탭 상단의 색상 그라데이션이 숨겨집니다</string>
+  <string name="morphe_music_disable_header_gradient_title">재생목록 및 앨범 헤더 그라데이션 비활성화</string>
+  <string name="morphe_music_disable_header_gradient_summary">재생목록 및 앨범 헤더 뒤의 흐릿한 아트워크와 그라데이션이 숨겨집니다</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">오디오 더킹 비활성화</string>
   <string name="morphe_music_disable_audio_ducking_summary">알림과 같이 다른 앱에서 짧은 소리가 재생될 때 볼륨이 낮아지지 않습니다</string>
@@ -415,6 +424,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_summary">탐색 바를 플로팅 형태의 둥글고 반투명한 캡슐 모양으로 표시합니다</string>
   <string name="morphe_music_navigation_bar_glass_size_title">글래스 내비게이션 바 크기 및 스타일</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">글래스 내비게이션 바의 높이, 너비, 버튼 간격, 불투명도 및 테두리 밝기를 미리보기와 함께 조정합니다. 화면 너비에 맞지 않는 버튼은 숨겨짐</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">전체 너비 글래스 하단바</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">글래스 내비게이션 바를 설정된 너비까지 확장합니다. 100%일 때 미니플레이어와 동일한 너비이며, 버튼 수가 적습니다</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">라운드 글래스 하단바</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">글래스 미니플레이어처럼 모서리가 있는 형태 대신, 글래스 내비게이션 바의 끝부분을 둥글게 만듭니다</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">글래스 블러</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">글래스 네비게이션 바 뒤쪽 페이지의 블러 처리 정도(Android 12 및 이후 버전). 0으로 설정하면 페이지가 선명하게 보이며, Android 12 이전 버전에서는 페이지가 가려집니다</string>
   <string name="morphe_music_navigation_bar_glass_light_title">밝은 글래스</string>
@@ -515,6 +528,27 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"스크로블링은 YouTube Music의 사용 기록을 Last.fm 또는 ListenBrainz 프로필과 자동으로 동기화합니다
 
 백그라운드 재생 중에도 스크로블링이 동기화되도록 하려면 YouTube Music의 앱 배터리 사용 설정을 '제한 없음'으로 설정하세요"</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Discord 사용자 프로필 상태에 현재 듣고 있는 곡을 표시합니다</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence는 Discord 프로필에 재생 중인 트랙을 표시합니다
+
+이 기기에 Discord 앱이 설치되어 있는 경우, 로그인된 계정에 트랙을 표시합니다. 그렇지 않은 경우 Discord 계정으로 로그인하세요
+
+트랙이 표시되지 않는 경우, Discord의 활동 개인정보 보호 설정에서 \"감지된 활동을 다른 사용자와 공유\"를 켜세요
+
+백그라운드 재생 중에도 계속 작동하게 하려면 YouTube Music의 배터리 사용량을 \"제한 없음\"으로 설정하세요"</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">아티스트</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">노래 제목</string>
+  <string name="morphe_discord_rpc_button_label_summary">트랙을 여는 버튼의 텍스트</string>
+  <string name="morphe_discord_rpc_details_template_summary">자리 표시자: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">재생이 일시 중지된 동안 프로필에서 트랙을 제거합니다</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">메타데이터 정리</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" 및 \"- Topic\"과 같은 불필요한 텍스트 제거</string>
+  <string name="morphe_discord_rpc_show_album_title">앨범 이름 표시</string>
+  <string name="morphe_discord_rpc_show_album_summary">앨범 아트워크와 함께 앨범 이름 표시</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">YouTube Music에서 트랙을 여는 버튼을 표시합니다</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">트랙의 경과 시간 및 남은 시간을 표시합니다</string>
+  <string name="morphe_discord_rpc_state_template_summary">자리 표시자: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">커뮤니티에서 AI로 신고한 아티스트의 트랙 건너뛰기</string>
@@ -1161,49 +1195,18 @@ LOGIN_INFO"</string>
   <string name="morphe_music_crossfade_setup_dialog_potoken">\'비디오 스트림 스푸핑\'이 켜져 있는 동안에는 외부 PoToken 제공자(PotHelper)가 사용되지 않습니다.</string>
   <string name="morphe_music_crossfade_setup_dialog_title">크로스페이드 설정하기</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">크로스페이드에는 \'Spoof video streams\' 패치가 필요합니다. 해당 패치를 포함하여 앱을 다시 패치해 주세요.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">Discord 사용자 프로필 상태에 현재 듣고 있는 곡을 표시합니다</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence는 Discord 프로필에 현재 재생 중인 트랙을 표시합니다
-
-이 기기에 Discord 앱이 설치되어 있는 경우, 로그인된 계정에 트랙이 표시됩니다. 그렇지 않은 경우 Discord 계정으로 로그인하세요
-
-트랙이 표시되지 않는 경우, Discord의 활동 개인정보 보호 설정에서 \"감지된 활동을 다른 사용자와 공유하기\"를 켜세요
-
-백그라운드 재생 중에도 계속 작동하게 하려면 YouTube Music의 배터리 사용량을 \"제한 없음\"으로 설정하세요"</string>
-  <string name="morphe_music_discord_rpc_account_title">Discord 계정</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">Discord에 로그인할 수 없습니다: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">설치된 웹 브라우저가 없어 Discord에 로그인할 수 없습니다</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">이 기기의 Discord 앱에서 트랙을 표시하므로 필요하지 않습니다. 그래도 로그인하려면 탭하세요</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">%s(으)로 로그인됨</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">로그인되어 있지 않습니다. 로그인하려면 탭하세요</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">활동 이름</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">아티스트</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">노래 제목</string>
-  <string name="morphe_music_discord_rpc_button_label_title">버튼 레이블</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">트랙을 여는 버튼의 텍스트</string>
-  <string name="morphe_music_discord_rpc_details_template_title">첫 번째 줄</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">자리 표시자: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">디스플레이</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presence 활성화</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">일시 중지 시 숨기기</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">재생이 일시 중지된 동안 프로필에서 트랙 제거</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">메타데이터 정리</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" 및 \"- Topic\"과 같은 불필요한 텍스트 제거</string>
-  <string name="morphe_music_discord_rpc_show_album_title">앨범 이름 표시</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">앨범 아트와 함께 앨범 이름 표시</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">버튼 표시</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">YouTube Music에서 트랙을 여는 버튼 표시</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">타임스탬프 표시</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">트랙의 경과 시간 및 남은 시간 표시</string>
-  <string name="morphe_music_discord_rpc_state_template_title">두 번째 줄</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">자리 표시자: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">텍스트</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">동기화된 단어를 부드럽게 애니메이션 처리</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">노래가 나올 때 각 단어를 부드러운 스윕, 글로우 및 약간의 리프트 효과로 강조합니다. 배터리를 절약하거나 성능이 낮은 기기에서 선명한 채우기를 사용하려면 이 기능을 끄십시오</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">YouTube Music에서 재생</string>
   <string name="morphe_music_open_music_links_searching">YouTube Music 검색 중</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">재생목록의 %2$d곡 중 처음 %1$d곡만 재생할 수 있습니다</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">%2$d곡 중 %1$d곡 로드됨</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">재생목록 로드됨: %2$d곡 중 %1$d곡 찾음</string>
   <string name="morphe_music_open_music_links_not_found">YouTube Music에서 찾을 수 없음</string>
   <string name="morphe_music_open_music_links_no_link">Spotify, Apple Music 또는 Deezer 링크를 찾을 수 없음</string>
   <string name="morphe_music_background_audio_video_search_title">백그라운드에서 검색</string>

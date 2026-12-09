@@ -56,7 +56,7 @@ Second \"item\" text"</string>
 • Otsing ignoreerib suurt/väikset tähte ja kirjutsümboleid
 • Vanemad seaded kuvatakse üle keelatud alumiste seadete"</string>
   <string name="morphe_settings_search_empty_history_title">Otsinguajalugu on tühi</string>
-  <string name="morphe_settings_search_empty_history_summary">Otsinguajalugusse salvestamiseks sisestage otsingupärisus ja vajutage Enterit</string>
+  <string name="morphe_settings_search_empty_history_summary">Otsinguajalugusse salvestamiseks sisestage otsingupäring ja vajutage Enterit</string>
   <string name="morphe_settings_search_history_title">Kuva seadete otsinguajalugu</string>
   <string name="morphe_settings_name_title">Morphe seadete nimi</string>
   <string name="morphe_settings_name_default_item">Vaikimisi</string>
@@ -86,7 +86,7 @@ Uute keelte tõlkimiseks või olemasolevate tõlgete parandamiseks külastage mo
   <string name="morphe_settings_import_file">Impordi failist</string>
   <string name="morphe_settings_import_file_success">Seaded imporditi edukalt, rakendamiseks puudutage Salvesta</string>
   <string name="morphe_settings_import_file_failed">Seadete import ebaõnnestus</string>
-  <string name="morphe_settings_export_file">Ekspordi faili</string>
+  <string name="morphe_settings_export_file">Eksporteeri faili</string>
   <string name="morphe_settings_export_file_success">Seaded eksporditi edukalt</string>
   <string name="morphe_settings_export_file_failed">Seadete eksport ebaõnnestus</string>
   <string name="morphe_settings_copy_too_large_title">Seaded on kopeerimiseks liiga suured</string>
@@ -95,13 +95,13 @@ Uute keelte tõlkimiseks või olemasolevate tõlgete parandamiseks külastage mo
 Ekspordi seaded faili, et need kõik salvestada, või kopeeri ilma kõige mahukamate seadeteta."</string>
   <string name="morphe_settings_copy_without_large">Kopeerida suurimate ilma</string>
   <!-- %s is a comma separated list of the setting keys that were not copied -->
-  <string name="morphe_settings_copy_without_large_success">Seaded kopeerima, väljaarvatud: %s</string>
+  <string name="morphe_settings_copy_without_large_success">Seaded kopeeritud, väljaarvatud: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Parandused</string>
   <string name="morphe_settings_about_version">Versioon</string>
   <string name="morphe_settings_about_prerelease">Eelversioon</string>
   <string name="morphe_settings_about_update_available">Uuendus on saadaval: %s</string>
-  <string name="morphe_settings_about_update_hint">Paikade uuendamiseks kasuta rakenduse uuesti paikamiseks programmi Morphe</string>
+  <string name="morphe_settings_about_update_hint">Paranduste värskendamiseks kasutage selle rakenduse uuestiparandamiseks Morphe\'i</string>
   <string name="morphe_settings_about_links_header">Ametlikud lingid</string>
   <string name="morphe_settings_about_links_website">Veebisait</string>
   <string name="morphe_settings_about_links_donate">Annetage</string>
@@ -116,6 +116,11 @@ Ekspordi seaded faili, et need kõik salvestada, või kopeeri ilma kõige mahuka
   <string name="morphe_settings_about_contributors_period_menu">Ajaperiood</string>
   <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
   <string name="morphe_settings_about_contributors_count">%s kasutajat</string>
+  <!-- Card that opens when a contributor is tapped, with what they committed in the period picked -->
+  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
+  <string name="morphe_settings_about_contributor_commits_one">+%s muudatus</string>
+  <string name="morphe_settings_about_contributor_commits">+%s muudatused</string>
+  <string name="morphe_settings_about_contributor_profile">GitHubi profiil</string>
   <!-- People who donate to Morphe -->
   <string name="morphe_settings_about_supporters">Toetajad</string>
   <string name="morphe_settings_about_supporters_summary">Toetajad Open Collective\'is</string>
@@ -142,7 +147,7 @@ Ekspordi seaded faili, et need kõik salvestada, või kopeeri ilma kõige mahuka
 
 Teid ei teavitatakse ühegi ootamatutest sündmustest"</string>
   <string name="morphe_debug_export_logs_title">Eksporteeri veaotsingupäevikud</string>
-  <string name="morphe_debug_export_logs_summary">Eksporteeri Morphe debug-logid</string>
+  <string name="morphe_debug_export_logs_summary">Eksporteeri Morphe veaotsingupäevikud</string>
   <string name="morphe_debug_export_logs_success">Veaotsingupäevikud eksporteeriti edukalt</string>
   <string name="morphe_debug_export_logs_failed">Veaotsingupäevikute eksport ebaõnnestus</string>
   <string name="morphe_debug_logs_search_hint">Otsi debugi logidest…</string>
@@ -170,7 +175,7 @@ Teid ei teavitatakse ühegi ootamatutest sündmustest"</string>
   <string name="morphe_debug_feature_flags_manager_toast_no_flags">Selle seade kasutamiseks taaskäivitage rakendus</string>
   <string name="morphe_debug_feature_flags_manager_import_export_title">Eksportimine ja importimine</string>
   <string name="morphe_debug_feature_flags_manager_import_success">Importeeritud %s funktsioonilipud</string>
-  <string name="morphe_debug_feature_flags_manager_import_failed">Funktsioonilülitid ei leitud</string>
+  <string name="morphe_debug_feature_flags_manager_import_failed">Funktsioonilipud ei leitud</string>
   <string name="morphe_debug_feature_flags_manager_export_file_success">Funktsioonilipud eksporteeriti edukalt</string>
   <string name="morphe_debug_feature_flags_manager_export_file_failed">Funktsioonilippude eksport ebaõnnestus</string>
   <string name="morphe_debug_feature_flags_manager_import_file_success">Funktsioonilipud laaditi, puudutage Salvesta, et rakendada</string>
@@ -182,9 +187,9 @@ Pool %s lippest on blokeeritud ja pärast iga taaskäivitamist teatate, kas käi
 
 Taastage käitumine üks kord enne alustamist, vastasel juhul puuduvad otsingust lipud, mida rakendus veel ei ole küsinud"</string>
   <string name="morphe_debug_feature_flags_manager_bisect_start_button">Alusta</string>
-  <string name="morphe_debug_feature_flags_manager_bisect_no_candidates">"Otsimiseks ei ole funktsioonilippud
+  <string name="morphe_debug_feature_flags_manager_bisect_no_candidates">"Otsimiseks ei ole funktsioonilippusid
 
-Binaarses otsingus saab kasutada ainult neid lippe, millega rakendus on kokku põlnud ja mis ei ole hetkel sunnitud olema sisselülitatud"</string>
+Binaarses otsingus saab kasutada ainult neid lippe, millega rakendus on aktiveerunud ja mis ei ole hetkel sunnitud olema sisselülitatud"</string>
   <string name="morphe_debug_feature_flags_manager_bisect_status">"Samm %1$s
 
 Järelejäänud on %2$s lippi, millest %3$s on selle sammu jaoks blokeeritud.
@@ -214,13 +219,13 @@ Käitumine kadus otsingu käigus, seega võib olla kaasatud rohkem kui üks lipp
   <string name="gms_core_dialog_outdated_message">"Sinu MicroG versioon v%1$s on aegunud ja võib põhjustada probleeme.
 
 Palun uuenda MicroG uusimale versioonile v%2$s"</string>
-  <string name="gms_core_dialog_ignore_text">Ignoreeri</string>
+  <string name="gms_core_dialog_ignore_text">Eira</string>
   <string name="gms_core_dialog_conflict_message">"Installitud MicroG versioon ei ole Morphe poolt soovitata:
 
 %s
 
 Puudutage, et see eemaldada, avage seejärel see rakendus uuesti ja installige MicroG RE"</string>
-  <string name="gms_core_dialog_uninstall_text">Desinstalleeri</string>
+  <string name="gms_core_dialog_uninstall_text">Eemalda</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
   <string name="gms_core_dialog_not_whitelisted_not_allowed_in_background_message">"MicroG-il ei ole luba taustal töötada.
 
@@ -273,8 +278,8 @@ Kui soovite võimalikult tõrgetemat kogemust, siis &lt;b&gt;eemaldage&lt;/b&gt;
   <string name="morphe_patches_update_notice_dialog_more">…ja veel %s</string>
   <string name="morphe_patches_update_notice_dialog_dismiss">Sulge</string>
   <!-- misc.crashlog.crashLogPatch -->
-  <string name="morphe_crash_log_saved_documents">Crash-log salvestati kasutaja dokumentidesse: %s</string>
-  <string name="morphe_crash_log_saved">Crash-log salvestatud: %s</string>
+  <string name="morphe_crash_log_saved_documents">Krahviloog salvestati kasutaja dokumentidesse: %s</string>
+  <string name="morphe_crash_log_saved">Krahviloog salvestatud: %s</string>
   <!-- Default video quality of YouTube, YouTube Music and Reddit -->
   <!-- Translations should match the language used in 'morphe_custom_playback_speeds_auto'. -->
   <string name="morphe_video_quality_default_entry_1">Automaatne</string>
@@ -289,10 +294,10 @@ Kui soovite võimalikult tõrgetemat kogemust, siis &lt;b&gt;eemaldage&lt;/b&gt;
   <string name="morphe_post_buttons_screen_title">Postituse nupud</string>
   <string name="morphe_custom_branding_icon_title">Rakenduse ikoon</string>
   <string name="morphe_download">Laadi alla</string>
-  <string name="morphe_hide_create_button_title">Peida loo nupp</string>
+  <string name="morphe_hide_create_button_title">Peida loo-nupu</string>
   <string name="morphe_hide_post_comment_button_title">Peida nupp Kommentaarid</string>
   <string name="morphe_sanitize_sharing_links_summary">Eemaldab jagatud linkidest jälitamise päringuparameetrid</string>
-  <string name="morphe_sanitize_sharing_links_title">Puhasta jagamislinkide</string>
+  <string name="morphe_sanitize_sharing_links_title">Puhasta jagamislinke</string>
   <string name="morphe_settings_add">Lisa</string>
   <string name="morphe_settings_clear">Tühjenda</string>
   <string name="morphe_settings_close">Sulge</string>

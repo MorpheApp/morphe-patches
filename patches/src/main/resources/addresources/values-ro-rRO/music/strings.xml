@@ -268,6 +268,15 @@ Ecranul de blocare sau notificarea pot afișa temporar o stare învechită în t
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Dezactivează subtitrările automate</string>
   <string name="morphe_music_disable_auto_captions_summary">Subtitrările nu sunt activate automat la începutul unui videoclip, inclusiv subtitrările activate implicit de acesta</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">Efecte de gradient</string>
+  <string name="morphe_music_gradient_effects_screen_summary">Dezactivează fundalurile cu gradient ale playerului, ale tab-ului Home și ale antetelor</string>
+  <string name="morphe_music_disable_player_background_gradient_title">Dezactivează gradientul fundalului playerului</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">Fundalul playerului este culoarea fundalului aplicației în loc de un gradient al culorilor copertei albumului</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">Dezactivează gradientul tab-ului Home</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">Gradientul colorat de la partea superioară a tab-ului Home este ascuns</string>
+  <string name="morphe_music_disable_header_gradient_title">Dezactivează gradientul antetului pentru liste de redare și albume</string>
+  <string name="morphe_music_disable_header_gradient_summary">Imaginea de copertă blurată și gradientul din spatele anteturilor listelor de redare și albumelor sunt ascunse</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">Dezactivează diminuarea audio</string>
   <string name="morphe_music_disable_audio_ducking_summary">Volumul nu este scăzut atunci când o altă aplicație redă un sunet scurt, cum ar fi o notificare</string>
@@ -415,6 +424,10 @@ Ecranul de blocare sau notificarea pot afișa temporar o stare învechită în t
   <string name="morphe_music_navigation_bar_glass_summary">Afișează bara de navigare ca o capsulă plutitoare, rotunjită și translucidă</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Dimensiunea și stilul barei de navigare din sticlă</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Ajustează înălțimea, lățimea, spațierea butoanelor, opacitatea și luminozitatea marginii barei de navigare din sticlă, cu o previzualizare. Butoanele care nu încap în lățimea ecranului sunt ascunse</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">Bară de navigare din sticlă pe toată lățimea</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">Extinde bara de navigare din sticlă la lățimea setată în dimensiunea acesteia, la fel de lată ca miniplayerul la 100%, și cu câteva butone</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">Bară de navigare din sticlă rotundă</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">Oferă barei de navigare din sticlă capete rotunjite, în loc de colțuri precum miniplayerul din sticlă</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Efect de blur sticlat</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">Cât de mult este estompată pagina din spatele barei de navigare din sticlă (Android 12 și versiuni ulterioare). La valoarea 0 pagina se vede clar, iar în versiunile anterioare de Android 12 pagina este acoperită</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Sticlă deschisă</string>
@@ -515,6 +528,27 @@ Ecranul de blocare sau notificarea pot afișa temporar o stare învechită în t
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling sincronizează automat utilizarea YouTube Music cu profilul dvs. Last.fm sau ListenBrainz.
 
 Pentru a vă asigura că scrobbling-ul este sincronizat în timpul redării în fundal, verificați ca utilizarea bateriei aplicației YouTube Music să fie setată la \"Nerestrictivă\"."</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Afișează melodia pe care o asculți în statusul profilului tău de utilizator Discord</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence afișează piesa redată pe profilul tău de Discord
+
+Dacă aplicația Discord este instalată pe acest dispozitiv, aceasta afișează piesa pe contul în care este autentificat. În caz contrar, autentifică-te cu contul tău Discord
+
+Dacă piesa nu este afișată, activează „Partajează activitățile detectate cu alții” în setările de Confidențialitate a Activității din Discord
+
+Pentru a menține funcționarea în timpul redării în fundal, setează utilizarea bateriei pentru YouTube Music ca „Nerestrâns”"</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Artist</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Titlul melodiei</string>
+  <string name="morphe_discord_rpc_button_label_summary">Textul butonului care deschide piesa</string>
+  <string name="morphe_discord_rpc_details_template_summary">Placeholder-uri: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Elimină piesa de pe profilul tău în timp ce redarea este în pauză</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Curăță metadatele</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Elimină elementele inutile precum \"Official Video\", \"Remastered\" și \"- Topic\"</string>
+  <string name="morphe_discord_rpc_show_album_title">Afișează numele albumului</string>
+  <string name="morphe_discord_rpc_show_album_summary">Afișează numele albumului împreună cu coperta</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Afișează un buton care deschide piesa în YouTube Music</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Afișează timpul scurs și timpul rămas al piesei</string>
+  <string name="morphe_discord_rpc_state_template_summary">Placeholdere: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Omite piesele artiștilor raportați de comunitate ca fiind AI</string>
@@ -1154,49 +1188,18 @@ Activarea crossfade modifică aceste setări pentru tine. Aplicația va reporni 
   <string name="morphe_music_crossfade_setup_dialog_potoken">Providerul extern de PoToken (PotHelper) nu este utilizat în timp ce \"Spoof video streams\" este activat.</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Configurare crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade necesită patch-ul \"Spoof video streams\". Patchuieți aplicația din nou cu acesta inclus.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">Afișează piesa pe care o asculți în starea profilului tău de utilizator Discord</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence afișează piesa redată pe profilul tău de Discord
-
- Dacă aplicația Discord este instalată pe acest dispozitiv, aceasta afișează piesa pe contul în care este autentificată. În caz contrar, autentifică-te cu contul tău de Discord
-
- Dacă piesa nu apare, activează \"Share your detected activities with others\" în setările de Confidențialitate a Activității din Discord
-
- Pentru a menține funcționarea în timpul redării în fundal, setează utilizarea bateriei pentru YouTube Music la \"Unrestricted\""</string>
-  <string name="morphe_music_discord_rpc_account_title">Cont Discord</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">Nu s-a putut realiza autentificarea în Discord: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Nu s-a putut realiza autentificarea în Discord, nu este instalat niciun browser web</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Nu este necesar, aplicația Discord de pe acest dispozitiv afișează piesa. Apasă pentru a te autentifica oricum</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">Autentificat ca %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Neautentificat. Apasă pentru a te autentifica</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">Numele activității</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Artist</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Titlul piesei</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Eticheta butonului</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Textul butonului care deschide piesa</string>
-  <string name="morphe_music_discord_rpc_details_template_title">Prima linie</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Placeholder-e: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Afișare</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Activează Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Ascunde când este în pauză</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Elimină piesa din profilul tău în timp ce redarea este în pauză</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Curăță metadatele</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Elimină elementele inutile precum \"Official Video\", \"Remastered\" și \"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Arată numele albumului</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Afișează numele albumului împreună cu coperta</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Afișează butonul</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Afișează un buton care deschide piesa în YouTube Music</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Arată marcatoarele temporale</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Afișează timpul scurs și timpul rămas al piesei</string>
-  <string name="morphe_music_discord_rpc_state_template_title">A doua linie</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Placeholder-e: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Text</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Animarea fluidă a cuvintelor sincronizate</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Evidențiază fiecare cuvânt cu o trecere soft, strălucire și o ușoară ridicare în momentul în care este cântat. Dezactivează pentru a economisi bateria sau pentru o afișare rapidă pe dispozitivele mai lente</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Redu pe YouTube Music</string>
   <string name="morphe_music_open_music_links_searching">Se caută pe YouTube Music</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">Doar primele %1$d din %2$d cântece din playlist pot fi redate</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">%1$d din %2$d cântece încărcate</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">Playlist încărcat: %1$d din %2$d cântece găsite</string>
   <string name="morphe_music_open_music_links_not_found">Nu a fost găsit pe YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Nu a fost găsit niciun link Spotify, Apple Music sau Deezer</string>
   <string name="morphe_music_background_audio_video_search_title">Căutare în fundal</string>

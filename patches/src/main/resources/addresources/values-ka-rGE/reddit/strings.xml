@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">გამოთიშეთ პოსტის დეტალების გადასვრიფვა</string>
   <string name="morphe_disable_post_detail_swipe_summary">პოსტში გვერდით გადასვრიფვას აღარ გახსნის მომდევნო ან წინა პოსტს</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">პოსტის ტექსტის ჩვენება ფიდში</string>
+  <string name="morphe_show_post_text_in_feed_summary">აჩვენებს სურათის, გალერეის და ვიდეო პოსტების ტექსტს მედიის ქვემოთ ფიდებში</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">პოსტის ტექსტის ხაზები</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">მედიის ქვემოთ wyświetნებული პოსტის ტექსტის ხაზების მაქსიმალური რაოდენობა</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">დამალული პროფილების ძებნა</string>
   <string name="morphe_search_hidden_profiles_summary">პროფილის ძიებისას პოულობს იმ პროფილების პოსტებს, რომლებიც მალავენ თავიანთ პოსტებს ან კომენტარებს</string>
@@ -557,7 +562,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">ჩაკეცილი კომენტარების დამახსოვრება</string>
   <string name="morphe_remember_collapsed_comments_summary">კომენტარები, რომლებსაც ჩაკეცავთ, ჩაკეცილი დარჩება პოსტის ხელახლა გახსნისას</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">ვიდეოების ჩამოტვირთვის დაშვება</string>
+  <string name="morphe_allow_video_downloads_summary">აჩვენე ჩამოტვირთვა იმ ვიდეოებისთვის, რომელთათვისაც Reddit არ სთავაზობს ჩამოტვირთვას, მაგალითად, ზოგიერთი სუბრედიტის ვიდეოებისა და კომენტარებში არსებული ვიდეოებისთვის</string>
   <string name="morphe_download_all_dialog_message">შენახოთ მხოლოდ ის ელემენტი, რომელსაც ნახულობთ, თუ გალერეის ყველა ელემენტი?</string>
   <string name="morphe_download_all_all">ყველა %s</string>
   <string name="morphe_download_all_done">%s ელემენტი შენახულია</string>
@@ -567,7 +574,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">შენახულია %1$s %2$s ელემენტიდან</string>
   <string name="morphe_download_all_started">%s ელემენტის ჩამოტვირთვა</string>
   <string name="morphe_download_all_this_one">მხოლოდ ეს</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">ჩამოტვირთვის მდებარეობა</string>
   <string name="morphe_download_location_account_anonymous">ანონიმური (სისტემიდან გასული ან ინკოგნიტო რეჟიმი)</string>
   <string name="morphe_download_location_account_current">%s (მიმდინარე)</string>
@@ -676,7 +682,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">გააახლეთ ფიდი ცვლილებების ასასახად</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">მაგ. გახადეთ ქვედა პანელი გამჭვირვალე, გათიშეთ ვიდეოების ავტომატური დაკვრა</string>
-  <string name="morphe_settings_assistant_offtopic_note">მე მხოლოდ %1$s აპლიკაციის მორგებისა და მოდიფიკაციის პარამეტრებს ვპოულობ. სცადეთ რამე, როგორიცაა \"დამალეთ რეკლამირებული პოსტები\" ან \"გახადეთ პანელი გამჭვირვალე\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">მხოლოდ %1$s აპლიკაციის მორგებისა და მოდიფიკაციის პარამეტრებს ვპოულობ. სცადეთ რამე, როგორიცაა \"რეკლამირებული პოსტების დამალვა\" ან \"პანელის გამჭვირვალება\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">აღებს რედაქტორს: გადააადგილეთ ღილაკები თანმიმდევრობის შესაცვლელად, დააჭირეთ „წაშლას“ ერთ-ერთის დასამალად, გამოიყენეთ „დამატება“ ძიების, ჩატის, შექმნისა ან შემოსულების აღსადგენად, ან დაამატეთ საზოგადოების ჩემოფანი. შენახვის შემდეგ გადატვირთეთ Reddit.</string>
   <string name="morphe_finer_text_size_ai_hint">ხსნის Reddit-ის ტექსტის ზომის სლაიდერს უფრო ზუსტი ნაბიჯებით 85%-დან 200%-მდე.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">ბნელი რეჟიმი</string>
@@ -687,7 +693,7 @@ Second \"item\" text"</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_does">მიჰყვება თქვენი ტელეფონის ბნელ რეჟიმს ან იცვლება მზის ამოსვლისა და ჩასვლის დროს.</string>
   <string name="morphe_reddit_builtin_themes_title">ღია თემა და ბნელი თემა</string>
   <string name="morphe_reddit_builtin_themes_path">პარამეტრები &gt; ღამის რეჟიმი &gt; ღია თემა / მუქი თემა</string>
-  <string name="morphe_reddit_builtin_themes_does">ირჩევს Reddit-ის ფერების თემას, მაგალითად, Night ან Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">ირჩევს Reddit-ის ფერების თემას, მაგალითად Night ან Midnight (AMOLED).</string>
   <string name="morphe_reddit_builtin_default_view_title">ნაგულისხმევი ხედი</string>
   <string name="morphe_reddit_builtin_default_view_path">პარამეტრები &gt; ხედის პარამეტრები &gt; ნაგულისხმევი ხედი</string>
   <string name="morphe_reddit_builtin_default_view_does">აჩვენებს ფიდებს დიდი ბარათების ან კომპაქტური სტრიქონების სახით.</string>

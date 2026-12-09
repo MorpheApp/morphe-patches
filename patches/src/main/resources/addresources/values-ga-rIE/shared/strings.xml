@@ -116,6 +116,11 @@ Easpórtáil na socruithe chuig comhad chun iad go léir a shábháil, nó déan
   <string name="morphe_settings_about_contributors_period_menu">Tréimhse ama</string>
   <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
   <string name="morphe_settings_about_contributors_count">%s úsáideoir</string>
+  <!-- Card that opens when a contributor is tapped, with what they committed in the period picked -->
+  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
+  <string name="morphe_settings_about_contributor_commits_one">+%s tiomantas</string>
+  <string name="morphe_settings_about_contributor_commits">+%s tiomantais</string>
+  <string name="morphe_settings_about_contributor_profile">Próifíl GitHub</string>
   <!-- People who donate to Morphe -->
   <string name="morphe_settings_about_supporters">Tacadóirí</string>
   <string name="morphe_settings_about_supporters_summary">Tacaitheoirí ar Open Collective</string>
@@ -309,15 +314,15 @@ Más mian leat an taithí is saoire, ansin &lt;b&gt;díshuiteáil&lt;/b&gt; seo 
   <string name="morphe_settings_assistant_suggestions">Moltaí AI</string>
   <string name="morphe_settings_assistant_best_matches">Na meaitseálacha is fearr</string>
   <string name="morphe_settings_ai_search_type_title">Cuardach AI</string>
-  <string name="morphe_settings_ai_search_type_entry_none">Ní chuardach AI é</string>
+  <string name="morphe_settings_ai_search_type_entry_none">Cuardach gan AI</string>
   <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
-  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Leideanna Gemma</string>
-  <string name="morphe_settings_ai_search_gemini_nano_unavailable">Ní thacaítear le Gemini Nano ar an ngléas seo</string>
+  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Leabuithe Gemma</string>
+  <string name="morphe_settings_ai_search_gemini_nano_unavailable">Ní thacaítear le Gemini Nano ar an bhfeiste seo</string>
   <string name="morphe_settings_ai_search_summary_gemini_nano">Aimsigh socruithe trí chur síos a dhéanamh ar an méid atá uait. Úsáideann sé Gemini Nano ar an bhfeiste</string>
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Aimsigh socruithe trí chur síos a dhéanamh ar an méid atá uait. Úsáideann sé an intleacht shaorga Gemma ar an bhfeiste féin</string>
   <string name="morphe_settings_ai_search_summary_unavailable">Tá cuardach AI ar fáil ar fhóin níos nuaí</string>
   <string name="morphe_settings_ai_search_delete_title">Scrios an íoslódáil cuardaigh AI?</string>
-  <string name="morphe_settings_ai_search_delete_message">Saorann sé %s. Má roghnaíonn tú Leideanna Gemma arís, íoslódálfar arís é trí Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_message">Saorann sé %s. Má roghnaíonn tú Gemma Embeddings arís, déanfar é a íoslódáil arís trí Wi-Fi.</string>
   <string name="morphe_settings_ai_search_delete_confirm">Scrios</string>
   <string name="morphe_settings_ai_search_delete_keep">Coinnigh</string>
   <string name="morphe_settings_assistant_downloading">Ag ullmhú Gemini… %d%%</string>

@@ -548,4 +548,25 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_videos">视频</string>
   <string name="morphe_vote_downvote">反对票</string>
   <string name="morphe_vote_upvote">赞成票</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord 丰富状态</string>
+  <string name="morphe_discord_rpc_enabled_title">启用 Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_account_title">Discord 账号</string>
+  <string name="morphe_discord_rpc_account_login_failed">无法登录 Discord：%s</string>
+  <string name="morphe_discord_rpc_account_no_browser">无法登录 Discord，未安装网络浏览器</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">不需要，此设备上的 Discord 应用会显示您的活动。点击即可尝试登录</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">已登录为 %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">未登录。点击进行登录</string>
+  <string name="morphe_discord_rpc_account_log_out">登出</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">已登出</string>
+  <string name="morphe_discord_rpc_activity_name_title">活动名称</string>
+  <string name="morphe_discord_rpc_button_label_title">按钮标签</string>
+  <string name="morphe_discord_rpc_details_template_title">第一行</string>
+  <string name="morphe_discord_rpc_display_category_title">显示</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">暂停时隐藏</string>
+  <string name="morphe_discord_rpc_show_buttons_title">显示按钮</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">显示时间戳</string>
+  <string name="morphe_discord_rpc_state_template_title">第二行</string>
+  <string name="morphe_discord_rpc_templates_category_title">文本</string>
 </resources>

@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">禁用帖子详情滑动</string>
   <string name="morphe_disable_post_detail_swipe_summary">在帖子中向侧面滑动不再打开下一个或上一个帖子</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">在 Feed 中显示帖子文本</string>
+  <string name="morphe_show_post_text_in_feed_summary">在 Feed 中将图片、相册和视频帖子的文本显示在媒体下方</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">帖子文本行数</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">显示在媒体下方的帖子文本最大行数</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">搜索隐藏个人资料</string>
   <string name="morphe_search_hidden_profiles_summary">使个人资料搜索能够找到隐藏了其帖子或评论的个人资料的帖子</string>
@@ -557,7 +562,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">记住已折叠的评论</string>
   <string name="morphe_remember_collapsed_comments_summary">你折叠的评论在重新打开帖子时保持折叠状态</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">允许视频下载</string>
+  <string name="morphe_allow_video_downloads_summary">对于 Reddit 不提供下载的视频，例如某些 subreddit 的视频和评论中的视频，显示下载选项</string>
   <string name="morphe_download_all_dialog_message">仅保存当前查看的项目，还是保存图集中的所有项目？</string>
   <string name="morphe_download_all_all">所有 %s</string>
   <string name="morphe_download_all_done">已保存 %s 个项目</string>
@@ -567,7 +574,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">已保存 %2$s 个项目中的 %1$s 个</string>
   <string name="morphe_download_all_started">正在下载 %s 个项目</string>
   <string name="morphe_download_all_this_one">仅此一项</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">下载位置</string>
   <string name="morphe_download_location_account_anonymous">匿名（未登录或隐私模式）</string>
   <string name="morphe_download_location_account_current">%s（当前）</string>
@@ -676,7 +682,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">刷新 feed 以应用更改</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">例如：让底部栏透明，停止视频自动播放</string>
-  <string name="morphe_settings_assistant_offtopic_note">我只能找到用于自定义和修改 %1$s 应用的设置。请尝试输入如“隐藏推广帖子”或“让底部栏透明”。</string>
+  <string name="morphe_settings_assistant_offtopic_note">我只能找到自定义和修改 %1$s 应用的设置。请尝试输入类似 \"隐藏推广帖子\" 或 \"使状态栏透明\" 的内容。</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">打开编辑器：拖动按钮以重新排序，点击“移除”以隐藏，使用“添加”来恢复搜索、聊天、创建或收件箱，或添加社区快捷方式。保存后请重启 Reddit。</string>
   <string name="morphe_finer_text_size_ai_hint">打开 Reddit 的文本大小滑块，提供 85% 到 200% 的更精细步进调节。</string>
   <string name="morphe_reddit_builtin_dark_mode_title">深色模式</string>
@@ -687,7 +693,7 @@ Second \"item\" text"</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_does">跟随手机的深色模式，或在日出和日落时切换。</string>
   <string name="morphe_reddit_builtin_themes_title">浅色主题和深色主题</string>
   <string name="morphe_reddit_builtin_themes_path">设置 &gt; 深色模式 &gt; 浅色主题 / 深色主题</string>
-  <string name="morphe_reddit_builtin_themes_does">选择 Reddit 的颜色主题，例如夜间或午夜 (AMOLED)。</string>
+  <string name="morphe_reddit_builtin_themes_does">选择 Reddit 的配色方案，例如夜间或午夜 (AMOLED)。</string>
   <string name="morphe_reddit_builtin_default_view_title">默认视图</string>
   <string name="morphe_reddit_builtin_default_view_path">设置 &gt; 视图选项 &gt; 默认视图</string>
   <string name="morphe_reddit_builtin_default_view_does">将馈送显示为大卡片或紧凑行。</string>

@@ -268,6 +268,15 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Automatikus feliratok letiltása</string>
   <string name="morphe_music_disable_auto_captions_summary">A feliratok nem kapcsolódnak be automatikusan a videó lejátszása kezdetekor, beleértve azokat a feliratokat is, amelyeket a videó alapértelmezettben engedélyezne</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">Gradiénseffektusok</string>
+  <string name="morphe_music_gradient_effects_screen_summary">Törli a lejátszó, a Kezdőlap fül és a fejlécek gradiéns háttérszíneit</string>
+  <string name="morphe_music_disable_player_background_gradient_title">Lejátszó háttérgradiénsának letiltása</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">A lejátszó háttere az alkalmazás háttérszíne lesz az albumborítás színeiből álló gradiéns helyett</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">Kezdőlap fül gradiénsának letiltása</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">A Kezdőlap fül tetején található színes gradiéns elrejtve lesz</string>
+  <string name="morphe_music_disable_header_gradient_title">Leltározás és albumfejesz gradients ki kapcsolása</string>
+  <string name="morphe_music_disable_header_gradient_summary">A lejátszási lista és az albumfejek mögötti elmosódott borítókép és gradient elrejtve marad</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">Audio ducking letiltása</string>
   <string name="morphe_music_disable_audio_ducking_summary">A hangerő nem csökken, amikor egy másik alkalmazás rövid hangot, például értesítést játszik le</string>
@@ -415,6 +424,10 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <string name="morphe_music_navigation_bar_glass_summary">Úgy jeleníti meg a navigációs sávot, mint egy lebegő, lekerekített, áttetsző kapszulát</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Üveg navigációs sáv mérete és stílusa</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Állítsa be az üveg navigációs sáv magasságát, szélességét, a gombok közötti távolságot, az átlátszóságot és a szegély fényerőjét, előnézettel. A képernyő szélességébe nem férő gombok el lesznek rejtve</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">Teljes szélességű üvegszerű navigációs sáv</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">Kiszintezi az üvegszerű navigációs sávot a méretben beállított szélességre, ami 100%-on olyan széles, mint a miniplayer, néhány gombbal együtt</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">Kerek üvegszerű navigációs sáv</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">Légyégy kerek végzet ad a régi navigációs sávnak, a glass miniplayer sarkai helyett</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Üveg elmosódás</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">Mennyire legyen homályos az üveg navigációs sáv mögött lévő oldal (Android 12 és újabb). A 0 értékénél az oldal élesen látszik át, Android 12 előtt az oldal takarva marad</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Világos üveg</string>
@@ -515,6 +528,27 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <string name="morphe_music_scrobbling_about_summary">"A scrobbling automatikusan szinkronizálja a YouTube Music használatát a Last.fm vagy a ListenBrainz profiljával.
 
 A háttérlejátszás közbeni szinkronizálás biztosításához győződjön meg róla, hogy a YouTube Music alkalmazás akkumulátorhasználata \"Korlátozatlan\" értékre van állítva."</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Megmutatja a Discord felhasználói profilod állapotában a jelenleg hallgatott dalt</string>
+  <string name="morphe_discord_rpc_about_summary">"A Discord Rich Presence megjeleníti a lejátszási számot a Discord profilodon
+
+Ha a Discord alkalmazás telepítve van ezen a készüléken, a bejelentkezett fiókban jeleníti meg a számot. Ellenkező esetben jelentkezz be a Discord fiókoddal
+
+Ha a szám nem jelenik meg, kapcsold be a \"Osztom meg az észlelt tevékenységeimet másokkal\" opciót a Discord tevékenységi adatvédelmi beállításai között
+
+A háttérben történő lejátszás során történő működéshez állítsd a YouTube Music akkumulátor-használatát \"Korlátlan\" értékre"</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Művész</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Dal címe</string>
+  <string name="morphe_discord_rpc_button_label_summary">A számot megnyitó gomb szövege</string>
+  <string name="morphe_discord_rpc_details_template_summary">Helyőrzők: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Távolítsa el a számot a profiljából a lejátszás szüneteltetése közben</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Metaadatok tisztítása</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Olyan zavaró elemek eltávolítása, mint az \"Official Video\", a \"Remastered\" és a \"- Topic\"</string>
+  <string name="morphe_discord_rpc_show_album_title">Album név megjelenítése</string>
+  <string name="morphe_discord_rpc_show_album_summary">Az album név megjelenítése a borítóképpel</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Egy gomb megjelenítése, amely megnyitja a számot a YouTube Musicben</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">A szám eltelt és hátralévő idejének megjelenítése</string>
+  <string name="morphe_discord_rpc_state_template_summary">Helyőrzők: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Ugralja át azon művészek számait, akiket a közösség AI-ként jelentett</string>
@@ -1159,49 +1193,18 @@ Az áttűnés bekapcsolása ezeket a beállításokat módosítja helyetted. Az 
   <string name="morphe_music_crossfade_setup_dialog_potoken">A külső PoToken szolgáltató (PotHelper) nem kerül használatra, amíg a \"Spoof video streams\" bekapcsolva van.</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Áttűnés beállítása</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Az áttűnéshez a \"Spoof video streams\" patch szükséges. Patchezd újra az alkalmazást ezzel együtt.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">Megjeleníti az aktuálisan hallgatott számot a Discord felhasználói profilod állapotában</string>
-  <string name="morphe_music_discord_rpc_about_summary">"A Discord Rich Presence megjeleníti a lejátszott számot a Discord profilodon
-
-Ha a Discord alkalmazás telepítve van ezen a készüléken, a bejelentkezett fiókban jeleníti meg a számot. Ellenkező esetben jelentkezz be a Discord fiókoddal
-
-Ha a szám nem jelenik meg, kapcsold be a \"Másokkal oszd meg az észlelt tevékenységeidet\" opciót a Discord Tevékenység Privátbeállításainál
-
-A háttérben történő lejátszás során való működéshez állítsd a YouTube Music akkumulátor-használatát \"Korlátlanná\""</string>
-  <string name="morphe_music_discord_rpc_account_title">Discord-fiók</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">Nem sikerült bejelentkezni a Discordba: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Nem sikerült bejelentkezni a Discordba, mert nincs telepítve webböngésző</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Nincs szükség rá, ezen a készüléken a Discord alkalmazás mutatja a számot. Koppintson, ha mégis be akar jelentkezni</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">Bejelentkezve mint %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Nincs bejelentkezve. Koppintson a bejelentkezéshez</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">Aktivitás neve</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Művész</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Dal címe</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Gomb felirata</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">A számot megnyitó gomb szövege</string>
-  <string name="morphe_music_discord_rpc_details_template_title">Első sor</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Helyőrzők: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Megjelenítés</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presence engedélyezése</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Elrejtés szüneteléskor</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">A szám eltávolítása a profilodból a lejátszás szünetelése közben</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Metaadatok tisztítása</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Olyan zavaró elemek eltávolítása, mint az \"Official Video\", a \"Remastered\" és a \"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Album név megjelenítése</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Az album név megjelenítése a borítóképpel</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Gomb megjelenítése</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Egy olyan gomb megjelenítése, amely megnyitja a számot a YouTube Musicben</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Időbélyegzők megjelenítése</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Mutassa a szám és a maradék időt a számra</string>
-  <string name="morphe_music_discord_rpc_state_template_title">Második sor</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Helyőrzők: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Szöveg</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">A szinkronizált szavak sima animálása</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Lágy átmenettel, ragyogással és egy kisebb megemelkedéssel emeli ki each szót az éneklés közben. Kapcsolja ki az akkumulátor kímélése érdekében, vagy a lassabb eszközökön a határozottabb megjelenítéshez</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Lejátszás a YouTube Musicben</string>
   <string name="morphe_music_open_music_links_searching">Keresés a YouTube Musicben</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">Csak a lejátszilista első %1$d dala játszható le a %2$d dal közül</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">%1$d/%2$d dal betöltve</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">Lejátszilista betöltve: %1$d/%2$d dal megtalálva</string>
   <string name="morphe_music_open_music_links_not_found">Nem található a YouTube Musicben</string>
   <string name="morphe_music_open_music_links_no_link">Nem található Spotify, Apple Music vagy Deezer link</string>
   <string name="morphe_music_background_audio_video_search_title">Keresés a háttérben</string>

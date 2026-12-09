@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Tắt vuốt chi tiết bài viết</string>
   <string name="morphe_disable_post_detail_swipe_summary">Vuốt sang hai bên trong bài viết sẽ không còn mở bài viết tiếp theo hoặc trước đó</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Hiển thị văn bản bài viết trong bảng tin</string>
+  <string name="morphe_show_post_text_in_feed_summary">Hiển thị văn bản của các bài viết hình ảnh, thư viện và video bên dưới phương tiện truyền thông trong bảng tin</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Số dòng văn bản bài viết</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Số dòng tối đa của văn bản bài viết được hiển thị bên dưới phương tiện truyền thông</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Tìm kiếm hồ sơ ẩn</string>
   <string name="morphe_search_hidden_profiles_summary">Khiến tìm kiếm hồ sơ tìm thấy các bài viết của những hồ sơ ẩn bài viết hoặc bình luận của họ</string>
@@ -557,7 +562,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Ghi nhớ các bình luận đã thu gọn</string>
   <string name="morphe_remember_collapsed_comments_summary">Các bình luận bạn thu gọn sẽ vẫn được thu gọn khi mở lại bài đăng.</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Cho phép tải video</string>
+  <string name="morphe_allow_video_downloads_summary">Hiển thị Tải xuống cho các video mà Reddit không cung cấp tùy chọn tải, chẳng hạn như video của một số subreddit và video trong bình luận</string>
   <string name="morphe_download_all_dialog_message">Chỉ lưu mục bạn đang xem, hay tất cả các mục trong thư viện?</string>
   <string name="morphe_download_all_all">Tất cả %s</string>
   <string name="morphe_download_all_done">Đã lưu %s mục</string>
@@ -567,7 +574,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">Đã lưu %1$s trên %2$s mục</string>
   <string name="morphe_download_all_started">Đang tải xuống %s mục</string>
   <string name="morphe_download_all_this_one">Mục này</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Vị trí tải xuống</string>
   <string name="morphe_download_location_account_anonymous">Ẩn danh (đăng xuất hoặc ẩn danh)</string>
   <string name="morphe_download_location_account_current">%s (hiện tại)</string>
@@ -676,7 +682,7 @@ Dữ liệu ứng dụng từ phiên bản mới hơn không hoạt động vớ
   <string name="morphe_filters_saved">Làm mới bảng tin để áp dụng các thay đổi</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">ví dụ: làm cho thanh dưới cùng trở nên trong suốt, dừng tự động phát video</string>
-  <string name="morphe_settings_assistant_offtopic_note">Tôi chỉ tìm thấy các cài đặt để tùy chỉnh và mod ứng dụng %1$s. Hãy thử nội dung như \"ẩn bài viết được quảng cáo\" hoặc \"làm cho thanh công cụ trong suốt\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Tôi chỉ tìm thấy các cài đặt để tùy chỉnh và mod ứng dụng %1$s. Hãy thử nội dung như \"ẩn các bài viết được quảng cáo\" hoặc \"làm cho thanh công cụ trong suốt\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Mở trình chỉnh sửa: kéo các nút để sắp xếp lại, nhấn Xóa để ẩn một nút, sử dụng Thêm để mang trở lại Tìm kiếm, Chat, Tạo hoặc Hộp thư, hoặc thêm phím tắt cộng đồng. Khởi động lại Reddit sau khi lưu.</string>
   <string name="morphe_finer_text_size_ai_hint">Mở thanh trượt kích thước văn bản của Reddit với các bước chi tiết hơn từ 85% đến 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Chế độ tối</string>

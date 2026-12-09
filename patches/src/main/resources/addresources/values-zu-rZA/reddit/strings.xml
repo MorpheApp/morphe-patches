@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Vimisa ukuswayiba imininingwane yesithumelo</string>
   <string name="morphe_disable_post_detail_swipe_summary">Ukuswayiba ngohlangothi esithumelweni akusavuli isithumelo esilandelayo noma esingaphambili</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Khombisa umbhalo wepost ku-feed</string>
+  <string name="morphe_show_post_text_in_feed_summary">Khombisa umbhalo wezithombe, i-gallery kanye neziphosti zevidiyo ngaphansi kwemidi ku-feed</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Imigqa yombhalo wepost</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Inani eliphezulu lemigqa yombhalo wepost ekhonjiswa ngaphansi kwemidi</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Sesha ama-profile afihliwe</string>
   <string name="morphe_search_hidden_profiles_summary">Kwenza ukuthi ukusesha kweprofayili kuthole izintshumayelo zeziprofayili ezifihla izintshumayelo noma imibono yazo</string>
@@ -557,7 +562,9 @@ Lokhu angeke kuvalwe ohlelweni lwe-app. Ukusula idatha ye-app kuphela okungakuho
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Khumbula imibono evaliwe</string>
   <string name="morphe_remember_collapsed_comments_summary">Izincazelo ozifihliyo zihlala zifihleke lapho uvula futhi isifanekiso</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Vumela ukudownload kwamavidiyo</string>
+  <string name="morphe_allow_video_downloads_summary">Khombisa uDownload kwamavidiyo iReddit engayiniki inketho yokudownload, njengamavidiyo ayizikhathi ezithile ze-subreddits namavidiyo emibhalweni</string>
   <string name="morphe_download_all_dialog_message">Yenza uku-save into oyibukayo kuphela, noma zonke izinto kugegallery?</string>
   <string name="morphe_download_all_all">Zonke i-%s</string>
   <string name="morphe_download_all_done">Izinto ezi-%s zigcinwe</string>
@@ -567,7 +574,6 @@ Lokhu angeke kuvalwe ohlelweni lwe-app. Ukusula idatha ye-app kuphela okungakuho
   <string name="morphe_download_all_partial">Kugcinwe u-%1$s wezinto ezi-%2$s</string>
   <string name="morphe_download_all_started">Kudownloadwa izinto ezi-%s</string>
   <string name="morphe_download_all_this_one">Lena eyodwa</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Indawo yokulanda</string>
   <string name="morphe_download_location_account_anonymous">Okungaziwa (uphumile noma usemodi we-incognito)</string>
   <string name="morphe_download_location_account_current">%s (yamanje)</string>
@@ -676,7 +682,7 @@ Ukuze usebenzise inguqulwana endala, kumele &lt;b&gt;ususe&lt;/b&gt; i-Reddit be
   <string name="morphe_filters_saved">Vuselela ifidi ukuze ukwengeze izinguquko</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">is. yenza ibha yezansi ibonakale, mise izividiyo ezizidlala zodwa</string>
-  <string name="morphe_settings_assistant_offtopic_note">Ngithola kuphela izilungiselelo zokuhlela nokushintsha i-app ye-%1$s. Zama okuthile okufana nokuthi \"fihla izithupha ezikhutsazwayo\" noma \"yenza ibha ibonakale\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ngithola izilungiselelo zokulungisa nokushintsha i-app ye-%1$s kuphela. Zama okungafana nokuthi \"fihla izithumo ezikhutsazwayo\" noma \"enza ibha iboneke\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Ivula umhleli: hanka izinkinobho ukuze uzihlele kabusha, thinta u-Remove ukuze ufihle eyodwa, sebenzisa u-Add ukuze ubuyise i-Search, i-Chat, i-Create noma i-Inbox, noma wengeze isifushane somphakathi. Qala kabusha i-Reddit emva kokulonda.</string>
   <string name="morphe_finer_text_size_ai_hint">Ivula islayidha yosayizi yombhalo kaReddit enezigaba ezincane kusuka ku-85% kuya ku-200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Imode emnyama</string>
@@ -687,7 +693,7 @@ Ukuze usebenzise inguqulwana endala, kumele &lt;b&gt;ususe&lt;/b&gt; i-Reddit be
   <string name="morphe_reddit_builtin_auto_dark_mode_does">Ilandela imode emnyama yocingo lwakho noma ishintshe lapho kuphuma nalapho kushona ilanga.</string>
   <string name="morphe_reddit_builtin_themes_title">Ithemba elikhanyayo neThemba elimnyama</string>
   <string name="morphe_reddit_builtin_themes_path">Izilungiselelo &gt; Imode emnyama &gt; Indikimba ekhanyayo / Indikimba emnyama</string>
-  <string name="morphe_reddit_builtin_themes_does">Ikhetha indikimba yemibala yeReddit, efana neNight noma iMidnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">Ikhetha itheme lombala lyeReddit, njenge-Night noma i-Midnight (AMOLED).</string>
   <string name="morphe_reddit_builtin_default_view_title">Umbono ovumile</string>
   <string name="morphe_reddit_builtin_default_view_path">Izilungiselelo &gt; Izinketho zombono &gt; Umbono ovumile</string>
   <string name="morphe_reddit_builtin_default_view_does">Ikhombisa ama-feed njengamakadi amakhulu noma imigqa emifushane.</string>

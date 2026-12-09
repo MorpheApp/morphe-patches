@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Post təfərrüatını sürüşdürməyi qapat</string>
   <string name="morphe_disable_post_detail_swipe_summary">Postda yanlara sürüşdürmə artıq növbəti və ya əvvəlki postu açmır</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Post mətnini lentdə göstər</string>
+  <string name="morphe_show_post_text_in_feed_summary">Şəkil, qalereya və video postlarının mətnini lentlərdə medianın altında göstərir</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Post mətni sətirləri</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Medianın altında göstərilən post mətni sətirlərinin maksimum sayı</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Gizli profilləri axtar</string>
   <string name="morphe_search_hidden_profiles_summary">Profil axtarışının postlarını və ya şərhlərini gizlədən profillərin postlarını tapmasını təmin edir</string>
@@ -557,7 +562,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Yığılmış şərhləri xatırla</string>
   <string name="morphe_remember_collapsed_comments_summary">Yığcamlaşdırdığınız şərhlər paylaşımı yenidən açdıqda yığcam qalır</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Videoların yüklənməsinə icazə ver</string>
+  <string name="morphe_allow_video_downloads_summary">Reddit-in yükləmə imkanı təqdim etmədiyi videolar üçün, məsələn, bəzi subreddit-lərin videoları və şərhlərdəki videolar, Yüklə seçimini göstər</string>
   <string name="morphe_download_all_dialog_message">Yalnız baxdığınız elementi, yoxsa qalereyadakı hər bir elementi saxlayacaqsınız?</string>
   <string name="morphe_download_all_all">Bütün %s</string>
   <string name="morphe_download_all_done">%s element saxlanıldı</string>
@@ -567,7 +574,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">%2$s elementdən %1$s-i saxlanıldı</string>
   <string name="morphe_download_all_started">%s element yüklənir</string>
   <string name="morphe_download_all_this_one">Təkcə bu</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Yükləmə yeri</string>
   <string name="morphe_download_location_account_anonymous">Gizli (hesabdan çıxmış və ya gizli)</string>
   <string name="morphe_download_location_account_current">%s (cari)</string>
@@ -676,7 +682,7 @@ Köhnə versiyanı istifadə etmək üçün Reddit-i &lt;b&gt;silməlisiz&lt;/b&
   <string name="morphe_filters_saved">Dəyişiklikləri tətbiq etmək üçün axını yenilə</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">məsələn, alt paneli şəffaf edin, videoların avtomatik oxutulmasını dayandırın</string>
-  <string name="morphe_settings_assistant_offtopic_note">Mən yalnız %1$s tətbiqini fərdiləşdirmək və modifikasiya etmək üçün parametrlər tapıram. \"Təşviq olunan postları gizlə\" və ya \"paneli şəffaf et\" kimi bir şey yoxlayın.</string>
+  <string name="morphe_settings_assistant_offtopic_note">Mən yalnız %1$s tətbiqini fərdiləşdirmək və modifikasiya etmək üçün parametrlər tapıram. \"reklam postlarını gizlə\" və ya \"paneli şəffaf et\" kimi bir şeylər sınayın.</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Redaktoru açır: düymələrin sırasını dəyişmək üçün onları sürüşdürün, birini gizlətmək üçün Sil düyməsinə toxunun, Axtarış, Çat, Yarat və ya Gələnlər qutusunu geri qaytarmaq üçün Əlavə et düyməsindən istifadə edin və ya icma qısayolu əlavə edin. Yadda saxladıqdan sonra Reddit-i yenidən başladın.</string>
   <string name="morphe_finer_text_size_ai_hint">Reddit-in mətn ölçüsü sürgüsünü 85%-dən 200%-ə qədər daha dəqiq addımlarla açır.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Tünd rejim</string>
@@ -687,7 +693,7 @@ Köhnə versiyanı istifadə etmək üçün Reddit-i &lt;b&gt;silməlisiz&lt;/b&
   <string name="morphe_reddit_builtin_auto_dark_mode_does">Telefonunuzun tünd rejiminə uyğunlaşır və ya günəşin doğuşu və batışı zamanı dəyişir.</string>
   <string name="morphe_reddit_builtin_themes_title">Açıq mövzu və Tünd mövzu</string>
   <string name="morphe_reddit_builtin_themes_path">Ayarlar &gt; Tünd rejim &gt; Açıq mövzu / Tünd mövzu</string>
-  <string name="morphe_reddit_builtin_themes_does">Reddit-in rəng mövzusunu seçir, məsələn, Gecə və ya Gecə yarısı (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">Reddit-in Gecə və ya Gecəyarısı (AMOLED) kimi rəng mövzusunu seçir.</string>
   <string name="morphe_reddit_builtin_default_view_title">İlkin görünüş</string>
   <string name="morphe_reddit_builtin_default_view_path">Ayarlar &gt; Görünüş seçimləri &gt; İlkin görünüş</string>
   <string name="morphe_reddit_builtin_default_view_does">Lentləri böyük kartlar və ya sıx sətirlər şəklində göstərir.</string>

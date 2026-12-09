@@ -196,11 +196,11 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
   <string name="morphe_glass_navigation_bar_preset_entry_harmony_os">HarmonyOS</string>
-  <string name="morphe_glass_navigation_bar_preset_entry_my_preset">Benim ön ayarım</string>
-  <string name="morphe_glass_navigation_bar_preset_save">Benim ön ayarım olarak kaydet</string>
-  <string name="morphe_glass_navigation_bar_preset_remove">Benim ön ayarımı kaldır</string>
-  <string name="morphe_glass_navigation_bar_preset_saved">Benim ön ayarım olarak kaydedildi</string>
-  <string name="morphe_glass_navigation_bar_preset_removed">Benim ön ayarım kaldırıldı</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_my_preset">Ön ayarım</string>
+  <string name="morphe_glass_navigation_bar_preset_save">Ön ayarım olarak kaydet</string>
+  <string name="morphe_glass_navigation_bar_preset_remove">Ön ayarımı kaldır</string>
+  <string name="morphe_glass_navigation_bar_preset_saved">Ön ayarım olarak kaydedildi</string>
+  <string name="morphe_glass_navigation_bar_preset_removed">Ön ayarım kaldırıldı</string>
   <string name="morphe_glass_navigation_bar_readability_title">Okunabilirlik</string>
   <string name="morphe_glass_navigation_bar_readability_summary">Simgelerin ve etiketlerin net kalması için açık renkli buzlu cam arkasındaki sayfayı aydınlatır, koyu renkli cam arkasındakini ise koyulaştırır</string>
   <string name="morphe_glass_navigation_bar_refraction_title">Kırılma</string>
@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Gönderi detayı kaydırmayı devre dışı bırak</string>
   <string name="morphe_disable_post_detail_swipe_summary">Bir gönderide yanlara doğru kaydırmak artık bir sonraki veya önceki gönderiyi açmaz</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Akışta gönderi metnini göster</string>
+  <string name="morphe_show_post_text_in_feed_summary">Akışlarda görsel, galeri ve video gönderilerinin metnini medyanın altında gösterir</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Gönderi metni satırları</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Medyanın altında gösterilen gönderi metninin maksimum satır sayısı</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Gizli profilleri ara</string>
   <string name="morphe_search_hidden_profiles_summary">Profil aramasının, gönderilerini veya yorumlarını gizleyen profillerin gönderilerini bulmasını sağlar</string>
@@ -557,7 +562,9 @@ Bu işlem uygulama içinden kapatılamaz. Yalnızca uygulama verilerini temizlem
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Daraltılmış yorumları hatırla</string>
   <string name="morphe_remember_collapsed_comments_summary">Daralttığınız yorumlar, gönderiyi yeniden açtığınızda daraltılmış olarak kalır</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Video indirmelerine izin ver</string>
+  <string name="morphe_allow_video_downloads_summary">Bazı subreddit videoları ve yorumlardaki videolar gibi Reddit\'in indirme imkanı sunmadığı videolar için İndir seçeneğini göster</string>
   <string name="morphe_download_all_dialog_message">Sadece görüntülediğiniz öğeyi mi yoksa galerideki tüm öğeleri mi kaydedelim?</string>
   <string name="morphe_download_all_all">Tüm %s</string>
   <string name="morphe_download_all_done">%s öğe kaydedildi</string>
@@ -567,7 +574,6 @@ Bu işlem uygulama içinden kapatılamaz. Yalnızca uygulama verilerini temizlem
   <string name="morphe_download_all_partial">%2$s öğenin %1$s kadarı kaydedildi</string>
   <string name="morphe_download_all_started">%s öğe indiriliyor</string>
   <string name="morphe_download_all_this_one">Sadece bu</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">İndirme konumu</string>
   <string name="morphe_download_location_account_anonymous">İsimsiz (çıkış yapıldı veya gizli hesap)</string>
   <string name="morphe_download_location_account_current">%s (şu andaki)</string>
@@ -675,7 +681,7 @@ Daha eski bir sürümü kullanmak için, Reddit'i &lt;b&gt;kaldırıp&lt;/b&gt; 
   <string name="morphe_filters_saved">Değişiklikleri uygulamak için akışı yenileyin</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">örn. alt çubuğu şeffaf yapın, videoların otomatik oynatılmasını durdurun</string>
-  <string name="morphe_settings_assistant_offtopic_note">Yalnızca %1$s uygulamasını özelleştirmek ve modlamak için ayarlar bulabiliyorum. \"Sponsorlu gönderileri gizle\" veya \"çubuğu şeffaf yap\" gibi bir şeyler deneyin.</string>
+  <string name="morphe_settings_assistant_offtopic_note">Sadece %1$s uygulamasını özelleştirmek ve modlamak için ayarlar bulabiliyorum. \"tanıtılan gönderileri gizle\" veya \"çubuğu şeffaf yap\" gibi bir şeyler deneyin.</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Bir düzenleyici açar: yeniden sıralamak için düğmeleri sürükleyin, birini gizlemek için Kaldır\'a dokunun, Arama, Sohbet, Oluştur veya Gelen Kutusu\'nu geri getirmek için Ekle\'yi kullanın veya bir topluluk kısayolu ekleyin. Kaydettikten sonra Reddit\'i yeniden başlatın.</string>
   <string name="morphe_finer_text_size_ai_hint">Reddit\'in metin boyutu kaydırıcısını %85 ile %200 arasında daha hassas adımlarla açar.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Koyu mod</string>
@@ -686,7 +692,7 @@ Daha eski bir sürümü kullanmak için, Reddit'i &lt;b&gt;kaldırıp&lt;/b&gt; 
   <string name="morphe_reddit_builtin_auto_dark_mode_does">Telefonunuzun koyu modunu takip eder veya gün doğumu ve gün batımında geçiş yapar.</string>
   <string name="morphe_reddit_builtin_themes_title">Açık tema ve Koyu tema</string>
   <string name="morphe_reddit_builtin_themes_path">Ayarlar &gt; Karanlık mod &gt; Açık tema / Karanlık tema</string>
-  <string name="morphe_reddit_builtin_themes_does">Gece veya Gece Yarısı (AMOLED) gibi Reddit renk temasını seçer.</string>
+  <string name="morphe_reddit_builtin_themes_does">Gece veya Gece Yarısı (AMOLED) gibi Reddit\'in renk temasını seçer.</string>
   <string name="morphe_reddit_builtin_default_view_title">Varsayılan görünüm</string>
   <string name="morphe_reddit_builtin_default_view_path">Ayarlar &gt; Görünüm seçenekleri &gt; Varsayılan görünüm</string>
   <string name="morphe_reddit_builtin_default_view_does">Akışları büyük kartlar veya kompakt satırlar şeklinde gösterir.</string>

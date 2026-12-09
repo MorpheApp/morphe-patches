@@ -109,6 +109,15 @@ Second \"item\" text"</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">தானியங்கி தலைப்புகளை முடக்கவும்</string>
   <string name="morphe_music_disable_auto_captions_summary">வீடியோ இயங்கும்போது, வீடியோவில் இயல்பாகவே இருக்கும் தலைப்புகள் உட்பட, தலைப்புகள் தானாகவே இயக்கப்படாது</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">கிரேடியன்ட் விளைவுகள்</string>
+  <string name="morphe_music_gradient_effects_screen_summary">பிளேயர், ஹோம் டேப் மற்றும் ஹெடர்களின் கிரேடியன்ட் பின்னணிகளை முடக்கவும்</string>
+  <string name="morphe_music_disable_player_background_gradient_title">பிளேயர் பின்னணி கிரேடியன்ட்டை முடக்கவும்</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">பிளேயர் பின்னணி, ஆல்பம் கலை வண்ணங்களின் கிரேடியன்ட்டிற்குப் பதிலாக ஆப் பின்னணி நிறமாக இருக்கும்</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">ஹோம் டேப் கிரேடியன்ட்டை முடக்கவும்</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">ஹோம் டேப்பின் மேற்பகுதியிலுள்ள வண்ண கிரேடியன்ட் மறைக்கப்படும்</string>
+  <string name="morphe_music_disable_header_gradient_title">பிளேலிஸ்ட் மற்றும் ஆல்பம் ஹெடர் கிரேடியன்ட்டை முடக்கவும்</string>
+  <string name="morphe_music_disable_header_gradient_summary">பிளேலிஸ்ட் மற்றும் ஆல்பம் தலைப்புகளுக்குப் பின்னால் உள்ள மங்கலான கலைப்படைப்பு மற்றும் கிரேடியன்ட் மறைக்கப்பட்டுள்ளன</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">ஆடியோ டக்கிங்கை முடக்கு</string>
   <string name="morphe_music_disable_audio_ducking_summary">அறிவிப்பு போன்ற சிறிய ஒலியை மற்றொரு ஆப் இயக்கும்போது, வால்யூம் குறைக்கப்படாது</string>
@@ -192,6 +201,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_summary">வழிசெலுத்தல் பட்டையை மிதக்கும், உருண்டையான, ஒளிபுகும் கேப்சூலாகக் காட்டுகிறது</string>
   <string name="morphe_music_navigation_bar_glass_size_title">கண்ணாடி நேவிகேஷன் பார் அளவு மற்றும் பாணி</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">கிளாஸ் நேவிகேஷன் பாரின் உயரம், அகலம், பொத்தான்களின் இடைவெளி, ஒளிபுகும் தன்மை மற்றும் விளிம்பின் பிரகாசம் ஆகியவற்றை முன்கூட்டியே பார்த்து சரிசெய்யவும். திரையின் அகலத்திற்குள் பொருந்தாத பொத்தான்கள் மறைக்கப்படும்</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">முழு அகல கண்ணாடி வழிசெலுத்தல் பட்டி</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">கண்ணாடி வழிசெலுத்தல் பட்டியை அதன் அளவில் நிர்ணயிக்கப்பட்ட அகலத்திற்கு நீட்டிக்கும், இது 100% இல் மினிப்ளேயரைப் போல அகலமாகவும், சில பொத்தான்களுடனும் இருக்கும்</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">வட்ட வடிவ கண்ணாடி வழிசெலுத்தல் பட்டி</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">கிளாஸ் மினி பிளேயரைப் போன்ற மூலைகளுக்குப் பதிலாக, கிளாஸ் நேவிகேஷன் பாரிற்கு வட்டமான முனைகளை வழங்குகிறது</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">கிளாஸ் மங்கலான தன்மை</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">கண்ணாடி நேவிகேஷன் பாரின் பின்னால் உள்ள பக்கம் எவ்வளவு மங்கலாக இருக்க வேண்டும் (ஆண்ட்ராய்டு 12 மற்றும் அதற்குப் பிறகு). 0-இல் பக்கம் தெளிவாகத் தெரியும், ஆண்ட்ராய்டு 12-க்கு முன்னால் பக்கம் மறைக்கப்பட்டிருக்கும்</string>
   <string name="morphe_music_navigation_bar_glass_light_title">லேட் கிளாஸ்</string>
@@ -240,6 +253,27 @@ Second \"item\" text"</string>
   <string name="morphe_music_listenbrainz_api_url_title">சர்வர் URL</string>
   <string name="morphe_music_listenbrainz_api_url_summary">ListenBrainz API முகவரி. Maloja அல்லது Koito போன்ற ListenBrainz-க்கு இணக்கமான சுய-ஹோஸ்டட் சர்வரைப் பயன்படுத்த இதை மாற்றவும். உதாரணம்: https://example.com/apis/listenbrainz</string>
   <!-- 'scrobbling' must be kept untranslated -->
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">உங்கள் Discord பயனர் சுயவிவர நிலையில் நீங்கள் கேட்கும் பாடத்தைக் காண்பிக்கிறது</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence உங்கள் Discord சுயவிவரத்தில் இயங்கிக் கொண்டிருக்கும் பாடத்தைக் காண்பிக்கும்
+
+இந்தக் கருவியில் Discord செயலி நிறுவப்பட்டிருந்தால், அது உள்நுழைந்துள்ள கணக்கில் பாடத்தைக் காண்பிக்கும். இல்லையெனில், உங்கள் Discord கணக்கைப் பயன்படுத்தி உள்நுழையவும்
+
+பாடல் தெரியவில்லை என்றால், Discord-இன் Activity Privacy அமைப்புகளில் \"Share your detected activities with others\" என்பதை ஆன் செய்யவும்
+
+பின்னணி இயக்கத்தின் போதும் இது செயல்பட, YouTube Music-இன் பேட்டரி பயன்பாட்டை \"Unrestricted\" என அமைக்கவும்"</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">கலைஞர்</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">பாடலின் தலைப்பு</string>
+  <string name="morphe_discord_rpc_button_label_summary">பாடத்தைத் திறக்கும் பொத்தானின் உரை</string>
+  <string name="morphe_discord_rpc_details_template_summary">இட ஒதுக்கீடுகள்: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">இயக்கம் நிறுத்தப்பட்டிருக்கும்போது உங்கள் சுயவிவரத்திலிருந்து பாடலை நீக்கவும்</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">மெட்டாடேட்டாவைச் சுத்தப்படுத்து</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" மற்றும் \"- Topic\" போன்ற தேவையற்றவற்றை நீக்கவும்</string>
+  <string name="morphe_discord_rpc_show_album_title">ஆல்பம் பெயரைக்காட்டு</string>
+  <string name="morphe_discord_rpc_show_album_summary">ஆல்பம் artwork-உடன் ஆல்பம் பெயரைக்காட்டு</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">YouTube Music-இல் பாடையைத் திறக்கும் பொத்தானைக்காட்டு</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">பாடையின் கடந்த மற்றும் மீதமுள்ள நேரத்தைக் காட்டு</string>
+  <string name="morphe_discord_rpc_state_template_summary">இட ஒதுக்கீடுகள்: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">சமூகத்தால் AI என்று புகாரளிக்கப்பட்ட கலைஞர்களின் பாடல்களைத் தவிர்க்கவும்</string>
@@ -718,49 +752,18 @@ Crossfade-ஐ ஆன் செய்வது இந்த அமைப்பு
   <string name="morphe_music_crossfade_setup_dialog_potoken">\'Spoof video streams\' ஆன் செய்யப்பட்டுள்ள போது, வெளிப்புற PoToken வழங்குநர் (PotHelper) பயன்படுத்தப்படாது.</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Crossfade-ஐ அமைக்கவும்</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade-க்கு \'Spoof video streams\' பேட்ச் தேவை. அதை உள்ளடக்கி செயலியை மீண்டும் பேட்ச் செய்யவும்.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">நீங்கள் கேட்டுக்கொண்டிருக்கும் பாடலை உங்கள் Discord பயனர் சுயவிவர நிலைமையில் காண்பிக்கிறது</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence உங்கள் Discord சுயவிவரத்தில் இயங்கிக்கொண்டிருக்கும் பாடலைக் காண்பிக்கும்
-
-இந்த சாதனத்தில் Discord செயலி நிறுவப்பட்டிருந்தால், அது உள்நுழைந்துள்ள கணக்கில் பாடலைக் காண்பிக்கும். இல்லையெனில், உங்கள் Discord கணக்கைப் பயன்படுத்தி உள்நுழையவும்
-
-பாடல் தோன்றவில்லை என்றால், Discord-ன் Activity Privacy அமைப்புகளில் \"Share your detected activities with others\" என்பதை இயக்கவும்
-
-பின்னணி இயக்கத்தின் போது இது தொடர்ந்து செயல்பட, YouTube Music-ன் பேட்டரி பயன்பாட்டை \"Unrestricted\" என அமைக்கவும்"</string>
-  <string name="morphe_music_discord_rpc_account_title">Discord கணக்கு</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">Discord-இல் உள்நுழைய முடியவில்லை: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Discord-இல் உள்நுழைய முடியவில்லை, வலை உலாவி நிறுவப்படவில்லை</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">தேவையில்லை, இந்த சாதனத்தில் உள்ள Discord செயலி பாடலைக் காட்டுகிறது. இருந்தாலும் உள்நுழைய தட்டவும்</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">%s ஆக உள்நுழைந்துள்ளீர்கள்</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">உள்நுழையவில்லை. உள்நுழைய தட்டவும்</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">செயல்பாட்டின் பெயர்</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">கலைஞர்</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">பாடல் தலைப்பு</string>
-  <string name="morphe_music_discord_rpc_button_label_title">பொத்தான் லேபிள்</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">பாடத்தைத் திறக்கும் பொத்தானின் உரை</string>
-  <string name="morphe_music_discord_rpc_details_template_title">முதல் வரி</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">இடholders: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">காட்சி</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presence-ஐ இயக்கவும்</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">இடைநிறுத்தப்படும்போது மறைக்கவும்</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">இசை இடைநிறுத்தப்பட்டிருக்கும் போது உங்கள் சுயவிவரத்திலிருந்து பாடத்தை நீக்கவும்</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">மெட்டாடேட்டாவைச் சுத்தப்படுத்து</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">\"Official Video\", \"Remastered\" மற்றும் \"- Topic\" போன்ற தேவையற்றவற்றை நீக்கவும்</string>
-  <string name="morphe_music_discord_rpc_show_album_title">ஆல்பத்தின் பெயரைக்காட்டு</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">ஆல்பத்தின் பெயரை கலைப்படைப்புடன் காட்டவும்</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">பொத்தானைக் காட்டு</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">YouTube Music-இல் பாடத்தைத் திறக்கும் பட்டனைக் காட்டுங்கள்</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">நேர முத்திரைகளைக் காட்டு</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">பாடலின் கடந்த மற்றும் மீதமுள்ள நேரத்தைக் காட்டு</string>
-  <string name="morphe_music_discord_rpc_state_template_title">இரண்டாம் வரி</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">இடக்குறியீடுகள்: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">உரை</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">ஒத்திசைக்கப்பட்ட வார்த்தைகளை மென்மையாக அசைக்கவும்</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">பாடும்போது ஒவ்வொரு வார்த்தையையும் மென்மையான sweep, glow மற்றும் லேசான lift கொண்டு முன்னிலைப்படுத்துகிறது. பேட்டரியைச் சேமிக்க அல்லது மெதுவான சாதனங்களில் தெளிவான நிரப்பலுக்கு இதை அணைக்கவும்</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">YouTube Music-இல் இயக்குங்கள்</string>
   <string name="morphe_music_open_music_links_searching">YouTube Music-இல் தேடுகிறது</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">ப்ளேலிஸ்ட்டில் உள்ள %2$d பாடல்களில் முதல் %1$d பாடல்களை மட்டுமே இயக்க முடியும்</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">%2$d பாடல்களில் %1$d பாடல்கள் ஏற்றப்பட்டன</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">ப்ளேலிஸ்ட் ஏற்றப்பட்டது: %2$d பாடல்களில் %1$d பாடல்கள் கண்டறியப்பட்டன</string>
   <string name="morphe_music_open_music_links_not_found">YouTube Music-இல் கண்டறியப்படவில்லை</string>
   <string name="morphe_music_open_music_links_no_link">Spotify, Apple Music அல்லது Deezer இணைப்புகள் எதுவும் கண்டறியப்படவில்லை</string>
   <string name="morphe_music_background_audio_video_search_title">பின்னணியில் தேடு</string>

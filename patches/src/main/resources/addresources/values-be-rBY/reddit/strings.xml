@@ -377,6 +377,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Адключаць прагартванне дэталяў поста</string>
   <string name="morphe_disable_post_detail_swipe_summary">Прагартванне ўбак у посце больш не адкрывае наступны або папярэдні пост</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Паказваць тэкст паста ў стужцы</string>
+  <string name="morphe_show_post_text_in_feed_summary">Паказвае тэкст пастоў з выявамі, галерэямі і відэа пад медыяфайламі ў стужках</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Радкі тэксту паста</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Максімальная колькасць радкоў тэксту паста, якія паказваюцца пад медыяфайламі</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Пошук схаваных профіляў</string>
   <string name="morphe_search_hidden_profiles_summary">Дае магчымасць пошуку па профілях знаходзіць пасты профіляў, якія схавалі свае пасты або каментары</string>
@@ -557,7 +562,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Запамятоўваць згорнутыя каментары</string>
   <string name="morphe_remember_collapsed_comments_summary">Каментары, якія вы згортнулі, застануць згорнутымі пры паўторным адкрыцці публікацыі</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Дазволіць спампоўваць відэа</string>
+  <string name="morphe_allow_video_downloads_summary">Паказваць кнопку \"Спампаваць\" для відэа, для якіх Reddit не прапануе спампоўкі, напрыклад, для відэа ў некаторых сабрэдзітах і відэа ў каментарыях</string>
   <string name="morphe_download_all_dialog_message">Захаваць толькі гэты элемент ці ўсе элементы ў галерэі?</string>
   <string name="morphe_download_all_all">Усе %s</string>
   <string name="morphe_download_all_done">%s элементаў захавана</string>
@@ -567,7 +574,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">Захавана %1$s з %2$s элементаў</string>
   <string name="morphe_download_all_started">Спампоўванне %s элементаў</string>
   <string name="morphe_download_all_this_one">Гэты</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Месца загрузкі</string>
   <string name="morphe_download_location_account_anonymous">Анонім (выхад з уліковага запісу або рэжым інкогніто)</string>
   <string name="morphe_download_location_account_current">%s (бягучы)</string>
@@ -676,7 +682,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">Абнавіце стужку, каб прымяніць змены</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">напрыклад, зрабіць ніжнюю панэль празрыстай, спыніць аўтазапуск відэа</string>
-  <string name="morphe_settings_assistant_offtopic_note">Я знаходжу толькі налады для налады і мадыфікацыі праграмы %1$s. Паспрабуйце нешта накшталт \"схаваць рэкламныя пасты\" або \"зрабіць панэль празрыстай\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Я знаходжу толькі налады для налады і мадыфікацыі праграмы %1$s. Паспрабуйце што-небудзь накшталт \"схаваць рэкламныя пасты\" або \"зрабіць панэль празрыстай\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Адкрывае рэдактар: перацягвайце кнопкі, каб змяніць іх парадность, націсніце \"Выдаліць\", каб схаваць кнопку, выкарыстоўвайце \"Дадаць\", каб вернуць Пошук, Чат, Стварыць або Уваходныя, або дадаць спасылку на супольнасць. Перазапусціце Reddit пасля захавання.</string>
   <string name="morphe_finer_text_size_ai_hint">Адкрывае паўсувак памераў тэксту Reddit з больш дакладнымі крокамі ад 85% да 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Цёмны рэжым</string>

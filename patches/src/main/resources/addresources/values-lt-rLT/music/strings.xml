@@ -268,6 +268,15 @@ Pristabdžius crossfade norint žiūrėti muzikinį vaizdo įrašą, kai kurie v
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Išjungti automatiniustekstus</string>
   <string name="morphe_music_disable_auto_captions_summary">Pradėjus grotą vaizdo įrašą, tekstai nebus įjungti automatiškai, įskaitant ir intuos tekstus, kuriuos vaizdo įrašas įjungia pagal nutirstus nustatymus</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">Gradiento efektai</string>
+  <string name="morphe_music_gradient_effects_screen_summary">Išjungia gradiento fonus programėlėje, „Pradžia“ skirtuvene ir antraštėse</string>
+  <string name="morphe_music_disable_player_background_gradient_title">Išjungti grosėjo fono gradientą</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">Grosėjo fonu tampa programėlės fono spalva, o ne albumo viršelio spalvų gradientas</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">Išjungti „Pradžios“ skirtuvenio gradientą</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">Spalvotas gradientas „Pradžios“ skirtuvenio viršuje yra paslėptas</string>
+  <string name="morphe_music_disable_header_gradient_title">Išjungti grosčių sąrašo ir albumo antraštės gradientą</string>
+  <string name="morphe_music_disable_header_gradient_summary">Slepiu bluruoti dirbiniai ir gradientas už grožio sąrašo bei albumų antraštes</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">Išjungti garso primalėjimą</string>
   <string name="morphe_music_disable_audio_ducking_summary">Garsas nepamažinamas, kai kita programėlė groja trumpą garsą, pavyzdžiui, pranešimą</string>
@@ -415,6 +424,10 @@ Pristabdžius crossfade norint žiūrėti muzikinį vaizdo įrašą, kai kurie v
   <string name="morphe_music_navigation_bar_glass_summary">Rodo naršymo juostą kaip plauviančią, apvalintą, permatogią kapsulę</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Stiklo navigacijos juostos dydis ir stilius</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Sureguliuokite stiklo navigacijos juostos aukštį, plotį, mygtukų atstumą, skaidrumą ir kraštų ryškumą su peržiūra. Mygtukai, kurie netelpa į ekrano plotį, yra paslėpti</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">Pilno pločio stiklinė naršymo juosta</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">Ištampo stiklinę naršymo juostą iki jos dydžio nustatymo pločio, tokio pat pločio kaip miniplayeris 100% nustatymu, taip pat su keliais mygtukais</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">Apvalio stiklinė naršymo juosta</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">Suteikia stiklinės navigacijos juostai apvalius galus, o ne kampus, kaip stiklinė mažoji programėlė</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Stiklo dulnumas</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">Kiek yra išblužuotas puslapis už stiklinės navigacijos juostos (\"Android 12\" ir vėlesnės versijos). Nustatant 0, puslapis matomas ryškiai, o prieš \"Android 12\" puslapis yra padengtas</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Šviesus stiklas</string>
@@ -515,6 +528,27 @@ Pristabdžius crossfade norint žiūrėti muzikinį vaizdo įrašą, kai kurie v
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling automatiškai sinchronizuoja jūsų „YouTube Music“ naudojimą su „Last.fm“ arba „ListenBrainz“ profiliu
 
 Kad scrobbling būtų sinchronizuojamas foninio atkūrimo metu, įsitikinkite, kad „YouTube Music“ programėlės baterijos naudojimas nustatytas kaip „Neribojamas“"</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Rodo dainą, kurios klausotės, jūsų „Discord“ vartotojo profilio būsenoje</string>
+  <string name="morphe_discord_rpc_about_summary">"„Discord Rich Presence“ rodo grojamą takelį jūsų „Discord“ profilyje
+
+Jei šiame įrenginyje yra įdiegta „Discord“ programėlė, takelis bus rodomas paskyroje, kurioje prisijungta. Kitaip, prisijunkite prie savo „Discord“ paskyros
+
+Jei takelis nėra rodomas, „Discord“ privatumo nustatymuose įjunkite „Share your detected activities with others“ (dalintis aptikta veikla su kitais)
+
+Kad funkcija veiktų grojant fone, „YouTube Music“ baterijos naudojimą nustatykite kaip „Unrestricted“ (be apribojimų)"</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Atlikėjas</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Dainos pavadinimas</string>
+  <string name="morphe_discord_rpc_button_label_summary">Mygtuko, kuris atidaro takelį, tekstas</string>
+  <string name="morphe_discord_rpc_details_template_summary">Vietininkai: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Pašalinti takelį iš profilio, kai grojimas yra sustabdytas</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Valyti metaduomenis</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Pašalinti nereikalingą informaciją, pavyzdžiui, „Official Video“, „Remastered“ ir „- Topic“</string>
+  <string name="morphe_discord_rpc_show_album_title">Rodyti albumo pavadinimą</string>
+  <string name="morphe_discord_rpc_show_album_summary">Rodyti albumo pavadinimą kartu su viršeliu</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Rodyti mygtuką, kuris atidaro takinį „YouTube Music“</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Rodyti praėjusią ir likusią takinio laiką</string>
+  <string name="morphe_discord_rpc_state_template_summary">Vietininkai: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Praleisti takelių, kurių atlikėjus bendruomenė pažymėjo kaip DI</string>
@@ -1159,49 +1193,18 @@ Dainų tekstai ateina iš trečiųjų paslaugų, kurios nėra susijusios su Morp
   <string name="morphe_music_crossfade_setup_dialog_potoken">Kol įjungta funkcija \"Spoof video streams\", išorinis PoToken tiekėjas (PotHelper) nėra naudojamas.</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Konfiguruoti kryžminį išnykimą</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Kryžminiam išnykimui reikia „Spoof video streams“ pataiso. Pakartokite programėlės pataisymą, įtraukdami ją.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">Rodo dainą, kurios klausotės, jūsų „Discord“ vartotojo profilio būsenoje</string>
-  <string name="morphe_music_discord_rpc_about_summary">"\"Discord Rich Presence\" jūsų \"Discord\" profilyje rodo grojamą takelį
-
-Jei šioje įrenginyje yra įdiegta \"Discord\" programėlė, takelis bus rodomas tų paskyrų, kuriose prisijungta. Kitaip, prisijunkite prie savo \"Discord\" paskyros
-
-Jei takelis nėra rodomas, \"Discord\" privatumo nustatymuose įjunkite funkciją \"Share your detected activities with others\"
-
-Norėdami, kad funkcija veiktų grojant fone, \"YouTube Music\" baterijos naudojimą nustatykite kaip \"Unrestricted\""</string>
-  <string name="morphe_music_discord_rpc_account_title">\"Discord\" paskyra</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">Nepavyko prisijungti prie \"Discord\": %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Nepavyko prisijungti prie \"Discord\", nes nėra įdiegto naršyklės</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Tai nereikia, šio įrenginio \"Discord\" programėlė rodo takelį. Vis tiek palieskite, kad prisijungtumėte</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">Prisijungta kaip %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Neprisijungta. Palieskite, kad prisijungtumėte</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">Veiklos pavadinimas</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Atlikėjas</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Dainos pavadinimas</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Mygtuko etiketė</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Mygtuko tekstas, atidarantis takelį</string>
-  <string name="morphe_music_discord_rpc_details_template_title">Pirma eilutė</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Vietininkai: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Rodyti</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Įjungti „Discord Rich Presence“</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Slėpti sustabdymo metu</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Pašalinti takinį iš savo profilio, kai grojimas yra sustabdytas</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Valyti metaduomenis</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Pašalinti nereikalingą informaciją, pavyzdžiui, „Official Video“, „Remastered“ ir „- Topic“</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Rodyti albumo pavadinimą</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Rodyti albumo pavadinimą kartu su viršeliu</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Rodyti mygtuką</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Rodyti mygtuką, kuris atidaro takinį „YouTube Music“</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Rodyti laiką</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Rodyti praėjusį ir likusį takinio laiką</string>
-  <string name="morphe_music_discord_rpc_state_template_title">Antra eilutė</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Vietininkai: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Tekstas</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Sklandžiai animuoti sinchronizuotus žodžius</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Kiekvienas žodis dainuojamas švelniau pabrėžiamas, šviečia ir šiek tiek pakilęs. Išjunkite, kad sutaupytumėte akumuliatoriaus energijos arba norėdami gauti ryškesnį užpildymą lėtesniuose įrenginiuose</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Leistiį YouTube Music</string>
   <string name="morphe_music_open_music_links_searching">Ieškoma YouTube Music</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">Galima atsistumti tik pirmąsias %1$d iš %2$d grosio dainų</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">Užkrauta %1$d iš %2$d dainų</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">Grosis užkrautas: rasta %1$d iš %2$d dainų</string>
   <string name="morphe_music_open_music_links_not_found">YouTube Music rasta nebuvo</string>
   <string name="morphe_music_open_music_links_no_link">Spotify, Apple Music arba Deezer nuorodų nerasta</string>
   <string name="morphe_music_background_audio_video_search_title">Ieškoti fone</string>
