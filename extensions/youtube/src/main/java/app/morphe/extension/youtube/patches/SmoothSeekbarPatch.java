@@ -20,6 +20,7 @@ import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.youtube.patches.ForceAnimationsPatch.AnimationsMode;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.VideoState;
 
@@ -196,6 +197,13 @@ public final class SmoothSeekbarPatch {
 
     private SmoothSeekbarPatch() {}
 
+    /**
+     * The seekbar moves continuously as an animation of the app, unless the animations are forced off.
+     */
+    private static boolean isEnabled() {
+        return Settings.FORCE_ANIMATIONS.get() != AnimationsMode.ALWAYS_OFF;
+    }
+
     private static void drawSeekbarsAgain() {
         for (View seekbar : seekbars.keySet()) {
             seekbar.invalidate();
@@ -219,7 +227,7 @@ public final class SmoothSeekbarPatch {
      */
     public static Rect getBufferedRect(View seekbar, Rect buffered) {
         try {
-            if (!Settings.SMOOTH_SEEKBAR.get()) {
+            if (!isEnabled()) {
                 return buffered;
             }
 
@@ -257,7 +265,7 @@ public final class SmoothSeekbarPatch {
      */
     public static void setPlayedRect(View seekbar, Rect played) {
         try {
-            if (!Settings.SMOOTH_SEEKBAR.get()) {
+            if (!isEnabled()) {
                 return;
             }
 
@@ -279,7 +287,7 @@ public final class SmoothSeekbarPatch {
      */
     public static void onSeek(Enum<?> source) {
         try {
-            if (!Settings.SMOOTH_SEEKBAR.get() || !TRANSITION_SEEK_SOURCES.contains(source.name())) {
+            if (!isEnabled() || !TRANSITION_SEEK_SOURCES.contains(source.name())) {
                 return;
             }
 
@@ -300,7 +308,7 @@ public final class SmoothSeekbarPatch {
      */
     public static void onSeekbarDraw(View seekbar) {
         try {
-            if (!Settings.SMOOTH_SEEKBAR.get()) {
+            if (!isEnabled()) {
                 return;
             }
 
@@ -377,7 +385,7 @@ public final class SmoothSeekbarPatch {
      */
     public static int getThumbX(View seekbar, int thumbX) {
         try {
-            if (Settings.SMOOTH_SEEKBAR.get()) {
+            if (isEnabled()) {
                 SeekbarProgress progress = seekbars.get(seekbar);
                 if (progress != null && progress.thumbAtPlayedTime && thumbX == progress.playedThumbX
                         && !((ProgressBar) seekbar).patch_isThumbDragged()) {
