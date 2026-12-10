@@ -661,7 +661,7 @@ public final class MusicGlassMiniplayer {
                 ? (contentWidth - drawableWidth) / 2f
                 : 0f);
 
-        final float targetEndRoom = Math.max(0f, artworkPadding - iconInset);
+        final float targetEndRoom = artworkPadding - iconInset - Dim.dp(4);
         final float targetOuterEnd = rtl ? cardEnd + targetEndRoom : cardEnd - targetEndRoom;
         return targetOuterEnd - unshiftedOuterEnd;
     }
