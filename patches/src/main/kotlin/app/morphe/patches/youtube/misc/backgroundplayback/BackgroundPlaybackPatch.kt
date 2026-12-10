@@ -250,7 +250,7 @@ val backgroundPlaybackPatch = patch(
 
                     addInstructions(
                         0,
-                        "invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->" +
+                        "invoke-static { p0, p1 }, $EXTENSION_CLASS->" +
                                 "setPlayerLoadRequest(Ljava/lang/Object;Ljava/lang/Object;)V"
                     )
                 }

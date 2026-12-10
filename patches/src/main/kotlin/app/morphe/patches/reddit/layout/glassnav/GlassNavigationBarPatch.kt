@@ -11,7 +11,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
@@ -102,7 +101,7 @@ val glassNavigationBarPatch = patch(
                 addInstructions(
                     modifierIndex,
                     """
-                        invoke-static/range { v$modifierRegister .. v$modifierRegister }, $EXTENSION_CLASS->getRailModifier($MODIFIER_INTERFACE)Ljava/lang/Object;
+                        invoke-static { v$modifierRegister }, $EXTENSION_CLASS->getRailModifier($MODIFIER_INTERFACE)Ljava/lang/Object;
                         move-result-object v$modifierRegister
                         check-cast v$modifierRegister, $modifierType
                     """
@@ -113,7 +112,7 @@ val glassNavigationBarPatch = patch(
 
                 addInstruction(
                     heightIndex,
-                    "invoke-static/range { v$heightRegister .. v$heightRegister }, " +
+                    "invoke-static { v$heightRegister }, " +
                         "$EXTENSION_CLASS->setRailHeight(F)V"
                 )
             }
@@ -126,7 +125,7 @@ val glassNavigationBarPatch = patch(
 
                 replaceInstruction(
                     index,
-                    "invoke-static/range { v$register .. v$register }, " +
+                    "invoke-static { v$register }, " +
                         "$EXTENSION_CLASS->getRailBackground($NEUTRAL_COLORS_INTERFACE)J"
                 )
             }
@@ -162,10 +161,10 @@ val glassNavigationBarPatch = patch(
                 addInstructions(
                     surfaceIndex,
                     """
-                        invoke-static/range { v$modifierRegister .. v$modifierRegister }, $EXTENSION_CLASS->getBarModifier($MODIFIER_INTERFACE)Ljava/lang/Object;
+                        invoke-static { v$modifierRegister }, $EXTENSION_CLASS->getBarModifier($MODIFIER_INTERFACE)Ljava/lang/Object;
                         move-result-object v$modifierRegister
                         check-cast v$modifierRegister, $modifierType
-                        invoke-static/range { v$elevationRegister .. v$elevationRegister }, $EXTENSION_CLASS->getBarElevation(F)F
+                        invoke-static { v$elevationRegister }, $EXTENSION_CLASS->getBarElevation(F)F
                         move-result v$elevationRegister
                         invoke-static/range { v$colorRegister .. v${colorRegister + 1} }, $EXTENSION_CLASS->getBarColor(J)J
                         move-result-wide v$colorRegister
@@ -178,7 +177,7 @@ val glassNavigationBarPatch = patch(
                 addInstructions(
                     drawIndex,
                     """
-                        invoke-static/range { v$drawRegister .. v$drawRegister }, $EXTENSION_CLASS->getBarDraw(Lkotlin/jvm/functions/Function1;)Lkotlin/jvm/functions/Function1;
+                        invoke-static { v$drawRegister }, $EXTENSION_CLASS->getBarDraw(Lkotlin/jvm/functions/Function1;)Lkotlin/jvm/functions/Function1;
                         move-result-object v$drawRegister
                     """
                 )
@@ -196,7 +195,7 @@ val glassNavigationBarPatch = patch(
                 it.method.addInstructions(
                     moveResultMatch.index + 1,
                     """
-                        invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->getBarRowModifier($MODIFIER_INTERFACE)Ljava/lang/Object;
+                        invoke-static { v$register }, $EXTENSION_CLASS->getBarRowModifier($MODIFIER_INTERFACE)Ljava/lang/Object;
                         move-result-object v$register
                         check-cast v$register, ${heightCallMatch.methodReference.returnType}
                     """
@@ -214,7 +213,7 @@ val glassNavigationBarPatch = patch(
                 addInstructions(
                     index + 1,
                     """
-                        invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->getBarRowHeight(F)F
+                        invoke-static { v$register }, $EXTENSION_CLASS->getBarRowHeight(F)F
                         move-result v$register
                     """
                 )
@@ -270,7 +269,7 @@ val glassNavigationBarPatch = patch(
             CreateChatButtonFingerprint.method.addInstructions(
                 0,
                 """
-                    invoke-static/range { p1 .. p2 }, $EXTENSION_CLASS->getCreateChatButtonModifier(${MODIFIER_INTERFACE}Ljava/lang/Object;)Ljava/lang/Object;
+                    invoke-static { p1, p2 }, $EXTENSION_CLASS->getCreateChatButtonModifier(${MODIFIER_INTERFACE}Ljava/lang/Object;)Ljava/lang/Object;
                     move-result-object p1
                     check-cast p1, $modifierType
                 """
@@ -284,7 +283,7 @@ val glassNavigationBarPatch = patch(
 
                 it.method.addInstruction(
                     checkCastMatch.index + 1,
-                    "invoke-static/range { v$screenRegister .. v$screenRegister }, " +
+                    "invoke-static { v$screenRegister }, " +
                             "$EXTENSION_CLASS->setComposingScreen(Ljava/lang/Object;)V"
                 )
             }
@@ -315,7 +314,7 @@ val glassNavigationBarPatch = patch(
                 addInstructions(
                     index,
                     """
-                        invoke-static/range { v$modifierRegister .. v$modifierRegister }, $EXTENSION_CLASS->getStaticBarModifier($MODIFIER_INTERFACE)Ljava/lang/Object;
+                        invoke-static { v$modifierRegister }, $EXTENSION_CLASS->getStaticBarModifier($MODIFIER_INTERFACE)Ljava/lang/Object;
                         move-result-object v$modifierRegister
                         check-cast v$modifierRegister, $modifierType
                     """
@@ -353,7 +352,7 @@ val glassNavigationBarPatch = patch(
                 addInstructions(
                     spaceIndex + 1,
                     """
-                        invoke-static/range { v$spaceRegister .. v$spaceRegister }, $EXTENSION_CLASS->getBarButtonTopSpace(F)F
+                        invoke-static { v$spaceRegister }, $EXTENSION_CLASS->getBarButtonTopSpace(F)F
                         move-result v$spaceRegister
                     """
                 )
@@ -366,7 +365,7 @@ val glassNavigationBarPatch = patch(
                 addInstructions(
                     contentIndex + 1,
                     """
-                        invoke-static/range { v$contentRegister .. v$contentRegister }, $EXTENSION_CLASS->getBarButtonContentModifier($MODIFIER_INTERFACE)Ljava/lang/Object;
+                        invoke-static { v$contentRegister }, $EXTENSION_CLASS->getBarButtonContentModifier($MODIFIER_INTERFACE)Ljava/lang/Object;
                         move-result-object v$contentRegister
                         check-cast v$contentRegister, $modifierType
                     """
@@ -375,7 +374,7 @@ val glassNavigationBarPatch = patch(
                 addInstructions(
                     0,
                     """
-                        invoke-static/range { p3 .. p4 }, $EXTENSION_CLASS->getBarButtonModifier(Z$MODIFIER_INTERFACE)Ljava/lang/Object;
+                        invoke-static { p3, p4 }, $EXTENSION_CLASS->getBarButtonModifier(Z$MODIFIER_INTERFACE)Ljava/lang/Object;
                         move-result-object p4
                         check-cast p4, $modifierType
                     """
@@ -398,7 +397,7 @@ val glassNavigationBarPatch = patch(
                         addInstructionsAtControlFlowLabel(
                             index,
                             """
-                                invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->$hookMethod($MODIFIER_INTERFACE)Ljava/lang/Object;
+                                invoke-static { v$register }, $EXTENSION_CLASS->$hookMethod($MODIFIER_INTERFACE)Ljava/lang/Object;
                                 move-result-object v$register
                                 check-cast v$register, $modifierType
                             """
@@ -423,14 +422,14 @@ val glassNavigationBarPatch = patch(
                     // Tabs in top bar.
                     addInstruction(
                         fieldMatch.index + 1,
-                        "invoke-static/range { v$composerRegister .. v$composerRegister }, " +
+                        "invoke-static { v$composerRegister }, " +
                             "$TOP_TABS_EXTENSION_CLASS->composeTabsInRow(Ljava/lang/Object;)V"
                     )
 
                     addInstructionsAtControlFlowLabel(
                         fieldMatch.index,
                         """
-                            invoke-static/range { v$clickRegister .. v$clickRegister }, $EXTENSION_CLASS->getSearchFieldClick(Lkotlin/jvm/functions/Function0;)Lkotlin/jvm/functions/Function0;
+                            invoke-static { v$clickRegister }, $EXTENSION_CLASS->getSearchFieldClick(Lkotlin/jvm/functions/Function0;)Lkotlin/jvm/functions/Function0;
                             move-result-object v$clickRegister
                         """
                     )
@@ -464,12 +463,12 @@ val glassNavigationBarPatch = patch(
 
             ScreenAttachFingerprint.method.addInstruction(
                 0,
-                "invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->onScreenAttached(Ljava/lang/Object;Landroid/view/View;)V"
+                "invoke-static { p0, p1 }, $EXTENSION_CLASS->onScreenAttached(Ljava/lang/Object;Landroid/view/View;)V"
             )
 
             ScreenDetachFingerprint.method.addInstruction(
                 0,
-                "invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->onScreenDetached(Ljava/lang/Object;Landroid/view/View;)V"
+                "invoke-static { p0, p1 }, $EXTENSION_CLASS->onScreenDetached(Ljava/lang/Object;Landroid/view/View;)V"
             )
 
             // Tabs in top bar.
@@ -481,14 +480,14 @@ val glassNavigationBarPatch = patch(
 
                 addInstructionsAtControlFlowLabel(
                     tabRowCallMatch.index,
-                    "invoke-static/range { v$pagerRegister .. v$pagerRegister }, " +
+                    "invoke-static { v$pagerRegister }, " +
                         "$TOP_TABS_EXTENSION_CLASS->setTabBarPager(Ljava/lang/Object;)V"
                 )
 
                 addInstructions(
                     0,
                     """
-                        invoke-static/range { p3 .. p3 }, $TOP_TABS_EXTENSION_CLASS->spreadTabsEvenly(Z)Z
+                        invoke-static { p3 }, $TOP_TABS_EXTENSION_CLASS->spreadTabsEvenly(Z)Z
                         move-result p3
                     """
                 )
@@ -502,7 +501,7 @@ val glassNavigationBarPatch = patch(
                 it.method.addInstructions(
                     moveResultMatch.index + 1,
                     """
-                        invoke-static/range { v$heightRegister .. v$heightRegister }, $TOP_TABS_EXTENSION_CLASS->getTabBarHeight(F)F
+                        invoke-static { v$heightRegister }, $TOP_TABS_EXTENSION_CLASS->getTabBarHeight(F)F
                         move-result v$heightRegister
                     """
                 )
@@ -511,7 +510,7 @@ val glassNavigationBarPatch = patch(
             HomeTabBarWrapperFingerprint.method.addInstructions(
                 0,
                 """
-                    invoke-static/range { p3 .. p3 }, $TOP_TABS_EXTENSION_CLASS->getTabBarModifier($MODIFIER_INTERFACE)Ljava/lang/Object;
+                    invoke-static { p3 }, $TOP_TABS_EXTENSION_CLASS->getTabBarModifier($MODIFIER_INTERFACE)Ljava/lang/Object;
                     move-result-object p3
                     check-cast p3, $modifierType
                 """
@@ -534,11 +533,6 @@ val glassNavigationBarPatch = patch(
                     val indicatorMatch = match.instructionMatches[1]
                     val modifierRegister = indicatorMatch.instruction.registersUsed[2]
 
-                    // The registers are not next to each other, so invoke-static/range cannot be used.
-                    if (maxOf(pagerRegister, modifierRegister) > 15) {
-                        throw PatchException("Register above v15: v$pagerRegister, v$modifierRegister")
-                    }
-
                     addInstructionsAtControlFlowLabel(
                         indicatorMatch.index,
                         """
@@ -558,7 +552,7 @@ val glassNavigationBarPatch = patch(
                     addInstructions(
                         moveResultMatch.index + 1,
                         """
-                            invoke-static/range { v$heightRegister .. v$heightRegister }, $TOP_TABS_EXTENSION_CLASS->getHeaderHeight(F)F
+                            invoke-static { v$heightRegister }, $TOP_TABS_EXTENSION_CLASS->getHeaderHeight(F)F
                             move-result v$heightRegister
                         """
                     )
@@ -574,7 +568,7 @@ val glassNavigationBarPatch = patch(
                     addInstructionsAtControlFlowLabel(
                         itemMatch.index,
                         """
-                            invoke-static/range { v$modifierRegister .. v$modifierRegister }, $TOP_TABS_EXTENSION_CLASS->getTabModifier($MODIFIER_INTERFACE)Ljava/lang/Object;
+                            invoke-static { v$modifierRegister }, $TOP_TABS_EXTENSION_CLASS->getTabModifier($MODIFIER_INTERFACE)Ljava/lang/Object;
                             move-result-object v$modifierRegister
                             check-cast v$modifierRegister, $modifierType
                         """
@@ -586,7 +580,7 @@ val glassNavigationBarPatch = patch(
                     addInstructionsAtControlFlowLabel(
                         paddingMatch.index,
                         """
-                            invoke-static/range { v$topRegister .. v$topRegister }, $TOP_TABS_EXTENSION_CLASS->getTabTopPadding(F)F
+                            invoke-static { v$topRegister }, $TOP_TABS_EXTENSION_CLASS->getTabTopPadding(F)F
                             move-result v$topRegister
                         """
                     )
@@ -614,7 +608,7 @@ val glassNavigationBarPatch = patch(
                             move-result-wide v$fontSizeRegister
                             invoke-static/range { v$lineHeightRegister .. v${lineHeightRegister + 1} }, $TOP_TABS_EXTENSION_CLASS->getLabelLineHeight(J)J
                             move-result-wide v$lineHeightRegister
-                            invoke-static/range { v$defaultMaskRegister .. v$defaultMaskRegister }, $TOP_TABS_EXTENSION_CLASS->getLabelDefaultMask(I)I
+                            invoke-static { v$defaultMaskRegister }, $TOP_TABS_EXTENSION_CLASS->getLabelDefaultMask(I)I
                             move-result v$defaultMaskRegister
                         """
                     )
@@ -800,7 +794,7 @@ val glassNavigationBarPatch = patch(
                     addInstructions(
                         spacerMatch.index + indexShift + 1,
                         """
-                            invoke-static/range { v$spacerRegister .. v$spacerRegister }, $EXTENSION_CLASS->getBarLabelSpacer($MODIFIER_INTERFACE)Ljava/lang/Object;
+                            invoke-static { v$spacerRegister }, $EXTENSION_CLASS->getBarLabelSpacer($MODIFIER_INTERFACE)Ljava/lang/Object;
                             move-result-object v$spacerRegister
                             check-cast v$spacerRegister, $modifierType
                         """
@@ -813,7 +807,7 @@ val glassNavigationBarPatch = patch(
                         policyMatch.index + indexShift + 1,
                         """
                             move-object/from16 p2, v$policyRegister
-                            invoke-static/range { p2 .. p3 }, $EXTENSION_CLASS->getBarButtonPolicy($COLUMN_POLICY_INTERFACE${"Z"})Ljava/lang/Object;
+                            invoke-static { p2, p3 }, $EXTENSION_CLASS->getBarButtonPolicy($COLUMN_POLICY_INTERFACE${"Z"})Ljava/lang/Object;
                             move-result-object v$policyRegister
                         """
                     )

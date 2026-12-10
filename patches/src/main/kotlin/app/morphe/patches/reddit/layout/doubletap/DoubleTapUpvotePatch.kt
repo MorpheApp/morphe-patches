@@ -98,7 +98,7 @@ val doubleTapUpvotePatch = patch(
                 ScoreBarConstructorFingerprint.match(this).let {
                     it.method.addInstructionsAtControlFlowLabel(
                         it.instructionMatches[1].index,
-                        "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onScoreBarCreated($SCORE_BAR_INTERFACE)V"
+                        "invoke-static { p0 }, $EXTENSION_CLASS->onScoreBarCreated($SCORE_BAR_INTERFACE)V"
                     )
                 }
             }
@@ -116,7 +116,7 @@ val doubleTapUpvotePatch = patch(
                 addInstructions(
                     index,
                     """
-                        invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->wrapOnEvent(Lkotlin/jvm/functions/Function1;)Lkotlin/jvm/functions/Function1;
+                        invoke-static { v$register }, $EXTENSION_CLASS->wrapOnEvent(Lkotlin/jvm/functions/Function1;)Lkotlin/jvm/functions/Function1;
                         move-result-object v$register
                     """
                 )
@@ -171,7 +171,7 @@ val doubleTapUpvotePatch = patch(
         // so the second tap is found from the touch events.
         ComposeDispatchTouchEventFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->onComposeTouchEvent(Landroid/view/View;Landroid/view/MotionEvent;)V"
+            "invoke-static { p0, p1 }, $EXTENSION_CLASS->onComposeTouchEvent(Landroid/view/View;Landroid/view/MotionEvent;)V"
         )
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)

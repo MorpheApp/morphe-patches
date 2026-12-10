@@ -48,7 +48,7 @@ val hideTrendingShelvesPatch = patch(
                 addInstructions(
                     index,
                     """
-                        invoke-virtual/range { p0 .. p0 }, $languageMethod
+                        invoke-virtual { p0 }, $languageMethod
                         move-result-object t0
                         invoke-static { t0 }, $EXTENSION_CLASS->setContentLanguages(Ljava/util/List;)V
                     """
@@ -82,7 +82,7 @@ val hideTrendingShelvesPatch = patch(
         SearchSectionHeaderFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->$targetMethod($targetParam)Z
+                invoke-static { p0 }, $EXTENSION_CLASS->$targetMethod($targetParam)Z
                 move-result v0
                 if-eqz v0, :ignore
                 return-void

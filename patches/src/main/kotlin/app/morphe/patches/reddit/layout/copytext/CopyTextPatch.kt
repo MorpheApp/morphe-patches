@@ -73,18 +73,16 @@ val copyTextPatch = patch(
         fun selectionContainerSmali(paramTypes: List<String>, createContentMethod: String): String {
             val composerRegister = "p${paramTypes.indexOf(composerType)}"
 
-            // Parameter registers can be above v15, which is why range invokes and
-            // move-object/from16 are used.
             val packArguments = buildString {
                 paramTypes.forEachIndexed { index, type ->
                     appendLine("const/16 v1, $index")
                     when (type) {
                         "Z" -> appendLine(
-                            "invoke-static/range { p$index .. p$index }, " +
+                            "invoke-static { p$index }, " +
                                 "Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;"
                         )
                         "I" -> appendLine(
-                            "invoke-static/range { p$index .. p$index }, " +
+                            "invoke-static { p$index }, " +
                                 "Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;"
                         )
                         "J", "D", "F", "B", "S", "C" ->
@@ -106,15 +104,13 @@ val copyTextPatch = patch(
                 move-result-object v1
                 check-cast v1, $blockType
                 const v2, $SELECTION_CONTENT_LAMBDA_KEY
-                move-object/from16 v3, $composerRegister
-                invoke-static { v2, v1, v3 }, $composableLambdaMethod
+                invoke-static { v2, v1, $composerRegister }, $composableLambdaMethod
                 move-result-object v1
 
                 const/16 v0, 48
                 const/4 v2, 0x1
-                move-object/from16 v3, $composerRegister
                 const/4 v4, 0x0
-                invoke-static { v0, v2, v3, v4, v1 }, $selectionContainerMethod
+                invoke-static { v0, v2, $composerRegister, v4, v1 }, $selectionContainerMethod
                 return-void
             """
         }
@@ -149,14 +145,14 @@ val copyTextPatch = patch(
                         "Z" -> appendLine(
                             """
                                 check-cast v$index, Ljava/lang/Boolean;
-                                invoke-virtual/range { v$index .. v$index }, Ljava/lang/Boolean;->booleanValue()Z
+                                invoke-virtual { v$index }, Ljava/lang/Boolean;->booleanValue()Z
                                 move-result v$index
                             """
                         )
                         "I" -> appendLine(
                             """
                                 check-cast v$index, Ljava/lang/Integer;
-                                invoke-virtual/range { v$index .. v$index }, Ljava/lang/Integer;->intValue()I
+                                invoke-virtual { v$index }, Ljava/lang/Integer;->intValue()I
                                 move-result v$index
                             """
                         )
@@ -261,7 +257,7 @@ val copyTextPatch = patch(
                 addInstructions(
                     branchIndex,
                     """
-                        invoke-static/range { v$collapsedRegister .. v$collapsedRegister }, $EXTENSION_CLASS->shouldBlockCommentCollapse(Z)Z
+                        invoke-static { v$collapsedRegister }, $EXTENSION_CLASS->shouldBlockCommentCollapse(Z)Z
                         move-result t0
                         if-eqz t0, :morphe_collapse_allowed
                         sget-object t0, $unitField
@@ -292,7 +288,7 @@ val copyTextPatch = patch(
                 addInstructions(
                     index + 1,
                     """
-                        invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->adjustSelectionTapSlop(F)F
+                        invoke-static { v$register }, $EXTENSION_CLASS->adjustSelectionTapSlop(F)F
                         move-result v$register
                     """
                 )
@@ -326,7 +322,7 @@ val copyTextPatch = patch(
 
         ComposeDispatchTouchEventFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->onComposeTouchEvent(Landroid/view/MotionEvent;)V"
+            "invoke-static { p1 }, $EXTENSION_CLASS->onComposeTouchEvent(Landroid/view/MotionEvent;)V"
         )
 
         FocusClearFingerprint.method.addInstructions(

@@ -61,7 +61,7 @@ internal val customFeedsListPatch = patch {
 
             fingerprint.method.addInstructions(
                 listingMatch.index + 1,
-                "invoke-static/range { v$feedsRegister .. v$feedsRegister }, " +
+                "invoke-static { v$feedsRegister }, " +
                         "$EXTENSION_CUSTOM_FEED_CLASS->$extensionMethod(Ljava/util/List;)V"
             )
         }

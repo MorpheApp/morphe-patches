@@ -94,7 +94,7 @@ internal fun hookCurrentAccountProvider(
         // does not establish which provider is active. attach() never calls back into the provider.
         currentMatch.method.addInstructions(
             0,
-            "invoke-static/range {p0 .. p0}, $attach($source)V",
+            "invoke-static { p0 }, $attach($source)V",
         )
     }
 }

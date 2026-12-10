@@ -108,7 +108,7 @@ val seekbarThumbnailPreviewPatch = patch(
 
         SeekbarOnDrawFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->" +
+            "invoke-static { p0 }, $EXTENSION_CLASS->" +
                     "setSeekbarRectangle(Landroid/view/View;)V"
         )
 

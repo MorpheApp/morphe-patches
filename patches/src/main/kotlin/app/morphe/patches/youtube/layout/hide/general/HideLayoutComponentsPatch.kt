@@ -631,10 +631,10 @@ val hideLayoutComponentsPatch = patch(
                 addInstructionsAtControlFlowLabel(
                     insertIndex,
                     """
-                        invoke-static/range { p3 .. p3 }, $LAYOUT_COMPONENTS_FILTER->filterMixPlaylists([B)Z
+                        invoke-static { p3 }, $LAYOUT_COMPONENTS_FILTER->filterMixPlaylists([B)Z
                         move-result t0
                         if-eqz t0, :show
-                        invoke-static/range { p2 .. p2 }, $LITHO_FILTER_EXTENSION_CLASS->removeFilteredElementListItem($EXTENSION_CONTEXT_INTERFACE)V
+                        invoke-static { p2 }, $LITHO_FILTER_EXTENSION_CLASS->removeFilteredElementListItem($EXTENSION_CONTEXT_INTERFACE)V
                         move-object/from16 v$returnEmptyComponentRegister, p1   # Required for 19.47
                         goto :return_empty_component
                         :show
@@ -703,7 +703,7 @@ val hideLayoutComponentsPatch = patch(
                 findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
                     addInstructionsAtControlFlowLabel(
                         index,
-                        "invoke-direct/range { p0 .. p0 }, $helperMethod"
+                        "invoke-direct { p0 }, $helperMethod"
                     )
                 }
             }
@@ -1183,7 +1183,7 @@ val hideLayoutComponentsPatch = patch(
 
                 addInstruction(
                     0,
-                    "invoke-direct/range { p0 .. p1 }, $helperMethod"
+                    "invoke-direct { p0, p1 }, $helperMethod"
                 )
             }
         }
@@ -1255,7 +1255,7 @@ val hideLayoutComponentsPatch = patch(
                 addInstructions(
                     addItemsIndex,
                     """
-                        invoke-static/range { v$itemsRegister .. v$itemsRegister }, $LAYOUT_COMPONENTS_FILTER->hideFlyoutMenuItems(Ljava/lang/Iterable;)Ljava/lang/Iterable;
+                        invoke-static { v$itemsRegister }, $LAYOUT_COMPONENTS_FILTER->hideFlyoutMenuItems(Ljava/lang/Iterable;)Ljava/lang/Iterable;
                         move-result-object v$itemsRegister
                     """
                 )
@@ -1273,7 +1273,7 @@ val hideLayoutComponentsPatch = patch(
                 addInstructions(
                     streamIndex,
                     """
-                        invoke-static/range { v$itemsRegister .. v$itemsRegister }, $LAYOUT_COMPONENTS_FILTER->hideFlyoutMenuItems(Ljava/lang/Iterable;)Ljava/lang/Iterable;
+                        invoke-static { v$itemsRegister }, $LAYOUT_COMPONENTS_FILTER->hideFlyoutMenuItems(Ljava/lang/Iterable;)Ljava/lang/Iterable;
                         move-result-object v$itemsRegister
                         check-cast v$itemsRegister, Ljava/util/Collection;
                     """

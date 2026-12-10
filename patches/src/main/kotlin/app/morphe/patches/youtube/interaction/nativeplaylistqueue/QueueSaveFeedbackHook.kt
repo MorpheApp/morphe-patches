@@ -60,20 +60,17 @@ internal fun installQueueSaveFeedback(endpointType: String) {
 
     // The constructor has completed. The original endpoint parameter is still
     // live here, before the resolver proceeds to either native request branch.
-    // The endpoint parameter is above v15 in 21.50+, so it is copied to a temporary register,
-    // and the patcher changes the call to a range call if the registers are high.
     creation.method.addInstructionsAtControlFlowLabel(
         construct.index + 1,
         """
-            move-object/from16 t0, p1
-            invoke-static { v$receiver, t0 }, $SAVE_ACTIONS_CLASS->onEditCreated(${SAVE_CALLBACK_INTERFACE}Lcom/google/protobuf/MessageLite;)V
+            invoke-static { v$receiver, p1 }, $SAVE_ACTIONS_CLASS->onEditCreated(${SAVE_CALLBACK_INTERFACE}Lcom/google/protobuf/MessageLite;)V
         """
     )
 
     success.method.addInstructionsAtControlFlowLabel(
         0,
         """
-            invoke-static/range {p0 .. p1}, $SAVE_ACTIONS_CLASS->onEditResult(${SAVE_CALLBACK_INTERFACE}Lcom/google/protobuf/MessageLite;)Lcom/google/protobuf/MessageLite;
+            invoke-static { p0, p1 }, $SAVE_ACTIONS_CLASS->onEditResult(${SAVE_CALLBACK_INTERFACE}Lcom/google/protobuf/MessageLite;)Lcom/google/protobuf/MessageLite;
             move-result-object p1
             check-cast p1, $responseType
         """
@@ -92,11 +89,10 @@ internal fun installQueueSaveConfirmationDuration() {
 
     val exit = factory.instructionMatches.last()
     val builder = exit.getInstruction<OneRegisterInstruction>().registerA
-    check(builder <= 15) { "Native playlist queue: snackbar duration requires low registers" }
     factory.method.addInstructionsAtControlFlowLabel(
         exit.index,
         """
-            invoke-static/range {p1 .. p1}, $SAVE_FEEDBACK_CLASS->confirmationDuration(Lcom/google/protobuf/MessageLite;)I
+            invoke-static { p1 }, $SAVE_FEEDBACK_CLASS->confirmationDuration(Lcom/google/protobuf/MessageLite;)I
             move-result t0
             if-lez t0, :native_duration
             invoke-virtual {v$builder, t0}, $durationSetter

@@ -358,7 +358,7 @@ val legacyPlayerControlsPatch = patch(
                 // The image parameter can be reused after it's read, so the image is handed at the start.
                 addInstruction(
                     0,
-                    "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->setTintImage(Ljava/lang/Object;)V"
+                    "invoke-static { p0 }, $EXTENSION_CLASS->setTintImage(Ljava/lang/Object;)V"
                 )
             }
 

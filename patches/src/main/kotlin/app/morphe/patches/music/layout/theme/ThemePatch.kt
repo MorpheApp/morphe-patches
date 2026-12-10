@@ -99,8 +99,7 @@ val themePatch = baseThemePatch(
         if (!usePatchedThemeColor) {
             MusicActivityOnCreateFingerprint.method.addInstruction(
                 0,
-                // The register of 'this' can be above v15, so the range format is needed.
-                "invoke-static/range { p0 .. p0 }, $THEME_COLOR_EXTENSION_CLASS" +
+                "invoke-static { p0 }, $THEME_COLOR_EXTENSION_CLASS" +
                         "->setSplashScreenTheme(Landroid/app/Activity;)V"
             )
         }

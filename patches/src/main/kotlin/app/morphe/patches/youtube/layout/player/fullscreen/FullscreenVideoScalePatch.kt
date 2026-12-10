@@ -88,7 +88,7 @@ internal fun hookWatchPlayerViewLayout(extensionClass: String) {
             findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
                 addInstructionsAtControlFlowLabel(
                     index,
-                    "invoke-static/range { p0 .. p0 }, $extensionClass->onPlayerViewLayout(Landroid/view/View;)V"
+                    "invoke-static { p0 }, $extensionClass->onPlayerViewLayout(Landroid/view/View;)V"
                 )
             }
         }

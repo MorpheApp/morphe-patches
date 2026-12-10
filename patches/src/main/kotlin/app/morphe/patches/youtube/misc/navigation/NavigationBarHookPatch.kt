@@ -183,9 +183,7 @@ fun addBrowseViewHook(descriptor: String) {
             addInstructionsAtControlFlowLabel(
                 index,
                 """
-                    move-object/from16 t0, p0
-                    move-object/from16 t1, v$register
-                    invoke-static { t0, t1 }, $descriptor
+                    invoke-static { p0, v$register }, $descriptor
                 """
             )
         }
@@ -289,7 +287,7 @@ internal val browseIdHookPatch = patch(description = "Hooks the browse id of the
 
                     addInstruction(
                         endpointPutIndex + 1,
-                        "invoke-virtual/range { v$pageRegister .. v$pageRegister }, $showBrowseIdMethod"
+                        "invoke-virtual { v$pageRegister }, $showBrowseIdMethod"
                     )
                 }
             }
@@ -305,7 +303,7 @@ internal val browseIdHookPatch = patch(description = "Hooks the browse id of the
             )
             searchResultsMethodRef = WeakReference(showSearchResultsMethod)
 
-            it.method.addInstruction(0, "invoke-virtual/range { p0 .. p0 }, $showSearchResultsMethod")
+            it.method.addInstruction(0, "invoke-virtual { p0 }, $showSearchResultsMethod")
         }
     }
 }

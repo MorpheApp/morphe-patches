@@ -167,7 +167,7 @@ val musicVideoInformationPatch = patch(
 
             addInstruction(
                 videoIdInterfaceIdx + 2,
-                "invoke-direct/range { p0 .. p1 }, $definingClass->setVideoInformation($playerResponseModelClass)V",
+                "invoke-direct { p0, p1 }, $definingClass->setVideoInformation($playerResponseModelClass)V",
             )
         }
     }

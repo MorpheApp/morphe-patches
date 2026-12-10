@@ -103,7 +103,7 @@ internal fun hookMediaRequest(
             addInstructions(
                 0,
                 """
-                    invoke-static/range { p1 .. p2 }, $descriptor(${EXTENSION_MEDIA_HTTP_REQUEST_INTERFACE}Ljava/lang/Object;)$EXTENSION_MEDIA_HTTP_REQUEST_INTERFACE
+                    invoke-static { p1, p2 }, $descriptor(${EXTENSION_MEDIA_HTTP_REQUEST_INTERFACE}Ljava/lang/Object;)$EXTENSION_MEDIA_HTTP_REQUEST_INTERFACE
                     move-result-object p1
                     check-cast p1, $HTTP_REQUEST_CLASS_TYPE
                 """
@@ -111,7 +111,7 @@ internal fun hookMediaRequest(
         } else {
             addInstruction(
                 0,
-                "invoke-static/range { p1 .. p2 }, $descriptor(${EXTENSION_MEDIA_HTTP_REQUEST_INTERFACE}Ljava/lang/Object;)V"
+                "invoke-static { p1, p2 }, $descriptor(${EXTENSION_MEDIA_HTTP_REQUEST_INTERFACE}Ljava/lang/Object;)V"
             )
         }
     }
@@ -125,6 +125,6 @@ internal fun hookMediaRequest(
 internal fun hookMediaResponseChunk(descriptor: String) {
     NetFetchResponseChunkFingerprint.method.addInstruction(
         0,
-        "invoke-static/range { p0 .. p1 }, $descriptor(Ljava/lang/Object;Ljava/nio/ByteBuffer;)V"
+        "invoke-static { p0, p1 }, $descriptor(Ljava/lang/Object;Ljava/nio/ByteBuffer;)V"
     )
 }

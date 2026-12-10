@@ -80,7 +80,7 @@ val jamQueueSharingPatch = patch(
 
         MusicActivityOnCreateFingerprint.method.addInstructions(
             0,
-            "invoke-static/range {p0 .. p0}, $EXTENSION_CLASS->install(Landroid/app/Activity;)V",
+            "invoke-static { p0 }, $EXTENSION_CLASS->install(Landroid/app/Activity;)V",
         )
 
         BottomSheetPeekHeightFingerprint.let {

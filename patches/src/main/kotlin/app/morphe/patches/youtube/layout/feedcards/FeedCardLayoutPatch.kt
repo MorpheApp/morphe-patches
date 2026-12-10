@@ -58,7 +58,7 @@ private fun MutableClass.hookViewGroupMethod(name: String, parameterType: String
     }
 
     if (method != null) {
-        method.addInstruction(0, "invoke-static/range { p0 .. p1 }, $extensionMethod")
+        method.addInstruction(0, "invoke-static { p0, p1 }, $extensionMethod")
         return
     }
 
@@ -125,11 +125,11 @@ val feedCardLayoutPatch = patch(
 
                         addInstruction(
                             lookupIndex,
-                            "invoke-static/range { v$itemRegister .. v$itemRegister }, $EXTENSION_CLASS->setDividerItem(Ljava/lang/Object;)V"
+                            "invoke-static { v$itemRegister }, $EXTENSION_CLASS->setDividerItem(Ljava/lang/Object;)V"
                         )
                         addInstruction(
                             0,
-                            "invoke-static/range { p2 .. p2 }, $EXTENSION_CLASS->setDividerItemView(Landroid/view/View;)V"
+                            "invoke-static { p2 }, $EXTENSION_CLASS->setDividerItemView(Landroid/view/View;)V"
                         )
                     }
                 }

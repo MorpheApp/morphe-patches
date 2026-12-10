@@ -52,7 +52,7 @@ internal fun installNativeQueueWindow(
     availability.addInstructionsAtControlFlowLabel(
         0,
         """
-            invoke-static/range {p0 .. p1}, $EXTENSION_CLASS->nativeQueueNavigationAvailability(${DIRECT_NAVIGATOR_INTERFACE}Ljava/lang/Object;)I
+            invoke-static { p0, p1 }, $EXTENSION_CLASS->nativeQueueNavigationAvailability(${DIRECT_NAVIGATOR_INTERFACE}Ljava/lang/Object;)I
             move-result t0
             if-ltz t0, :native_window
             return t0
@@ -109,7 +109,7 @@ internal fun installNativeQueueWindow(
         gate + 2,
         """
             if-nez v$computed, :native_target
-            invoke-static/range {p0 .. p1}, $EXTENSION_CLASS->retainCommittedQueueNavigation(${DIRECT_NAVIGATOR_INTERFACE}Ljava/lang/Object;)Z
+            invoke-static { p0, p1 }, $EXTENSION_CLASS->retainCommittedQueueNavigation(${DIRECT_NAVIGATOR_INTERFACE}Ljava/lang/Object;)Z
             move-result v$computed
 
             :native_target

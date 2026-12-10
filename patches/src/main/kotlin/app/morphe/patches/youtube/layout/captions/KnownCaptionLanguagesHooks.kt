@@ -612,9 +612,7 @@ private fun hookAcceptedAudioBuffer() {
     """)
     val result = matches[1]
     val written = result.getInstruction<OneRegisterInstruction>().registerA
-    // A non-range invoke can only address v0-v15.
-    check(thisRegister < 16 && written < 16) { "Audio sink registers out of invoke range" }
-    sinkMethod.addInstruction(result.index + 1,
+    sinkMethod.addInstructions(result.index + 1,
         "invoke-virtual { v$thisRegister, v$written }, ${output.classDef.type}->$helper(I)V")
 }
 
@@ -687,6 +685,6 @@ private fun hookPlaybackAudioFormat() {
         return-void
     """)
     event.method.addInstruction(
-        0, "invoke-virtual/range { p0 .. p1 }, ${event.classDef.type}->$helper(${format.definingClass})V"
+        0, "invoke-virtual { p0, p1 }, ${event.classDef.type}->$helper(${format.definingClass})V"
     )
 }

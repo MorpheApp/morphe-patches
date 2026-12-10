@@ -56,7 +56,7 @@ val gmsCoreSupportPatch = gmsCoreSupportPatch(
                 addInstructions(
                     insertIndex,
                     """
-                        invoke-static/range { v$context .. v$context }, $EXTENSION_CLASS->hasCastControllerService(Landroid/content/Context;)Z
+                        invoke-static { v$context }, $EXTENSION_CLASS->hasCastControllerService(Landroid/content/Context;)Z
                         move-result v$register
                         if-nez v$register, :initialize_cast
                         return-void
@@ -71,7 +71,7 @@ val gmsCoreSupportPatch = gmsCoreSupportPatch(
         AccountHasCapabilitiesFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range { p2 .. p2 }, $EXTENSION_CLASS->denySupervisedAccountCapability([Ljava/lang/String;)Z
+                invoke-static { p2 }, $EXTENSION_CLASS->denySupervisedAccountCapability([Ljava/lang/String;)Z
                 move-result v0
                 if-eqz v0, :ask_gms_core
                 # Same result as Google Play services for accounts without the capability.

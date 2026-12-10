@@ -230,8 +230,7 @@ internal fun hookSpannableStringResult(
         addInstructionsAtControlFlowLabel(
             returnIndex,
             """
-                move-object/from16 t0, p0
-                invoke-static { t0, v$textRegister }, $classDescriptor->$methodName(${EXTENSION_CONTEXT_INTERFACE}Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+                invoke-static { p0, v$textRegister }, $classDescriptor->$methodName(${EXTENSION_CONTEXT_INTERFACE}Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
                 move-result-object v$textRegister
             """
         )

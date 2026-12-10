@@ -244,7 +244,7 @@ internal fun installPlaylistNotification(
         method.addInstructionsAtControlFlowLabel(
             index,
             """
-                invoke-static/range {p0 .. p0}, $EXTENSION_CLASS->$hook($MEDIA_CONTROLS_INTERFACE)Z
+                invoke-static { p0 }, $EXTENSION_CLASS->$hook($MEDIA_CONTROLS_INTERFACE)Z
                 move-result t0
                 if-eqz t0, :native_skip
                 return-void

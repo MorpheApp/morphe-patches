@@ -9,7 +9,7 @@ package app.morphe.patches.music.interaction.trackswipe
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstructions
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.PatchException
@@ -65,11 +65,8 @@ val disableSwipeToChangeTrackPatch = patch(
                 val pagerRegister = call.registerC
                 val enabledRegister = call.registerD
                 val freeRegister = method.findFreeRegister(index, pagerRegister, enabledRegister)
-                if (freeRegister > 15) {
-                    throw PatchException("No 4-bit free register to change the swipe of the track pager in $method")
-                }
 
-                method.replaceInstruction(
+                method.replaceInstructions(
                     index,
                     "invoke-virtual { v$pagerRegister, v$freeRegister }, $setUserInputEnabledMethod"
                 )

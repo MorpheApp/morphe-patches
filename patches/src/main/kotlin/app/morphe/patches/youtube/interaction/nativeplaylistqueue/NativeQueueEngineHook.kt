@@ -283,7 +283,7 @@ internal fun installNativeQueueEngine(
         smali = """
             if-eqz p1, :missing
             iget-object p1, p1, $watchCommand
-            invoke-static/range {p0 .. p1}, $EXTENSION_CLASS->shouldIgnorePlaylistResponse(${NATIVE_PLAYBACK_INTERFACE}Lcom/google/protobuf/MessageLite;)Z
+            invoke-static { p0, p1 }, $EXTENSION_CLASS->shouldIgnorePlaylistResponse(${NATIVE_PLAYBACK_INTERFACE}Lcom/google/protobuf/MessageLite;)Z
             move-result v0
             return v0
 
@@ -300,7 +300,7 @@ internal fun installNativeQueueEngine(
     receiveMethod.findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
         receiveMethod.addInstruction(
             index,
-            "invoke-static/range {p0 .. p0}, $EXTENSION_CLASS->onNativeQueueResponse($NATIVE_PLAYBACK_INTERFACE)V"
+            "invoke-static { p0 }, $EXTENSION_CLASS->onNativeQueueResponse($NATIVE_PLAYBACK_INTERFACE)V"
         )
     }
 
@@ -308,7 +308,7 @@ internal fun installNativeQueueEngine(
     receiveMethod.addInstructions(
         0,
         """
-            invoke-virtual/range {p0 .. p1}, $wrapperType->patch_ignorePlaylistResponse($responseType)Z
+            invoke-virtual { p0, p1 }, $wrapperType->patch_ignorePlaylistResponse($responseType)Z
             move-result v0
             if-eqz v0, :current_response
             return-void
@@ -456,7 +456,7 @@ internal fun installNativeQueueEngine(
 
     NativeQueueDisposeFingerprint.method.addInstruction(
         0,
-        "invoke-virtual/range {p0 .. p0}, $queueType->patch_releaseLocalQueue()V"
+        "invoke-virtual { p0 }, $queueType->patch_releaseLocalQueue()V"
     )
 
     nativeQueueWrapperDisposeFingerprint(

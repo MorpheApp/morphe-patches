@@ -125,7 +125,7 @@ val onTheGoPatch = patch(
         CommandRouterExecuteCommandFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->onCommand(Lcom/google/protobuf/MessageLite;)Z
+                invoke-static { p1 }, $EXTENSION_CLASS->onCommand(Lcom/google/protobuf/MessageLite;)Z
                 move-result v0
                 if-eqz v0, :run_command
                 return-void

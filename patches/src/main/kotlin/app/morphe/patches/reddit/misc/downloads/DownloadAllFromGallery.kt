@@ -32,7 +32,7 @@ internal fun hookDownloadAllFromGallery() {
 
         it.method.addInstruction(
             castIndex + 1,
-            "invoke-static/range { v$linkRegister .. v$linkRegister }, " +
+            "invoke-static { v$linkRegister }, " +
                     "$EXTENSION_DOWNLOAD_ALL_CLASS->setShareSheetLink(Lcom/reddit/domain/model/Link;)V"
         )
     }
@@ -40,7 +40,7 @@ internal fun hookDownloadAllFromGallery() {
     // The media viewer is an activity of its own, and the dialog must show over it.
     FbpActivityOnCreateFingerprint.method.addInstruction(
         0,
-        "invoke-static/range { p0 .. p0 }, $EXTENSION_DOWNLOAD_ALL_CLASS->setMediaViewerActivity(Landroid/app/Activity;)V"
+        "invoke-static { p0 }, $EXTENSION_DOWNLOAD_ALL_CLASS->setMediaViewerActivity(Landroid/app/Activity;)V"
     )
 
     ShareActionDownloadMediaFingerprint.let {

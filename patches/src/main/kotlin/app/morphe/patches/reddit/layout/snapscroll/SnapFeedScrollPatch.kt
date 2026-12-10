@@ -80,10 +80,7 @@ val snapFeedScrollPatch = patch(
             it.method.addInstructions(
                 flingCall.index,
                 """
-                    move-object/from16 t0, v$lambdaRegister
-                    move-object/from16 t1, v$behaviorRegister
-                    move/from16 t2, v$velocityRegister
-                    invoke-static { t0, t1, t2 }, $EXTENSION_CLASS->getFlingBehavior(${FLING_ANIMATION_INTERFACE}Ljava/lang/Object;F)Ljava/lang/Object;
+                    invoke-static { v$lambdaRegister, v$behaviorRegister, v$velocityRegister }, $EXTENSION_CLASS->getFlingBehavior(${FLING_ANIMATION_INTERFACE}Ljava/lang/Object;F)Ljava/lang/Object;
                     move-result-object v$behaviorRegister
                     check-cast v$behaviorRegister, ${flingCall.methodReference.definingClass}
                 """
@@ -148,7 +145,7 @@ val snapFeedScrollPatch = patch(
 
             it.method.addInstruction(
                 castIndex + 1,
-                "invoke-static/range { v$stateRegister .. v$stateRegister }, " +
+                "invoke-static { v$stateRegister }, " +
                     "$EXTENSION_CLASS->onCustomFeedListState(Ljava/lang/Object;)V"
             )
         }
@@ -160,7 +157,7 @@ val snapFeedScrollPatch = patch(
 
             it.method.addInstruction(
                 moveResultIndex + 1,
-                "invoke-static/range { v$stateRegister .. v$stateRegister }, " +
+                "invoke-static { v$stateRegister }, " +
                     "$EXTENSION_CLASS->onPostListState(Ljava/lang/Object;)V"
             )
         }

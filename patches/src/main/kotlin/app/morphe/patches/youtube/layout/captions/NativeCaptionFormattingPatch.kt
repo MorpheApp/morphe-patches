@@ -15,6 +15,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstructions
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -195,9 +196,7 @@ internal fun installNativeCaptionFormatting() {
         check(calls.isNotEmpty())
         calls.asReversed().forEach { index ->
             val registers = getInstruction(index).registersUsed
-            val range = if (registers.any { it > 15 }) "invoke-static/range { v${registers.first()} .. v${registers.last()} }"
-                else "invoke-static { v${registers[0]}, v${registers[1]} }"
-            replaceInstruction(index, "$range, $EXTENSION_DIRECTION_CLASS->desiredWidth(Ljava/lang/CharSequence;Landroid/text/TextPaint;)F")
+            replaceInstructions(index, "invoke-static { v${registers[0]}, v${registers[1]} }, $EXTENSION_DIRECTION_CLASS->desiredWidth(Ljava/lang/CharSequence;Landroid/text/TextPaint;)F")
         }
     }
     hookWindowRowPlacementComparison(settingsField)
@@ -264,7 +263,7 @@ internal fun installNativeCaptionFormatting() {
     backgroundUpdater.method.addInstructions(
         backgroundUpdater.instructionMatches[0].index + 1,
         """
-            invoke-virtual/range { p0 .. p0 }, $resolveBackground
+            invoke-virtual { p0 }, $resolveBackground
             move-result p1
         """
     )
@@ -275,7 +274,7 @@ internal fun installNativeCaptionFormatting() {
 
         it.method.replaceInstruction(
             read.index,
-            "invoke-virtual/range { v${registers.registerB} .. v${registers.registerB} }, $resolveBackground"
+            "invoke-virtual { v${registers.registerB} }, $resolveBackground"
         )
         it.method.addInstruction(read.index + 1, "move-result v${registers.registerA}")
 
@@ -297,7 +296,7 @@ internal fun installNativeCaptionFormatting() {
 
     alternateSetter.method.addInstruction(
         alternateSetter.instructionMatches[0].index + 1,
-        "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->refreshLineBackground(Landroid/view/ViewGroup;)V"
+        "invoke-static { p0 }, $EXTENSION_CLASS->refreshLineBackground(Landroid/view/ViewGroup;)V"
     )
 
     // A window is reused if its cue is equal, but the style or placement can still differ.
@@ -809,7 +808,7 @@ private fun hookWindowDrawing(
         ).method.addInstructions(
             0,
             """
-                invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->applyWindowBackground(Landroid/view/ViewGroup;I)Z
+                invoke-static { p0, p1 }, $EXTENSION_CLASS->applyWindowBackground(Landroid/view/ViewGroup;I)Z
                 move-result v0
                 if-eqz v0, :stock
                 return-void

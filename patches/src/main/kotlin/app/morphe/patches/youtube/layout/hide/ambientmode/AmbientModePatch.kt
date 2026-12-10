@@ -261,7 +261,7 @@ val ambientModePatch = patch(
 
                 replaceInstruction(
                     index,
-                    "invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->" +
+                    "invoke-static { v$register }, $EXTENSION_CLASS->" +
                             "bypassAmbientModeRestrictions(Landroid/os/PowerManager;)Z",
                 )
             }
@@ -323,7 +323,7 @@ val ambientModePatch = patch(
                 moveResultIndex + 1,
                 """
                     const v$register, 0x1
-                    invoke-static/range { v$register .. v$register }, $EXTENSION_IS_AMBIENT_MODE_ENABLED
+                    invoke-static { v$register }, $EXTENSION_IS_AMBIENT_MODE_ENABLED
                     move-result v$register
                 """
             )

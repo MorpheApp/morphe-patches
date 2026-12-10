@@ -428,14 +428,14 @@ val themePatch = baseThemePatch(
                 addInstructions(
                     0,
                     """
-                        invoke-static/range { p4 .. p4 }, $EXTENSION_CLASS->getGradientColors([I)[I
+                        invoke-static { p4 }, $EXTENSION_CLASS->getGradientColors([I)[I
                         move-result-object p4
                     """
                 )
 
                 addInstruction(
                     indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID),
-                    "invoke-static/range { p0 .. p4 }, $EXTENSION_CLASS->setGradientColors(" +
+                    "invoke-static { p0, p1, p2, p3, p4 }, $EXTENSION_CLASS->setGradientColors(" +
                             "Ljava/lang/Object;FLandroid/graphics/PointF;Landroid/graphics/PointF;[I)V"
                 )
             }
@@ -557,9 +557,7 @@ val themePatch = baseThemePatch(
         if (!usePatchedThemeColor) {
             MainActivityOnCreateFingerprint.method.addInstruction(
                 0,
-                // The register of 'this' is above v15 in this method,
-                // so the range format is needed.
-                "invoke-static/range { p0 .. p0 }, $THEME_COLOR_EXTENSION_CLASS" +
+                "invoke-static { p0 }, $THEME_COLOR_EXTENSION_CLASS" +
                         "->setSplashScreenTheme(Landroid/app/Activity;)V"
             )
         }
@@ -605,12 +603,10 @@ val themePatch = baseThemePatch(
             filter.matchAllMethodIndicesForEach(requireMatches = false) { index ->
                 val colorRegister = getInstruction(index).registersUsed[colorPosition]
 
-                // The color can be in a parameter register above v15,
-                // so the range format is used.
                 addInstructions(
                     index,
                     """
-                        invoke-static/range { v$colorRegister .. v$colorRegister }, $THEME_COLOR_EXTENSION_CLASS->getForegroundColor(I)I
+                        invoke-static { v$colorRegister }, $THEME_COLOR_EXTENSION_CLASS->getForegroundColor(I)I
                         move-result v$colorRegister
                     """
                 )
@@ -643,7 +639,7 @@ val themePatch = baseThemePatch(
 
             addInstruction(
                 index,
-                "invoke-static/range { v$colorsRegister .. v$colorsRegister }, " +
+                "invoke-static { v$colorsRegister }, " +
                         "$THEME_COLOR_EXTENSION_CLASS->replaceForegroundColors([I)V"
             )
         }
@@ -669,7 +665,7 @@ val themePatch = baseThemePatch(
             addInstructions(
                 index,
                 """
-                    invoke-static/range { v$colorRegister .. v$colorRegister }, $THEME_COLOR_EXTENSION_CLASS->getForegroundLottieColor(I)I
+                    invoke-static { v$colorRegister }, $THEME_COLOR_EXTENSION_CLASS->getForegroundLottieColor(I)I
                     move-result v$colorRegister
                 """
             )

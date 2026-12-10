@@ -316,7 +316,7 @@ private fun addSeekbarScrubber() {
     SlideSeekbarHandlerConstructorFingerprint.method.apply {
         addInstruction(
             indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID),
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_SEEK_CLASS->setScrubber($EXTENSION_SCRUBBER_INTERFACE)V"
+            "invoke-static { p0 }, $EXTENSION_SEEK_CLASS->setScrubber($EXTENSION_SCRUBBER_INTERFACE)V"
         )
     }
 

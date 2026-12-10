@@ -62,7 +62,7 @@ internal val composePatch = patch {
                 MODIFIER_INTERFACE,
                 "patch_offset",
                 """
-                    invoke-static/range { p0 .. p2 }, ${OffsetFingerprint.method}
+                    invoke-static { p0, p1, p2 }, ${OffsetFingerprint.method}
                     move-result-object v0
                     return-object v0
                 """
@@ -71,7 +71,7 @@ internal val composePatch = patch {
                 MODIFIER_INTERFACE,
                 "patch_padding",
                 """
-                    invoke-static/range { p0 .. p4 }, ${PaddingFingerprint.method}
+                    invoke-static { p0, p1, p2, p3, p4 }, ${PaddingFingerprint.method}
                     move-result-object v0
                     return-object v0
                 """

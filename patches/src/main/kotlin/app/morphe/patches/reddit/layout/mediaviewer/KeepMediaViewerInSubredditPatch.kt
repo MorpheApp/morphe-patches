@@ -41,7 +41,7 @@ val keepMediaViewerInSubredditPatch = patch(
                 """
                     invoke-static/range { v$postsRegister .. v$afterRegister }, $EXTENSION_CLASS->getAfter(Ljava/util/List;Ljava/lang/String;)Ljava/lang/String;
                     move-result-object v$afterRegister
-                    invoke-static/range { v$postsRegister .. v$postsRegister }, $EXTENSION_CLASS->filterPosts(Ljava/util/List;)Ljava/util/List;
+                    invoke-static { v$postsRegister }, $EXTENSION_CLASS->filterPosts(Ljava/util/List;)Ljava/util/List;
                     move-result-object v$postsRegister
                 """
             )
@@ -51,7 +51,7 @@ val keepMediaViewerInSubredditPatch = patch(
             val mediaContextRegister = getInstruction(getListingTypeIndex).registersUsed[0]
             replaceInstruction(
                 getListingTypeIndex,
-                "invoke-static/range { v$mediaContextRegister .. v$mediaContextRegister }, " +
+                "invoke-static { v$mediaContextRegister }, " +
                         "$EXTENSION_CLASS->getListingType(Lcom/reddit/domain/model/media/MediaContext;)" +
                         "Lcom/reddit/listing/common/ListingType;"
             )

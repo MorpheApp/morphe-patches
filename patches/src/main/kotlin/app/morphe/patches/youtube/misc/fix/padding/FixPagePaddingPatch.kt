@@ -63,7 +63,7 @@ internal val fixPagePaddingPatch = patch(
                     addInstructions(
                         heightIndex + 1,
                         """
-                            invoke-static/range { v$heightRegister .. v$heightRegister }, $EXTENSION_CLASS->getKeyboardMargin(I)I
+                            invoke-static { v$heightRegister }, $EXTENSION_CLASS->getKeyboardMargin(I)I
                             move-result v$heightRegister
                         """
                     )
@@ -84,7 +84,7 @@ internal val fixPagePaddingPatch = patch(
                         insetIndex + 1,
                         """
                             if-eqz v$keyboardRegister, :keyboard_hidden
-                            invoke-static/range { v$marginRegister .. v$marginRegister }, $EXTENSION_CLASS->getKeyboardMargin(I)I
+                            invoke-static { v$marginRegister }, $EXTENSION_CLASS->getKeyboardMargin(I)I
                             move-result v$marginRegister
                             :keyboard_hidden
                             nop

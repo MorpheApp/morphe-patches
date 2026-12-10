@@ -158,8 +158,7 @@ val tabletGridFeedPatch = patch(
                 addInstructions(
                     connectionCall.index,
                     """
-                        move-object/from16 t0, p0
-                        invoke-direct { t0, v$composerRegister }, $getInteropMethod
+                        invoke-direct { p0, v$composerRegister }, $getInteropMethod
                         move-result-object v$interopRegister
                         if-eqz v$interopRegister, :not_community
                         and-int/lit8 v$defaultsMaskRegister, v$defaultsMaskRegister, $interopDefaultBitCleared
