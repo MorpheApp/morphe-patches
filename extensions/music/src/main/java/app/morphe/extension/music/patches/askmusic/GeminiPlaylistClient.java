@@ -279,20 +279,64 @@ public final class GeminiPlaylistClient {
         return false;
     }
 
+    /**
+     * Converts raw JSON model turns into clean readable text so open/small models
+     * easily extract song/movie names on follow-up prompts like "ඒකෙ lyrics දෙන්න".
+     */
+    private static String toPlainContextTurn(ChatTurn turn) {
+        String text = turn.text == null ? "" : turn.text.trim();
+        if (!"model".equals(turn.role) || !text.startsWith("{")) {
+            return text;
+        }
+        try {
+            JSONObject obj = new JSONObject(extractJsonObject(text));
+            StringBuilder sb = new StringBuilder();
+            String msg = obj.optString("assistantMessage", "").trim();
+            if (!msg.isEmpty()) sb.append(msg);
+            JSONArray tracks = obj.optJSONArray("tracks");
+            if (tracks != null && tracks.length() > 0) {
+                sb.append(" [Tracks: ");
+                for (int i = 0; i < Math.min(5, tracks.length()); i++) {
+                    JSONObject t = tracks.optJSONObject(i);
+                    if (t != null) {
+                        if (i > 0) sb.append(", ");
+                        sb.append(t.optString("title", "")).append(" by ").append(t.optString("artist", ""));
+                    }
+                }
+                sb.append("]");
+            }
+            return sb.length() > 0 ? sb.toString() : text;
+        } catch (Exception ignored) {
+            return text;
+        }
+    }
+
     private String[] extractSongAndArtist(String apiKey, List<ChatTurn> history, String latestPrompt) {
         try {
-            String sys = "Identify the song title and artist name the user wants lyrics or meaning for (resolving references like 'that song' from earlier chat turns). "
-                    + "Reply ONLY as: Song Title | Artist Name (if artist unknown, leave after | empty).";
+            String sys = "Identify the exact song title and artist name the user wants lyrics or meaning for "
+                    + "(resolving pronouns like 'that song' or 'ඒකෙ' from earlier chat turns). "
+                    + "Respond ONLY with a valid JSON object: {\"title\": \"Song Title\", \"artist\": \"Artist Name\"}";
+
             String raw;
             if ("openai".equals(providerMode)) {
                 JSONArray msgs = new JSONArray().put(new JSONObject().put("role", "system").put("content", sys));
                 int start = Math.max(0, history.size() - 4);
                 for (int i = start; i < history.size(); i++) {
                     ChatTurn t = history.get(i);
-                    msgs.put(new JSONObject().put("role", "model".equals(t.role) ? "assistant" : "user").put("content", t.text));
+                    msgs.put(new JSONObject()
+                            .put("role", "model".equals(t.role) ? "assistant" : "user")
+                            .put("content", toPlainContextTurn(t)));
                 }
-                JSONObject req = new JSONObject().put("model", modelId).put("messages", msgs);
-                raw = extractOpenAiText(new JSONObject(executeOpenAiPost(apiKey, req.toString()))).trim();
+                JSONObject req = new JSONObject()
+                        .put("model", modelId)
+                        .put("messages", msgs)
+                        .put("response_format", new JSONObject().put("type", "json_object"));
+                try {
+                    raw = extractOpenAiText(new JSONObject(executeOpenAiPost(apiKey, req.toString()))).trim();
+                } catch (IOException ex) {
+                    req.remove("response_format");
+                    raw = extractOpenAiText(new JSONObject(executeOpenAiPost(apiKey, req.toString()))).trim();
+                }
             } else {
                 JSONArray qContents = new JSONArray();
                 int start = Math.max(0, history.size() - 4);
@@ -300,20 +344,28 @@ public final class GeminiPlaylistClient {
                     ChatTurn t = history.get(i);
                     qContents.put(new JSONObject()
                             .put("role", t.role)
-                            .put("parts", new JSONArray().put(new JSONObject().put("text", t.text))));
+                            .put("parts", new JSONArray().put(new JSONObject().put("text", toPlainContextTurn(t)))));
                 }
                 JSONObject req = new JSONObject();
                 req.put("systemInstruction", new JSONObject().put("parts",
                         new JSONArray().put(new JSONObject().put("text", sys))));
                 req.put("contents", qContents);
+                req.put("generationConfig", new JSONObject().put("responseMimeType", "application/json"));
                 raw = extractAllGeminiText(new JSONObject(executeGeminiPost(apiKey, req.toString()))).trim();
+            }
+
+            String jsonSlice = extractJsonObject(raw);
+            if (jsonSlice.startsWith("{")) {
+                JSONObject obj = new JSONObject(jsonSlice);
+                String t = obj.optString("title", "").trim();
+                String a = obj.optString("artist", "").trim();
+                if (!t.isEmpty()) {
+                    return new String[]{t, a};
+                }
             }
             if (raw.contains("|")) {
                 String[] parts = raw.split("\\|", 2);
                 return new String[]{parts[0].trim(), parts[1].trim()};
-            }
-            if (!raw.isEmpty() && raw.length() < 90) {
-                return new String[]{raw, ""};
             }
         } catch (Exception ignored) {
         }
@@ -574,7 +626,9 @@ public final class GeminiPlaylistClient {
                 int start = Math.max(0, history.size() - 4);
                 for (int i = start; i < history.size(); i++) {
                     ChatTurn t = history.get(i);
-                    msgs.put(new JSONObject().put("role", "model".equals(t.role) ? "assistant" : "user").put("content", t.text));
+                    msgs.put(new JSONObject()
+                            .put("role", "model".equals(t.role) ? "assistant" : "user")
+                            .put("content", toPlainContextTurn(t)));
                 }
                 JSONObject req = new JSONObject().put("model", modelId).put("messages", msgs);
                 String extracted = extractOpenAiText(new JSONObject(executeOpenAiPost(apiKey, req.toString()))).trim();
@@ -586,7 +640,7 @@ public final class GeminiPlaylistClient {
                     ChatTurn t = history.get(i);
                     qContents.put(new JSONObject()
                             .put("role", t.role)
-                            .put("parts", new JSONArray().put(new JSONObject().put("text", t.text))));
+                            .put("parts", new JSONArray().put(new JSONObject().put("text", toPlainContextTurn(t)))));
                 }
                 JSONObject req = new JSONObject();
                 req.put("systemInstruction", new JSONObject().put("parts",
@@ -652,7 +706,7 @@ public final class GeminiPlaylistClient {
                 String text = (i == history.size() - 1)
                         ? "Today is " + todayDate + ". Using Google Search, list ALL real verified songs and singers for: "
                         + searchQuery + " (User asked: " + t.text + "). Only list real songs."
-                        : t.text;
+                        : toPlainContextTurn(t);
                 searchContents.put(new JSONObject()
                         .put("role", t.role)
                         .put("parts", new JSONArray().put(new JSONObject().put("text", text))));
