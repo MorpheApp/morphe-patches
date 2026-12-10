@@ -75,17 +75,23 @@ public final class ExportVideoDownloader {
      * Codecs of the streams that can be downloaded.
      */
     public enum Codec {
-        H264("H.264 (MP4)", true),
-        VP9("VP9 (WebM)", true),
-        AV1("AV1 (MP4)", true),
-        AAC("AAC (M4A)", false),
-        OPUS("Opus", false);
+        H264("H.264", "MP4", true),
+        VP9("VP9", "WebM", true),
+        AV1("AV1", "MP4", true),
+        AAC("AAC", "M4A", false),
+        OPUS("Opus", "OGG", false);
 
         final String label;
+        /**
+         * The type of the file a stream of this codec is written to. The video stream decides it
+         * for a video with audio.
+         */
+        final String fileType;
         final boolean video;
 
-        Codec(String label, boolean video) {
+        Codec(String label, String fileType, boolean video) {
             this.label = label;
+            this.fileType = fileType;
             this.video = video;
         }
 
@@ -600,13 +606,14 @@ public final class ExportVideoDownloader {
             LinearLayout content = new LinearLayout(context);
             content.setOrientation(LinearLayout.VERTICAL);
 
+            // Above the qualities, as the list of qualities can be taller than the screen.
+            addSection(content, str("morphe_export_video_download_format"), formatGroup.getView(), false);
+
             qualityGroup.setOptions(qualityOptions, option -> option == null
                     ? str("morphe_export_video_download_audio_only")
                     : option.label());
             qualityGroup.setChecked(quality);
-            addSection(content, str("morphe_export_video_download_quality"), qualityGroup.getView(), false);
-
-            addSection(content, str("morphe_export_video_download_format"), formatGroup.getView(), true);
+            addSection(content, str("morphe_export_video_download_quality"), qualityGroup.getView(), true);
 
             if (trackGroup != null) {
                 trackGroup.setOptions(video.tracks, Track::name);
@@ -663,21 +670,21 @@ public final class ExportVideoDownloader {
         }
 
         /**
-         * Shows the size of each quality, with the picked format if the quality has it,
+         * Shows the file type and size of each quality, with the picked format if the quality has it,
          * else with the format that is picked for it.
          */
         private void updateQualityLabels() {
             for (Quality option : qualityOptions) {
                 List<Stream> streams = streamsFor(option);
-                String size = null;
+                String summary = null;
                 if (!streams.isEmpty()) {
                     long bytes = 0;
                     for (Stream stream : streams) {
                         bytes += stream.contentLength;
                     }
-                    size = Formatter.formatShortFileSize(context, bytes);
+                    summary = streams.get(0).codec.fileType + " · " + Formatter.formatShortFileSize(context, bytes);
                 }
-                qualityGroup.setSummary(option, size);
+                qualityGroup.setSummary(option, summary);
             }
         }
 
