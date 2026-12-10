@@ -152,7 +152,7 @@ public class ExternalDownloadButton {
             mainLayout.addView(header);
 
             SheetBottomDialog.SlideDialog dialog =
-                    SheetBottomDialog.createSlideDialog(context, mainLayout, LegacyPlayerControlButton.fadeInDuration);
+                    SheetBottomDialog.createSlideDialog(context, mainLayout);
 
             mainLayout.addView(createItem(context,
                     "morphe_external_downloader_quick_video",

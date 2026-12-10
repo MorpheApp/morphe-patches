@@ -78,7 +78,7 @@ public final class ShortsActionButtonsPatch {
      */
     public static final class DownloadActionButtonAvailability implements Setting.Availability {
         private final Setting.Availability downloadMode =
-                Settings.DOWNLOAD_MODE.availability(DownloadMode.EXTERNAL, DownloadMode.IN_APP);
+                Settings.DOWNLOAD_MODE.availability(DownloadMode.EXTERNAL, DownloadMode.IN_APP, DownloadMode.EXPORT);
 
         @Override
         public boolean isAvailable() {

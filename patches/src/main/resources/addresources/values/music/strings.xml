@@ -140,7 +140,6 @@ Second \"item\" text"</string>
     <string name="morphe_music_auto_song_version_summary">Replaces official music videos in the queue with the matching song. Requires the app setting \'Don\'t play music videos\' to be on. Tracks without an exact match are left unchanged</string>
 
     <!-- interaction.downloads.downloadsPatch -->
-    <string name="morphe_external_downloader_screen_summary">Download music videos, podcasts, or songs with third-party downloading apps</string>
     <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
     <string name="morphe_external_downloader_menu_title">Use external downloader for Download menu</string>
     <string name="morphe_external_downloader_menu_summary">The Download option of menus opens your external downloader instead</string>
@@ -156,6 +155,13 @@ Export folder: %s"</string>
     <string name="morphe_export_download_notification_channel">Download exports</string>
     <string name="morphe_export_download_saved">Download exported to %s</string>
     <string name="morphe_export_download_failed">Could not export the download</string>
+    <string name="morphe_export_video_download_load_failed">Could not load the download formats</string>
+    <string name="morphe_export_video_download_in_progress">Already downloading</string>
+    <string name="morphe_export_video_download_started">Downloading</string>
+    <string name="morphe_export_video_download_progress">Downloading: %s%%</string>
+    <string name="morphe_export_video_download_canceled">Download canceled</string>
+    <string name="morphe_export_video_download_failed">Could not download</string>
+    <string name="morphe_export_video_download_playlist_unsupported">Albums and playlists can\'t be exported to documents. Download each song instead</string>
     <string name="morphe_export_download_all_flyout_title">Export all to device</string>
     <string name="morphe_export_download_all_started">Exporting all downloads</string>
     <string name="morphe_export_download_all_title">All downloads</string>

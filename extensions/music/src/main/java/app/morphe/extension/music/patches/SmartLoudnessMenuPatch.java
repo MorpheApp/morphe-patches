@@ -15,8 +15,6 @@ import android.graphics.Typeface;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.LinearLayout;
-import android.widget.RadioButton;
-import android.widget.RadioGroup;
 import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.Switch;
@@ -39,13 +37,14 @@ import app.morphe.extension.shared.innertube.Menu.MenuNavigationItemRenderer;
 import app.morphe.extension.shared.innertube.Menu.MenuText;
 import app.morphe.extension.shared.innertube.Menu.MenuTextRun;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 
 /**
  * Adds Smart loudness control to the player menu.
  */
-@SuppressWarnings({"unused", "deprecation"})
+@SuppressWarnings("unused")
 public final class SmartLoudnessMenuPatch {
 
     /**
@@ -208,38 +207,32 @@ public final class SmartLoudnessMenuPatch {
         warning.setPadding(0, 0, 0, Dim.dp8);
         warning.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
 
-        RadioGroup gains = new RadioGroup(activity);
-        gains.setOrientation(activity.getResources().getConfiguration().fontScale >= LARGE_FONT_SCALE
-                ? RadioGroup.VERTICAL
-                : RadioGroup.HORIZONTAL);
-        final int[] buttonIds = new int[SmartLoudnessPatch.MAX_GAIN_OPTIONS_DB.length];
-        for (int i = 0; i < buttonIds.length; i++) {
-            final int gain = SmartLoudnessPatch.MAX_GAIN_OPTIONS_DB[i];
-            RadioButton button = new RadioButton(activity);
-            final int buttonId = View.generateViewId();
-            buttonIds[i] = buttonId;
-            button.setId(buttonId);
-            button.setText(str("morphe_music_smart_loudness_gain_value", gain));
-            button.setTextColor(ThemeUtils.getDialogTextColor());
-            gains.addView(button);
-            if (gain == SmartLoudnessPatch.maximumGainDb()) gains.check(buttonId);
-
-            button.setOnClickListener(view -> {
-                Runnable apply = () -> {
-                    Settings.SMART_LOUDNESS_MAX_GAIN.save(gain);
-                    gains.check(buttonId);
-                    updateGainWarning(warning);
-                };
-                if (needsHighGainConfirmation(gain)) {
-                    // Keep the saved option checked until the gain is confirmed.
-                    gains.check(buttonIds[indexOfGainOption(SmartLoudnessPatch.maximumGainDb())]);
-                    confirmHighGain(activity, gain, apply);
-                } else {
-                    apply.run();
-                }
-            });
-        }
-        content.addView(gains);
+        ChoiceGroup<Integer> gains = activity.getResources().getConfiguration().fontScale >= LARGE_FONT_SCALE
+                ? ChoiceGroup.list(activity)
+                : ChoiceGroup.chips(activity);
+        gains.setOnPicked(gain -> {
+            Runnable apply = () -> {
+                Settings.SMART_LOUDNESS_MAX_GAIN.save(gain);
+                gains.setChecked(gain);
+                updateGainWarning(warning);
+            };
+            if (needsHighGainConfirmation(gain)) {
+                // Keep the saved option checked until the gain is confirmed.
+                gains.setChecked(SmartLoudnessPatch.maximumGainDb());
+                confirmHighGain(activity, gain, apply);
+            } else {
+                apply.run();
+            }
+        });
+        List<Integer> options = new ArrayList<>();
+        for (int gain : SmartLoudnessPatch.MAX_GAIN_OPTIONS_DB) options.add(gain);
+        gains.setOptions(options, gain -> str("morphe_music_smart_loudness_gain_value", gain));
+        gains.setChecked(SmartLoudnessPatch.maximumGainDb());
+        LinearLayout.LayoutParams gainsParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        gainsParams.topMargin = Dim.dp8;
+        gainsParams.bottomMargin = Dim.dp8;
+        content.addView(gains.getView(), gainsParams);
         content.addView(warning);
         updateGainWarning(warning);
 
@@ -332,13 +325,6 @@ public final class SmartLoudnessMenuPatch {
 
     private static String songBoostText(int percent) {
         return str("morphe_music_smart_loudness_song_boost_value", percent, SmartLoudnessPatch.songBoostDb(percent));
-    }
-
-    private static int indexOfGainOption(int gain) {
-        for (int i = 0; i < SmartLoudnessPatch.MAX_GAIN_OPTIONS_DB.length; i++) {
-            if (SmartLoudnessPatch.MAX_GAIN_OPTIONS_DB[i] == gain) return i;
-        }
-        return 0;
     }
 
     private static boolean needsHighGainConfirmation(int gain) {

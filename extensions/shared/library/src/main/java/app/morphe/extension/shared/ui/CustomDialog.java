@@ -27,6 +27,7 @@ import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.ShapeDrawable;
 import android.graphics.drawable.shapes.RoundRectShape;
+import android.os.Build;
 import android.text.Editable;
 import android.text.Spanned;
 import android.text.TextUtils;
@@ -593,14 +594,7 @@ public final class CustomDialog {
         // Clear theme-imposed minimum width so text is never clipped with ellipsis.
         button.setMinWidth(0);
         button.setMinimumWidth(0);
-        // Background color for OK button (inversion) and Cancel/Neutral buttons.
-        button.setBackground(createRoundedBackground(20, isOkButton
-                ? ThemeUtils.getOkButtonBackgroundColor()
-                : ThemeUtils.getCancelOrNeutralButtonBackgroundColor()));
-
-        button.setTextColor(isOkButton
-                ? ThemeUtils.getOkButtonTextColor()
-                : ThemeUtils.getCancelOrNeutralButtonTextColor());
+        setButtonColors(button, isOkButton);
 
         ViewAnimations.applyPressEffect(button);
 
@@ -797,6 +791,35 @@ public final class CustomDialog {
         });
 
         return searchBar;
+    }
+
+    /**
+     * Colors a button or a chip like the OK button, with the inverted accent background,
+     * or like the Cancel and Neutral buttons.
+     */
+    public static void setButtonColors(TextView button, boolean accent) {
+        button.setBackground(createRoundedBackground(20, accent
+                ? ThemeUtils.getOkButtonBackgroundColor()
+                : ThemeUtils.getCancelOrNeutralButtonBackgroundColor()));
+        button.setTextColor(accent
+                ? ThemeUtils.getOkButtonTextColor()
+                : ThemeUtils.getCancelOrNeutralButtonTextColor());
+    }
+
+    /**
+     * Creates the dimmed title of a section of the dialog content, such as above a {@link ChoiceGroup}.
+     */
+    public static TextView createSectionTitle(Context context, CharSequence text) {
+        TextView title = new TextView(context);
+        title.setText(text);
+        title.setTextSize(14);
+        title.setTextColor(ThemeUtils.getDialogTextColor());
+        title.setAlpha(0.7f);
+        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            title.setAccessibilityHeading(true);
+        }
+        return title;
     }
 
     /**

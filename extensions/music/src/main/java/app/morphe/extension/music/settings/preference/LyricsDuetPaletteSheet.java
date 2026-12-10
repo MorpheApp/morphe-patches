@@ -42,8 +42,6 @@ import app.morphe.extension.shared.ui.SheetBottomDialog.SlideDialog;
 
 public final class LyricsDuetPaletteSheet {
 
-    private static final int SLIDE_ANIMATION_MILLIS = 180;
-
     private LyricsDuetPaletteSheet() {
     }
 
@@ -60,8 +58,7 @@ public final class LyricsDuetPaletteSheet {
 
         LinearLayout sheet = SheetBottomDialog.createMainLayout(
                 context, LyricsSheetChrome.BACKGROUND_COLOR);
-        SlideDialog dialog = SheetBottomDialog.createSlideDialog(
-                context, sheet, SLIDE_ANIMATION_MILLIS);
+        SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, sheet);
         dialog.setCanceledOnTouchOutside(false);
 
         LinearLayout sheetRoot = new LinearLayout(context);

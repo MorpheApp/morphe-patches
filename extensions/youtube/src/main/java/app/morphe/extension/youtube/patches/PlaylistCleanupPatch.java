@@ -22,8 +22,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.LinearLayout;
-import android.widget.RadioButton;
-import android.widget.RadioGroup;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
@@ -35,6 +33,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Consumer;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import app.morphe.extension.shared.Logger;
@@ -42,6 +41,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
@@ -211,23 +211,19 @@ public final class PlaylistCleanupPatch {
                     return;
                 }
 
-                final int textColor = ThemeUtils.getDialogTextColor();
-                List<String> labels = new ArrayList<>(playlists.size());
-                for (Pair<String, String> playlist : playlists) {
-                    labels.add(playlist.second);
-                }
-                RadioGroup choices = createRadioGroup(context, labels, textColor);
-                checkFirst(choices);
+                ChoiceGroup<Pair<String, String>> choices = ChoiceGroup.list(context);
+                choices.setOptions(playlists, playlist -> playlist.second);
+                choices.setChecked(playlists.get(0));
                 ScrollView scroll = new ScrollView(context);
-                scroll.addView(choices);
+                scroll.addView(choices.getView());
 
                 new CustomDialog.Builder(context)
                         .setTitle(str("morphe_playlist_cleanup_choose"))
                         .addContent(scroll)
                         .setOkButton(() -> {
-                            final int index = checkedIndex(choices);
-                            if (index >= 0 && index < playlists.size()) {
-                                startCleanup(context, playlists.get(index).first);
+                            Pair<String, String> playlist = choices.getChecked();
+                            if (playlist != null) {
+                                startCleanup(context, playlist.first);
                             }
                         })
                         .setCancelButton()
@@ -342,13 +338,9 @@ public final class PlaylistCleanupPatch {
         LinearLayout content = new LinearLayout(activity);
         content.setOrientation(LinearLayout.VERTICAL);
 
-        Mode[] values = Mode.values();
-        List<String> modeLabels = new ArrayList<>(values.length);
-        for (Mode value : values) {
-            modeLabels.add(str(value.label));
-        }
-        RadioGroup modes = createRadioGroup(activity, modeLabels, textColor);
-        content.addView(modes);
+        ChoiceGroup<Mode> modes = ChoiceGroup.list(activity);
+        modes.setOptions(List.of(Mode.values()), mode -> str(mode.label));
+        content.addView(modes.getView());
 
         // A label above the field, as its hint is hidden once the field has a value.
         TextView numberLabel = new TextView(activity);
@@ -380,8 +372,8 @@ public final class PlaylistCleanupPatch {
             preview.setText(str("morphe_playlist_cleanup_preview", selection.size(), total));
         };
 
-        modes.setOnCheckedChangeListener((group, checkedId) -> {
-            Mode mode = selectedMode(modes);
+        Consumer<Mode> showMode = mode -> {
+            numberLabel.setTag(mode);
             String numberLabelKey = mode.numberLabel;
             final int visibility = numberLabelKey != null ? View.VISIBLE : View.GONE;
             numberLabel.setVisibility(visibility);
@@ -391,6 +383,10 @@ public final class PlaylistCleanupPatch {
                 number.setText(String.valueOf(mode.defaultNumber));
             }
             updatePreview.run();
+        };
+        modes.setOnPicked(mode -> {
+            // Tapping the shown mode again keeps the number that was typed.
+            if (numberLabel.getTag() != mode) showMode.accept(mode);
         });
         number.addTextChangedListener(new TextWatcher() {
             @Override
@@ -406,7 +402,8 @@ public final class PlaylistCleanupPatch {
                 updatePreview.run();
             }
         });
-        checkFirst(modes);
+        modes.setChecked(Mode.KEEP_FIRST);
+        showMode.accept(Mode.KEEP_FIRST);
 
         new CustomDialog.Builder(activity)
                 .setTitle(str("morphe_playlist_cleanup_menu_item"))
@@ -477,36 +474,9 @@ public final class PlaylistCleanupPatch {
         });
     }
 
-    private static RadioGroup createRadioGroup(Context context, List<String> labels, int textColor) {
-        RadioGroup group = new RadioGroup(context);
-        for (String label : labels) {
-            RadioButton button = new RadioButton(context);
-            button.setId(View.generateViewId());
-            button.setText(label);
-            button.setTextColor(textColor);
-            button.setMinHeight(Dim.dp36);
-            group.addView(button, new RadioGroup.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        }
-        return group;
-    }
-
-    private static void checkFirst(RadioGroup group) {
-        View first = group.getChildAt(0);
-        if (first != null) {
-            group.check(first.getId());
-        }
-    }
-
-    private static int checkedIndex(RadioGroup group) {
-        View checked = group.findViewById(group.getCheckedRadioButtonId());
-        return checked == null ? -1 : group.indexOfChild(checked);
-    }
-
-    private static Mode selectedMode(RadioGroup modes) {
-        final int index = checkedIndex(modes);
-        Mode[] values = Mode.values();
-        return index >= 0 && index < values.length ? values[index] : Mode.KEEP_FIRST;
+    private static Mode selectedMode(ChoiceGroup<Mode> modes) {
+        Mode mode = modes.getChecked();
+        return mode != null ? mode : Mode.KEEP_FIRST;
     }
 
     /**

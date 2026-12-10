@@ -61,7 +61,6 @@ final class SoundProofSheet implements SoundProofManager.StateListener {
     private static final int SWITCH_OFF_TRACK_COLOR = 0xFF5F5F5F;
     private static final int TINT_ALPHA = 41; // 16 %
     private static final float DISABLED_ALPHA = 0.4f;
-    private static final int SLIDE_ANIMATION_MILLIS = 200;
     private static final String CHECK_MARK = "✓ ";
 
     private final Context context;
@@ -104,7 +103,7 @@ final class SoundProofSheet implements SoundProofManager.StateListener {
         sheet.addView(text(str("morphe_music_soundproof_sheet_source"), 12, TERTIARY_TEXT_COLOR, false),
                 withTopMargin(dp(16)));
 
-        dialog = SheetBottomDialog.createSlideDialog(context, sheet, SLIDE_ANIMATION_MILLIS);
+        dialog = SheetBottomDialog.createSlideDialog(context, sheet);
         dialog.setOnDismissListener(d -> SoundProofManager.getInstance().removeListener(this));
     }
 

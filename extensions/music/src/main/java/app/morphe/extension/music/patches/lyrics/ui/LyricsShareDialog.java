@@ -96,7 +96,6 @@ import app.morphe.extension.shared.ui.SheetBottomDialog;
 final class LyricsShareDialog {
 
     private static final int PREVIEW_WIDTH_PX = 900;
-    private static final int SLIDE_ANIMATION_MILLIS = 280;
     /** The card shows at most five hashtags; the full weighted list still feeds the word cloud. */
     static final int MAX_CARD_KEYWORDS = 5;
     private static final String PICKER_FRAGMENT_TAG = "MorpheSharePhotoPickerFragment";
@@ -310,7 +309,7 @@ final class LyricsShareDialog {
         this.includeTrans = hasTransOption && initialTranslateOn;
 
         this.sheet = SheetBottomDialog.createMainLayout(context, LyricsSheetChrome.BACKGROUND_COLOR);
-        this.dialog = SheetBottomDialog.createSlideDialog(context, sheet, SLIDE_ANIMATION_MILLIS);
+        this.dialog = SheetBottomDialog.createSlideDialog(context, sheet);
         this.root = new LinearLayout(context);
         this.root.setOrientation(LinearLayout.VERTICAL);
         this.previewImage = new ImageView(context);

@@ -61,18 +61,22 @@ import app.morphe.extension.shared.theme.ThemeUtils;
 public class SheetBottomDialog {
 
     /**
+     * Duration of the slide in and out of every sheet, in milliseconds.
+     */
+    public static final int ANIMATION_DURATION = 250;
+
+    /**
      * Creates a {@link SlideDialog} that slides up from the bottom of the screen with a specified content view.
      * The dialog supports drag-to-dismiss functionality, allowing the user to drag it downward to close it,
      * with proper handling of nested scrolling for scrollable content (e.g., {@link ListView}).
      * It includes side margins, a top spacer for drag interaction, and can be dismissed by touching outside.
      *
-     * @param context           The context used to create the dialog.
-     * @param contentView       The {@link View} to be displayed inside the dialog, such as a {@link LinearLayout}
-     *                          containing a {@link ListView}, buttons, or other UI elements.
-     * @param animationDuration The duration of the slide-in and slide-out animations in milliseconds.
+     * @param context     The context used to create the dialog.
+     * @param contentView The {@link View} to be displayed inside the dialog, such as a {@link LinearLayout}
+     *                    containing a {@link ListView}, buttons, or other UI elements.
      * @return A configured {@link SlideDialog} instance ready to be shown.
      */
-    public static SlideDialog createSlideDialog(Context context, View contentView, int animationDuration) {
+    public static SlideDialog createSlideDialog(Context context, View contentView) {
         SlideDialog dialog = new SlideDialog(context);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         dialog.setCancelable(true);
@@ -82,7 +86,7 @@ public class SheetBottomDialog {
         wrapperLayout.setOrientation(LinearLayout.VERTICAL);
 
         // Drag container.
-        DraggableLinearLayout dragContainer = new DraggableLinearLayout(context, animationDuration);
+        DraggableLinearLayout dragContainer = new DraggableLinearLayout(context, ANIMATION_DURATION);
         dragContainer.setOrientation(LinearLayout.VERTICAL);
         dragContainer.dialog = dialog;
 
@@ -109,7 +113,7 @@ public class SheetBottomDialog {
         }
 
         dialog.animView = dragContainer;
-        dialog.duration = animationDuration;
+        dialog.duration = ANIMATION_DURATION;
 
         return dialog;
     }
@@ -157,6 +161,14 @@ public class SheetBottomDialog {
         mainLayout.addView(handleContainer);
 
         return mainLayout;
+    }
+
+    /**
+     * Pads a layout of {@link #createMainLayout} for content with margins, such as a title and text,
+     * rather than rows that span the whole width.
+     */
+    public static void setContentPadding(View mainLayout) {
+        mainLayout.setPadding(Dim.dp16, 0, Dim.dp16, Dim.dp16);
     }
 
     /**

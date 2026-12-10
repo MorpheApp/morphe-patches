@@ -56,7 +56,6 @@ final class SpeakerBottomSheet {
     private static final int SECONDARY_TEXT_COLOR = 0xFFAAAAAA;
     private static final int ACCENT_COLOR = 0xFF3EA6FF;
     private static final int DISCONNECT_COLOR = 0xFFFF4E45;
-    private static final int SLIDE_ANIMATION_MILLIS = 200;
     private static final int MAX_LIST_HEIGHT_PERCENT = 40;
     private static final int MAX_VOLUME = 100;
 
@@ -93,7 +92,7 @@ final class SpeakerBottomSheet {
 
         LinearLayout sheet = SheetBottomDialog.createMainLayout(context, SHEET_COLOR);
         sheet.setPadding(dp(20), 0, dp(20), dp(24));
-        dialog = SheetBottomDialog.createSlideDialog(context, sheet, SLIDE_ANIMATION_MILLIS);
+        dialog = SheetBottomDialog.createSlideDialog(context, sheet);
         dialog.setOnDismissListener(d -> {
             SonosDiscovery.setListener(null);
             SonosDiscovery.stopSearch();

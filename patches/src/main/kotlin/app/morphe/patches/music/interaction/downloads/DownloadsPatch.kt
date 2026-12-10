@@ -43,8 +43,6 @@ import app.morphe.patches.shared.misc.fix.proto.protoDefaultInstance
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.litho.relayout.lithoRelayoutPatch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
-import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
-import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.shared.misc.textcomponent.hookSpannableStringResult
@@ -76,21 +74,15 @@ private val downloadsResourcePatch = patch {
     dependsOn(settingsPatch)
 
     execute {
-        PreferenceScreen.GENERAL.addPreferences(
-            PreferenceScreenPreference(
-                key = "morphe_external_downloader_screen",
-                sorting = Sorting.UNSORTED,
-                preferences = setOf(
-                    ListPreference("morphe_download_mode"),
-                    SwitchPreference("morphe_music_sync_in_app_downloads", summary = true),
-                    SwitchPreference("morphe_download_force_4k", summary = true),
-                    exportDownloadFolderPreference(),
-                    SwitchPreference("morphe_external_downloader_menu", summary = true),
-                    TextPreference(
-                        "morphe_external_downloader_name",
-                        tag = "app.morphe.extension.shared.settings.preference.ExternalDownloaderPreference"
-                    )
-                )
+        PreferenceScreen.DOWNLOADS.addPreferences(
+            ListPreference("morphe_download_mode"),
+            SwitchPreference("morphe_music_sync_in_app_downloads", summary = true),
+            SwitchPreference("morphe_download_force_4k", summary = true),
+            exportDownloadFolderPreference(),
+            SwitchPreference("morphe_external_downloader_menu", summary = true),
+            TextPreference(
+                "morphe_external_downloader_name",
+                tag = "app.morphe.extension.shared.settings.preference.ExternalDownloaderPreference"
             )
         )
     }

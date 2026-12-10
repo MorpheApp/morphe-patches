@@ -110,8 +110,7 @@ public final class SponsorBlockChaptersSheet {
         contentLayout.addView(SheetBottomDialog.createTitle(context,
                 str("morphe_sb_chapters_sheet_title"), foregroundColor));
 
-        SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(
-                context, mainLayout, LegacyPlayerControlButton.fadeInDuration);
+        SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, mainLayout);
 
         LinearLayout listLayout = new LinearLayout(context);
         listLayout.setOrientation(LinearLayout.VERTICAL);

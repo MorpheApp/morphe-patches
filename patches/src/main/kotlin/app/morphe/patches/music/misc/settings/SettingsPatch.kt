@@ -277,6 +277,13 @@ object PreferenceScreen : BasePreferenceScreen(rootScreenLayout = "@layout/morph
         group = CONTENT,
         legacyKey = "morphe_settings_music_screen_02_feed"
     )
+    val DOWNLOADS = rootScreen(
+        key = "morphe_external_downloader_screen",
+        appIcon = "@drawable/yt_outline_download_vd_theme_24",
+        appIconBold = "@drawable/yt_outline_experimental_download_vd_theme_24",
+        sorting = Sorting.UNSORTED,
+        group = CONTENT
+    )
     val PLAYER = rootScreen(
         key = "morphe_player_screen",
         icon = "player",

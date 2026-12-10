@@ -165,7 +165,6 @@ To keep it working during background playback, set the battery usage of YouTube 
     <string name="morphe_double_tap_length_240s" translatable="false">240</string>
 
     <!-- interaction.downloads.downloadsPatch -->
-    <string name="morphe_external_downloader_screen_summary">Download videos, podcasts, or songs with third-party downloading apps</string>
     <string name="morphe_download_force_4k_summary">Offers 1440p and 4K downloads even if YouTube decides this device cannot play them</string>
     <string name="morphe_download_audio_language_title">Preferred download audio language</string>
     <string name="morphe_download_audio_language_summary">Videos without an audio track in this language save the default track</string>
@@ -173,6 +172,13 @@ To keep it working during background playback, set the battery usage of YouTube 
     <string name="morphe_download_audio_language_entry_default">Default audio track</string>
     <string name="morphe_download_quality_about_title">1080p not available</string>
     <string name="morphe_download_quality_about_summary">If in-app downloads do not offer 1080p, turn on \'Spoof device dimensions\' in Advanced settings</string>
+    <string name="morphe_export_video_download_load_failed">Could not load the video formats</string>
+    <string name="morphe_export_video_download_in_progress">Video is already downloading</string>
+    <string name="morphe_export_video_download_started">Downloading video</string>
+    <string name="morphe_export_video_download_playlist_unsupported">Playlists can\'t be exported to documents. Download each video instead</string>
+    <string name="morphe_export_video_download_progress">Downloading video: %s%%</string>
+    <string name="morphe_export_video_download_canceled">Download canceled</string>
+    <string name="morphe_export_video_download_failed">Could not download the video</string>
     <string name="morphe_export_download_failed">Could not export the video</string>
     <string name="morphe_export_download_folder_title">Export saved videos</string>
     <string name="morphe_export_download_folder_summary">"Export in-app saved videos to your device storage using the in-app downloads flyout menu. Tap here to change the export folder
