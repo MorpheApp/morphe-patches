@@ -855,19 +855,37 @@ public final class PageAmbientColors {
     }
 
     /**
-     * @return The banner of a channel: the largest image as wide as the page near its top.
+     * @return The channel top toolbar, whose bottom marks the start of the channel header.
      */
     @Nullable
-    private static View findBanner(View view, int pageWidth) {
-        if (view.getVisibility() != View.VISIBLE) return null;
-        if (view instanceof ImageView && view.getWidth() >= pageWidth * 0.9f
-                && view.getHeight() >= view.getWidth() * 0.12f && view.getHeight() <= view.getWidth() * 0.8f) {
-            return view;
+    private static View findTopToolbar(View view, View root, int minWidth, int depth) {
+        if (depth > MAX_PAGE_DEPTH || view.getVisibility() != View.VISIBLE) return null;
+        if (view != root && PageLight.isTopToolbar(view, root, minWidth)) return view;
+        if (view instanceof ViewGroup group) {
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                View found = findTopToolbar(group.getChildAt(i), root, minWidth, depth + 1);
+                if (found != null) return found;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * @return The banner of a channel: the wide, short image near the top of the page.
+     */
+    @Nullable
+    private static View findBanner(View view, View root, int pageWidth, int maxBottom, int[] location, int depth) {
+        if (depth > MAX_PAGE_DEPTH || view.getVisibility() != View.VISIBLE) return null;
+        if (view != root && PageLight.isTopToolbar(view, root, pageWidth / 2)) return null;
+        if (view instanceof ImageView && view.getWidth() >= pageWidth * 0.85f
+                && view.getHeight() >= view.getWidth() * 0.12f && view.getHeight() <= view.getWidth() * 0.45f) {
+            view.getLocationInWindow(location);
+            return location[1] < maxBottom ? view : null;
         }
         if (view instanceof ViewGroup group) {
             View best = null;
             for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                View banner = findBanner(group.getChildAt(i), pageWidth);
+                View banner = findBanner(group.getChildAt(i), root, pageWidth, maxBottom, location, depth + 1);
                 if (banner != null && (best == null
                         || (long) banner.getWidth() * banner.getHeight() > (long) best.getWidth() * best.getHeight())) {
                     best = banner;
@@ -876,6 +894,68 @@ public final class PageAmbientColors {
             return best;
         }
         return null;
+    }
+
+    /**
+     * @return The avatar of a channel header: the topmost square image of avatar size below the toolbar.
+     */
+    @Nullable
+    private static View findChannelAvatar(View view, View root, @Nullable View banner, int minWidth,
+                                          int minTop, int maxBottom, int minSize, int maxSize,
+                                          int[] location, int[] bestScore, int depth) {
+        if (depth > MAX_PAGE_DEPTH || view.getVisibility() != View.VISIBLE || view == banner) return null;
+        if (view != root && PageLight.isTopToolbar(view, root, minWidth)) return null;
+        if (view instanceof ImageView) {
+            final int width = view.getWidth();
+            final int height = view.getHeight();
+            if (width >= minSize && width <= maxSize && height >= minSize && height <= maxSize
+                    && Math.abs(width - height) <= Math.max(4, Math.min(width, height) / 4)) {
+                view.getLocationInWindow(location);
+                final int top = location[1];
+                if (top >= minTop && top + height <= maxBottom) {
+                    final int area = width * height;
+                    if (bestScore[0] == Integer.MAX_VALUE || top < bestScore[0]
+                            || (top == bestScore[0] && area > bestScore[1])) {
+                        bestScore[0] = top;
+                        bestScore[1] = area;
+                        return view;
+                    }
+                }
+            }
+            return null;
+        }
+        if (view instanceof ViewGroup group) {
+            View best = null;
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                View candidate = findChannelAvatar(group.getChildAt(i), root, banner, minWidth,
+                        minTop, maxBottom, minSize, maxSize, location, bestScore, depth + 1);
+                if (candidate != null) best = candidate;
+            }
+            return best;
+        }
+        return null;
+    }
+
+    private static int mapSampleStart(int value, int origin, int span, int sampleSpan) {
+        return Math.max(0, Math.min(sampleSpan, (int) Math.ceil((value - origin) * (double) sampleSpan / span)));
+    }
+
+    private static int mapSampleEnd(int value, int origin, int span, int sampleSpan) {
+        return Math.max(0, Math.min(sampleSpan, (value - origin) * sampleSpan / span));
+    }
+
+    private static void mapRegionToSample(Rect source, Rect union, int sampleWidth, int sampleHeight,
+                                          int[] out, int offset) {
+        final int left = mapSampleStart(source.left, union.left, union.width(), sampleWidth);
+        final int top = mapSampleStart(source.top, union.top, union.height(), sampleHeight);
+        int right = mapSampleEnd(source.right, union.left, union.width(), sampleWidth);
+        int bottom = mapSampleEnd(source.bottom, union.top, union.height(), sampleHeight);
+        if (right <= left) right = Math.min(sampleWidth, left + 1);
+        if (bottom <= top) bottom = Math.min(sampleHeight, top + 1);
+        out[offset] = left;
+        out[offset + 1] = top;
+        out[offset + 2] = right;
+        out[offset + 3] = bottom;
     }
 
     private static int mix(int from, int to, float fraction) {
@@ -906,10 +986,13 @@ public final class PageAmbientColors {
         private boolean scrolled;
         /** The window position of the banner of a channel when it was first found, or else -1. */
         private int bannerTop = -1;
+        /** The window position of the avatar of a channel without a banner, or else -1. */
+        private int avatarTop = -1;
 
         /** Colors as shown, faded from {@code from} to {@code to}. */
         private int fromPrimary, fromAccent, toPrimary, toAccent;
         private long fadeStart;
+        private boolean fading;
         boolean hasColors;
         /** When the page was last set, for the first samples of a channel. */
         private long pageSetTime;
@@ -934,6 +1017,7 @@ public final class PageAmbientColors {
         private int[] samplePixels = new int[0];
         private int[] glowPixels = new int[0];
         private final int[] sampledPageColors = new int[2];
+        private final int[] channelSampleRegions = new int[8];
 
         private final Runnable clearRunnable = this::clearPageBackgrounds;
         /** Token of the delayed first samples of the page. */
@@ -1007,6 +1091,7 @@ public final class PageAmbientColors {
             sampledColors = false;
             // The banner of a channel shown before is not where the banner of this one is.
             bannerTop = -1;
+            avatarTop = -1;
             View root = rootRef.get();
             if (root == null) return;
             if (root.getBackground() != this) {
@@ -1383,9 +1468,16 @@ public final class PageAmbientColors {
             canvas.restore();
 
             // A fade between equal colors draws nothing new.
-            if (animate && fraction < 1f && (fromPrimary != toPrimary || fromAccent != toAccent)) {
-                invalidateSelf();
-                invalidateToolbar();
+            if (animate && fading) {
+                if (fraction < 1f && (fromPrimary != toPrimary || fromAccent != toAccent)) {
+                    invalidateSelf();
+                    invalidateToolbar();
+                } else {
+                    // Redraw the toolbar and surrounding views once more on the final frame
+                    // so they do not stay stuck on the previous fade step or accent.
+                    fading = false;
+                    invalidateToolbar();
+                }
             }
         }
 
@@ -1483,39 +1575,94 @@ public final class PageAmbientColors {
 
                 Rect rect = new Rect();
                 if (!root.getGlobalVisibleRect(rect)) return;
-                // Below the toolbar.
-                View toolbar = NavigationBar.getToolbarLayout();
-                if (toolbar != null && toolbar.isShown()) {
-                    int[] toolbarLocation = new int[2];
-                    toolbar.getLocationInWindow(toolbarLocation);
-                    int toolbarBottom = toolbarLocation[1] + toolbar.getHeight();
-                    if (toolbarBottom < rect.top + windowHeight / 3) {
-                        rect.top = Math.max(rect.top, toolbarBottom);
-                    }
-                }
 
                 final Page sampledPage = page;
+                final Rect bannerRect = new Rect();
+                final Rect avatarRect = new Rect();
+                int ignoredForeground = 0;
                 if (sampledPage == Page.CHANNEL) {
                     // The banner and the avatar, which are at the top while the page is new.
                     // Banners load slowly, and a page without colors yet is sampled for longer.
                     if (SystemClock.uptimeMillis() - pageSetTime > CHANNEL_SAMPLES_MS[CHANNEL_SAMPLES_MS.length - 1] + 500) {
                         return;
                     }
+                    // On channel pages NavigationBar.getToolbarLayout() is toolbar_container, which
+                    // wraps the whole collapsing header (banner, avatar, buttons). On bannerless
+                    // channels its height can be under a third of the screen, which would push
+                    // rect.top below the avatar and sample the tab content instead. Use the actual
+                    // top toolbar inside the page.
+                    View pageToolbar = findTopToolbar(root, root, rect.width() / 2, 0);
+                    if (pageToolbar != null) {
+                        pageToolbar.getLocationInWindow(location);
+                        int pageToolbarBottom = location[1] + pageToolbar.getHeight();
+                        if (pageToolbarBottom < rect.top + windowHeight / 3) {
+                            rect.top = Math.max(rect.top, pageToolbarBottom);
+                        }
+                    }
                     // The header scrolls with the page, and what is at the top then are videos.
-                    View banner = findBanner(root, rect.width());
+                    final float density = root.getResources().getDisplayMetrics().density;
+                    final int pageWidth = rect.width();
+                    View banner = findBanner(root, root, pageWidth, rect.top + windowHeight / 2, location, 0);
                     if (banner != null) {
-                        int[] bannerLocation = new int[2];
-                        banner.getLocationInWindow(bannerLocation);
-                        if (bannerTop < 0) bannerTop = bannerLocation[1];
-                        if (bannerLocation[1] < bannerTop - windowHeight / 50) return;
+                        banner.getLocationInWindow(location);
+                        if (bannerTop < 0) bannerTop = location[1];
+                        if (location[1] < bannerTop - windowHeight / 50) return;
+                        if (banner.getGlobalVisibleRect(bannerRect) && !bannerRect.intersect(rect)) {
+                            bannerRect.setEmpty();
+                        }
                     } else if (bannerTop >= 0) {
                         // Scrolled out of the list.
                         return;
                     }
-                    RecyclerView list = findList(root, new Rect(), rect.width() / 2, windowHeight / 4);
+                    final int minAvatarSize = Math.round(44 * density);
+                    final int maxAvatarSize = Math.round(140 * density);
+                    final int avatarMinTop = !bannerRect.isEmpty()
+                            ? bannerRect.bottom - bannerRect.height() / 2
+                            : rect.top;
+                    final int avatarMaxBottom = !bannerRect.isEmpty()
+                            ? bannerRect.bottom + Math.round(180 * density)
+                            : rect.top + Math.max(Math.round(pageWidth * 0.5f), Math.round(240 * density));
+                    int[] bestAvatar = {Integer.MAX_VALUE, 0};
+                    View avatar = findChannelAvatar(root, root, banner, pageWidth / 2,
+                            avatarMinTop, avatarMaxBottom, minAvatarSize, maxAvatarSize, location, bestAvatar, 0);
+                    if (avatar != null) {
+                        if (banner == null) {
+                            avatar.getLocationInWindow(location);
+                            if (avatarTop < 0) avatarTop = location[1];
+                            if (location[1] < avatarTop - windowHeight / 50) return;
+                        }
+                        if (avatar.getGlobalVisibleRect(avatarRect) && !avatarRect.intersect(rect)) {
+                            avatarRect.setEmpty();
+                        }
+                    } else if (banner == null && avatarTop >= 0) {
+                        return;
+                    }
+                    RecyclerView list = findList(root, new Rect(), pageWidth / 2, windowHeight / 4);
                     if (list != null && list.computeVerticalScrollOffset() > 0) return;
-                    rect.bottom = Math.min(rect.bottom, rect.top + Math.round(rect.width() * 0.5f));
+                    // Restrict sampling to the banner and avatar images so custom foreground colors
+                    // on the channel title, handle, and subscribe button do not dominate the glow.
+                    if (!bannerRect.isEmpty() && !avatarRect.isEmpty()) {
+                        rect.set(bannerRect);
+                        rect.union(avatarRect);
+                    } else if (!bannerRect.isEmpty()) {
+                        rect.set(bannerRect);
+                    } else if (!avatarRect.isEmpty()) {
+                        rect.set(avatarRect);
+                    } else {
+                        rect.bottom = Math.min(rect.bottom, rect.top + Math.round(pageWidth * 0.5f));
+                        ignoredForeground = ThemeUtils.getAppForegroundColor();
+                    }
                 } else {
+                    // Below the toolbar.
+                    View toolbar = NavigationBar.getToolbarLayout();
+                    if (toolbar != null && toolbar.isShown()) {
+                        int[] toolbarLocation = new int[2];
+                        toolbar.getLocationInWindow(toolbarLocation);
+                        int toolbarBottom = toolbarLocation[1] + toolbar.getHeight();
+                        if (toolbarBottom < rect.top + windowHeight / 3) {
+                            rect.top = Math.max(rect.top, toolbarBottom);
+                        }
+                    }
                     // The images near the top, where the glow is.
                     rect.bottom = Math.min(rect.bottom, Math.round(windowHeight * 0.6f));
                     excludeSidePane(root, rect);
@@ -1525,6 +1672,14 @@ public final class PageAmbientColors {
                 final int sampleWidth = SAMPLE_WIDTH;
                 final int sampleHeight = Math.max(8, Math.min(160,
                         Math.round(SAMPLE_WIDTH * rect.height() / (float) rect.width())));
+                final int[] sampleRegions;
+                if (!bannerRect.isEmpty() && !avatarRect.isEmpty()) {
+                    mapRegionToSample(bannerRect, rect, sampleWidth, sampleHeight, channelSampleRegions, 0);
+                    mapRegionToSample(avatarRect, rect, sampleWidth, sampleHeight, channelSampleRegions, 4);
+                    sampleRegions = channelSampleRegions;
+                } else {
+                    sampleRegions = null;
+                }
                 if (sampleBitmap == null || sampleBitmap.getHeight() != sampleHeight) {
                     sampleBitmap = Bitmap.createBitmap(sampleWidth, sampleHeight, Bitmap.Config.ARGB_8888);
                     expectedBitmap = Bitmap.createBitmap(sampleWidth, sampleHeight, Bitmap.Config.ARGB_8888);
@@ -1540,6 +1695,7 @@ public final class PageAmbientColors {
                 drawGlow(canvas, new Rect(0, 0, rect.width(), rect.height()), rect.left, rect.top, false);
                 canvas.restore();
 
+                final int sampledIgnoredForeground = ignoredForeground;
                 sampling = true;
                 PixelCopy.request(window, new Rect(rect), bitmap, result -> {
                     sampling = false;
@@ -1549,7 +1705,7 @@ public final class PageAmbientColors {
                             return;
                         }
                         if (result != PixelCopy.SUCCESS || page != sampledPage || !isCurrent()) return;
-                        analyze(bitmap, expected);
+                        analyze(bitmap, expected, sampledIgnoredForeground, sampleRegions);
                     } catch (Exception ex) {
                         Logger.printException(() -> "analyze failure", ex);
                     }
@@ -1560,7 +1716,7 @@ public final class PageAmbientColors {
             }
         }
 
-        private void analyze(Bitmap bitmap, Bitmap expected) {
+        private void analyze(Bitmap bitmap, Bitmap expected, int ignoredForeground, @Nullable int[] sampleRegions) {
             final int width = bitmap.getWidth();
             final int height = bitmap.getHeight();
             final int count = width * height;
@@ -1571,7 +1727,8 @@ public final class PageAmbientColors {
             bitmap.getPixels(samplePixels, 0, width, 0, 0, width, height);
             expected.getPixels(glowPixels, 0, width, 0, 0, width, height);
             if (!AmbientColorMath.pageColors(samplePixels, glowPixels, width, height,
-                    page == Page.CHANNEL, Utils.isDarkModeEnabled(), sampledPageColors)) {
+                    page == Page.CHANNEL, Utils.isDarkModeEnabled(), ignoredForeground, sampleRegions,
+                    sampledPageColors)) {
                 return;
             }
             sampledColors = true;
@@ -1587,6 +1744,7 @@ public final class PageAmbientColors {
             toPrimary &= 0x00FFFFFF;
             toAccent &= 0x00FFFFFF;
             fadeStart = SystemClock.uptimeMillis();
+            fading = true;
             invalidateSelf();
             invalidateToolbar();
         }
@@ -1609,6 +1767,7 @@ public final class PageAmbientColors {
             toAccent = accent;
             hasColors = true;
             fadeStart = SystemClock.uptimeMillis();
+            fading = true;
             if (isCurrent()) {
                 hasSeedColors = true;
                 seedPrimary = primary;

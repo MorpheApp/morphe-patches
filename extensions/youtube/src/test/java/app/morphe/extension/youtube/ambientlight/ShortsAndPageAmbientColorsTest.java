@@ -129,6 +129,83 @@ public class ShortsAndPageAmbientColorsTest {
     }
 
     @Test
+    public void channelSamplingRegionsExcludeCustomForegroundTextAndPreserveMatchingBannerColor() {
+        int w = 48, h = 25;
+        int bg = 0xFF000F27;
+        int customYellow = 0xFFFFC800;
+        int[] glow = new int[w * h];
+        Arrays.fill(glow, bg);
+
+        // Banner (top rows 0..13): dark with a small vivid green logo; Avatar (0..9, 16..25): dark.
+        // Title text beside avatar (12..48, 15..22): bright custom foreground yellow.
+        int[] pixels = glow.clone();
+        for (int y = 2; y < 11; y++) {
+            for (int x = 2; x < 7; x++) pixels[y * w + x] = 0xFF3CB424; // green logo
+        }
+        for (int y = 15; y < 22; y++) {
+            for (int x = 12; x < 46; x++) pixels[y * w + x] = customYellow; // yellow title & handle
+        }
+
+        int[] out = new int[2];
+        // Without region masking, the bright yellow title overwhelms the small green banner logo.
+        assertTrue(AmbientColorMath.pageColors(pixels, glow, w, h, true, true, out));
+        assertTrue(((out[0] >>> 16) & 0xFF) > ((out[0] >>> 8) & 0xFF)); // yellow/warm dominates
+
+        // With banner + avatar regions, the yellow title is outside the mask and green wins.
+        int[] regions = {0, 0, w, 13, 0, 16, 9, 25};
+        assertTrue(AmbientColorMath.pageColors(pixels, glow, w, h, true, true, 0, regions, out));
+        int greenR = (out[0] >>> 16) & 0xFF;
+        int greenG = (out[0] >>> 8) & 0xFF;
+        int greenB = out[0] & 0xFF;
+        assertTrue("Expected green primary, got #" + Integer.toHexString(out[0]), greenG > greenR && greenG > greenB);
+
+        // If the banner itself happens to match the custom yellow foreground, masking still keeps yellow.
+        int[] yellowBanner = glow.clone();
+        for (int y = 2; y < 11; y++) {
+            for (int x = 4; x < 44; x++) yellowBanner[y * w + x] = customYellow;
+        }
+        assertTrue(AmbientColorMath.pageColors(yellowBanner, glow, w, h, true, true, 0, regions, out));
+        assertTrue(((out[0] >>> 16) & 0xFF) > 100 && ((out[0] >>> 8) & 0xFF) > 80 && (out[0] & 0xFF) < 40);
+    }
+
+    @Test
+    public void fallbackChannelForegroundFilterIgnoresColoredUiTextAndAntialiasedEdges() {
+        int w = 48, h = 25;
+        int bg = 0xFF000F27;
+        int customYellow = 0xFFFFC800;
+        int[] glow = new int[w * h];
+        Arrays.fill(glow, bg);
+
+        int[] pixels = glow.clone();
+        // Blue banner/avatar detail.
+        for (int y = 2; y < 10; y++) {
+            for (int x = 4; x < 16; x++) pixels[y * w + x] = 0xFF3C68A8;
+        }
+        // Solid custom yellow button + 50% anti-aliased yellow text over the dark navy background.
+        int blendedYellow = AmbientColorMath.mix(bg, customYellow, 0.5f);
+        for (int y = 14; y < 18; y++) {
+            for (int x = 10; x < 46; x++) pixels[y * w + x] = blendedYellow;
+        }
+        for (int y = 19; y < 24; y++) {
+            for (int x = 4; x < 44; x++) pixels[y * w + x] = customYellow;
+        }
+
+        int[] out = new int[2];
+        assertTrue(AmbientColorMath.pageColors(pixels, glow, w, h, true, true, customYellow, null, out));
+        int r = (out[0] >>> 16) & 0xFF;
+        int b = out[0] & 0xFF;
+        assertTrue("Expected blue primary after filtering yellow UI, got #" + Integer.toHexString(out[0]), b > r);
+
+        // Achromatic foreground (white) never disables sampling.
+        int[] onlyYellow = glow.clone();
+        for (int y = 19; y < 24; y++) {
+            for (int x = 4; x < 44; x++) onlyYellow[y * w + x] = customYellow;
+        }
+        assertFalse(AmbientColorMath.pageColors(onlyYellow, glow, w, h, true, true, customYellow, null, out));
+        assertTrue(AmbientColorMath.pageColors(onlyYellow, glow, w, h, true, true, 0xFFFFFFFF, null, out));
+    }
+
+    @Test
     public void pureBlackPageLithoColorIsNeverZero() {
         // Pure-black AMOLED theme (#FF000000) must preserve 1 LSB (0x00000001) when made transparent
         // so Litho's ColorDrawable does not ignore 0 and leave recycled feed/channel headers opaque.
