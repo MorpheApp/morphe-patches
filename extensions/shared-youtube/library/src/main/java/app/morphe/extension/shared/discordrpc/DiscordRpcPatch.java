@@ -90,14 +90,17 @@ public final class DiscordRpcPatch {
      * Injection point.
      */
     public static void onSetPlaybackState(@Nullable PlaybackState state) {
-        try {
-            DiscordRpcManager current = getManager();
-            if (current != null && state != null) {
-                current.onSetPlaybackState(state);
+        // YouTube also sets the playback state from its player threads.
+        Utils.runOnMainThreadNowOrLater(() -> {
+            try {
+                DiscordRpcManager current = getManager();
+                if (current != null && state != null) {
+                    current.onSetPlaybackState(state);
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "onSetPlaybackState failure", ex);
             }
-        } catch (Exception ex) {
-            Logger.printException(() -> "onSetPlaybackState failure", ex);
-        }
+        });
     }
 
     /**

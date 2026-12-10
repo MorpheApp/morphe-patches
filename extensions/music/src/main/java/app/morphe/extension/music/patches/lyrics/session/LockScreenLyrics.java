@@ -7,6 +7,7 @@
 
 package app.morphe.extension.music.patches.lyrics.session;
 
+import android.content.Context;
 import android.media.MediaMetadata;
 import android.media.session.MediaSession;
 import android.media.session.PlaybackState;
@@ -23,7 +24,9 @@ import app.morphe.extension.music.patches.lyrics.LyricsPresentation;
 import app.morphe.extension.music.patches.lyrics.model.MetadataCleaner;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 
 /**
  * Mirrors the currently sung lyric line into the MediaSession title so it shows on the
@@ -184,6 +187,20 @@ public final class LockScreenLyrics {
             return;
         }
 
+        if (ColorOsLockScreenLyrics.isSupported(Utils.getContext())) {
+            boolean pushed = false;
+            try {
+                pushed = pushColorOs(session);
+            } catch (Exception ex) {
+                // Native publication failed; keep lock-screen lyrics working the plain way.
+                Logger.printException(() -> "ColorOS lock screen lyrics failed, using title mirroring", ex);
+            }
+            if (pushed) {
+                ticker.schedule();
+                return;
+            }
+        }
+
         if (!lyricsMatch()) {
             restoreIfPushed();
             ticker.schedule();
@@ -246,12 +263,14 @@ public final class LockScreenLyrics {
     }
 
     private static void restoreIfPushed() {
-        if (lastPushedTitle == null) {
-            return;
-        }
         WeakReference<MediaSession> reference = sessionRef;
         MediaSession session = reference != null ? reference.get() : null;
         MediaMetadata original = originalMetadata;
+        if (lastPushedTitle == null) {
+            // No title rewriting; undo a native ColorOS publication if any.
+            ColorOsLockScreenLyrics.clearIfPushed(session, original);
+            return;
+        }
         if (session != null && original != null) {
             session.setMetadata(original);
             String title = original.getString(MediaMetadata.METADATA_KEY_DISPLAY_TITLE);
@@ -263,6 +282,7 @@ public final class LockScreenLyrics {
         }
         lastPushedTitle = null;
         needsRepush = false;
+        ColorOsLockScreenLyrics.clearIfPushed(session, original);
     }
 
     @Nullable
@@ -271,15 +291,64 @@ public final class LockScreenLyrics {
         return reference != null ? reference.get() : null;
     }
 
+    /** Publishes the full timeline natively; no title rewriting on supported ColorOS tablets. */
+    private static boolean pushColorOs(MediaSession session) {
+        MediaMetadata original = originalMetadata;
+        if (original == null) {
+            return false;
+        }
+
+        LyricsManager manager = LyricsManager.getInstance();
+        boolean match = trackMatches();
+        boolean hasSynced = match && manager.areLyricsSynced();
+        String lineLrc = null;
+        String translationLyric = null;
+        if (hasSynced) {
+            ColorOsLockScreenLyrics.TimedLyricTracks tracks =
+                    ColorOsLockScreenLyrics.toLineLrcWithSecondary(
+                            manager.getCurrentLyrics(), LyricsPresentation.renderState());
+            String lyric = tracks.lyric();
+            if (!lyric.isEmpty()) {
+                lineLrc = lyric;
+                translationLyric = tracks.translationLyric();
+            }
+        }
+
+        String songName = realTitle;
+        if (songName == null || songName.isEmpty()) {
+            songName = original.getString(MediaMetadata.METADATA_KEY_TITLE);
+        }
+        if (songName == null) {
+            songName = "";
+        }
+        String artistName = realArtist;
+        if (artistName == null || artistName.isEmpty()) {
+            artistName = original.getString(MediaMetadata.METADATA_KEY_ARTIST);
+        }
+        if (artistName == null) {
+            artistName = "";
+        }
+
+        String songId = VideoInformation.getVideoId();
+        Context context = Utils.getContext();
+        String provider = context != null ? context.getPackageName() : "";
+
+        return ColorOsLockScreenLyrics.publish(
+                session, original, lineLrc, translationLyric, songName, artistName, songId, provider);
+    }
+
     private static boolean lyricsMatch() {
+        return trackMatches() && LyricsManager.getInstance().areLyricsSynced();
+    }
+
+    private static boolean trackMatches() {
         LyricsManager manager = LyricsManager.getInstance();
         TrackInfo track = manager.getCurrentTrack();
         if (track == null) {
             return false;
         }
         return Objects.equals(track.title(), cachedCleanedTitle)
-                && Objects.equals(track.artist(), cachedCleanedArtist)
-                && manager.areLyricsSynced();
+                && Objects.equals(track.artist(), cachedCleanedArtist);
     }
 
     private static String getCurrentLine() {

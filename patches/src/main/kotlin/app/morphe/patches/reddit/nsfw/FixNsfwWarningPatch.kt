@@ -12,7 +12,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_24_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
@@ -60,8 +59,8 @@ val fixNsfwWarningPatch = patch(
             }
         }
 
-        // Go back when the warning is declined. Must be done before the signed in session
-        // check, because signed in sessions clear the navigation stack and open the home screen.
+        // Go back when the warning is declined. Must be done before the signed-in session
+        // check, because signed-in sessions clear the navigation stack and open the home screen.
         val navigateBackField = NsfwBottomSheetViewModelConstructorFingerprint
             .instructionMatches.first().getFieldAccessed()
 
@@ -69,15 +68,13 @@ val fixNsfwWarningPatch = patch(
             it.method.apply {
                 val index = it.instructionMatches.first().index
                 val unitField = it.instructionMatches.last().getFieldAccessed()
-                val freeRegister = findFreeRegister(index)
-
                 addInstructions(
                     index,
                     """
-                        iget-object v$freeRegister, p0, $navigateBackField
-                        invoke-interface/range { v$freeRegister .. v$freeRegister }, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
-                        sget-object v$freeRegister, $unitField
-                        return-object v$freeRegister
+                        iget-object t0, p0, $navigateBackField
+                        invoke-interface/range { t0 .. t0 }, Lkotlin/jvm/functions/Function0;->invoke()Ljava/lang/Object;
+                        sget-object t0, $unitField
+                        return-object t0
                     """
                 )
             }

@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Жашыруу</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Лентаны автоматтык түрдө барактоо</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Ленталарда лентаны жай барактай турган ойнотуу баскычы көрсөтүлөт. Лентаны тийгенде барактоо токтойт</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Ленталар лентаны жай баялап бастыруучу ойнотуу баскычын көрсөтөт. «Навигациялык баскычтарды жашыруу» функциясы менен телефондордо баскыч навигациялык панельде көрсөтүлөт. Лентага тийгенде бастыруу токтоп калат</string>
   <string name="morphe_feed_auto_scroll_summary_off">Ленталарда ойнотуу баскычы көрсөтүлбөйт</string>
   <string name="morphe_feed_auto_scroll_speed_title">Автоматтык барактоонун ылдамдыгы</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Жай</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Тез</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Абдан тез</string>
   <string name="morphe_feed_auto_scroll_start">Авто-скролду баштоо</string>
-  <string name="morphe_feed_auto_scroll_stop">Авто-скролду токтотуу</string>
+  <string name="morphe_feed_auto_scroll_pause">Авто-бастырууну токтотуу</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Лентаны snap-скроллинг</string>
   <string name="morphe_snap_feed_scroll_summary_on">Ар бир сыргылоо кийинки же мурунку посттун башына жылдырат. Жай суроо кадимкидей скроллинг кылат</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Жооптор (негизги комментарийлер ачык калат)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Жоопторго жооптор (түз жооптор ачык калат)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Комментарийлердеги колдонуучулардын аватарларын жашыруу</string>
+  <string name="morphe_hide_comment_avatars_summary">Комментарий авторлорунун аттарынын жанындагы аватарды жашырат</string>
   <string name="morphe_hide_comment_community_badges_title">Комментарийлердеги коомдук бельгилерди жашыруу</string>
   <string name="morphe_hide_comment_community_badges_summary">Комментарий авторлорунун аттарынын жанындагы коомдук жетишкендик бельгисин жашырат</string>
   <string name="morphe_hide_comment_user_flairs_title">Комментарийлердеги колдонуучулардын флейрлерин жашыруу</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Жогорку панелдеги профиль баскычы</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">\"Сиз\" бөлүмү навигация панелинен алып салынды. Аны ачуу үчүн жогорку панелдеги профиль иконкасын басыңыз</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">\"Сиз\" бөлүмүн навигация панелинен алып салат жана аны жогорку панелде иконка катары көрсөтөт</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Бастыруу</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Лентанын авто-бастыруусу (ойнотуу/токтотуу)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Чат</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Чат (кыска жол)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Же лентанын кастомдуу шилтемесин чаптаңыз</string>
@@ -682,7 +686,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">Өзгөртүүлөрдү колдонуу үчүн лентаны жаңылаңыз</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">мисалы, төмөнкү панельди şəффаф кылуу, видеолордун автоматтык түрдө ойнолушун токтотуу</string>
-  <string name="morphe_settings_assistant_offtopic_note">Мен %1$s тиркемесин ыңгайлаштыруу жана модификациялоо үчүн гана жөндөөлөрдү таба алам. \"жарнамалык постторду жашыруу\" же \"панельди тунук кылуу\" сыяктуу нерселерди байкап көрүңүз.</string>
+  <string name="morphe_settings_assistant_offtopic_note">Мен %s тиркемесин ыңгайлаштыруу жана модификациялоо үчүн гана жөндөөлөрдү табам. \"жарнамалык постторду жашыруу\" же \"панельди тунук кылуу\" сыяктуу нерселерди байкап көрүңүз.</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Редакторду ачат: кнопкаларды кайра ترتیبтөө үчүн сүйрөңүз, бирөөнү жашыруу үчүн \"Өчүрүү\" баскычын басыңыз, Издеүү, Чат, Создание же Кириш почтасын кайтаруу үчүн \"Кошуу\" баскычын колдонуңуз же коомдук кыска жолду кошуңуз. Сактагандан кийин Redditти кайра başlatыңыз.</string>
   <string name="morphe_finer_text_size_ai_hint">Reddit\'тин текст өлчөмүнүн сыргычтарын 85%дан 200%га чейинки так кадамдар менен ачат.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Түнкү режим</string>

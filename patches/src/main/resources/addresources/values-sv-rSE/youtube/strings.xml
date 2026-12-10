@@ -500,9 +500,6 @@ För att åtgärda detta, aktivera 'Spoofa videoströmmar' och ändra 'Standardk
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Mest repriserade</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Aktivera miniatyrer i sökfältet</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Visar en videominiatyr när du drar i sökfältet</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Aktivera mjuk söklist</string>
-  <string name="morphe_smooth_seekbar_summary">Söklistens framsteg rör sig kontinuerligt medan videon spelas, istället för att hoppa en gång per sekund</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Zoner</string>
   <string name="morphe_swipe_seek_category_title">Sökning</string>
@@ -643,6 +640,13 @@ För att åtgärda detta, aktivera 'Spoofa videoströmmar' och ändra 'Standardk
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Visar Prenumerationer i navigeringsfältet om YouTube flyttar det till en flik högst upp på Hem</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Dölj knappen Hem</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Dölj knappen Du</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Detta döljer knappen \"Du\", som används för att komma åt Inställningar.
+
+För att komma åt Inställningar, aktivera knappen Inställningar via:
+• Navigering $\rightarrow$ Navigeringsfält $\rightarrow$ Visa knapp för inställningar
+• Navigering $\rightarrow$ Verktygsfält $\rightarrow$ Visa knapp för inställningar"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Detta döljer navigeringsfältet helt, inklusive fliken \"Du\".
 
 För att komma åt Inställningar, aktivera knappen Inställningar via Navigering → Verktygsfält → Visa knapp för inställningar"</string>
@@ -757,8 +761,8 @@ För att komma åt Inställningar, aktivera knappen Inställningar via Navigerin
   <string name="morphe_community_captions_unknown_author">Okänd översättare</string>
   <string name="morphe_community_captions_verified">Verifierad</string>
   <string name="morphe_community_captions_unverified">Overifierad</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Vald · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Valt · %s</string>
   <string name="morphe_community_captions_no_video">Aktivera community-textning och öppna en video i videospelaren.</string>
   <string name="morphe_community_captions_no_tracks">Inga NekoCap-spår är tillgängliga ännu. Vänta på upptäckt och försök igen.</string>
   <string name="morphe_community_captions_off">Stäng av NekoCap</string>
@@ -919,7 +923,7 @@ En transkription måste finnas tillgänglig. SRT och WebVTT använder tillgängl
   <string name="morphe_copy_transcript_timestamps_summary">Varje rad i en kopierad transkription börjar med sin tidstämpel</string>
   <string name="morphe_copy_transcript_chapters_title">Inkludera kapitel</string>
   <string name="morphe_copy_transcript_chapters_summary">En kopierad transkription har titeln för varje kapitel före dess rader</string>
-  <string name="morphe_copy_transcript_chapter_number">Kapitel %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Kapitel %s</string>
   <string name="morphe_copy_transcript_language_title">Språk</string>
   <string name="morphe_copy_transcript_auto_generated">%s (automatiskt genererad)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Inaktivera dubbeltryck för att gilla</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Inaktivera horisontellt svepande</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Inaktivera vertikalt svepande</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Dölj etiketter för åtgärdsknappar</string>
   <string name="morphe_hide_shorts_ai_button_title">Dölj AI-knappen</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Dölj etiketten Automatiskt dubbad</string>
@@ -1727,6 +1732,12 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <string name="morphe_niconico_comments_display_area_summary">Hur stor del av spelaren, från toppen, som kommentarerna använder. Lägre värden håller den nedre delen av videon fri</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Visa på avslutade premiärer</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Chattreplay för premiärer som har avslutats</string>
+  <string name="morphe_niconico_comments_filter_title">Kommentarsfilter</string>
+  <string name="morphe_niconico_comments_filter_all">Alla kommentarer</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Endast emoji</string>
+  <string name="morphe_niconico_comments_filter_text_only">Endast text</string>
+  <string name="morphe_niconico_comments_font_color_title">Kommentarnas typsnittsfärg</string>
+  <string name="morphe_niconico_comments_font_color_summary">Ställ in hex-färgen för vanliga kommentarer</string>
   <string name="morphe_niconico_comments_font_size_title">Kommentarernas teckensnittsstorlek</string>
   <string name="morphe_niconico_comments_font_size_summary">Textstorlek för kommentarerna (12–40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Dölj kommentarer som skulle överlappa</string>
@@ -1758,6 +1769,9 @@ För att visa menyn 'Ljudspår', ändra 'Förfalska videostreamar' till valfri k
   <string name="morphe_niconico_comments_timed_comments_summary">För videor utan chatt visas toppkommentarer som innehåller en tidpunkt, till exempel 1:23, vid den tidpunkten</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Visa tidsbestämda kommentarer med chattåtergivning</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Vid återgivningar av livestreams och premiärer visas även tidsbestämda kommentarer tillsammans med chatten</string>
+  <string name="morphe_niconico_comments_translate_title">Översätt kommentarer</string>
+  <string name="morphe_niconico_comments_translate_summary">Översätter kommentarer på främmande språk innan de visas på skärmen</string>
+  <string name="morphe_niconico_comments_translation_title">Översättning</string>
   <string name="morphe_niconico_comments_travel_duration_title">Rörelsens varaktighet</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Hur många sekunder kommentarerna tar på sig att korsa skärmen. Lägre värden rör sig snabbare</string>
   <string name="morphe_niconico_comments_video_types_title">Videotyper</string>
@@ -2125,7 +2139,7 @@ Listan laddas ner från GitHub och videor filtreras på din enhet"</string>
   <string name="morphe_ghost_play_history_limit_title">Gräns för lokal Ghost-historik</string>
   <string name="morphe_ghost_play_history_limit_summary">Maximalt antal videor som sparas på enheten (äldsta posterna tas bort automatiskt)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s videor sparade (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Inga videor sparade</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Inga videor sparade</string>
   <string name="morphe_ghost_play_history_limit_100">100 videor</string>
   <string name="morphe_ghost_play_history_limit_500">500 videor</string>
   <string name="morphe_ghost_play_history_limit_2000">2 000 videor</string>

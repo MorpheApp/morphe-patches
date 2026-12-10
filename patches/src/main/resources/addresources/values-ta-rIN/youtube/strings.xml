@@ -325,9 +325,6 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.seekbarThumbnailPreviewPatch -->
   <!-- 'Spoof video streams' should be the same translation used for 'morphe_spoof_video_streams_screen_title'. -->
   <!-- 'Spoof video streams' should be the same translation used for 'morphe_spoof_video_streams_screen_title'. -->
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">மென்மையான சீக் பாரை இயக்கு</string>
-  <string name="morphe_smooth_seekbar_summary">வீடியோ இயங்கும்போது, சீக் பார் முன்னேற்றம் வினாடிக்கு ஒருமுறை குதிப்பதற்குப் பதிலாகத் தொடர்ச்சியாக நகரும்</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">மண்டலங்கள்</string>
   <string name="morphe_swipe_seek_category_title">தேடுதல்</string>
@@ -370,6 +367,13 @@ Second \"item\" text"</string>
   <!-- 'Thanks' should be translated using the same localized wording YouTube displays for the button. -->
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">உங்களை மறைக்கும் பொத்தானை மறைக்கவும்</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"இது 'நீங்கள்' பொத்தானை மறைக்கிறது, இது அமைப்புகளை அணுகப் பயன்படுத்தப்படுகிறது.
+
+அமைப்புகளை அணுக, பின்வருவனவற்றின் மூலம் அமைப்புகள் பொத்தானை இயக்கவும்:
+• வழிசெலுத்தல் $\rightarrow$ வழிசெலுத்தல் பட்டை $\rightarrow$ அமைப்புகள் பொத்தானைக் காட்டு
+• வழிசெலுத்தல் $\rightarrow$ கருவிப்பட்டை $\rightarrow$ அமைப்புகள் பொத்தானைக் காட்டு"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"இது 'நீங்கள்' டேப் உட்பட நேவிகேஷன் பாரை முழுமையாக மறைக்கும்.
 
 Settings-ஐ அணுக, Navigation → Toolbar → Show Settings button வழியாக Settings பட்டனை இயக்கவும்"</string>
@@ -440,8 +444,8 @@ Settings-ஐ அணுக, Navigation → Toolbar → Show Settings button வ�
   <string name="morphe_community_captions_unknown_author">தெரியாத மொழிபெயர்ப்பாளர்</string>
   <string name="morphe_community_captions_verified">சரிபார்க்கப்பட்டது</string>
   <string name="morphe_community_captions_unverified">சரிபார்க்கப்படாதவை</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">தேர்ந்தெடுக்கப்பட்டது · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">தேர்ந்தெடுக்கப்பட்டது · %s</string>
   <string name="morphe_community_captions_no_video">சமூகக் குறிப்புகளைச் செயல்படுத்தி, வாட்ச் பிளேயரில் ஒரு வீடியோவைத் திறக்கவும்.</string>
   <string name="morphe_community_captions_no_tracks">NekoCap டிராக்குகள் இன்னும் கிடைக்கவில்லை. தேடல் முடியும் வரை காத்திருந்து மீண்டும் முயற்சிக்கவும்.</string>
   <string name="morphe_community_captions_off">NekoCap-ஐ ஆஃப் செய்யவும்</string>
@@ -602,7 +606,7 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_copy_transcript_timestamps_summary">நகலெடுக்கப்பட்ட டிரான்ஸ்கிரிப்ட்டின் ஒவ்வொரு வரியும் அதன் நேரத்துடன் தொடங்கும்</string>
   <string name="morphe_copy_transcript_chapters_title">அத்தியாயங்களைச் சேர்க்கவும்</string>
   <string name="morphe_copy_transcript_chapters_summary">நகலெடுக்கப்பட்ட டிரான்ஸ்கிரிப்ட்டில், அதன் வரிகளுக்கு முன்னால் ஒவ்வொரு அத்தியாயத்தின் தலைப்பு இருக்கும்</string>
-  <string name="morphe_copy_transcript_chapter_number">அத்தியாயம் %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">அத்தியாயம் %s</string>
   <string name="morphe_copy_transcript_language_title">மொழி</string>
   <string name="morphe_copy_transcript_auto_generated">%s (தானாக உருவாக்கப்பட்டது)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -974,6 +978,7 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_disable_rolling_number_animations_ai_hint">லைக் அல்லது பார்வைகளின் எண்ணிக்கை மாறும் போது தோன்றும் சுழலும் கவுண்டர் அனிமேஷன்</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_horizontal_swiping_title">கிடைமட்டமாக ஸ்வைப் செய்வதை முடக்கு</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">செங்குத்து ஸ்வைப்பிங்கை முடக்கவும்</string>
   <string name="morphe_hide_shorts_action_button_labels_title">செயல் பொத்தான் லேபிள்களை மறைக்கவும்</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Shorts தலைப்பிற்கு மேலே உள்ள தொடர்புடைய முழு நீள கிளிப் பில்லை நீக்கவும்</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -1033,6 +1038,12 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_niconico_comments_display_area_summary">பிளேயரின் மேல் பகுதியிலிருந்து, கருத்துகள் எவ்வளவு இடத்தை எடுத்துக்கொள்ள வேண்டும் என்பதைக் குறிக்கிறது. குறைந்த மதிப்புகள் வீடியோவின் கீழ் பகுதியைத் தெளிவாக வைத்திருக்கும்</string>
   <string name="morphe_niconico_comments_ended_premieres_title">முடிவடைந்த பிரீமியர்களில் காண்பி</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">முடிவடைந்த Premiere-களின் சேட் ரீப்ளே</string>
+  <string name="morphe_niconico_comments_filter_title">கருத்து வடிகட்டி</string>
+  <string name="morphe_niconico_comments_filter_all">அனைத்து கருத்துக்களும்</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">எமோஜி மட்டும்</string>
+  <string name="morphe_niconico_comments_filter_text_only">உரை மட்டும்</string>
+  <string name="morphe_niconico_comments_font_color_title">கருத்து எழுத்து நிறம்</string>
+  <string name="morphe_niconico_comments_font_color_summary">சாதாரண கருத்துக்களின் ஹெக்ஸ் நிறத்தை அமைக்கவும்</string>
   <string name="morphe_niconico_comments_hide_crowded_title">ஒன்றின் மேல் ஒன்று வரும் கருத்துகளை மறைக்கவும்</string>
   <string name="morphe_niconico_comments_hide_crowded_summary">காட்சிப் பகுதி முழுமையாக இருக்கும்போது, மற்ற கருத்துகளின் மேல் படிவதற்குப் பதிலாக புதிய கருத்துகள் மறைக்கப்படும்</string>
   <string name="morphe_niconico_comments_live_premieres_title">பிரீமியர்களில் காண்பி</string>
@@ -1058,6 +1069,9 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_niconico_comments_timed_comments_summary">சாட் இல்லாத வீடியோக்களில், 1:23 போன்ற நேரத்தைக் கொண்ட சிறந்த கருத்துகள் அந்த நேரத்தில் காட்டப்படும்</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">சாட் ரீப்ளேவுடன் நேரக் குறிப்புகளைக் காட்டு</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">நேரடி ஒளிபரப்புகள் மற்றும் பிரீமியர்களின் ரீப்ளேக்களில், நேரக் குறிப்புகள் சாட் உடன் காட்டப்படும்</string>
+  <string name="morphe_niconico_comments_translate_title">கருத்துக்களை மொழிபெயர்க்கவும்</string>
+  <string name="morphe_niconico_comments_translate_summary">திரையில் காண்பிக்கும் முன் வெளிநாட்டு மொழி கருத்துக்களை மொழிபெயர்க்கிறது</string>
+  <string name="morphe_niconico_comments_translation_title">மொழிபெயர்ப்பு</string>
   <string name="morphe_niconico_comments_video_types_title">வீடியோ வகைகள்</string>
   <!-- layout.notifications.ungroupNotificationsPatch -->
   <string name="morphe_ungroup_notifications_title">அறிவிப்புகளை ungroup செய்யவும்</string>
@@ -1259,7 +1273,7 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_ghost_play_history_limit_title">உள்ளூர் Ghost வரலாறு வரம்பு</string>
   <string name="morphe_ghost_play_history_limit_summary">சாதனத்தில் வைக்கப்படும் அதிகபட்ச வீடியோக்கள் (பழைய பதிவுகள் தானாகவே நீக்கப்படும்)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s வீடியோக்கள் சேமிக்கப்பட்டன (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · வீடியோக்கள் எதுவும் சேமிக்கப்படவில்லை</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · வீடியோக்கள் எதுவும் சேமிக்கப்படவில்லை</string>
   <string name="morphe_ghost_play_history_limit_100">100 வீடியோக்கள்</string>
   <string name="morphe_ghost_play_history_limit_500">500 வீடியோக்கள்</string>
   <string name="morphe_ghost_play_history_limit_2000">2,000 வீடியோக்கள்</string>

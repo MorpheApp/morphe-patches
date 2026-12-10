@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">숨기기</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">피드 자동 스크롤</string>
-  <string name="morphe_feed_auto_scroll_summary_on">피드에 피드를 천천히 스크롤하는 재생 버튼이 표시됩니다. 피드를 터치하면 스크롤이 중지됩니다</string>
+  <string name="morphe_feed_auto_scroll_summary_on">피드에 피드를 천천히 스크롤하는 재생 버튼이 표시됩니다. \'탐색 버튼 숨기기\'를 설정하면 휴대폰의 탐색 모음에 버튼이 표시됩니다. 피드를 터치하면 스크롤이 일시중지됩니다</string>
   <string name="morphe_feed_auto_scroll_summary_off">피드에 재생 버튼이 표시되지 않습니다</string>
   <string name="morphe_feed_auto_scroll_speed_title">자동 스크롤 속도</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">느리게</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">빠름</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">매우 빠르게</string>
   <string name="morphe_feed_auto_scroll_start">자동 스크롤 시작</string>
-  <string name="morphe_feed_auto_scroll_stop">자동 스크롤 중지</string>
+  <string name="morphe_feed_auto_scroll_pause">자동 스크롤 일시중지</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">피드 스냅 스크롤</string>
   <string name="morphe_snap_feed_scroll_summary_on">빠르게 쓸어 넘기면 다음 또는 이전 게시물의 상단으로 부드럽게 이동합니다. 천천히 드래그하면 평소처럼 스크롤됩니다</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">답글 (상위 댓글은 유지)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">답글의 답글 (직접적인 답글은 유지)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">댓글에서 사용자 아바타 숨기기</string>
+  <string name="morphe_hide_comment_avatars_summary">댓글 작성자 이름 옆의 아바타를 숨깁니다</string>
   <string name="morphe_hide_comment_community_badges_title">댓글에서 커뮤니티 배지 숨기기</string>
   <string name="morphe_hide_comment_community_badges_summary">댓글 작성자 이름 옆의 커뮤니티 업적 배지를 숨깁니다</string>
   <string name="morphe_hide_comment_user_flairs_title">댓글에서 사용자 플레어 숨기기</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">상단 바의 프로필 버튼</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">내 프로필이 내비게이션 바에서 삭제되었습니다. 상단 바의 프로필 아이콘을 탭하여 열 수 있습니다</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">내비게이션 바에서 내 프로필을 삭제하고 상단 바에 아이콘으로 표시합니다</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">스크롤</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">피드 자동 스크롤 (재생/일시중지)</string>
   <string name="morphe_navigation_bar_shortcut_chat">채팅</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">채팅 (단축키)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">또는 맞춤 피드 링크를 붙여넣으세요</string>
@@ -678,7 +682,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">변경 사항을 적용하려면 피드를 새로 고침하세요</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">예: 하단 바를 투명하게 만들기, 비디오 자동 재생 중지</string>
-  <string name="morphe_settings_assistant_offtopic_note">%1$s 앱을 커스텀하고 모딩하는 설정만 찾을 수 있습니다. \"홍보 게시물 숨기기\"나 \"바를 투명하게 만들기\"와 같은 내용을 입력해 보세요.</string>
+  <string name="morphe_settings_assistant_offtopic_note">%s 앱을 커스터마이징하고 수정하는 설정만 찾을 수 있습니다. \"홍보 게시물 숨기기\" 또는 \"바 투명하게 만들기\"와 같은 내용을 시도해 보세요.</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">편집기를 엽니다. 버튼을 드래그하여 순서를 변경하고, \'제거\'를 탭하여 숨기거나, \'추가\'를 사용하여 검색, 채팅, 만들기 또는 받은 편지함을 다시 가져오거나 커뮤니티 바로가기를 추가하세요. 저장 후 Reddit을 재시작하세요.</string>
   <string name="morphe_finer_text_size_ai_hint">85%에서 200%까지 더 세밀한 단계로 Reddit의 텍스트 크기 슬라이더를 엽니다.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">다크 모드</string>

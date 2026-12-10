@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">پنهان‌کردن</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">اسکرول خودکار فید</string>
-  <string name="morphe_feed_auto_scroll_summary_on">فیدها دکمه پخش را نشان می‌دهند که فید را به آرامی اسکرول می‌کند. لمس کردن فید، اسکرول را متوقف می‌کند</string>
+  <string name="morphe_feed_auto_scroll_summary_on">فیدها یک دکمه پخش را نشان می‌دهند که فید را به‌آرامی اسکرول می‌کند. با فعال کردن گزینه Hide navigation buttons، گوشی‌ها این دکمه را در نوار ناوبری نشان می‌دهند. لمس کردن فید، اسکرول کردن را متوقف می‌کند</string>
   <string name="morphe_feed_auto_scroll_summary_off">فیدها دکمه پخش را نشان نمی‌دهند</string>
   <string name="morphe_feed_auto_scroll_speed_title">سرعت اسکرول خودکار</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">کُند</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">سریع</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">خیلی سریع</string>
   <string name="morphe_feed_auto_scroll_start">شروع اسکرول خودکار</string>
-  <string name="morphe_feed_auto_scroll_stop">توقف اسکرول خودکار</string>
+  <string name="morphe_feed_auto_scroll_pause">توقف اسکرول خودکار</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">پیمایش سریع فید</string>
   <string name="morphe_snap_feed_scroll_summary_on">هر ضربه سریع، صفحه را به بالای پست بعدی یا قبلی می‌برد. کشیدن‌های آرام طبق معمول پیمایش می‌کنند</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">پاسخ‌ها (نظرات برتر باز می‌مانند)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">پاسخ به پاسخ‌ها (پاسخ‌های مستقیم باز می‌مانند)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">مخفی کردن آواتارهای کاربران در نظرات</string>
+  <string name="morphe_hide_comment_avatars_summary">آواتار کنار نام نویسندگان نظرات را مخفی می‌کند</string>
   <string name="morphe_hide_comment_community_badges_title">پنهان‌کردن نشان‌های انجمن در دیدگاه‌ها</string>
   <string name="morphe_hide_comment_community_badges_summary">نشان دستاورد انجمن کنار نام نویسندگان دیدگاه‌ها را پنهان می‌کند</string>
   <string name="morphe_hide_comment_user_flairs_title">پنهان‌کردن فلیرهای کاربر در دیدگاه‌ها</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">دکمه پروفایل در نوار بالا</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">«شما» از نوار پیمایش حذف شده است. برای باز کردن آن، روی آیکون پروفایل در نوار بالا ضربه بزنید</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">«شما» را از نوار پیمایش حذف کرده و آن را به صورت یک آیکون در نوار بالا نمایش می‌دهد</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">اسکرول</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">اسکرول خودکار فید (پخش/توقف)</string>
   <string name="morphe_navigation_bar_shortcut_chat">چت</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">چت (میان‌بر)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">یا یک لینک فید سفارشی را جای‌گذاری کنید</string>
@@ -682,7 +686,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">برای اعمال تغییرات، فید را رفرش کنید</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">مثلاً شفاف کردن نوار پایین، متوقف کردن پخش خودکار ویدیوها</string>
-  <string name="morphe_settings_assistant_offtopic_note">من فقط تنظیماتی برای شخصی‌سازی و مود کردن برنامه %1$s پیدا می‌کنم. چیزی شبیه به \"پنهان کردن پست‌های تبلیغاتی\" یا \"شفاف کردن نوار\" را امتحان کنید.</string>
+  <string name="morphe_settings_assistant_offtopic_note">من فقط تنظیماتی برای شخصی‌سازی و تغییر برنامه %s پیدا می‌کنم. چیزی شبیه به \"پنهان کردن پست‌های تبلیغاتی\" یا \"شفاف کردن نوار» را امتحان کنید.</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">باز کردن یک ویرایشگر: دکمه‌ها را برای تغییر ترتیب بکشید، برای مخفی کردن یکی روی Remove ضربه بزنید، از Add برای بازگرداندن Search، Chat، Create یا Inbox، یا افزودن یک میان‌بر جامعه استفاده کنید. پس از ذخیره‌سازی، Reddit را ری‌استارت کنید.</string>
   <string name="morphe_finer_text_size_ai_hint">لغزنده اندازه متن ردیت را با گام‌های دقیق‌تر از ۸۵٪ تا ۲۰۰٪ باز می‌کند.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">حالت تیره</string>

@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Dölj</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Automatisk rullning av flöde</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Flöden visar en uppspelningsknapp som långsamt rullar flödet. Om man rör vid flödet stoppas rullningen</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Flöden visar en uppspelningsknapp som långsamt skrollar flödet. Med Dölj navigeringsknappar visar telefoner knappen i navigeringsfältet. Om du rör vid flödet pausas skrollningen</string>
   <string name="morphe_feed_auto_scroll_summary_off">Flöden visar ingen uppspelningsknapp</string>
   <string name="morphe_feed_auto_scroll_speed_title">Hastighet för automatisk rullning</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Långsam</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Snabbt</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Mycket snabb</string>
   <string name="morphe_feed_auto_scroll_start">Starta automatisk rullning</string>
-  <string name="morphe_feed_auto_scroll_stop">Stoppa automatisk rullning</string>
+  <string name="morphe_feed_auto_scroll_pause">Pausa automatisk skrollning</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Snap-scrollning av flödet</string>
   <string name="morphe_snap_feed_scroll_summary_on">Varje svep glider till toppen av nästa eller föregående inlägg. Långsamma dragningar scrollar som vanligt</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Svar (toppkommentarer förblir öppna)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Svar på svar (direkta svar förblir öppna)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Dölj användaravatarer i kommentarer</string>
+  <string name="morphe_hide_comment_avatars_summary">Döljer avataren bredvid namnen på kommentarsförfattarna</string>
   <string name="morphe_hide_comment_community_badges_title">Dölj community-märken i kommentarer</string>
   <string name="morphe_hide_comment_community_badges_summary">Döljer communityns prestationmärke bredvid namnen på kommentarförfattare</string>
   <string name="morphe_hide_comment_user_flairs_title">Dölj användarflairs i kommentarer</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Profilknapp i översta raden</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Du har tagits bort från navigeringsfältet. Tryck på profilikonen i den översta raden för att öppna den</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Tar bort Du från navigeringsfältet och visar det som en ikon i den översta raden</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Skrolla</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Automatisk skrollning av flöde (spela/pausa)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Chatt</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Chatt (genväg)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Eller klistra in en länk till ett anpassat flöde</string>
@@ -682,7 +686,7 @@ För att använda en äldre version måste du &lt;b&gt;avinstallera&lt;/b&gt; Re
   <string name="morphe_filters_saved">Uppdatera flödet för att tillämpa ändringarna</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">t.ex. gör den nedre raden genomskinlig, stoppa automatisk uppspelning av videor</string>
-  <string name="morphe_settings_assistant_offtopic_note">Jag hittar bara inställningar för att anpassa och modda %1$s-appen. Prova något i stil med \"dölj sponsrade inlägg\" eller \"gör fältet genomskinligt\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Jag hittar bara inställningar för att anpassa och modda %s-appen. Prova något som \"dölj sponsrade inlägg\" eller \"gör fältet genomskinligt\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Öppnar en redigerare: dra knappar för att ändra ordning, tryck på Ta bort för att dölja en, använd Lägg till för att ta tillbaka Sök, Chatt, Skapa eller Inkorg, eller lägg till en genväg till en community. Starta om Reddit efter att ha sparat.</string>
   <string name="morphe_finer_text_size_ai_hint">Öppnar Reddits reglage för textstorlek med finare steg från 85 % till 200 %.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Mörkt läge</string>

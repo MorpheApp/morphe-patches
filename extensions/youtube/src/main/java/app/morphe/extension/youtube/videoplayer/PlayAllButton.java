@@ -7,7 +7,6 @@ import android.content.Intent;
 import android.net.Uri;
 import android.view.View;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.shared.Logger;
@@ -33,12 +32,11 @@ public class PlayAllButton {
         MEMBERSHIPS_SHORTS_ONLY("UUMS", true),
         MEMBERSHIPS_LIVE_STREAMS_ONLY("UUMV", true);
 
-        @NonNull
         public final String prefixId;
 
         public final boolean useChannelId;
 
-        PlaylistIDPrefix(@NonNull String prefixId, boolean useChannelId) {
+        PlaylistIDPrefix(String prefixId, boolean useChannelId) {
             this.prefixId = prefixId;
             this.useChannelId = useChannelId;
         }

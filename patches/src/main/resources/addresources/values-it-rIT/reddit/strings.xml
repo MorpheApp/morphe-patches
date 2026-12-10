@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Nascondi</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Auto-scorrimento del feed</string>
-  <string name="morphe_feed_auto_scroll_summary_on">I feed mostrano un pulsante play che scorre lentamente il feed. Toccando il feed lo scorrimento si interrompe</string>
+  <string name="morphe_feed_auto_scroll_summary_on">I feed mostrano un pulsante play che scorre lentamente il feed. Con l\'opzione Nascondi pulsanti di navigazione, i telefoni mostrano il pulsante nella barra di navigazione. Toccando il feed si mette in pausa lo scorrimento</string>
   <string name="morphe_feed_auto_scroll_summary_off">I feed non mostrano alcun pulsante play</string>
   <string name="morphe_feed_auto_scroll_speed_title">Velocità auto-scorrimento</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Lento</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Veloce</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Molto veloce</string>
   <string name="morphe_feed_auto_scroll_start">Avvia scorrimento automatico</string>
-  <string name="morphe_feed_auto_scroll_stop">Ferma scorrimento automatico</string>
+  <string name="morphe_feed_auto_scroll_pause">Metti in pausa lo scorrimento automatico</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Scorrimento rapido del feed</string>
   <string name="morphe_snap_feed_scroll_summary_on">Ogni scorrimento rapido porta in cima al post successivo o precedente. I trascinamenti lenti scorrono normalmente</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Risposte (i commenti principali rimangono aperti)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Risposte alle risposte (le risposte dirette rimangono aperte)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Nascondi gli avatar utente nei commenti</string>
+  <string name="morphe_hide_comment_avatars_summary">Nasconde l\'avatar accanto ai nomi degli autori dei commenti</string>
   <string name="morphe_hide_comment_community_badges_title">Nascondi i badge della community nei commenti</string>
   <string name="morphe_hide_comment_community_badges_summary">Nasconde il badge dei traguardi della community accanto ai nomi degli autori dei commenti</string>
   <string name="morphe_hide_comment_user_flairs_title">Nascondi i flair utente nei commenti</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Pulsante profilo nella barra superiore</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Tu è stato rimosso dalla barra di navigazione. Tocca l\'icona del profilo nella barra superiore per aprirlo</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Rimuove Tu dalla barra di navigazione e lo mostra come icona nella barra superiore</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Scorri</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Scorrimento automatico del feed (play/pausa)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Chat</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (scorciatoia)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Oppure incolla un link a un feed personalizzato</string>
@@ -682,7 +686,7 @@ Per utilizzare una versione precedente, devi &lt;b&gt;disinstallare&lt;/b&gt; Re
   <string name="morphe_filters_saved">Aggiorna il feed per applicare le modifiche</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">ad es. rendi la barra inferiore trasparente, interrompi la riproduzione automatica dei video</string>
-  <string name="morphe_settings_assistant_offtopic_note">Trovo solo impostazioni per personalizzare e modificare l\'app %1$s. Prova qualcosa come \"nascondi post sponsorizzati\" o \"rendi la barra trasparente\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Trovo solo impostazioni per personalizzare e modificare l\'app %s. Prova qualcosa come \"nascondi post sponsorizzati\" o \"rendi la barra trasparente\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Apre un editor: trascina i pulsanti per riordinarli, tocca Rimuovi per nasconderne uno, usa Aggiungi per ripristinare Ricerca, Chat, Crea o Posta in arrivo, oppure aggiungi una scorciatoia per una community. Riavvia Reddit dopo aver salvato.</string>
   <string name="morphe_finer_text_size_ai_hint">Apre lo slider della dimensione del testo di Reddit con passaggi più precisi dall\'85% al 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Modalità scura</string>

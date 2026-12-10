@@ -11,7 +11,6 @@ package app.morphe.extension.shared.spoof.potoken;
 import android.os.SystemClock;
 import android.util.Base64;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
@@ -77,7 +76,6 @@ public final class BotGuardManager {
 
     @Nullable
     private volatile static String challengeData = null;
-    @NonNull
     private volatile static String challengeRequestKey = BOT_GUARD_REQUEST_KEY;
 
     /**
@@ -314,7 +312,7 @@ public final class BotGuardManager {
     }
 
     @Nullable
-    private static String downloadUrl(@NonNull String url) {
+    private static String downloadUrl(String url) {
         if (Utils.isNetworkConnected()) {
             try {
                 Logger.printDebug(() -> "Starting download of: " + url);

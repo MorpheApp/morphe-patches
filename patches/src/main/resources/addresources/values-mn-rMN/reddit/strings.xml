@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Нуух</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Фидийн авто-скролл</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Фид дээр фидийг удаан гүйлгэх \"play\" товчлуур харагдана. Фид дээр товслох үед гүйлгэх үйл явц зогсоно</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Feed-үүд дээр feed-ийг алгуур гүйлгэх тоглуулах товчлуур харагддаг. Навигацийн товчлууруудыг нуух тохиргоог идэвхжүүлсэн үед утаснууд дээр уг товчлуур навигацийн мөрөнд харагдана. Feed дээр товших нь гүйлгэхийг зогсооно</string>
   <string name="morphe_feed_auto_scroll_summary_off">Фид дээр \"play\" товчлуур харагдахгүй</string>
   <string name="morphe_feed_auto_scroll_speed_title">Авто-скроллын хурд</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Уудаан</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Хурдан</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Маш хурдан</string>
   <string name="morphe_feed_auto_scroll_start">Автоматаар гүйлгэхийг эхлүүлэх</string>
-  <string name="morphe_feed_auto_scroll_stop">Автоматаар гүйлгэхийг зогсоох</string>
+  <string name="morphe_feed_auto_scroll_pause">Автоматаар гүйлгэхийг зогсоох</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Feed-ийг гүйлгэх snap хэлбэр</string>
   <string name="morphe_snap_feed_scroll_summary_on">Хуруугаараа гүйлгэх бүрд дараагийн эсвэл өмнөх нийтлэл шууд дээгүүр гарч ирнэ. Удаан чирвэл ердийнхөөр гүйлгэнэ</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Хариултууд (гол сэтгэгдлүүд нээлттэй хэвээр байна)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Хариултын хариултууд (шууд хариултууд нээлттэй хэвээр байна)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Сэтгэгдэл дэх хэрэглэгчийн аватарыг нуух</string>
+  <string name="morphe_hide_comment_avatars_summary">Сэтгэгдэл бичсэн хүмүүсийн нэрийн хажууд байх аватарыг нууна</string>
   <string name="morphe_hide_comment_community_badges_title">Сэтгэгдэл дээрх хамт олны тэмдгийг нуух</string>
   <string name="morphe_hide_comment_community_badges_summary">Сэтгэгдэл бичсэн хүмүүсийн нэрний хажууд байх хамт олны ололт амжилтын тэмдгийг нууна</string>
   <string name="morphe_hide_comment_user_flairs_title">Сэтгэгдэл дээрх хэрэглэгчийн тэмдгийг нуух</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Дээд мэнюйн профайл товч</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">\"Та\" хэсгийг навигацийн цэснээс устгалаа. Үүнийг нээхийн тулд дээд мэнюйн профайл дүрс дээр дарна уу</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">\"Та\" хэсгийг навигацийн цэснээс устгаж, дээд мэнүнд дүрсээр харуулна</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Гүйлгэх</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Feed автоматаар гүйлгэх (тоглуулах/зогсоох)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Чат</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Чат (товчлуур)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Эсвэл тусгай фидийн холбоосыг хуулж тавина уу</string>
@@ -682,7 +686,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">Өөрчлөлтийг хэрэглэхийн тулд фийдийг шинэчлээрэй</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">жишээ нь: доод хэсгийн барыг тунгалаг болгох, видео автоматаар тоглуулахыг зогсоох</string>
-  <string name="morphe_settings_assistant_offtopic_note">Би зөвхөн %1$s аппликейшнийг тохируулах болон өөрчлөх тохиргоонуудыг олж чаддаг. \"сурталчилгааг нуух\" эсвэл \"барыг тунгалаг болгох\" гэх мэт зүйлсийг туршаад үзээрэй.</string>
+  <string name="morphe_settings_assistant_offtopic_note">Би зөвхөн %s апп-ыг тохируулах болон өөрчлөх тохиргоонуудыг олдог. \"сурталчилгааг нуух\" эсвэл \"барыг тунгалаг болгох\" гэх мэт зүйлсийг туршаад үзээрэй.</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Засварлагчийг нээнэ: товчнуудыг чирж дарааллыг өөрчлөх, устгахын тулд \"Устгах\" дээр дарах, Хайлт, Чат, Бүтээх эсвэл Оролтын хайрцгийг буцаан гарах эсвэл нийгэмлэгийн дэнлүүг нэмэхийн тулд \"Нэмэх\"-ийг ашиглана уу. Хадгалсны дараа Reddit-ийг дахин ачааллана уу.</string>
   <string name="morphe_finer_text_size_ai_hint">Reddit-ийн текстийн хэмжээг 85%-аас 200% хүртэл нарийвчлан тохируулах глэйдерийг нээнэ.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Харанхуй горим</string>

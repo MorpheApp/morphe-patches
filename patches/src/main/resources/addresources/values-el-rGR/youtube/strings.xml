@@ -500,9 +500,6 @@ Second \"item\" text"</string>
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Πιο πολυαναπαραγόμενο</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Ενεργοποίηση μικρογραφιών γραμμής αναζήτησης</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Εμφανίζει μια μικρογραφία βίντεο κατά τη μετακίνηση της γραμμής αναζήτησης</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Ενεργοποίηση ομαλής γραμμής προόδου</string>
-  <string name="morphe_smooth_seekbar_summary">Η πρόοδος της γραμμής προόδου κινείται συνεχώς κατά τη διάρκεια της αναπαραγωγής του βίντεο, αντί να μεταπηδά μία φορά ανά δευτερόλεπτο</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Ζώνες</string>
   <string name="morphe_swipe_seek_category_title">Αναζήτηση</string>
@@ -643,6 +640,13 @@ Second \"item\" text"</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Εμφανίζει τις Συνδρομές στη γραμμή πλοήγησης, εάν το YouTube τις μεταφέρει σε μια καρτέλα στο πάνω μέρος της Αρχικής</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Απόκρυψη κουμπιού «Αρχική»</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Απόκρυψη κουμπιού \"Εσείς\"</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Αυτό κρύβει το κουμπί \"Εσείς\", το οποίο χρησιμοποιείται για πρόσβαση στις Ρυθμίσεις.
+
+Για πρόσβαση στις Ρυθμίσεις, ενεργοποιήστε το κουμπί Ρυθμίσεις μέσω:
+• Πλοήγηση $\rightarrow$ Γραμμή πλοήγησης $\rightarrow$ Εμφάνιση κουμπιού Ρυθμίσεις
+• Πλοήγηση $\rightarrow$ Γραμμή εργαλείων $\rightarrow$ Εμφάνιση κουμπιού Ρυθμίσεις"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Αυτό κρύβει πλήρως τη γραμμή πλοήγησης, συμπεριλαμβανομένης της καρτέλας \"Εσείς\".
 
 Για να έχετε πρόσβαση στις Ρυθμίσεις, ενεργοποιήστε το κουμπί Ρυθμίσεις μέσω Πλοήγηση → Γραμμή εργαλείων → Εμφάνιση κουμπιού Ρυθμίσεις"</string>
@@ -757,8 +761,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unknown_author">Άγνωστος μεταφραστής</string>
   <string name="morphe_community_captions_verified">Επαληθευμένο</string>
   <string name="morphe_community_captions_unverified">Μη επαληθευμένο</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Επιλεγμένο · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Επιλεγμένο · %s</string>
   <string name="morphe_community_captions_no_video">Ενεργοποιήστε τους υπότιτλους της κοινότητας και ανοίξτε ένα βίντεο στον πρόγραμμα αναπαραγωγής.</string>
   <string name="morphe_community_captions_no_tracks">Δεν υπάρχουν ακόμα διαθέσιμες τροχιές NekoCap. Περιμένετε την ανακάλυψή τους και δοκιμάστε ξανά.</string>
   <string name="morphe_community_captions_off">Απενεργοποιήστε το NekoCap</string>
@@ -919,7 +923,7 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_timestamps_summary">Κάθε γραμμή μιας αντιγραμμένης από renders ξεκινά με τον χρόνο της</string>
   <string name="morphe_copy_transcript_chapters_title">Περίληψη κεφαλαίων</string>
   <string name="morphe_copy_transcript_chapters_summary">Μια αντιγραμμένη απόκριση περιλαμβάνει τον τίτλο κάθε κεφαλαίου πριν από τις γραμμές του</string>
-  <string name="morphe_copy_transcript_chapter_number">Κεφάλαιο %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Κεφάλαιο %s</string>
   <string name="morphe_copy_transcript_language_title">Γλώσσα</string>
   <string name="morphe_copy_transcript_auto_generated">%s (αυτόματη δημιουργία)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Second \"item\" text"</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Απενεργοποιήστε το διπλό άγγιγμα για like</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Απενεργοποίηση οριζόντιας σύρσης</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Απενεργοποίηση κάθετης κύλισης</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Απόκρυψη ονομάτων κουμπιών ενεργειών</string>
   <string name="morphe_hide_shorts_ai_button_title">Απόκρυψη κουμπιού AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Απόκρυψη ετικέτας \'Αυτόματη μεταγλώττιση\'</string>
@@ -1727,6 +1732,12 @@ Second \"item\" text"</string>
   <string name="morphe_niconico_comments_display_area_summary">Πόσο μέρος του προγράμματος αναπαραγωγής, από πάνω, χρησιμοποιούν τα σχόλια. Χαμηλότερες τιμές διατηρούν το κάτω μέρος του βίντεο καθαρό</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Εμφάνιση σε ολοκληρωμένες Πρεμιέρες</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Επανάληψη συνομιλίας για Πρεμιέρες που έχουν λήξει</string>
+  <string name="morphe_niconico_comments_filter_title">Φίλτρο σχολίων</string>
+  <string name="morphe_niconico_comments_filter_all">Όλα τα σχόλια</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Μόνο emoji</string>
+  <string name="morphe_niconico_comments_filter_text_only">Μόνο κείμενο</string>
+  <string name="morphe_niconico_comments_font_color_title">Χρώμα γραμματοσειράς σχολίων</string>
+  <string name="morphe_niconico_comments_font_color_summary">Ορίστε το χρώμα hex για τα κανονικά σχόλια</string>
   <string name="morphe_niconico_comments_font_size_title">Μέγεθος γραμματοσειράς σχολίου</string>
   <string name="morphe_niconico_comments_font_size_summary">Μέγεθος κειμένου των σχολίων (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Απόκρυψη σχολίων που θα επικαλύπτονταν</string>
@@ -1758,6 +1769,9 @@ Second \"item\" text"</string>
   <string name="morphe_niconico_comments_timed_comments_summary">Σε βίντεο χωρίς συνομιλία, τα κορυφαία σχόλια που περιέχουν χρόνο, όπως 1:23, εμφανίζονται σε εκείνη τη χρονική στιγμή</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Εμφάνιση χρονισμένων σχολίων με την επανάληψη συνομιλίας</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Στις επαναλήψεις ζωντανών μεταδόσεων και Πρεμιέρες, τα χρονισμένα σχόλια εμφανίζονται επίσης με τη συνομιλία</string>
+  <string name="morphe_niconico_comments_translate_title">Μετάφραση σχολίων</string>
+  <string name="morphe_niconico_comments_translate_summary">Μεταφράζει σχόλια σε ξένες γλώσσες πριν τα εμφανίσει στην οθόνη</string>
+  <string name="morphe_niconico_comments_translation_title">Μετάφραση</string>
   <string name="morphe_niconico_comments_travel_duration_title">Διάρκεια διαδρομής</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Πόσα δευτερόλεπτα χρειάζονται τα σχόλια για να διασχίσουν την οθόνη. Χαμηλότερες τιμές κινούνται ταχύτερα</string>
   <string name="morphe_niconico_comments_video_types_title">Τύποι βίντεο</string>
@@ -2125,7 +2139,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_history_limit_title">Όριο τοπικού ιστορικού Ghost</string>
   <string name="morphe_ghost_play_history_limit_summary">Μέγιστος αριθμός βίντεο που διατηρούνται στη συσκευή (οι παλαιότερες εγγραφές αφαιρούνται αυτόματα)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s αποθηκευμένα βίντεο (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Δεν υπάρχουν αποθηκευμένα βίντεο</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Δεν έχουν αποθηκευτεί βίντεο</string>
   <string name="morphe_ghost_play_history_limit_100">100 βίντεο</string>
   <string name="morphe_ghost_play_history_limit_500">500 βίντεο</string>
   <string name="morphe_ghost_play_history_limit_2000">2.000 βίντεο</string>

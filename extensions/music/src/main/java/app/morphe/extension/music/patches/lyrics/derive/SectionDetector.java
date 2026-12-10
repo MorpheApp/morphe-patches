@@ -7,7 +7,6 @@
 
 package app.morphe.extension.music.patches.lyrics.derive;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
@@ -84,7 +83,28 @@ public final class SectionDetector {
 
                 final LyricsAiEndpointConfig.Endpoint endpoint = LyricsAiEndpointConfig.effective(
                         LyricsAiEndpointConfig.Feature.SECTION);
-                List<String> detected = aiDetect(texts, track.title(), track.artist(), endpoint);
+                if (!OpenAIClient.fitsOneRequest(texts)) {
+                    Utils.runOnMainThread(() -> callback.onSections(null));
+                    return;
+                }
+                final String prompt = OpenAIClient.renderPrompt(
+                        Settings.LYRICS_AI_SECTION_PROMPT.get(), "section",
+                        "", track.title(), track.artist(), texts);
+
+                // First try the configured cloud endpoint. Only a failed request (no
+                // response) falls through to on-device Gemini Nano; a non-null answer,
+                // even an all-SKIP "no sections" one, stands and is not re-asked on device.
+                String response = null;
+                try {
+                    response = OpenAIClient.request(endpoint, prompt);
+                } catch (Exception ex) {
+                    Logger.printDebug(() -> "Section AI request failed, trying on-device", ex);
+                }
+                List<String> detected = response == null
+                        ? null : OpenAIClient.mapResponse(response, texts);
+                if (response == null) {
+                    detected = onDeviceDetect(prompt, texts);
+                }
                 if (hasAnySection(detected)) {
                     LyricsCache.putSectionAI(track, source, texts, detected);
                 } else {
@@ -99,12 +119,15 @@ public final class SectionDetector {
         });
     }
 
+    /**
+     * Last-resort detection with the on-device model. Returns null when it is not installed or
+     * its answer is unusable, so the caller reports no sections rather than a broken label.
+     */
     @Nullable
-    private static List<String> aiDetect(List<String> lines, String title, String artist,
-                                         LyricsAiEndpointConfig.Endpoint endpoint) {
-        String prompt = OpenAIClient.renderPrompt(Settings.LYRICS_AI_SECTION_PROMPT.get(),
-                "section", "", title, artist, lines);
-        return OpenAIClient.mapLines(endpoint, prompt, lines);
+    private static List<String> onDeviceDetect(String prompt, List<String> lines) {
+        final String response = app.morphe.extension.assistant.LyricsGenerativeAiBridge.generate(
+                app.morphe.extension.shared.Utils.getContext(), prompt);
+        return response == null ? null : OpenAIClient.mapResponse(response, lines);
     }
 
     /** Only the lines the AI named keep a label, which is how the view already reads a section. */
@@ -159,7 +182,7 @@ public final class SectionDetector {
     }
 
     @Nullable
-    private static String getLabel(@NonNull List<String> sections, int i) {
+    private static String getLabel(List<String> sections, int i) {
         String label = i < sections.size() ? sections.get(i) : null;
         if (label != null) {
             label = label.trim();

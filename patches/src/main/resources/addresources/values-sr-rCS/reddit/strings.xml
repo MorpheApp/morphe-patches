@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Sakrij</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Auto-skrolovanje feed-a</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Feed-ovi prikazuju dugme za reprodukciju koje polako skroluje feed. Dodir feed-a zaustavlja skrolovanje</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Feed-ovi prikazuju dugme za reprodukciju koje polako skroluje feed. Uz opciju Sakrij navigacione tastere, telefoni prikazuju dugme u navigacionoj traci. Dodirivanjem feed-a pauzira se skrolovanje</string>
   <string name="morphe_feed_auto_scroll_summary_off">Feed-ovi ne prikazuju dugme za reprodukciju</string>
   <string name="morphe_feed_auto_scroll_speed_title">Brzina auto-skrolovanja</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Sporo</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Brzo</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Veoma brzo</string>
   <string name="morphe_feed_auto_scroll_start">Pokreni auto-skrolovanje</string>
-  <string name="morphe_feed_auto_scroll_stop">Zaustavi auto-skrolovanje</string>
+  <string name="morphe_feed_auto_scroll_pause">Pauziraj auto-skrolovanje</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Snap skrolovanje feed-a</string>
   <string name="morphe_snap_feed_scroll_summary_on">Svaki brzi povlak koji klizi do vrha sledeće ili prethodne objave. Spori prevuci skroluju kao obično</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Odgovori (glavni komentari ostaju otvoreni)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Odgovori na odgovore (direktni odgovori ostaju otvoreni)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Sakrij avatare korisnika u komentarima</string>
+  <string name="morphe_hide_comment_avatars_summary">Sakriva avatar pored imena autora komentara</string>
   <string name="morphe_hide_comment_community_badges_title">Sakrij bedževe zajednice u komentarima</string>
   <string name="morphe_hide_comment_community_badges_summary">Sakriva bedž dostignuća zajednice pored imena autora komentara</string>
   <string name="morphe_hide_comment_user_flairs_title">Sakrij korisničke flajrove u komentarima</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Dugme za profil u gornjoj traci</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Stavka Vi je uklonjena iz trake za navigaciju. Dodirnite ikonu profila u gornjoj traci da biste je otvorili</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Uklanja stavku Vi iz trake za navigaciju i prikazuje je kao ikonu u gornjoj traci</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Skroluj</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Auto-skrolovanje feed-a (pokreni/pauziraj)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Čet</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Ćaskanje (prečica)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Ili nalepite link do prilagođenog feed-a</string>
@@ -682,7 +686,7 @@ Da biste koristili stariju verziju, morate &lt;b&gt;deinstalirati&lt;/b&gt; Redd
   <string name="morphe_filters_saved">Osvežite feed da biste primenili izmene</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">npr. učinite donju traku providnom, zaustavite automatsko puštanje videa</string>
-  <string name="morphe_settings_assistant_offtopic_note">Pronađim samo podešavanja za prilagođavanje i modifikovanje %1$s aplikacije. Probajte nešto kao \"sakrij promovisane objave\" ili \"učini traku providnom\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Pronađem samo podešavanja za prilagođavanje i modifikovanje aplikacije %s. Probaj nešto poput \"sakrij promovisane objave\" ili \"učini traku providnom\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Otvara editor: prevucite dugmad da biste promenili redosled, dodirnite \"Ukloni\" da sakrijete jedno, koristite \"Dodaj\" da vratite Pretragu, Ćaskanje, Kreiranje ili Inbox, ili dodajte prečicu za zajednicu. Ponovo pokrenite Reddit nakon čuvanja.</string>
   <string name="morphe_finer_text_size_ai_hint">Otvara Redditov klizač za veličinu teksta sa preciznijim koracima od 85% do 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Tamni režim</string>

@@ -19,6 +19,7 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
+import app.morphe.patches.youtube.misc.navigation.SearchResultsFragmentOnCreateViewFingerprint
 import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -294,30 +295,65 @@ private val paneFragmentType: String
     get() = PaneFragmentSaveInstanceStateFingerprint.originalClassDef.type
 
 /**
+ * The page style provider of the page, if it has one, updates the page style.
+ */
+private fun paneFragmentOnStartPageStyleFilters() = listOf(
+    fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this"),
+    opcode(Opcode.IF_EQZ, location = InstructionLocation.MatchAfterImmediately()),
+    methodCall(
+        opcode = Opcode.INVOKE_INTERFACE,
+        returnType = "Ljava/lang/Object;",
+        parameters = listOf(),
+        location = InstructionLocation.MatchAfterImmediately()
+    ),
+    opcode(Opcode.MOVE_RESULT_OBJECT, location = InstructionLocation.MatchAfterImmediately()),
+    opcode(Opcode.CHECK_CAST, location = InstructionLocation.MatchAfterImmediately()),
+    methodCall(
+        opcode = Opcode.INVOKE_INTERFACE,
+        returnType = "V",
+        location = InstructionLocation.MatchAfterImmediately()
+    )
+)
+
+/**
  * When the page starts, it updates the page style if it has a page style provider (first interface calls),
- * then tells the app that it is the current page (last interface call).
- * 21.49+
+ * then tells the two listeners of the current page, held by one object, that it is the current page.
+ * 21.50+
  */
 internal object PaneFragmentOnStartFingerprint : Fingerprint(
     classFingerprint = PaneFragmentSaveInstanceStateFingerprint,
     returnType = "V",
     parameters = listOf(),
-    filters = listOf(
+    filters = paneFragmentOnStartPageStyleFilters() + listOf(
+        // Holder of the listeners.
         fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this"),
-        opcode(Opcode.IF_EQZ, location = InstructionLocation.MatchAfterImmediately()),
-        methodCall(
-            opcode = Opcode.INVOKE_INTERFACE,
-            returnType = "Ljava/lang/Object;",
-            parameters = listOf(),
-            location = InstructionLocation.MatchAfterImmediately()
-        ),
-        opcode(Opcode.MOVE_RESULT_OBJECT, location = InstructionLocation.MatchAfterImmediately()),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, location = InstructionLocation.MatchAfterImmediately()),
         opcode(Opcode.CHECK_CAST, location = InstructionLocation.MatchAfterImmediately()),
         methodCall(
-            opcode = Opcode.INVOKE_INTERFACE,
+            parameters = listOf("Ljava/lang/Object;"),
             returnType = "V",
             location = InstructionLocation.MatchAfterImmediately()
         ),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, location = InstructionLocation.MatchAfterImmediately()),
+        opcode(Opcode.CHECK_CAST, location = InstructionLocation.MatchAfterImmediately()),
+        methodCall(
+            parameters = listOf("Ljava/lang/Object;"),
+            returnType = "V",
+            location = InstructionLocation.MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * When the page starts, it updates the page style if it has a page style provider (first interface calls),
+ * then tells the app that it is the current page (last interface call).
+ * 21.49
+ */
+internal object PaneFragmentOnStart2149Fingerprint : Fingerprint(
+    classFingerprint = PaneFragmentSaveInstanceStateFingerprint,
+    returnType = "V",
+    parameters = listOf(),
+    filters = paneFragmentOnStartPageStyleFilters() + listOf(
         fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this"),
         methodCall(
             opcode = Opcode.INVOKE_INTERFACE,
@@ -423,6 +459,31 @@ internal object SearchResultsServerBackgroundColorFingerprint : Fingerprint(
         literal(45906445L),
         resourceLiteral(ResourceType.ID, "pane_fragment_container"),
         methodCall(smali = "Landroid/view/View;->setBackgroundColor(I)V")
+    )
+)
+
+/**
+ * When the search results start, they give their search query to the search button of the toolbar
+ * (first field), which opens the search with it. When search results stop, they clear it.
+ */
+internal object SearchResultsOnStartFingerprint : Fingerprint(
+    classFingerprint = SearchResultsFragmentOnCreateViewFingerprint,
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this"),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Ljava/lang/String;",
+            location = InstructionLocation.MatchAfterImmediately()
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf("Ljava/lang/String;"),
+            returnType = "V",
+            location = InstructionLocation.MatchAfterImmediately()
+        )
     )
 )
 

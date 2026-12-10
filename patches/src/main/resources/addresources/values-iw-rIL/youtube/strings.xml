@@ -500,9 +500,6 @@ Second \"item\" text"</string>
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">הכי הרבה השמעות חוזרות</string>
   <string name="morphe_seekbar_thumbnail_preview_title">אפשר תמונות ממוזערות בסרגל החיפוש</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">מציג תמונה ממוזערת של הסרטון בזמן גרירת סרגל החיפוש</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">הפעל סרגל חיפוש חלק</string>
-  <string name="morphe_smooth_seekbar_summary">ההתקדמות בסרגל החיפוש נעה באופן רציף בזמן שהסרטון מוכרח, במקום לקפוץ פעם בשנייה</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">אזורים</string>
   <string name="morphe_swipe_seek_category_title">חיפוש</string>
@@ -643,6 +640,13 @@ Second \"item\" text"</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">מציג את \"מנויים\" בסרגל הניווט, אם YouTube מעביר זאת ללשונית בחלק העליון של דף הבית</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">הסתר כפתור בית</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">הסתר לחצן \"אתה\"</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"פעולה זו מסתירה את כפתור \"אתה\", המשמש לגישה להגדרות.
+
+כדי לגשת להגדרות, הפעל את כפתור ההגדרות באמצעות:
+• ניווט ← סרגל ניווט ← הצג כפתור הגדרות
+• ניווט ← סרגל כלים ← הצג כפתור הגדרות"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"פעולה זו מסתירה לחלוטין את סרגל הניווט, כולל את לשונית \"אתה\".
 
 כדי לגשת להגדרות, הפעל את כפתור ההגדרות דרך ניווט ← סרגל כלים ← הצג כפתור הגדרות"</string>
@@ -757,8 +761,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unknown_author">מתרגם לא ידוע</string>
   <string name="morphe_community_captions_verified">מאומת</string>
   <string name="morphe_community_captions_unverified">לא מאומת</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">נבחר · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">נבחר · %s</string>
   <string name="morphe_community_captions_no_video">הפעל כתוביות קהילה ופתח סרטון בנגן הצפייה.</string>
   <string name="morphe_community_captions_no_tracks">אין עדיין רצועות NekoCap זמינות. המתן לסריקה ונסה שוב.</string>
   <string name="morphe_community_captions_off">כיבוי NekoCap</string>
@@ -919,7 +923,7 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_timestamps_summary">כל שורה של תמלול שהועתק מתחילה בזמן שלה</string>
   <string name="morphe_copy_transcript_chapters_title">כלול פרקים</string>
   <string name="morphe_copy_transcript_chapters_summary">בתמלול שהועתק מופיעה הכותרת של כל פרק לפני השורות שלו</string>
-  <string name="morphe_copy_transcript_chapter_number">פרק %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">פרק %s</string>
   <string name="morphe_copy_transcript_language_title">שפה</string>
   <string name="morphe_copy_transcript_auto_generated">%s (נוצר באופן אוטומטי)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Second \"item\" text"</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">השבת לייק בהקשה כפולה</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">השבתת החלקה אופקית</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">ביטול החלקה אנכית</string>
   <string name="morphe_hide_shorts_action_button_labels_title">הסתר תוויות לחצני פעולה</string>
   <string name="morphe_hide_shorts_ai_button_title">הסתר כפתור AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">הסתר את התווית \'דיבוב אוטומטי\'</string>
@@ -1727,6 +1732,12 @@ Second \"item\" text"</string>
   <string name="morphe_niconico_comments_display_area_summary">כמה מהנגן, מהחלק העליון, התגובות יתפסו. ערכים נמוכים יותר ישאירו את החלק התחתון של הווידאו נקי</string>
   <string name="morphe_niconico_comments_ended_premieres_title">הצג בבכורות שהסתיימו</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">השמעה חוזרת של צ\'אט מבכורות שהסתיימו</string>
+  <string name="morphe_niconico_comments_filter_title">מסנן תגובות</string>
+  <string name="morphe_niconico_comments_filter_all">כל התגובות</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">אימוג\'ים בלבד</string>
+  <string name="morphe_niconico_comments_filter_text_only">טקסט בלבד</string>
+  <string name="morphe_niconico_comments_font_color_title">צבע גופן של תגובה</string>
+  <string name="morphe_niconico_comments_font_color_summary">הגדר את קוד הצבע hex של תגובות רגילות</string>
   <string name="morphe_niconico_comments_font_size_title">גודל גופן של תגובה</string>
   <string name="morphe_niconico_comments_font_size_summary">גודל הטקסט של התגובות (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">הסתר תגובות שעלולות להחפיף</string>
@@ -1758,6 +1769,9 @@ Second \"item\" text"</string>
   <string name="morphe_niconico_comments_timed_comments_summary">בסרטונים ללא צ\'אט, תגובות מובילות המכילות זמן כגון 1:23 יוצגו באותו זמן</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">הצג תגובות מתוזמנות עם השמעה חוזרת של הצ\'אט</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">בהשמעות חוזרות של שידורים חיים ובכורות, תגובות מתוזמנות יוצגו גם עם הצ\'אט</string>
+  <string name="morphe_niconico_comments_translate_title">תרגם תגובות</string>
+  <string name="morphe_niconico_comments_translate_summary">מתרגם תגובות בשפות זרות לפני הצגתן על המסך</string>
+  <string name="morphe_niconico_comments_translation_title">תרגום</string>
   <string name="morphe_niconico_comments_travel_duration_title">משך זמן מעבר</string>
   <string name="morphe_niconico_comments_travel_duration_summary">כמה שניות לוקח לתגובות לחצות את המסך. ערכים נמוכים יותר נעים מהר יותר</string>
   <string name="morphe_niconico_comments_video_types_title">סוגי וידאו</string>
@@ -2125,7 +2139,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_history_limit_title">מגבלת היסטוריית רפאים מקומית</string>
   <string name="morphe_ghost_play_history_limit_summary">מספר סרטונים מקסימלי שנשמרים במכשיר (רשומות ישנות מוסרות באופן אוטומטי)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s סרטונים נשמרו (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · לא נשמרו סרטונים</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · לא נשמרו סרטונים</string>
   <string name="morphe_ghost_play_history_limit_100">100 סרטונים</string>
   <string name="morphe_ghost_play_history_limit_500">500 סרטונים</string>
   <string name="morphe_ghost_play_history_limit_2000">2,000 סרטונים</string>

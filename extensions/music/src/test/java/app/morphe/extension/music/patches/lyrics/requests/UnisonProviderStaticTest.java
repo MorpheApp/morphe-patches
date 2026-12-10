@@ -36,7 +36,7 @@ public class UnisonProviderStaticTest {
         LyricsRequests.setCustomMatchMode(false);
     }
 
-    // ── sourceUrl ──
+    // -- sourceUrl --
 
     @Test
     public void sourceUrlBuildsUrl() {
@@ -50,7 +50,7 @@ public class UnisonProviderStaticTest {
                 UnisonProvider.sourceUrl("abc123", 0));
     }
 
-    // ── toHex ──
+    // -- toHex --
 
     @Test
     public void toHexEmpty() {
@@ -80,15 +80,15 @@ public class UnisonProviderStaticTest {
     // base64Url uses android.util.Base64 which returns null in unit tests
     // (unitTests.isReturnDefaultValues = true), so it is not testable here.
 
-    // ── search ranking ──
+    // -- search ranking --
 
-    private static JSONObject hit(String videoId, String song, String artist, long duration,
+    private static JSONObject hit(String videoId, String song, String artist,
                                   boolean hidden) throws JSONException {
         return new JSONObject()
                 .put("videoId", videoId)
                 .put("song", song)
                 .put("artist", artist)
-                .put("duration", duration)
+                .put("duration", (long) 200)
                 .put("hidden", hidden)
                 .put("format", "lrc")
                 .put("lyrics", "[00:01.00]Hello");
@@ -97,8 +97,8 @@ public class UnisonProviderStaticTest {
     @Test
     public void rankSearchHitsPrefersMatchingArtist() throws JSONException {
         JSONArray data = new JSONArray()
-                .put(hit("wrong", "Stay", "Someone Else", 200, false))
-                .put(hit("right", "Stay", "The Kid LAROI", 200, false));
+                .put(hit("wrong", "Stay", "Someone Else", false))
+                .put(hit("right", "Stay", "The Kid LAROI", false));
 
         List<UnisonProvider.SearchHit> hits = UnisonProvider.rankSearchHits(
                 data, new TrackInfo("Stay", "The Kid LAROI", "", 200));
@@ -112,8 +112,8 @@ public class UnisonProviderStaticTest {
     @Test
     public void rankSearchHitsSkipsHiddenEntries() throws JSONException {
         JSONArray data = new JSONArray()
-                .put(hit("hidden", "Stay", "The Kid LAROI", 200, true))
-                .put(hit("shown", "Stay", "The Kid LAROI", 200, false));
+                .put(hit("hidden", "Stay", "The Kid LAROI", true))
+                .put(hit("shown", "Stay", "The Kid LAROI", false));
 
         List<UnisonProvider.SearchHit> hits = UnisonProvider.rankSearchHits(
                 data, new TrackInfo("Stay", "The Kid LAROI", "", 200));
@@ -125,8 +125,8 @@ public class UnisonProviderStaticTest {
     @Test
     public void rankSearchHitsKeepsOnlyTheFallbackWhenNothingPasses() throws JSONException {
         JSONArray data = new JSONArray()
-                .put(hit("a", "Completely Different Song", "Someone Else", 200, false))
-                .put(hit("b", "Stay", "Another Artist", 200, false));
+                .put(hit("a", "Completely Different Song", "Someone Else", false))
+                .put(hit("b", "Stay", "Another Artist", false));
 
         List<UnisonProvider.SearchHit> hits = UnisonProvider.rankSearchHits(
                 data, new TrackInfo("Stay", "The Kid LAROI", "", 200));
@@ -139,7 +139,7 @@ public class UnisonProviderStaticTest {
     public void rankSearchHitsSkipsEntriesWithoutVideoId() throws JSONException {
         JSONArray data = new JSONArray()
                 .put(new JSONObject().put("song", "Stay").put("artist", "The Kid LAROI"))
-                .put(hit("right", "Stay", "The Kid LAROI", 200, false));
+                .put(hit("right", "Stay", "The Kid LAROI", false));
 
         List<UnisonProvider.SearchHit> hits = UnisonProvider.rankSearchHits(
                 data, new TrackInfo("Stay", "The Kid LAROI", "", 200));

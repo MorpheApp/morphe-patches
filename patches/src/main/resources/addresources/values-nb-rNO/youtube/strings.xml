@@ -500,9 +500,6 @@ For å fikse dette, slå på 'Forfalsk videostrømmer' og endre 'Standardklient'
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Mest spilt om igjen</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Aktiver miniatyrbilder for søkelinjen</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Viser et videominiatyrbilde mens du drar i søkelinjen</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Aktiver jevn søkelinje</string>
-  <string name="morphe_smooth_seekbar_summary">Fremdriften i søkelinjen beveger seg kontinuerlig mens videoen spilles av, i stedet for å hoppe én gang per sekund</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Soner</string>
   <string name="morphe_swipe_seek_category_title">Søking</string>
@@ -643,6 +640,13 @@ For å fikse dette, slå på 'Forfalsk videostrømmer' og endre 'Standardklient'
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Viser abonnementer i navigasjonsfeltet hvis YouTube flytter det til en fane øverst på Hjem</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Skjul Hjem-knappen</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Skjul Deg-knappen</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Dette skjuler \"Du\"-knappen, som brukes til å få tilgang til Innstillinger.
+
+For å få tilgang til Innstillinger, aktiver Innstillinger-knappen via:
+• Navigasjon → Navigasjonsfelt → Vis Innstillinger-knapp
+• Navigasjon → Verktøylinje → Vis Innstillinger-knapp"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Dette skjuler navigasjonsfeltet fullstendig, inkludert fanen \"Deg\".
 
 For å få tilgang til Innstillinger, aktiver Innstillinger-knappen via Navigasjon → Verktøylinje → Vis Innstillinger-knapp"</string>
@@ -757,8 +761,8 @@ For å få tilgang til Innstillinger, aktiver Innstillinger-knappen via Navigasj
   <string name="morphe_community_captions_unknown_author">Ukjent oversetter</string>
   <string name="morphe_community_captions_verified">Verifisert</string>
   <string name="morphe_community_captions_unverified">Uverifisert</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Valgt · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Valgt · %s</string>
   <string name="morphe_community_captions_no_video">Aktiver fellesskapsteksting og åpne en video i videospilleren.</string>
   <string name="morphe_community_captions_no_tracks">Ingen NekoCap-spor er tilgjengelige ennå. Vent på oppdagelse og prøv igjen.</string>
   <string name="morphe_community_captions_off">Slå av NekoCap</string>
@@ -919,7 +923,7 @@ En transkripsjon må være tilgjengelig. SRT og WebVTT bruker tilgjengelige tids
   <string name="morphe_copy_transcript_timestamps_summary">Hver linje i en kopiert transkripsjon starter med tidsstempel</string>
   <string name="morphe_copy_transcript_chapters_title">Inkluder kapitler</string>
   <string name="morphe_copy_transcript_chapters_summary">En kopiert transkripsjon har tittelen på hvert kapittel før linjene</string>
-  <string name="morphe_copy_transcript_chapter_number">Kapittel %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Kapittel %s</string>
   <string name="morphe_copy_transcript_language_title">Språk</string>
   <string name="morphe_copy_transcript_auto_generated">%s (autogenerert)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ For å vise 'Audio Track'-menyen, endre 'Forfalsk videostrømmer' til en hvilken
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Deaktiver dobbelttrykk for å like</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Deaktiver horisontal sveiping</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Deaktiver vertikal sveiping</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Skjul etiketter for handlingsknapper</string>
   <string name="morphe_hide_shorts_ai_button_title">Skjul AI-knappen</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Skjul \'Auto-dubbed\'-etikett</string>
@@ -1727,6 +1732,12 @@ For å vise 'Audio Track'-menyen, endre 'Forfalsk videostrømmer' til en hvilken
   <string name="morphe_niconico_comments_display_area_summary">Hvor mye av spilleren, fra toppen, kommentarene skal bruke. Lavere verdier holder den nedre delen av videoen klar</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Vis på avsluttede premierer</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Chat-avspilling av premierer som er avsluttet</string>
+  <string name="morphe_niconico_comments_filter_title">Kommentarfilter</string>
+  <string name="morphe_niconico_comments_filter_all">Alle kommentarer</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Kun emoji</string>
+  <string name="morphe_niconico_comments_filter_text_only">Kun tekst</string>
+  <string name="morphe_niconico_comments_font_color_title">Skrifttypefarge for kommentarer</string>
+  <string name="morphe_niconico_comments_font_color_summary">Angi heksadesimal farge for vanlige kommentarer</string>
   <string name="morphe_niconico_comments_font_size_title">Skriftstørrelse for kommentarer</string>
   <string name="morphe_niconico_comments_font_size_summary">Tekststørrelse på kommentarene (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Skjul kommentarer som ville overlappet</string>
@@ -1758,6 +1769,9 @@ For å vise 'Audio Track'-menyen, endre 'Forfalsk videostrømmer' til en hvilken
   <string name="morphe_niconico_comments_timed_comments_summary">På videoer uten chat vises toppkommentarer som inneholder et tidspunkt, som 1:23, på det tidspunktet</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Vis tidsstemplede kommentarer med chat-avspilling</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Ved avspilling av livestreams og premierer vises tidsstemplede kommentarer også sammen med chatten</string>
+  <string name="morphe_niconico_comments_translate_title">Oversett kommentarer</string>
+  <string name="morphe_niconico_comments_translate_summary">Oversetter kommentarer på fremmedspråk før de vises på skjermen</string>
+  <string name="morphe_niconico_comments_translation_title">Oversettelse</string>
   <string name="morphe_niconico_comments_travel_duration_title">Reisetid</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Hvor mange sekunder kommentarene bruker på å krysse skjermen. Lavere verdier beveger seg raskere</string>
   <string name="morphe_niconico_comments_video_types_title">Videotyper</string>
@@ -2125,7 +2139,7 @@ Listen lastes ned fra GitHub og videoer filtreres på enheten din"</string>
   <string name="morphe_ghost_play_history_limit_title">Grense for lokal Ghost-historikk</string>
   <string name="morphe_ghost_play_history_limit_summary">Maksimalt antall videoer som lagres på enheten (eldste oppføringer fjernes automatisk)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s videoer lagret (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Ingen videoer lagret</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Ingen lagrede videoer</string>
   <string name="morphe_ghost_play_history_limit_100">100 videoer</string>
   <string name="morphe_ghost_play_history_limit_500">500 videoer</string>
   <string name="morphe_ghost_play_history_limit_2000">2 000 videoer</string>

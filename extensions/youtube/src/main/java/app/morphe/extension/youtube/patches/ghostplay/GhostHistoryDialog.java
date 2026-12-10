@@ -611,7 +611,8 @@ public final class GhostHistoryDialog {
                         } else {
                             Utils.showSnackbarShort(str("morphe_ghost_play_timer_invalid_toast"));
                         }
-                    } catch (NumberFormatException ignored) {
+                    } catch (NumberFormatException ex) {
+                        Logger.printDebug(() -> "renderTimer failure", ex);
                         Utils.showSnackbarShort(str("morphe_ghost_play_timer_invalid_toast"));
                     }
                 });

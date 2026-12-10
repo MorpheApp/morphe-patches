@@ -3,9 +3,9 @@ package app.morphe.patches.music.misc.backgroundplayback
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
+import app.morphe.patches.music.misc.fix.bitmap.fixRecycledBitmapPatch
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
-import app.morphe.patches.shared.misc.fix.bitmap.fixRecycledBitmapPatch
 
 val backgroundPlaybackPatch = patch(
     name = "Remove background playback restrictions",

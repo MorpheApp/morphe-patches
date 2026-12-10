@@ -41,8 +41,6 @@ import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.RadioButton;
-import android.widget.RadioGroup;
 import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
@@ -61,6 +59,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.misc.MediaTime;
+import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.youtube.patches.utils.ThumbnailLoader;
 
 /** Activity-scoped native UI. Catalog pages contain at most 100 views. */
@@ -906,32 +905,24 @@ final class LibraryDialog {
 
     private void orderMenu(Series s) {
         NativeSheet sheet = new NativeSheet(activity, "morphe_series_tracker_episode_order");
-        RadioGroup options = new RadioGroup(activity);
-        String[] labels = {"morphe_series_tracker_playlist_order", "morphe_series_tracker_reverse_order"};
-        for (int i = 0, length = labels.length; i < length; i++) {
-            final boolean reverse = i == 1;
-            RadioButton option = new RadioButton(activity);
-            option.setText(UiText.get(labels[i]));
-            option.setTextColor(HistoryUi.foreground());
-            option.setTextSize(16);
-            option.setMinHeight(HistoryUi.dp(48));
-            option.setChecked(s.reverseOrder() == reverse);
-            option.setOnClickListener(v -> service.seriesOptions(
-                    s,
-                    reverse,
-                    s.hideWatched(),
-                    s.watchedOnAdvance(),
-                    () -> {
-                        sheet.dialog.dismiss();
-                        episodeReveal.cancel();
-                        page = 0;
-                        scroll.scrollTo(0, 0);
-                        reload();
-                    },
-                    this::error));
-            options.addView(option, new RadioGroup.LayoutParams(-1, -2));
-        }
-        sheet.body.addView(options);
+        ChoiceGroup<Boolean> options = ChoiceGroup.list(activity, reverse -> service.seriesOptions(
+                s,
+                reverse,
+                s.hideWatched(),
+                s.watchedOnAdvance(),
+                () -> {
+                    sheet.dialog.dismiss();
+                    episodeReveal.cancel();
+                    page = 0;
+                    scroll.scrollTo(0, 0);
+                    reload();
+                },
+                this::error));
+        options.setOptions(List.of(false, true), reverse -> UiText.get(reverse
+                ? "morphe_series_tracker_reverse_order"
+                : "morphe_series_tracker_playlist_order"));
+        options.setChecked(s.reverseOrder());
+        sheet.body.addView(options.getView());
         sheet.action("morphe_cancel", sheet.dialog::dismiss, false);
         children.add(sheet.dialog);
         sheet.onDismiss(() -> children.remove(sheet.dialog));

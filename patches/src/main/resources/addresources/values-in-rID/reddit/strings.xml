@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Sembunyikan</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Gulir otomatis feed</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Feed menampilkan tombol putar yang menggulir feed secara perlahan. Menyentuh feed akan menghentikan pengguliran</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Feed menampilkan tombol putar yang menggulir feed secara perlahan. Dengan Sembunyikan tombol navigasi, ponsel menampilkan tombol tersebut di bilah navigasi. Menyentuh feed akan menghentikan pengguliran</string>
   <string name="morphe_feed_auto_scroll_summary_off">Feed tidak menampilkan tombol putar</string>
   <string name="morphe_feed_auto_scroll_speed_title">Kecepatan gulir otomatis</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Lambat</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Cepat</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Sangat cepat</string>
   <string name="morphe_feed_auto_scroll_start">Mulai gulir otomatis</string>
-  <string name="morphe_feed_auto_scroll_stop">Hentikan gulir otomatis</string>
+  <string name="morphe_feed_auto_scroll_pause">Jeda gulir otomatis</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Pengguliran feed snap</string>
   <string name="morphe_snap_feed_scroll_summary_on">Setiap sentakan meluncur ke bagian atas postingan berikutnya atau sebelumnya. Tarikan lambat menggulir seperti biasa</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Balasan (komentar teratas tetap terbuka)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Balasan dari balasan (balasan langsung tetap terbuka)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Sembunyikan avatar pengguna di komentar</string>
+  <string name="morphe_hide_comment_avatars_summary">Menyembunyikan avatar di samping nama penulis komentar</string>
   <string name="morphe_hide_comment_community_badges_title">Sembunyikan lencana komunitas di komentar</string>
   <string name="morphe_hide_comment_community_badges_summary">Menyembunyikan lencana pencapaian komunitas di samping nama penulis komentar</string>
   <string name="morphe_hide_comment_user_flairs_title">Sembunyikan flair pengguna di komentar</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Tombol profil di bilah atas</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Anda dihapus dari bilah navigasi. Ketuk ikon profil di bilah atas untuk membukanya</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Menghapus Anda dari bilah navigasi dan menampilkannya sebagai ikon di bilah atas</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Gulir</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Gulir otomatis feed (putar/jeda)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Obrolan</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (pintasan)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Atau tempel tautan feed kustom</string>
@@ -682,7 +686,7 @@ Untuk menggunakan versi yang lebih lama, Anda harus &lt;b&gt;mencopot pemasangan
   <string name="morphe_filters_saved">Segarkan feed untuk menerapkan perubahan</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">contoh: buat bilah bawah transparan, hentikan putar otomatis video</string>
-  <string name="morphe_settings_assistant_offtopic_note">Saya hanya menemukan pengaturan untuk menyesuaikan dan memodifikasi aplikasi %1$s. Coba sesuatu seperti \"sembunyikan postingan promosi\" atau \"buat bilah menjadi transparan\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Saya hanya menemukan setelan untuk menyesuaikan dan memodifikasi aplikasi %s. Coba sesuatu seperti \"sembunyikan postingan promosi\" atau \"buat bilah menjadi transparan\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Membuka editor: seret tombol untuk mengatur ulang urutan, ketuk Hapus untuk menyembunyikan satu tombol, gunakan Tambah untuk mengembalikan Pencarian, Chat, Buat atau Kotak Masuk, atau tambahkan pintasan komunitas. Mulai ulang Reddit setelah menyimpan.</string>
   <string name="morphe_finer_text_size_ai_hint">Membuka slider ukuran teks Reddit dengan langkah yang lebih halus dari 85% hingga 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Mode gelap</string>

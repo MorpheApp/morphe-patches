@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Ukryj</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Automatyczne przewijanie kanałów</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Na kanałach wyświetlany jest przycisk odtwarzania, który powoli przewija treść. Dotknięcie ekranu zatrzymuje przewijanie</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Kanały wyświetlają przycisk odtwarzania, który powoli przewija kanał. Przy włączonej opcji Ukryj przyciski nawigacji, telefony wyświetlają ten przycisk w pasku nawigacji. Dotknięcie kanału wstrzymuje przewijanie</string>
   <string name="morphe_feed_auto_scroll_summary_off">Na kanałach nie jest wyświetlany przycisk odtwarzania</string>
   <string name="morphe_feed_auto_scroll_speed_title">Prędkość automatycznego przewijania</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Wolno</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Szybko</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Bardzo szybko</string>
   <string name="morphe_feed_auto_scroll_start">Rozpocznij automatyczne przewijanie</string>
-  <string name="morphe_feed_auto_scroll_stop">Zatrzymaj automatyczne przewijanie</string>
+  <string name="morphe_feed_auto_scroll_pause">Wstrzymaj automatyczne przewijanie</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Przyciąganie przy przewijaniu kanału</string>
   <string name="morphe_snap_feed_scroll_summary_on">Każde szybkie przesunięcie ustawia górę następnego lub poprzedniego posta. Powolne przeciąganie przewija jak zwykle</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Odpowiedzi (główne komentarze pozostają rozwinięte)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Odpowiedzi na odpowiedzi (bezpośrednie odpowiedzi pozostają rozwinięte)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Ukryj awatary użytkowników w komentarzach</string>
+  <string name="morphe_hide_comment_avatars_summary">Ukrywa awatar obok nazw autorów komentarzy</string>
   <string name="morphe_hide_comment_community_badges_title">Ukryj odznaki społeczności w komentarzach</string>
   <string name="morphe_hide_comment_community_badges_summary">Ukrywa odznakę osiągnięć społeczności obok nazw autorów komentarzy</string>
   <string name="morphe_hide_comment_user_flairs_title">Ukryj wyróżniki użytkowników w komentarzach</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Przycisk profilu na górnym pasku</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Zakładka \"Ty\" została usunięta z paska nawigacji. Dotknij ikony profilu na górnym pasku, aby ją otworzyć</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Usuwa zakładkę \"Ty\" z paska nawigacji i wyświetla ją jako ikonę na górnym pasku</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Przewiń</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Automatyczne przewijanie kanałów (odtwarzaj/wstrzymaj)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Czat</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Czat (skrót)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Lub wklej link do niestandardowego kanału</string>
@@ -378,10 +382,10 @@ Second \"item\" text"</string>
   <string name="morphe_disable_post_detail_swipe_title">Wyłącz przesuwanie w widoku posta</string>
   <string name="morphe_disable_post_detail_swipe_summary">Przesuwanie w bok wewnątrz posta nie otwiera już następnego ani poprzedniego posta</string>
   <!-- layout.posttext.showPostTextInFeedPatch -->
-  <string name="morphe_show_post_text_in_feed_title">Pokazuj tekst posta w feedzie</string>
-  <string name="morphe_show_post_text_in_feed_summary">Pokazuje tekst postów z obrazami, galeriami i wideo poniżej mediów w feedach</string>
-  <string name="morphe_post_text_in_feed_max_lines_title">Linie tekstu posta</string>
-  <string name="morphe_post_text_in_feed_max_lines_summary">Maksymalna liczba linii tekstu posta wyświetlanych poniżej mediów</string>
+  <string name="morphe_show_post_text_in_feed_title">Pokazuj tekst posta w kanale</string>
+  <string name="morphe_show_post_text_in_feed_summary">Wyświetla tekst postów ze zdjęciami, galeriami i filmami pod multimediami w kanałach</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Wiersze tekstu posta</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Maksymalna liczba wierszy tekstu posta wyświetlana pod multimediami</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Przeszukuj ukryte profile</string>
   <string name="morphe_search_hidden_profiles_summary">Sprawia, że wyszukiwanie na profilu znajduje posty profili, które ukrywają swoje posty lub komentarze</string>
@@ -563,8 +567,8 @@ Second \"item\" text"</string>
   <string name="morphe_remember_collapsed_comments_title">Zapamiętuj zwinięte komentarze</string>
   <string name="morphe_remember_collapsed_comments_summary">Komentarze, które zwiniesz, pozostają zwinięte po ponownym otwarciu posta</string>
   <!-- misc.downloads.downloadsPatch -->
-  <string name="morphe_allow_video_downloads_title">Zezwól na pobieranie wideo</string>
-  <string name="morphe_allow_video_downloads_summary">Pokaż opcję pobierania dla filmów, dla których Reddit nie oferuje pobierania, takich jak filmy z niektórych subredditów i filmy w komentarzach</string>
+  <string name="morphe_allow_video_downloads_title">Zezwalaj na pobieranie filmów</string>
+  <string name="morphe_allow_video_downloads_summary">Pokazuj opcję \"Pobierz\" przy filmach, dla których Reddit nie oferuje pobierania, np. filmach na niektórych subredditach oraz filmach w komentarzach</string>
   <string name="morphe_download_all_dialog_message">Zapisać tylko aktualnie wyświetlany element, czy wszystkie elementy w galerii?</string>
   <string name="morphe_download_all_all">Wszystkie (%s)</string>
   <string name="morphe_download_all_done">Zapisano elementów: %s</string>
@@ -682,7 +686,7 @@ Aby korzystać ze starszej wersji, musisz &lt;b&gt;odinstalować&lt;/b&gt; aplik
   <string name="morphe_filters_saved">Odśwież kanał, aby zastosować zmiany</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">np. zrób przezroczysty dolny pasek, wyłącz autoodtwarzanie filmów</string>
-  <string name="morphe_settings_assistant_offtopic_note">Wyszukuję tylko ustawienia do dostosowywania i modyfikowania aplikacji %1$s. Spróbuj wpisać np. \"ukryj promowane posty\" lub \"zrób przezroczysty pasek\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Wyszukuję tylko ustawienia do dostosowywania i modyfikowania aplikacji %s. Spróbuj wpisać np. \"ukryj promowane posty\" lub \"zrób przezroczysty pasek\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Otwiera edytor: przeciągaj przyciski, aby zmienić kolejność, dotknij \"Usuń\", aby ukryć przycisk, użyj \"Dodaj\", aby przywrócić \"Szukaj\", \"Czat\", \"Utwórz\" lub \"Skrzynkę odbiorczą\" albo dodać skrót do społeczności. Uruchom ponownie Reddit po zapisaniu.</string>
   <string name="morphe_finer_text_size_ai_hint">Otwiera suwak rozmiaru tekstu w Reddit z dokładniejszymi krokami od 85% do 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Tryb ciemny</string>
@@ -693,7 +697,7 @@ Aby korzystać ze starszej wersji, musisz &lt;b&gt;odinstalować&lt;/b&gt; aplik
   <string name="morphe_reddit_builtin_auto_dark_mode_does">Dostosowuje się do trybu ciemnego telefonu lub przełącza o wschodzie i zachodzie słońca.</string>
   <string name="morphe_reddit_builtin_themes_title">Jasny i ciemny motyw</string>
   <string name="morphe_reddit_builtin_themes_path">Ustawienia &gt; Tryb ciemny &gt; Jasny motyw / Ciemny motyw</string>
-  <string name="morphe_reddit_builtin_themes_does">Wybiera motyw kolorystyczny Reddita, taki jak Noc lub Północ (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">Wybiera motyw kolorystyczny Reddita, np. Nocny lub Północ (AMOLED).</string>
   <string name="morphe_reddit_builtin_default_view_title">Widok domyślny</string>
   <string name="morphe_reddit_builtin_default_view_path">Ustawienia &gt; Opcje widoku &gt; Widok domyślny</string>
   <string name="morphe_reddit_builtin_default_view_does">Wyświetla kanały jako duże karty lub kompaktowe wiersze.</string>

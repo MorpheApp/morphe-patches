@@ -13,7 +13,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.cloneParameters
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.numberOfParameterRegistersLogical
 import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
@@ -41,13 +40,13 @@ private const val PREFERENCE_STATE_DISABLED =
 /**
  * Returns early from the method if NSFW content is permanently disabled.
  */
-private fun MutableMethod.addPermanentlyDisabledReturn(index: Int, register: Int, returnInstructions: String) {
+private fun MutableMethod.addPermanentlyDisabledReturn(index: Int, register: String, returnInstructions: String) {
     addInstructions(
         index,
         """
             invoke-static {}, $EXTENSION_CLASS->isEnabled()Z
-            move-result v$register
-            if-eqz v$register, :notPermanentlyDisabled
+            move-result $register
+            if-eqz $register, :notPermanentlyDisabled
             $returnInstructions
             :notPermanentlyDisabled
             nop
@@ -61,7 +60,7 @@ private fun MutableMethod.addPermanentlyDisabledReturn(index: Int, register: Int
 private fun MutableMethod.addPermanentlyDisabledReturnClonedParameters(returnInstructions: (register: Int) -> String) {
     cloneParameters().apply {
         val register = p0Register
-        addPermanentlyDisabledReturn(numberOfParameterRegistersLogical, register, returnInstructions(register))
+        addPermanentlyDisabledReturn(numberOfParameterRegistersLogical, "v$register", returnInstructions(register))
     }
 }
 
@@ -86,13 +85,12 @@ val permanentNsfwPatch = patch(
 
         // Viewing setting of the preference repository, which also has the setting of anonymous browsing.
         NsfwViewingPreferenceFingerprint.method.apply {
-            val register = findFreeRegister(0)
             addPermanentlyDisabledReturn(
                 0,
-                register,
+                "t0",
                 """
-                    const/4 v$register, 0x0
-                    return v$register
+                    const/4 t0, 0x0
+                    return t0
                 """
             )
         }
@@ -156,7 +154,7 @@ val permanentNsfwPatch = patch(
         // Viewing and blur settings, used for both accounts and anonymous browsing.
         listOf("label_over18", "label_blur_nsfw_images").forEach { name ->
             stringResourceFingerprint(name, "V").method.apply {
-                addPermanentlyDisabledReturn(0, findFreeRegister(0), "return-void")
+                addPermanentlyDisabledReturn(0, "t0", "return-void")
             }
         }
 
@@ -252,14 +250,12 @@ val permanentNsfwPatch = patch(
         NsfwBottomSheetContentHeightFingerprint.let {
             it.method.apply {
                 val index = it.instructionMatches.last().index
-                val register = findFreeRegister(index)
-
                 addInstructions(
                     index,
                     """
                         invoke-static {}, $EXTENSION_CLASS->isEnabled()Z
-                        move-result v$register
-                        if-nez v$register, :wrapContent
+                        move-result t0
+                        if-nez t0, :wrapContent
                     """,
                     // Skip the height call and its move-result.
                     ExternalLabel("wrapContent", getInstruction(index + 2))
@@ -279,14 +275,12 @@ val permanentNsfwPatch = patch(
         }
         optInButtons.forEach { (method, index) ->
             method.apply {
-                val register = findFreeRegister(index)
-
                 addInstructions(
                     index,
                     """
                         invoke-static {}, $EXTENSION_CLASS->isEnabled()Z
-                        move-result v$register
-                        if-nez v$register, :skipOptInButton
+                        move-result t0
+                        if-nez t0, :skipOptInButton
                     """,
                     ExternalLabel("skipOptInButton", getInstruction(index + 1))
                 )
@@ -379,19 +373,17 @@ val permanentNsfwPatch = patch(
             )
 
             it.method.apply {
-                val register = findFreeRegister(0)
-
                 addInstructions(
                     0,
                     """
                         invoke-static {}, $EXTENSION_CLASS->isEnabled()Z
-                        move-result v$register
-                        if-eqz v$register, :showDropdown
+                        move-result t0
+                        if-eqz t0, :showDropdown
                         invoke-static/range { p1 .. p1 }, $isSafeSearchDropdownMethod
-                        move-result v$register
-                        if-eqz v$register, :showDropdown
-                        const/4 v$register, 0x0
-                        return-object v$register
+                        move-result t0
+                        if-eqz t0, :showDropdown
+                        const/4 t0, 0x0
+                        return-object t0
                         :showDropdown
                         nop
                     """
@@ -405,16 +397,14 @@ val permanentNsfwPatch = patch(
 
         // Do not save NSFW communities as recently visited.
         SetUpSubredditFingerprint.instructionMatches.first().getMethodCalled().apply {
-            val register = findFreeRegister(0)
-
             addInstructions(
                 0,
                 """
                     invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->skipRecentSubreddit(Lcom/reddit/domain/model/Subreddit;)Z
-                    move-result v$register
-                    if-eqz v$register, :saveRecentSubreddit
-                    const/4 v$register, 0x0
-                    return-object v$register
+                    move-result t0
+                    if-eqz t0, :saveRecentSubreddit
+                    const/4 t0, 0x0
+                    return-object t0
                     :saveRecentSubreddit
                     nop
                 """

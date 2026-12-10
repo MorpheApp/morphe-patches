@@ -38,16 +38,16 @@ import androidx.annotation.Nullable;
 import app.morphe.extension.shared.ui.Dim;
 
 /** The header, padding and action dock shared by the lyrics slide-up sheets. */
-final class LyricsSheetChrome {
+public final class LyricsSheetChrome {
 
-    static final int BACKGROUND_COLOR = 0xFF0D0D10;
+    public static final int BACKGROUND_COLOR = 0xFF0D0D10;
     /** Fixed ink for the always-dark sheets, independent of the custom lyrics text colour. */
-    static final int DIALOG_BUTTON_TEXT_COLOR = 0xFFFFFFFF;
+    public static final int DIALOG_BUTTON_TEXT_COLOR = 0xFFFFFFFF;
 
     private LyricsSheetChrome() {
     }
 
-    static LinearLayout createTopBar(Context context, String title, Runnable onBack) {
+    public static LinearLayout createTopBar(Context context, String title, Runnable onBack) {
         LinearLayout topBar = new LinearLayout(context);
         topBar.setOrientation(LinearLayout.HORIZONTAL);
         topBar.setGravity(Gravity.CENTER_VERTICAL);
@@ -75,14 +75,14 @@ final class LyricsSheetChrome {
     }
 
     /** Wraps sheet content with the same side and bottom breathing room as the share card. */
-    static LinearLayout createContentHost(Context context) {
+    public static LinearLayout createContentHost(Context context) {
         LinearLayout host = new LinearLayout(context);
         host.setOrientation(LinearLayout.VERTICAL);
         host.setPadding(Dim.dp16, Dim.dp4, Dim.dp16, Dim.dp12);
         return host;
     }
 
-    static LinearLayout createBottomDock(Context context) {
+    public static LinearLayout createBottomDock(Context context) {
         LinearLayout dock = new LinearLayout(context);
         dock.setOrientation(LinearLayout.VERTICAL);
         dock.setPadding(Dim.dp16, Dim.dp(14), Dim.dp16, Dim.dp(18));
@@ -93,7 +93,7 @@ final class LyricsSheetChrome {
      * The sheet is always dark, so its primary action keeps the white pill of the share sheet
      * even when the app theme reports the light colors of the surrounding dialog.
      */
-    static void stylePrimaryButton(Button button) {
+    public static void stylePrimaryButton(Button button) {
         GradientDrawable background = new GradientDrawable();
         background.setShape(GradientDrawable.RECTANGLE);
         final float radius = Dim.dp(20);

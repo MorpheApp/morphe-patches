@@ -39,7 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">மறை</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">ஃபீட் தானியங்கி ஸ்க்ரோலிங்</string>
-  <string name="morphe_feed_auto_scroll_summary_on">ஃபீட்கள் ஒரு ப்ளே பட்டனைக் காட்டும், அது ஃபீட்டை மெதுவாக ஸ்க்ரோல் செய்யும். ஃபீட்டைத் தொட்டால் ஸ்க்ரோலிங் நின்றுவிடும்</string>
+  <string name="morphe_feed_auto_scroll_summary_on">ஃபீட்கள் மெதுவாக ஸ்க்ரோல் செய்யும் ஒரு பிளே பட்டனைக் காண்பிக்கும். நேவிகேஷன் பட்டன்களை மறைக்கவும் என்பதைத் தேர்வு செய்தால், போன்களில் அந்த பட்டன் நேவிகேஷன் பாரில் காண்பிக்கப்படும். ஃபீடைத் தொட்டால் ஸ்க்ரோலிங் நிறுத்தப்படும்</string>
   <string name="morphe_feed_auto_scroll_summary_off">ஃபீட்கள் ப்ளே பட்டனைக் காட்டாது</string>
   <string name="morphe_feed_auto_scroll_speed_title">தானியங்கி ஸ்க்ரோலிங் வேகம்</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">மெதுவாக</string>
@@ -47,7 +47,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">வேகமாக</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">மிக வேகமாக</string>
   <string name="morphe_feed_auto_scroll_start">தானியங்கி ஸ்க்ரோலிங்கைத் தொடங்கு</string>
-  <string name="morphe_feed_auto_scroll_stop">தானியங்கி ஸ்க்ரோலிங்கை நிறுத்து</string>
+  <string name="morphe_feed_auto_scroll_pause">தானியங்கி ஸ்க்ரோலிங்கை நிறுத்துங்கள்</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">ஸ்னாப் ஃபீட் ஸ்க்ரோலிங்</string>
   <string name="morphe_snap_feed_scroll_summary_on">ஒவ்வொரு ஃபிளிக்கும் அடுத்த அல்லது முந்தைய பதிவின் உச்சிக்கு நகரும். மெதுவான இழுப்புகள் வழக்கம் போல ஸ்க்ரோல் செய்யும்</string>
@@ -80,6 +80,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">பதில்கள் (முக்கிய கருத்துகள் திறந்திருக்கும்)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">பதில்களுக்கான பதில்கள் (நேரடி பதில்கள் திறந்திருக்கும்)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">கருத்துக்களில் பயனர் அவதார்களை மறைக்கவும்</string>
+  <string name="morphe_hide_comment_avatars_summary">கருத்து ஆசிரியர்களின் பெயர்களுக்கு அருகில் உள்ள அவதார் மறைக்கப்படும்</string>
   <string name="morphe_hide_comment_community_badges_title">கருத்துகளில் சமூக பேட்ஜ்களை மறைக்கவும்</string>
   <string name="morphe_hide_comment_community_badges_summary">கருத்து ஆசிரியர்களின் பெயர்களுக்கு அருகில் உள்ள சமூக சாதனை பேட்ஜை மறைக்கும்</string>
   <string name="morphe_hide_comment_user_flairs_title">கருத்துகளில் பயனர் ஃபிளயர்களை மறைக்கவும்</string>
@@ -262,6 +264,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">மேல் பட்டையில் உள்ள சுயவிவர பொத்தான்</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">வழிசெலுத்தல் பட்டையிலிருந்து \'நீங்கள்\' நீக்கப்பட்டுள்ளது. அதைத் திறக்க மேல் பட்டையில் உள்ள சுயவிவர ஐகானைத் தட்டவும்</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">வழிசெலுத்தல் பட்டையிலிருந்து \'நீங்கள்\' என்பதை நீக்கி, அதை மேல் பட்டையில் ஒரு ஐகானாகக் காட்டுகிறது</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">ஸ்க்ரோல்</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">ஃபீட் தானியங்கி ஸ்க்ரோலிங் (பிளே/பாஸ்)</string>
   <string name="morphe_navigation_bar_shortcut_chat">அரட்டை</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">சாட் (குறுக்குவழி)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">அல்லது தனிப்பயன் ஃபீட் இணைப்பை ஒட்டவும்</string>
@@ -626,7 +630,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">மாற்றங்களைப் பயன்படுத்த ஃபீடைப் புதுப்பிக்கவும்</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">உதாரணமாக: கீழ் பட்டையை வெளிப்படையாக மாற்றுவது, வீடியோக்கள் தானாக இயங்குவதை நிறுத்துவது</string>
-  <string name="morphe_settings_assistant_offtopic_note">%1$s செயலியைத் தனிப்பயனாக்கவும் மாற்றியமைக்கவும் தேவையான அமைப்புகளை மட்டுமே என்னால் கண்டறிய முடிகிறது. \" promoted பதிவுகளை மறை\" அல்லது \"பாயை வெளிப்படையானதாக ஆக்கு\" என்பது போன்றவற்றை முயற்சிக்கவும்.</string>
+  <string name="morphe_settings_assistant_offtopic_note">%s செயலியைத் தனிப்பயனாக்கவும் மற்றும் மாற்றி அமைக்கவும் மட்டுமே என்னால் அமைப்புகளைக் கண்டறிய முடிகிறது. \"விளம்பரப் பதிவுகளை மறை\" அல்லது \"பட்டியலை வெளிப்படையாக ஆக்கு\" என்பது போன்றவற்றை முயற்சிக்கவும்.</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">ஒரு எடிட்டரைத் திறக்கிறது: வரிசையை மாற்ற பட்டன்களை இழுக்கவும், ஒன்றை மறைக்க Remove என்பதைத் தட்டவும், Search, Chat, Create அல்லது Inbox ஆகியவற்றை மீண்டும் கொண்டு வர Add-ஐப் பயன்படுத்தவும், அல்லது ஒரு கம்யூனிட்டி ஷார்ட்கட்டைச் சேர்க்கவும். சேமித்த பிறகு Reddit-ஐ மீண்டும் தொடங்கவும்.</string>
   <string name="morphe_finer_text_size_ai_hint">85% முதல் 200% வரை நுணுக்கமான நிலைகளைக் கொண்ட Reddit-இன் உரை அளவு ஸ்லைடரைத் திறக்கிறது.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">இருண்ட பயன்முறை</string>

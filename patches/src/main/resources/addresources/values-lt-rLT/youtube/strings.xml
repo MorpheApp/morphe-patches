@@ -500,9 +500,6 @@ Norėdami tai ištaisyti, įjunkite „Maskuoti vaizdo įrašų srautus“ ir pa
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Daugiausia kartų peržiūrėta</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Įgalinti slankiklio miniatiūras</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Rodoma vaizdo įrašo miniatiūra, kai vilkite slankiklį</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Įjungti sklandų ieškymo juostą</string>
-  <string name="morphe_smooth_seekbar_summary">Ieškumo juostos pažanga juda nuolat vaizdo įrašui leidžiant, vietoj šokinėjimo kartą per sekundę</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Zonos</string>
   <string name="morphe_swipe_seek_category_title">Ieškoma</string>
@@ -643,6 +640,13 @@ Norėdami tai ištaisyti, įjunkite „Maskuoti vaizdo įrašų srautus“ ir pa
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Rodo prenumeratas navigacijos juostoje, jei \"YouTube\" perkels jas į skirtukėlį virš pagrindinio puslapio</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Paslėpti pagrindinį mygtuką</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Paslėpti mygtuką „Jūs“</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Tai paslepia mygtuką „Jūs“, kuris naudojamas prieigai prie nustatymų.
+
+Norėdami pasiekti nustatymus, įjunkite nustatymų mygtuką per:
+• Navigacija $\to$ Navigacijos juosta $\to$ Rodyti nustatymų mygtuką
+• Navigacija $\to$ Įrankių juosta $\to$ Rodyti nustatymų mygtuką"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Tai visiškai paslepia navigacijos juostą, įskaitant skirtuką „Jūs“.
 
 Norėdami pasiekti Nustatymus, įjunkite Nustatymų mygtuką per Navigacija → Įrankių juosta → Rodyti nustatymų mygtuką"</string>
@@ -757,8 +761,8 @@ Turi būti pateikti „Subtitrų slapukai“"</string>
   <string name="morphe_community_captions_unknown_author">Nežinomas vertėjas</string>
   <string name="morphe_community_captions_verified">Patvirtinta</string>
   <string name="morphe_community_captions_unverified">Nepatvirtinta</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Pasirinkta · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Pasirinkta · %s</string>
   <string name="morphe_community_captions_no_video">Įjunkite bendruomenės subtitrus ir atidarykite vaizdo įrašą per peržiūros grotuvę.</string>
   <string name="morphe_community_captions_no_tracks">NekoCap takelių kol kas nėra. Palaukite jų aptikimo ir pabandykite vėl.</string>
   <string name="morphe_community_captions_off">Išjungti NekoCap</string>
@@ -919,7 +923,7 @@ Transkriptas turi būti prieinamas. SRT ir WebVTT naudojami esami laiko žymenys
   <string name="morphe_copy_transcript_timestamps_summary">Kiekviena nukopijuoto transkripto eilutė prasideda laiko žyma</string>
   <string name="morphe_copy_transcript_chapters_title">Įtraukti skyriaus</string>
   <string name="morphe_copy_transcript_chapters_summary">Nukopijuotas transkriptas turi kiekvieno skyriaus pavadinimą prieš jo eilutes</string>
-  <string name="morphe_copy_transcript_chapter_number">%1$s skyrius</string>
+  <string name="morphe_copy_transcript_chapter_number">%s skyrius</string>
   <string name="morphe_copy_transcript_language_title">Kalba</string>
   <string name="morphe_copy_transcript_auto_generated">%s (automatiškai sugeneruota)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Kad būtų rodomas meniu „Garso takelis“, parinktyje „Maskuoti vaizdo įra
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Išjungti dvigubą bakstelėjimą, kad būtų pažymėta „Patinka“</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Išjungti horizontalaus braukimo</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Išjungti vertikalų braukymą</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Slėpti veiksmų mygtukų etiketes</string>
   <string name="morphe_hide_shorts_ai_button_title">Slėpti AI mygtuką</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Slėpti etiketę „Automatinis įgarsinimas“</string>
@@ -1727,6 +1732,12 @@ Kad būtų rodomas meniu „Garso takelis“, parinktyje „Maskuoti vaizdo įra
   <string name="morphe_niconico_comments_display_area_summary">Kiek procentų grotuvo nuo viršaus užima komentarai. Mažesnės reikšmės palieka apatinę vaizdo dalį laisvą</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Rodyti pasibaigusiose pirmosiose peržiūrose</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Pasibaigusių pirmųjų transliucijų pokalbių atkūrimas</string>
+  <string name="morphe_niconico_comments_filter_title">Komentarų filtras</string>
+  <string name="morphe_niconico_comments_filter_all">Visi komentarai</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Tik emocijos</string>
+  <string name="morphe_niconico_comments_filter_text_only">Tik tekstas</string>
+  <string name="morphe_niconico_comments_font_color_title">Komentarų šrifto spalva</string>
+  <string name="morphe_niconico_comments_font_color_summary">Nustatykite įprastų komentarų hex spalvą</string>
   <string name="morphe_niconico_comments_font_size_title">Komentarų šrifto dydis</string>
   <string name="morphe_niconico_comments_font_size_summary">Komentarų teksto dydis (12–40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Slėpti komentarus, kurie sutaptų</string>
@@ -1758,6 +1769,9 @@ Kad būtų rodomas meniu „Garso takelis“, parinktyje „Maskuoti vaizdo įra
   <string name="morphe_niconico_comments_timed_comments_summary">Vaizdo įrašuose be pokalbių viršutiniai komentarai, kuriuose nurodytas laikas, pvz., 1:23, rodomi tame konkrečiame laike</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Rodyti laiko komentarus su pokalbių atkartojimu</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Tiesioginių transliucijų ir pirmųjų pasirodymų atkartojimuose laiko komentarai taip pat rodomi kartu su pokalbiu</string>
+  <string name="morphe_niconico_comments_translate_title">Vertinti komentarus</string>
+  <string name="morphe_niconico_comments_translate_summary">Vertina svetimų kalbų komentarus prieš juos rodant ekrane</string>
+  <string name="morphe_niconico_comments_translation_title">Vertimas</string>
   <string name="morphe_niconico_comments_travel_duration_title">Keliavimo trukmė</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Kiek sekundžių komentarams reikia, kad perekryžtų ekraną. Mažesni reikšmės juda greičiau</string>
   <string name="morphe_niconico_comments_video_types_title">Vaizdo įrašų tipai</string>
@@ -2125,7 +2139,7 @@ Sąrašas atsisiunčiamas iš „GitHub“, o vaizdo įrašai filtruojami jūsų
   <string name="morphe_ghost_play_history_limit_title">Vietinės „Ghost“ istorijos riba sprach</string>
   <string name="morphe_ghost_play_history_limit_summary">Maksimalus įrenginyje saugomų vaizdo įrašų skaičius (seniausi įrašai pašalinami automatiškai)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · išsaugoti %2$s vaizdo įrašai (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · jokių išsaugotų vaizdo įrašų</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · nėra išsaugotų vaizdo įrašų</string>
   <string name="morphe_ghost_play_history_limit_100">100 vaizdo įrašų</string>
   <string name="morphe_ghost_play_history_limit_500">500 vaizdo įrašų</string>
   <string name="morphe_ghost_play_history_limit_2000">2 000 vaizdo įrašų</string>

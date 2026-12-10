@@ -11,7 +11,6 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Dialog;
 import android.content.Context;
-import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
@@ -25,8 +24,6 @@ import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.RadioButton;
-import android.widget.RadioGroup;
 import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
@@ -48,6 +45,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
@@ -62,8 +60,6 @@ public final class PlaylistTagsDialogs {
      */
     @ColorInt
     private static final int SHEET_DARK_COLOR = 0xFF212121;
-
-    private static final int SHEET_ANIMATION_DURATION = 200;
 
     private PlaylistTagsDialogs() {
     }
@@ -114,8 +110,7 @@ public final class PlaylistTagsDialogs {
                 rows.addView(createTagRow(context, tag, original, selected));
             }
 
-            SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(
-                    context, mainLayout, SHEET_ANIMATION_DURATION);
+            SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, mainLayout);
             dialog.setOnDismissListener(d -> {
                 if (!selected.equals(original)) {
                     PlaylistTagsStore.setPlaylistTags(playlistId, selected);
@@ -184,14 +179,16 @@ public final class PlaylistTagsDialogs {
 
             // Show only one tag.
             content.addView(createSectionHeader(context, str("morphe_music_playlist_tags_filter_show_only")));
-            RadioGroup radioGroup = new RadioGroup(context);
-            radioGroup.addView(createRadioButton(context, str("morphe_music_playlist_tags_filter_all"),
-                    originalOnlyTag.isEmpty(), () -> onlyTag[0] = ""));
-            for (String tag : tags) {
-                radioGroup.addView(createRadioButton(context, tag,
-                        tag.equals(originalOnlyTag), () -> onlyTag[0] = tag));
-            }
-            content.addView(radioGroup);
+            // An empty tag shows all tags.
+            ChoiceGroup<String> onlyTagGroup = ChoiceGroup.list(context, tag -> onlyTag[0] = tag);
+            List<String> onlyTagOptions = new ArrayList<>();
+            onlyTagOptions.add("");
+            onlyTagOptions.addAll(tags);
+            onlyTagGroup.setOptions(onlyTagOptions, tag -> tag.isEmpty()
+                    ? str("morphe_music_playlist_tags_filter_all")
+                    : tag);
+            onlyTagGroup.setChecked(originalOnlyTag);
+            content.addView(onlyTagGroup.getView());
 
             // Visible tags.
             content.addView(createSectionHeader(context, str("morphe_music_playlist_tags_filter_visible")));
@@ -222,19 +219,6 @@ public final class PlaylistTagsDialogs {
         } catch (Exception ex) {
             Logger.printException(() -> "showFilterDialog failure", ex);
         }
-    }
-
-    private static RadioButton createRadioButton(Context context, String text, boolean checked, Runnable onChecked) {
-        RadioButton button = new RadioButton(context);
-        button.setId(View.generateViewId());
-        button.setText(text);
-        button.setTextColor(ThemeUtils.getAppForegroundColor());
-        button.setButtonTintList(ColorStateList.valueOf(ThemeUtils.getAppForegroundColor()));
-        button.setChecked(checked);
-        button.setOnCheckedChangeListener((view, isChecked) -> {
-            if (isChecked) onChecked.run();
-        });
-        return button;
     }
 
     // endregion
@@ -465,8 +449,7 @@ public final class PlaylistTagsDialogs {
     }
 
     private static TextView createSectionHeader(Context context, String text) {
-        TextView header = createText(context, text, 14);
-        header.setTypeface(Typeface.DEFAULT_BOLD);
+        TextView header = CustomDialog.createSectionTitle(context, text);
         header.setPadding(0, Dim.dp12, 0, Dim.dp4);
         return header;
     }

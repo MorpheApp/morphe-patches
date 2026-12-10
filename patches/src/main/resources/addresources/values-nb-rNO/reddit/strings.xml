@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Skjul</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Auto-rulling av feed</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Feeds viser en avspillingsknapp som ruller feeden sakte. Berøring av feeden stopper rullingen</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Feeder viser en avspillingsknapp som ruller feeden sakte. Med \"Skjul navigasjonsknapper\" viser telefoner knappen i navigasjonsfeltet. Ved å berøre feeden pauses rullingen</string>
   <string name="morphe_feed_auto_scroll_summary_off">Feeds viser ikke en avspillingsknapp</string>
   <string name="morphe_feed_auto_scroll_speed_title">Hastighet for auto-rulling</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Sakte</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Rask</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Veldig rask</string>
   <string name="morphe_feed_auto_scroll_start">Start automatisk rulling</string>
-  <string name="morphe_feed_auto_scroll_stop">Stopp automatisk rulling</string>
+  <string name="morphe_feed_auto_scroll_pause">Pause automatisk rulling</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Snap-rulling av feed</string>
   <string name="morphe_snap_feed_scroll_summary_on">Hvert sveip glir til toppen av neste eller forrige innlegg. Langsomme drag ruller som vanlig</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Svar (toppkommentarer forblir åpne)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Svar på svar (direkte svar forblir åpne)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Skjul brukeravatarer i kommentarer</string>
+  <string name="morphe_hide_comment_avatars_summary">Skjuler avataren ved siden av navnene til kommentarforfatterne</string>
   <string name="morphe_hide_comment_community_badges_title">Skjul fellesskapsmerker i kommentarer</string>
   <string name="morphe_hide_comment_community_badges_summary">Skjuler fellesskapets prestasjonsmerke ved siden av navnene til kommentarforkfatterne</string>
   <string name="morphe_hide_comment_user_flairs_title">Skjul bruker-flairs i kommentarer</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Profilknapp i topplinjen</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Du er fjernet fra navigasjonslinjen. Trykk på profilikonet i topplinjen for å åpne det</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Fjerner Du fra navigasjonslinjen og viser det som et ikon i topplinjen</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Rull</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Automatisk rulling av feed (spill av/pause)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Chat</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (snarvei)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Eller lim inn en tilpasset feed-lenke</string>
@@ -682,7 +686,7 @@ For å bruke en eldre versjon må du &lt;b&gt;avinstallere&lt;/b&gt; Reddit og d
   <string name="morphe_filters_saved">Oppdater feeden for å bruke endringene</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">f.eks. gjør den nederste linjen gjennomsiktig, stopp automatisk avspilling av videoer</string>
-  <string name="morphe_settings_assistant_offtopic_note">Jeg finner bare innstillinger for å tilpasse og modde %1$s-appen. Prøv noe som \"skjul sponsede innlegg\" eller \"gjør linjen gjennomsiktig\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Jeg finner bare innstillinger for å tilpasse og modde %s-appen. Prøv noe som \"skjul sponsede innlegg\" eller \"gjør linjen gjennomsiktig\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Åpner en redigerer: dra knappene for å endre rekkefølgen, trykk Fjern for å skjule en, bruk Legg til for å bringe tilbake Søk, Chat, Opprett eller Innboks, eller legg til en snarvei til et fellesskap. Start Reddit på nytt etter lagring.</string>
   <string name="morphe_finer_text_size_ai_hint">Åpner Reddits glidebryter for tekststørrelse med finere trinn fra 85 % til 200 %.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Mørk modus</string>

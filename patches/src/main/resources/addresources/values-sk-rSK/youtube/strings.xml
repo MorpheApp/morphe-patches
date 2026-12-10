@@ -500,9 +500,6 @@ Ak to chcete vyriešiť, zapnite 'Spoofovať video streamy' a zmeňte 'Predvolen
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Najprehrávanejšie</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Povoliť miniatúry na posúvači</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Zobrazuje miniatúru videa počas ťahania posúvača</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Povoliť plynulý posuvník</string>
-  <string name="morphe_smooth_seekbar_summary">Pokrok posuvníka sa počas prehrávania videa pohybuje plynule namiesto skakovania raz za sekundu</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Zóny</string>
   <string name="morphe_swipe_seek_category_title">Vyhľadávanie</string>
@@ -643,6 +640,13 @@ Ak to chcete vyriešiť, zapnite 'Spoofovať video streamy' a zmeňte 'Predvolen
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Zobrazuje Odbery v navigačnom paneli, ak ich YouTube presunie do karty v hornej časti domovskej stránky</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Skryť tlačidlo Domov</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Skryť tlačidlo Vy</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Týmto sa skryje tlačidlo \"Vy\", ktoré slúži na prístup k Nastaveniam.
+
+Ak chcete prístup k Nastaveniam získať, zapnite tlačidlo Nastavenia prostredníctvom:
+• Navigácia → Navigačný panel → Zobraziť tlačidlo Nastavenia
+• Navigácia → Nástrojový panel → Zobraziť tlačidlo Nastavenia"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Tým sa úplne skryje navigačný panel, vrátane karty \"Vy\".
 
 Ak chcete pristúpiť k Nastaveniam, povollte tlačidlo Nastavenia cez Navigácia $\rightarrow$ Nástrojný panel $\rightarrow$ Zobraziť tlačidlo Nastavenia"</string>
@@ -757,8 +761,8 @@ Je potrebné poskytnúť 'Cookies pre titulky'"</string>
   <string name="morphe_community_captions_unknown_author">Neznámy prekladateľ</string>
   <string name="morphe_community_captions_verified">Overené</string>
   <string name="morphe_community_captions_unverified">Neoverené</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Vybrané · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Vybrané · %s</string>
   <string name="morphe_community_captions_no_video">Povoleňte titulky komunity a otvorte video v prehrávači.</string>
   <string name="morphe_community_captions_no_tracks">Zatiaľ nie sú k dispozícii žiadne stopy NekoCap. Počkajte na vyhľadanie a skúste to znova.</string>
   <string name="morphe_community_captions_off">Vypnúť NekoCap</string>
@@ -919,7 +923,7 @@ Prepis musí byť k dispozícii. Formáty SRT a WebVTT využívajú dostupné č
   <string name="morphe_copy_transcript_timestamps_summary">Každý riadok skopírovaného prepisu začína časovým značníkom</string>
   <string name="morphe_copy_transcript_chapters_title">Zahrnúť kapitoly</string>
   <string name="morphe_copy_transcript_chapters_summary">Skopírovaný prepis obsahuje názov každej kapitoly pred jej riadkami</string>
-  <string name="morphe_copy_transcript_chapter_number">Kapitola %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Kapitola %s</string>
   <string name="morphe_copy_transcript_language_title">Jazyk</string>
   <string name="morphe_copy_transcript_auto_generated">%s (automaticky vygenerované)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Zakázať dvojité ťuknutie pre označenie páči sa mi</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Zakázať horizontálne potiahnutie</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Zakázať vertikálne potiahnutie</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Skryť označenia tlačidiel akcií</string>
   <string name="morphe_hide_shorts_ai_button_title">Skryť tlačidlo AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Skryť označenie \'Automatické dabovanie\'</string>
@@ -1727,6 +1732,12 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_niconico_comments_display_area_summary">Koľko priestoru prehrávača od horného okraja využívajú komentáre. Nižšie hodnoty ponechávajú spodnú časť videa čistú</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Zobrazovať pri ukončených premiérach</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Opakovanie chatu premiér, ktoré sa skončili</string>
+  <string name="morphe_niconico_comments_filter_title">Filter komentárov</string>
+  <string name="morphe_niconico_comments_filter_all">Všetky komentáre</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Len emoji</string>
+  <string name="morphe_niconico_comments_filter_text_only">Len text</string>
+  <string name="morphe_niconico_comments_font_color_title">Farba písma komentárov</string>
+  <string name="morphe_niconico_comments_font_color_summary">Nastavte hex farebný kód bežných komentárov</string>
   <string name="morphe_niconico_comments_font_size_title">Veľkosť písma komentárov</string>
   <string name="morphe_niconico_comments_font_size_summary">Veľkosť textu komentárov (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Skryť prekrývajúce sa komentáre</string>
@@ -1758,6 +1769,9 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_niconico_comments_timed_comments_summary">Pri videách bez chatu sa najpopulárnejšie komentáre, ktoré obsahujú čas ako 1:23, zobrazia v danom čase</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Zobrazovať časované komentáre s prehraním chatu</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Pri prehraní live streamov a premiér sa časované komentáre zobrazujú aj s chatom</string>
+  <string name="morphe_niconico_comments_translate_title">Prekladať komentáre</string>
+  <string name="morphe_niconico_comments_translate_summary">Prekladá komentáre v cudzích jazykoch pred ich zobrazením na obrazovke</string>
+  <string name="morphe_niconico_comments_translation_title">Preklad</string>
   <string name="morphe_niconico_comments_travel_duration_title">Doba prechodu</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Koľko sekúnd trvá, kým komentáre prejdú cez obrazovku. Nižšie hodnoty znamenajú rýchlejší pohyb</string>
   <string name="morphe_niconico_comments_video_types_title">Typy videí</string>
@@ -2125,7 +2139,7 @@ Zoznam sa sťahuje z GitHubu a videá sú filtrované vo vašom zariadení"</str
   <string name="morphe_ghost_play_history_limit_title">Limit miestnej histórie Ghost</string>
   <string name="morphe_ghost_play_history_limit_summary">Maximálny počet videí uchovaných v zariadení (najstaršie záznamy sa odstránia automaticky)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s videí uložených (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Žiadne videá nie sú uložené</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Žiadne uložené videá</string>
   <string name="morphe_ghost_play_history_limit_100">100 videí</string>
   <string name="morphe_ghost_play_history_limit_500">500 videí</string>
   <string name="morphe_ghost_play_history_limit_2000">2 000 videí</string>

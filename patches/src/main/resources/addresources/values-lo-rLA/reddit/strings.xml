@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">ເຊື່ອງ</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">ການເລື່ອນຟີດອັດຕະໂນມັດ</string>
-  <string name="morphe_feed_auto_scroll_summary_on">ຟີດຈະສະແດງປຸ່ມຫຼິ້ນທີ່ຈະຄ່ອຍໆເລື່ອນຟີດລົງ. ການສຳຜັດທີ່ຟີດຈະຢຸດການເລື່ອນ</string>
+  <string name="morphe_feed_auto_scroll_summary_on">ຟີດຈະສະແດງປຸ່ມຫຼິ້ນທີ່ຄ່ອຍໆເລື່ອນຟີດ. ດ້ວຍການຊ່ອນປຸ່ມນຳທາງ, ໂທລະສັບຈະສະແດງປຸ່ມໃນແຖບນຳທາງ. ການແຕະທີ່ຟີດຈະຢຸດການເລື່ອນ</string>
   <string name="morphe_feed_auto_scroll_summary_off">ຟີດຈະບໍ່ສະແດງປຸ່ມຫຼິ້ນ</string>
   <string name="morphe_feed_auto_scroll_speed_title">ຄວາມໄວໃນການເລື່ອນອັດຕະໂນມັດ</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">ຊ້າ</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">ໄວ</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">ໄວຫຼາຍ</string>
   <string name="morphe_feed_auto_scroll_start">ເລີ່ມການເລື່ອນອັດຕະໂນມັດ</string>
-  <string name="morphe_feed_auto_scroll_stop">ຢຸດການເລື່ອນອັດຕະໂນມັດ</string>
+  <string name="morphe_feed_auto_scroll_pause">ຢຸດການເລື່ອນອັດຕະໂນມັດຊົ່ວຄາວ</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">ການເລື່ອນ feed ແບບ Snap</string>
   <string name="morphe_snap_feed_scroll_summary_on">ການປັດແຕ່ລະຄັ້ງຈະເລື່ອນໄປຫາສ່ວນເທິງຂອງໂພສຖັດໄປ ຫຼື ໂພສກ່ອນໜ້ານີ້. ການລາກຊ້າໆຈະເລື່ອນຕາມປົກກະຕິ</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">ການຕອບກັບ (ຄຳເຫັນຫຼັກຍັງຄົງເປີດໄວ້)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">ການຕອບກັບຂອງການຕອບກັບ (ການຕອບກັບໂດຍກົງຍັງຄົງເປີດໄວ້)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">ເຊື່ອງຮູບໂປຣຟາຍຂອງຜູ້ໃຊ້ໃນຄອມເມັ້ນ</string>
+  <string name="morphe_hide_comment_avatars_summary">ເຊື່ອງຮູບໂປຣຟາຍທີ່ຢູ່ຂ້າງຊື່ຂອງຜູ້ຂຽນຄອມເມັ້ນ</string>
   <string name="morphe_hide_comment_community_badges_title">ເຊື່ອງຕາສັນຍະລັກຊຸມຊົນໃນຄອມເມັ້ນ</string>
   <string name="morphe_hide_comment_community_badges_summary">ເຊື່ອງຕາສັນຍະລັກຜົນສຳເລັດຂອງຊຸມຊົນທີ່ຢູ່ຂ້າງຊື່ຂອງຜູ້ຂຽນຄອມເມັ້ນ</string>
   <string name="morphe_hide_comment_user_flairs_title">ເຊື່ອງ flair ຂອງຜູ້ໃຊ້ໃນຄອມເມັ້ນ</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">ປຸ່ມໂປຣໄຟລ໌ໃນແຖບດ້ານເທິງ</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">ທ່ານ ຖືກລຶບອອກຈາກແຖບນຳທາງ. ແຕະທີ່ໄອຄອນໂປຣໄຟລ໌ໃນແຖບດ້ານເທິງເພື່ອເປີດມັນ</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">ລຶບ ທ່ານ ອອກຈາກແຖບນຳທາງ ແລະ ສະແດງເປັນໄອຄອນໃນແຖບດ້ານເທິງ</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">ເລື່ອນ</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">ການເລື່ອນອັດຕະໂນມັດຂອງຟີດ (ຫຼິ້ນ/ຢຸດຊົ່ວຄາວ)</string>
   <string name="morphe_navigation_bar_shortcut_chat">ແຊັດ</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">ແຊັດ (ທາງລັດ)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">ຫຼື ວາງລິ້ງ feed ທີ່ກຳນົດເອງ</string>
@@ -682,7 +686,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">ຣີເຟຣຊ feed ເພື່ອໃຊ້ການປ່ຽນແປງ</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">ຕົວຢ່າງ: ເຮັດໃຫ້ແຖບລຸ່ມໂປ່ງໃສ, ຢຸດການຫຼິ້ນວິດີໂອອັດຕະໂນມັດ</string>
-  <string name="morphe_settings_assistant_offtopic_note">ຂ້ອຍພົບພຽງແຕ່ການຕັ້ງຄ່າເພື່ອປັບແຕ່ງ ແລະ ດັດແກ້ແອັບ %1$s ເທົ່ານັ້ນ. ລອງໃຊ້ຄຳສັ່ງເຊັ່ນ \"ເຊື່ອງໂພສທີ່ໄດ້ຮັບການໂປຣໂມດ\" ຫຼື \"ເຮັດໃຫ້ແຖບໂປ່ງໃສ\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">ຂ້ອຍພົບພຽງແຕ່ການຕັ້ງຄ່າເພື່ອປັບແຕ່ງ ແລະ ດັດແກ້ແອັບ %s ເທົ່ານັ້ນ. ລອງໃຊ້ຄຳສັ່ງເຊັ່ນ \"ເຊື່ອງໂພສທີ່ໄດ້ຮັບການໂປຣໂມດ\" ຫຼື \"ເຮັດໃຫ້ແຖບໂປ່ງໃສ\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">ເປີດຕົວແກ້ໄຂ: ລາກປຸ່ມເພື່ອຈັດລຳດັບໃໝ່, ແຕະ 移除 ເພື່ອເຊື່ອງ, ໃຊ້ ເພີ່ມ ເພື່ອເອົາ ການຄົ້ນຫາ, ແຊັດ, ສ້າງ ຫຼື ກ່ອງຂໍ້ຄວາມ ກັບຄືນມາ, ຫຼື ເພີ່ມທາງລັດຊຸມຊົນ. ເປີດ Reddit ໃໝ່ຫຼັງຈາກບັນທຶກ.</string>
   <string name="morphe_finer_text_size_ai_hint">ເປີດແຖບເລື່ອນຂະໜາດຕົວອັກສອນຂອງ Reddit ດ້ວຍຂັ້ນຕອນທີ່ລະອຽດກວ່າ ຕັ້ງແຕ່ 85% ຫາ 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">ໂໝດມືດ</string>

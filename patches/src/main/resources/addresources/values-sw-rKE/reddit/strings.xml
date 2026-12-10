@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Ficha</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Kujisogeza kiotomatiki kwa feed</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Feed zinaonyesha kitufe cha kucheza kinachisogeza feed polepole. Kugusa feed kunasimisha kusogeza</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Feed zinaonyesha kitufe cha kucheza ambacho husogeza feed polepole. Ukiwa umetumia Ficha vitufe vya urambazaji, simu zinaonyesha kitufe hicho kwenye baa ya urambazaji. Kugusa feed husimamisha usogezao</string>
   <string name="morphe_feed_auto_scroll_summary_off">Feed hazionyeshi kitufe cha kucheza</string>
   <string name="morphe_feed_auto_scroll_speed_title">Kasi ya kujisogeza kiotomatiki</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Polepole</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Haraka</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Haraka sana</string>
   <string name="morphe_feed_auto_scroll_start">Anza kusogeza kiotomatiki</string>
-  <string name="morphe_feed_auto_scroll_stop">Simamisha kusogeza kiotomatiki</string>
+  <string name="morphe_feed_auto_scroll_pause">Simamisha usogezao wa auto-scroll</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Kusogeza feed kwa snap</string>
   <string name="morphe_snap_feed_scroll_summary_on">Kila mtelezo unateleza hadi juu ya chapisho linalofuata au lililopita. Kuburuta polepole husogeza kama kawaida</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Majibu (maoni ya juu yanabaki wazi)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Majibu ya majibu (majibu ya moja kwa moja yanabaki wazi)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Ficha picha za wasifu za watumiaji kwenye maoni</string>
+  <string name="morphe_hide_comment_avatars_summary">Huficha picha ya wasifu kando ya majina ya waandishi wa maoni</string>
   <string name="morphe_hide_comment_community_badges_title">Ficha beji za jamii kwenye maoni</string>
   <string name="morphe_hide_comment_community_badges_summary">Huficha beji ya mafanikio ya jamii kando ya majina ya waandishi wa maoni</string>
   <string name="morphe_hide_comment_user_flairs_title">Ficha flair za mtumiaji kwenye maoni</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Kitufe cha Profaili kwenye baa ya juu</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Wewe umeondolewa kwenye baa ya urambazaji. Gusa aikoni ya profaili kwenye baa ya juu ili kuifungua</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Huondoa Wewe kwenye baa ya urambazaji na kuionyesha kama aikoni kwenye baa ya juu</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Sogeza</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Auto-scroll ya feed (cheza/simamisha)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Soga</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (njia ya mkato)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Au bandika kiungo cha feed cha kistadi</string>
@@ -682,7 +686,7 @@ Ili kutumia toleo la zamani, lazima &lt;b&gt;uondoe&lt;/b&gt; Reddit na kisha us
   <string name="morphe_filters_saved">Refresh feed ili kutumia mabadiliko</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">k.m. ifanye baa ya chini ionekane, zuia video kuanza kucheza zenyewe</string>
-  <string name="morphe_settings_assistant_offtopic_note">Ninapata mipangilio ya kubinafsisha na kurekebisha programu ya %1$s pekee. Jaribu kitu kama \"ficha machapisho yaliyopromotiwa\" au \"fanya baa iwe ya kurembesha\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ninapata tu mipangilio ya kubinafsisha na kurekebisha programu ya %s. Jaribu kitu kama \"ficha machapisho yaliyotangazwa\" au \"ifanye baa iwe ya transparent\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Inafungua mhariri: buruta vitufe ili kubadilisha mpangilio, gusa Ondoa ili kuficha kimoja, tumia Ongeza ili kurudisha Tafuta, Chat, Unda au Sanduku la Barua, au ongeza njia ya mkato ya jamii. Anzisha upya Reddit baada ya kuhifadhi.</string>
   <string name="morphe_finer_text_size_ai_hint">Hufungua kiderezi cha ukubwa wa maandishi cha Reddit chenye hatua ndogo zaidi kuanzia 85% hadi 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Hali ya giza</string>

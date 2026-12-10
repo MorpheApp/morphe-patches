@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Masquer</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Défilement automatique du flux</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Les flux affichent un bouton de lecture qui fait défiler lentement le flux. Toucher le flux arrête le défilement</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Les flux affichent un bouton de lecture qui fait défiler lentement le flux. Avec l\'option \'Masquer les boutons de navigation\', les téléphones affichent le bouton dans la barre de navigation. Toucher le flux met le défilement en pause</string>
   <string name="morphe_feed_auto_scroll_summary_off">Les flux n\'affichent pas de bouton de lecture</string>
   <string name="morphe_feed_auto_scroll_speed_title">Vitesse du défilement automatique</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Lent</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Rapide</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Très rapide</string>
   <string name="morphe_feed_auto_scroll_start">Démarrer le défilement automatique</string>
-  <string name="morphe_feed_auto_scroll_stop">Arrêter le défilement automatique</string>
+  <string name="morphe_feed_auto_scroll_pause">Mettre en pause le défilement automatique</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Défilement par publication dans le flux</string>
   <string name="morphe_snap_feed_scroll_summary_on">Chaque mouvement rapide fait glisser vers le haut de la publication suivante ou précédente. Les glissements lents défilent normalement</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Réponses (les commentaires principaux restent affichés)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Réponses aux réponses (les réponses directes restent affichées)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Masquer les avatars des utilisateurs dans les commentaires</string>
+  <string name="morphe_hide_comment_avatars_summary">Masque l\'avatar à côté du nom des auteurs des commentaires</string>
   <string name="morphe_hide_comment_community_badges_title">Masquer les badges des communautés dans les commentaires</string>
   <string name="morphe_hide_comment_community_badges_summary">Masque le badge de trophée de la communauté à côté du nom des auteurs des commentaires</string>
   <string name="morphe_hide_comment_user_flairs_title">Masquer les flairs des utilisateurs dans les commentaires</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Bouton \'Profil\' dans la barre supérieure</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">\'Toi\' a été supprimé de la barre de navigation. Appuyez sur l\'icône de profil dans la barre supérieure pour l\'ouvrir</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Supprime \'Toi\' de la barre de navigation et l\'affiche sous forme d\'icône dans la barre supérieure</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Faire défiler</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Défilement automatique du flux (lecture/pause)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Discussion</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Discussion (raccourci)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Ou collez un lien de flux personnalisé</string>
@@ -682,7 +686,7 @@ Pour utiliser une ancienne version, vous devez &lt;b&gt;désinstaller&lt;/b&gt; 
   <string name="morphe_filters_saved">Actualisez le flux pour appliquer les modifications</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">par ex. rendre la barre inférieure transparente, empêcher la lecture automatique des vidéos</string>
-  <string name="morphe_settings_assistant_offtopic_note">Je trouve uniquement des paramètres permettant de personnaliser et de modifier l\'application %1$s. Essayez une recherche comme \"masquer les publications sponsorisées\" ou \"rendre la barre transparente\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Je trouve uniquement des paramètres permettant de personnaliser et de modifier l\'application %s. Essayez une recherche comme \"masquer les publications sponsorisées\" ou \"rendre la barre transparente\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Ouvre un éditeur : faites glisser les boutons pour les réorganiser, appuyez sur \'Supprimer\' pour en masquer un, utilisez \'Ajouter\' pour rétablir \'Rechercher\', \'Discussion\', \'Créer\' ou \'Boîte de réception\', ou ajoutez un raccourci vers une communauté. Redémarrez Reddit après l\'enregistrement.</string>
   <string name="morphe_finer_text_size_ai_hint">Ouvre le curseur de taille du texte de Reddit avec des paliers plus fins de 85% à 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Mode Sombre</string>

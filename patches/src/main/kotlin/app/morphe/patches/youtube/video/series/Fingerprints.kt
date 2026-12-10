@@ -20,7 +20,6 @@ import app.morphe.patches.youtube.video.information.PlayerInitFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 internal object MediaSessionFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
@@ -115,17 +114,10 @@ internal class IdentityFieldGetterFingerprint(field: FieldReference) : Fingerpri
     )
 )
 
-internal class IdentityInterfaceMethodFingerprint(method: MethodReference) : Fingerprint(
-    name = method.name,
-    parameters = method.parameterTypes.map(CharSequence::toString),
-    returnType = method.returnType,
-)
-
 /**
  * Signed-out identities return false for incognito, but true for unauthenticated.
  */
-internal class SignedOutIncognitoFingerprint(candidate: MethodReference) : Fingerprint(
-    name = candidate.name,
+internal object SignedOutIncognitoFingerprint : Fingerprint(
     parameters = listOf(),
     returnType = "Z",
     filters = listOf(

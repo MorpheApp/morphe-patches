@@ -125,8 +125,8 @@ internal object ShuffleControllerSetStateFingerprint : Fingerprint(
 
 /**
  * The shuffle controller constructor. App classes are merged into the shuffle controller class,
- * so the class has more constructors. Only the shuffle controller's own takes the queue manager.
- * The match sets the queue manager field.
+ * so the class has more constructors. Only the shuffle controller's own takes the queue manager,
+ * which it reads from right away. The first match sets the queue manager field.
  */
 internal object ShuffleControllerConstructorFingerprint : Fingerprint(
     classFingerprint = ShuffleControllerSetStateFingerprint,
@@ -135,9 +135,7 @@ internal object ShuffleControllerConstructorFingerprint : Fingerprint(
         fieldAccess(
             reference = { ShuffleControllerSetStateFingerprint.instructionMatches.first().fieldReference },
             opcodes = listOf(Opcode.IPUT_OBJECT)
-        )
-    ),
-    custom = { method, _ ->
-        method.parameterTypes.any { it.toString() == queueManagerType() }
-    }
+        ),
+        methodCall(definingClass = queueManagerType, parameters = listOf("I"))
+    )
 )

@@ -16,18 +16,17 @@ import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.View;
 import android.widget.LinearLayout;
-import android.widget.RadioButton;
-import android.widget.RadioGroup;
 import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
 import app.morphe.extension.shared.settings.IntegerSetting;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference.SeekBarConfig;
-import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 
@@ -49,7 +48,6 @@ public abstract class SeekBarsPreviewPreference extends Preference {
     protected abstract IntegerSetting[] getSettings();
 
     protected record Profile(CharSequence label, IntegerSetting[] settings) {
-        public Profile {}
     }
 
     protected List<Profile> getProfiles() {
@@ -113,18 +111,12 @@ public abstract class SeekBarsPreviewPreference extends Preference {
             }
         }
 
-        RadioGroup selector = new RadioGroup(context);
-        selector.setOrientation(LinearLayout.HORIZONTAL);
+        ChoiceGroup<Integer> selector = ChoiceGroup.chips(context);
         if (profiles.size() > 1) {
-            for (int i = 0; i < profiles.size(); i++) {
-                RadioButton option = new RadioButton(context);
-                option.setId(View.generateViewId());
-                option.setText(profiles.get(i).label());
-                option.setTextColor(ThemeUtils.getDialogTextColor());
-                option.setMinHeight(Dim.dp48);
-                selector.addView(option, new RadioGroup.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-            }
-            selector.check(selector.getChildAt(initialProfile()).getId());
+            List<Integer> indexes = new ArrayList<>();
+            for (int i = 0; i < profiles.size(); i++) indexes.add(i);
+            selector.setOptions(indexes, i -> profiles.get(i).label());
+            selector.setChecked(initialProfile());
         }
         View preview = createPreview(context, pending[activeProfile(selector)]);
         Runnable update = () -> updatePreview(preview, pending[activeProfile(selector)], activeProfile(selector));
@@ -132,7 +124,12 @@ public abstract class SeekBarsPreviewPreference extends Preference {
         LinearLayout content = new LinearLayout(context);
         content.setOrientation(LinearLayout.VERTICAL);
         content.setPadding(0, Dim.dp8, 0, Dim.dp8);
-        if (profiles.size() > 1) content.addView(selector);
+        if (profiles.size() > 1) {
+            LinearLayout.LayoutParams selectorParams = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            selectorParams.bottomMargin = Dim.dp8;
+            content.addView(selector.getView(), selectorParams);
+        }
         content.addView(preview, LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
 
         SeekBar[] seekBars = new SeekBar[settings.length];
@@ -195,7 +192,7 @@ public abstract class SeekBarsPreviewPreference extends Preference {
             showControls.run();
             update.run();
         };
-        selector.setOnCheckedChangeListener((group, checkedId) -> showProfile.run());
+        selector.setOnPicked(profile -> showProfile.run());
         showProfile.run();
 
         ScrollView scroll = new ScrollView(context);
@@ -230,7 +227,8 @@ public abstract class SeekBarsPreviewPreference extends Preference {
                 .show();
     }
 
-    private static int activeProfile(RadioGroup selector) {
-        return Math.max(0, selector.indexOfChild(selector.findViewById(selector.getCheckedRadioButtonId())));
+    private static int activeProfile(ChoiceGroup<Integer> selector) {
+        Integer profile = selector.getChecked();
+        return profile == null ? 0 : profile;
     }
 }

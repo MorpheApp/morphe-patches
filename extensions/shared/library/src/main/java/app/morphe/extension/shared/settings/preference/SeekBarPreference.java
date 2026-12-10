@@ -165,7 +165,7 @@ public class SeekBarPreference extends Preference {
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT);
 
-        // SeekBar row: min label — [value label + seekbar] — max label, all bottom-aligned.
+        // SeekBar row: min label - [value label + seekbar] - max label, all bottom-aligned.
         LinearLayout seekRow = new LinearLayout(context);
         seekRow.setOrientation(LinearLayout.HORIZONTAL);
         seekRow.setGravity(Gravity.BOTTOM);

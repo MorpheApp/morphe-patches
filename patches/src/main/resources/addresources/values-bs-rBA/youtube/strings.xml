@@ -500,9 +500,6 @@ Da biste ovo popravili, uključite \"Lažiraj video strimove\" i promijenite \"P
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Najviše puštano</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Omogući sličice trake za pomjeranje</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Prikazuje sličicu videa prilikom povlačenja trake za pomjeranje</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Omogući glatki seekbar</string>
-  <string name="morphe_smooth_seekbar_summary">Napredak seekbara se pomjera kontinuirano dok se video reprodukuje, umjesto preskakanja jednom u sekundi</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Zone</string>
   <string name="morphe_swipe_seek_category_title">Pretraživanje</string>
@@ -643,6 +640,13 @@ Da biste ovo popravili, uključite \"Lažiraj video strimove\" i promijenite \"P
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Prikazuje Preplate u navigacijskoj traci, ako YouTube to premjesti u karticu na vrhu Početne stranice</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Sakrij dugme Početna</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Sakrij dugme Vi</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Ovo skriva dugme \"Vi\", koje se koristi za pristup Postavkama.
+
+Da biste pristupili Postavkama, omogućite dugme Postavke putem:
+• Navigacija $\rightarrow$ Navigaciona traka $\rightarrow$ Prikaži dugme Postavke
+• Navigacija $\rightarrow$ Alatka $\rightarrow$ Prikaži dugme Postavke"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Ovo potpuno sakriva navigacijsku traku, uključujući karticu \"Vi\".
 
 Da biste pristupili Postavkama, omogućite gumb Postavke putem Navigacija $\rightarrow$ Alatna traka $\rightarrow$ Prikaži gumb Postavke"</string>
@@ -757,8 +761,8 @@ Da biste pristupili Postavkama, omogućite gumb Postavke putem Navigacija $\righ
   <string name="morphe_community_captions_unknown_author">Nepoznati prevodilac</string>
   <string name="morphe_community_captions_verified">Verifikovano</string>
   <string name="morphe_community_captions_unverified">Neverifikovano</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Odabrano · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Odabrano · %s</string>
   <string name="morphe_community_captions_no_video">Omogućite titlove zajednice i otvorite video u plejeru za gledanje.</string>
   <string name="morphe_community_captions_no_tracks">NekoCap trake još nisu dostupne. Sačekajte pronalaženje i pokušajte ponovo.</string>
   <string name="morphe_community_captions_off">Isključi NekoCap</string>
@@ -919,7 +923,7 @@ Transkript mora biti dostupan. SRT i WebVTT koriste njegove dostupne vremenske o
   <string name="morphe_copy_transcript_timestamps_summary">Svaka linija kopiranog transkripta počinje svojim vremenom</string>
   <string name="morphe_copy_transcript_chapters_title">Uključi poglavlja</string>
   <string name="morphe_copy_transcript_chapters_summary">Kopirani transkript ima naslov svakog poglavlja prije njegovih redova</string>
-  <string name="morphe_copy_transcript_chapter_number">Poglavlje %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Poglavlje %s</string>
   <string name="morphe_copy_transcript_language_title">Jezik</string>
   <string name="morphe_copy_transcript_auto_generated">%s (automatski generisano)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Da biste prikazali meni 'Audio Track', promijenite 'Spoof video streams' na bilo
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Onemogući dvostruki dodir za označavanje sviđanja</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Onemogući horizontalno prevlačenje</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Onemogući vertikalno prevlačenje</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Sakrij oznake dugmadi za akcije</string>
   <string name="morphe_hide_shorts_ai_button_title">Sakrij AI dugme</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Sakrij oznaku \"Automatski sinhronizovano\"</string>
@@ -1727,6 +1732,12 @@ Da biste prikazali meni 'Audio Track', promijenite 'Spoof video streams' na bilo
   <string name="morphe_niconico_comments_display_area_summary">Koji dio plejera, od vrha, komentari koriste. Niže vrijednosti ostavljaju donji dio videa praznim</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Prikaži na završenim premijerama</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Ponovljeni chat za premijere koje su završene</string>
+  <string name="morphe_niconico_comments_filter_title">Filter komentara</string>
+  <string name="morphe_niconico_comments_filter_all">Svi komentari</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Samo emoji</string>
+  <string name="morphe_niconico_comments_filter_text_only">Samo tekst</string>
+  <string name="morphe_niconico_comments_font_color_title">Boja fonta komentara</string>
+  <string name="morphe_niconico_comments_font_color_summary">Postavite heksadecimalnu boju običnih komentara</string>
   <string name="morphe_niconico_comments_font_size_title">Veličina fonta komentara</string>
   <string name="morphe_niconico_comments_font_size_summary">Veličina teksta komentara (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Sakrij komentare koji bi se preklapali</string>
@@ -1758,6 +1769,9 @@ Da biste prikazali meni 'Audio Track', promijenite 'Spoof video streams' na bilo
   <string name="morphe_niconico_comments_timed_comments_summary">Na videozapisima bez chata, vrhunski komentari koji sadrže vrijeme kao što je 1:23 prikazuju se u tom trenutku</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Prikaži vremenski označene komentare sa ponovnim prikazom chata</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Na ponovnim prikazima prijenosa uživo i premijerama, vremenski označeni komentari se također prikazuju uz chat</string>
+  <string name="morphe_niconico_comments_translate_title">Prevedi komentare</string>
+  <string name="morphe_niconico_comments_translate_summary">Prevodi komentare na stranom jeziku prije nego što ih prikaže na ekranu</string>
+  <string name="morphe_niconico_comments_translation_title">Prevod</string>
   <string name="morphe_niconico_comments_travel_duration_title">Trajanje putovanja</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Koliko sekundi je potrebno komentarima da pređu ekran. Manje vrijednosti se kreću brže</string>
   <string name="morphe_niconico_comments_video_types_title">Vrste videozapisa</string>
@@ -2125,7 +2139,7 @@ Lista se preuzima sa GitHub-a, a videozapisi se filtriraju na vašem uređaju"</
   <string name="morphe_ghost_play_history_limit_title">Limit lokalne Ghost historije</string>
   <string name="morphe_ghost_play_history_limit_summary">Maksimalan broj videozapisa koji se čuvaju na uređaju (najstariji unosi se automatski uklanjaju)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · sačuvano %2$s videozapisa (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Nema sačuvanih videozapisa</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Nema sačuvanih videozapisa</string>
   <string name="morphe_ghost_play_history_limit_100">100 videozapisa</string>
   <string name="morphe_ghost_play_history_limit_500">500 videozapisa</string>
   <string name="morphe_ghost_play_history_limit_2000">2.000 videozapisa</string>

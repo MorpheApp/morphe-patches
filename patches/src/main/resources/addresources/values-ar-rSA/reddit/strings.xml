@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">إخفاء</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">التمرير التلقائي للخلاصة</string>
-  <string name="morphe_feed_auto_scroll_summary_on">تعرض الخلاصات زر تشغيل يقوم بتمرير الخلاصة ببطء. يؤدي لمس الخلاصة إلى إيقاف التمرير</string>
+  <string name="morphe_feed_auto_scroll_summary_on">تعرض الخلاصات زر تشغيل يقوم بالتمرير ببطء عبر الخلاصة. مع تفعيل خيار \"إخفاء أزرار التنقل\"، تظهر الهواتف الزر في شريط التنقل. يؤدي لمس الخلاصة إلى إيقاف التمرير مؤقتاً</string>
   <string name="morphe_feed_auto_scroll_summary_off">لا تعرض الخلاصات زر تشغيل</string>
   <string name="morphe_feed_auto_scroll_speed_title">سرعة التمرير التلقائي</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">بطيء</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Fast</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">سريع جداً</string>
   <string name="morphe_feed_auto_scroll_start">بدء التمرير التلقائي</string>
-  <string name="morphe_feed_auto_scroll_stop">إيقاف التمرير التلقائي</string>
+  <string name="morphe_feed_auto_scroll_pause">إيقاف التمرير التلقائي مؤقتاً</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">التمرير السريع في الخلاصة</string>
   <string name="morphe_snap_feed_scroll_summary_on">تؤدي كل نقرة سريعة إلى الانتقال إلى أعلى المنشور التالي أو السابق. أما السحب البطيء فيقوم بالتمرير كالمعتاد</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">الردود (تبقى التعليقات الرئيسية مفتوحة)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">الردود على الردود (تبقى الردود المباشرة مفتوحة)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">إخفاء الصور الرمزية للمستخدمين في التعليقات</string>
+  <string name="morphe_hide_comment_avatars_summary">يخفي الصورة الرمزية بجانب أسماء مؤلفي التعليقات</string>
   <string name="morphe_hide_comment_community_badges_title">إخفاء شارات المجتمع في التعليقات</string>
   <string name="morphe_hide_comment_community_badges_summary">إخفاء شارة إنجاز المجتمع الموجودة بجانب أسماء مؤلفي التعليقات</string>
   <string name="morphe_hide_comment_user_flairs_title">إخفاء شارات المستخدمين في التعليقات</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">زر الملف الشخصي في الشريط العلوي</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">تمت إزالة \"أنت\" من شريط التنقل. اضغط على أيقونة الملف الشخصي في الشريط العلوي لفتحه</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">يزيل \"أنت\" من شريط التنقل ويظهرها كأيقونة في الشريط العلوي</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">تمرير</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">التمرير التلقائي للخلاصة (تشغيل/إيقاف مؤقت)</string>
   <string name="morphe_navigation_bar_shortcut_chat">الدردشة</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">الدردشة (اختصار)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">أو الصق رابط موجز مخصص</string>
@@ -682,7 +686,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">حدث موجز الأخبار لتطبيق التغييرات</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">مثلاً: جعل الشريط السفلي شفافاً، إيقاف التشغيل التلقائي لمقاطع الفيديو</string>
-  <string name="morphe_settings_assistant_offtopic_note">أجد فقط إعدادات لتخصيص وتعديل تطبيق %1$s. جرّب شيئًا مثل \"إخفاء المنشورات المروجة\" أو \"جعل الشريط شفافاً\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">أجد فقط إعدادات لتخصيص وتعديل تطبيق %s. جرّب شيئًا مثل \"إخفاء المنشورات المروّجة\" أو \"جعل الشريط شفافًا\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">يفتح محرراً: اسحب الأزرار لإعادة الترتيب، واضغط على \"إزالة\" لإخفاء أحدها، واستخدم \"إضافة\" لاستعادة البحث، أو الدردشة، أو الإنشاء، أو البريد الوارد، أو إضافة اختصار للمجتمع. أعد تشغيل Reddit بعد الحفظ.</string>
   <string name="morphe_finer_text_size_ai_hint">يفتح شريط تمرير حجم النص في Reddit بخطوات أدق من 85% إلى 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">الوضع الداكن</string>

@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">隱藏</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Feed 自動捲動</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Feed 會顯示一個播放按鈕以緩慢捲動 Feed。觸碰 Feed 即可停止捲動</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Feed 會顯示一個播放按鈕，用來緩慢捲動 Feed。開啟「隱藏導覽按鈕」後，手機將在導覽列中顯示該按鈕。觸碰 Feed 即可停止捲動</string>
   <string name="morphe_feed_auto_scroll_summary_off">Feed 不會顯示播放按鈕</string>
   <string name="morphe_feed_auto_scroll_speed_title">自動捲動速度</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">慢</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">快</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">很快</string>
   <string name="morphe_feed_auto_scroll_start">開始自動捲動</string>
-  <string name="morphe_feed_auto_scroll_stop">停止自動捲動</string>
+  <string name="morphe_feed_auto_scroll_pause">暫停自動捲動</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">快照動態快遞滾動</string>
   <string name="morphe_snap_feed_scroll_summary_on">每次快速撥動都會滑動到下一個或上一個貼文的頂部。慢速拖曳則照常滾動</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">回覆 (頂層評論保持展開)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">回覆的回覆 (直接回覆保持展開)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">在評論中隱藏使用者頭像</string>
+  <string name="morphe_hide_comment_avatars_summary">隱藏評論作者姓名旁邊的頭像</string>
   <string name="morphe_hide_comment_community_badges_title">隱藏評論中的社群徽章</string>
   <string name="morphe_hide_comment_community_badges_summary">隱藏評論作者名稱旁的社群成就徽章</string>
   <string name="morphe_hide_comment_user_flairs_title">隱藏評論中的使用者標籤</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">頂端列的個人資料按鈕</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">「個人資料」已從導覽列中移除。點擊頂端列中的個人資料圖標以開啟</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">將「個人資料」從導覽列中移除，並以圖標形式顯示在頂端列中</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">捲動</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Feed 自動捲動 (播放/暫停)</string>
   <string name="morphe_navigation_bar_shortcut_chat">聊天</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">聊天 (捷徑)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">或貼上自訂饋送連結</string>
@@ -682,7 +686,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">重新整理動態以套用變更</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">例如：將底欄設為透明、停止影片自動播放</string>
-  <string name="morphe_settings_assistant_offtopic_note">我只能找到自訂和修改 %1$s 應用程式的設定。請嘗試輸入如 \"隱藏推廣貼文\" 或 \"將工具列設為透明\" 之類的需求。</string>
+  <string name="morphe_settings_assistant_offtopic_note">我只能找到用於自訂和修改 %s 應用程式的設定。請嘗試例如 \"隱藏推廣貼文\" 或 \"將工具列設為透明\" 之類的內容。</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">開啟編輯器：拖動按鈕以重新排序，點擊「移除」以隱藏，使用「新增」來恢復搜尋、聊天、建立或收件匣，或新增社群快捷方式。儲存後請重新啟動 Reddit。</string>
   <string name="morphe_finer_text_size_ai_hint">開啟 Reddit 的文字大小滑桿，提供 85% 至 200% 的更精細步進。</string>
   <string name="morphe_reddit_builtin_dark_mode_title">深色模式</string>

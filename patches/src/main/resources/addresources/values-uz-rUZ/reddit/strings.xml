@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Yashirish</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Lentani avto-skrol</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Lentada lentani sekin harakatlantiruvchi ijro tugmasi ko\'rsatiladi. Lentaga tegish skrolni to\'xtatadi</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Lentalarda lentani sekin aylantiradigan ijro tugmasi ko\'rsatiladi. \"Navigatsiya tugmalarini yashirish\" yoqilgan bo\'lsa, telefonlarda tugma navigatsiya panelida ko\'rinadi. Lentaga tegish aylantirishni to\'xtatadi</string>
   <string name="morphe_feed_auto_scroll_summary_off">Lentada ijro tugmasi ko\'rsatilmaydi</string>
   <string name="morphe_feed_auto_scroll_speed_title">Avto-skrol tezligi</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Sekin</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Tez</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Juda tez</string>
   <string name="morphe_feed_auto_scroll_start">Avto-skrollni boshlash</string>
-  <string name="morphe_feed_auto_scroll_stop">Avto-skrollni to\'xtatish</string>
+  <string name="morphe_feed_auto_scroll_pause">Avto-aylantirishni to\'xtatish</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Lentani feedni aylantirish</string>
   <string name="morphe_snap_feed_scroll_summary_on">Har bir tezkor harakat keyingi yoki oldingi postning yuqori qismiga silliq o\'tadi. Sekin surish odatdagidek ishlaydi</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Javoblar (asosiy izohlar ochiq qoladi)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Javoblarga javoblar (to\'g\'ridan-to\'g\'ri javoblar ochiq qoladi)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Izohlarda foydalanuvchi avatarlarini yashirish</string>
+  <string name="morphe_hide_comment_avatars_summary">Izoh mualliflarining ismlari yonidagi avatarni yashiradi</string>
   <string name="morphe_hide_comment_community_badges_title">Izohlardagi hamjamiyat nishonlarini yashirish</string>
   <string name="morphe_hide_comment_community_badges_summary">Izoh mualliflarining ismlari yonidagi hamjamiyat yutuq nishonini yashiradi</string>
   <string name="morphe_hide_comment_user_flairs_title">Izohlardagi foydalanuvchi flayrlarini yashirish</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Yuqori panelda profil tugmasi</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">\"Siz\" bo\"limi navigatsiya panelidan olib tashlandi. Uni ochish uchun yuqori panelda profil belgisini bosing</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">\"Siz\" bo\"limini navigatsiya panelidan olib tashlaydi va uni yuqori panelda belgi sifatida ko\"rsatadi</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Aylantirish</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Lenta avto-aylantirishi (ijro/to\'xtatish)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Chat</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (tezkor yo\'l)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Yoki maxsus lenta havolasini joylang</string>
@@ -682,7 +686,7 @@ Eski versiyadan foydalanish uchun, Reddit ilovasini &lt;b&gt;o'chirishingiz&lt;/
   <string name="morphe_filters_saved">Oïzgarishlarni qo´llash uchun lentani yangilang</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">masalan, pastki panelni shaffof qilish, videolarning avtomatik ijrosini to\'xtatish</string>
-  <string name="morphe_settings_assistant_offtopic_note">Men faqat %1$s ilovasini sozlash va modifikatsiya qilish uchun sozlamalarni topaman. Masalan, \"reklama postlarini yashirish\" yoki \"panelni shaffof qilish\" kabi narsalarni sinab ko\'ring.</string>
+  <string name="morphe_settings_assistant_offtopic_note">Men faqat %s ilovasini sozlash va modifikatsiya qilish uchun sozlamalarni topa olaman. Masalan, \"reklama postlarini yashirish\" yoki \"panelni shaffof qilish\" kabi narsalarni sinab ko\'ring.</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Tahrirlovchini ochadi: tugmalarni tartibini o\'zgartirish uchun suring, yashirish uchun \"O\'chirish\" tugmasini bosing, Qidiruv, Chat, Yaratish yoki Inbox\'ni qaytarish uchun \"Qo\'shish\"dan foydalaning yoki hamjamiyat qisqa yo\'llarini qo\'shing. Saqlagandan so\'ng Redditni qayta ishga tushiring.</string>
   <string name="morphe_finer_text_size_ai_hint">Reddit\'ning matn hajmi slayderini 85% dan 200% gacha bo\'lgan aniqroq qadamlar bilan ochadi.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Tungi rejim</string>

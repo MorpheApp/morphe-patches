@@ -241,20 +241,21 @@ Pāreju apturēšana mūzikas video skatīšanai var izraisīt melnu ekrānu da�
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Pauzēt, ja skaņa ir izslēgta</string>
   <string name="morphe_music_pause_when_muted_summary">Pauzē atskaņošanu, ja sistēmas skaļums ir izslēgts, un atsāk to, kad skaļums tiek palielināts</string>
-  <!-- interaction.sonos.sonosCastPatch -->
-  <string name="morphe_music_sonos_cast_title">Sonos Cast</string>
-  <string name="morphe_music_sonos_cast_summary">Pārraidīšanas pogu var izmantot arī straumēšanai uz Sonos un citiem UPnP skaļruņiem jūsu Wi-Fi tīklā</string>
-  <string name="morphe_music_sonos_cast_sheet_title">Pieslēgties ierīcei</string>
-  <string name="morphe_music_sonos_cast_searching">Meklē skaļruņus jūsu Wi-Fi tīklā…</string>
-  <string name="morphe_music_sonos_cast_choose_speaker">Izvēlieties skaļruni jūsu Wi-Fi tīklā</string>
-  <string name="morphe_music_sonos_cast_casting_to">Pārraide uz %s</string>
-  <string name="morphe_music_sonos_cast_connected">Savienots</string>
-  <string name="morphe_music_sonos_cast_disconnect">Atvienot</string>
-  <string name="morphe_music_sonos_cast_speakers_header">Skaļruņi Wi-Fi tīklā</string>
-  <string name="morphe_music_sonos_cast_active">Aktīvs</string>
-  <string name="morphe_music_sonos_cast_google_cast">Google Cast</string>
-  <string name="morphe_music_sonos_cast_google_cast_summary">Chromecast, Nest un Google TV ierīces</string>
-  <string name="morphe_music_sonos_cast_connection_failed">Neizdevās savienoties ar %s</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">Pārraidīšana</string>
+  <string name="morphe_music_casting_summary">Pogas Cast var izmantot arī, lai bez reklāmām pārsuedotu saturu uz Cast ierīcēm, kā arī straumotu to uz Sonos un citiem UPnP skaļruņiem jūsu Wi-Fi tīklā</string>
+  <string name="morphe_music_casting_sheet_title">Savienoties ar ierīci</string>
+  <string name="morphe_music_casting_searching">Meklē skaļruņus jūsu Wi-Fi tīklā…</string>
+  <string name="morphe_music_casting_choose_speaker">Izvēlieties skaļruni jūsu Wi-Fi tīklā</string>
+  <string name="morphe_music_casting_to">Tiek pārsuedots uz %s</string>
+  <string name="morphe_music_casting_connected">Savienots</string>
+  <string name="morphe_music_casting_disconnect">Atvienot</string>
+  <string name="morphe_music_casting_speakers_header">Skaļruņi Wi-Fi tīklā</string>
+  <string name="morphe_music_casting_active">Aktīvs</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">Chromecast, Nest un Google TV ierīces</string>
+  <string name="morphe_music_casting_cast_device">Pārraidīt uz ierīci, bez reklāmām</string>
+  <string name="morphe_music_casting_connection_failed">Neizdevās savienoties ar %s</string>
   <!-- video.speed.playbackSpeedPatch -->
   <string name="morphe_music_playback_speed_title">Atskaņošanas ātrums</string>
   <string name="morphe_music_playback_speed_summary">Ātrums, ko izmanto visiem trekiem. Pie 100% tiek izmantots lietotnes ātrums, piemēram, podkāstu atskaņošanas ātrums</string>
@@ -611,7 +612,9 @@ Datubāze ir licencēta saskaņā ar ODC Open Database License (ODbL). Soul Over
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Rāda atkārtoti loopējošu Canvas video kā atskaidulatora fonu. Izmanto jūsu Spotify tokenu, tāpat kā Spotify dziesmu teksti.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music albuma vāršanums&lt;/b&gt;&lt;br&gt;Rāda animēto albuma vāršanumu pāri atskaidulatora vāršanumam.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video fragmenti&lt;/b&gt;&lt;br&gt;Rāda atkārtoti loopējošu video fragmentu kā atskaidulatora fonu. Konts nav nepieciešams, taču Yandex Music nav pieejams visās valstīs.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferētais vāršanums&lt;/b&gt;&lt;br&gt;Ja iespējoti vairāki varianti, tiek izmantots preferētais vāršanums, ja dziesmai tas ir pieejams. Animētais vāršanums netiek rādīts, kamēr atskaidulators rāda video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Atbildības ierobežojums&lt;/b&gt;&lt;br&gt;Spotify Canvas izmanto neoficiālu Spotify API ar jūsu Spotify kontu. Izmantojiet to uzmanīgi.</string>
+  <string name="morphe_music_glass_action_buttons_title">Stikla darbības pogas</string>
+  <string name="morphe_music_glass_action_buttons_summary">Rāda atskaites pogas, piemēram, \"patīkt\" un \"kopīgot\", stikla stilā, lai tās paliktu lasījamas uz animēta mākslas darba</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Rāda Canvas video cilku kā atskaites fona attēlu. Izmanto jūsu Spotify tokenu, tāpat kā Spotify dziesmu teksti.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music mākslas darbs&lt;/b&gt;&lt;br&gt;Rāda animētu albuma vāršanumu virs atskaites mākslas darba.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video fragmenti&lt;/b&gt;&lt;br&gt;Rāda video fragmenta cilku kā atskaites fona attēlu. Konts nav nepieciešams, taču Yandex Music nav pieejams visās valstīs.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferētais mākslas darbs&lt;/b&gt;&lt;br&gt;Ja iespējoti vairāki, tiek izmantots preferētais mākslas darbs, ja dziesmai tas ir pieejams. Animēts mākslas darbs netiek rādīts, kamēr atskaite rāda video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Stikla darbības pogas&lt;/b&gt;&lt;br&gt;Attēla atskaites darbības pogas, piemēram, \"patīkt\" un \"kopīgot\", kā stikla kapsulas. Darbojas gan ar animētu mākslas darbu, gan bez tā.&lt;br&gt;&lt;br&gt;&lt;b&gt;Atsakīšanās no atbildības&lt;/b&gt;&lt;br&gt;Spotify Canvas izmanto neoficiālu Spotify API ar jūsu Spotify kontu. Izmantojiet to uzmanīgi.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Dziesmu teksti šai ierīces failam nav pieejami.</string>
   <string name="morphe_music_lyrics_enabled_title">Izmantot trešo pušu dziesmu tekstus</string>
@@ -869,7 +872,7 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_share_story_loading">Veido stāstu…</string>
   <string name="morphe_music_lyrics_share_story_failed">Neizdevās izveidot stāstu</string>
   <string name="morphe_music_lyrics_story_source_lyrics">Dziesmu tekstu attēls</string>
-  <string name="morphe_music_lyrics_share_source_line">Ģenerēts no %1$s</string>
+  <string name="morphe_music_lyrics_share_source_line">Ģenerēts no %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">Ģenerējis AI</string>
   <string name="morphe_music_lyrics_share_custom_color">Pielāgota krāsa</string>
   <string name="morphe_music_lyrics_share_text_color">Dziesmu tekstu krāsa</string>
@@ -946,7 +949,7 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Pielagots dziesmu teksta fona fotoattēls saglabāts</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Atsevišķi panele un piln ekrāna režīms</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Izmantot dažādus fona stilus dziesmu teksta panelei un piln ekrāna režīmam</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Izmantot dažādas teksta krāsas dziesmu teksta panelei un piln ekrāna režīmam</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Izmantot dažādu teksta izmēru un krāsu dziesmu vārdu panelei un piln ekrāna režīmam</string>
   <string name="morphe_music_lyrics_surface_panel">Panele</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Piln ekrāna režīms</string>
   <string name="morphe_music_lyrics_surface_pair_summary">Panele: %1$s · Piln ekrāna režīms: %2$s</string>
@@ -955,8 +958,6 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinamisks (statisks)</string>
   <string name="morphe_music_lyrics_panel_bg_off">Izslēgts (Lietotnes noklusējums)</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both">Piln ekrāna režīms &amp; panele</string>
-  <string name="morphe_music_lyrics_text_color_title">Dziesmu teksta krāsa</string>
-  <string name="morphe_music_lyrics_text_color_summary">Pielagojiet dziesmu teksta krāsu panelei un piln ekrāna režīmam</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Teksta krāsa</string>
   <string name="morphe_music_lyrics_text_color_auto">Albūma krāsa</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Dzintara</string>
@@ -966,28 +967,13 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_text_color_preset_5">Lavandas</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Silta baltā</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Melnā</string>
+  <string name="morphe_music_lyrics_duet_palette">Rediģēt dueta krāsas</string>
   <string name="morphe_music_lyrics_duet_colors_title">Dueta vokāla krāsas</string>
-  <string name="morphe_music_lyrics_duet_colors_summary">Krāsot dziedātājus dueta trekos (v1, v2, v3+ un kopīgas rindas)</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_title">Krāsokot dueta dziedātājus</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_summary">Lietojams tikai tad, ja dziesmā ir vairāki dziedātāji, lai solo trekumiem saglabātu normālas krāsas</string>
-  <string name="morphe_music_lyrics_duet_off">Izslēgts</string>
-  <string name="morphe_music_lyrics_duet_on">Ieslēgts</string>
-  <string name="morphe_music_lyrics_duet_role_label">Dziedātājs</string>
-  <string name="morphe_music_lyrics_duet_color_label">Krāsa</string>
-  <string name="morphe_music_lyrics_duet_role_v1">1. dziedātājs (v1)</string>
-  <string name="morphe_music_lyrics_duet_role_v2">2. dziedātājs (v2)</string>
-  <string name="morphe_music_lyrics_duet_role_v3">3.+ dziedātājs (v3+)</string>
-  <string name="morphe_music_lyrics_duet_role_group">Kopā (v1000)</string>
-  <string name="morphe_music_lyrics_duet_preview_v1">Pirmais dziedātājs galvenajā vokālā</string>
-  <string name="morphe_music_lyrics_duet_preview_v2">Otrais dziedātājs atbild</string>
-  <string name="morphe_music_lyrics_duet_preview_v3">Trešā dziedātāja harmonijas līnija</string>
-  <string name="morphe_music_lyrics_duet_preview_group">Visi dziedā kopā</string>
-  <string name="morphe_music_lyrics_duet_swap">Mainīt dueta dziedātāju krāsas</string>
-  <string name="morphe_music_lyrics_duet_swapped">Mainītas 1. un 2. dziedātāja krāsas</string>
-  <string name="morphe_music_lyrics_duet_restored">Atjaunota noklūstējā dziedātāju secība</string>
   <string name="morphe_music_lyrics_preview_line_active">Pašreizējā dziesmas teksta līnija</string>
   <string name="morphe_music_lyrics_preview_line_translation">Tulkota vai sekundārā līnija</string>
   <string name="morphe_music_lyrics_preview_line_next">Nākamā dziesmas teksta līnija</string>
+  <string name="morphe_music_lyrics_preview_line_background">Fona vokāls</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">Fona tulkojumā vai sekundārā rinda</string>
   <string name="morphe_music_lyrics_mediasession_title">Rādīt MediaSession tekstu bloķēšanas ekrānā</string>
   <string name="morphe_music_lyrics_mediasession_summary">Rāda pašreizējo rindu bloķētā ekrānā, Android Auto un Bluetooth režīmā</string>
   <string name="morphe_music_lyrics_miniplayer_title">Rādīt dziesmu tekstus miniatskaņotājā</string>
@@ -1031,6 +1017,8 @@ Sadalīt aizpildīto trekā formātu cikliski mainīgajos kadros. 0 izslēdz sad
   <string name="morphe_music_lyrics_mini_next_offset_ms_title">Miniatūrā spēlētāja un MediaSession laika nobīde</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Maina brīdi, kad nākamā rinda tiek rādīta miniatūrajā spēlētājā un MediaSession. Izmantojiet negatīvu vērtību, ja rindas parādās vēlu, piemēram, bloķēšanas ekrānā</string>
   <string name="morphe_settings_music_lyrics_metadata_title">Filtri</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">Izmantot LiteRT-LM līdzības filtru</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">Tāpat noņem rindas un virsraksta dekorācijas, kas atbilst jūsu saglabātajiem filtriem, izmantojot lejupielādēto ierīces ievaduma modeli. Tekstu aizsargā tikai īpašvārdi un stopvārdi. Nepieciešams AI meklēšanas modelis; nevar ieslēgt, līdz tas ir lejupielādēts.</string>
   <string name="morphe_music_lyrics_custom_regex_title">Metadatu regulārā izteiksme</string>
   <string name="morphe_music_lyrics_custom_regex_summary">Regulārā izteiksme, kas tiek piemērota nosaukumiem, māksliniekiem un albumiem pirms dziesmu tekstu meklēšanas un tam, kā tiek vērtēts, vai divi nosaukumi sakrīt. Atstājiet tukšu, lai atspējotu abus. Noklusējums noņem izplatītu lieku informāciju, piemēram, \"Official Video\", \"Remaster\", \"【插曲】\" un \"- Topic\"</string>
   <string name="morphe_music_lyrics_text_filter_title">Dziesmu tekstu filtra regulārā izteiksme</string>
@@ -1043,8 +1031,9 @@ Sadalīt aizpildīto trekā formātu cikliski mainīgajos kadros. 0 izslēdz sad
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Noņem punktus, komatus, divpunktus un semikolus dziesmas vārdu rindas beigās. Jautājuma zīmes, izsaukuma zīmes, daudzpunktes, pēdiņas un iekavas paliek</string>
   <string name="morphe_music_lyrics_han_form_title">Ķīniešu rakstzīmju konversija</string>
   <string name="morphe_music_lyrics_han_form_summary">Ja šī opcija ir iespējota, tekstu konvertē starp vienkāršotu un tradicionālo rakstību atkarībā no jūsu izvēlētās tulkošanas mērķvalodas</string>
-  <string name="morphe_music_lyrics_text_size_title">Teksta izmērs</string>
-  <string name="morphe_music_lyrics_text_size_summary">Dziesmu teksta izmērs</string>
+  <string name="morphe_music_lyrics_text_size_title">Teksta izmērs un krāsa</string>
+  <string name="morphe_music_lyrics_text_size_summary">Dziesmu vārdu teksta izmērs un krāsa</string>
+  <string name="morphe_music_lyrics_text_size_section_label">Teksta izmērs</string>
   <string name="morphe_music_lyrics_offset_ms_title">Globāls laika novīkums</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Sinhronizētie teksti seko atskaņošanai. Ja tie novirzās, pielāgojiet laika nobīdes vērtību. Pārvietojiet sinhronizētos tekstus uz priekšu vai atpakaļ. Izmantojiet pozitīvu vērtību, ja teksti skrien priekšā dziesmai</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Slīdzējat horizontāli, lai iestatītu īslaicīgu novēkšanās
@@ -1128,11 +1117,12 @@ Dziesmu teksti nāk no trešo pušu pakalpojumiem, kas nav saistīti ar Morphe, 
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Vietturi: {task}, {language}, {title}, {artist}, {count}, {lines}. Nezināmie tiek atstāti tā, kā ievadīti</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Iestatījumi saglabāti, taču AI gala punkts vēl nav izmantojams</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Iestatījumi saglabāti</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Saglabāts %1$s slotā</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Saglabāts %s slotā</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Iestatījumi atiestatīti uz noklusējumu</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Pamata URL adresei jāsāk ar http:// vai https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Iestatījumi ir nepilnīgi vai pakalpojumu sniedzējs tos ir noraidījis</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">Savienojuma pārbaude…</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Gemini Nano nav instalēts vai nav pieejams šajā ierīcē</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: Savienots! (%2$s)</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">Atvienošana neizdevās: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">Testēt savienojumu</string>
@@ -1218,7 +1208,7 @@ Iespējojot crossfade, šie iestatījumi tiks mainīti jūsu vietā. Iejot no ie
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">Intelligent skaļuma kontrole</string>
   <string name="morphe_music_smart_loudness_ai_hint">Normalizē trekā skaļumu klusām un skaļām dziesmām no atskaņotāja izvēlnes</string>
-  <string name="morphe_music_smart_loudness_summary">Pievieno intelligentu skaļuma kontroli atskaidnieja izvēlnei, lai mainītu mērķskaļumu. Nav ietekmes, straumojot uz Sonos skaļrunu vai, ja skaļuma normalizācija ir deaktivēta</string>
+  <string name="morphe_music_smart_loudness_summary">Pievieno gudrā skaļuma kontroli atskaidītāja izvēlnei, lai mainītu mērķskaļumu. Nav ietekmes, straumojot uz skaļrunu vai, ja skaļuma normalizācija ir izslēgta</string>
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">Mērķskaļums</string>

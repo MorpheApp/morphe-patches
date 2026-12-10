@@ -149,6 +149,17 @@ public class DisableAutoFeedRefreshPatch {
     }
 
     /**
+     * Search results, which give their search query to the search button of the toolbar.
+     */
+    public interface SearchQueryPage {
+        /**
+         * Gives the search query of the search results to the search button of the toolbar,
+         * as the search results do when they start.
+         */
+        void patch_setSearchQuery();
+    }
+
+    /**
      * Inline playback of the feeds, which plays above the pages.
      */
     public interface InlinePlaybackController {
@@ -487,6 +498,10 @@ public class DisableAutoFeedRefreshPatch {
                     transaction.patch_runOnCommit(browsePage::patch_showBrowseId);
                 } else if (pageShown instanceof NavigationBar.SearchResultsPage searchResultsPage) {
                     transaction.patch_runOnCommit(searchResultsPage::patch_showSearchResults);
+                }
+                // Other search results that stopped cleared the search query of the search button.
+                if (pageShown instanceof SearchQueryPage searchQueryPage) {
+                    transaction.patch_runOnCommit(searchQueryPage::patch_setSearchQuery);
                 }
                 PaneFragment paneFragment = (PaneFragment) pageShown;
                 TabsBarState tabsBarState = hiddenPageShown.tabsBarState;

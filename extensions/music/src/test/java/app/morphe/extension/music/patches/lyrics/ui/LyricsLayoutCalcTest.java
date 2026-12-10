@@ -41,9 +41,9 @@ public class LyricsLayoutCalcTest {
 
     @Test
     public void duetSideInsetFollowsContainerWidthWithMinimum() {
-        assertEquals(108, LyricsLayoutCalc.duetSideInsetPx(600, 36));
-        assertEquals(36, LyricsLayoutCalc.duetSideInsetPx(100, 36));
-        assertEquals(36, LyricsLayoutCalc.duetSideInsetPx(0, 36));
+        assertEquals(54, LyricsLayoutCalc.duetSideInsetPx(600, 24));
+        assertEquals(24, LyricsLayoutCalc.duetSideInsetPx(100, 24));
+        assertEquals(24, LyricsLayoutCalc.duetSideInsetPx(0, 24));
     }
 
     @Test

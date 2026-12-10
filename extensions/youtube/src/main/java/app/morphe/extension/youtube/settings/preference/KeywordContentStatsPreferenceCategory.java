@@ -29,8 +29,8 @@ import app.morphe.extension.shared.settings.preference.TitledPreferenceCategory;
 
 /**
  * Populated at runtime with two rows for keyword filter stats:
- *   • videos hidden in the last 24 hours (total + 4-source breakdown; tap resets the 24h tracker)
- *   • videos hidden all time (total + 4-source breakdown; tap resets counters and 24h tracker)
+ *   - videos hidden in the last 24 hours (total + 4-source breakdown; tap resets the 24h tracker)
+ *   - videos hidden all time (total + 4-source breakdown; tap resets counters and 24h tracker)
  */
 @SuppressWarnings({"deprecation", "unused"})
 public class KeywordContentStatsPreferenceCategory extends TitledPreferenceCategory {

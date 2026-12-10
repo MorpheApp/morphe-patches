@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Verberg</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Voer outo-blaai</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Voere wys \'n speelknoppie wat die voer stadiglyk blaai. Raak aan die voer om blaai te stop</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Feeds wys \'n speelknoppie wat die feed stadig blaai. Met Versteek navigasieknoppies wys fone die knoppie in die navigasiebalk. Raak aan die feed om blaai te stop</string>
   <string name="morphe_feed_auto_scroll_summary_off">Voere wys nie \'n speelknoppie nie</string>
   <string name="morphe_feed_auto_scroll_speed_title">Outo-blaaisnelheid</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Stadig</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Vinnig</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Baie vinnig</string>
   <string name="morphe_feed_auto_scroll_start">Begin outo-scroll</string>
-  <string name="morphe_feed_auto_scroll_stop">Stop outo-scroll</string>
+  <string name="morphe_feed_auto_scroll_pause">Stop outo-blaai</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Snap-stroomblaai</string>
   <string name="morphe_snap_feed_scroll_summary_on">Elke vinnige vee gly na die bokant van die volgende of vorige plasing. Stadige sleur-bewegings blaai soos gewoonlik</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Antwoorde (boonste kommentaar bly oop)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Antwoorde op antwoorde (direkte antwoorde bly oop)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Steek gebruikers-avatars in kommentare weg</string>
+  <string name="morphe_hide_comment_avatars_summary">Steek die avatar langs die name van kommentaar-outeurs weg</string>
   <string name="morphe_hide_comment_community_badges_title">Verberg gemeenskapskentekens in kommentaar</string>
   <string name="morphe_hide_comment_community_badges_summary">Verberg die gemeenskap-prestasiekenteken langs die name van kommentaarouteurs</string>
   <string name="morphe_hide_comment_user_flairs_title">Verberg gebruikersflairs in kommentaar</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Profielknoppie in bokerbalk</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Jy is uit die navigasiebalk verwyder. Tik op die profielikoon in die bokerbalk om dit oop te maak</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Verwyder Jy uit die navigasiebalk en wys dit as \'n ikoon in die bokerbalk</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Blaai</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Feed outo-blaai (speel/stop)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Klets</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Kletst (kortpad)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Of plak \'n pasgemaakte voer-skakel</string>
@@ -682,7 +686,7 @@ Om 'n ouer weergawe te gebruik, moet jy Reddit &lt;b&gt;deïnstalleer&lt;/b&gt; 
   <string name="morphe_filters_saved">Ververs die voer om die veranderings toe te pas</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">bv. maak die onderste balk deursigtig, stop video\'s om outomaties te speel</string>
-  <string name="morphe_settings_assistant_offtopic_note">Ek vind slegs instellings om die %1$s-toepassing aan te pas en te modifiseer. Probeer iets soos \"steek bevorderde plasings\" of \"maak die balk deursigtig\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ek vind slegs instellings om die %s-toepassing te pas en te mod. Probeer iets soos \"steek bevorderde plasings\" of \"maak die balk deursigtig\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Maak \'n redigeerder oop: sleep knoppies om te herrangskik, tik Verwyder om een te versteek, gebruik Voeg by om Soek, Kletskamer, Skep of Inboks terug te bring, of voeg \'n gemeenskapskortpad by. Herbegin Reddit na stoor.</string>
   <string name="morphe_finer_text_size_ai_hint">Maak Reddit se teksgrootte-skuifbalk oop met fyner stappe vanaf 85% tot 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Donkermodus</string>

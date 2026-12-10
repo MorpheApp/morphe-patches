@@ -12,10 +12,12 @@ import android.content.Context;
 import android.os.SystemClock;
 import android.view.Choreographer;
 import android.view.View;
+import android.view.ViewConfiguration;
 
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.reddit.patches.FeedHookPatch.VisibilityFlow;
+import app.morphe.extension.reddit.settings.RedditActivityHook;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.shared.Logger;
 
@@ -50,6 +52,8 @@ public final class FeedAutoScrollPatch {
 
     private static final float MILLIS_PER_SECOND = 1000f;
 
+    private static final long NO_TOUCH_DOWN_TIME = -1;
+
     @Nullable
     private static VisibilityFlow activeFlow;
     @Nullable
@@ -58,6 +62,10 @@ public final class FeedAutoScrollPatch {
     private static long startTimeMs;
     private static long lastFrameTimeMs;
     private static float scrolledDistancePx;
+    /**
+     * Down time of the last touch, if it stopped scrolling.
+     */
+    private static long touchStopDownTimeMs = NO_TOUCH_DOWN_TIME;
 
     private static final Choreographer.FrameCallback FRAME_CALLBACK = new Choreographer.FrameCallback() {
         @Override
@@ -151,6 +159,41 @@ public final class FeedAutoScrollPatch {
 
         Choreographer.getInstance().removeFrameCallback(FRAME_CALLBACK);
         FeedAutoScrollButton.onScrollStateChanged();
+    }
+
+    /**
+     * Called when the screen is touched outside the floating button.
+     */
+    static void onTouchDown(long downTime) {
+        touchStopDownTimeMs = isScrolling() ? downTime : NO_TOUCH_DOWN_TIME;
+        stop();
+    }
+
+    /**
+     * Called when the navigation bar button is tapped.
+     */
+    static void onNavigationBarButtonClick() {
+        try {
+            if (isScrolling()) {
+                stop();
+                return;
+            }
+
+            // The touch on the button already stopped scrolling and must not start it again.
+            final long downTime = touchStopDownTimeMs;
+            touchStopDownTimeMs = NO_TOUCH_DOWN_TIME;
+            if (downTime != NO_TOUCH_DOWN_TIME && SystemClock.uptimeMillis() - downTime
+                    < ViewConfiguration.getTapTimeout() + ViewConfiguration.getLongPressTimeout()) {
+                return;
+            }
+
+            Activity activity = RedditActivityHook.getFrontActivity();
+            if (activity != null) {
+                start(activity);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onNavigationBarButtonClick failure", ex);
+        }
     }
 
     /**

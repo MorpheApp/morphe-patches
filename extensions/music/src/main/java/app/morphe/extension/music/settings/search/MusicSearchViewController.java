@@ -36,6 +36,14 @@ public class MusicSearchViewController extends BaseYouTubeSearchViewController {
         super(activity, toolbar, new PreferenceFragmentAdapter(fragment));
     }
 
+    /**
+     * Constructs a search controller for a sub-page.
+     */
+    public MusicSearchViewController(Activity activity, Toolbar toolbar, PreferenceScreen subPage,
+                                     MusicPreferenceFragment fragment) {
+        super(activity, toolbar, subPage, new PreferenceFragmentAdapter(fragment));
+    }
+
     // Static method for handling Activity finish
     public static boolean handleFinish(MusicSearchViewController searchViewController) {
         if (searchViewController != null && searchViewController.isSearchActive()) {

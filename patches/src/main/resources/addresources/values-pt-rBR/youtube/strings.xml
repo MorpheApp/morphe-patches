@@ -500,9 +500,6 @@ Para corrigir isso, ative 'Falsificar streams de vídeo' e altere o 'Cliente pad
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Mais reproduzidos</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Ativar thumbnails na barra de progresso</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Mostra uma thumbnail do vídeo ao arrastar a barra de progresso</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Ativar barra de progresso suave</string>
-  <string name="morphe_smooth_seekbar_summary">O progresso da barra move-se continuamente enquanto o vídeo é reproduzido, em vez de saltar uma vez por segundo</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Zonas</string>
   <string name="morphe_swipe_seek_category_title">Buscando</string>
@@ -643,6 +640,13 @@ Para corrigir isso, ative 'Falsificar streams de vídeo' e altere o 'Cliente pad
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Exibe Inscrições na barra de navegação, caso o YouTube as mova para uma guia no topo da Página inicial</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Ocultar botão Início</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Ocultar o botão Você</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Isso oculta o botão 'Você', usado para acessar as Configurações.
+
+Para acessar as Configurações, ative o botão de Configurações via:
+• Navegação → Barra de navegação → Mostrar botão de Configurações
+• Navegação → Barra de ferramentas → Mostrar botão de Configurações"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Isso oculta completamente a barra de navegação, incluindo a aba 'Você'.
 
 Para acessar as Configurações, ative o botão Configurações via Navegação → Barra de ferramentas → Mostrar botão Configurações"</string>
@@ -757,8 +761,8 @@ Os 'cookies de legenda' devem ser fornecidos"</string>
   <string name="morphe_community_captions_unknown_author">Tradutor desconhecido</string>
   <string name="morphe_community_captions_verified">Verificado</string>
   <string name="morphe_community_captions_unverified">Não verificado</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Selecionado · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Selecionado · %s</string>
   <string name="morphe_community_captions_no_video">Ative as legendas da comunidade e abra um vídeo no player</string>
   <string name="morphe_community_captions_no_tracks">Nenhuma trilha NekoCap estão disponíveis ainda. Espere pela descoberta e tente novamente.</string>
   <string name="morphe_community_captions_off">Desligar NekoCap</string>
@@ -922,7 +926,7 @@ A transcrição deve estar disponível. SRT e WebVTT usam a minutagem disponíve
   <string name="morphe_copy_transcript_timestamps_summary">Cada linha de uma transcrição copiada começa com seu respectivo horário</string>
   <string name="morphe_copy_transcript_chapters_title">Incluir capítulos</string>
   <string name="morphe_copy_transcript_chapters_summary">Uma transcrição copiada contém o título de cada capítulo antes de suas linhas</string>
-  <string name="morphe_copy_transcript_chapter_number">Capítulo %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Capítulo %s</string>
   <string name="morphe_copy_transcript_language_title">Idioma</string>
   <string name="morphe_copy_transcript_auto_generated">%s (gerado automaticamente)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1606,6 +1610,7 @@ Para mostrar o menu 'Faixa de áudio', altere 'Simular streams de vídeo' para q
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Desativar o toque duplo para marcar como \'Gostei\'</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Desativar deslize horizontal</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Desativar deslize vertical</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Ocultar rótulos do botão de ação</string>
   <string name="morphe_hide_shorts_ai_button_title">Ocultar botão IA</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Ocultar rótulo \'Dublagem automática\'</string>
@@ -1729,6 +1734,12 @@ Para mostrar o menu 'Faixa de áudio', altere 'Simular streams de vídeo' para q
   <string name="morphe_niconico_comments_display_area_summary">Quanto do player, a partir do topo, os comentários utilizam. Valores menores mantêm a parte inferior do vídeo limpa</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Mostrar em Estreias encerradas</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Reprodução do chat de Estreias que foram encerradas</string>
+  <string name="morphe_niconico_comments_filter_title">Filtro de comentários</string>
+  <string name="morphe_niconico_comments_filter_all">Todos os comentários</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Apenas emojis</string>
+  <string name="morphe_niconico_comments_filter_text_only">Apenas texto</string>
+  <string name="morphe_niconico_comments_font_color_title">Cor da fonte dos comentários</string>
+  <string name="morphe_niconico_comments_font_color_summary">Defina a cor hex de comentários comuns</string>
   <string name="morphe_niconico_comments_font_size_title">Tamanho da fonte do comentário</string>
   <string name="morphe_niconico_comments_font_size_summary">Tamanho do texto dos comentários (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Ocultar comentários que se sobreporiam</string>
@@ -1760,6 +1771,9 @@ Para mostrar o menu 'Faixa de áudio', altere 'Simular streams de vídeo' para q
   <string name="morphe_niconico_comments_timed_comments_summary">Em vídeos sem chat, os principais comentários que contenham um tempo, como 1:23, são exibidos nesse momento</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Mostrar comentários com marca temporal no replay do chat</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Em replays de transmissões ao vivo e Estreias, os comentários com marca temporal também são exibidos com o chat</string>
+  <string name="morphe_niconico_comments_translate_title">Traduzir comentários</string>
+  <string name="morphe_niconico_comments_translate_summary">Traduz comentários em idiomas estrangeiros antes de mostrá-los na tela</string>
+  <string name="morphe_niconico_comments_translation_title">Tradução</string>
   <string name="morphe_niconico_comments_travel_duration_title">Duração do deslocamento</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Quantos segundos os comentários levam para atravessar a tela. Valores menores movem mais rápido</string>
   <string name="morphe_niconico_comments_video_types_title">Tipos de vídeo</string>
@@ -2127,7 +2141,7 @@ A lista é baixada do GitHub e os vídeos são filtrados no seu dispositivo"</st
   <string name="morphe_ghost_play_history_limit_title">Limite do histórico Local Ghost</string>
   <string name="morphe_ghost_play_history_limit_summary">Máximo de vídeos mantidos no dispositivo (as entradas mais antigas são removidas automaticamente)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s vídeos salvos (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Nenhum vídeo salvo</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Nenhum vídeo salvo</string>
   <string name="morphe_ghost_play_history_limit_100">100 vídeos</string>
   <string name="morphe_ghost_play_history_limit_500">500 vídeos</string>
   <string name="morphe_ghost_play_history_limit_2000">2.000 vídeos</string>

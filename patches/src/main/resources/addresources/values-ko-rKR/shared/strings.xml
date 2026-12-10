@@ -321,9 +321,9 @@ MicroG 앱 배터리 최적화를 비활성화(제한 없음)하더라도, 배�
   <string name="morphe_settings_ai_search_delete_message">%s의 공간을 확보합니다. Gemma Embeddings를 다시 선택하면 Wi-Fi를 통해 다시 다운로드됩니다.</string>
   <string name="morphe_settings_ai_search_delete_confirm">삭제</string>
   <string name="morphe_settings_ai_search_delete_keep">유지</string>
-  <string name="morphe_settings_assistant_downloading">Gemini 준비 중… %d%%</string>
+  <string name="morphe_settings_assistant_downloading">Gemini 준비 중… %s%%</string>
   <string name="morphe_settings_assistant_downloading_starting">Gemini 준비 중…</string>
-  <string name="morphe_settings_assistant_looking">%1$s에서 찾는 중…</string>
+  <string name="morphe_settings_assistant_looking">%s에서 찾는 중…</string>
   <string name="morphe_settings_assistant_unavailable">스마트 답변을 사용하려면 Gemini Nano가 탑재된 휴대전화가 필요합니다. 대신 검색을 사용합니다</string>
   <string name="morphe_settings_assistant_unavailable_download">이 휴대전화에는 Gemini Nano가 없습니다. AI 검색을 다운로드하여 의도에 맞는 설정을 찾거나 단어 검색을 계속 사용하세요</string>
   <string name="morphe_settings_assistant_model_failed">이 휴대전화에서 AI 검색을 시작할 수 없습니다. 대신 단어 검색을 사용합니다</string>
@@ -332,17 +332,17 @@ MicroG 앱 배터리 최적화를 비활성화(제한 없음)하더라도, 배�
   <string name="morphe_settings_assistant_model_download_message">AI 검색은 입력한 단어뿐만 아니라 의도한 의미에 따라 설정을 찾습니다. %s를 한 번 다운로드하면 휴대전화에서 실행되므로 입력한 내용이 기기 외부로 전송되지 않습니다.</string>
   <string name="morphe_settings_assistant_model_download_confirm">오프라인 저장</string>
   <string name="morphe_settings_assistant_model_cancel">다운로드 취소</string>
-  <string name="morphe_settings_assistant_model_downloading">AI 검색 다운로드 중… %d%%</string>
+  <string name="morphe_settings_assistant_model_downloading">AI 검색 다운로드 중… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">다운로드 확인 중…</string>
   <string name="morphe_settings_assistant_model_loading">AI 검색을 시작하는 중…</string>
-  <string name="morphe_settings_assistant_model_indexing">AI 검색 준비 중… %d%%</string>
+  <string name="morphe_settings_assistant_model_indexing">AI 검색 준비 중… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">다운로드할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.</string>
   <string name="morphe_settings_assistant_model_no_space">저장 공간이 부족합니다. 다운로드하려면 %s의 여유 공간이 필요합니다.</string>
   <string name="morphe_settings_assistant_no_match">Morphe가 아직 이 작업을 수행할 수 없습니다</string>
   <string name="morphe_settings_assistant_reason_match">\"%s\"와(과) 일치함</string>
-  <string name="morphe_settings_assistant_linked_reason">위의 %1$s에서 언급됨</string>
+  <string name="morphe_settings_assistant_linked_reason">위에서 %s가 언급함</string>
   <string name="morphe_settings_assistant_more">도움이 될 수 있는 다른 설정</string>
-  <string name="morphe_settings_assistant_builtin_header">%1$s 자체 설정에서</string>
-  <string name="morphe_settings_assistant_builtin_help">탭하여 %1$s의 설정을 열고 해당 경로를 따르세요.</string>
+  <string name="morphe_settings_assistant_builtin_header">%s 자체 설정에서</string>
+  <string name="morphe_settings_assistant_builtin_help">탭하여 %s의 설정을 연 다음 경로를 따라가세요.</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, %2$s 설정을 여세요</string>
 </resources>

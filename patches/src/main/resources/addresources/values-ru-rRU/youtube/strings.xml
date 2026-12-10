@@ -499,9 +499,6 @@ Second \"item\" text"</string>
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Чаще всего пересматривают</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Включить миниатюры на полосе прогресса</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Показывает миниатюру видео при перетаскивании по полосе прогресса</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Включить плавный ползунок перемотки</string>
-  <string name="morphe_smooth_seekbar_summary">Прогресс ползунка перемотки перемещается непрерывно во время воспроизведения видео, а не прыжками раз в секунду</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Зоны</string>
   <string name="morphe_swipe_seek_category_title">Перемотка</string>
@@ -642,6 +639,13 @@ Second \"item\" text"</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Показывать \"Подписки\" в панели навигации, если YouTube перенесет их во вкладку в верхней части Главной</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Скрыть кнопку \"Главная\"</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Скрыть кнопку «Вы»</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Это скрывает кнопку \"Вы\", которая используется для доступа к Настройкам.
+
+Чтобы перейти в Настройки, включите кнопку Настроек через:
+• Навигация → Панель навигации → Показать кнопку Настроек
+• Навигация → Панель инструментов → Показать кнопку Настроек"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Это полностью скрывает панель навигации, включая вкладку \"Вы\".
 
 Чтобы открыть настройки, включите кнопку настроек: Навигация → Панель инструментов → Показать кнопку настроек"</string>
@@ -756,8 +760,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unknown_author">Неизвестный переводчик</string>
   <string name="morphe_community_captions_verified">Подтверждено</string>
   <string name="morphe_community_captions_unverified">Непроверенный</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Выбрано · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Выбрано · %s</string>
   <string name="morphe_community_captions_no_video">Включите субтитры сообщества и откройте видео в проигрывателе.</string>
   <string name="morphe_community_captions_no_tracks">Дорожки NekoCap пока недоступны. Подождите завершения поиска и попробуйте снова.</string>
   <string name="morphe_community_captions_off">Выключить NekoCap</string>
@@ -918,7 +922,7 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_timestamps_summary">Каждая строка скопированной расшифровки начинается с временной метки</string>
   <string name="morphe_copy_transcript_chapters_title">Включить эпизоды</string>
   <string name="morphe_copy_transcript_chapters_summary">В скопированной расшифровке перед строками каждого эпизода будет указано его название</string>
-  <string name="morphe_copy_transcript_chapter_number">Глава %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Глава %s</string>
   <string name="morphe_copy_transcript_language_title">Язык</string>
   <string name="morphe_copy_transcript_auto_generated">%s (создано автоматически)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1603,6 +1607,7 @@ Second \"item\" text"</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Отключить отметку \"Нравится\" двойным нажатием</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Отключить горизонтальное смахивание</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Отключить вертикальное смахивание</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Скрыть подписи кнопок действий</string>
   <string name="morphe_hide_shorts_ai_button_title">Скрыть кнопку \"AI\"</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Скрыть метку \"Автодубль\"</string>
@@ -1726,6 +1731,12 @@ Second \"item\" text"</string>
   <string name="morphe_niconico_comments_display_area_summary">Какую часть проигрывателя сверху используют комментарии. Более низкие значения оставляют нижнюю часть видео свободной</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Показывать на завершенных премьерах</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Повтор чата премьер, которые уже завершились</string>
+  <string name="morphe_niconico_comments_filter_title">Фильтр комментариев</string>
+  <string name="morphe_niconico_comments_filter_all">Все комментарии</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Только эмодзи</string>
+  <string name="morphe_niconico_comments_filter_text_only">Только текст</string>
+  <string name="morphe_niconico_comments_font_color_title">Цвет шрифта комментариев</string>
+  <string name="morphe_niconico_comments_font_color_summary">Установите шестнадцатеричный цвет обычных комментариев</string>
   <string name="morphe_niconico_comments_font_size_title">Размер шрифта комментариев</string>
   <string name="morphe_niconico_comments_font_size_summary">Размер текста комментариев (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Скрывать перекрывающие комментарии</string>
@@ -1757,6 +1768,9 @@ Second \"item\" text"</string>
   <string name="morphe_niconico_comments_timed_comments_summary">В видео без чата топ-комментарии, содержащие отметку времени, например 1:23, отображаются в соответствующий момент</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Показывать привязанные к времени комментарии при повторе чата</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">При повторах прямых трансляций и премьер привязанные к времени комментарии также отображаются вместе с чатом</string>
+  <string name="morphe_niconico_comments_translate_title">Переводить комментарии</string>
+  <string name="morphe_niconico_comments_translate_summary">Переводит комментарии на иностранных языках перед их отображением на экране</string>
+  <string name="morphe_niconico_comments_translation_title">Перевод</string>
   <string name="morphe_niconico_comments_travel_duration_title">Длительность перемещения</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Сколько секунд комментарии пересекают экран. Чем меньше значение, тем быстрее движение</string>
   <string name="morphe_niconico_comments_video_types_title">Типы видео</string>
@@ -2124,7 +2138,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_history_limit_title">Лимит локальной истории режима призрака</string>
   <string name="morphe_ghost_play_history_limit_summary">Максимальное количество видео, хранящихся на устройстве (старые записи удаляются автоматически)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · сохранено видео: %2$s (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Видео не сохранены</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Сохраненных видео нет</string>
   <string name="morphe_ghost_play_history_limit_100">100 видео</string>
   <string name="morphe_ghost_play_history_limit_500">500 видео</string>
   <string name="morphe_ghost_play_history_limit_2000">2 000 видео</string>

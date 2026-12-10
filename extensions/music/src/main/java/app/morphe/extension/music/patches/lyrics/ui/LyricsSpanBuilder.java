@@ -17,7 +17,6 @@ import android.text.style.ForegroundColorSpan;
 import android.text.style.LineHeightSpan;
 import android.text.style.RelativeSizeSpan;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
@@ -34,7 +33,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.Dim;
 
 public final class LyricsSpanBuilder {
-    static final float TRANSLATION_RELATIVE_SIZE = 0.7f;
+    public static final float TRANSLATION_RELATIVE_SIZE = 0.7f;
     static final float MAIN_LINE_SPACING = 1.22f;
 
     /**
@@ -195,15 +194,6 @@ public final class LyricsSpanBuilder {
      * and repaint. Mutating an existing Spannable in place was not reliably redrawn by
      * this TextView, which left the highlight invisible.
      */
-    static BuildResult buildLineText(LyricsLine line, List<WordTiming> timings, int index,
-                                     boolean perWordRomaji, List<LyricsLine> romanizedLines,
-                                     List<String> translatedLines,
-                                     OnlyModeState.Mode onlyMode, Paint basePaint,
-                                     boolean isRightAligned, boolean embeddedReading) {
-        return buildLineText(line, timings, index, perWordRomaji, romanizedLines,
-                translatedLines, onlyMode, basePaint, isRightAligned, embeddedReading, 0);
-    }
-
     static BuildResult buildLineText(LyricsLine line, List<WordTiming> timings, int index,
                                      boolean perWordRomaji, List<LyricsLine> romanizedLines,
                                      List<String> translatedLines,
@@ -396,11 +386,34 @@ public final class LyricsSpanBuilder {
                     @Nullable List<WordTiming> wordSpans, boolean wordsOnSmall) {
     }
 
+    /** Two lanes from {@link #dualLineFor}, split without losing per-line fallbacks. */
+    public record DualTracks(String main, @Nullable String secondary) {
+    }
+
+    /** Same per-line dual-mode content as {@link #dualLineFor}, returned as separate lanes. */
+    public static DualTracks dualTracksFor(LyricsLine line, int index, @Nullable String translation,
+                                           String original, @Nullable List<LyricsLine> romanizedLines,
+                                           boolean swap) {
+        DualLine dual = dualLineFor(line, null, index, translation, original, romanizedLines, swap);
+        if (dual.smallStart() < 0) {
+            return new DualTracks(dual.text(), null);
+        }
+        String main = dual.text().substring(0, dual.smallStart() - 1);
+        String secondary = dual.text().substring(dual.smallStart(), dual.smallEnd());
+        return new DualTracks(main, secondary);
+    }
+
     /** Both only-flags standing, so the original goes and the two swap-aware sides take over. */
-    @NonNull
     static DualLine dualLineFor(LyricsLine line, @Nullable List<WordTiming> lineTimings, int index,
                                 @Nullable String translation, String original,
                                 @Nullable List<LyricsLine> romanizedLines) {
+        return dualLineFor(line, lineTimings, index, translation, original, romanizedLines,
+                Settings.LYRICS_SWAP_TRANS_ROMA.get());
+    }
+
+    private static DualLine dualLineFor(LyricsLine line, @Nullable List<WordTiming> lineTimings, int index,
+                                        @Nullable String translation, String original,
+                                        @Nullable List<LyricsLine> romanizedLines, boolean swap) {
         LyricsReadingCalc.Romanized roma = LyricsReadingCalc.romanizedWithTimings(
                 line, index, romanizedLines, lineTimings);
         String romanization = roma.text();
@@ -409,7 +422,6 @@ public final class LyricsSpanBuilder {
         // The main slot is what the reading would have held, so a line whose reading never arrived keeps
         // the original rather than a hole, and the translation, spoken as a whole and lighting nothing,
         // steps down to the small run instead of taking a line it could never light.
-        final boolean swap = Settings.LYRICS_SWAP_TRANS_ROMA.get();
         String small;
         if (translation != null && romanization != null) {
             mainIsRoma = !swap;

@@ -500,9 +500,6 @@ Buni tuzatish uchun \"Video oqimlarini soxtalashtirish\" funksiyasini yoqing va 
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Eng ko\'p qayta ko\'rilgan</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Seekbar uchun miniatyuralarni yoqish</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Seekbar\'ni sudrab borayotganda video miniatyurasini ko\'rsatadi</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Silliq seekbarni yoqish</string>
-  <string name="morphe_smooth_seekbar_summary">Video ijro etilayotganda seekbar progressi har soniyada bir marta sakrash o\'rniga uzluksiz harakatlanadi</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Zonalar</string>
   <string name="morphe_swipe_seek_category_title">Qidiruv</string>
@@ -643,6 +640,13 @@ Buni tuzatish uchun \"Video oqimlarini soxtalashtirish\" funksiyasini yoqing va 
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Agar YouTube uni Bosh sahifaning yuqori qismidagi vkladkaga ko\'chirgan bo\'lsa, navigatsiya panelida Obunalar bo\'limini ko\'rsatadi</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Uy tugmasini yashirish</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">\"Siz\" tugmasini yashirish</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Bu, Sozlamalarga kirish uchun ishlatiladigan \"Siz\" tugmasini yashiradi.
+
+Sozlamalarga kirish uchun, Sozlamalar tugmasini quyidagi yo'l orqali yoqing:
+• Navigatsiya → Navigatsiya paneli → Sozlamalar tugmasini ko'rsatish
+• Navigatsiya → Asboblar paneli → Sozlamalar tugmasini ko'rsatish"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Bu \"Siz\" vkladkasi bilan birga navigatsiya panelini butunlay yashiradi.
 
 Sozlamalarga kirish uchun Navigation → Toolbar → Show Settings button orqali Sozlamalar tugmasini yoqing"</string>
@@ -757,8 +761,8 @@ Sozlamalarga kirish uchun Navigation → Toolbar → Show Settings button orqali
   <string name="morphe_community_captions_unknown_author">Noma\'lum tarjimon</string>
   <string name="morphe_community_captions_verified">Tasdiqlangan</string>
   <string name="morphe_community_captions_unverified">Tasdiqlanmagan</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Tanlangan · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Tanlangan · %s</string>
   <string name="morphe_community_captions_no_video">Hamjamiyat subtitrlarini yoqing va videoni pleyerda oching.</string>
   <string name="morphe_community_captions_no_tracks">Hali NekoCap treklarining mavjud emas. Topilishini kuting va qaytadan urinib ko\'ring.</string>
   <string name="morphe_community_captions_off">NekoCap-ni o\'chirish</string>
@@ -919,7 +923,7 @@ Transkript mavjud bo'lishi kerak. SRT va WebVTT mavjud vaqt belgilaridan foydala
   <string name="morphe_copy_transcript_timestamps_summary">Nusxalangan transkriptning har bir qatori vaqti bilan boshlanadi</string>
   <string name="morphe_copy_transcript_chapters_title">Boblarni kiritish</string>
   <string name="morphe_copy_transcript_chapters_summary">Nusxa olingan transkriptda har bir bobning sarlavhasi uning satrlaridan oldin keladi</string>
-  <string name="morphe_copy_transcript_chapter_number">%1$s-bob</string>
+  <string name="morphe_copy_transcript_chapter_number">%s-bob</string>
   <string name="morphe_copy_transcript_language_title">Til</string>
   <string name="morphe_copy_transcript_auto_generated">%s (avtomatik yaratilgan)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Cheklovlar:
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Ikki marta bosib yoqtirishni o\'chirish</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Gorizontal surishni o\"chirish</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Vertikal surishni o\"chirish</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Harakat tugmalari yorliqlarini yashirish</string>
   <string name="morphe_hide_shorts_ai_button_title">AI tugmasini yashirish</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\'Auto-dubbed\' yorligʻini yashirish</string>
@@ -1727,6 +1732,12 @@ Cheklovlar:
   <string name="morphe_niconico_comments_display_area_summary">Izohlar pleyerning yuqori qismidan qancha joy egallashini belgilaydi. Kichikroq qiymatlar videoning pastki qismini bo\'sh holda saqlaydi</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Tugagan premyeralarda ko\'rsatish</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Tugatilgan Premieralarning chat takrorlovi</string>
+  <string name="morphe_niconico_comments_filter_title">Izohlar filtri</string>
+  <string name="morphe_niconico_comments_filter_all">Barcha izohlar</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Faqat emoji</string>
+  <string name="morphe_niconico_comments_filter_text_only">Faqat matn</string>
+  <string name="morphe_niconico_comments_font_color_title">Izohlar shrifti rangi</string>
+  <string name="morphe_niconico_comments_font_color_summary">Oddiy izohlarning hex rangini sozlang</string>
   <string name="morphe_niconico_comments_font_size_title">Izohlar shrifti o\'lchami</string>
   <string name="morphe_niconico_comments_font_size_summary">Izohlarning matn o\'lchami (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Ustma-ust tushadigan izohlarni yashirish</string>
@@ -1758,6 +1769,9 @@ Cheklovlar:
   <string name="morphe_niconico_comments_timed_comments_summary">Chati bo\'lmagan videolarda, 1:23 kabi vaqtni o\'z ichiga olgan eng yaxshi izohlar aynan o\'sha vaqtda ko\'rsatiladi</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Vaqtga bog\'langan izohlarni chat takrorlari bilan ko\'rsatish</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Jonli efirlar va Premyerlar takrorlarida vaqtga bog\'langan izohlar chat bilan birga ko\'rsatiladi</string>
+  <string name="morphe_niconico_comments_translate_title">Izohlarni tarjima qilish</string>
+  <string name="morphe_niconico_comments_translate_summary">Xorijiy tildagi izohlarni ekranda ko\'rsatishdan oldin tarjima qiladi</string>
+  <string name="morphe_niconico_comments_translation_title">Tarjima</string>
   <string name="morphe_niconico_comments_travel_duration_title">Harakat davomiyligi</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Izohlarning ekran bo\'ylab o\'tishi uchun necha soniya kerakligi. Kichikroq qiymatlar tezroq harakatlanishini ta\'minlaydi</string>
   <string name="morphe_niconico_comments_video_types_title">Video turlari</string>
@@ -2125,7 +2139,7 @@ Ro'yxat GitHub'dan yuklab olinadi va videolar qurilmangizda filtrlanadi"</string
   <string name="morphe_ghost_play_history_limit_title">Mahalliy Ghost tarix limiti</string>
   <string name="morphe_ghost_play_history_limit_summary">Qurilmada saqlanadigan maksimal videolar soni (eng eski yozuvlar avtomatik ravishda oưchiriladi)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s ta video saqlandi (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Hech qanday video saqlanmadi</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Saqlangan videolar yo\"q</string>
   <string name="morphe_ghost_play_history_limit_100">100 ta video</string>
   <string name="morphe_ghost_play_history_limit_500">500 ta video</string>
   <string name="morphe_ghost_play_history_limit_2000">2,000 ta video</string>

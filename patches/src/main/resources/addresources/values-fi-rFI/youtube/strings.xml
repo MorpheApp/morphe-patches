@@ -500,9 +500,6 @@ Korjaa tämä ottamalla käyttöön 'Naamioi videovirrat' ja vaihtamalla 'Oletus
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Eniten toistettu</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Ota etenemispalkin pikkukuvien esikatselu käyttöön</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Näyttää videon pikkukuvan vedettäessä hakupalkkia</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Ota käyttöön tasainen etsintäpalkki</string>
-  <string name="morphe_smooth_seekbar_summary">Etsintäpalkin edistyminen liikkuu jatkuvasti videon toistuessa sen sijaan, että se hyppäisi kerran sekunnissa</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Vyöhykkeet</string>
   <string name="morphe_swipe_seek_category_title">Kelaus</string>
@@ -643,6 +640,13 @@ Korjaa tämä ottamalla käyttöön 'Naamioi videovirrat' ja vaihtamalla 'Oletus
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Näyttää Tilaukset navigointipalkissa, jos YouTube siirtää sen Etusivun yläreunan välilehdeen</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Piilota Koti-painike</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Piilota Sinä-painike</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Tämä piilottaa \"Sinä\"-painikkeen, jota käytetään Asetusten avaamiseen.
+
+Avaaksesi Asetukset, ota Asetukset-painike käyttöön seuraavasti:
+• Navigointi → Navigointipalkki → Näytä Asetukset-painike
+• Navigointi → Työkalupalkki → Näytä Asetukset-painike"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Tämä piilottaa navigointipalkin kokonaan, mukaan lukien \"Sinä\"-välilehden.
 
 Päästäksesi asetuksiin, ota Asetukset-painike käyttöön kohdassa Navigointi → Työkalupalkki → Näytä Asetukset-painike"</string>
@@ -757,8 +761,8 @@ Päästäksesi asetuksiin, ota Asetukset-painike käyttöön kohdassa Navigointi
   <string name="morphe_community_captions_unknown_author">Tuntematon kääntäjä</string>
   <string name="morphe_community_captions_verified">Vahvistettu</string>
   <string name="morphe_community_captions_unverified">Vahvistamaton</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Valittu · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Valittu · %s</string>
   <string name="morphe_community_captions_no_video">Ota yhteisön tekstitykset käyttöön ja avaa video soittimessa.</string>
   <string name="morphe_community_captions_no_tracks">NekoCap-raitoja ei ole vielä saatavilla. Odota löytymistä ja yritä uudelleen.</string>
   <string name="morphe_community_captions_off">Kytke NekoCap pois päältä</string>
@@ -919,7 +923,7 @@ Tekstityksen on oltava saatavilla. SRT ja WebVTT käyttävät saatavilla olevia 
   <string name="morphe_copy_transcript_timestamps_summary">Jokainen kopioidun tekstityksen rivi alkaa aikaleimalla</string>
   <string name="morphe_copy_transcript_chapters_title">Sisällytä luvut</string>
   <string name="morphe_copy_transcript_chapters_summary">Kopioitu tekstivastine sisältää jokaisen luvun otsikon ennen sen rivejä</string>
-  <string name="morphe_copy_transcript_chapter_number">Luku %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Luku %s</string>
   <string name="morphe_copy_transcript_language_title">Kieli</string>
   <string name="morphe_copy_transcript_auto_generated">%s (automaattisesti luotu)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Jos haluat näyttää ääniraitavalikon, vaihda \"Naamioi videovirrat\" -asetuk
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Poista kaksoisnapautus tykkäämiseksi käytöstä</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Poista vaakasuuntainen pyyhkäisy käytöstä</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Poista pystysuuntainen pyyhkäisy käytöstä</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Piilota toimintopainikkeiden tunnisteet</string>
   <string name="morphe_hide_shorts_ai_button_title">Piilota AI-painike</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Piilota \"Automaattisesti jälkiäänitetty\" -merkintä</string>
@@ -1727,6 +1732,12 @@ Jos haluat näyttää ääniraitavalikon, vaihda \"Naamioi videovirrat\" -asetuk
   <string name="morphe_niconico_comments_display_area_summary">Kuinka suuren osan soittimesta kommentit käyttävät yläreunasta alkaen. Pienemmät arvot pitävät videon alaosan tyhjänä</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Näytä päättyneissä ensiilloissa</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Päättyneiden ensi-iltojen chat-toisto</string>
+  <string name="morphe_niconico_comments_filter_title">Kommenttien suodatin</string>
+  <string name="morphe_niconico_comments_filter_all">Kaikki kommentit</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Vain emojit</string>
+  <string name="morphe_niconico_comments_filter_text_only">Vain teksti</string>
+  <string name="morphe_niconico_comments_font_color_title">Kommenttien tekstin väri</string>
+  <string name="morphe_niconico_comments_font_color_summary">Aseta tavallisten kommenttien heksaväri</string>
   <string name="morphe_niconico_comments_font_size_title">Kommenttien kirjasinkoko</string>
   <string name="morphe_niconico_comments_font_size_summary">Kommenttien tekstikoko (12–40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Piilota päällekkäiset kommentit</string>
@@ -1758,6 +1769,9 @@ Jos haluat näyttää ääniraitavalikon, vaihda \"Naamioi videovirrat\" -asetuk
   <string name="morphe_niconico_comments_timed_comments_summary">Videoilla, joissa ei ole chattia, kommentit, jotka sisältävät ajan, kuten 1:23, näytetään kyseisenä ajanhetkenä</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Näytä ajoitetut kommentit chat-toiston kanssa</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Suorien lähetysten ja ensi-esitysten toistoissa ajoitetut kommentit näytetään myös chatin kanssa</string>
+  <string name="morphe_niconico_comments_translate_title">Käännä kommentit</string>
+  <string name="morphe_niconico_comments_translate_summary">Kääntää vieraskieliset kommentit ennen niiden näyttämistä näytöllä</string>
+  <string name="morphe_niconico_comments_translation_title">Käännös</string>
   <string name="morphe_niconico_comments_travel_duration_title">Kulkuaika</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Kuinka monta sekuntia kommenttien kulkeminen näytön yli kestää. Pienemmät arvot liikkuvat nopeammin</string>
   <string name="morphe_niconico_comments_video_types_title">Videotyypit</string>
@@ -2125,7 +2139,7 @@ Luettelo ladataan GitHubista ja videot suodatetaan laitteellasi."</string>
   <string name="morphe_ghost_play_history_limit_title">Paikallisen Ghost-historian raja</string>
   <string name="morphe_ghost_play_history_limit_summary">Laitteella säilytettävien videoiden enimmäismäärä (vanhimmat merkinnät poistetaan automaattisesti)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s videota tallennettu (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Ei tallennettuja videoita</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Ei tallennettuja videoita</string>
   <string name="morphe_ghost_play_history_limit_100">100 videota</string>
   <string name="morphe_ghost_play_history_limit_500">500 videota</string>
   <string name="morphe_ghost_play_history_limit_2000">2 000 videota</string>

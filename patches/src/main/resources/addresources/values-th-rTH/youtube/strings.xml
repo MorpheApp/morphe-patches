@@ -500,9 +500,6 @@ Second \"item\" text"</string>
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">เล่นซ้ำมากที่สุด</string>
   <string name="morphe_seekbar_thumbnail_preview_title">เปิดใช้งานภาพขนาดย่อของแถบเลื่อน</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">แสดงภาพขนาดย่อของวิดีโอขณะลากแถบเลื่อน</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">เปิดใช้งานแถบเลื่อนที่ราบรื่น</string>
-  <string name="morphe_smooth_seekbar_summary">ความคืบหน้าของแถบเลื่อนจะเคลื่อนที่อย่างต่อเนื่องขณะเล่นวิดีโอ แทนที่จะกระโดดทุกๆ หนึ่งวินาที</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">โซน</string>
   <string name="morphe_swipe_seek_category_title">การค้นหา</string>
@@ -643,6 +640,13 @@ Second \"item\" text"</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">แสดงการติดตามในแถบนำทาง หาก YouTube ย้ายไปไว้ในแท็บที่ด้านบนของหน้าหลัก</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">ซ่อนปุ่มหน้าแรก</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">ซ่อนปุ่มคุณ</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"สิ่งนี้จะซ่อนปุ่ม 'คุณ' ซึ่งใช้สำหรับเข้าถึงการตั้งค่า
+
+หากต้องการเข้าถึงการตั้งค่า ให้เปิดใช้งานปุ่มการตั้งค่าผ่าน:
+• การนำทาง → แถบการนำทาง → แสดงปุ่มการตั้งค่า
+• การนำทาง → แถบเครื่องมือ → แสดงปุ่มการตั้งค่า"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"การตั้งค่านี้จะซ่อนแถบนำทางทั้งหมด รวมถึงแท็บ 'คุณ'
 
 เพื่อเข้าถึงการตั้งค่า ให้เปิดใช้งานปุ่มการตั้งค่าผ่าน การนำทาง → แถบเครื่องมือ → แสดงปุ่มการตั้งค่า"</string>
@@ -757,8 +761,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unknown_author">ไม่ทราบชื่อผู้แปล</string>
   <string name="morphe_community_captions_verified">ยืนยันแล้ว</string>
   <string name="morphe_community_captions_unverified">ไม่ได้รับการยืนยัน</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">เลือกแล้ว · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">ที่เลือก · %s</string>
   <string name="morphe_community_captions_no_video">เปิดใช้งานคำบรรยายชุมชนและเปิดวิดีโอในเครื่องเล่นวิดีโอ</string>
   <string name="morphe_community_captions_no_tracks">ยังไม่มีแทร็ก NekoCap ให้ใช้งาน โปรดรอการค้นหาและลองอีกครั้ง</string>
   <string name="morphe_community_captions_off">ปิด NekoCap</string>
@@ -919,7 +923,7 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_timestamps_summary">แต่ละบรรทัดของคำบรรยายที่คัดลอกจะเริ่มต้นด้วยเวลาของบรรทัดนั้น</string>
   <string name="morphe_copy_transcript_chapters_title">รวมบท</string>
   <string name="morphe_copy_transcript_chapters_summary">สคริปต์ที่คัดลอกจะมีชื่อของแต่ละบทอยู่ก่อนบรรทัดข้อความ</string>
-  <string name="morphe_copy_transcript_chapter_number">บทที่ %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">บทที่ %s</string>
   <string name="morphe_copy_transcript_language_title">ภาษา</string>
   <string name="morphe_copy_transcript_auto_generated">%s (สร้างขึ้นโดยอัตโนมัติ)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Second \"item\" text"</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">ปิดใช้งานการแตะสองครั้งเพื่อกดชอบ</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">ปิดใช้งานการปัดแนวนอน</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">ปิดใช้งานการปัดแนวตั้ง</string>
   <string name="morphe_hide_shorts_action_button_labels_title">ซ่อนป้ายกำกับปุ่มการดำเนินการ</string>
   <string name="morphe_hide_shorts_ai_button_title">ซ่อนปุ่ม AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">ซ่อนป้าย \'มีเสียงพากย์อัตโนมัติ\'</string>
@@ -1727,6 +1732,12 @@ Second \"item\" text"</string>
   <string name="morphe_niconico_comments_display_area_summary">พื้นที่ของเครื่องเล่นจากด้านบนที่ความคิดเห็นใช้ ค่าที่น้อยกว่าจะทำให้ส่วนล่างของวิดีโอยังคงโล่ง</string>
   <string name="morphe_niconico_comments_ended_premieres_title">แสดงในรอบพรีเมียร์ที่สิ้นสุดแล้ว</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">การเล่นแชทซ้ำของรอบพรีเมียร์ที่สิ้นสุดแล้ว</string>
+  <string name="morphe_niconico_comments_filter_title">ตัวกรองความคิดเห็น</string>
+  <string name="morphe_niconico_comments_filter_all">ความคิดเห็นทั้งหมด</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">เฉพาะอีโมจิ</string>
+  <string name="morphe_niconico_comments_filter_text_only">เฉพาะข้อความ</string>
+  <string name="morphe_niconico_comments_font_color_title">สีฟอนต์ความคิดเห็น</string>
+  <string name="morphe_niconico_comments_font_color_summary">ตั้งค่าสีรหัสฐานสิบหกสำหรับความคิดเห็นทั่วไป</string>
   <string name="morphe_niconico_comments_font_size_title">ขนาดตัวอักษรของความคิดเห็น</string>
   <string name="morphe_niconico_comments_font_size_summary">ขนาดข้อความของความคิดเห็น (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">ซ่อนความคิดเห็นที่ซ้อนทับกัน</string>
@@ -1758,6 +1769,9 @@ Second \"item\" text"</string>
   <string name="morphe_niconico_comments_timed_comments_summary">สำหรับวิดีโอที่ไม่มีแชท ความคิดเห็นยอดนิยมที่มีการระบุเวลา เช่น 1:23 จะถูกแสดงขึ้นมา ณ เวลานั้น</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">แสดงความคิดเห็นตามเวลาพร้อมกับการเล่นแชทซ้ำ</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">ในการเล่นซ้ำของสตรีมสดและรอบพรีเมียร์จะมีการแสดงความคิดเห็นตามเวลาพร้อมกับแชทด้วย</string>
+  <string name="morphe_niconico_comments_translate_title">แปลความคิดเห็น</string>
+  <string name="morphe_niconico_comments_translate_summary">แปลความคิดเห็นภาษาต่างประเทศก่อนที่จะแสดงบนหน้าจอ</string>
+  <string name="morphe_niconico_comments_translation_title">การแปล</string>
   <string name="morphe_niconico_comments_travel_duration_title">ระยะเวลาในการเคลื่อนที่</string>
   <string name="morphe_niconico_comments_travel_duration_summary">จำนวนวินาทีที่ความคิดเห็นใช้ในการเลื่อนผ่านหน้าจอ ค่าที่น้อยกว่าจะเคลื่อนที่เร็วกว่า</string>
   <string name="morphe_niconico_comments_video_types_title">ประเภทวิดีโอ</string>
@@ -2125,7 +2139,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_history_limit_title">ขีดจำกัดประวัติ Ghost ในเครื่อง</string>
   <string name="morphe_ghost_play_history_limit_summary">จำนวนวิดีโอสูงสุดที่เก็บไว้ในอุปกรณ์ (รายการที่เก่าที่สุดจะถูกลบโดยอัตโนมัติ)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">บันทึกวิดีโอ %1$s · %2$s (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · ไม่มีวิดีโอที่บันทึกไว้</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · ไม่มีวิดีโอที่บันทึกไว้</string>
   <string name="morphe_ghost_play_history_limit_100">วิดีโอ 100 รายการ</string>
   <string name="morphe_ghost_play_history_limit_500">วิดีโอ 500 รายการ</string>
   <string name="morphe_ghost_play_history_limit_2000">วิดีโอ 2,000 รายการ</string>

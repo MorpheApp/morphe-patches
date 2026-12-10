@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Ascundere</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Defilare automată a feed-ului</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Feed-urile afișează un buton de redare care defilează lent feed-ul. Atingerea feed-ului oprește defilarea</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Feed-urile afișează un buton de redare care derulează lent feed-ul. Cu opțiunea Ascunde butoanele de navigare, telefoanele afișează butonul în bara de navigare. Atingerea feed-ului oprește derularea</string>
   <string name="morphe_feed_auto_scroll_summary_off">Feed-urile nu afișează un buton de redare</string>
   <string name="morphe_feed_auto_scroll_speed_title">Viteza de defilare automată</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Lent</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Rapid</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Foarte rapid</string>
   <string name="morphe_feed_auto_scroll_start">Start defilare automată</string>
-  <string name="morphe_feed_auto_scroll_stop">Stop defilare automată</string>
+  <string name="morphe_feed_auto_scroll_pause">Oprire derulare automată</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Defilare snap a feed-ului</string>
   <string name="morphe_snap_feed_scroll_summary_on">Fiecare glisare rapidă ajunge la partea superioară a postării următoare sau anterioare. Tragerile lente defilează ca de obicei</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Răspunsuri (comentariile de top rămân deschise)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Răspunsuri la răspunsuri (răspunsurile directe rămân deschise)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Ascunde avatarurile utilizatorilor în comentarii</string>
+  <string name="morphe_hide_comment_avatars_summary">Ascunde avatarul de lângă numele autorilor comentariilor</string>
   <string name="morphe_hide_comment_community_badges_title">Ascunde insignele comunității în comentarii</string>
   <string name="morphe_hide_comment_community_badges_summary">Ascunde insigna de realizare a comunității de lângă numele autorilor comentariilor</string>
   <string name="morphe_hide_comment_user_flairs_title">Ascunde flair-urile utilizatorilor în comentarii</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Butonul de profil din bara superioară</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">You a fost eliminat din bara de navigare. Apasă pictograma de profil din bara superioară pentru a îl deschide</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Elimină You din bara de navigare și îl afișează ca pictogramă în bara superioară</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Derulare</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Derulare automată feed (redare/pauză)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Chat</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (scurtătură)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Sau lipsește un link către un feed personalizat</string>
@@ -682,7 +686,7 @@ Pentru a utiliza o versiune mai veche, trebuie să &lt;b&gt;dezinstalați&lt;/b&
   <string name="morphe_filters_saved">Actualizează feed-ul pentru a aplica modificările</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">de ex. fă bara de jos transparentă, oprește redarea automată a videoclipurilor</string>
-  <string name="morphe_settings_assistant_offtopic_note">Găsesc doar setări pentru a personaliza și modifica aplicația %1$s. Încearcă ceva de genul \"ascunde postările promovate\" sau \"fă bara transparentă\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Găsesc doar setări pentru a personaliza și modifica aplicația %s. Încearcă ceva de genul \"ascunde postările promovate\" sau \"fă bara transparentă\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Deschide un editor: trage butoanele pentru a le reordona, apasă pe Elimina pentru a ascunde unul, folosește Adaugă pentru a readuce Căutarea, Chat-ul, Crearea sau Inbox-ul, sau adaugă o scurtătură către o comunitate. Repornește Reddit după salvare.</string>
   <string name="morphe_finer_text_size_ai_hint">Deschide glisorul de dimensiune a textului de la Reddit cu pași mai preciși, de la 85% la 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Mod întunecat</string>

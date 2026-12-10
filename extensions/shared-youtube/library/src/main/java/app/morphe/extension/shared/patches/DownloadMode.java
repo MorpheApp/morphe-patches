@@ -17,6 +17,11 @@ public enum DownloadMode {
      */
     IN_APP,
     /**
+     * Videos are downloaded by Morphe straight to a file in the export folder,
+     * without saving them in the app.
+     */
+    EXPORT,
+    /**
      * Videos are downloaded with an external downloader app.
      */
     EXTERNAL

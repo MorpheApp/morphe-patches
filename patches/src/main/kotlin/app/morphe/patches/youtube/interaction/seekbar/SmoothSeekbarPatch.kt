@@ -13,9 +13,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
-import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.video.information.SeekFingerprint
@@ -29,7 +27,7 @@ private const val EXTENSION_PROGRESS_BAR_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/SmoothSeekbarPatch$ProgressBar;"
 
 val smoothSeekbarPatch = patch(
-    description = "Adds an option to move the seekbar progress continuously while the video plays."
+    description = "Moves the seekbar progress continuously while the video plays, unless the animations are forced off."
 ) {
     dependsOn(
         sharedExtensionPatch,
@@ -41,10 +39,6 @@ val smoothSeekbarPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        PreferenceScreen.SEEKBAR.addPreferences(
-            SwitchPreference("morphe_smooth_seekbar", summary = true)
-        )
-
         // The scale of the seekbar: the played part is drawn at the time played since the time
         // of the last progress update.
         SeekbarProgressScaleFingerprint.let {

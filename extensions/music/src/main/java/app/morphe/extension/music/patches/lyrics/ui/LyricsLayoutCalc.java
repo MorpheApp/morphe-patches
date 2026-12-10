@@ -25,7 +25,7 @@ final class LyricsLayoutCalc {
     }
 
     static int duetSideInsetPx(int widthPx, int minPx) {
-        return Math.max(minPx, (int) (widthPx * 0.18f));
+        return Math.max(minPx, (int) (widthPx * 0.09f));
     }
 
     static int contentWidthPx(int viewWidthPx, int paddingLeftPx, int paddingRightPx) {

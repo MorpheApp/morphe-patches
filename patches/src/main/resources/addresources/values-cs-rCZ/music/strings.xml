@@ -241,20 +241,21 @@ Pozastavení crossfade kvůli sledování hudebního videa může zanechat někt
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Pozastavit při vypnutém zvuku</string>
   <string name="morphe_music_pause_when_muted_summary">Pozastaví přehrávání, když je systémový zvuk vypnutý, a obnoví jej po zvýšení hlasitosti</string>
-  <!-- interaction.sonos.sonosCastPatch -->
-  <string name="morphe_music_sonos_cast_title">Sonos Cast</string>
-  <string name="morphe_music_sonos_cast_summary">Tlačítko Cast může streamovat i do zařízení Sonos a ostatních reproduktorů UPnP ve vaší Wi-Fi síti</string>
-  <string name="morphe_music_sonos_cast_sheet_title">Připojte se k zařízení</string>
-  <string name="morphe_music_sonos_cast_searching">Hledání reproduktorů ve vaší Wi-Fi síti…</string>
-  <string name="morphe_music_sonos_cast_choose_speaker">Vyberte reproduktor ve vaší Wi-Fi síti</string>
-  <string name="morphe_music_sonos_cast_casting_to">Přisílání do %s</string>
-  <string name="morphe_music_sonos_cast_connected">Připojeno</string>
-  <string name="morphe_music_sonos_cast_disconnect">Odpojit</string>
-  <string name="morphe_music_sonos_cast_speakers_header">Reproduktory v Wi-Fi</string>
-  <string name="morphe_music_sonos_cast_active">Aktivní</string>
-  <string name="morphe_music_sonos_cast_google_cast">Google Cast</string>
-  <string name="morphe_music_sonos_cast_google_cast_summary">Zařízení Chromecast, Nest a Google TV</string>
-  <string name="morphe_music_sonos_cast_connection_failed">Nepodařilo se připojit k %s</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">Streamování</string>
+  <string name="morphe_music_casting_summary">Tlačítko Cast umožňuje přenos bez reklam na zařízení Cast a streamování do Sonos a jiných UPnP reproduktorů ve vaší Wi-Fi síti</string>
+  <string name="morphe_music_casting_sheet_title">Připojit k zařízení</string>
+  <string name="morphe_music_casting_searching">Hledání reproduktorů ve vaší Wi-Fi síti…</string>
+  <string name="morphe_music_casting_choose_speaker">Vyberte reproduktor ve vaší Wi-Fi síti</string>
+  <string name="morphe_music_casting_to">Přenos na %s</string>
+  <string name="morphe_music_casting_connected">Připojeno</string>
+  <string name="morphe_music_casting_disconnect">Odpojit</string>
+  <string name="morphe_music_casting_speakers_header">Reproduktory v Wi-Fi</string>
+  <string name="morphe_music_casting_active">Aktivní</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">Zařízení Chromecast, Nest a Google TV</string>
+  <string name="morphe_music_casting_cast_device">Zařízení pro přenos, bez reklam</string>
+  <string name="morphe_music_casting_connection_failed">Nepodařilo se připojit k %s</string>
   <!-- video.speed.playbackSpeedPatch -->
   <string name="morphe_music_playback_speed_title">Rychlost přehrávání</string>
   <string name="morphe_music_playback_speed_summary">Rychlost použitá pro všechny skladby. Při 100 % se používá rychlost aplikace, jako je rychlost přehrávání podcastů.</string>
@@ -611,7 +612,9 @@ Databáze je licencována podle licence ODC Open Database License (ODbL). Zázna
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Zobrazuje smyčkované video Canvas jako pozadí přehrávače. Používá váš token Spotify, stejně jako texty písní Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Obal Apple Music&lt;/b&gt;&lt;br&gt;Zobrazuje animovaný obal alba přes obal přehrávače.&lt;br&gt;&lt;br&gt;&lt;b&gt;Videozáběry Yandex Music&lt;/b&gt;&lt;br&gt;Zobrazuje smyčkovaný videozáběr jako pozadí přehrávače. Účet není vyžadován, ale Yandex Music není dostupný ve všech zemích.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferovaný obal&lt;/b&gt;&lt;br&gt;Pokud je zapnuto více možností, použije se preferovaný obal, pokud jej skladba obsahuje. Animovaný obal se nezobrazuje, když přehrávač zobrazuje video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Prohlášení&lt;/b&gt;&lt;br&gt;Spotify Canvas používá neoficiální API Spotify s vaším účtem Spotify. Používejte s rozvahou.</string>
+  <string name="morphe_music_glass_action_buttons_title">Skleněná akční tlačítka</string>
+  <string name="morphe_music_glass_action_buttons_summary">Zobrazuje akční tlačítka přehrávače, jako je oblíbené a sdílet, ve skleněném stylu, aby zůstala čitelná přes animovaný obal</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Zobrazuje smyčkové video Canvas jako pozadí přehrávače. Využívá váš token Spotify, stejně jako texty písní Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Obal Apple Music&lt;/b&gt;&lt;br&gt;Zobrazuje animovaný obal alba přes obal přehrávače.&lt;br&gt;&lt;br&gt;&lt;b&gt;Video klipy Yandex Music&lt;/b&gt;&lt;br&gt;Zobrazuje smyčkový video klip jako pozadí přehrávače. Účet není vyžadován, ale Yandex Music není dostupný ve všech zemích.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferovaný obal&lt;/b&gt;&lt;br&gt;Pokud je zapnuto více možností, bude použit preferovaný obal, pokud jej skladba má. Animovaný obal se nezobrazuje, když přehrávač zobrazuje video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Skleněná akční tlačítka&lt;/b&gt;&lt;br&gt;Vykreslí akční tlačítka přehrávače, jako je oblíbené a sdílet, jako skleněné kapsle. Funguje s animovaným obalem i bez něj.&lt;br&gt;&lt;br&gt;&lt;b&gt;Upozornění&lt;/b&gt;&lt;br&gt;Spotify Canvas používá neoficiální Spotify API s vaším účtem Spotify. Používejte s rozvahou.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Pro tento soubor zařízení nejsou k dispozici texty písní.</string>
   <string name="morphe_music_lyrics_enabled_title">Používat texty od třetí strany</string>
@@ -869,7 +872,7 @@ Požadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_share_story_loading">Vytváření příběhu…</string>
   <string name="morphe_music_lyrics_share_story_failed">Nepodařilo se vytvořit příběh</string>
   <string name="morphe_music_lyrics_story_source_lyrics">Vizuály textu písní</string>
-  <string name="morphe_music_lyrics_share_source_line">Vygenerováno z %1$s</string>
+  <string name="morphe_music_lyrics_share_source_line">Vygenerováno z %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">Vygenerováno pomocí AI</string>
   <string name="morphe_music_lyrics_share_custom_color">Vlastní barva</string>
   <string name="morphe_music_lyrics_share_text_color">Barva textu písní</string>
@@ -946,7 +949,7 @@ Požadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Vlastní pozadí textu písní uloženo</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Oddělit panel a celou obrazovku</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Použít různé styly pozadí pro panel textu písní a celou obrazovku</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Použít různé barvy textu pro panel textu písní a celou obrazovku</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Použít jinou velikost textu a barvu pro panel s textem písní a celoobrazovkový režim</string>
   <string name="morphe_music_lyrics_surface_panel">Panel</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Celá obrazovka</string>
   <string name="morphe_music_lyrics_surface_pair_summary">Panel: %1$s · Celá obrazovka: %2$s</string>
@@ -955,8 +958,6 @@ Požadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dynamické (statické)</string>
   <string name="morphe_music_lyrics_panel_bg_off">Vypnuto (výchozí v aplikaci)</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both">Celá obrazovka &amp; panel</string>
-  <string name="morphe_music_lyrics_text_color_title">Barva textu textů</string>
-  <string name="morphe_music_lyrics_text_color_summary">Přizpůsobte si barvu textu textů pro panel a celou obrazovku</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Barva textu</string>
   <string name="morphe_music_lyrics_text_color_auto">Barva alba</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Jantarová</string>
@@ -966,28 +967,13 @@ Požadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_text_color_preset_5">Levandulová</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Teplá bílá</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Černá</string>
+  <string name="morphe_music_lyrics_duet_palette">Upravit barvy duetu</string>
   <string name="morphe_music_lyrics_duet_colors_title">Barvy vokálů u duetu</string>
-  <string name="morphe_music_lyrics_duet_colors_summary">Barevné označení zpěváků v duetech (řádky v1, v2, v3+ a společné)</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_title">Barevné rozlišení zpěváků v duetech</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_summary">Platí pouze v případě, že skladba má více zpěváků, aby sólo skladby si zachovaly normální barvy</string>
-  <string name="morphe_music_lyrics_duet_off">Vypnuto</string>
-  <string name="morphe_music_lyrics_duet_on">Zapnuto</string>
-  <string name="morphe_music_lyrics_duet_role_label">Zpěvák</string>
-  <string name="morphe_music_lyrics_duet_color_label">Barva</string>
-  <string name="morphe_music_lyrics_duet_role_v1">Zpěvák 1 (v1)</string>
-  <string name="morphe_music_lyrics_duet_role_v2">Zpěvák 2 (v2)</string>
-  <string name="morphe_music_lyrics_duet_role_v3">Zpěvák 3+ (v3+)</string>
-  <string name="morphe_music_lyrics_duet_role_group">Společně (v1000)</string>
-  <string name="morphe_music_lyrics_duet_preview_v1">První zpěvák s hlavní vokál</string>
-  <string name="morphe_music_lyrics_duet_preview_v2">Druhý zpěvák odpovídá</string>
-  <string name="morphe_music_lyrics_duet_preview_v3">Harmonická linka třetího zpěváka</string>
-  <string name="morphe_music_lyrics_duet_preview_group">Všichni zpívají společně</string>
-  <string name="morphe_music_lyrics_duet_swap">Prohodit barvy zpěváků v duetu</string>
-  <string name="morphe_music_lyrics_duet_swapped">Barvy Zpěváka 1 a Zpěváka 2 byly prohozeny</string>
-  <string name="morphe_music_lyrics_duet_restored">Výchozí pořadí zpěváků bylo obnoveno</string>
   <string name="morphe_music_lyrics_preview_line_active">Aktuální řádek textu</string>
   <string name="morphe_music_lyrics_preview_line_translation">Přeložený nebo sekundární řádek</string>
   <string name="morphe_music_lyrics_preview_line_next">Následující řádek textu</string>
+  <string name="morphe_music_lyrics_preview_line_background">Zpěv v pozadí</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">Překladový nebo sekundární řádek v pozadí</string>
   <string name="morphe_music_lyrics_mediasession_title">Zobrazovat texty MediaSession na zamykací obrazovce</string>
   <string name="morphe_music_lyrics_mediasession_summary">Zobrazuje aktuální řádek na zamykací obrazovce, v Android Auto a přes Bluetooth</string>
   <string name="morphe_music_lyrics_miniplayer_title">Zobrazovat texty v minipřehrávači</string>
@@ -1031,6 +1017,8 @@ Platí pro oba limity. Při hodnotě 1,75 se čtyři znaky plné šířky počí
   <string name="morphe_music_lyrics_mini_next_offset_ms_title">Časový posun Miniplayeru a MediaSession</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Posouvá čas, kdy se v miniplayeru a MediaSession zobrazí další řádek. Pokud se řádky zobrazují pozdě, například na obrazovce zámku, použijte zápornou hodnotu</string>
   <string name="morphe_settings_music_lyrics_metadata_title">Filtry</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">Použít filtr podobnosti LiteRT-LM</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">Také odstraní řádky a dekorace titulů, které odpovídají uloženým filtrům, pomocí staženého vestavěného modelu. Vlastní jména a stop-slova text chrání. Vyžaduje model pro AI vyhledávání; nelze zapnout, dokud není stažen.</string>
   <string name="morphe_music_lyrics_custom_regex_title">Regulární výraz metadat</string>
   <string name="morphe_music_lyrics_custom_regex_summary">Regulární výraz aplikovaný na názvy, interprety a alba před vyhledáváním textů písní a při vyhodnocování, zda dva názvy odpovídají. Ponechte prázdné, chcete-li obojí zakázat. Výchozí hodnota odstraňuje běžný balast, jako jsou „Official Video“, „Remaster“, „【插曲】“ a „- Topic“.</string>
   <string name="morphe_music_lyrics_text_filter_title">Regulární výraz pro filtr textů</string>
@@ -1043,8 +1031,9 @@ Platí pro oba limity. Při hodnotě 1,75 se čtyři znaky plné šířky počí
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Odebere tečky, čárky, dvojtečky a středníky na koncích řádků textu písně. Otazníky, vykřičníky, trojtečky, uvozovky a závorky jsou zachovány</string>
   <string name="morphe_music_lyrics_han_form_title">Konverze čínského písma</string>
   <string name="morphe_music_lyrics_han_form_summary">Pokud je zapnuto, následuje cílový jazyk překladu pro konverzi textů písní mezi zjednodušeným a tradičním písmem</string>
-  <string name="morphe_music_lyrics_text_size_title">Velikost textu</string>
-  <string name="morphe_music_lyrics_text_size_summary">Velikost textu písně</string>
+  <string name="morphe_music_lyrics_text_size_title">Velikost a barva textu</string>
+  <string name="morphe_music_lyrics_text_size_summary">Velikost a barva textu písní</string>
+  <string name="morphe_music_lyrics_text_size_section_label">Velikost textu</string>
   <string name="morphe_music_lyrics_offset_ms_title">Globální časový posun</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Synchronizované texty sledují přehrávání. Pokud se rozcházejí, upravte posun načasování. Posuňte synchronizované texty dopředu nebo dozadu. Použijte kladnou hodnotu, pokud texty předbíhají skladbu.</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Svižte vodorovně pro nastavení dočasného posunu
@@ -1128,11 +1117,12 @@ Texty pocházejí ze služeb třetích stran, které nejsou spojeny, nesponzorov
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Zástupné symboly: {task}, {language}, {title}, {artist}, {count}, {lines}. Neznámé zůstávají tak, jak byly napsány</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Nastavení uloženo, ale koncový bod AI zatím není použitelný</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Nastavení uloženo</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Uloženo do slotu %1$s</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Uloženo do slotu %s</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Nastavení obnoveno do výchozího stavu</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Základní URL musí začínat http:// nebo https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Nastavení je neúplné nebo zamítnuto poskytovatelem</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">Ověřování připojení…</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Gemini Nano není v tomto zařízení nainstalováno nebo není k dispozici</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: Připojeno! (%2$s)</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">Připojení selhalo: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">Otestovat připojení</string>
@@ -1218,7 +1208,7 @@ Zapnutím prolínání se tato nastavení změní automaticky. Po opuštění na
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">Chytrá kontrola hlasitosti</string>
   <string name="morphe_music_smart_loudness_ai_hint">Normalizuje hlasitost skladeb mezi tichými a hlasitými písněmi z menu přehrávače</string>
-  <string name="morphe_music_smart_loudness_summary">Do menu přehrávače přidá chytrou kontrolu hlasitosti pro změnu cílové hlasitosti. Nemá žádný efekt při streamování na reproduktor Sonos nebo při zakázané normalizaci hlasitosti</string>
+  <string name="morphe_music_smart_loudness_summary">Do menu přehrávače přidá funkci Inteligentní ovládání hlasitosti pro změnu cílové hlasitosti. Nemá žádný efekt při streamování do reproduktoru nebo při vypnuté normalizaci hlasitosti</string>
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">Cílová hlasitost</string>

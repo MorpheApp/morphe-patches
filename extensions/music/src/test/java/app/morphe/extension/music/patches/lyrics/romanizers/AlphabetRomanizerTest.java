@@ -58,7 +58,7 @@ public class AlphabetRomanizerTest {
     @Test
     public void romanizeDigraphFallbackToLetters() {
         Map<String, String> letters = Map.of("c", "see", "h", "hah");
-        // No "ch" digraph → each letter is read on its own
+        // No "ch" digraph -> each letter is read on its own
         AlphabetRomanizer r = new AlphabetRomanizer(latinScript(), letters, Map.of(), false);
         assertEquals("seehah", r.romanize("ch"));
     }
@@ -75,7 +75,7 @@ public class AlphabetRomanizerTest {
     public void romanizeMixedCaseWord() {
         Map<String, String> letters = Map.of("a", "ah", "b", "bee");
         AlphabetRomanizer r = new AlphabetRomanizer(latinScript(), letters, Map.of(), false);
-        // 'A' is uppercase → "Ah"; 'b' is lowercase → "bee"
+        // 'A' is uppercase -> "Ah"; 'b' is lowercase -> "bee"
         assertEquals("Ahbee", r.romanize("Ab"));
     }
 
@@ -101,7 +101,7 @@ public class AlphabetRomanizerTest {
         // The script contains all Latin letters, but only 'a' has a reading
         Map<String, String> letters = Map.of("a", "ah");
         AlphabetRomanizer r = new AlphabetRomanizer(latinScript(), letters, Map.of(), false);
-        // 'b' is in the script but not in the letters map → passes through as-is
+        // 'b' is in the script but not in the letters map -> passes through as-is
         assertEquals("b", r.romanize("b"));
         assertEquals("ah", r.romanize("a"));
     }
@@ -150,9 +150,9 @@ public class AlphabetRomanizerTest {
         Map<String, String> digraphs = Map.of("aa", "ahh");
         AlphabetRomanizer.Script script = c -> c == 'a' || c == 'ä';
         AlphabetRomanizer r = new AlphabetRomanizer(script, letters, digraphs, true);
-        // "aa" → digraph matches → "ahh"
+        // "aa" -> digraph matches -> "ahh"
         assertEquals("ahh", r.romanize("aa"));
-        // "aä" → 'ä' has a diaeresis, so pairsWith('ä') is false → no digraph → each char mapped
+        // "aä" -> 'ä' has a diaeresis, so pairsWith('ä') is false -> no digraph -> each char mapped
         assertEquals("ahah", r.romanize("aä"));
     }
 

@@ -241,20 +241,21 @@ Second \"item\" text"</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">음소거 시 일시정지</string>
   <string name="morphe_music_pause_when_muted_summary">시스템 볼륨이 음소거되면 재생을 일시정지하고, 볼륨을 높이면 다시 시작합니다</string>
-  <!-- interaction.sonos.sonosCastPatch -->
-  <string name="morphe_music_sonos_cast_title">Sonos 전송</string>
-  <string name="morphe_music_sonos_cast_summary">전송 버튼을 사용하여 Wi-Fi 네트워크의 Sonos 및 기타 UPnP 스피커로 스트리밍할 수도 있습니다</string>
-  <string name="morphe_music_sonos_cast_sheet_title">기기에 연결</string>
-  <string name="morphe_music_sonos_cast_searching">Wi-Fi 네트워크에서 스피커를 검색하는 중…</string>
-  <string name="morphe_music_sonos_cast_choose_speaker">Wi-Fi 네트워크에서 스피커를 선택하세요</string>
-  <string name="morphe_music_sonos_cast_casting_to">%s(으)로 캐스팅 중</string>
-  <string name="morphe_music_sonos_cast_connected">연결됨</string>
-  <string name="morphe_music_sonos_cast_disconnect">연결 해제</string>
-  <string name="morphe_music_sonos_cast_speakers_header">Wi-Fi 스피커</string>
-  <string name="morphe_music_sonos_cast_active">활성화됨</string>
-  <string name="morphe_music_sonos_cast_google_cast">Google Cast</string>
-  <string name="morphe_music_sonos_cast_google_cast_summary">Chromecast, Nest 및 Google TV 기기</string>
-  <string name="morphe_music_sonos_cast_connection_failed">%s(으)로 연결할 수 없습니다</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">캐스팅</string>
+  <string name="morphe_music_casting_summary">Cast 버튼을 사용하여 Cast 기기로 광고 없이 전송하거나, Wi-Fi 네트워크의 Sonos 및 기타 UPnP 스피커로 스트리밍할 수도 있습니다</string>
+  <string name="morphe_music_casting_sheet_title">기기에 연결</string>
+  <string name="morphe_music_casting_searching">Wi-Fi 네트워크에서 스피커를 찾는 중…</string>
+  <string name="morphe_music_casting_choose_speaker">Wi-Fi 네트워크에서 스피커를 선택하십시오</string>
+  <string name="morphe_music_casting_to">%s(으)로 전송 중</string>
+  <string name="morphe_music_casting_connected">연결됨</string>
+  <string name="morphe_music_casting_disconnect">연결 해제</string>
+  <string name="morphe_music_casting_speakers_header">Wi-Fi 스피커</string>
+  <string name="morphe_music_casting_active">활성화됨</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">Chromecast, Nest 및 Google TV 기기</string>
+  <string name="morphe_music_casting_cast_device">캐스트 기기, 광고 없음</string>
+  <string name="morphe_music_casting_connection_failed">%s에 연결할 수 없습니다</string>
   <!-- video.speed.playbackSpeedPatch -->
   <string name="morphe_music_playback_speed_title">재생 속도</string>
   <string name="morphe_music_playback_speed_summary">모든 트랙에 사용되는 속도입니다. 100%로 설정하면 팟캐스트 재생 속도와 같은 앱 속도가 사용됩니다</string>
@@ -611,7 +612,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;루프 형태의 Canvas 비디오를 플레이어 배경으로 표시합니다. Spotify 가사와 마찬가지로 Spotify 토큰을 사용합니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music 아트워크&lt;/b&gt;&lt;br&gt;플레이어 아트워크 위에 애니메이션 앨범 아트워크를 표시합니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music 비디오 샷&lt;/b&gt;&lt;br&gt;루프 형태의 비디오 샷을 플레이어 배경으로 표시합니다. 계정은 필요하지 않으나, Yandex Music은 모든 국가에서 이용 가능하지 않습니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;기본 아트워크&lt;/b&gt;&lt;br&gt;둘 이상 활성화된 경우, 곡에 해당 아트워크가 있을 때 기본 아트워크가 사용됩니다. 플레이어에서 비디오를 표시하는 동안에는 애니메이션 아트워크가 표시되지 않습니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;면책 조항&lt;/b&gt;&lt;br&gt;Spotify Canvas는 Spotify 계정을 통해 비공식 Spotify API를 사용합니다. 주의해서 사용하시기 바랍니다.</string>
+  <string name="morphe_music_glass_action_buttons_title">글래스 액션 버튼</string>
+  <string name="morphe_music_glass_action_buttons_summary">좋아요 및 공유와 같은 플레이어의 액션 버튼을 글래스 스타일로 표시하여 애니메이션 아트워크 위에서도 읽기 쉽게 유지합니다</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;루핑 Canvas 비디오를 플레이어 배경으로 표시합니다. Spotify 가사와 동일하게 Spotify 토큰을 사용합니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music 아트워크&lt;/b&gt;&lt;br&gt;플레이어 아트워크 위에 애니메이션 앨범 아트워크를 표시합니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music 비디오 샷&lt;/b&gt;&lt;br&gt;루핑 비디오 샷을 플레이어 배경으로 표시합니다. 계정은 필요하지 않지만, Yandex Music은 모든 국가에서 사용할 수 없습니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;기본 아트워크&lt;/b&gt;&lt;br&gt;두 개 이상이 활성화된 경우, 곡에 해당 아트워크가 있으면 기본 아트워크가 사용됩니다. 플레이어에 비디오가 표시되는 동안에는 애니메이션 아트워크가 표시되지 않습니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;글래스 액션 버튼&lt;/b&gt;&lt;br&gt;좋아요 및 공유와 같은 플레이어의 액션 버튼을 글래스 캡슐 형태로 그립니다. 애니메이션 아트워크의 유무와 관계없이 작동합니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;면책 조항&lt;/b&gt;&lt;br&gt;Spotify Canvas는 사용자의 Spotify 계정으로 비공식 Spotify API를 사용합니다. 주의하여 사용하십시오.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">이 기기 파일에서는 가사를 사용할 수 없습니다.</string>
   <string name="morphe_music_lyrics_enabled_title">서드파티 가사 사용하기</string>
@@ -871,7 +874,7 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_share_story_loading">스토리를 만드는 중…</string>
   <string name="morphe_music_lyrics_share_story_failed">스토리를 만들 수 없습니다</string>
   <string name="morphe_music_lyrics_story_source_lyrics">가사 이미지</string>
-  <string name="morphe_music_lyrics_share_source_line">%1$s에서 생성됨</string>
+  <string name="morphe_music_lyrics_share_source_line">%s에서 생성됨</string>
   <string name="morphe_music_lyrics_share_source_ai_line">AI에 의해 생성됨</string>
   <string name="morphe_music_lyrics_share_custom_color">사용자 정의 색상</string>
   <string name="morphe_music_lyrics_share_text_color">가사 텍스트 색상</string>
@@ -948,7 +951,7 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_panel_bg_photo_applied">사용자 지정 가사 배경 사진이 저장되었습니다</string>
   <string name="morphe_music_lyrics_appearance_separate_title">패널과 전체 화면 분리</string>
   <string name="morphe_music_lyrics_bg_separate_summary">가사 패널과 전체 화면에 서로 다른 배경 스타일 사용</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">가사 패널과 전체 화면에 서로 다른 텍스트 색상 사용</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">가사 패널과 전체 화면에 서로 다른 텍스트 크기 및 색상 사용</string>
   <string name="morphe_music_lyrics_surface_panel">패널</string>
   <string name="morphe_music_lyrics_surface_fullscreen">전체 화면</string>
   <string name="morphe_music_lyrics_surface_pair_summary">패널: %1$s · 전체 화면: %2$s</string>
@@ -957,8 +960,6 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic_static">다이내믹 (정적)</string>
   <string name="morphe_music_lyrics_panel_bg_off">끔 (앱 기본값)</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both">전체 화면 &amp; 패널</string>
-  <string name="morphe_music_lyrics_text_color_title">가사 텍스트 색상</string>
-  <string name="morphe_music_lyrics_text_color_summary">패널 및 전체 화면의 가사 텍스트 색상을 사용자 지정하세요</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">텍스트 색상</string>
   <string name="morphe_music_lyrics_text_color_auto">앨범 색상</string>
   <string name="morphe_music_lyrics_text_color_preset_1">앰버</string>
@@ -968,28 +969,13 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_text_color_preset_5">라벤더</string>
   <string name="morphe_music_lyrics_text_color_preset_6">웜 화이트</string>
   <string name="morphe_music_lyrics_text_color_preset_7">검정</string>
+  <string name="morphe_music_lyrics_duet_palette">듀엣 색상 편집</string>
   <string name="morphe_music_lyrics_duet_colors_title">듀엣 보컬 색상</string>
-  <string name="morphe_music_lyrics_duet_colors_summary">듀엣 트랙의 가수별로 색상 지정 (v1, v2, v3+ 및 함께 부르는 구간)</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_title">듀엣 가수 색상 지정</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_summary">여러 가수가 있는 곡에만 적용되며, 솔로 트랙은 기본 색상을 유지합니다</string>
-  <string name="morphe_music_lyrics_duet_off">사용 안함</string>
-  <string name="morphe_music_lyrics_duet_on">켜짐</string>
-  <string name="morphe_music_lyrics_duet_role_label">가수</string>
-  <string name="morphe_music_lyrics_duet_color_label">컬러</string>
-  <string name="morphe_music_lyrics_duet_role_v1">가수 1 (v1)</string>
-  <string name="morphe_music_lyrics_duet_role_v2">가수 2 (v2)</string>
-  <string name="morphe_music_lyrics_duet_role_v3">가수 3+ (v3+)</string>
-  <string name="morphe_music_lyrics_duet_role_group">함께 (v1000)</string>
-  <string name="morphe_music_lyrics_duet_preview_v1">첫 번째 가수의 리드 보컬</string>
-  <string name="morphe_music_lyrics_duet_preview_v2">두 번째 가수의 응답</string>
-  <string name="morphe_music_lyrics_duet_preview_v3">세 번째 가수의 하모니 라인</string>
-  <string name="morphe_music_lyrics_duet_preview_group">모두 함께 노래함</string>
-  <string name="morphe_music_lyrics_duet_swap">듀엣 가수 색상 변경</string>
-  <string name="morphe_music_lyrics_duet_swapped">가수 1과 가수 2의 색상을 변경했습니다</string>
-  <string name="morphe_music_lyrics_duet_restored">기본 가수 순서로 복구되었습니다</string>
   <string name="morphe_music_lyrics_preview_line_active">현재 가사 줄</string>
   <string name="morphe_music_lyrics_preview_line_translation">번역 또는 보조 줄</string>
   <string name="morphe_music_lyrics_preview_line_next">다음 가사 줄</string>
+  <string name="morphe_music_lyrics_preview_line_background">백그라운드 보컬</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">백그라운드 번역 또는 보조 라인</string>
   <string name="morphe_music_lyrics_mediasession_title">잠금 화면에 MediaSession 가사 표시하기</string>
   <string name="morphe_music_lyrics_mediasession_summary">잠금 화면, Android Auto 및 블루투스에서 현재 재생 중인 가사를 표시합니다</string>
   <string name="morphe_music_lyrics_miniplayer_title">미니 플레이어 가사 표시하기</string>
@@ -1033,6 +1019,8 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_title">미니 플레이어 및 MediaSession 타이밍 오프셋</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">미니 플레이어와 MediaSession에서 다음 가사 줄이 표시되는 시점을 조정합니다. 예를 들어 잠금 화면에서 가사가 늦게 표시된다면 음수 값을 사용하세요</string>
   <string name="morphe_settings_music_lyrics_metadata_title">필터</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">LiteRT-LM 유사성 필터 사용</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">다운로드된 온디바이스 임베딩 모델을 사용하여 저장된 필터와 일치하는 라인 및 제목 장식을 제거합니다. 고유 명사와 불용어만 텍스트를 보호합니다. AI 검색 모델이 필요하며, 다운로드 전까지는 켤 수 없습니다.</string>
   <string name="morphe_music_lyrics_custom_regex_title">메타데이터 정규식</string>
   <string name="morphe_music_lyrics_custom_regex_summary">가사를 검색하기 전과 두 제목이 일치하는지 판단할 때 제목, 아티스트, 앨범에 적용할 정규식입니다. 비워 두면 두 기능 모두 비활성화됩니다. 기본값은 \'Official Video\', \'Remaster\', \'【插曲】\', \'- Topic\'과 같은 불필요한 문구를 제거합니다</string>
   <string name="morphe_music_lyrics_text_filter_title">가사 필터 정규식</string>
@@ -1045,8 +1033,9 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">가사 줄 끝에 있는 마침표, 쉼표, 콜론 및 세미콜론을 제거합니다. 물음표, 느낌표, 말줄임표, 따옴표 및 괄호는 유지됩니다</string>
   <string name="morphe_music_lyrics_han_form_title">중국어 간체/번체 변환</string>
   <string name="morphe_music_lyrics_han_form_summary">이 기능을 활성화하면 번역 대상 언어에 맞춰 가사를 중국어 간체 또는 번체로 변환합니다</string>
-  <string name="morphe_music_lyrics_text_size_title">텍스트 크기</string>
-  <string name="morphe_music_lyrics_text_size_summary">가사 텍스트 크기</string>
+  <string name="morphe_music_lyrics_text_size_title">텍스트 크기 및 색상</string>
+  <string name="morphe_music_lyrics_text_size_summary">가사 텍스트의 크기 및 색상</string>
+  <string name="morphe_music_lyrics_text_size_section_label">텍스트 크기</string>
   <string name="morphe_music_lyrics_offset_ms_title">전역 타이밍 오프셋</string>
   <string name="morphe_music_lyrics_offset_ms_summary">싱크된 가사는 재생에 맞춰 따라갑니다. 가사가 음악과 어긋나는 경우 타이밍 오프셋을 조정하세요. 싱크된 가사를 앞으로 또는 뒤로 이동할 수 있습니다. 가사가 노래보다 앞서 나오는 경우에는 양수 값을 사용하세요</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"가로로 스와이프하여 임시 오프셋 설정
@@ -1130,11 +1119,12 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">자리 표시자: {task}, {language}, {title}, {artist}, {count}, {lines}. 알 수 없는 항목은 입력한 그대로 유지됩니다</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">설정이 저장되었지만, 아직 AI 엔드포인트를 사용할 수 없습니다</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">설정이 저장되었습니다</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">%1$s 슬롯에 저장되었습니다</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">%s 슬롯에 저장됨</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">설정을 기본값으로 초기화하였습니다</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">기본 URL은 http:// 또는 https://로 시작해야 합니다</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">설정이 불완전하거나 제공자가 설정을 거부하였습니다</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">연결 유효성을 검사하는 중…</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">이 기기에 Gemini Nano가 설치되어 있지 않거나 사용할 수 없습니다</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: 연결됨! (%2$s)</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">연결 실패: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">연결 테스트</string>
@@ -1220,7 +1210,7 @@ LOGIN_INFO"</string>
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">스마트 라우드니스 제어</string>
   <string name="morphe_music_smart_loudness_ai_hint">플레이어 메뉴에서 조용한 곡과 시끄러운 곡의 트랙 볼륨을 정규화합니다</string>
-  <string name="morphe_music_smart_loudness_summary">플레이어 메뉴에 스마트 라우드니스 제어를 추가하여 라우드니스 목표값을 변경합니다. Sonos 스피커로 스트리밍하거나 라우드니스 정규화가 비활성화된 경우에는 효과가 없습니다</string>
+  <string name="morphe_music_smart_loudness_summary">플레이어 메뉴에 스마트 라우드니스 제어를 추가하여 라우드니스 목표를 변경합니다. 스피커로 스트리밍하거나 라우드니스 정규화가 비활성화된 상태에서는 효과가 없습니다</string>
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">라우드니스 목표값</string>

@@ -119,7 +119,7 @@ Wyeksportuj ustawienia do pliku, aby zapisać je wszystkie, lub skopiuj bez najw
   <!-- Card that opens when a contributor is tapped, with what they committed in the period picked -->
   <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
   <string name="morphe_settings_about_contributor_commits_one">+%s commit</string>
-  <string name="morphe_settings_about_contributor_commits">+%s commitów</string>
+  <string name="morphe_settings_about_contributor_commits">Commity: +%s</string>
   <string name="morphe_settings_about_contributor_profile">Profil GitHub</string>
   <!-- People who donate to Morphe -->
   <string name="morphe_settings_about_supporters">Wspierający</string>
@@ -325,9 +325,9 @@ Jeśli zależy Ci na stabilności, &lt;b&gt;odinstaluj&lt;/b&gt; obecną aplikac
   <string name="morphe_settings_ai_search_delete_message">Zwolni %s. Jeśli ponownie wybierzesz Gemma Embeddings, pobierze się ono ponownie przez Wi-Fi.</string>
   <string name="morphe_settings_ai_search_delete_confirm">Usuń</string>
   <string name="morphe_settings_ai_search_delete_keep">Zachowaj</string>
-  <string name="morphe_settings_assistant_downloading">Przygotowywanie Gemini… %d%%</string>
+  <string name="morphe_settings_assistant_downloading">Przygotowywanie Gemini… %s%%</string>
   <string name="morphe_settings_assistant_downloading_starting">Przygotowywanie Gemini…</string>
-  <string name="morphe_settings_assistant_looking">Przeszukiwanie: %1$s…</string>
+  <string name="morphe_settings_assistant_looking">Przeszukiwanie: %s…</string>
   <string name="morphe_settings_assistant_unavailable">Inteligentne odpowiedzi wymagają telefonu z Gemini Nano. Zamiast tego używane jest zwykłe wyszukiwanie</string>
   <string name="morphe_settings_assistant_unavailable_download">Ten telefon nie ma Gemini Nano. Pobierz wyszukiwanie AI, aby znajdować ustawienia po znaczeniu, lub nadal korzystaj z wyszukiwania słów</string>
   <string name="morphe_settings_assistant_model_failed">Nie udało się uruchomić wyszukiwania AI na tym telefonie. Zamiast tego używane jest wyszukiwanie słów</string>
@@ -336,17 +336,17 @@ Jeśli zależy Ci na stabilności, &lt;b&gt;odinstaluj&lt;/b&gt; obecną aplikac
   <string name="morphe_settings_assistant_model_download_message">Wyszukiwanie AI znajduje ustawienia na podstawie znaczenia, a nie tylko wpisanych słów. Pobiera jednorazowo %s i działa na telefonie, więc wprowadzany tekst nigdy go nie opuszcza.</string>
   <string name="morphe_settings_assistant_model_download_confirm">Pobierz</string>
   <string name="morphe_settings_assistant_model_cancel">Anuluj pobieranie</string>
-  <string name="morphe_settings_assistant_model_downloading">Pobieranie wyszukiwania AI… %d%%</string>
+  <string name="morphe_settings_assistant_model_downloading">Pobieranie wyszukiwania AI… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Sprawdzanie pobranych plików…</string>
   <string name="morphe_settings_assistant_model_loading">Uruchamianie wyszukiwania AI…</string>
-  <string name="morphe_settings_assistant_model_indexing">Przygotowywanie wyszukiwania AI… %d%%</string>
+  <string name="morphe_settings_assistant_model_indexing">Przygotowywanie wyszukiwania AI… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Pobieranie nie powiodło się. Sprawdź połączenie i spróbuj ponownie.</string>
   <string name="morphe_settings_assistant_model_no_space">Za mało miejsca. Pobieranie wymaga %s wolnej pamięci.</string>
   <string name="morphe_settings_assistant_no_match">Morphe jeszcze tego nie potrafi</string>
   <string name="morphe_settings_assistant_reason_match">Pasuje do \"%s\"</string>
-  <string name="morphe_settings_assistant_linked_reason">Wspomniane przez \"%1$s\" powyżej</string>
+  <string name="morphe_settings_assistant_linked_reason">Wspomniane przez \"%s\" powyżej</string>
   <string name="morphe_settings_assistant_more">Inne ustawienia, które mogą pomóc</string>
-  <string name="morphe_settings_assistant_builtin_header">W ustawieniach aplikacji %1$s</string>
-  <string name="morphe_settings_assistant_builtin_help">Dotknij, aby otworzyć ustawienia aplikacji %1$s, a następnie podążaj za ścieżką.</string>
+  <string name="morphe_settings_assistant_builtin_header">W ustawieniach aplikacji %s</string>
+  <string name="morphe_settings_assistant_builtin_help">Dotknij, aby otworzyć ustawienia aplikacji %s, a następnie podążaj za ścieżką.</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, otwórz ustawienia aplikacji %2$s</string>
 </resources>

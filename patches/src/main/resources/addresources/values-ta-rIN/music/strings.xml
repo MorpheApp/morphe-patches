@@ -85,20 +85,21 @@ Second \"item\" text"</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">முடக்கப்படும்போது நிறுத்து</string>
   <string name="morphe_music_pause_when_muted_summary">சிஸ்டம் வால்யூம் முடக்கப்படும்போது ஒலியீர்ப்பை நிறுத்தும் மற்றும் வால்யூம் உயர்த்தப்படும்போது மீண்டும் தொடங்கும்</string>
-  <!-- interaction.sonos.sonosCastPatch -->
-  <string name="morphe_music_sonos_cast_title">Sonos காஸ்ட்</string>
-  <string name="morphe_music_sonos_cast_summary">Cast பொத்தானைப் பயன்படுத்தி உங்கள் Wi-Fi நெட்வொர்க்கில் உள்ள Sonos மற்றும் பிற UPnP ஸ்பீக்கர்களுக்கு ஸ்ட்ரீம் செய்யலாம்</string>
-  <string name="morphe_music_sonos_cast_sheet_title">ஒரு சாதனத்துடன் இணைக்கவும்</string>
-  <string name="morphe_music_sonos_cast_searching">உங்கள் Wi-Fi நெட்வொர்க்கில் ஸ்பீக்கர்களுக்காகத் தேடுகிறது…</string>
-  <string name="morphe_music_sonos_cast_choose_speaker">உங்கள் Wi-Fi நெட்வொர்க்கில் ஒரு ஸ்பீக்கரைத் தேர்ந்தெடுக்கவும்</string>
-  <string name="morphe_music_sonos_cast_casting_to">%s-க்கு कास्ट செய்கிறது</string>
-  <string name="morphe_music_sonos_cast_connected">இணைக்கப்பட்டது</string>
-  <string name="morphe_music_sonos_cast_disconnect">இணைப்பைத் துண்டி</string>
-  <string name="morphe_music_sonos_cast_speakers_header">Wi-Fi-யில் உள்ள ஸ்பீக்கர்கள்</string>
-  <string name="morphe_music_sonos_cast_active">செயலில் உள்ளது</string>
-  <string name="morphe_music_sonos_cast_google_cast">Google Cast</string>
-  <string name="morphe_music_sonos_cast_google_cast_summary">Chromecast, Nest மற்றும் Google TV சாதனங்கள்</string>
-  <string name="morphe_music_sonos_cast_connection_failed">%s உடன் இணைக்க முடியவில்லை</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">காஸ்டிங்</string>
+  <string name="morphe_music_casting_summary">Cast பொத்தானைப் பயன்படுத்தி விளம்பரங்கள் இல்லாமல் Cast சாதனங்களுக்கு அனுப்பலாம், மேலும் உங்கள் Wi-Fi நெட்வொர்க்கில் உள்ள Sonos மற்றும் பிற UPnP ஸ்பீக்கர்களுக்கு ஸ்ட்ரீம் செய்யலாம்</string>
+  <string name="morphe_music_casting_sheet_title">ஒரு சாதனத்துடன் இணைக்கவும்</string>
+  <string name="morphe_music_casting_searching">உங்கள் Wi-Fi நெட்வொர்க்கில் ஸ்பீக்கர்களுக்காகத் தேடுகிறது…</string>
+  <string name="morphe_music_casting_choose_speaker">உங்கள் Wi-Fi நெட்வொர்க்கில் ஒரு ஸ்பீக்கரைத் தேர்ந்தெடுக்கவும்</string>
+  <string name="morphe_music_casting_to">%s-க்கு அனுப்பப்படுகிறது</string>
+  <string name="morphe_music_casting_connected">இணைக்கப்பட்டது</string>
+  <string name="morphe_music_casting_disconnect">இணைப்பைத் துண்டிக்கவும்</string>
+  <string name="morphe_music_casting_speakers_header">Wi-Fi-யில் உள்ள ஸ்பீக்கர்கள்</string>
+  <string name="morphe_music_casting_active">செயலில் உள்ளது</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">Chromecast, Nest மற்றும் Google TV சாதனங்கள்</string>
+  <string name="morphe_music_casting_cast_device">காஸ்ட் சாதனம், விளம்பரங்கள் இல்லை</string>
+  <string name="morphe_music_casting_connection_failed">%s உடன் இணைக்க முடியவில்லை</string>
   <!-- video.speed.playbackSpeedPatch -->
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">வீடியோ இயங்கும்போது பிளேயர் மெனுவில் வீடியோ எஃபெக்டைச் சேர்க்கிறது</string>
@@ -336,7 +337,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;லூப்பிங் (looping) Canvas வீடியோவை பிளேயர் பின்னணியாகக் காட்டுகிறது. Spotify பாடல் வரிகளைப் போலவே, இது உங்கள் Spotify டோக்கனைப் பயன்படுத்துகிறது.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;பிளேயர் artwork-க்கு மேல் அனிமேட்டட் ஆல்பம் artwork-ஐக் காட்டுகிறது.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;லூப்பிங் வீடியோ ஷாட்டை பிளேயர் பின்னணியாகக் காட்டுகிறது. இதற்கு கணக்கு தேவையில்லை, ஆனால் Yandex Music அனைத்து நாடுகளிலும் கிடைக்கவில்லை.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferred artwork&lt;/b&gt;&lt;br&gt;ஒன்றுக்கும் மேற்பட்டவை செயல்படுத்தப்பட்டிருந்தால், பாடலில் அது இருக்கும்போது விருப்பமான artwork பயன்படுத்தப்படும். பிளேயர் வீடியோவைக் காட்டும்போது அனிமேட்டட் artwork காட்டப்படாது.&lt;br&gt;&lt;br&gt;&lt;b&gt;Disclaimer&lt;/b&gt;&lt;br&gt;Spotify Canvas உங்கள் Spotify கணக்குடன் அதிகாரப்பூர்வமற்ற Spotify API-ஐப் பயன்படுத்துகிறது. இதை எச்சரிக்கையுடன் பயன்படுத்தவும்.</string>
+  <string name="morphe_music_glass_action_buttons_title">கண்ணாடி வடிவ செயல் பொத்தான்கள்</string>
+  <string name="morphe_music_glass_action_buttons_summary">பிடித்தவை மற்றும் பகிர்வு போன்ற பிளேயரின் செயல் பொத்தான்களை கண்ணாடி வடிவத்தில் காண்பிக்கும், இதனால் அவை அனிமேட்டட் கலைப்படைப்புகளின் மீதும் தெளிவாகத் தெரியும்</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;லூப்பிங் கேன்வாஸ் வீடியோவை பிளேயர் பின்னணியாகக் காண்பிக்கும். Spotify பாடல் வரிகளைப் போலவே, இது உங்கள் Spotify டோக்கனைப் பயன்படுத்துகிறது.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;பிளேயர் கலைப்படைப்பின் மேல் அனிமேட்டட் ஆல்பம் கலைப்படைப்பைக் காண்பிக்கும்.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;லூப்பிங் வீடியோ ஷாட்டை பிளேயர் பின்னணியாகக் காண்பிக்கும். கணக்கு தேவையில்லை, ஆனால் Yandex Music அனைத்து நாடுகளிலும் கிடைக்கவில்லை.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferred artwork&lt;/b&gt;&lt;br&gt;ஒன்றுக்கு மேற்பட்டவை செயல்படுத்தப்பட்டிருந்தால், பாடலில் அது இருக்கும்போது விருப்பமான கலைப்படைப்பு பயன்படுத்தப்படும். பிளேயர் வீடியோவைக் காண்பிக்கும் போது அனிமேட்டட் கலைப்படைப்பு காட்டப்படாது.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glass action buttons&lt;/b&gt;&lt;br&gt;பிடித்தவை மற்றும் பகிர்வு போன்ற பிளேயரின் செயல் பொத்தான்களை கண்ணாடிแคப்சூல்களாக வரையும். இது அனிமேட்டட் கலைப்படைப்பு இருந்தாலும் இல்லாவிட்டாலும் செயல்படும்.&lt;br&gt;&lt;br&gt;&lt;b&gt;Disclaimer&lt;/b&gt;&lt;br&gt;Spotify Canvas உங்கள் Spotify கணக்குடன் அதிகாரப்பூர்வமற்ற Spotify API-ஐப் பயன்படுத்துகிறது. எச்சரிக்கையுடன் பயன்படுத்தவும்.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">இந்த சாதனக் கோப்பிற்கு பாடல் வரிகள் கிடைக்கவில்லை.</string>
   <string name="morphe_music_lyrics_section_font_animation_title">எழுத்துரு மற்றும் அனிமேஷன்</string>
@@ -533,7 +536,7 @@ Spotify கணக்கை இந்த வழியில் பயன்பட
   <string name="morphe_music_lyrics_share_story_loading">கதை உருவாக்கப்படுகிறது…</string>
   <string name="morphe_music_lyrics_share_story_failed">கதையை உருவாக்க முடியவில்லை</string>
   <string name="morphe_music_lyrics_story_source_lyrics">பாடல்களின் உருவகப் படங்கள்</string>
-  <string name="morphe_music_lyrics_share_source_line">%1$s-லிருந்து உருவாக்கப்பட்டது</string>
+  <string name="morphe_music_lyrics_share_source_line">%s-லிருந்து உருவாக்கப்பட்டது</string>
   <string name="morphe_music_lyrics_share_source_ai_line">AI-ஆல் உருவாக்கப்பட்டது</string>
   <string name="morphe_music_lyrics_share_custom_color">தனிப்பயன் நிறம்</string>
   <string name="morphe_music_lyrics_share_text_color">பாடல்களின் உரை நிறம்</string>
@@ -596,7 +599,7 @@ Spotify கணக்கை இந்த வழியில் பயன்பட
   <string name="morphe_music_lyrics_panel_bg_photo_applied">தனிப்பயன் பாடல் வரிகள் பின்னணிப் புகைப்படம் சேமிக்கப்பட்டது</string>
   <string name="morphe_music_lyrics_appearance_separate_title">பேனல் மற்றும் முழுத்திரை தனித்தனியாக</string>
   <string name="morphe_music_lyrics_bg_separate_summary">பாடல் வரிகள் பேனல் மற்றும் முழுத்திரைக்கு வெவ்வேறு பின்னணி பாணிகளைப் பயன்படுத்தவும்</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">பாடல் வரிகள் பேனல் மற்றும் முழுத்திரைக்கு வெவ்வேறு உரை வண்ணங்களைப் பயன்படுத்தவும்</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">பாடல்கள் பலகம் மற்றும் முழுத் திரைக்கு வெவ்வேறு உரை அளவு மற்றும் நிறத்தைப் பயன்படுத்தவும்</string>
   <string name="morphe_music_lyrics_surface_panel">பேனல்</string>
   <string name="morphe_music_lyrics_surface_fullscreen">முழுத்திரை</string>
   <string name="morphe_music_lyrics_surface_pair_summary">பேனல்: %1$s · முழுத்திரை: %2$s</string>
@@ -605,8 +608,6 @@ Spotify கணக்கை இந்த வழியில் பயன்பட
   <string name="morphe_music_lyrics_panel_bg_dynamic_static">டைனமிக் (ஸ்டேடிக்)</string>
   <string name="morphe_music_lyrics_panel_bg_off">ஆஃப் (ஆப் டீஃபால்ட்)</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both">முழுத்திரை &amp; பேனல்</string>
-  <string name="morphe_music_lyrics_text_color_title">பாடல் வரிகளின் உரை நிறம்</string>
-  <string name="morphe_music_lyrics_text_color_summary">பேனல் மற்றும் முழுத்திரைக்கு பாடல் வரிகளின் உரை நிறத்தைத் தனிப்பயனாக்கவும்</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">உரை நிறம்</string>
   <string name="morphe_music_lyrics_text_color_auto">ஆல்பம் நிறம்</string>
   <string name="morphe_music_lyrics_text_color_preset_1">ஆம்பர்</string>
@@ -616,28 +617,13 @@ Spotify கணக்கை இந்த வழியில் பயன்பட
   <string name="morphe_music_lyrics_text_color_preset_5">லாவெண்டர்</string>
   <string name="morphe_music_lyrics_text_color_preset_6">வெதுவெதுப்பான வெள்ளை</string>
   <string name="morphe_music_lyrics_text_color_preset_7">கருப்பு</string>
+  <string name="morphe_music_lyrics_duet_palette">டூயட் நிறங்களைத் தொகுக்கவும்</string>
   <string name="morphe_music_lyrics_duet_colors_title">டூயட் குரல் நிறங்கள்</string>
-  <string name="morphe_music_lyrics_duet_colors_summary">டூயட் பாடல்களில் பாடகர்களுக்கு நிறக் குறியீடுகளை வழங்கவும் (v1, v2, v3+, மற்றும் இணைந்து பாடும் வரிகள்)</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_title">டூயட் பாடகர்களுக்கு நிறக் குறியீடு வழங்கவும்</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_summary">ஒரு பாடலில் பல பாடகர்கள் இருக்கும்போது மட்டுமே இது பொருந்தும், எனவே தனிப்பாடல்கள் சாதாரண நிறங்களையே கொண்டிருக்கும்</string>
-  <string name="morphe_music_lyrics_duet_off">ஆஃப்</string>
-  <string name="morphe_music_lyrics_duet_on">ஆன்</string>
-  <string name="morphe_music_lyrics_duet_role_label">பாடகர்</string>
-  <string name="morphe_music_lyrics_duet_color_label">நிறம்</string>
-  <string name="morphe_music_lyrics_duet_role_v1">பாடகர் 1 (v1)</string>
-  <string name="morphe_music_lyrics_duet_role_v2">பாடகர் 2 (v2)</string>
-  <string name="morphe_music_lyrics_duet_role_v3">பாடகர் 3+ (v3+)</string>
-  <string name="morphe_music_lyrics_duet_role_group">ஒன்றாக (v1000)</string>
-  <string name="morphe_music_lyrics_duet_preview_v1">முதல் பாடகர் முதன்மை குரலில்</string>
-  <string name="morphe_music_lyrics_duet_preview_v2">இரண்டாம் பாடகர் பதிலளிப்பதாக</string>
-  <string name="morphe_music_lyrics_duet_preview_v3">மூன்றாவது பாடகரின் ஹார்மனி வரி</string>
-  <string name="morphe_music_lyrics_duet_preview_group">அனைவரும் இணைந்து பாடுகிறார்கள்</string>
-  <string name="morphe_music_lyrics_duet_swap">டூயட் பாடகர்களின் வண்ணங்களை மாற்றவும்</string>
-  <string name="morphe_music_lyrics_duet_swapped">பாடகர் 1 மற்றும் பாடகர் 2 வண்ணங்கள் மாற்றப்பட்டன</string>
-  <string name="morphe_music_lyrics_duet_restored">இயல்புநிலை பாடகர் வரிசை மீட்டெடுக்கப்பட்டது</string>
   <string name="morphe_music_lyrics_preview_line_active">தற்போதைய பாடல் வரி</string>
   <string name="morphe_music_lyrics_preview_line_translation">மொழிபெயர்க்கப்பட்ட அல்லது இரண்டாம் நிலை வரி</string>
   <string name="morphe_music_lyrics_preview_line_next">வரவிருக்கும் பாடல் வரி</string>
+  <string name="morphe_music_lyrics_preview_line_background">பின்னணி குரல்</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">பின்னணி மொழிபெயர்ப்பு அல்லது இரண்டாம் நிலை வரி</string>
   <string name="morphe_music_lyrics_mediasession_summary">லாக் ஸ்கிரீன், Android Auto மற்றும் ப்ளூடூத்தில் தற்போதைய வரியைக் காட்டுகிறது</string>
   <string name="morphe_music_lyrics_player_live_title">பாடல் தலைப்பிற்கு கீழே நேரடி வரிகளைக் காட்டு</string>
   <string name="morphe_music_lyrics_player_live_summary">பாடல் தலைப்பு மற்றும் கலைஞருக்கு கீழே ஒத்திசைக்கப்பட்ட ஒற்றை வரி காரோக்கி முன்னோட்டத்தைக் காட்டுகிறது. செயலில் உள்ள மொழிபெயர்ப்பை மட்டும், ரோமானைசேஷனை மட்டும் அல்லது இரட்டை பயன்முறையைப் பின்பற்றுகிறது</string>
@@ -654,10 +640,15 @@ Spotify கணக்கை இந்த வழியில் பயன்பட
   <string name="morphe_music_lyrics_player_live_gap_outro_2">பாடல் வரிகளின் முடிவு</string>
   <string name="morphe_music_lyrics_player_live_gap_outro_3">இசைக்கருவி முடிவு</string>
   <string name="morphe_music_lyrics_player_live_gap_outro_4">முடிவு</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">LiteRT-LM ஒற்றுமை வடிகட்டியைப் பயன்படுத்தவும்</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">பதிவிறக்கம் செய்யப்பட்ட சாதன உட்பொதிவு மாதிரியைப் பயன்படுத்தி, நீங்கள் சேமித்த வடிகட்டிகளுடன் பொருந்தும் வரிகள் மற்றும் தலைப்பு அலங்காரங்களையும் இது நீக்குகிறது. முறையான பெயர்ச்சொற்கள் மற்றும் நிறுத்த சொற்கள் மட்டுமே உரையைப் பாதுகாக்கும். இதற்கு AI தேடல் மாதிரி தேவை; அது பதிவிறக்கம் செய்யப்படும் வரை இதை இயக்க முடியாது.</string>
   <string name="morphe_music_lyrics_force_capitalize_title">உரை இயல்படுத்தல்</string>
   <string name="morphe_music_lyrics_force_capitalize_summary">பாடல் வரிகளின் பெரிய எழுத்துகளை இயல்பாக்குகிறது: ஒவ்வொரு வரியின் முதல் எழுத்து, \"I\" பிரதிபெயர் மற்றும் பொதுவான லத்தீன், சிரிலிக் மற்றும் கிரேக்க சுருக்கங்கள், அதே நேரத்தில் i.e./e.g./т.д./π.χ. ஆகியவற்றை சிறிய எழுத்துகளாக வைத்துக்கொண்டு, வேண்டுமென்றே கலப்பு-பெரிய எழுத்துகளாக உள்ள வார்த்தைகளை மாற்றாமல் அப்படியே விட்டுவிடும்</string>
   <string name="morphe_music_lyrics_han_form_title">சீன வடிவ மாற்றம்</string>
   <string name="morphe_music_lyrics_han_form_summary">இதை ஆன் செய்யும் போது, பாடல்களை எளிய மற்றும் பாரம்பரிய எழுத்துக்களுக்கு இடையே மாற்ற உங்கள் மொழிபெயர்ப்பு இலக்கு மொழியைப் பின்பற்றுகிறது</string>
+  <string name="morphe_music_lyrics_text_size_title">உரை அளவு மற்றும் நிறம்</string>
+  <string name="morphe_music_lyrics_text_size_summary">பாடல்களின் உரையின் அளவு மற்றும் நிறம்</string>
+  <string name="morphe_music_lyrics_text_size_section_label">உரை அளவு</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"தற்காலிக ஆஃப்செட்டை அமைக்க கிடைமட்டமாக ஸ்வைப் செய்யவும்
 SponsorBlock பகுதியை பதிவு செய்ய கீழே இருமுறை தட்டுங்கள்"</string>
   <!-- Shown under the lyrics. The placeholder is a service name such as LRCLIB. -->
@@ -700,8 +691,9 @@ SponsorBlock பகுதியை பதிவு செய்ய கீழே 
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Placeholders: {task}, {language}, {title}, {artist}, {count}, {lines}. தெரியாதவை தட்டச்சு செய்யப்பட்டவாறே விடப்படும்</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">அமைப்புகள் சேமிக்கப்பட்டன, ஆனால் AI எண்ட் பாயிண்ட் இன்னும் பயன்படுத்தக்கூடியதாக இல்லை</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">அமைப்புகள் சேமிக்கப்பட்டன</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">%1$s ஸ்லாட்டில் சேமிக்கப்பட்டது</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">%s ஸ்லாட்டில் சேமிக்கப்பட்டது</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">அமைப்புகள் முழுமையற்றவை அல்லது வழங்குநரால் நிராகரிக்கப்பட்டன</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Gemini Nano இந்த சாதனத்தில் நிறுவப்படவில்லை அல்லது கிடைக்கவில்லை</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: இணைக்கப்பட்டது! (%2$s)</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">இணைப்பு தோல்வியுற்றது: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">இணைப்பைச் சோதிக்கவும்</string>
@@ -777,7 +769,7 @@ Crossfade-ஐ ஆன் செய்வது இந்த அமைப்பு
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">ஸ்மார்ட் சத்தக் கட்டுப்பாடு</string>
   <string name="morphe_music_smart_loudness_ai_hint">இயக்கிகள் மெனுவிலிருந்து மெதுவான மற்றும் உரத்த பாடல்களின் ஒலியளவை சீராக்குகிறது</string>
-  <string name="morphe_music_smart_loudness_summary">சத்தத்தின் இலக்கை மாற்ற பிளேயர் மெனுவில் ஸ்மார்ட் சத்தக் கட்டுப்பாட்டைச் சேர்க்கிறது. Sonos ஸ்பீக்கருக்கு ஸ்ட்ரீமிங் செய்யும்போது அல்லது சத்த இயல்பாக்கம் முடக்கப்பட்டிருக்கும் போது இது எந்த விளைவையும் ஏற்படுத்தாது</string>
+  <string name="morphe_music_smart_loudness_summary">சத்தத்தின் இலக்கை மாற்ற பிளேயர் மெனுவில் ஸ்மார்ட் சத்தக் கட்டுப்பாட்டைச் சேர்க்கிறது. ஸ்பீக்கருக்கு ஸ்ட்ரீமிங் செய்யும்போது அல்லது சத்த இயல்பாக்கம் முடக்கப்பட்டிருக்கும் போது இது எந்த பாதிப்பையும் ஏற்படுத்தாது</string>
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">சத்தத்தின் இலக்கு</string>

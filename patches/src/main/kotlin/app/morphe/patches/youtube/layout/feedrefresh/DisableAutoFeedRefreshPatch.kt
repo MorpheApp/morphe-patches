@@ -7,10 +7,10 @@
 
 package app.morphe.patches.youtube.layout.feedrefresh
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.mutableClassDefBy
@@ -24,6 +24,7 @@ import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_44_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_50_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -55,6 +56,9 @@ private const val EXTENSION_SHORTS_PANE_FRAGMENT_INTERFACE =
 private const val EXTENSION_SERVER_BACKGROUND_COLOR_PAGE_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/DisableAutoFeedRefreshPatch$ServerBackgroundColorPage;"
 
+private const val EXTENSION_SEARCH_QUERY_PAGE_INTERFACE =
+    $$"Lapp/morphe/extension/youtube/patches/DisableAutoFeedRefreshPatch$SearchQueryPage;"
+
 private const val EXTENSION_TABS_BAR_INTERFACE =
     $$"Lapp/morphe/extension/youtube/patches/DisableAutoFeedRefreshPatch$TabsBar;"
 
@@ -84,8 +88,12 @@ internal val keepPagesPatch = patch(
         val commitRunnablesField = FragmentManagerCommitRunnablesFingerprint.instructionMatches.first().fieldReference
 
         // The pane navigator shows the pages in place of the fragment navigator on some app versions,
-        // such as 21.30, and it shows all the pages on 20.26.
-        val paneNavigatorShowPaneMatch = PaneNavigatorShowPaneFingerprint.match()
+        // such as 21.30, and it shows all the pages on 20.26. 21.50+ no longer has the pane navigator.
+        val paneNavigatorShowPaneMatch = if (is_21_50_or_greater) {
+            null
+        } else {
+            PaneNavigatorShowPaneFingerprint.match()
+        }
         val showPageMatch = if (is_21_30_or_greater) {
             FragmentNavigatorShowPageFingerprint.match()
         } else {
@@ -98,7 +106,7 @@ internal val keepPagesPatch = patch(
             null
         }
         val replaceMethod = showPageMatch?.instructionMatches?.first()?.methodReference
-            ?: paneNavigatorShowPaneMatch.instructionMatches.last().methodReference
+            ?: PaneNavigatorShowPaneFingerprint.instructionMatches.last().methodReference
 
         mutableClassDefBy(hideMethod.definingClass).apply {
             addPatchInterface(
@@ -315,20 +323,46 @@ internal val keepPagesPatch = patch(
         }
 
         if (is_21_49_or_greater) {
-            PaneFragmentOnStartFingerprint.let {
+            val onStartFingerprint = if (is_21_50_or_greater) {
+                PaneFragmentOnStartFingerprint
+            } else {
+                PaneFragmentOnStart2149Fingerprint
+            }
+            onStartFingerprint.let {
                 val pageStyleProviderField = it.instructionMatches[0].fieldReference
                 val pageStyleProviderMethod = it.instructionMatches[2].methodReference
                 val pageStyleType = it.instructionMatches[4].getInstruction<ReferenceInstruction>().reference
                 val pageStyleMethod = it.instructionMatches[5].methodReference
                 val currentPageListenerField = it.instructionMatches[6].fieldReference
-                val currentPageListenerMethod = it.instructionMatches[7].methodReference
+
+                val tellsCurrentPage = if (is_21_50_or_greater) {
+                    // The listeners object holds both listeners of the current page.
+                    listOf(7, 10).joinToString(
+                        separator = "\n",
+                        prefix = "iget-object v0, p0, $currentPageListenerField\n"
+                    ) { matchIndex ->
+                        val listenerField = it.instructionMatches[matchIndex].fieldReference
+                        val listenerType = it.instructionMatches[matchIndex + 1]
+                            .getInstruction<ReferenceInstruction>().reference
+                        val listenerCall = it.instructionMatches[matchIndex + 2]
+                        """
+                            iget-object v1, v0, $listenerField
+                            check-cast v1, $listenerType
+                            ${listenerCall.instruction.opcode.name} { v1, p0 }, ${listenerCall.methodReference}
+                        """
+                    }
+                } else {
+                    """
+                        iget-object v0, p0, $currentPageListenerField
+                        invoke-interface { v0, p0 }, ${it.instructionMatches[7].methodReference}
+                    """
+                }
 
                 mutableClassDefBy(paneFragmentType).addPatchInterface(
                     EXTENSION_PANE_FRAGMENT_INTERFACE,
                     "patch_onShown",
                     """
-                        iget-object v0, p0, $currentPageListenerField
-                        invoke-interface { v0, p0 }, $currentPageListenerMethod
+                        $tellsCurrentPage
                         iget-object v0, p0, $pageStyleProviderField
                         if-eqz v0, :done
                         invoke-interface { v0 }, $pageStyleProviderMethod
@@ -425,6 +459,28 @@ internal val keepPagesPatch = patch(
                     fingerprint.method
                 )
             }
+        }
+
+        // Search results stopping, such as hidden search results removed under the page opened from
+        // other search results, clear the search query of the search button of the toolbar.
+        // Search results shown again were not stopped, so they give it their search query again.
+        SearchResultsOnStartFingerprint.let {
+            val searchButtonField = it.instructionMatches[0].fieldReference
+            val searchQueryField = it.instructionMatches[1].fieldReference
+            val setSearchQueryMethod = it.instructionMatches[2].methodReference
+
+            it.classDef.addPatchInterface(
+                EXTENSION_SEARCH_QUERY_PAGE_INTERFACE,
+                "patch_setSearchQuery",
+                """
+                    iget-object v0, p0, $searchButtonField
+                    if-eqz v0, :done
+                    iget-object v1, p0, $searchQueryField
+                    invoke-virtual { v0, v1 }, $setSearchQueryMethod
+                    :done
+                    return-void
+                """
+            )
         }
 
         ShortsPaneFragmentOnCreateViewFingerprint.classDef.interfaces.add(
@@ -544,6 +600,8 @@ internal val keepPagesPatch = patch(
                 )
             }
         }
+
+        if (paneNavigatorShowPaneMatch == null) return@execute
 
         listOf(
             paneNavigatorShowPaneMatch,

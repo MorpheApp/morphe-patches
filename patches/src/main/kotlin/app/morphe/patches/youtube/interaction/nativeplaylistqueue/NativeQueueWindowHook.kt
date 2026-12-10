@@ -83,15 +83,17 @@ internal fun installNativeQueueWindow(
                     && it.returnType == descriptorType
         } == true
     }
+    // 21.50+ has a flag check between the backend guard and the window recheck.
+    // With the flag on, the recheck is skipped and the native target is kept.
+    val backendIndex = (commit until gate).last { code[it].getReference<FieldReference>() == backend }
     check(code[commit + 1].opcode == Opcode.MOVE_RESULT_OBJECT && code[gate + 1].opcode == Opcode.MOVE_RESULT &&
-            code[gate - 3].opcode == Opcode.IF_EQZ &&
-            code[gate - 2].getReference<FieldReference>() == backend &&
-            code[gate - 1].opcode == Opcode.IF_EQZ && code[gate + 2].opcode == Opcode.IF_EQZ) {
+            code[backendIndex - 1].opcode == Opcode.IF_EQZ &&
+            code[backendIndex + 1].opcode == Opcode.IF_EQZ && code[gate + 2].opcode == Opcode.IF_EQZ) {
         "Native playlist queue: committed target and backend must be guarded before the window recheck"
     }
-    val descriptorGuard = code[gate - 3] as OneRegisterInstruction
-    val backendRead = code[gate - 2] as TwoRegisterInstruction
-    val backendGuard = code[gate - 1] as OneRegisterInstruction
+    val descriptorGuard = code[backendIndex - 1] as OneRegisterInstruction
+    val backendRead = code[backendIndex] as TwoRegisterInstruction
+    val backendGuard = code[backendIndex + 1] as OneRegisterInstruction
     val computed = (code[gate + 1] as OneRegisterInstruction).registerA
     check((code[commit + 1] as OneRegisterInstruction).registerA == descriptorGuard.registerA &&
             backendRead.registerA == backendGuard.registerA &&
@@ -100,7 +102,7 @@ internal fun installNativeQueueWindow(
     }
     val addresses = code.runningFold(0) { address, instruction -> address + instruction.codeUnits }
     fun target(index: Int) = addresses[index] + (code[index] as OffsetInstruction).codeOffset
-    check(target(gate - 3) == target(gate - 1) && target(gate - 1) == target(gate + 2)) {
+    check(target(backendIndex - 1) == target(backendIndex + 1) && target(backendIndex + 1) == target(gate + 2)) {
         "Native playlist queue: rejected targets must retain the original history fallback"
     }
     dispatch.addInstructionsAtControlFlowLabel(

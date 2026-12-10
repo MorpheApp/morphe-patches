@@ -12,8 +12,6 @@ package app.morphe.patches.youtube.misc.gms
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.util.getFreeRegisterProvider
-import app.morphe.patcher.util.p0Register
 import app.morphe.patches.shared.PrimeMethodFingerprint
 import app.morphe.patches.shared.misc.gms.EXTENSION_CLASS
 import app.morphe.patches.shared.misc.gms.gmsCoreSupportPatch
@@ -52,13 +50,12 @@ val gmsCoreSupportPatch = gmsCoreSupportPatch(
             initializer.method.apply {
                 val context = getInstruction<OneRegisterInstruction>(initializer.instructionMatches[0].index).registerA
                 val insertIndex = initializer.instructionMatches[1].index
-                val register = getFreeRegisterProvider(insertIndex, 1, p0Register, context).getFreeRegister()
                 addInstructions(
                     insertIndex,
                     """
                         invoke-static/range { v$context .. v$context }, $EXTENSION_CLASS->hasCastControllerService(Landroid/content/Context;)Z
-                        move-result v$register
-                        if-nez v$register, :initialize_cast
+                        move-result t0
+                        if-nez t0, :initialize_cast
                         return-void
                         :initialize_cast
                         nop

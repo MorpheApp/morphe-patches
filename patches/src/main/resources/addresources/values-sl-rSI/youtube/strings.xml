@@ -500,9 +500,6 @@ Opozorilo: morda ne deluje na prenosih v živo"</string>
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Največkrat predvajano</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Vklopi sličice predogleda na vrstici za iskanje</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Prikazuje sličico videoposnetka med vlečenjem drsnika</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Omogoči gladko drsnik iskanja</string>
-  <string name="morphe_smooth_seekbar_summary">Napredek drsnika iskanja se med predvajanjem videa premika neprekinjeno, namesto da bi preskakoval enkrat na sekundo</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Zone</string>
   <string name="morphe_swipe_seek_category_title">Iskanje</string>
@@ -643,6 +640,13 @@ Opozorilo: morda ne deluje na prenosih v živo"</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Prikaže Naročnine v navigacijski vrstici, če YouTube jih premakne v zavihek na vrhu Domov</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Skrij gumb Domov</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Skrij gumb Vi</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"To skrje gumb \"Vi\", ki služi za dostop do nastavitev.
+
+Za dostop do nastavitev omogočite gumb za nastavitve prek:
+• Navigacija $\to$ Navigacijska vrstica $\to$ Prikaži gumb za nastavitve
+• Navigacija $\to$ Oruje $\to$ Prikaži gumb za nastavitve"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"To popolnoma skrije navigacijsko vrstico, vključno z zavihkom »Vi«.
 
 Za dostop do nastavitev omogočite gumb Nastavitve prek Navigacija → Orodna vrstica → Prikaži gumb Nastavitve"</string>
@@ -757,8 +761,8 @@ Za dostop do nastavitev omogočite gumb Nastavitve prek Navigacija → Orodna vr
   <string name="morphe_community_captions_unknown_author">Neznan prevajalnik</string>
   <string name="morphe_community_captions_verified">Preverjeno</string>
   <string name="morphe_community_captions_unverified">Nepotrjen</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Izbrano · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Izbrano · %s</string>
   <string name="morphe_community_captions_no_video">Omogočite skupnostne podnapise in odprite video v predvajalniku.</string>
   <string name="morphe_community_captions_no_tracks">Zase NekoCap zapisov še ni na voljo. Počakajte na iskanje in poskusite znova.</string>
   <string name="morphe_community_captions_off">Izklopi NekoCap</string>
@@ -919,7 +923,7 @@ Prepis mora biti na voljo. SRT in WebVTT uporabljata razpoložljive časovne ži
   <string name="morphe_copy_transcript_timestamps_summary">Vsaka vrstica kopiranega prepisa se začne z časovnim žigom</string>
   <string name="morphe_copy_transcript_chapters_title">Vključi poglavja</string>
   <string name="morphe_copy_transcript_chapters_summary">Kopiran prepis ima naslov vsakega poglavja pred njegovimi vrsticami</string>
-  <string name="morphe_copy_transcript_chapter_number">Poglavje %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Poglavje %s</string>
   <string name="morphe_copy_transcript_language_title">Jezik</string>
   <string name="morphe_copy_transcript_auto_generated">%s (avtomatsko generirano)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Za prikaz menija 'Audio Track' spremenite 'Spoofanje video tokov' v katerega kol
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Onemogoči dvojni dotik za všeček</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Onemogoči vodoravno povlekanje</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Onemogoči vertikalno pomizovanje</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Skrij oznake gumbov za ukrepe</string>
   <string name="morphe_hide_shorts_ai_button_title">Skrij gumb AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Skrij oznako \'Samodejno podnaslovljeno\'</string>
@@ -1727,6 +1732,12 @@ Za prikaz menija 'Audio Track' spremenite 'Spoofanje video tokov' v katerega kol
   <string name="morphe_niconico_comments_display_area_summary">Koliko površine predvajalnika od vrha navzgor uporabljajo komentarji. Nižje vrednosti pustijo spodnji del videa čist</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Prikaži na končanih premierah</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Ponovnica klepeta premier, ki so se končale</string>
+  <string name="morphe_niconico_comments_filter_title">Filter komentarjev</string>
+  <string name="morphe_niconico_comments_filter_all">Vsi komentarji</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Le emojiji</string>
+  <string name="morphe_niconico_comments_filter_text_only">Le besedilo</string>
+  <string name="morphe_niconico_comments_font_color_title">Barva pisave komentarjev</string>
+  <string name="morphe_niconico_comments_font_color_summary">Nastavite heksadecimalno barvo običajnih komentarjev</string>
   <string name="morphe_niconico_comments_font_size_title">Velikost pisave komentarjev</string>
   <string name="morphe_niconico_comments_font_size_summary">Velikost besedila komentarjev (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Skrij komentarje, ki bi se prekrivali</string>
@@ -1758,6 +1769,9 @@ Za prikaz menija 'Audio Track' spremenite 'Spoofanje video tokov' v katerega kol
   <string name="morphe_niconico_comments_timed_comments_summary">Pri videih brez klepeta se vrhunski komentarji, ki vsebujejo čas, kot je 1:23, prikažejo ob tem času</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Prikaži časovne oznke komentarjev s ponovnico klepeta</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Pri ponovnicah v živo prenosov in premierah se časovne oznke komentarjev prikazujejo tudi v klepetu</string>
+  <string name="morphe_niconico_comments_translate_title">Prevedi komentarje</string>
+  <string name="morphe_niconico_comments_translate_summary">Prevede komentarje v tujem jeziku, preden jih prikaže na zaslonu</string>
+  <string name="morphe_niconico_comments_translation_title">Prevod</string>
   <string name="morphe_niconico_comments_travel_duration_title">Trajanje poti</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Koliko sekund komentarji potrebujejo, da prečkajo zaslon. Nižje vrednosti pomenijo hitrejše premikanje</string>
   <string name="morphe_niconico_comments_video_types_title">Vrste videov</string>
@@ -2125,7 +2139,7 @@ Seznam se prenese iz GitHub-a, videoposnetki pa se filtrirajo na vaši napravi"<
   <string name="morphe_ghost_play_history_limit_title">Meja lokalne Ghost zgodovine</string>
   <string name="morphe_ghost_play_history_limit_summary">Maksimalno število videoposnetkov, shranjenih na napravi (najstarejši vnosi so samodejno odstranjeni)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · shranjenih videoposnetkov %2$s (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Ni shranjenih videoposnetkov</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Ni shranjenih videoposnetkov</string>
   <string name="morphe_ghost_play_history_limit_100">100 videoposnetkov</string>
   <string name="morphe_ghost_play_history_limit_500">500 videoposnetkov</string>
   <string name="morphe_ghost_play_history_limit_2000">2.000 videoposnetkov</string>

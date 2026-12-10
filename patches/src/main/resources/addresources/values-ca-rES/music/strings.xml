@@ -241,20 +241,21 @@ Pausar el crossfade per veure un vídeo musical pot deixar alguns vídeos en neg
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Pausa quan està silenciat</string>
   <string name="morphe_music_pause_when_muted_summary">Atura la reproducció quan el volum del sistema està silenciat i la reprende quan es puja el volum</string>
-  <!-- interaction.sonos.sonosCastPatch -->
-  <string name="morphe_music_sonos_cast_title">Sonos Cast</string>
-  <string name="morphe_music_sonos_cast_summary">El botó de Cast també pot transmetre a Sonos i altres altaveus UPnP de la vostra xarxa Wi-Fi</string>
-  <string name="morphe_music_sonos_cast_sheet_title">Connecta\'t a un dispositiu</string>
-  <string name="morphe_music_sonos_cast_searching">Buscant altaveus a la vostra xarxa Wi-Fi…</string>
-  <string name="morphe_music_sonos_cast_choose_speaker">Trieu un altaveu de la vostra xarxa Wi-Fi</string>
-  <string name="morphe_music_sonos_cast_casting_to">Transmetent a %s</string>
-  <string name="morphe_music_sonos_cast_connected">Connectat</string>
-  <string name="morphe_music_sonos_cast_disconnect">Desconnectar</string>
-  <string name="morphe_music_sonos_cast_speakers_header">Altoparlants en Wi-Fi</string>
-  <string name="morphe_music_sonos_cast_active">Actiu</string>
-  <string name="morphe_music_sonos_cast_google_cast">Google Cast</string>
-  <string name="morphe_music_sonos_cast_google_cast_summary">Dispositius Chromecast, Nest i Google TV</string>
-  <string name="morphe_music_sonos_cast_connection_failed">No s\'ha pogut connectar a %s</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">Transmissió</string>
+  <string name="morphe_music_casting_summary">El botó Cast també pot transmetre sense anuncis a dispositius Cast, i fer streaming a Sonos i altres altaveus UPnP de la vostra xarxa Wi-Fi</string>
+  <string name="morphe_music_casting_sheet_title">Connecteu-vos a un dispositiu</string>
+  <string name="morphe_music_casting_searching">Buscant altaveus a la vostra xarxa Wi-Fi…</string>
+  <string name="morphe_music_casting_choose_speaker">Trieu un altaveu de la vostra xarxa Wi-Fi</string>
+  <string name="morphe_music_casting_to">Transmetent a %s</string>
+  <string name="morphe_music_casting_connected">Connectat</string>
+  <string name="morphe_music_casting_disconnect">Desconnectar</string>
+  <string name="morphe_music_casting_speakers_header">Altaveus en Wi-Fi</string>
+  <string name="morphe_music_casting_active">Actiu</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">Dispositius Chromecast, Nest i Google TV</string>
+  <string name="morphe_music_casting_cast_device">Dispositiu de retransmissió, sense anuncis</string>
+  <string name="morphe_music_casting_connection_failed">No s\'ha pogut connectar a %s</string>
   <!-- video.speed.playbackSpeedPatch -->
   <string name="morphe_music_playback_speed_title">Velocitat de reproducció</string>
   <string name="morphe_music_playback_speed_summary">Velocitat utilitzada per a totes les pistes. Al 100% s\'utilitza la velocitat de l\'aplicació, com la velocitat de reproducció del podcast</string>
@@ -611,7 +612,9 @@ La base de dades està llicenciada sota la llicència ODC Open Database License 
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Mostra el vídeo Canvas en bucle com a fons del reproductor. Utilitza el teu token de Spotify, el mateix que per a les lletres de Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Artwork d\'Apple Music&lt;/b&gt;&lt;br&gt;Mostra l\'artwork animat de l\'àlbum sobre l\'artwork del reproductor.&lt;br&gt;&lt;br&gt;&lt;b&gt;Video shots de Yandex Music&lt;/b&gt;&lt;br&gt;Mostra el vídeo curt en bucle com a fons del reproductor. No cal compte, però Yandex Music no està disponible a tots els països.&lt;br&gt;&lt;br&gt;&lt;b&gt;Artwork preferit&lt;/b&gt;&lt;br&gt;Si n\'hi ha més d\'un activat, s\'utilitza l\'artwork preferit quan la cançó en tingui. L\'artwork animat no es mostra mentre el reproductor mostra un vídeo.&lt;br&gt;&lt;br&gt;&lt;b&gt;Avís legal&lt;/b&gt;&lt;br&gt;Spotify Canvas utilitza una API de Spotify no oficial amb el teu compte de Spotify. Utilitza\'l amb precaució.</string>
+  <string name="morphe_music_glass_action_buttons_title">Botons d\'acció de vidre</string>
+  <string name="morphe_music_glass_action_buttons_summary">Mostra els botons d\'acció del reproductor, com ara \"m\'agrada\" i compartir, amb un estil de vidre, perquè siguin llegibles sobre l\'art animat</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Mostra el vídeo Canvas en bucle com a fons del reproductor. Utilitza el teu token de Spotify, el mateix que les lletres de Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Art d\'Apple Music&lt;/b&gt;&lt;br&gt;Mostra l\'art de l\'àlbum animat sobre l\'art del reproductor.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vídeos curts de Yandex Music&lt;/b&gt;&lt;br&gt;Mostra el vídeo curt en bucle com a fons del reproductor. No cal compte, però Yandex Music no està disponible a tots els països.&lt;br&gt;&lt;br&gt;&lt;b&gt;Art preferit&lt;/b&gt;&lt;br&gt;Si n\'hi ha més d\'un activat, s\'utilitza l\'art preferit quan la cançó el té. L\'art animat no es mostra mentre el reproductor mostra un vídeo.&lt;br&gt;&lt;br&gt;&lt;b&gt;Botons d\'acció de vidre&lt;/b&gt;&lt;br&gt;Dibuixa els botons d\'acció del reproductor, com ara \"m\'agrada\" i compartir, com a càpsules de vidre. Funciona amb o sense art animat.&lt;br&gt;&lt;br&gt;&lt;b&gt;Descargo de responsabilitat&lt;/b&gt;&lt;br&gt;Spotify Canvas utilitza una API de Spotify no oficial amb el teu compte de Spotify. Utilitza\'l amb precaució.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">La lletra no està disponible per a aquest arxiu del dispositiu.</string>
   <string name="morphe_music_lyrics_enabled_title">Utilitzar lletres de tercers</string>
@@ -869,7 +872,7 @@ Cookies requerides: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_share_story_loading">Creant la història…</string>
   <string name="morphe_music_lyrics_share_story_failed">No s\'ha pogut crear la història</string>
   <string name="morphe_music_lyrics_story_source_lyrics">Imatgeria de les lletres</string>
-  <string name="morphe_music_lyrics_share_source_line">Generat a partir de %1$s</string>
+  <string name="morphe_music_lyrics_share_source_line">Generat des de %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">Generat per IA</string>
   <string name="morphe_music_lyrics_share_custom_color">Color personalitzat</string>
   <string name="morphe_music_lyrics_share_text_color">Color del text de les lletres</string>
@@ -946,7 +949,7 @@ Cookies requerides: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Foto de fons personalitzada de la lletra guardada</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Panell i pantalla completa separats</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Utilitza estils de fons diferents per al panell de la lletra i la pantalla completa</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Utilitza colors de text diferents per al panell de la lletra i la pantalla completa</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Utilitza una mida i un color de text diferents per al panell de lletres i la pantalla completa</string>
   <string name="morphe_music_lyrics_surface_panel">Panell</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Pantalla completa</string>
   <string name="morphe_music_lyrics_surface_pair_summary">Panell: %1$s · Pantalla completa: %2$s</string>
@@ -955,8 +958,6 @@ Cookies requerides: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinëamic (Estëatic)</string>
   <string name="morphe_music_lyrics_panel_bg_off">Desactivat (Per defecte de l\'app)</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both">Pantalla completa &amp; panell</string>
-  <string name="morphe_music_lyrics_text_color_title">Color del text de la lïtra</string>
-  <string name="morphe_music_lyrics_text_color_summary">Personalitza el color del text de la lïtra per al panell i la pantalla completa</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Color del text</string>
   <string name="morphe_music_lyrics_text_color_auto">Color de l\'ëëum</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Ambre</string>
@@ -966,28 +967,13 @@ Cookies requerides: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_text_color_preset_5">Llavanda</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Blanc càlid</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Negre</string>
+  <string name="morphe_music_lyrics_duet_palette">Edita els colors del duet</string>
   <string name="morphe_music_lyrics_duet_colors_title">Colors de veus de duet</string>
-  <string name="morphe_music_lyrics_duet_colors_summary">Assignar colors als cantants en pistes de duet (v1, v2, v3+ i línies conjuntes)</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_title">Assignar colors als cantants de duet</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_summary">S\'aplica només quan una cançó té diversos cantants, de manera que les pistes en solitari conservin els colors normals</string>
-  <string name="morphe_music_lyrics_duet_off">Desactivat</string>
-  <string name="morphe_music_lyrics_duet_on">Activat</string>
-  <string name="morphe_music_lyrics_duet_role_label">Cantant</string>
-  <string name="morphe_music_lyrics_duet_color_label">Color</string>
-  <string name="morphe_music_lyrics_duet_role_v1">Cantant 1 (v1)</string>
-  <string name="morphe_music_lyrics_duet_role_v2">Cantant 2 (v2)</string>
-  <string name="morphe_music_lyrics_duet_role_v3">Cantant 3+ (v3+)</string>
-  <string name="morphe_music_lyrics_duet_role_group">Junts (v1000)</string>
-  <string name="morphe_music_lyrics_duet_preview_v1">Primer cantant en veu principal</string>
-  <string name="morphe_music_lyrics_duet_preview_v2">Segon cantant respondent</string>
-  <string name="morphe_music_lyrics_duet_preview_v3">Tercer cantant en línia d\'harmonia</string>
-  <string name="morphe_music_lyrics_duet_preview_group">Tothom cantant junts</string>
-  <string name="morphe_music_lyrics_duet_swap">Intercanvia els colors dels cantants del duet</string>
-  <string name="morphe_music_lyrics_duet_swapped">S\'han intercanviat els colors del Cantant 1 i del Cantant 2</string>
-  <string name="morphe_music_lyrics_duet_restored">S\'ha restaurat l\'ordre per defecte dels cantants</string>
   <string name="morphe_music_lyrics_preview_line_active">Línia de lletra actual</string>
   <string name="morphe_music_lyrics_preview_line_translation">Línia traduïda o secundària</string>
   <string name="morphe_music_lyrics_preview_line_next">Pròxima línia de lletra</string>
+  <string name="morphe_music_lyrics_preview_line_background">Vocal de fons</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">Línia secundària o traduïda de fons</string>
   <string name="morphe_music_lyrics_mediasession_title">Mostrar les lletres de MediaSession a la pantalla de bloqueig</string>
   <string name="morphe_music_lyrics_mediasession_summary">Mostra la línia actual a la pantalla de bloqueig, Android Auto i Bluetooth</string>
   <string name="morphe_music_lyrics_miniplayer_title">Mostrar lletres al miniplayer</string>
@@ -1031,6 +1017,8 @@ S'aplica a ambdós límits. A 1,75, quatre caràcters de ple ampleur compten com
   <string name="morphe_music_lyrics_mini_next_offset_ms_title">Desplaçament temporal del reproductor minimitzat i de la MediaSession</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Desplaça quan es mostra la següent línia al reproductor minimitzat i a la MediaSession. Utilitza un valor negatiu si les línies apareixen tard, per exemple, a la pantalla de bloqueig</string>
   <string name="morphe_settings_music_lyrics_metadata_title">Filtres</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">Utilitza el filtre de similitud LiteRT-LM</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">També elimina les línies i les decoracions del títol que coincideixen amb els filtres desats, utilitzant el model d\'incrustació descarregat al dispositiu. Només els noms propis i les paraules buides protegeixen el text. Requereix el model de cerca per IA; no es pot activar fins que s\'hagi descarregat.</string>
   <string name="morphe_music_lyrics_custom_regex_title">Regex de metadades</string>
   <string name="morphe_music_lyrics_custom_regex_summary">Expressió regular aplicada a títols, artistes i àlbums abans de buscar les lletres i en puntuar si dos títols coincideixen. Deixa-ho buit per desactivar ambdós. Per defecte, s\'eliminen elements comuns com \"Official Video\", \"Remaster\", \"【插曲】\" i \"- Topic\"</string>
   <string name="morphe_music_lyrics_text_filter_title">Regex del filtre de lletres</string>
@@ -1043,8 +1031,9 @@ S'aplica a ambdós límits. A 1,75, quatre caràcters de ple ampleur compten com
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Elimina els punts finals, les comes, els dos punts i els punts i coma al final de les línies de la lletra. Es mantenen els signes d\'interrogació, els signes d\'exclamació, les el·lipsis, les cometes i els parèntesis</string>
   <string name="morphe_music_lyrics_han_form_title">Conversió de forma xinesa</string>
   <string name="morphe_music_lyrics_han_form_summary">Quan està activat, segueix l\'idioma de traducció de destinació per convertir les lletres entre l\'escriptura simplificada i la tradicional</string>
-  <string name="morphe_music_lyrics_text_size_title">Mida del text</string>
-  <string name="morphe_music_lyrics_text_size_summary">Mida del text de les lletres</string>
+  <string name="morphe_music_lyrics_text_size_title">Mida i color del text</string>
+  <string name="morphe_music_lyrics_text_size_summary">Mida i color del text de les lletres</string>
+  <string name="morphe_music_lyrics_text_size_section_label">Mida del text</string>
   <string name="morphe_music_lyrics_offset_ms_title">Desfasament temporal global</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Les lletres sincronitzades segueixen la reproducció. Si es desfasen, ajusta el desplaçament temporal. Desplaça les lletres sincronitzades cap endavant o cap enrere. Utilitza un valor positiu si les lletres van per davant de la cançó</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Desllisa horitzontalment per establir un desplaçament temporal
@@ -1128,11 +1117,12 @@ Les lletres provenen de serveis de tercers que no estan afiliats, patrocinats ni
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Marcadors de posició: {task}, {language}, {title}, {artist}, {count}, {lines}. Els desconeguts es deixen tal com s\'han escrit</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">S\'han desat els ajustos, però el punt final de la IA encara no s\'està utilitzant</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Ajustos desats</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Desat al slot %1$s</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Desat a l\'espai %s</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Configuració restablerta als valors predeterminats</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">L\'URL base ha de començar per http:// o https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Configuració incompleta o rebutjada pel proveïdor</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">Validant la connexió…</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Gemini Nano no està instal·lat o no està disponible en aquest dispositiu</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: Connectat! (%2$s)</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">Error de connexió: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">Prova la connexió</string>
@@ -1218,7 +1208,7 @@ Activar el crossfade canvia aquests ajusts per a tu. L'aplicació es reiniciarà
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">Control de sonoritat intel·ligent</string>
   <string name="morphe_music_smart_loudness_ai_hint">Normalitza el volum de les pistes entre cançons silencioses i fortes des del menú del reproductor</string>
-  <string name="morphe_music_smart_loudness_summary">Afegeix el control de sonoritat intel·ligent al menú del reproductor per canviar l\'objectiu de sonoritat. No té cap efecte mentre s\'està transmitint a un altaveu Sonos o si la normalització de la sonoritat està desactivada</string>
+  <string name="morphe_music_smart_loudness_summary">Afegeix el control intel·ligent de sonoritat al menú del reproductor per canviar l\'objectiu de sonoritat. No té cap efecte mentre es retransmet a un altaveu o amb la normalització de la sonoritat desactivada</string>
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">Objectiu de sonoritat</string>

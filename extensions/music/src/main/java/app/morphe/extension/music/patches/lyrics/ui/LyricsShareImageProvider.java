@@ -33,8 +33,7 @@ public final class LyricsShareImageProvider extends ContentProvider {
     public static final String AUTHORITY_SUFFIX = ".morphe.lyricsshare";
     private static final String SHARE_DIR_NAME = "lyrics_share";
 
-    @NonNull
-    public static Uri uriForFile(@NonNull Context context, @NonNull File file) {
+    public static Uri uriForFile(Context context, File file) {
         return new Uri.Builder()
                 .scheme("content")
                 .authority(context.getPackageName() + AUTHORITY_SUFFIX)
@@ -47,16 +46,23 @@ public final class LyricsShareImageProvider extends ContentProvider {
         return true;
     }
 
-    @Nullable
-    private File resolveShareFile(@NonNull Uri uri) throws FileNotFoundException {
+    private File resolveShareFile(Uri uri) throws FileNotFoundException {
         Context context = getContext();
         if (context == null) {
             throw new FileNotFoundException("Provider context unavailable");
         }
         String name = uri.getLastPathSegment();
-        if (name == null || name.isEmpty() || name.contains("/") || name.contains("..") || !name.endsWith(".png")) {
+        if (name == null || name.contains("/") || name.contains("..") || !name.endsWith(".png")) {
             throw new FileNotFoundException("Invalid share image path: " + uri);
         }
+        File target = getTarget(context, name);
+        if (!target.isFile()) {
+            throw new FileNotFoundException("Share image not found: " + name);
+        }
+        return target;
+    }
+
+    private static File getTarget(Context context, String name) throws FileNotFoundException {
         File baseDir = new File(context.getCacheDir(), SHARE_DIR_NAME);
         File target = new File(baseDir, name);
         try {
@@ -67,9 +73,6 @@ public final class LyricsShareImageProvider extends ContentProvider {
             }
         } catch (IOException ex) {
             throw new FileNotFoundException("Canonical path check failed");
-        }
-        if (!target.isFile()) {
-            throw new FileNotFoundException("Share image not found: " + name);
         }
         return target;
     }
@@ -86,9 +89,6 @@ public final class LyricsShareImageProvider extends ContentProvider {
         try {
             file = resolveShareFile(uri);
         } catch (FileNotFoundException ex) {
-            return null;
-        }
-        if (file == null) {
             return null;
         }
         String[] cols = projection != null
@@ -116,7 +116,6 @@ public final class LyricsShareImageProvider extends ContentProvider {
         return cursor;
     }
 
-    @Nullable
     @Override
     public String getType(@NonNull Uri uri) {
         return "image/png";

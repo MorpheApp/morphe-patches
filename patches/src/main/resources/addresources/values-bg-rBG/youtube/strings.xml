@@ -500,9 +500,6 @@ Second \"item\" text"</string>
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Най-често повтаряно</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Активиране на миниатюри на лентата за търсене</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Показва миниатюра на видеото, докато плъзгате лентата за търсене</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Активиране на плавен индикатор за прогрес</string>
-  <string name="morphe_smooth_seekbar_summary">Прогресът на индикатора за прогрес се движи непрекъснато, докато видеото се възпроизвежда, вместо да скача веднъж в секунда</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Зони</string>
   <string name="morphe_swipe_seek_category_title">Превъртване</string>
@@ -643,6 +640,13 @@ Second \"item\" text"</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Показва \"Абонати\" в навигационната лента, ако YouTube ги премести в раздел в горната част на Начало</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Скриване на бутона „Начало“</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Скриване на бутона \"Вие\"</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Това скрива бутона \"Вие\", който се използва за достъп до Настройки.
+
+За да получите достъп до Настройки, активирайте бутона Настройки чрез:
+• Навигация $\rightarrow$ Лента за навигация $\rightarrow$ Показване на бутона Настройки
+• Навигация $\rightarrow$ Инструменти $\rightarrow$ Показване на бутона Настройки"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Това напълно скрива навигационния панел, включително раздела \"Вие\".
 
 За достъп до Настройки, активирайте бутона Настройки чрез Навигация $\rightarrow$ Инструментариум $\rightarrow$ Показване на бутона Настройки"</string>
@@ -757,8 +761,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unknown_author">Неизвестен преводач</string>
   <string name="morphe_community_captions_verified">Потвърден</string>
   <string name="morphe_community_captions_unverified">Непотвърдено</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Избрано · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Избрано · %s</string>
   <string name="morphe_community_captions_no_video">Активирайте общностните субтитри и отворете видео във плейъра за гледане.</string>
   <string name="morphe_community_captions_no_tracks">Все още няма налични NekoCap записи. Изчакайте откриването им и опитайте отново.</string>
   <string name="morphe_community_captions_off">Изключи NekoCap</string>
@@ -919,7 +923,7 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_timestamps_summary">Всеки ред от копираната транскрипция започва с времево menandване</string>
   <string name="morphe_copy_transcript_chapters_title">Включване на глави</string>
   <string name="morphe_copy_transcript_chapters_summary">Копираният транскрипт съдържа заглавието на всяка глава преди съответните редове</string>
-  <string name="morphe_copy_transcript_chapter_number">Глава %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Глава %s</string>
   <string name="morphe_copy_transcript_language_title">Език</string>
   <string name="morphe_copy_transcript_auto_generated">%s (автоматично генерирано)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Second \"item\" text"</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Деактивирай двойното докосване за харесване</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Изключване на хоризонталното плъзгане</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Деактивиране на вертикалното плъзгане</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Скриване на етикетите на бутоните за действие</string>
   <string name="morphe_hide_shorts_ai_button_title">Скриване на бутона \"AI\"</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Скриване на етикета \'Автоматично дублиране\'</string>
@@ -1727,6 +1732,12 @@ Second \"item\" text"</string>
   <string name="morphe_niconico_comments_display_area_summary">Колко от плейъра, считано от горната част, използват коментарите. По-ниските стойности оставят долната част на видеото чиста</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Показване при приключили премиери</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Повторение на чата за приключили премиери</string>
+  <string name="morphe_niconico_comments_filter_title">Филтър за коментари</string>
+  <string name="morphe_niconico_comments_filter_all">Всички коментари</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Само емотикони</string>
+  <string name="morphe_niconico_comments_filter_text_only">Само текст</string>
+  <string name="morphe_niconico_comments_font_color_title">Цвят на шрифта на коментарите</string>
+  <string name="morphe_niconico_comments_font_color_summary">Задайте HEX кода на цвета за обикновените коментари</string>
   <string name="morphe_niconico_comments_font_size_title">Размер на шрифта на коментарите</string>
   <string name="morphe_niconico_comments_font_size_summary">Размер на текста на коментарите (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Скрий коментарите, които се застъпват</string>
@@ -1758,6 +1769,9 @@ Second \"item\" text"</string>
   <string name="morphe_niconico_comments_timed_comments_summary">Във видеа без чат, най-популярните коментари, които съдържат време като 1:23, се показват в този момент</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Показвай времеви коментари с повтор на чата</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">При повтори на стриймове на живо и премиери, времевите коментари се показват също и с чата</string>
+  <string name="morphe_niconico_comments_translate_title">Превод на коментари</string>
+  <string name="morphe_niconico_comments_translate_summary">Превежда коментари на чужди езици преди показването им на екрана</string>
+  <string name="morphe_niconico_comments_translation_title">Превод</string>
   <string name="morphe_niconico_comments_travel_duration_title">Времетраене на преминаване</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Колко секунди отнема на коментарите да пресекат екрана. По-ниските стойности се движат по-бързо</string>
   <string name="morphe_niconico_comments_video_types_title">Видове видео</string>
@@ -2125,7 +2139,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_history_limit_title">Лимит на локалната Ghost история</string>
   <string name="morphe_ghost_play_history_limit_summary">Максимален брой видеа, запазени на устройството (най-старите записи се премахват автоматично)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · запазени %2$s видеоклипа (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Няма записани видеа</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Няма запазени видеоклипове</string>
   <string name="morphe_ghost_play_history_limit_100">100 видеа</string>
   <string name="morphe_ghost_play_history_limit_500">500 видеа</string>
   <string name="morphe_ghost_play_history_limit_2000">2 000 видеа</string>

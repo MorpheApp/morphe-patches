@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">దాმალვა</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">ფიდის ავტომატური სქროლირება一项</string>
-  <string name="morphe_feed_auto_scroll_summary_on">ფიდებში ჩნდება ღილაკი \"Play\", რომელიც ნელა სქროლავს ფიდს. ფიდზე შეხება სქროლვას აჩერებს</string>
+  <string name="morphe_feed_auto_scroll_summary_on">ფიდებში ჩნდება ღილაკი \"play\", რომელიც ნელა სქროლავს ფიდს. навіგაციის ღილაკების დამალვის შემთხვევაში, ტელეფონებში ღილაკი ჩნდება навіგაციის პანელზე. ფიდზე შეხმა მუშაობას შეაჩერებს</string>
   <string name="morphe_feed_auto_scroll_summary_off">ფიდებში ღილაკი \"Play\" არ ჩანს</string>
   <string name="morphe_feed_auto_scroll_speed_title">ავტომატური სქროლვების სიჩქარე</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">ნელი</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">სწრაფი</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">ძალიან სწრაფი</string>
   <string name="morphe_feed_auto_scroll_start">ავტო-სქროლიংის დაწყება</string>
-  <string name="morphe_feed_auto_scroll_stop">ავტო-სქროლინგის შეჩერება</string>
+  <string name="morphe_feed_auto_scroll_pause">შეაჩერეთ ავტო-სქროლვა</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">ფიდის სწრაფი სქროლინგი</string>
   <string name="morphe_snap_feed_scroll_summary_on">თითის სწრაფი მოძრაობით გადასვლა ხდება მომდევნო ან წინა პოსტის დასაწყისზე. ნელი გადაწევა სქროლავს ჩვეულებრივად</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">პასუხები (მთავარი კომენტარები რჩება გახსნილი)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">პასუხები პასუხებზე (პირდაპირი პასუხები რჩება გახსნილი)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">მომხმარებლების ავატარების დამალვა კომენტარებში</string>
+  <string name="morphe_hide_comment_avatars_summary">მალავს ავატარს კომენტარის ავტორების სახელების გვერდით</string>
   <string name="morphe_hide_comment_community_badges_title">საზოგადოების ბეიჯების დამალვა კომენტარებში</string>
   <string name="morphe_hide_comment_community_badges_summary">მალავს საზოგადოების მიღწევის ბეიჯს კომენტარის ავტორების სახელების გვერდით</string>
   <string name="morphe_hide_comment_user_flairs_title">მომხმარებლების ფლეირების დამალვა კომენტარებში</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">პროფილის ღილაკი ზედა პანელში</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">თქვენი პროფილი წაშლილია ნავიგაციის პანელიდან. მის გასახსნელად დააჭირეთ პროფილის ხატულას ზედა პანელში</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">შლის თქვენს პროფილს ნავიგაციის პანელიდან და აჩვენებს მას როგორც ხატულას ზედა პანელში</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">სქროლვა</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">ფიდის ავტო-სქროლვა (ჩართვა/შეჩერება)</string>
   <string name="morphe_navigation_bar_shortcut_chat">ჩატი</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">ჩატი (სწრაფი წვდომა)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">ან ჩასვით ფიდის პერსონალური ბმული</string>
@@ -682,7 +686,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">გააახლეთ ფიდი ცვლილებების ასასახად</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">მაგ. გახადეთ ქვედა პანელი გამჭვირვალე, გათიშეთ ვიდეოების ავტომატური დაკვრა</string>
-  <string name="morphe_settings_assistant_offtopic_note">მხოლოდ %1$s აპლიკაციის მორგებისა და მოდიფიკაციის პარამეტრებს ვპოულობ. სცადეთ რამე, როგორიცაა \"რეკლამირებული პოსტების დამალვა\" ან \"პანელის გამჭვირვალება\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">ვპოულობ მხოლოდ პარამეტრებს %s აპლიკაციის მორგებისა და მოდიფიკაციისთვის. სცადეთ რამე, მაგალითად: \"დამალე რეკლამირებული პოსტები\" ან \"გახადე პანელი გამჭვირვალე\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">აღებს რედაქტორს: გადააადგილეთ ღილაკები თანმიმდევრობის შესაცვლელად, დააჭირეთ „წაშლას“ ერთ-ერთის დასამალად, გამოიყენეთ „დამატება“ ძიების, ჩატის, შექმნისა ან შემოსულების აღსადგენად, ან დაამატეთ საზოგადოების ჩემოფანი. შენახვის შემდეგ გადატვირთეთ Reddit.</string>
   <string name="morphe_finer_text_size_ai_hint">ხსნის Reddit-ის ტექსტის ზომის სლაიდერს უფრო ზუსტი ნაბიჯებით 85%-დან 200%-მდე.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">ბნელი რეჟიმი</string>

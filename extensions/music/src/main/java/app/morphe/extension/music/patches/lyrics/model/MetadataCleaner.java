@@ -7,7 +7,6 @@
 
 package app.morphe.extension.music.patches.lyrics.model;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.io.BufferedReader;
@@ -17,14 +16,19 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import app.morphe.extension.assistant.LyricsEmbeddingBridge;
+import app.morphe.extension.assistant.LyricsEmbeddingBridge.Category;
+import app.morphe.extension.assistant.LyricsEmbeddingBridge.Scores;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
 import app.morphe.extension.music.patches.lyrics.utils.CharactersConverter;
 import app.morphe.extension.shared.Logger;
@@ -54,6 +58,12 @@ public final class MetadataCleaner {
     private static final String[] ARTIST_SEPARATORS =
             {" & ", ", ", " x ", " X ", " feat. ", " feat ", " ft. ", " ft ", " с ", " 和 ", "/", "×"};
     private static final Pattern WHITESPACE = Pattern.compile("\\s+");
+    /** A trailing bracketed group such as "(Official Video)" or "【插曲】". */
+    private static final Pattern TRAILING_BRACKET =
+            Pattern.compile("\\s*[（(\\[【]([^）)\\]】]+)[）)\\]】]\\s*$");
+    /** A trailing dash segment such as " - Remastered 2011". */
+    private static final Pattern TRAILING_DASH =
+            Pattern.compile("\\s+[-–—]\\s+([^-–—]+)$");
 
     private MetadataCleaner() {
     }
@@ -68,6 +78,31 @@ public final class MetadataCleaner {
             return "";
         }
         return lookup.local();
+    }
+
+    /**
+     * Like {@link #resolveSetting}, but downloads a URL now when off the main thread (and merely
+     * schedules it on it). Returns "" while unresolved, so callers must fail open. Use it for
+     * values about to be persisted, where an empty first result would be cached as "no entries".
+     */
+    public static String resolveSettingForUse(@Nullable String value) {
+        if (value == null || value.trim().isEmpty()) {
+            return "";
+        }
+        SettingLookup lookup = classifySetting(value);
+        if (!lookup.remote()) {
+            return lookup.local();
+        }
+        if (lookup.local() != null) {
+            return lookup.local();
+        }
+        if (Utils.isCurrentlyOnMainThread()) {
+            pendingResolves.computeIfAbsent(lookup.trimmed(), ResolveTask::new).schedule();
+            return "";
+        }
+        resolveSettingBlocking(value);
+        String resolved = resolveCache.get(lookup.trimmed());
+        return resolved == null ? "" : resolved;
     }
 
     public static void resolveSettingBlocking(@Nullable String value) {
@@ -110,7 +145,7 @@ public final class MetadataCleaner {
     }
 
     static String cleanTitle(@Nullable String title) {
-        return cleanField(title);
+        return stripSemanticDecoration(cleanField(title));
     }
 
     public static String cleanArtist(@Nullable String artist) {
@@ -125,7 +160,7 @@ public final class MetadataCleaner {
         if (separator > 0) {
             clean = clean.substring(0, separator);
         }
-        return cleanField(clean);
+        return stripSemanticDecoration(cleanField(clean));
     }
 
     public static String cleanAlbum(@Nullable String album) {
@@ -139,6 +174,64 @@ public final class MetadataCleaner {
         }
         return WHITESPACE.matcher(applyRegex(value, resolveSetting(LyricsFilterDefaults.LYRICS_CUSTOM_REGEX.get())))
                 .replaceAll(" ").trim();
+    }
+
+    /**
+     * Removes one trailing title/artist decoration using the user's decoration seeds. The
+     * remainder must stay non-empty and a proper-noun segment is never removed. Off-main only.
+     */
+    private static String stripSemanticDecoration(String value) {
+        if (value.isEmpty()
+                || !LyricsFilterDefaults.LYRICS_EMBEDDING_FILTER.get()
+                || Utils.isCurrentlyOnMainThread()) {
+            return value;
+        }
+        if (!LyricsEmbeddingBridge.hasCategory(Category.TITLE_DECORATION)) {
+            LyricsEmbeddingIndex.ensure(Utils.getContext(), Category.TITLE_DECORATION);
+            return value;
+        }
+        try {
+            String candidate;
+            String remainder;
+            Matcher bracket = TRAILING_BRACKET.matcher(value);
+            if (bracket.find()) {
+                candidate = Objects.requireNonNull(bracket.group(1)).trim();
+                remainder = value.substring(0, bracket.start()).trim();
+            } else {
+                Matcher dash = TRAILING_DASH.matcher(value);
+                if (!dash.find()) {
+                    return value;
+                }
+                candidate = Objects.requireNonNull(dash.group(1)).trim();
+                remainder = value.substring(0, dash.start()).trim();
+            }
+            if (candidate.isEmpty() || remainder.isEmpty()
+                    || LyricsFilter.isProtectedByProperNoun(candidate)) {
+                return value;
+            }
+            float minOverlapRaw = LyricsFilterDefaults.LYRICS_EMBEDDING_MIN_LEXICAL_OVERLAP.get();
+            float minOverlap = Float.isNaN(minOverlapRaw) ? 0f
+                    : Math.max(0f, Math.min(1f, minOverlapRaw));
+            List<String> decorationSeeds = LyricsEmbeddingBridge.seeds(Category.TITLE_DECORATION);
+            float overlap = LyricsFilter.lexicalOverlap(candidate, decorationSeeds);
+            if (decorationSeeds.isEmpty() || overlap < minOverlap) {
+                return value;
+            }
+            float threshold = LyricsFilterDefaults.LYRICS_EMBEDDING_DECORATION_THRESHOLD.get();
+            if (Float.isNaN(threshold)) {
+                return value;
+            }
+            threshold = Math.max(0f, Math.min(1f, threshold));
+            Scores score = LyricsEmbeddingBridge.score(Utils.getContext(), candidate);
+            if (score == null || Float.isNaN(score.decoration())
+                    || score.decoration() < threshold) {
+                return value;
+            }
+            return remainder;
+        } catch (Throwable ex) {
+            Logger.printDebug(() -> "Semantic title cleanup failed: " + ex);
+            return value;
+        }
     }
 
     static String applyRegex(String input, String regex) {
@@ -160,7 +253,7 @@ public final class MetadataCleaner {
     /**
      * Like {@link #applyRegex}, but returns the input untouched when the pattern matches nothing.
      * Used on lyrics lines before display: normalizing an untouched line would fold its
-     * fullwidth punctuation ({@code ，！？～（）} …) to ASCII even when the filter never fired.
+     * fullwidth punctuation ({@code ，！？～（）} ...) to ASCII even when the filter never fired.
      */
     public static String applyRegexPreserveOriginal(String input, String regex) {
         if (regex == null || regex.trim().isEmpty()) {
@@ -297,7 +390,6 @@ public final class MetadataCleaner {
         return parts.toArray(new String[0]);
     }
 
-    @NonNull
     private static String download(String urlStr) throws Exception {
         HttpURLConnection conn = (HttpURLConnection) new URL(urlStr).openConnection();
         conn.setConnectTimeout(CONNECT_TIMEOUT_MS);

@@ -13,6 +13,8 @@ import java.net.ProtocolException;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
 
+import app.morphe.extension.shared.Logger;
+
 /**
  * Connection that can select a fallback before request I/O starts. Request configuration is
  * mirrored while either connection may still be selected.
@@ -56,7 +58,8 @@ abstract class FallbackHttpURLConnection extends DelegatingHttpURLConnection {
 
             try {
                 primaryConnection.disconnect();
-            } catch (RuntimeException ignored) {
+            } catch (RuntimeException ex) {
+                Logger.printDebug(() -> "executeWithFallback failure", ex);
                 // Failure to clean up the primary connection must not prevent the fallback.
             }
 

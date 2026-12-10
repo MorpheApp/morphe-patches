@@ -16,7 +16,6 @@ import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.all.misc.clone.setOrGetFallbackPackageName
 import app.morphe.patches.shared.misc.request.hookMediaRequest
 import app.morphe.patches.shared.misc.request.hookMediaResponseChunk
-import app.morphe.patches.shared.misc.request.mediaRequestPatch
 import app.morphe.patches.shared.misc.settings.preference.BasePreferenceScreen
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
@@ -43,8 +42,6 @@ internal fun poTokenProviderPatch(
     }
 
     block()
-
-    dependsOn(mediaRequestPatch)
 
     execute {
         val isRootInstall = setOrGetFallbackPackageName(originalAppPackageName) == originalAppPackageName

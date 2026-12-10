@@ -500,9 +500,6 @@ Second \"item\" text"</string>
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">播放最多的片段</string>
   <string name="morphe_seekbar_thumbnail_preview_title">启用进度条缩略图</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">拖动进度条时显示视频缩略图</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">启用平滑进度条</string>
-  <string name="morphe_smooth_seekbar_summary">视频播放时，进度条进度将连续移动，而不是每秒跳动一次</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">区域</string>
   <string name="morphe_swipe_seek_category_title">快进/快退</string>
@@ -643,6 +640,13 @@ Second \"item\" text"</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">如果 YouTube 将“订阅”移至主页顶部的标签页，则在导航栏中显示“订阅”</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">隐藏首页按钮</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">隐藏“您”按钮</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"这将隐藏用于访问“设置”的“您”按钮。
+
+如需访问设置，请通过以下路径启用设置按钮：
+• 导航 → 导航栏 → 显示设置按钮
+• 导航 → 工具栏 → 显示设置按钮"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"这将完全隐藏导航栏，包括“我”标签页。
 
 要访问设置，请通过 导航 → 工具栏 → 显示设置 按钮 启用设置按钮"</string>
@@ -757,8 +761,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unknown_author">未知翻译者</string>
   <string name="morphe_community_captions_verified">已验证</string>
   <string name="morphe_community_captions_unverified">未验证</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">已选 · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">已选择 · %s</string>
   <string name="morphe_community_captions_no_video">启用社区字幕并在播放器中打开视频。</string>
   <string name="morphe_community_captions_no_tracks">目前没有可用的 NekoCap 轨道。请等待发现后再试。</string>
   <string name="morphe_community_captions_off">关闭 NekoCap</string>
@@ -919,7 +923,7 @@ Android 辅助功能设置和发布商的刻意放置可能会优先生效。通
   <string name="morphe_copy_transcript_timestamps_summary">复制的转录文本每行开头都有时间戳</string>
   <string name="morphe_copy_transcript_chapters_title">包含章节</string>
   <string name="morphe_copy_transcript_chapters_summary">复制的转录文本在每行内容之前包含每个章节的标题</string>
-  <string name="morphe_copy_transcript_chapter_number">第 %1$s 章</string>
+  <string name="morphe_copy_transcript_chapter_number">第 %s 章</string>
   <string name="morphe_copy_transcript_language_title">语言</string>
   <string name="morphe_copy_transcript_auto_generated">%s (自动生成)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Android 辅助功能设置和发布商的刻意放置可能会优先生效。通
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">禁用双击点赞</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">禁用水平滑动</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">禁用垂直滑动</string>
   <string name="morphe_hide_shorts_action_button_labels_title">隐藏操作按钮标签</string>
   <string name="morphe_hide_shorts_ai_button_title">隐藏 AI 按钮</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">隐藏“自动配音”标签</string>
@@ -1727,6 +1732,12 @@ Android 辅助功能设置和发布商的刻意放置可能会优先生效。通
   <string name="morphe_niconico_comments_display_area_summary">评论占用播放器顶部开始的区域大小。数值越低，视频底部留白越多</string>
   <string name="morphe_niconico_comments_ended_premieres_title">在已结束的首播中显示</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">已结束首播的聊天回放</string>
+  <string name="morphe_niconico_comments_filter_title">评论过滤器</string>
+  <string name="morphe_niconico_comments_filter_all">所有评论</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">仅表情</string>
+  <string name="morphe_niconico_comments_filter_text_only">仅文本</string>
+  <string name="morphe_niconico_comments_font_color_title">评论字体颜色</string>
+  <string name="morphe_niconico_comments_font_color_summary">设置常规评论的十六进制颜色</string>
   <string name="morphe_niconico_comments_font_size_title">弹幕字体大小</string>
   <string name="morphe_niconico_comments_font_size_summary">弹幕的文本大小 (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">隐藏重叠的评论</string>
@@ -1758,6 +1769,9 @@ Android 辅助功能设置和发布商的刻意放置可能会优先生效。通
   <string name="morphe_niconico_comments_timed_comments_summary">在没有聊天内容的视频中，包含 1:23 等时间戳的热门评论将在相应时间显示</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">在聊天回放中显示定时评论</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">在直播回放和首播回放中，定时评论将与聊天内容一起显示</string>
+  <string name="morphe_niconico_comments_translate_title">翻译评论</string>
+  <string name="morphe_niconico_comments_translate_summary">在屏幕上显示外语评论前将其翻译</string>
+  <string name="morphe_niconico_comments_translation_title">翻译</string>
   <string name="morphe_niconico_comments_travel_duration_title">滚动时长</string>
   <string name="morphe_niconico_comments_travel_duration_summary">评论横跨屏幕所需的时间（秒）。值越低移动速度越快</string>
   <string name="morphe_niconico_comments_video_types_title">视频类型</string>
@@ -2125,7 +2139,7 @@ Android 辅助功能设置和发布商的刻意放置可能会优先生效。通
   <string name="morphe_ghost_play_history_limit_title">本地幽灵历史记录上限</string>
   <string name="morphe_ghost_play_history_limit_summary">设备上保存的最大视频数（最旧的条目将自动删除）</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · 已保存 %2$s 个视频 (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · 没有保存的视频</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · 没有保存的视频</string>
   <string name="morphe_ghost_play_history_limit_100">100 个视频</string>
   <string name="morphe_ghost_play_history_limit_500">500 个视频</string>
   <string name="morphe_ghost_play_history_limit_2000">2,000 个视频</string>

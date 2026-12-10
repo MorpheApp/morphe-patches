@@ -500,9 +500,6 @@ Untuk membetulkannya, hidupkan 'Spoof strim video' dan tukar 'Klien lalai' kepad
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Paling banyak dimainkan semula</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Dayakan gambar kenit seekbar</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Menunjukkan gambar kenit video semasa menyeret seekbar</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Dayakan seekbar lancar</string>
-  <string name="morphe_smooth_seekbar_summary">Kemajuan seekbar bergerak secara berterusan semasa video dimainkan, bukannya melompat sekali setiap saat</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Zon</string>
   <string name="morphe_swipe_seek_category_title">Mencari</string>
@@ -643,6 +640,13 @@ Untuk membetulkannya, hidupkan 'Spoof strim video' dan tukar 'Klien lalai' kepad
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Memaparkan Langganan dalam bar navigasi, jika YouTube memindahkannya ke tab di bahagian atas Laman Utama</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Sorokkan butang \'Laman Utama\'</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Sorokkan butang Anda</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Ini menyembunyikan butang 'Anda', yang digunakan untuk mengakses Tetapan.
+
+Untuk mengakses Tetapan, dayakan butang Tetapan melalui:
+• Navigasi $\rightarrow$ Bar navigasi $\rightarrow$ Tunjukkan butang Tetapan
+• Navigasi $\rightarrow$ Toolbar $\rightarrow$ Tunjukkan butang Tetapan"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Ini akan menyembunyikan bar navigasi sepenuhnya, termasuk tab 'Anda'.
 
 Untuk mengakses Tetapan, dayakan butang Tetapan melalui Navigasi → Bar alat → Tunjukkan butang Tetapan"</string>
@@ -757,8 +761,8 @@ Untuk mengakses Tetapan, dayakan butang Tetapan melalui Navigasi → Bar alat �
   <string name="morphe_community_captions_unknown_author">Penterjemah tidak diketahui</string>
   <string name="morphe_community_captions_verified">Disahkan</string>
   <string name="morphe_community_captions_unverified">Tidak terverifikasi</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Dipilih · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Dipilih · %s</string>
   <string name="morphe_community_captions_no_video">Dayakan sari kata komuniti dan buka video dalam pemain tontonan.</string>
   <string name="morphe_community_captions_no_tracks">Tiada trek NekoCap tersedia lagi. Tunggu penemuan dan cuba lagi.</string>
   <string name="morphe_community_captions_off">Matikan NekoCap</string>
@@ -919,7 +923,7 @@ Transkrip mestilah tersedia. SRT dan WebVTT menggunakan penanda masa yang tersed
   <string name="morphe_copy_transcript_timestamps_summary">Setiap baris transkrip yang disalin bermula dengan masanya</string>
   <string name="morphe_copy_transcript_chapters_title">Sertakan bab</string>
   <string name="morphe_copy_transcript_chapters_summary">Transkrip yang disalin mempunyai tajuk setiap bab sebelum barisnya</string>
-  <string name="morphe_copy_transcript_chapter_number">Bab %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Bab %s</string>
   <string name="morphe_copy_transcript_language_title">Bahasa</string>
   <string name="morphe_copy_transcript_auto_generated">%s (dijana secara automatik)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Matkan ketik dua kali untuk suka</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Nyahaktifkan leretan mendatar</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Nyahaktifkan leretan menegak</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Sorokkan label butang tindakan</string>
   <string name="morphe_hide_shorts_ai_button_title">Sorokkan butang AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Sorokkan label \'Alih suara automatik\'</string>
@@ -1727,6 +1732,12 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_niconico_comments_display_area_summary">Berapa banyak bahagian pemain, dari atas, yang digunakan oleh komen. Nilai yang lebih rendah memastikan bahagian bawah video kekal jelas</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Tunjukkan pada Tayangan Perdana yang telah tamat</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Ulangan sembang bagi Tayangan Perdana yang telah tamat</string>
+  <string name="morphe_niconico_comments_filter_title">Penapis komen</string>
+  <string name="morphe_niconico_comments_filter_all">Semua komen</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Emoji sahaja</string>
+  <string name="morphe_niconico_comments_filter_text_only">Teks sahaja</string>
+  <string name="morphe_niconico_comments_font_color_title">Warna fon komen</string>
+  <string name="morphe_niconico_comments_font_color_summary">Tetapkan warna heks komen biasa</string>
   <string name="morphe_niconico_comments_font_size_title">Saiz fon komen</string>
   <string name="morphe_niconico_comments_font_size_summary">Saiz teks komen (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Sembunyikan komen yang akan bertindih</string>
@@ -1758,6 +1769,9 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_niconico_comments_timed_comments_summary">Pada video tanpa sembang, komen teratas yang mengandungi masa seperti 1:23 akan dipaparkan pada masa tersebut</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Tunjukkan komen bertimer dengan ulangan sembang</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Pada ulangan penstriman langsung dan Premiere, komen bertimer juga ditunjukkan bersama sembang</string>
+  <string name="morphe_niconico_comments_translate_title">Terjemahkan komen</string>
+  <string name="morphe_niconico_comments_translate_summary">Menterjemah komen bahasa asing sebelum memaparkannya di skrin</string>
+  <string name="morphe_niconico_comments_translation_title">Terjemahan</string>
   <string name="morphe_niconico_comments_travel_duration_title">Tempoh perjalanan</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Berapa saat yang diambil oleh komen untuk melintasi skrin. Nilai yang lebih rendah bergerak lebih pantas</string>
   <string name="morphe_niconico_comments_video_types_title">Jenis video</string>
@@ -2125,7 +2139,7 @@ Senarai ini dimuat turun daripada GitHub dan video ditapis pada peranti anda"</s
   <string name="morphe_ghost_play_history_limit_title">Had sejarah Ghost tempatan</string>
   <string name="morphe_ghost_play_history_limit_summary">Maksimum video disimpan pada peranti (entri terlama dialih keluar secara automatik)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s video disimpan (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Tiada video disimpan</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Tiada video disimpan</string>
   <string name="morphe_ghost_play_history_limit_100">100 video</string>
   <string name="morphe_ghost_play_history_limit_500">500 video</string>
   <string name="morphe_ghost_play_history_limit_2000">2,000 video</string>

@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Piilota</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Syötteen automaattinen vieritys</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Syötteissä näkyy toistopainike, joka vierittää syötettä hitaasti. Syötteen koskettaminen pysäyttää vierityksen</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Syötteissä näkyy toistopainike, joka vierittää syötettä hitaasti. Kun navigointipainikkeiden piilotus on päällä, puhelimissa painike näkyy navigointipalkissa. Syötteen koskettaminen keskeyttää vierityksen</string>
   <string name="morphe_feed_auto_scroll_summary_off">Syötteissä ei näytetä toistopainiketta</string>
   <string name="morphe_feed_auto_scroll_speed_title">Automaattisen vierityksen nopeus</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Hidas</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Nopea</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Erittäin nopea</string>
   <string name="morphe_feed_auto_scroll_start">Käynnistä automaattinen vieritys</string>
-  <string name="morphe_feed_auto_scroll_stop">Lopeta automaattinen vieritys</string>
+  <string name="morphe_feed_auto_scroll_pause">Keskeytä automaattinen vieritys</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Syötteen snap-vieritys</string>
   <string name="morphe_snap_feed_scroll_summary_on">Jokainen pyyhkäisy liukuu seuraavan tai edellisen julkaisun yläreunaan. Hitaat vedot vierittävät normaalisti</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Vastaukset (yläkommentit pysyvät auki)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Vastaukset vastauksiin (suorat vastaukset pysyvät auki)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Piilota käyttäjien avatarit kommenteista</string>
+  <string name="morphe_hide_comment_avatars_summary">Piilottaa avatarin kommenttien kirjoittajien nimien vierestä</string>
   <string name="morphe_hide_comment_community_badges_title">Piilota yhteisömerkit kommenteista</string>
   <string name="morphe_hide_comment_community_badges_summary">Piilottaa yhteisön saavutusmerkin kommenttien kirjoittajien nimien vierestä</string>
   <string name="morphe_hide_comment_user_flairs_title">Piilota käyttäjäflairit kommenteista</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Profiilipainike yläpalkissa</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Sinu on poistettu navigointipalkista. Napauta profiilikuvaketta yläpalkissa avataksesi sen</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Poistaa Sinun navigointipalkista ja näyttää sen kuvakkeena yläpalkissa</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Vieritä</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Syötteen automaattinen vieritys (toista/keskeytä)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Chat</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (pikavalinta)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Tai liitä mukautetun syötteen linkki</string>
@@ -682,7 +686,7 @@ Käyttääksesi vanhempaa versiota, sinun on &lt;b&gt;poistettava&lt;/b&gt; Redd
   <string name="morphe_filters_saved">Päivitä syöte, jotta muutokset tulevat voimaan</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">esim. tee alapalkista läpinäkyvä, estä videoiden automaattinen toisto</string>
-  <string name="morphe_settings_assistant_offtopic_note">Löydän vain asetuksia %1$s-sovelluksen mukauttamiseen ja modifiointiin. Kokeile esimerkiksi \"piilota mainostetut postaukset\" tai \"tee palkista läpinäkyvä\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Löydän vain asetuksia %s-sovelluksen räätälöimiseen ja muokkaamiseen. Kokeile esimerkiksi \"piilota mainostetut julkaisut\" tai \"tee palkista läpinäkyvä\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Avaa editori: vedä painikkeita järjestääksesi ne, napauta Poista piilottaaksesi yhden, käytä Lisää tuodaksesi takaisin Haun, Chatit, Luo tai Postilaatikon tai lisätäksesi yhteisön pikanäppäimen. Käynnistä Reddit uudelleen tallennuksen jälkeen.</string>
   <string name="morphe_finer_text_size_ai_hint">Avaa Redditin tekstikoon liukusäätimen hienommilla askeleilla välillä 85 %–200 %.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Tumma tila</string>

@@ -241,20 +241,21 @@ Second \"item\" text"</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">म्यूट होने पर रोकें</string>
   <string name="morphe_music_pause_when_muted_summary">जब सिस्टम वॉल्यूम म्यूट होता है तो प्लेबैक रुक जाता है और वॉल्यूम बढ़ाने पर फिर से शुरू हो जाता है</string>
-  <!-- interaction.sonos.sonosCastPatch -->
-  <string name="morphe_music_sonos_cast_title">Sonos Cast</string>
-  <string name="morphe_music_sonos_cast_summary">Cast बटन आपके वाई-फाई नेटवर्क पर Sonos और अन्य UPnP स्पीकरों पर भी स्ट्रीम कर सकता है</string>
-  <string name="morphe_music_sonos_cast_sheet_title">डिवाइस से कनेक्ट करें</string>
-  <string name="morphe_music_sonos_cast_searching">आपके वाई-फाई नेटवर्क पर स्पीकरों की खोज की जा रही है…</string>
-  <string name="morphe_music_sonos_cast_choose_speaker">अपने वाई-फाई नेटवर्क पर एक स्पीकर चुनें</string>
-  <string name="morphe_music_sonos_cast_casting_to">%s पर कास्ट किया जा रहा है</string>
-  <string name="morphe_music_sonos_cast_connected">जुड़ा हुआ</string>
-  <string name="morphe_music_sonos_cast_disconnect">डिस्कनेक्ट करें</string>
-  <string name="morphe_music_sonos_cast_speakers_header">Wi-Fi पर स्पीकर</string>
-  <string name="morphe_music_sonos_cast_active">सक्रिय</string>
-  <string name="morphe_music_sonos_cast_google_cast">Google Cast</string>
-  <string name="morphe_music_sonos_cast_google_cast_summary">Chromecast, Nest और Google TV डिवाइस</string>
-  <string name="morphe_music_sonos_cast_connection_failed">%s से कनेक्ट नहीं हो सका</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">कास्टिंग</string>
+  <string name="morphe_music_casting_summary">Cast बटन का उपयोग बिना विज्ञापनों के Cast डिवाइस पर कास्ट करने, और आपके Wi-Fi नेटवर्क पर Sonos और अन्य UPnP स्पीकरों पर स्ट्रीम करने के लिए भी किया जा सकता है</string>
+  <string name="morphe_music_casting_sheet_title">डिवाइस से कनेक्ट करें</string>
+  <string name="morphe_music_casting_searching">आपके Wi-Fi नेटवर्क पर स्पीकरों की खोज की जा रही है…</string>
+  <string name="morphe_music_casting_choose_speaker">अपने Wi-Fi नेटवर्क पर एक स्पीकर चुनें</string>
+  <string name="morphe_music_casting_to">%s पर कास्ट किया जा रहा है</string>
+  <string name="morphe_music_casting_connected">कनेक्टेड</string>
+  <string name="morphe_music_casting_disconnect">डिस्कनेक्ट करें</string>
+  <string name="morphe_music_casting_speakers_header">Wi-Fi पर स्पीकर्स</string>
+  <string name="morphe_music_casting_active">सक्रिय</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">Chromecast, Nest और Google TV डिवाइस</string>
+  <string name="morphe_music_casting_cast_device">कास्ट डिवाइस, कोई विज्ञापन नहीं</string>
+  <string name="morphe_music_casting_connection_failed">%s से कनेक्ट नहीं किया जा सका</string>
   <!-- video.speed.playbackSpeedPatch -->
   <string name="morphe_music_playback_speed_title">प्लेबैक गति</string>
   <string name="morphe_music_playback_speed_summary">सभी ट्रैक के लिए उपयोग की जाने वाली गति। 100% पर ऐप की गति उपयोग की जाती है, जैसे पॉडकास्ट प्लेबैक गति।</string>
@@ -611,7 +612,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;प्लेयर बैकग्राउंड के रूप में लूपिंग Canvas वीडियो दिखाता है। यह आपके Spotify टोकन का उपयोग करता है, ठीक वैसे ही जैसे Spotify लिरिक्स करते हैं।&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;प्लेयर आर्टवर्क के ऊपर एनिमेटेड एल्बम आर्टवर्क दिखाता है।&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;प्लेयर बैकग्राउंड के रूप में लूपिंग वीडियो शॉट दिखाता है। किसी खाते की आवश्यकता नहीं है, लेकिन Yandex Music सभी देशों में उपलब्ध नहीं है।&lt;br&gt;&lt;br&gt;&lt;b&gt;पसंदीदा आर्टवर्क&lt;/b&gt;&lt;br&gt;यदि एक से अधिक सक्षम हैं, तो गाने में उपलब्ध होने पर पसंदीदा आर्टवर्क का उपयोग किया जाता है। जब प्लेयर वीडियो दिखाता है तब एनिमेटेड आर्टवर्क नहीं दिखाया जाता है।&lt;br&gt;&lt;br&gt;&lt;b&gt;अस्वीकरण&lt;/b&gt;&lt;br&gt;Spotify Canvas आपके Spotify खाते के साथ एक अनौपचारिक Spotify API का उपयोग करता है। इसे सावधानी से उपयोग करें।</string>
+  <string name="morphe_music_glass_action_buttons_title">ग्लास एक्शन बटन</string>
+  <string name="morphe_music_glass_action_buttons_summary">प्लेयर के एक्शन बटन, जैसे कि लाइक और शेयर, को ग्लास स्टाइल में दिखाता है, ताकि वे एनिमेटेड आर्टवर्क पर भी पढ़े जा सकें</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;लूपिंग Canvas वीडियो को प्लेयर बैकग्राउंड के रूप में दिखाता है। आपके Spotify टोकन का उपयोग करता है, वही जो Spotify लिरिक्स के लिए उपयोग होता है।&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;प्लेयर आर्टवर्क के ऊपर एनिमेटेड एल्बम आर्टवर्क दिखाता है।&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;लूपिंग वीडियो शॉट को प्लेयर बैकग्राउंड के रूप में दिखाता है। किसी खाते की आवश्यकता नहीं है, लेकिन Yandex Music सभी देशों में उपलब्ध नहीं है।&lt;br&gt;&lt;br&gt;&lt;b&gt;पसंदीदा आर्टवर्क&lt;/b&gt;&lt;br&gt;यदि एक से अधिक सक्षम हैं, तो गाने में होने पर पसंदीदा आर्टवर्क का उपयोग किया जाता है। जब प्लेयर वीडियो दिखाता है तब एनिमेटेड आर्टवर्क नहीं दिखाया जाता है।&lt;br&gt;&lt;br&gt;&lt;b&gt;ग्लास एक्शन बटन&lt;/b&gt;&lt;br&gt;प्लेयर के एक्शन बटन, जैसे कि लाइक और शेयर, को ग्लास कैप्सूल के रूप में खींचता है। यह एनिमेटेड आर्टवर्क के साथ या उसके बिना काम करता है।&lt;br&gt;&lt;br&gt;&lt;b&gt;अस्वीकरण&lt;/b&gt;&lt;br&gt;Spotify Canvas आपके Spotify खाते के साथ एक अनौपचारिक Spotify API का उपयोग करता है। इसका उपयोग सावधानी से करें।</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">इस डिवाइस फ़ाइल के लिए लिरिक्स उपलब्ध नहीं हैं।</string>
   <string name="morphe_music_lyrics_enabled_title">तृतीय-पक्ष गीत का उपयोग करें</string>
@@ -864,7 +867,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_story_loading">स्टोरी बनाई जा रही है…</string>
   <string name="morphe_music_lyrics_share_story_failed">स्टोरी नहीं बनाई जा सकी</string>
   <string name="morphe_music_lyrics_story_source_lyrics">लिरिक्स इमेजरी</string>
-  <string name="morphe_music_lyrics_share_source_line">%1$s से जनरेट किया गया</string>
+  <string name="morphe_music_lyrics_share_source_line">%s से जनरेट किया गया</string>
   <string name="morphe_music_lyrics_share_source_ai_line">AI द्वारा जनरेट किया गया</string>
   <string name="morphe_music_lyrics_share_custom_color">कस्टम रंग</string>
   <string name="morphe_music_lyrics_share_text_color">लिरिक्स टेक्स्ट का रंग</string>
@@ -941,7 +944,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_panel_bg_photo_applied">कस्टम लिरिक्स बैकग्राउंड फोटो सहेज ली गई</string>
   <string name="morphe_music_lyrics_appearance_separate_title">पैनल और फुलस्क्रीन अलग करें</string>
   <string name="morphe_music_lyrics_bg_separate_summary">लिरिक्स पैनल और फुलस्क्रीन के लिए अलग-अलग बैकग्राउंड स्टाइल का उपयोग करें</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">लिरिक्स पैनल और फुलस्क्रीन के लिए अलग-अलग टेक्स्ट रंगों का उपयोग करें</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">लिरिक्स पैनल और फुलस्क्रीन के लिए अलग टेक्स्ट आकार और रंग का उपयोग करें</string>
   <string name="morphe_music_lyrics_surface_panel">पैनल</string>
   <string name="morphe_music_lyrics_surface_fullscreen">फुलस्क्रीन</string>
   <string name="morphe_music_lyrics_surface_pair_summary">पैनल: %1$s · फुलस्क्रीन: %2$s</string>
@@ -950,8 +953,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic_static">डायनेमिक (स्टेटिक)</string>
   <string name="morphe_music_lyrics_panel_bg_off">बंद (ऐप डिफॉल्ट)</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both">फुलस्क्रीन और पैनल</string>
-  <string name="morphe_music_lyrics_text_color_title">लिरिक्स टेक्स्ट का रंग</string>
-  <string name="morphe_music_lyrics_text_color_summary">पैनल और फुलस्क्रीन के लिए लिरिक्स टेक्स्ट के रंग को कस्टमाइज़ करें</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">टेक्स्ट का रंग</string>
   <string name="morphe_music_lyrics_text_color_auto">एल्बम का रंग</string>
   <string name="morphe_music_lyrics_text_color_preset_1">एम्बर</string>
@@ -961,28 +962,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_5">लैवेंडर</string>
   <string name="morphe_music_lyrics_text_color_preset_6">वॉर्म वाइट</string>
   <string name="morphe_music_lyrics_text_color_preset_7">ब्लैक</string>
+  <string name="morphe_music_lyrics_duet_palette">डुएट रंग बदलें</string>
   <string name="morphe_music_lyrics_duet_colors_title">डुएट वोकल कलर्स</string>
-  <string name="morphe_music_lyrics_duet_colors_summary">डुएट ट्रैक पर गायकों को कलर-कोड करें (v1, v2, v3+, और साथ वाली लाइनें)</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_title">डुएट गायकों को कलर-कोड करें</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_summary">केवल तब लागू होता है जब किसी गाने में कई गायक हों ताकि सोलो ट्रैक सामान्य रंग बनाए रखें</string>
-  <string name="morphe_music_lyrics_duet_off">बंद</string>
-  <string name="morphe_music_lyrics_duet_on">चालू करें</string>
-  <string name="morphe_music_lyrics_duet_role_label">गायक</string>
-  <string name="morphe_music_lyrics_duet_color_label">रंगीन</string>
-  <string name="morphe_music_lyrics_duet_role_v1">गायक 1 (v1)</string>
-  <string name="morphe_music_lyrics_duet_role_v2">गायक 2 (v2)</string>
-  <string name="morphe_music_lyrics_duet_role_v3">गायक 3+ (v3+)</string>
-  <string name="morphe_music_lyrics_duet_role_group">साथ में (v1000)</string>
-  <string name="morphe_music_lyrics_duet_preview_v1">लीड वोकल पर पहला गायक</string>
-  <string name="morphe_music_lyrics_duet_preview_v2">जवाब देता हुआ दूसरा गायक</string>
-  <string name="morphe_music_lyrics_duet_preview_v3">तीसरे गायक की हार्मनी लाइन</string>
-  <string name="morphe_music_lyrics_duet_preview_group">सभी एक साथ गा रहे हैं</string>
-  <string name="morphe_music_lyrics_duet_swap">डुएट गायक के रंगों को बदलें</string>
-  <string name="morphe_music_lyrics_duet_swapped">गायक 1 और गायक 2 के रंगों को बदल दिया गया</string>
-  <string name="morphe_music_lyrics_duet_restored">डिफ़ॉल्ट गायक क्रम बहाल किया गया</string>
   <string name="morphe_music_lyrics_preview_line_active">वर्तमान लिरिक्स लाइन</string>
   <string name="morphe_music_lyrics_preview_line_translation">अनुवादित या माध्यमिक लाइन</string>
   <string name="morphe_music_lyrics_preview_line_next">आगामी लिरिक्स लाइन</string>
+  <string name="morphe_music_lyrics_preview_line_background">बैकग्राउंड वोकल</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">बैकग्राउंड अनुवादित या माध्यमिक लाइन</string>
   <string name="morphe_music_lyrics_mediasession_title">लॉक स्क्रीन पर MediaSession गीत दिखाएँ</string>
   <string name="morphe_music_lyrics_mediasession_summary">लॉक स्क्रीन, Android Auto और ब्लूटूथ पर वर्तमान पंक्ति दिखाता है</string>
   <string name="morphe_music_lyrics_miniplayer_title">मिनीप्लेयर गीत दिखाएँ</string>
@@ -1026,6 +1012,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_title">मिनीप्लेयर और MediaSession टाइमिंग ऑफसेट</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">मिनीप्लेयर और MediaSession में अगली पंक्ति कब दिखाई दे, इसे शिफ्ट करता है। यदि पंक्तियाँ देर से दिखाई देती हैं, तो नकारात्मक मान का उपयोग करें, उदाहरण के लिए लॉक स्क्रीन पर</string>
   <string name="morphe_settings_music_lyrics_metadata_title">फ़िल्टर</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">LiteRT-LM समानता फ़िल्टर का उपयोग करें</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">डाउनलोड किए गए ऑन-डिवाइस एम्बेडिंग मॉडल का उपयोग करके उन लाइनों और शीर्षक सजावटों को भी हटाता है जो आपके द्वारा सहेजे गए फ़िल्टर से मेल खाते हैं। केवल उचित संज्ञाएं और स्टॉपवर्ड टेक्स्ट की रक्षा करते हैं। इसके लिए AI सर्च मॉडल की आवश्यकता है; डाउनलोड होने तक इसे चालू नहीं किया जा सकता।</string>
   <string name="morphe_music_lyrics_custom_regex_title">मेटाडेटा regex</string>
   <string name="morphe_music_lyrics_custom_regex_summary">रेगुलर एक्सप्रेशन शीर्षकों, कलाकारों और एल्बमों पर गीत खोजने से पहले और यह जाँचते समय लागू किया जाता है कि दो शीर्षक मेल खाते हैं या नहीं। दोनों को अक्षम करने के लिए खाली छोड़ें। डिफ़ॉल्ट \"Official Video\", \"Remaster\", \"【插曲】\" और \"- Topic\" जैसी सामान्य अनावश्यक चीज़ें हटा देता है।</string>
   <string name="morphe_music_lyrics_text_filter_title">गीत फ़िल्टर रेगुलर एक्सप्रेशन</string>
@@ -1038,8 +1026,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">गीत की पंक्तियों के अंत में पूर्ण विराम, अल्पविराम, कोलन और सेमीकोलन को हटाता है। प्रश्न चिह्न, विस्मयादिबोधक चिह्न, तीन बिंदु, उद्धरण चिह्न और ब्रैकेट रखे जाते हैं</string>
   <string name="morphe_music_lyrics_han_form_title">चीनी रूप रूपांतरण</string>
   <string name="morphe_music_lyrics_han_form_summary">चालू होने पर, सरलीकृत और पारंपरिक लेखन के बीच लिरिक्स को बदलने के लिए आपकी अनुवाद लक्ष्य भाषा का पालन करता है</string>
-  <string name="morphe_music_lyrics_text_size_title">टेक्स्ट का आकार</string>
-  <string name="morphe_music_lyrics_text_size_summary">गीत टेक्स्ट का आकार</string>
+  <string name="morphe_music_lyrics_text_size_title">टेक्स्ट आकार और रंग</string>
+  <string name="morphe_music_lyrics_text_size_summary">लिरिक्स टेक्स्ट का आकार और रंग</string>
+  <string name="morphe_music_lyrics_text_size_section_label">टेक्स्ट आकार</string>
   <string name="morphe_music_lyrics_offset_ms_title">वैश्विक समय ऑफ़सेट</string>
   <string name="morphe_music_lyrics_offset_ms_summary">सिंक किए गए गीत प्लेबैक का अनुसरण करते हैं। यदि वे विचलित होते हैं, तो टाइमिंग ऑफ़सेट समायोजित करें। सिंक किए गए गीतों को आगे या पीछे स्थानांतरित करें। यदि गीत गाने से आगे चलते हैं तो सकारात्मक मान का उपयोग करें</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"अस्थायी ऑफसेट सेट करने के लिए क्षैतिज रूप से स्वाइप करें
@@ -1123,11 +1112,12 @@ SponsorBlock सेगमेंट रिकॉर्ड करने के ल
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">प्लेसहोल्डर्स: {task}, {language}, {title}, {artist}, {count}, {lines}। अज्ञात प्लेसहोल्डर्स को वैसा ही रहने दिया गया है जैसा वे टाइप किए गए हैं</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">सेटिंग्स सहेज ली गई हैं, लेकिन AI एंडपॉइंट अभी उपयोग करने योग्य नहीं है</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">सेटिंग्स सहेज ली गईं</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">%1$s स्लॉट में सहेजा गया</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">%s स्लॉट में सहेजा गया</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">सेटिंग्स डिफ़ॉल्ट पर रीसेट हो गईं</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">बेस URL http:// या https:// से शुरू होना चाहिए</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">सेटिंग्स अपूर्ण हैं या प्रदाता द्वारा अस्वीकृत</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">कनेक्शन सत्यापित किया जा रहा है…</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Gemini Nano इस डिवाइस पर इंस्टॉल नहीं है या उपलब्ध नहीं है</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: जुड़ा हुआ! (%2$s)</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">कनेक्शन विफल रहा: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">कनेक्शन टेस्ट करें</string>
@@ -1213,7 +1203,7 @@ SponsorBlock सेगमेंट रिकॉर्ड करने के ल
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">स्मार्ट लाउडनेस कंट्रोल</string>
   <string name="morphe_music_smart_loudness_ai_hint">प्लेयर मेनू से शांत और तेज़ गानों के ट्रैक वॉल्यूम को नॉर्मलाइज़ करता है</string>
-  <string name="morphe_music_smart_loudness_summary">लाउडनेस लक्ष्य को बदलने के लिए प्लेयर मेनू में स्मार्ट लाउडनेस कंट्रोल जोड़ता है। Sonos स्पीकर पर स्ट्रीमिंग करते समय या लाउडनेस नॉर्मलाइज़ेशन अक्षम होने पर इसका कोई प्रभाव नहीं पड़ता</string>
+  <string name="morphe_music_smart_loudness_summary">लाउडनेस टारगेट को बदलने के लिए प्लेयर मेनू में स्मार्ट लाउडनेस कंट्रोल जोड़ता है। स्पीकर पर स्ट्रीमिंग करते समय या लाउडनेस नॉर्मलाइजेशन अक्षम होने पर इसका कोई प्रभाव नहीं पड़ता</string>
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">लाउडनेस लक्ष्य</string>

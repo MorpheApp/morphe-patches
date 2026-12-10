@@ -500,9 +500,6 @@ Second \"item\" text"</string>
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Көбірек қайта ойнатылған</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Seekbar превьюларын қосу</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Seekbar-ды жылжыту кезінде бейнепревьюсын көрсетеді</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Сызықтық іздеу жолағын тегістеуді қосу</string>
-  <string name="morphe_smooth_seekbar_summary">Бейне ойнатылғанда іздеу жолағының прогресі секунд сайын секірудің орнына үздіксіз қозғалады</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Аймақтар</string>
   <string name="morphe_swipe_seek_category_title">Іздеу</string>
@@ -643,6 +640,13 @@ Second \"item\" text"</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Егер YouTube оны Басты беттің жоғарғы қойындысына ауыстырса, навигациялық жолақта Жазылымдарды көрсетеді</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Басты бет түймесін жасыру</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">\"Сіз\" түймесін жасыру</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Бұл Баптауларға кіру үшін қолданылатын \"Сіз\" түймесін жасырады.
+
+Баптауларға кіру үшін, Баптаулар түймесін мына жолмен қосыңыз:
+• Навигация → Навигациялық жолақ → Баптаулар түймесін көрсету
+• Навигация → Құралдар панелі → Баптаулар түймесін көрсету"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Бұл навигациялық панельді, соның ішінде \"Сіз\" қойындысын толығымен жасырады.
 
 Баптауларға кіру үшін Навигация → Құралдар панелі → Баптаулар түймесін көрсету арқылы Баптаулар түймесін қосыңыз"</string>
@@ -757,8 +761,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unknown_author">Белгісіз аудармашы</string>
   <string name="morphe_community_captions_verified">Расталған</string>
   <string name="morphe_community_captions_unverified">Расталмаған</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Таңдалған · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Таңдалды · %s</string>
   <string name="morphe_community_captions_no_video">Қоғамдық субтитрлерді қосыңыз және бейнеойнатқышта бейнені ашыңыз.</string>
   <string name="morphe_community_captions_no_tracks">Әзірге NekoCap жолдары қолжетімді емес. Іздеуді күтіп, қайтадан көріңіз.</string>
   <string name="morphe_community_captions_off">NekoCap-ті өшіру</string>
@@ -919,7 +923,7 @@ Android қолжетімділік параметрлері және жария�
   <string name="morphe_copy_transcript_timestamps_summary">Көшірілген транскрипттің әр жолы өз уақытымен басталады</string>
   <string name="morphe_copy_transcript_chapters_title">Тарауларды қосу</string>
   <string name="morphe_copy_transcript_chapters_summary">Көшірілген транскриптте әрбір тараудың жолдарынан бұрын оның тақырыбы болады</string>
-  <string name="morphe_copy_transcript_chapter_number">%1$s-тарау</string>
+  <string name="morphe_copy_transcript_chapter_number">%s тарау</string>
   <string name="morphe_copy_transcript_language_title">Тіл</string>
   <string name="morphe_copy_transcript_auto_generated">%s (автоматты түрде жасалған)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Android қолжетімділік параметрлері және жария�
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Лайк қою үшін екі рет түртуді өшіру</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Көлденең сырғытуды өшіру</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Вертикалды сырғытуды өшіру</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Әрекет батырмаларының белгілерін жасыру</string>
   <string name="morphe_hide_shorts_ai_button_title">AI батырмасын жасыру</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\"Автоматты түрде дубляждалған\" белгісін жасыру</string>
@@ -1727,6 +1732,12 @@ Android қолжетімділік параметрлері және жария�
   <string name="morphe_niconico_comments_display_area_summary">Пікірлердің плеердің жоғарғы жағынан қаншалықты бөлігін қолданатыны. Төменгі мәндер бейнебаянның төменгі бөлігін бос қалдырады</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Аяқталған Премьераларда көрсету</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Аяқталған Премьералардың чат қайталауы</string>
+  <string name="morphe_niconico_comments_filter_title">Пікірлер сүзгісі</string>
+  <string name="morphe_niconico_comments_filter_all">Барлық пікірлер</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Тек эмодзилер</string>
+  <string name="morphe_niconico_comments_filter_text_only">Тек мәтін</string>
+  <string name="morphe_niconico_comments_font_color_title">Пікір шрифтінің түсі</string>
+  <string name="morphe_niconico_comments_font_color_summary">Кәдімгі пікірлердің hex түсін орнатыңыз</string>
   <string name="morphe_niconico_comments_font_size_title">Пікір қаріп өлшемі</string>
   <string name="morphe_niconico_comments_font_size_summary">Пікірлер мәтінінің өлшемі (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Қабаттасатын пікірлерді жасыру</string>
@@ -1758,6 +1769,9 @@ Android қолжетімділік параметрлері және жария�
   <string name="morphe_niconico_comments_timed_comments_summary">Чат жоқ бейнебаяндарда, 1:23 сияқты уақыты көрсетілген жоғарғы пікірлер сол уақытта көрсетіледі</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Уақытты пікірлерді чат қайталануымен көрсету</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Тікелей эфирлер мен Премьералардың қайталануында уақытты пікірлер чатпен бірге көрсетіледі</string>
+  <string name="morphe_niconico_comments_translate_title">Пікірлерді аудару</string>
+  <string name="morphe_niconico_comments_translate_summary">Шетел тілдеріндегі пікірлерді экранда көрсетпес бұрын аударады</string>
+  <string name="morphe_niconico_comments_translation_title">Аударма</string>
   <string name="morphe_niconico_comments_travel_duration_title">Жылжу ұзақтығы</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Пікірлердің экранды кесіп өтуіне кететін секундтар саны. Төменгі мәндер жылдамырақ қозғалады</string>
   <string name="morphe_niconico_comments_video_types_title">Бейне түрлері</string>
@@ -2125,7 +2139,7 @@ Android қолжетімділік параметрлері және жария�
   <string name="morphe_ghost_play_history_limit_title">Жергілікті Ghost тарихының шектеуі</string>
   <string name="morphe_ghost_play_history_limit_summary">Құрылғыда сақталатын максималды бейнелер саны (ең ескі жазбалар автоматты түрде жойылады)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s бейнесыжал сақталды (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Бейнелер сақталмады</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Сақталған бейнелер жоқ</string>
   <string name="morphe_ghost_play_history_limit_100">100 бейне</string>
   <string name="morphe_ghost_play_history_limit_500">500 видео</string>
   <string name="morphe_ghost_play_history_limit_2000">2 000 видео</string>

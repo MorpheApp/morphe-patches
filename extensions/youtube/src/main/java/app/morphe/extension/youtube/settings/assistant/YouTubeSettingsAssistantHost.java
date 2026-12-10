@@ -18,6 +18,7 @@ import java.util.Set;
 import app.morphe.extension.assistant.ActivitySettingsAssistantHost;
 import app.morphe.extension.assistant.BuiltInSetting;
 import app.morphe.extension.assistant.SettingsAssistant;
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
@@ -50,6 +51,7 @@ public final class YouTubeSettingsAssistantHost extends ActivitySettingsAssistan
     /**
      * Injection point.
      */
+    @SuppressWarnings("unused")
     public static void onMainActivityCreated(Activity activity) {
         SettingsAssistant.onMainActivityCreated(activity,
                 !SharedYouTubeSettings.SETTINGS_INITIALIZED.get());
@@ -114,7 +116,8 @@ public final class YouTubeSettingsAssistantHost extends ActivitySettingsAssistan
             }
             activity.startActivity(intent);
             activity.finish();
-        } catch (Exception ignored) {
+        } catch (Exception ex) {
+            Logger.printDebug(() -> "openBuiltIn failure", ex);
         }
     }
 
@@ -125,7 +128,8 @@ public final class YouTubeSettingsAssistantHost extends ActivitySettingsAssistan
         try {
             Class.forName(page, false, activity.getClassLoader());
             return true;
-        } catch (Exception | LinkageError ignored) {
+        } catch (Exception | LinkageError ex) {
+            Logger.printDebug(() -> "canLoadPage failure: " + ex);
             return false;
         }
     }

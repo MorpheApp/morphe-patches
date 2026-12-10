@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Ocultar</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Desplaçament automàtic del feed</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Els feeds mostren un botó de reproducció que desplaça el feed lentament. Tocar el feed atura el desplaçament</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Els feeds mostren un botó de reproducció que desplaça lentament el feed. Amb l\'opció Amagar botons de navegació, els telèfons mostren el botó a la barra de navegació. Si toqueu el feed, s\'atura el desplaçament</string>
   <string name="morphe_feed_auto_scroll_summary_off">Els feeds no mostren un botó de reproducció</string>
   <string name="morphe_feed_auto_scroll_speed_title">Velocitat del desplaçament automàtic</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Lent</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Ràpid</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Molt ràpid</string>
   <string name="morphe_feed_auto_scroll_start">Inicia el desplaçament automàtic</string>
-  <string name="morphe_feed_auto_scroll_stop">Atura el desplaçament automàtic</string>
+  <string name="morphe_feed_auto_scroll_pause">Atura el desplaçament automàtic</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Desplaçament snap del feed</string>
   <string name="morphe_snap_feed_scroll_summary_on">Cada toc llisca fins a la part superior de la publicació següent o anterior. Els arrossegaments llents es desplacen com de costum</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Respostes (els comentaris principals es mantenen oberts)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Respostes a respostes (les respostes directes es mantenen obertes)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Oculta els avatars dels usuaris als comentaris</string>
+  <string name="morphe_hide_comment_avatars_summary">Oculta l\'avatar al costat dels noms dels autors dels comentaris</string>
   <string name="morphe_hide_comment_community_badges_title">Ocultar les insignies de la comunitat als comentaris</string>
   <string name="morphe_hide_comment_community_badges_summary">Oculta la insignie d\'assoliment de la comunitat al costat dels noms dels autors dels comentaris</string>
   <string name="morphe_hide_comment_user_flairs_title">Ocultar els flairs d\'usuari als comentaris</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Botó de perfil a la barra superior</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">El perfil \"Tu\" s\'ha eliminat de la barra de navegació. Toca la icona de perfil a la barra superior per obrir-lo</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Elimina el perfil \"Tu\" de la barra de navegació i el mostra com a icona a la barra superior</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Desplaça</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Desplaçament automàtic del feed (reproduir/aturar)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Xat</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Xat (accés directe)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">O enganxa un enllaç de feed personalitzat</string>
@@ -682,7 +686,7 @@ Per utilitzar una versió més antiga, heu de &lt;b&gt;desinstal·lar&lt;/b&gt; 
   <string name="morphe_filters_saved">Actualitza el feed per aplicar els canvis</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">p. ex. fes que la barra inferior sigui transparent, atura la reproducció automàtica de vídeos</string>
-  <string name="morphe_settings_assistant_offtopic_note">Nom trobo configuracions per personalitzar i modificar l\'aplicació %1$s. Prova alguna cosa com \"ocultar publicacions promocionades\" o \"fer la barra transparent\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Nom trobo configuracions per personalitzar i modificar l\'app %s. Prova alguna cosa com \"ocultar publicacions promocionades\" o \"fer la barra transparent\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Obre un editor: arrossega els botons per reordenar-los, toca Eliminar per ocultar-ne un, usa Afegir per recuperar Cerca, Xat, Crear o Entrada, o afegeix un accés directe a una comunitat. Reinicia Reddit després d\'enregistrar els canvis.</string>
   <string name="morphe_finer_text_size_ai_hint">Obre el lliscator de mida de text de Reddit amb passos més precisos des del 85% al 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Mode fosc</string>

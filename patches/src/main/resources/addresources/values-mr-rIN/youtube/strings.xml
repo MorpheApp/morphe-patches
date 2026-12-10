@@ -500,9 +500,6 @@ Second \"item\" text"</string>
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">सर्वाधिक प्ले केलेले</string>
   <string name="morphe_seekbar_thumbnail_preview_title">सीकबार थंबनेल सक्षम करा</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">सीकबार ड्रॅग करताना व्हिडिओ थंबनेल दर्शवते</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">स्मूथ सीकबार सक्षम करा</string>
-  <string name="morphe_smooth_seekbar_summary">व्हिडिओ चालू असताना सीकबारची प्रगती दर सेकंदाला उडी मारण्याऐवजी सतत पुढे सरकते</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">झोन्स</string>
   <string name="morphe_swipe_seek_category_title">सीकिंग</string>
@@ -643,6 +640,13 @@ Second \"item\" text"</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">जर YouTube ने Subscriptions होमच्या वरच्या टॅबमध्ये हलवले, तर ते नेव्हिगेशन बारमध्ये दाखवा</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">\'होम\' बटण लपवा</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">\'तुम्ही\' बटण लपवा</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"यामुळे 'You' बटण लपवले जाते, ज्याचा वापर सेटिंग्जमध्ये जाण्यासाठी केला जातो.
+
+सेटिंग्जमध्ये जाण्यासाठी, खालील मार्गाद्वारे सेटिंग्ज बटण सक्षम करा:
+• नेव्हिगेशन → नेव्हिगेशन बार → सेटिंग्ज बटण दाखवा
+• नेव्हिगेशन → टूलबार → सेटिंग्ज बटण दाखवा"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"हे 'तुम्ही' टॅबसह नेव्हिगेशन बार पूर्णपणे लपवते.
 
 सेटिंग्समध्ये जाण्यासाठी, नेव्हिगेशन → टूलबार → सेटिंग्ज बटण दाखवा याद्वारे सेटिंग्ज बटण सक्षम करा"</string>
@@ -757,8 +761,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unknown_author">अज्ञात अनुवादक</string>
   <string name="morphe_community_captions_verified">पडताळणी केलेले</string>
   <string name="morphe_community_captions_unverified">पडताळणी न झालेले</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">निवडलेले · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">निवडलेले · %s</string>
   <string name="morphe_community_captions_no_video">कम्युनिटी कॅप्शन्स सक्षम करा आणि वॉच प्लेयरमध्ये व्हिडिओ उघडा.</string>
   <string name="morphe_community_captions_no_tracks">अद्याप कोणतेही NekoCap ट्रॅक उपलब्ध नाहीत. शोध लागेपर्यंत प्रतीक्षा करा आणि पुन्हा प्रयत्न करा.</string>
   <string name="morphe_community_captions_off">NekoCap बंद करा</string>
@@ -919,7 +923,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_copy_transcript_timestamps_summary">कॉपी केलेल्या ट्रान्स्क्रिप्टची प्रत्येक ओळ तिच्या वेळेने सुरू होते</string>
   <string name="morphe_copy_transcript_chapters_title">प्रकरणे समाविष्ट करा</string>
   <string name="morphe_copy_transcript_chapters_summary">कॉपी केलेल्या ट्रान्सक्रिप्टमध्ये प्रत्येक प्रकरणाच्या ओळींच्या आधी त्या प्रकरणाचे शीर्षक असते</string>
-  <string name="morphe_copy_transcript_chapter_number">प्रकरण %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">प्रकरण %s</string>
   <string name="morphe_copy_transcript_language_title">भाषा</string>
   <string name="morphe_copy_transcript_auto_generated">%s (स्वयंचलितपणे तयार केलेले)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">डबल-टॅप करून लाईक करणे अक्षम करा</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">क्षैतिज स्वाइपिंग अक्षम करा</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">व्हर्टिकल स्वाइपिंग अक्षम करा</string>
   <string name="morphe_hide_shorts_action_button_labels_title">ॲक्शन बटण लेबल्स लपवा</string>
   <string name="morphe_hide_shorts_ai_button_title">कृत्रिम बुद्धिमत्तेचे बटण लपवा</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\'ऑटो-डब\' लेबल लपवा</string>
@@ -1727,6 +1732,12 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_niconico_comments_display_area_summary">प्लेयरच्या वरच्या भागापासून कमेंट्स किती जागा वापरतात. कमी मूल्ये व्हिडिओचा खालचा भाग मोकळा ठेवतात</string>
   <string name="morphe_niconico_comments_ended_premieres_title">संपलेल्या प्रीमियरवर दाखवा</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">संपलेल्या प्रीमियरची चॅट रिप्ले</string>
+  <string name="morphe_niconico_comments_filter_title">कमेंट फिल्टर</string>
+  <string name="morphe_niconico_comments_filter_all">सर्व कमेंट्स</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">फक्त इमोजी</string>
+  <string name="morphe_niconico_comments_filter_text_only">फक्त मजकूर</string>
+  <string name="morphe_niconico_comments_font_color_title">कमेंट फॉन्ट रंग</string>
+  <string name="morphe_niconico_comments_font_color_summary">नियमित कमेंट्सचा हेक्स रंग सेट करा</string>
   <string name="morphe_niconico_comments_font_size_title">टिप्पणी फॉन्ट आकार</string>
   <string name="morphe_niconico_comments_font_size_summary">टिप्पण्यांचा मजकूर आकार (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">ओव्हरलॅप होणाऱ्या कमेंट्स लपवा</string>
@@ -1758,6 +1769,9 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_niconico_comments_timed_comments_summary">चॅट नसलेल्या व्हिडिओंसाठी, 1:23 सारखी वेळ असलेल्या टॉप कमेंट्स त्या विशिष्ट वेळी दाखवल्या जातात</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">चॅट रिप्लेसह वेळेनुसार कमेंट्स दाखवा</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">लाईव्ह स्ट्रीम आणि प्रीमियरच्या रिप्लेमध्ये, वेळेनुसार कमेंट्स चॅटसोबत दाखवल्या जातात</string>
+  <string name="morphe_niconico_comments_translate_title">कमेंट्स अनुवादित करा</string>
+  <string name="morphe_niconico_comments_translate_summary">परदेवर दाखवण्यापूर्वी परकीय भाषेतील कमेंट्सचे भाषांतर करते</string>
+  <string name="morphe_niconico_comments_translation_title">भाषांतर</string>
   <string name="morphe_niconico_comments_travel_duration_title">प्रवासाचा कालावधी</string>
   <string name="morphe_niconico_comments_travel_duration_summary">टिप्पण्यांना स्क्रीन ओलांडण्यासाठी किती सेकंद लागतात. कमी मूल्ये अधिक वेगाने हलतात</string>
   <string name="morphe_niconico_comments_video_types_title">व्हिडिओ प्रकार</string>
@@ -2125,7 +2139,7 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_ghost_play_history_limit_title">स्थानिक घोस्ट इतिहासाची मर्यादा</string>
   <string name="morphe_ghost_play_history_limit_summary">डिव्हाइसवर ठेवल्या जाणाऱ्या कमाल व्हिडिओ (सर्वात जुन्या नोंदी स्वयंचलितपणे काढून टाकल्या जातात)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s व्हिडिओ सेव्ह केले (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · एकही व्हिडिओ जतन केलेला नाही</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · कोणतेही व्हिडिओ सेव्ह केलेले नाहीत</string>
   <string name="morphe_ghost_play_history_limit_100">१०० व्हिडिओ</string>
   <string name="morphe_ghost_play_history_limit_500">५०० व्हिडिओज</string>
   <string name="morphe_ghost_play_history_limit_2000">२,००० व्हिडिओज</string>

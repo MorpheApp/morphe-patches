@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Скрий</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Автоматично скролване на фийда</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Фийдовете показват бутон за възпроизвеждане, който бавно скролва фийда. Докосването на фийда спира скролването</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Фидовете показват бутон за възпроизвеждане, който бавно превърта фийда. При \"Скрий бутоните за навигация“, телефоните показват бутона в навигационната лента. Докосването на фийда спира превъртането</string>
   <string name="morphe_feed_auto_scroll_summary_off">Фийдовете не показват бутон за възпроизвеждане</string>
   <string name="morphe_feed_auto_scroll_speed_title">Скорост на автоматично скролване</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Бавно</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Бързо</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Много бързо</string>
   <string name="morphe_feed_auto_scroll_start">Стартиране на автоматично скролване</string>
-  <string name="morphe_feed_auto_scroll_stop">Спиране на автоматично скролване</string>
+  <string name="morphe_feed_auto_scroll_pause">Спри автоматичното превъртане</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Прилепване при скрол на фийда</string>
   <string name="morphe_snap_feed_scroll_summary_on">Всяко бързо плъзгане премества до върха на следващия или предишния пост. Бавното плъзгане скролва като обикновено</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Отговори (топ коментарите остават разгърнати)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Отговори на отговори (директните отговори остават разгърнати)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Скрий аватарите на потребителите в коментарите</string>
+  <string name="morphe_hide_comment_avatars_summary">Скрива аватара до имената на авторите на коментарите</string>
   <string name="morphe_hide_comment_community_badges_title">Скриване на значките на общността в коментарите</string>
   <string name="morphe_hide_comment_community_badges_summary">Скрива значката за постижения в общността до имената на авторите на коментарите</string>
   <string name="morphe_hide_comment_user_flairs_title">Скриване на потребителските етикети в коментарите</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Бутон за профил в горната лента</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">„Вие“ е премахнато от навигационната лента. Докоснете иконата на профила в горната лента, за да го отворите</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Премахва „Вие“ от навигационната лента и го показва като икона в горната лента</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Превъртай</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Автоматично превъртане на фийда (възпроизвеждане/пауза)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Чат</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Чат (прекизна)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Или поставете връзка към персонализиран фийд</string>
@@ -682,7 +686,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">Освежете фийда, за да приложите промените</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">напр. направете долната лента прозрачна, спрете автоматичното възпроизвеждане на видеоклипове</string>
-  <string name="morphe_settings_assistant_offtopic_note">Намирам само настройки за персонализиране и модификация на приложението %1$s. Опитайте нещо като \"скрий промотирани публикации\" или \"направи лентата прозрачна\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Намирам само настройки за персонализиране и модифициране на приложението %s. Опитайте нещо като \"скрий промотирани публикации\" или \"направи лентата прозрачна\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Отваря редактор: плъзгайте бутоните за пренареждане, докоснете „Премахване“, за да скриете един, използвайте „Добавяне“, за да върнете Търсене, Чат, Създаване или Входящи, или добавете преки пътища към общности. Рестартирайте Reddit след записването.</string>
   <string name="morphe_finer_text_size_ai_hint">Отваря плъзгача за размер на текста на Reddit с по-фини стъпки от 85% до 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Тъмен режим</string>

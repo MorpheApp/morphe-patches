@@ -22,8 +22,8 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.string
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.getFreeRegisterProvider
+import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patches.shared.CurrentAudioVideoFormatToStringFingerprint
 import app.morphe.patches.shared.FormatStreamModelToStringFingerprint
@@ -455,7 +455,8 @@ private fun hookAcceptedAudioBuffer() {
         isStatic = true,
         filters = listOf(
             fieldAccess(opcode = Opcode.IGET_OBJECT, type = "L"),
-            methodCall(definingClass = ownerTag.definingClass, parameters = listOf("L"), returnType = ownerType,
+            // The owner of the media item, or in 21.50+ the media item tag that holds it.
+            methodCall(definingClass = ownerTag.definingClass, parameters = listOf("L"),
                 location = MatchAfterImmediately()),
         ),
     ).originalMethod
@@ -466,8 +467,8 @@ private fun hookAcceptedAudioBuffer() {
         filters = listOf(
             methodCall(reference = getPeriod),
             fieldAccess(opcode = Opcode.IGET, definingClass = periodType, type = "I", location = MatchAfterImmediately()),
+            // Followed by the window owner call, which 21.50+ inlines.
             methodCall(definingClass = timeline.type, parameters = listOf("I", windowType, "J"), returnType = windowType),
-            methodCall(reference = windowOwner, location = MatchAfterImmediately()),
         ),
     ).instructionMatches
     val windowIndex = getOwner[1].fieldReference

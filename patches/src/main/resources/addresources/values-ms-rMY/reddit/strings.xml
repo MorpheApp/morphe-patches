@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Sembunyikan</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Skrol auto suapan</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Suapan memaparkan butang main yang menskrol suapan secara perlahan. Menyentuh suapan akan menghentikan skrol</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Feed menunjukkan butang main yang menatal feed secara perlahan. Dengan Sembunyikan butang navigasi, telefon menunjukkan butang tersebut dalam bar navigasi. Menyentuh feed akan memberhentikan tatalan</string>
   <string name="morphe_feed_auto_scroll_summary_off">Suapan tidak memaparkan butang main</string>
   <string name="morphe_feed_auto_scroll_speed_title">Kelajuan skrol auto</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Perlahan</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Laju</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Sangat laju</string>
   <string name="morphe_feed_auto_scroll_start">Mula skrol automatik</string>
-  <string name="morphe_feed_auto_scroll_stop">Henti skrol automatik</string>
+  <string name="morphe_feed_auto_scroll_pause">Hentikan tatalan automatik</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Skrol suapan snap</string>
   <string name="morphe_snap_feed_scroll_summary_on">Setiap sentuhan pantas meluncur ke bahagian atas hantaran seterusnya atau sebelumnya. Seretan perlahan skrol seperti biasa</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Balasan (komen teratas kekal terbuka)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Balasan kepada balasan (balasan terus kekal terbuka)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Sembunyikan avatar pengguna dalam komen</string>
+  <string name="morphe_hide_comment_avatars_summary">Menyembunyikan avatar bersebelahan nama penulis komen</string>
   <string name="morphe_hide_comment_community_badges_title">Sorokkan lencana komuniti dalam komen</string>
   <string name="morphe_hide_comment_community_badges_summary">Menyembunyikan lencana pencapaian komuniti di sebelah nama pengarang komen</string>
   <string name="morphe_hide_comment_user_flairs_title">Sorokkan flair pengguna dalam komen</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Butang Profil dalam bar atas</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Anda telah dikeluarkan daripada bar pandu arah. Ketik ikon profil dalam bar atas untuk membukanya</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Keluarkan Anda daripada bar pandu arah dan paparkannya sebagai ikon dalam bar atas</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Tatal</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Tatalan automatik feed (main/hentikan)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Sembang</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Sembang (pintasan)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Atau tampal pautan suapan tersuai</string>
@@ -682,7 +686,7 @@ Untuk menggunakan versi yang lebih lama, anda mesti &lt;b&gt;nyahpasang&lt;/b&gt
   <string name="morphe_filters_saved">Segarkan suapan untuk menerapkan perubahan</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">cth. jadikan bar bawah lutsinar, hentikan putaran automatik video</string>
-  <string name="morphe_settings_assistant_offtopic_note">Saya hanya menemui tetapan untuk menyesuaikan dan mod aplikasi %1$s. Cuba sesuatu seperti \"sembunyikan hantaran dipromosikan\" atau \"jadikan bar lut sinar\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Saya hanya menemui tetapan untuk menyesuaikan dan mengubah suai aplikasi %s. Cuba sesuatu seperti \"sembunyikan hantaran dipromosikan\" atau \"jadikan bar lut sinar\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Membuka editor: seret butang untuk menyusun semula, ketik Alih Keluar untuk menyembunyikan satu, gunakan Tambah untuk mengembalikan Carian, Sembang, Cipta atau Peti Masuk, atau tambah pintasan komuniti. Mulakan semula Reddit selepas menyimpan.</string>
   <string name="morphe_finer_text_size_ai_hint">Membuka gelongsor saiz teks Reddit dengan langkah lebih terperinci daripada 85% hingga 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Mod gelap</string>

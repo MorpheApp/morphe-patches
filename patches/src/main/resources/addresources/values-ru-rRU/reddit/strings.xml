@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Скрыть</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Автопрокрутка ленты</string>
-  <string name="morphe_feed_auto_scroll_summary_on">В лентах отображается кнопка воспроизведения, которая медленно прокручивает ленту. Касание ленты останавливает прокрутку</string>
+  <string name="morphe_feed_auto_scroll_summary_on">В лентах отображается кнопка воспроизведения, которая медленно прокручивает ленту. При включении опции \"Скрыть кнопки навигации\" на телефонах эта кнопка отображается в панели навигации. Касание ленты приостанавливает прокрутку</string>
   <string name="morphe_feed_auto_scroll_summary_off">В лентах кнопка воспроизведения не отображается</string>
   <string name="morphe_feed_auto_scroll_speed_title">Скорость автопрокрутки</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Медленно</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Быстро</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Очень быстро</string>
   <string name="morphe_feed_auto_scroll_start">Запустить автопрокрутку</string>
-  <string name="morphe_feed_auto_scroll_stop">Остановить автопрокрутку</string>
+  <string name="morphe_feed_auto_scroll_pause">Приостановить автопрокрутку</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Прилипание ленты</string>
   <string name="morphe_snap_feed_scroll_summary_on">Каждое быстрое движение плавно переносит к началу следующего или предыдущего поста. Медленная прокрутка работает как обычно</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Ответы (основные комментарии остаются развернутыми)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Ответы на ответы (прямые ответы остаются развернутыми)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Скрыть аватары пользователей в комментариях</string>
+  <string name="morphe_hide_comment_avatars_summary">Скрывает аватар рядом с именами авторов комментариев</string>
   <string name="morphe_hide_comment_community_badges_title">Скрыть значки сообщества в комментариях</string>
   <string name="morphe_hide_comment_community_badges_summary">Скрывает значок достижений сообщества рядом с именами авторов комментариев</string>
   <string name="morphe_hide_comment_user_flairs_title">Скрыть флейры пользователей в комментариях</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Кнопка профиля в верхней панели</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Вкладка \"Вы\" убрана из панели навигации. Чтобы открыть её, нажмите на значок профиля на верхней панели</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Убирает вкладку \"Вы\" из панели навигации и показывает её значком на верхней панели</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Прокрутка</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Автопрокрутка ленты (воспроизведение/пауза)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Чат</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Чат (ярлык)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Или вставьте ссылку на пользовательскую ленту</string>
@@ -682,7 +686,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">Обновите ленту, чтобы применить изменения</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">например, сделать нижнюю панель прозрачной, отключить автовоспроизведение видео</string>
-  <string name="morphe_settings_assistant_offtopic_note">Я нахожу только настройки для кастомизации и модификации приложения %1$s. Попробуйте что-то вроде \"скрыть рекламные посты\" или \"сделать панель прозрачной\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Я нахожу только настройки для персонализации и модификации приложения %s. Попробуйте что-то вроде \"скрыть рекламные посты\" или \"сделать панель прозрачной\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Открывает редактор: перетаскивайте кнопки для изменения порядка, нажмите \"Удалить\", чтобы скрыть кнопку, используйте \"Добавить\", чтобы вернуть Поиск, Чат, Создание или Входящие, либо добавить ярлык сообщества. Перезапустите Reddit после сохранения.</string>
   <string name="morphe_finer_text_size_ai_hint">Открывает ползунок размера текста Reddit с более точными шагами от 85% до 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Темный режим</string>

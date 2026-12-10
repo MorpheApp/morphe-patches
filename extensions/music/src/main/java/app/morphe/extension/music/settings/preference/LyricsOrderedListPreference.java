@@ -30,8 +30,6 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.CompoundButton;
 import android.widget.LinearLayout;
-import android.widget.RadioButton;
-import android.widget.RadioGroup;
 import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
@@ -55,6 +53,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.DragGrip;
@@ -112,7 +111,7 @@ public final class LyricsOrderedListPreference extends Preference {
         PROVIDER_URLS.put("Luna", "https://www.qishui.com/");
         PROVIDER_URLS.put("PetitLyrics", "https://petitlyrics.com/");
         PROVIDER_URLS.put("bLyrics", "https://betterlyrics.org/");
-        PROVIDER_URLS.put("LyricsPlus", "https://lyricsplus.prjktla.my.id/");
+        PROVIDER_URLS.put("LyricsPlus", "https://youlyplus.prjktla.my.id/findlyrics.html");
         PROVIDER_URLS.put("Unison", "https://unison.betterlyrics.org/");
         PROVIDER_URLS.put("SimpMusic", "https://lyrics.simpmusic.org/");
         PROVIDER_URLS.put("AMLL", "https://amlldb.bikonoo.com/");
@@ -150,6 +149,13 @@ public final class LyricsOrderedListPreference extends Preference {
      * A CheckBox defaults to the dialog theme's own label color, which the dark app theme leaves
      * black on a dark dialog. Its box follows the text color too, so both are set from the app.
      */
+    private static LinearLayout.LayoutParams choiceGroupParams() {
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.topMargin = Dim.dp6;
+        return params;
+    }
+
     private static void styleCheckBox(CompoundButton box, int fg) {
         box.setTextColor(fg);
         final int[][] states = {{android.R.attr.state_checked}, {}};
@@ -191,12 +197,14 @@ public final class LyricsOrderedListPreference extends Preference {
                 case ProcessingProviders.GOOGLE -> ProcessingProviders.GOOGLE_LABEL;
                 case ProcessingProviders.OPENAI_COMPATIBLE -> openAiCompatibleLabel(kind());
                 case ProcessingProviders.DEEPL -> ProcessingProviders.DEEPL_LABEL;
+                case ProcessingProviders.GEMINI_NANO -> ProcessingProviders.GEMINI_NANO_LABEL;
                 default -> id;
             };
             case ROMANIZATION -> switch (id) {
                 case ProcessingProviders.EMBEDDED -> ProcessingProviders.EMBEDDED_LABEL;
                 case ProcessingProviders.GOOGLE -> ProcessingProviders.GOOGLE_LABEL;
                 case ProcessingProviders.OPENAI_COMPATIBLE -> openAiCompatibleLabel(kind());
+                case ProcessingProviders.GEMINI_NANO -> ProcessingProviders.GEMINI_NANO_LABEL;
                 default -> str("morphe_music_lyrics_romanization_provider_" + id);
             };
         };
@@ -267,9 +275,8 @@ public final class LyricsOrderedListPreference extends Preference {
 
     private static Feature featureFor(Kind kind) {
         return switch (kind) {
-            case TRANSLATION -> Feature.TRANSLATION;
+            case TRANSLATION, SOURCE -> Feature.TRANSLATION;
             case ROMANIZATION -> Feature.ROMANIZATION;
-            case SOURCE -> Feature.TRANSLATION;
         };
     }
 
@@ -305,6 +312,18 @@ public final class LyricsOrderedListPreference extends Preference {
                 Utils.showToastShort(str("morphe_music_lyrics_ai_config_status_invalid"));
             }
         });
+    }
+
+    /** Off-main-thread check of whether Gemini Nano is installed and ready. */
+    private static boolean isOnDeviceAvailable() {
+        try {
+            return app.morphe.extension.assistant.LyricsGenerativeAiBridge.isAvailable(
+                    Utils.getContext());
+        } catch (Throwable ex) {
+            app.morphe.extension.shared.Logger.printDebug(
+                    () -> "Gemini Nano availability check failed: " + ex);
+            return false;
+        }
     }
 
     /**
@@ -368,7 +387,7 @@ public final class LyricsOrderedListPreference extends Preference {
             return;
         }
         LyricsRimeDictionaryDialog.show(context, () -> {
-            // A ticked table for the language above turns the row on (checklist §4.1),
+            // A ticked table for the language above turns the row on (checklist section 4.1),
             // the same background-fetch + toast model the Local dictionary uses.
             turnOnRimeIfTable();
             turnOffRimeWithoutTable();
@@ -495,28 +514,17 @@ public final class LyricsOrderedListPreference extends Preference {
         jaEngineBox.setOrientation(LinearLayout.VERTICAL);
         jaEngineBox.setPadding(Dim.dp20, Dim.dp4, 0, Dim.dp6);
 
-        final TextView jaEngineLabel = new TextView(context);
-        jaEngineLabel.setText(str("morphe_music_lyrics_japanese_dict_engine_title"));
-        jaEngineLabel.setTextSize(13);
-        jaEngineLabel.setTextColor(withAlpha(fg, 0xBB));
-        jaEngineBox.addView(jaEngineLabel);
+        jaEngineBox.addView(CustomDialog.createSectionTitle(context,
+                str("morphe_music_lyrics_japanese_dict_engine_title")));
 
-        final RadioGroup jaEngineGroup = new RadioGroup(context);
-        jaEngineGroup.setOrientation(RadioGroup.VERTICAL);
-        final RadioButton useKuromojiRadio = new RadioButton(context);
-        useKuromojiRadio.setId(View.generateViewId());
-        useKuromojiRadio.setText(str("morphe_music_lyrics_japanese_engine_kuromoji_first"));
-        styleCheckBox(useKuromojiRadio, fg);
-        final RadioButton useSudachiRadio = new RadioButton(context);
-        useSudachiRadio.setId(View.generateViewId());
-        useSudachiRadio.setText(str("morphe_music_lyrics_japanese_engine_sudachi_first"));
-        styleCheckBox(useSudachiRadio, fg);
-        jaEngineGroup.addView(useKuromojiRadio);
-        jaEngineGroup.addView(useSudachiRadio);
+        final ChoiceGroup<String> jaEngineGroup = ChoiceGroup.list(context);
+        jaEngineGroup.setOptions(List.of("kuromoji", "sudachi"), engine -> str("sudachi".equals(engine)
+                ? "morphe_music_lyrics_japanese_engine_sudachi_first"
+                : "morphe_music_lyrics_japanese_engine_kuromoji_first"));
         final boolean preferSudachi = "sudachi".equalsIgnoreCase(
                 Settings.LYRICS_JAPANESE_DICT_ENGINE.get());
-        jaEngineGroup.check(preferSudachi ? useSudachiRadio.getId() : useKuromojiRadio.getId());
-        jaEngineBox.addView(jaEngineGroup);
+        jaEngineGroup.setChecked(preferSudachi ? "sudachi" : "kuromoji");
+        jaEngineBox.addView(jaEngineGroup.getView(), choiceGroupParams());
         jaOptionsBox.addView(jaEngineBox);
 
         final Runnable updateJaVisibility = () -> {
@@ -602,27 +610,16 @@ public final class LyricsOrderedListPreference extends Preference {
         final LinearLayout cldrStyleBox = new LinearLayout(context);
         cldrStyleBox.setOrientation(LinearLayout.VERTICAL);
         cldrStyleBox.setPadding(Dim.dp24, 0, 0, Dim.dp6);
-        final TextView cldrStyleLabel = new TextView(context);
-        cldrStyleLabel.setText(str("morphe_music_lyrics_cldr_style_title"));
-        cldrStyleLabel.setTextSize(13);
-        cldrStyleLabel.setTextColor(withAlpha(fg, 0xBB));
-        cldrStyleBox.addView(cldrStyleLabel);
-        final RadioGroup cldrStyleGroup = new RadioGroup(context);
-        cldrStyleGroup.setOrientation(RadioGroup.VERTICAL);
-        final RadioButton bgnFirstRadio = new RadioButton(context);
-        bgnFirstRadio.setId(View.generateViewId());
-        bgnFirstRadio.setText(str("morphe_music_lyrics_cldr_style_bgn_first"));
-        styleCheckBox(bgnFirstRadio, fg);
-        final RadioButton standardFirstRadio = new RadioButton(context);
-        standardFirstRadio.setId(View.generateViewId());
-        standardFirstRadio.setText(str("morphe_music_lyrics_cldr_style_standard_first"));
-        styleCheckBox(standardFirstRadio, fg);
-        cldrStyleGroup.addView(bgnFirstRadio);
-        cldrStyleGroup.addView(standardFirstRadio);
+        cldrStyleBox.addView(CustomDialog.createSectionTitle(context,
+                str("morphe_music_lyrics_cldr_style_title")));
+        final ChoiceGroup<String> cldrStyleGroup = ChoiceGroup.list(context);
+        cldrStyleGroup.setOptions(List.of("bgn", "standard"), style -> str("bgn".equals(style)
+                ? "morphe_music_lyrics_cldr_style_bgn_first"
+                : "morphe_music_lyrics_cldr_style_standard_first"));
         final boolean preferBgn = "bgn".equalsIgnoreCase(
                 Settings.LYRICS_CLDR_READING_STYLE.get());
-        cldrStyleGroup.check(preferBgn ? bgnFirstRadio.getId() : standardFirstRadio.getId());
-        cldrStyleBox.addView(cldrStyleGroup);
+        cldrStyleGroup.setChecked(preferBgn ? "bgn" : "standard");
+        cldrStyleBox.addView(cldrStyleGroup.getView(), choiceGroupParams());
         cldrStyleBox.setVisibility(cldr.isChecked() ? View.VISIBLE : View.GONE);
         cldr.setOnCheckedChangeListener((b, checked) ->
                 cldrStyleBox.setVisibility(checked ? View.VISIBLE : View.GONE));
@@ -711,8 +708,7 @@ public final class LyricsOrderedListPreference extends Preference {
             final boolean saveSudachi = jaParent.isChecked() && japanese.isChecked();
             if (saveKuromoji && saveSudachi) {
                 Settings.LYRICS_JAPANESE_DICT_ENGINE.save(
-                        jaEngineGroup.getCheckedRadioButtonId() == useSudachiRadio.getId()
-                                ? "sudachi" : "kuromoji");
+                        Objects.requireNonNull(jaEngineGroup.getChecked()));
             } else if (saveSudachi) {
                 Settings.LYRICS_JAPANESE_DICT_ENGINE.save("sudachi");
             } else if (saveKuromoji) {
@@ -720,8 +716,7 @@ public final class LyricsOrderedListPreference extends Preference {
             }
             if (cldr.isChecked()) {
                 Settings.LYRICS_CLDR_READING_STYLE.save(
-                        cldrStyleGroup.getCheckedRadioButtonId() == bgnFirstRadio.getId()
-                                ? "bgn" : "standard");
+                        Objects.requireNonNull(cldrStyleGroup.getChecked()));
             }
             // Saving with nothing ticked is a choice of its own: the rules alone.
             final boolean zhOn = zhParent.isChecked();
@@ -839,7 +834,8 @@ public final class LyricsOrderedListPreference extends Preference {
     public View getView(View convertView, ViewGroup parent) {
         try {
             return buildView(convertView, parent);
-        } catch (Throwable ignored) {
+        } catch (Throwable ex) {
+            Logger.printDebug(() -> "getView failure: " + ex);
             // A failure here would take down the whole settings screen.
             LinearLayout fallback = new LinearLayout(getContext());
             fallback.setOrientation(LinearLayout.VERTICAL);
@@ -1112,6 +1108,28 @@ public final class LyricsOrderedListPreference extends Preference {
                         }
                         saveItems();
                         updateSummary();
+                    });
+                    return;
+                }
+                if (checked && ProcessingProviders.isOnDevice(item.id)) {
+                    // Gemini Nano needs the model already installed by Android AICore; this patch
+                    // never downloads it silently. A missing model leaves the provider off.
+                    Utils.runOnBackgroundThread(() -> {
+                        final boolean available = isOnDeviceAvailable();
+                        Utils.runOnMainThread(() -> {
+                            if (!isEnabled()) {
+                                return;
+                            }
+                            item.enabled = available;
+                            switchV.setChecked(available);
+                            name.setTextColor(available ? fg : withAlpha(fg, 0x66));
+                            saveItems();
+                            updateSummary();
+                            if (!available) {
+                                Utils.showToastShort(
+                                        str("morphe_music_lyrics_ai_gemini_nano_unavailable"));
+                            }
+                        });
                     });
                     return;
                 }

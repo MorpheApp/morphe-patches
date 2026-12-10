@@ -10,17 +10,21 @@
 
 package app.morphe.extension.music.settings.preference;
 
+import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
 import android.preference.PreferenceScreen;
 import android.widget.Toolbar;
 
 import app.morphe.extension.music.settings.MusicActivityHook;
+import app.morphe.extension.music.settings.search.MusicSearchViewController;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.patches.GmsCoreSupportPatch;
+import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.preference.NewSettingsIndicator;
 import app.morphe.extension.shared.settings.preference.ToolbarPreferenceFragment;
+import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 
 /**
  * Preference fragment for Morphe settings.
@@ -67,7 +71,7 @@ public class MusicPreferenceFragment extends ToolbarPreferenceFragment {
             }
 
             // The search bar of the main screen has an About button instead.
-            if (SharedYouTubeSettings.SETTINGS_SEARCH_BAR.get()) {
+            if (SharedSettings.SETTINGS_SEARCH_BAR.get()) {
                 removePreferences("morphe_about");
             }
 
@@ -111,6 +115,12 @@ public class MusicPreferenceFragment extends ToolbarPreferenceFragment {
                 && MusicActivityHook.searchViewController.isSearchActive()) {
             toolbar.post(() -> MusicActivityHook.searchViewController.closeSearch());
         }
+    }
+
+    @Override
+    protected BaseSearchViewController createSubPageSearchController(
+            Activity activity, Toolbar toolbar, PreferenceScreen subPage) {
+        return new MusicSearchViewController(activity, toolbar, subPage, this);
     }
 
     /**

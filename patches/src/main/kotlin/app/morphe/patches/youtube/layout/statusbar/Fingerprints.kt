@@ -9,9 +9,11 @@ package app.morphe.patches.youtube.layout.statusbar
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
@@ -93,6 +95,35 @@ internal object ShortsPlayerTopInsetPaddingFingerprint : Fingerprint(
         methodCall(name = "setPadding"),
         resourceLiteral(ResourceType.ID, "reel_static_header_group"),
         methodCall(name = "setPadding")
+    )
+)
+
+/**
+ * Applies the system UI visibility to the window. With the edge to edge top bar, the views laid out
+ * with the window insets are then told to lay out again, by sending true to a subject they observe.
+ * Without it, only the window insets are updated.
+ */
+internal object SystemUiVisibilityChangedFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        methodCall(smali = "Landroid/view/View;->setSystemUiVisibility(I)V"),
+        fieldAccess(opcode = Opcode.IGET_BOOLEAN),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchAfterWithin(1)),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf("Ljava/lang/Object;"),
+            returnType = "V",
+            location = MatchAfterWithin(2)
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf(),
+            returnType = "V",
+            location = MatchAfterWithin(1)
+        ),
+        opcode(Opcode.RETURN_VOID, location = MatchAfterImmediately())
     )
 )
 

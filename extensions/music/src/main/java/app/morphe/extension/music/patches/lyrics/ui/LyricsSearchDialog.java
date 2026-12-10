@@ -245,7 +245,7 @@ final class LyricsSearchDialog {
 
         LinearLayout sheet = SheetBottomDialog.createMainLayout(
                 context, LyricsSheetChrome.BACKGROUND_COLOR);
-        SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, sheet, SLIDE_ANIMATION_MILLIS);
+        SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, sheet);
         dialogRef[0] = dialog;
         dialog.setOnDismissListener(d -> {
             dialogRef[0] = null;
