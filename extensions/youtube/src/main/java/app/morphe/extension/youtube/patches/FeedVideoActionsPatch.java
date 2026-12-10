@@ -14,6 +14,7 @@ import android.graphics.PixelFormat;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Handler;
@@ -42,6 +43,7 @@ import com.google.protobuf.MessageLite;
 
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -436,6 +438,9 @@ public final class FeedVideoActionsPatch {
 
         @Override
         public void draw(@NonNull Canvas canvas) {
+            if (GlassThumbnailBadgesPatch.isDrawingCopy()) {
+                return;
+            }
             ComponentHost host = hostRef.get();
             if (host != null && FeedVideoCardsPatch.isPlaylistCard(host)) {
                 // The card is a playlist or a mix.
@@ -446,12 +451,15 @@ public final class FeedVideoActionsPatch {
             // over it, away from its mute button.
             final boolean inline = host != null && FeedVideoCardsPatch.isCardPlayingInline(host);
             final int saveCount = canvas.save();
-            canvas.translate(bounds.left + (inline ? inlineOffsetX : 0), bounds.top + (inline ? inlineOffsetY : 0));
+            final int originX = bounds.left + (inline ? inlineOffsetX : 0);
+            final int originY = bounds.top + (inline ? inlineOffsetY : 0);
+            canvas.translate(originX, originY);
+            View owner = ownerRef.get();
             if (watchLater.isShown()) {
-                watchLater.draw(canvas);
+                watchLater.draw(canvas, owner, originX, originY);
             }
             if (queueButton.isShown()) {
-                queueButton.draw(canvas);
+                queueButton.draw(canvas, owner, originX, originY);
             }
             canvas.restoreToCount(saveCount);
         }
@@ -491,6 +499,9 @@ public final class FeedVideoActionsPatch {
          */
         private final class ThumbnailButton extends Drawable {
             private final Paint backgroundPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+            private final GlassThumbnailBadgesPatch.Glass glass = new GlassThumbnailBadgesPatch.Glass();
+            private final float[] glassRadii = new float[8];
+            private final RectF glassBounds = new RectF();
             private boolean pressed;
             final boolean isQueue;
 
@@ -512,10 +523,28 @@ public final class FeedVideoActionsPatch {
 
             @Override
             public void draw(@NonNull Canvas canvas) {
+                draw(canvas, null, 0, 0);
+            }
+
+            /**
+             * @param owner   The view whose overlay the buttons are drawn on, or null if not glass.
+             * @param originX Where the canvas starts, relative to the owner.
+             */
+            void draw(Canvas canvas, @Nullable View owner, int originX, int originY) {
                 Rect bounds = getBounds();
-                backgroundPaint.setAlpha(pressed ? BADGE_PRESSED_ALPHA : BADGE_ALPHA);
-                canvas.drawCircle(bounds.exactCenterX(), bounds.exactCenterY(),
-                        bounds.width() / 2f, backgroundPaint);
+                final float radius = bounds.width() / 2f;
+                glassBounds.set(bounds);
+                Arrays.fill(glassRadii, radius);
+                if (owner != null && glass.draw(canvas, owner, glassBounds, glassRadii, originX, originY, 255)) {
+                    if (pressed) {
+                        backgroundPaint.setColor(GlassThumbnailBadgesPatch.PRESSED_COLOR);
+                        canvas.drawCircle(bounds.exactCenterX(), bounds.exactCenterY(), radius, backgroundPaint);
+                        backgroundPaint.setColor(BADGE_COLOR);
+                    }
+                } else {
+                    backgroundPaint.setAlpha(pressed ? BADGE_PRESSED_ALPHA : BADGE_ALPHA);
+                    canvas.drawCircle(bounds.exactCenterX(), bounds.exactCenterY(), radius, backgroundPaint);
+                }
 
                 Drawable icon = isQueue ? getQueueIcon()
                         : getWatchLaterIcon(videoId != null && savedVideos.containsKey(videoId));
@@ -1020,7 +1049,8 @@ public final class FeedVideoActionsPatch {
         VideoCard card = cards.get(host);
         View menuButton = null;
         View sideThumbnail = null;
-        if (isVideoShaped(host)) {
+        // Posts with many images are shaped like a video, and show their images in a list that scrolls sideways.
+        if (isVideoShaped(host) && !FeedVideoCardsPatch.hasHorizontalList(host)) {
             String learned = getLearnedPattern(host);
             menuButton = findMenuButton(host, learned);
             // Until the menu button is learned, buttons are found only by their shape,
