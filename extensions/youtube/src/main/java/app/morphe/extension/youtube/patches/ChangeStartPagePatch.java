@@ -40,8 +40,11 @@ public final class ChangeStartPagePatch extends BaseChangeStartPagePatch {
         MOVIE("FEstorefront", TRUE),
         NOTIFICATIONS("FEactivity", TRUE),
         PLAYLISTS("FEplaylist_aggregation", TRUE),
+        PREMIUM_MEMBER_HUB("FEpremium_member_hub", TRUE),
+        PURCHASES("FEpurchases", TRUE),
         SUBSCRIPTIONS("FEsubscriptions", TRUE),
         YOUR_CLIPS("FEclips", TRUE),
+        YOUR_VIDEOS("FEmy_videos", TRUE),
 
         /**
          * Channel ID, this can be used as a browseId.
