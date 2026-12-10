@@ -396,12 +396,8 @@ internal object BottomNavTabClickInvokeFingerprint : Fingerprint(
         // Tab UI model of the clicked tab.
         fieldAccess(
             opcode = Opcode.IGET_OBJECT,
-            definingClass = "this"
-        ),
-        fieldAccess(
-            opcode = Opcode.IGET_OBJECT,
-            type = "Lcom/reddit/launch/bottomnav/BottomNavTab;",
-            location = MatchAfterImmediately()
+            definingClass = "this",
+            type = { BottomNavTabUiModelToStringFingerprint.originalClassDef.type }
         ),
         fieldAccess(
             opcode = Opcode.SGET_OBJECT,

@@ -8,14 +8,15 @@
 package app.morphe.patches.reddit.layout.mediaviewer
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/KeepMediaViewerInSubredditPatch;"
@@ -46,14 +47,17 @@ val keepMediaViewerInSubredditPatch = patch(
                 """
             )
 
-            // Request the posts of the subreddit endpoint.
+            // Request the posts of the subreddit endpoint. The media context is the last register
+            // of the call, both of the getter and of the 2026.50.0+ method that calls it.
             val getListingTypeIndex = instructionMatches[1].index
-            val mediaContextRegister = getInstruction(getListingTypeIndex).registersUsed[0]
-            replaceInstruction(
-                getListingTypeIndex,
-                "invoke-static/range { v$mediaContextRegister .. v$mediaContextRegister }, " +
-                        "$EXTENSION_CLASS->getListingType(Lcom/reddit/domain/model/media/MediaContext;)" +
-                        "Lcom/reddit/listing/common/ListingType;"
+            val mediaContextRegister = getInstruction(getListingTypeIndex).registersUsed.last()
+            val listingTypeRegister = getInstruction<OneRegisterInstruction>(getListingTypeIndex + 1).registerA
+            addInstructions(
+                getListingTypeIndex + 2,
+                """
+                    invoke-static { v$mediaContextRegister, v$listingTypeRegister }, $EXTENSION_CLASS->getListingType(Lcom/reddit/domain/model/media/MediaContext;Lcom/reddit/listing/common/ListingType;)Lcom/reddit/listing/common/ListingType;
+                    move-result-object v$listingTypeRegister
+                """
             )
         }
 

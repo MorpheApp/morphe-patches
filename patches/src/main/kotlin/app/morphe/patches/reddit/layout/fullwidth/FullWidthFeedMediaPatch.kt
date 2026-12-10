@@ -23,6 +23,7 @@ import app.morphe.patches.reddit.misc.version.is_2026_38_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_43_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_46_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_49_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_50_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.findInstructionIndicesReversedOrThrow
@@ -284,8 +285,10 @@ val fullWidthFeedMediaPatch = patch(
             // Galleries in the post details. Same register limits as videos.
             // 2026.49.0 removed a parameter before the inset parameter.
             val insetRegister = if (is_2026_49_0_or_greater) "p12" else "p13"
-            val postDetailGalleryFingerprint = if (is_2026_49_0_or_greater) {
+            val postDetailGalleryFingerprint = if (is_2026_50_0_or_greater) {
                 PostDetailGalleryFingerprint
+            } else if (is_2026_49_0_or_greater) {
+                PostDetailGallery_2026_49_Fingerprint
             } else if (is_2026_43_0_or_greater) {
                 PostDetailGallery_2026_43_Fingerprint
             } else {

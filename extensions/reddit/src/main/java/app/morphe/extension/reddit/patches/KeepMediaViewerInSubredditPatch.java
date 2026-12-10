@@ -41,16 +41,17 @@ public final class KeepMediaViewerInSubredditPatch {
     /**
      * Injection point.
      * Requests posts from the subreddit endpoint when the opened post has a subreddit.
+     *
+     * @param listingType Listing type the app requests the posts with.
      */
     @Nullable
-    public static ListingType getListingType(MediaContext context) {
-        ListingType listingType = context.getListingType();
+    public static ListingType getListingType(@Nullable MediaContext context, @Nullable ListingType listingType) {
         if (!Settings.KEEP_MEDIA_VIEWER_IN_SUBREDDIT.get()) {
             return listingType;
         }
 
         try {
-            final String id = getSeedSubredditId(context, listingType);
+            final String id = context == null ? null : getSeedSubredditId(context, listingType);
             subredditId = id;
             return id == null ? listingType : ListingType.SUBREDDIT;
         } catch (Exception ex) {

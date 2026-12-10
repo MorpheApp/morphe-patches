@@ -22,6 +22,7 @@ import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_43_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_46_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_48_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_50_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.findInstructionIndicesReversedOrThrow
@@ -231,18 +232,21 @@ val permanentNsfwPatch = patch(
 
         // Use the NSFW dialog instead of the newer bottom sheet that has the same buttons,
         // because the button that turns on NSFW content is only removed from the dialog.
-        ShowNsfwAlertFingerprint.let {
-            it.method.apply {
-                val index = it.instructionMatches[1].index
-                val register = getInstruction<OneRegisterInstruction>(index).registerA
+        // 2026.50.0+ always uses the dialog.
+        if (!is_2026_50_0_or_greater) {
+            ShowNsfwAlertFingerprint.let {
+                it.method.apply {
+                    val index = it.instructionMatches[1].index
+                    val register = getInstruction<OneRegisterInstruction>(index).registerA
 
-                addInstructions(
-                    index + 1,
-                    """
-                        invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->allowNsfwBottomSheet(Z)Z
-                        move-result v$register
-                    """
-                )
+                    addInstructions(
+                        index + 1,
+                        """
+                            invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->allowNsfwBottomSheet(Z)Z
+                            move-result v$register
+                        """
+                    )
+                }
             }
         }
 
@@ -271,7 +275,7 @@ val permanentNsfwPatch = patch(
             optInButtons += NsfwDialogFingerprint.let { it.method to it.instructionMatches[1].index }
             optInButtons += NsfwWarningTargetDialogFingerprint.let { it.method to it.instructionMatches.first().index }
         } else {
-            optInButtons += NsfwDialogFingerprint.matchAll(2..2).map { it.method to it.instructionMatches[1].index }
+            optInButtons += NsfwDialogLegacyFingerprint.matchAll(2..2).map { it.method to it.instructionMatches[1].index }
         }
         optInButtons.forEach { (method, index) ->
             method.apply {

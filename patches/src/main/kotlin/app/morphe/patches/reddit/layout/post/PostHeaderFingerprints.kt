@@ -15,6 +15,7 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import app.morphe.patches.reddit.layout.flair.ClassicPostElementToStringFingerprint
+import app.morphe.patches.reddit.misc.version.is_2026_50_0_or_greater
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 
@@ -146,7 +147,13 @@ internal object CompactPostHeaderFingerprint : Fingerprint(
 internal object CreditBarHeaderEnabledFingerprint : Fingerprint(
     isStatic = true,
     returnType = "Z",
-    parameters = listOf("Lcom/reddit/feeds/data/FeedType;", "Z", "L", "L"),
+    parameters = {
+        if (is_2026_50_0_or_greater) {
+            listOf("Lcom/reddit/feeds/data/FeedType;", "Z", "L", "L", "L", "L")
+        } else {
+            listOf("Lcom/reddit/feeds/data/FeedType;", "Z", "L", "L")
+        }
+    },
     filters = listOf(
         methodCall(
             parameters = listOf("Lcom/reddit/feeds/data/FeedType;"),
