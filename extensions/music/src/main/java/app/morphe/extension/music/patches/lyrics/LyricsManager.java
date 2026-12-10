@@ -854,24 +854,23 @@ public final class LyricsManager {
      * the queue is seeded from the 2nd item onward (the current best is skipped).
      */
     public void fetchNextCandidate() {
-        String videoId = currentTrack != null ? currentTrack.videoId() : null;
-if (videoId != null && !videoId.isEmpty()) {
-    ImportedLyricsStore.deleteImported(videoId);
-}
-        
-        Utils.verifyOnMainThread();
-        TrackInfo track = currentTrack;
-        if (track == null) {
-            return;
-        }
+    Utils.verifyOnMainThread();
 
-        final int id = requestId.incrementAndGet();
-        cancelPendingFetches();
+    TrackInfo track = currentTrack;
+    if (track == null) {
+        return;
+    }
 
-        suppressForRequest = -1;
+    // Refresh should move from the imported TTML to normal provider candidates.
+    ImportedLyricsStore.deleteImported(preferenceVideoId);
 
-        Lyrics current = currentLyrics;
-        setState(State.LOADING, current);
+    final int id = requestId.incrementAndGet();
+    cancelPendingFetches();
+
+    suppressForRequest = -1;
+
+    Lyrics current = currentLyrics;
+    setState(State.LOADING, current);
 
         runOnLookupThread(() -> {
             final String sbVideoId = skipSegmentsVideoId();
