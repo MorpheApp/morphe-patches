@@ -1,6 +1,9 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/3481
+ * https://github.com/MorpheApp/morphe-patches/pull/5145
+ * https://github.com/MorpheApp/morphe-patches/pull/5844
+ * https://github.com/MorpheApp/morphe-patches/pull/6189
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -87,6 +90,26 @@ internal object GnpRegistrationTargetSuspendFingerprint : Fingerprint(
         )
     )
 )
+
+private object GoogleAuthUtilTokenBinderFingerprint : Fingerprint(
+    parameters = listOf("Landroid/os/IBinder;"),
+    strings = listOf("tokenDetails")
+)
+
+internal object GoogleAuthUtilTokenBinderConstructorFingerprint : Fingerprint(
+    classFingerprint = GoogleAuthUtilTokenBinderFingerprint,
+    name = "<init>",
+    parameters = listOf(
+        "Landroid/accounts/Account;",
+        "Ljava/lang/String;",
+        "Landroid/os/Bundle;",
+        "Landroid/content/Context;",
+        "L",
+        "J",
+        "J"
+    )
+)
+
 internal object GooglePlayUtilityFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     returnType = "I",

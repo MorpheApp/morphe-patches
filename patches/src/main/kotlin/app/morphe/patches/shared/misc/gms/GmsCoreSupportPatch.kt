@@ -1,6 +1,10 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/523
+ * https://github.com/MorpheApp/morphe-patches/pull/4455
+ * https://github.com/MorpheApp/morphe-patches/pull/5145
+ * https://github.com/MorpheApp/morphe-patches/pull/63481
+ * https://github.com/MorpheApp/morphe-patches/pull/6189
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -35,6 +39,7 @@ import app.morphe.patches.shared.misc.gms.Constants.AUTHORITIES
 import app.morphe.patches.shared.misc.gms.Constants.PERMISSIONS
 import app.morphe.patches.shared.misc.settings.preference.BasePreferenceScreen
 import app.morphe.patches.shared.misc.settings.preference.IntentPreference
+import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.util.indexOfFirstStringInstructionOrThrow
 import com.android.tools.smali.dexlib2.Opcode
@@ -45,6 +50,9 @@ import com.android.tools.smali.dexlib2.immutable.reference.ImmutableStringRefere
 
 internal const val EXTENSION_CLASS =
     "Lapp/morphe/extension/shared/patches/GmsCoreSupportPatch;"
+
+private const val EXTENSION_REMOTE_AUTH_CLASS =
+    "Lapp/morphe/extension/shared/oauth2/microg/GoogleAccountTokenProvider;"
 
 /**
  * Old vendor id for maximum backwards compatibility.
@@ -243,6 +251,13 @@ fun gmsCoreSupportPatch(
                 )
             }
         }
+
+        // Remote auth support.
+        GoogleAuthUtilTokenBinderConstructorFingerprint.method.addInstruction(
+            1,
+            "invoke-static/range { p1 .. p4 }, $EXTENSION_REMOTE_AUTH_CLASS->" +
+                    "onAccessTokenRequestStart(Landroid/accounts/Account;Ljava/lang/String;Landroid/os/Bundle;Landroid/content/Context;)V"
+        )
 
         executeBlock()
     }
@@ -619,13 +634,24 @@ fun gmsCoreSupportResourcePatch(
         addSpoofingMetadata()
 
         screen.addPreferences(
-            IntentPreference(
-                "microg_settings",
-                intent = IntentPreference.Intent("", "org.microg.gms.ui.SettingsActivity") {
-                    "$GMS_CORE_VENDOR_GROUP_ID.android.gms"
-                }
-            ),
-            SwitchPreference("morphe_gms_core_battery_optimization_dialog")
+            PreferenceScreenPreference(
+                key = "morphe_gms_core_screen",
+                sorting = PreferenceScreenPreference.Sorting.UNSORTED,
+                preferences = setOf(
+                    IntentPreference(
+                        "microg_settings",
+                        intent = IntentPreference.Intent("", "org.microg.gms.ui.SettingsActivity") {
+                            "$GMS_CORE_VENDOR_GROUP_ID.android.gms"
+                        }
+                    ),
+                    SwitchPreference("morphe_gms_core_battery_optimization_dialog"),
+                    SwitchPreference(
+                        key = "morphe_gms_core_remote_auth",
+                        tag = "app.morphe.extension.shared.settings.preference.GmsCoreRemoteAuthSwitchPreference",
+                        summary = true
+                    )
+                )
+            )
         )
 
         executeBlock()

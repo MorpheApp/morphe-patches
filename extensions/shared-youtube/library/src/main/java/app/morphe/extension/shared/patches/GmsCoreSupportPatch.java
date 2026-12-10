@@ -1,6 +1,8 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/2907
+ * https://github.com/MorpheApp/morphe-patches/pull/5743
+ * https://github.com/MorpheApp/morphe-patches/pull/6189
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -22,6 +24,7 @@ import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.pm.ActivityInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.Signature;
@@ -57,6 +60,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.requests.Route;
 import app.morphe.extension.shared.settings.SharedSettings;
+import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.ui.CustomDialog;
 
 @SuppressWarnings("unused")
@@ -65,6 +69,8 @@ public class GmsCoreSupportPatch {
             = getGmsCoreVendorGroupId() + ".android.gms";
     private static final Uri GMS_CORE_PROVIDER
             = Uri.parse("content://" + getGmsCoreVendorGroupId() + ".android.gsf.gservices/prefix");
+    private static final String GMS_CORE_REMOTE_AUTH_ACTIVITY_CLASS
+            = "org.microg.gms.auth.AskPackageOverrideActivity";
 
     /**
      * Injection point. Some GmsCore variants do not expose the rewritten Cast controller action.
@@ -152,6 +158,20 @@ public class GmsCoreSupportPatch {
     @Nullable
     private static volatile Boolean DONT_KILL_MY_APP_MANUFACTURER_SUPPORTED;
 
+    /**
+     * Whether 'Sign in to Google apps' is enabled.
+     * Field is initialized after the app has launched, as the context may be null.
+     */
+    @Nullable
+    private static volatile Boolean REMOTE_AUTH_ENABLED;
+
+    /**
+     * Whether {@link GMS_CORE_REMOTE_AUTH_ACTIVITY_CLASS} is accessible.
+     * Field is initialized after the app has launched, as the context may be null.
+     */
+    @Nullable
+    private static volatile Boolean REMOTE_AUTH_SUPPORTED;
+
     @SuppressWarnings("SameReturnValue")
     private static String getOriginalPackageName() {
         return null; // Modified during patching.
@@ -196,6 +216,39 @@ public class GmsCoreSupportPatch {
         String originalPackageName = getOriginalPackageName();
         return originalPackageName == null
                 || originalPackageName.equals(Utils.getContext().getPackageName());
+    }
+
+    public static boolean isRemoteAuthSupported() {
+        if (REMOTE_AUTH_SUPPORTED == null) {
+            REMOTE_AUTH_SUPPORTED = false;
+            Context context = Utils.getContext();
+            if (!isPackageNameOriginal() && context != null) {
+                try {
+                    ActivityInfo[] activityInfos = context.getPackageManager()
+                            .getPackageInfo(GMS_CORE_PACKAGE_NAME, PackageManager.GET_ACTIVITIES)
+                            .activities;
+                    if (activityInfos != null) {
+                        for (ActivityInfo activityInfo : activityInfos) {
+                            if (GMS_CORE_REMOTE_AUTH_ACTIVITY_CLASS.equals(activityInfo.name)) {
+                                REMOTE_AUTH_SUPPORTED = activityInfo.exported;
+                                break;
+                            }
+                        }
+                    }
+                } catch (Exception ex) {
+                    Logger.printDebug(() -> "GmsCore was not found", ex);
+                }
+            }
+        }
+
+        return Boolean.TRUE.equals(REMOTE_AUTH_SUPPORTED);
+    }
+
+    public static boolean isRemoteAuthEnabled() {
+        if (REMOTE_AUTH_ENABLED == null) {
+            REMOTE_AUTH_ENABLED = isRemoteAuthSupported() && SharedYouTubeSettings.GMS_CORE_REMOTE_AUTH.get();
+        }
+        return Boolean.TRUE.equals(REMOTE_AUTH_ENABLED);
     }
 
     private static void open(Activity context, String queryOrLink) {
