@@ -2402,7 +2402,11 @@ public final class LyricsManager {
                         .append('|').append(LyricsFilterDefaults.LYRICS_EMBEDDING_CREDIT_THRESHOLD.get())
                         .append('|').append(LyricsFilterDefaults.LYRICS_EMBEDDING_DECORATION_THRESHOLD.get())
                         .append('|').append(LyricsFilterDefaults.LYRICS_EMBEDDING_EXCLUDE_THRESHOLD.get())
-                        .append('|').append(LyricsFilterDefaults.LYRICS_EMBEDDING_DRY_RUN.get());
+                        .append('|').append(LyricsFilterDefaults.LYRICS_EMBEDDING_DRY_RUN.get())
+                        .append('|').append(LyricsFilterDefaults.LYRICS_EMBEDDING_BASELINE_SIGMAS.get())
+                        .append('|').append(LyricsFilterDefaults.LYRICS_EMBEDDING_BASELINE_MIN_SAMPLES.get())
+                        .append('|').append(LyricsFilterDefaults.LYRICS_EMBEDDING_MIN_LEXICAL_OVERLAP.get())
+                        .append('|').append(LyricsFilterDefaults.LYRICS_EMBEDDING_MIDDLE_LEXICAL_BONUS.get());
             }
             cacheKey = sb.toString();
             Lyrics cached = filteredCache.get(cacheKey);

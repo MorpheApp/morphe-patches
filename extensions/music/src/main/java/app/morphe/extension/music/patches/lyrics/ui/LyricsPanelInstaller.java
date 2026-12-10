@@ -159,7 +159,11 @@ public final class LyricsPanelInstaller {
                     || LyricsFilterDefaults.LYRICS_EMBEDDING_CREDIT_THRESHOLD.key.equals(key)
                     || LyricsFilterDefaults.LYRICS_EMBEDDING_DECORATION_THRESHOLD.key.equals(key)
                     || LyricsFilterDefaults.LYRICS_EMBEDDING_EXCLUDE_THRESHOLD.key.equals(key)
-                    || LyricsFilterDefaults.LYRICS_EMBEDDING_DRY_RUN.key.equals(key)) {
+                    || LyricsFilterDefaults.LYRICS_EMBEDDING_DRY_RUN.key.equals(key)
+                    || LyricsFilterDefaults.LYRICS_EMBEDDING_BASELINE_SIGMAS.key.equals(key)
+                    || LyricsFilterDefaults.LYRICS_EMBEDDING_BASELINE_MIN_SAMPLES.key.equals(key)
+                    || LyricsFilterDefaults.LYRICS_EMBEDDING_MIN_LEXICAL_OVERLAP.key.equals(key)
+                    || LyricsFilterDefaults.LYRICS_EMBEDDING_MIDDLE_LEXICAL_BONUS.key.equals(key)) {
                 LyricsManager.getInstance().reloadAfterSettingsChange();
                 return;
             }

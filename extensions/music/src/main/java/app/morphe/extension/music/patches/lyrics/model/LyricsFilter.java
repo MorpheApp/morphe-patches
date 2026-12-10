@@ -11,7 +11,6 @@ import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -203,6 +202,16 @@ public final class LyricsFilter {
                     LyricsFilterDefaults.LYRICS_EMBEDDING_MARGIN.get(), 0f, 2f);
             float maxRatio = clamp(
                     LyricsFilterDefaults.LYRICS_EMBEDDING_MAX_REMOVE_RATIO.get(), 0f, 1f);
+            float baselineSigmasRaw = LyricsFilterDefaults.LYRICS_EMBEDDING_BASELINE_SIGMAS.get();
+            float baselineSigmas = Float.isNaN(baselineSigmasRaw)
+                    ? 0f : clamp(baselineSigmasRaw, 0f, 10f);
+            float minSamplesRaw = LyricsFilterDefaults.LYRICS_EMBEDDING_BASELINE_MIN_SAMPLES.get();
+            int minSamples = Float.isNaN(minSamplesRaw)
+                    ? 8 : (int) clamp(minSamplesRaw, 2f, 64f);
+            float minOverlapRaw = LyricsFilterDefaults.LYRICS_EMBEDDING_MIN_LEXICAL_OVERLAP.get();
+            float minOverlap = Float.isNaN(minOverlapRaw) ? 0f : clamp(minOverlapRaw, 0f, 1f);
+            float middleBonusRaw = LyricsFilterDefaults.LYRICS_EMBEDDING_MIDDLE_LEXICAL_BONUS.get();
+            float middleBonus = Float.isNaN(middleBonusRaw) ? 0f : clamp(middleBonusRaw, 0f, 0.5f);
             if (Float.isNaN(removeThreshold) || Float.isNaN(margin) || Float.isNaN(maxRatio)) {
                 return lyrics;
             }
@@ -211,7 +220,7 @@ public final class LyricsFilter {
             Set<String> stopwords = WordCloudStopwords.parse(MetadataCleaner.resolveSetting(
                     Settings.LYRICS_WORD_CLOUD_STOPWORDS.get()));
 
-            // Score short non-protected lines first; provider noise is short and the cap bounds work.
+            // Bound model work while keeping lyric order intact.
             List<Integer> candidates = new ArrayList<>();
             for (int i = 0; i < size; i++) {
                 String text = original.get(i).text().trim();
@@ -220,7 +229,6 @@ public final class LyricsFilter {
                 }
             }
             if (candidates.size() > MAX_SCORED_LINES) {
-                candidates.sort(Comparator.comparingInt(i -> original.get(i).text().length()));
                 candidates = new ArrayList<>(candidates.subList(0, MAX_SCORED_LINES));
             }
             if (candidates.isEmpty()) {
@@ -236,19 +244,43 @@ public final class LyricsFilter {
                 return lyrics;
             }
 
+            List<Float> junkScores = new ArrayList<>(scores.size());
+            for (Scores score : scores) {
+                float junk = score.junk();
+                if (!Float.isNaN(junk)) {
+                    junkScores.add(junk);
+                }
+            }
+            float effectiveThreshold = adaptiveThreshold(
+                    junkScores, removeThreshold, baselineSigmas, minSamples);
+            List<String> junkSeeds = LyricsEmbeddingBridge.seeds(Category.LYRIC_JUNK);
+            if (junkSeeds.isEmpty()) {
+                return lyrics;
+            }
+
             // {line index, junk score as int bits}, so the removal cap can sort by score.
             List<int[]> removals = new ArrayList<>();
             for (int k = 0; k < candidates.size(); k++) {
                 Scores score = scores.get(k);
                 float junk = score.junk();
-                if (Float.isNaN(junk) || junk < removeThreshold) {
+                int lineIndex = candidates.get(k);
+                String text = original.get(lineIndex).text().trim();
+                float protection = maxProtection(score);
+                float overlap = lexicalOverlap(text, junkSeeds);
+                boolean edgeLine = lineIndex < CREDIT_SCAN_LINES
+                        || lineIndex >= size - CREDIT_SCAN_LINES;
+                float requiredOverlap = Math.min(1f,
+                        minOverlap + (edgeLine ? 0f : middleBonus));
+                if (Float.isNaN(junk) || junk < effectiveThreshold) {
                     continue;
                 }
-                float protection = maxProtection(score);
                 if (!Float.isNaN(protection) && junk - protection < margin) {
                     continue;
                 }
-                removals.add(new int[]{candidates.get(k), Float.floatToIntBits(junk)});
+                if (overlap < requiredOverlap) {
+                    continue;
+                }
+                removals.add(new int[]{lineIndex, Float.floatToIntBits(junk)});
             }
             if (removals.isEmpty()) {
                 return lyrics;
@@ -326,6 +358,13 @@ public final class LyricsFilter {
         if (Float.isNaN(threshold)) {
             return;
         }
+        float baselineSigmasRaw = LyricsFilterDefaults.LYRICS_EMBEDDING_BASELINE_SIGMAS.get();
+        float baselineSigmas = Float.isNaN(baselineSigmasRaw)
+                ? 0f : clamp(baselineSigmasRaw, 0f, 10f);
+        float minSamplesRaw = LyricsFilterDefaults.LYRICS_EMBEDDING_BASELINE_MIN_SAMPLES.get();
+        int minSamples = Float.isNaN(minSamplesRaw) ? 8 : (int) clamp(minSamplesRaw, 2f, 64f);
+        float minOverlapRaw = LyricsFilterDefaults.LYRICS_EMBEDDING_MIN_LEXICAL_OVERLAP.get();
+        float minOverlap = Float.isNaN(minOverlapRaw) ? 0f : clamp(minOverlapRaw, 0f, 1f);
         Set<String> properNouns = customProperNouns();
         Set<String> stopwords = WordCloudStopwords.parse(MetadataCleaner.resolveSetting(
                 Settings.LYRICS_WORD_CLOUD_STOPWORDS.get()));
@@ -357,10 +396,27 @@ public final class LyricsFilter {
         if (scores.size() != texts.size()) {
             return;
         }
+        List<Float> creditScores = new ArrayList<>(scores.size());
+        for (Scores score : scores) {
+            float credit = score.credit();
+            if (!Float.isNaN(credit)) {
+                creditScores.add(credit);
+            }
+        }
+        float effectiveThreshold = adaptiveThreshold(
+                creditScores, threshold, baselineSigmas, minSamples);
+        List<String> creditSeeds = LyricsEmbeddingBridge.seeds(Category.CREDIT);
+        if (creditSeeds.isEmpty()) {
+            return;
+        }
         for (int k = 0; k < candidates.size(); k++) {
             float credit = scores.get(k).credit();
-            if (!Float.isNaN(credit) && credit >= threshold) {
-                isCredit[candidates.get(k)] = true;
+            int lineIndex = candidates.get(k);
+            String text = lines.get(lineIndex).text().trim();
+            float overlap = lexicalOverlap(text, creditSeeds);
+            if (!Float.isNaN(credit) && credit >= effectiveThreshold
+                    && overlap >= minOverlap) {
+                isCredit[lineIndex] = true;
             }
         }
     }
@@ -372,15 +428,82 @@ public final class LyricsFilter {
         return Math.max(min, Math.min(max, value));
     }
 
+    static float adaptiveThreshold(List<Float> scores, float absolute, float sigmas, int minSamples) {
+        if (scores.size() < minSamples || Float.isNaN(sigmas) || sigmas <= 0f) {
+            return absolute;
+        }
+        List<Float> sorted = new ArrayList<>(scores);
+        sorted.sort(Float::compare);
+        float median = median(sorted);
+        List<Float> deviations = new ArrayList<>(sorted.size());
+        for (float score : sorted) {
+            deviations.add(Math.abs(score - median));
+        }
+        deviations.sort(Float::compare);
+        float mad = median(deviations);
+        float adaptive = median + sigmas * (1.4826f * mad);
+        if (Float.isNaN(adaptive)) {
+            return absolute;
+        }
+        return clamp(Math.max(absolute, adaptive), 0f, 1f);
+    }
+
+    private static float median(List<Float> sorted) {
+        int size = sorted.size();
+        if (size == 0) {
+            return Float.NaN;
+        }
+        int middle = size / 2;
+        return size % 2 == 1 ? sorted.get(middle)
+                : (sorted.get(middle - 1) + sorted.get(middle)) / 2f;
+    }
+
+    public static float lexicalOverlap(String text, List<String> seeds) {
+        Set<String> lineGrams = grams(text);
+        if (lineGrams.isEmpty()) {
+            return 0f;
+        }
+        float best = 0f;
+        for (String seed : seeds) {
+            Set<String> seedGrams = grams(seed);
+            if (seedGrams.isEmpty()) {
+                continue;
+            }
+            int common = 0;
+            for (String gram : seedGrams) {
+                if (lineGrams.contains(gram)) {
+                    common++;
+                }
+            }
+            float overlap = (float) common / Math.min(seedGrams.size(), lineGrams.size());
+            if (overlap > best) {
+                best = overlap;
+            }
+        }
+        return best;
+    }
+
+    private static Set<String> grams(String text) {
+        int[] points = text.toLowerCase(Locale.ROOT).codePoints()
+                .filter(Character::isLetterOrDigit).toArray();
+        Set<String> out = new LinkedHashSet<>();
+        if (points.length == 1) {
+            out.add(new String(points, 0, 1));
+            return out;
+        }
+        for (int i = 0; i + 1 < points.length; i++) {
+            out.add(new String(points, i, 2));
+        }
+        return out;
+    }
+
     private static float maxProtection(Scores score) {
         float best = Float.NaN;
-        float proper = score.properNoun();
-        float stop = score.stopword();
-        if (!Float.isNaN(proper)) {
-            best = proper;
-        }
-        if (!Float.isNaN(stop) && (Float.isNaN(best) || stop > best)) {
-            best = stop;
+        float[] values = {score.properNoun(), score.stopword(), score.credit(), score.decoration()};
+        for (float value : values) {
+            if (!Float.isNaN(value) && (Float.isNaN(best) || value > best)) {
+                best = value;
+            }
         }
         return best;
     }

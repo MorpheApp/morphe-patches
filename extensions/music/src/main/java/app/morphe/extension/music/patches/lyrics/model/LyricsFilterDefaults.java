@@ -170,6 +170,14 @@ public final class LyricsFilterDefaults {
     /** Logs what the semantic filter would remove without changing the lyrics. */
     public static final BooleanSetting LYRICS_EMBEDDING_DRY_RUN =
             new BooleanSetting("morphe_music_lyrics_embedding_dry_run", false, false);
+    public static final FloatSetting LYRICS_EMBEDDING_BASELINE_SIGMAS =
+            new FloatSetting("morphe_music_lyrics_embedding_baseline_sigmas", 3f, false, false);
+    public static final FloatSetting LYRICS_EMBEDDING_BASELINE_MIN_SAMPLES =
+            new FloatSetting("morphe_music_lyrics_embedding_baseline_min_samples", 8f, false, false);
+    public static final FloatSetting LYRICS_EMBEDDING_MIN_LEXICAL_OVERLAP =
+            new FloatSetting("morphe_music_lyrics_embedding_min_lexical_overlap", 0.35f, false, false);
+    public static final FloatSetting LYRICS_EMBEDDING_MIDDLE_LEXICAL_BONUS =
+            new FloatSetting("morphe_music_lyrics_embedding_middle_lexical_bonus", 0.15f, false, false);
 
     private LyricsFilterDefaults() {
     }

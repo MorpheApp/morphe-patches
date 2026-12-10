@@ -18,6 +18,7 @@ import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
+import java.util.Arrays;
 import java.util.List;
 
 import app.morphe.extension.assistant.LyricsEmbeddingBridge.Category;
@@ -62,6 +63,10 @@ public class LyricsEmbeddingFilterTest {
         assertNotNull(LyricsFilterDefaults.LYRICS_EMBEDDING_DECORATION_THRESHOLD);
         assertNotNull(LyricsFilterDefaults.LYRICS_EMBEDDING_EXCLUDE_THRESHOLD);
         assertNotNull(LyricsFilterDefaults.LYRICS_EMBEDDING_DRY_RUN);
+        assertNotNull(LyricsFilterDefaults.LYRICS_EMBEDDING_BASELINE_SIGMAS);
+        assertNotNull(LyricsFilterDefaults.LYRICS_EMBEDDING_BASELINE_MIN_SAMPLES);
+        assertNotNull(LyricsFilterDefaults.LYRICS_EMBEDDING_MIN_LEXICAL_OVERLAP);
+        assertNotNull(LyricsFilterDefaults.LYRICS_EMBEDDING_MIDDLE_LEXICAL_BONUS);
         assertFalse(LyricsFilterDefaults.LYRICS_EMBEDDING_FILTER.get());
         assertFalse(LyricsFilterDefaults.LYRICS_EMBEDDING_DRY_RUN.get());
         assertEquals(0.35f, LyricsFilterDefaults.LYRICS_EMBEDDING_MAX_REMOVE_RATIO.get(), 0f);
@@ -133,5 +138,29 @@ public class LyricsEmbeddingFilterTest {
                 && seed.text().equals("A&R")));
         assertTrue(seeds.stream().anyMatch(seed -> seed.category() == Category.STOPWORD
                 && seed.text().equals("the")));
+    }
+
+    @Test
+    public void adaptiveThresholdRaisesAbsoluteForTightDistribution() {
+        List<Float> scores = Arrays.asList(
+                0.7889f, 0.8013f, 0.8197f, 0.8271f, 0.8304f,
+                0.8377f, 0.8395f, 0.8504f, 0.8821f);
+        float threshold = LyricsFilter.adaptiveThreshold(scores, 0.86f, 3f, 8);
+        assertTrue(threshold > 0.86f);
+        assertTrue(threshold < 0.95f);
+    }
+
+    @Test
+    public void adaptiveThresholdFallsBackWhenTooFewSamples() {
+        List<Float> scores = Arrays.asList(0.7f, 0.95f);
+        assertEquals(0.86f,
+                LyricsFilter.adaptiveThreshold(scores, 0.86f, 3f, 8), 0f);
+    }
+
+    @Test
+    public void lexicalOverlapRequiresSharedFragments() {
+        assertEquals(0f,
+                LyricsFilter.lexicalOverlap("我會讓", Arrays.asList("未经", "版权所有")), 0f);
+        assertTrue(LyricsFilter.lexicalOverlap("我會讓你", Arrays.asList("我會讓")) > 0.5f);
     }
 }

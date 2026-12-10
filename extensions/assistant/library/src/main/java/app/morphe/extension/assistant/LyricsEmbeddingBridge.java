@@ -31,6 +31,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -95,9 +96,11 @@ public final class LyricsEmbeddingBridge {
     private static final String PREFIX = "task: sentence similarity | query: ";
 
     private static final AtomicInteger prepareGeneration = new AtomicInteger();
+    private static final AtomicLong snapshotVersion = new AtomicLong();
     private static volatile Snapshot snapshot;
 
-    private record Snapshot(EnumMap<Category, float[][]> vectors, String hash) {
+    private record Snapshot(EnumMap<Category, float[][]> vectors,
+                            EnumMap<Category, String[]> seeds, String hash, long version) {
         int size() {
             int total = 0;
             for (float[][] values : vectors.values()) {
@@ -109,6 +112,11 @@ public final class LyricsEmbeddingBridge {
         boolean has(Category category) {
             float[][] values = vectors.get(category);
             return values != null && values.length > 0;
+        }
+
+        List<String> seeds(Category category) {
+            String[] values = seeds.get(category);
+            return values == null ? List.of() : List.of(values);
         }
     }
 
@@ -131,6 +139,11 @@ public final class LyricsEmbeddingBridge {
     public static boolean hasCategory(Category category) {
         Snapshot current = snapshot;
         return current != null && current.has(category);
+    }
+
+    public static List<String> seeds(Category category) {
+        Snapshot current = snapshot;
+        return current == null ? List.of() : current.seeds(category);
     }
 
     /**
@@ -206,21 +219,29 @@ public final class LyricsEmbeddingBridge {
                 }
 
                 EnumMap<Category, List<float[]>> grouped = new EnumMap<>(Category.class);
+                EnumMap<Category, List<String>> groupedTexts = new EnumMap<>(Category.class);
                 for (Seed seed : copy) {
                     float[] vector = current.get(keyOf(seed));
                     if (vector != null) {
                         grouped.computeIfAbsent(seed.category(), ignored -> new ArrayList<>())
                                 .add(vector);
+                        groupedTexts.computeIfAbsent(seed.category(), ignored -> new ArrayList<>())
+                                .add(seed.text());
                     }
                 }
                 EnumMap<Category, float[][]> vectors = new EnumMap<>(Category.class);
+                EnumMap<Category, String[]> seedTexts = new EnumMap<>(Category.class);
                 for (Map.Entry<Category, List<float[]>> entry : grouped.entrySet()) {
                     vectors.put(entry.getKey(), entry.getValue().toArray(new float[0][]));
+                    List<String> texts = groupedTexts.get(entry.getKey());
+                    seedTexts.put(entry.getKey(),
+                            texts == null ? new String[0] : texts.toArray(new String[0]));
                 }
                 // A reset or a newer build may have been requested while this one ran; do not
                 // publish a snapshot built from seeds that are already out of date.
                 if (generation == prepareGeneration.get()) {
-                    snapshot = new Snapshot(vectors, indexState(copy));
+                    snapshot = new Snapshot(vectors, seedTexts, indexState(copy),
+                            snapshotVersion.incrementAndGet());
                     success = true;
                 }
             } catch (Throwable ex) {
@@ -343,7 +364,7 @@ public final class LyricsEmbeddingBridge {
     /** @return A stable string identifying the current index, for lyrics cache keys. */
     public static String indexState() {
         Snapshot current = snapshot;
-        return current == null ? "off" : current.hash();
+        return current == null ? "off" : current.hash() + "/" + current.version();
     }
 
     /** Invalidates the in-memory index, e.g. when the model is deleted or the switch is off. */

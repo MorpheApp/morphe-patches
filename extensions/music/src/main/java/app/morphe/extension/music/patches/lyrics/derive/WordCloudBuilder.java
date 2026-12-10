@@ -22,6 +22,7 @@ import app.morphe.extension.assistant.LyricsEmbeddingBridge;
 import app.morphe.extension.assistant.LyricsEmbeddingBridge.Category;
 import app.morphe.extension.assistant.LyricsEmbeddingBridge.Scores;
 import app.morphe.extension.music.patches.lyrics.model.LyricsEmbeddingIndex;
+import app.morphe.extension.music.patches.lyrics.model.LyricsFilter;
 import app.morphe.extension.music.patches.lyrics.model.LyricsFilterDefaults;
 import app.morphe.extension.music.patches.lyrics.romanizers.CjkWordGroups;
 import app.morphe.extension.music.patches.lyrics.romanizers.JapaneseDictionaryStore;
@@ -255,6 +256,15 @@ public final class WordCloudBuilder {
                 return ranked;
             }
             threshold = Math.max(0f, Math.min(1f, threshold));
+            float minOverlapRaw = LyricsFilterDefaults.LYRICS_EMBEDDING_MIN_LEXICAL_OVERLAP.get();
+            float minOverlap = Float.isNaN(minOverlapRaw) ? 0f
+                    : Math.max(0f, Math.min(1f, minOverlapRaw));
+            List<String> protectionSeeds = new ArrayList<>();
+            protectionSeeds.addAll(LyricsEmbeddingBridge.seeds(Category.PROPER_NOUN));
+            protectionSeeds.addAll(LyricsEmbeddingBridge.seeds(Category.STOPWORD));
+            if (protectionSeeds.isEmpty()) {
+                return ranked;
+            }
             int scan = Math.min(ranked.size(), 40);
             List<String> words = new ArrayList<>(scan);
             for (int i = 0; i < scan; i++) {
@@ -270,10 +280,12 @@ public final class WordCloudBuilder {
                     Scores score = scores.get(i);
                     float proper = score.properNoun();
                     float stop = score.stopword();
-                    if (!Float.isNaN(proper) && proper >= threshold) {
+                    float overlap = LyricsFilter.lexicalOverlap(ranked.get(i).getKey(), protectionSeeds);
+                    boolean lexicalMatch = overlap >= minOverlap;
+                    if (!Float.isNaN(proper) && proper >= threshold && lexicalMatch) {
                         continue;
                     }
-                    if (!Float.isNaN(stop) && stop >= threshold) {
+                    if (!Float.isNaN(stop) && stop >= threshold && lexicalMatch) {
                         continue;
                     }
                 }

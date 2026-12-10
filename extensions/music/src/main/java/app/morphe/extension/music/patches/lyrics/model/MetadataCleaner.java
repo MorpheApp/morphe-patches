@@ -209,6 +209,14 @@ public final class MetadataCleaner {
                     || LyricsFilter.isProtectedByProperNoun(candidate)) {
                 return value;
             }
+            float minOverlapRaw = LyricsFilterDefaults.LYRICS_EMBEDDING_MIN_LEXICAL_OVERLAP.get();
+            float minOverlap = Float.isNaN(minOverlapRaw) ? 0f
+                    : Math.max(0f, Math.min(1f, minOverlapRaw));
+            List<String> decorationSeeds = LyricsEmbeddingBridge.seeds(Category.TITLE_DECORATION);
+            float overlap = LyricsFilter.lexicalOverlap(candidate, decorationSeeds);
+            if (decorationSeeds.isEmpty() || overlap < minOverlap) {
+                return value;
+            }
             float threshold = LyricsFilterDefaults.LYRICS_EMBEDDING_DECORATION_THRESHOLD.get();
             if (Float.isNaN(threshold)) {
                 return value;
