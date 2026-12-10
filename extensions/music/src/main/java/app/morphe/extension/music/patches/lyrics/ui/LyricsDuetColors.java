@@ -20,6 +20,8 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
@@ -52,7 +54,14 @@ public final class LyricsDuetColors {
             AGENT_V1, AGENT_V2, AGENT_V3, AGENT_V4, AGENT_V1000, AGENT_V2000);
     public static final List<String> COLOR_AGENT_IDS = List.of(
             AGENT_V2, AGENT_V3, AGENT_V4, AGENT_V1000, AGENT_V2000);
-    private static final int[] ORDERED_PRESET_SLOTS = {3, 4, 5, 6, 7, 8, 9};
+    /**
+     * Colorful text color presets, given in order as the default colors of the agents.
+     * The grey and black presets are left out, as they are hard to tell from the normal lines.
+     */
+    private static final int[] AGENT_PRESET_SLOTS = {3, 4, 5, 6, 7};
+    private static final Pattern NUMBERED_AGENT = Pattern.compile("v(\\d{1,4})");
+    /** Order of the agents that are not numbered, which use the same preset as v1000. */
+    private static final int UNNUMBERED_AGENT_ORDER = 3;
 
     private static final int[] EMPTY_INT_ARRAY = new int[0];
     private static final List<DuetSlot> EMPTY_SLOTS = List.of();
@@ -212,28 +221,20 @@ public final class LyricsDuetColors {
         if (AGENT_V1.equals(canonical)) {
             return formatRgbHex(normalLineTextColor());
         }
-        int orderedIndex = orderedAgentIndex(canonical);
-        int slot = orderedIndex >= 0
-                ? ORDERED_PRESET_SLOTS[orderedIndex % ORDERED_PRESET_SLOTS.length]
-                : 6;
+        int slot = AGENT_PRESET_SLOTS[agentOrder(canonical) % AGENT_PRESET_SLOTS.length];
         return formatRgbHex(LyricsShareCardRenderer.textColorPreset(slot));
     }
 
-    private static int orderedAgentIndex(String canonical) {
+    private static int agentOrder(String canonical) {
         int knownIndex = COLOR_AGENT_IDS.indexOf(canonical);
         if (knownIndex >= 0) {
             return knownIndex;
         }
-        if (canonical.length() > 1 && canonical.charAt(0) == 'v') {
-            try {
-                int number = Integer.parseInt(canonical.substring(1));
-                if (number >= 2) {
-                    return number - 2;
-                }
-            } catch (NumberFormatException ignored) {
-            }
-        }
-        return -1;
+        // Other numbered agents continue after v2, v3 and v4.
+        Matcher matcher = NUMBERED_AGENT.matcher(canonical);
+        return matcher.matches()
+                ? Math.max(0, Integer.parseInt(matcher.group(1)) - 2)
+                : UNNUMBERED_AGENT_ORDER;
     }
 
     public static int defaultColor(String agentId) {

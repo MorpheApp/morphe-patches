@@ -41,12 +41,6 @@ public class LyricsBackgroundStyleTest {
     }
 
     @Test
-    public void currentSizeOmitsUnit() {
-        assertEquals("18", LyricsTextSizeColorPreference.formatCurrentSize(18));
-        assertEquals("24", LyricsTextSizeColorPreference.formatCurrentSize(24));
-    }
-
-    @Test
     public void saveModeRoundTripsAllFourModes() {
         LyricsBackgroundStyle.saveMode(BackgroundMode.ALBUM_COVER);
         assertEquals(BackgroundMode.ALBUM_COVER, LyricsBackgroundStyle.savedMode());
@@ -133,12 +127,12 @@ public class LyricsBackgroundStyleTest {
     }
 
     @Test
-    public void canvasUsesDynamicBlurFallbackWhenNoCanvasVideoIsActive() {
+    public void animatedArtworkFallsBackToDynamicBlur() {
         Settings.LYRICS_PANEL_BG_SEPARATE.save(false);
-        LyricsBackgroundStyle.saveSurfaceMode(false, BackgroundMode.CANVAS);
+        LyricsBackgroundStyle.saveSurfaceMode(false, BackgroundMode.ANIMATED_ARTWORK);
 
-        assertTrue(LyricsBackgroundStyle.isCanvas(false));
-        assertTrue(LyricsBackgroundStyle.isCanvas(true));
+        assertTrue(LyricsBackgroundStyle.isAnimatedArtwork(false));
+        assertTrue(LyricsBackgroundStyle.isAnimatedArtwork(true));
         assertTrue(LyricsBackgroundStyle.usesSurfaceBlurMeshFallback(false, null, null));
         assertTrue(LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(false, null));
         assertTrue(LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(true, null));
@@ -147,46 +141,41 @@ public class LyricsBackgroundStyleTest {
     }
 
     @Test
-    public void canvasSurfaceModeRoundTripsWithoutChangingShareCardMode() {
+    public void animatedArtworkSurfaceModeRoundTripsWithoutChangingShareCardMode() {
         Settings.LYRICS_PANEL_BG_SEPARATE.save(false);
         LyricsBackgroundStyle.saveMode(BackgroundMode.BLUR_MESH);
-        LyricsBackgroundStyle.saveSurfaceMode(false, BackgroundMode.CANVAS);
+        LyricsBackgroundStyle.saveSurfaceMode(false, BackgroundMode.ANIMATED_ARTWORK);
 
-        assertEquals(BackgroundMode.CANVAS, LyricsBackgroundStyle.savedSurfaceMode(false));
-        assertEquals(BackgroundMode.CANVAS, LyricsBackgroundStyle.savedSurfaceMode(true));
-        assertEquals(Settings.SHARE_BG_CANVAS,
+        assertEquals(BackgroundMode.ANIMATED_ARTWORK, LyricsBackgroundStyle.savedSurfaceMode(false));
+        assertEquals(BackgroundMode.ANIMATED_ARTWORK, LyricsBackgroundStyle.savedSurfaceMode(true));
+        assertEquals(Settings.SHARE_BG_ANIMATED_ARTWORK,
                 Settings.LYRICS_PANEL_BG_MODE.get());
         assertEquals(BackgroundMode.BLUR_MESH, LyricsBackgroundStyle.savedMode());
     }
 
     @Test
-    public void canvasFullscreenSeparateModeRoundTrips() {
+    public void animatedArtworkFullscreenSeparateModeRoundTrips() {
         Settings.LYRICS_PANEL_BG_SEPARATE.save(true);
         LyricsBackgroundStyle.saveSurfaceMode(false, BackgroundMode.BLUR_MESH);
-        LyricsBackgroundStyle.saveSurfaceMode(true, BackgroundMode.CANVAS);
+        LyricsBackgroundStyle.saveSurfaceMode(true, BackgroundMode.ANIMATED_ARTWORK);
 
         assertEquals(BackgroundMode.BLUR_MESH, LyricsBackgroundStyle.savedSurfaceMode(false));
-        assertEquals(BackgroundMode.CANVAS, LyricsBackgroundStyle.savedSurfaceMode(true));
-        assertTrue(LyricsBackgroundStyle.isCanvas(true));
-        assertFalse(LyricsBackgroundStyle.isCanvas(false));
+        assertEquals(BackgroundMode.ANIMATED_ARTWORK, LyricsBackgroundStyle.savedSurfaceMode(true));
+        assertTrue(LyricsBackgroundStyle.isAnimatedArtwork(true));
+        assertFalse(LyricsBackgroundStyle.isAnimatedArtwork(false));
     }
 
     @Test
-    public void resetPanelBackgroundClearsCanvas() {
-        LyricsBackgroundStyle.saveSurfaceMode(false, BackgroundMode.CANVAS);
-        LyricsBackgroundStyle.saveSurfaceMode(true, BackgroundMode.CANVAS);
+    public void resetPanelBackgroundClearsAnimatedArtwork() {
+        LyricsBackgroundStyle.saveSurfaceMode(false, BackgroundMode.ANIMATED_ARTWORK);
+        LyricsBackgroundStyle.saveSurfaceMode(true, BackgroundMode.ANIMATED_ARTWORK);
 
         LyricsBackgroundStyle.resetPanelBackground(null);
 
         assertEquals(BackgroundMode.BLUR_MESH, LyricsBackgroundStyle.savedSurfaceMode(false));
         assertEquals(BackgroundMode.BLUR_MESH, LyricsBackgroundStyle.savedSurfaceMode(true));
-        assertFalse(LyricsBackgroundStyle.isCanvas(false));
-        assertFalse(LyricsBackgroundStyle.isCanvas(true));
-    }
-
-    @Test
-    public void canvasPreviewFallsBackWithoutBreakingDrawableRendering() {
-        assertTrue(LyricsBackgroundStyle.createPanelPreviewDrawable(BackgroundMode.CANVAS, true, 0, null) != null);
+        assertFalse(LyricsBackgroundStyle.isAnimatedArtwork(false));
+        assertFalse(LyricsBackgroundStyle.isAnimatedArtwork(true));
     }
 
     @Test

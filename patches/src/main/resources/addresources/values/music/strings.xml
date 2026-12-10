@@ -1020,12 +1020,13 @@ Required cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
     <string name="morphe_music_lyrics_dynamic_background_animated_title">Animate dynamic background</string>
     <string name="morphe_music_lyrics_dynamic_background_animated_summary">Move the background while playing, and pulse it with the music if YouTube Music has the microphone permission. Turn off for a still background that uses less battery</string>
     <string name="morphe_music_lyrics_panel_bg_title">Lyrics background</string>
-    <string name="morphe_music_lyrics_panel_bg_summary">Configure default background, dynamic background, album cover, Canvas, solid color, or photo</string>
+    <string name="morphe_music_lyrics_panel_bg_summary">Configure default background, dynamic background, album cover, solid color, photo, or animated artwork</string>
     <string name="morphe_music_lyrics_panel_bg_style_label">Background style</string>
     <string name="morphe_music_lyrics_panel_bg_default">Default (App background)</string>
     <string name="morphe_music_lyrics_panel_bg_dynamic">Dynamic</string>
-    <string name="morphe_music_lyrics_panel_bg_canvas">Canvas</string>
+    <string name="morphe_music_lyrics_panel_bg_animated_artwork">Animated artwork</string>
     <string name="morphe_music_lyrics_panel_bg_default_hint">Uses YouTube Music\'s plain default background without dynamic background or custom overlays</string>
+    <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Plays the animated artwork of the song, if Animated artwork is turned on and the song has one. Otherwise uses the dynamic background</string>
     <string name="morphe_music_lyrics_panel_bg_cover_hint">Uses the active track album art with a dark readability overlay behind the lyrics</string>
     <string name="morphe_music_lyrics_panel_bg_color_label">Background color</string>
     <string name="morphe_music_lyrics_panel_bg_photo_label">Custom photo</string>

@@ -372,7 +372,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final String SHARE_BG_COVER = "cover";
     public static final String SHARE_BG_COLOR = "color";
     public static final String SHARE_BG_PHOTO = "photo";
-    public static final String SHARE_BG_CANVAS = "canvas";
+    public static final String SHARE_BG_ANIMATED_ARTWORK = "animated_artwork";
     public static final StringSetting LYRICS_SHARE_BG_MODE = new StringSetting("morphe_music_lyrics_share_bg_mode", SHARE_BG_BLUR, false, parent(LYRICS_ENABLED));
     /** Remembered ARGB of the chosen share-card solid background (custom colors included). */
     public static final StringSetting LYRICS_SHARE_BG_COLOR = new StringSetting("morphe_music_lyrics_share_bg_color", "", false, parent(LYRICS_ENABLED));

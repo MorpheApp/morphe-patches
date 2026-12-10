@@ -198,17 +198,9 @@ public class LyricsTextSizeColorPreference extends Preference {
         sizeSeek.setProgressTintList(ColorStateList.valueOf(colorAccent));
         sizeSeek.setThumbTintList(ColorStateList.valueOf(colorAccent));
 
-        LinearLayout seekCenter = new LinearLayout(context);
-        seekCenter.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout.LayoutParams seekLp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        seekLp.topMargin = Dim.dp8;
-        seekLp.bottomMargin = Dim.dp8;
-        seekCenter.addView(sizeSeek, seekLp);
-
         LinearLayout sizeRow = new LinearLayout(context);
         sizeRow.setOrientation(LinearLayout.HORIZONTAL);
-        sizeRow.setGravity(Gravity.BOTTOM);
+        sizeRow.setGravity(Gravity.CENTER_VERTICAL);
 
         TextView currentSizeLabel = new TextView(context);
         currentSizeLabel.setText(String.valueOf(panelSize[0]));
@@ -216,11 +208,13 @@ public class LyricsTextSizeColorPreference extends Preference {
         sizeRow.addView(currentSizeLabel, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
-        LinearLayout.LayoutParams centerLp = new LinearLayout.LayoutParams(
+        LinearLayout.LayoutParams seekLp = new LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-        centerLp.setMarginStart(Dim.dp8);
-        centerLp.setMarginEnd(Dim.dp8);
-        sizeRow.addView(seekCenter, centerLp);
+        seekLp.setMarginStart(Dim.dp8);
+        seekLp.setMarginEnd(Dim.dp8);
+        seekLp.topMargin = Dim.dp8;
+        seekLp.bottomMargin = Dim.dp8;
+        sizeRow.addView(sizeSeek, seekLp);
 
         TextView maxLabel = new TextView(context);
         maxLabel.setText(String.valueOf(sizeMax));
@@ -251,7 +245,7 @@ public class LyricsTextSizeColorPreference extends Preference {
             if (sizeSeek.getProgress() != activeProgress) {
                 sizeSeek.setProgress(activeProgress);
             }
-            updateCurrentSizeLabel(currentSizeLabel, activeSize);
+            currentSizeLabel.setText(String.valueOf(activeSize));
             previewCard.updateTextSize(activeSize);
 
             for (int i = 0; i < slots.length; i++) {
@@ -288,7 +282,7 @@ public class LyricsTextSizeColorPreference extends Preference {
                 } else {
                     panelSize[0] = value;
                 }
-                updateCurrentSizeLabel(currentSizeLabel, value);
+                currentSizeLabel.setText(String.valueOf(value));
                 refreshUi.run();
             }
 
@@ -355,7 +349,7 @@ public class LyricsTextSizeColorPreference extends Preference {
                     panelSize[0] = sizeDefault;
                     fullscreenSize[0] = sizeDefault;
                     sizeSeek.setProgress(SeekBarPreference.valueToProgress(sizeConfig, sizeDefault));
-                    updateCurrentSizeLabel(currentSizeLabel, sizeDefault);
+                    currentSizeLabel.setText(String.valueOf(sizeDefault));
                     LyricsBackgroundStyle.resetPanelTextColor();
                     panelDraft.slot = 0;
                     panelDraft.customHex = null;
@@ -375,14 +369,6 @@ public class LyricsTextSizeColorPreference extends Preference {
     private static boolean hasSavedFullscreenTextSize() {
         return app.morphe.extension.shared.settings.Setting.preferences.preferences
                 .contains(Settings.LYRICS_FULLSCREEN_TEXT_SIZE.key);
-    }
-
-    private static void updateCurrentSizeLabel(TextView label, int value) {
-        label.setText(formatCurrentSize(value));
-    }
-
-    public static String formatCurrentSize(int value) {
-        return String.valueOf(value);
     }
 
     private static int normalizeSlot(int slot) {

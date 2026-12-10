@@ -379,12 +379,12 @@ final class LyricsFullscreenController {
             return;
         }
         panel.setDynamicBackgroundFullscreen(true);
-        boolean canvasActive = panel.syncCanvasBackground();
+        boolean artworkShown = panel.syncAnimatedArtworkBackground();
         Bitmap artwork = LyricsManager.getInstance().getCurrentArtworkBitmap();
         Bitmap photo = LyricsBackgroundStyle.getCachedSurfacePhoto(panel.getContext(), true);
-        boolean showBlurMesh = !canvasActive
+        boolean showBlurMesh = !artworkShown
                 && LyricsBackgroundStyle.usesSurfaceBlurMeshFallback(true, artwork, photo);
-        if (canvasActive) {
+        if (artworkShown) {
             panel.setBackground(null);
             panel.setDynamicBackgroundVisibility(View.GONE);
         } else if (showBlurMesh) {
@@ -751,6 +751,7 @@ final class LyricsFullscreenController {
             splitRoot = root;
             this.lyricsPane = lyricsPane;
             applyLyricsCutoutInset(panel.getRootWindowInsets());
+            // Above the animated artwork and dynamic backgrounds of the panel.
             panel.addView(root, 2, new FrameLayout.LayoutParams(
                     FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
             if (withCover) {

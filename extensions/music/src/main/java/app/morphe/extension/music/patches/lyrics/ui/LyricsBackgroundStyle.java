@@ -153,7 +153,7 @@ public final class LyricsBackgroundStyle {
         if (Settings.SHARE_BG_COVER.equals(value)) return BackgroundMode.ALBUM_COVER;
         if (Settings.SHARE_BG_COLOR.equals(value)) return BackgroundMode.SOLID_COLOR;
         if (Settings.SHARE_BG_PHOTO.equals(value)) return BackgroundMode.CUSTOM_IMAGE;
-        if (Settings.SHARE_BG_CANVAS.equals(value)) return BackgroundMode.CANVAS;
+        if (Settings.SHARE_BG_ANIMATED_ARTWORK.equals(value)) return BackgroundMode.ANIMATED_ARTWORK;
         return BackgroundMode.BLUR_MESH;
     }
 
@@ -162,7 +162,7 @@ public final class LyricsBackgroundStyle {
             case ALBUM_COVER -> Settings.SHARE_BG_COVER;
             case SOLID_COLOR -> Settings.SHARE_BG_COLOR;
             case CUSTOM_IMAGE -> Settings.SHARE_BG_PHOTO;
-            case CANVAS -> Settings.SHARE_BG_CANVAS;
+            case ANIMATED_ARTWORK -> Settings.SHARE_BG_ANIMATED_ARTWORK;
             default -> Settings.SHARE_BG_BLUR;
         };
     }
@@ -282,8 +282,8 @@ public final class LyricsBackgroundStyle {
         return parseMode(modeSettingFor(fullscreen).get());
     }
 
-    public static boolean isCanvas(boolean fullscreen) {
-        return savedSurfaceMode(fullscreen) == BackgroundMode.CANVAS;
+    public static boolean isAnimatedArtwork(boolean fullscreen) {
+        return savedSurfaceMode(fullscreen) == BackgroundMode.ANIMATED_ARTWORK;
     }
 
     public static void saveSurfaceMode(boolean fullscreen, BackgroundMode mode) {
@@ -393,9 +393,10 @@ public final class LyricsBackgroundStyle {
         BackgroundMode mode = savedSurfaceMode(fullscreen);
         boolean dynamicBlur = isDynamicBlurEnabled(fullscreen);
         boolean animateBlur = isDynamicBlurAnimated(fullscreen);
-        boolean useDynamic = dynamicBlur
-                && (mode == BackgroundMode.BLUR_MESH
-                        || (mode == BackgroundMode.ALBUM_COVER && isArtworkUnavailable()));
+        // Animated artwork previews as the dynamic background, which it falls back to.
+        boolean useDynamic = mode == BackgroundMode.ANIMATED_ARTWORK
+                || (dynamicBlur && (mode == BackgroundMode.BLUR_MESH
+                        || (mode == BackgroundMode.ALBUM_COVER && isArtworkUnavailable())));
         int solidArgb = savedSurfaceColorSlot(fullscreen) == 0
                 ? albumBackgroundColor()
                 : surfaceSolidColor(fullscreen, albumBackgroundColor());
@@ -480,10 +481,6 @@ public final class LyricsBackgroundStyle {
             boolean dynamicBlur,
             int solidColorArgb,
             @Nullable Bitmap previewPhoto) {
-        if (mode == BackgroundMode.CANVAS) {
-            return createPanelPreviewDrawable(
-                    BackgroundMode.BLUR_MESH, true, solidColorArgb, previewPhoto);
-        }
         if (mode == BackgroundMode.ALBUM_COVER) {
             Bitmap artwork = LyricsManager.getInstance().getCurrentArtworkBitmap();
             if (artwork != null && !artwork.isRecycled()) {
@@ -512,7 +509,8 @@ public final class LyricsBackgroundStyle {
 
     static boolean shouldShowSurfaceDynamicBlur(boolean fullscreen, @Nullable Bitmap photo) {
         BackgroundMode mode = savedSurfaceMode(fullscreen);
-        if (mode == BackgroundMode.CANVAS) {
+        // Animated artwork falls back to the dynamic background when the song has none.
+        if (mode == BackgroundMode.ANIMATED_ARTWORK) {
             return true;
         }
         if (mode == BackgroundMode.CUSTOM_IMAGE && (photo == null || photo.isRecycled())) {

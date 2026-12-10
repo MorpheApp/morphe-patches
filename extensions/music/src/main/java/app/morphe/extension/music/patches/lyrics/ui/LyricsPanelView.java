@@ -196,26 +196,30 @@ public final class LyricsPanelView extends FrameLayout
     private final Runnable updateTranslateLabelRunnable = this::updateTranslateLabel;
     private final Runnable updateRomanizeLabelRunnable = this::updateRomanizeLabel;
 
-    private final FrameLayout canvasBackgroundView;
-    private final ImageView canvasAnchorView;
-    private final View canvasScrimView;
+    /**
+     * Plays the animated artwork of the song, if that background style is set.
+     */
+    private final FrameLayout artworkBackgroundView;
+    /**
+     * Empty view that the animated artwork view is added above.
+     */
+    private final ImageView artworkAnchorView;
     private final DynamicBackgroundView dynamicBackgroundView;
     @Nullable
     private Bitmap lastBackgroundArtwork;
     @Nullable
-    private View canvasVideoView;
+    private View artworkVideoView;
     @Nullable
-    private File canvasVideoFile;
+    private File artworkVideoFile;
+    /**
+     * Artwork file that could not be played. The background is used instead until the file changes.
+     */
     @Nullable
-    private File canvasPlaybackFailedFile;
-    private final AnimatedArtworkPatch.ArtworkFileListener canvasArtworkListener = file -> {
-        if (!LyricsBackgroundStyle.isCanvas(isFullscreen())) return;
-        if (file == null) {
-            canvasPlaybackFailedFile = null;
-        } else if (canvasPlaybackFailedFile != null && !Objects.equals(canvasPlaybackFailedFile, file)) {
-            canvasPlaybackFailedFile = null;
+    private File artworkFailedFile;
+    private final AnimatedArtworkPatch.ArtworkFileListener artworkFileListener = file -> {
+        if (LyricsBackgroundStyle.isAnimatedArtwork(isFullscreen())) {
+            applyBackground();
         }
-        applyBackground();
     };
 
     void setDynamicBackgroundVisibility(int visibility) {
@@ -226,96 +230,46 @@ public final class LyricsPanelView extends FrameLayout
         dynamicBackgroundView.setFullscreenSurface(fullscreen);
     }
 
-    boolean syncCanvasBackground() {
-        boolean canvasMode = LyricsBackgroundStyle.isCanvas(isFullscreen());
-
-        if (!canvasMode) {
-            canvasPlaybackFailedFile = null;
-            hideCanvasBackground();
+    /**
+     * Shows or hides the animated artwork to match the background style and the song.
+     *
+     * @return If the animated artwork is shown.
+     */
+    boolean syncAnimatedArtworkBackground() {
+        File file = AnimatedArtworkPatch.currentArtworkFile();
+        if (!Objects.equals(file, artworkFailedFile)) {
+            artworkFailedFile = null;
+        }
+        if (file == null || artworkFailedFile != null
+                || !LyricsBackgroundStyle.isAnimatedArtwork(isFullscreen())) {
+            hideAnimatedArtworkBackground();
             return false;
         }
 
-        File requestedFile = AnimatedArtworkPatch.currentArtworkFile();
-        if (requestedFile == null) {
-            canvasPlaybackFailedFile = null;
-            hideCanvasBackground();
-            return false;
+        if (artworkVideoView == null || !file.equals(artworkVideoFile)) {
+            hideAnimatedArtworkBackground();
+            View videoView = AnimatedArtworkPatch.attachAnimatedArtwork(
+                    artworkAnchorView, this::onAnimatedArtworkPlaybackError);
+            if (videoView == null) return false;
+            artworkVideoView = videoView;
+            artworkVideoFile = file;
         }
-
-        if (canvasPlaybackFailedFile != null) {
-            if (!Objects.equals(canvasPlaybackFailedFile, requestedFile)) {
-                canvasPlaybackFailedFile = null;
-            } else {
-                hideCanvasBackground();
-                return false;
-            }
-        }
-
-        if (!isCanvasVideoFile(requestedFile)) {
-            hideCanvasBackground();
-            return false;
-        }
-
-        View currentVideo = canvasVideoView;
-        if (currentVideo != null && currentVideo.getParent() == null) {
-            detachCanvasBackground();
-        } else if (currentVideo != null && Objects.equals(canvasVideoFile, requestedFile)) {
-            canvasBackgroundView.setVisibility(VISIBLE);
-            canvasScrimView.setVisibility(VISIBLE);
-            return true;
-        }
-
-        if (canvasVideoView != null) {
-            detachCanvasBackground();
-        }
-        canvasVideoFile = requestedFile;
-        canvasVideoView = AnimatedArtworkPatch.attachAnimatedArtwork(
-                canvasAnchorView, this::onCanvasPlaybackError);
-        if (canvasVideoView == null) {
-            canvasVideoFile = null;
-            hideCanvasBackground();
-            return false;
-        }
-
-        canvasBackgroundView.setVisibility(VISIBLE);
-        canvasScrimView.setVisibility(VISIBLE);
+        artworkBackgroundView.setVisibility(VISIBLE);
         return true;
     }
 
-    private void onCanvasPlaybackError() {
-        File failedFile = canvasVideoFile != null
-                ? canvasVideoFile : AnimatedArtworkPatch.currentArtworkFile();
-        canvasPlaybackFailedFile = failedFile;
-        hideCanvasBackground();
-        if (LyricsBackgroundStyle.isCanvas(isFullscreen())) {
-            applyBackground();
-        }
+    private void onAnimatedArtworkPlaybackError() {
+        artworkFailedFile = artworkVideoFile;
+        applyBackground();
     }
 
-    private void hideCanvasBackground() {
-        detachCanvasBackground();
-        canvasBackgroundView.setVisibility(GONE);
-        canvasScrimView.setVisibility(GONE);
-    }
-
-    private void detachCanvasBackground() {
-        View videoView = canvasVideoView;
-        canvasVideoView = null;
-        canvasVideoFile = null;
+    private void hideAnimatedArtworkBackground() {
+        artworkBackgroundView.setVisibility(GONE);
+        View videoView = artworkVideoView;
         if (videoView != null) {
-            try {
-                AnimatedArtworkPatch.detachAnimatedArtwork(videoView);
-            } catch (Exception ex) {
-                Logger.printException(() -> "Could not detach lyrics Canvas background", ex);
-            }
-        }
-    }
-
-    private static boolean isCanvasVideoFile(File file) {
-        try {
-            return file.isFile() && file.length() > 0 && file.canRead();
-        } catch (SecurityException ex) {
-            return false;
+            artworkVideoView = null;
+            artworkVideoFile = null;
+            AnimatedArtworkPatch.detachAnimatedArtwork(videoView);
         }
     }
 
@@ -326,15 +280,13 @@ public final class LyricsPanelView extends FrameLayout
             fullscreenController.applyFullscreenBackground();
             return;
         }
-        boolean canvasActive = syncCanvasBackground();
+        boolean artworkShown = syncAnimatedArtworkBackground();
         setDynamicBackgroundFullscreen(false);
         Bitmap photo = LyricsBackgroundStyle.getCachedSurfacePhoto(getContext(), false);
-        boolean showBlurMesh = !canvasActive
-                && LyricsBackgroundStyle.usesSurfaceBlurMeshFallback(false, artwork, photo);
-        if (canvasActive) {
+        if (artworkShown) {
             setBackground(null);
             dynamicBackgroundView.setVisibility(GONE);
-        } else if (showBlurMesh) {
+        } else if (LyricsBackgroundStyle.usesSurfaceBlurMeshFallback(false, artwork, photo)) {
             setBackground(null);
             dynamicBackgroundView.setVisibility(
                     LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(false, photo) ? VISIBLE : GONE);
@@ -683,27 +635,19 @@ public final class LyricsPanelView extends FrameLayout
     public LyricsPanelView(Context context) {
         super(context);
 
-        canvasBackgroundView = new FrameLayout(context);
-        canvasBackgroundView.setVisibility(GONE);
-        canvasBackgroundView.setClickable(false);
-        canvasBackgroundView.setFocusable(false);
-        canvasAnchorView = new ImageView(context);
-        canvasAnchorView.setVisibility(VISIBLE);
-        canvasAnchorView.setAlpha(1f);
-        canvasAnchorView.setImageDrawable(null);
-        canvasBackgroundView.addView(canvasAnchorView, new FrameLayout.LayoutParams(
+        artworkBackgroundView = new FrameLayout(context);
+        artworkBackgroundView.setVisibility(GONE);
+        artworkAnchorView = new ImageView(context);
+        artworkBackgroundView.addView(artworkAnchorView, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
-        canvasScrimView = new View(context);
-        canvasScrimView.setBackground(new GradientDrawable(
+        // Keeps the lyrics readable over the video, which is added below it.
+        View artworkScrim = new View(context);
+        artworkScrim.setBackground(new GradientDrawable(
                 GradientDrawable.Orientation.TOP_BOTTOM, LyricsBackgroundStyle.FULLSCREEN_SCRIM_COLORS));
-        canvasScrimView.setVisibility(GONE);
-        canvasScrimView.setClickable(false);
-        canvasScrimView.setFocusable(false);
-        canvasBackgroundView.addView(canvasScrimView, new FrameLayout.LayoutParams(
+        artworkBackgroundView.addView(artworkScrim, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
-        addView(canvasBackgroundView, 0, new LayoutParams(
-                LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
-        AnimatedArtworkPatch.addArtworkFileListener(canvasArtworkListener);
+        addView(artworkBackgroundView, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
+        AnimatedArtworkPatch.addArtworkFileListener(artworkFileListener);
 
         dynamicBackgroundView = new DynamicBackgroundView(context);
         dynamicBackgroundView.setVisibility(Settings.LYRICS_DYNAMIC_BACKGROUND.get() ? VISIBLE : GONE);

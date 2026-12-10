@@ -229,9 +229,11 @@ final class AnimatedArtworkView extends TextureView
     private MediaPlayer player;
     @Nullable
     private Surface surface;
+    /**
+     * Called when the file could not be played, for views not managed by {@link AnimatedArtworkPatch}.
+     */
     @Nullable
     private Runnable playbackErrorListener;
-    private boolean playbackErrorReporting;
     private boolean prepared;
     /**
      * If the video shows its first frame. Until then the view is transparent.
@@ -389,8 +391,8 @@ final class AnimatedArtworkView extends TextureView
                     player.pause();
                 }
             }
-        } catch (Exception ex) {
-            Logger.printException(() -> "Could not update artwork playback", ex);
+        } catch (IllegalStateException ex) {
+            Logger.printException(() -> "updatePlayback failure", ex);
             reportPlaybackError();
         }
     }
@@ -442,8 +444,8 @@ final class AnimatedArtworkView extends TextureView
                 visibility = INVISIBLE;
             }
             if (getVisibility() != visibility) {
+                // Updates the playback in onVisibilityChanged().
                 setVisibility(visibility);
-                updatePlayback();
             }
 
             final float alpha = rendering ? thumbnail.getAlpha() : 0;
@@ -852,25 +854,11 @@ final class AnimatedArtworkView extends TextureView
     }
 
     private void reportPlaybackError() {
-        if (playbackErrorReporting) return;
-        playbackErrorReporting = true;
-        try {
-            Runnable listener = playbackErrorListener;
-            if (listener != null) {
-                try {
-                    listener.run();
-                } catch (Exception ex) {
-                    Logger.printException(() -> "Artwork playback error listener failure", ex);
-                }
-            }
-            try {
-                AnimatedArtworkPatch.onArtworkPlaybackError(this);
-            } catch (Exception ex) {
-                Logger.printException(() -> "Artwork playback error recovery failure", ex);
-            }
-        } finally {
-            playbackErrorReporting = false;
+        Runnable listener = playbackErrorListener;
+        if (listener != null) {
+            listener.run();
         }
+        AnimatedArtworkPatch.onArtworkPlaybackError(this);
     }
 
     @Override
@@ -942,21 +930,13 @@ final class AnimatedArtworkView extends TextureView
         MediaPlayer player = this.player;
         if (player != null) {
             this.player = null;
-            try {
-                player.release();
-            } catch (Exception ex) {
-                Logger.printException(() -> "Could not release artwork player", ex);
-            }
+            player.release();
         }
 
         Surface surface = this.surface;
         if (surface != null) {
             this.surface = null;
-            try {
-                surface.release();
-            } catch (Exception ex) {
-                Logger.printException(() -> "Could not release artwork surface", ex);
-            }
+            surface.release();
         }
 
         prepared = false;
