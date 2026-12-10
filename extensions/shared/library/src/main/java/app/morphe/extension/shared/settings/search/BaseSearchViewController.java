@@ -129,9 +129,10 @@ public abstract class BaseSearchViewController {
 
     /**
      * If the search field is shown in place of the title, with Language and About buttons,
-     * instead of a search button. Read once, so a changed setting does not apply to open settings.
+     * instead of a search button. Only the main screen has it, sub-pages always use a search button.
+     * Read once, so a changed setting does not apply to open settings.
      */
-    private final boolean wideSearchBar = SharedSettings.SETTINGS_SEARCH_BAR.get();
+    private final boolean wideSearchBar;
 
     /**
      * The query the result rows highlight, or null when nothing is being searched.
@@ -189,6 +190,13 @@ public abstract class BaseSearchViewController {
      */
     public static Drawable getSearchIconDrawable() {
         return ToolbarButtons.getToolbarIconDrawable("morphe_settings_search_icon");
+    }
+
+    /**
+     * @return Hint of the settings search fields, such as "Morphe Search".
+     */
+    public static String getSearchHint() {
+        return str("morphe_settings_search_bar_hint", SettingsNamePatch.getSettingsName());
     }
 
     /**
@@ -254,6 +262,7 @@ public abstract class BaseSearchViewController {
         this.searchContainer = searchContainer;
         this.fragment = fragment;
         this.subPage = subPage;
+        this.wideSearchBar = subPage == null && SharedSettings.SETTINGS_SEARCH_BAR.get();
         this.subPageKey = subPage != null && Utils.isNotEmpty(subPage.getKey())
                 ? subPage.getKey()
                 : null;
@@ -297,7 +306,7 @@ public abstract class BaseSearchViewController {
         background.setColor(getSearchFieldColor());
         searchViewBorder = new AiSearchBorderDrawable(background);
         searchView.setBackground(searchViewBorder);
-        searchView.setQueryHint(str("morphe_settings_search_hint"));
+        searchView.setQueryHint(getSearchHint());
 
         // Set text size.
         searchEditText.setTextSize(16);
@@ -404,11 +413,7 @@ public abstract class BaseSearchViewController {
      */
     protected void setupToolbarMenu() {
         searchMenuItem = ToolbarButtons.addToolbarButton(toolbar,
-                "morphe_settings_search_icon", str("morphe_settings_search_hint"), () -> {
-                    if (!isSearchActive) {
-                        openSearch();
-                    }
-                });
+                "morphe_settings_search_icon", str("morphe_settings_search_hint"), this::openSearch);
         searchMenuItem.getIcon().setTint(getIconColor());
 
         if (wideSearchBar) {
@@ -508,19 +513,15 @@ public abstract class BaseSearchViewController {
      * @return Fill color of the search field.
      */
     protected int getSearchFieldColor() {
-        return Utils.adjustColorBrightness(ThemeUtils.getDialogBackgroundColor(),
-                Utils.isDarkModeEnabled() ? 1.11f : 0.95f);
+        return getDefaultSearchFieldColor();
     }
 
     /**
-     * @return Hint of the idle search bar: the settings name, or the title of the sub-page.
+     * @return Default fill color of the search field.
      */
-    private CharSequence getIdleSearchHint() {
-        if (subPage != null) {
-            CharSequence title = NewIndicatorSpan.removeFrom(subPage.getTitle());
-            return title != null ? title : "";
-        }
-        return SettingsNamePatch.getSettingsName();
+    public static int getDefaultSearchFieldColor() {
+        return Utils.adjustColorBrightness(ThemeUtils.getDialogBackgroundColor(),
+                Utils.isDarkModeEnabled() ? 1.11f : 0.95f);
     }
 
     /**
@@ -536,23 +537,18 @@ public abstract class BaseSearchViewController {
     }
 
     /**
-     * Shows the search field without searching, with the settings name as the hint.
+     * Shows the search field without searching.
      * Tapping it starts the search.
      */
     @SuppressLint("ClickableViewAccessibility") // The touch listener does not consume the touch.
     private void showIdleSearchBar() {
         searchMenuItem.setVisible(false);
         toolbar.setTitle("");
-        searchView.setQueryHint(getIdleSearchHint());
-        // The hint is only the settings name, so TalkBack gets a label that says what tapping does.
+        // TalkBack gets a label that says what tapping does.
         searchEditText.setContentDescription(str("morphe_settings_search_idle_description"));
         // Not focusable, so the keyboard does not open with the settings.
         searchEditText.setFocusable(false);
-        searchEditText.setOnClickListener(v -> {
-            if (!isSearchActive) {
-                openSearch();
-            }
-        });
+        searchEditText.setOnClickListener(v -> openSearch());
         // Glow on touch down. Opening the search the first time takes a while, and the glow
         // would only start after that if it was started by the click.
         searchEditText.setOnTouchListener((v, event) -> {
@@ -926,7 +922,14 @@ public abstract class BaseSearchViewController {
      */
     public void setSearchAssistant(@Nullable SearchAssistant assistant) {
         searchAssistant = assistant;
-        updateSearchIcon(true);
+        updateSearchIcon(animatesOnOpen());
+    }
+
+    /**
+     * @return If the search icon or search bar animates when the settings open.
+     */
+    protected boolean animatesOnOpen() {
+        return true;
     }
 
     /**
@@ -958,11 +961,13 @@ public abstract class BaseSearchViewController {
      * Opens the search interface by showing the search view and hiding the menu item.
      * Configures the UI for search mode, shows the keyboard, and displays search suggestions.
      */
-    protected void openSearch() {
+    public void openSearch() {
+        if (isSearchActive) {
+            return;
+        }
         isSearchActive = true;
         if (wideSearchBar) {
             searchEditText.setFocusableInTouchMode(true);
-            searchView.setQueryHint(str("morphe_settings_search_hint"));
             searchEditText.setContentDescription(null);
             setSearchViewEndMargin(Dim.dp8);
         }

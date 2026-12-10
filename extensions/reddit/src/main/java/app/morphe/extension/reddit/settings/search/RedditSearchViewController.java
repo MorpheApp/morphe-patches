@@ -16,6 +16,7 @@ import android.widget.Toolbar;
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.reddit.patches.ThemePatch;
+import app.morphe.extension.reddit.settings.RedditActivityHook;
 import app.morphe.extension.reddit.settings.preference.RedditPreferenceFragment;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
 import app.morphe.extension.shared.Utils;
@@ -70,12 +71,25 @@ public class RedditSearchViewController extends BaseSearchViewController {
 
     @Override
     protected int getSearchFieldColor() {
-        final int color = super.getSearchFieldColor();
+        return getRedditSearchFieldColor();
+    }
+
+    /**
+     * @return Fill color of the Morphe search fields, also used by the search bar of the Reddit settings.
+     */
+    public static int getRedditSearchFieldColor() {
+        final int color = getDefaultSearchFieldColor();
         if (RedditSettingsStyle.isModernStyle() && ThemePatch.isPatchIncluded()) {
             // Same fill as the Reddit search fields.
             return ThemePatch.getSecondaryBackgroundColor(color, Utils.isDarkModeEnabled());
         }
         return color;
+    }
+
+    @Override
+    protected boolean animatesOnOpen() {
+        // The search bar of the Reddit settings that opened these settings already animated.
+        return !RedditActivityHook.isSettingsSearchBarShown();
     }
 
     @Override
