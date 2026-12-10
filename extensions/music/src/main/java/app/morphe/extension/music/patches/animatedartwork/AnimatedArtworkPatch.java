@@ -88,6 +88,11 @@ public final class AnimatedArtworkPatch {
     private static final boolean ENABLED = Settings.SPOTIFY_CANVAS.get() || Settings.APPLE_MUSIC_ARTWORK.get()
             || Settings.YANDEX_MUSIC_VIDEO_SHOT.get();
 
+    /**
+     * Shows all artwork as the player background, and hides the player controls while it plays.
+     */
+    static final boolean FULLSCREEN_PLAYER = ENABLED && Settings.FULLSCREEN_ANIMATED_PLAYER.get();
+
     private static final boolean GLASS_ACTION_BUTTONS = Settings.GLASS_ACTION_BUTTONS.get();
 
     private static final String CACHE_FOLDER_NAME = "apple_music_artwork";
@@ -144,14 +149,17 @@ public final class AnimatedArtworkPatch {
     private static volatile Song currentSong;
 
     private static volatile boolean musicPlaying;
+
+    // Full-screen player only.
+
+    /**
+     * Cover of the current song, or null if the metadata has none.
+     */
     @Nullable
-    private static volatile String lastMetadataKey;
-    @Nullable
-    private static volatile Bitmap currentArtworkBitmap;
+    private static volatile Bitmap currentCover;
     private static volatile long currentDurationMs;
-    private static volatile long lastPositionMs;
-    private static volatile long lastPositionUpdateTimeMs;
-    private static volatile float playbackSpeed = 1f;
+    @Nullable
+    private static volatile PlaybackState currentPlaybackState;
 
     // Main thread only.
 
@@ -264,21 +272,20 @@ public final class AnimatedArtworkPatch {
             // The app also sets the metadata without the artist while a song plays.
             if (title == null || artist == null) return;
 
-            final long durationMs = metadata.getLong(MediaMetadata.METADATA_KEY_DURATION);
-            if (durationMs > 0) {
-                currentDurationMs = durationMs;
-            }
-            Bitmap art = metadata.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART);
-            if (art == null) art = metadata.getBitmap(MediaMetadata.METADATA_KEY_ART);
-            if (art == null) art = metadata.getBitmap(MediaMetadata.METADATA_KEY_DISPLAY_ICON);
-            String key = title + '|' + artist;
-            if (!key.equals(lastMetadataKey)) {
-                lastMetadataKey = key;
-                currentArtworkBitmap = art;
-            } else if (art != null) {
-                currentArtworkBitmap = art;
-            }
             Song song = new Song(title, artist, getMetadataString(metadata, MediaMetadata.METADATA_KEY_ALBUM));
+            if (FULLSCREEN_PLAYER) {
+                final long durationMs = metadata.getLong(MediaMetadata.METADATA_KEY_DURATION);
+                if (durationMs > 0) {
+                    currentDurationMs = durationMs;
+                }
+                Bitmap cover = metadata.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART);
+                if (cover == null) cover = metadata.getBitmap(MediaMetadata.METADATA_KEY_ART);
+                // Keep the cover of the song if the app sets its metadata again without it.
+                Song previous = currentSong;
+                if (cover != null || previous == null || !previous.key.equals(song.key)) {
+                    currentCover = cover;
+                }
+            }
             Utils.runOnMainThreadNowOrLater(() -> setCurrentSong(song));
         } catch (Exception ex) {
             Logger.printException(() -> "onSetMetadata failure", ex);
@@ -294,9 +301,9 @@ public final class AnimatedArtworkPatch {
         final int playbackState = state.getState();
         musicPlaying = playbackState == PlaybackState.STATE_PLAYING
                 || playbackState == PlaybackState.STATE_BUFFERING;
-        lastPositionMs = Math.max(0L, state.getPosition());
-        lastPositionUpdateTimeMs = state.getLastPositionUpdateTime();
-        playbackSpeed = state.getPlaybackSpeed() > 0f ? state.getPlaybackSpeed() : 1f;
+        if (FULLSCREEN_PLAYER) {
+            currentPlaybackState = state;
+        }
 
         Utils.runOnMainThreadNowOrLater(() -> {
             AnimatedArtworkView artworkView = artworkViewRef.get();
@@ -330,8 +337,8 @@ public final class AnimatedArtworkPatch {
     }
 
     @Nullable
-    static Bitmap getCurrentArtworkBitmap() {
-        return currentArtworkBitmap;
+    static Bitmap getCurrentCover() {
+        return currentCover;
     }
 
     static long getCurrentDurationMs() {
@@ -339,13 +346,17 @@ public final class AnimatedArtworkPatch {
     }
 
     static long getCurrentPositionMs() {
-        if (!musicPlaying || lastPositionUpdateTimeMs <= 0) {
-            return Math.max(0L, lastPositionMs);
+        PlaybackState state = currentPlaybackState;
+        if (state == null) return 0;
+
+        long position = state.getPosition();
+        if (state.getState() == PlaybackState.STATE_PLAYING) {
+            position += (long) ((SystemClock.elapsedRealtime() - state.getLastPositionUpdateTime())
+                    * state.getPlaybackSpeed());
         }
-        long elapsed = SystemClock.elapsedRealtime() - lastPositionUpdateTimeMs;
-        long pos = lastPositionMs + Math.round(elapsed * playbackSpeed);
-        long duration = currentDurationMs;
-        return duration > 0 ? Math.min(pos, duration) : Math.max(0L, pos);
+        final long duration = currentDurationMs;
+        if (duration > 0) position = Math.min(position, duration);
+        return Math.max(0, position);
     }
 
     @Nullable
@@ -388,8 +399,7 @@ public final class AnimatedArtworkPatch {
         Utils.verifyOnMainThread();
         ImageView thumbnail = thumbnailRef.get();
         File file = artworkFile;
-        final boolean playerBackground = artworkSource.isPlayerBackground()
-                || Settings.FULLSCREEN_ANIMATED_PLAYER.get();
+        final boolean playerBackground = FULLSCREEN_PLAYER || artworkSource.isPlayerBackground();
 
         AnimatedArtworkView artworkView = artworkViewRef.get();
         if (artworkView != null && !artworkView.shows(thumbnail, file, playerBackground)) {

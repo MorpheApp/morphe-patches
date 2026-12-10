@@ -93,9 +93,18 @@ final class AnimatedArtworkView extends TextureView
     private static final int IMAGE_ALPHA_TRANSPARENT = 0;
     private static final int IMAGE_ALPHA_OPAQUE = 255;
 
-    private static final long FULLSCREEN_AUTO_HIDE_DELAY_MS = 5000L;
-    private static final long FULLSCREEN_FADE_OUT_MS = 220L;
-    private static final long FULLSCREEN_FADE_IN_MS = 90L;
+    /**
+     * A player page shorter than this part of the window is not the full player.
+     */
+    private static final float MIN_PLAYER_PAGE_HEIGHT_FRACTION = 0.5f;
+
+    private static final long FULLSCREEN_AUTO_HIDE_DELAY_MS = 5000;
+    private static final long FULLSCREEN_FADE_OUT_MS = 220;
+    private static final long FULLSCREEN_FADE_IN_MS = 90;
+    /**
+     * Transparency of the fade while the full-screen player hides the player controls.
+     */
+    private static final float FULLSCREEN_FADE_ALPHA = 0.55f;
 
     /**
      * Darkens only the top and bottom edges of a Canvas so white player controls remain legible
@@ -163,12 +172,6 @@ final class AnimatedArtworkView extends TextureView
      */
     @Nullable
     private View fade;
-    @Nullable
-    private PlayerBackgroundScrimDrawable scrimDrawable;
-    @Nullable
-    private FullscreenPlayerOverlay fullscreenOverlay;
-    @Nullable
-    private View fullscreenTapTarget;
     /**
      * Brightness setting of the fade drawable.
      */
@@ -183,20 +186,40 @@ final class AnimatedArtworkView extends TextureView
     @Nullable
     private List<ClipState> clipStates;
 
+    // Full-screen player only.
+    /**
+     * Song and progress shown while the player controls are hidden.
+     */
     @Nullable
-    private final GestureDetector tapDetector;
+    private FullscreenPlayerOverlay fullscreenOverlay;
+    /**
+     * Toggles the player controls with a tap on the video.
+     */
+    @Nullable
+    private GestureDetector tapDetector;
+    /**
+     * Covers the player page while the player controls are hidden, to show them with a tap.
+     */
+    @Nullable
+    private View tapTarget;
     private boolean controlsHidden;
-    private float controlsAlpha = 1f;
+    /**
+     * Current transparency of the player controls, from 0 when hidden to 1 when shown.
+     */
+    private float controlsAlpha = 1;
     private boolean autoHideScheduled;
     @Nullable
     private ValueAnimator controlsAnimator;
-    private final Map<View, Float> hiddenControlAlphas = new IdentityHashMap<>();
-    private final List<View> scratchControlViews = new ArrayList<>();
+    /**
+     * Original transparency of the player controls while they are faded.
+     */
+    private final Map<View, Float> controlAlphas = new IdentityHashMap<>();
+    private final List<View> controlViews = new ArrayList<>();
     private boolean statusBarHidden;
     private int originalSystemUiVisibility;
     private final Runnable autoHideRunnable = () -> {
         autoHideScheduled = false;
-        if (isFullscreenModeEnabled()) {
+        if (isFullscreenShown()) {
             setControlsHidden(true);
         }
     };
@@ -237,16 +260,18 @@ final class AnimatedArtworkView extends TextureView
             View fade = new View(thumbnail.getContext());
             view.fadeBrightness = getFadeBrightness();
             fade.setBackground(createFade(view.fadeBrightness));
-            view.scrimDrawable = new PlayerBackgroundScrimDrawable();
-            fade.setForeground(view.scrimDrawable);
+            fade.setForeground(new PlayerBackgroundScrimDrawable());
             fade.setAlpha(0);
             fade.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
             parent.addView(fade, index + 1, new ViewGroup.LayoutParams(thumbnail.getLayoutParams()));
             view.fade = fade;
 
-            FullscreenPlayerOverlay overlay = new FullscreenPlayerOverlay(thumbnail.getContext(), thumbnail);
-            parent.addView(overlay, index + 2, new ViewGroup.LayoutParams(thumbnail.getLayoutParams()));
-            view.fullscreenOverlay = overlay;
+            if (AnimatedArtworkPatch.FULLSCREEN_PLAYER) {
+                FullscreenPlayerOverlay overlay = new FullscreenPlayerOverlay(thumbnail.getContext(), thumbnail);
+                parent.addView(overlay, index + 2, new ViewGroup.LayoutParams(thumbnail.getLayoutParams()));
+                view.fullscreenOverlay = overlay;
+                view.tapDetector = view.createTapDetector();
+            }
         }
         return view;
     }
@@ -259,23 +284,6 @@ final class AnimatedArtworkView extends TextureView
 
         // The background video is fit into the player page, so the page shows next to it.
         setOpaque(!playerBackground);
-        if (playerBackground) {
-            tapDetector = new GestureDetector(thumbnail.getContext(), new GestureDetector.SimpleOnGestureListener() {
-                @Override
-                public boolean onDown(@NonNull MotionEvent e) {
-                    return isFullscreenModeEnabled();
-                }
-
-                @Override
-                public boolean onSingleTapUp(@NonNull MotionEvent e) {
-                    if (!isFullscreenModeEnabled()) return false;
-                    setControlsHidden(!controlsHidden);
-                    return true;
-                }
-            });
-        } else {
-            tapDetector = null;
-        }
         setAlpha(0);
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
         setSurfaceTextureListener(this);
@@ -336,11 +344,10 @@ final class AnimatedArtworkView extends TextureView
         if (overlay != null && overlay.getParent() instanceof ViewGroup parent) {
             parent.removeView(overlay);
         }
-        View tapTarget = this.fullscreenTapTarget;
+        View tapTarget = this.tapTarget;
         if (tapTarget != null && tapTarget.getParent() instanceof ViewGroup parent) {
             parent.removeView(tapTarget);
         }
-        fullscreenTapTarget = null;
         if (playerBackground) {
             setParentClipping(true);
             setThumbnailImageAlpha(IMAGE_ALPHA_OPAQUE);
@@ -381,7 +388,7 @@ final class AnimatedArtworkView extends TextureView
     @SuppressLint("ClickableViewAccessibility")
     @Override
     public boolean onTouchEvent(MotionEvent event) {
-        if (tapDetector != null && isFullscreenModeEnabled() && tapDetector.onTouchEvent(event)) {
+        if (tapDetector != null && isFullscreenShown() && tapDetector.onTouchEvent(event)) {
             return true;
         }
         return super.onTouchEvent(event);
@@ -414,14 +421,14 @@ final class AnimatedArtworkView extends TextureView
                 setParentClipping(!shown);
                 // Keep the player artwork until the first frame, then show only the video.
                 setThumbnailImageAlpha(shown && rendering ? IMAGE_ALPHA_TRANSPARENT : IMAGE_ALPHA_OPAQUE);
-                if (!shown || !rendering || !Settings.FULLSCREEN_ANIMATED_PLAYER.get()) {
-                    resetFullscreenState();
-                } else {
-                    if (!controlsHidden && !autoHideScheduled && controlsAnimator == null) {
+                if (fullscreenOverlay != null) {
+                    if (!shown || !rendering) {
+                        resetFullscreenState();
+                    } else if (controlsHidden || controlsAnimator != null) {
+                        // Keep the controls faded if the app changes them.
+                        applyControlsAlpha(controlsHidden && controlsAnimator == null);
+                    } else if (!autoHideScheduled) {
                         scheduleAutoHide();
-                    }
-                    if (controlsHidden || controlsAnimator != null) {
-                        applyControlsAlpha(controlsAlpha, controlsHidden && controlsAnimator == null);
                     }
                 }
                 updateFade();
@@ -459,10 +466,7 @@ final class AnimatedArtworkView extends TextureView
         final int width = page.getWidth();
         final int height = page.getHeight();
         if (width == 0 || height == 0) return false;
-        View root = page.getRootView();
-        if (root != null && root.getHeight() > 0 && height < root.getHeight() * 0.5f) {
-            return false;
-        }
+        if (height < page.getRootView().getHeight() * MIN_PLAYER_PAGE_HEIGHT_FRACTION) return false;
 
         ViewGroup.LayoutParams params = getLayoutParams();
         if (params.width != width || params.height != height) {
@@ -507,21 +511,37 @@ final class AnimatedArtworkView extends TextureView
         final float y = getTop() + getTranslationY() - fade.getTop();
         if (fade.getTranslationX() != x) fade.setTranslationX(x);
         if (fade.getTranslationY() != y) fade.setTranslationY(y);
-        final float scrimFactor = 0.55f + 0.45f * controlsAlpha;
-        final float targetFadeAlpha = getAlpha() * scrimFactor;
+        // The video is darkened less while the player controls are hidden.
+        final float fadeAlpha = getAlpha() * (FULLSCREEN_FADE_ALPHA + (1 - FULLSCREEN_FADE_ALPHA) * controlsAlpha);
         if (fade.getVisibility() != getVisibility()) fade.setVisibility(getVisibility());
-        if (fade.getAlpha() != targetFadeAlpha) fade.setAlpha(targetFadeAlpha);
-        if (scrimDrawable != null) {
-            scrimDrawable.setAlpha(Math.round(255 * scrimFactor));
-        }
-        if (fullscreenOverlay != null) {
-            fullscreenOverlay.syncBounds(fade, getAlpha(), 1f - controlsAlpha);
+        if (fade.getAlpha() != fadeAlpha) fade.setAlpha(fadeAlpha);
+
+        FullscreenPlayerOverlay overlay = this.fullscreenOverlay;
+        if (overlay != null) {
+            overlay.update(fade, getAlpha() * (1 - controlsAlpha));
         }
     }
 
-    private boolean isFullscreenModeEnabled() {
-        return playerBackground && Settings.FULLSCREEN_ANIMATED_PLAYER.get()
-                && rendering && getVisibility() == VISIBLE;
+    private GestureDetector createTapDetector() {
+        return new GestureDetector(getContext(), new GestureDetector.SimpleOnGestureListener() {
+            @Override
+            public boolean onDown(@NonNull MotionEvent e) {
+                return true;
+            }
+
+            @Override
+            public boolean onSingleTapUp(@NonNull MotionEvent e) {
+                setControlsHidden(!controlsHidden);
+                return true;
+            }
+        });
+    }
+
+    /**
+     * @return If the full-screen player can hide the player controls.
+     */
+    private boolean isFullscreenShown() {
+        return fullscreenOverlay != null && rendering && getVisibility() == VISIBLE;
     }
 
     private void scheduleAutoHide() {
@@ -535,251 +555,227 @@ final class AnimatedArtworkView extends TextureView
         autoHideScheduled = false;
     }
 
+    private void cancelControlsAnimation() {
+        ValueAnimator animator = controlsAnimator;
+        if (animator != null) {
+            controlsAnimator = null;
+            animator.cancel();
+        }
+    }
+
+    /**
+     * Fades the player controls out or back in.
+     */
     private void setControlsHidden(boolean hidden) {
         cancelAutoHide();
-        if (controlsAnimator != null) {
-            controlsAnimator.cancel();
-            controlsAnimator = null;
-        }
+        cancelControlsAnimation();
 
-        if (hidden == controlsHidden && ((hidden && controlsAlpha == 0f) || (!hidden && controlsAlpha == 1f))) {
-            if (!hidden && isFullscreenModeEnabled()) {
-                scheduleAutoHide();
-            }
+        final float endAlpha = hidden ? 0 : 1;
+        if (hidden == controlsHidden && controlsAlpha == endAlpha) {
+            if (!hidden && isFullscreenShown()) scheduleAutoHide();
             return;
         }
 
         controlsHidden = hidden;
         setStatusBarHidden(hidden && Settings.FULLSCREEN_HIDE_STATUS_BAR.get());
-        updateFullscreenTapTarget(hidden);
+        setTapTargetShown(hidden);
 
-        if (!hidden) {
-            restoreHiddenControlVisibility();
-        }
-
-        final float startAlpha = controlsAlpha;
-        final float endAlpha = hidden ? 0f : 1f;
-        ValueAnimator animator = ValueAnimator.ofFloat(startAlpha, endAlpha);
+        ValueAnimator animator = ValueAnimator.ofFloat(controlsAlpha, endAlpha);
         animator.setDuration(hidden ? FULLSCREEN_FADE_OUT_MS : FULLSCREEN_FADE_IN_MS);
         animator.addUpdateListener(animation -> {
             controlsAlpha = (float) animation.getAnimatedValue();
-            applyControlsAlpha(controlsAlpha, false);
+            applyControlsAlpha(false);
             updateFade();
         });
         animator.addListener(new AnimatorListenerAdapter() {
-            private boolean canceled;
-
-            @Override
-            public void onAnimationCancel(Animator animation) {
-                canceled = true;
-            }
-
             @Override
             public void onAnimationEnd(Animator animation) {
-                if (controlsAnimator == animation) {
-                    controlsAnimator = null;
-                }
-                if (canceled) return;
+                // Canceled by another fade or a reset.
+                if (controlsAnimator != animation) return;
+                controlsAnimator = null;
+
                 controlsAlpha = endAlpha;
-                applyControlsAlpha(endAlpha, hidden);
-                updateFade();
-                if (!hidden && isFullscreenModeEnabled()) {
-                    scheduleAutoHide();
+                if (hidden) {
+                    applyControlsAlpha(true);
+                } else {
+                    restoreControls();
+                    if (isFullscreenShown()) scheduleAutoHide();
                 }
+                updateFade();
             }
         });
         controlsAnimator = animator;
         animator.start();
     }
 
+    /**
+     * Shows the player controls at once.
+     */
     private void resetFullscreenState() {
         cancelAutoHide();
-        if (controlsAnimator != null) {
-            controlsAnimator.cancel();
-            controlsAnimator = null;
-        }
-        if (controlsHidden || controlsAlpha != 1f || !hiddenControlAlphas.isEmpty() || statusBarHidden) {
-            controlsHidden = false;
-            controlsAlpha = 1f;
-            updateFullscreenTapTarget(false);
-            restoreHiddenControls();
-            setStatusBarHidden(false);
-        }
+        cancelControlsAnimation();
+        controlsHidden = false;
+        controlsAlpha = 1;
+        setTapTargetShown(false);
+        restoreControls();
+        setStatusBarHidden(false);
     }
 
-    private void updateFullscreenTapTarget(boolean show) {
+    private void setTapTargetShown(boolean shown) {
+        View target = this.tapTarget;
+        if (!shown) {
+            if (target != null && target.getVisibility() != GONE) target.setVisibility(GONE);
+            return;
+        }
+
         ViewGroup page = this.playerPage;
         if (page == null) return;
-        if (show) {
-            if (fullscreenTapTarget == null) {
-                View target = new View(getContext());
-                target.setClickable(true);
-                target.setFocusable(false);
-                target.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
-                GestureDetector detector = new GestureDetector(getContext(), new GestureDetector.SimpleOnGestureListener() {
-                    @Override
-                    public boolean onDown(@NonNull MotionEvent e) {
-                        return true;
-                    }
-
-                    @Override
-                    public boolean onSingleTapUp(@NonNull MotionEvent e) {
-                        boolean onLyrics = fullscreenOverlay != null
-                                && fullscreenOverlay.isTapOnLyricPreview(e.getRawX(), e.getRawY());
-                        setControlsHidden(false);
-                        if (onLyrics) {
-                            post(LyricsPanelInstaller::openLyricsTab);
-                        }
-                        return true;
-                    }
-                });
-                target.setOnTouchListener((v, event) -> detector.onTouchEvent(event));
-                fullscreenTapTarget = target;
-            }
-            if (fullscreenTapTarget.getParent() != page) {
-                if (fullscreenTapTarget.getParent() instanceof ViewGroup oldParent) {
-                    oldParent.removeView(fullscreenTapTarget);
-                }
-                page.addView(fullscreenTapTarget, new ViewGroup.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT,
-                        ViewGroup.LayoutParams.MATCH_PARENT
-                ));
-            }
-            fullscreenTapTarget.setVisibility(VISIBLE);
-        } else if (fullscreenTapTarget != null) {
-            fullscreenTapTarget.setVisibility(GONE);
+        if (target == null) {
+            target = createTapTarget();
+            this.tapTarget = target;
         }
+        if (target.getParent() != page) {
+            if (target.getParent() instanceof ViewGroup oldParent) {
+                oldParent.removeView(target);
+            }
+            page.addView(target, new ViewGroup.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        }
+        target.setVisibility(VISIBLE);
     }
 
-    private void collectControlViews(List<View> out) {
-        out.clear();
+    @SuppressLint("ClickableViewAccessibility")
+    private View createTapTarget() {
+        View target = new View(getContext());
+        target.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+        GestureDetector detector = new GestureDetector(getContext(), new GestureDetector.SimpleOnGestureListener() {
+            @Override
+            public boolean onDown(@NonNull MotionEvent e) {
+                return true;
+            }
+
+            @Override
+            public boolean onSingleTapUp(@NonNull MotionEvent e) {
+                FullscreenPlayerOverlay overlay = fullscreenOverlay;
+                final boolean onLyrics = overlay != null && overlay.isOnLyrics(e.getRawX(), e.getRawY());
+                setControlsHidden(false);
+                if (onLyrics) {
+                    LyricsPanelInstaller.openLyricsTab();
+                }
+                return true;
+            }
+        });
+        target.setOnTouchListener((v, event) -> detector.onTouchEvent(event));
+        return target;
+    }
+
+    /**
+     * Collects the views of the player page that are faded with the player controls:
+     * all except the artwork views and the miniplayer.
+     */
+    private void collectControlViews() {
+        controlViews.clear();
         if (playerPage == null) return;
 
         View childOnPath = this;
-        for (ViewParent parent = getParent(); parent instanceof ViewGroup group; parent = parent.getParent()) {
-            final int count = group.getChildCount();
-            for (int i = 0; i < count; i++) {
-                View child = group.getChildAt(i);
-                if (child == childOnPath || child == thumbnail || child == fade
-                        || child == fullscreenOverlay || child == fullscreenTapTarget
-                        || child == miniplayer) {
-                    continue;
-                }
-                if (containsMiniplayer(child)) {
-                    if (child instanceof ViewGroup mpBranch) {
-                        collectSiblingsAroundMiniplayer(mpBranch, out);
-                    }
-                    continue;
-                }
-                if (child.getVisibility() == VISIBLE || hiddenControlAlphas.containsKey(child)) {
-                    out.add(child);
-                }
-            }
+        for (ViewParent parent = getParent(); parent instanceof ViewGroup group; parent = group.getParent()) {
+            collectControlViews(group, childOnPath);
             if (group == playerPage) break;
             childOnPath = group;
         }
     }
 
-    private void collectSiblingsAroundMiniplayer(ViewGroup branch, List<View> out) {
-        final int count = branch.getChildCount();
-        for (int i = 0; i < count; i++) {
-            View child = branch.getChildAt(i);
-            if (child == miniplayer || child == fullscreenTapTarget) continue;
-            if (containsMiniplayer(child)) {
-                if (child instanceof ViewGroup subBranch) {
-                    collectSiblingsAroundMiniplayer(subBranch, out);
-                }
+    private void collectControlViews(ViewGroup group, @Nullable View skipped) {
+        for (int i = 0, count = group.getChildCount(); i < count; i++) {
+            View child = group.getChildAt(i);
+            if (child == skipped || child == thumbnail || child == fade || child == fullscreenOverlay
+                    || child == tapTarget || child == miniplayer) {
                 continue;
             }
-            if (child.getVisibility() == VISIBLE || hiddenControlAlphas.containsKey(child)) {
-                out.add(child);
+            if (containsMiniplayer(child)) {
+                // Fade only the views next to the miniplayer.
+                if (child instanceof ViewGroup childGroup) {
+                    collectControlViews(childGroup, null);
+                }
+            } else if (child.getVisibility() == VISIBLE || controlAlphas.containsKey(child)) {
+                controlViews.add(child);
             }
         }
     }
 
     private boolean containsMiniplayer(View view) {
-        View mp = this.miniplayer;
-        if (mp == null) return false;
-        if (view == mp) return true;
-        for (ViewParent p = mp.getParent(); p instanceof View; p = p.getParent()) {
-            if (p == view) return true;
-            if (p == playerPage) break;
+        View miniplayer = this.miniplayer;
+        if (miniplayer == null) return false;
+
+        for (ViewParent parent = miniplayer.getParent(); parent instanceof View parentView;
+             parent = parentView.getParent()) {
+            if (parentView == view) return true;
+            if (parentView == playerPage) break;
         }
         return false;
     }
 
-    private void applyControlsAlpha(float alpha, boolean makeInvisible) {
-        collectControlViews(scratchControlViews);
-        for (View view : scratchControlViews) {
-            if (!hiddenControlAlphas.containsKey(view)) {
-                hiddenControlAlphas.put(view, view.getAlpha());
+    /**
+     * Gives the player controls the current transparency.
+     *
+     * @param makeInvisible If the controls are made invisible, so they can't be tapped.
+     */
+    private void applyControlsAlpha(boolean makeInvisible) {
+        collectControlViews();
+        for (View view : controlViews) {
+            Float originalAlpha = controlAlphas.get(view);
+            if (originalAlpha == null) {
+                originalAlpha = view.getAlpha();
+                controlAlphas.put(view, originalAlpha);
             }
-            Float originalAlpha = hiddenControlAlphas.get(view);
-            float baseAlpha = originalAlpha != null ? originalAlpha : 1f;
-            view.setAlpha(baseAlpha * alpha);
+            view.setAlpha(originalAlpha * controlsAlpha);
             if (makeInvisible) {
-                if (view.getVisibility() == VISIBLE) {
-                    view.setVisibility(INVISIBLE);
-                }
-            } else if (view.getVisibility() == INVISIBLE && alpha > 0f) {
+                if (view.getVisibility() == VISIBLE) view.setVisibility(INVISIBLE);
+            } else if (view.getVisibility() == INVISIBLE) {
                 view.setVisibility(VISIBLE);
             }
         }
     }
 
-    private void restoreHiddenControlVisibility() {
-        for (View view : hiddenControlAlphas.keySet()) {
-            if (view.getVisibility() == INVISIBLE) {
-                view.setVisibility(VISIBLE);
-            }
-        }
-    }
-
-    private void restoreHiddenControls() {
-        for (Map.Entry<View, Float> entry : hiddenControlAlphas.entrySet()) {
+    private void restoreControls() {
+        for (Map.Entry<View, Float> entry : controlAlphas.entrySet()) {
             View view = entry.getKey();
-            if (view.getVisibility() == INVISIBLE) {
-                view.setVisibility(VISIBLE);
-            }
+            if (view.getVisibility() == INVISIBLE) view.setVisibility(VISIBLE);
             view.setAlpha(entry.getValue());
         }
-        hiddenControlAlphas.clear();
+        controlAlphas.clear();
     }
 
+    @SuppressWarnings("deprecation")
     private void setStatusBarHidden(boolean hidden) {
         if (hidden == statusBarHidden) return;
         Activity activity = Utils.getActivity();
         if (activity == null) return;
 
-        try {
-            View decorView = activity.getWindow().getDecorView();
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                WindowInsetsController controller = decorView.getWindowInsetsController();
-                if (controller != null) {
-                    if (hidden) {
-                        controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
-                        controller.hide(WindowInsets.Type.statusBars());
-                    } else {
-                        controller.show(WindowInsets.Type.statusBars());
-                    }
-                    statusBarHidden = hidden;
-                    return;
+        statusBarHidden = hidden;
+        View decorView = activity.getWindow().getDecorView();
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            WindowInsetsController controller = decorView.getWindowInsetsController();
+            if (controller != null) {
+                if (hidden) {
+                    controller.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                    controller.hide(WindowInsets.Type.statusBars());
+                } else {
+                    controller.show(WindowInsets.Type.statusBars());
                 }
+                return;
             }
-            if (hidden) {
-                originalSystemUiVisibility = decorView.getSystemUiVisibility();
-                decorView.setSystemUiVisibility(
-                        View.SYSTEM_UI_FLAG_FULLSCREEN
-                                | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                                | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                                | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                );
-            } else {
-                decorView.setSystemUiVisibility(originalSystemUiVisibility);
-            }
-            statusBarHidden = hidden;
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not set status bar visibility", ex);
+        }
+
+        if (hidden) {
+            originalSystemUiVisibility = decorView.getSystemUiVisibility();
+            decorView.setSystemUiVisibility(originalSystemUiVisibility
+                    | View.SYSTEM_UI_FLAG_FULLSCREEN
+                    | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                    | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                    | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
+        } else {
+            decorView.setSystemUiVisibility(originalSystemUiVisibility);
         }
     }
 
