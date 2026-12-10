@@ -43,8 +43,8 @@ import app.morphe.extension.reddit.patches.TabletGridFeedPatch;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
 import app.morphe.extension.reddit.settings.preference.FlairFiltersPreference;
-import app.morphe.extension.reddit.settings.preference.KeywordFiltersPreference;
 import app.morphe.extension.reddit.settings.preference.NumberSettingPreference;
+import app.morphe.extension.reddit.settings.preference.RegexFiltersPreference;
 import app.morphe.extension.reddit.settings.preference.SeekBarSettingPreference;
 import app.morphe.extension.reddit.settings.preference.SeenFlairsPreference;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
@@ -332,7 +332,7 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
         }
 
         if (KeywordFiltersPatch.isPatchIncluded()) {
-            group.addPreference(new KeywordFiltersPreference(context));
+            group.addPreference(new RegexFiltersPreference(context, Settings.KEYWORD_FILTERS));
         }
     }
 
