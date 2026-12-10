@@ -21,11 +21,10 @@ import android.text.format.Formatter;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.LinearLayout;
-import android.widget.RadioButton;
-import android.widget.RadioGroup;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.io.ByteArrayOutputStream;
@@ -59,8 +58,10 @@ import app.morphe.extension.shared.patches.OfflineVideoExporter.ExportResult;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.spoof.requests.StreamingDataRequest;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.SheetBottomDialog;
 
 /**
  * Downloads a video to a file in the export folder, as an external downloader app does,
@@ -242,12 +243,10 @@ public final class ExportVideoDownloader {
     /**
      * An audio track of a video with more than one.
      *
+     * @param name     As YouTube names it, which already marks the original track.
      * @param language Such as "en" or "es-US".
      */
     private record Track(String id, String name, String language, boolean original) {
-        String label() {
-            return original ? str("morphe_export_video_download_original_audio", name) : name;
-        }
     }
 
     private static final class Video {
@@ -301,21 +300,7 @@ public final class ExportVideoDownloader {
             }
 
             PlayerResponse response = PlayerResponse.parseFrom(data.streamingData());
-            VideoDetails details = response.getVideoDetails();
-            String title = details.getTitle();
-            String author = details.getOwnerChannelName();
-            if (author.endsWith(TOPIC_CHANNEL_SUFFIX)) {
-                author = author.substring(0, author.length() - TOPIC_CHANNEL_SUFFIX.length());
-            }
-            ThumbnailEntry thumbnail = null;
-            for (ThumbnailEntry entry : details.getThumbnail().getThumbnailsList()) {
-                if (!entry.getUrl().isEmpty() && (thumbnail == null || entry.getWidth() > thumbnail.getWidth())) {
-                    thumbnail = entry;
-                }
-            }
-            Video video = new Video(videoId, title.isEmpty() ? videoId : title,
-                    author.isEmpty() ? null : author, data.client().getUserAgent(),
-                    thumbnail == null ? null : thumbnail.getUrl());
+            Video video = create(videoId, response.getVideoDetails(), data.client().getUserAgent());
 
             List<Track> tracks = new ArrayList<>();
             Set<String> trackIds = new HashSet<>();
@@ -325,14 +310,13 @@ public final class ExportVideoDownloader {
                     continue;
                 }
                 String mime = format.getMimeType();
-                Matcher matcher = CODECS_PATTERN.matcher(mime);
-                @Nullable Codec codec = Codec.of(matcher.find() ? matcher.group(1) : "");
+                String codecs = codecs(mime);
+                @Nullable Codec codec = Codec.of(codecs);
                 if (codec == null || codec.video != mime.startsWith("video/")) {
                     continue;
                 }
 
                 if (codec.video) {
-                    String codecs = matcher.group(1);
                     Quality quality = new Quality(quality(format), format.getFps(),
                             BaseInAppDownloadsPatch.isHdrCodec(codecs));
                     video.videoStreams.add(new Stream(format.getItag(), format.getUrl(), codec, quality,
@@ -373,13 +357,42 @@ public final class ExportVideoDownloader {
         }
 
         /**
+         * @return The video without streams, with the title, author and largest thumbnail of the details.
+         */
+        private static Video create(String videoId, VideoDetails details, String userAgent) {
+            String title = details.getTitle();
+            String author = details.getOwnerChannelName();
+            if (author.endsWith(TOPIC_CHANNEL_SUFFIX)) {
+                author = author.substring(0, author.length() - TOPIC_CHANNEL_SUFFIX.length());
+            }
+            ThumbnailEntry thumbnail = null;
+            for (ThumbnailEntry entry : details.getThumbnail().getThumbnailsList()) {
+                if (!entry.getUrl().isEmpty() && (thumbnail == null || entry.getWidth() > thumbnail.getWidth())) {
+                    thumbnail = entry;
+                }
+            }
+            return new Video(videoId, title.isEmpty() ? videoId : title,
+                    author.isEmpty() ? null : author, userAgent,
+                    thumbnail == null ? null : thumbnail.getUrl());
+        }
+
+        /**
+         * @param mime Such as {@code video/mp4; codecs="avc1.640028"}.
+         * @return The codecs of the mime type, or empty if it names none.
+         */
+        private static String codecs(String mime) {
+            Matcher matcher = CODECS_PATTERN.matcher(mime);
+            return matcher.find() ? Objects.requireNonNullElse(matcher.group(1), "") : "";
+        }
+
+        /**
          * Wide videos are named by their width, such as 2160p for 3840 by 1608,
          * so the quality label of the stream is used.
          */
         private static int quality(Format format) {
             Matcher matcher = QUALITY_LABEL_PATTERN.matcher(format.getQualityLabel());
             if (matcher.find()) {
-                return Integer.parseInt(matcher.group(1));
+                return Integer.parseInt(Objects.requireNonNull(matcher.group(1)));
             }
             final int width = format.getWidth();
             final int height = format.getHeight();
@@ -483,12 +496,11 @@ public final class ExportVideoDownloader {
     private static final class PickerDialog {
         private final Context context;
         private final Video video;
-        private final int textColor;
 
-        private final RadioGroup qualityGroup;
-        private final RadioGroup formatGroup;
+        private final ChoiceGroup<Quality> qualityGroup;
+        private final ChoiceGroup<Codec> formatGroup;
         @Nullable
-        private final RadioGroup trackGroup;
+        private final ChoiceGroup<Track> trackGroup;
 
         /**
          * The picked quality, or null for audio only.
@@ -502,15 +514,10 @@ public final class ExportVideoDownloader {
          */
         @Nullable
         private Track track;
-        /**
-         * Set while the radio buttons are changed by code, so the change listeners do nothing.
-         */
-        private boolean updating;
 
         PickerDialog(Context context, Video video) {
             this.context = context;
             this.video = video;
-            textColor = ThemeUtils.getDialogTextColor();
 
             videoCodec = SharedYouTubeSettings.DOWNLOAD_EXPORT_VIDEO_CODEC.get();
             if (!videoCodec.video) {
@@ -523,9 +530,22 @@ public final class ExportVideoDownloader {
             quality = savedQuality();
             track = savedTrack();
 
-            qualityGroup = new RadioGroup(context);
-            formatGroup = new RadioGroup(context);
-            trackGroup = video.tracks.isEmpty() ? null : new RadioGroup(context);
+            qualityGroup = ChoiceGroup.list(context, option -> {
+                quality = option;
+                updateFormats();
+            });
+            formatGroup = ChoiceGroup.chips(context, codec -> {
+                if (codec.video) {
+                    videoCodec = codec;
+                } else {
+                    audioCodec = codec;
+                }
+                updateQualityLabels();
+            });
+            trackGroup = video.tracks.isEmpty() ? null : ChoiceGroup.list(context, option -> {
+                track = option;
+                updateFormats();
+            });
         }
 
         @Nullable
@@ -576,99 +596,56 @@ public final class ExportVideoDownloader {
             LinearLayout content = new LinearLayout(context);
             content.setOrientation(LinearLayout.VERTICAL);
 
-            addHeader(content, str("morphe_export_video_download_quality"), false);
-            for (Quality option : video.qualities) {
-                addButton(qualityGroup, option, "");
-            }
-            addButton(qualityGroup, null, "");
-            content.addView(qualityGroup);
+            List<Quality> qualities = new ArrayList<>(video.qualities);
+            // Audio only.
+            qualities.add(null);
+            qualityGroup.setOptions(qualities, option -> option == null
+                    ? str("morphe_export_video_download_audio_only")
+                    : option.label());
+            qualityGroup.setChecked(quality);
+            addSection(content, str("morphe_export_video_download_quality"), qualityGroup.getView(), false);
 
-            addHeader(content, str("morphe_export_video_download_format"), true);
-            content.addView(formatGroup);
+            addSection(content, str("morphe_export_video_download_format"), formatGroup.getView(), true);
 
             if (trackGroup != null) {
-                addHeader(content, str("morphe_export_video_download_audio_language"), true);
-                for (Track option : video.tracks) {
-                    addButton(trackGroup, option, option.label());
-                }
-                content.addView(trackGroup);
-                check(trackGroup, track);
-                trackGroup.setOnCheckedChangeListener((group, id) -> {
-                    View button = group.findViewById(id);
-                    if (!updating && button != null) {
-                        track = (Track) button.getTag();
-                        updateFormats();
-                    }
-                });
+                trackGroup.setOptions(video.tracks, Track::name);
+                trackGroup.setChecked(track);
+                addSection(content, str("morphe_export_video_download_audio_language"),
+                        trackGroup.getView(), true);
             }
-
-            check(qualityGroup, quality);
-            qualityGroup.setOnCheckedChangeListener((group, id) -> {
-                View button = group.findViewById(id);
-                if (!updating && button != null) {
-                    quality = (Quality) button.getTag();
-                    updateFormats();
-                }
-            });
-            formatGroup.setOnCheckedChangeListener((group, id) -> {
-                View button = group.findViewById(id);
-                if (!updating && button != null) {
-                    Codec codec = (Codec) button.getTag();
-                    if (codec.video) {
-                        videoCodec = codec;
-                    } else {
-                        audioCodec = codec;
-                    }
-                    updateQualityLabels();
-                }
-            });
             updateFormats();
 
-            ScrollView scroll = new ScrollView(context);
+            ScrollView scroll = SheetBottomDialog.createCappedScrollView(context);
+            scroll.setOverScrollMode(View.OVER_SCROLL_NEVER);
             scroll.addView(content);
 
             new CustomDialog.Builder(context)
                     .setTitle(video.title)
-                    .addContent(scroll)
+                    // The weight shrinks the list on a short screen, so the buttons stay on screen.
+                    .addContent(scroll, new LinearLayout.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 1))
                     .setOkButton(str("morphe_export_video_download_button"), this::startDownload)
                     .setCancelButton()
                     .show();
         }
 
-        private void addHeader(LinearLayout content, String text, boolean topMargin) {
+        private void addSection(LinearLayout content, String title, View group, boolean topMargin) {
             TextView header = new TextView(context);
-            header.setText(text);
-            header.setTextColor(textColor);
-            header.setTextSize(16);
+            header.setText(title);
+            header.setTextColor(ThemeUtils.getDialogTextColor());
+            header.setAlpha(0.7f);
+            header.setTextSize(14);
             header.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            header.setPadding(Dim.dp4, 0, Dim.dp4, 0);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                header.setAccessibilityHeading(true);
+            }
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             params.topMargin = topMargin ? Dim.dp16 : 0;
-            params.bottomMargin = Dim.dp4;
+            params.bottomMargin = Dim.dp8;
             content.addView(header, params);
-        }
-
-        private void addButton(RadioGroup group, @Nullable Object tag, String label) {
-            RadioButton button = new RadioButton(context);
-            button.setId(View.generateViewId());
-            button.setTag(tag);
-            button.setText(label);
-            button.setTextColor(textColor);
-            button.setMinHeight(Dim.dp36);
-            group.addView(button, new RadioGroup.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-        }
-
-        private void check(RadioGroup group, @Nullable Object tag) {
-            for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                View button = group.getChildAt(i);
-                if (Objects.equals(button.getTag(), tag)) {
-                    updating = true;
-                    group.check(button.getId());
-                    updating = false;
-                    return;
-                }
-            }
+            content.addView(group);
         }
 
         /**
@@ -687,13 +664,8 @@ public final class ExportVideoDownloader {
                 }
             }
 
-            updating = true;
-            formatGroup.removeAllViews();
-            updating = false;
-            for (Codec codec : codecs) {
-                addButton(formatGroup, codec, codec.label);
-            }
-            check(formatGroup, picked);
+            formatGroup.setOptions(codecs, codec -> codec.label);
+            formatGroup.setChecked(picked);
             updateQualityLabels();
         }
 
@@ -702,19 +674,19 @@ public final class ExportVideoDownloader {
          * else with the format that is picked for it.
          */
         private void updateQualityLabels() {
-            for (int i = 0, count = qualityGroup.getChildCount(); i < count; i++) {
-                RadioButton button = (RadioButton) qualityGroup.getChildAt(i);
-                Quality option = (Quality) button.getTag();
+            List<Quality> qualities = new ArrayList<>(video.qualities);
+            qualities.add(null);
+            for (Quality option : qualities) {
                 List<Stream> streams = streamsFor(option);
-                String label = option == null ? str("morphe_export_video_download_audio_only") : option.label();
+                String size = null;
                 if (!streams.isEmpty()) {
-                    long size = 0;
+                    long bytes = 0;
                     for (Stream stream : streams) {
-                        size += stream.contentLength;
+                        bytes += stream.contentLength;
                     }
-                    label += "  (" + Formatter.formatShortFileSize(context, size) + ")";
+                    size = Formatter.formatShortFileSize(context, bytes);
                 }
-                button.setText(label);
+                qualityGroup.setSummary(option, size);
             }
         }
 
@@ -1018,6 +990,7 @@ public final class ExportVideoDownloader {
             file.close();
         }
 
+        @NonNull
         @Override
         public String toString() {
             return path.getName();
