@@ -256,12 +256,13 @@ val glassNavigationBarPatch = patch(
         }
 
         if (is_2026_47_0_or_greater) {
+            // Leave the content padding of each screen to Reddit. Screens that end their
+            // content above the navigation bar would otherwise draw lists and sliders
+            // behind the floating bar.
             NavScreenContentStateConstructorFingerprint.method.addInstructions(
                 0,
                 """
                     invoke-static { p1 }, $EXTENSION_CLASS->setShowBottomNav(Z)V
-                    invoke-static { p2 }, $EXTENSION_CLASS->padContentForBottomNav(Z)Z
-                    move-result p2
                 """
             )
 

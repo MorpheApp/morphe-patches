@@ -679,15 +679,6 @@ public final class GlassNavigationBarPatch {
 
     /**
      * Injection point.
-     *
-     * @return If the screen content ends above the navigation bar.
-     */
-    public static boolean padContentForBottomNav(boolean original) {
-        return !GLASS_ENABLED && original;
-    }
-
-    /**
-     * Injection point.
      */
     public static void setRailHeight(float heightDp) {
         isRailCentered = heightDp > RAIL_CENTERED_MIN_HEIGHT_DP;
