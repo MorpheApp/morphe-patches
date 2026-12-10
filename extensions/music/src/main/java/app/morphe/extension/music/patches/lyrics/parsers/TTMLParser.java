@@ -144,11 +144,26 @@ public final class TTMLParser {
                             collectMetaCredit(p, amllCredits);
                         } else if ("agent".equals(local)) {
                             agentId = getAttr(p, NS_TTM, "id", "xml:id");
+                            if (agentId != null) {
+                                agentId = agentId.trim();
+                                if (agentId.isEmpty()) {
+                                    agentId = null;
+                                }
+                            }
                             agentType = getAttr(p, NS_TTM, "type", "ttm:type");
-                            if (agentType == null) {
+                            if (agentType == null || agentType.isBlank()) {
                                 agentType = getAttr(p, null, "type", "type");
                             }
-                            agentName = null;
+                            if (agentType == null || agentType.isBlank()) {
+                                agentType = AGENT_TYPE_PERSON;
+                            }
+                            agentName = getAttr(p, NS_TTM, "name", "name");
+                            if (agentName != null) {
+                                agentName = agentName.trim();
+                                if (agentName.isEmpty()) {
+                                    agentName = null;
+                                }
+                            }
                             inAgent = true;
                         } else if (inAgent && "name".equals(local)) {
                             final String name = readTextContent(p).trim();

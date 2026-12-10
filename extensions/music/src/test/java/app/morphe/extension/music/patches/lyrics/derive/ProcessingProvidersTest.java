@@ -19,22 +19,25 @@ public class ProcessingProvidersTest {
 
     private static final List<String> KNOWN_TRANSLATION =
             List.of(ProcessingProviders.EMBEDDED, ProcessingProviders.GOOGLE,
-                    ProcessingProviders.OPENAI_COMPATIBLE, ProcessingProviders.DEEPL);
+                    ProcessingProviders.OPENAI_COMPATIBLE, ProcessingProviders.DEEPL,
+                    ProcessingProviders.GEMINI_NANO);
 
     private static final List<String> KNOWN_ROMANIZATION =
             List.of(ProcessingProviders.EMBEDDED, ProcessingProviders.GOOGLE,
                     ProcessingProviders.LOCAL, ProcessingProviders.RIME,
-                    ProcessingProviders.ICU, ProcessingProviders.OPENAI_COMPATIBLE);
+                    ProcessingProviders.ICU, ProcessingProviders.OPENAI_COMPATIBLE,
+                    ProcessingProviders.GEMINI_NANO);
 
     // ── parseOrder ──
 
     @Test
-    public void parseOrderNullUsesDefaultsAllEnabled() {
+    public void parseOrderNullUsesDefaults() {
         List<ProcessingProviders.ProviderEntry> entries =
                 ProcessingProviders.parseOrder(null, KNOWN_TRANSLATION);
         assertEquals(KNOWN_TRANSLATION.size(), entries.size());
         for (ProcessingProviders.ProviderEntry entry : entries) {
-            assertTrue(entry.enabled());
+            // Gemini Nano needs a model that may not be installed, so it starts off.
+            assertEquals(ProcessingProviders.GEMINI_NANO.equals(entry.id()), !entry.enabled());
         }
     }
 
@@ -98,9 +101,11 @@ public class ProcessingProvidersTest {
     // ── enabledProviders ──
 
     @Test
-    public void enabledProvidersNullAllEnabled() {
+    public void enabledProvidersNullExcludesGeminiNano() {
         List<String> enabled = ProcessingProviders.enabledProviders(null, KNOWN_TRANSLATION);
-        assertEquals(KNOWN_TRANSLATION.size(), enabled.size());
+        // Every provider except Gemini Nano, which starts off until the user opts in.
+        assertEquals(KNOWN_TRANSLATION.size() - 1, enabled.size());
+        assertFalse(enabled.contains(ProcessingProviders.GEMINI_NANO));
     }
 
     @Test
@@ -170,21 +175,56 @@ public class ProcessingProvidersTest {
         assertFalse(ProcessingProviders.isAi(ProcessingProviders.GOOGLE));
         assertFalse(ProcessingProviders.isAi(ProcessingProviders.DEEPL));
         assertFalse(ProcessingProviders.isAi(ProcessingProviders.EMBEDDED));
+        // The on-device provider is deliberately not part of isAi (ruby generation relies on it).
+        assertFalse(ProcessingProviders.isAi(ProcessingProviders.GEMINI_NANO));
         //noinspection ConstantValue
         assertFalse(ProcessingProviders.isAi(null));
+    }
+
+    @Test
+    public void isOnDeviceOnlyForGeminiNano() {
+        assertTrue(ProcessingProviders.isOnDevice(ProcessingProviders.GEMINI_NANO));
+        assertFalse(ProcessingProviders.isOnDevice(ProcessingProviders.OPENAI_COMPATIBLE));
+        assertFalse(ProcessingProviders.isOnDevice(null));
+    }
+
+    @Test
+    public void geminiNanoIsLastAndDisabledForOldLists() {
+        assertEquals(ProcessingProviders.GEMINI_NANO,
+                KNOWN_TRANSLATION.get(KNOWN_TRANSLATION.size() - 1));
+        assertEquals(ProcessingProviders.GEMINI_NANO,
+                KNOWN_ROMANIZATION.get(KNOWN_ROMANIZATION.size() - 1));
+        // A stored list that predates Gemini Nano gets it appended, off by default, because the
+        // model may not be downloaded. The user opts in explicitly once it is available.
+        List<ProcessingProviders.ProviderEntry> entries =
+                ProcessingProviders.parseOrder("embedded,google", KNOWN_TRANSLATION);
+        ProcessingProviders.ProviderEntry nano = entries.stream()
+                .filter(e -> e.id().equals(ProcessingProviders.GEMINI_NANO)).findFirst().orElseThrow();
+        assertFalse(nano.enabled());
+        assertEquals(KNOWN_TRANSLATION.size() - 1, entries.indexOf(nano));
+    }
+
+    @Test
+    public void geminiNanoRespectsExplicitDisable() {
+        List<ProcessingProviders.ProviderEntry> entries =
+                ProcessingProviders.parseOrder(
+                        "embedded,google,-gemini_nano", KNOWN_TRANSLATION);
+        ProcessingProviders.ProviderEntry nano = entries.stream()
+                .filter(e -> e.id().equals(ProcessingProviders.GEMINI_NANO)).findFirst().orElseThrow();
+        assertFalse(nano.enabled());
     }
 
     // ── constants ──
 
     @Test
     public void defaultTranslationOrder() {
-        assertEquals("embedded,google,-openai_compatible,-deepl",
+        assertEquals("embedded,google,-openai_compatible,-deepl,-gemini_nano",
                 ProcessingProviders.DEFAULT_TRANSLATION_ORDER);
     }
 
     @Test
     public void defaultRomanizationOrder() {
-        assertEquals("embedded,google,-local,-rime,icu,-openai_compatible",
+        assertEquals("embedded,google,-local,-rime,icu,-openai_compatible,-gemini_nano",
                 ProcessingProviders.DEFAULT_ROMANIZATION_ORDER);
     }
 

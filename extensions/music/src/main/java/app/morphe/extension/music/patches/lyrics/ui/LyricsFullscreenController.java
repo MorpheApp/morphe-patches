@@ -303,6 +303,7 @@ final class LyricsFullscreenController {
         LyricsPanelInstaller.updateKeepScreenOnAfterReparent(panel);
         isFullscreen = true;
         applyTextColorOverride();
+        panel.applyTextSize();
         panel.applyLyricColors();
         applyCoverInfoColors();
         applyButtonLook();
@@ -347,6 +348,7 @@ final class LyricsFullscreenController {
         setSystemBarsHidden(false);
         panel.applyBackground();
         panel.applyTextColorForCurrentState();
+        panel.applyTextSize();
         applyCoverInfoColors();
         applyButtonLook();
     }
@@ -419,12 +421,19 @@ final class LyricsFullscreenController {
         LyricsColors.applyFullscreenOverride(LyricsBackgroundStyle.resolveSurfaceTextColor(true));
     }
 
+    /** Re-tints the fullscreen button with the current lyric color. Called from the panel's
+     * applyChromeColors so the button stays in sync across track and style changes in both
+     * panel and fullscreen states. */
+    void retintButton() {
+        panel.retintButton(button);
+    }
+
     void applyChromeColors() {
         applyCoverInfoColors();
         if (splitActive && coverEnabled()) {
             applyCoverStyle();
         }
-        // The fullscreen button belongs to this controller, so applyLyricColors cannot reach it.
+        // Icon switches between enter/exit; color is kept in sync by the panel's retint pass.
         applyButtonLook();
     }
 

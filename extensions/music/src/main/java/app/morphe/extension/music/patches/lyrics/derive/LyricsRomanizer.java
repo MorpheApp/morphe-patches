@@ -410,7 +410,7 @@ public final class LyricsRomanizer {
         if (ProcessingProviders.ICU.equals(provider)) {
             return romanizeIcu(lyrics, lines, isWordSynced);
         }
-        if (ProcessingProviders.isAi(provider)) {
+        if (ProcessingProviders.isAi(provider) || ProcessingProviders.isOnDevice(provider)) {
             return romanizeAi(provider, track, lyrics, source, lines, isWordSynced,
                     allowTransliteration);
         }
@@ -505,7 +505,14 @@ public final class LyricsRomanizer {
         // Reading is rule-based until the dictionaries the user asked for are on disk; fetching
         // happens only when the row is turned on or a choice is saved, never from playback. A
         // store that is running keeps feeding readings in as it goes.
-        LocalRomanizer.Result local = LocalRomanizer.romanize(lines);
+        List<LyricsLine> originalLines = lyrics.lines();
+        boolean[] background = new boolean[lines.size()];
+        if (originalLines != null) {
+            for (int i = 0; i < background.length; i++) {
+                background[i] = i < originalLines.size() && originalLines.get(i).isBG();
+            }
+        }
+        LocalRomanizer.Result local = LocalRomanizer.romanize(lines, background);
         List<LyricsLine> result = local != null ? toLines(local.lines) : null;
         String dictionary = local != null ? local.dictionary : null;
         if (!LyricsMerge.hasText(result)) {
@@ -531,13 +538,16 @@ public final class LyricsRomanizer {
                                              boolean isWordSynced, boolean allowTransliteration) {
         final LyricsAiEndpointConfig.Endpoint endpoint = LyricsAiEndpointConfig.effective(
                 LyricsAiEndpointConfig.Feature.ROMANIZATION);
+        final String aiModel = ProcessingProviders.isOnDevice(provider)
+                ? app.morphe.extension.assistant.LyricsGenerativeAiBridge.modelName()
+                : endpoint.model();
         List<LyricsLine> aiCached = LyricsCache.getRomanizationAI(
                 track, source, lines, provider);
         if (hasUsableRomanization(aiCached, lyrics, allowTransliteration)) {
             // The cache key includes the model that produced it.
             return new ProviderResult(
                     alignIfWordSynced(lyrics, aiCached, isWordSynced),
-                    false, true, endpoint.model(), null);
+                    false, true, aiModel, null);
         }
 
         String prompt = OpenAIClient.renderPrompt(
@@ -905,6 +915,12 @@ public final class LyricsRomanizer {
 
         List<LyricsLine> result = new ArrayList<>(lineCount);
         for (int i = 0; i < lineCount; i++) {
+            final boolean background = allLines != null && i < allLines.size() && allLines.get(i).isBG();
+            if (background) {
+                // Main-vocal readings are not readings of a different-language background vocal.
+                result.add(new LyricsLine(LyricsLine.NO_TIME, ""));
+                continue;
+            }
             StringBuilder merged = new StringBuilder();
             for (String key : matchedKeys) {
                 List<LyricsLine> langLines = romanizations.get(key);
@@ -922,17 +938,12 @@ public final class LyricsRomanizer {
 
         if (allLines != null) {
             for (int i = 0; i < result.size() && i < allLines.size(); i++) {
-                if (!allLines.get(i).isBG()) {
+                final LyricsLine backgroundLine = allLines.get(i);
+                if (!backgroundLine.isBG()) {
                     continue;
                 }
-                String own = "";
-                for (String key : matchedKeys) {
-                    own = LyricsMerge.textAt(
-                            LyricsMerge.backgroundTrack(romanizations, key), i);
-                    if (!own.isEmpty()) {
-                        break;
-                    }
-                }
+                final String own = backgroundReadingAt(romanizations, i, backgroundLine.text(),
+                        matchedKeys, langTag, langCode);
                 if (!own.isEmpty()) {
                     result.set(i, new LyricsLine(LyricsLine.NO_TIME, own));
                     continue;
@@ -945,7 +956,8 @@ public final class LyricsRomanizer {
                     for (int j = i - 1; j >= 0; j--) {
                         if (!allLines.get(j).isBG() && j < result.size()) {
                             String parentRoma = result.get(j).text();
-                            if (parentRoma != null && !parentRoma.isEmpty()) {
+                            if (parentRoma != null && !parentRoma.isEmpty()
+                                    && canFallBackToSungReading(backgroundLine, allLines.get(j))) {
                                 result.set(i, new LyricsLine(LyricsLine.NO_TIME, parentRoma));
                             }
                             break;
@@ -959,6 +971,68 @@ public final class LyricsRomanizer {
             return null;
         }
         return result;
+    }
+
+    /** The best background-language reading at {@code index}, independently of the main tracks. */
+    private static String backgroundReadingAt(Map<String, List<LyricsLine>> romanizations, int index,
+                                              @Nullable String backgroundText, List<String> preferredKeys,
+                                              String langTag, String langCode) {
+        String best = "";
+        int bestScore = Integer.MIN_VALUE;
+        for (Map.Entry<String, List<LyricsLine>> entry : romanizations.entrySet()) {
+            final String fullKey = entry.getKey();
+            if (fullKey == null || !fullKey.startsWith(LyricsMerge.BACKGROUND_TRACK_PREFIX)) continue;
+            final String key = fullKey.substring(LyricsMerge.BACKGROUND_TRACK_PREFIX.length());
+            if (key.isEmpty()) continue;
+            final String text = LyricsMerge.textAt(entry.getValue(), index);
+            if (text.isEmpty()) continue;
+            final int score = backgroundKeyScore(key, backgroundText, preferredKeys, langTag, langCode);
+            if (score > bestScore) {
+                best = text;
+                bestScore = score;
+            }
+        }
+        return best;
+    }
+
+    private static int backgroundKeyScore(String key, @Nullable String backgroundText,
+                                          List<String> preferredKeys,
+                                          String langTag, String langCode) {
+        int score = 1;
+        if (preferredKeys.contains(key)) score += 10;
+        if (key.equals(langTag) || key.equals(langCode)) score += 20;
+        if (key.startsWith(langCode + "-") || key.startsWith(langCode + "_")) score += 15;
+
+        final String primary = LyricsRequests.primarySubtag(key).toLowerCase(Locale.ROOT);
+        final ScriptDetector.Script script = ScriptDetector.detect(backgroundText);
+        if (script == ScriptDetector.Script.JAPANESE) {
+            if ("ja".equals(primary)) score += 100;
+        } else if (script == ScriptDetector.Script.KOREAN) {
+            if ("ko".equals(primary)) score += 100;
+        } else if (script == ScriptDetector.Script.HAN) {
+            if ("zh".equals(primary) || "cmn".equals(primary) || "yue".equals(primary)) {
+                score += 100;
+            } else if ("ja".equals(primary)) {
+                score -= 20;
+            }
+        }
+        return score;
+    }
+
+    /** Fall back only when a background line has no reading of its own and cannot be cross-language. */
+    private static boolean canFallBackToSungReading(LyricsLine background, LyricsLine parent) {
+        final String bgText = background.text().trim();
+        final String parentText = parent.text().trim();
+        if (bgText.isEmpty() || parentText.isEmpty()) return false;
+        if (bgText.equals(parentText)) return true;
+        if (isPurelyLatinScript(bgText)) return false;
+
+        final ScriptDetector.Script bgScript = ScriptDetector.detect(bgText);
+        final ScriptDetector.Script parentScript = ScriptDetector.detect(parentText);
+        if (bgScript == ScriptDetector.Script.HAN && parentScript != ScriptDetector.Script.HAN) return false;
+        if (bgScript == ScriptDetector.Script.JAPANESE && parentScript != ScriptDetector.Script.JAPANESE) return false;
+        if (bgScript == ScriptDetector.Script.KOREAN && parentScript != ScriptDetector.Script.KOREAN) return false;
+        return true;
     }
 
     private static String stripParentheses(@Nullable String text) {

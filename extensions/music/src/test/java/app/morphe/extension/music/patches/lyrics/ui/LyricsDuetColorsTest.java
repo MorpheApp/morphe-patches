@@ -17,23 +17,18 @@ import org.junit.Test;
 
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Map;
 
 import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
-import app.morphe.extension.music.patches.lyrics.ui.LyricsDuetColors.AgentRole;
-import app.morphe.extension.music.settings.Settings;
 
 public class LyricsDuetColorsTest {
 
     @Before
     public void setUp() {
         LyricsTestEnv.bootstrap();
-        Settings.LYRICS_DUET_COLORS_ENABLED.resetToDefault();
-        Settings.LYRICS_DUET_COLOR_V1.resetToDefault();
-        Settings.LYRICS_DUET_COLOR_V2.resetToDefault();
-        Settings.LYRICS_DUET_COLOR_V3.resetToDefault();
-        Settings.LYRICS_DUET_COLOR_GROUP.resetToDefault();
+        LyricsDuetColors.resetAllToDefaults();
     }
 
     private static Lyrics lyricsWith(LyricsLine... lines) {
@@ -43,16 +38,6 @@ public class LyricsDuetColorsTest {
 
     private static LyricsLine line(String text, @androidx.annotation.Nullable String agentId, boolean isDuet, boolean isBg) {
         return new LyricsLine(1000L, 2000L, text, Collections.emptyList(), agentId, isDuet, isBg, null);
-    }
-
-    @Test
-    public void disabledByDefaultAndReturnsZero() {
-        Lyrics duet = lyricsWith(
-                line("A", "v1", false, false),
-                line("B", "v2", true, false));
-        assertFalse(LyricsDuetColors.isEnabled());
-        assertEquals(0, LyricsDuetColors.resolveLineColorOrZero(duet, 0, false));
-        assertEquals(0, LyricsDuetColors.resolveLineColorOrZero(duet, 1, false));
     }
 
     @Test
@@ -66,9 +51,9 @@ public class LyricsDuetColorsTest {
 
         assertFalse(LyricsDuetColors.isDuetSong(soloV1));
         assertFalse(LyricsDuetColors.isDuetSong(soloV1000));
-        Settings.LYRICS_DUET_COLORS_ENABLED.save(true);
-        assertNull(LyricsDuetColors.resolveLineRole(soloV1, 0, false));
-        assertEquals(0, LyricsDuetColors.resolveLineColorOrZero(soloV1, 0, false));
+        assertTrue(LyricsDuetColors.slotsFor(soloV1).isEmpty());
+        assertTrue(LyricsDuetColors.planFor(soloV1).slots().isEmpty());
+        assertEquals(0, LyricsDuetColors.planFor(soloV1).colorForLine(0));
     }
 
     @Test
@@ -88,10 +73,14 @@ public class LyricsDuetColorsTest {
         assertTrue(LyricsDuetColors.isDuetSong(v1V2));
         assertTrue(LyricsDuetColors.isDuetSong(v1Group));
         assertTrue(LyricsDuetColors.isDuetSong(v1V2V3));
+
+        assertEquals(Arrays.asList("v1", "v2"), keys(LyricsDuetColors.slotsFor(v1V2)));
+        assertEquals(Arrays.asList("v1", "v1000"), keys(LyricsDuetColors.slotsFor(v1Group)));
+        assertEquals(Arrays.asList("v1", "v2", "v3", "v2000"), keys(LyricsDuetColors.slotsFor(v1V2V3)));
     }
 
     @Test
-    public void resolvesRolesSwapAndBackgroundVocalsCorrectly() {
+    public void unresolvedLinesUseNullRoleAndZeroColor() {
         Lyrics multi = lyricsWith(
                 line("Leading BG inherits next", null, false, true),
                 line("V1 lead", "v1", false, false),
@@ -101,25 +90,90 @@ public class LyricsDuetColorsTest {
                 line("V3 guest", "v4", true, false),
                 line("Together", "v1000", false, false));
 
-        LyricsDuetColors.DuetPlan normalPlan = LyricsDuetColors.planFor(multi, false);
-        assertTrue(normalPlan.isDuetTrack());
-        assertEquals(AgentRole.VOICE_1, normalPlan.roleForLine(0));
-        assertEquals(AgentRole.VOICE_1, normalPlan.roleForLine(1));
-        assertEquals(AgentRole.VOICE_1, normalPlan.roleForLine(2));
-        assertEquals(AgentRole.VOICE_2, normalPlan.roleForLine(3));
-        assertEquals(AgentRole.VOICE_1, normalPlan.roleForLine(4));
-        assertEquals(AgentRole.VOICE_3, normalPlan.roleForLine(5));
-        assertEquals(AgentRole.GROUP, normalPlan.roleForLine(6));
+        LyricsDuetColors.DuetPlan plan = LyricsDuetColors.planFor(multi);
+        assertEquals("v1", plan.slotForLine(0).key());
+        assertEquals("v1", plan.slotForLine(1).key());
+        assertEquals("v1", plan.slotForLine(2).key());
+        assertEquals("v2", plan.slotForLine(3).key());
+        assertEquals("v1", plan.slotForLine(4).key());
+        assertEquals("v4", plan.slotForLine(5).key());
+        assertEquals("v1000", plan.slotForLine(6).key());
 
-        // Swapping flips VOICE_1 <-> VOICE_2 while leaving VOICE_3 and GROUP intact.
-        LyricsDuetColors.DuetPlan swappedPlan = LyricsDuetColors.planFor(multi, true);
-        assertEquals(AgentRole.VOICE_2, swappedPlan.roleForLine(0));
-        assertEquals(AgentRole.VOICE_2, swappedPlan.roleForLine(1));
-        assertEquals(AgentRole.VOICE_2, swappedPlan.roleForLine(2));
-        assertEquals(AgentRole.VOICE_1, swappedPlan.roleForLine(3));
-        assertEquals(AgentRole.VOICE_2, swappedPlan.roleForLine(4));
-        assertEquals(AgentRole.VOICE_3, swappedPlan.roleForLine(5));
-        assertEquals(AgentRole.GROUP, swappedPlan.roleForLine(6));
+        // No per-track palette saved: every line falls back to the normal lyric color.
+        for (int i = 0; i < 7; i++) {
+            assertEquals(0, plan.colorForLine(i));
+        }
+    }
+
+    @Test
+    public void savedGlobalColorsApplyToIndependentPerAgentSlotsOnly() {
+        Lyrics multi = lyricsWith(
+                line("Lead", "v1", false, false),
+                line("Second", "v2", true, false),
+                line("Third", "v3", true, false),
+                line("Fourth", "v4", true, false),
+                line("All", "v1000", false, false),
+                line("All again", "v2000", false, false));
+
+        LyricsDuetColors.DuetPlan plan = LyricsDuetColors.planFor(multi, Map.of(
+                "v1", 0xFF010101,
+                "v2", 0xFF112233,
+                "v3", 0xFF223344,
+                "v4", 0xFF334455,
+                "v1000", 0xFF445566,
+                "v2000", 0xFF556677));
+
+        assertEquals(0, plan.colorForLine(0));
+        assertEquals(0xFF112233, plan.colorForLine(1));
+        assertEquals(0xFF223344, plan.colorForLine(2));
+        assertEquals(0xFF334455, plan.colorForLine(3));
+        assertEquals(0xFF445566, plan.colorForLine(4));
+        assertEquals(0xFF556677, plan.colorForLine(5));
+    }
+
+    @Test
+    public void namedAgentsUseGlobalSavedColors() {
+        Lyrics named = lyricsWith(
+                line("Alice", "alice", false, false),
+                line("Bob", "v2", true, false));
+
+        assertEquals("alice", LyricsDuetColors.firstEditableAgent(named));
+        LyricsDuetColors.saveHex("alice", "#112233");
+        assertEquals(0xFF112233, LyricsDuetColors.savedColor("alice"));
+        assertEquals(0xFF112233,
+                (int) LyricsDuetColors.globalSavedColors(named).get("alice"));
+
+        LyricsDuetColors.resetAllToDefaults();
+        assertEquals(LyricsDuetColors.defaultColor("alice"), LyricsDuetColors.savedColor("alice"));
+    }
+
+    @Test
+    public void defaultsUseGlobalTextColorPresets() {
+        assertEquals(LyricsDuetColors.formatRgbHex(LyricsShareCardRenderer.textColorPreset(6)),
+                LyricsDuetColors.defaultHex("v2"));
+        assertEquals(LyricsDuetColors.formatRgbHex(LyricsShareCardRenderer.textColorPreset(6)),
+                LyricsDuetColors.defaultHex("v3"));
+        assertEquals(LyricsDuetColors.formatRgbHex(LyricsShareCardRenderer.textColorPreset(6)),
+                LyricsDuetColors.defaultHex("v4"));
+        assertEquals(LyricsDuetColors.formatRgbHex(LyricsShareCardRenderer.textColorPreset(3)),
+                LyricsDuetColors.defaultHex("v1000"));
+        assertEquals(LyricsDuetColors.formatRgbHex(LyricsShareCardRenderer.textColorPreset(3)),
+                LyricsDuetColors.defaultHex("v2000"));
+    }
+
+    @Test
+    public void savedColorsApplyToMatchingSlotsOnly() {
+        Lyrics multi = lyricsWith(
+                line("Lead", "v1", false, false),
+                line("Answer", "v2", true, false),
+                line("All", "v1000", false, false));
+
+        LyricsDuetColors.DuetPlan plan = LyricsDuetColors.planFor(multi, Map.of(
+                "v1", 0xFF112233,
+                "v1000", 0xFF445566));
+        assertEquals(0, plan.colorForLine(0));
+        assertEquals(0, plan.colorForLine(1));
+        assertEquals(0xFF445566, plan.colorForLine(2));
     }
 
     @Test
@@ -130,35 +184,29 @@ public class LyricsDuetColorsTest {
                 line("C1", "carol", true, false),
                 line("B2", "bob", true, false));
 
-        LyricsDuetColors.DuetPlan plan = LyricsDuetColors.planFor(namedAgents, false);
-        assertEquals(AgentRole.VOICE_1, plan.roleForLine(0));
-        assertEquals(AgentRole.VOICE_2, plan.roleForLine(1));
-        assertEquals(AgentRole.VOICE_3, plan.roleForLine(2));
-        assertEquals(AgentRole.VOICE_2, plan.roleForLine(3));
+        LyricsDuetColors.DuetPlan plan = LyricsDuetColors.planFor(namedAgents);
+        assertEquals(Arrays.asList("alice", "bob", "carol"), keys(LyricsDuetColors.slotsFor(namedAgents)));
+        assertEquals("alice", plan.slotForLine(0).key());
+        assertEquals("bob", plan.slotForLine(1).key());
+        assertEquals("carol", plan.slotForLine(2).key());
+        assertEquals("bob", plan.slotForLine(3).key());
+        assertNull(plan.slotForLine(99));
     }
 
     @Test
-    public void supportsCustomHexAndRejectsSignedOrInvalidHex() {
-        Settings.LYRICS_DUET_COLORS_ENABLED.save(true);
-        LyricsDuetColors.saveHex(AgentRole.VOICE_1, "#112233");
-        LyricsDuetColors.saveHex(AgentRole.GROUP, "445566");
+    public void parsesHexAndRejectsSignedOrInvalidHex() {
+        assertEquals(0xFF112233, LyricsDuetColors.parseHexOrDefault("#112233", 0xFFFFFFFF));
+        assertEquals(0xFF445566, LyricsDuetColors.parseHexOrDefault("445566", 0xFFFFFFFF));
+        assertEquals(0xFFFFFFFF, LyricsDuetColors.parseHexOrDefault("not-a-color", 0xFFFFFFFF));
+        assertEquals(0xFFFFFFFF, LyricsDuetColors.parseHexOrDefault("-12345", 0xFFFFFFFF));
+        assertEquals(0xFFFFFFFF, LyricsDuetColors.parseHexOrDefault("+12345", 0xFFFFFFFF));
+    }
 
-        Lyrics duet = lyricsWith(
-                line("Lead", "v1", false, false),
-                line("All", "v1000", false, false));
-
-        int v1Color = LyricsDuetColors.resolveLineColorOrZero(duet, 0, false);
-        int groupColor = LyricsDuetColors.resolveLineColorOrZero(duet, 1, false);
-        assertEquals(0xFF112233, v1Color);
-        assertEquals(0xFF445566, groupColor);
-
-        int unsung = LyricsDuetColors.toUnsungColor(v1Color);
-        assertEquals(Math.round(LyricsColors.UNSUNG_ALPHA * 255f), unsung >>> 24);
-        assertEquals(0x112233, unsung & 0x00FFFFFF);
-
-        int fallback = LyricsDuetColors.defaultColor(AgentRole.VOICE_2);
-        assertEquals(fallback, LyricsDuetColors.parseHexOrDefault("not-a-color", fallback));
-        assertEquals(fallback, LyricsDuetColors.parseHexOrDefault("-12345", fallback));
-        assertEquals(fallback, LyricsDuetColors.parseHexOrDefault("+12345", fallback));
+    private static java.util.List<String> keys(java.util.List<LyricsDuetColors.DuetSlot> slots) {
+        java.util.List<String> out = new java.util.ArrayList<>();
+        for (LyricsDuetColors.DuetSlot slot : slots) {
+            out.add(slot.key());
+        }
+        return out;
     }
 }

@@ -241,6 +241,49 @@ public class LyricsRomanizerTest {
     }
 
     @Test
+    public void backgroundChineseDoesNotInheritJapaneseSungReading() {
+        Settings.LYRICS_ROMANIZE_LANGUAGE.save("ja");
+        LyricsLine sung = new LyricsLine(0, 1000, "愛してる", List.of(), null, false, false, null);
+        LyricsLine background = new LyricsLine(1000, 2000, "為你彈奏", List.of(),
+                null, false, true, null);
+        Map<String, List<LyricsLine>> readings = new HashMap<>();
+        readings.put("ja", List.of(
+                new LyricsLine(LyricsLine.NO_TIME, "aishiteru"),
+                new LyricsLine(LyricsLine.NO_TIME, "aishiteru")));
+        Lyrics lyrics = new Lyrics(List.of(sung, background), "TestProvider", true,
+                null, null, readings, null, null, null, null);
+
+        List<LyricsLine> result = LyricsRomanizer.getEmbeddedRomanization(lyrics);
+
+        assertNotNull(result);
+        assertEquals("aishiteru", result.get(0).text());
+        assertEquals("", result.get(1).text());
+    }
+
+    @Test
+    public void backgroundChineseUsesOwnBackgroundReadingWhenMainLanguageDiffers() {
+        Settings.LYRICS_ROMANIZE_LANGUAGE.save("ja");
+        LyricsLine sung = new LyricsLine(0, 1000, "愛してる", List.of(), null, false, false, null);
+        LyricsLine background = new LyricsLine(1000, 2000, "為你彈奏", List.of(),
+                null, false, true, null);
+        Map<String, List<LyricsLine>> readings = new HashMap<>();
+        readings.put("ja", List.of(
+                new LyricsLine(LyricsLine.NO_TIME, "aishiteru"),
+                new LyricsLine(LyricsLine.NO_TIME, "aishiteru")));
+        readings.put("bg:zh", List.of(
+                new LyricsLine(LyricsLine.NO_TIME, ""),
+                new LyricsLine(LyricsLine.NO_TIME, "wei ni tan zou")));
+        Lyrics lyrics = new Lyrics(List.of(sung, background), "TestProvider", true,
+                null, null, readings, null, null, null, null);
+
+        List<LyricsLine> result = LyricsRomanizer.getEmbeddedRomanization(lyrics);
+
+        assertNotNull(result);
+        assertEquals("aishiteru", result.get(0).text());
+        assertEquals("wei ni tan zou", result.get(1).text());
+    }
+
+    @Test
     public void moraSplitJapaneseEmbeddedReadingIsRejoinedAndLeavesPinyinUntouched() {
         List<LyricsLine> orig = List.of(
                 new LyricsLine(0, 2000, "忘れない 優しい 微笑み",

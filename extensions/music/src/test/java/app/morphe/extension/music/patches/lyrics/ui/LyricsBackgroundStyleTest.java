@@ -24,7 +24,7 @@ import app.morphe.extension.music.patches.lyrics.LyricsDirectories;
 import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsShareCardRenderer.BackgroundMode;
 import app.morphe.extension.music.settings.Settings;
-import app.morphe.extension.music.settings.preference.LyricsTextColorPreference;
+import app.morphe.extension.music.settings.preference.LyricsTextSizeColorPreference;
 import app.morphe.extension.shared.Utils;
 
 public class LyricsBackgroundStyleTest {
@@ -74,9 +74,9 @@ public class LyricsBackgroundStyleTest {
         assertEquals(LyricsShareCardRenderer.textColorPreset(9),
                 LyricsTextColor.resolve(9, "#00FF00"));
         assertEquals("morphe_music_lyrics_text_color_preset_7",
-                LyricsTextColorPreference.colorNameKeyForSlot(9));
+                LyricsTextSizeColorPreference.colorNameKeyForSlot(9));
         assertEquals("morphe_settings_name_default_item",
-                LyricsTextColorPreference.colorNameKeyForSlot(0));
+                LyricsTextSizeColorPreference.colorNameKeyForSlot(0));
     }
 
     @Test

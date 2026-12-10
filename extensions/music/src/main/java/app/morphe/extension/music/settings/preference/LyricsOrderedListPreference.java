@@ -112,7 +112,7 @@ public final class LyricsOrderedListPreference extends Preference {
         PROVIDER_URLS.put("Luna", "https://www.qishui.com/");
         PROVIDER_URLS.put("PetitLyrics", "https://petitlyrics.com/");
         PROVIDER_URLS.put("bLyrics", "https://betterlyrics.org/");
-        PROVIDER_URLS.put("LyricsPlus", "https://lyricsplus.prjktla.my.id/");
+        PROVIDER_URLS.put("LyricsPlus", "https://youlyplus.prjktla.my.id/findlyrics.html");
         PROVIDER_URLS.put("Unison", "https://unison.betterlyrics.org/");
         PROVIDER_URLS.put("SimpMusic", "https://lyrics.simpmusic.org/");
         PROVIDER_URLS.put("AMLL", "https://amlldb.bikonoo.com/");
@@ -191,12 +191,14 @@ public final class LyricsOrderedListPreference extends Preference {
                 case ProcessingProviders.GOOGLE -> ProcessingProviders.GOOGLE_LABEL;
                 case ProcessingProviders.OPENAI_COMPATIBLE -> openAiCompatibleLabel(kind());
                 case ProcessingProviders.DEEPL -> ProcessingProviders.DEEPL_LABEL;
+                case ProcessingProviders.GEMINI_NANO -> ProcessingProviders.GEMINI_NANO_LABEL;
                 default -> id;
             };
             case ROMANIZATION -> switch (id) {
                 case ProcessingProviders.EMBEDDED -> ProcessingProviders.EMBEDDED_LABEL;
                 case ProcessingProviders.GOOGLE -> ProcessingProviders.GOOGLE_LABEL;
                 case ProcessingProviders.OPENAI_COMPATIBLE -> openAiCompatibleLabel(kind());
+                case ProcessingProviders.GEMINI_NANO -> ProcessingProviders.GEMINI_NANO_LABEL;
                 default -> str("morphe_music_lyrics_romanization_provider_" + id);
             };
         };
@@ -305,6 +307,18 @@ public final class LyricsOrderedListPreference extends Preference {
                 Utils.showToastShort(str("morphe_music_lyrics_ai_config_status_invalid"));
             }
         });
+    }
+
+    /** Off-main-thread check of whether Gemini Nano is installed and ready. */
+    private static boolean isOnDeviceAvailable() {
+        try {
+            return app.morphe.extension.assistant.LyricsGenerativeAiBridge.isAvailable(
+                    Utils.getContext());
+        } catch (Throwable ex) {
+            app.morphe.extension.shared.Logger.printDebug(
+                    () -> "Gemini Nano availability check failed: " + ex);
+            return false;
+        }
     }
 
     /**
@@ -1112,6 +1126,28 @@ public final class LyricsOrderedListPreference extends Preference {
                         }
                         saveItems();
                         updateSummary();
+                    });
+                    return;
+                }
+                if (checked && ProcessingProviders.isOnDevice(item.id)) {
+                    // Gemini Nano needs the model already installed by Android AICore; this patch
+                    // never downloads it silently. A missing model leaves the provider off.
+                    Utils.runOnBackgroundThread(() -> {
+                        final boolean available = isOnDeviceAvailable();
+                        Utils.runOnMainThread(() -> {
+                            if (!isEnabled()) {
+                                return;
+                            }
+                            item.enabled = available;
+                            switchV.setChecked(available);
+                            name.setTextColor(available ? fg : withAlpha(fg, 0x66));
+                            saveItems();
+                            updateSummary();
+                            if (!available) {
+                                Utils.showToastShort(
+                                        str("morphe_music_lyrics_ai_gemini_nano_unavailable"));
+                            }
+                        });
                     });
                     return;
                 }
