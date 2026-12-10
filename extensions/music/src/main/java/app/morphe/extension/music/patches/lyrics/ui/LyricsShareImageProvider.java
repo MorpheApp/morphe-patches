@@ -116,7 +116,6 @@ public final class LyricsShareImageProvider extends ContentProvider {
         return cursor;
     }
 
-    @NonNull
     @Override
     public String getType(@NonNull Uri uri) {
         return "image/png";

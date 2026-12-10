@@ -46,6 +46,15 @@ public final class RedditSettingsAssistantHost implements SettingsAssistantHost 
     );
 
     /**
+     * Injection point.
+     */
+    @SuppressWarnings("unused")
+    public static void onMainActivityCreated(Activity activity) {
+        // Reddit does not restart after the first launch, so the download can start right away.
+        SettingsAssistant.onMainActivityCreated(activity, false);
+    }
+
+    /**
      * Adds the assistant to the search bar of the settings.
      */
     public static void attach(BaseSearchViewController controller) {

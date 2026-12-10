@@ -109,7 +109,7 @@ public final class VideoInformation extends BaseVideoInformation {
     public static long getVideoTime() { return videoTime; }
 
     /**
-     * True for a short window after an explicit {@link `seekTo(0)`}. Position consumers use it
+     * True for a short window after an explicit {@code seekTo(0)}. Position consumers use it
      * to tell a genuine rewind from a playback-state that reports zero before the real position.
      */
     public static boolean isRecentSeekToZero() {
