@@ -448,7 +448,7 @@ public class RedditActivityHook {
     /**
      * Shows the Morphe settings on top of the current screen.
      */
-    public static void showSettingsDialog(Activity activity) {
+    public static void showSettingsDialog(@Nullable Activity activity) {
         showSettingsDialog(activity, false);
     }
 
@@ -457,7 +457,7 @@ public class RedditActivityHook {
      *
      * @param openSearch If the search opens with the settings.
      */
-    public static void showSettingsDialog(Activity activity, boolean openSearch) {
+    public static void showSettingsDialog(@Nullable Activity activity, boolean openSearch) {
         try {
             if (activity == null || activity.isFinishing() || activity.isDestroyed()) {
                 Logger.printDebug(() -> "No activity to show the settings");

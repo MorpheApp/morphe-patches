@@ -478,7 +478,7 @@ private fun addSettingsSearchBar() {
 }
 
 /**
- * Replaces an extension placeholder method, that is implemented during patching.
+ * Replaces a placeholder method of the extension class with the given smali.
  */
 private fun replaceExtensionPlaceholder(name: String, parameters: List<String>, smali: String) {
     mutableClassDefBy(EXTENSION_CLASS).apply {
