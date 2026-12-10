@@ -584,12 +584,12 @@ public final class MusicGlassMiniplayer {
         shiftDown(miniplayer, offset);
 
         // The buttons stay away from the rounded end of the card (right in LTR, left in RTL).
-        final float shift = (rtl ? 1f : -1f) * (horizontalInset + BUTTONS_END_ROOM);
+        final float shift = getButtonsShift(miniplayer, horizontalInset, rtl);
         int buttonEdge = Integer.MIN_VALUE;
         for (int id : BUTTONS) {
             View button = id == 0 ? null : miniplayer.findViewById(id);
             if (button == null) continue;
-            if (button.getTranslationX() != shift) button.setTranslationX(shift);
+            if (Math.abs(button.getTranslationX() - shift) >= 0.5f) button.setTranslationX(shift);
             if (button.getVisibility() == View.VISIBLE && button.getWidth() > 0) {
                 button.getLocationInWindow(location);
                 final int edge = rtl ? location[0] + button.getWidth() : location[0];
@@ -617,6 +617,53 @@ public final class MusicGlassMiniplayer {
             shiftDown(timeBar, offset);
             clipTimeBar(miniplayer, timeBar, horizontalInset + (merged ? MERGED_PROGRESS_BAR_INSET : cardRadius));
         }
+    }
+
+    /**
+     * Aligns the end-most button with the end of the glass card so its visible gap matches the artwork.
+     */
+    private static float getButtonsShift(View miniplayer, int horizontalInset, boolean rtl) {
+        View outerButton = null;
+        float unshiftedOuterEnd = rtl ? Float.POSITIVE_INFINITY : Float.NEGATIVE_INFINITY;
+
+        for (int id : BUTTONS) {
+            View button = id == 0 ? null : miniplayer.findViewById(id);
+            if (button == null || button.getVisibility() != View.VISIBLE || button.getWidth() <= 0) continue;
+
+            button.getLocationInWindow(location);
+            final float unshiftedLeft = location[0] - button.getTranslationX();
+            final float unshiftedEnd = rtl ? unshiftedLeft : unshiftedLeft + button.getWidth();
+            if (outerButton == null || (rtl ? unshiftedEnd < unshiftedOuterEnd : unshiftedEnd > unshiftedOuterEnd)) {
+                outerButton = button;
+                unshiftedOuterEnd = unshiftedEnd;
+            }
+        }
+
+        if (outerButton == null) {
+            return (rtl ? 1f : -1f) * (horizontalInset + BUTTONS_END_ROOM);
+        }
+
+        miniplayer.getLocationInWindow(miniplayerLocation);
+        final float cardEnd = rtl
+                ? miniplayerLocation[0] + horizontalInset
+                : miniplayerLocation[0] + miniplayer.getWidth() - horizontalInset;
+
+        final int endPadding = rtl ? outerButton.getPaddingLeft() : outerButton.getPaddingRight();
+        final int contentWidth = Math.max(
+                0,
+                outerButton.getWidth() - outerButton.getPaddingLeft() - outerButton.getPaddingRight()
+        );
+        int drawableWidth = 0;
+        if (outerButton instanceof ImageView imageView && imageView.getDrawable() != null) {
+            drawableWidth = imageView.getDrawable().getIntrinsicWidth();
+        }
+        final float iconInset = endPadding + (drawableWidth > 0 && drawableWidth < contentWidth
+                ? (contentWidth - drawableWidth) / 2f
+                : 0f);
+
+        final float targetEndRoom = Math.max(0f, artworkPadding - iconInset);
+        final float targetOuterEnd = rtl ? cardEnd + targetEndRoom : cardEnd - targetEndRoom;
+        return targetOuterEnd - unshiftedOuterEnd;
     }
 
     private static void styleArtwork(
