@@ -102,7 +102,8 @@ public final class FeedVideoActionsPatch {
     /** Also used by FeedVideoCardsPatch, which checks the cards only if a feature needs them. */
     public static final boolean QUEUE_BUTTON_ENABLED = Settings.NATIVE_QUEUE_THUMBNAIL_BUTTON.get()
             && AddToQueuePatch.isPatchIncluded() && NativePlaylistQueuePatch.isPatchIncluded();
-    private static final boolean ENABLED = LONG_PRESS_MENU || WATCH_LATER_BUTTON || QUEUE_BUTTON_ENABLED;
+    private static final boolean CARD_ACTIONS_ENABLED = LONG_PRESS_MENU || WATCH_LATER_BUTTON || QUEUE_BUTTON_ENABLED;
+    private static final boolean ENABLED = CARD_ACTIONS_ENABLED || FeedThumbnailScrubPatch.ENABLED;
 
     private static boolean isQueueButtonEnabled() {
         return QUEUE_BUTTON_ENABLED && AddToQueuePatch.isNativeQueueEnabled();
@@ -179,6 +180,11 @@ public final class FeedVideoActionsPatch {
     private static final int GESTURE_LONG_PRESS_PENDING = 1;
     private static final int GESTURE_BADGE = 2;
     private static final int GESTURE_CONSUMED = 3;
+    private static final int GESTURE_SCRUBBING = 4;
+
+    private static final int SCRUB_NONE = 0;
+    private static final int SCRUB_PENDING = 1;
+    private static final int SCRUB_ARMED = 2;
 
     private static final Handler handler = new Handler(Looper.getMainLooper());
 
@@ -186,7 +192,10 @@ public final class FeedVideoActionsPatch {
     private static final Map<ComponentHost, VideoCard> cards = new WeakHashMap<>();
 
     private static WeakReference<ComponentHost> gestureHostRef = new WeakReference<>(null);
+    private static WeakReference<ViewParent> disallowInterceptParentRef = new WeakReference<>(null);
     private static int gestureMode = GESTURE_NONE;
+    private static boolean longPressPending;
+    private static int scrubState = SCRUB_NONE;
     @Nullable
     private static ThumbnailButtonContainer.ThumbnailButton gestureButton;
     private static float downX, downY;
@@ -200,6 +209,7 @@ public final class FeedVideoActionsPatch {
     private static boolean dispatchingCancel;
 
     private static final Runnable longPressRunnable = FeedVideoActionsPatch::onLongPressTimeout;
+    private static final Runnable scrubArmRunnable = FeedVideoActionsPatch::onScrubArmTimeout;
     /** Shorter than a normal long press, but longer than any tap. */
     private static final long BADGE_LONG_PRESS_TIMEOUT_MS = 300;
     private static final Runnable badgeLongPressRunnable = FeedVideoActionsPatch::onBadgeLongPressTimeout;
@@ -1101,6 +1111,17 @@ public final class FeedVideoActionsPatch {
             return;
         }
         try {
+            if (FeedThumbnailScrubPatch.ENABLED) {
+                String reboundVideoId = videoId != null
+                        ? videoId
+                        : FeedVideoCardsPatch.findVideoIdByDescription(host, false);
+                if (reboundVideoId != null) {
+                    FeedThumbnailScrubPatch.onCardRebound(host, reboundVideoId);
+                }
+            }
+            if (!CARD_ACTIONS_ENABLED) {
+                return;
+            }
             // Litho reuses the host for other content, such as another video or a row of Shorts,
             // which is known by its description before its texts are drawn.
             VideoCard card = cards.get(host);
@@ -1144,10 +1165,16 @@ public final class FeedVideoActionsPatch {
             final boolean gestureEnded = action == MotionEvent.ACTION_UP
                     || action == MotionEvent.ACTION_CANCEL;
 
-            // A second finger is a zoom or a scroll, never a long press.
-            if (action == MotionEvent.ACTION_POINTER_DOWN && gestureMode == GESTURE_LONG_PRESS_PENDING) {
-                resetGesture();
-                return false;
+            // A second finger is a zoom or a scroll, never a long press or a scrub.
+            if (action == MotionEvent.ACTION_POINTER_DOWN) {
+                if (gestureMode == GESTURE_LONG_PRESS_PENDING) {
+                    resetGesture();
+                    return false;
+                }
+                if (gestureMode == GESTURE_SCRUBBING) {
+                    resetGesture();
+                    return true;
+                }
             }
             switch (gestureMode) {
                 case GESTURE_BADGE -> {
@@ -1181,10 +1208,61 @@ public final class FeedVideoActionsPatch {
                 case GESTURE_LONG_PRESS_PENDING -> {
                     if (gestureEnded) {
                         resetGesture();
-                    } else if (action == MotionEvent.ACTION_MOVE && hasMoved(host, event)) {
-                        resetGesture();
+                        return false;
+                    }
+                    if (action == MotionEvent.ACTION_MOVE) {
+                        if (longPressPending && hasMoved(host, event)) {
+                            longPressPending = false;
+                            handler.removeCallbacks(longPressRunnable);
+                        }
+                        if (scrubState != SCRUB_NONE) {
+                            final float touchSlop = ViewConfiguration.get(host.getContext()).getScaledTouchSlop();
+                            FeedThumbnailStoryboard.MoveDecision decision = FeedThumbnailStoryboard.evaluateMove(
+                                    scrubState == SCRUB_ARMED,
+                                    event.getX() - downX,
+                                    event.getY() - downY,
+                                    event.getRawX() - downRawX,
+                                    event.getRawY() - downRawY,
+                                    touchSlop,
+                                    hasHostMoved(host)
+                            );
+                            if (decision == FeedThumbnailStoryboard.MoveDecision.START_SCRUB) {
+                                longPressPending = false;
+                                handler.removeCallbacks(longPressRunnable);
+                                handler.removeCallbacks(scrubArmRunnable);
+                                scrubState = SCRUB_NONE;
+                                gestureMode = GESTURE_SCRUBBING;
+                                ViewParent parent = host.getParent();
+                                if (parent != null) {
+                                    parent.requestDisallowInterceptTouchEvent(true);
+                                    disallowInterceptParentRef = new WeakReference<>(parent);
+                                }
+                                cancelChildrenTouch(host);
+                                FeedThumbnailScrubPatch.startScrubbing(event.getX(), event.getY());
+                                return true;
+                            }
+                            if (decision == FeedThumbnailStoryboard.MoveDecision.DISARM_PASS_THROUGH) {
+                                scrubState = SCRUB_NONE;
+                                handler.removeCallbacks(scrubArmRunnable);
+                                FeedThumbnailScrubPatch.cleanup();
+                            }
+                        }
+                        if (!longPressPending && scrubState == SCRUB_NONE) {
+                            resetGesture();
+                        }
                     }
                     return false;
+                }
+                case GESTURE_SCRUBBING -> {
+                    if (action == MotionEvent.ACTION_MOVE) {
+                        FeedThumbnailScrubPatch.updateScrubbing(event.getX(), event.getY());
+                    } else if (action == MotionEvent.ACTION_UP) {
+                        FeedThumbnailScrubPatch.finishScrubbing(event.getX(), event.getY());
+                        resetGesture();
+                    } else if (action == MotionEvent.ACTION_CANCEL) {
+                        resetGesture();
+                    }
+                    return true;
                 }
                 case GESTURE_CONSUMED -> {
                     if (gestureEnded) {
@@ -1203,35 +1281,60 @@ public final class FeedVideoActionsPatch {
     private static boolean onTouchDown(ComponentHost host, MotionEvent event) {
         resetGesture();
 
-        VideoCard card = cards.get(host);
-        if (card == null || card.getMenuButton() == null) {
-            // The host may show another video since its last layout.
-            card = updateCard(host);
-            if (card == null) {
-                return false;
+        VideoCard card = null;
+        if (CARD_ACTIONS_ENABLED) {
+            card = cards.get(host);
+            if (card == null || card.getMenuButton() == null) {
+                // The host may show another video since its last layout.
+                card = updateCard(host);
             }
         }
 
-        gestureHostRef = new WeakReference<>(host);
-        downX = event.getX();
-        downY = event.getY();
-        downRawX = event.getRawX();
-        downRawY = event.getRawY();
-        host.getLocationOnScreen(downLocation);
+        final float touchX = event.getX();
+        final float touchY = event.getY();
+        final float rawX = event.getRawX();
+        final float rawY = event.getRawY();
 
-        ThumbnailButtonContainer.ThumbnailButton button = card.buttons.hitButton(host, downX, downY);
-        if (button != null) {
-            gestureMode = GESTURE_BADGE;
-            gestureButton = button;
-            button.setPressed(true);
-            // Tapping and holding the button runs its other action.
-            handler.postDelayed(badgeLongPressRunnable, BADGE_LONG_PRESS_TIMEOUT_MS);
-            return true;
+        if (card != null) {
+            ThumbnailButtonContainer.ThumbnailButton button = card.buttons.hitButton(host, touchX, touchY);
+            if (button != null) {
+                gestureHostRef = new WeakReference<>(host);
+                downX = touchX;
+                downY = touchY;
+                downRawX = rawX;
+                downRawY = rawY;
+                host.getLocationOnScreen(downLocation);
+                gestureMode = GESTURE_BADGE;
+                gestureButton = button;
+                button.setPressed(true);
+                // Tapping and holding the button runs its other action.
+                handler.postDelayed(badgeLongPressRunnable, BADGE_LONG_PRESS_TIMEOUT_MS);
+                return true;
+            }
         }
 
-        if (LONG_PRESS_MENU) {
-            gestureMode = GESTURE_LONG_PRESS_PENDING;
+        final boolean trackLongPress = LONG_PRESS_MENU && card != null && card.getMenuButton() != null;
+        final boolean trackScrub = FeedThumbnailScrubPatch.ENABLED
+                && FeedThumbnailScrubPatch.prepareTouchDown(host, touchX, touchY, rawX);
+        if (!trackLongPress && !trackScrub) {
+            return false;
+        }
+
+        gestureHostRef = new WeakReference<>(host);
+        downX = touchX;
+        downY = touchY;
+        downRawX = rawX;
+        downRawY = rawY;
+        host.getLocationOnScreen(downLocation);
+        gestureMode = GESTURE_LONG_PRESS_PENDING;
+
+        if (trackLongPress) {
+            longPressPending = true;
             handler.postDelayed(longPressRunnable, LONG_PRESS_TIMEOUT_MS);
+        }
+        if (trackScrub) {
+            scrubState = SCRUB_PENDING;
+            handler.postDelayed(scrubArmRunnable, FeedThumbnailStoryboard.HOLD_TO_ARM_DELAY_MS);
         }
         return false;
     }
@@ -1256,10 +1359,25 @@ public final class FeedVideoActionsPatch {
                 || Math.abs(currentLocation[1] - downLocation[1]) > tolerance;
     }
 
+    static void onScrubHostInvalidated() {
+        resetGesture();
+    }
+
     private static void resetGesture() {
         handler.removeCallbacks(longPressRunnable);
+        handler.removeCallbacks(scrubArmRunnable);
         handler.removeCallbacks(badgeLongPressRunnable);
+        ViewParent claimedParent = disallowInterceptParentRef.get();
+        if (claimedParent != null) {
+            claimedParent.requestDisallowInterceptTouchEvent(false);
+            disallowInterceptParentRef = new WeakReference<>(null);
+        }
+        if (FeedThumbnailScrubPatch.ENABLED) {
+            FeedThumbnailScrubPatch.cleanup();
+        }
         gestureMode = GESTURE_NONE;
+        longPressPending = false;
+        scrubState = SCRUB_NONE;
         if (gestureButton != null) {
             gestureButton.setPressed(false);
         }
@@ -1267,10 +1385,31 @@ public final class FeedVideoActionsPatch {
         gestureHostRef = new WeakReference<>(null);
     }
 
+    private static void onScrubArmTimeout() {
+        try {
+            ComponentHost host = gestureHostRef.get();
+            if (host == null || gestureMode != GESTURE_LONG_PRESS_PENDING || scrubState != SCRUB_PENDING) {
+                return;
+            }
+            if (hasHostMoved(host) || !FeedThumbnailScrubPatch.canArmPreparedHost(host)) {
+                scrubState = SCRUB_NONE;
+                FeedThumbnailScrubPatch.cleanup();
+                if (!longPressPending) {
+                    resetGesture();
+                }
+                return;
+            }
+            scrubState = SCRUB_ARMED;
+        } catch (Exception ex) {
+            Logger.printException(() -> "onScrubArmTimeout failure", ex);
+            resetGesture();
+        }
+    }
+
     private static void onLongPressTimeout() {
         try {
             ComponentHost host = gestureHostRef.get();
-            if (host == null || gestureMode != GESTURE_LONG_PRESS_PENDING) {
+            if (host == null || gestureMode != GESTURE_LONG_PRESS_PENDING || !longPressPending) {
                 return;
             }
             VideoCard card = cards.get(host);
@@ -1279,6 +1418,14 @@ public final class FeedVideoActionsPatch {
             if (menuButton == null || hasHostMoved(host)) {
                 resetGesture();
                 return;
+            }
+
+            // Disarm thumbnail scrub before consuming the gesture for the 3-dot menu.
+            longPressPending = false;
+            scrubState = SCRUB_NONE;
+            handler.removeCallbacks(scrubArmRunnable);
+            if (FeedThumbnailScrubPatch.ENABLED) {
+                FeedThumbnailScrubPatch.cleanup();
             }
 
             // The rest of the gesture is not given to the children,
