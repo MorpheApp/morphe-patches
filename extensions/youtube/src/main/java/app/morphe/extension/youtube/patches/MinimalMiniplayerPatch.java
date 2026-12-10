@@ -2186,6 +2186,17 @@ public final class MinimalMiniplayerPatch {
             fadeStartHeight = width * 9 / 16f;
         }
 
+        // A drag finds the container already over the whole page. When the bar is tapped YouTube lays it out
+        // over the page only some frames into the slide, and until then the glass and the contents are cut
+        // to the place of the bar, which the player leaves. So the container is laid out over the page here.
+        if (container.getParent() instanceof View parent && parent.getWidth() > 0 && parent.getHeight() > 0
+                && (container.getLeft() != 0 || container.getTop() != 0
+                || container.getWidth() != parent.getWidth() || container.getHeight() != parent.getHeight())) {
+            container.measure(View.MeasureSpec.makeMeasureSpec(parent.getWidth(), View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(parent.getHeight(), View.MeasureSpec.EXACTLY));
+            container.layout(0, 0, parent.getWidth(), parent.getHeight());
+        }
+
         if (!controlsResized) {
             controlsResized = true;
             controlsOriginalWidth = params.width;
