@@ -158,6 +158,8 @@ public final class PageAmbientColors {
     private static final Map<View, Long> drawnLocations = new WeakHashMap<>();
     /** Blurred images of the thumbnails in the cards, and the fades over them. */
     private static final Map<ImageView, ThumbnailBlurFade> thumbnailBlurs = new WeakHashMap<>();
+    /** The watch page while the Enhanced Ambient mode makes it see-through. */
+    private static WeakReference<View> seeThroughPageRef = new WeakReference<>(null);
 
     private static final PorterDuffXfermode SRC_ATOP = new PorterDuffXfermode(PorterDuff.Mode.SRC_ATOP);
     private static final PorterDuffXfermode DST_IN = new PorterDuffXfermode(PorterDuff.Mode.DST_IN);
@@ -1721,6 +1723,31 @@ public final class PageAmbientColors {
         }
     }
 
+    /**
+     * The cards of the watch page are see-through with the Enhanced Ambient mode, as in a lit page,
+     * and their blurred images of the thumbnail fade out the same way.
+     * Run again when the page has changed or scrolled.
+     *
+     * @param page The watch page while it is see-through, or null once it is not.
+     */
+    static void fadeSeeThroughPageThumbnailBlurs(@Nullable View page) {
+        View oldPage = seeThroughPageRef.get();
+        if (oldPage != page) {
+            seeThroughPageRef = new WeakReference<>(page);
+            if (oldPage != null) {
+                for (ImageView view : new ArrayList<>(thumbnailBlurs.keySet())) {
+                    if (view == null || !isInside(view, oldPage)) continue;
+                    ThumbnailBlurFade fade = thumbnailBlurs.remove(view);
+                    if (view.getForeground() == fade) view.setForeground(null);
+                    view.setLayerType(View.LAYER_TYPE_NONE, null);
+                }
+            }
+        }
+        if (page == null) return;
+        checkThumbnailBlurs(page);
+        fadeThumbnailBlurs(page, page, 0);
+    }
+
     private static void invalidateThumbnailBlurs() {
         for (ImageView view : thumbnailBlurs.keySet()) {
             if (view != null) view.invalidate();
@@ -1809,9 +1836,12 @@ public final class PageAmbientColors {
             if (view == null || view.getLayerType() == View.LAYER_TYPE_NONE) return;
             // Until the view is checked again, after Litho used it for another image.
             if (view.getHeight() > view.getWidth() * MAX_BLUR_HEIGHT_FRACTION) return;
-            PageLight light = shownLight();
-            View root = light == null ? null : light.rootRef.get();
-            if (root == null || !isInside(view, root)) return;
+            View root = seeThroughPageRef.get();
+            if (root == null || !isInside(view, root)) {
+                PageLight light = shownLight();
+                root = light == null ? null : light.rootRef.get();
+                if (root == null || !isInside(view, root)) return;
+            }
             Rect bounds = getBounds();
             if (kind == BLUR_BEHIND_METADATA) {
                 canvas.drawColor(Color.TRANSPARENT, PorterDuff.Mode.CLEAR);
