@@ -56,11 +56,9 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.SettingsAssistantPatch;
 import app.morphe.extension.shared.patches.SettingsNamePatch;
-import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.search.AiSearchBorderDrawable;
 import app.morphe.extension.shared.settings.search.AiSearchIconDrawable;
-import app.morphe.extension.shared.settings.search.AiSearchType;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.LanguageDirection;
@@ -90,24 +88,6 @@ public class RedditActivityHook {
      * Draws the Morphe icon in the leading icon slot of the Compose settings row.
      */
     private static final Function2<Object, Object, Object> MORPHE_ICON_COMPOSABLE = new MorpheIconComposable();
-    private static final SettingsSearchHeaderComposable EMPTY_SETTINGS_HEADER =
-            new SettingsSearchHeaderComposable(null);
-    private static boolean settingsSearchPillShown;
-
-    // Must use anonymous declaration so the extension shrinker keeps invoke().
-    // noinspection Convert2Lambda
-    private static final Function1<Object, Object> SEARCH_BAR_FACTORY = new Function1<>() {
-        @Override
-        public Object invoke(Object contextObj) {
-            Context context = (Context) contextObj;
-            try {
-                return createSearchBarView(context);
-            } catch (Exception ex) {
-                Logger.printException(() -> "createSearchBarView failure", ex);
-                return new View(context);
-            }
-        }
-    };
 
     /**
      * Compose settings row of the app. The interface and its methods are added during patching.
@@ -460,7 +440,7 @@ public class RedditActivityHook {
             return (Function2<Object, Object, Object>) original;
         }
         if (original == null) {
-            return EMPTY_SETTINGS_HEADER;
+            return SettingsSearchHeaderComposable.EMPTY;
         }
         return new SettingsSearchHeaderComposable((Function2<Object, Object, Object>) original);
     }
@@ -473,7 +453,9 @@ public class RedditActivityHook {
     }
 
     /**
-     * Shows the Morphe settings on top of the current screen, optionally opening search immediately.
+     * Shows the Morphe settings on top of the current screen.
+     *
+     * @param openSearch If the search opens with the settings.
      */
     public static void showSettingsDialog(Activity activity, boolean openSearch) {
         try {
@@ -541,7 +523,28 @@ public class RedditActivityHook {
         // Replaced during patching.
     }
 
+    /**
+     * Header of the Reddit settings list: the original header, if any, and the Morphe search bar.
+     * Equal headers let Compose skip redrawing the list.
+     * 2026.46.0+
+     */
     static final class SettingsSearchHeaderComposable implements Function2<Object, Object, Object> {
+        static final SettingsSearchHeaderComposable EMPTY = new SettingsSearchHeaderComposable(null);
+
+        // Must use anonymous declaration so the extension shrinker keeps invoke().
+        // noinspection Convert2Lambda
+        private static final Function1<Object, Object> SEARCH_BAR_FACTORY = new Function1<>() {
+            @Override
+            public Object invoke(Object context) {
+                try {
+                    return createSearchBarView((Context) context);
+                } catch (Exception ex) {
+                    Logger.printException(() -> "createSearchBarView failure", ex);
+                    return new View((Context) context);
+                }
+            }
+        };
+
         @Nullable
         private final Function2<Object, Object, Object> original;
 
@@ -576,17 +579,16 @@ public class RedditActivityHook {
     }
 
     /**
-     * @return If the search bar of Reddit's Settings is on screen, so the Morphe settings opened
-     *         from there do not animate again.
+     * Number of search bars of the Reddit settings that are on screen.
      */
-    public static boolean isSettingsSearchPillShown() {
-        return settingsSearchPillShown;
-    }
+    private static int settingsSearchBarsShown;
 
-    private static boolean isAiSearchOn() {
-        return SettingsAssistantPatch.isPatchIncluded()
-                && SharedSettings.SETTINGS_AI_SEARCH_TYPE.isAvailable()
-                && SharedSettings.SETTINGS_AI_SEARCH_TYPE.get() != AiSearchType.NONE;
+    /**
+     * @return If the search bar of the Reddit settings is on screen. The Morphe settings opened
+     *         from there then do not animate again.
+     */
+    public static boolean isSettingsSearchBarShown() {
+        return settingsSearchBarsShown > 0;
     }
 
     private static View createSearchBarView(Context context) {
@@ -602,15 +604,17 @@ public class RedditActivityHook {
                 ViewGroup.LayoutParams.WRAP_CONTENT
         ));
 
-        final boolean aiSearchOn = isAiSearchOn();
-        GradientDrawable pillBackground = RedditSearchViewController.createSearchBarBackground(Dim.dp24);
-        AiSearchBorderDrawable border = aiSearchOn ? new AiSearchBorderDrawable(pillBackground) : null;
-
         LinearLayout pill = new LinearLayout(context);
         pill.setOrientation(LinearLayout.HORIZONTAL);
         pill.setGravity(Gravity.CENTER_VERTICAL);
         pill.setPaddingRelative(Dim.dp16, 0, Dim.dp16, 0);
-        pill.setBackground(border != null ? border : pillBackground);
+        GradientDrawable background = new GradientDrawable();
+        background.setCornerRadius(Dim.dp24);
+        background.setColor(RedditSearchViewController.getRedditSearchFieldColor());
+        final boolean aiSearchOn = SettingsAssistantPatch.isPatchIncluded()
+                && RedditSettingsAssistantHost.isAiSearchOn();
+        AiSearchBorderDrawable border = aiSearchOn ? new AiSearchBorderDrawable(background) : null;
+        pill.setBackground(border != null ? border : background);
         pill.setContentDescription(str("morphe_settings_search_idle_description"));
         pill.setClickable(true);
         pill.setFocusable(true);
@@ -621,17 +625,18 @@ public class RedditActivityHook {
             private boolean spun;
 
             @Override
-            public void onViewAttachedToWindow(@NonNull View v) {
-                settingsSearchPillShown = true;
-                if (border != null && !spun && !SharedSettings.SETTINGS_AI_SEARCH_GUIDE_DISMISSED.get()) {
+            public void onViewAttachedToWindow(View view) {
+                settingsSearchBarsShown++;
+                // Spin once per search bar, like the search bar of the Morphe settings.
+                if (border != null && !spun && !RedditSettingsAssistantHost.isGuideDismissed()) {
                     spun = true;
                     border.startSpin();
                 }
             }
 
             @Override
-            public void onViewDetachedFromWindow(@NonNull View v) {
-                settingsSearchPillShown = false;
+            public void onViewDetachedFromWindow(View view) {
+                settingsSearchBarsShown--;
                 if (border != null) {
                     border.cancelAnimation();
                 }
@@ -640,12 +645,8 @@ public class RedditActivityHook {
 
         ImageView searchIcon = new ImageView(context);
         Drawable iconDrawable = BaseSearchViewController.getSearchIconDrawable();
-        if (aiSearchOn) {
-            iconDrawable = new AiSearchIconDrawable(iconDrawable);
-        } else {
-            iconDrawable.setTint(RedditSettingsStyle.getTextColor());
-        }
-        searchIcon.setImageDrawable(iconDrawable);
+        iconDrawable.setTint(RedditSettingsStyle.getTextColor());
+        searchIcon.setImageDrawable(aiSearchOn ? new AiSearchIconDrawable(iconDrawable) : iconDrawable);
         searchIcon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(Dim.dp20, Dim.dp20);
         iconParams.setMarginEnd(Dim.dp12);
@@ -791,7 +792,7 @@ public class RedditActivityHook {
             Bundle args = getArguments();
             if (savedInstanceState == null && args != null && args.getBoolean(ARG_OPEN_SEARCH)) {
                 args.remove(ARG_OPEN_SEARCH);
-                searchContainer.post(searchViewController::openSearchFromOutside);
+                searchContainer.post(searchViewController::openSearch);
             }
 
             return linearLayout;

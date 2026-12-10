@@ -70,6 +70,20 @@ public final class RedditSettingsAssistantHost implements SettingsAssistantHost 
         SettingsAssistant.closeModel();
     }
 
+    /**
+     * @return If AI search is on, so the search bar of the Reddit settings shows the AI badge.
+     */
+    public static boolean isAiSearchOn() {
+        return SettingsAssistant.isEnabled();
+    }
+
+    /**
+     * @return If the user closed the AI search guide, so the search bars do not animate.
+     */
+    public static boolean isGuideDismissed() {
+        return SettingsAssistant.isGuideDismissed();
+    }
+
     @Nullable
     @Override
     public Activity getActivity() {

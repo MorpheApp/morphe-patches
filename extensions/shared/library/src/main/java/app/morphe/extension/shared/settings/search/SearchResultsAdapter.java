@@ -16,7 +16,6 @@ package app.morphe.extension.shared.settings.search;
 import android.animation.AnimatorSet;
 import android.animation.ArgbEvaluator;
 import android.animation.ObjectAnimator;
-import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Typeface;
 import android.os.Handler;
@@ -30,7 +29,6 @@ import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.Window;
 import android.widget.AbsListView;
 import android.widget.ArrayAdapter;
 import android.widget.ImageView;
@@ -360,22 +358,19 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
 
         Preference targetPreference = prefItem.preference;
 
-        PreferenceScreen scopeScreen = searchViewController.getScopeScreen();
-        if (targetScreen == fragment.getPreferenceScreenForSearch() || targetScreen == scopeScreen) {
+        PreferenceScreen subPage = searchViewController.getSubPage();
+        if (targetScreen == fragment.getPreferenceScreenForSearch() || targetScreen == subPage) {
             searchViewController.closeSearch();
         }
 
-        Dialog scopeDialog = scopeScreen != null ? scopeScreen.getDialog() : null;
-        Window scopeWindow = scopeDialog != null ? scopeDialog.getWindow() : null;
-        View postView = scopeWindow != null ? scopeWindow.getDecorView() : fragment.getView();
-        if (postView == null) return;
-
+        // The view of the fragment is not shown while searching on a sub-page.
+        View postView = subPage != null
+                ? subPage.getDialog().getWindow().getDecorView()
+                : fragment.getView();
         postView.post(() -> {
             ListView listView = targetScreen == fragment.getPreferenceScreenForSearch()
                     ? getPreferenceListView()
-                    : targetScreen.getDialog() != null
-                            ? targetScreen.getDialog().findViewById(android.R.id.list)
-                            : null;
+                    : targetScreen.getDialog().findViewById(android.R.id.list);
 
             if (listView == null) return;
 
@@ -460,7 +455,8 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
         }
 
         if (targetPref instanceof PreferenceScreen targetScreen) {
-            if (targetScreen != searchViewController.getScopeScreen()) {
+            // The sub-page of the search is already open.
+            if (targetScreen != searchViewController.getSubPage()) {
                 handlePreferenceClick(targetScreen);
             }
             return targetScreen;

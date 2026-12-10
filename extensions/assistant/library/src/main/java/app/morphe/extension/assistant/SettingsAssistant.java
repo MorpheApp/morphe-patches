@@ -80,7 +80,7 @@ public final class SettingsAssistant {
                 : AiSearchType.NONE;
     }
 
-    static boolean isEnabled() {
+    public static boolean isEnabled() {
         return getType() != AiSearchType.NONE;
     }
 
@@ -455,7 +455,7 @@ public final class SettingsAssistant {
     /**
      * @return If the user closed the guide under the search bar.
      */
-    static boolean isGuideDismissed() {
+    public static boolean isGuideDismissed() {
         return SharedSettings.SETTINGS_AI_SEARCH_GUIDE_DISMISSED.get();
     }
 

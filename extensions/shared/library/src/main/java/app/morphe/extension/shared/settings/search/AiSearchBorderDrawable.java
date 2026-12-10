@@ -68,13 +68,6 @@ public final class AiSearchBorderDrawable extends Drawable {
     }
 
     /**
-     * @return The field background inside the border.
-     */
-    public GradientDrawable getBackground() {
-        return background;
-    }
-
-    /**
      * @return The sparkle colors, with the first color again at the end so the sweep has no seam.
      */
     private static int[] buildBorderColors() {

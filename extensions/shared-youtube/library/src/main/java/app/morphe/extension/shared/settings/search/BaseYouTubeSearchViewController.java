@@ -8,21 +8,15 @@
 package app.morphe.extension.shared.settings.search;
 
 import android.app.Activity;
-import android.app.Dialog;
 import android.preference.Preference;
 import android.preference.PreferenceScreen;
 import android.view.View;
-import android.widget.FrameLayout;
 import android.widget.Toolbar;
-
-import androidx.annotation.Nullable;
-
-import java.util.Objects;
 
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.settings.BaseActivityHook;
-import app.morphe.extension.shared.settings.SharedSettings;
+import app.morphe.extension.shared.settings.preference.ToolbarButtons;
 import app.morphe.extension.shared.sponsorblock.objects.SegmentCategoryPreference;
 
 /**
@@ -36,50 +30,34 @@ public abstract class BaseYouTubeSearchViewController extends BaseSearchViewCont
     private static final int ID_MORPHE_SETTINGS_FRAGMENTS = ResourceUtils.getIdentifierOrThrow(
             ResourceType.ID, "morphe_settings_fragments");
 
-    @Nullable
-    private final Dialog dialog;
-
     protected BaseYouTubeSearchViewController(Activity activity, Toolbar toolbar, BasePreferenceFragment fragment) {
         super(activity, activity.getWindow(), toolbar,
                 activity.findViewById(ID_MORPHE_SEARCH_VIEW_CONTAINER),
                 activity.findViewById(ID_MORPHE_SETTINGS_FRAGMENTS),
                 fragment);
-        this.dialog = null;
     }
 
     /**
-     * Constructs a search controller for a nested settings sub-page dialog.
+     * Constructs a search controller for a sub-page.
      */
-    protected BaseYouTubeSearchViewController(Activity activity, Dialog dialog, Toolbar toolbar,
-                                              FrameLayout searchContainer, PreferenceScreen subPage,
+    protected BaseYouTubeSearchViewController(Activity activity, Toolbar toolbar, PreferenceScreen subPage,
                                               BasePreferenceFragment fragment) {
-        super(activity,
-                Objects.requireNonNull(dialog.getWindow()),
-                toolbar,
-                searchContainer,
-                dialog.findViewById(android.R.id.content),
-                fragment,
-                subPage);
-        this.dialog = dialog;
+        super(activity, toolbar, subPage, fragment);
     }
 
     @Override
-    protected boolean showLanguageAndAboutButtons() {
-        return SharedSettings.SETTINGS_SEARCH_BAR.get();
+    protected String getAboutIconName() {
+        return ToolbarButtons.APP_INFO_ICON;
     }
 
     @Override
-    protected boolean useWideSearchBar() {
-        return SharedSettings.SETTINGS_SEARCH_BAR.get();
+    protected String getAboutIconBoldName() {
+        return ToolbarButtons.APP_INFO_ICON_BOLD;
     }
 
     @Override
     protected void closeSettings() {
-        if (dialog != null) {
-            dialog.dismiss();
-        } else {
-            BaseActivityHook.closeSettings(activity);
-        }
+        BaseActivityHook.closeSettings(activity);
     }
 
     @Override
