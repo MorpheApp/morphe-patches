@@ -20,29 +20,24 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.StringSetting;
 
 /**
- * Parses, caches, and matches regular-expression filter rules stored in a {@link StringSetting}.
+ * Regular expression filters, one per line of a setting. Matching ignores case.
  */
 public final class RegexFilters {
-    private record Cache(String rules, List<Pattern> patterns) {
+    private record Filters(String rules, List<Pattern> patterns) {
     }
 
     private static final int PATTERN_FLAGS = Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE;
 
     private final StringSetting setting;
-    private final String filterLabel;
-    private volatile Cache cache = new Cache("", List.of());
 
-    /**
-     * @param setting     Setting storing newline-separated regular-expression rules.
-     * @param filterLabel Label included in invalid-pattern log messages.
-     */
-    public RegexFilters(StringSetting setting, String filterLabel) {
+    private volatile Filters filters = new Filters("", List.of());
+
+    public RegexFilters(StringSetting setting) {
         this.setting = setting;
-        this.filterLabel = filterLabel;
     }
 
     /**
-     * @return Filter rules, without empty lines and duplicates.
+     * @return The filters, without empty lines and duplicates.
      */
     public static List<String> getRules(String rules) {
         Set<String> lines = new LinkedHashSet<>();
@@ -56,18 +51,18 @@ public final class RegexFilters {
     }
 
     /**
-     * @throws PatternSyntaxException If the rule is not a valid regular expression.
+     * @throws PatternSyntaxException If the filter is not a valid regular expression.
      */
     public static Pattern compile(String rule) {
         return Pattern.compile(rule, PATTERN_FLAGS);
     }
 
     /**
-     * @return Cached compiled patterns for the current setting value, skipping invalid rules.
+     * @return The valid filters of the setting. Compiled again only when the setting changes.
      */
     public List<Pattern> getPatterns() {
         String rules = setting.get();
-        Cache current = cache;
+        Filters current = filters;
         if (current.rules.equals(rules)) {
             return current.patterns;
         }
@@ -78,17 +73,17 @@ public final class RegexFilters {
                 patterns.add(compile(rule));
             } catch (PatternSyntaxException ex) {
                 // Possible with imported settings, the settings dialog does not save invalid rules.
-                Logger.printException(() -> "Invalid " + filterLabel + ": " + rule, ex);
+                Logger.printException(() -> "Invalid filter in " + setting.key + ": " + rule, ex);
             }
         }
-        cache = new Cache(rules, List.copyOf(patterns));
-        return cache.patterns;
+        filters = new Filters(rules, patterns);
+        return patterns;
     }
 
     /**
-     * @return If {@code text} is non-empty and matches any pattern in {@code patterns}.
+     * @return If any of the patterns is found in the text.
      */
-    public static boolean matchesAny(List<Pattern> patterns, @Nullable String text) {
+    public static boolean matches(List<Pattern> patterns, @Nullable String text) {
         if (text == null || text.isEmpty()) return false;
 
         for (Pattern pattern : patterns) {

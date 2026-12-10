@@ -76,8 +76,7 @@ public final class KeywordFiltersPatch {
     private static final Map<String, Post> POSTS
             = Utils.createSizeRestrictedMap(MAX_POSTS, true);
 
-    private static final RegexFilters REGEX_FILTERS =
-            new RegexFilters(Settings.KEYWORD_FILTERS, "keyword filter");
+    private static final RegexFilters FILTERS = new RegexFilters(Settings.KEYWORD_FILTERS);
 
     private KeywordFiltersPatch() {
     }
@@ -100,7 +99,7 @@ public final class KeywordFiltersPatch {
 
     private static void setText(@Nullable String linkId, int textIndex, @Nullable String text) {
         // Null is not yet known, but an empty text replaces an edited text.
-        if (linkId == null || text == null || REGEX_FILTERS.getPatterns().isEmpty()) return;
+        if (linkId == null || text == null || FILTERS.getPatterns().isEmpty()) return;
 
         synchronized (POSTS) {
             getPost(getFullId(linkId)).texts[textIndex] = text;
@@ -121,7 +120,7 @@ public final class KeywordFiltersPatch {
      */
     public static void setLink(Link link) {
         try {
-            if (REGEX_FILTERS.getPatterns().isEmpty()) return;
+            if (FILTERS.getPatterns().isEmpty()) return;
 
             String linkId = link.getKindWithId();
             setText(linkId, LINK_TITLE, link.getTitle());
@@ -180,7 +179,7 @@ public final class KeywordFiltersPatch {
      */
     public static void setRichText(FeedElement element, @Nullable String richTextJson) {
         try {
-            if (richTextJson == null || REGEX_FILTERS.getPatterns().isEmpty()) return;
+            if (richTextJson == null || FILTERS.getPatterns().isEmpty()) return;
 
             setText(element, RICH_TEXT, getRichTextVisibleText(richTextJson));
         } catch (Exception ex) {
@@ -229,13 +228,14 @@ public final class KeywordFiltersPatch {
             // A single post is the post that is opened, such as from a link or a notification.
             if (links.size() <= 1) return links;
 
-            List<Pattern> patterns = REGEX_FILTERS.getPatterns();
+            List<Pattern> patterns = FILTERS.getPatterns();
             if (patterns.isEmpty()) return links;
 
             List<Object> filtered = new ArrayList<>(links.size());
             for (Object item : links) {
                 if (item instanceof Link link && !isShown(link.getKindWithId())
-                        && (RegexFilters.matchesAny(patterns, link.getTitle()) || RegexFilters.matchesAny(patterns, link.getSelftext()))) {
+                        && (RegexFilters.matches(patterns, link.getTitle())
+                        || RegexFilters.matches(patterns, link.getSelftext()))) {
                     Logger.printDebug(() -> "Hiding post: " + link.getKindWithId());
                     continue;
                 }
@@ -253,7 +253,7 @@ public final class KeywordFiltersPatch {
      */
     public static List<?> filterFeedElements(List<?> elements) {
         try {
-            List<Pattern> patterns = REGEX_FILTERS.getPatterns();
+            List<Pattern> patterns = FILTERS.getPatterns();
             if (patterns.isEmpty()) return elements;
 
             List<Object> filtered = new ArrayList<>(elements.size());
@@ -301,7 +301,7 @@ public final class KeywordFiltersPatch {
         }
 
         for (String text : texts) {
-            if (RegexFilters.matchesAny(patterns, text)) {
+            if (RegexFilters.matches(patterns, text)) {
                 return true;
             }
         }

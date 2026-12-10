@@ -22,16 +22,15 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
 /**
- * Hides feed posts from subreddits whose names match a regular expression.
+ * Hides feed posts from subreddits with a name that matches a subreddit filter.
  * <p>
- * Modern feeds are lists of feed elements. A post element contains child elements that show
- * its community, such as the metadata header, and those exist before the feed is processed,
- * so the community is read from them. The community is also saved by link id when Reddit
- * creates the post model, as a fallback for elements without a community child.
+ * Modern feeds are lists of feed elements. The subreddit name of a post is in its header
+ * element (card view) or classic post element (classic view), which are created before the feed
+ * is processed. Posts without these get the subreddit name of the post model ({@link Link}),
+ * which Reddit creates after the feed is processed, so they are hidden the next time
+ * the feed is processed.
  * <p>
- * Posts are not hidden inside the community itself, or in personal lists such as saved posts.
- * The community is recorded even while no filter is set, because the setting can be changed
- * without restarting the app.
+ * Posts are not hidden in the feed of their own subreddit, or in personal lists such as saved posts.
  */
 @SuppressWarnings("unused")
 public final class SubredditFiltersPatch {
@@ -47,13 +46,13 @@ public final class SubredditFiltersPatch {
      */
     public interface PostElement {
         @Nullable
-        List<?> patch_getCommunityChildren();
+        List<?> patch_getSubredditFilterChildren();
     }
 
     /**
-     * Added to Reddit's metadata header element during patching.
+     * Added to Reddit's post header element of the card view during patching.
      */
-    public interface CommunityElement {
+    public interface MetadataHeaderElement {
         @Nullable
         String patch_getAuthorName();
 
@@ -62,7 +61,7 @@ public final class SubredditFiltersPatch {
     }
 
     /**
-     * Added to Reddit's classic view post element during patching.
+     * Added to Reddit's post element of the classic view during patching.
      */
     public interface ClassicPostElement {
         @Nullable
@@ -71,19 +70,30 @@ public final class SubredditFiltersPatch {
 
     private static final String POST_ID_PREFIX = "t3_";
 
+    private static final String SUBREDDIT_PREFIX = "r/";
+    private static final String USER_PREFIX = "u/";
     /**
-     * Number of posts to keep the communities of. More than the posts of a feed that are kept loaded.
+     * Prefix of the subreddit name of a user profile.
+     */
+    private static final String USER_SUBREDDIT_PREFIX = "u_";
+    /**
+     * Separates a name from more details in a post header.
+     */
+    private static final String DETAILS_SEPARATOR = " • ";
+    private static final String[] NAME_PREFIXES = {SUBREDDIT_PREFIX, USER_PREFIX, USER_SUBREDDIT_PREFIX};
+
+    /**
+     * Number of posts to keep the subreddit names of. More than the posts of a feed that are kept loaded.
      */
     private static final int MAX_POSTS = 1000;
 
     /**
-     * The most recently created feed posts, by link id.
+     * Subreddit names of the most recently created post models, by link id.
      */
-    private static final Map<String, String> POSTS
+    private static final Map<String, String> SUBREDDIT_NAMES
             = Utils.createSizeRestrictedMap(MAX_POSTS, true);
 
-    private static final RegexFilters REGEX_FILTERS =
-            new RegexFilters(Settings.SUBREDDIT_FILTERS, "subreddit filter");
+    private static final RegexFilters FILTERS = new RegexFilters(Settings.SUBREDDIT_FILTERS);
 
     private SubredditFiltersPatch() {
     }
@@ -96,140 +106,6 @@ public final class SubredditFiltersPatch {
         return false;  // Modified during patching.
     }
 
-    /**
-     * @return The community name without an {@code r/} prefix, or {@code null} if there is no
-     * community, such as for a user profile.
-     */
-    @Nullable
-    private static String normalizeCommunity(@Nullable String community) {
-        if (community == null) return null;
-
-        community = community.trim();
-        if (community.startsWith("/")) {
-            community = community.substring(1).trim();
-        }
-
-        if (community.regionMatches(true, 0, "r/", 0, 2)) {
-            community = community.substring(2).trim();
-        }
-
-        // User profiles are not communities.
-        if (community.regionMatches(true, 0, "u/", 0, 2)
-                || community.regionMatches(true, 0, "u_", 0, 2)) {
-            return null;
-        }
-
-        return community.isEmpty() ? null : community;
-    }
-
-    private static boolean matches(List<Pattern> patterns, @Nullable String community) {
-        if (community == null) return false;
-
-        // Allow filters to include, or omit, the r/ prefix.
-        return RegexFilters.matchesAny(patterns, community)
-                || RegexFilters.matchesAny(patterns, "r/" + community)
-                || RegexFilters.matchesAny(patterns, "/r/" + community);
-    }
-
-    @Nullable
-    private static String getCommunity(Link link) {
-        // Posts of user profiles have the bare user name as subreddit, and only the prefixed
-        // name shows that the post is not from a community.
-        String prefixed = link.getSubredditNamePrefixed();
-        if (prefixed != null && !prefixed.isEmpty()) {
-            return normalizeCommunity(prefixed);
-        }
-        return normalizeCommunity(link.getSubreddit());
-    }
-
-    /**
-     * The community of a feed element, from its child elements if it has any, otherwise
-     * from the post model saved by link id.
-     */
-    @Nullable
-    private static String getCommunity(Object element) {
-        if (element instanceof ClassicPostElement classicPost) {
-            String community = normalizeCommunity(classicPost.patch_getSubredditName());
-            if (community != null) return community;
-        }
-
-        if (element instanceof PostElement post) {
-            List<?> children = post.patch_getCommunityChildren();
-            if (children != null) {
-                for (Object child : children) {
-                    String community = null;
-                    if (child instanceof ClassicPostElement classicChild) {
-                        community = normalizeCommunity(classicChild.patch_getSubredditName());
-                    } else if (child instanceof CommunityElement header) {
-                        community = getCommunity(header);
-                    }
-                    if (community != null) return community;
-                }
-            }
-        }
-
-        if (element instanceof FeedElement feedElement) {
-            return getCommunity(feedElement.getLinkId());
-        }
-        return null;
-    }
-
-    @Nullable
-    private static String getCommunity(CommunityElement header) {
-        String details = header.patch_getDetails();
-        String authorName = header.patch_getAuthorName();
-
-        if (details != null) {
-            details = stripBulletDetails(details);
-            String community = normalizeCommunity(details);
-            if (community != null) {
-                if (isCommunityPrefixed(details)) return community;
-
-                // A header without a prefix shows the author in some feeds. The details are
-                // a community only when they differ from the author name.
-                if (authorName == null
-                        || !stripIdentityPrefix(details).equalsIgnoreCase(
-                                stripIdentityPrefix(stripBulletDetails(authorName)))) {
-                    return community;
-                }
-            }
-            // The details show the author instead of the community.
-        }
-
-        if (authorName != null) {
-            authorName = stripBulletDetails(authorName);
-            if (isCommunityPrefixed(authorName)) {
-                return normalizeCommunity(authorName);
-            }
-        }
-        return null;
-    }
-
-    private static String stripBulletDetails(String value) {
-        value = value.trim();
-        int detailsStart = value.indexOf(" • ");
-        return detailsStart >= 0 ? value.substring(0, detailsStart).trim() : value;
-    }
-
-    private static boolean isCommunityPrefixed(String value) {
-        value = value.trim();
-        return value.regionMatches(true, 0, "r/", 0, 2)
-                || value.regionMatches(true, 0, "/r/", 0, 3);
-    }
-
-    private static String stripIdentityPrefix(String value) {
-        value = value.trim();
-        if (value.startsWith("/")) {
-            value = value.substring(1).trim();
-        }
-        if (value.regionMatches(true, 0, "r/", 0, 2)
-                || value.regionMatches(true, 0, "u/", 0, 2)
-                || value.regionMatches(true, 0, "u_", 0, 2)) {
-            value = value.substring(2).trim();
-        }
-        return value;
-    }
-
     private static String getFullId(String linkId) {
         return linkId.startsWith(POST_ID_PREFIX) ? linkId : POST_ID_PREFIX + linkId;
     }
@@ -239,12 +115,21 @@ public final class SubredditFiltersPatch {
      */
     public static void setLink(Link link) {
         try {
-            String community = getCommunity(link);
-            String linkId = link.getKindWithId();
-            if (community == null || linkId == null) return;
+            if (FILTERS.getPatterns().isEmpty()) return;
 
-            synchronized (POSTS) {
-                POSTS.put(getFullId(linkId), community);
+            String linkId = link.getKindWithId();
+            if (linkId == null) return;
+
+            // Posts of user profiles have the user name as subreddit,
+            // and only the prefixed name shows that it is not a subreddit.
+            String prefixedName = link.getSubredditNamePrefixed();
+            String subredditName = getSubredditName(prefixedName == null || prefixedName.isEmpty()
+                    ? link.getSubreddit()
+                    : prefixedName);
+            if (subredditName == null) return;
+
+            synchronized (SUBREDDIT_NAMES) {
+                SUBREDDIT_NAMES.put(getFullId(linkId), subredditName);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "setLink failure", ex);
@@ -255,28 +140,23 @@ public final class SubredditFiltersPatch {
      * Injection point. Filters the posts of modern feeds.
      *
      * @param feedType Reddit's FeedType enum.
+     * @param elements Feed elements of the page.
      */
     public static List<?> filterFeedElements(@Nullable Object feedType, List<?> elements) {
         try {
-            if (!isFilteredFeed(feedType)) return elements;
+            List<Pattern> patterns = FILTERS.getPatterns();
+            if (patterns.isEmpty() || !isFilteredFeed(feedType)) return elements;
 
-            List<Pattern> patterns = REGEX_FILTERS.getPatterns();
-            if (patterns.isEmpty()) return elements;
-
-            List<Object> filtered = null;
-            for (int i = 0, size = elements.size(); i < size; i++) {
-                Object element = elements.get(i);
-                String community = getCommunity(element);
-                if (matches(patterns, community)) {
-                    Logger.printDebug(() -> "Hiding post from " + community);
-                    if (filtered == null) {
-                        filtered = new ArrayList<>(elements.subList(0, i));
-                    }
+            List<Object> filtered = new ArrayList<>(elements.size());
+            for (Object element : elements) {
+                String subredditName = getSubredditName(element);
+                if (subredditName != null && isFiltered(patterns, subredditName)) {
+                    Logger.printDebug(() -> "Hiding post from subreddit: " + subredditName);
                     continue;
                 }
-                if (filtered != null) filtered.add(element);
+                filtered.add(element);
             }
-            return filtered == null ? elements : filtered;
+            return filtered.size() == elements.size() ? elements : filtered;
         } catch (Exception ex) {
             Logger.printException(() -> "filterFeedElements failure", ex);
             return elements;
@@ -287,24 +167,141 @@ public final class SubredditFiltersPatch {
         if (!(feedType instanceof Enum<?> type)) return false;
 
         return switch (type.name()) {
-            // A community page only shows posts of that community. Hiding all of them would
-            // leave the page empty, and the user is already browsing that community.
+            // Feeds of a subreddit, where all posts are from that subreddit.
             case "SUBREDDIT", "ENTITY_DETAIL", "ENTITY_CATEGORY", "ARTICLE",
                  // Post details, such as a post opened from a notification.
                  "PDP", "POST_PERSPECTIVES",
-                 // Personal and moderation lists, where hiding posts would make them inaccessible.
+                 // Personal and moderation lists, where hidden posts can not be found anymore.
                  "QUEUE", "SAVED_POSTS", "SAVED_COMMENTS", "HISTORY",
                  "SUBMITTED_POSTS", "SUBMITTED_COMMENTS" -> false;
             default -> true;
         };
     }
 
-    @Nullable
-    private static String getCommunity(@Nullable String linkId) {
-        if (linkId == null) return null;
+    private static boolean isFiltered(List<Pattern> patterns, String subredditName) {
+        // Filters can include the r/ prefix, with or without a leading slash.
+        String prefixedName = SUBREDDIT_PREFIX + subredditName;
+        return RegexFilters.matches(patterns, subredditName)
+                || RegexFilters.matches(patterns, prefixedName)
+                || RegexFilters.matches(patterns, "/" + prefixedName);
+    }
 
-        synchronized (POSTS) {
-            return POSTS.get(getFullId(linkId));
+    /**
+     * @return The subreddit name of a feed element, without the r/ prefix,
+     * or null if it is not known or the post is from a user profile.
+     */
+    @Nullable
+    private static String getSubredditName(Object element) {
+        String subredditName;
+        if (element instanceof ClassicPostElement classicPost) {
+            subredditName = getSubredditName(classicPost.patch_getSubredditName());
+            if (subredditName != null) return subredditName;
         }
+
+        if (element instanceof PostElement post) {
+            List<?> children = post.patch_getSubredditFilterChildren();
+            if (children != null) {
+                for (Object child : children) {
+                    subredditName = getChildSubredditName(child);
+                    if (subredditName != null) return subredditName;
+                }
+            }
+        }
+
+        if (element instanceof FeedElement feedElement) {
+            String linkId = feedElement.getLinkId();
+            if (linkId != null) {
+                synchronized (SUBREDDIT_NAMES) {
+                    return SUBREDDIT_NAMES.get(getFullId(linkId));
+                }
+            }
+        }
+
+        return null;
+    }
+
+    @Nullable
+    private static String getChildSubredditName(Object element) {
+        if (element instanceof ClassicPostElement classicPost) {
+            return getSubredditName(classicPost.patch_getSubredditName());
+        }
+        if (element instanceof MetadataHeaderElement header) {
+            return getSubredditName(header);
+        }
+        return null;
+    }
+
+    /**
+     * The header shows the subreddit name in its details, unless the details are the author,
+     * the same check Reddit does to choose the header label. Some headers show the
+     * subreddit name in the author name instead.
+     */
+    @Nullable
+    private static String getSubredditName(MetadataHeaderElement header) {
+        String details = header.patch_getDetails();
+        String authorName = header.patch_getAuthorName();
+
+        if (details != null) {
+            String name = getHeaderName(details);
+            if (hasPrefix(name, SUBREDDIT_PREFIX) || authorName == null
+                    || !removePrefix(name).equalsIgnoreCase(removePrefix(getHeaderName(authorName)))) {
+                String subredditName = getSubredditName(name);
+                if (subredditName != null) return subredditName;
+            }
+        }
+
+        if (authorName != null) {
+            String name = getHeaderName(authorName);
+            if (hasPrefix(name, SUBREDDIT_PREFIX)) {
+                return getSubredditName(name);
+            }
+        }
+
+        return null;
+    }
+
+    /**
+     * @return The subreddit name without the r/ prefix, or null if the name is empty or
+     * is a user profile.
+     */
+    @Nullable
+    private static String getSubredditName(@Nullable String name) {
+        if (name == null) return null;
+
+        name = getHeaderName(name);
+        if (hasPrefix(name, USER_PREFIX) || hasPrefix(name, USER_SUBREDDIT_PREFIX)) return null;
+
+        if (hasPrefix(name, SUBREDDIT_PREFIX)) {
+            name = name.substring(SUBREDDIT_PREFIX.length()).trim();
+        }
+        return name.isEmpty() ? null : name;
+    }
+
+    /**
+     * @return The name before any further details, without a leading slash.
+     */
+    private static String getHeaderName(String text) {
+        int separatorIndex = text.indexOf(DETAILS_SEPARATOR);
+        if (separatorIndex >= 0) {
+            text = text.substring(0, separatorIndex);
+        }
+        text = text.trim();
+        return text.startsWith("/") ? text.substring(1).trim() : text;
+    }
+
+    /**
+     * @return The name without an r/, u/ or u_ prefix.
+     */
+    private static String removePrefix(String name) {
+        for (String prefix : NAME_PREFIXES) {
+            if (hasPrefix(name, prefix)) {
+                return name.substring(prefix.length()).trim();
+            }
+        }
+        return name;
+    }
+
+    private static boolean hasPrefix(String name, String prefix) {
+        return name.regionMatches(true, 0, prefix, 0, prefix.length());
     }
 }
