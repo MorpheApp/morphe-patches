@@ -12,8 +12,10 @@ package app.morphe.extension.music.patches.animatedartwork;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
 import android.media.MediaMetadata;
 import android.media.session.PlaybackState;
+import android.os.SystemClock;
 import android.view.View;
 import android.widget.ImageView;
 
@@ -142,6 +144,14 @@ public final class AnimatedArtworkPatch {
     private static volatile Song currentSong;
 
     private static volatile boolean musicPlaying;
+    @Nullable
+    private static volatile String lastMetadataKey;
+    @Nullable
+    private static volatile Bitmap currentArtworkBitmap;
+    private static volatile long currentDurationMs;
+    private static volatile long lastPositionMs;
+    private static volatile long lastPositionUpdateTimeMs;
+    private static volatile float playbackSpeed = 1f;
 
     // Main thread only.
 
@@ -254,6 +264,20 @@ public final class AnimatedArtworkPatch {
             // The app also sets the metadata without the artist while a song plays.
             if (title == null || artist == null) return;
 
+            final long durationMs = metadata.getLong(MediaMetadata.METADATA_KEY_DURATION);
+            if (durationMs > 0) {
+                currentDurationMs = durationMs;
+            }
+            Bitmap art = metadata.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART);
+            if (art == null) art = metadata.getBitmap(MediaMetadata.METADATA_KEY_ART);
+            if (art == null) art = metadata.getBitmap(MediaMetadata.METADATA_KEY_DISPLAY_ICON);
+            String key = title + '|' + artist;
+            if (!key.equals(lastMetadataKey)) {
+                lastMetadataKey = key;
+                currentArtworkBitmap = art;
+            } else if (art != null) {
+                currentArtworkBitmap = art;
+            }
             Song song = new Song(title, artist, getMetadataString(metadata, MediaMetadata.METADATA_KEY_ALBUM));
             Utils.runOnMainThreadNowOrLater(() -> setCurrentSong(song));
         } catch (Exception ex) {
@@ -270,6 +294,9 @@ public final class AnimatedArtworkPatch {
         final int playbackState = state.getState();
         musicPlaying = playbackState == PlaybackState.STATE_PLAYING
                 || playbackState == PlaybackState.STATE_BUFFERING;
+        lastPositionMs = Math.max(0L, state.getPosition());
+        lastPositionUpdateTimeMs = state.getLastPositionUpdateTime();
+        playbackSpeed = state.getPlaybackSpeed() > 0f ? state.getPlaybackSpeed() : 1f;
 
         Utils.runOnMainThreadNowOrLater(() -> {
             AnimatedArtworkView artworkView = artworkViewRef.get();
@@ -288,6 +315,37 @@ public final class AnimatedArtworkPatch {
 
     static boolean isMusicPlaying() {
         return musicPlaying;
+    }
+
+    @Nullable
+    static String getCurrentTitle() {
+        Song song = currentSong;
+        return song != null ? song.title : null;
+    }
+
+    @Nullable
+    static String getCurrentArtist() {
+        Song song = currentSong;
+        return song != null ? song.artist : null;
+    }
+
+    @Nullable
+    static Bitmap getCurrentArtworkBitmap() {
+        return currentArtworkBitmap;
+    }
+
+    static long getCurrentDurationMs() {
+        return currentDurationMs;
+    }
+
+    static long getCurrentPositionMs() {
+        if (!musicPlaying || lastPositionUpdateTimeMs <= 0) {
+            return Math.max(0L, lastPositionMs);
+        }
+        long elapsed = SystemClock.elapsedRealtime() - lastPositionUpdateTimeMs;
+        long pos = lastPositionMs + Math.round(elapsed * playbackSpeed);
+        long duration = currentDurationMs;
+        return duration > 0 ? Math.min(pos, duration) : Math.max(0L, pos);
     }
 
     @Nullable
@@ -330,7 +388,8 @@ public final class AnimatedArtworkPatch {
         Utils.verifyOnMainThread();
         ImageView thumbnail = thumbnailRef.get();
         File file = artworkFile;
-        final boolean playerBackground = artworkSource.isPlayerBackground();
+        final boolean playerBackground = artworkSource.isPlayerBackground()
+                || Settings.FULLSCREEN_ANIMATED_PLAYER.get();
 
         AnimatedArtworkView artworkView = artworkViewRef.get();
         if (artworkView != null && !artworkView.shows(thumbnail, file, playerBackground)) {
