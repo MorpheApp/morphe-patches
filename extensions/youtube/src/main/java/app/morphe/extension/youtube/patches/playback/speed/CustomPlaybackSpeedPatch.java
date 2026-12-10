@@ -103,6 +103,11 @@ public class CustomPlaybackSpeedPatch {
             "morphe_ic_music_note"
     );
 
+    private static final int TOUCH_OUTSIDE_ID = ResourceUtils.getIdentifier(
+            ResourceType.ID,
+            "touch_outside"
+    );
+
     /**
      * One musical semitone ratio: 2^(1/12).
      */
@@ -383,9 +388,12 @@ public class CustomPlaybackSpeedPatch {
         lastTimePlaybackMenuInvoked = now;
 
         // Dismiss View [R.id.touch_outside] is the 1st ChildView of the 4th ParentView.
-        // This only shows in phone layout of YouTube 21.11 or lower.
-        View touchInsidedView = parentView4th.getChildAt(0);
-        touchInsidedView.callOnClick();
+        // It is only there when the menu is a bottom sheet. Other layouts, such as the menu that
+        // a resizable window shows in place, have another view there, whose click is not a dismissal.
+        View touchOutsideView = parentView4th.getChildAt(0);
+        if (touchOutsideView.getId() == TOUCH_OUTSIDE_ID) {
+            touchOutsideView.callOnClick();
+        }
 
         // In tablet layout and phone layout of YouTube 21.12 or higher,
         // there no Dismiss View. Just hide two parent views.
