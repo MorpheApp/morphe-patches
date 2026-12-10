@@ -86,7 +86,6 @@ public final class AskMusicConfigPreference extends Preference {
         title.setGravity(Gravity.CENTER);
         root.addView(title);
 
-        // Provider Switcher: Gemini Native vs OpenAI Compatible
         LinearLayout modeRow = new LinearLayout(ctx);
         modeRow.setOrientation(LinearLayout.HORIZONTAL);
         LinearLayout.LayoutParams mrLp = new LinearLayout.LayoutParams(
@@ -103,7 +102,6 @@ public final class AskMusicConfigPreference extends Preference {
         modeRow.addView(openaiTab, weightLp(ctx, 1f, 5, 0));
         root.addView(modeRow, mrLp);
 
-        // Gemini Native Section
         LinearLayout geminiSection = new LinearLayout(ctx);
         geminiSection.setOrientation(LinearLayout.VERTICAL);
         EditText geminiKeyInput = addField(ctx, geminiSection, "Gemini API Key (Google AI Studio)",
@@ -112,7 +110,6 @@ public final class AskMusicConfigPreference extends Preference {
                 Settings.ASK_MUSIC_GEMINI_MODEL.get(), false, false);
         root.addView(geminiSection);
 
-        // OpenAI Compatible Section
         LinearLayout openaiSection = new LinearLayout(ctx);
         openaiSection.setOrientation(LinearLayout.VERTICAL);
 
@@ -142,8 +139,8 @@ public final class AskMusicConfigPreference extends Preference {
         presetBtn.setTextSize(16);
         presetBtn.setGravity(Gravity.CENTER);
         presetBtn.setBackground(roundedBg(ctx, "#25252E", 18, "#3F3F4C"));
-        LinearLayout.LayoutParams pbLp = new LinearLayout.LayoutParams(dp(38), dp(38));
-        pbLp.leftMargin = dp(8);
+        LinearLayout.LayoutParams pbLp = new LinearLayout.LayoutParams(dp(ctx, 38), dp(ctx, 38));
+        pbLp.leftMargin = dp(ctx, 8);
         presetBtn.setOnClickListener(v -> {
             String[] names = new String[PRESETS.length];
             for (int i = 0; i < PRESETS.length; i++) names[i] = PRESETS[i][0];
@@ -156,7 +153,6 @@ public final class AskMusicConfigPreference extends Preference {
                     .show();
         });
         urlRow.addView(presetBtn, pbLp);
-        // Insert urlRow right after urlLabel (index 1)
         openaiSection.addView(urlRow, 1, topLp(ctx, 4));
 
         EditText extraHeadersInput = addField(ctx, openaiSection, "Extra request headers (optional JSON)",
@@ -169,7 +165,6 @@ public final class AskMusicConfigPreference extends Preference {
 
         root.addView(openaiSection);
 
-        // Test Connection Row
         LinearLayout testRow = new LinearLayout(ctx);
         testRow.setOrientation(LinearLayout.HORIZONTAL);
         testRow.setGravity(Gravity.CENTER_VERTICAL);
@@ -180,7 +175,7 @@ public final class AskMusicConfigPreference extends Preference {
         testBtn.setTextSize(13);
         testBtn.setGravity(Gravity.CENTER);
         testBtn.setBackground(roundedBg(ctx, "#25252E", 18, "#4C1D95"));
-        testRow.addView(testBtn, new LinearLayout.LayoutParams(dp(38), dp(38)));
+        testRow.addView(testBtn, new LinearLayout.LayoutParams(dp(ctx, 38), dp(ctx, 38)));
 
         TextView testStatus = new TextView(ctx);
         testStatus.setText("Tap ▶ to test connection");
@@ -188,7 +183,7 @@ public final class AskMusicConfigPreference extends Preference {
         testStatus.setTextSize(12);
         LinearLayout.LayoutParams tsLp = new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-        tsLp.leftMargin = dp(10);
+        tsLp.leftMargin = dp(ctx, 10);
         testRow.addView(testStatus, tsLp);
         root.addView(testRow, topLp(ctx, 14));
 
@@ -211,7 +206,6 @@ public final class AskMusicConfigPreference extends Preference {
             });
         });
 
-        // Optional YouTube Data API v3 Section
         TextView ytHeader = makeLabel(ctx, "Optional: YouTube Account Sync (Data API v3)");
         ytHeader.setTextColor(Color.parseColor("#D8B4FE"));
         root.addView(ytHeader, topLp(ctx, 18));
