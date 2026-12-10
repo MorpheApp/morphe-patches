@@ -17,6 +17,7 @@ import android.content.IntentFilter;
 import android.media.AudioDeviceInfo;
 import android.media.AudioManager;
 import android.os.Build;
+import android.os.PowerManager;
 import android.os.SystemClock;
 import android.view.KeyEvent;
 
@@ -63,6 +64,11 @@ public class BackgroundPlaybackPatch {
 
     private static boolean pendingAutoPause;
 
+    /**
+     * If the screen was turned off after the video last played.
+     */
+    private static volatile boolean screenOffSincePlayback;
+
     private static final WeakReference<Object> NO_REFERENCE = new WeakReference<>(null);
 
     /**
@@ -97,6 +103,7 @@ public class BackgroundPlaybackPatch {
                 public void onReceive(Context context, Intent intent) {
                     if (intent != null) {
                         if (Intent.ACTION_SCREEN_OFF.equals(intent.getAction())) {
+                            screenOffSincePlayback = true;
                             handleScreenOff(context);
                         } else if (Intent.ACTION_SCREEN_ON.equals(intent.getAction())) {
                             pendingAutoPause = false;
@@ -141,6 +148,9 @@ public class BackgroundPlaybackPatch {
     }
 
     private static void onVideoStateChanged(VideoState state) {
+        if (state == VideoState.PLAYING) {
+            screenOffSincePlayback = false;
+        }
         if (pendingAutoPause) {
             if (state == VideoState.PLAYING) {
                 pendingAutoPause = false;
@@ -250,9 +260,14 @@ public class BackgroundPlaybackPatch {
         // When the background playback setting of YouTube does not allow background playback,
         // the app pauses the video when it goes to the background, and the original value
         // resumes the video if it was playing when the app returns to the foreground.
+        // The value also decides if the app keeps the playing state when it goes to the background:
+        // if the screen was turned off, such as when the device is locked, the video stays paused
+        // when the device is unlocked.
         BackgroundPlaybackSetting setting = backgroundPlaybackSetting;
         try {
-            return setting != null && !setting.patch_isBackgroundPlaybackAllowed();
+            PowerManager powerManager = Utils.getContext().getSystemService(PowerManager.class);
+            return setting != null && !setting.patch_isBackgroundPlaybackAllowed()
+                    && (powerManager == null || powerManager.isInteractive());
         } catch (Exception ex) {
             Logger.printException(() -> "isAutomaticForegroundPlaybackAllowed failure", ex);
             return false;
@@ -310,8 +325,9 @@ public class BackgroundPlaybackPatch {
         playbackRecoveryPlayer = NO_REFERENCE;
 
         // The media library always starts playback when it reloads the video to recover from an error,
-        // even if the video was paused. Keep the video paused, as when the app returns to the foreground.
-        return wasPlaying || isAutomaticForegroundPlaybackAllowed(true);
+        // even if the video was paused. Keep the video paused, as when the app returns to the foreground,
+        // which does not resume the video if the screen was turned off.
+        return wasPlaying || (!screenOffSincePlayback && isAutomaticForegroundPlaybackAllowed(true));
     }
 
     /**
