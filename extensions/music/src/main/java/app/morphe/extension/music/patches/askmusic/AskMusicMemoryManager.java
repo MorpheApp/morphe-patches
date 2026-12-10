@@ -44,12 +44,20 @@ public final class AskMusicMemoryManager {
         public final String displayText;
         public final String modelRawJson;
         @Nullable public final PlaylistPlan plan;
+        @Nullable public final AskMorpheLyricsBridge.LyricsCardData lyricsCard;
 
         public SavedTurn(String role, String displayText, String modelRawJson, @Nullable PlaylistPlan plan) {
+            this(role, displayText, modelRawJson, plan, null);
+        }
+
+        public SavedTurn(String role, String displayText, String modelRawJson,
+                         @Nullable PlaylistPlan plan,
+                         @Nullable AskMorpheLyricsBridge.LyricsCardData lyricsCard) {
             this.role = role;
             this.displayText = displayText;
             this.modelRawJson = modelRawJson;
             this.plan = plan;
+            this.lyricsCard = lyricsCard;
         }
     }
 
@@ -147,6 +155,9 @@ public final class AskMusicMemoryManager {
                 if (t.plan != null) {
                     to.put("plan", serializePlan(t.plan));
                 }
+                if (t.lyricsCard != null) {
+                    to.put("lyricsCard", serializeLyricsCard(t.lyricsCard));
+                }
                 turnsArr.put(to);
             }
             sessionObj.put("turns", turnsArr);
@@ -178,11 +189,14 @@ public final class AskMusicMemoryManager {
                         JSONObject to = tArr.optJSONObject(j);
                         if (to == null) continue;
                         PlaylistPlan plan = to.has("plan") ? deserializePlan(to.optJSONObject("plan")) : null;
+                        AskMorpheLyricsBridge.LyricsCardData lc = to.has("lyricsCard")
+                                ? deserializeLyricsCard(to.optJSONObject("lyricsCard")) : null;
                         turns.add(new SavedTurn(
                                 to.optString("role", "user"),
                                 to.optString("displayText", ""),
                                 to.optString("modelRawJson", ""),
-                                plan
+                                plan,
+                                lc
                         ));
                     }
                 }
@@ -269,6 +283,35 @@ public final class AskMusicMemoryManager {
         } catch (Exception ignored) {
             return null;
         }
+    }
+
+    private static JSONObject serializeLyricsCard(AskMorpheLyricsBridge.LyricsCardData c) throws Exception {
+        return new JSONObject()
+                .put("title", c.title)
+                .put("artist", c.artist)
+                .put("provider", c.provider)
+                .put("lyricsText", c.lyricsText)
+                .put("meaningText", c.meaningText)
+                .put("videoId", c.videoId == null ? "" : c.videoId)
+                .put("showMeaningFirst", c.showMeaningFirst);
+    }
+
+    @Nullable
+    private static AskMorpheLyricsBridge.LyricsCardData deserializeLyricsCard(@Nullable JSONObject obj) {
+        if (obj == null) return null;
+        String title = obj.optString("title", "");
+        String lyrics = obj.optString("lyricsText", "");
+        if (title.isEmpty() || lyrics.isEmpty()) return null;
+        String vid = obj.optString("videoId", "");
+        return new AskMorpheLyricsBridge.LyricsCardData(
+                title,
+                obj.optString("artist", ""),
+                obj.optString("provider", ""),
+                lyrics,
+                obj.optString("meaningText", ""),
+                vid.isEmpty() ? null : vid,
+                obj.optBoolean("showMeaningFirst", false)
+        );
     }
 
     private static JSONArray readJsonArray(File file) throws Exception {
