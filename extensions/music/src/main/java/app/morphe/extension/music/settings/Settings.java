@@ -646,6 +646,15 @@ public class Settings extends SharedYouTubeSettings {
     public static final StringSetting ASK_MUSIC_YT_API_KEY = new StringSetting("morphe_music_ask_music_yt_api_key", "", false, parent(ASK_MUSIC_ENABLED));
     public static final StringSetting ASK_MUSIC_YT_OAUTH_TOKEN = new StringSetting("morphe_music_ask_music_yt_oauth_token", "", false, parent(ASK_MUSIC_ENABLED));
     public static final StringSetting ASK_MUSIC_YT_PRIVACY = new StringSetting("morphe_music_ask_music_yt_privacy", "private", false, parent(ASK_MUSIC_ENABLED));
+    public static final StringSetting ASK_MUSIC_PROVIDER_MODE = new StringSetting("morphe_music_ask_music_provider_mode", "gemini", false, parent(ASK_MUSIC_ENABLED));
+    public static final StringSetting ASK_MUSIC_THINKING_EFFORT = new StringSetting("morphe_music_ask_music_thinking_effort", "low", false, parent(ASK_MUSIC_ENABLED));
+    public static final StringSetting ASK_MUSIC_OPENAI_BASE_URL = new StringSetting("morphe_music_ask_music_openai_base_url", "https://api.openai.com/v1/chat/completions", false, parent(ASK_MUSIC_ENABLED));
+    public static final StringSetting ASK_MUSIC_OPENAI_API_KEY = new StringSetting("morphe_music_ask_music_openai_api_key", "", false, parent(ASK_MUSIC_ENABLED));
+    public static final StringSetting ASK_MUSIC_OPENAI_MODEL = new StringSetting("morphe_music_ask_music_openai_model", "gpt-4o-mini", false, parent(ASK_MUSIC_ENABLED));
+    public static final StringSetting ASK_MUSIC_OPENAI_EXTRA_HEADERS = new StringSetting("morphe_music_ask_music_openai_extra_headers", "", false, parent(ASK_MUSIC_ENABLED));
+    public static final StringSetting ASK_MUSIC_OPENAI_EXTRA_BODY = new StringSetting("morphe_music_ask_music_openai_extra_body", "", false, parent(ASK_MUSIC_ENABLED));
+    public static final StringSetting ASK_MUSIC_MEMORY_SUMMARY = new StringSetting("morphe_music_ask_music_memory_summary", "", false, parent(ASK_MUSIC_ENABLED));
+   
     // Video
     public static final BooleanSetting VIDEO_EFFECT_MENU = new BooleanSetting("morphe_music_video_effect_menu", TRUE);
     public static final BooleanSetting MODERN_VIDEO_QUALITY_MENU = new BooleanSetting("morphe_music_modern_video_quality_menu", TRUE);
