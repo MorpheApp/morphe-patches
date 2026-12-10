@@ -1403,6 +1403,9 @@ public final class PageAmbientColors {
             int rootX = location[0];
             int width = root.getWidth();
             int height = root.getRootView().getHeight();
+            // A page that is not laid out yet, as the page shown again after closing Shorts,
+            // has no size and nothing to light.
+            if (width <= 0 || height <= 0) return;
             boolean dark = Utils.isDarkModeEnabled();
             final float reach = height * REACH;
             if (primary != shaderPrimary || accent != shaderAccent || width != shaderWidth
