@@ -331,3 +331,19 @@ internal object RecyclerViewOnTouchEventFingerprint : Fingerprint(
     parameters = listOf("Landroid/view/MotionEvent;"),
     filters = layoutManagerCanScrollFilters()
 )
+
+internal object SwipeRefreshLayoutCanChildScrollUpFingerprint : Fingerprint(
+    definingClass = "Landroidx/swiperefreshlayout/widget/SwipeRefreshLayout;",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Z",
+    parameters = listOf(),
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Landroid/view/View;"
+        ),
+        methodCall(smali = "Landroid/widget/ListView;->canScrollList(I)Z"),
+        methodCall(smali = "Landroid/view/View;->canScrollVertically(I)Z")
+    )
+)
