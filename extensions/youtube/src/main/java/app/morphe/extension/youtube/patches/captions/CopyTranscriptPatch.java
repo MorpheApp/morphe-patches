@@ -456,7 +456,7 @@ public final class CopyTranscriptPatch {
     private static SheetBottomDialog.SlideDialog createOptionsSheet(Context context, String videoId,
             CaptionTrackRequest.Captions captions, List<TranscriptFormat.Chapter> headings) {
         SheetBottomDialog.DraggableLinearLayout mainLayout = SheetBottomDialog.createMainLayout(context, null);
-        mainLayout.setPadding(Dim.dp16, 0, Dim.dp16, Dim.dp16);
+        SheetBottomDialog.setContentPadding(mainLayout);
         mainLayout.addView(SheetBottomDialog.createTitle(context,
                 str("morphe_copy_transcript_title"), ThemeUtils.getDialogTextColor()));
 
@@ -501,7 +501,7 @@ public final class CopyTranscriptPatch {
         mainLayout.addView(scrollView, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
 
-        SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, mainLayout, 300);
+        SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, mainLayout);
         Button copyButton = CustomDialog.createAccentButton(context, str("morphe_settings_copy"), () -> {
             dialog.dismiss();
             CaptionTrackRequest.Track track = tracks.get(selected[0]);

@@ -51,8 +51,6 @@ public final class VideoEffectMenuPatch {
      */
     private static final int SHEET_DARK_COLOR = 0xFF212121;
 
-    private static final int SHEET_ANIMATION_DURATION = 200;
-
     private VideoEffectMenuPatch() {
     }
 
@@ -145,7 +143,6 @@ public final class VideoEffectMenuPatch {
             VideoEffectDialog.create(
                     activity,
                     Utils.isDarkModeEnabled() ? SHEET_DARK_COLOR : null,
-                    SHEET_ANIMATION_DURATION,
                     // The app has no way to load the video again.
                     dialog -> Utils.showToastLong(str("morphe_music_video_effect_next_video"))
             ).show();

@@ -47,8 +47,6 @@ import app.morphe.extension.shared.ui.SheetBottomDialog.SlideDialog;
  */
 final class LyricsSearchDialog {
 
-    private static final int SLIDE_ANIMATION_MILLIS = 180;
-
     /**
      * The panel operations the dialog reaches back for, since the transcribe and section buttons
      * act on the panel's current lyrics and transcription state rather than on the dialog itself.
@@ -236,7 +234,7 @@ final class LyricsSearchDialog {
 
         LinearLayout sheet = SheetBottomDialog.createMainLayout(
                 context, LyricsSheetChrome.BACKGROUND_COLOR);
-        SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, sheet, SLIDE_ANIMATION_MILLIS);
+        SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, sheet);
         dialogRef[0] = dialog;
         dialog.setOnDismissListener(d -> {
             dialogRef[0] = null;

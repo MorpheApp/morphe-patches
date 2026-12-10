@@ -244,8 +244,7 @@ final class DeArrowVoteDialog {
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f));
         mainLayout.addView(contentLayout);
 
-        SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(
-                context, mainLayout, LegacyPlayerControlButton.fadeInDuration);
+        SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, mainLayout);
         MissingFrames missingFrames = new MissingFrames(playerButton, videoId, videoLength);
         // Voting also closes the sheet, which moves the video back.
         PipDismissHelper.dismissOnPip(dialog, missingFrames::cancel);

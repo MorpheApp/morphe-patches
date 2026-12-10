@@ -25,6 +25,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
@@ -178,20 +179,22 @@ public final class ExportVideoDownloader {
     }
 
     /**
-     * @see #download(String, Consumer)
+     * @see #download(String, Integer, Consumer)
      */
     public static void download(String videoId) {
-        download(videoId, null);
+        download(videoId, null, null);
     }
 
     /**
      * Fetches the streams of the video and shows the sheet that picks what to download.
      * Must be called from the main thread.
      *
-     * @param onShown Receives the sheet once it is shown, such as to close it when the player enters
-     *                picture in picture, which only the app knows.
+     * @param backgroundColor Color of the sheet, or null for the default color.
+     * @param onShown         Receives the sheet once it is shown, such as to close it when the player enters
+     *                        picture in picture, which only the app knows.
      */
-    public static void download(String videoId, @Nullable Consumer<SheetBottomDialog.SlideDialog> onShown) {
+    public static void download(String videoId, @Nullable @ColorInt Integer backgroundColor,
+                                @Nullable Consumer<SheetBottomDialog.SlideDialog> onShown) {
         try {
             if (downloading.contains(videoId)) {
                 Utils.showToastShort(str("morphe_export_video_download_in_progress"));
@@ -215,7 +218,7 @@ public final class ExportVideoDownloader {
                         Utils.showToastLong(str("morphe_export_video_download_load_failed"));
                         return;
                     }
-                    SheetBottomDialog.SlideDialog sheet = new PickerSheet(activity, fetched).show();
+                    SheetBottomDialog.SlideDialog sheet = new PickerSheet(activity, fetched).show(backgroundColor);
                     if (onShown != null) {
                         onShown.accept(sheet);
                     }
@@ -515,8 +518,6 @@ public final class ExportVideoDownloader {
      * Starts with the choices picked last, or the closest ones the video has.
      */
     private static final class PickerSheet {
-        private static final int SHEET_ANIMATION_DURATION = 200;
-
         private final Context context;
         private final Video video;
 
@@ -621,7 +622,7 @@ public final class ExportVideoDownloader {
             return video.tracks.get(0);
         }
 
-        SheetBottomDialog.SlideDialog show() {
+        SheetBottomDialog.SlideDialog show(@Nullable @ColorInt Integer backgroundColor) {
             LinearLayout content = new LinearLayout(context);
             content.setOrientation(LinearLayout.VERTICAL);
 
@@ -642,8 +643,8 @@ public final class ExportVideoDownloader {
             }
             updateFormats();
 
-            SheetBottomDialog.DraggableLinearLayout sheet = SheetBottomDialog.createMainLayout(context, null);
-            sheet.setPadding(Dim.dp16, 0, Dim.dp16, Dim.dp16);
+            SheetBottomDialog.DraggableLinearLayout sheet = SheetBottomDialog.createMainLayout(context, backgroundColor);
+            SheetBottomDialog.setContentPadding(sheet);
 
             TextView title = SheetBottomDialog.createTitle(context, video.title, ThemeUtils.getDialogTitleColor());
             title.setMaxLines(2);
@@ -664,8 +665,7 @@ public final class ExportVideoDownloader {
             downloadParams.topMargin = Dim.dp16;
             sheet.addView(download, downloadParams);
 
-            SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(
-                    context, sheet, SHEET_ANIMATION_DURATION);
+            SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, sheet);
             download.setOnClickListener(view -> {
                 dialog.dismiss();
                 startDownload();

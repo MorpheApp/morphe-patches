@@ -20,6 +20,7 @@ import app.morphe.extension.shared.settings.preference.ExternalDownloaderPrefere
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PipDismissHelper;
 import app.morphe.extension.youtube.videoplayer.ExternalDownloadButton;
+import app.morphe.extension.youtube.videoplayer.LegacyPlayerControlButton;
 
 @SuppressWarnings("unused")
 public final class DownloadsPatch {
@@ -90,7 +91,8 @@ public final class DownloadsPatch {
             }
 
             if (Settings.DOWNLOAD_MODE.get() == DownloadMode.EXPORT) {
-                ExportVideoDownloader.download(videoId, PipDismissHelper::dismissOnPip);
+                ExportVideoDownloader.download(videoId, LegacyPlayerControlButton.getDialogBackgroundColor(),
+                        PipDismissHelper::dismissOnPip);
                 return true;
             }
 

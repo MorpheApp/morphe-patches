@@ -219,8 +219,7 @@ public final class NiconicoCommentsToggleButton {
             scrollView.addView(contentLayout);
             mainLayout.addView(scrollView);
 
-            SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(
-                    context, mainLayout, LegacyPlayerControlButton.fadeInDuration);
+            SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, mainLayout);
             PipDismissHelper.dismissOnPip(dialog);
 
             Button settingsButton = CustomDialog.createButton(context,

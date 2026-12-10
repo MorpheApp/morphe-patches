@@ -61,8 +61,6 @@ public final class PlaylistTagsDialogs {
     @ColorInt
     private static final int SHEET_DARK_COLOR = 0xFF212121;
 
-    private static final int SHEET_ANIMATION_DURATION = 200;
-
     private PlaylistTagsDialogs() {
     }
 
@@ -112,8 +110,7 @@ public final class PlaylistTagsDialogs {
                 rows.addView(createTagRow(context, tag, original, selected));
             }
 
-            SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(
-                    context, mainLayout, SHEET_ANIMATION_DURATION);
+            SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, mainLayout);
             dialog.setOnDismissListener(d -> {
                 if (!selected.equals(original)) {
                     PlaylistTagsStore.setPlaylistTags(playlistId, selected);
