@@ -34,11 +34,7 @@ internal object Constants {
                 minSdk = 29
             ),
             AppTarget(
-                version = "2026.37.0",
-                minSdk = 29
-            ),
-            AppTarget(
-                version = "2026.24.0", // Last version with disable modern home.
+                version = "2026.24.0", // Last version with full disable modern home.
                 minSdk = 29
             ),
             AppTarget(
