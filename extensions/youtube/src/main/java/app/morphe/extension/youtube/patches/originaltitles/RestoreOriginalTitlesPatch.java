@@ -130,6 +130,11 @@ public final class RestoreOriginalTitlesPatch {
     private static final String PLAYER_OVERLAY_IDENTIFIER = "player_overlay_video_heading.e";
 
     /**
+     * Title of the description panel of the opened video, which is shown with the player.
+     */
+    private static final String DESCRIPTION_PANEL_TITLE_IDENTIFIER = "video_title_header.e";
+
+    /**
      * Header of the channel page, with the first line of the channel description.
      */
     private static final String CHANNEL_HEADER_IDENTIFIER = "page_header.e";
@@ -391,6 +396,14 @@ public final class RestoreOriginalTitlesPatch {
      * A component is found again by the elements that include a video id.
      */
     private static final Set<String> playerComponents = ConcurrentHashMap.newKeySet();
+
+    /**
+     * Component and video id of the titles that expand the description, which are the titles of the opened video
+     * shown with the player, such as the watch page title of an element that includes the video id.
+     * They show no thumbnail, so their titles have the DeArrow icon only before a DeArrow title.
+     */
+    private static final Set<String> playerTitles =
+            Collections.newSetFromMap(Collections.synchronizedMap(Utils.createSizeRestrictedMap(100)));
 
     /**
      * Translated title -> video ids of the videos with the title, of the titles that are verified.
@@ -832,8 +845,6 @@ public final class RestoreOriginalTitlesPatch {
             if (component != null && component.indexOf('|') >= 0) {
                 component = component.substring(0, component.indexOf('|'));
             }
-            // The elements of the player show no thumbnail, so the DeArrow icon is shown only before a DeArrow title.
-            final boolean showsThumbnail = component == null || !playerComponents.contains(component);
 
             CharSequence translatedText = text;
             Set<String> videoIds = null;
@@ -856,7 +867,8 @@ public final class RestoreOriginalTitlesPatch {
                 if (replacement != null && replacement.trim().equals(trimmedText)) {
                     // The title was replaced when the element was parsed,
                     // and is marked to show the DeArrow icon of the thumbnail.
-                    return titleText(translatedText, translatedText.toString(), showsThumbnail ? markedVideoId : null);
+                    return titleText(translatedText, translatedText.toString(),
+                            showsThumbnail(component, markedVideoId) ? markedVideoId : null);
                 }
             }
             if (markerStart < 0 && DeArrowTitleIcon.isShown(trimmedText)) {
@@ -895,7 +907,8 @@ public final class RestoreOriginalTitlesPatch {
                                 ? OriginalTitleRequest.getIfAvailable(layoutVideoId, trimmedText)
                                 : null;
                         if (replacement != null && !replacement.trim().equals(trimmedText)) {
-                            return titleText(translatedText, replacement, showsThumbnail ? layoutVideoId : null);
+                            return titleText(translatedText, replacement,
+                                    showsThumbnail(component, layoutVideoId) ? layoutVideoId : null);
                         }
                     }
                 }
@@ -936,6 +949,7 @@ public final class RestoreOriginalTitlesPatch {
             }
             String originalTitle = OriginalTitleRequest.getIfAvailable(videoId, translatedTitle);
             final boolean loading = originalTitle == null;
+            final boolean showsThumbnail = showsThumbnail(component, videoId);
             if (loading) {
                 if (!OriginalTitleRequest.isPending(videoId)) {
                     // The title is not replaced.
@@ -956,6 +970,18 @@ public final class RestoreOriginalTitlesPatch {
         }
 
         return text;
+    }
+
+    /**
+     * @param component Name of the Litho component of the title, or null if not known.
+     * @return If the title of the video is shown with the thumbnail of the video, so the DeArrow icon is also shown
+     *         for a replaced thumbnail. The elements of the player show the video instead, so their titles have
+     *         the DeArrow icon only before a DeArrow title.
+     */
+    private static boolean showsThumbnail(@Nullable String component, String videoId) {
+        return component == null
+                || !(playerComponents.contains(component) || playerTitles.contains(component + '\n' + videoId)
+                || component.startsWith(DESCRIPTION_PANEL_TITLE_IDENTIFIER));
     }
 
     /**
@@ -2083,6 +2109,13 @@ public final class RestoreOriginalTitlesPatch {
     private static boolean restoreVideoTitle(List<ProtoNode> message, String videoId,
                                              boolean elementVideoId, String component) {
         List<ProtoNode> textNodes = ProtoNode.textNodes(message);
+        for (ProtoNode node : textNodes) {
+            if (node.getText().equals(DESCRIPTION_BODY_STATE)) {
+                // The title of the opened video, which is shown with the player.
+                playerTitles.add(component + '\n' + videoId);
+                break;
+            }
+        }
         // Texts of the text nodes without the title markers, and the texts that are not empty.
         List<String> nodeTexts = new ArrayList<>(textNodes.size());
         Set<String> texts = new LinkedHashSet<>();
