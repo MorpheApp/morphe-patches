@@ -13,6 +13,7 @@ package app.morphe.extension.youtube.patches.dearrow;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.net.Uri;
+import android.util.Base64;
 import android.view.View;
 
 import androidx.annotation.Nullable;
@@ -37,6 +38,7 @@ import app.morphe.extension.shared.patches.LithoRelayoutPatch;
 import app.morphe.extension.shared.requests.NetworkReconnect;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.PlayerType;
@@ -209,6 +211,21 @@ public final class DeArrowPatch {
             List<Setting<?>> settings = new ArrayList<>(DeArrowTitlesAvailability.titleSettings());
             settings.add(Settings.RESTORE_ORIGINAL_TITLES);
             return settings;
+        }
+    }
+
+    /**
+     * Available if the thumbnails of any navigation are replaced, with DeArrow thumbnails or still captures.
+     */
+    public static final class ReplacedThumbnailsAvailability implements Setting.Availability {
+        @Override
+        public boolean isAvailable() {
+            return replacesThumbnailsAnywhere();
+        }
+
+        @Override
+        public List<Setting<?>> getParentSettings() {
+            return DeArrowThumbnailsAvailability.thumbnailSettings();
         }
     }
 
@@ -803,6 +820,10 @@ public final class DeArrowPatch {
                 // Thumbnail is a Short or a Storyboard image used for seekbar thumbnails (must not replace these).
                 return originalURL;
             }
+            if (!Settings.DEARROW_UNBLUR_THUMBNAILS.get() && decodedURL.isBlurred()) {
+                // YouTube blurs the thumbnail as sensitive content. The replacement would not be blurred.
+                return originalURL;
+            }
 
             String sanitizedReplacementURL;
             final boolean includeTracking;
@@ -1078,6 +1099,13 @@ public final class DeArrowPatch {
      */
     private static class DecodedThumbnailURL {
         private static final String YOUTUBE_THUMBNAIL_DOMAIN = "https://i.ytimg.com/";
+        /**
+         * Query parameter of the image options, a base64 encoded proto message.
+         */
+        private static final String IMAGE_OPTIONS_PARAMETER = "sqp";
+        private static final int IMAGE_OPTIONS_FIELD = 40734831;
+        private static final int IMAGE_EFFECTS_FIELD = 111432382;
+        private static final int IMAGE_BLUR_RADIUS_FIELD = 29;
 
         @Nullable
         static DecodedThumbnailURL decodeImageURL(String url) {
@@ -1125,6 +1153,29 @@ public final class DeArrowPatch {
             imageExtension = fullURL.substring(imageSizeEndIndex + 1, imageExtensionEndIndex);
             viewTrackingParameters = (imageExtensionEndIndex == fullURL.length())
                     ? "" : fullURL.substring(imageExtensionEndIndex);
+        }
+
+        /**
+         * YouTube blurs a thumbnail with the image options of the 'sqp' query parameter,
+         * which also has the size of the image and is signed with the 'rs' parameter.
+         * A blurred thumbnail has a blur radius in the options.
+         *
+         * @return If YouTube blurs the thumbnail, such as a sensitive search result.
+         */
+        boolean isBlurred() {
+            if (viewTrackingParameters.isEmpty()) {
+                return false;
+            }
+            String options = Uri.parse(sanitizedURL + viewTrackingParameters).getQueryParameter(IMAGE_OPTIONS_PARAMETER);
+            if (options == null) {
+                return false;
+            }
+            List<ProtoNode> message = ProtoNode.parse(Base64.decode(options, Base64.URL_SAFE));
+            if (message == null) {
+                return false;
+            }
+            return ProtoNode.field(ProtoNode.message(message, IMAGE_OPTIONS_FIELD, IMAGE_EFFECTS_FIELD),
+                    IMAGE_BLUR_RADIUS_FIELD) != null;
         }
 
         /**
