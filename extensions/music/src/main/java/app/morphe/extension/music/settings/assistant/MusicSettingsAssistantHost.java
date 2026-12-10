@@ -19,6 +19,7 @@ import app.morphe.extension.assistant.ActivitySettingsAssistantHost;
 import app.morphe.extension.assistant.BuiltInSetting;
 import app.morphe.extension.assistant.SettingsAssistant;
 import app.morphe.extension.music.settings.MusicActivityHook;
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
@@ -112,7 +113,8 @@ public final class MusicSettingsAssistantHost extends ActivitySettingsAssistantH
             }
             activity.startActivity(intent);
             activity.finish();
-        } catch (Exception ignored) {
+        } catch (Exception ex) {
+            Logger.printInfo(() -> "Could not open the YouTube Music settings page: " + page, ex);
         }
     }
 

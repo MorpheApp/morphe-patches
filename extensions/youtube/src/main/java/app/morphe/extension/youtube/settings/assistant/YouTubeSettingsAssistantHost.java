@@ -18,6 +18,7 @@ import java.util.Set;
 import app.morphe.extension.assistant.ActivitySettingsAssistantHost;
 import app.morphe.extension.assistant.BuiltInSetting;
 import app.morphe.extension.assistant.SettingsAssistant;
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
@@ -114,7 +115,8 @@ public final class YouTubeSettingsAssistantHost extends ActivitySettingsAssistan
             }
             activity.startActivity(intent);
             activity.finish();
-        } catch (Exception ignored) {
+        } catch (Exception ex) {
+            Logger.printInfo(() -> "Could not open the YouTube settings page: " + page, ex);
         }
     }
 

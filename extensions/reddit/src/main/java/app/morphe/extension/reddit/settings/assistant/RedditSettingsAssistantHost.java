@@ -30,6 +30,7 @@ import app.morphe.extension.assistant.SettingsAssistant;
 import app.morphe.extension.assistant.SettingsAssistantHost;
 import app.morphe.extension.reddit.settings.RedditActivityHook;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
@@ -165,7 +166,8 @@ public final class RedditSettingsAssistantHost implements SettingsAssistantHost 
             Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(target));
             intent.setPackage(activity.getPackageName());
             activity.startActivity(intent);
-        } catch (Exception ignored) {
+        } catch (Exception ex) {
+            Logger.printInfo(() -> "Could not open the Reddit settings page: " + target, ex);
         }
     }
 }
