@@ -8,6 +8,7 @@
 package app.morphe.extension.reddit.patches;
 
 import android.os.SystemClock;
+import android.util.LruCache;
 
 import androidx.annotation.Nullable;
 
@@ -19,11 +20,12 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.concurrent.ConcurrentHashMap;
 
 import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.reddit.utils.ComposeUtils;
+import app.morphe.extension.reddit.utils.ComposeUtils.MutableState;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import kotlin.jvm.functions.Function0;
@@ -88,6 +90,8 @@ public final class QuickButtonsPatch {
         @Nullable
         Function0<?> patch_getOnClick();
 
+        String patch_getContentDescription();
+
         /**
          * @return A button without a label, with the modifier of this button.
          */
@@ -137,6 +141,9 @@ public final class QuickButtonsPatch {
      * Added during patching to the click of the Repost and Share buttons of posts in the feeds.
      */
     public interface FeedPostClick {
+        @Nullable
+        String patch_getLinkId();
+
         /**
          * @return The result of the click, or null if the post menu cannot be opened.
          */
@@ -213,10 +220,30 @@ public final class QuickButtonsPatch {
     private static final PendingAction pendingPostDetailAction = new PendingAction();
 
     /**
-     * Clicks of the Repost and Share buttons of post pages.
+     * Clicks of the Repost and Share buttons of post pages, with the post ID when available.
      */
-    private static final Set<Function0<?>> postDetailClicks =
-            Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<>()));
+    private static final Map<Function0<?>, String> postDetailClickIds =
+            Collections.synchronizedMap(new WeakHashMap<>());
+
+    private static final int MAX_TRACKED_SAVED_POSTS = 512;
+    private static final String POST_ID_PREFIX = "t3_";
+
+    /**
+     * @param awaitingSnapshot If the state is from a save or unsave, and a post model
+     *                         with the same saved state was not seen since.
+     */
+    private record SavedPostState(boolean saved, boolean awaitingSnapshot) {}
+
+    /**
+     * Compose reads these states when drawing Save, so a saved-state update redraws the icon.
+     */
+    private static final LruCache<String, MutableState> savedPostStates =
+            new LruCache<>(MAX_TRACKED_SAVED_POSTS) {
+                @Override
+                protected MutableState create(String postId) {
+                    return (MutableState) ComposeUtils.newMutableState(null);
+                }
+            };
 
     /**
      * Followed state of posts changed on the post page, as {@link Link#getFollowed()} is not updated.
@@ -354,7 +381,7 @@ public final class QuickButtonsPatch {
      */
     private static boolean canOpenPostMenu(@Nullable Function0<?> onClick) {
         return onClick instanceof FeedPostClick
-                || (onClick != null && postDetailClicks.contains(onClick));
+                || (onClick != null && postDetailClickIds.containsKey(onClick));
     }
 
     @Nullable
@@ -385,6 +412,74 @@ public final class QuickButtonsPatch {
             Logger.printException(() -> "getIconName failure", ex);
             return null;
         }
+    }
+
+    /**
+     * Injection point. Save reflects the post's saved state. Other buttons use Reddit's current
+     * icon style.
+     */
+    public static boolean useFilledIcon(Object action, String iconName, Object iconStyle, Object filledStyle) {
+        try {
+            if (iconName.equals(QuickButton.SAVE.iconName)) {
+                Boolean saved = getSavedState(getQuickButtonClick(action));
+                if (saved != null) {
+                    return saved;
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "useFilledIcon failure", ex);
+        }
+        return iconStyle == filledStyle;
+    }
+
+    /**
+     * Injection point. Announces the action that activating the Save button will perform.
+     */
+    public static Object updateSaveDescription(Object action, String iconName) {
+        if (!iconName.equals(QuickButton.SAVE.iconName)) {
+            return action;
+        }
+
+        try {
+            QuickButtonClick click = getQuickButtonClick(action);
+            Boolean saved = getSavedState(click);
+            if (saved != null) {
+                ActionBarAction button = (ActionBarAction) action;
+                String description = ResourceUtils.getString(saved ? "action_unsave" : QuickButton.SAVE.labelName);
+                if (!description.equals(button.patch_getContentDescription())) {
+                    return button.patch_newAction(description, click);
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "updateSaveDescription failure", ex);
+        }
+        return action;
+    }
+
+    /**
+     * @return If the post of the click is saved, or null if the post is not known.
+     */
+    @Nullable
+    private static Boolean getSavedState(@Nullable QuickButtonClick click) {
+        String postId = click == null ? null : getPostId(click.target());
+        if (postId == null) {
+            return null;
+        }
+        MutableState state = savedPostStates.get(normalizePostId(postId));
+        return state.patch_getValue() instanceof SavedPostState saved && saved.saved();
+    }
+
+    @Nullable
+    private static String getPostId(Function0<?> target) {
+        String detailPostId = postDetailClickIds.get(target);
+        if (detailPostId != null) {
+            return detailPostId;
+        }
+        return target instanceof FeedPostClick feedClick ? feedClick.patch_getLinkId() : null;
+    }
+
+    private static String normalizePostId(String postId) {
+        return postId.startsWith(POST_ID_PREFIX) ? postId.substring(POST_ID_PREFIX.length()) : postId;
     }
 
     /**
@@ -514,23 +609,107 @@ public final class QuickButtonsPatch {
     /**
      * Injection point. Called before the action bar of a post page.
      */
-    public static void setPostDetailButtons(@Nullable Object repost, @Nullable Object share) {
+    public static void setPostDetailButtons(@Nullable Object repost, @Nullable Object share, @Nullable String postId) {
         if (!isEnabled()) {
             return;
         }
 
         try {
-            addPostDetailClick(repost);
-            addPostDetailClick(share);
+            addPostDetailClick(repost, postId);
+            addPostDetailClick(share, postId);
         } catch (Exception ex) {
             Logger.printException(() -> "setPostDetailButtons failure", ex);
         }
     }
 
-    private static void addPostDetailClick(@Nullable Object action) {
+    private static void addPostDetailClick(@Nullable Object action, @Nullable String postId) {
         Function0<?> onClick = getOnClick(action);
         if (onClick != null) {
-            postDetailClicks.add(onClick);
+            postDetailClickIds.put(onClick, postId);
+        }
+    }
+
+    /**
+     * Injection point. Publishes the saved flag from a feed or post detail model.
+     */
+    public static void onPostLink(@Nullable Link link) {
+        if (link == null || !hasSaveButton()) {
+            return;
+        }
+
+        try {
+            updateSavedPostState(link.getId(), link.getSaved(), false);
+        } catch (Exception ex) {
+            Logger.printException(() -> "onPostLink failure", ex);
+        }
+    }
+
+    /**
+     * Injection point. Keeps the secondary fetch of the full posts of post previews,
+     * as only the full posts have the saved state.
+     */
+    public static boolean isPostPreviewSecondaryFetchRemoved(boolean original) {
+        return original && !hasSaveButton();
+    }
+
+    /**
+     * Injection point. Publishes the saved state of the full posts fetched for a feed.
+     */
+    public static void onFeedPostLinks(List<?> posts) {
+        if (!hasSaveButton()) {
+            return;
+        }
+
+        try {
+            for (Object post : posts) {
+                if (post instanceof Link link) {
+                    updateSavedPostState(link.getId(), link.getSaved(), false);
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onFeedPostLinks failure", ex);
+        }
+    }
+
+    /**
+     * Injection point. Called after Reddit successfully saves or unsaves a post.
+     */
+    public static void onLinkSaveCompleted(String postId, boolean saved) {
+        if (!hasSaveButton()) {
+            return;
+        }
+
+        try {
+            updateSavedPostState(postId, saved, true);
+        } catch (Exception ex) {
+            Logger.printException(() -> "onLinkSaveCompleted failure", ex);
+        }
+    }
+
+    /**
+     * Injection point. Called when the active account changes, as saved states are per account.
+     */
+    public static void clearSavedPostStates() {
+        savedPostStates.evictAll();
+    }
+
+    private static boolean hasSaveButton() {
+        return Settings.QUICK_BUTTON_1.get() == QuickButton.SAVE
+                || Settings.QUICK_BUTTON_2.get() == QuickButton.SAVE;
+    }
+
+    private static void updateSavedPostState(@Nullable String postId, boolean saved, boolean fromMutation) {
+        if (postId == null) {
+            return;
+        }
+        MutableState state = savedPostStates.get(normalizePostId(postId));
+        synchronized (state) {
+            // A model created before a successful request can arrive after its completion.
+            if (!fromMutation && state.patch_getValue() instanceof SavedPostState previous
+                    && previous.awaitingSnapshot() && previous.saved() != saved) {
+                return;
+            }
+            state.patch_setValue(new SavedPostState(saved, fromMutation));
         }
     }
 
