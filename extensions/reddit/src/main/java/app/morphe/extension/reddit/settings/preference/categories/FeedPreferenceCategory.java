@@ -39,6 +39,7 @@ import app.morphe.extension.reddit.patches.ShowFlairsInHomeFeedPatch;
 import app.morphe.extension.reddit.patches.ShowPostTextInFeedPatch;
 import app.morphe.extension.reddit.patches.ShowViewCountPatch;
 import app.morphe.extension.reddit.patches.SnapFeedScrollPatch;
+import app.morphe.extension.reddit.patches.SubredditFiltersPatch;
 import app.morphe.extension.reddit.patches.TabletGridFeedPatch;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
@@ -84,6 +85,7 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
                 ContentTypeFilterPatch.isPatchIncluded() ||
                 FlairFiltersPatch.isPatchIncluded() ||
                 KeywordFiltersPatch.isPatchIncluded() ||
+                SubredditFiltersPatch.isPatchIncluded() ||
                 HideAskButtonPatch.isPatchIncluded() ||
                 HidePeopleAlsoSearchForSectionPatch.isPatchIncluded() ||
                 HideAnswersPreviewPatch.isPatchIncluded();
@@ -333,6 +335,10 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
 
         if (KeywordFiltersPatch.isPatchIncluded()) {
             group.addPreference(new RegexFiltersPreference(context, Settings.KEYWORD_FILTERS));
+        }
+
+        if (SubredditFiltersPatch.isPatchIncluded()) {
+            group.addPreference(new RegexFiltersPreference(context, Settings.SUBREDDIT_FILTERS));
         }
     }
 
