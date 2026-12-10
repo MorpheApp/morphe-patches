@@ -590,13 +590,6 @@ internal object HomeTabBarOwnHeightFingerprint : Fingerprint(
     )
 )
 
-internal object NewRoundedCornerShapeFingerprint : Fingerprint(
-    definingClass = "Lapp/morphe/extension/reddit/patches/GlassNavigationBarTopTabs;",
-    name = "newRoundedCornerShape",
-    returnType = "Ljava/lang/Object;",
-    parameters = listOf("F")
-)
-
 /**
  * Button in the bottom navigation bar. Its parameters start with
  * (L, Function0, String, Z selected, Modifier) in all versions, and the later ones differ.
@@ -768,23 +761,6 @@ internal object RowMeasurePolicyConstructorFingerprint : Fingerprint(
     classFingerprint = RowMeasurePolicyToStringFingerprint,
     name = "<init>",
     parameters = listOf("L", "L")
-)
-
-private object VerticalAlignmentToStringFingerprint : Fingerprint(
-    name = "toString",
-    returnType = "Ljava/lang/String;",
-    filters = listOf(
-        string("Vertical(bias=", comparison = StringComparisonType.STARTS_WITH)
-    )
-)
-
-/**
- * Compose BiasAlignment.Vertical(bias).
- */
-internal object VerticalAlignmentConstructorFingerprint : Fingerprint(
-    classFingerprint = VerticalAlignmentToStringFingerprint,
-    name = "<init>",
-    parameters = listOf("F")
 )
 
 internal object IsLabelBesideIconSupportedFingerprint : Fingerprint(

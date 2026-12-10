@@ -404,7 +404,7 @@ public final class GlassNavigationBarTopTabs {
 
         try {
             if (tabShape == null) {
-                tabShape = newRoundedCornerShape(TAB_CORNER_RADIUS_DP);
+                tabShape = ComposeUtils.newRoundedCornerShape(TAB_CORNER_RADIUS_DP);
             }
 
             return modifier.patch_clip(tabShape);
@@ -474,15 +474,6 @@ public final class GlassNavigationBarTopTabs {
         }
 
         return modifier;
-    }
-
-    /**
-     * RoundedCornerShape(dp).
-     */
-    @SuppressWarnings("SameReturnValue")
-    @Nullable
-    public static Object newRoundedCornerShape(float dp) {
-        return null; // Modified during patching.
     }
 
     private static long packSp(float value) {

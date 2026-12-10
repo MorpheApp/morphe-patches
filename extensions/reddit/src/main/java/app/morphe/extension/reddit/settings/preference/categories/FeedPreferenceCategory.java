@@ -35,6 +35,7 @@ import app.morphe.extension.reddit.patches.HideVideosForYouShelfPatch;
 import app.morphe.extension.reddit.patches.HomeFeedTabsPatch;
 import app.morphe.extension.reddit.patches.KeepFeedPositionPatch;
 import app.morphe.extension.reddit.patches.KeywordFiltersPatch;
+import app.morphe.extension.reddit.patches.RoundedPostCardsPatch;
 import app.morphe.extension.reddit.patches.ShowFlairsInHomeFeedPatch;
 import app.morphe.extension.reddit.patches.ShowPostTextInFeedPatch;
 import app.morphe.extension.reddit.patches.ShowViewCountPatch;
@@ -69,6 +70,7 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
                 SnapFeedScrollPatch.isPatchIncluded() ||
                 TabletGridFeedPatch.isPatchIncluded() ||
                 FullWidthFeedMediaPatch.isPatchIncluded() ||
+                RoundedPostCardsPatch.isPatchIncluded() ||
                 CollapsedHeadersPatch.isPatchIncluded() ||
                 FeedMediaMaxHeightPatch.isPatchIncluded() ||
                 ShowViewCountPatch.isPatchIncluded() ||
@@ -205,6 +207,39 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
                     context,
                     Settings.FULL_WIDTH_FEED_MEDIA
             ));
+        }
+
+        if (RoundedPostCardsPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.FEED_CARDS
+            ));
+            addIndentedPreference(group, new SeekBarSettingPreference(
+                    context,
+                    Settings.FEED_CARDS_CORNER
+            ));
+            addIndentedPreference(group, new SeekBarSettingPreference(
+                    context,
+                    Settings.FEED_CARDS_SPACING
+            ));
+            addIndentedPreference(group, new BooleanSettingPreference(
+                    context,
+                    Settings.FEED_CARDS_STACKED
+            ));
+            addIndentedPreference(group, new SeekBarSettingPreference(
+                    context,
+                    Settings.FEED_CARDS_STACK_COUNT
+            ));
+            addIndentedPreference(group, new SeekBarSettingPreference(
+                    context,
+                    Settings.FEED_CARDS_STACK_DIM_AMOUNT
+            ));
+            if (RoundedPostCardsPatch.isStackBlurSupported()) {
+                addIndentedPreference(group, new SeekBarSettingPreference(
+                        context,
+                        Settings.FEED_CARDS_STACK_BLUR_AMOUNT
+                ));
+            }
         }
 
         if (CollapsedHeadersPatch.isPatchIncluded()) {
