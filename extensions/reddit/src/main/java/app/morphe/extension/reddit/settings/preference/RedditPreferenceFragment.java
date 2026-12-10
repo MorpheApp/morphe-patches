@@ -72,6 +72,7 @@ public class RedditPreferenceFragment extends AbstractPreferenceFragment
         setPreferenceScreen(preferenceScreen);
 
         // About is at the top, like the YouTube and YouTube Music settings.
+        // The search bar has an About button instead.
         MorpheAboutPreference.showVancedAsPastContributor(false);
         if (!SharedSettings.SETTINGS_SEARCH_BAR.get()) {
             Preference about = new MorpheAboutPreference(context);

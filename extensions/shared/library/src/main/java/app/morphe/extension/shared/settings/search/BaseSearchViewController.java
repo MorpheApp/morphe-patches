@@ -68,6 +68,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.SettingsNamePatch;
 import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.Setting;
+import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.preference.NewIndicatorSpan;
 import app.morphe.extension.shared.settings.preference.NoTitlePreferenceCategory;
@@ -116,6 +117,12 @@ public abstract class BaseSearchViewController {
     protected final SearchHistoryManager searchHistoryManager;
     protected SearchView searchView;
     protected EditText searchEditText;
+
+    /**
+     * If the search field is shown in place of the title, with Language and About buttons,
+     * instead of a search button. Read once, so a changed setting does not apply to open settings.
+     */
+    private final boolean wideSearchBar = SharedSettings.SETTINGS_SEARCH_BAR.get();
 
     /**
      * The query the result rows highlight, or null when nothing is being searched.
@@ -189,7 +196,7 @@ public abstract class BaseSearchViewController {
         setupToolbarMenu();
         setupListeners();
 
-        if (useWideSearchBar()) {
+        if (wideSearchBar) {
             showIdleSearchBar();
         }
     }
@@ -206,17 +213,21 @@ public abstract class BaseSearchViewController {
         searchEditText.setImeOptions(searchEditText.getImeOptions() | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
 
         // Set background and query hint.
-        searchViewBorder = new AiSearchBorderDrawable(createBackgroundDrawable());
+        GradientDrawable background = new GradientDrawable();
+        background.setShape(GradientDrawable.RECTANGLE);
+        background.setCornerRadius(Dim.dp28);
+        background.setColor(getSearchFieldColor());
+        searchViewBorder = new AiSearchBorderDrawable(background);
         searchView.setBackground(searchViewBorder);
         searchView.setQueryHint(str("morphe_settings_search_hint"));
 
         // Set text size.
         searchEditText.setTextSize(16);
 
-        if (useWideSearchBar()) {
+        if (wideSearchBar) {
             // A search icon at the start, like the search bar of YouTube.
             // The icon of the search view itself is not shown with a search view that is never iconified.
-            setSearchFieldIcon(getSearchIconDrawable());
+            setSearchFieldIcon(createSearchIcon());
             searchEditText.setCompoundDrawablePadding(Dim.dp8);
         }
 
@@ -320,13 +331,18 @@ public abstract class BaseSearchViewController {
                         openSearch();
                     }
                 });
+        searchMenuItem.getIcon().setTint(getIconColor());
 
-        if (showLanguageAndAboutButtons()) {
-            otherMenuItems.add(ToolbarButtons.addToolbarButton(toolbar,
-                    "morphe_settings_language", str("morphe_language_title"), this::showLanguageDialog));
-            otherMenuItems.add(ToolbarButtons.addToolbarButton(toolbar,
+        if (wideSearchBar) {
+            MenuItem language = ToolbarButtons.addToolbarButton(toolbar,
+                    "morphe_settings_language", str("morphe_language_title"), this::showLanguageDialog);
+            MenuItem about = ToolbarButtons.addToolbarButton(toolbar,
                     getAboutIconName(), getAboutIconBoldName(),
-                    str("morphe_about_screen_title"), this::showAboutDialog));
+                    str("morphe_about_screen_title"), this::showAboutDialog);
+            language.getIcon().setTint(getIconColor());
+            about.getIcon().setTint(getIconColor());
+            otherMenuItems.add(language);
+            otherMenuItems.add(about);
         }
     }
 
@@ -342,22 +358,22 @@ public abstract class BaseSearchViewController {
         Drawable icon;
         if (aiSearchOn) {
             if (aiSearchIcon == null) {
-                aiSearchIcon = new AiSearchIconDrawable(getSearchIconDrawable());
+                aiSearchIcon = new AiSearchIconDrawable(createSearchIcon());
             }
             icon = aiSearchIcon;
         } else {
             stopSearchIconAnimation();
-            icon = getSearchIconDrawable();
+            icon = createSearchIcon();
         }
 
-        if (useWideSearchBar()) {
+        if (wideSearchBar) {
             setSearchFieldIcon(icon);
         } else {
             searchMenuItem.setIcon(icon);
         }
 
         if (aiSearchOn && animate && !isSearchActive && !searchAssistant.isGuideDismissed()) {
-            if (useWideSearchBar()) {
+            if (wideSearchBar) {
                 searchViewBorder.startSpin();
             } else {
                 aiSearchIcon.startPulse();
@@ -371,6 +387,15 @@ public abstract class BaseSearchViewController {
     private void setSearchFieldIcon(Drawable icon) {
         icon.setBounds(0, 0, Dim.dp20, Dim.dp20);
         searchEditText.setCompoundDrawablesRelative(icon, null, null, null);
+    }
+
+    /**
+     * @return The search icon of the toolbar and the search field, in the icon color.
+     */
+    private Drawable createSearchIcon() {
+        Drawable icon = getSearchIconDrawable();
+        icon.setTint(getIconColor());
+        return icon;
     }
 
     private boolean isAiSearchOn() {
@@ -393,10 +418,22 @@ public abstract class BaseSearchViewController {
     }
 
     /**
-     * @return If the main screen shows the search field in place of the title, instead of a search button.
+     * Called from the constructor of this class, so it must not use fields of the subclass.
+     *
+     * @return Color of the toolbar icons and of the search icon in the search field.
      */
-    protected boolean useWideSearchBar() {
-        return false;
+    protected int getIconColor() {
+        return ThemeUtils.getAppForegroundColor();
+    }
+
+    /**
+     * Called from the constructor of this class, so it must not use fields of the subclass.
+     *
+     * @return Fill color of the search field.
+     */
+    protected int getSearchFieldColor() {
+        return Utils.adjustColorBrightness(ThemeUtils.getDialogBackgroundColor(),
+                Utils.isDarkModeEnabled() ? 1.11f : 0.95f);
     }
 
     /**
@@ -437,26 +474,14 @@ public abstract class BaseSearchViewController {
     }
 
     /**
-     * @return If the toolbar has buttons to change the Morphe language and to show the About dialog.
-     *         The app must include the icon of the About button.
-     */
-    protected boolean showLanguageAndAboutButtons() {
-        return false;
-    }
-
-    /**
      * @return Drawable name of the About button icon.
      */
-    protected String getAboutIconName() {
-        return ToolbarButtons.APP_INFO_ICON;
-    }
+    protected abstract String getAboutIconName();
 
     /**
      * @return Drawable name of the About button icon used with bold icons.
      */
-    protected String getAboutIconBoldName() {
-        return ToolbarButtons.APP_INFO_ICON_BOLD;
-    }
+    protected abstract String getAboutIconBoldName();
 
     private void showLanguageDialog() {
         try {
@@ -812,7 +837,7 @@ public abstract class BaseSearchViewController {
      */
     protected void openSearch() {
         isSearchActive = true;
-        if (useWideSearchBar()) {
+        if (wideSearchBar) {
             searchEditText.setFocusableInTouchMode(true);
             searchView.setQueryHint(str("morphe_settings_search_hint"));
             searchEditText.setContentDescription(null);
@@ -885,7 +910,7 @@ public abstract class BaseSearchViewController {
 
         searchResultsAdapter.notifyDataSetChanged();
 
-        if (useWideSearchBar()) {
+        if (wideSearchBar) {
             searchView.clearFocus();
             showIdleSearchBar();
         }
@@ -948,18 +973,6 @@ public abstract class BaseSearchViewController {
     @Nullable
     public Pattern getCurrentQueryPattern() {
         return currentQueryPattern;
-    }
-
-    /**
-     * Creates a rounded background drawable for the main search view.
-     */
-    protected static GradientDrawable createBackgroundDrawable() {
-        GradientDrawable background = new GradientDrawable();
-        background.setShape(GradientDrawable.RECTANGLE);
-        background.setCornerRadius(Dim.dp28);
-        background.setColor(Utils.adjustColorBrightness(ThemeUtils.getDialogBackgroundColor(),
-                Utils.isDarkModeEnabled() ? 1.11f : 0.95f));
-        return background;
     }
 
     /**
