@@ -9,7 +9,6 @@
 package app.morphe.extension.youtube.patches.captions;
 
 import android.content.Context;
-import android.graphics.Color;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;

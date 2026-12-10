@@ -112,7 +112,8 @@ public class CaptionAppearanceStyleTest {
         assertEquals(8, BilingualCaptionAppearance.gapPixels(-1, 2f, 8));
         assertEquals(64, BilingualCaptionAppearance.gapPixels(99, 2f, 8));
     }
-    @Test public void explicitMorpheFieldsWinOverInheritedAndroidValues() {
+
+    @Test public void explicitMorpheFieldsWinOverInheritedValues() {
         var primary = CaptionAppearanceStyle.DEFAULT.with(TEXT_COLOR, 3).with(LINE_COLOR, 5)
                 .with(WINDOW_OPACITY, 5).with(FONT, 2).with(SHADOW, CaptionAppearanceStyle.NONE);
         assertEquals(0x8000FFFF, primary.foregroundColor(0x80FFFF00));

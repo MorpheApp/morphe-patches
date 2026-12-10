@@ -213,7 +213,15 @@ public final class CaptionAppearanceStyle {
     }
 
     static int resolveColor(int inherited, int rgb, int alphaStep) {
-        int color = rgb == INHERIT ? (inherited == 0x000000FF && alphaStep > 0 ? 0 : inherited & 0xFFFFFF) : COLORS[rgb];
+        int color;
+        if (rgb != INHERIT) {
+            color = COLORS[rgb];
+        } else if (inherited == CaptionBaseStyle.windowColor() && alphaStep > 0) {
+            // The base window is transparent blue. Raising its opacity must not reveal the blue.
+            color = 0;
+        } else {
+            color = inherited & 0xFFFFFF;
+        }
         int alpha = alphaStep == INHERIT ? inherited >>> 24 : (alphaStep * 255 + 5) / 10;
         return color | (alpha << 24);
     }

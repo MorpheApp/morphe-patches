@@ -10,16 +10,25 @@ package app.morphe.extension.youtube.patches.captions;
 
 import android.graphics.Typeface;
 
-/** App-local equivalent of Android's unspecified caption preset, independent of the actual system profile. */
+import androidx.annotation.Nullable;
+
+/**
+ * Fixed caption defaults that replace the Android caption preferences in the native presenters.
+ * They match Android's default preset, so the Morphe appearance settings are the only user styling.
+ */
+@SuppressWarnings("unused")
 public final class CaptionBaseStyle {
     private CaptionBaseStyle() {}
+
     public static int foregroundColor() { return 0xFFFFFFFF; }
     public static int backgroundColor() { return 0xFF000000; }
+    /** Android's "no window" color: fully transparent blue. */
     public static int windowColor() { return 0x000000FF; }
     public static int edgeColor() { return 0xFF000000; }
     public static int edgeType() { return 0; }
-    // Preserve native YouTube's own fallback (including its alternate presenter opacity).
+    /** False keeps the native fallback background, including the alternate presenter opacity. */
     public static boolean hasBackgroundColor() { return false; }
+    @Nullable
     public static Typeface typeface() { return null; }
     public static float fontScale() { return 1f; }
 }

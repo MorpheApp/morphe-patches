@@ -11,7 +11,6 @@ package app.morphe.extension.youtube.patches.captions;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.Paint;
 import android.os.Build;
 import android.text.Layout;
@@ -369,7 +368,7 @@ public final class DualCaptionOverlay extends LinearLayout {
             boolean foregroundChanged = paint.getColor() != CaptionBaseStyle.foregroundColor();
             boolean lineBackgroundChanged = background.getColor() != backgroundColor;
             boolean visualChanged = CaptionViewportPolicy.dualPartNeedsInvalidate(textChanged, metricsChanged,
-                    appearanceChanged, false, foregroundChanged, lineBackgroundChanged);
+                    appearanceChanged, foregroundChanged, lineBackgroundChanged);
             boolean layoutChanged = CaptionViewportPolicy.dualPartNeedsLayout(reset, metricsChanged, appearanceChanged,
                     textChanged, pendingChanged, layout == null);
             if (reset || metricsChanged) slotHeight = 0;

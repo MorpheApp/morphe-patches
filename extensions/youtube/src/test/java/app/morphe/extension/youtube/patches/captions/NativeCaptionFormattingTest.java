@@ -290,7 +290,6 @@ public class NativeCaptionFormattingTest {
 
         assertEquals(0x7F000000, resolveWindowFill(visible, 0x44556677));
         assertEquals(0x00000000, resolveWindowFill(faded, 0x44556677));
-
         assertFalse(canReuseCue(true, showing(before), after));
         assertFalse(canReuseCue(true, showing(after), before));
         for (int type = 2; type <= 7; type++) {
@@ -602,6 +601,7 @@ public class NativeCaptionFormattingTest {
         }
         return attrs;
     }
+
     @Test public void explicitMorpheForegroundKeepsTransparentSourceGlyphs() {
         var color = CaptionAppearanceStyle.DEFAULT.with(CaptionAppearanceStyle.Field.TEXT_COLOR, 3);
         var opacity = CaptionAppearanceStyle.DEFAULT.with(CaptionAppearanceStyle.Field.TEXT_OPACITY, 10);

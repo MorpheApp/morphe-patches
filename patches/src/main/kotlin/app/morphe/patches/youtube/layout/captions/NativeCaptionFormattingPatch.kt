@@ -324,52 +324,83 @@ internal fun installNativeCaptionFormatting() {
     setExtensionIsPatchIncluded(EXTENSION_APPEARANCE_STYLE_CLASS)
 }
 
-/** Capture the native baseline before it enters any presenter, including style-change callbacks. */
+private const val CAPTION_BASE_STYLE_CLASS = "Lapp/morphe/extension/youtube/patches/captions/CaptionBaseStyle;"
+private const val PLATFORM_CAPTION_STYLE = "Landroid/view/accessibility/CaptioningManager\$CaptionStyle;"
+
+/**
+ * Replaces every read of the Android caption preferences with fixed app defaults, so the Morphe
+ * appearance settings are the only user styling. Covers the initial style and style-change callbacks.
+ */
 private fun hookIndependentCaptionDefaults() {
-    val base = "Lapp/morphe/extension/youtube/patches/captions/CaptionBaseStyle;"
-    val platformStyle = "Landroid/view/accessibility/CaptioningManager\$CaptionStyle;"
-    val manager = "Landroid/view/accessibility/CaptioningManager;"
-    val fields = setOf("foregroundColor", "backgroundColor", "windowColor", "edgeType", "edgeColor")
-    val adapter = Fingerprint(name = "<init>", filters = listOf(
-        fieldAccess(smali = "$platformStyle->foregroundColor:I"),
-    )).matchAll().filter { it.method.parameterTypes.any { type -> type.toString() == platformStyle } }
-    check(adapter.isNotEmpty()) { "Native caption style adapter not found" }
-    adapter.forEach { match ->
+    val styleFields = setOf("foregroundColor", "backgroundColor", "windowColor", "edgeType", "edgeColor")
+    val adapters = Fingerprint(
+        name = "<init>",
+        filters = listOf(fieldAccess(smali = "$PLATFORM_CAPTION_STYLE->foregroundColor:I")),
+    ).matchAll().filter { match ->
+        match.method.parameterTypes.any { it.toString() == PLATFORM_CAPTION_STYLE }
+    }
+    check(adapters.isNotEmpty()) { "Native caption style adapter not found" }
+
+    adapters.forEach { match ->
         val method = match.method
-        val reads = method.implementation!!.instructions.mapIndexedNotNull { index, insn ->
-            val ref = (insn as? ReferenceInstruction)?.reference as? FieldReference
-            if (insn.opcode == Opcode.IGET && ref?.definingClass == platformStyle && ref.name in fields)
-                Triple(index, (insn as TwoRegisterInstruction).registerA, ref.name) else null
+        val replaced = mutableSetOf<String>()
+        method.implementation!!.instructions.withIndex().reversed().forEach { (index, instruction) ->
+            val reference = (instruction as? ReferenceInstruction)?.reference
+            if (reference is FieldReference && instruction.opcode == Opcode.IGET
+                && reference.definingClass == PLATFORM_CAPTION_STYLE && reference.name in styleFields
+            ) {
+                val register = (instruction as TwoRegisterInstruction).registerA
+                method.replaceInstruction(index, "invoke-static {}, $CAPTION_BASE_STYLE_CLASS->${reference.name}()I")
+                method.addInstruction(index + 1, "move-result v$register")
+                replaced += reference.name
+            } else if (reference is MethodReference && reference.definingClass == PLATFORM_CAPTION_STYLE
+                && reference.name == "hasBackgroundColor"
+            ) {
+                method.replaceInstruction(index, "invoke-static {}, $CAPTION_BASE_STYLE_CLASS->hasBackgroundColor()Z")
+            }
         }
-        check(reads.map { it.third }.toSet() == fields) { "Incomplete native caption style adapter" }
-        val backgroundChecks = method.implementation!!.instructions.mapIndexedNotNull { index, insn ->
-            val ref = (insn as? ReferenceInstruction)?.reference as? MethodReference
-            index.takeIf { ref?.definingClass == platformStyle && ref.name == "hasBackgroundColor" }
-        }
-        val edits = reads.map { (index, register, field) -> index to "invoke-static {}, $base->$field()I\nmove-result v$register" } +
-                backgroundChecks.map { it to "invoke-static {}, $base->hasBackgroundColor()Z" }
-        edits.sortedByDescending { it.first }.forEach { (index, code) ->
-            method.replaceInstruction(index, code.substringBefore('\n'))
-            if ('\n' in code) method.addInstruction(index + 1, code.substringAfter('\n'))
-        }
+        check(replaced == styleFields) { "Incomplete native caption style adapter: $replaced" }
     }
-    val typeface = Fingerprint(filters = listOf(methodCall(smali = "$platformStyle->getTypeface()Landroid/graphics/Typeface;")))
-        .matchAll().filter { !it.method.definingClass.startsWith("Lapp/morphe/") }
-    check(typeface.isNotEmpty()) { "Native caption typeface reader not found" }
-    typeface.forEach { match ->
-        match.method.replaceInstruction(match.instructionMatches.single().index,
-            "invoke-static {}, $base->typeface()Landroid/graphics/Typeface;")
+
+    replaceNativeCaptionCalls(
+        "$PLATFORM_CAPTION_STYLE->getTypeface()Landroid/graphics/Typeface;",
+        "typeface()Landroid/graphics/Typeface;",
+    )
+    replaceNativeCaptionCalls(
+        "Landroid/view/accessibility/CaptioningManager;->getFontScale()F",
+        "fontScale()F",
+    )
+
+    // A system font-scale change must not bring back the Android scale.
+    Fingerprint(
+        name = "onFontScaleChanged",
+        parameters = listOf("F"),
+        superclass = "Landroid/view/accessibility/CaptioningManager\$CaptioningChangeListener;",
+    ).matchAll().forEach { match ->
+        match.method.addInstructions(
+            0,
+            """
+                invoke-static {}, $CAPTION_BASE_STYLE_CLASS->fontScale()F
+                move-result p1
+            """
+        )
     }
-    val scale = Fingerprint(filters = listOf(methodCall(smali = "$manager->getFontScale()F")))
-        .matchAll().filter { !it.method.definingClass.startsWith("Lapp/morphe/") }
-    check(scale.isNotEmpty()) { "Native caption scale reader not found" }
-    scale.forEach { match ->
-        match.method.replaceInstruction(match.instructionMatches.single().index, "invoke-static {}, $base->fontScale()F")
-    }
-    val listeners = Fingerprint(name = "onFontScaleChanged", parameters = listOf("F"),
-        superclass = "Landroid/view/accessibility/CaptioningManager\$CaptioningChangeListener;").matchAll()
-    listeners.forEach { match ->
-        match.method.addInstructions(0, "invoke-static {}, $base->fontScale()F\nmove-result p1")
+}
+
+/** Replaces every call to [platformCall] in app code with the [CAPTION_BASE_STYLE_CLASS] default. */
+private fun replaceNativeCaptionCalls(platformCall: String, baseMethod: String) {
+    val callers = Fingerprint(filters = listOf(methodCall(smali = platformCall))).matchAll()
+        .filterNot { it.classDef.type.startsWith("Lapp/morphe/") }
+    check(callers.isNotEmpty()) { "No native caller of $platformCall" }
+    callers.forEach { match ->
+        val method = match.method
+        // A method can read the same preference more than once.
+        method.implementation!!.instructions.withIndex()
+            .filter { (_, instruction) -> (instruction as? ReferenceInstruction)?.reference?.toString() == platformCall }
+            .reversed()
+            .forEach { (index, _) ->
+                method.replaceInstruction(index, "invoke-static {}, $CAPTION_BASE_STYLE_CLASS->$baseMethod")
+            }
     }
 }
 
