@@ -57,8 +57,10 @@ import app.morphe.patches.youtube.misc.playservice.is_21_06_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_08_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_35_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_41_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_44_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_45_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_46_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -602,7 +604,7 @@ val themePatch = baseThemePatch(
         // The app colors its own text and icons with a value, so every place that hands one
         // over is given the color of the selected theme instead.
         FOREGROUND_COLOR_CALLS.forEach { (filter, colorPosition) ->
-            filter.matchAllMethodIndicesForEach(requireMatches = false) { index ->
+            filter.matchAllMethodIndicesForEach { index ->
                 val colorRegister = getInstruction(index).registersUsed[colorPosition]
 
                 // The color can be in a parameter register above v15,
@@ -638,7 +640,7 @@ val themePatch = baseThemePatch(
             name = "<init>",
             parameters = listOf("[[I", "[I"),
             returnType = "V"
-        ).matchAllMethodIndicesForEach(requireMatches = false) { index ->
+        ).matchAllMethodIndicesForEach { index ->
             val colorsRegister = getInstruction(index).registersUsed[2]
 
             addInstruction(
@@ -711,19 +713,23 @@ val themePatch = baseThemePatch(
         if (is_21_35_or_greater) {
             val transparentTopBar = "$EXTENSION_CLASS->useTransparentTopBar(Z)Z"
             // The header of a page, such as the one of a channel, gets the background of the theme
-            // only while the page transition flag is off. The channel flag (21.41+) is not found in older targets.
-            listOf(
-                PageTransitionTopBarBackgroundFeatureFlagFingerprint,
-                ChannelHeaderBelowTopBarFeatureFlagFingerprint
-            ).forEach { fingerprint ->
-                fingerprint.matchAllMethodIndicesForEach(requireMatches = false) { index ->
+            // only while the page transition flag is off.
+            val headerFlagFingerprints = buildList {
+                add(PageTransitionTopBarBackgroundFeatureFlagFingerprint)
+                if (is_21_41_or_greater)
+                    add(ChannelHeaderBelowTopBarFeatureFlagFingerprint)
+            }
+            headerFlagFingerprints.forEach { fingerprint ->
+                fingerprint.matchAllMethodIndicesForEach { index ->
                     insertLiteralOverride(index, transparentTopBar)
                 }
             }
 
             // The tabs bar of a page is left without a background while the transparent top bar is on.
-            TabsBarTransparentTopBarFeatureFlagFingerprint.matchOrNull()?.let {
-                it.method.insertLiteralOverride(it.instructionMatches.last().index, transparentTopBar)
+            if (is_21_46_or_greater) {
+                TabsBarTransparentTopBarFeatureFlagFingerprint.let {
+                    it.method.insertLiteralOverride(it.instructionMatches.last().index, transparentTopBar)
+                }
             }
         }
 

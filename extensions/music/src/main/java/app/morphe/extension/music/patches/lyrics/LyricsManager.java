@@ -15,7 +15,6 @@ import android.media.session.PlaybackState;
 import android.net.Uri;
 import android.os.SystemClock;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
@@ -117,7 +116,6 @@ public final class LyricsManager {
 
     private volatile boolean sectionDetecting;
 
-    @NonNull
     private String currentVideoId = "";
 
     /** Metadata of the current track, kept so it can be read again as the song of an album. */
@@ -230,7 +228,7 @@ public final class LyricsManager {
                 MetadataCleaner.resolveSettingBlocking(
                         Settings.LYRICS_WORD_CLOUD_STOPWORDS.get());
                 LyricsEmbeddingIndex.prepare(Utils.getContext(),
-                        () -> reloadAfterSettingsChange());
+                        this::reloadAfterSettingsChange);
             }
         });
     }
@@ -238,7 +236,8 @@ public final class LyricsManager {
     private static void runContained(Runnable body) {
         try {
             body.run();
-        } catch (Throwable ignored) {
+        } catch (Throwable ex) {
+            Logger.printDebug(() -> "runContained failure: " + ex);
         }
     }
 
@@ -256,7 +255,7 @@ public final class LyricsManager {
     }
 
     @Nullable
-    public static Uri parseMediaUri(@NonNull MediaMetadata metadata) {
+    public static Uri parseMediaUri(MediaMetadata metadata) {
         String uri = metadata.getString(MediaMetadata.METADATA_KEY_MEDIA_URI);
         return (uri != null) ? Uri.parse(uri) : null;
     }
@@ -285,11 +284,6 @@ public final class LyricsManager {
             if (!future.isDone()) future.cancel(true);
             activeFetches.remove(future);
         }
-    }
-
-    /** Test seam. */
-    private static long correctSmoothEstimate(long currentSmoothMs, long reportedPositionMs) {
-        return PlaybackClock.correctSmoothEstimate(currentSmoothMs, reportedPositionMs);
     }
 
     /** Test seam. */
@@ -961,7 +955,8 @@ public final class LyricsManager {
         Lyrics prepared;
         try {
             prepared = prepareForDisplay(embedded);
-        } catch (Throwable ignored) {
+        } catch (Throwable ex) {
+            Logger.printDebug(() -> "refreshEmbeddedLyrics failure: " + ex);
             prepared = embedded;
         }
         if (!shouldRefreshLocal(current, prepared)) {
@@ -1182,7 +1177,8 @@ public final class LyricsManager {
         Lyrics preferred;
         try {
             preferred = prepareForDisplay(raw);
-        } catch (Throwable ignored) {
+        } catch (Throwable ex) {
+            Logger.printDebug(() -> "applyRememberedPreference failure: " + ex);
             rememberPreferenceDisarmed();
             return false;
         }
@@ -1269,7 +1265,7 @@ public final class LyricsManager {
         }
     }
 
-    /** By the candidate queue's own comparison, so a re-serialised copy still counts as the same. */
+    /** By the candidate queue's own comparison, so a re-serialized copy still counts as the same. */
     private boolean isStillShowing(@Nullable Lyrics lyrics) {
         final Lyrics shown = currentLyrics;
         if (shown == null || lyrics == null) {
@@ -1293,7 +1289,8 @@ public final class LyricsManager {
         final Lyrics display;
         try {
             display = prepareForDisplay(injected);
-        } catch (Throwable ignored) {
+        } catch (Throwable ex) {
+            Logger.printDebug(() -> "publishPreferred failure: " + ex);
             return;
         }
         if (display == null || display == Lyrics.NOT_FOUND || display.isEmpty()) {
@@ -1797,7 +1794,8 @@ public final class LyricsManager {
         while ((extra = cs.poll()) != null) {
             try {
                 fillDisplay.accept(extra.get(), collected, false);
-            } catch (Exception ignored) {
+            } catch (Exception ex) {
+                Logger.printDebug(() -> "fillQueueInBackground failure", ex);
             }
         }
         finishFetches(futures);
@@ -2188,7 +2186,8 @@ public final class LyricsManager {
         Lyrics display;
         try {
             display = prepareForDisplay(lyrics);
-        } catch (Throwable ignored) {
+        } catch (Throwable ex) {
+            Logger.printDebug(() -> "publishFromLookup failure: " + ex);
             display = lyrics;
         }
         final Lyrics raw = lyrics;
@@ -2241,7 +2240,8 @@ public final class LyricsManager {
     private void publish(int id, Lyrics raw, Lyrics prepared) {
         try {
             publishPrepared(id, raw, prepared);
-        } catch (Throwable ignored) {
+        } catch (Throwable ex) {
+            Logger.printDebug(() -> "publish failure: " + ex);
             if (id == requestId.get()) {
                 Lyrics current = currentLyrics;
                 if (current != null && !current.isEmpty()) {
@@ -2304,7 +2304,7 @@ public final class LyricsManager {
      * it like a stored segment - the lyrics skip it - until {@link #clearDialogSegment()}
      * runs when the dialog leaves. Called again on every A-B change of that dialog.
      */
-    public void setDialogSegment(@NonNull String videoId, long startMs, long endMs) {
+    public void setDialogSegment(String videoId, long startMs, long endMs) {
         if (endMs <= startMs) {
             clearDialogSegment();
             return;
@@ -2319,7 +2319,7 @@ public final class LyricsManager {
         dialogPreviewVideoId = null;
     }
 
-    public void clearDialogSegment(@NonNull String videoId, long startMs, long endMs) {
+    public void clearDialogSegment(String videoId, long startMs, long endMs) {
         final SkipSegments.Seg seg = dialogPreviewSeg;
         if (seg != null && videoId.equals(dialogPreviewVideoId)
                 && seg.startMs() == startMs && seg.endMs() == endMs) {
@@ -2458,7 +2458,6 @@ public final class LyricsManager {
         return restored != null ? restored : lyrics;
     }
 
-    @NonNull
     static StringBuilder getSb(Lyrics lyrics, boolean splitBackground) {
         List<LyricsLine> lines = lyrics.lines();
         StringBuilder sb = new StringBuilder(lyrics.providerName())
@@ -2561,7 +2560,7 @@ public final class LyricsManager {
         }
         final TrackInfo track = currentTrack;
         final Lyrics target = lyrics;
-        if (track == null || target == null || sectionsPendingFor == target) {
+        if (track == null || sectionsPendingFor == target) {
             return;
         }
         sectionsPendingFor = target;

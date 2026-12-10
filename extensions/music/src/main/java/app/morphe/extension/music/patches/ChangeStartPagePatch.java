@@ -13,7 +13,6 @@ import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.music.settings.Settings;
@@ -37,13 +36,12 @@ public final class ChangeStartPagePatch extends BaseChangeStartPagePatch {
         LIKED_MUSIC("VLLM", TRUE),
         SEARCH("", false);
 
-        @NonNull
         final String id;
 
         @Nullable
         final Boolean isBrowseId;
 
-        StartPage(@NonNull String id, @Nullable Boolean isBrowseId) {
+        StartPage(String id, @Nullable Boolean isBrowseId) {
             this.id = id;
             this.isBrowseId = isBrowseId;
         }
@@ -118,7 +116,7 @@ public final class ChangeStartPagePatch extends BaseChangeStartPagePatch {
         return activeRootTag;
     }
 
-    public static void overrideIntentActionOnCreate(@NonNull Activity activity, @Nullable Bundle savedInstanceState) {
+    public static void overrideIntentActionOnCreate(Activity activity, @Nullable Bundle savedInstanceState) {
         if (savedInstanceState != null) return;
 
         StartPage startPage = Settings.CHANGE_START_PAGE.get();

@@ -7,7 +7,6 @@
 
 package app.morphe.extension.shared.patches;
 
-import androidx.annotation.NonNull;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -55,7 +54,7 @@ public final class PrioritizeVideoQualityPatch {
      * <p>
      * This function removes all VP9 codecs if the highest resolution video codec is AVC.
      */
-    public static List<FormatInterface> prioritizeVideoQuality(@NonNull String videoId, @NonNull List<FormatInterface> adaptiveFormats) {
+    public static List<FormatInterface> prioritizeVideoQuality(String videoId, List<FormatInterface> adaptiveFormats) {
         if (PRIORITIZE_VIDEO_QUALITY) {
             try {
                 int maxHeightAVC = -1;
@@ -72,24 +71,22 @@ public final class PrioritizeVideoQualityPatch {
                     // The quality is the short side of the video, which is the width of a vertical video
                     // such as a Short (1080p is 1080x1920).
                     final int width = format.patch_getWidth();
-                    int height = format.patch_getHeight();
-                    if (width > 0 && width < height) {
-                        height = width;
-                    }
+                    final int height = format.patch_getHeight();
+                    final int quality = width > 0 && width < height ? width : height;
                     final boolean isAVC = mimeType.contains("avc");
                     final boolean isVP9 = !isAVC && mimeType.contains("vp9");
                     if (isAVC) {
-                        largestHeightAVC = Math.max(largestHeightAVC, height);
+                        largestHeightAVC = Math.max(largestHeightAVC, quality);
                     } else if (isVP9) {
-                        largestHeightVP9 = Math.max(largestHeightVP9, height);
+                        largestHeightVP9 = Math.max(largestHeightVP9, quality);
                     }
-                    if (!AVAILABLE_FORMAT_HEIGHT.contains(height)) {
+                    if (!AVAILABLE_FORMAT_HEIGHT.contains(quality)) {
                         continue;
                     }
                     if (isAVC) {
-                        maxHeightAVC = Math.max(maxHeightAVC, height);
+                        maxHeightAVC = Math.max(maxHeightAVC, quality);
                     } else if (isVP9) {
-                        maxHeightVP9 = Math.max(maxHeightVP9, height);
+                        maxHeightVP9 = Math.max(maxHeightVP9, quality);
                     }
                     if (maxHeightAVC != -1 && maxHeightVP9 != -1) {
                         break;

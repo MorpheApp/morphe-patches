@@ -287,15 +287,7 @@ public class VideoQualityDialogButton {
 
             // Add title with current quality.
             if (!Settings.HIDE_PLAYER_FLYOUT_QUALITY_HEADER.get()) {
-                TextView titleView = new TextView(context);
-                titleView.setText(spannableTitle);
-                titleView.setTextSize(16);
-                // Remove setTextColor since color is handled by SpannableStringBuilder.
-                LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.WRAP_CONTENT,
-                        LinearLayout.LayoutParams.WRAP_CONTENT);
-                titleParams.setMargins(Dim.dp12, Dim.dp16, 0, Dim.dp16);
-                titleView.setLayoutParams(titleParams);
+                TextView titleView = createTitleView(context, spannableTitle);
                 mainLayout.addView(titleView);
             }
 
@@ -332,11 +324,24 @@ public class VideoQualityDialogButton {
         }
     }
 
+    private static TextView createTitleView(Context context, SpannableStringBuilder spannableTitle) {
+        TextView titleView = new TextView(context);
+        titleView.setText(spannableTitle);
+        titleView.setTextSize(16);
+        // Remove setTextColor since color is handled by SpannableStringBuilder.
+        LinearLayout.LayoutParams titleParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT);
+        titleParams.setMargins(Dim.dp12, Dim.dp16, 0, Dim.dp16);
+        titleView.setLayoutParams(titleParams);
+        return titleView;
+    }
+
     private static class CustomQualityAdapter extends ArrayAdapter<String> {
 
         private int selectedPosition = -1;
 
-        public CustomQualityAdapter(@NonNull Context context, @NonNull List<String> objects) {
+        public CustomQualityAdapter(Context context, List<String> objects) {
             super(context, 0, objects);
         }
 

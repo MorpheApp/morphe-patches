@@ -1370,7 +1370,7 @@ public final class RestoreOriginalTitlesPatch {
             @Override
             public void afterTextChanged(Editable text) {
                 // An empty text is not a title, such as the text of the miniplayer while a Short is opened.
-                if (!REPLACE_TITLES || text.length() == 0 || DeArrowTitleIcon.hasIcon(text)
+                if (!REPLACE_TITLES || Utils.isEmpty(text) || DeArrowTitleIcon.hasIcon(text)
                         || text.toString().equals(LOADING_TITLE.toString())) {
                     return;
                 }
@@ -1580,7 +1580,8 @@ public final class RestoreOriginalTitlesPatch {
                 while (matcher.find()) {
                     keyVideoIds.add(matcher.group(1));
                 }
-            } catch (IllegalArgumentException ignored) {
+            } catch (IllegalArgumentException ex) {
+                Logger.printDebug(() -> "isShortsDescriptionOfVideo failure", ex);
                 // Not base64.
             }
         }
@@ -1713,16 +1714,7 @@ public final class RestoreOriginalTitlesPatch {
         // such as '...more', which is also a text of the preview message.
         // The truncation text is the longest other text of the preview message that ends the preview.
         String shownPreview = preview.getText();
-        int truncationLength = 0;
-        for (ProtoNode node : previewTextNodes) {
-            String text = node.getText();
-            final int textLength = text.length();
-            if (node != preview && textLength < shownPreview.length() && textLength > truncationLength
-                    && shownPreview.endsWith(text) && !text.isBlank()) {
-                truncationLength = textLength;
-            }
-        }
-        String translatedPreview = shownPreview.substring(0, shownPreview.length() - truncationLength).trim();
+        String translatedPreview = getTranslatedPreview(previewTextNodes, preview, shownPreview);
 
         openedChannelId = channelId;
         openedChannelPreview = translatedPreview;
@@ -1762,6 +1754,19 @@ public final class RestoreOriginalTitlesPatch {
         final String restoredChannelId = channelId;
         Logger.printDebug(() -> "Restored description preview of channel: " + restoredChannelId);
         return true;
+    }
+
+    private static String getTranslatedPreview(List<ProtoNode> previewTextNodes, ProtoNode preview, String shownPreview) {
+        int truncationLength = 0;
+        for (ProtoNode node : previewTextNodes) {
+            String text = node.getText();
+            final int textLength = text.length();
+            if (node != preview && textLength < shownPreview.length() && textLength > truncationLength
+                    && shownPreview.endsWith(text) && !text.isBlank()) {
+                truncationLength = textLength;
+            }
+        }
+        return shownPreview.substring(0, shownPreview.length() - truncationLength).trim();
     }
 
     /**
@@ -2001,7 +2006,6 @@ public final class RestoreOriginalTitlesPatch {
         return marked;
     }
 
-    @NonNull
     private static StringBuilder getBuilder(String videoId, String nodeText) {
         StringBuilder builder = new StringBuilder(nodeText.length() + TITLE_MARKER_LENGTH)
                 .append(nodeText)
@@ -2060,7 +2064,8 @@ public final class RestoreOriginalTitlesPatch {
                     while (matcher.find()) {
                         videoIds.add(matcher.group(1));
                     }
-                } catch (IllegalArgumentException ignored) {
+                } catch (IllegalArgumentException ex) {
+                    Logger.printDebug(() -> "findVideoIds failure", ex);
                     // Not base64.
                 }
             }
@@ -2130,7 +2135,8 @@ public final class RestoreOriginalTitlesPatch {
                             && uri.getQueryParameter("index") == null) {
                         return false;
                     }
-                } catch (Exception ignored) {
+                } catch (Exception ex) {
+                    Logger.printDebug(() -> "restoreVideoTitle failure", ex);
                 }
             }
             nodeTexts.add(text);
@@ -3012,7 +3018,6 @@ public final class RestoreOriginalTitlesPatch {
         return null;
     }
 
-    @NonNull
     private static List<Map.Entry<String, Integer>> getLabels(List<String> candidates) {
         Map<String, Integer> containedCounts = new HashMap<>();
         for (String text : candidates) {

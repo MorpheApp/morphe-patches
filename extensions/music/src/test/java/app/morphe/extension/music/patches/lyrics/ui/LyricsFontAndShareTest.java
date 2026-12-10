@@ -50,14 +50,13 @@ public class LyricsFontAndShareTest {
     private static byte[] buildSyntheticSfnt(
             int sfntMagic,
             int weightClass,
-            boolean italic,
             String fullFontName,
             boolean includeVariableAxes) {
         // Build OS/2 table (64 bytes minimum so fsSelection at offset 62 is present)
         ByteBuffer os2 = ByteBuffer.allocate(68).order(ByteOrder.BIG_ENDIAN);
         os2.putShort(0, (short) 4); // version
         os2.putShort(4, (short) weightClass); // usWeightClass
-        os2.putShort(62, (short) (italic ? 0x01 : 0x40)); // fsSelection (ITALIC vs REGULAR)
+        os2.putShort(62, (short) (0x40)); // fsSelection (ITALIC vs REGULAR)
         byte[] os2Bytes = os2.array();
 
         // Build 'name' table with 1 UTF-16BE Windows record (platformID=3, encodingID=1, nameID=4)
@@ -98,8 +97,7 @@ public class LyricsFontAndShareTest {
 
         int numTables = includeVariableAxes ? 3 : 2;
         int headerSize = 12 + numTables * 16;
-        int os2Off = headerSize;
-        int nameOff = os2Off + os2Bytes.length;
+        int nameOff = headerSize + os2Bytes.length;
         int fvarOff = nameOff + nameBytes.length;
 
         ByteArrayOutputStream out = new ByteArrayOutputStream();
@@ -113,7 +111,7 @@ public class LyricsFontAndShareTest {
         // Record 1: OS/2
         dir.putInt(0x4F532F32);
         dir.putInt(0);
-        dir.putInt(os2Off);
+        dir.putInt(headerSize);
         dir.putInt(os2Bytes.length);
         // Record 2: name
         dir.putInt(0x6E616D65);
@@ -139,7 +137,7 @@ public class LyricsFontAndShareTest {
 
     @Test
     public void parsesStaticTrueTypeBoldFontMetadata() {
-        byte[] sfProBold = buildSyntheticSfnt(0x00010000, 700, false, "SF Pro Bold", false);
+        byte[] sfProBold = buildSyntheticSfnt(0x00010000, 700, "SF Pro Bold", false);
         LyricsFontManager.FontMetadata meta = LyricsFontManager.parseFontMetadata(sfProBold);
         assertTrue(meta.valid());
         assertEquals("SF Pro Bold", meta.displayName());
@@ -151,7 +149,7 @@ public class LyricsFontAndShareTest {
 
     @Test
     public void parsesOpenTypeExtraBoldVariableFontMetadata() {
-        byte[] interExtraBold = buildSyntheticSfnt(0x4F54544F, 800, false, "Inter ExtraBold", true);
+        byte[] interExtraBold = buildSyntheticSfnt(0x4F54544F, 800, "Inter ExtraBold", true);
         LyricsFontManager.FontMetadata meta = LyricsFontManager.parseFontMetadata(interExtraBold);
         assertTrue(meta.valid());
         assertEquals("Inter ExtraBold", meta.displayName());
@@ -309,15 +307,15 @@ public class LyricsFontAndShareTest {
         assertTrue(fiveLine.cardHeight() > square.cardHeight());
         assertTrue(fiveLine.lyricsHeight() > square.lyricsHeight());
 
-        // 4 lines -> height = fontSize * 5.0; maxHeight = 90 -> fits ~18sp at scale 1.0
+        // 4 lines -> height = fontSize * 5.0; maxHeight = 90 -> fits ~18sp
         LyricsShareCardRenderer.TextFit fit = LyricsShareCardRenderer.fitLyricsImageText(
-                90f, 1.0f, fontSize -> fontSize * 5.0);
+                90f, fontSize -> fontSize * 5.0);
         assertEquals(18f, fit.fontSize(), 0.1f);
         assertEquals(1f, fit.drawScale(), 0.001f);
 
         // Overflow even at minimum 13sp -> shrinks drawScale smoothly
         LyricsShareCardRenderer.TextFit overflow = LyricsShareCardRenderer.fitLyricsImageText(
-                65f, 1.0f, fontSize -> fontSize * 10.0);
+                65f, fontSize -> fontSize * 10.0);
         assertEquals(13f, overflow.fontSize(), 0.01f);
         assertEquals(0.5f, overflow.drawScale(), 0.01f);
 
@@ -459,7 +457,7 @@ public class LyricsFontAndShareTest {
         assertEquals("Mi., 25.11.2026",
                 LyricsShareCardRenderer.buildFooterDateSuffix(sample, null,
                         true, true, false, "literary", java.util.Locale.forLanguageTag("de")));
-        // Toggles still work with localised order: weekday off, date+time on in Chinese.
+        // Toggles still work with localized order: weekday off, date+time on in Chinese.
         // CLOCK uses ICU's natural short time (24-hour in Chinese).
         assertEquals("2026年11月25日 · 17:00",
                 LyricsShareCardRenderer.buildFooterDateSuffix(sample, java.time.LocalTime.of(17, 0),
@@ -518,17 +516,17 @@ public class LyricsFontAndShareTest {
         assertEquals("Genius", guess.story().sourceLabel());
 
         LyricsShareCardRenderer.CardLayout withStory =
-                LyricsShareCardRenderer.computeLayout(2, 1, true, false, false, false, true);
+                LyricsShareCardRenderer.computeLayout(2, 1, true, false, false, 0);
         assertEquals(brandOnly.cardHeight(), withStory.cardHeight(), 0.01f);
 
         LyricsShareCardRenderer.CardLayout twoKeywordLines =
-                LyricsShareCardRenderer.computeLayout(2, 1, true, false, false, false, 2, false);
+                LyricsShareCardRenderer.computeLayout(2, 1, true, false, false, 2);
         assertEquals(brandOnly.cardHeight() + 46f, twoKeywordLines.cardHeight(), 0.01f);
 
         LyricsShareCardRenderer.CardLayout oneSourceLine =
-                LyricsShareCardRenderer.computeLayout(2, 1, true, false, false, false, 0, false, 1);
+                LyricsShareCardRenderer.computeLayout(2, 1, true, false, false, false, 0, 1);
         LyricsShareCardRenderer.CardLayout twoSourceLines =
-                LyricsShareCardRenderer.computeLayout(2, 1, true, false, false, false, 0, false, 2);
+                LyricsShareCardRenderer.computeLayout(2, 1, true, false, false, false, 0, 2);
         assertEquals(oneSourceLine.cardHeight(), twoSourceLines.cardHeight() - 16f, 0.01f);
         assertEquals(oneSourceLine.footerTop(), twoSourceLines.footerTop(), 0.01f);
         assertEquals(oneSourceLine.lyricsHeight(), twoSourceLines.lyricsHeight(), 0.01f);

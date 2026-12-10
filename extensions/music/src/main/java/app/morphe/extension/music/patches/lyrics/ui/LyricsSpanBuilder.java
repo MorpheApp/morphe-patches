@@ -17,7 +17,6 @@ import android.text.style.ForegroundColorSpan;
 import android.text.style.LineHeightSpan;
 import android.text.style.RelativeSizeSpan;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
@@ -195,15 +194,6 @@ public final class LyricsSpanBuilder {
      * and repaint. Mutating an existing Spannable in place was not reliably redrawn by
      * this TextView, which left the highlight invisible.
      */
-    static BuildResult buildLineText(LyricsLine line, List<WordTiming> timings, int index,
-                                     boolean perWordRomaji, List<LyricsLine> romanizedLines,
-                                     List<String> translatedLines,
-                                     OnlyModeState.Mode onlyMode, Paint basePaint,
-                                     boolean isRightAligned, boolean embeddedReading) {
-        return buildLineText(line, timings, index, perWordRomaji, romanizedLines,
-                translatedLines, onlyMode, basePaint, isRightAligned, embeddedReading, 0);
-    }
-
     static BuildResult buildLineText(LyricsLine line, List<WordTiming> timings, int index,
                                      boolean perWordRomaji, List<LyricsLine> romanizedLines,
                                      List<String> translatedLines,
@@ -397,11 +387,10 @@ public final class LyricsSpanBuilder {
     }
 
     /** Two lanes from {@link #dualLineFor}, split without losing per-line fallbacks. */
-    public record DualTracks(@NonNull String main, @Nullable String secondary) {
+    public record DualTracks(String main, @Nullable String secondary) {
     }
 
     /** Same per-line dual-mode content as {@link #dualLineFor}, returned as separate lanes. */
-    @NonNull
     public static DualTracks dualTracksFor(LyricsLine line, int index, @Nullable String translation,
                                            String original, @Nullable List<LyricsLine> romanizedLines,
                                            boolean swap) {
@@ -415,7 +404,6 @@ public final class LyricsSpanBuilder {
     }
 
     /** Both only-flags standing, so the original goes and the two swap-aware sides take over. */
-    @NonNull
     static DualLine dualLineFor(LyricsLine line, @Nullable List<WordTiming> lineTimings, int index,
                                 @Nullable String translation, String original,
                                 @Nullable List<LyricsLine> romanizedLines) {
@@ -423,7 +411,6 @@ public final class LyricsSpanBuilder {
                 Settings.LYRICS_SWAP_TRANS_ROMA.get());
     }
 
-    @NonNull
     private static DualLine dualLineFor(LyricsLine line, @Nullable List<WordTiming> lineTimings, int index,
                                         @Nullable String translation, String original,
                                         @Nullable List<LyricsLine> romanizedLines, boolean swap) {

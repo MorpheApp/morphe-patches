@@ -7,7 +7,6 @@
 
 package app.morphe.extension.music.patches.lyrics.ui;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
@@ -35,7 +34,6 @@ public final class SectionDotsMotion {
      *
      * @return The gaps to animate, empty when there are none.
      */
-    @NonNull
     public static List<Gap> computeGaps(@Nullable List<LyricsLine> lines) {
         if (lines == null || lines.isEmpty()) {
             return List.of();

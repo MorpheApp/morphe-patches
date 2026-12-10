@@ -290,7 +290,8 @@ public final class LyricsDuetPaletteSheet {
                 if (number > 0) {
                     return "v" + number;
                 }
-            } catch (NumberFormatException ignored) {
+            } catch (NumberFormatException ex) {
+                Logger.printDebug(() -> "fallbackVName failure: " + ex);
             }
         }
         return "v" + Math.max(1, ordinal);

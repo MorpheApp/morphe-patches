@@ -269,9 +269,8 @@ public final class LyricsOrderedListPreference extends Preference {
 
     private static Feature featureFor(Kind kind) {
         return switch (kind) {
-            case TRANSLATION -> Feature.TRANSLATION;
+            case TRANSLATION, SOURCE -> Feature.TRANSLATION;
             case ROMANIZATION -> Feature.ROMANIZATION;
-            case SOURCE -> Feature.TRANSLATION;
         };
     }
 
@@ -382,7 +381,7 @@ public final class LyricsOrderedListPreference extends Preference {
             return;
         }
         LyricsRimeDictionaryDialog.show(context, () -> {
-            // A ticked table for the language above turns the row on (checklist §4.1),
+            // A ticked table for the language above turns the row on (checklist section 4.1),
             // the same background-fetch + toast model the Local dictionary uses.
             turnOnRimeIfTable();
             turnOffRimeWithoutTable();
@@ -853,7 +852,8 @@ public final class LyricsOrderedListPreference extends Preference {
     public View getView(View convertView, ViewGroup parent) {
         try {
             return buildView(convertView, parent);
-        } catch (Throwable ignored) {
+        } catch (Throwable ex) {
+            Logger.printDebug(() -> "getView failure: " + ex);
             // A failure here would take down the whole settings screen.
             LinearLayout fallback = new LinearLayout(getContext());
             fallback.setOrientation(LinearLayout.VERTICAL);

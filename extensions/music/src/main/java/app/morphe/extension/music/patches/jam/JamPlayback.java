@@ -246,7 +246,8 @@ public final class JamPlayback {
         if (view == null) return "";
         try {
             return view.getResources().getResourceEntryName(view.getId());
-        } catch (Resources.NotFoundException ignored) {
+        } catch (Resources.NotFoundException ex) {
+            Logger.printDebug(() -> "buttonName failure", ex);
             // Some native controls have IDs without a resource entry name.
         }
         return "";

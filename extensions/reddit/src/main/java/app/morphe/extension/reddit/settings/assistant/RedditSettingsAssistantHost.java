@@ -30,6 +30,7 @@ import app.morphe.extension.assistant.SettingsAssistant;
 import app.morphe.extension.assistant.SettingsAssistantHost;
 import app.morphe.extension.reddit.settings.RedditActivityHook;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
@@ -43,14 +44,6 @@ public final class RedditSettingsAssistantHost implements SettingsAssistantHost 
             "morphe_navigation_bar_screen",
             "morphe_glass_navigation_bar_screen"
     );
-
-    /**
-     * Injection point.
-     */
-    public static void onMainActivityCreated(Activity activity) {
-        // Reddit does not restart after the first launch, so the download can start right away.
-        SettingsAssistant.onMainActivityCreated(activity, false);
-    }
 
     /**
      * Adds the assistant to the search bar of the settings.
@@ -165,7 +158,8 @@ public final class RedditSettingsAssistantHost implements SettingsAssistantHost 
             Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(target));
             intent.setPackage(activity.getPackageName());
             activity.startActivity(intent);
-        } catch (Exception ignored) {
+        } catch (Exception ex) {
+            Logger.printDebug(() -> "openBuiltIn failure", ex);
         }
     }
 }

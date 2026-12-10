@@ -235,7 +235,7 @@ public class CustomPlaybackSpeedPatch {
             if (!DISABLE_TAP_AND_HOLD_SPEED && TextUtils.equals(tapAndHoldEduText, original)) {
                 String identifier = context.patch_getIdentifier();
                 if (identifier != null && identifier.startsWith("seek_edu_overlay_v2.e")) {
-                    // 2.00x → 2x, 1.50x → 1.5x.
+                    // 2.00x -> 2x, 1.50x -> 1.5x.
                     return VideoInformation.formatSpeedStringX(TAP_AND_HOLD_SPEED)
                             .replace(".00x", "x")
                             .replace("0x", "x") + ' ';
@@ -560,8 +560,8 @@ public class CustomPlaybackSpeedPatch {
                 VideoInformation.onPlaybackAudioPitchChange.addObserver(onPitchChanged);
 
                 GridLayout pitchPresetGrid = createPresetGrid(context, 1);
-                // Buttons: /2 (half) | −1st (down one semitone) | 1x (reset)
-                // | +1st (up one semitone) | ×2 (double)
+                // Buttons: /2 (half) | -1st (down one semitone) | 1x (reset)
+                // | +1st (up one semitone) | x2 (double)
                 String[] pitchButtonLabels = {"/2", "−1st", "1x", "+1st", "×2"};
                 for (String pitchLabel : pitchButtonLabels) {
                     pitchPresetGrid.addView(createPresetButton(context, pitchLabel, v -> {

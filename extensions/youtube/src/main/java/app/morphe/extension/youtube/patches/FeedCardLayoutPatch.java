@@ -2397,23 +2397,29 @@ public class FeedCardLayoutPatch {
     }
 
     /**
+     * @return The first row of Shorts and the rows of Shorts below it.
+     */
+    private static List<View> findShortsRows(RecyclerView list, View firstRow) {
+        List<View> rows = new ArrayList<>();
+        for (View row = firstRow; row != null && isShortsRow(row); row = findItemBelow(list, row)) {
+            rows.add(row);
+        }
+        return rows;
+    }
+
+    /**
      * The Shorts shelf is one card, with the header and the rows of Shorts below it.
      * Only the outer corners of the card are rounded, and the Shorts fill the card.
      *
      * @param above The list item above the first row of Shorts, or null if the item above it is not in the list.
      */
-    private static void drawShortsShelfCard(RecyclerView list, @Nullable View above, @NonNull View firstRow,
+    private static void drawShortsShelfCard(RecyclerView list, @Nullable View above, View firstRow,
                                             @Nullable Canvas canvas) {
         // The Shorts shelf header or another shelf header above the Shorts,
         // or null if the item above the Shorts is not a shelf header.
         View header = above != null && (isShelfHeader(above) || isVideoShelfHeader(above)) ? above : null;
         // The rows of Shorts are the list items below the header, which can be scrolled out of the list.
-        List<View> rows = new ArrayList<>();
-        View item = firstRow;
-        while (item != null && isShortsRow(item)) {
-            rows.add(item);
-            item = findItemBelow(list, item);
-        }
+        List<View> rows = findShortsRows(list, firstRow);
 
         // The card is as wide as the Shorts, and ends at the bottom of the last row of Shorts.
         // The Shorts are laid out in columns centered in the row, and the last row can have fewer Shorts,
