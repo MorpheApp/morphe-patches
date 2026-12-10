@@ -142,5 +142,15 @@ public class ShortsAndPageAmbientColorsTest {
         assertEquals(0, transparentDark >>> 24);
         assertNotEquals(0, transparentDark);
         assertEquals(0x28FFFFFF, AmbientColorMath.seeThroughLithoColor(0xFF272727, 0x28FFFFFF));
+
+        // On pure-black themes (#FF000000), YouTube's built-in dark page color (#FF0F0F0F) passed
+        // to Litho before theme replacement must turn transparent (0), not a translucent white veil.
+        assertEquals(0, AmbientLightMath.seeThroughColor(
+                0xFF0F0F0F, 0xFF000000, AmbientLightMath.APP_DARK_PAGE_COLOR));
+        assertEquals(0, AmbientLightMath.seeThroughColor(
+                0xFF000000, 0xFF000000, AmbientLightMath.APP_DARK_PAGE_COLOR));
+        int raisedOnPureBlack = AmbientLightMath.seeThroughColor(
+                0xFF272727, 0xFF000000, AmbientLightMath.APP_DARK_PAGE_COLOR);
+        assertTrue((raisedOnPureBlack >>> 24) > 0 && (raisedOnPureBlack >>> 24) < 0xFF);
     }
 }

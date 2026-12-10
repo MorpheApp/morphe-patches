@@ -175,6 +175,10 @@ public final class PageAmbientColors {
     private static final int NEW_CONTENT_DOT_ID = ResourceUtils.getIdentifier(ResourceType.ID, "new_content_dot");
     /** The inline player of the feeds, which is drawn below the page. */
     private static final int INLINE_PLAYER_CONTAINER_ID = ResourceUtils.getIdentifier(ResourceType.ID, "inline_player_container");
+    /** The channel sidebar of the tablet Subscriptions feed, beside the list of videos. */
+    private static final int PARENT_CONTAINER_ID = ResourceUtils.getIdentifier(ResourceType.ID, "parent_container");
+    /** The floating filter chips bar over the tablet Subscriptions video list. */
+    private static final int FILTER_CONTAINER_ID = ResourceUtils.getIdentifier(ResourceType.ID, "filter_container");
     private static WeakReference<View> inlinePlayerContainerRef = new WeakReference<>(null);
 
     private static boolean hasId(View view, int id) {
@@ -651,11 +655,14 @@ public final class PageAmbientColors {
         if (!ENABLED) return color;
         try {
             final int pageColor = ThemeUtils.getAppBackgroundColor();
+            final int appPageColor = Utils.isDarkModeEnabled()
+                    ? AmbientLightMath.APP_DARK_PAGE_COLOR
+                    : AmbientLightMath.APP_LIGHT_PAGE_COLOR;
             // The page color, a darker one, and a slightly raised one, which is drawn as a
             // translucent fill, as the Enhanced ambient mode does on the watch page.
             // The cards of the feed card layout have the page color with the light theme,
             // and they stay opaque instead, otherwise they blend into the page.
-            final int seeThrough = AmbientLightMath.seeThroughColor(color, pageColor, pageColor);
+            final int seeThrough = AmbientLightMath.seeThroughColor(color, pageColor, appPageColor);
             final int replacement = seeThrough == 0 && FeedCardLayoutPatch.cardBackgrounds.containsKey(drawable)
                     ? color
                     : seeThrough;
@@ -683,15 +690,16 @@ public final class PageAmbientColors {
             lithoPending.remove(drawable);
             // Not the small backgrounds of buttons.
             final int width = drawable.getBounds().width();
+            final int minWidth = paneWidth(host, root) / 2;
             // A fill of another lit page that is still shown, as the Subscriptions feed while a
             // channel opens over it, also stays see-through.
             final boolean inPage = isInside(host, root)
-                    || (width >= root.getWidth() / 2 && host.isShown() && isInsideOtherPage(host, root));
-            if (!inPage || width < root.getWidth() / 2) {
+                    || (width >= minWidth && host.isShown() && isInsideOtherPage(host, root));
+            if (!inPage || width < minWidth) {
                 lithoSeeThrough.remove(drawable);
                 // A fill of a page that is not shown, such as the channel bar of the Subscriptions
                 // feed under an opened channel, is chosen again when its page is shown again.
-                if (!inPage && width >= root.getWidth() / 2) lithoPending.put(drawable, Boolean.TRUE);
+                if (!inPage && width >= minWidth) lithoPending.put(drawable, Boolean.TRUE);
                 return color;
             }
             lithoSeeThrough.put(drawable, Boolean.TRUE);
@@ -775,6 +783,41 @@ public final class PageAmbientColors {
             if (parent == ancestor) return true;
         }
         return false;
+    }
+
+    /**
+     * @return The width of the pane of the page that holds {@code view}, such as the channel
+     *         sidebar of the tablet Subscriptions feed, or of the page itself.
+     */
+    private static int paneWidth(View view, View root) {
+        if (PARENT_CONTAINER_ID != 0) {
+            for (View current = view; current != null && current != root; current = parentOf(current)) {
+                if (hasId(current, PARENT_CONTAINER_ID)) {
+                    final int width = current.getWidth();
+                    if (width > 0) return width;
+                }
+            }
+        }
+        return root.getWidth();
+    }
+
+    /**
+     * Excludes a vertical side pane (such as the tablet Subscriptions channel sidebar) from the
+     * feed sample rectangle so the glow follows the video thumbnails rather than sidebar icons.
+     */
+    private static void excludeSidePane(View root, Rect rect) {
+        if (PARENT_CONTAINER_ID == 0) return;
+        View sidebar = root.findViewById(PARENT_CONTAINER_ID);
+        if (sidebar == null || !sidebar.isShown()) return;
+        Rect sidebarRect = new Rect();
+        if (!sidebar.getGlobalVisibleRect(sidebarRect)) return;
+        final int sidebarWidth = sidebarRect.width();
+        if (sidebarWidth <= 0 || sidebarWidth >= rect.width() / 2) return;
+        if (sidebarRect.left <= rect.left + 1 && sidebarRect.right < rect.right) {
+            rect.left = sidebarRect.right;
+        } else if (sidebarRect.right >= rect.right - 1 && sidebarRect.left > rect.left) {
+            rect.right = sidebarRect.left;
+        }
     }
 
     private static void invalidateToolbarSoon() {
@@ -1122,8 +1165,12 @@ public final class PageAmbientColors {
                 wrapBackground(view, pageColor, minWidth);
             }
             if (view.getVisibility() != View.VISIBLE) return;
+            if (view != root && hasId(view, PARENT_CONTAINER_ID) && view.getWidth() > 0) {
+                minWidth = Math.min(minWidth, view.getWidth() / 2);
+            }
             if (view instanceof ViewGroup && depth <= MAX_SCRIM_DEPTH) hideStatusBarScrims(view);
-            if (view != root && page == Page.CHANNEL && isTopToolbar(view, root, minWidth)) {
+            if (view != root && ((page == Page.CHANNEL && isTopToolbar(view, root, minWidth))
+                    || (hasId(view, FILTER_CONTAINER_ID) && view.getWidth() >= minWidth))) {
                 makeOpaqueToolbar(view);
             } else if (view != root && !overlay) {
                 if (isIndicator(view)) {
@@ -1469,6 +1516,7 @@ public final class PageAmbientColors {
                 } else {
                     // The images near the top, where the glow is.
                     rect.bottom = Math.min(rect.bottom, Math.round(windowHeight * 0.6f));
+                    excludeSidePane(root, rect);
                 }
                 if (rect.width() <= 0 || rect.height() <= 0) return;
 
@@ -1689,8 +1737,7 @@ public final class PageAmbientColors {
         final int width = view.getWidth();
         final int height = view.getHeight();
         // Also before its image is loaded, which does not lay out the page again.
-        if (width < root.getWidth() * THUMBNAIL_WIDTH_FRACTION
-                || height <= 0 || height > width * MAX_BLUR_HEIGHT_FRACTION) {
+        if (width <= 0 || height <= 0 || height > width * MAX_BLUR_HEIGHT_FRACTION) {
             return BLUR_NONE;
         }
         View row = view;
@@ -1702,6 +1749,9 @@ public final class PageAmbientColors {
             if (list == null || list == root) return BLUR_NONE;
             if (list instanceof RecyclerView) break;
             row = list;
+        }
+        if (list.getWidth() < root.getWidth() / 2 || width < list.getWidth() * THUMBNAIL_WIDTH_FRACTION) {
+            return BLUR_NONE;
         }
         int[] location = new int[2];
         view.getLocationInWindow(location);
