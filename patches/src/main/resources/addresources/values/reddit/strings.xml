@@ -59,7 +59,7 @@ Second \"item\" text"</string>
 
     <!-- layout.autoscroll.feedAutoScrollPatch -->
     <string name="morphe_feed_auto_scroll_title">Feed auto-scroll</string>
-    <string name="morphe_feed_auto_scroll_summary_on">Feeds show a play button that slowly scrolls the feed. Touching the feed stops scrolling</string>
+    <string name="morphe_feed_auto_scroll_summary_on">Feeds show a play button that slowly scrolls the feed. With Hide navigation buttons, phones show the button in the navigation bar. Touching the feed pauses scrolling</string>
     <string name="morphe_feed_auto_scroll_summary_off">Feeds do not show a play button</string>
     <string name="morphe_feed_auto_scroll_speed_title">Auto-scroll speed</string>
     <string name="morphe_feed_auto_scroll_speed_entry_slow">Slow</string>
@@ -67,7 +67,7 @@ Second \"item\" text"</string>
     <string name="morphe_feed_auto_scroll_speed_entry_fast">Fast</string>
     <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Very fast</string>
     <string name="morphe_feed_auto_scroll_start">Start auto-scroll</string>
-    <string name="morphe_feed_auto_scroll_stop">Stop auto-scroll</string>
+    <string name="morphe_feed_auto_scroll_pause">Pause auto-scroll</string>
 
     <!-- layout.snapscroll.snapFeedScrollPatch -->
     <string name="morphe_snap_feed_scroll_title">Snap feed scrolling</string>
@@ -337,6 +337,8 @@ Second \"item\" text"</string>
     <string name="morphe_navigation_bar_profile_button_title">Profile button in top bar</string>
     <string name="morphe_navigation_bar_profile_button_summary_on">You is removed from the navigation bar. Tap the profile icon in the top bar to open it</string>
     <string name="morphe_navigation_bar_profile_button_summary_off">Removes You from the navigation bar and shows it as an icon in the top bar</string>
+    <string name="morphe_navigation_bar_shortcut_auto_scroll">Scroll</string>
+    <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Feed auto-scroll (play/pause)</string>
     <string name="morphe_navigation_bar_shortcut_chat">Chat</string>
     <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (shortcut)</string>
     <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Or paste a custom feed link</string>
