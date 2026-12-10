@@ -601,7 +601,14 @@ public final class PageAmbientColors {
         PageLight handover = null;
         for (PageLight light : lights.values()) {
             View root = light.rootRef.get();
-            if (root == null || !light.isLit() || !light.hasColors || !root.isShown()) continue;
+            if (root == null || !light.isLit() || !light.hasColors) continue;
+            // A page hidden by another page, such as the search page sliding in over it,
+            // is still drawn until its animation ends.
+            View view = root;
+            while (view != null && (view.getVisibility() == View.VISIBLE || view.getAnimation() != null)) {
+                view = parentOf(view);
+            }
+            if (view != null || !root.isAttachedToWindow()) continue;
             if (light.isCurrent()) return light;
             if (light.isHandingOver()) handover = light;
         }
