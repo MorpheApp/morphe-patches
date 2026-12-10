@@ -4898,7 +4898,8 @@ public final class LyricsPanelView extends FrameLayout
                 return;
             }
             LyricsSearchDialog.show(getContext(), LyricsManager.getInstance(), this);
-        } catch (Throwable ignored) {
+        } catch (Throwable ex) {
+            Logger.printException(() -> "Could not open the lyrics search dialog", ex);
         }
     }
 

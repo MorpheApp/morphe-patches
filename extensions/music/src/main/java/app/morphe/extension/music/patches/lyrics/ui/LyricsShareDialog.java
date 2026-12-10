@@ -1719,7 +1719,8 @@ final class LyricsShareDialog {
             if (fm != null && picker != null && picker.isAdded()) {
                 try {
                     fm.beginTransaction().remove(picker).commitAllowingStateLoss();
-                } catch (Throwable ignored) {
+                } catch (Throwable cleanupEx) {
+                    Logger.printExceptionIfDebug(() -> "Could not remove the photo picker fragment", cleanupEx);
                 }
             }
             Logger.printException(() -> "Failed to start gallery photo picker", ex);
@@ -1777,7 +1778,8 @@ final class LyricsShareDialog {
                 if (getActivity() != null && isAdded()) {
                     getFragmentManager().beginTransaction().remove(this).commitAllowingStateLoss();
                 }
-            } catch (Throwable ignored) {
+            } catch (Throwable ex) {
+                Logger.printExceptionIfDebug(() -> "Could not remove the photo picker fragment", ex);
             }
             if (requestCode != REQ_CODE || cb == null || ctx == null) {
                 return;

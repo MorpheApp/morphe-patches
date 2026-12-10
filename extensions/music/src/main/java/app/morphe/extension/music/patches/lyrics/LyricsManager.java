@@ -238,7 +238,8 @@ public final class LyricsManager {
     private static void runContained(Runnable body) {
         try {
             body.run();
-        } catch (Throwable ignored) {
+        } catch (Throwable ex) {
+            Logger.printExceptionIfDebug(() -> "Contained failure", ex);
         }
     }
 
@@ -1797,7 +1798,8 @@ public final class LyricsManager {
         while ((extra = cs.poll()) != null) {
             try {
                 fillDisplay.accept(extra.get(), collected, false);
-            } catch (Exception ignored) {
+            } catch (Exception ex) {
+                Logger.printDebug(() -> "Queue fill extra fetch failed", ex);
             }
         }
         finishFetches(futures);
