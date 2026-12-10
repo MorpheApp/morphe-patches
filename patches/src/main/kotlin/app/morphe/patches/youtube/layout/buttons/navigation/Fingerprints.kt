@@ -678,12 +678,14 @@ internal object PivotBarRendererListFingerprint : Fingerprint(
         methodCall(
             opcode = Opcode.INVOKE_STATIC,
             parameters = listOf("L"),
-            returnType = "L"
+            returnType = "L",
+            location = MatchAfterWithin(5)
         ),
         fieldAccess(
             opcode = Opcode.IPUT_OBJECT,
             definingClass = "this",
-            type = "L"
+            type = "L",
+            location = MatchAfterWithin(5)
         ),
         // The new list is compared to the previous list.
         methodCall(smali = "Ljava/lang/Class;->isInstance(Ljava/lang/Object;)Z")

@@ -327,7 +327,8 @@ internal object SeekbarBigBoardsUpdateFingerprint : Fingerprint (
     filters = listOf(
         literal(1),
         opcode(opcode = Opcode.SGET_OBJECT),
-        opcode(opcode = Opcode.IF_EQ, location = MatchAfterImmediately()),
+        // 21.50+ sets a constant before the first check.
+        opcode(opcode = Opcode.IF_EQ, location = MatchAfterWithin(3)),
         opcode(opcode = Opcode.SGET_OBJECT, location = MatchAfterImmediately()),
         opcode(opcode = Opcode.IF_EQ, location = MatchAfterImmediately()),
         opcode(opcode = Opcode.SGET_OBJECT, location = MatchAfterImmediately())

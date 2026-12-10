@@ -11,6 +11,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterLast
 import app.morphe.patcher.InstructionLocation.MatchFirst
+import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
@@ -28,13 +29,17 @@ internal object SectionListControllerFingerprint : Fingerprint(
 )
 
 /**
- * Creates the controller of a section list. The match is the write of the list view.
+ * Creates the controller of a section list. The match is the write of the list view,
+ * a View field in 21.49 and older and a RecyclerView field in 21.50+.
  */
 internal object SectionListControllerConstructorFingerprint : Fingerprint(
     classFingerprint = SectionListControllerFingerprint,
     name = "<init>",
     filters = listOf(
-        fieldAccess(opcode = Opcode.IPUT_OBJECT, type = "Landroid/view/View;"),
+        anyInstruction(
+            fieldAccess(opcode = Opcode.IPUT_OBJECT, type = "Landroid/view/View;"),
+            fieldAccess(opcode = Opcode.IPUT_OBJECT, type = "Landroid/support/v7/widget/RecyclerView;")
+        ),
         opcode(Opcode.RETURN_VOID, MatchAfterLast())
     )
 )
