@@ -19,6 +19,7 @@ import app.morphe.patches.youtube.layout.buttons.navigation.translucentNavigatio
 import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
+import app.morphe.patches.youtube.misc.playservice.is_21_35_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
@@ -79,11 +80,13 @@ val hideStatusBarPatch = patch(
             // The status bar color that follows the scrolling top bar needs the edge to edge top bar.
             // The same flag makes the top bar transparent, which the gradient at the top of the 'You' tab
             // goes on below, so it is left on where the edge to edge top bar can't be turned off.
-            StatusBarScrollColorFeatureFlagFingerprint.matchAllOrNull()?.forEach {
-                it.method.insertLiteralOverride(
-                    it.instructionMatches.first().index,
-                    "$EXTENSION_CLASS->useStatusBarScrollColor(Z)Z"
-                )
+            if (is_21_35_or_greater) {
+                StatusBarScrollColorFeatureFlagFingerprint.matchAll().forEach {
+                    it.method.insertLiteralOverride(
+                        it.instructionMatches.first().index,
+                        "$EXTENSION_CLASS->useStatusBarScrollColor(Z)Z"
+                    )
+                }
             }
         } else {
             // The flag is gone and the window laid out below the status bar can't turn it off.

@@ -224,7 +224,7 @@ public final class LyricsFilter {
             List<Integer> candidates = new ArrayList<>();
             for (int i = 0; i < size; i++) {
                 String text = original.get(i).text().trim();
-                if (!text.isEmpty() && !isProtectedLine(text, properNouns, stopwords)) {
+                if (isCandidateLine(text, properNouns, stopwords)) {
                     candidates.add(i);
                 }
             }
@@ -376,7 +376,7 @@ public final class LyricsFilter {
                 continue;
             }
             String text = lines.get(i).text().trim();
-            if (!text.isEmpty() && !isProtectedLine(text, properNouns, stopwords)) {
+            if (isCandidateLine(text, properNouns, stopwords)) {
                 candidates.add(i);
             }
         }
@@ -391,6 +391,7 @@ public final class LyricsFilter {
         try {
             scores = LyricsEmbeddingBridge.scoreBatch(Utils.getContext(), texts);
         } catch (Throwable ex) {
+            Logger.printDebug(() -> "markEmbeddingCredits failure: " + ex);
             return;
         }
         if (scores.size() != texts.size()) {
@@ -537,23 +538,26 @@ public final class LyricsFilter {
     }
 
     /**
-     * @return true when the line contains a proper noun or is made only of stopwords. Both mean
-     *         the line is protected from semantic deletion.
+     * @return true when the line is non-empty, contains no proper noun, and has at least one
+     *         non-stopword token so it is eligible for semantic scoring.
      */
-    private static boolean isProtectedLine(String text, Set<String> properNouns,
+    private static boolean isCandidateLine(String text, Set<String> properNouns,
                                            Set<String> stopwords) {
+        if (text.isEmpty()) {
+            return false;
+        }
         boolean hasContent = false;
         Matcher matcher = TOKEN_PATTERN.matcher(text);
         while (matcher.find()) {
             String token = matcher.group().toLowerCase(Locale.ROOT);
             if (isProperNoun(token, properNouns)) {
-                return true;
+                return false;
             }
             if (!WordCloudStopwords.isStopword(token, stopwords)) {
                 hasContent = true;
             }
         }
-        return !hasContent;
+        return hasContent;
     }
 
     private static boolean isProperNoun(String token, Set<String> custom) {
@@ -596,8 +600,8 @@ public final class LyricsFilter {
     }
 
     private static boolean isCjkCodePoint(int codePoint) {
+        // 0x2E80..0x9FFF spans CJK Radicals through Unified Ideographs (including Hiragana/Katakana).
         return (codePoint >= 0x2E80 && codePoint <= 0x9FFF)
-                || (codePoint >= 0x3040 && codePoint <= 0x30FF)
                 || (codePoint >= 0xAC00 && codePoint <= 0xD7AF)
                 || (codePoint >= 0xF900 && codePoint <= 0xFAFF);
     }

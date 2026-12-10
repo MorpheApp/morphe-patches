@@ -10,8 +10,6 @@
 
 package app.morphe.extension.youtube.patches.components;
 
-import androidx.annotation.NonNull;
-
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -117,18 +115,17 @@ public final class VideoActionButtonsFilter extends Filter {
          * or 0 if not known.
          */
         public final int iconNumber;
-        @NonNull
         public final List<String> iconNames;
 
         ActionButton(boolean shouldHide) {
             this(shouldHide, 0);
         }
 
-        ActionButton(boolean shouldHide, @NonNull String... iconNames) {
+        ActionButton(boolean shouldHide, String... iconNames) {
             this(shouldHide, 0, iconNames);
         }
 
-        ActionButton(boolean shouldHide, int iconNumber, @NonNull String... iconNames) {
+        ActionButton(boolean shouldHide, int iconNumber, String... iconNames) {
             this.shouldHide = shouldHide;
             this.iconNumber = iconNumber;
             this.iconNames = Arrays.asList(iconNames);

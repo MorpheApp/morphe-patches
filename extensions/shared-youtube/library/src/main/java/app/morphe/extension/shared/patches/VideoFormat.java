@@ -9,7 +9,6 @@ package app.morphe.extension.shared.patches;
 
 import java.util.List;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.shared.Utils;
@@ -31,13 +30,13 @@ public final class VideoFormat {
     /**
      * Injection point.
      */
-    public static List<FormatInterface> hookAdaptiveFormats(@Nullable String videoId, @NonNull List<FormatInterface> adaptiveFormats) {
+    public static List<FormatInterface> hookAdaptiveFormats(@Nullable String videoId, List<FormatInterface> adaptiveFormats) {
         return Utils.isNotEmpty(videoId) && !"zzzzzzzzzzz".equals(videoId) && !adaptiveFormats.isEmpty()
                 ? privateHookAdaptiveFormats(videoId, adaptiveFormats)
                 : adaptiveFormats;
     }
 
-    private static List<FormatInterface> privateHookAdaptiveFormats(@NonNull String videoId, @NonNull List<FormatInterface> adaptiveFormats) {
+    private static List<FormatInterface> privateHookAdaptiveFormats(String videoId, List<FormatInterface> adaptiveFormats) {
         // Code added during patching.
         return adaptiveFormats;
     }

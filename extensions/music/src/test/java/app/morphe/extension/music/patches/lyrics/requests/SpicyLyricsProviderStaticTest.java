@@ -25,7 +25,7 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 /** Unit tests for the static helpers of {@link SpicyLyricsProvider}. */
 public class SpicyLyricsProviderStaticTest {
 
-    // ── lrcFormat ──
+    // -- lrcFormat --
 
     @Test
     public void lrcFormatSingleLine() {
@@ -44,13 +44,13 @@ public class SpicyLyricsProviderStaticTest {
         assertTrue(result.contains("First"));
         assertTrue(result.contains("Second"));
         // Each line ends with a newline, so 2 lines = 2 newlines
-        assertEquals(2, countChar(result, '\n'));
+        assertEquals(2, countChar(result));
     }
 
-    private static int countChar(String s, char c) {
+    private static int countChar(String s) {
         int count = 0;
         for (int i = 0; i < s.length(); i++) {
-            if (s.charAt(i) == c) count++;
+            if (s.charAt(i) == '\n') count++;
         }
         return count;
     }
@@ -61,7 +61,7 @@ public class SpicyLyricsProviderStaticTest {
         assertEquals("", result);
     }
 
-    // ── usableUrl ──
+    // -- usableUrl --
 
     @Test
     public void usableUrlNullReturnsNull() {
@@ -103,7 +103,7 @@ public class SpicyLyricsProviderStaticTest {
         assertEquals("http://example.com", SpicyLyricsProvider.usableUrl("http://example.com"));
     }
 
-    // ── key validation ──
+    // -- key validation --
 
     @Test
     public void validateKeyAcceptsPublishableKey() {
@@ -120,7 +120,7 @@ public class SpicyLyricsProviderStaticTest {
         assertFalse(SpicyLyricsProvider.validateKey("sl_pk_"));
     }
 
-    // ── parseContent ──
+    // -- parseContent --
 
     @Test
     public void parseContentBuildsWordsFromSyllables() throws JSONException {

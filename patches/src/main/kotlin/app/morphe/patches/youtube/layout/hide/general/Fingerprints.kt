@@ -22,11 +22,11 @@ import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
 import app.morphe.patcher.opcode
-import app.morphe.patcher.parametersMatch
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
 import app.morphe.patches.youtube.layout.player.overlay.CreatePlayerOverviewFingerprint
+import app.morphe.patches.youtube.misc.playservice.is_21_31_or_greater
 import app.morphe.patches.youtube.video.speed.custom.TapAndHoldSpeedFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -744,25 +744,15 @@ internal object ChannelTabAddFingerprint : Fingerprint(
     classFingerprint = ChannelTabRendererFingerprint,
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
+    parameters = {
+        if (is_21_31_or_greater)
+            listOf("L", "I", "L")
+        else
+            listOf("L", "I")
+    },
     filters = listOf(
         methodCall("Ljava/util/ArrayList;->add(Ljava/lang/Object;)Z")
-    ),
-    custom = { method, _ ->
-        parametersMatch(
-            method.parameters,
-            listOf(
-                "L",
-                "I"
-            )
-        ) || parametersMatch( // 21.31+
-            method.parameters,
-            listOf(
-                "L",
-                "I",
-                "L"
-            )
-        )
-    }
+    )
 )
 
 internal object InformationButtonFingerprint : Fingerprint(

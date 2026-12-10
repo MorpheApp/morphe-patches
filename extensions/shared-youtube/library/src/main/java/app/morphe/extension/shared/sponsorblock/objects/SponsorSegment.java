@@ -34,7 +34,6 @@ public class SponsorSegment implements Comparable<SponsorSegment> {
                 DOWNVOTE,
         };
 
-        @NonNull
         public final StringRef title;
         public final int apiVoteType;
         /**
@@ -42,14 +41,13 @@ public class SponsorSegment implements Comparable<SponsorSegment> {
          */
         public final boolean highlightIfVipAndVideoIsLocked;
 
-        SegmentVote(@NonNull StringRef title, int apiVoteType, boolean highlightIfVipAndVideoIsLocked) {
+        SegmentVote(StringRef title, int apiVoteType, boolean highlightIfVipAndVideoIsLocked) {
             this.title = title;
             this.apiVoteType = apiVoteType;
             this.highlightIfVipAndVideoIsLocked = highlightIfVipAndVideoIsLocked;
         }
     }
 
-    @NonNull
     public final SegmentCategory category;
     /**
      * NULL if segment is unsubmitted.
@@ -69,7 +67,7 @@ public class SponsorSegment implements Comparable<SponsorSegment> {
      */
     public boolean recordedAsSkipped = false;
 
-    public SponsorSegment(@NonNull SegmentCategory category, @Nullable String UUID, long start, long end,
+    public SponsorSegment(SegmentCategory category, @Nullable String UUID, long start, long end,
                           boolean isLocked, int votes) {
         this.category = category;
         this.UUID = UUID;
@@ -135,7 +133,6 @@ public class SponsorSegment implements Comparable<SponsorSegment> {
     /**
      * @return 'skip segment' UI overlay button text.
      */
-    @NonNull
     public String getSkipButtonText() {
         return category.getSkipButtonText(start, SponsorBlockApi.config().video().getVideoLength()).toString();
     }
@@ -143,7 +140,6 @@ public class SponsorSegment implements Comparable<SponsorSegment> {
     /**
      * @return 'skipped segment' toast message.
      */
-    @NonNull
     public String getSkippedToastText() {
         return category.getSkippedToastText(start, SponsorBlockApi.config().video().getVideoLength()).toString();
     }

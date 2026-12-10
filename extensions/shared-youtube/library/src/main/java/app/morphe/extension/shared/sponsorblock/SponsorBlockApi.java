@@ -7,7 +7,6 @@
 
 package app.morphe.extension.shared.sponsorblock;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.List;
@@ -56,14 +55,13 @@ public final class SponsorBlockApi {
 
     private SponsorBlockApi() {}
 
-    public static void configure(@NonNull Configuration configuration) {
+    public static void configure(Configuration configuration) {
         SponsorBlockApi.configuration = Objects.requireNonNull(configuration);
     }
 
     /**
      * @throws IllegalStateException if {@link #configure(Configuration)} has not been called.
      */
-    @NonNull
     public static Configuration config() {
         Configuration c = configuration;
         if (c == null) {
@@ -95,15 +93,15 @@ public final class SponsorBlockApi {
         /** Send "segment viewed" API requests after auto-skipping (used for SponsorBlock stats). */
         boolean viewTrackingEnabled();
 
-        @NonNull VideoInformationAdapter video();
+        VideoInformationAdapter video();
 
-        @NonNull SettingsAdapter settings();
+        SettingsAdapter settings();
 
-        @NonNull CategorySettingsProvider categorySettings();
+        CategorySettingsProvider categorySettings();
 
-        @NonNull PlayerStateAdapter playerState();
+        PlayerStateAdapter playerState();
 
-        @NonNull UiBridge ui();
+        UiBridge ui();
 
         /**
          * Channel whitelist adapter. Null disables the whitelist code path.
@@ -115,7 +113,7 @@ public final class SponsorBlockApi {
          * is excluded for {@code HIGHLIGHT} because single-point segments cannot be skipped
          * repeatedly. Hosts without a skip-button overlay should restrict the returned set.
          */
-        default @NonNull CategoryBehaviour[] availableBehaviors(@NonNull SegmentCategory category) {
+        default CategoryBehaviour[] availableBehaviors(SegmentCategory category) {
             return category == SegmentCategory.HIGHLIGHT ? HIGHLIGHT_BEHAVIORS : ALL_BEHAVIORS;
         }
     }
@@ -137,10 +135,10 @@ public final class SponsorBlockApi {
      * corresponding feature is skipped when null.
      */
     public interface SettingsAdapter {
-        @NonNull BooleanSetting sbEnabled();
-        @NonNull BooleanSetting toastOnSkip();
-        @NonNull BooleanSetting toastOnConnectionError();
-        @NonNull StringSetting  apiUrl();
+        BooleanSetting sbEnabled();
+        BooleanSetting toastOnSkip();
+        BooleanSetting toastOnConnectionError();
+        StringSetting  apiUrl();
 
         @Nullable BooleanSetting videoLengthWithoutSegments();
         @Nullable BooleanSetting offlineSegments();
@@ -169,17 +167,17 @@ public final class SponsorBlockApi {
 
     /**
      * Resolves the host app's {@link StringSetting} backing each category's behavior and color.
-     * The shared {@link SegmentCategory} enum stores no setting references — it asks this provider
+     * The shared {@link SegmentCategory} enum stores no setting references - it asks this provider
      * at runtime so the same enum constants can be backed by different settings in each app.
      */
     public interface CategorySettingsProvider {
-        @NonNull StringSetting behaviorFor(@NonNull SegmentCategory category);
-        @NonNull StringSetting colorFor(@NonNull SegmentCategory category);
+        StringSetting behaviorFor(SegmentCategory category);
+        StringSetting colorFor(SegmentCategory category);
     }
 
     /**
      * Read-only view of the player state needed by the shared controller.
-     * {@link #DEFAULT} returns conservative values that gate nothing — suitable when the host app
+     * {@link #DEFAULT} returns conservative values that gate nothing - suitable when the host app
      * has no equivalent player-state concepts.
      */
     public interface PlayerStateAdapter {
@@ -207,17 +205,17 @@ public final class SponsorBlockApi {
      * {@link #NO_OP} is suitable for hosts without a player overlay.
      */
     public interface UiBridge {
-        void showSkipSegmentButton(@NonNull SponsorSegment segment);
+        void showSkipSegmentButton(SponsorSegment segment);
         void hideSkipSegmentButton();
-        void setSkipSegment(@NonNull SponsorSegment segment);
-        void showSkipHighlightButton(@NonNull SponsorSegment highlight);
+        void setSkipSegment(SponsorSegment segment);
+        void showSkipHighlightButton(SponsorSegment highlight);
         void hideSkipHighlightButton();
         void hideAll();
 
         /**
          * Shown on submit/vote API errors that may carry long, server-supplied text.
          */
-        void showErrorDialog(@NonNull String message);
+        void showErrorDialog(String message);
 
         /**
          * Called after auto-skipping a category-{@code UNSUBMITTED} segment so the host app can
@@ -236,21 +234,21 @@ public final class SponsorBlockApi {
          * {@link SettingsAdapter#fetchChapters()} is enabled and the video has chapters.
          * Called again after a chapter is removed, with an empty list if no chapters are left.
          */
-        void setChapters(@NonNull List<SponsorChapter> chapters);
+        void setChapters(List<SponsorChapter> chapters);
 
         UiBridge NO_OP = new UiBridge() {
-            @Override public void showSkipSegmentButton(@NonNull SponsorSegment segment) {}
+            @Override public void showSkipSegmentButton(SponsorSegment segment) {}
             @Override public void hideSkipSegmentButton() {}
-            @Override public void setSkipSegment(@NonNull SponsorSegment segment) {}
-            @Override public void showSkipHighlightButton(@NonNull SponsorSegment highlight) {}
+            @Override public void setSkipSegment(SponsorSegment segment) {}
+            @Override public void showSkipHighlightButton(SponsorSegment highlight) {}
             @Override public void hideSkipHighlightButton() {}
             @Override public void hideAll() {}
-            @Override public void showErrorDialog(@NonNull String message) {
+            @Override public void showErrorDialog(String message) {
                 Utils.showToastLong(message);
             }
             @Override public void notifyNewSegmentPreviewed() {}
             @Override public void clearUnsubmittedSegmentTimes() {}
-            @Override public void setChapters(@NonNull List<SponsorChapter> chapters) {}
+            @Override public void setChapters(List<SponsorChapter> chapters) {}
         };
     }
 

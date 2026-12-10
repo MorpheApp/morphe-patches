@@ -374,6 +374,7 @@ public class CrossfadePatch {
      * Changing the setting or the spoofed client restarts the app, so it is read once.
      */
     // Not final, so unit tests can turn crossfade on. Nothing else assigns it.
+    @SuppressWarnings("FieldMayBeFinal")
     private static boolean CROSSFADE_ENABLED = Settings.CROSSFADE_ENABLED.get()
             && new CrossfadeAvailability().isAvailable();
 
@@ -509,6 +510,7 @@ public class CrossfadePatch {
     /**
      * Injection point.
      */
+    @SuppressWarnings("UnusedReturnValue")
     public static boolean onBeforeStopVideo(Object atadInstance, int reason) {
         cancelPauseFadeOnMain("stopVideo(" + reason + ")");
         // A skip stops the track with a director reset, but playback goes on.
@@ -902,6 +904,7 @@ public class CrossfadePatch {
     /**
      * Replaced by unit tests, which have no spoofed streams.
      */
+    @SuppressWarnings("FieldMayBeFinal")
     private static BooleanSupplier sabrStreamCheck =
             () -> !SpoofVideoStreamsPatch.disableSABR();
 
@@ -1051,7 +1054,9 @@ public class CrossfadePatch {
                 try {
                     newExo.patch_setVolume(0.0f);
                     logDebug(() -> "PlayNext: volume re-enforced to 0 after native");
-                } catch (Exception ignored) {}
+                } catch (Exception e) {
+                    logWarn(() -> "PlayNext: failed to re-enforce zero volume", e);
+                }
             } else {
                 internalPlayNext = false;
                 logWarn(()-> "PlayNext: atad ref lost, cannot re-invoke native");
@@ -1983,10 +1988,10 @@ public class CrossfadePatch {
      * A seek during a seek crossfade crossfades again, from the player fading in. Seeks during a
      * track crossfade jump the incoming player, as the app does.
      */
-    private static boolean canChainSeekCrossfade() {
-        return crossfadeInProgress && seekFadeInRunning && !autoAdvanceCrossfadeActive
-                && seekShadowPlayer == null && pendingInPlayer == null && pendingOutPlayer == null
-                && crossfadeInPlayer != null;
+    private static boolean cannotChainSeekCrossfade() {
+        return !crossfadeInProgress || !seekFadeInRunning || autoAdvanceCrossfadeActive
+                || seekShadowPlayer != null || pendingInPlayer != null || pendingOutPlayer != null
+                || crossfadeInPlayer == null;
     }
 
     private static boolean isSeekShadow(ExoPlayerAccess player) {
@@ -2009,7 +2014,7 @@ public class CrossfadePatch {
         if (!CROSSFADE_ENABLED) return "crossfade off";
         if (!Settings.CROSSFADE_ON_SEEK.get()) return "seek crossfade off";
         if (isCrossfadePaused) return "crossfade paused for the session";
-        if (crossfadeInProgress && !canChainSeekCrossfade()) return "crossfade in progress";
+        if (crossfadeInProgress && cannotChainSeekCrossfade()) return "crossfade in progress";
         if (!playerIsPlaying) return "not playing";
         if (pauseFadeRunning) return "pause or resume fade running";
         if (lastLoadDescriptor == null) return "no load request to repeat";
@@ -2091,7 +2096,7 @@ public class CrossfadePatch {
     /**
      * The shadow is to play from {@code targetMs} and crossfade in once it does.
      */
-    private static void commitSeek(long targetMs, String why) {
+    private static void commitSeek(long targetMs) {
         ExoPlayerAccess outgoing = pendingOutPlayer != null ? pendingOutPlayer : crossfadeInPlayer;
         long from = outgoing == null ? -1 : outgoing.patch_getCurrentPosition();
 
@@ -2105,23 +2110,19 @@ public class CrossfadePatch {
         seekCommittedAtMs = System.currentTimeMillis();
         mainHandler.removeCallbacks(SEEK_RELEASE_CHECK);
 
-        long fromFinal = from;
-        logDebug(() -> "Seek crossfade: " + why + " from " + fromFinal + "ms to " + targetMs
+        logDebug(() -> "Seek crossfade: seek from " + from + "ms to " + targetMs
                 + "ms over " + seekCrossfadeDurationMs + "ms");
     }
 
     /**
      * The touch ended without a seek: the shadow is dropped and the song plays on.
      */
-    private static final Runnable SEEK_RELEASE_CHECK = new Runnable() {
-        @Override
-        public void run() {
-            ExoPlayerAccess shadow = seekShadowPlayer;
-            if (shadow == null || !seekAwaitingRelease || shadow != pendingInPlayer) return;
-            // The playing player is already where the song should be. Crossfading the shadow in
-            // at the same spot would overlap the same audio a moment apart.
-            returnFromSeekShadow("touch ended without a seek");
-        }
+    private static final Runnable SEEK_RELEASE_CHECK = () -> {
+        ExoPlayerAccess shadow = seekShadowPlayer;
+        if (shadow == null || !seekAwaitingRelease || shadow != pendingInPlayer) return;
+        // The playing player is already where the song should be. Crossfading the shadow in
+        // at the same spot would overlap the same audio a moment apart.
+        returnFromSeekShadow("touch ended without a seek");
     };
 
     /**
@@ -2169,16 +2170,16 @@ public class CrossfadePatch {
             ExoPlayerAccess shadow = seekShadowPlayer;
             if (shadow != null && crossfadeInProgress && shadow == pendingInPlayer) {
                 // The release of an armed touch, or a further seek while the shadow loads.
-                commitSeek(targetMs, "seek");
+                commitSeek(targetMs);
                 return;
             }
-            if (crossfadeInProgress && !canChainSeekCrossfade()) {
+            if (crossfadeInProgress && cannotChainSeekCrossfade()) {
                 // The native seek moves the player that is fading in.
                 logDebug(() -> "Seek crossfade: seek during a crossfade, jumping the incoming player");
                 return;
             }
             if (armSeekShadow(atadInstance, "seek without a touch")) {
-                commitSeek(targetMs, "seek");
+                commitSeek(targetMs);
             }
         } catch (Exception e) {
             logError(() -> "Seek crossfade: could not start", e);
@@ -2355,6 +2356,7 @@ public class CrossfadePatch {
      * Replaced by unit tests. The load of the next track only reaches onBeforeLoadVideo once its
      * streams are fetched, which can take several seconds.
      */
+    @SuppressWarnings("FieldMayBeFinal")
     private static BooleanSupplier streamFetchCheck = StreamingDataRequest::isPlaybackFetchInProgress;
 
     /**
@@ -2389,7 +2391,11 @@ public class CrossfadePatch {
                 if (newPlayer != pendingInPlayer) return;
 
                 // The native playNextInQueue resets the volume to 1.0 after the hook.
-                try { newPlayer.patch_setVolume(0.0f); } catch (Exception ignored) {}
+                try {
+                    newPlayer.patch_setVolume(0.0f);
+                } catch (Exception e) {
+                    logWarn(() -> "ready poll: failed to zero volume", e);
+                }
 
                 try {
                     int state = newPlayer.patch_getPlaybackState();
@@ -2453,7 +2459,11 @@ public class CrossfadePatch {
         if (outgoing != null && autoAdvanceCrossfadeActive) {
             pendingOutPlayer = null;
             removeFromFading(outgoing);
-            try { outgoing.patch_setVolume(outgoingAppVolume); } catch (Exception ignored) {}
+            try {
+                outgoing.patch_setVolume(outgoingAppVolume);
+            } catch (Exception e) {
+                logWarn(() -> "recoverFailedLoad: failed to restore outgoing volume", e);
+            }
             releaseWhenEnded(outgoing);
         }
         resetCrossfade();
@@ -2463,7 +2473,9 @@ public class CrossfadePatch {
         long remaining = 0;
         try {
             remaining = Math.max(0, player.patch_getDuration() - player.patch_getCurrentPosition());
-        } catch (Exception ignored) {}
+        } catch (Exception e) {
+            logWarn(() -> "releaseWhenEnded: failed to read remaining time", e);
+        }
         final long deadline = System.currentTimeMillis() + Math.min(remaining, READY_TIMEOUT_MS) + 1000;
         logInfo(() -> "Next track did not load, letting @" + System.identityHashCode(player) + " play out");
         mainHandler.postDelayed(new Runnable() {
@@ -2944,7 +2956,11 @@ public class CrossfadePatch {
             logWarn(()-> "fade-in pre-start: failed to zero volume: " + e.getMessage());
         }
 
-        try { inPlayer.patch_setPlayWhenReady(true); } catch (Exception ignored) {}
+        try {
+            inPlayer.patch_setPlayWhenReady(true);
+        } catch (Exception e) {
+            logWarn(() -> "fade-in pre-start: failed to start playback", e);
+        }
 
         // The incoming starts without playVideo, so onPlayVideo never resets this. A stale false
         // after a swipe dismissal silences the next outgoing and leaves a gap.
@@ -2988,7 +3004,11 @@ public class CrossfadePatch {
                     logDebug(() -> "Fade-in complete for @" + System.identityHashCode(inPlayer));
                     inVideoMode = false;
                     currentFadeInVolume = 1.0f;
-                    try { inPlayer.patch_setVolume(appVolume()); } catch (Exception ignored) {}
+                    try {
+                        inPlayer.patch_setVolume(appVolume());
+                    } catch (Exception e) {
+                        logWarn(() -> "Fade-in complete: failed to restore volume", e);
+                    }
 
                     if (pendingInPlayer == null) {
                         clearCrossfadeState();
@@ -3109,7 +3129,11 @@ public class CrossfadePatch {
             savedDlt = callback.patch_getDlt();
         }
 
-        try { p.patch_setDltCallback(null); } catch (Exception ignored) {}
+        try {
+            p.patch_setDltCallback(null);
+        } catch (Exception e) {
+            logWarn(() -> "releasePlayer: failed to clear dlt callback", e);
+        }
 
         // Done only now, so the outgoing keeps reporting pause and seek events during the fade.
         try {
@@ -3156,7 +3180,11 @@ public class CrossfadePatch {
     private static void releaseAllFadingPlayers() {
         synchronized (fadingOutPlayers) {
             for (FadingPlayer fp : fadingOutPlayers) {
-                try { fp.player.patch_setVolume(0.0f); } catch (Exception ignored) {}
+                try {
+                    fp.player.patch_setVolume(0.0f);
+                } catch (Exception e) {
+                    logWarn(() -> "releaseAllFadingPlayers: failed to zero volume", e);
+                }
                 releasePlayer(fp.player);
             }
             fadingOutPlayers.clear();
@@ -3191,7 +3219,9 @@ public class CrossfadePatch {
                     logInfo(() -> "cleanupAllPlayers: restored kept coordinator player @"
                             + System.identityHashCode(pin) + " volume (#1671 silent-playback guard)");
                 }
-            } catch (Exception ignored) {}
+            } catch (Exception e) {
+                logWarn(() -> "cleanupAllPlayers: failed to restore kept coordinator player", e);
+            }
         }
         pendingInPlayer = null;
         ExoPlayerAccess po = pendingOutPlayer;
@@ -3202,7 +3232,9 @@ public class CrossfadePatch {
             try {
                 cip.patch_setVolume(appVolume());
                 if (stopKeptPlayer) cip.patch_setPlayWhenReady(false);
-            } catch (Exception ignored) {}
+            } catch (Exception e) {
+                logWarn(() -> "cleanupAllPlayers: failed to restore crossfade-in player", e);
+            }
         }
         if (autoAdvanceCrossfadeActive) {
             logWarn(()-> "cleanupAllPlayers: clearing autoAdvanceCrossfadeActive mid-fade " + dumpState());
@@ -3224,7 +3256,11 @@ public class CrossfadePatch {
                 FadingPlayer fp = it.next();
                 float vol = fp.currentVolume();
                 int playerState = -1;
-                try { playerState = fp.player.patch_getPlaybackState(); } catch (Exception ignored) {}
+                try {
+                    playerState = fp.player.patch_getPlaybackState();
+                } catch (Exception e) {
+                    logWarn(() -> "fade-out: failed to read playback state", e);
+                }
                 try {
                     fp.player.patch_setVolume(Math.max(0.0f, vol));
                     long elapsed = System.currentTimeMillis() - fp.startTimeMs;
@@ -3242,7 +3278,11 @@ public class CrossfadePatch {
                 }
 
                 if (fp.isComplete()) {
-                    try { fp.player.patch_setVolume(0.0f); } catch (Exception ignored) {}
+                    try {
+                        fp.player.patch_setVolume(0.0f);
+                    } catch (Exception e) {
+                        logWarn(() -> "fade-out complete: failed to zero volume", e);
+                    }
                     final ExoPlayerAccess toRelease = fp.player;
                     mainHandler.postDelayed(() -> releasePlayer(toRelease), RELEASE_DRAIN_DELAY_MS);
                     it.remove();
@@ -3396,7 +3436,9 @@ public class CrossfadePatch {
                 castUnstableToastShown = true;
                 try {
                     Utils.showToastShort(str("morphe_music_crossfade_cast_unstable_toast"));
-                } catch (Exception ignored) {}
+                } catch (Exception e) {
+                    logWarn(() -> "Cast routing: failed to show toast", e);
+                }
             }
         }
 
@@ -3442,7 +3484,9 @@ public class CrossfadePatch {
                                     VibrationEffect.DEFAULT_AMPLITUDE);
                     vib.vibrate(effect);
                 }
-            } catch (Exception ignored) {}
+            } catch (Exception e) {
+                logWarn(() -> "Haptic feedback failed", e);
+            }
 
             Utils.showToastShort(str(isCrossfadePaused
                     ? "morphe_music_crossfade_paused_toast"
@@ -3698,7 +3742,9 @@ public class CrossfadePatch {
                     && prevHost.getViewTreeObserver().isAlive()) {
                 try {
                     prevHost.getViewTreeObserver().removeOnGlobalLayoutListener(longPressLayoutListener);
-                } catch (Exception ignored) {}
+                } catch (Exception e) {
+                    logWarn(() -> "Long press: failed to remove layout listener", e);
+                }
             }
             longPressLayoutListener = CrossfadePatch::tryAttachLongPressNow;
             longPressLayoutListenerHost = new WeakReference<>(decorView);

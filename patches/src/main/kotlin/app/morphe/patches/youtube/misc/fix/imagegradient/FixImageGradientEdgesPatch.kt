@@ -11,7 +11,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
@@ -44,20 +43,18 @@ val fixImageGradientEdgesPatch = patch(
                 }
 
                 val setImageShader = it.instructionMatches[1]
-                val paintRegister = setImageShader.instruction.registersUsed[0]
                 val imageShaderRegister = setImageShader.instruction.registersUsed[1]
                 val gradientHolderField = it.instructionMatches[2].fieldReference
                 val gradientField = it.instructionMatches[4].fieldReference
-                val freeRegister = findFreeRegister(setImageShader.index, paintRegister, imageShaderRegister)
 
                 addInstructions(
                     setImageShader.index,
                     """
-                        iget-object v$freeRegister, p0, $gradientHolderField
-                        if-eqz v$freeRegister, :image
-                        iget-object v$freeRegister, v$freeRegister, $gradientField
-                        if-eqz v$freeRegister, :image
-                        invoke-static { v$imageShaderRegister, v$freeRegister }, $EXTENSION_CLASS->getImageShader(Landroid/graphics/Shader;Landroid/graphics/Shader;)Landroid/graphics/Shader;
+                        iget-object t0, p0, $gradientHolderField
+                        if-eqz t0, :image
+                        iget-object t0, t0, $gradientField
+                        if-eqz t0, :image
+                        invoke-static { v$imageShaderRegister, t0 }, $EXTENSION_CLASS->getImageShader(Landroid/graphics/Shader;Landroid/graphics/Shader;)Landroid/graphics/Shader;
                         move-result-object v$imageShaderRegister
                         :image
                         nop

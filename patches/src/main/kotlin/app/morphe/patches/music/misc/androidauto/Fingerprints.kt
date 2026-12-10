@@ -72,12 +72,12 @@ internal object DeviceFileArtworkUriFingerprint : Fingerprint(
     returnType = { "Landroid/net/Uri;" },
     filters = listOf(
         fieldAccess(
-            definingClass = "Landroid/provider/MediaStore\$Audio\$Media;",
+            definingClass = $$"Landroid/provider/MediaStore$Audio$Media;",
             type = "Landroid/net/Uri;",
             name = "EXTERNAL_CONTENT_URI"
         ),
         string("albumart"),
-        methodCall(definingClass = "Landroid/net/Uri\$Builder;", name = "appendPath")
+        methodCall(definingClass = $$"Landroid/net/Uri$Builder;", name = "appendPath")
     )
 )
 
@@ -249,8 +249,7 @@ internal object RootLoadedFingerprint : Fingerprint(
  * Its startup code gives the patch access to the generated component that holds the provider fields.
  */
 internal fun browserServiceOnCreateFingerprint(
-    musicBrowserServiceType: String,
-    generatedComponentType: String
+    musicBrowserServiceType: String
 ) = Fingerprint(
     name = "onCreate",
     returnType = "V",
@@ -260,10 +259,6 @@ internal fun browserServiceOnCreateFingerprint(
             name = "generatedComponent",
             parameters = emptyList(),
             returnType = "Ljava/lang/Object;"
-        ),
-        fieldAccess(
-            opcode = Opcode.IGET_OBJECT,
-            type = generatedComponentType
         ),
         fieldAccess(
             opcode = Opcode.IPUT_OBJECT,

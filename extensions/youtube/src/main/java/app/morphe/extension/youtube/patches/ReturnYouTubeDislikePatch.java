@@ -71,7 +71,7 @@ public class ReturnYouTubeDislikePatch {
             }
 
             StringBuilder pathBuilder = contextInterface.patch_getPathBuilder();
-            if (!Utils.contains(pathBuilder, "segmented_like_dislike_button.e")) {
+            if (pathBuilder == null || !Utils.contains(pathBuilder, "segmented_like_dislike_button.e")) {
                 return original;
             }
 
@@ -141,7 +141,7 @@ public class ReturnYouTubeDislikePatch {
             //
             // Do not load RYD for any Shorts, including Shorts viewed in the regular player.
             // In June 2026 YouTube removed the dislike button from the Shorts player.
-            // As of 2026/07/01, RYD’s like/dislike estimates for Shorts are potentially incorrect
+            // As of 2026/07/01, RYD's like/dislike estimates for Shorts are potentially incorrect
             // because the RYD API is still accepting Shorts like/dislike submissions.
             //
             // Since users cannot dislike content in the Shorts player, the RYD estimates

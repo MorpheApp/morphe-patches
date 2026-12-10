@@ -1603,7 +1603,7 @@ public final class LyricsPanelView extends FrameLayout
         applyOffsetUi();
     }
 
-    private static boolean sameLinesExceptSongPart(@NonNull Lyrics a, @NonNull Lyrics b) {
+    private static boolean sameLinesExceptSongPart(Lyrics a, Lyrics b) {
         return sameLineStructure(a, b, true);
     }
 
@@ -1628,7 +1628,7 @@ public final class LyricsPanelView extends FrameLayout
         return true;
     }
 
-    private boolean applySectionLabelsInPlace(@NonNull Lyrics newLyrics) {
+    private boolean applySectionLabelsInPlace(Lyrics newLyrics) {
         List<LyricsLine> newLines = newLyrics.lines();
         if (lineRows.size() != newLines.size() || lineViews.size() != newLines.size()
                 || sectionTags.size() != newLines.size()
@@ -1708,7 +1708,6 @@ public final class LyricsPanelView extends FrameLayout
         return true;
     }
 
-    @NonNull
     private static ViewGroup asRow(View row) {
         return (ViewGroup) row;
     }
@@ -1903,12 +1902,6 @@ public final class LyricsPanelView extends FrameLayout
         updateDuetPaletteButtonVisibility();
         updateDuetPaletteButtonLook(LyricsDuetColors.isEnabled());
         applyLyricColors();
-    }
-
-    @Nullable
-    private TrackInfo currentTrackInfo() {
-        TrackInfo current = LyricsManager.getInstance().getCurrentTrack();
-        return current != null ? current : lastKnownTrack;
     }
 
     private boolean isDuetPaletteVisibleForCurrentLyrics() {
@@ -4118,7 +4111,7 @@ public final class LyricsPanelView extends FrameLayout
                 stashedRomanization = null;
                 setRimeProviderEnabled(RimeDictionaryStore.isActive());
                 if (romanizedLines == null && !perWordRomaji && !onlyModeState.isRomanizeInProgress()) {
-                    // Romaji off → ruby off; re-applied when romaji turns on
+                    // Romaji off -> ruby off; re-applied when romaji turns on
                     if (appliedRubyLanguage != null) {
                         appliedRubyLanguage = null;
                         final Lyrics currentLyrics = lyrics;
@@ -4898,7 +4891,8 @@ public final class LyricsPanelView extends FrameLayout
                 return;
             }
             LyricsSearchDialog.show(getContext(), LyricsManager.getInstance(), this);
-        } catch (Throwable ignored) {
+        } catch (Throwable ex) {
+            Logger.printDebug(() -> "onRefreshLongPressed failure: " + ex);
         }
     }
 
@@ -4984,7 +4978,6 @@ public final class LyricsPanelView extends FrameLayout
         updateTranscribeAffordances();
     }
 
-    @SuppressWarnings("ConstantValue")
     @Override
     public void startTranscription(@Nullable String lyrics) {
         TrackInfo track = LyricsManager.getInstance().getCurrentTrack();

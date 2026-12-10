@@ -185,7 +185,8 @@ public final class MarkWatchedRequest {
                     length = parsed;
                 }
             }
-        } catch (NumberFormatException ignored) {
+        } catch (NumberFormatException ex) {
+            Logger.printDebug(() -> "sendReport failure", ex);
         }
         String position = String.valueOf(resolveReportPositionSeconds(length, positionMillis));
 

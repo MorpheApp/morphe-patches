@@ -7,7 +7,6 @@
 
 package app.morphe.extension.music.patches.lyrics.derive;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
@@ -183,7 +182,7 @@ public final class SectionDetector {
     }
 
     @Nullable
-    private static String getLabel(@NonNull List<String> sections, int i) {
+    private static String getLabel(List<String> sections, int i) {
         String label = i < sections.size() ? sections.get(i) : null;
         if (label != null) {
             label = label.trim();

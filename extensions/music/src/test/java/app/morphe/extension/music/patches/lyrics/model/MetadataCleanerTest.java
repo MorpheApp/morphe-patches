@@ -23,7 +23,7 @@ public class MetadataCleanerTest {
         LyricsTestEnv.bootstrap();
     }
 
-    // ── cleanArtist ──
+    // -- cleanArtist --
 
     @Test
     public void cleanArtistNullReturnsEmpty() {
@@ -52,7 +52,7 @@ public class MetadataCleanerTest {
         assertEquals("MainArtist", MetadataCleaner.cleanArtist("MainArtist ft. OtherArtist"));
     }
 
-    // ── cleanAlbum ──
+    // -- cleanAlbum --
 
     @Test
     public void cleanAlbumNullReturnsEmpty() {
@@ -64,14 +64,14 @@ public class MetadataCleanerTest {
         assertEquals("Album Name", MetadataCleaner.cleanAlbum("  Album   Name  "));
     }
 
-    // ── cleanTitle ──
+    // -- cleanTitle --
 
     @Test
     public void cleanTitleWhitespaceCollapsed() {
         assertEquals("Song Title", MetadataCleaner.cleanTitle("  Song   Title  "));
     }
 
-    // ── splitArtists ──
+    // -- splitArtists --
 
     @Test
     public void splitArtistsSingleArtist() {
@@ -101,7 +101,7 @@ public class MetadataCleanerTest {
         assertEquals(2, parts.length);
     }
 
-    // ── parseCleanTitleAndArtist ──
+    // -- parseCleanTitleAndArtist --
 
     @Test
     public void parseCleanTitleAndArtist() {
@@ -110,7 +110,7 @@ public class MetadataCleanerTest {
         assertEquals("Song Title", result[1]);
     }
 
-    // ── trustedDashSplit ──
+    // -- trustedDashSplit --
 
     @Test
     public void trustedDashSplitArtistOnLeft() {
@@ -147,7 +147,7 @@ public class MetadataCleanerTest {
         assertNull(MetadataCleaner.trustedDashSplit("Artist - Song", null, null, 0));
     }
 
-    // ── anyDashSplit ──
+    // -- anyDashSplit --
 
     @Test
     public void anyDashSplitBasic() {
@@ -168,7 +168,7 @@ public class MetadataCleanerTest {
         assertNull(MetadataCleaner.anyDashSplit("Artist - ", null, 0));
     }
 
-    // ── anyDashSplitReversed ──
+    // -- anyDashSplitReversed --
 
     @Test
     public void anyDashSplitReversedBasic() {
@@ -178,7 +178,7 @@ public class MetadataCleanerTest {
         assertEquals("Artist", result.artist());
     }
 
-    // ── resolveSetting ──
+    // -- resolveSetting --
 
     @Test
     public void resolveSettingNullReturnsEmpty() {
@@ -195,7 +195,7 @@ public class MetadataCleanerTest {
         assertEquals("local-value", MetadataCleaner.resolveSetting("local-value"));
     }
 
-    // ── applyRegex ──
+    // -- applyRegex --
 
     @Test
     public void applyRegexEmptyRegexReturnsInput() {
@@ -214,7 +214,7 @@ public class MetadataCleanerTest {
         assertEquals("hello", MetadataCleaner.applyRegex("hello", "[invalid"));
     }
 
-    // ── applyRegexPreserveOriginal ──
+    // -- applyRegexPreserveOriginal --
 
     @Test
     public void applyRegexPreserveOriginalEmptyRegexReturnsInput() {

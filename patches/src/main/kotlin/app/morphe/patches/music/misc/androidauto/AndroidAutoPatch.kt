@@ -9,6 +9,7 @@ package app.morphe.patches.music.misc.androidauto
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.PatchException
@@ -32,7 +33,7 @@ import app.morphe.patches.music.misc.playservice.is_9_41_or_greater
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.util.cloneMutable
-import app.morphe.util.findMutableMethodOf
+import app.morphe.util.indexOfFirstInstruction
 import app.morphe.util.toPublicAccessFlags
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -302,25 +303,25 @@ internal fun hookMusicBrowserServiceDependency(
             }
             .distinctBy { (field, _) -> field }
     // Select the provider on the component used when MusicBrowserService starts.
-    val (onCreateMatch, providerField, providerGetMethod) = providerCandidates
+    // The components are read from each other, so the read of the component is searched for.
+    val onCreateMethod = browserServiceOnCreateFingerprint(MUSIC_BROWSER_SERVICE_CLASS).method
+    val (componentReadIndex, providerField, providerGetMethod) = providerCandidates
         .mapNotNull { (providerField, providerGetMethod) ->
-            browserServiceOnCreateFingerprint(
-                MUSIC_BROWSER_SERVICE_CLASS,
-                providerField.definingClass,
-            ).matchOrNull()?.let { match ->
-                Triple(match, providerField, providerGetMethod)
+            val index = onCreateMethod.indexOfFirstInstruction {
+                opcode == Opcode.IGET_OBJECT &&
+                    getReference<FieldReference>()?.type == providerField.definingClass
             }
+            if (index < 0) null else Triple(index, providerField, providerGetMethod)
         }
         .singleOrNull()
         ?: throw PatchException(
             "Could not resolve MusicBrowserService's provider for $dependencyType",
         )
-    val mutableOnCreateMethod = onCreateMatch.method
-    val componentRead = onCreateMatch.instructionMatches[1]
-    val generatedComponentRegister = componentRead.getInstruction<TwoRegisterInstruction>().registerA
-    val insertionIndex = componentRead.index + 1
+    val generatedComponentRegister =
+        onCreateMethod.getInstruction<TwoRegisterInstruction>(componentReadIndex).registerA
+    val insertionIndex = componentReadIndex + 1
 
-    mutableOnCreateMethod.addInstructions(
+    onCreateMethod.addInstructions(
         insertionIndex,
         """
             iget-object t0, v$generatedComponentRegister, $providerField
@@ -432,13 +433,11 @@ private fun addPhoneBrowseTabInterface() {
 
 /** Exposes Library item renderers and pagination commands from YTM's GridRenderer container. */
 private fun addGridRendererInterface() {
-    val getItemsMethod = GridRendererItemsFingerprint.originalMethod
-    val getPaginationCommandsMethod = GridPaginationCommandsFingerprint.originalMethod
+    val getItemsMethod = GridRendererItemsFingerprint.method
+    val getPaginationCommandsMethod = GridPaginationCommandsFingerprint.method
     // The getters below call these private methods from the GridRenderer class.
     listOf(getItemsMethod, getPaginationCommandsMethod).forEach { method ->
-        mutableClassDefBy(method.definingClass).findMutableMethodOf(method).apply {
-            accessFlags = accessFlags.toPublicAccessFlags()
-        }
+        method.accessFlags = method.accessFlags.toPublicAccessFlags()
     }
 
     val gridRendererType = getItemsMethod.parameterTypes.single().toString()
@@ -742,10 +741,10 @@ private fun patchFolderRefresh() {
         ?: throw PatchException("Could not resolve MusicBrowserService's superclass")
     val baseServiceType = classDefBy(serviceSuperclass).superclass
         ?: throw PatchException("Could not resolve the browser service base class above $serviceSuperclass")
-    val reloadMethod = mediaBrowserReloadFingerprint(baseServiceType).originalMethod
+    val reloadFingerprint = mediaBrowserReloadFingerprint(baseServiceType)
 
-    addRequestConnectionGetter(reloadMethod)
-    addFolderReload(baseServiceType, reloadMethod)
+    addRequestConnectionGetter(reloadFingerprint.originalMethod)
+    addFolderReload(baseServiceType, reloadFingerprint.method)
     hookLibraryChangeCompletion()
 }
 
@@ -795,9 +794,8 @@ private fun addRequestConnectionGetter(reloadMethod: Method) {
 /** Retains folder subscriptions so Library changes can reload them on the current Auto connection. */
 private fun addFolderReload(
     baseServiceType: String,
-    reloadMethod: Method,
+    reloadMethod: MutableMethod,
 ) {
-    val connectionType = reloadMethod.parameterTypes[1].toString()
     val baseServiceClass = mutableClassDefBy(baseServiceType)
     baseServiceClass.addPatchInterface(
         FOLDER_RELOAD,
@@ -807,7 +805,7 @@ private fun addFolderReload(
     val rememberSubscriptionMethod = "$EXTENSION_CLASS->rememberSubscription(" +
             FOLDER_RELOAD +
             "Ljava/lang/String;Ljava/lang/Object;)V"
-    baseServiceClass.findMutableMethodOf(reloadMethod).addInstructions(
+    reloadMethod.addInstructions(
         0,
         """
             invoke-static/range { p0 .. p2 }, $rememberSubscriptionMethod
