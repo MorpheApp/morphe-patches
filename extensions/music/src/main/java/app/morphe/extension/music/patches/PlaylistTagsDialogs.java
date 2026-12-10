@@ -452,8 +452,7 @@ public final class PlaylistTagsDialogs {
     }
 
     private static TextView createSectionHeader(Context context, String text) {
-        TextView header = createText(context, text, 14);
-        header.setTypeface(Typeface.DEFAULT_BOLD);
+        TextView header = CustomDialog.createSectionTitle(context, text);
         header.setPadding(0, Dim.dp12, 0, Dim.dp4);
         return header;
     }

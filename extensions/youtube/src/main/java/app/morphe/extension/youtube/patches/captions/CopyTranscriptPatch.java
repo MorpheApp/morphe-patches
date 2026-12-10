@@ -482,11 +482,9 @@ public final class CopyTranscriptPatch {
         languageList.setOrientation(LinearLayout.VERTICAL);
         for (int i = 0, size = tracks.size(); i < size; i++) {
             final int index = i;
-            View row = createCheckedListItem(context);
+            View row = createCheckedListItem(context, ThemeUtils.getDialogTextColor());
             TextView text = row.findViewById(ID_MORPHE_ITEM_TEXT);
             text.setText(trackName(tracks.get(i)));
-            text.setTextColor(ThemeUtils.getDialogTextColor());
-            ((ImageView) row.findViewById(ID_MORPHE_CHECK_ICON)).setColorFilter(ThemeUtils.getDialogTextColor());
             setChecked(row, i == selected[0]);
             row.setOnClickListener(view -> {
                 selected[0] = index;

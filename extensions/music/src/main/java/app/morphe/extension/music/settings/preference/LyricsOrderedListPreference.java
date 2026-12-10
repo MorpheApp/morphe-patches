@@ -514,11 +514,8 @@ public final class LyricsOrderedListPreference extends Preference {
         jaEngineBox.setOrientation(LinearLayout.VERTICAL);
         jaEngineBox.setPadding(Dim.dp20, Dim.dp4, 0, Dim.dp6);
 
-        final TextView jaEngineLabel = new TextView(context);
-        jaEngineLabel.setText(str("morphe_music_lyrics_japanese_dict_engine_title"));
-        jaEngineLabel.setTextSize(13);
-        jaEngineLabel.setTextColor(withAlpha(fg, 0xBB));
-        jaEngineBox.addView(jaEngineLabel);
+        jaEngineBox.addView(CustomDialog.createSectionTitle(context,
+                str("morphe_music_lyrics_japanese_dict_engine_title")));
 
         final ChoiceGroup<String> jaEngineGroup = ChoiceGroup.list(context);
         jaEngineGroup.setOptions(List.of("kuromoji", "sudachi"), engine -> str("sudachi".equals(engine)
@@ -613,11 +610,8 @@ public final class LyricsOrderedListPreference extends Preference {
         final LinearLayout cldrStyleBox = new LinearLayout(context);
         cldrStyleBox.setOrientation(LinearLayout.VERTICAL);
         cldrStyleBox.setPadding(Dim.dp24, 0, 0, Dim.dp6);
-        final TextView cldrStyleLabel = new TextView(context);
-        cldrStyleLabel.setText(str("morphe_music_lyrics_cldr_style_title"));
-        cldrStyleLabel.setTextSize(13);
-        cldrStyleLabel.setTextColor(withAlpha(fg, 0xBB));
-        cldrStyleBox.addView(cldrStyleLabel);
+        cldrStyleBox.addView(CustomDialog.createSectionTitle(context,
+                str("morphe_music_lyrics_cldr_style_title")));
         final ChoiceGroup<String> cldrStyleGroup = ChoiceGroup.list(context);
         cldrStyleGroup.setOptions(List.of("bgn", "standard"), style -> str("bgn".equals(style)
                 ? "morphe_music_lyrics_cldr_style_bgn_first"

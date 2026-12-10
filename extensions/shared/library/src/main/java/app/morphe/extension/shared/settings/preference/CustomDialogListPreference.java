@@ -134,6 +134,20 @@ public class CustomDialogListPreference extends ListPreference implements Settin
         return createCheckedListItem(context, Dim.dp12, Dim.dp24);
     }
 
+    /**
+     * A row of {@link #createCheckedListItem(Context)} with the text and checkmark in a color,
+     * and the text taking the width left by any view added after it.
+     */
+    public static LinearLayout createCheckedListItem(Context context, @ColorInt int color) {
+        LinearLayout row = createCheckedListItem(context);
+        TextView text = row.findViewById(ID_MORPHE_ITEM_TEXT);
+        text.setTextColor(color);
+        text.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        ImageView check = row.findViewById(ID_MORPHE_CHECK_ICON);
+        check.setColorFilter(color);
+        return row;
+    }
+
     static LinearLayout createCheckedListItem(Context context, int verticalPadding, int checkMarginEnd) {
         LinearLayout row = new LinearLayout(context);
         row.setOrientation(LinearLayout.HORIZONTAL);
@@ -200,7 +214,7 @@ public class CustomDialogListPreference extends ListPreference implements Settin
             SubViewDataContainer holder;
 
             if (view == null) {
-                view = createCheckedListItem(getContext());
+                view = createCheckedListItem(getContext(), ThemeUtils.getDialogTextColor());
                 holder = new SubViewDataContainer();
                 holder.placeholder = view.findViewById(ID_MORPHE_CHECK_ICON_PLACEHOLDER);
                 holder.itemText = view.findViewById(ID_MORPHE_ITEM_TEXT);
@@ -212,13 +226,11 @@ public class CustomDialogListPreference extends ListPreference implements Settin
 
             CharSequence itemText = getItem(position);
             holder.itemText.setText(itemText);
-            holder.itemText.setTextColor(ThemeUtils.getDialogTextColor());
 
             // Show or hide checkmark and placeholder.
             String currentValue = entryValues[position].toString();
             boolean isSelected = currentValue.equals(selectedValue);
             holder.checkIcon.setVisibility(isSelected ? View.VISIBLE : View.GONE);
-            holder.checkIcon.setColorFilter(ThemeUtils.getDialogTextColor());
             holder.placeholder.setVisibility(isSelected || !checkColumn ? View.GONE : View.VISIBLE);
 
             return view;

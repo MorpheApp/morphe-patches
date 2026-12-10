@@ -24,7 +24,6 @@ import android.view.accessibility.AccessibilityNodeInfo;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.BaseAdapter;
 import android.widget.EditText;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
@@ -416,12 +415,7 @@ public final class MultiChoiceDialog {
     }
 
     private LinearLayout createRowView() {
-        LinearLayout row = CustomDialogListPreference.createCheckedListItem(context);
-        TextView text = row.findViewById(CustomDialogListPreference.ID_MORPHE_ITEM_TEXT);
-        text.setTextColor(ThemeUtils.getDialogTextColor());
-        text.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        ImageView check = row.findViewById(CustomDialogListPreference.ID_MORPHE_CHECK_ICON);
-        check.setColorFilter(ThemeUtils.getDialogTextColor());
+        LinearLayout row = CustomDialogListPreference.createCheckedListItem(context, ThemeUtils.getDialogTextColor());
         if (builder.ordered) row.addView(createGrip(row));
         return row;
     }

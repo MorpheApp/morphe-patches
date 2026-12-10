@@ -414,17 +414,15 @@ public final class VOTBottomSheet {
                                     String selectedValue, int fg, int rippleColor,
                                     int speakerRes,
                                     SheetBottomDialog.SlideDialog pickerDialog) {
-        LinearLayout row = createCheckedListItem(context);
+        LinearLayout row = createCheckedListItem(context, fg);
 
         ImageView check = row.findViewById(ID_MORPHE_CHECK_ICON);
-        check.setColorFilter(fg);
         boolean isSelected = value.equals(selectedValue);
         check.setVisibility(isSelected ? View.VISIBLE : View.GONE);
         row.findViewById(ID_MORPHE_CHECK_ICON_PLACEHOLDER)
                 .setVisibility(isSelected ? View.GONE : View.VISIBLE);
         TextView itemText = row.findViewById(ID_MORPHE_ITEM_TEXT);
         itemText.setText(label);
-        itemText.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
 
         FrameLayout speakerButton = new FrameLayout(context);
         LinearLayout.LayoutParams buttonLp = new LinearLayout.LayoutParams(Dim.dp40, Dim.dp40);

@@ -11,7 +11,6 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
 import android.content.Context;
-import android.graphics.Typeface;
 import android.media.MediaDataSource;
 import android.media.MediaExtractor;
 import android.media.MediaFormat;
@@ -57,7 +56,6 @@ import app.morphe.extension.shared.patches.OfflineVideoExporter.ExportNotificati
 import app.morphe.extension.shared.patches.OfflineVideoExporter.ExportResult;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.spoof.requests.StreamingDataRequest;
-import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
@@ -497,6 +495,10 @@ public final class ExportVideoDownloader {
         private final Context context;
         private final Video video;
 
+        /**
+         * The qualities of the video, then null for audio only.
+         */
+        private final List<Quality> qualityOptions;
         private final ChoiceGroup<Quality> qualityGroup;
         private final ChoiceGroup<Codec> formatGroup;
         @Nullable
@@ -529,6 +531,8 @@ public final class ExportVideoDownloader {
             }
             quality = savedQuality();
             track = savedTrack();
+            qualityOptions = new ArrayList<>(video.qualities);
+            qualityOptions.add(null);
 
             qualityGroup = ChoiceGroup.list(context, option -> {
                 quality = option;
@@ -596,10 +600,7 @@ public final class ExportVideoDownloader {
             LinearLayout content = new LinearLayout(context);
             content.setOrientation(LinearLayout.VERTICAL);
 
-            List<Quality> qualities = new ArrayList<>(video.qualities);
-            // Audio only.
-            qualities.add(null);
-            qualityGroup.setOptions(qualities, option -> option == null
+            qualityGroup.setOptions(qualityOptions, option -> option == null
                     ? str("morphe_export_video_download_audio_only")
                     : option.label());
             qualityGroup.setChecked(quality);
@@ -630,16 +631,8 @@ public final class ExportVideoDownloader {
         }
 
         private void addSection(LinearLayout content, String title, View group, boolean topMargin) {
-            TextView header = new TextView(context);
-            header.setText(title);
-            header.setTextColor(ThemeUtils.getDialogTextColor());
-            header.setAlpha(0.7f);
-            header.setTextSize(14);
-            header.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+            TextView header = CustomDialog.createSectionTitle(context, title);
             header.setPadding(Dim.dp4, 0, Dim.dp4, 0);
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                header.setAccessibilityHeading(true);
-            }
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             params.topMargin = topMargin ? Dim.dp16 : 0;
@@ -674,9 +667,7 @@ public final class ExportVideoDownloader {
          * else with the format that is picked for it.
          */
         private void updateQualityLabels() {
-            List<Quality> qualities = new ArrayList<>(video.qualities);
-            qualities.add(null);
-            for (Quality option : qualities) {
+            for (Quality option : qualityOptions) {
                 List<Stream> streams = streamsFor(option);
                 String size = null;
                 if (!streams.isEmpty()) {

@@ -13,7 +13,6 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.TextView;
@@ -159,16 +158,11 @@ public final class ChoiceGroup<T> {
     }
 
     private void update() {
-        for (View view : views) {
-            final boolean isChecked = isChecked(view);
+        for (int i = 0, size = views.size(); i < size; i++) {
+            View view = views.get(i);
+            final boolean isChecked = Objects.equals(options.get(i), checked);
             if (chips) {
-                TextView chip = (TextView) view;
-                chip.setBackground(CustomDialog.createRoundedBackground(20, isChecked
-                        ? ThemeUtils.getOkButtonBackgroundColor()
-                        : ThemeUtils.getCancelOrNeutralButtonBackgroundColor()));
-                chip.setTextColor(isChecked
-                        ? ThemeUtils.getOkButtonTextColor()
-                        : ThemeUtils.getCancelOrNeutralButtonTextColor());
+                CustomDialog.setButtonColors((TextView) view, isChecked);
             } else {
                 view.findViewById(CustomDialogListPreference.ID_MORPHE_CHECK_ICON)
                         .setVisibility(isChecked ? View.VISIBLE : View.GONE);
@@ -180,18 +174,13 @@ public final class ChoiceGroup<T> {
 
     private View createRow(CharSequence label) {
         final int textColor = ThemeUtils.getDialogTextColor();
-        LinearLayout row = CustomDialogListPreference.createCheckedListItem(context);
+        LinearLayout row = CustomDialogListPreference.createCheckedListItem(context, textColor);
         row.setMinimumHeight(Dim.dp48);
         row.setBackgroundResource(ThemeUtils.getThemeResourceId(
                 context, android.R.attr.selectableItemBackground));
 
         TextView text = row.findViewById(CustomDialogListPreference.ID_MORPHE_ITEM_TEXT);
         text.setText(label);
-        text.setTextColor(textColor);
-        text.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-
-        ImageView check = row.findViewById(CustomDialogListPreference.ID_MORPHE_CHECK_ICON);
-        check.setColorFilter(textColor);
 
         TextView summary = new TextView(context);
         summary.setId(ID_SUMMARY);
