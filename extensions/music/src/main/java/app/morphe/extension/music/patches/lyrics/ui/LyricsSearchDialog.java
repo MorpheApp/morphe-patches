@@ -30,6 +30,7 @@ import app.morphe.extension.music.patches.lyrics.derive.SectionDetector;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
+import app.morphe.extension.music.patches.lyrics.storage.ImportedLyricsStore;
 import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
@@ -42,17 +43,12 @@ import app.morphe.extension.shared.ui.SheetBottomDialog.SlideDialog;
 
 /**
  * The dialog opened by long-pressing the refresh button. It edits the search terms and can
- * either hand them to the enabled providers or open them as a Google web search, so it lives on
- * its own rather than as another block inside the panel view.
+ * either hand them to the enabled providers or open them as a Google web search.
  */
 final class LyricsSearchDialog {
 
     private static final int SLIDE_ANIMATION_MILLIS = 180;
 
-    /**
-     * The panel operations the dialog reaches back for, since the transcribe and section buttons
-     * act on the panel's current lyrics and transcription state rather than on the dialog itself.
-     */
     interface Callbacks {
         Lyrics getCurrentLyrics();
 
@@ -87,14 +83,7 @@ final class LyricsSearchDialog {
     @SuppressWarnings("deprecation")
     static void show(Context context, LyricsManager manager, Callbacks callbacks) {
         TrackInfo track = manager.getCurrentTrack();
-        if (track == null) {
-            return;
-        }
-        if (!manager.hasSearchProviders()) {
-            callbacks.toastError(str("morphe_music_lyrics_search_no_providers"));
-            return;
-        }
-        if (context == null) {
+        if (track == null || context == null) {
             return;
         }
 
@@ -121,6 +110,7 @@ final class LyricsSearchDialog {
 
         LinearLayout content = new LinearLayout(context);
         content.setOrientation(LinearLayout.VERTICAL);
+        final SlideDialog[] dialogRef = new SlideDialog[1];
         content.addView(titleInput, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT));
@@ -130,7 +120,7 @@ final class LyricsSearchDialog {
         artistParams.topMargin = Dim.dp8;
         content.addView(artistInput, artistParams);
 
-        // Opens the terms as a Google web search, so the user can hunt for lyrics no provider found.
+        // Open the entered terms as a web search when provider results are unavailable.
         TextView googleButton = new TextView(context);
         callbacks.styleButton(googleButton);
         LinearLayout.LayoutParams googleParams = new LinearLayout.LayoutParams(
@@ -138,7 +128,6 @@ final class LyricsSearchDialog {
                 LinearLayout.LayoutParams.WRAP_CONTENT);
         googleParams.topMargin = Dim.dp16;
         content.addView(googleButton, googleParams);
-
         googleButton.setText(str("morphe_music_lyrics_search_google"));
         googleButton.setOnClickListener(view -> {
             String title = titleInput.getText().toString().trim();
@@ -158,7 +147,7 @@ final class LyricsSearchDialog {
             }
         });
 
-                // Botón para importar un archivo .ttml local para la canción actual
+        // Imported lyrics are keyed by video id and checked before third-party providers on load.
         String currentVideoId = VideoInformation.getVideoId();
         if (currentVideoId != null && !currentVideoId.isEmpty()) {
             TextView importTtmlButton = new TextView(context);
@@ -168,35 +157,27 @@ final class LyricsSearchDialog {
                     LinearLayout.LayoutParams.WRAP_CONTENT);
             importParams.topMargin = Dim.dp16;
             content.addView(importTtmlButton, importParams);
-
             importTtmlButton.setText(str("morphe_music_lyrics_import_ttml"));
-            importTtmlButton.setOnClickListener(view -> {
-                TTMLFilePicker.pickTTMLFile(uri -> {
-                    if (uri == null) return;
-                    Utils.runOnBackgroundThread(() -> {
-                        Lyrics imported = ImportedLyricsStore.importFromUri(currentVideoId, uri);
-                        Utils.runOnMainThread(() -> {
-                            if (imported != null) {
-                                manager.publishPreferred(imported);
-                                Utils.showToastShort(str("morphe_music_lyrics_import_ttml_success"));
-                                if (dialogRef[0] != null) {
-                                    dialogRef[0].dismissImmediately();
+            importTtmlButton.setOnClickListener(view ->
+                    TTMLFilePicker.pickTTMLFile(uri -> {
+                        if (uri == null) return;
+                        Utils.runOnBackgroundThread(() -> {
+                            Lyrics imported = ImportedLyricsStore.importFromUri(currentVideoId, uri);
+                            Utils.runOnMainThread(() -> {
+                                if (imported != null && !imported.isEmpty()) {
+                                    manager.publishPreferred(imported);
+                                    Utils.showToastShort(str("morphe_music_lyrics_import_ttml_success"));
+                                    if (dialogRef[0] != null) {
+                                        dialogRef[0].dismissImmediately();
+                                    }
+                                } else {
+                                    Utils.showToastShort(str("morphe_music_lyrics_import_ttml_invalid"));
                                 }
-                            } else {
-                                Utils.showToastShort(str("morphe_music_lyrics_import_ttml_invalid"));
-                            }
+                            });
                         });
-                    });
-                });
-            });
+                    }));
         }
 
-        final SlideDialog[] dialogRef = new SlideDialog[1];
-
-        // Sits with the terms rather than in the button row, which this dialog leaves empty: it
-        // reuses the same two fields rather than searching on its own. Read at open time, so the
-        // button follows the key on disk rather than whatever was there when the class loaded.
-        // Transcribe needs a video id to align against.
         if (QuickLRCClient.isConfigured() && !VideoInformation.getVideoId().isEmpty()) {
             TextView transcribeButton = new TextView(context);
             callbacks.styleButton(transcribeButton);
@@ -213,7 +194,6 @@ final class LyricsSearchDialog {
                       ? str("morphe_music_lyrics_transcribe_aligning")
                       : str("morphe_music_lyrics_transcribe_align"));
             callbacks.setDialogAlignButton(transcribeButton);
-
             transcribeButton.setOnClickListener(view -> {
                 if (pendingAlignment != null) {
                     callbacks.applyPendingAlignment();
@@ -227,8 +207,7 @@ final class LyricsSearchDialog {
                 Lyrics current = callbacks.getCurrentLyrics();
                 String text = null;
                 if (current != null && !current.isEmpty() && current != Lyrics.NOT_FOUND) {
-                    StringBuilder joined = createJoined(current, callbacks.getCurrentTrack());
-                    text = joined.toString();
+                    text = createJoined(current, callbacks.getCurrentTrack()).toString();
                 }
                 if (text == null || text.trim().isEmpty()) {
                     Utils.showToastShort(str("morphe_music_lyrics_transcribe_no_text"));
@@ -238,7 +217,6 @@ final class LyricsSearchDialog {
             });
         }
 
-        // Lets the user detect sections when automatic detection missed them or was off when the track loaded.
         if (SectionDetector.isEnabled()
                 && SectionDetector.needsDetection(callbacks.getCurrentLyrics())) {
             TextView sectionButton = new TextView(context);
@@ -248,10 +226,8 @@ final class LyricsSearchDialog {
                     LinearLayout.LayoutParams.WRAP_CONTENT);
             sectionParams.topMargin = Dim.dp16;
             content.addView(sectionButton, sectionParams);
-
             callbacks.setDialogSectionButton(sectionButton);
             callbacks.updateSectionButton();
-
             sectionButton.setOnClickListener(view -> {
                 if (manager.hasPendingSections()) {
                     manager.applyPendingSections();
@@ -292,7 +268,6 @@ final class LyricsSearchDialog {
         contentHost.addView(scroll, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT));
-        // Weighted so the content shrinks before the dock is pushed off a short screen.
         sheetRoot.addView(contentHost, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
@@ -332,20 +307,15 @@ final class LyricsSearchDialog {
         dialog.show();
         titleInput.requestFocus();
 
-        // One round per dialog, fetched once it is on screen so the first keystroke never
-        // waits for MusicBrainz.
+        // Fetch suggestions once the dialog is visible so the first keystroke is not blocked.
         String titleSuggestion = titleInput.getText().toString();
         String artistSuggestion = artistInput.getText().toString();
         Utils.runOnBackgroundThread(() -> {
             List<String> titles = LyricsRequests.MusicBrainzClient.suggestTitles(titleSuggestion);
             List<String> artists = LyricsRequests.MusicBrainzClient.suggestArtists(artistSuggestion);
             Utils.runOnMainThread(() -> {
-                if (titles.isEmpty() && artists.isEmpty()) {
-                    return;
-                }
-                if (dialogRef[0] != dialog || !dialog.isShowing()) {
-                    return;
-                }
+                if (titles.isEmpty() && artists.isEmpty()) return;
+                if (dialogRef[0] != dialog || !dialog.isShowing()) return;
                 if (!titles.isEmpty()) {
                     LyricsSearchUI.setSuggestionAdapter(context, titleInput, titles);
                 }
