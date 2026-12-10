@@ -588,8 +588,7 @@ public class CustomPlaybackSpeedPatch {
             mainLayout.addView(scrollView);
 
             // Create dialog.
-            SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(
-                    context, mainLayout, LegacyPlayerControlButton.fadeInDuration);
+            SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, mainLayout);
 
             // Unsubscribe from the speed and pitch events when the dialog is dismissed.
             dialog.setOnDismissListener(d -> {

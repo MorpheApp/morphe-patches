@@ -41,8 +41,6 @@ public class LegacyPlayerControlButton {
         ButtonVisibility status();
     }
 
-    public static final int fadeInDuration = ResourceUtils.getInteger("fade_duration_fast");
-
     private static final List<ViewTreeObserver.OnPreDrawListener> pendingListeners = new ArrayList<>();
 
     /**

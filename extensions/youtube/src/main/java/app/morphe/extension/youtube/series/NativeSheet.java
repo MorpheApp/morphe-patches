@@ -14,12 +14,15 @@ import android.content.Context;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.Gravity;
+import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 
+import app.morphe.extension.shared.ui.CustomDialog;
+import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
 
 /** Small native-view sheet using the host palette and standard Android accessibility. */
@@ -35,21 +38,17 @@ final class NativeSheet {
 
     NativeSheet(Context context, String title) {
         LinearLayout panel = SheetBottomDialog.createMainLayout(context, null);
-        int inset = HistoryUi.dp(20);
-        panel.setPadding(inset, HistoryUi.dp(12), inset, inset);
-        TextView heading = text(context, title, 20);
-        heading.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        panel.addView(heading);
+        SheetBottomDialog.setContentPadding(panel);
+        panel.addView(SheetBottomDialog.createTitle(context, UiText.get(title), HistoryUi.foreground()));
         body = new LinearLayout(context);
         body.setOrientation(LinearLayout.VERTICAL);
         ScrollView scroll = new ScrollView(context);
         scroll.addView(body);
         panel.addView(scroll, new LinearLayout.LayoutParams(-1, -2, 1));
         footer = new LinearLayout(context);
-        footer.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
-        footer.setPadding(0, HistoryUi.dp(12), 0, 0);
+        footer.setPadding(0, Dim.dp16, 0, 0);
         panel.addView(footer);
-        dialog = SheetBottomDialog.createSlideDialog(context, panel, 200);
+        dialog = SheetBottomDialog.createSlideDialog(context, panel);
         Activity owner = HistoryUi.activity(context);
         if (owner != null) {
             dialog.setOwnerActivity(owner);
@@ -96,9 +95,17 @@ final class NativeSheet {
         return label;
     }
 
+    /**
+     * Adds a button below the content, as wide as the others, like the buttons of a dialog.
+     */
     TextView action(String title, Runnable work, boolean primary) {
-        TextView button = button(body.getContext(), title, work, primary);
-        footer.addView(button);
+        Context context = body.getContext();
+        Button button = primary
+                ? CustomDialog.createAccentButton(context, UiText.get(title), work)
+                : CustomDialog.createButton(context, UiText.get(title), work);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, Dim.dp36, 1);
+        if (footer.getChildCount() > 0) params.setMarginStart(Dim.dp8);
+        footer.addView(button, params);
         return button;
     }
 

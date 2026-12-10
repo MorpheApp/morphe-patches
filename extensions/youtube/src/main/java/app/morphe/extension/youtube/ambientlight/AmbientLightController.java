@@ -372,6 +372,8 @@ public final class AmbientLightController {
     /** The Ambient mode toggle of the player flyout menu, which turns the light off too. */
     private static volatile boolean ambientModeToggle = true;
     private static volatile boolean seeThrough;
+    /** The page scrolled or was laid out since it was last looked at for the blurred images of the thumbnails. */
+    private static boolean thumbnailBlursUnchecked;
     private static volatile int buttonMaxWidth;
     private static volatile int buttonMaxHeight;
     private static volatile long lastVideoTime = -1;
@@ -455,9 +457,13 @@ public final class AmbientLightController {
         return true;
     };
 
-    private static final ViewTreeObserver.OnGlobalLayoutListener globalLayoutListener = () -> pageLayoutChanged = true;
+    private static final ViewTreeObserver.OnGlobalLayoutListener globalLayoutListener = () -> {
+        pageLayoutChanged = true;
+        thumbnailBlursUnchecked = true;
+    };
 
     private static final ViewTreeObserver.OnScrollChangedListener scrollListener = () -> {
+        thumbnailBlursUnchecked = true;
         if (SystemClock.uptimeMillis() - lastPageTouch <= TOUCH_SCROLL_WINDOW_MS) onInteraction(true);
     };
 
@@ -546,12 +552,14 @@ public final class AmbientLightController {
         final int feedGlowColor = PageAmbientColors.getLithoColor(drawable, color);
         if (feedGlowColor != color) return feedGlowColor;
 
-        // The cards of the feed card layout stay opaque, as their content has its own opaque backgrounds.
-        if (!seeThrough || FeedCardLayoutPatch.cardBackgrounds.containsKey(drawable)) return color;
+        if (!seeThrough) return color;
 
         try {
             final int replacement = AmbientLightMath.seeThroughColor(color, pageColor, appPageColor);
             if (replacement == color) return color;
+            // The cards of the feed card layout are a translucent fill, as on a page with Interface ambient colors.
+            // With the light theme they have the page color, and they stay opaque instead.
+            if (replacement == 0 && FeedCardLayoutPatch.cardBackgrounds.containsKey(drawable)) return color;
             Rect bounds = drawable.getBounds();
             View host = hostOf(drawable);
             if (replacement == 0 && bounds.width() < maxButtonWidth(host) && bounds.height() < buttonMaxHeight) {
@@ -782,6 +790,7 @@ public final class AmbientLightController {
         entryFadeStart = 0;
         pendingCut.set(0);
         SeeThroughPage.restore();
+        PageAmbientColors.fadeSeeThroughPageThumbnailBlurs(null);
         // The next video must not start from the black bars and colors of this one.
         if (worker != null) worker.post(AmbientLightController::resetPicture);
     }
@@ -821,6 +830,12 @@ public final class AmbientLightController {
                 // The first light can wait for the video to start, which nothing reports. The
                 // app draws when it does, and the captures go on.
                 captureSoon();
+                // The page content is see-through before the light shows, and the related videos can come
+                // in before it does.
+                if (seeThrough && thumbnailBlursUnchecked) {
+                    thumbnailBlursUnchecked = false;
+                    PageAmbientColors.fadeSeeThroughPageThumbnailBlurs(pageRef.get());
+                }
                 return;
             }
 
@@ -831,6 +846,11 @@ public final class AmbientLightController {
             if (pageChanged || pageScanNeeded || sinceScan >= PAGE_IDLE_SCAN_INTERVAL_MS
                     || (pageLayoutChanged && sinceScan >= PAGE_SCAN_INTERVAL_MS)) {
                 clearPage(now);
+            } else if (thumbnailBlursUnchecked) {
+                // Litho mounts the images of a row while the list scrolls, without a layout, and the
+                // rows that replace the placeholders of a loading page come between two page scans.
+                thumbnailBlursUnchecked = false;
+                PageAmbientColors.fadeSeeThroughPageThumbnailBlurs(pageRef.get());
             }
             // The page fades too, without the player moving. A panel over the player hides the
             // video, and the surfaces leave the video out, so the window draws the light.
@@ -916,12 +936,14 @@ public final class AmbientLightController {
         lastPageScan = now;
         pageLayoutChanged = false;
         pageScanNeeded = false;
+        thumbnailBlursUnchecked = false;
         View page = pageRef.get();
         View video = videoRef.get();
         ViewGroup player = playerRef.get();
         if (page instanceof ViewGroup pageViewGroup && video != null && player != null) {
             View branch = childContaining(pageViewGroup, video);
             SeeThroughPage.apply(page, branch == null ? player : branch, pageColor, appPageColor);
+            PageAmbientColors.fadeSeeThroughPageThumbnailBlurs(page);
         }
     }
 

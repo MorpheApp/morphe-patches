@@ -301,7 +301,7 @@ public class VideoQualityDialogButton {
 
             // Create dialog.
             SheetBottomDialog.SlideDialog dialog =
-                    SheetBottomDialog.createSlideDialog(context, mainLayout, LegacyPlayerControlButton.fadeInDuration);
+                    SheetBottomDialog.createSlideDialog(context, mainLayout);
 
             listView.setOnItemClickListener((parent, view, which, id) -> {
                 try {

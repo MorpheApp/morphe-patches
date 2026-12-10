@@ -307,8 +307,7 @@ public class VideoDelayDialogButton {
             contentLayout.addView(fieldBox);
             mainLayout.addView(contentLayout);
 
-            SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(
-                    context, mainLayout, LegacyPlayerControlButton.fadeInDuration);
+            SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, mainLayout);
 
             // Shows the clamped value if a number outside the range was typed.
             dialog.setOnDismissListener(d -> updateButtonAppearance());

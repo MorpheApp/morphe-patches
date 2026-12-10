@@ -18,6 +18,7 @@ import android.graphics.Outline;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
+import android.net.Uri;
 import android.support.v7.widget.RecyclerView;
 import android.util.Base64;
 import android.util.TypedValue;
@@ -244,6 +245,10 @@ public class FeedCardLayoutPatch {
     private static final String PLAYLIST_BROWSE_ID_PREFIX = "VL";
     private static final String MIX_PLAYLIST_ID_PREFIX = "RD";
     /**
+     * Parameter of the playlist id in the url of the mixes.
+     */
+    private static final String MIX_PLAYLIST_URL_PARAMETER = "list";
+    /**
      * Values of the playlists and the mixes of the classic layout.
      */
     private static final int PLAYLIST_BADGE_ICON_TYPE = 4;
@@ -422,9 +427,10 @@ public class FeedCardLayoutPatch {
      */
     private static final char VIDEO_SHELF_ROW_LABEL_MARKER = '\u2061';
     /**
-     * Invisible character before the marker of the cards, in the label of the cards without inline playback.
+     * Invisible character before the marker of the cards, in the label of the cards whose template draws no background
+     * below the thumbnail.
      */
-    private static final char NO_INLINE_PLAYBACK_CARD_LABEL_MARKER = '\u2062';
+    private static final char NO_BACKGROUND_CARD_LABEL_MARKER = '\u2062';
     /**
      * Invisible character before the marker of the Shorts, in the label of the Shorts of the Shorts shelf
      * of the channel home, whose rows fill the width with the list.
@@ -1038,19 +1044,31 @@ public class FeedCardLayoutPatch {
                         }
 
                         // Playlists open their page, and show the number of videos instead of the duration.
+                        // Mixes open their first video, and show the mix badge instead of the duration.
                         InnertubeCommandHolder onTap = InnertubeCommandHolder.parseFrom(data.getOnTap());
-                        final boolean isPlaylist = onTap.getInnertubeCommand().hasBrowseEndpoint();
+                        final boolean isMix = thumbnail.getIsMix();
+                        final boolean isPlaylist = isMix || onTap.getInnertubeCommand().hasBrowseEndpoint();
                         String contentId;
                         String badgeText;
                         String badgeLabel;
                         if (isPlaylist) {
-                            String browseId = onTap.getInnertubeCommand().getBrowseEndpoint().getBrowseId();
-                            if (!browseId.startsWith(PLAYLIST_BROWSE_ID_PREFIX)
-                                    || thumbnail.getVideoCountText().isEmpty()) {
+                            if (isMix) {
+                                // The url of the mixes is the url of the first video in the mix playlist.
+                                contentId = Uri.parse(videoData.getUrl()).getQueryParameter(MIX_PLAYLIST_URL_PARAMETER);
+                                if (contentId == null || !contentId.startsWith(MIX_PLAYLIST_ID_PREFIX)) {
+                                    break toCard;
+                                }
+                            } else {
+                                String browseId = onTap.getInnertubeCommand().getBrowseEndpoint().getBrowseId();
+                                if (!browseId.startsWith(PLAYLIST_BROWSE_ID_PREFIX)) {
+                                    break toCard;
+                                }
+                                contentId = browseId.substring(PLAYLIST_BROWSE_ID_PREFIX.length());
+                            }
+                            badgeText = thumbnail.getVideoCountText();
+                            if (badgeText.isEmpty()) {
                                 break toCard;
                             }
-                            contentId = browseId.substring(PLAYLIST_BROWSE_ID_PREFIX.length());
-                            badgeText = thumbnail.getVideoCountText();
                             badgeLabel = badgeText;
                         } else {
                             Matcher videoId = VIDEO_ID_PATTERN.matcher(
@@ -1261,11 +1279,11 @@ public class FeedCardLayoutPatch {
                                                     .setAddToPlaylistEntityKey(saveEntityKey)));
                         }
 
-                        // The template draws the background below the thumbnail only for the cards with inline
-                        // playback, so the list draws it for the other cards, such as the playlists.
+                        // The template draws the background below the thumbnail only for the videos with inline
+                        // playback, so the list draws it for the other cards, such as the playlists and the mixes.
                         String label = data.getAccessibilityText();
-                        if (data.getInlinePlayback().isEmpty()) {
-                            label += NO_INLINE_PLAYBACK_CARD_LABEL_MARKER;
+                        if (isPlaylist || data.getInlinePlayback().isEmpty()) {
+                            label += NO_BACKGROUND_CARD_LABEL_MARKER;
                         }
 
                         LockupViewModel.Builder lockupViewModel = LockupViewModel.newBuilder()
@@ -2787,13 +2805,13 @@ public class FeedCardLayoutPatch {
     }
 
     /**
-     * The cards without inline playback, such as the playlists, have no background below the thumbnail.
+     * The playlists and the cards without inline playback have no background below the thumbnail.
      * The label is on the card, or on a view inside it, depending on the server experiments of the account.
      */
     private static boolean isCardWithoutBackground(View card) {
         CharSequence label = findLabelMarker(card, CARD_LABEL_MARKER, 0);
         return label != null && label.length() > 1
-                && label.charAt(label.length() - 2) == NO_INLINE_PLAYBACK_CARD_LABEL_MARKER;
+                && label.charAt(label.length() - 2) == NO_BACKGROUND_CARD_LABEL_MARKER;
     }
 
     /**
@@ -3084,8 +3102,9 @@ public class FeedCardLayoutPatch {
                 label = AttributedText.parseFrom(lockupViewModel.getMetadata()
                         .getLockupMetadataViewModel().getTitle()).getContent();
             }
-            if (lockupViewModel.getInlinePlayback().getInlinePlayback().isEmpty()) {
-                label += NO_INLINE_PLAYBACK_CARD_LABEL_MARKER;
+            if (lockupViewModel.getContentType() == LOCKUP_CONTENT_TYPE_PLAYLIST
+                    || lockupViewModel.getInlinePlayback().getInlinePlayback().isEmpty()) {
+                label += NO_BACKGROUND_CARD_LABEL_MARKER;
             }
             converted = componentType.toBuilder()
                     .setModel(model.toBuilder().setLockupModel(card.toBuilder()
