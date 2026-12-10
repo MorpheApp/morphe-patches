@@ -1148,7 +1148,7 @@ public final class RestoreOriginalTitlesPatch {
      * such as a video of the playlist panel.
      */
     public static void restoreOriginalTitle(TextView view, String videoId) {
-        restoreViewTitle(view, videoId, USE_DEARROW && DeArrowPatch.useDeArrowTitlesForCurrentNavigation());
+        restoreViewTitle(view, videoId, USE_DEARROW && DeArrowPatch.useDeArrowTitlesForCurrentNavigation(), true);
     }
 
     /**
@@ -1157,13 +1157,16 @@ public final class RestoreOriginalTitlesPatch {
      * if they are used for the search results.
      */
     public static void restoreSearchResultTitle(TextView view, String videoId) {
-        restoreViewTitle(view, videoId, USE_DEARROW && Settings.DEARROW_TITLES_SEARCH.get());
+        restoreViewTitle(view, videoId, USE_DEARROW && Settings.DEARROW_TITLES_SEARCH.get(), true);
     }
 
     /**
      * @param useDeArrow If the DeArrow title is used if the video has one.
+     * @param showsThumbnail If the view is shown with the thumbnail of the video, so the DeArrow icon is also shown
+     *                       for a replaced thumbnail, and not only before a DeArrow title.
      */
-    private static void restoreViewTitle(@Nullable TextView view, @Nullable String videoId, boolean useDeArrow) {
+    private static void restoreViewTitle(@Nullable TextView view, @Nullable String videoId, boolean useDeArrow,
+                                         boolean showsThumbnail) {
         try {
             if (!REPLACE_TITLES || view == null || videoId == null || !(RESTORE_ORIGINAL || useDeArrow)) {
                 return;
@@ -1188,7 +1191,7 @@ public final class RestoreOriginalTitlesPatch {
                 view.setText(LOADING_TITLE.toString());
             }
 
-            setViewTitleWhenFetched(new WeakReference<>(view), videoId, useDeArrow, translatedTitle, shownTitle);
+            setViewTitleWhenFetched(new WeakReference<>(view), videoId, useDeArrow, showsThumbnail, translatedTitle, shownTitle);
         } catch (Exception ex) {
             Logger.printException(() -> "restoreOriginalTitle failure", ex);
         }
@@ -1202,7 +1205,7 @@ public final class RestoreOriginalTitlesPatch {
      * @param shownTitle The title shown by the view before it was replaced, or null if it showed another text.
      */
     private static void setViewTitleWhenFetched(WeakReference<TextView> viewRef, String videoId,
-                                                boolean useDeArrow, CharSequence translatedTitle,
+                                                boolean useDeArrow, boolean showsThumbnail, CharSequence translatedTitle,
                                                 @Nullable String shownTitle) {
         OriginalTitleRequest.fetch(videoId).thenAccept(titles -> Utils.runOnMainThreadNowOrLater(() -> {
             TextView titleView = viewRef.get();
@@ -1214,14 +1217,14 @@ public final class RestoreOriginalTitlesPatch {
             if (originalTitle == null && LithoRelayoutPatch.isShownOrInBackground(titleView)
                     && OriginalTitleRequest.isPending(videoId)) {
                 Utils.runOnMainThreadDelayed(
-                        () -> setViewTitleWhenFetched(viewRef, videoId, useDeArrow, translatedTitle, shownTitle),
+                        () -> setViewTitleWhenFetched(viewRef, videoId, useDeArrow, showsThumbnail, translatedTitle, shownTitle),
                         OriginalTitleRequest.retryRemainingMilliseconds(videoId) + VIEW_TITLE_RETRY_MARGIN_MILLISECONDS);
                 return;
             }
             titleViewVideoIds.remove(titleView, videoId);
             CharSequence title = originalTitle == null
-                    ? thumbnailIconText(translatedTitle, videoId)
-                    : titleText(translatedTitle, originalTitle, videoId);
+                    ? (showsThumbnail ? thumbnailIconText(translatedTitle, videoId) : translatedTitle)
+                    : titleText(translatedTitle, originalTitle, showsThumbnail ? videoId : null);
             // Setting the same text again would notify the text listeners again.
             if (!TextUtils.equals(title, titleView.getText())) {
                 titleView.setText(title);
@@ -1236,6 +1239,20 @@ public final class RestoreOriginalTitlesPatch {
      * for a view that shows a title without the video id.
      */
     public static void restoreKnownTitles(TextView view) {
+        restoreKnownTitles(view, true);
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Same as {@link #restoreKnownTitles(TextView)}, for the title of the video information shown on the watch page
+     * while the video is loading. The player shows no thumbnail, so the DeArrow icon is shown only before a DeArrow title.
+     */
+    public static void restoreLoadingVideoTitle(TextView view) {
+        restoreKnownTitles(view, false);
+    }
+
+    private static void restoreKnownTitles(TextView view, boolean showsThumbnail) {
         // Views can be bound again for other videos, and only need one listener.
         if (view == null || !knownTitleViews.add(view)) {
             return;
@@ -1274,7 +1291,8 @@ public final class RestoreOriginalTitlesPatch {
 
                 // The text is replaced before the view is drawn, so a title fetched before,
                 // such as the title of the element that opened the video, is not shown translated first.
-                restoreOriginalTitle(view, videoId);
+                restoreViewTitle(view, videoId, USE_DEARROW && DeArrowPatch.useDeArrowTitlesForCurrentNavigation(),
+                        showsThumbnail);
             }
         });
     }
