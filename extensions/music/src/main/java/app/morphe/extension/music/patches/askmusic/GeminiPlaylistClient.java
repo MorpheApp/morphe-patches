@@ -36,7 +36,7 @@ public final class GeminiPlaylistClient {
     private static final int TIMEOUT_MS = 35_000;
 
     public static final class ChatTurn {
-        public final String role; // "user" or "model"
+        public final String role;
         public final String text;
         @Nullable public final String imageBase64;
 
@@ -53,22 +53,27 @@ public final class GeminiPlaylistClient {
 
     public static final class ChatReply {
         public final String assistantMessage;
-        public final PlaylistPlan playlistPlan;
+        @Nullable public final PlaylistPlan playlistPlan;
+        @Nullable public final AskMorpheLyricsBridge.LyricsCardData lyricsCard;
         public final String rawModelJson;
         public final String memoryToSave;
 
-        public ChatReply(String assistantMessage, PlaylistPlan playlistPlan,
-                         String rawModelJson, String memoryToSave) {
+        public ChatReply(String assistantMessage,
+                         @Nullable PlaylistPlan playlistPlan,
+                         @Nullable AskMorpheLyricsBridge.LyricsCardData lyricsCard,
+                         String rawModelJson,
+                         String memoryToSave) {
             this.assistantMessage = assistantMessage;
             this.playlistPlan = playlistPlan;
+            this.lyricsCard = lyricsCard;
             this.rawModelJson = rawModelJson;
             this.memoryToSave = memoryToSave == null ? "" : memoryToSave.trim();
         }
     }
 
-    private final String providerMode; // "gemini" or "openai"
+    private final String providerMode;
     private final String modelId;
-    private final String thinkingEffort; // "low", "medium", "high", "xhigh"
+    private final String thinkingEffort;
 
     public GeminiPlaylistClient() {
         this(
@@ -158,10 +163,31 @@ public final class GeminiPlaylistClient {
         String todayDate = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
 
         ChatTurn lastTurn = history.get(history.size() - 1);
+        AskMorpheLyricsBridge.LyricsCardData groundedLyrics = null;
         String hiddenGroundingContext = "";
-        if ("user".equals(lastTurn.role) && shouldRunGrounding(lastTurn.text, history.size())) {
-            String searchQuery = resolveSearchQuery(apiKey, history, lastTurn.text);
-            hiddenGroundingContext = gatherParallelGrounding(apiKey, history, searchQuery, todayDate);
+
+        if ("user".equals(lastTurn.role)) {
+            if (isLyricsOrMeaningRequest(lastTurn.text)) {
+                String[] songAndArtist = extractSongAndArtist(apiKey, history, lastTurn.text);
+                if (!songAndArtist[0].isEmpty()) {
+                    groundedLyrics = AskMorpheLyricsBridge.fetchVerifiedLyrics(songAndArtist[0], songAndArtist[1]);
+                }
+                if (groundedLyrics != null) {
+                    String clippedLyrics = groundedLyrics.lyricsText.length() > 4000
+                            ? groundedLyrics.lyricsText.substring(0, 4000) + "\n..."
+                            : groundedLyrics.lyricsText;
+                    hiddenGroundingContext = "Verified Lyrics from Morphe Provider (" + groundedLyrics.provider + ") "
+                            + "for '" + groundedLyrics.title + "' by " + groundedLyrics.artist + ":\n"
+                            + clippedLyrics;
+                } else {
+                    hiddenGroundingContext = "Morphe third-party lyrics providers did NOT find verified lyrics for '"
+                            + songAndArtist[0] + "'. Do NOT invent or fabricate song lyrics. "
+                            + "Politely inform the user that verified lyrics were not found on the enabled providers.";
+                }
+            } else if (shouldRunGrounding(lastTurn.text, history.size())) {
+                String searchQuery = resolveSearchQuery(apiKey, history, lastTurn.text);
+                hiddenGroundingContext = gatherParallelGrounding(apiKey, history, searchQuery, todayDate);
+            }
         }
 
         String memorySection = (personalMemoryBlock == null || personalMemoryBlock.trim().isEmpty())
@@ -169,18 +195,21 @@ public final class GeminiPlaylistClient {
                 : "\n[User Personal Memory — always apply these saved tastes, preferences, and facts:\n"
                 + personalMemoryBlock.trim() + "\n]";
 
-        String systemText = "You are Ask Music, an accurate and personalized AI music assistant inside YouTube Music. "
+        String systemText = "You are Ask Morphe, an accurate and personalized AI music assistant inside YouTube Music. "
                 + "Internal reference date (do not mention unless asked): " + todayDate + ". "
                 + memorySection
-                + "\nCRITICAL ACCURACY RULE: NEVER invent, guess, or hallucinate song titles or artists. "
+                + "\nCRITICAL ACCURACY RULE: NEVER invent, guess, or hallucinate song titles, artists, or lyrics. "
                 + "When asked about a specific movie, album, OST, or soundtrack, ONLY include real songs verified in the search/catalog context or that you are 100% certain belong to that exact movie/album. "
-                + "If verified catalog/search results list songs from that movie/album, include ALL verified matching songs accurately. "
+                + "\nLYRICS & MEANING RULE: When verified lyrics from Morphe's providers are supplied in the context, "
+                + "do NOT repeat the entire lyrics inside assistantMessage (the UI renders a dedicated Lyrics Card below your message). "
+                + "Instead, write a concise 1-2 sentence introduction in assistantMessage, and put a rich, clear overall meaning/story/emotional explanation of those verified lyrics in lyricsMeaning (matching the user's language, e.g. Sinhala or English). "
+                + "Set showMeaningFirst=true if the user asked for the meaning/explanation/story, or false if they primarily asked for the lyrics. "
                 + "\nTEXT-ONLY LIST RULE: If the user asks for ONLY a name list / text list (e.g. 'only name list', 'just names', 'list only', 'without playlist'), "
                 + "set hasPlaylist=false, tracks=[], and put the clean numbered list of verified songs in assistantMessage. "
                 + "\nPLAYLIST MODE: Otherwise, when creating or updating a playable playlist (default around " + safeCount + " songs unless asking for a specific movie/album or count), "
                 + "set hasPlaylist=true and return the curated tracks. "
-                + "\nPERSONAL MEMORY RULE: If the user tells you a preference, taste, favorite artist/language, exclusion rule, or factual note to remember "
-                + "(e.g. 'remember...', 'I love...', 'no remixes', or a notable topic they searched), summarize it in 1 short sentence in memoryToSave (otherwise leave memoryToSave empty string).";
+                + "\nPERSONAL MEMORY RULE: If the user tells you a preference, taste, favorite artist/language, exclusion rule, or notable note to remember, "
+                + "summarize it in 1 short sentence in memoryToSave (otherwise empty string).";
 
         String jsonText = "openai".equals(providerMode)
                 ? callOpenAiCompatible(apiKey, systemText, history, hiddenGroundingContext)
@@ -189,6 +218,8 @@ public final class GeminiPlaylistClient {
         JSONObject parsed = new JSONObject(extractJsonObject(jsonText));
         String assistantMessage = parsed.optString("assistantMessage", "Here is what I found.");
         String memoryToSave = parsed.optString("memoryToSave", "").trim();
+        String lyricsMeaning = parsed.optString("lyricsMeaning", "").trim();
+        boolean showMeaningFirst = parsed.optBoolean("showMeaningFirst", false);
         boolean hasPlaylist = parsed.optBoolean("hasPlaylist", false);
         JSONArray tracksArr = parsed.optJSONArray("tracks");
 
@@ -215,7 +246,78 @@ public final class GeminiPlaylistClient {
             }
         }
 
-        return new ChatReply(assistantMessage, plan, jsonText, memoryToSave);
+        AskMorpheLyricsBridge.LyricsCardData finalLyricsCard = null;
+        if (groundedLyrics != null) {
+            finalLyricsCard = new AskMorpheLyricsBridge.LyricsCardData(
+                    groundedLyrics.title,
+                    groundedLyrics.artist,
+                    groundedLyrics.provider,
+                    groundedLyrics.lyricsText,
+                    lyricsMeaning,
+                    groundedLyrics.videoId,
+                    showMeaningFirst
+            );
+        }
+
+        return new ChatReply(assistantMessage, plan, finalLyricsCard, jsonText, memoryToSave);
+    }
+
+    private static boolean isLyricsOrMeaningRequest(String prompt) {
+        if (prompt == null) return false;
+        String p = prompt.toLowerCase(Locale.US);
+        if (p.contains("playlist") && !p.contains("lyric")) {
+            return false;
+        }
+        String[] triggers = {
+                "lyric", "lyrics", "meaning", "explain", "interpret", "story of",
+                "story behind", "what does", "translate", "words of",
+                "තේරුම", "අර්ථය", "පද", "වචන", "ලිරික්ස්", "සාරාංශය"
+        };
+        for (String t : triggers) {
+            if (p.contains(t)) return true;
+        }
+        return false;
+    }
+
+    private String[] extractSongAndArtist(String apiKey, List<ChatTurn> history, String latestPrompt) {
+        try {
+            String sys = "Identify the song title and artist name the user wants lyrics or meaning for (resolving references like 'that song' from earlier chat turns). "
+                    + "Reply ONLY as: Song Title | Artist Name (if artist unknown, leave after | empty).";
+            String raw;
+            if ("openai".equals(providerMode)) {
+                JSONArray msgs = new JSONArray().put(new JSONObject().put("role", "system").put("content", sys));
+                int start = Math.max(0, history.size() - 4);
+                for (int i = start; i < history.size(); i++) {
+                    ChatTurn t = history.get(i);
+                    msgs.put(new JSONObject().put("role", "model".equals(t.role) ? "assistant" : "user").put("content", t.text));
+                }
+                JSONObject req = new JSONObject().put("model", modelId).put("messages", msgs);
+                raw = extractOpenAiText(new JSONObject(executeOpenAiPost(apiKey, req.toString()))).trim();
+            } else {
+                JSONArray qContents = new JSONArray();
+                int start = Math.max(0, history.size() - 4);
+                for (int i = start; i < history.size(); i++) {
+                    ChatTurn t = history.get(i);
+                    qContents.put(new JSONObject()
+                            .put("role", t.role)
+                            .put("parts", new JSONArray().put(new JSONObject().put("text", t.text))));
+                }
+                JSONObject req = new JSONObject();
+                req.put("systemInstruction", new JSONObject().put("parts",
+                        new JSONArray().put(new JSONObject().put("text", sys))));
+                req.put("contents", qContents);
+                raw = extractAllGeminiText(new JSONObject(executeGeminiPost(apiKey, req.toString()))).trim();
+            }
+            if (raw.contains("|")) {
+                String[] parts = raw.split("\\|", 2);
+                return new String[]{parts[0].trim(), parts[1].trim()};
+            }
+            if (!raw.isEmpty() && raw.length() < 90) {
+                return new String[]{raw, ""};
+            }
+        } catch (Exception ignored) {
+        }
+        return new String[]{latestPrompt, ""};
     }
 
     public String summarizeMemory(String apiKey, List<String> memories) throws IOException, JSONException {
@@ -356,7 +458,7 @@ public final class GeminiPlaylistClient {
 
             String effectiveText = turn.text;
             if (i == history.size() - 1 && !hiddenGroundingContext.isEmpty()) {
-                effectiveText = turn.text + "\n\n[Verified Live Catalog & Search Facts — use strictly and do NOT invent unverified songs:\n"
+                effectiveText = turn.text + "\n\n[Verified Live Context — use strictly and do NOT invent unverified tracks or lyrics:\n"
                         + hiddenGroundingContext + "\n]";
             }
             parts.put(new JSONObject().put("text", effectiveText));
@@ -406,7 +508,8 @@ public final class GeminiPlaylistClient {
                                         String hiddenGroundingContext) throws IOException, JSONException {
         String jsonPrompt = systemText
                 + "\n\nRespond ONLY with a valid JSON object matching this exact schema:\n"
-                + "{\"assistantMessage\": string, \"memoryToSave\": string, \"hasPlaylist\": boolean, "
+                + "{\"assistantMessage\": string, \"memoryToSave\": string, \"lyricsMeaning\": string, "
+                + "\"showMeaningFirst\": boolean, \"hasPlaylist\": boolean, "
                 + "\"playlistTitle\": string, \"playlistDescription\": string, \"accentColorHex\": string, "
                 + "\"tracks\": [{\"title\": string, \"artist\": string, \"searchQuery\": string}]}";
 
@@ -418,7 +521,7 @@ public final class GeminiPlaylistClient {
             String role = "model".equals(turn.role) ? "assistant" : "user";
             String effectiveText = turn.text;
             if (i == history.size() - 1 && !hiddenGroundingContext.isEmpty()) {
-                effectiveText = turn.text + "\n\n[Verified Live Catalog & Search Facts — use strictly and do NOT invent unverified songs:\n"
+                effectiveText = turn.text + "\n\n[Verified Live Context — use strictly and do NOT invent unverified tracks or lyrics:\n"
                         + hiddenGroundingContext + "\n]";
             }
 
@@ -450,7 +553,6 @@ public final class GeminiPlaylistClient {
             String body = executeOpenAiPost(apiKey, root.toString());
             return extractOpenAiText(new JSONObject(body));
         } catch (IOException ex) {
-            // Retry cleanly if an OpenAI-compatible proxy rejects response_format or reasoning_effort
             if (root.has("response_format") || root.has("reasoning_effort")) {
                 root.remove("response_format");
                 root.remove("reasoning_effort");
@@ -466,7 +568,7 @@ public final class GeminiPlaylistClient {
             return rawLatest;
         }
         try {
-            String sys = "Extract ONLY a concise 2-6 word music/movie/artist search query representing what the latest user message is asking about (resolving pronouns like 'that movie' from earlier messages). Return plain words only.";
+            String sys = "Extract ONLY a concise 2-6 word music/movie/artist search query representing what the latest user message is asking about. Return plain words only.";
             if ("openai".equals(providerMode)) {
                 JSONArray msgs = new JSONArray().put(new JSONObject().put("role", "system").put("content", sys));
                 int start = Math.max(0, history.size() - 4);
@@ -713,6 +815,8 @@ public final class GeminiPlaylistClient {
         JSONObject props = new JSONObject()
                 .put("assistantMessage", new JSONObject().put("type", "STRING"))
                 .put("memoryToSave", new JSONObject().put("type", "STRING"))
+                .put("lyricsMeaning", new JSONObject().put("type", "STRING"))
+                .put("showMeaningFirst", new JSONObject().put("type", "BOOLEAN"))
                 .put("hasPlaylist", new JSONObject().put("type", "BOOLEAN"))
                 .put("playlistTitle", new JSONObject().put("type", "STRING"))
                 .put("playlistDescription", new JSONObject().put("type", "STRING"))
@@ -725,6 +829,8 @@ public final class GeminiPlaylistClient {
                 .put("required", new JSONArray()
                         .put("assistantMessage")
                         .put("memoryToSave")
+                        .put("lyricsMeaning")
+                        .put("showMeaningFirst")
                         .put("hasPlaylist")
                         .put("playlistTitle")
                         .put("playlistDescription")
