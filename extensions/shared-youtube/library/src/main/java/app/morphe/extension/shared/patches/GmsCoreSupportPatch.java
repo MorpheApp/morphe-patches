@@ -14,6 +14,7 @@ package app.morphe.extension.shared.patches;
 
 import static app.morphe.extension.shared.StringRef.str;
 import static app.morphe.extension.shared.settings.SharedYouTubeSettings.GMS_CORE_IGNORED_CONFLICTS;
+import static app.morphe.extension.shared.settings.SharedYouTubeSettings.GMS_CORE_REMOTE_AUTH;
 import static app.morphe.extension.shared.settings.SharedYouTubeSettings.GMS_CORE_UPDATE_DIALOG_LAST_SHOWN;
 
 import android.annotation.SuppressLint;
@@ -60,7 +61,6 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.requests.Route;
 import app.morphe.extension.shared.settings.SharedSettings;
-import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.ui.CustomDialog;
 
 @SuppressWarnings("unused")
@@ -246,7 +246,7 @@ public class GmsCoreSupportPatch {
 
     public static boolean isRemoteAuthEnabled() {
         if (REMOTE_AUTH_ENABLED == null) {
-            REMOTE_AUTH_ENABLED = isRemoteAuthSupported() && SharedYouTubeSettings.GMS_CORE_REMOTE_AUTH.get();
+            REMOTE_AUTH_ENABLED = isRemoteAuthSupported() && GMS_CORE_REMOTE_AUTH.get();
         }
         return Boolean.TRUE.equals(REMOTE_AUTH_ENABLED);
     }
@@ -998,7 +998,7 @@ public class GmsCoreSupportPatch {
     }
 
     @SuppressWarnings("SameReturnValue")
-    private static String getGmsCoreVendorGroupId() {
+    public static String getGmsCoreVendorGroupId() {
         return "app.revanced"; // Modified during patching.
     }
 }
