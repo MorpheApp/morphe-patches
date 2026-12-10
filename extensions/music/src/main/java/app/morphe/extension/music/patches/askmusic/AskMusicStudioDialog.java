@@ -1,5 +1,6 @@
 package app.morphe.extension.music.patches.askmusic;
 
+import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
@@ -12,9 +13,12 @@ import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.Editable;
 import android.text.InputType;
 import android.text.TextUtils;
+import android.text.TextWatcher;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -23,8 +27,10 @@ import android.view.WindowManager;
 import android.view.inputmethod.EditorInfo;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -33,6 +39,7 @@ import androidx.annotation.Nullable;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
@@ -56,6 +63,9 @@ public final class AskMusicStudioDialog {
     private String currentSessionTitle = "Ask Music Chat";
 
     private Dialog dialog;
+    private LinearLayout shell;
+    private FrameLayout drawerOverlay;
+    private LinearLayout drawerPanel;
     private AskMusicGlowViews.AuraGlowBackgroundDrawable auraBg;
     private AskMusicGlowViews.GlowingPillDrawable inputGlowBg;
     private ScrollView chatScroll;
@@ -63,8 +73,9 @@ public final class AskMusicStudioDialog {
     private LinearLayout emptyStateView;
     private LinearLayout pendingImageBar;
     private ImageView pendingImageThumb;
-    private TextView modelBadge;
+    private TextView tierTitleView;
     private EditText inputBox;
+    private TextView sendBtn;
     private LinearLayout typingRow;
     private TextView typingLabel;
     private boolean isBusy = false;
@@ -90,13 +101,16 @@ public final class AskMusicStudioDialog {
         View topSpacer = new View(context);
         topSpacer.setOnClickListener(v -> dialog.dismiss());
         outerRoot.addView(topSpacer, new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, dp(34)));
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(30)));
 
-        LinearLayout shell = new LinearLayout(context);
+        FrameLayout sheetHost = new FrameLayout(context);
+
+        shell = new LinearLayout(context);
         shell.setOrientation(LinearLayout.VERTICAL);
         auraBg = new AskMusicGlowViews.AuraGlowBackgroundDrawable(context, 22);
         shell.setBackground(auraBg);
 
+        shell.addView(buildDragHandle());
         shell.addView(buildTopBar());
 
         chatScroll = new ScrollView(context);
@@ -104,7 +118,7 @@ public final class AskMusicStudioDialog {
         chatContainer = new LinearLayout(context);
         chatContainer.setOrientation(LinearLayout.VERTICAL);
         int pad = dp(16);
-        chatContainer.setPadding(pad, dp(8), pad, dp(16));
+        chatContainer.setPadding(pad, dp(4), pad, dp(12));
         chatScroll.addView(chatContainer);
 
         shell.addView(chatScroll, new LinearLayout.LayoutParams(
@@ -112,7 +126,15 @@ public final class AskMusicStudioDialog {
 
         shell.addView(buildBottomInputBar());
 
-        outerRoot.addView(shell, new LinearLayout.LayoutParams(
+        sheetHost.addView(shell, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        // Left Slide-Out Hamburger Drawer
+        drawerOverlay = buildLeftDrawerOverlay();
+        sheetHost.addView(drawerOverlay, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        outerRoot.addView(sheetHost, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
         outerRoot.setOnApplyWindowInsetsListener((v, insets) -> {
@@ -164,50 +186,771 @@ public final class AskMusicStudioDialog {
         }
     }
 
+    private View buildDragHandle() {
+        LinearLayout handleArea = new LinearLayout(context);
+        handleArea.setOrientation(LinearLayout.VERTICAL);
+        handleArea.setGravity(Gravity.CENTER);
+        handleArea.setPadding(0, dp(10), 0, dp(6));
+
+        View pill = new View(context);
+        pill.setBackground(roundedBg("#7C7494", 4, null));
+        handleArea.addView(pill, new LinearLayout.LayoutParams(dp(40), dp(4)));
+
+        final float[] startY = {0f};
+        handleArea.setOnTouchListener((v, event) -> {
+            switch (event.getActionMasked()) {
+                case MotionEvent.ACTION_DOWN:
+                    startY[0] = event.getRawY();
+                    return true;
+                case MotionEvent.ACTION_MOVE:
+                    float dy = Math.max(0f, event.getRawY() - startY[0]);
+                    shell.setTranslationY(dy);
+                    return true;
+                case MotionEvent.ACTION_UP:
+                case MotionEvent.ACTION_CANCEL:
+                    float totalDy = event.getRawY() - startY[0];
+                    if (totalDy > dp(110)) {
+                        shell.animate()
+                                .translationY(shell.getHeight())
+                                .setDuration(180)
+                                .withEndAction(() -> {
+                                    if (dialog.isShowing()) dialog.dismiss();
+                                })
+                                .start();
+                    } else {
+                        shell.animate().translationY(0f).setDuration(180).start();
+                    }
+                    return true;
+            }
+            return false;
+        });
+
+        return handleArea;
+    }
+
     private View buildTopBar() {
         LinearLayout bar = new LinearLayout(context);
         bar.setOrientation(LinearLayout.HORIZONTAL);
         bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.setPadding(dp(16), dp(12), dp(12), dp(10));
+        bar.setPadding(dp(14), dp(2), dp(14), dp(10));
 
-        LinearLayout titleCol = new LinearLayout(context);
-        titleCol.setOrientation(LinearLayout.VERTICAL);
-        titleCol.setOnClickListener(v -> showModelAndApiDialog());
+        ImageView menuBtn = new ImageView(context);
+        menuBtn.setImageDrawable(new AskMusicGlowViews.HamburgerDrawable(context));
+        menuBtn.setPadding(dp(6), dp(6), dp(10), dp(6));
+        menuBtn.setOnClickListener(v -> openDrawer());
+        bar.addView(menuBtn, new LinearLayout.LayoutParams(dp(38), dp(36)));
+
+        tierTitleView = new TextView(context);
+        tierTitleView.setText(GeminiPlaylistClient.getTierDisplayTitle());
+        tierTitleView.setTextColor(Color.WHITE);
+        tierTitleView.setTextSize(18);
+        tierTitleView.setTypeface(Typeface.DEFAULT_BOLD);
+        LinearLayout.LayoutParams tLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        tLp.leftMargin = dp(4);
+        bar.addView(tierTitleView, tLp);
+
+        TextView newChatCircle = new TextView(context);
+        newChatCircle.setText("+");
+        newChatCircle.setTextColor(Color.WHITE);
+        newChatCircle.setTextSize(20);
+        newChatCircle.setGravity(Gravity.CENTER);
+        newChatCircle.setBackground(roundedBg("#221A33", 18, "#5B21B6"));
+        newChatCircle.setOnClickListener(v -> startNewChat());
+        bar.addView(newChatCircle, new LinearLayout.LayoutParams(dp(36), dp(36)));
+
+        return bar;
+    }
+
+    private FrameLayout buildLeftDrawerOverlay() {
+        FrameLayout overlay = new FrameLayout(context);
+        overlay.setBackgroundColor(Color.parseColor("#88000000"));
+        overlay.setVisibility(View.GONE);
+        overlay.setOnClickListener(v -> closeDrawer());
+
+        drawerPanel = new LinearLayout(context);
+        drawerPanel.setOrientation(LinearLayout.VERTICAL);
+        drawerPanel.setBackground(roundedBg("#130F1E", 18, "#5B21B6"));
+        drawerPanel.setPadding(dp(16), dp(18), dp(16), dp(16));
+        drawerPanel.setClickable(true);
+
+        int drawerWidth = Math.min(dp(300),
+                (int) (context.getResources().getDisplayMetrics().widthPixels * 0.82f));
+        FrameLayout.LayoutParams dpLp = new FrameLayout.LayoutParams(
+                drawerWidth, ViewGroup.LayoutParams.MATCH_PARENT, Gravity.START);
+        overlay.addView(drawerPanel, dpLp);
+
+        return overlay;
+    }
+
+    private void openDrawer() {
+        populateDrawerContent();
+        drawerOverlay.setVisibility(View.VISIBLE);
+        drawerPanel.setTranslationX(-dp(310));
+        drawerPanel.animate().translationX(0f).setDuration(210).start();
+    }
+
+    private void closeDrawer() {
+        drawerPanel.animate()
+                .translationX(-dp(310))
+                .setDuration(180)
+                .withEndAction(() -> drawerOverlay.setVisibility(View.GONE))
+                .start();
+    }
+
+    private void populateDrawerContent() {
+        drawerPanel.removeAllViews();
+
+        // 1. Memory Personalize (Clean Typography, NO icon!)
+        LinearLayout memCard = new LinearLayout(context);
+        memCard.setOrientation(LinearLayout.VERTICAL);
+        memCard.setPadding(dp(14), dp(13), dp(14), dp(13));
+        memCard.setBackground(roundedBg("#1D162E", 14, "#7C3AED"));
+        memCard.setOnClickListener(v -> {
+            closeDrawer();
+            showMemoryPersonalizeDialog();
+        });
+
+        TextView memTitle = new TextView(context);
+        memTitle.setText("Memory Personalize");
+        memTitle.setTextColor(Color.WHITE);
+        memTitle.setTextSize(16);
+        memTitle.setTypeface(Typeface.SERIF, Typeface.BOLD);
+        memCard.addView(memTitle);
+
+        String summary = Settings.ASK_MUSIC_MEMORY_SUMMARY.get().trim();
+        int memCount = memoryManager.getMemories().size();
+        TextView memSub = new TextView(context);
+        if (!summary.isEmpty()) {
+            memSub.setText(summary);
+        } else if (memCount > 0) {
+            memSub.setText(memCount + " personal preferences saved • Tap to summarize");
+        } else {
+            memSub.setText("No saved tastes yet • Tap to personalize");
+        }
+        memSub.setTextColor(Color.parseColor("#C4B5FD"));
+        memSub.setTextSize(11);
+        memSub.setMaxLines(2);
+        memSub.setEllipsize(TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams msLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        msLp.topMargin = dp(4);
+        memCard.addView(memSub, msLp);
+        drawerPanel.addView(memCard);
+
+        // 2. Model Select + Thinking Effort Row
+        LinearLayout modelRow = new LinearLayout(context);
+        modelRow.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams mrLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        mrLp.topMargin = dp(12);
+
+        String activeModel = GeminiPlaylistClient.getActiveModelStatic();
+        String shortModel = activeModel.startsWith("models/")
+                ? activeModel.substring("models/".length()) : activeModel;
+
+        LinearLayout modelSelectBox = new LinearLayout(context);
+        modelSelectBox.setOrientation(LinearLayout.VERTICAL);
+        modelSelectBox.setPadding(dp(11), dp(9), dp(11), dp(9));
+        modelSelectBox.setBackground(roundedBg("#1A1626", 12, "#4C1D95"));
+        modelSelectBox.setOnClickListener(v -> showModelPickerDialog());
+
+        TextView msLabel = new TextView(context);
+        msLabel.setText("Model Select");
+        msLabel.setTextColor(Color.parseColor("#A193B8"));
+        msLabel.setTextSize(10);
+        modelSelectBox.addView(msLabel);
+
+        TextView msValue = new TextView(context);
+        msValue.setText(shortModel + " ▾");
+        msValue.setTextColor(Color.WHITE);
+        msValue.setTextSize(12);
+        msValue.setTypeface(Typeface.DEFAULT_BOLD);
+        msValue.setMaxLines(1);
+        msValue.setEllipsize(TextUtils.TruncateAt.END);
+        modelSelectBox.addView(msValue);
+        modelRow.addView(modelSelectBox, weightLp(1.45f, 0, 6));
+
+        boolean thinkingSupported = GeminiPlaylistClient.supportsThinking(activeModel);
+        LinearLayout effortBox = new LinearLayout(context);
+        effortBox.setOrientation(LinearLayout.VERTICAL);
+        effortBox.setPadding(dp(10), dp(9), dp(10), dp(9));
+        effortBox.setBackground(roundedBg(
+                thinkingSupported ? "#1A1626" : "#15131C",
+                12,
+                thinkingSupported ? "#6D28D9" : "#2D2A36"));
+        effortBox.setAlpha(thinkingSupported ? 1f : 0.42f);
+        effortBox.setEnabled(thinkingSupported);
+        if (thinkingSupported) {
+            effortBox.setOnClickListener(v -> showThinkingEffortPicker());
+        }
+
+        TextView efLabel = new TextView(context);
+        efLabel.setText("Thinking");
+        efLabel.setTextColor(Color.parseColor("#A193B8"));
+        efLabel.setTextSize(10);
+        effortBox.addView(efLabel);
+
+        TextView efValue = new TextView(context);
+        efValue.setText(thinkingSupported ? formatEffortLabel(Settings.ASK_MUSIC_THINKING_EFFORT.get()) + " ▾" : "Off");
+        efValue.setTextColor(thinkingSupported ? Color.parseColor("#F472B6") : Color.parseColor("#71717A"));
+        efValue.setTextSize(12);
+        efValue.setTypeface(Typeface.DEFAULT_BOLD);
+        effortBox.addView(efValue);
+        modelRow.addView(effortBox, weightLp(0.85f, 0, 0));
+
+        drawerPanel.addView(modelRow, mrLp);
+
+        // 3. Quick API Key + Saved Playlists Row
+        LinearLayout quickRow = new LinearLayout(context);
+        quickRow.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams qrLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        qrLp.topMargin = dp(8);
+
+        TextView apiKeyPill = makeDrawerChip("API Key");
+        apiKeyPill.setOnClickListener(v -> showQuickApiKeyDialog());
+        quickRow.addView(apiKeyPill, weightLp(1f, 0, 6));
+
+        TextView savedPlaylistsPill = makeDrawerChip("Saved Playlists");
+        savedPlaylistsPill.setOnClickListener(v -> {
+            closeDrawer();
+            AskMusicToolbar.showSavedPlaylistsDialog(context);
+        });
+        quickRow.addView(savedPlaylistsPill, weightLp(1.2f, 0, 0));
+        drawerPanel.addView(quickRow, qrLp);
+
+        // 4. Recent Chats Header
+        LinearLayout chatHeader = new LinearLayout(context);
+        chatHeader.setOrientation(LinearLayout.HORIZONTAL);
+        chatHeader.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams chLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        chLp.topMargin = dp(16);
+        chLp.bottomMargin = dp(8);
+
+        TextView rcTitle = new TextView(context);
+        rcTitle.setText("Recent Chats");
+        rcTitle.setTextColor(Color.parseColor("#C4B5FD"));
+        rcTitle.setTextSize(12);
+        rcTitle.setTypeface(Typeface.DEFAULT_BOLD);
+        chatHeader.addView(rcTitle, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        TextView clearChatsBtn = new TextView(context);
+        clearChatsBtn.setText("Clear");
+        clearChatsBtn.setTextColor(Color.parseColor("#FCA5A5"));
+        clearChatsBtn.setTextSize(11);
+        clearChatsBtn.setOnClickListener(v -> {
+            memoryManager.clearAllSessions();
+            startNewChat();
+            populateDrawerContent();
+        });
+        chatHeader.addView(clearChatsBtn);
+        drawerPanel.addView(chatHeader, chLp);
+
+        // Scrollable Chat History
+        ScrollView chatListScroll = new ScrollView(context);
+        LinearLayout chatListBox = new LinearLayout(context);
+        chatListBox.setOrientation(LinearLayout.VERTICAL);
+        chatListScroll.addView(chatListBox);
+
+        List<AskMusicMemoryManager.ChatSessionRecord> sessions = memoryManager.listSessions();
+        if (sessions.isEmpty()) {
+            chatListBox.addView(makeEmptyHint("No saved chats yet."));
+        } else {
+            SimpleDateFormat df = new SimpleDateFormat("MMM dd, HH:mm", Locale.US);
+            for (AskMusicMemoryManager.ChatSessionRecord s : sessions) {
+                LinearLayout row = new LinearLayout(context);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.setPadding(dp(10), dp(9), dp(8), dp(9));
+                row.setBackground(roundedBg("#1B152A", 10,
+                        s.id.equals(currentSessionId) ? "#EC4899" : "#34284D"));
+
+                LinearLayout info = new LinearLayout(context);
+                info.setOrientation(LinearLayout.VERTICAL);
+                info.setOnClickListener(v -> {
+                    restoreSession(s);
+                    closeDrawer();
+                });
+
+                TextView st = new TextView(context);
+                st.setText(s.title);
+                st.setTextColor(Color.WHITE);
+                st.setTextSize(13);
+                st.setMaxLines(1);
+                st.setEllipsize(TextUtils.TruncateAt.END);
+                info.addView(st);
+
+                TextView sm = new TextView(context);
+                sm.setText(s.turns.size() + " msgs • " + df.format(new Date(s.updatedAt)));
+                sm.setTextColor(Color.parseColor("#A193B8"));
+                sm.setTextSize(10);
+                info.addView(sm);
+
+                row.addView(info, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+                TextView del = new TextView(context);
+                del.setText("✕");
+                del.setTextColor(Color.parseColor("#A193B8"));
+                del.setTextSize(12);
+                del.setPadding(dp(8), dp(4), dp(4), dp(4));
+                del.setOnClickListener(v -> {
+                    memoryManager.deleteSession(s.id);
+                    if (s.id.equals(currentSessionId)) startNewChat();
+                    populateDrawerContent();
+                });
+                row.addView(del);
+
+                LinearLayout.LayoutParams rLp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                rLp.bottomMargin = dp(6);
+                chatListBox.addView(row, rLp);
+            }
+        }
+
+        drawerPanel.addView(chatListScroll, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+    }
+
+    private static String formatEffortLabel(String effort) {
+        if (effort == null) return "Low";
+        switch (effort.toLowerCase(Locale.US)) {
+            case "medium": return "Medium";
+            case "high": return "High";
+            case "xhigh":
+            case "eh": return "EH";
+            default: return "Low";
+        }
+    }
+
+    private void showThinkingEffortPicker() {
+        String[] labels = {"Low (Ask Music)", "Medium (Plus)", "High (Pro)", "EH (Ultra)"};
+        String[] keys = {"low", "medium", "high", "xhigh"};
+        new AlertDialog.Builder(context)
+                .setTitle("Thinking Effort")
+                .setItems(labels, (d, which) -> {
+                    Settings.ASK_MUSIC_THINKING_EFFORT.save(keys[which]);
+                    if (tierTitleView != null) {
+                        tierTitleView.setText(GeminiPlaylistClient.getTierDisplayTitle());
+                    }
+                    populateDrawerContent();
+                })
+                .show();
+    }
+
+    private void showModelPickerDialog() {
+        Dialog picker = new Dialog(context);
+        picker.requestWindowFeature(Window.FEATURE_NO_TITLE);
+
+        LinearLayout root = new LinearLayout(context);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setPadding(dp(16), dp(16), dp(16), dp(16));
+        root.setBackground(roundedBg("#12101B", 20, "#6D28D9"));
 
         TextView title = new TextView(context);
-        title.setText("✦ Ask Music");
+        title.setText("Select a Model");
         title.setTextColor(Color.WHITE);
         title.setTextSize(18);
         title.setTypeface(Typeface.DEFAULT_BOLD);
-        titleCol.addView(title);
+        title.setGravity(Gravity.CENTER);
+        root.addView(title);
 
-        modelBadge = new TextView(context);
-        modelBadge.setText(Settings.ASK_MUSIC_GEMINI_MODEL.get() + " ▾");
-        modelBadge.setTextColor(Color.parseColor("#D8B4FE"));
-        modelBadge.setTextSize(11);
-        titleCol.addView(modelBadge);
+        EditText searchInput = new EditText(context);
+        searchInput.setHint("Search or type model name...");
+        searchInput.setHintTextColor(Color.parseColor("#8B7AA8"));
+        searchInput.setTextColor(Color.WHITE);
+        searchInput.setTextSize(14);
+        searchInput.setSingleLine(true);
+        searchInput.setPadding(dp(12), dp(10), dp(12), dp(10));
+        searchInput.setBackground(roundedBg("#1B1728", 12, "#4C1D95"));
+        LinearLayout.LayoutParams sLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        sLp.topMargin = dp(12);
+        root.addView(searchInput, sLp);
 
-        bar.addView(titleCol, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView statusTv = new TextView(context);
+        statusTv.setText("Fetching models from provider...");
+        statusTv.setTextColor(Color.parseColor("#C4B5FD"));
+        statusTv.setTextSize(12);
+        statusTv.setPadding(0, dp(8), 0, dp(6));
+        root.addView(statusTv);
 
-        TextView memBtn = makeIconPill("🧠");
-        memBtn.setOnClickListener(v -> showMemoryHistoryDialog(0));
-        bar.addView(memBtn);
+        ScrollView listScroll = new ScrollView(context);
+        LinearLayout listBox = new LinearLayout(context);
+        listBox.setOrientation(LinearLayout.VERTICAL);
+        listScroll.addView(listBox);
+        root.addView(listScroll, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(320)));
 
-        TextView newChatBtn = makeIconPill("New");
-        newChatBtn.setOnClickListener(v -> startNewChat());
-        LinearLayout.LayoutParams nLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        nLp.leftMargin = dp(6);
-        bar.addView(newChatBtn, nLp);
+        Button cancelBtn = new Button(context);
+        cancelBtn.setText("Cancel");
+        cancelBtn.setAllCaps(false);
+        cancelBtn.setTextColor(Color.WHITE);
+        cancelBtn.setBackground(roundedBg("#252036", 14, "#4C1D95"));
+        cancelBtn.setOnClickListener(v -> picker.dismiss());
+        LinearLayout.LayoutParams cbLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, dp(42));
+        cbLp.topMargin = dp(10);
+        root.addView(cancelBtn, cbLp);
 
-        TextView closeBtn = makeIconPill("✕");
-        closeBtn.setOnClickListener(v -> dialog.dismiss());
-        LinearLayout.LayoutParams cLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        cLp.leftMargin = dp(6);
-        bar.addView(closeBtn, cLp);
+        final List<String> allModels = new ArrayList<>();
+        if (GeminiPlaylistClient.isOpenAiMode()) {
+            allModels.addAll(Arrays.asList("gpt-4o-mini", "gpt-4o", "o3-mini", "gpt-5", "models/gemini-4-hydrogen"));
+        } else {
+            allModels.addAll(Arrays.asList("models/gemini-4-hydrogen", "models/gemini-4-neon",
+                    "models/gemini-3.8-flash", "models/gemini-3.5-flash-lite", "models/gemini-2.5-flash"));
+        }
 
-        return bar;
+        Runnable renderFiltered = () -> {
+            listBox.removeAllViews();
+            String q = searchInput.getText().toString().trim().toLowerCase(Locale.US);
+            String current = GeminiPlaylistClient.getActiveModelStatic();
+            int shown = 0;
+
+            for (String model : allModels) {
+                if (!q.isEmpty() && !model.toLowerCase(Locale.US).contains(q)) continue;
+                shown++;
+                boolean selected = model.equals(current)
+                        || ("models/" + current).equals(model)
+                        || current.equals("models/" + model);
+
+                LinearLayout row = new LinearLayout(context);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                row.setPadding(dp(12), dp(11), dp(12), dp(11));
+                row.setOnClickListener(v -> {
+                    saveSelectedModel(model);
+                    picker.dismiss();
+                });
+
+                TextView check = new TextView(context);
+                check.setText(selected ? "✓" : "");
+                check.setTextColor(Color.parseColor("#F472B6"));
+                check.setTextSize(15);
+                check.setTypeface(Typeface.DEFAULT_BOLD);
+                row.addView(check, new LinearLayout.LayoutParams(dp(26), ViewGroup.LayoutParams.WRAP_CONTENT));
+
+                TextView name = new TextView(context);
+                name.setText(model);
+                name.setTextColor(selected ? Color.WHITE : Color.parseColor("#E4E4E7"));
+                name.setTextSize(14);
+                row.addView(name, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+                listBox.addView(row);
+            }
+
+            if (!q.isEmpty() && shown == 0) {
+                TextView customRow = new TextView(context);
+                customRow.setText("Use custom model: \"" + searchInput.getText().toString().trim() + "\"");
+                customRow.setTextColor(Color.parseColor("#F472B6"));
+                customRow.setTextSize(14);
+                customRow.setPadding(dp(12), dp(12), dp(12), dp(12));
+                customRow.setOnClickListener(v -> {
+                    saveSelectedModel(searchInput.getText().toString().trim());
+                    picker.dismiss();
+                });
+                listBox.addView(customRow);
+            }
+        };
+
+        searchInput.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                renderFiltered.run();
+            }
+            @Override public void afterTextChanged(Editable s) {}
+        });
+
+        renderFiltered.run();
+
+        executor.execute(() -> {
+            try {
+                List<String> fetched = GeminiPlaylistClient.fetchAvailableModels();
+                mainHandler.post(() -> {
+                    if (!picker.isShowing()) return;
+                    if (!fetched.isEmpty()) {
+                        allModels.clear();
+                        allModels.addAll(fetched);
+                        statusTv.setText(fetched.size() + " models available");
+                        renderFiltered.run();
+                    } else {
+                        statusTv.setText("Showing default models");
+                    }
+                });
+            } catch (Exception ex) {
+                mainHandler.post(() -> {
+                    if (picker.isShowing()) {
+                        statusTv.setText("Using preset list (" + ex.getMessage() + ")");
+                    }
+                });
+            }
+        });
+
+        picker.setContentView(root);
+        if (picker.getWindow() != null) {
+            picker.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            picker.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+        }
+        picker.show();
+    }
+
+    private void saveSelectedModel(String model) {
+        if (GeminiPlaylistClient.isOpenAiMode()) {
+            Settings.ASK_MUSIC_OPENAI_MODEL.save(model);
+        } else {
+            Settings.ASK_MUSIC_GEMINI_MODEL.save(model);
+        }
+        if (tierTitleView != null) {
+            tierTitleView.setText(GeminiPlaylistClient.getTierDisplayTitle());
+        }
+        populateDrawerContent();
+        Toast.makeText(context, "Model: " + model + " (history kept!)", Toast.LENGTH_SHORT).show();
+    }
+
+    private void showQuickApiKeyDialog() {
+        Dialog cfg = new Dialog(context);
+        cfg.requestWindowFeature(Window.FEATURE_NO_TITLE);
+
+        LinearLayout box = new LinearLayout(context);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(18), dp(18), dp(18), dp(18));
+        box.setBackground(roundedBg("#161221", 18, "#7C3AED"));
+
+        boolean isOpenAi = GeminiPlaylistClient.isOpenAiMode();
+        TextView title = new TextView(context);
+        title.setText(isOpenAi ? "OpenAI Compatible API Key" : "Gemini API Key");
+        title.setTextColor(Color.WHITE);
+        title.setTextSize(17);
+        title.setTypeface(Typeface.DEFAULT_BOLD);
+        box.addView(title);
+
+        TextView sub = new TextView(context);
+        sub.setText(isOpenAi
+                ? "Endpoint: " + Settings.ASK_MUSIC_OPENAI_BASE_URL.get() + " (change provider in Morphe Settings)"
+                : "Google AI Studio Key (change provider to OpenAI Compatible in Morphe Settings)");
+        sub.setTextColor(Color.parseColor("#C4B5FD"));
+        sub.setTextSize(11);
+        box.addView(sub);
+
+        EditText keyInput = new EditText(context);
+        keyInput.setHint("Paste API Key");
+        keyInput.setHintTextColor(Color.parseColor("#8B7AA8"));
+        keyInput.setText(GeminiPlaylistClient.getActiveApiKeyStatic());
+        keyInput.setTextColor(Color.WHITE);
+        keyInput.setSingleLine(true);
+        keyInput.setPadding(dp(12), dp(10), dp(12), dp(10));
+        keyInput.setBackground(roundedBg("#0E0B14", 10, "#4C1D95"));
+        LinearLayout.LayoutParams kLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        kLp.topMargin = dp(12);
+        box.addView(keyInput, kLp);
+
+        Button saveBtn = new Button(context);
+        saveBtn.setText("Save API Key");
+        saveBtn.setAllCaps(false);
+        saveBtn.setTextColor(Color.WHITE);
+        GradientDrawable g = new GradientDrawable(
+                GradientDrawable.Orientation.LEFT_RIGHT,
+                new int[]{Color.parseColor("#9333EA"), Color.parseColor("#EC4899")});
+        g.setCornerRadius(dp(12));
+        saveBtn.setBackground(g);
+        saveBtn.setOnClickListener(v -> {
+            String key = keyInput.getText().toString().trim();
+            if (isOpenAi) Settings.ASK_MUSIC_OPENAI_API_KEY.save(key);
+            else Settings.ASK_MUSIC_GEMINI_API_KEY.save(key);
+            Toast.makeText(context, "API key saved!", Toast.LENGTH_SHORT).show();
+            cfg.dismiss();
+            if (chatHistory.isEmpty()) renderEmptyState();
+        });
+        LinearLayout.LayoutParams bLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        bLp.topMargin = dp(14);
+        box.addView(saveBtn, bLp);
+
+        cfg.setContentView(box);
+        if (cfg.getWindow() != null) {
+            cfg.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            cfg.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+        }
+        cfg.show();
+    }
+
+    private void showMemoryPersonalizeDialog() {
+        Dialog sheet = new Dialog(context);
+        sheet.requestWindowFeature(Window.FEATURE_NO_TITLE);
+
+        LinearLayout root = new LinearLayout(context);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setPadding(dp(16), dp(16), dp(16), dp(16));
+        root.setBackground(roundedBg("#141020", 18, "#7C3AED"));
+
+        LinearLayout top = new LinearLayout(context);
+        top.setOrientation(LinearLayout.HORIZONTAL);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        TextView hdr = new TextView(context);
+        hdr.setText("Memory Personalize");
+        hdr.setTextColor(Color.WHITE);
+        hdr.setTextSize(19);
+        hdr.setTypeface(Typeface.SERIF, Typeface.BOLD);
+        top.addView(hdr, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        TextView xBtn = makeDrawerChip("✕");
+        xBtn.setOnClickListener(v -> sheet.dismiss());
+        top.addView(xBtn);
+        root.addView(top);
+
+        // Summary Profile Card
+        LinearLayout sumCard = new LinearLayout(context);
+        sumCard.setOrientation(LinearLayout.VERTICAL);
+        sumCard.setPadding(dp(12), dp(10), dp(12), dp(10));
+        sumCard.setBackground(roundedBg("#1F1733", 12, "#EC4899"));
+        LinearLayout.LayoutParams scLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        scLp.topMargin = dp(10);
+
+        TextView sumHeader = new TextView(context);
+        sumHeader.setText("Personal Taste Summary");
+        sumHeader.setTextColor(Color.parseColor("#F472B6"));
+        sumHeader.setTextSize(11);
+        sumHeader.setTypeface(Typeface.DEFAULT_BOLD);
+        sumCard.addView(sumHeader);
+
+        TextView sumBody = new TextView(context);
+        String savedSum = Settings.ASK_MUSIC_MEMORY_SUMMARY.get().trim();
+        sumBody.setText(savedSum.isEmpty()
+                ? "Tap 'Summarize' after adding memories to build a sharp personal music profile."
+                : savedSum);
+        sumBody.setTextColor(Color.WHITE);
+        sumBody.setTextSize(12);
+        sumCard.addView(sumBody);
+        root.addView(sumCard, scLp);
+
+        ScrollView scroll = new ScrollView(context);
+        LinearLayout contentBox = new LinearLayout(context);
+        contentBox.setOrientation(LinearLayout.VERTICAL);
+        scroll.addView(contentBox);
+        LinearLayout.LayoutParams scrLp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(310));
+        scrLp.topMargin = dp(10);
+        root.addView(scroll, scrLp);
+
+        Runnable[] refresh = {null};
+        refresh[0] = () -> {
+            contentBox.removeAllViews();
+
+            LinearLayout addRow = new LinearLayout(context);
+            addRow.setOrientation(LinearLayout.HORIZONTAL);
+            addRow.setGravity(Gravity.CENTER_VERTICAL);
+            EditText addInput = new EditText(context);
+            addInput.setHint("Add a taste, artist, or rule to remember...");
+            addInput.setHintTextColor(Color.parseColor("#8B7AA8"));
+            addInput.setTextColor(Color.WHITE);
+            addInput.setTextSize(13);
+            addInput.setPadding(dp(12), dp(9), dp(12), dp(9));
+            addInput.setBackground(roundedBg("#0E0B14", 10, "#4C1D95"));
+            addRow.addView(addInput, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+            Button addBtn = new Button(context);
+            addBtn.setText("Add");
+            addBtn.setAllCaps(false);
+            addBtn.setTextColor(Color.WHITE);
+            addBtn.setBackground(roundedBg("#9333EA", 10, null));
+            addBtn.setOnClickListener(v -> {
+                String txt = addInput.getText().toString().trim();
+                if (!txt.isEmpty()) {
+                    memoryManager.addMemory(txt);
+                    addInput.setText("");
+                    refresh[0].run();
+                }
+            });
+            LinearLayout.LayoutParams abLp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, dp(40));
+            abLp.leftMargin = dp(8);
+            addRow.addView(addBtn, abLp);
+            contentBox.addView(addRow);
+
+            List<String> memories = memoryManager.getMemories();
+            if (memories.isEmpty()) {
+                contentBox.addView(makeEmptyHint("No personal memories saved yet."));
+            } else {
+                for (int i = memories.size() - 1; i >= 0; i--) {
+                    final int idx = i;
+                    LinearLayout row = new LinearLayout(context);
+                    row.setOrientation(LinearLayout.HORIZONTAL);
+                    row.setGravity(Gravity.CENTER_VERTICAL);
+                    row.setPadding(dp(12), dp(10), dp(10), dp(10));
+                    row.setBackground(roundedBg("#1D162B", 12, "#4C1D95"));
+
+                    TextView tv = new TextView(context);
+                    tv.setText("• " + memories.get(i));
+                    tv.setTextColor(Color.parseColor("#F5F3FF"));
+                    tv.setTextSize(13);
+                    row.addView(tv, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+                    TextView del = makeDrawerChip("✕");
+                    del.setOnClickListener(v -> {
+                        memoryManager.removeMemory(idx);
+                        refresh[0].run();
+                    });
+                    row.addView(del);
+
+                    LinearLayout.LayoutParams rLp = new LinearLayout.LayoutParams(
+                            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                    rLp.topMargin = dp(8);
+                    contentBox.addView(row, rLp);
+                }
+
+                LinearLayout bottomBtns = new LinearLayout(context);
+                bottomBtns.setOrientation(LinearLayout.HORIZONTAL);
+                Button sumBtn = new Button(context);
+                sumBtn.setText("Summarize Profile ✨");
+                sumBtn.setAllCaps(false);
+                sumBtn.setTextColor(Color.WHITE);
+                sumBtn.setBackground(roundedBg("#6D28D9", 12, null));
+                sumBtn.setOnClickListener(v -> {
+                    sumBody.setText("Summarizing your profile...");
+                    executor.execute(() -> {
+                        try {
+                            GeminiPlaylistClient client = new GeminiPlaylistClient();
+                            String res = client.summarizeMemory(GeminiPlaylistClient.getActiveApiKeyStatic(), memories);
+                            Settings.ASK_MUSIC_MEMORY_SUMMARY.save(res);
+                            mainHandler.post(() -> {
+                                if (sheet.isShowing()) sumBody.setText(res);
+                            });
+                        } catch (Exception ex) {
+                            mainHandler.post(() -> {
+                                if (sheet.isShowing()) sumBody.setText("Could not summarize: " + ex.getMessage());
+                            });
+                        }
+                    });
+                });
+
+                Button clearBtn = new Button(context);
+                clearBtn.setText("Clear All");
+                clearBtn.setAllCaps(false);
+                clearBtn.setTextColor(Color.parseColor("#FCA5A5"));
+                clearBtn.setBackground(roundedBg("#2A1215", 12, "#7F1D1D"));
+                clearBtn.setOnClickListener(v -> {
+                    memoryManager.clearAllMemories();
+                    Settings.ASK_MUSIC_MEMORY_SUMMARY.save("");
+                    sumBody.setText("All personal memories cleared.");
+                    refresh[0].run();
+                });
+
+                bottomBtns.addView(sumBtn, weightLp(1.5f, 0, 6));
+                bottomBtns.addView(clearBtn, weightLp(1f, 0, 0));
+                LinearLayout.LayoutParams bbLp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+                bbLp.topMargin = dp(14);
+                contentBox.addView(bottomBtns, bbLp);
+            }
+        };
+        refresh[0].run();
+
+        sheet.setContentView(root);
+        if (sheet.getWindow() != null) {
+            sheet.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            sheet.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+        }
+        sheet.show();
     }
 
     private View buildBottomInputBar() {
@@ -229,7 +972,7 @@ public final class AskMusicStudioDialog {
         pendingImageBar.addView(pendingImageThumb, new LinearLayout.LayoutParams(dp(42), dp(42)));
 
         TextView imgLabel = new TextView(context);
-        imgLabel.setText("Image attached for Gemini");
+        imgLabel.setText("Image attached");
         imgLabel.setTextColor(Color.parseColor("#F5D0FE"));
         imgLabel.setTextSize(12);
         LinearLayout.LayoutParams ilLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
@@ -252,26 +995,15 @@ public final class AskMusicStudioDialog {
         LinearLayout pill = new LinearLayout(context);
         pill.setOrientation(LinearLayout.HORIZONTAL);
         pill.setGravity(Gravity.CENTER_VERTICAL);
-        pill.setPadding(dp(8), dp(6), dp(8), dp(6));
+        pill.setPadding(dp(10), dp(6), dp(8), dp(6));
         inputGlowBg = new AskMusicGlowViews.GlowingPillDrawable(context, 28);
         pill.setBackground(inputGlowBg);
 
-        TextView keyBtn = new TextView(context);
-        keyBtn.setText("+");
-        keyBtn.setTextColor(Color.parseColor("#E9D5FF"));
-        keyBtn.setTextSize(21);
-        keyBtn.setGravity(Gravity.CENTER);
-        keyBtn.setPadding(dp(9), dp(2), dp(7), dp(4));
-        keyBtn.setOnClickListener(v -> showModelAndApiDialog());
-        pill.addView(keyBtn);
-
-        TextView photoBtn = new TextView(context);
-        photoBtn.setText("📷");
-        photoBtn.setTextSize(17);
-        photoBtn.setGravity(Gravity.CENTER);
-        photoBtn.setPadding(dp(6), dp(4), dp(8), dp(4));
+        ImageView photoBtn = new ImageView(context);
+        photoBtn.setImageDrawable(new AskMusicGlowViews.GalleryIconDrawable(context));
+        photoBtn.setPadding(dp(6), dp(6), dp(8), dp(6));
         photoBtn.setOnClickListener(v -> pickImage());
-        pill.addView(photoBtn);
+        pill.addView(photoBtn, new LinearLayout.LayoutParams(dp(36), dp(36)));
 
         inputBox = new EditText(context);
         inputBox.setHint("Ask Gemini");
@@ -296,9 +1028,16 @@ public final class AskMusicStudioDialog {
             }
             return false;
         });
+        inputBox.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                updateSendButtonState();
+            }
+            @Override public void afterTextChanged(Editable s) {}
+        });
         pill.addView(inputBox, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
-        TextView sendBtn = new TextView(context);
+        sendBtn = new TextView(context);
         sendBtn.setText("↑");
         sendBtn.setTextColor(Color.WHITE);
         sendBtn.setTextSize(18);
@@ -309,11 +1048,18 @@ public final class AskMusicStudioDialog {
                 new int[]{Color.parseColor("#9333EA"), Color.parseColor("#EC4899")});
         sendGrad.setCornerRadius(dp(20));
         sendBtn.setBackground(sendGrad);
+        sendBtn.setAlpha(0.38f);
         sendBtn.setOnClickListener(v -> triggerSend());
         pill.addView(sendBtn, new LinearLayout.LayoutParams(dp(38), dp(38)));
 
         wrapper.addView(pill);
         return wrapper;
+    }
+
+    private void updateSendButtonState() {
+        if (sendBtn == null || inputBox == null) return;
+        boolean ready = !inputBox.getText().toString().trim().isEmpty() || pendingImageBase64 != null;
+        sendBtn.setAlpha(ready ? 1.0f : 0.38f);
     }
 
     private void pickImage() {
@@ -325,6 +1071,7 @@ public final class AskMusicStudioDialog {
                 pendingImageBase64 = base64;
                 pendingImageThumb.setImageBitmap(bmp);
                 pendingImageBar.setVisibility(View.VISIBLE);
+                updateSendButtonState();
             } else {
                 Toast.makeText(context, "No image selected", Toast.LENGTH_SHORT).show();
             }
@@ -337,37 +1084,31 @@ public final class AskMusicStudioDialog {
         if (pendingImageBar != null) {
             pendingImageBar.setVisibility(View.GONE);
         }
+        updateSendButtonState();
     }
 
     private void renderEmptyState() {
         chatContainer.removeAllViews();
         emptyStateView = new LinearLayout(context);
         emptyStateView.setOrientation(LinearLayout.VERTICAL);
-        emptyStateView.setPadding(dp(4), dp(22), dp(4), dp(12));
+        emptyStateView.setGravity(Gravity.CENTER_HORIZONTAL);
+        emptyStateView.setPadding(dp(4), dp(12), dp(4), dp(8));
 
-        TextView greet = new TextView(context);
-        greet.setText("What should we listen to?");
-        greet.setTextColor(Color.WHITE);
-        greet.setTextSize(22);
-        greet.setTypeface(Typeface.DEFAULT_BOLD);
-        emptyStateView.addView(greet);
+        View topFlex = new View(context);
+        emptyStateView.addView(topFlex, new LinearLayout.LayoutParams(1, 0, 1f));
 
-        int memCount = memoryManager.getMemories().size();
-        TextView hint = new TextView(context);
-        hint.setText(memCount > 0
-                ? "Using " + memCount + " saved personal memories. Chat or upload a photo to create a playlist."
-                : "Chat with Gemini or upload a photo to build a playable YouTube Music playlist.");
-        hint.setTextColor(Color.parseColor("#C4B5FD"));
-        hint.setTextSize(14);
-        LinearLayout.LayoutParams hLp = new LinearLayout.LayoutParams(
+        AskMusicGlowViews.GeminiThinkingView heroStar = new AskMusicGlowViews.GeminiThinkingView(context);
+        emptyStateView.addView(heroStar, new LinearLayout.LayoutParams(dp(56), dp(56)));
+
+        AskMusicGlowViews.MorphingGlowTitleView heroTitle = new AskMusicGlowViews.MorphingGlowTitleView(context);
+        LinearLayout.LayoutParams htLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        hLp.topMargin = dp(6);
-        hLp.bottomMargin = dp(18);
-        emptyStateView.addView(hint, hLp);
+        htLp.topMargin = dp(10);
+        emptyStateView.addView(heroTitle, htLp);
 
-        if (Settings.ASK_MUSIC_GEMINI_API_KEY.get().trim().isEmpty()) {
+        if (GeminiPlaylistClient.getActiveApiKeyStatic().isEmpty() && !GeminiPlaylistClient.isOpenAiMode()) {
             Button setupBtn = new Button(context);
-            setupBtn.setText("Set Gemini API Key First 🔑");
+            setupBtn.setText("Set API Key to Begin 🔑");
             setupBtn.setAllCaps(false);
             setupBtn.setTextColor(Color.WHITE);
             GradientDrawable g = new GradientDrawable(
@@ -375,34 +1116,39 @@ public final class AskMusicStudioDialog {
                     new int[]{Color.parseColor("#9333EA"), Color.parseColor("#EC4899")});
             g.setCornerRadius(dp(18));
             setupBtn.setBackground(g);
-            setupBtn.setOnClickListener(v -> showModelAndApiDialog());
+            setupBtn.setOnClickListener(v -> showQuickApiKeyDialog());
             LinearLayout.LayoutParams bLp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            bLp.bottomMargin = dp(16);
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            bLp.topMargin = dp(16);
             emptyStateView.addView(setupBtn, bLp);
         }
 
+        View midFlex = new View(context);
+        emptyStateView.addView(midFlex, new LinearLayout.LayoutParams(1, 0, 1f));
+
+        // Recommended playlist prompt chips neatly separated at bottom of welcome screen
         String[] suggestions = {
+                "High energy workout songs",
                 "Create a playlist for night drive",
                 "Latest trending Sinhala hits",
-                "Remember I prefer acoustic & lo-fi vibes",
-                "High energy workout songs"
+                "Chill lo-fi beats for deep focus"
         };
         for (String s : suggestions) {
             TextView chip = new TextView(context);
             chip.setText("✦  " + s);
             chip.setTextColor(Color.parseColor("#F5F3FF"));
             chip.setTextSize(14);
-            chip.setPadding(dp(16), dp(13), dp(16), dp(13));
+            chip.setPadding(dp(16), dp(12), dp(16), dp(12));
             chip.setBackground(roundedBg("#181523", 16, "#4C1D95"));
             chip.setOnClickListener(v -> sendMessage(s, null, null));
             LinearLayout.LayoutParams cLp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            cLp.bottomMargin = dp(10);
+            cLp.bottomMargin = dp(8);
             emptyStateView.addView(chip, cLp);
         }
 
-        chatContainer.addView(emptyStateView);
+        chatContainer.addView(emptyStateView, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
     }
 
     private void startNewChat() {
@@ -451,10 +1197,10 @@ public final class AskMusicStudioDialog {
     }
 
     private void sendMessage(String userMessage, @Nullable Bitmap previewBmp, @Nullable String imageBase64) {
-        String apiKey = Settings.ASK_MUSIC_GEMINI_API_KEY.get().trim();
-        if (apiKey.isEmpty()) {
-            Toast.makeText(context, "Please set your Gemini API key first (+)", Toast.LENGTH_LONG).show();
-            showModelAndApiDialog();
+        String apiKey = GeminiPlaylistClient.getActiveApiKeyStatic();
+        if (apiKey.isEmpty() && !GeminiPlaylistClient.isOpenAiMode()) {
+            Toast.makeText(context, "Please set your API key first (≡ -> API Key)", Toast.LENGTH_LONG).show();
+            showQuickApiKeyDialog();
             return;
         }
 
@@ -474,14 +1220,15 @@ public final class AskMusicStudioDialog {
         showTypingIndicator();
         isBusy = true;
 
-        String model = Settings.ASK_MUSIC_GEMINI_MODEL.get();
         int defaultCount = Settings.ASK_MUSIC_DEFAULT_TRACK_COUNT.get();
-        String memoryBlock = memoryManager.buildMemoryPromptBlock();
+        String summary = Settings.ASK_MUSIC_MEMORY_SUMMARY.get().trim();
+        String rawMem = memoryManager.buildMemoryPromptBlock();
+        String combinedMemory = (summary.isEmpty() ? "" : "Profile Summary: " + summary + "\n") + rawMem;
 
         executor.execute(() -> {
             try {
-                GeminiPlaylistClient client = new GeminiPlaylistClient(model);
-                GeminiPlaylistClient.ChatReply reply = client.chat(apiKey, chatHistory, defaultCount, memoryBlock);
+                GeminiPlaylistClient client = new GeminiPlaylistClient();
+                GeminiPlaylistClient.ChatReply reply = client.chat(apiKey, chatHistory, defaultCount, combinedMemory);
                 chatHistory.add(new GeminiPlaylistClient.ChatTurn("model", reply.rawModelJson));
 
                 if (!reply.memoryToSave.isEmpty()) {
@@ -508,7 +1255,7 @@ public final class AskMusicStudioDialog {
                 mainHandler.post(() -> {
                     if (!dialog.isShowing()) return;
                     removeTypingIndicator();
-                    addErrorBubble(ex.getMessage() == null ? "Failed to reach Gemini." : ex.getMessage());
+                    addErrorBubble(ex.getMessage() == null ? "Failed to reach AI provider." : ex.getMessage());
                     isBusy = false;
                 });
             }
@@ -518,7 +1265,6 @@ public final class AskMusicStudioDialog {
     private void addUserBubble(String text, @Nullable Bitmap previewBmp) {
         LinearLayout row = new LinearLayout(context);
         row.setOrientation(LinearLayout.VERTICAL);
-        row.setGravity(Gravity.END);
 
         if (previewBmp != null) {
             ImageView img = new ImageView(context);
@@ -528,6 +1274,7 @@ public final class AskMusicStudioDialog {
             img.setClipToOutline(true);
             LinearLayout.LayoutParams iLp = new LinearLayout.LayoutParams(dp(160), dp(120));
             iLp.bottomMargin = dp(6);
+            iLp.gravity = Gravity.END;
             row.addView(img, iLp);
         }
 
@@ -535,14 +1282,14 @@ public final class AskMusicStudioDialog {
         bubble.setText(text);
         bubble.setTextColor(Color.WHITE);
         bubble.setTextSize(15);
-        bubble.setPadding(dp(16), dp(11), dp(16), dp(11));
-        bubble.setBackground(roundedBg("#2A1F3D", 20, "#5B21B6"));
-        bubble.setMaxWidth(dp(290));
-        row.addView(bubble);
+        bubble.setPadding(dp(16), dp(12), dp(16), dp(12));
+        bubble.setBackground(roundedBg("#201830", 18, "#5B21B6"));
+        row.addView(bubble, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        lp.topMargin = dp(8);
+        lp.topMargin = dp(6);
         lp.bottomMargin = dp(12);
         chatContainer.addView(row, lp);
         scrollToBottom();
@@ -561,12 +1308,12 @@ public final class AskMusicStudioDialog {
 
         if (!reply.memoryToSave.isEmpty()) {
             TextView memPill = new TextView(context);
-            memPill.setText("🧠 Remembered: " + reply.memoryToSave);
+            memPill.setText("Saved to Memory: " + reply.memoryToSave);
             memPill.setTextColor(Color.parseColor("#F5D0FE"));
             memPill.setTextSize(11);
             memPill.setPadding(dp(10), dp(5), dp(10), dp(5));
             memPill.setBackground(roundedBg("#231636", 10, "#7C3AED"));
-            memPill.setOnClickListener(v -> showMemoryHistoryDialog(0));
+            memPill.setOnClickListener(v -> showMemoryPersonalizeDialog());
             LinearLayout.LayoutParams mpLp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             mpLp.bottomMargin = dp(10);
@@ -758,6 +1505,13 @@ public final class AskMusicStudioDialog {
                 Toast.makeText(context, "Playing " + track.getTitle(), Toast.LENGTH_SHORT).show();
                 executor.execute(() -> YouTubeMusicResolver.playSingleTrackInApp(context, track));
             });
+            row.setOnLongClickListener(v -> {
+                if (!isBusy) {
+                    sendMessage("Replace '" + track.getTitle() + "' by " + track.getArtist()
+                            + " with another matching song", null, null);
+                }
+                return true;
+            });
 
             ImageView thumb = new ImageView(context);
             thumb.setScaleType(ImageView.ScaleType.CENTER_CROP);
@@ -836,403 +1590,15 @@ public final class AskMusicStudioDialog {
         });
     }
 
-    private void showMemoryHistoryDialog(int initialTab) {
-        Dialog sheet = new Dialog(context);
-        sheet.requestWindowFeature(Window.FEATURE_NO_TITLE);
-
-        LinearLayout root = new LinearLayout(context);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(dp(16), dp(16), dp(16), dp(16));
-        root.setBackground(roundedBg("#141020", 18, "#7C3AED"));
-
-        LinearLayout top = new LinearLayout(context);
-        top.setOrientation(LinearLayout.HORIZONTAL);
-        top.setGravity(Gravity.CENTER_VERTICAL);
-        TextView hdr = new TextView(context);
-        hdr.setText("Memory & History");
-        hdr.setTextColor(Color.WHITE);
-        hdr.setTextSize(18);
-        hdr.setTypeface(Typeface.DEFAULT_BOLD);
-        top.addView(hdr, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        TextView xBtn = makeIconPill("✕");
-        xBtn.setOnClickListener(v -> sheet.dismiss());
-        top.addView(xBtn);
-        root.addView(top);
-
-        LinearLayout tabs = new LinearLayout(context);
-        tabs.setOrientation(LinearLayout.HORIZONTAL);
-        LinearLayout.LayoutParams tabRowLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        tabRowLp.topMargin = dp(12);
-        tabRowLp.bottomMargin = dp(12);
-
-        TextView tabMem = makeTabButton("🧠 Memory");
-        TextView tabChats = makeTabButton("📜 Chats");
-        TextView tabSaved = makeTabButton("💾 Playlists");
-        tabs.addView(tabMem, weightLp(1f, 0, 4));
-        tabs.addView(tabChats, weightLp(1f, 2, 2));
-        tabs.addView(tabSaved, weightLp(1f, 4, 0));
-        root.addView(tabs, tabRowLp);
-
-        ScrollView scroll = new ScrollView(context);
-        LinearLayout contentBox = new LinearLayout(context);
-        contentBox.setOrientation(LinearLayout.VERTICAL);
-        scroll.addView(contentBox);
-        root.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(360)));
-
-        Runnable[] renderers = new Runnable[3];
-        final int[] activeTab = {initialTab};
-        Runnable refreshTabs = () -> {
-            styleTab(tabMem, activeTab[0] == 0);
-            styleTab(tabChats, activeTab[0] == 1);
-            styleTab(tabSaved, activeTab[0] == 2);
-            renderers[activeTab[0]].run();
-        };
-
-        renderers[0] = () -> {
-            contentBox.removeAllViews();
-
-            LinearLayout addRow = new LinearLayout(context);
-            addRow.setOrientation(LinearLayout.HORIZONTAL);
-            addRow.setGravity(Gravity.CENTER_VERTICAL);
-            EditText addInput = new EditText(context);
-            addInput.setHint("Tell Ask Music what to remember...");
-            addInput.setHintTextColor(Color.parseColor("#8B7AA8"));
-            addInput.setTextColor(Color.WHITE);
-            addInput.setTextSize(13);
-            addInput.setPadding(dp(12), dp(9), dp(12), dp(9));
-            addInput.setBackground(roundedBg("#0E0B14", 10, "#4C1D95"));
-            addRow.addView(addInput, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-            Button addBtn = new Button(context);
-            addBtn.setText("Add");
-            addBtn.setAllCaps(false);
-            addBtn.setTextColor(Color.WHITE);
-            addBtn.setBackground(roundedBg("#9333EA", 10, null));
-            addBtn.setOnClickListener(v -> {
-                String txt = addInput.getText().toString().trim();
-                if (!txt.isEmpty()) {
-                    memoryManager.addMemory(txt);
-                    addInput.setText("");
-                    renderers[0].run();
-                }
-            });
-            LinearLayout.LayoutParams abLp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, dp(40));
-            abLp.leftMargin = dp(8);
-            addRow.addView(addBtn, abLp);
-            contentBox.addView(addRow);
-
-            List<String> memories = memoryManager.getMemories();
-            if (memories.isEmpty()) {
-                contentBox.addView(makeEmptyHint("No personal memories saved yet. Tell Gemini what you like or add one above!"));
-            } else {
-                for (int i = memories.size() - 1; i >= 0; i--) {
-                    final int idx = i;
-                    LinearLayout row = new LinearLayout(context);
-                    row.setOrientation(LinearLayout.HORIZONTAL);
-                    row.setGravity(Gravity.CENTER_VERTICAL);
-                    row.setPadding(dp(12), dp(10), dp(10), dp(10));
-                    row.setBackground(roundedBg("#1D162B", 12, "#4C1D95"));
-
-                    TextView tv = new TextView(context);
-                    tv.setText("• " + memories.get(i));
-                    tv.setTextColor(Color.parseColor("#F5F3FF"));
-                    tv.setTextSize(13);
-                    row.addView(tv, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-                    TextView del = makeIconPill("✕");
-                    del.setOnClickListener(v -> {
-                        memoryManager.removeMemory(idx);
-                        renderers[0].run();
-                    });
-                    row.addView(del);
-
-                    LinearLayout.LayoutParams rLp = new LinearLayout.LayoutParams(
-                            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                    rLp.topMargin = dp(8);
-                    contentBox.addView(row, rLp);
-                }
-
-                Button clearBtn = new Button(context);
-                clearBtn.setText("Clear All Memories");
-                clearBtn.setAllCaps(false);
-                clearBtn.setTextColor(Color.parseColor("#FCA5A5"));
-                clearBtn.setBackground(roundedBg("#2A1215", 12, "#7F1D1D"));
-                clearBtn.setOnClickListener(v -> {
-                    memoryManager.clearAllMemories();
-                    Toast.makeText(context, "All memories cleared", Toast.LENGTH_SHORT).show();
-                    renderers[0].run();
-                });
-                LinearLayout.LayoutParams cLp = new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                cLp.topMargin = dp(14);
-                contentBox.addView(clearBtn, cLp);
-            }
-        };
-
-        renderers[1] = () -> {
-            contentBox.removeAllViews();
-            List<AskMusicMemoryManager.ChatSessionRecord> sessions = memoryManager.listSessions();
-            if (sessions.isEmpty()) {
-                contentBox.addView(makeEmptyHint("No chat history yet."));
-            } else {
-                SimpleDateFormat df = new SimpleDateFormat("MMM dd, HH:mm", Locale.US);
-                for (AskMusicMemoryManager.ChatSessionRecord s : sessions) {
-                    LinearLayout card = new LinearLayout(context);
-                    card.setOrientation(LinearLayout.HORIZONTAL);
-                    card.setGravity(Gravity.CENTER_VERTICAL);
-                    card.setPadding(dp(12), dp(10), dp(10), dp(10));
-                    card.setBackground(roundedBg("#1D162B", 12,
-                            s.id.equals(currentSessionId) ? "#EC4899" : "#4C1D95"));
-
-                    LinearLayout info = new LinearLayout(context);
-                    info.setOrientation(LinearLayout.VERTICAL);
-                    info.setOnClickListener(v -> {
-                        restoreSession(s);
-                        sheet.dismiss();
-                    });
-                    TextView st = new TextView(context);
-                    st.setText(s.title);
-                    st.setTextColor(Color.WHITE);
-                    st.setTextSize(14);
-                    st.setTypeface(Typeface.DEFAULT_BOLD);
-                    info.addView(st);
-
-                    TextView sm = new TextView(context);
-                    sm.setText(s.turns.size() + " messages • " + df.format(new Date(s.updatedAt)));
-                    sm.setTextColor(Color.parseColor("#C4B5FD"));
-                    sm.setTextSize(11);
-                    info.addView(sm);
-
-                    card.addView(info, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-
-                    TextView del = makeIconPill("✕");
-                    del.setOnClickListener(v -> {
-                        memoryManager.deleteSession(s.id);
-                        if (s.id.equals(currentSessionId)) {
-                            startNewChat();
-                        }
-                        renderers[1].run();
-                    });
-                    card.addView(del);
-
-                    LinearLayout.LayoutParams cLp = new LinearLayout.LayoutParams(
-                            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                    cLp.topMargin = dp(8);
-                    contentBox.addView(card, cLp);
-                }
-
-                Button clearChats = new Button(context);
-                clearChats.setText("Clear All Chat History");
-                clearChats.setAllCaps(false);
-                clearChats.setTextColor(Color.parseColor("#FCA5A5"));
-                clearChats.setBackground(roundedBg("#2A1215", 12, "#7F1D1D"));
-                clearChats.setOnClickListener(v -> {
-                    memoryManager.clearAllSessions();
-                    startNewChat();
-                    renderers[1].run();
-                });
-                LinearLayout.LayoutParams ccLp = new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                ccLp.topMargin = dp(14);
-                contentBox.addView(clearChats, ccLp);
-            }
-        };
-
-        renderers[2] = () -> {
-            contentBox.removeAllViews();
-            try {
-                LocalPlaylistAdapter adapter = new LocalPlaylistAdapter(context.getFilesDir());
-                List<PlaylistPlan> playlists = adapter.loadAllPlaylists();
-                if (playlists.isEmpty()) {
-                    contentBox.addView(makeEmptyHint("No saved playlists yet."));
-                } else {
-                    for (int i = playlists.size() - 1; i >= 0; i--) {
-                        PlaylistPlan p = playlists.get(i);
-                        LinearLayout card = new LinearLayout(context);
-                        card.setOrientation(LinearLayout.VERTICAL);
-                        card.setPadding(dp(12), dp(10), dp(12), dp(10));
-                        card.setBackground(roundedBg("#1D162B", 12, "#6D28D9"));
-
-                        TextView pt = new TextView(context);
-                        pt.setText(p.getTitle() + " (" + p.getTracks().size() + " tracks)");
-                        pt.setTextColor(Color.WHITE);
-                        pt.setTextSize(14);
-                        pt.setTypeface(Typeface.DEFAULT_BOLD);
-                        card.addView(pt);
-
-                        LinearLayout row = new LinearLayout(context);
-                        row.setOrientation(LinearLayout.HORIZONTAL);
-                        Button playB = new Button(context);
-                        playB.setText("▶ Play");
-                        playB.setAllCaps(false);
-                        playB.setTextColor(Color.WHITE);
-                        playB.setBackground(roundedBg("#9333EA", 8, null));
-                        playB.setOnClickListener(v -> {
-                            executor.execute(() -> YouTubeMusicResolver.playPlaylistInApp(context, p));
-                            sheet.dismiss();
-                            dialog.dismiss();
-                        });
-
-                        Button copyB = new Button(context);
-                        copyB.setText("Copy M3U");
-                        copyB.setAllCaps(false);
-                        copyB.setTextColor(Color.WHITE);
-                        copyB.setBackground(roundedBg("#065F46", 8, null));
-                        copyB.setOnClickListener(v -> {
-                            ClipboardManager cm = (ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
-                            if (cm != null) {
-                                cm.setPrimaryClip(ClipData.newPlainText("Ask Music M3U", adapter.exportAsM3U(p)));
-                                Toast.makeText(context, "M3U copied!", Toast.LENGTH_SHORT).show();
-                            }
-                        });
-
-                        row.addView(playB, weightLp(1f, 0, 6));
-                        row.addView(copyB, weightLp(1f, 0, 0));
-                        LinearLayout.LayoutParams rLp = new LinearLayout.LayoutParams(
-                                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                        rLp.topMargin = dp(8);
-                        card.addView(row, rLp);
-
-                        LinearLayout.LayoutParams cLp = new LinearLayout.LayoutParams(
-                                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-                        cLp.topMargin = dp(8);
-                        contentBox.addView(card, cLp);
-                    }
-                }
-            } catch (Exception ex) {
-                contentBox.addView(makeEmptyHint("Could not load playlists."));
-            }
-        };
-
-        tabMem.setOnClickListener(v -> { activeTab[0] = 0; refreshTabs.run(); });
-        tabChats.setOnClickListener(v -> { activeTab[0] = 1; refreshTabs.run(); });
-        tabSaved.setOnClickListener(v -> { activeTab[0] = 2; refreshTabs.run(); });
-        refreshTabs.run();
-
-        sheet.setContentView(root);
-        if (sheet.getWindow() != null) {
-            sheet.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            sheet.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
-        }
-        sheet.show();
-    }
-
-    private void showModelAndApiDialog() {
-        Dialog cfg = new Dialog(context);
-        cfg.requestWindowFeature(Window.FEATURE_NO_TITLE);
-
-        LinearLayout box = new LinearLayout(context);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(dp(18), dp(18), dp(18), dp(18));
-        box.setBackground(roundedBg("#161221", 18, "#7C3AED"));
-
-        TextView title = new TextView(context);
-        title.setText("Gemini Model & API Key");
-        title.setTextColor(Color.WHITE);
-        title.setTextSize(17);
-        title.setTypeface(Typeface.DEFAULT_BOLD);
-        box.addView(title);
-
-        TextView sub = new TextView(context);
-        sub.setText("Switching models preserves your full chat history & personal memory.");
-        sub.setTextColor(Color.parseColor("#C4B5FD"));
-        sub.setTextSize(12);
-        box.addView(sub);
-
-        EditText modelInput = new EditText(context);
-        modelInput.setText(Settings.ASK_MUSIC_GEMINI_MODEL.get());
-        modelInput.setHint("e.g., gemini-3.8-flash");
-        modelInput.setHintTextColor(Color.parseColor("#8B7AA8"));
-        modelInput.setTextColor(Color.WHITE);
-        modelInput.setSingleLine(true);
-        modelInput.setPadding(dp(12), dp(10), dp(12), dp(10));
-        modelInput.setBackground(roundedBg("#0E0B14", 10, "#4C1D95"));
-        LinearLayout.LayoutParams mLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        mLp.topMargin = dp(12);
-        box.addView(modelInput, mLp);
-
-        LinearLayout chips = new LinearLayout(context);
-        chips.setOrientation(LinearLayout.HORIZONTAL);
-        String[] models = {"gemini-3.5-flash-lite", "gemini-3.8-flash", "gemini-4-hydrogen"};
-        for (String m : models) {
-            TextView chip = new TextView(context);
-            chip.setText(m.replace("gemini-", ""));
-            chip.setTextColor(Color.WHITE);
-            chip.setTextSize(11);
-            chip.setPadding(dp(9), dp(6), dp(9), dp(6));
-            chip.setBackground(roundedBg("#261D38", 12, "#6D28D9"));
-            chip.setOnClickListener(v -> modelInput.setText(m));
-            LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            clp.rightMargin = dp(6);
-            chips.addView(chip, clp);
-        }
-        LinearLayout.LayoutParams chLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        chLp.topMargin = dp(8);
-        box.addView(chips, chLp);
-
-        EditText keyInput = new EditText(context);
-        keyInput.setHint("Paste Gemini API Key (Google AI Studio)");
-        keyInput.setHintTextColor(Color.parseColor("#8B7AA8"));
-        keyInput.setText(Settings.ASK_MUSIC_GEMINI_API_KEY.get());
-        keyInput.setTextColor(Color.WHITE);
-        keyInput.setSingleLine(true);
-        keyInput.setPadding(dp(12), dp(10), dp(12), dp(10));
-        keyInput.setBackground(roundedBg("#0E0B14", 10, "#4C1D95"));
-        LinearLayout.LayoutParams kLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        kLp.topMargin = dp(12);
-        box.addView(keyInput, kLp);
-
-        Button saveBtn = new Button(context);
-        saveBtn.setText("Save & Apply");
-        saveBtn.setAllCaps(false);
-        saveBtn.setTextColor(Color.WHITE);
-        GradientDrawable g = new GradientDrawable(
-                GradientDrawable.Orientation.LEFT_RIGHT,
-                new int[]{Color.parseColor("#9333EA"), Color.parseColor("#EC4899")});
-        g.setCornerRadius(dp(12));
-        saveBtn.setBackground(g);
-        saveBtn.setOnClickListener(v -> {
-            String newModel = modelInput.getText().toString().trim();
-            if (newModel.isEmpty()) newModel = GeminiPlaylistClient.DEFAULT_MODEL;
-            Settings.ASK_MUSIC_GEMINI_MODEL.save(newModel);
-            Settings.ASK_MUSIC_GEMINI_API_KEY.save(keyInput.getText().toString().trim());
-            if (modelBadge != null) modelBadge.setText(newModel + " ▾");
-            Toast.makeText(context, "Using " + newModel + " (history kept!)", Toast.LENGTH_SHORT).show();
-            cfg.dismiss();
-            if (chatHistory.isEmpty()) renderEmptyState();
-        });
-        LinearLayout.LayoutParams bLp = new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        bLp.topMargin = dp(14);
-        box.addView(saveBtn, bLp);
-
-        cfg.setContentView(box);
-        if (cfg.getWindow() != null) {
-            cfg.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            cfg.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
-        }
-        cfg.show();
-    }
-
-    private TextView makeTabButton(String label) {
+    private TextView makeDrawerChip(String label) {
         TextView tv = new TextView(context);
         tv.setText(label);
+        tv.setTextColor(Color.parseColor("#F5F3FF"));
         tv.setTextSize(12);
-        tv.setTypeface(Typeface.DEFAULT_BOLD);
         tv.setGravity(Gravity.CENTER);
-        tv.setPadding(dp(8), dp(9), dp(8), dp(9));
+        tv.setPadding(dp(10), dp(9), dp(10), dp(9));
+        tv.setBackground(roundedBg("#1E1830", 12, "#4C1D95"));
         return tv;
-    }
-
-    private void styleTab(TextView tv, boolean active) {
-        tv.setTextColor(active ? Color.WHITE : Color.parseColor("#C4B5FD"));
-        tv.setBackground(roundedBg(active ? "#7C3AED" : "#1D162B", 12, active ? "#EC4899" : "#4C1D95"));
     }
 
     private TextView makeEmptyHint(String text) {
@@ -1240,7 +1606,7 @@ public final class AskMusicStudioDialog {
         tv.setText(text);
         tv.setTextColor(Color.parseColor("#A193B8"));
         tv.setTextSize(13);
-        tv.setPadding(dp(4), dp(16), dp(4), dp(8));
+        tv.setPadding(dp(4), dp(14), dp(4), dp(8));
         return tv;
     }
 
@@ -1308,16 +1674,6 @@ public final class AskMusicStudioDialog {
             }
         }
         return null;
-    }
-
-    private TextView makeIconPill(String label) {
-        TextView tv = new TextView(context);
-        tv.setText(label);
-        tv.setTextColor(Color.parseColor("#F5F3FF"));
-        tv.setTextSize(12);
-        tv.setPadding(dp(11), dp(6), dp(11), dp(6));
-        tv.setBackground(roundedBg("#221A33", 14, "#5B21B6"));
-        return tv;
     }
 
     private LinearLayout.LayoutParams weightLp(float weight, int leftDp, int rightDp) {
