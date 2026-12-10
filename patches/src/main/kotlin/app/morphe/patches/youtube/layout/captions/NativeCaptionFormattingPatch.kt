@@ -107,6 +107,7 @@ internal val nativeCaptionFormattingPatch = patch {
 
 /** Strict installation: unresolved native contracts propagate as patch failures. */
 internal fun installNativeCaptionFormatting() {
+    hookIndependentCaptionDefaults()
     val settingsField = CaptionCueToStringFingerprint.instructionMatches[4].fieldReference
     val cueType = settingsField.definingClass
 
@@ -173,12 +174,16 @@ internal fun installNativeCaptionFormatting() {
     hookPublisherPen()
 
     // Rows rebind during measurement using the current presentation and native edge type.
-    val edgeTypeField = CaptionRowEdgeTypeFingerprint.instructionMatches.first().fieldReference
+    val edgeRead = CaptionRowEdgeTypeFingerprint.instructionMatches.first()
+    val edgeRegister = edgeRead.getInstruction<TwoRegisterInstruction>().registerA
+    CaptionRowEdgeTypeFingerprint.method.addInstructions(edgeRead.index + 1, """
+        invoke-static { p0, v$edgeRegister }, $EXTENSION_CLASS->resolveNativeRowEdge(Landroid/view/View;I)I
+        move-result v$edgeRegister
+    """)
     CaptionRowSetTextFingerprint.method.addInstructions(
         0,
         """
-            iget v0, p0, $edgeTypeField
-            invoke-static { p0, p1, v0 }, $EXTENSION_CLASS->prepareRowText(Landroid/view/View;Ljava/lang/CharSequence;I)Ljava/lang/CharSequence;
+            invoke-static { p0, p1 }, $EXTENSION_CLASS->prepareRowText(Landroid/view/View;Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
             move-result-object p1
         """
     )
@@ -317,6 +322,55 @@ internal fun installNativeCaptionFormatting() {
     hookAlternatePublisherPlacement(cueType, settingsField)
 
     setExtensionIsPatchIncluded(EXTENSION_APPEARANCE_STYLE_CLASS)
+}
+
+/** Capture the native baseline before it enters any presenter, including style-change callbacks. */
+private fun hookIndependentCaptionDefaults() {
+    val base = "Lapp/morphe/extension/youtube/patches/captions/CaptionBaseStyle;"
+    val platformStyle = "Landroid/view/accessibility/CaptioningManager\$CaptionStyle;"
+    val manager = "Landroid/view/accessibility/CaptioningManager;"
+    val fields = setOf("foregroundColor", "backgroundColor", "windowColor", "edgeType", "edgeColor")
+    val adapter = Fingerprint(name = "<init>", filters = listOf(
+        fieldAccess(smali = "$platformStyle->foregroundColor:I"),
+    )).matchAll().filter { it.method.parameterTypes.any { type -> type.toString() == platformStyle } }
+    check(adapter.isNotEmpty()) { "Native caption style adapter not found" }
+    adapter.forEach { match ->
+        val method = match.method
+        val reads = method.implementation!!.instructions.mapIndexedNotNull { index, insn ->
+            val ref = (insn as? ReferenceInstruction)?.reference as? FieldReference
+            if (insn.opcode == Opcode.IGET && ref?.definingClass == platformStyle && ref.name in fields)
+                Triple(index, (insn as TwoRegisterInstruction).registerA, ref.name) else null
+        }
+        check(reads.map { it.third }.toSet() == fields) { "Incomplete native caption style adapter" }
+        val backgroundChecks = method.implementation!!.instructions.mapIndexedNotNull { index, insn ->
+            val ref = (insn as? ReferenceInstruction)?.reference as? MethodReference
+            index.takeIf { ref?.definingClass == platformStyle && ref.name == "hasBackgroundColor" }
+        }
+        val edits = reads.map { (index, register, field) -> index to "invoke-static {}, $base->$field()I\nmove-result v$register" } +
+                backgroundChecks.map { it to "invoke-static {}, $base->hasBackgroundColor()Z" }
+        edits.sortedByDescending { it.first }.forEach { (index, code) ->
+            method.replaceInstruction(index, code.substringBefore('\n'))
+            if ('\n' in code) method.addInstruction(index + 1, code.substringAfter('\n'))
+        }
+    }
+    val typeface = Fingerprint(filters = listOf(methodCall(smali = "$platformStyle->getTypeface()Landroid/graphics/Typeface;")))
+        .matchAll().filter { !it.method.definingClass.startsWith("Lapp/morphe/") }
+    check(typeface.isNotEmpty()) { "Native caption typeface reader not found" }
+    typeface.forEach { match ->
+        match.method.replaceInstruction(match.instructionMatches.single().index,
+            "invoke-static {}, $base->typeface()Landroid/graphics/Typeface;")
+    }
+    val scale = Fingerprint(filters = listOf(methodCall(smali = "$manager->getFontScale()F")))
+        .matchAll().filter { !it.method.definingClass.startsWith("Lapp/morphe/") }
+    check(scale.isNotEmpty()) { "Native caption scale reader not found" }
+    scale.forEach { match ->
+        match.method.replaceInstruction(match.instructionMatches.single().index, "invoke-static {}, $base->fontScale()F")
+    }
+    val listeners = Fingerprint(name = "onFontScaleChanged", parameters = listOf("F"),
+        superclass = "Landroid/view/accessibility/CaptioningManager\$CaptioningChangeListener;").matchAll()
+    listeners.forEach { match ->
+        match.method.addInstructions(0, "invoke-static {}, $base->fontScale()F\nmove-result p1")
+    }
 }
 
 private fun hookWindowRowPlacementComparison(settingsField: FieldReference) {
