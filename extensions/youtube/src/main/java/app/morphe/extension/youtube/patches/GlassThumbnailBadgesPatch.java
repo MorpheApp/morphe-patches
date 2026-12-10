@@ -153,6 +153,8 @@ public final class GlassThumbnailBadgesPatch {
 
     /** The surface of the inline player, the last one found. */
     private static WeakReference<SurfaceView> inlineSurfaceRef = new WeakReference<>(null);
+    /** Used only on the main thread, see {@link #isOverSurfaceView(View, RectF)}. */
+    private static final int[] surfaceLocation = new int[2];
 
     /**
      * Fields from a host to the drawables Litho mounts on it, such as the background and the text of the duration
@@ -299,7 +301,7 @@ public final class GlassThumbnailBadgesPatch {
      *         A video drawn by the window itself is not blurred by the window blur.
      */
     private static boolean isOverSurfaceView(View view, RectF badge) {
-        final int[] location = new int[2];
+        final int[] location = surfaceLocation;
         view.getLocationInWindow(location);
         final int x = location[0] + Math.round(badge.centerX());
         final int y = location[1] + Math.round(badge.centerY());
@@ -634,7 +636,7 @@ public final class GlassThumbnailBadgesPatch {
      *
      * @param host      The host that draws the badge.
      * @param rect      The badge, relative to the host, when it was found. While the card plays its video,
-     *                  the badge shows the time left, so its width changes, see {@link #getBadgeRect(Rect)}.
+     *                  the badge shows the time left, so its width changes, see {@link #getBadgeRect(Rect, Rect)}.
      * @param drawables The drawables of the badge, such as its background and its text, or null if the host draws
      *                  only the badge.
      * @param icons     The icons of the badge, such as the music note of a music video.
@@ -645,7 +647,7 @@ public final class GlassThumbnailBadgesPatch {
         /**
          * Sets the rect to where the badge is now, relative to the host.
          */
-        void getBadgeRect(Rect out) {
+        void getBadgeRect(Rect out, Rect iconRect) {
             if (drawables == null) {
                 out.set(0, 0, host.getWidth(), host.getHeight());
                 return;
@@ -654,7 +656,6 @@ public final class GlassThumbnailBadgesPatch {
             for (Drawable drawable : drawables) {
                 out.union(drawable.getBounds());
             }
-            Rect iconRect = new Rect();
             for (View icon : icons) {
                 getRectIn(host, icon, iconRect);
                 out.union(iconRect);
@@ -854,6 +855,7 @@ public final class GlassThumbnailBadgesPatch {
                     fieldValue = field.get(value);
                 } catch (Exception ex) {
                     // Some fields cannot be read, such as of a class of the platform. They are not searched.
+                    Logger.printDebug(() -> "Field not searched: " + field, ex);
                     continue;
                 }
                 path.add(field);
@@ -1095,7 +1097,7 @@ public final class GlassThumbnailBadgesPatch {
             }
             ComponentHost host = shown.host;
             getRectIn(root, host, hostRect);
-            shown.getBadgeRect(badgeRect);
+            shown.getBadgeRect(badgeRect, iconRect);
             if (badgeRect.isEmpty()) {
                 return;
             }

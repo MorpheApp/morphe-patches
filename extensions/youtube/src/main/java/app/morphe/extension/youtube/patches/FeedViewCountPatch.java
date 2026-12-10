@@ -1918,7 +1918,7 @@ public final class FeedViewCountPatch {
             // A pill as the duration badge, or less round with the glass.
             final float radius = GlassThumbnailBadgesPatch.getCornerRadius(bounds.height());
             // The like count badge continues the badge on the joined side.
-            final boolean rtl = host != null && isRtl(host);
+            final boolean rtl = joined && host != null && isRtl(host);
             final float left = joined && rtl ? 0 : radius;
             final float right = joined && !rtl ? 0 : radius;
             // Top left, top right, bottom right and bottom left corners.
