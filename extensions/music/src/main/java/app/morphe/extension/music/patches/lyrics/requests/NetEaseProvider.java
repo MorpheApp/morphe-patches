@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Random;
@@ -687,7 +688,8 @@ public final class NetEaseProvider implements LyricsProvider {
             if (i > 0) {
                 builder.append(':');
             }
-            builder.append(String.format("%02X", RANDOM.nextInt(256)));
+            // The signature is read by the server, so the digits must always be ASCII.
+            builder.append(String.format(Locale.US, "%02X", RANDOM.nextInt(256)));
         }
         return builder.toString();
     }
