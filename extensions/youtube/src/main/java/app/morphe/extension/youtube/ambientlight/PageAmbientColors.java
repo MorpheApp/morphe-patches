@@ -895,6 +895,9 @@ public final class PageAmbientColors {
         private final ViewTreeObserver.OnScrollChangedListener scrollListener = this::onScrolled;
         private boolean listening;
         private final int[] location = new int[2];
+        /** Bounds of the inline preview player clipped out on the last draw, in root coordinates. */
+        private final Rect drawnInlinePlayerClip = new Rect();
+        private final Rect inlinePlayerClip = new Rect();
 
         PageLight(View root) {
             rootRef = new WeakReference<>(root);
@@ -1054,6 +1057,12 @@ public final class PageAmbientColors {
                 }
                 updateLithoDrawables(root);
                 redrawMoved(root);
+                // Inline preview playback starts, moves, and stops without invalidating the page.
+                inlinePlayerBounds(root, inlinePlayerClip);
+                if (!inlinePlayerClip.equals(drawnInlinePlayerClip)) {
+                    invalidateSelf();
+                    root.invalidate();
+                }
             } catch (Exception ex) {
                 Logger.printException(() -> "onPreDraw failure", ex);
             }
@@ -1336,7 +1345,11 @@ public final class PageAmbientColors {
             // glow, so that the glow of the page below does not show through the one above.
             final boolean handingOver = drawn && handoverFragmentRef.get() != null;
             final int saveCount = canvas.save();
-            if (drawn) clipOutInlinePlayer(canvas, root);
+            if (drawn) {
+                clipOutInlinePlayer(canvas, root);
+            } else {
+                drawnInlinePlayerClip.setEmpty();
+            }
             if (handingOver) {
                 fillPaint.setColor(ThemeUtils.getAppBackgroundColor() | 0xFF000000);
                 canvas.drawRect(getBounds(), fillPaint);
@@ -1357,6 +1370,14 @@ public final class PageAmbientColors {
          * The glow is not drawn there, or it would tint the video.
          */
         private void clipOutInlinePlayer(Canvas canvas, View root) {
+            inlinePlayerBounds(root, drawnInlinePlayerClip);
+            if (!drawnInlinePlayerClip.isEmpty()) {
+                canvas.clipOutRect(drawnInlinePlayerClip);
+            }
+        }
+
+        private void inlinePlayerBounds(View root, Rect out) {
+            out.setEmpty();
             View container = inlinePlayerContainerRef.get();
             if (container == null || !container.isAttachedToWindow()) {
                 container = INLINE_PLAYER_CONTAINER_ID == 0
@@ -1371,11 +1392,20 @@ public final class PageAmbientColors {
             final int rootY = location[1];
             for (int i = 0, count = group.getChildCount(); i < count; i++) {
                 View player = group.getChildAt(i);
-                if (player.getVisibility() != View.VISIBLE || player.getWidth() == 0) continue;
+                if (player.getVisibility() != View.VISIBLE || player.getWidth() == 0 || player.getHeight() == 0) {
+                    continue;
+                }
                 player.getLocationInWindow(location);
                 final int left = location[0] - rootX;
                 final int top = location[1] - rootY;
-                canvas.clipOutRect(left, top, left + player.getWidth(), top + player.getHeight());
+                final int width = Math.round(player.getWidth() * player.getScaleX());
+                final int height = Math.round(player.getHeight() * player.getScaleY());
+                if (width <= 0 || height <= 0) continue;
+                if (out.isEmpty()) {
+                    out.set(left, top, left + width, top + height);
+                } else {
+                    out.union(left, top, left + width, top + height);
+                }
             }
         }
 
