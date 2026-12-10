@@ -42,22 +42,30 @@ public final class ChoiceGroup<T> {
 
     private final Context context;
     private final boolean chips;
-    private final Consumer<T> onPicked;
+    private Consumer<T> onPicked;
     private final LinearLayout layout;
     private final List<T> options = new ArrayList<>();
     private final List<View> views = new ArrayList<>();
     @Nullable
     private T checked;
 
+    public static <T> ChoiceGroup<T> list(Context context) {
+        return new ChoiceGroup<>(context, false, option -> {});
+    }
+
     /**
-     * @param onPicked Called when the user picks an option, not when {@link #setChecked} does.
+     * @see #setOnPicked
      */
     public static <T> ChoiceGroup<T> list(Context context, Consumer<T> onPicked) {
         return new ChoiceGroup<>(context, false, onPicked);
     }
 
+    public static <T> ChoiceGroup<T> chips(Context context) {
+        return new ChoiceGroup<>(context, true, option -> {});
+    }
+
     /**
-     * @param onPicked Called when the user picks an option, not when {@link #setChecked} does.
+     * @see #setOnPicked
      */
     public static <T> ChoiceGroup<T> chips(Context context, Consumer<T> onPicked) {
         return new ChoiceGroup<>(context, true, onPicked);
@@ -78,6 +86,15 @@ public final class ChoiceGroup<T> {
             // Keeps the touch ripple of the first and last row inside the rounded corners.
             layout.setClipToOutline(true);
         }
+    }
+
+    /**
+     * @param onPicked Called when the user picks an option, not when {@link #setChecked} does.
+     *                 Also called for the option already checked, so a sheet can close on any tap.
+     *                 It can check another option, such as the one checked before until a choice is confirmed.
+     */
+    public void setOnPicked(Consumer<T> onPicked) {
+        this.onPicked = onPicked;
     }
 
     public View getView() {
@@ -131,7 +148,6 @@ public final class ChoiceGroup<T> {
     }
 
     private void pick(T option) {
-        if (Objects.equals(option, checked)) return;
         checked = option;
         update();
         onPicked.accept(option);
