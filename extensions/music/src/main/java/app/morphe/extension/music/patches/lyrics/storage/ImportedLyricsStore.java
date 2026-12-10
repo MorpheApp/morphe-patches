@@ -36,13 +36,11 @@ public final class ImportedLyricsStore {
             if (is == null) return null;
             String ttmlContent = readStream(is);
 
-            // Validar y parsear usando el TTMLParser nativo de Morphe
             Lyrics parsed = TTMLParser.ttmlToLyrics(ttmlContent, PROVIDER_NAME, null);
             if (parsed == null || parsed.isEmpty()) {
                 return null;
             }
 
-            // Guardar copia interna persistente asociada al videoId
             File dir = LyricsDirectories.directory(context, DIR_IMPORTED);
             if (dir != null) {
                 File outFile = new File(dir, videoId + ".ttml");
