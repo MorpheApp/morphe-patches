@@ -400,11 +400,11 @@ public class Settings extends SharedYouTubeSettings {
     /** Dedicated fullscreen solid swatch slot when LYRICS_PANEL_BG_SEPARATE is enabled. */
     public static final IntegerSetting LYRICS_FULLSCREEN_BG_COLOR_SLOT = new IntegerSetting("morphe_music_lyrics_fullscreen_bg_color_slot", 0, false, parent(LYRICS_ENABLED));
     public static final BooleanSetting LYRICS_DUET_COLORS_ENABLED = new BooleanSetting("morphe_music_lyrics_duet_colors_enabled", FALSE, false, parent(LYRICS_ENABLED));
-    public static final StringSetting LYRICS_DUET_COLOR_V2 = new StringSetting("morphe_music_lyrics_duet_color_v2", "#4FC3F7", false, parent(LYRICS_ENABLED));
-    public static final StringSetting LYRICS_DUET_COLOR_V3 = new StringSetting("morphe_music_lyrics_duet_color_v3", "#4FC3F7", false, parent(LYRICS_ENABLED));
-    public static final StringSetting LYRICS_DUET_COLOR_V4 = new StringSetting("morphe_music_lyrics_duet_color_v4", "#4FC3F7", false, parent(LYRICS_ENABLED));
-    public static final StringSetting LYRICS_DUET_COLOR_V1000 = new StringSetting("morphe_music_lyrics_duet_color_v1000", "#FFD54F", false, parent(LYRICS_ENABLED));
-    public static final StringSetting LYRICS_DUET_COLOR_V2000 = new StringSetting("morphe_music_lyrics_duet_color_v2000", "#FFD54F", false, parent(LYRICS_ENABLED));
+    public static final StringSetting LYRICS_DUET_COLOR_V2 = new StringSetting("morphe_music_lyrics_duet_color_v2", "#FFD54F", false, parent(LYRICS_ENABLED));
+    public static final StringSetting LYRICS_DUET_COLOR_V3 = new StringSetting("morphe_music_lyrics_duet_color_v3", "#FF8A80", false, parent(LYRICS_ENABLED));
+    public static final StringSetting LYRICS_DUET_COLOR_V4 = new StringSetting("morphe_music_lyrics_duet_color_v4", "#69F0AE", false, parent(LYRICS_ENABLED));
+    public static final StringSetting LYRICS_DUET_COLOR_V1000 = new StringSetting("morphe_music_lyrics_duet_color_v1000", "#4FC3F7", false, parent(LYRICS_ENABLED));
+    public static final StringSetting LYRICS_DUET_COLOR_V2000 = new StringSetting("morphe_music_lyrics_duet_color_v2000", "#B388FF", false, parent(LYRICS_ENABLED));
     /** Whether fullscreen lyrics use a separate text color from the lyrics panel. */
     public static final BooleanSetting LYRICS_TEXT_COLOR_SEPARATE = new BooleanSetting("morphe_music_lyrics_text_color_separate", FALSE, false, parent(LYRICS_ENABLED));
     /** Panel (or shared) text color slot: 0 default white, 1 auto (album sampled), 2..9 presets, -1 custom. */

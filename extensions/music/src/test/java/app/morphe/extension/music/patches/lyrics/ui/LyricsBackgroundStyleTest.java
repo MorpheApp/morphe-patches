@@ -41,6 +41,12 @@ public class LyricsBackgroundStyleTest {
     }
 
     @Test
+    public void currentSizeOmitsUnit() {
+        assertEquals("18", LyricsTextSizeColorPreference.formatCurrentSize(18));
+        assertEquals("24", LyricsTextSizeColorPreference.formatCurrentSize(24));
+    }
+
+    @Test
     public void saveModeRoundTripsAllFourModes() {
         LyricsBackgroundStyle.saveMode(BackgroundMode.ALBUM_COVER);
         assertEquals(BackgroundMode.ALBUM_COVER, LyricsBackgroundStyle.savedMode());

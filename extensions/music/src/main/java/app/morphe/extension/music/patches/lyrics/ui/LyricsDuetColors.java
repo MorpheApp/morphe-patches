@@ -52,6 +52,7 @@ public final class LyricsDuetColors {
             AGENT_V1, AGENT_V2, AGENT_V3, AGENT_V4, AGENT_V1000, AGENT_V2000);
     public static final List<String> COLOR_AGENT_IDS = List.of(
             AGENT_V2, AGENT_V3, AGENT_V4, AGENT_V1000, AGENT_V2000);
+    private static final int[] ORDERED_PRESET_SLOTS = {3, 4, 5, 6, 7, 8, 9};
 
     private static final int[] EMPTY_INT_ARRAY = new int[0];
     private static final List<DuetSlot> EMPTY_SLOTS = List.of();
@@ -211,10 +212,28 @@ public final class LyricsDuetColors {
         if (AGENT_V1.equals(canonical)) {
             return formatRgbHex(normalLineTextColor());
         }
-        if (AGENT_V1000.equals(canonical) || AGENT_V2000.equals(canonical)) {
-            return formatRgbHex(LyricsShareCardRenderer.textColorPreset(3));
+        int orderedIndex = orderedAgentIndex(canonical);
+        int slot = orderedIndex >= 0
+                ? ORDERED_PRESET_SLOTS[orderedIndex % ORDERED_PRESET_SLOTS.length]
+                : 6;
+        return formatRgbHex(LyricsShareCardRenderer.textColorPreset(slot));
+    }
+
+    private static int orderedAgentIndex(String canonical) {
+        int knownIndex = COLOR_AGENT_IDS.indexOf(canonical);
+        if (knownIndex >= 0) {
+            return knownIndex;
         }
-        return formatRgbHex(LyricsShareCardRenderer.textColorPreset(6));
+        if (canonical.length() > 1 && canonical.charAt(0) == 'v') {
+            try {
+                int number = Integer.parseInt(canonical.substring(1));
+                if (number >= 2) {
+                    return number - 2;
+                }
+            } catch (NumberFormatException ignored) {
+            }
+        }
+        return -1;
     }
 
     public static int defaultColor(String agentId) {
