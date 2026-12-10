@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Gizle</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Akış otomatik kaydırma</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Akışlar, akışı yavaşça kaydıran bir oynat düğmesi gösterir. Akışa dokunmak kaydırmayı durdurur</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Akışlar, akışı yavaşça kaydıran bir oynat düğmesi gösterir. Gezinme düğmelerini gizle seçeneğiyle, telefonlar düğmeyi gezinme çubuğunda gösterir. Akışa dokunmak kaydırmayı duraklatır</string>
   <string name="morphe_feed_auto_scroll_summary_off">Akışlar oynat düğmesi göstermez</string>
   <string name="morphe_feed_auto_scroll_speed_title">Otomatik kaydırma hızı</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Yavaş</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Hızlı</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Çok hızlı</string>
   <string name="morphe_feed_auto_scroll_start">Otomatik kaydırmayı başlat</string>
-  <string name="morphe_feed_auto_scroll_stop">Otomatik kaydırmayı durdur</string>
+  <string name="morphe_feed_auto_scroll_pause">Otomatik kaydırmayı duraklat</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Akışa göre kaydırma</string>
   <string name="morphe_snap_feed_scroll_summary_on">Her hızlı kaydırma hareketi, bir sonraki veya bir önceki gönderinin başına kayar. Yavaş sürüklemeler normal şekilde kaydırır</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Yanıtlar (üst yorumlar açık kalır)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Yanıtlara verilen yanıtlar (doğrudan yanıtlar açık kalır)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Yorumlardaki kullanıcı avatarlarını gizle</string>
+  <string name="morphe_hide_comment_avatars_summary">Yorum yazarlarının isimlerinin yanındaki avatarı gizler</string>
   <string name="morphe_hide_comment_community_badges_title">Yorumlardaki topluluk rozetlerini gizle</string>
   <string name="morphe_hide_comment_community_badges_summary">Yorum yazarlarının isimlerinin yanındaki topluluk başarı rozetini gizler</string>
   <string name="morphe_hide_comment_user_flairs_title">Yorumlardaki kullanıcı flair\'lerini gizle</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Üst çubuktaki profil düğmesi</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Siz sekmesi gezinme çubuğundan kaldırıldı. Açmak için üst çubuktaki profil simgesine dokunun</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Siz sekmesini gezinme çubuğundan kaldırır ve üst çubukta bir simge olarak gösterir</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Kaydır</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Akış otomatik kaydırma (oynat/duraklat)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Sohbet</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Sohbet (kısayol)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Veya özel bir akış bağlantısı yapıştırın</string>

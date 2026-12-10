@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Ocultar</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Desplazamiento automático del feed</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Los feeds muestran un botón de reproducción que desplaza el feed lentamente. Tocar el feed detiene el desplazamiento</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Los feeds muestran un botón de reproducción que desplaza el feed lentamente. Con Ocultar botones de navegación, los teléfonos muestran el botón en la barra de navegación. Tocar el feed pausa el desplazamiento</string>
   <string name="morphe_feed_auto_scroll_summary_off">Los feeds no muestran un botón de reproducción</string>
   <string name="morphe_feed_auto_scroll_speed_title">Velocidad de desplazamiento automático</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Lento</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Rápido</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Muy rápido</string>
   <string name="morphe_feed_auto_scroll_start">Iniciar desplazamiento automático</string>
-  <string name="morphe_feed_auto_scroll_stop">Detener desplazamiento automático</string>
+  <string name="morphe_feed_auto_scroll_pause">Pausar desplazamiento automático</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Desplazamiento rápido del feed</string>
   <string name="morphe_snap_feed_scroll_summary_on">Cada deslizamiento rápido se desliza hasta la parte superior de la siguiente o anterior publicación. Los arrastres lentos se desplazan como de costumbre</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Respuestas (los comentarios principales permanecen abiertos)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Respuestas a respuestas (las respuestas directas permanecen abiertas)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Ocultar avatares de usuario en los comentarios</string>
+  <string name="morphe_hide_comment_avatars_summary">Oculta el avatar junto a los nombres de los autores de los comentarios</string>
   <string name="morphe_hide_comment_community_badges_title">Ocultar insignias de la comunidad en los comentarios</string>
   <string name="morphe_hide_comment_community_badges_summary">Oculta la insignia de logros de la comunidad junto a los nombres de los autores de los comentarios</string>
   <string name="morphe_hide_comment_user_flairs_title">Ocultar etiquetas de usuario en los comentarios</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Botón de perfil en la barra superior</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Se ha eliminado Tú de la barra de navegación. Toca el icono de perfil en la barra superior para abrirlo</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Elimina Tú de la barra de navegación y lo muestra como un icono en la barra superior</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Desplazar</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Desplazamiento automático del feed (reproducir/pausar)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Chat</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (acceso directo)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">O pega un enlace de feed personalizado</string>
