@@ -430,7 +430,7 @@ public final class PageAmbientColors {
         if (fragment == null) return;
         if (SystemClock.uptimeMillis() < handoverEnd) {
             View view = viewOf(fragment);
-            if (view != null && view.isShown()) {
+            if (view != null && isDrawn(view)) {
                 handler.postDelayed(checkHandoverRunnable, HANDOVER_CHECK_MS);
                 return;
             }
@@ -601,20 +601,25 @@ public final class PageAmbientColors {
         return view.getParent() instanceof View parent ? parent : null;
     }
 
+    /**
+     * A page hidden by another page, such as the search page or a channel sliding in over it,
+     * is still drawn with its views until its animation ends.
+     */
+    private static boolean isDrawn(View view) {
+        View parent = view;
+        while (parent != null && (parent.getVisibility() == View.VISIBLE || parent.getAnimation() != null)) {
+            parent = parentOf(parent);
+        }
+        return parent == null && view.isAttachedToWindow();
+    }
+
     /** The glow of the page in view, which the toolbar continues. */
     @Nullable
     private static PageLight shownLight() {
         PageLight handover = null;
         for (PageLight light : lights.values()) {
             View root = light.rootRef.get();
-            if (root == null || !light.isLit() || !light.hasColors) continue;
-            // A page hidden by another page, such as the search page sliding in over it,
-            // is still drawn until its animation ends.
-            View view = root;
-            while (view != null && (view.getVisibility() == View.VISIBLE || view.getAnimation() != null)) {
-                view = parentOf(view);
-            }
-            if (view != null || !root.isAttachedToWindow()) continue;
+            if (root == null || !light.isLit() || !light.hasColors || !isDrawn(root)) continue;
             if (light.isCurrent()) return light;
             if (light.isHandingOver()) handover = light;
         }
@@ -696,7 +701,7 @@ public final class PageAmbientColors {
             // A fill of another lit page that is still shown, as the Subscriptions feed while a
             // channel opens over it, also stays see-through.
             final boolean inPage = isInside(host, root)
-                    || (width >= minWidth && host.isShown() && isInsideOtherPage(host, root));
+                    || (width >= minWidth && isDrawn(host) && isInsideOtherPage(host, root));
             if (!inPage || width < minWidth) {
                 lithoSeeThrough.remove(drawable);
                 // A fill of a page that is not shown, such as the channel bar of the Subscriptions
@@ -735,7 +740,7 @@ public final class PageAmbientColors {
             if (host == null || !isInside(host, root)) {
                 // A fill of another page, as the Subscriptions feed while a channel opens over it,
                 // keeps its color while that page is still shown, and is chosen again with it.
-                if (host != null && host.isShown() && isInsideOtherPage(host, root)) continue;
+                if (host != null && isDrawn(host) && isInsideOtherPage(host, root)) continue;
                 iterator.remove();
                 changed.add(drawable);
             }
