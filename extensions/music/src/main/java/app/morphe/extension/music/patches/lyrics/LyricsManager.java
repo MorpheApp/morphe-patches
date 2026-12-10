@@ -1568,25 +1568,28 @@ public final class LyricsManager {
     }
 
     private void runProviderLookup(int id, TrackInfo trackParam) {
-        if (id != requestId.get()) return;
-        final String sbVideoId = skipSegmentsVideoId();
-        final List<SkipSegments.Seg> segs = SkipSegments.await(sbVideoId,
-                trackParam.durationSeconds() * 1000L);
-        if (id == requestId.get()) {
-            displaySegsVideoId = sbVideoId;
-            displaySegs = segs;
-        }
-        final TrackInfo track = LyricsMatch.withEffectiveDuration(trackParam, segs);
-        final boolean suppressed = applyRememberedPreference(id, track);
+    if (id != requestId.get()) return;
 
-        // Revisar si existe un archivo TTML importado manualmente para este videoId
-Lyrics imported = ImportedLyricsStore.loadImported(preferenceVideoId);
-if (imported != null && !imported.isEmpty()) {
-    publishFromLookup(id, imported);
-    if (!suppressed) {
-        return; // Usa el archivo importado y evita buscar en proveedores externos
+    final String sbVideoId = skipSegmentsVideoId();
+    final List<SkipSegments.Seg> segs = SkipSegments.await(sbVideoId,
+            trackParam.durationSeconds() * 1000L);
+
+    if (id == requestId.get()) {
+        displaySegsVideoId = sbVideoId;
+        displaySegs = segs;
     }
-}
+
+    final TrackInfo track = LyricsMatch.withEffectiveDuration(trackParam, segs);
+    final boolean suppressed = applyRememberedPreference(id, track);
+
+    // Saved imported TTML has priority over embedded tags and providers.
+    Lyrics imported = ImportedLyricsStore.loadImported(preferenceVideoId);
+    if (imported != null && !imported.isEmpty()) {
+        publishFromLookup(id, imported);
+        if (!suppressed) {
+            return;
+        }
+    }
         
         // Local files take priority: read embedded LYRICS/LYRIC tags before hitting providers.
         if (Settings.LYRICS_USE_EMBEDDED.get()) {
