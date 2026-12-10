@@ -830,8 +830,8 @@ To access Settings, enable the Settings button via Navigation → Toolbar → Sh
     <string name="morphe_community_captions_unknown_author">Unknown translator</string>
     <string name="morphe_community_captions_verified">Verified</string>
     <string name="morphe_community_captions_unverified">Unverified</string>
-    <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-    <string name="morphe_community_captions_selected">Selected · %1$s</string>
+    <string name="morphe_community_captions_active">NekoCap · %s</string>
+    <string name="morphe_community_captions_selected">Selected · %s</string>
     <string name="morphe_community_captions_no_video">Enable community captions and open a video in the watch player.</string>
     <string name="morphe_community_captions_no_tracks">No NekoCap tracks are available yet. Wait for discovery and try again.</string>
     <string name="morphe_community_captions_off">Turn off NekoCap</string>
@@ -994,7 +994,7 @@ A transcript must be available. SRT and WebVTT use its available timestamps; exp
     <string name="morphe_copy_transcript_timestamps_summary">Each line of a copied transcript starts with its time</string>
     <string name="morphe_copy_transcript_chapters_title">Include chapters</string>
     <string name="morphe_copy_transcript_chapters_summary">A copied transcript has the title of each chapter before its lines</string>
-    <string name="morphe_copy_transcript_chapter_number">Chapter %1$s</string>
+    <string name="morphe_copy_transcript_chapter_number">Chapter %s</string>
     <string name="morphe_copy_transcript_language_title">Language</string>
     <string name="morphe_copy_transcript_auto_generated">%s (auto-generated)</string>
 
@@ -2302,7 +2302,7 @@ The list is downloaded from GitHub and videos are filtered on your device"</stri
     <string name="morphe_ghost_play_history_limit_title">Local Ghost history limit</string>
     <string name="morphe_ghost_play_history_limit_summary">Maximum videos kept on device (oldest entries removed automatically)</string>
     <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s videos saved (%3$s)</string>
-    <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · No videos saved</string>
+    <string name="morphe_ghost_play_history_limit_summary_empty">%s · No videos saved</string>
     <string name="morphe_ghost_play_history_limit_100">100 videos</string>
     <string name="morphe_ghost_play_history_limit_500">500 videos</string>
     <string name="morphe_ghost_play_history_limit_2000">2,000 videos</string>
