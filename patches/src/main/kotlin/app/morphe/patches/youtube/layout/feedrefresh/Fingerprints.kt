@@ -19,6 +19,7 @@ import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
+import app.morphe.patches.youtube.misc.navigation.SearchResultsFragmentOnCreateViewFingerprint
 import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -458,6 +459,31 @@ internal object SearchResultsServerBackgroundColorFingerprint : Fingerprint(
         literal(45906445L),
         resourceLiteral(ResourceType.ID, "pane_fragment_container"),
         methodCall(smali = "Landroid/view/View;->setBackgroundColor(I)V")
+    )
+)
+
+/**
+ * When the search results start, they give their search query to the search button of the toolbar
+ * (first field), which opens the search with it. When search results stop, they clear it.
+ */
+internal object SearchResultsOnStartFingerprint : Fingerprint(
+    classFingerprint = SearchResultsFragmentOnCreateViewFingerprint,
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this"),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Ljava/lang/String;",
+            location = InstructionLocation.MatchAfterImmediately()
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf("Ljava/lang/String;"),
+            returnType = "V",
+            location = InstructionLocation.MatchAfterImmediately()
+        )
     )
 )
 
