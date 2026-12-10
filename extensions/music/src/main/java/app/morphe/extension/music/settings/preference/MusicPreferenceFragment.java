@@ -14,10 +14,7 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
 import android.preference.PreferenceScreen;
-import android.widget.FrameLayout;
 import android.widget.Toolbar;
-
-import androidx.annotation.Nullable;
 
 import app.morphe.extension.music.settings.MusicActivityHook;
 import app.morphe.extension.music.settings.search.MusicSearchViewController;
@@ -121,15 +118,9 @@ public class MusicPreferenceFragment extends ToolbarPreferenceFragment {
     }
 
     @Override
-    @Nullable
-    protected BaseSearchViewController createSubPageSearchController(Dialog dialog, Toolbar toolbar,
-                                                                     FrameLayout searchContainer,
-                                                                     PreferenceScreen subPage) {
-        Activity activity = getActivity();
-        if (activity == null) {
-            return null;
-        }
-        return new MusicSearchViewController(activity, dialog, toolbar, searchContainer, subPage, this);
+    protected BaseSearchViewController createSubPageSearchController(
+            Activity activity, Toolbar toolbar, PreferenceScreen subPage) {
+        return new MusicSearchViewController(activity, toolbar, subPage, this);
     }
 
     /**

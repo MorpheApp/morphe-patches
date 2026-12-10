@@ -390,7 +390,7 @@ internal object FragmentStartActivityForResultFingerprint : Fingerprint(
 )
 
 /**
- * Composable list of Reddit's own Compose settings screen.
+ * Settings list composable of the app. Parameter 6 is the list header.
  *
  * 2026.46.0+
  */
@@ -428,6 +428,6 @@ internal object AndroidViewFingerprint : Fingerprint(
         "I"
     ),
     filters = listOf(
-        literal(-1783766393L)
+        literal(-1783766393L) // Compose group key.
     )
 )

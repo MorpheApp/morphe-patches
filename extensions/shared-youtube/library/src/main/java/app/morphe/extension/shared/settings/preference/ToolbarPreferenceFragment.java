@@ -13,6 +13,7 @@ package app.morphe.extension.shared.settings.preference;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
 import android.graphics.Insets;
@@ -21,11 +22,9 @@ import android.os.Build;
 import android.preference.Preference;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
-import android.view.KeyEvent;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
-import android.widget.FrameLayout;
 import android.widget.TextView;
 import android.widget.Toolbar;
 
@@ -152,20 +151,13 @@ public class ToolbarPreferenceFragment extends AbstractPreferenceFragment {
                             // Allow package-specific post-toolbar setup.
                             onPostToolbarSetup(toolbar, preferenceScreenDialog);
 
-                            FrameLayout toolbarHolder = BaseSearchViewController.wrapToolbarWithSearchBar(toolbar);
-                            rootView.addView(toolbarHolder, 0);
-
-                            BaseSearchViewController subPageSearchController = createSubPageSearchController(
-                                    preferenceScreenDialog,
-                                    toolbar,
-                                    (FrameLayout) toolbarHolder.getChildAt(1),
-                                    (PreferenceScreen) childScreen);
-                            if (subPageSearchController != null) {
-                                subPageSearchController.initializeSearchData();
-                                preferenceScreenDialog.setOnKeyListener((d, keyCode, event) ->
-                                        keyCode == KeyEvent.KEYCODE_BACK
-                                                && event.getAction() == KeyEvent.ACTION_UP
-                                                && subPageSearchController.handleBackPress());
+                            rootView.addView(BaseSearchViewController.wrapToolbarWithSearchBar(toolbar), 0);
+                            Activity activity = getActivity();
+                            BaseSearchViewController searchController = activity == null
+                                    ? null
+                                    : createSubPageSearchController(activity, toolbar, (PreferenceScreen) childScreen);
+                            if (searchController != null) {
+                                searchController.initializeSearchData();
                             }
                             return false;
                         }
@@ -265,12 +257,11 @@ public class ToolbarPreferenceFragment extends AbstractPreferenceFragment {
     protected void onPostToolbarSetup(Toolbar toolbar, Dialog preferenceScreenDialog) {}
 
     /**
-     * Creates a search controller for a sub-page dialog, or null if search is not supported.
+     * @return The search controller of a sub-page, or null if the settings have no search.
      */
     @Nullable
-    protected BaseSearchViewController createSubPageSearchController(Dialog dialog, Toolbar toolbar,
-                                                                     FrameLayout searchContainer,
-                                                                     PreferenceScreen subPage) {
+    protected BaseSearchViewController createSubPageSearchController(
+            Activity activity, Toolbar toolbar, PreferenceScreen subPage) {
         return null;
     }
 }

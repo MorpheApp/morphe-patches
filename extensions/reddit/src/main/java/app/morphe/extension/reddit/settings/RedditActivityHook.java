@@ -20,6 +20,7 @@ import android.content.ContextWrapper;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -85,23 +86,6 @@ public class RedditActivityHook {
      * Draws the Morphe icon in the leading icon slot of the Compose settings row.
      */
     private static final Function2<Object, Object, Object> MORPHE_ICON_COMPOSABLE = new MorpheIconComposable();
-    private static final SettingsSearchHeaderComposable EMPTY_SETTINGS_HEADER =
-            new SettingsSearchHeaderComposable(null);
-
-    // Must use anonymous declaration so the extension shrinker keeps invoke().
-    // noinspection Convert2Lambda
-    private static final Function1<Object, Object> SEARCH_BAR_FACTORY = new Function1<>() {
-        @Override
-        public Object invoke(Object contextObj) {
-            Context context = (Context) contextObj;
-            try {
-                return createSearchBarView(context);
-            } catch (Exception ex) {
-                Logger.printException(() -> "createSearchBarView failure", ex);
-                return new View(context);
-            }
-        }
-    };
 
     /**
      * Compose settings row of the app. The interface and its methods are added during patching.
@@ -454,7 +438,7 @@ public class RedditActivityHook {
             return (Function2<Object, Object, Object>) original;
         }
         if (original == null) {
-            return EMPTY_SETTINGS_HEADER;
+            return SettingsSearchHeaderComposable.EMPTY;
         }
         return new SettingsSearchHeaderComposable((Function2<Object, Object, Object>) original);
     }
@@ -467,7 +451,9 @@ public class RedditActivityHook {
     }
 
     /**
-     * Shows the Morphe settings on top of the current screen, optionally opening search immediately.
+     * Shows the Morphe settings on top of the current screen.
+     *
+     * @param openSearch If the search opens with the settings.
      */
     public static void showSettingsDialog(Activity activity, boolean openSearch) {
         try {
@@ -535,7 +521,28 @@ public class RedditActivityHook {
         // Replaced during patching.
     }
 
+    /**
+     * Header of the Reddit settings list: the original header, if any, and the Morphe search bar.
+     * Equal headers let Compose skip redrawing the list.
+     * 2026.46.0+
+     */
     static final class SettingsSearchHeaderComposable implements Function2<Object, Object, Object> {
+        static final SettingsSearchHeaderComposable EMPTY = new SettingsSearchHeaderComposable(null);
+
+        // Must use anonymous declaration so the extension shrinker keeps invoke().
+        // noinspection Convert2Lambda
+        private static final Function1<Object, Object> SEARCH_BAR_FACTORY = new Function1<>() {
+            @Override
+            public Object invoke(Object context) {
+                try {
+                    return createSearchBarView((Context) context);
+                } catch (Exception ex) {
+                    Logger.printException(() -> "createSearchBarView failure", ex);
+                    return new View((Context) context);
+                }
+            }
+        };
+
         @Nullable
         private final Function2<Object, Object, Object> original;
 
@@ -586,7 +593,10 @@ public class RedditActivityHook {
         pill.setOrientation(LinearLayout.HORIZONTAL);
         pill.setGravity(Gravity.CENTER_VERTICAL);
         pill.setPaddingRelative(Dim.dp16, 0, Dim.dp16, 0);
-        pill.setBackground(RedditSearchViewController.createSearchBarBackground(Dim.dp24));
+        GradientDrawable background = new GradientDrawable();
+        background.setCornerRadius(Dim.dp24);
+        background.setColor(RedditSearchViewController.getRedditSearchFieldColor());
+        pill.setBackground(background);
         pill.setContentDescription(str("morphe_settings_search_idle_description"));
         pill.setClickable(true);
         pill.setFocusable(true);
@@ -743,7 +753,7 @@ public class RedditActivityHook {
             Bundle args = getArguments();
             if (savedInstanceState == null && args != null && args.getBoolean(ARG_OPEN_SEARCH)) {
                 args.remove(ARG_OPEN_SEARCH);
-                searchContainer.post(searchViewController::openSearchFromOutside);
+                searchContainer.post(searchViewController::openSearch);
             }
 
             return linearLayout;

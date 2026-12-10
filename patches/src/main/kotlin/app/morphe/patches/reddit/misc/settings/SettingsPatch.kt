@@ -17,7 +17,6 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.getFreeRegisterProvider
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.returnEarly
@@ -46,7 +45,6 @@ import app.morphe.patches.shared.misc.settings.settingsSearchResources
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -73,6 +71,11 @@ private const val MORPHE_SETTING_ROW_ORDER = -1000
  * Packed size of a 20dp icon, the size of the Reddit settings icons (width shl 32 or height).
  */
 private const val SETTING_ICON_SIZE = "0x1400000014L"
+
+/**
+ * Mask that clears bit 6, the header parameter, in the defaults mask of the settings list composable.
+ */
+private const val SETTINGS_LIST_HEADER_NOT_DEFAULT_MASK = "-0x41"
 
 val settingsPatch = patch(
     description = "Applies mandatory patches to implement Morphe settings into the application."
@@ -434,61 +437,59 @@ private fun addComposeSettingRow() {
 }
 
 /**
- * Adds a search bar pill above the first section of Reddit's own Compose settings screen.
+ * Adds a search bar above the first section of the Compose settings of the app.
+ * The search bar opens the Morphe settings with the search open.
  *
  * 2026.46.0+
  */
 private fun addSettingsSearchBar() {
-    val listMethod = UserSettingsListFingerprint.methodOrNull ?: return
-    val androidViewMethod = AndroidViewFingerprint.originalMethodOrNull ?: return
+    val androidView = AndroidViewFingerprint.originalMethod
 
-    implementSearchBarComposable(androidViewMethod)
+    // Parameters: composer, view factory.
+    replaceExtensionPlaceholder(
+        "drawSearchBar",
+        listOf("Ljava/lang/Object;", "Ljava/lang/Object;"),
+        """
+            # Factory, modifier, update, composer, changed, defaults.
+            # The defaults mask 0x6 uses the default modifier and update.
+            move-object v0, p1
+            check-cast v0, Lkotlin/jvm/functions/Function1;
+            const/4 v1, 0x0
+            const/4 v2, 0x0
+            move-object v3, p0
+            check-cast v3, ${androidView.parameterTypes[3]}
+            const/4 v4, 0x0
+            const/4 v5, 0x6
+            invoke-static/range { v0 .. v5 }, $androidView
+            return-void
+        """
+    )
 
-    listMethod.apply {
-        val parameterStart = implementation!!.registerCount - MethodUtil.getParameterRegisterCount(this)
-        val headerRegister = parameterStart + 6
-        val freeRegister = getFreeRegisterProvider(0, 1, headerRegister).getFreeRegister4Bit()
-
-        addInstructions(
-            0,
-            """
-                invoke-static/range { p6 .. p6 }, $EXTENSION_CLASS->getSettingsHeader(Lkotlin/jvm/functions/Function2;)Lkotlin/jvm/functions/Function2;
-                move-result-object p6
-                move/from16 v$freeRegister, p9
-                and-int/lit16 v$freeRegister, v$freeRegister, -0x41
-                move/from16 p9, v$freeRegister
-            """
-        )
-    }
+    // The header parameter is p6. Clear its bit in the defaults mask (p9),
+    // otherwise the composable ignores the parameter and uses its default.
+    UserSettingsListFingerprint.method.addInstructions(
+        0,
+        """
+            invoke-static/range { p6 .. p6 }, $EXTENSION_CLASS->getSettingsHeader(Lkotlin/jvm/functions/Function2;)Lkotlin/jvm/functions/Function2;
+            move-result-object p6
+            and-int/lit8 p9, p9, $SETTINGS_LIST_HEADER_NOT_DEFAULT_MASK
+        """
+    )
 }
 
 /**
- * Implements the extension placeholder that embeds the search bar View via AndroidView.
+ * Replaces an extension placeholder method, that is implemented during patching.
  */
-private fun implementSearchBarComposable(androidViewMethod: Method) {
-    val composerType = androidViewMethod.parameterTypes[3]
-
+private fun replaceExtensionPlaceholder(name: String, parameters: List<String>, smali: String) {
     mutableClassDefBy(EXTENSION_CLASS).apply {
-        val placeholder = methods.single { it.name == "drawSearchBar" }
+        val placeholder = methods.single { it.name == name }
         methods.remove(placeholder)
 
-        // Parameters: composer, view factory.
         addMethod(
-            name = placeholder.name,
+            name = name,
             accessFlags = AccessFlags.getAccessFlagsForMethod(placeholder.accessFlags).toList(),
-            parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;"),
-            smali = """
-                move-object v0, p1
-                check-cast v0, Lkotlin/jvm/functions/Function1;
-                const/4 v1, 0x0
-                const/4 v2, 0x0
-                move-object v3, p0
-                check-cast v3, $composerType
-                const/4 v4, 0x0
-                const/4 v5, 0x6
-                invoke-static/range { v0 .. v5 }, $androidViewMethod
-                return-void
-            """
+            parameters = parameters,
+            smali = smali
         )
     }
 }
@@ -529,34 +530,28 @@ private fun implementSettingIconComposable() {
     val iconComposable = IconComposableFingerprint.originalMethod
     val composerType = iconComposable.parameterTypes[5]
 
-    mutableClassDefBy(EXTENSION_CLASS).apply {
-        val placeholder = methods.single { it.name == "drawSettingIcon" }
-        methods.remove(placeholder)
+    // Parameters: composer, drawable resource id.
+    replaceExtensionPlaceholder(
+        "drawSettingIcon",
+        listOf("Ljava/lang/Object;", "I"),
+        """
+            new-instance v0, $iconDataType
+            const-wide v1, $SETTING_ICON_SIZE
+            const/4 v3, 0x0
+            invoke-direct { v0, v1, v2, p1, v3 }, $iconDataType-><init>(JIZ)V
 
-        // Parameters: composer, drawable resource id.
-        addMethod(
-            name = placeholder.name,
-            accessFlags = AccessFlags.getAccessFlagsForMethod(placeholder.accessFlags).toList(),
-            parameters = listOf("Ljava/lang/Object;", "I"),
-            smali = """
-                new-instance v0, $iconDataType
-                const-wide v1, $SETTING_ICON_SIZE
-                const/4 v3, 0x0
-                invoke-direct { v0, v1, v2, p1, v3 }, $iconDataType-><init>(JIZ)V
-
-                # Icon, content description, modifier, tint, unknown, composer, changed, defaults.
-                # Same arguments as the settings icons of the app, with the default modifier and tint.
-                const/4 v1, 0x0
-                const/4 v2, 0x0
-                const-wide/16 v3, 0x0
-                const/4 v5, 0x0
-                move-object v6, p0
-                check-cast v6, $composerType
-                const/16 v7, 0x30
-                const/16 v8, 0x1c
-                invoke-static/range { v0 .. v8 }, $iconComposable
-                return-void
-            """
-        )
-    }
+            # Icon, content description, modifier, tint, unknown, composer, changed, defaults.
+            # Same arguments as the settings icons of the app, with the default modifier and tint.
+            const/4 v1, 0x0
+            const/4 v2, 0x0
+            const-wide/16 v3, 0x0
+            const/4 v5, 0x0
+            move-object v6, p0
+            check-cast v6, $composerType
+            const/16 v7, 0x30
+            const/16 v8, 0x1c
+            invoke-static/range { v0 .. v8 }, $iconComposable
+            return-void
+        """
+    )
 }
