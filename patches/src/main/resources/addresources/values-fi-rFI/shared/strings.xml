@@ -325,9 +325,9 @@ Jos haluat mahdollisimman toimintavarman kokemuksen, &lt;b&gt;poista&lt;/b&gt; t
   <string name="morphe_settings_ai_search_delete_message">Vapauttaa %s. Jos valitset Gemma Embeddings uudelleen, se ladataan uudelleen Wi-Fi-yhteyden kautta.</string>
   <string name="morphe_settings_ai_search_delete_confirm">Poista</string>
   <string name="morphe_settings_ai_search_delete_keep">Pidä</string>
-  <string name="morphe_settings_assistant_downloading">Geminiä valmistellaan… %d%%</string>
+  <string name="morphe_settings_assistant_downloading">Geminiä valmistellaan… %s%%</string>
   <string name="morphe_settings_assistant_downloading_starting">Geminiä valmistellaan…</string>
-  <string name="morphe_settings_assistant_looking">Etsitään kohdasta %1$s…</string>
+  <string name="morphe_settings_assistant_looking">Etsitään kohteesta %s…</string>
   <string name="morphe_settings_assistant_unavailable">Älykkäät vastaukset vaativat Gemini Nanoa tukevan puhelimen. Käytetään haun sijaan</string>
   <string name="morphe_settings_assistant_unavailable_download">Tässä puhelimessa ei ole Gemini Nanoa. Lataa tekoälyhaku löytääksesi asetukset tarkoituksesi perusteella tai käytä sanahakua</string>
   <string name="morphe_settings_assistant_model_failed">Tekoälyhakua ei voitu käynnistää tässä puhelimessa. Käytetään sanahakua</string>
@@ -336,17 +336,17 @@ Jos haluat mahdollisimman toimintavarman kokemuksen, &lt;b&gt;poista&lt;/b&gt; t
   <string name="morphe_settings_assistant_model_download_message">Tekoälyhaku löytää asetukset tarkoituksesi perusteella, ei vain kirjoittamiesi sanojen perusteella. Se lataa %s:n kerran ja toimii puhelimessasi, joten kirjoittamasi teksti ei koskaan poistu sieltä.</string>
   <string name="morphe_settings_assistant_model_download_confirm">Lataa</string>
   <string name="morphe_settings_assistant_model_cancel">Peruuta lataus</string>
-  <string name="morphe_settings_assistant_model_downloading">Ladataan tekoälyhakua… %d%%</string>
+  <string name="morphe_settings_assistant_model_downloading">Ladataan tekoälyhakua… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Tarkistetaan latausta…</string>
   <string name="morphe_settings_assistant_model_loading">Käynnistetään tekoälyhakua…</string>
-  <string name="morphe_settings_assistant_model_indexing">Valmistellaan tekoälyhakua… %d%%</string>
+  <string name="morphe_settings_assistant_model_indexing">Valmistellaan tekoälyhakua… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Lataus epäonnistui. Tarkista yhteys ja yritä uudelleen.</string>
   <string name="morphe_settings_assistant_model_no_space">Tallennustilaa ei ole riittävästi. Lataus vaatii %s vapaata tilaa.</string>
   <string name="morphe_settings_assistant_no_match">Morphe ei osaa vielä tehdä sitä</string>
   <string name="morphe_settings_assistant_reason_match">Vastaa hakua ”%s”</string>
-  <string name="morphe_settings_assistant_linked_reason">Yllä maininnut %1$s</string>
+  <string name="morphe_settings_assistant_linked_reason">%s mainitsi tämän yläpuolella</string>
   <string name="morphe_settings_assistant_more">Muita asetuksia, jotka voivat auttaa</string>
-  <string name="morphe_settings_assistant_builtin_header">%1$s:n omissa asetuksissa</string>
-  <string name="morphe_settings_assistant_builtin_help">Napauta avataksesi %1$s:n asetukset ja seuraa sitten polkua.</string>
+  <string name="morphe_settings_assistant_builtin_header">%s:n omissa asetuksissa</string>
+  <string name="morphe_settings_assistant_builtin_help">Napauta avataksesi %s:n asetukset ja seuraa sitten polkua.</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, avaa %2$s-asetukset</string>
 </resources>

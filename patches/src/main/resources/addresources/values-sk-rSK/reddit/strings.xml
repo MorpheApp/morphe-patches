@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Skryť</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Automatické skrolovanie feedu</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Feedy zobrazujú tlačidlo prehratie, ktoré pomaly skroluje feed. Dotknutie sa feedu zastaví skrolovanie</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Feedy zobrazujú tlačidlo prehratie, ktoré pomaly posúva feed. Pri zapnutom Skryť navigačné tlačidlá telefóny zobrazujú toto tlačidlo v navigačnej lište. Dotknutím feedu sa posúvanie zastaví</string>
   <string name="morphe_feed_auto_scroll_summary_off">Feedy nezobrazujú tlačidlo prehratie</string>
   <string name="morphe_feed_auto_scroll_speed_title">Rýchlosť automatického skrolovania</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Pomalý</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Rýchly</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Veľmi rýchly</string>
   <string name="morphe_feed_auto_scroll_start">Spustiť automatické skrolovanie</string>
-  <string name="morphe_feed_auto_scroll_stop">Zastaviť automatické skrolovanie</string>
+  <string name="morphe_feed_auto_scroll_pause">Poznať automatické posúvanie</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Preskokové scrolling prúdu</string>
   <string name="morphe_snap_feed_scroll_summary_on">Každý rýchly pohyb presunie obsah na začiatok nasledujúceho alebo predchádzajúceho príspevku. Pomalé potiahnutie posúva obsah ako obvykle</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Odpovede (hlavné komentáre zostanú otvorené)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Odpovede na odpovede (priame odpovede zostanú otvorené)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Skryť avatary používateľov v komentároch</string>
+  <string name="morphe_hide_comment_avatars_summary">Skryje avatar vedľa mien autorov komentárov</string>
   <string name="morphe_hide_comment_community_badges_title">Skryť odznaky komunity v komentároch</string>
   <string name="morphe_hide_comment_community_badges_summary">Skryje odznak úspechu komunity vedľa mien autorov komentárov</string>
   <string name="morphe_hide_comment_user_flairs_title">Skryť používateľské flairy v komentároch</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Tlačidlo Profil v hornom paneli</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Položka Vy bola odstránená z navigačného panela. Na jej otvorenie klepnite na ikonu profilu v hornom paneli</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Odstráni položku Vy z navigačného panela a zobrazí ju ako ikonu v hornom paneli</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Posúvať</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Automatické posúvanie feedu (prehrať/poznať)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Chat</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (skratka)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Alebo vložte odkaz na vlastný feed</string>
@@ -682,7 +686,7 @@ Ak chcete použiť staršiu verziu, musíte Reddit &lt;b&gt;odinštalovať&lt;/b
   <string name="morphe_filters_saved">Aktualizujte feed, aby sa zmeny aplikovali</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">napr. urobte spodný panel priehľadným, zastavte automatické prehrávanie videí</string>
-  <string name="morphe_settings_assistant_offtopic_note">Nájdem len nastavenia na prispôsobenie a modifikáciu aplikácie %1$s. Skúste niečo ako \"skryť promoted príspevky\" alebo \"urobiť lištu priehľadnou\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Nájdem len nastavenia na prispôsobenie a modifikáciu aplikácie %s. Skúste niečo ako \"skryť propagované príspevky\" alebo \"urobiť lištu priehľadnou\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Otvára editor: tlačidlá môžete presúvať pre zmenu poradia, ťuknutím na Odstraniť ich skryjete, pomocou Pridať môžete vrátiť Hľadanie, Chat, Vytvoriť alebo Inbox, prípadne pridať skratku na komunitu. Po uložení Reddit reštartujte.</string>
   <string name="morphe_finer_text_size_ai_hint">Otvára posuvník veľkosti textu v Reddite s jemnejšími krokmi od 85 % do 200 %.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Tmavý režim</string>

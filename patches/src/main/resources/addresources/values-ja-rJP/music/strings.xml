@@ -241,20 +241,21 @@ Second \"item\" text"</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">ミュート時に一時停止</string>
   <string name="morphe_music_pause_when_muted_summary">システムボリュームがミュートになると再生を一時停止し、ボリュームを上げると再開します</string>
-  <!-- interaction.sonos.sonosCastPatch -->
-  <string name="morphe_music_sonos_cast_title">Sonos Cast</string>
-  <string name="morphe_music_sonos_cast_summary">「キャスト」ボタンを使用すると、Wi-Fi ネットワーク上の Sonos やその他の UPnP スピーカーにストリーミングすることもできます</string>
-  <string name="morphe_music_sonos_cast_sheet_title">デバイスに接続</string>
-  <string name="morphe_music_sonos_cast_searching">Wi-Fi ネットワーク上のスピーカーを検索中…</string>
-  <string name="morphe_music_sonos_cast_choose_speaker">Wi-Fi ネットワーク上のスピーカーを選択してください</string>
-  <string name="morphe_music_sonos_cast_casting_to">%s へキャスト中</string>
-  <string name="morphe_music_sonos_cast_connected">接続済み</string>
-  <string name="morphe_music_sonos_cast_disconnect">切断</string>
-  <string name="morphe_music_sonos_cast_speakers_header">Wi-Fi 接続のスピーカー</string>
-  <string name="morphe_music_sonos_cast_active">オン</string>
-  <string name="morphe_music_sonos_cast_google_cast">Google Cast</string>
-  <string name="morphe_music_sonos_cast_google_cast_summary">Chromecast、Nest、Google TV デバイス</string>
-  <string name="morphe_music_sonos_cast_connection_failed">%s に接続できませんでした</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">キャスト</string>
+  <string name="morphe_music_casting_summary">「キャスト」ボタンを使用すると、広告なしでキャストデバイスにキャストしたり、Wi-Fi ネットワーク上の Sonos やその他の UPnP スピーカーにストリーミングしたりすることもできます</string>
+  <string name="morphe_music_casting_sheet_title">デバイスに接続</string>
+  <string name="morphe_music_casting_searching">Wi-Fi ネットワーク上のスピーカーを検索中…</string>
+  <string name="morphe_music_casting_choose_speaker">Wi-Fi ネットワーク上のスピーカーを選択してください</string>
+  <string name="morphe_music_casting_to">%s にキャスト中</string>
+  <string name="morphe_music_casting_connected">接続済み</string>
+  <string name="morphe_music_casting_disconnect">切断</string>
+  <string name="morphe_music_casting_speakers_header">Wi-Fi 接続のスピーカー</string>
+  <string name="morphe_music_casting_active">オン</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">Chromecast、Nest、Google TV デバイス</string>
+  <string name="morphe_music_casting_cast_device">キャスト デバイス、広告なし</string>
+  <string name="morphe_music_casting_connection_failed">%s に接続できませんでした</string>
   <!-- video.speed.playbackSpeedPatch -->
   <string name="morphe_music_playback_speed_title">再生速度</string>
   <string name="morphe_music_playback_speed_summary">すべてのトラックに使用される速度です。100%の場合、ポッドキャストの再生速度など、アプリの速度が使用されます</string>
@@ -611,7 +612,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;ループするCanvasビデオをプレイヤーの背景として表示します。Spotifyの歌詞と同様に、Spotifyトークンを使用します。&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;プレイヤーのアートワークの上にアニメーション付きアルバムアートワークを表示します。&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;ループするビデオショットをプレイヤーの背景として表示します。アカウントは不要ですが、Yandex Musicはすべての国で利用できるわけではありません。&lt;br&gt;&lt;br&gt;&lt;b&gt;優先アートワーク&lt;/b&gt;&lt;br&gt;複数が有効な場合、曲に設定があるときは優先アートワークが使用されます。プレイヤーがビデオを表示している間は、アニメーション付きアートワークは表示されません。&lt;br&gt;&lt;br&gt;&lt;b&gt;免責事項&lt;/b&gt;&lt;br&gt;Spotify Canvasは、お客様のSpotifyアカウントを使用して非公式のSpotify APIを利用します。ご注意してご利用ください。</string>
+  <string name="morphe_music_glass_action_buttons_title">グラス形式のアクションボタン</string>
+  <string name="morphe_music_glass_action_buttons_summary">「いいね」や「共有」などのプレイヤーのアクションボタンをグラススタイルで表示し、アニメーション付きのアートワーク上でも読みやすくします</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;ループ再生されるCanvasビデオをプレイヤーの背景として表示します。Spotifyの歌詞と同様に、Spotifyトークンを使用します。&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music アートワーク&lt;/b&gt;&lt;br&gt;プレイヤーのアートワークの上にアニメーション付きのアルバムアートワークを表示します。&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music ビデオショット&lt;/b&gt;&lt;br&gt;ループ再生されるビデオショットをプレイヤーの背景として表示します。アカウントは不要ですが、Yandex Musicはすべての国で利用できるわけではありません。&lt;br&gt;&lt;br&gt;&lt;b&gt;優先アートワーク&lt;/b&gt;&lt;br&gt;複数が有効な場合、曲に設定されていれば優先アートワークが使用されます。プレイヤーがビデオを表示している間は、アニメーション付きアートワークは表示されません。&lt;br&gt;&lt;br&gt;&lt;b&gt;グラス形式のアクションボタン&lt;/b&gt;&lt;br&gt;「いいね」や「共有」などのプレイヤーのアクションボタンをグラスカプセルとして描画します。アニメーション付きアートワークの有無にかかわらず動作します。&lt;br&gt;&lt;br&gt;&lt;b&gt;免責事項&lt;/b&gt;&lt;br&gt;Spotify Canvasは、お客様のSpotifyアカウントを使用して非公式のSpotify APIを利用します。ご注意してご利用ください。</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">このデバイスファイルでは歌詞を利用できません。</string>
   <string name="morphe_music_lyrics_enabled_title">外部サービスの歌詞を使用</string>
@@ -869,7 +872,7 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_share_story_loading">ストーリーを作成中…</string>
   <string name="morphe_music_lyrics_share_story_failed">ストーリーを作成できませんでした</string>
   <string name="morphe_music_lyrics_story_source_lyrics">歌詞のイメージ</string>
-  <string name="morphe_music_lyrics_share_source_line">%1$sから生成されました</string>
+  <string name="morphe_music_lyrics_share_source_line">%s から生成されました</string>
   <string name="morphe_music_lyrics_share_source_ai_line">AIによって生成されました</string>
   <string name="morphe_music_lyrics_share_custom_color">カスタムカラー</string>
   <string name="morphe_music_lyrics_share_text_color">歌詞のテキスト色</string>
@@ -946,7 +949,7 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_panel_bg_photo_applied">カスタム歌詞背景写真が保存されました</string>
   <string name="morphe_music_lyrics_appearance_separate_title">パネルとフルスクリーンを分ける</string>
   <string name="morphe_music_lyrics_bg_separate_summary">歌詞パネルとフルスクリーンで異なる背景スタイルを使用します</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">歌詞パネルとフルスクリーンで異なるテキスト色を使用します</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">歌詞パネルとフルスクリーンで異なるテキストサイズと色を使用します</string>
   <string name="morphe_music_lyrics_surface_panel">パネル</string>
   <string name="morphe_music_lyrics_surface_fullscreen">全画面表示</string>
   <string name="morphe_music_lyrics_surface_pair_summary">パネル: %1$s · 全画面表示: %2$s</string>
@@ -955,8 +958,6 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_panel_bg_dynamic_static">ダイナミック (静的)</string>
   <string name="morphe_music_lyrics_panel_bg_off">オフ (アプリのデフォルト)</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both">全画面表示 &amp; パネル</string>
-  <string name="morphe_music_lyrics_text_color_title">歌詞のテキスト色</string>
-  <string name="morphe_music_lyrics_text_color_summary">パネルと全画面表示の歌詞のテキスト色をカスタマイズします</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">テキストの色</string>
   <string name="morphe_music_lyrics_text_color_auto">アルバムの色</string>
   <string name="morphe_music_lyrics_text_color_preset_1">アンバー</string>
@@ -966,28 +967,13 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_text_color_preset_5">ラベンダー</string>
   <string name="morphe_music_lyrics_text_color_preset_6">ウォームホワイト</string>
   <string name="morphe_music_lyrics_text_color_preset_7">ブラック</string>
+  <string name="morphe_music_lyrics_duet_palette">デュエット色の編集</string>
   <string name="morphe_music_lyrics_duet_colors_title">デュエットボーカルの色</string>
-  <string name="morphe_music_lyrics_duet_colors_summary">デュエットトラックの歌手を色分けします（v1、v2、v3+、および合唱行）</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_title">デュエット歌手の色分け</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_summary">曲に複数の歌手がいる場合にのみ適用され、ソロトラックは通常の色が維持されます</string>
-  <string name="morphe_music_lyrics_duet_off">オフ</string>
-  <string name="morphe_music_lyrics_duet_on">オン</string>
-  <string name="morphe_music_lyrics_duet_role_label">歌手</string>
-  <string name="morphe_music_lyrics_duet_color_label">カラー</string>
-  <string name="morphe_music_lyrics_duet_role_v1">歌手 1 (v1)</string>
-  <string name="morphe_music_lyrics_duet_role_v2">歌手 2 (v2)</string>
-  <string name="morphe_music_lyrics_duet_role_v3">歌手 3+ (v3+)</string>
-  <string name="morphe_music_lyrics_duet_role_group">一緒に (v1000)</string>
-  <string name="morphe_music_lyrics_duet_preview_v1">リードボーカルの最初の歌手</string>
-  <string name="morphe_music_lyrics_duet_preview_v2">2人目のシンガーの返し</string>
-  <string name="morphe_music_lyrics_duet_preview_v3">3人目のシンガーのハーモニーライン</string>
-  <string name="morphe_music_lyrics_duet_preview_group">全員での合唱</string>
-  <string name="morphe_music_lyrics_duet_swap">デュエットシンガーの色を入れ替える</string>
-  <string name="morphe_music_lyrics_duet_swapped">シンガー1とシンガー2の色を入れ替えました</string>
-  <string name="morphe_music_lyrics_duet_restored">デフォルトのシンガー順に復元しました</string>
   <string name="morphe_music_lyrics_preview_line_active">現在の歌詞行</string>
   <string name="morphe_music_lyrics_preview_line_translation">翻訳またはセカンダリライン</string>
   <string name="morphe_music_lyrics_preview_line_next">次の歌詞行</string>
+  <string name="morphe_music_lyrics_preview_line_background">バックグラウンドボーカル</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">背景の翻訳またはセカンダリライン</string>
   <string name="morphe_music_lyrics_mediasession_title">ロック画面に MediaSession の歌詞を表示する</string>
   <string name="morphe_music_lyrics_mediasession_summary">ロック画面、Android Auto、およびBluetoothに現在の行を表示します</string>
   <string name="morphe_music_lyrics_miniplayer_title">ミニプレーヤーに歌詞を表示</string>
@@ -1031,6 +1017,8 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_mini_next_offset_ms_title">ミニプレーヤーとメディア コントロールでの歌詞の遅延</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">ミニプレーヤー / メディア コントロールの歌詞行の歌詞を更新するタイミングを遅らせます。歌詞の更新が楽曲に対して遅れている場合は、負の値を指定してください。ロック画面などで遅れることがあります</string>
   <string name="morphe_settings_music_lyrics_metadata_title">フィルタ</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">LiteRT-LM類似性フィルターを使用する</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">ダウンロードしたデバイス上の埋め込みモデルを使用して、保存したフィルターに一致する行やタイトルの装飾も削除します。固有名詞とストップワードのみがテキストを保護します。AI検索モデルが必要です。ダウンロードされるまでオンにできません。</string>
   <string name="morphe_music_lyrics_custom_regex_title">メタデータの正規表現</string>
   <string name="morphe_music_lyrics_custom_regex_summary">曲名、アーティスト、アルバムに適用される正規表現です。歌詞の検索前と、2つの曲名が一致するかどうかの判定時に使用されます。空にすると両方が無効になります。デフォルトでは、\"Official Video\"、\"Remaster\"、\"【插曲】\"、\"- Topic\" などのよくある不要な部分を除去します。</string>
   <string name="morphe_music_lyrics_text_filter_title">歌詞フィルタの正規表現</string>
@@ -1043,8 +1031,9 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">歌詞の行末のピリオド、カンマ、セミコロン、コロンなどの句読点を削除して表示します。疑問符 (?)、感嘆符 (!)、3 点リーダー、引用符、括弧などの記号は、そのまま表示されます</string>
   <string name="morphe_music_lyrics_han_form_title">中国語の形式変換</string>
   <string name="morphe_music_lyrics_han_form_summary">オンにすると、翻訳先の言語に従って歌詞を簡体字と繁体字の間で変換します</string>
-  <string name="morphe_music_lyrics_text_size_title">文字サイズ</string>
-  <string name="morphe_music_lyrics_text_size_summary">歌詞の文字サイズ</string>
+  <string name="morphe_music_lyrics_text_size_title">テキストサイズと色</string>
+  <string name="morphe_music_lyrics_text_size_summary">歌詞テキストのサイズと色</string>
+  <string name="morphe_music_lyrics_text_size_section_label">文字サイズ</string>
   <string name="morphe_music_lyrics_offset_ms_title">全体のタイミングオフセット</string>
   <string name="morphe_music_lyrics_offset_ms_summary">同期歌詞は楽曲の再生に追従します。ズレが生じる場合はタイミングオフセットを調整してください。歌詞の表示タイミングを前後に変更できます。歌詞が曲より先に進んでしまう場合は、正の値を入力してください</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"水平にスワイプして一時的なオフセットを設定
@@ -1129,11 +1118,12 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">プレースホルダー: {task}, {language}, {title}, {artist}, {count}, {lines}。それ以外は入力したままになります</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">設定は保存されましたが、AIエンドポイントはまだ利用できません</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">設定を保存しました</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">%1$s スロットに保存されました</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">%s スロットに保存されました</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">設定をデフォルトにリセットしました</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">ベース URL は http:// または https:// で始まる必要があります</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">設定が不完全またはプロバイダーによって拒否されました</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">接続を確認中…</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Gemini Nanoがインストールされていないか、このデバイスでは利用できません</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s：接続済み！（%2$s）</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">接続に失敗しました: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">接続テスト</string>
@@ -1219,7 +1209,7 @@ Cookie を貼り付ける手順:
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">スマート・ラウドネス制御</string>
   <string name="morphe_music_smart_loudness_ai_hint">プレイヤーメニューから、音量の小さい曲と大きい曲の音量を正規化します</string>
-  <string name="morphe_music_smart_loudness_summary">プレーヤー メニューにスマート ラウドネス制御を追加し、ラウドネスの目標値を変更できるようにします。Sonos スピーカーへのストリーミング中や、ラウドネス正規化が無効な状態では効果はありません</string>
+  <string name="morphe_music_smart_loudness_summary">プレーヤー メニューにスマート ラウドネス制御を追加し、ラウドネスの目標値を変更できるようにします。スピーカーへのストリーミング中や、ラウドネス正規化が無効な状態では効果はありません</string>
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">ラウドネス目標値</string>

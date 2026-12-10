@@ -241,20 +241,21 @@ Začasna ustavitev crossfadea za ogled glasbenega videoposnetka lahko pusti neka
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Zakdni, ko je izklopljen zvok</string>
   <string name="morphe_music_pause_when_muted_summary">Zakdni predvajanje, ko je sistemska glasnost izklopljena, ter ga ponovno zažene, ko se glasnost poveča</string>
-  <!-- interaction.sonos.sonosCastPatch -->
-  <string name="morphe_music_sonos_cast_title">Sonos Cast</string>
-  <string name="morphe_music_sonos_cast_summary">Gumb Cast lahko predvaja tudi na Sonos in druge UPnP zvočnike v vašem Wi-Fi omrežju</string>
-  <string name="morphe_music_sonos_cast_sheet_title">Povežite se z napravo</string>
-  <string name="morphe_music_sonos_cast_searching">Iskanje zvočnikov v vašem Wi-Fi omrežju...</string>
-  <string name="morphe_music_sonos_cast_choose_speaker">Izberite zvočnik v vašem Wi-Fi omrežju</string>
-  <string name="morphe_music_sonos_cast_casting_to">Predvajanje na %s</string>
-  <string name="morphe_music_sonos_cast_connected">Povezano</string>
-  <string name="morphe_music_sonos_cast_disconnect">Prekliči povezavo</string>
-  <string name="morphe_music_sonos_cast_speakers_header">Zvočniki na Wi-Fi</string>
-  <string name="morphe_music_sonos_cast_active">Aktivno</string>
-  <string name="morphe_music_sonos_cast_google_cast">Google Cast</string>
-  <string name="morphe_music_sonos_cast_google_cast_summary">Naprave Chromecast, Nest in Google TV</string>
-  <string name="morphe_music_sonos_cast_connection_failed">Ni bilo mogoče vzpostaviti povezave z %s</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">Predvajanje</string>
+  <string name="morphe_music_casting_summary">Gumb Cast lahko vsebino brez oglasov predvaja tudi na naprave Cast ter streama na Sonos in druge UPnP zvočnike v vašem omrežju Wi-Fi</string>
+  <string name="morphe_music_casting_sheet_title">Povežite se z napravo</string>
+  <string name="morphe_music_casting_searching">Iskanje zvočnikov v vašem omrežju Wi-Fi…</string>
+  <string name="morphe_music_casting_choose_speaker">Izberite zvočnik v vašem omrežju Wi-Fi</string>
+  <string name="morphe_music_casting_to">Predvajanje na %s</string>
+  <string name="morphe_music_casting_connected">Povezano</string>
+  <string name="morphe_music_casting_disconnect">Prekinite povezavo</string>
+  <string name="morphe_music_casting_speakers_header">Zvočniki na Wi-Fi</string>
+  <string name="morphe_music_casting_active">Aktivno</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">Naprave Chromecast, Nest in Google TV</string>
+  <string name="morphe_music_casting_cast_device">Predvajalna naprava, brez oglasov</string>
+  <string name="morphe_music_casting_connection_failed">Ni bilo mogoče vzpostaviti povezave z %s</string>
   <!-- video.speed.playbackSpeedPatch -->
   <string name="morphe_music_playback_speed_title">Hitrost predvajanja</string>
   <string name="morphe_music_playback_speed_summary">Hitrost, uporabljena za vse skladbe. Pri 100 % se uporabi hitrost aplikacije, kot je hitrost predvajanja podcasta</string>
@@ -611,7 +612,9 @@ Baza podatkov je licencirana pod licenco ODC Open Database License (ODbL). Vnosi
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Kot ozadje predvajalnika prikazuje video v zanko Canvas. Uporablja vaš Spotify žeton, isto kot za besedila pesmi Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music umetniški izraz&lt;/b&gt;&lt;br&gt;Čez umetniški izraz predvajalnika prikazuje animirano umetniško delo albuma.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video posnetki&lt;/b&gt;&lt;br&gt;Kot ozadje predvajalnika prikazuje video posnetek v zanko. Račun ni potreben, vendar Yandex Music ni na voljo v vseh državah.&lt;br&gt;&lt;br&gt;&lt;b&gt;Prednostni umetniški izraz&lt;/b&gt;&lt;br&gt;Če je omogočen več kot eden, se uporabi prednostni umetniški izraz, če ga pesem ima. Animiran umetniški izraz se ne prikazuje, ko predvajalnik prikazuje video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Izjava o omejitvi odgovornosti&lt;/b&gt;&lt;br&gt;Spotify Canvas uporablja neuradni Spotify API z vašim Spotify računom. Uporabljajte previdno.</string>
+  <string name="morphe_music_glass_action_buttons_title">Stekleni gumbi za ukrepe</string>
+  <string name="morphe_music_glass_action_buttons_summary">Prikaže gombe za ukrepe predvajalnika, kot sta všeč in deli, v steklenem slogu, tako da ostanejo berljivi čez animirane slogove</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Prikaže z GitLabom ponavljajoči se videoposnetek Canvas kot ozadje predvajalnika. Uporabi vaš Spotify žeton, enako kot Spotify besedilo pesmi.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music slog&lt;/b&gt;&lt;br&gt;Prikaže animirano albumsko umetnost nad umetnostjo predvajalnika.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music videoposnetki&lt;/b&gt;&lt;br&gt;Prikaže ponavljajoči se videoposnetek kot ozadje predvajalnika. Račun ni potreben, vendar Yandex Music ni na voljo v vseh državah.&lt;br&gt;&lt;br&gt;&lt;b&gt;Prednostna umetnost&lt;/b&gt;&lt;br&gt;Če je omogočeno več od enega, se uporabi prednostna umetnost, če jo pesem ima. Animirana umetnost se ne prikazuje, ko predvajalnik prikazuje video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Stekleni gumbi za ukrepe&lt;/b&gt;&lt;br&gt;Nariše gombe za ukrepe predvajalnika, kot sta všeč in deli, v obliki steklenih kapsul. Deluje z animirano umetnostjo ali brez nje.&lt;br&gt;&lt;br&gt;&lt;b&gt;Izjava o omejitvi odgovornosti&lt;/b&gt;&lt;br&gt;Spotify Canvas uporablja neuradben Spotify API z vašim Spotify računom. Uporabljajte previdno.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Besedilo za to datoteko na napravi ni na voljo.</string>
   <string name="morphe_music_lyrics_enabled_title">Uporaba besedil tretje strani</string>
@@ -864,7 +867,7 @@ Zahtevani piškotki: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_share_story_loading">Gradnja zgodbe…</string>
   <string name="morphe_music_lyrics_share_story_failed">Zgodbe ni je bilo mogoče ustvariti</string>
   <string name="morphe_music_lyrics_story_source_lyrics">Vizualizacija besedil</string>
-  <string name="morphe_music_lyrics_share_source_line">Ustvarjeno iz %1$s</string>
+  <string name="morphe_music_lyrics_share_source_line">Ustvarjeno iz %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">Ustvarjeno z AI</string>
   <string name="morphe_music_lyrics_share_custom_color">Barva po meri</string>
   <string name="morphe_music_lyrics_share_text_color">Barva besedila</string>
@@ -941,7 +944,7 @@ Zahtevani piškotki: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Po meri nastavljena fotografija ozadja besedila shranjena</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Ločeno za razpoložilo in polni zaslon</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Uporabi različne sloge ozadja za razpoložilo besedila in polni zaslon</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Uporabi različne barve besedila za razpoložilo besedila in polni zaslon</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Uporabite različno velikost besedila in barvo za razdelo z besedili in polni zaslon</string>
   <string name="morphe_music_lyrics_surface_panel">Razpoložilo</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Polni zaslon</string>
   <string name="morphe_music_lyrics_surface_pair_summary">Razpoložilo: %1$s · Polni zaslon: %2$s</string>
@@ -950,8 +953,6 @@ Zahtevani piškotki: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinamično (statično)</string>
   <string name="morphe_music_lyrics_panel_bg_off">Izklopljeno (privzeto v aplikaciji)</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both">Polni zaslon &amp; panel</string>
-  <string name="morphe_music_lyrics_text_color_title">Barva besedila besedila</string>
-  <string name="morphe_music_lyrics_text_color_summary">Prilagodite barvo besedila besedila za panel in polni zaslon</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Barva besedila</string>
   <string name="morphe_music_lyrics_text_color_auto">Barva albuma</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Jantarne</string>
@@ -961,28 +962,13 @@ Zahtevani piškotki: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_text_color_preset_5">Lavandna</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Toplo bela</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Črna</string>
+  <string name="morphe_music_lyrics_duet_palette">Uredi barve dueta</string>
   <string name="morphe_music_lyrics_duet_colors_title">Barve vokalov v duetih</string>
-  <string name="morphe_music_lyrics_duet_colors_summary">Barvno označevanje pevcev v duetih (v1, v2, v3+ in skupne vrstice)</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_title">Barvno označevanje pevcev v duetih</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_summary">Velja samo, ko pesem ima več pevcev, tako da solo skladbe ohranijo običajne barve</string>
-  <string name="morphe_music_lyrics_duet_off">Izklopljeno</string>
-  <string name="morphe_music_lyrics_duet_on">Vklopljeno</string>
-  <string name="morphe_music_lyrics_duet_role_label">Pevka/Pevka</string>
-  <string name="morphe_music_lyrics_duet_color_label">Barva</string>
-  <string name="morphe_music_lyrics_duet_role_v1">Pevalec 1 (v1)</string>
-  <string name="morphe_music_lyrics_duet_role_v2">Pevalec 2 (v2)</string>
-  <string name="morphe_music_lyrics_duet_role_v3">Pevalec 3+ (v3+)</string>
-  <string name="morphe_music_lyrics_duet_role_group">Skupaj (v1000)</string>
-  <string name="morphe_music_lyrics_duet_preview_v1">Prvi pevalec s glavni vokalno</string>
-  <string name="morphe_music_lyrics_duet_preview_v2">Drugi pevalec odgovarja</string>
-  <string name="morphe_music_lyrics_duet_preview_v3">Linija harmonije tretjega pevca</string>
-  <string name="morphe_music_lyrics_duet_preview_group">Vsi pevajo skupaj</string>
-  <string name="morphe_music_lyrics_duet_swap">Zamenjaj barvi pevcev v duetu</string>
-  <string name="morphe_music_lyrics_duet_swapped">Zamenjane barvi 1. in 2. pevca</string>
-  <string name="morphe_music_lyrics_duet_restored">Povrnjene privzete vrstve pevcev</string>
   <string name="morphe_music_lyrics_preview_line_active">Trenutna vrstica besedila</string>
   <string name="morphe_music_lyrics_preview_line_translation">Prevedena ali sekundarna vrstica</string>
   <string name="morphe_music_lyrics_preview_line_next">Naslednja vrstica besedila</string>
+  <string name="morphe_music_lyrics_preview_line_background">Spozadinski vokal</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">Spozadinska prevedena ali sekundarna vrstica</string>
   <string name="morphe_music_lyrics_mediasession_title">Prikažite besedilo MediaSession na zaklenjenem zaslonu.</string>
   <string name="morphe_music_lyrics_mediasession_summary">Prikaže trenutno vrstico na zaklenjenem zaslonu, v Android Auto in preko Bluetootha</string>
   <string name="morphe_music_lyrics_miniplayer_title">Prikažite besedilo v mini predvajalniku.</string>
@@ -1026,6 +1012,8 @@ Velja za obe omejitvi. Pri 1,75 štirje polnoširinski znaki štejejo kot 7."</s
   <string name="morphe_music_lyrics_mini_next_offset_ms_title">Časovni zamik mini predvajalnika in MediaSession</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Premika čas, ko se v mini predvajalniku in MediaSession prikaže naslednja vrstica. Uporabite negativno vrednost, če se vrstice pojavijo pozno, na primer na zaklenjenem zaslonu</string>
   <string name="morphe_settings_music_lyrics_metadata_title">Filtri</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">Uporabi filter podobnosti LiteRT-LM</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">Prav tako odstrani vrstice in okrase naslova, ki se ujemajo z shranjenimi filtri, z uporabo prenesenega vgrajenega modela. Besedilo ščitajo le imena in stop-besede. Zahteva model za AI iskanje; vklopiti ga ni mogoče, dokler ni prenesen.</string>
   <string name="morphe_music_lyrics_custom_regex_title">Regex metapodatkov</string>
   <string name="morphe_music_lyrics_custom_regex_summary">Regularni izraz se uporablja za naslove, izvajalce in albume pred iskanjem besedil ter pri ocenjevanju, ali se dva naslova ujemata. Pustite prazno, da onemogočite oboje. Privzeta nastavitev odstrani pogoste odvečne dele, kot so \"Official Video\", \"Remaster\", \"【插曲】\" in \"- Topic\".</string>
   <string name="morphe_music_lyrics_text_filter_title">Regex filtra besedil</string>
@@ -1038,8 +1026,9 @@ Velja za obe omejitvi. Pri 1,75 štirje polnoširinski znaki štejejo kot 7."</s
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Odstrani pike, vejice, dvopičja in podpičja na koncu vrstic besedila. Vprašaji, klicaji, tri pike, narekovaji in oklepaji se ohranijo</string>
   <string name="morphe_music_lyrics_han_form_title">Preobrazba kitajske oblike</string>
   <string name="morphe_music_lyrics_han_form_summary">Ko je vklopljeno, sledi vašemu ciljnemu jeziku za prevajanje in pretvori besedila pesmi med poenostavljenim in tradicionalnim pisanjem</string>
-  <string name="morphe_music_lyrics_text_size_title">Velikost besedila</string>
-  <string name="morphe_music_lyrics_text_size_summary">Velikost besedil</string>
+  <string name="morphe_music_lyrics_text_size_title">Velikost in barva besedila</string>
+  <string name="morphe_music_lyrics_text_size_summary">Velikost in barva besedila pesmi</string>
+  <string name="morphe_music_lyrics_text_size_section_label">Velikost besedila</string>
   <string name="morphe_music_lyrics_offset_ms_title">Globalni časovni odmik</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Sinhronizirano besedilo sledi predvajanju. Če se razhaja, prilagodite časovni zamik. Premaknite sinhronizirano besedilo naprej ali nazaj. Uporabite pozitivno vrednost, če besedilo teče pred skladbo.</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Pozdrsite vodoravno za nastavitev začasnega pomika
@@ -1123,11 +1112,12 @@ Besedila prihajajo iz storitev tretjih oseb, ki niso povezane s podjetjem Morphe
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Označevalci mest: {task}, {language}, {title}, {artist}, {count}, {lines}. Neznani ostanejo, kot so vneseni</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Nastavitve so shranjene, vendar končna točka AI še ni uporabna</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Nastavitve so shranjene</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Shranjeno v režijo %1$s</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Shranjeno v režajo %s</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Nastavitve so ponastavljene na privzete</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Osnovni URL se mora začeti z http:// ali https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Nastavitve nepopolne ali zavrnjene s strani ponudnika</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">Preverjanje povezave…</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Gemini Nano ni nameščen ali pa na tej napravi ni na voljo</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: Povezan! (%2$s)</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">Povezava je odpovedala: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">Preveri povezavo</string>
@@ -1213,7 +1203,7 @@ Vklopitev preteČnega prelivanja te nastavitve spremeni namesto vas. Aplikacija 
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">Pametno upravljanje glasnosti</string>
   <string name="morphe_music_smart_loudness_ai_hint">Iz menija predvajalnika izravna glasnost zapisa med tistimi pesmmi, ki so tihe in glasne</string>
-  <string name="morphe_music_smart_loudness_summary">V meni predvajalnika doda pametno upravljanje glasnosti za spremembo ciljne glasnosti. Nima učinka med predvajanjem na zvočnik Sonos ali če je normalizacija glasnosti izklopljena</string>
+  <string name="morphe_music_smart_loudness_summary">V meni predvajalnika doda pametno nadzor glasnosti za spremembo ciljne glasnosti. Nima učinka med predvajanjem na zvočnik ali če je normalizacija glasnosti onemogočena</string>
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">Ciljna glasnost</string>

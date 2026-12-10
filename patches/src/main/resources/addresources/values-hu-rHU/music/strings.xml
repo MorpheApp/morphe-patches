@@ -241,20 +241,21 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Szüneteltetés némításkor</string>
   <string name="morphe_music_pause_when_muted_summary">Szünetelteti a lejátszást, ha a rendszerhangerő némítva van, és újraindítja azt, ha a hangerőt növelik</string>
-  <!-- interaction.sonos.sonosCastPatch -->
-  <string name="morphe_music_sonos_cast_title">Sonos Cast</string>
-  <string name="morphe_music_sonos_cast_summary">A Cast gomb segítségével a Sonos és más UPnP hangszórókra is lehet közvetíteni a Wi-Fi hálózatodon</string>
-  <string name="morphe_music_sonos_cast_sheet_title">Csatlakozás egy eszközhöz</string>
-  <string name="morphe_music_sonos_cast_searching">Hangszórók keresése a Wi-Fi hálózatodon…</string>
-  <string name="morphe_music_sonos_cast_choose_speaker">Válassz egy hangszórót a Wi-Fi hálózatodon</string>
-  <string name="morphe_music_sonos_cast_casting_to">Átadás: %s</string>
-  <string name="morphe_music_sonos_cast_connected">Csatlakoztatva</string>
-  <string name="morphe_music_sonos_cast_disconnect">Leválasztás</string>
-  <string name="morphe_music_sonos_cast_speakers_header">Wi-Fi hangszórók</string>
-  <string name="morphe_music_sonos_cast_active">Aktív</string>
-  <string name="morphe_music_sonos_cast_google_cast">Google Cast</string>
-  <string name="morphe_music_sonos_cast_google_cast_summary">Chromecast, Nest és Google TV eszközök</string>
-  <string name="morphe_music_sonos_cast_connection_failed">Nem sikerült csatlakozni a(z) %s eszközhöz</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">Kicsípés</string>
+  <string name="morphe_music_casting_summary">A Cast gombbal hirdetések nélkül is tovább lehet küldeni a tartalmat Cast eszközökre, valamint streamelni Sonos és egyéb UPnP hangszórókra a Wi-Fi hálózatán</string>
+  <string name="morphe_music_casting_sheet_title">Csatlakozás egy eszközhöz</string>
+  <string name="morphe_music_casting_searching">Hangszórók keresése a Wi-Fi hálózatán…</string>
+  <string name="morphe_music_casting_choose_speaker">Válasszon egy hangszórót a Wi-Fi hálózatán</string>
+  <string name="morphe_music_casting_to">Továbbküldés eszközre: %s</string>
+  <string name="morphe_music_casting_connected">Csatlakoztatva</string>
+  <string name="morphe_music_casting_disconnect">Leválasztás</string>
+  <string name="morphe_music_casting_speakers_header">Wi-Fi hangszórók</string>
+  <string name="morphe_music_casting_active">Aktív</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">Chromecast, Nest és Google TV eszközök</string>
+  <string name="morphe_music_casting_cast_device">Cast eszköz, hirdetések nélkül</string>
+  <string name="morphe_music_casting_connection_failed">Nem sikerült csatlakozni a(z) %s eszközhöz</string>
   <!-- video.speed.playbackSpeedPatch -->
   <string name="morphe_music_playback_speed_title">Lejátszási sebesség</string>
   <string name="morphe_music_playback_speed_summary">Az összes számra használt sebesség. 100%-nál az alkalmazás sebessége használatos, például a podcast lejátszási sebessége</string>
@@ -611,7 +612,9 @@ Az adatbázis az ODC Open Database License (ODbL) licenc alatt áll. Az xoundbyt
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;A lejátszó háttérben egy ciklikusan ismétlődő Canvas videót jelenít meg. A Spotify tokenét használja, ugyanúgy, mint a Spotify dalszövegek esetében.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music borítókép&lt;/b&gt;&lt;br&gt;A lejátszó borítóképén egy animált albumborítót jelenít meg.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music videócszeletek&lt;/b&gt;&lt;br&gt;A lejátszó háttérben egy ciklikusan ismétlődő videócszelét jelenít meg. Nincs szükség fiókra, de a Yandex Music nem minden országban érhető el.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferált borítókép&lt;/b&gt;&lt;br&gt;Ha több beállítás is aktív, a preferált borítókép kerül használatra, amennyiben a dal rendelkezik azzal. Animált borítókép nem jelenik meg, amíg a lejátszó videót mutat.&lt;br&gt;&lt;br&gt;&lt;b&gt;Jogi nyilatkozat&lt;/b&gt;&lt;br&gt;A Spotify Canvas egy nem hivatalos Spotify API-t használ a Spotify fiókjával. Használja óvatosan.</string>
+  <string name="morphe_music_glass_action_buttons_title">Üveges műveletgombok</string>
+  <string name="morphe_music_glass_action_buttons_summary">Üveges stílusban jeleníti meg a lejátszó műveletgombjait, például a kedvelést és a megosztást, hogy azok olvashatóak maradjanak az animált borítók felett</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;A lejátszó háttérként egy ciklikusan futó Canvas videót jelenít meg. A Spotify tokenját használja, ugyanúgy, mint a Spotify dalszövegek esetében.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music borítók&lt;/b&gt;&lt;br&gt;Animált albumborítót jelenít meg a lejátszó borítókját felett.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music videófelvételek&lt;/b&gt;&lt;br&gt;A lejátszó háttérként egy ciklikusan futó videófelvételt jelenít meg. Fiók nem szükséges hozzá, de a Yandex Music nem minden országban érhető el.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferált borítók&lt;/b&gt;&lt;br&gt;Ha több opció is bekapcsolva van, a preferált borítót használja, amennyiben a dal rendelkezik azzal. Az animált borítók nem jelennek meg, amíg a lejátszó videót sugároz.&lt;br&gt;&lt;br&gt;&lt;b&gt;Üveges műveletgombok&lt;/b&gt;&lt;br&gt;A lejátszó műveletgombjait, például a kedvelést és a megosztást, üveges kapszulákként rajzolja. Animált borítók nélkül is működik.&lt;br&gt;&lt;br&gt;&lt;b&gt;Jogi nyilatkozat&lt;/b&gt;&lt;br&gt;A Spotify Canvas egy nem hivatalos Spotify API-t használ a Spotify fiókjával. Óvatosan használja.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Ehhez az eszközfájlhoz nincsenek elérhető dalszövegek.</string>
   <string name="morphe_music_lyrics_enabled_title">Külső szolgáltató dalszövegeinek használata</string>
@@ -869,7 +872,7 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_share_story_loading">Történet készítése…</string>
   <string name="morphe_music_lyrics_share_story_failed">Nem sikerült elkészíteni a történetet</string>
   <string name="morphe_music_lyrics_story_source_lyrics">Szöveg képei</string>
-  <string name="morphe_music_lyrics_share_source_line">Generálva %1$s alapján</string>
+  <string name="morphe_music_lyrics_share_source_line">Generálva a %s alapjából</string>
   <string name="morphe_music_lyrics_share_source_ai_line">AI által generálva</string>
   <string name="morphe_music_lyrics_share_custom_color">Egyedi szín</string>
   <string name="morphe_music_lyrics_share_text_color">Szöveg színe</string>
@@ -946,7 +949,7 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Az egyedi dalszöveg háttérfotó mentve</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Külön panel és teljes képernyő</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Különböző háttérstílusok használata a dalszöveg panelhez és a teljes képernyőhöz</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Különböző szövegszínek használata a dalszöveg panelhez és a teljes képernyőhöz</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Különböző szövegméret és szín használata a dalszövegpanelhez és a teljes képernyőhöz</string>
   <string name="morphe_music_lyrics_surface_panel">Panel</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Teljes képernyő</string>
   <string name="morphe_music_lyrics_surface_pair_summary">Panel: %1$s · Teljes képernyő: %2$s</string>
@@ -955,8 +958,6 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinamikus (Statikus)</string>
   <string name="morphe_music_lyrics_panel_bg_off">Ki (Alkalmazás alapértelmeze)</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both">Teljes képernyő &amp; panel</string>
-  <string name="morphe_music_lyrics_text_color_title">Szövegszín a dalszövegeknél</string>
-  <string name="morphe_music_lyrics_text_color_summary">Szabozza a dalszövegek színét a panelhez és a teljes képernyőhöz</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Szövegszín</string>
   <string name="morphe_music_lyrics_text_color_auto">Album színe</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Kéhragyullal</string>
@@ -966,28 +967,13 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_text_color_preset_5">Levendula</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Meleg fehér</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Fekete</string>
+  <string name="morphe_music_lyrics_duet_palette">Duett színek szerkesztése</string>
   <string name="morphe_music_lyrics_duet_colors_title">Duett énekesek színei</string>
-  <string name="morphe_music_lyrics_duet_colors_summary">Színkódolás az énekesekre a duett számoknál (v1, v2, v3+ és közös sorok)</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_title">Duett énekesek színkódolása</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_summary">Csak akkor érvényes, ha a dalnak több énekesه van, így a szóló számok megőrzik a normál színeiket</string>
-  <string name="morphe_music_lyrics_duet_off">Ki</string>
-  <string name="morphe_music_lyrics_duet_on">Be</string>
-  <string name="morphe_music_lyrics_duet_role_label">Énekes</string>
-  <string name="morphe_music_lyrics_duet_color_label">Színes</string>
-  <string name="morphe_music_lyrics_duet_role_v1">Énekes 1 (v1)</string>
-  <string name="morphe_music_lyrics_duet_role_v2">Énekes 2 (v2)</string>
-  <string name="morphe_music_lyrics_duet_role_v3">Énekes 3+ (v3+)</string>
-  <string name="morphe_music_lyrics_duet_role_group">Együtt (v1000)</string>
-  <string name="morphe_music_lyrics_duet_preview_v1">Első énekes vezérvokálon</string>
-  <string name="morphe_music_lyrics_duet_preview_v2">Második énekes válaszol</string>
-  <string name="morphe_music_lyrics_duet_preview_v3">Harmadik énekes harmóniavonal</string>
-  <string name="morphe_music_lyrics_duet_preview_group">Mindenki együtt énekel</string>
-  <string name="morphe_music_lyrics_duet_swap">Duett énekesei színeinek cseréje</string>
-  <string name="morphe_music_lyrics_duet_swapped">Az 1. és 2. énekes színei felcserélve</string>
-  <string name="morphe_music_lyrics_duet_restored">Az énekesek alapértelmezett sorrendje visszaállítva</string>
   <string name="morphe_music_lyrics_preview_line_active">Aktuális dalszabály sor</string>
   <string name="morphe_music_lyrics_preview_line_translation">Fordított vagy másodlagos sor</string>
   <string name="morphe_music_lyrics_preview_line_next">Következő dalszabály sor</string>
+  <string name="morphe_music_lyrics_preview_line_background">Háttérvokál</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">Fordított vagy másodlagos háttérsor</string>
   <string name="morphe_music_lyrics_mediasession_title">MediaSession-dalszövegek megjelenítése a lezáróképernyőn</string>
   <string name="morphe_music_lyrics_mediasession_summary">Megjeleníti az aktuális sort a zárolt képernyőn, az Android Auto-ban és Bluetooth eszközökön</string>
   <string name="morphe_music_lyrics_miniplayer_title">Dalszöveg megjelenítése a minilejátszóban</string>
@@ -1031,6 +1017,8 @@ Mindkét limitre vonatkozik. 1,75 esetén négy teljes szélességű karakter 7-
   <string name="morphe_music_lyrics_mini_next_offset_ms_title">Miniplayer és MediaSession időeltolás</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Eltolás, hogy mikor jelenjen meg a következő sor a mini lejátszóban és a MediaSession-ben. Használjon negatív értéket, ha a sorok későn jelennek meg, például a zárolt képernyőn</string>
   <string name="morphe_settings_music_lyrics_metadata_title">Szűrők</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">LiteRT-LM hasonlósági szűrő használata</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">Eltávolítja azokat a sorokat és címdíszítéseket is, amelyek egyeznek a mentett szűrőivel, a letöltött on-device beágyazási modell segítségével. Csak a tulajdonnevek és a stopszavak védik a szöveget. Az AI keresési modell szükséges; a letöltésig nem lehet bekapcsolni.</string>
   <string name="morphe_music_lyrics_custom_regex_title">Metaadat regex</string>
   <string name="morphe_music_lyrics_custom_regex_summary">A címekre, előadókra és albumokra alkalmazott reguláris kifejezés a dalszöveg keresése előtt, valamint annak kiértékelésekor, hogy két cím egyezik-e. Hagyja üresen mindkettő letiltásához. Az alapértelmezett reguláris kifejezés eltávolítja a gyakori felesleges elemeket, például \"Official Video\", \"Remaster\", \"【插曲】\" és \"- Topic\".</string>
   <string name="morphe_music_lyrics_text_filter_title">Dalszöveg-szűrő regex</string>
@@ -1043,8 +1031,9 @@ Mindkét limitre vonatkozik. 1,75 esetén négy teljes szélességű karakter 7-
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Eltávolítja a pontokat, vesszőket, kettőspontokat és pontosvesszőket a dalszövegsorok végéről. A kérdőjeleket, felkiáltójeleket, hárompontokat, idézőjeleket és zárójeleket megtartja</string>
   <string name="morphe_music_lyrics_han_form_title">Kínai írásmód váltás</string>
   <string name="morphe_music_lyrics_han_form_summary">Ha bekapcsolva van, a választott fordítási célnyelvvel összhangzva váltja a dalszövegeket egyszerűsített és hagyományos írásmód között</string>
-  <string name="morphe_music_lyrics_text_size_title">Betűméret</string>
-  <string name="morphe_music_lyrics_text_size_summary">A dalszöveg betűmérete</string>
+  <string name="morphe_music_lyrics_text_size_title">Szövegméret és szín</string>
+  <string name="morphe_music_lyrics_text_size_summary">A dalszöveg mérete és színe</string>
+  <string name="morphe_music_lyrics_text_size_section_label">Szövegméret</string>
   <string name="morphe_music_lyrics_offset_ms_title">Globális időzítési eltolás</string>
   <string name="morphe_music_lyrics_offset_ms_summary">A szinkronizált dalszövegek a lejátszást követik. Ha elcsúsznak, módosítsd az időeltolást. Tolj előre vagy hátra a szinkronizált dalszövegeken. Használj pozitív értéket, ha a dalszöveg a szám előtt jár.</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Húzz vízszintesen az ideiglenes eltoltatás beállításához
@@ -1128,11 +1117,12 @@ A dalszövegek harmadik fél szolgáltatásaitól származnak, amelyekkel a Morp
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Helyőrzők: {task}, {language}, {title}, {artist}, {count}, {lines}. Az ismeretlenek úgy maradnak, ahogy be vannak írva</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">A beállítások mentve, de az AI végpont még nem használható</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Beállítások mentve</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Mentve a %1$s slotba</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Mentve a %s slotba</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">A beállítások visszaállítva az alapértelmezettre</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">A Base URL-nek http:// vagy https:// előtaggal kell kezdődnie</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">A beállítások hiányosak vagy a szolgáltató elutasította azokat</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">Kapcsolat ellenőrzése…</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">A Gemini Nano nincs telepítve vagy nem érhető el ezen a készüléken</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: Csatlakoztatva! (%2$s)</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">A kapcsolat sikertelen: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">Kapcsolat tesztelése</string>
@@ -1218,7 +1208,7 @@ Az áttűnés bekapcsolása ezeket a beállításokat módosítja helyetted. Az 
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">Intelligens hangerőszint-szabályozás</string>
   <string name="morphe_music_smart_loudness_ai_hint">Normalizálja a számok hangerőjét a halk és hangos dalok között a lejátszó menüből</string>
-  <string name="morphe_music_smart_loudness_summary">Intelligens hangerőszint-szabályozást ad a lejátszómenühöz a hangerőszint-célérték módosításához. Nincs hatása Sonos hangszónál vagy a hangerőszint-normalizálás kikapcsolásakor</string>
+  <string name="morphe_music_smart_loudness_summary">Okos hangerőszabályzást ad a lejátszó menühöz a hangerő célszáma módosításához. Nincs hatása hangszóróra való streamelés közben vagy, ha a hangerő normalizálása ki van kapcsolva</string>
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">Hangerőszint-célérték</string>

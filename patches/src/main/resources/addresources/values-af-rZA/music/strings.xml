@@ -241,20 +241,21 @@ As jy oorgangsvervaging onderbreek om 'n musiekvideo te kyk, kan sommige video's
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Pause wanneer gedemp</string>
   <string name="morphe_music_pause_when_muted_summary">Pauseer terugspeel wanneer die sisteemvolume gedemp is en hervat dit wanneer die volume verhoog word</string>
-  <!-- interaction.sonos.sonosCastPatch -->
-  <string name="morphe_music_sonos_cast_title">Sonos Cast</string>
-  <string name="morphe_music_sonos_cast_summary">Die Cast-knoppie kan ook stroom na Sonos en ander UPnP-luidsprekers op jou Wi-Fi-netwerk</string>
-  <string name="morphe_music_sonos_cast_sheet_title">Koppel aan \'n toestel</string>
-  <string name="morphe_music_sonos_cast_searching">Soek vir luidsprekers op jou Wi-Fi-netwerk…</string>
-  <string name="morphe_music_sonos_cast_choose_speaker">Kies \'n luidspreker op jou Wi-Fi-netwerk</string>
-  <string name="morphe_music_sonos_cast_casting_to">Stuur na %s</string>
-  <string name="morphe_music_sonos_cast_connected">Verbind</string>
-  <string name="morphe_music_sonos_cast_disconnect">Ontkoppel</string>
-  <string name="morphe_music_sonos_cast_speakers_header">Luidsprekers op Wi-Fi</string>
-  <string name="morphe_music_sonos_cast_active">Aktief</string>
-  <string name="morphe_music_sonos_cast_google_cast">Google Cast</string>
-  <string name="morphe_music_sonos_cast_google_cast_summary">Chromecast-, Nest- en Google TV-toestelle</string>
-  <string name="morphe_music_sonos_cast_connection_failed">Kon nie met %s verbind nie</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">Uitsending</string>
+  <string name="morphe_music_casting_summary">Die Cast-knoppie kan ook sonder advertensies na Cast-toestelle stuur, en na Sonos en ander UPnP-luidsprekers op jou Wi-Fi-netwerk stroom</string>
+  <string name="morphe_music_casting_sheet_title">Koppel aan \'n toestel</string>
+  <string name="morphe_music_casting_searching">Soek luidsprekers op jou Wi-Fi-netwerk…</string>
+  <string name="morphe_music_casting_choose_speaker">Kies \'n luidspreker op jou Wi-Fi-netwerk</string>
+  <string name="morphe_music_casting_to">Stuur na %s</string>
+  <string name="morphe_music_casting_connected">Gekoppel</string>
+  <string name="morphe_music_casting_disconnect">Ontkoppel</string>
+  <string name="morphe_music_casting_speakers_header">Luidsprekers op Wi-Fi</string>
+  <string name="morphe_music_casting_active">Aktief</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">Chromecast-, Nest- en Google TV-toestelle</string>
+  <string name="morphe_music_casting_cast_device">Cast-toestel, geen advertensies</string>
+  <string name="morphe_music_casting_connection_failed">Kon nie met %s verbind nie</string>
   <!-- video.speed.playbackSpeedPatch -->
   <string name="morphe_music_playback_speed_title">Afspeelspoed</string>
   <string name="morphe_music_playback_speed_summary">Spoed wat vir alle snitte gebruik word. Teen 100% word die toepassing se spoed gebruik, soos die podcast-afspeelspoed</string>
@@ -611,7 +612,9 @@ Die databasis is gelisensieer onder die ODC Open Database License (ODbL). Inskry
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Wys die lusende Canvas-video as die speleragtergrond. Gebruik jou Spotify-token, dieselfde as Spotify-lirieke.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music-kunswerk&lt;/b&gt;&lt;br&gt;Wys die geanimeerde albumkunswerk oor die spelerkunswerk.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music-videobeelde&lt;/b&gt;&lt;br&gt;Wys die lusende videobeeld as die speleragtergrond. Geen rekening is nodig nie, maar Yandex Music is nie in alle lande beskikbaar nie.&lt;br&gt;&lt;br&gt;&lt;b&gt;Voorkeurkunswerk&lt;/b&gt;&lt;br&gt;As meer as een geaktiveer is, word die voorkeurkunswerk gebruik wanneer die liedjie dit het. Geanimeerde kunswerk word nie gewys terwyl die speler \'n video wys nie.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vrywaring&lt;/b&gt;&lt;br&gt;Spotify Canvas gebruik \'n nie-amptelike Spotify-API met jou Spotify-rekening. Gebruik dit met versigtigheid.</string>
+  <string name="morphe_music_glass_action_buttons_title">Glas-aksieknoppies</string>
+  <string name="morphe_music_glass_action_buttons_summary">Wys die aksieknoppies van die speler, soos hou van en deel, met \'n glasstyl, sodat hulle leesbaar bly oor geanimeerde kunswerk</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Wys die lusende Canvas-video as die speleragtergrond. Gebruik jou Spotify-token, dieselfde as Spotify-lirieke.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music-kunswerk&lt;/b&gt;&lt;br&gt;Wys die geanimeerde albumkunswerk oor die spelerkunswerk.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music-videobeelde&lt;/b&gt;&lt;br&gt;Wys die lusende videobeeld as die speleragtergrond. Geen rekening is nodig nie, maar Yandex Music is nie in alle lande beskikbaar nie.&lt;br&gt;&lt;br&gt;&lt;b&gt;Voorkeurkunswerk&lt;/b&gt;&lt;br&gt;As meer as een geaktiveer is, word die voorkeurkunswerk gebruik wanneer die liedjie dit het. Geanimeerde kunswerk word nie gewys terwyl die speler \'n video wys nie.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glas-aksieknoppies&lt;/b&gt;&lt;br&gt;Teken die aksieknoppies van die speler, soos hou van en deel, as glaskapsules. Werk met of sonder geanimeerde kunswerk.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vrywaring&lt;/b&gt;&lt;br&gt;Spotify Canvas gebruik \'n nie-amptelike Spotify-API met jou Spotify-rekening. Gebruik dit met versigtigheid.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Lirieke is nie beskikbaar vir hierdie toestel-lêer nie.</string>
   <string name="morphe_music_lyrics_enabled_title">Gebruik derdeparty lirieke</string>
@@ -869,7 +872,7 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_share_story_loading">Bou storie…</string>
   <string name="morphe_music_lyrics_share_story_failed">Kon nie die storie bou nie</string>
   <string name="morphe_music_lyrics_story_source_lyrics">Liriek-beeldmateriaal</string>
-  <string name="morphe_music_lyrics_share_source_line">Gegenereer vanaf %1$s</string>
+  <string name="morphe_music_lyrics_share_source_line">Gegenereer vanaf %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">Gegenereer deur KI</string>
   <string name="morphe_music_lyrics_share_custom_color">Pasgemaakte kleur</string>
   <string name="morphe_music_lyrics_share_text_color">Liriek-tekskleur</string>
@@ -946,7 +949,7 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Pasgemaakte lirieke-agtergrondfoto is gestoor</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Skif en volle skerm apart</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Gebruik verskillende agtergrondstyle vir die lirieke-skif en volle skerm</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Gebruik verskillende tekskleure vir die lirieke-skif en volle skerm</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Gebruik verskillende teksgrootte en kleur vir die lirieke-paneel en volle skerm</string>
   <string name="morphe_music_lyrics_surface_panel">Skif</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Volle skerm</string>
   <string name="morphe_music_lyrics_surface_pair_summary">Paneel: %1$s · Volskerm: %2$s</string>
@@ -955,8 +958,6 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinemies (Staties)</string>
   <string name="morphe_music_lyrics_panel_bg_off">Af (Toepassing-standaard)</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both">Volskerm &amp; paneel</string>
-  <string name="morphe_music_lyrics_text_color_title">Lirieke tekskleur</string>
-  <string name="morphe_music_lyrics_text_color_summary">Pas lirieke tekskleur aan vir paneel en volskerm</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Tekskleur</string>
   <string name="morphe_music_lyrics_text_color_auto">Albumkleur</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Amber</string>
@@ -966,28 +967,13 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_text_color_preset_5">Laventel</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Warm wit</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Swart</string>
+  <string name="morphe_music_lyrics_duet_palette">Wysig duetkleure</string>
   <string name="morphe_music_lyrics_duet_colors_title">Duet-vokaalkleure</string>
-  <string name="morphe_music_lyrics_duet_colors_summary">Kleurkode sangers op duet-snitte (v1, v2, v3+, en saam-lyne)</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_title">Kleurkode duet-sangers</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_summary">Geld slegs wanneer \'n liedjie verskeie sangers het sodat solo-snitte normale kleure behou</string>
-  <string name="morphe_music_lyrics_duet_off">Af</string>
-  <string name="morphe_music_lyrics_duet_on">Aan</string>
-  <string name="morphe_music_lyrics_duet_role_label">Sanger</string>
-  <string name="morphe_music_lyrics_duet_color_label">Kleur</string>
-  <string name="morphe_music_lyrics_duet_role_v1">Sanger 1 (v1)</string>
-  <string name="morphe_music_lyrics_duet_role_v2">Sanger 2 (v2)</string>
-  <string name="morphe_music_lyrics_duet_role_v3">Sanger 3+ (v3+)</string>
-  <string name="morphe_music_lyrics_duet_role_group">Saam (v1000)</string>
-  <string name="morphe_music_lyrics_duet_preview_v1">Eerste sanger op hoofvokaal</string>
-  <string name="morphe_music_lyrics_duet_preview_v2">Tweede sanger wat terugantwoord</string>
-  <string name="morphe_music_lyrics_duet_preview_v3">Derde sanger se harmonie-lyn</string>
-  <string name="morphe_music_lyrics_duet_preview_group">Almal sing saam</string>
-  <string name="morphe_music_lyrics_duet_swap">Ruil duet-sangerkleure</string>
-  <string name="morphe_music_lyrics_duet_swapped">Sanger 1 en Sanger 2 se kleure is geruil</string>
-  <string name="morphe_music_lyrics_duet_restored">Standaard sanger-volgorde herstel</string>
   <string name="morphe_music_lyrics_preview_line_active">Huidige lirieke-lyn</string>
   <string name="morphe_music_lyrics_preview_line_translation">Vertaalde of sekondêre lyn</string>
   <string name="morphe_music_lyrics_preview_line_next">Volgende lirieke-lyn</string>
+  <string name="morphe_music_lyrics_preview_line_background">Agtergrondvokaal</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">Agtergrondvertaalde of sekondêre lyn</string>
   <string name="morphe_music_lyrics_mediasession_title">Wys MediaSession-lirieke op die sluitskerm</string>
   <string name="morphe_music_lyrics_mediasession_summary">Wys die huidige reël op die sluitskerm, Android Auto en Bluetooth</string>
   <string name="morphe_music_lyrics_miniplayer_title">Wys lirieke in miniplayer</string>
@@ -1031,6 +1017,8 @@ Word op beide limiete toegepas. By 1.75 tel vier volbreedte-karakters as 7."</st
   <string name="morphe_music_lyrics_mini_next_offset_ms_title">Mini-speler en MediaSession tydverskuiwing</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Verskuif wanneer die volgende reël in die mini-speler en MediaSession getoon word. Gebruik \'n negatiewe waarde as reëls laat verskyn, byvoorbeeld op die sluitskerm</string>
   <string name="morphe_settings_music_lyrics_metadata_title">Filters</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">Gebruik LiteRT-LM-ooreenstemmingsfilter</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">Verwyder ook lyne en titelversierings wat ooreenstem met die filters wat jy gestoor het, deur die afgelaaide on-toestel-inbeddingsmodel te gebruik. Eiename en stopwoorde beskerm slegs teks. Vereis die KI-soekmodel; kan nie aangeskakel word totdat dit afgelaai is nie.</string>
   <string name="morphe_music_lyrics_custom_regex_title">Metadata-regex</string>
   <string name="morphe_music_lyrics_custom_regex_summary">Reguliere uitdrukking word toegepas op titels, kunstenaars en albums voordat lirieke opgesoek word en wanneer daar beoordeel word of twee titels ooreenstem. Los leeg om albei te deaktiveer. Die verstek verwyder algemene rommel soos \"Official Video\", \"Remaster\", \"【插曲】\" en \"- Topic\".</string>
   <string name="morphe_music_lyrics_text_filter_title">Lirieke-filter-regex</string>
@@ -1043,8 +1031,9 @@ Word op beide limiete toegepas. By 1.75 tel vier volbreedte-karakters as 7."</st
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Verwyder punte, kommas, dubbelpunte en puntkommas aan die einde van liriekreëls. Vraagtekens, uitroeptekens, ellipses, aanhalingstekens en hakies word behou</string>
   <string name="morphe_music_lyrics_han_form_title">Chinese vorm-omskakeling</string>
   <string name="morphe_music_lyrics_han_form_summary">Wanneer dit aan is, volg dit jou vertalingsdoeltaal om lirieke tussen Vereenvoudigde en Tradisionele skrif om te skakel</string>
-  <string name="morphe_music_lyrics_text_size_title">Teksgrootte</string>
-  <string name="morphe_music_lyrics_text_size_summary">Grootte van die lirieke teks</string>
+  <string name="morphe_music_lyrics_text_size_title">Teksgrootte en kleur</string>
+  <string name="morphe_music_lyrics_text_size_summary">Grootte en kleur van die lirieke-teks</string>
+  <string name="morphe_music_lyrics_text_size_section_label">Teksgrootte</string>
   <string name="morphe_music_lyrics_offset_ms_title">Globale tydverskuiwing</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Gesinchroniseerde lirieke volg die terugspeel. As hulle wegdryf, pas die tydsverskuiwing aan. Skuif gesinchroniseerde lirieke vorentoe of agtertoe. Gebruik \'n positiewe waarde as die lirieke voor die lied loop</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Veeg horisontaal om 'n tydelike verskuiwing stel
@@ -1128,11 +1117,12 @@ Liriek kom van derdeparty diensverskaffers wat nie aan Morphe gelink, gesponsord
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Plekhouers: {task}, {language}, {title}, {artist}, {count}, {lines}. Onbekendes word gelaat soos getik</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Instellings gestoor, maar die KI-stroompunt is nog nie bruikbaar nie</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Instellings gestoor</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Gestoor in die %1$s-slot</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Gestoor in die %s slot</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Instellings is teruggesit na verstek</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Basis-URL moet met http:// of https:// begin</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Instellings onvolledig of deur die verskaffer verwerp</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">Valideer verbinding…</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Gemini Nano is nie geïnstalleer nie of is nie beskikbaar op hierdie toestel nie</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: Aangesluit! (%2$s)</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">Verbinding het misluk: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">Toets konneksie</string>
@@ -1218,7 +1208,7 @@ Deur kruisverdof aan te skakel, word hierdie instellings vir jou verander. Die t
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">Slimme hardheidbeheer</string>
   <string name="morphe_music_smart_loudness_ai_hint">Normaliseer snitvolume oor stil en harde liedjies vanaf die speler-kieslys</string>
-  <string name="morphe_music_smart_loudness_summary">Voeg Slim hardheidbeheer by die speler-kieslys om die hardheidteiken te verander. Het geen effek terwyl daar na \'n Sonos-luidspreker gestroom word of as hardheidsnormalisering gedeaktiveer is</string>
+  <string name="morphe_music_smart_loudness_summary">Voeg Slim klankvolume-beheer by die speler-kieslys om die klankvolume-teiken te verander. Het geen effek terwyl daar na \'n luidspreker gestroom word of wanneer klankvolume-normalisering gedeaktiveer is nie</string>
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">Hardheidteiken</string>

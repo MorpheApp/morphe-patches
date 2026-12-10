@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">লুকুৱাওক</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">ফিড অটো-স্ক্ৰল</string>
-  <string name="morphe_feed_auto_scroll_summary_on">ফিডসমূহত এটা প্লে বুটൺ দেখা যায় যিয়ে লাহে লাহে ফিডখন স্ক্ৰল কৰে। ফিডত স্পৰ্শ কৰিলে স্ক্ৰলিং বন্ধ হয়</string>
+  <string name="morphe_feed_auto_scroll_summary_on">ফীডবোৰত এটা প্লে বুটাম দেখুৱায় যিয়ে লাহে লাহে ফীডটো স্ক্ৰোল কৰে। নেভিগেচন বুটামবোৰ লুকুৱাই ৰখাৰ সৈতে, ফোনবোৰত নেভিগেচন বাৰত বুটামটো দেখুৱায়। ফীডটো স্পৰ্শ কৰিলে স্ক্ৰলিং বন্ধ হয়</string>
   <string name="morphe_feed_auto_scroll_summary_off">ফিডসমূহত কোনো প্লে বুটൺ দেখা নাযায়</string>
   <string name="morphe_feed_auto_scroll_speed_title">অটো-স্ক্ৰলৰ গতি</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">তৰাবোৰ ধীৰ</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">খৰতকীয়া</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">অতি খৰতকীয়া</string>
   <string name="morphe_feed_auto_scroll_start">অটো-স্ক্ৰল আৰম্ভ কৰক</string>
-  <string name="morphe_feed_auto_scroll_stop">অটো-স্ক্ৰল বন্ধ কৰক</string>
+  <string name="morphe_feed_auto_scroll_pause">অটো-স্ক্ৰোল বন্ধ কৰক</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">চৰ্ত ফিড স্ক্ৰলিং</string>
   <string name="morphe_snap_feed_scroll_summary_on">প্ৰতিটো ফ্লিকে পৰৱৰ্তী বা পূৰ্বৰ পোষ্টৰ শীৰ্ষলৈ পিছলি যায়। লাহে লাহে টানিলে সদায়ৰ দৰে স্ক্ৰল হয়</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">উত্তৰসমূহ (শীৰ্ষ কমেন্টসমূহ খোলা থাকে)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">উত্তৰৰ উত্তৰসমূহ (পোনপটীয়া উত্তৰসমূহ খোলা থাকে)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">মন্তব্যত ব্যৱহাৰকাৰীৰ আভাটাৰবোৰ লুকুৱাওক</string>
+  <string name="morphe_hide_comment_avatars_summary">মন্তব্য লেখকৰ নামৰ কাষত থকা আভাটাৰটো লুকুৱায়</string>
   <string name="morphe_hide_comment_community_badges_title">মন্তব্যত কমিউনিটি বেজবোৰ লুকাই ৰাখক</string>
   <string name="morphe_hide_comment_community_badges_summary">মন্তব্যৰ লেখকৰ নামৰ কাষত থকা কমিউনিটিৰ কৃতিত্বৰ বেজটো লুকাই ৰাখে</string>
   <string name="morphe_hide_comment_user_flairs_title">মন্তব্যত ব্যৱহাৰকাৰী ফ্লেয়াৰবোৰ লুকাই ৰাখক</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">ওপৰৰ বাৰত প্ৰফাইল বুটাম</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">নেভিগেচন বাৰৰ পৰা You আঁতৰাই দিয়া হৈছে। ইয়াক খুলিবলৈ ওপৰৰ বাৰত থকা প্ৰফাইল আইকনটোত টেপ কৰক</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">নেভিগেচন বাৰৰ পৰা You আঁতৰায় আৰু ইয়াক ওপৰৰ বাৰত এটা আইকন হিচাপে দেখুৱায়</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">স্ক্ৰোল</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">ফীড অটো-স্ক্ৰোল (প্লে/পজ)</string>
   <string name="morphe_navigation_bar_shortcut_chat">চ্যাট</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">চ্যাট (চুটি shortcut)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">অথবা এটা কাস্টম ফিড লিঙ্ক পেষ্ট কৰক</string>
@@ -682,7 +686,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">পৰিবৰ্তনসমূহ প্ৰয়োগ কৰিবলৈ ফিডটো ৰিফ্ৰেছ কৰক</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">উদাহৰণস্বৰূপে: তলৰ বাৰখন see-through কৰক, ভিডিঅ\'ৰ autoplay বন্ধ কৰক</string>
-  <string name="morphe_settings_assistant_offtopic_note">মই কেৱল %1$s এপটো কাস্টমাইজ আৰু মড কৰিবলৈ ছেটিংচবোৰহে বিচাৰি পাওঁ। \"hide promoted posts\" বা \"make the bar see-through\"ৰ দৰে কিবা চেষ্টা কৰক।</string>
+  <string name="morphe_settings_assistant_offtopic_note">মই কেৱল %s এপ্লিকেচনটো কাস্টমাইজ আৰু মড কৰিবৰ বাবে সেটিংসবোৰহে বিচাৰি পাওঁ। \"প্ৰম’ট কৰা পোষ্টবোৰ লুকুৱাওক\" বা \"বাৰটো স্বচ্ছ কৰক\"ৰ দৰে কিবা চেষ্টা কৰক।</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">এটা editor খোলা হ\'ব: বাটনবোৰৰ ক্ৰম সলনি কৰিবলৈ drag কৰক, কোনো এটা লুকুৱাবলৈ Remove টেপ কৰক, Search, Chat, Create বা Inbox পুনৰ আনিবলৈ Add ব্যৱহাৰ কৰক, অথবা এটা community shortcut যোগ কৰক। সংৰক্ষণ কৰাৰ পিছত Reddit পুনৰ আৰম্ভ কৰক।</string>
   <string name="morphe_finer_text_size_ai_hint">Reddit-ৰ টেক্সট আকাৰৰ স্লাইডৰটো ৮৫% ৰ পৰা ২০০% লৈ অধিক সূক্ষ্ম পদক্ষেপৰ সৈতে খোলা কৰে।</string>
   <string name="morphe_reddit_builtin_dark_mode_title">ডাৰ্ক মোড</string>

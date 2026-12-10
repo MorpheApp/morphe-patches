@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">非表示</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">フィードの自動スクロール</string>
-  <string name="morphe_feed_auto_scroll_summary_on">フィードに、ゆっくりとスクロールさせる再生ボタンが表示されます。フィードをタッチするとスクロールが停止します</string>
+  <string name="morphe_feed_auto_scroll_summary_on">フィードに、ゆっくりとフィードをスクロールさせる再生ボタンが表示されます。「ナビゲーションボタンを隠す」を有効にしている場合、スマートフォンではナビゲーションバーにボタンが表示されます。フィードをタッチするとスクロールが一時停止します</string>
   <string name="morphe_feed_auto_scroll_summary_off">フィードに再生ボタンは表示されません</string>
   <string name="morphe_feed_auto_scroll_speed_title">自動スクロール速度</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">遅い</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">速い</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">とても速い</string>
   <string name="morphe_feed_auto_scroll_start">自動スクロールを開始</string>
-  <string name="morphe_feed_auto_scroll_stop">自動スクロールを停止</string>
+  <string name="morphe_feed_auto_scroll_pause">自動スクロールを一時停止</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">フィードのスナップスクロール</string>
   <string name="morphe_snap_feed_scroll_summary_on">フリックするたびに、次の投稿または前の投稿の先頭までスムーズに移動します。ゆっくりドラッグすると、通常通りにスクロールします</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">返信（トップコメントは展開したままにする）</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">返信への返信（直接の返信は展開したままにする）</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">コメントでユーザー アバターを非表示</string>
+  <string name="morphe_hide_comment_avatars_summary">コメント作成者の名前の横にあるアバターを非表示にします</string>
   <string name="morphe_hide_comment_community_badges_title">コメント内のコミュニティ バッジを非表示</string>
   <string name="morphe_hide_comment_community_badges_summary">コメント投稿者の名前の横にあるコミュニティ実績バッジを非表示にします</string>
   <string name="morphe_hide_comment_user_flairs_title">コメント内のユーザーフレアを非表示</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">トップバーのプロフィールボタン</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">「あなた」がナビゲーション バーから削除されました。トップバーのプロフィールアイコンをタップして開いてください</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">「あなた」をナビゲーション バーから削除し、トップバーにアイコンとして表示します</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">スクロール</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">フィードの自動スクロール（再生/一時停止）</string>
   <string name="morphe_navigation_bar_shortcut_chat">チャット</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">チャット (ショートカット)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">またはカスタムフィードのリンクを貼り付けてください</string>
@@ -682,7 +686,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">変更を適用するにはフィードを更新してください</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">例：ボトムバーを透過させる、ビデオの自動再生を停止するなど</string>
-  <string name="morphe_settings_assistant_offtopic_note">%1$sアプリをカスタマイズして改造するための設定しか見つかりませんでした。「プロモーション投稿を非表示にする」や「バーを透過させる」などの内容を試してください。</string>
+  <string name="morphe_settings_assistant_offtopic_note">%sアプリのカスタマイズや改造に関する設定のみが見つかります。「プロモーション投稿を非表示にする」や「バーを透過させる」などの条件を試してください。</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">エディタを開きます。ボタンをドラッグして並べ替え、「削除」をタップして非表示にし、「追加」を使用して検索、チャット、作成、受信トレイを戻すか、コミュニティのショートカットを追加します。保存後、Redditを再起動してください。</string>
   <string name="morphe_finer_text_size_ai_hint">85%から200%まで、より細かなステップで調整可能なRedditのテキストサイズスライダーを開きます。</string>
   <string name="morphe_reddit_builtin_dark_mode_title">ダークモード</string>

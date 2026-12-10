@@ -325,9 +325,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_ai_search_delete_message">คืนพื้นที่ %s หากคุณเลือก Gemma Embeddings อีกครั้ง ระบบจะดาวน์โหลดอีกครั้งผ่าน Wi-Fi</string>
   <string name="morphe_settings_ai_search_delete_confirm">ลบ</string>
   <string name="morphe_settings_ai_search_delete_keep">เก็บไว้</string>
-  <string name="morphe_settings_assistant_downloading">กำลังเตรียม Gemini… %d%%</string>
+  <string name="morphe_settings_assistant_downloading">กำลังเตรียม Gemini… %s%%</string>
   <string name="morphe_settings_assistant_downloading_starting">กำลังเตรียม Gemini…</string>
-  <string name="morphe_settings_assistant_looking">กำลังค้นหาใน %1$s…</string>
+  <string name="morphe_settings_assistant_looking">กำลังค้นหาใน %s…</string>
   <string name="morphe_settings_assistant_unavailable">คำตอบอัจฉริยะต้องใช้โทรศัพท์ที่มี Gemini Nano กำลังใช้การค้นหาแทน</string>
   <string name="morphe_settings_assistant_unavailable_download">โทรศัพท์เครื่องนี้ไม่มี Gemini Nano ดาวน์โหลดการค้นหาด้วย AI เพื่อค้นหาการตั้งค่าตามความหมายที่คุณต้องการ หรือใช้การค้นหาด้วยคำต่อไป</string>
   <string name="morphe_settings_assistant_model_failed">ไม่สามารถเริ่มการค้นหาด้วย AI บนโทรศัพท์เครื่องนี้ได้ กำลังใช้การค้นหาด้วยคำแทน</string>
@@ -336,17 +336,17 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_download_message">การค้นหาด้วย AI ช่วยค้นหาการตั้งค่าตามความหมายที่คุณต้องการ ไม่ใช่เพียงแค่คำที่คุณพิมพ์เท่านั้น โดยจะดาวน์โหลด %s เพียงครั้งเดียวและทำงานบนโทรศัพท์ของคุณ ดังนั้นสิ่งที่คุณพิมพ์จะไม่มีวันหลุดออกไปจากเครื่อง</string>
   <string name="morphe_settings_assistant_model_download_confirm">ดาวน์โหลด</string>
   <string name="morphe_settings_assistant_model_cancel">ยกเลิกการดาวน์โหลด</string>
-  <string name="morphe_settings_assistant_model_downloading">กำลังดาวน์โหลด AI search… %d%%</string>
+  <string name="morphe_settings_assistant_model_downloading">กำลังดาวน์โหลดการค้นหาด้วย AI… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">กำลังตรวจสอบการดาวน์โหลด…</string>
   <string name="morphe_settings_assistant_model_loading">กำลังเริ่ม AI search…</string>
-  <string name="morphe_settings_assistant_model_indexing">กำลังเตรียม AI search… %d%%</string>
+  <string name="morphe_settings_assistant_model_indexing">กำลังเตรียมการค้นหาด้วย AI… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">การดาวน์โหลดล้มเหลว โปรดตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง</string>
   <string name="morphe_settings_assistant_model_no_space">พื้นที่จัดเก็บไม่เพียงพอ การดาวน์โหลดต้องการพื้นที่ว่าง %s</string>
   <string name="morphe_settings_assistant_no_match">Morphe ยังไม่สามารถทำสิ่งนี้ได้ในขณะนี้</string>
   <string name="morphe_settings_assistant_reason_match">ตรงกับ “%s”</string>
-  <string name="morphe_settings_assistant_linked_reason">%1$s กล่าวถึงไว้ด้านบน</string>
+  <string name="morphe_settings_assistant_linked_reason">ถูกกล่าวถึงโดย %s ด้านบน</string>
   <string name="morphe_settings_assistant_more">การตั้งค่าอื่นๆ ที่อาจช่วยได้</string>
-  <string name="morphe_settings_assistant_builtin_header">ในการตั้งค่าของ %1$s เอง</string>
-  <string name="morphe_settings_assistant_builtin_help">แตะเพื่อเปิดการตั้งค่าของ %1$s จากนั้นทำตามเส้นทางที่ระบุ</string>
+  <string name="morphe_settings_assistant_builtin_header">ในการตั้งค่าของ %s เอง</string>
+  <string name="morphe_settings_assistant_builtin_help">แตะเพื่อเปิดการตั้งค่าของ %s จากนั้นให้ทำตามเส้นทางที่ระบุ</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s เปิดการตั้งค่า %2$s</string>
 </resources>

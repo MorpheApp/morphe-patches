@@ -241,20 +241,21 @@ Crossfade pausatzeak musika bideo bat ikusteko zenbait bideo beltz utz ditzake. 
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Gelditu isilduta dagoenean</string>
   <string name="morphe_music_pause_when_muted_summary">Erregengatzea gelditua izango da sistemaren bolumena isilduta dagoenean eta berriz hartuko du bolumena igotzean</string>
-  <!-- interaction.sonos.sonosCastPatch -->
-  <string name="morphe_music_sonos_cast_title">Sonos Cast</string>
-  <string name="morphe_music_sonos_cast_summary">Cast botoia Sonos-era eta zure Wi-Fi sareko beste UPnP altavozaietara ere transmitit edo sakatu ahal izateko da</string>
-  <string name="morphe_music_sonos_cast_sheet_title">Gailu batean konektatu</string>
-  <string name="morphe_music_sonos_cast_searching">Zure Wi-Fi sareko altavozaiak bilatzen...</string>
-  <string name="morphe_music_sonos_cast_choose_speaker">Aukeratu zure Wi-Fi sareko altabozai bat</string>
-  <string name="morphe_music_sonos_cast_casting_to">%s-ra bidaltzen</string>
-  <string name="morphe_music_sonos_cast_connected">Konektatuta</string>
-  <string name="morphe_music_sonos_cast_disconnect">Deskonektatu</string>
-  <string name="morphe_music_sonos_cast_speakers_header">Bokaltzailak Wi-Fi-n</string>
-  <string name="morphe_music_sonos_cast_active">Aktibo</string>
-  <string name="morphe_music_sonos_cast_google_cast">Google Cast</string>
-  <string name="morphe_music_sonos_cast_google_cast_summary">Chromecast, Nest eta Google TV gailuak</string>
-  <string name="morphe_music_sonos_cast_connection_failed">%s-rekin konektatu ezin da</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">Castigatzea</string>
+  <string name="morphe_music_casting_summary">Cast botoiak Cast gailuetara irudispen gabe transmititzea, eta Sonos eta zure Wi-Fi sareko beste UPnP altavozaietara stream egitea ahalbidetzen du</string>
+  <string name="morphe_music_casting_sheet_title">Konektatu gailu batera</string>
+  <string name="morphe_music_casting_searching">Zure Wi-Fi sareko altabozaiak bilatzen...</string>
+  <string name="morphe_music_casting_choose_speaker">Aukeratu zure Wi-Fi sareko altabozai bat</string>
+  <string name="morphe_music_casting_to">Transmititzen %s-ra</string>
+  <string name="morphe_music_casting_connected">Konektatuta</string>
+  <string name="morphe_music_casting_disconnect">Deskonektatu</string>
+  <string name="morphe_music_casting_speakers_header">Wi-Fi bideko altabozaiak</string>
+  <string name="morphe_music_casting_active">Aktibo</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">Chromecast, Nest eta Google TV gailuak</string>
+  <string name="morphe_music_casting_cast_device">Cast gailua, iragarkirik gabe</string>
+  <string name="morphe_music_casting_connection_failed">%s-rekin konektatu ezin da</string>
   <!-- video.speed.playbackSpeedPatch -->
   <string name="morphe_music_playback_speed_title">Erreprodukzio abiadura</string>
   <string name="morphe_music_playback_speed_summary">Pista guztietan erabiltzen den abiadura. %100ean, aplikazioaren abiadura erabiltzen da, podcasten erreprodukzio abiadura bezalakoa</string>
@@ -611,7 +612,9 @@ Datu-basea ODC Open Database License (ODbL) lizentziapean dago. xoundbyte-ren So
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Spotify Canvas bideoen berrutzeak erakusten dituatzararen atzealde gisa. Zure Spotify tokena erabiltzen du, Spotify letraekin bezala.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music-eko irudiak&lt;/b&gt;&lt;br&gt;Albumeko irudi animatuak erakusten ditu atzararen irudien gainean.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music bideo-laburrak&lt;/b&gt;&lt;br&gt;Bideo-laburren berrutzeak erakusten ditu atzararen atzealde gisa. Konturik ez da behar, baina Yandex Music ez dago herrialde guztietan eskuragarri.&lt;br&gt;&lt;br&gt;&lt;b&gt;Irudi lehenetsua&lt;/b&gt;&lt;br&gt;Batez gehiago aktibatuta bada면, abestuak badu, lehenetsua erabiltzen da. Atzarak bideo bat erakusten duen bitartean, irudi animatuak ez dira erakusten.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ohartarazpena&lt;/b&gt;&lt;br&gt;Spotify Canvas-ek Spotify API ez-ofizial bat erabiltzen du zure Spotify kontuarekin. Kontu handiz erabili.</string>
+  <string name="morphe_music_glass_action_buttons_title">Ekintza-botoi beirameak</string>
+  <string name="morphe_music_glass_action_buttons_summary">Atzalariaren ekintza-botoiak erakusten ditu, gustuko eta partekatzeko botoiak adibidez, beirame estilizean, animaziozko irudiak egon arren irakurgarriak izan dazen own</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Canvas bideoen loop-a atzalariaren atzealdean erakusten du. Zure Spotify tokena erabiltzen du, Spotify letraekin bezala.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;Albumen irudi animatuak erakusten ditu atzalariaren irudiari gainetik.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;Bideo-shot loop-a atzalariaren atzealdean erakusten du. Konturik ez da behar, baina Yandex Music ez dago guzten herrialdeetan eskuragarri.&lt;br&gt;&lt;br&gt;&lt;b&gt;Lehenetsitako irudia&lt;/b&gt;&lt;br&gt;Batez gehiago aktibatuta badira, abestuak irudi hori badu, lehenetsitako irudia erabiltzen da. Irudi animatuak ez dira erakusten atzalariak bideo bat erakusten ari den bitartean.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ekintza-botoi beirameak&lt;/b&gt;&lt;br&gt;Atzalariaren ekintza-botoiak, gustuko eta partekatzeko botoiak adibidez, beirame kapsulak bezala marrazten ditu. Irudi animatuekin edo gabe funtzionatzen du.&lt;br&gt;&lt;br&gt;&lt;b&gt;Oharra&lt;/b&gt;&lt;br&gt;Spotify Canvas-ek Spotify API ez-ofizial bat erabiltzen du zure Spotify kontuarekin. Kontuz erabili.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Letrak ez daude eskuragarriak gailuko fitxamen honek.</string>
   <string name="morphe_music_lyrics_enabled_title">Erabili hirugarren aldeko letrak</string>
@@ -869,7 +872,7 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_share_story_loading">Istorioa eraikitzen ari zara...</string>
   <string name="morphe_music_lyrics_share_story_failed">Ezin izan da istorioa sortu</string>
   <string name="morphe_music_lyrics_story_source_lyrics">Leten irudigintza</string>
-  <string name="morphe_music_lyrics_share_source_line">%1$s-tik sortua</string>
+  <string name="morphe_music_lyrics_share_source_line">%s-tik sortua została</string>
   <string name="morphe_music_lyrics_share_source_ai_line">AI-ak sortua</string>
   <string name="morphe_music_lyrics_share_custom_color">Kolore pertsonalizatua</string>
   <string name="morphe_music_lyrics_share_text_color">Leten testu kolorea</string>
@@ -946,7 +949,7 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Letren atzeko planoko argazki pertsonalizatua gorde da</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Panela eta pantaila osoa bereiztu</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Erabili atzeko plano estiloi desberdinak letren panela eta pantaila osoa</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Erabili testu kolore desberdinak letren panela eta pantaila osoa</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Erabili testu-taman eta kolore ezberdinak letra-panelarako eta pantaila osorako</string>
   <string name="morphe_music_lyrics_surface_panel">Panela</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Pantaila osoa</string>
   <string name="morphe_music_lyrics_surface_pair_summary">Panela: %1$s · Pantaila osoa: %2$s</string>
@@ -955,8 +958,6 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinamikoa (Statikoa)</string>
   <string name="morphe_music_lyrics_panel_bg_off">Desaktibatu (Aplikazioaren lehenesteko)</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both">Pantaila osoa &amp; panela</string>
-  <string name="morphe_music_lyrics_text_color_title">Letren testu kolorea</string>
-  <string name="morphe_music_lyrics_text_color_summary">Pertsonalizatu letren testu kolorea panelarentzat eta pantaila osoarentzat</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Testu kolorea</string>
   <string name="morphe_music_lyrics_text_color_auto">Album kolorea</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Ambra</string>
@@ -966,28 +967,13 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_text_color_preset_5">Lavanda</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Zuri epela</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Beltza</string>
+  <string name="morphe_music_lyrics_duet_palette">Editatu dueteen koloreak</string>
   <string name="morphe_music_lyrics_duet_colors_title">Dueteko ahotsen koloreak</string>
-  <string name="morphe_music_lyrics_duet_colors_summary">Abestariak kolorez sailatu kantu bikoitzeko pistetan (v1, v2, v3+ eta elkarrekin duten lerroak)</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_title">Kantu bikoitzeko abestariak kolorez sailatu}</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_summary">Abestiaren abestari asko daudenean soilik aplikatzen da, bakarkako pistak kolore normalak mantentzen ditzaten}</string>
-  <string name="morphe_music_lyrics_duet_off">Itzalita</string>
-  <string name="morphe_music_lyrics_duet_on">Piztuta</string>
-  <string name="morphe_music_lyrics_duet_role_label">Abestaria</string>
-  <string name="morphe_music_lyrics_duet_color_label">Kolorea</string>
-  <string name="morphe_music_lyrics_duet_role_v1">1. Abestaria (v1)</string>
-  <string name="morphe_music_lyrics_duet_role_v2">2. Abestaria (v2)</string>
-  <string name="morphe_music_lyrics_duet_role_v3">3. Abestaria+ (v3+)</string>
-  <string name="morphe_music_lyrics_duet_role_group">Elkarrekin (v1000)</string>
-  <string name="morphe_music_lyrics_duet_preview_v1">Lehen abestaria ahizko ahotsan thanked</string>
-  <string name="morphe_music_lyrics_duet_preview_v2">Bigarren abestaria erantzuten</string>
-  <string name="morphe_music_lyrics_duet_preview_v3">Hirugarren abestariaren harmonia-lerroa</string>
-  <string name="morphe_music_lyrics_duet_preview_group">Denak elkarrekin abestu</string>
-  <string name="morphe_music_lyrics_duet_swap">Truka dituet abestarien koloreak</string>
-  <string name="morphe_music_lyrics_duet_swapped">1. Abestariaren eta 2. Abestariaren koloreak trukatu dira</string>
-  <string name="morphe_music_lyrics_duet_restored">Abestarien orden lehenkoa berreskuratu da</string>
   <string name="morphe_music_lyrics_preview_line_active">Letaren lerro gaur egungo</string>
   <string name="morphe_music_lyrics_preview_line_translation">Itzulitakoa edo bigarren lerroa</string>
   <string name="morphe_music_lyrics_preview_line_next">Letaren hurrengo lerroa</string>
+  <string name="morphe_music_lyrics_preview_line_background">Atzeko planoko ahotsa</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">Atzeko planoko lerroka itzulitua edo segundaria</string>
   <string name="morphe_music_lyrics_mediasession_title">MediaSession letrak erakutsi blokeatutako pantailan</string>
   <string name="morphe_music_lyrics_mediasession_summary">Lock screen-ean, Android Auto-n eta Bluetooth-en gaur egungo lerroa erakusten du</string>
   <string name="morphe_music_lyrics_miniplayer_title">Erakutsi miniplayer-eko letrak</string>
@@ -1031,6 +1017,8 @@ Bi mugei aplikatzen zaie. 1,75ean, lau zabalera osoko karaktere 7 gisa zenbatzen
   <string name="morphe_music_lyrics_mini_next_offset_ms_title">Miniplayer-eko eta MediaSession-eko denbora-desfasea</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Hurrengo lerroa Miniplayer-ean eta MediaSession-ean noiz erakusten den aldatzen du. Erabili balio negatiboa lerroak berandu agertzen badira, adibidez pantaila blokeoan</string>
   <string name="morphe_settings_music_lyrics_metadata_title">Iragazkiak</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">Erabili LiteRT-LM similarity iragazkia</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">Gailuan deskargatutako embedding modeloa erabiliz, gorde dituzun iragazkiekin bat egiten duten lerroak eta izenburuko dekorazioak ere kenduko ditu. Izen propioek eta stopword-ek soilik babestuko dute testua. AI bilaketa modeloa behar du; deskargatu arte ezin da aktibatu.</string>
   <string name="morphe_music_lyrics_custom_regex_title">Metadatuen regex</string>
   <string name="morphe_music_lyrics_custom_regex_summary">Adierazpen erregularra abestien izenei, artistei eta albumei aplikatzen zaie letrak bilatu aurretik eta bi izenak bat datozen erabakitzean. Biak desaktibatzeko, utzi hutsik. Lehenetsitakoak \"Official Video\", \"Remaster\", \"【插曲】\" eta \"- Topic\" bezalako elementu ohikoak kentzen ditu</string>
   <string name="morphe_music_lyrics_text_filter_title">Letren iragazki regex</string>
@@ -1043,8 +1031,9 @@ Bi mugei aplikatzen zaie. 1,75ean, lau zabalera osoko karaktere 7 gisa zenbatzen
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Letra lerroen amaierako puntu, koma, kolon eta puntu-koma kentzen ditu. Galdera-, harridura-markak, elipsiak, aipu-markak eta parentesiak mantentzen dira</string>
   <string name="morphe_music_lyrics_han_form_title">Txinerazko formaren konbertsioa</string>
   <string name="morphe_music_lyrics_han_form_summary">Aktibatuta dagoenean, itzulpen-helburu hizkuntzari jarraitzen dio letra sinplifikatu eta tradizional idazketaen artean konbertsatzeko</string>
-  <string name="morphe_music_lyrics_text_size_title">Testu-tamaina</string>
-  <string name="morphe_music_lyrics_text_size_summary">Letren testu-tamaina</string>
+  <string name="morphe_music_lyrics_text_size_title">Testuaren tamaina eta kolorea</string>
+  <string name="morphe_music_lyrics_text_size_summary">Letra-testuaren tamaina eta kolorea</string>
+  <string name="morphe_music_lyrics_text_size_section_label">Testu-tamaina</string>
   <string name="morphe_music_lyrics_offset_ms_title">Denbora-desfase globala</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Sinkronizatutako letrak erreprodukzioari jarraitzen diote. Desfasea badago, egokitu denbora-desfasea. Sinkronizatutako letrak aurreratu edo atzeratu. Erabili balio positiboa letrak kantuaren aurretik badoaz</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Irrasatu horizontalki offseti bat ezartzeko
@@ -1128,11 +1117,12 @@ Letrak Morphe-rekin afiliatuta, babestuta edo onartuta ez dauden hirugarren zerb
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Leku-markak: {task}, {language}, {title}, {artist}, {count}, {lines}. Ezagunak ez direnak idatzitako moduan geratzen dira</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Kumeak gorde dira, baina AI endpoint-a ez da erabilizkoa orain</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Konfigurazioa gorde da</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">%1$s sloteko gorde da</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">%s lekuan gorde da</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Ezarpenak lehenetsira berrezarri dira</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Oinarri URL-ak http:// edo https:// hasi behar du</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Konfigurazioa osatu gabe dago edo hornitzaileak onartu ez du</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">Konexioa egiaztatzen...</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Gemini Nano ez dago instalatuta edo ez dago eskuragarri gailu honetan</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: Konektatuta! (%2$s)</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">Konexioa huts egin du: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">Konexioa probatu</string>
@@ -1218,7 +1208,7 @@ Crossfade gaituசெய்தும் aukera hauek zurebeharra moldatzen ditu.
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">Bolumen kontrol smart-a</string>
   <string name="morphe_music_smart_loudness_ai_hint">Normalizatu pisten bolumena abestu isilik eta okarrak piztu playback menuatik</string>
-  <string name="morphe_music_smart_loudness_summary">Bolumen helburua alda lekuko Bolumen kontrol smart-a gehitzen du sekoialeku menura. Sonos bozgoilutara stream egitean edo bolumen normalizazioa desaktizatuta dagoenean ez du eraginik</string>
+  <string name="morphe_music_smart_loudness_summary">Hots-kontrolatu smart funtzioa gehitzen du atalakaren menura hots-helburua aldatzeko. Ez du eraginik bokalera transmititzen denean edo hots-normalizazioa desaktizatuta dagoenean</string>
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">Bolumen helburua</string>

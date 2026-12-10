@@ -24,7 +24,7 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 /** Unit tests for the pure JSON / string helpers of {@link LyricsRequests}. No Android context is needed. */
 public class LyricsRequestsJsonTest {
 
-    // ── optPath ──
+    // -- optPath --
 
     @Test
     public void optPathNestedExists() throws JSONException {
@@ -61,7 +61,7 @@ public class LyricsRequestsJsonTest {
         assertNull(LyricsRequests.optPath(null, "a"));
     }
 
-    // ── optString ──
+    // -- optString --
 
     @Test
     public void optStringPresentTrimmed() throws JSONException {
@@ -89,7 +89,7 @@ public class LyricsRequestsJsonTest {
         assertNull(LyricsRequests.optString(obj, "title"));
     }
 
-    // ── stringList(JSONArray) ──
+    // -- stringList(JSONArray) --
 
     @Test
     public void stringListArrayWithStrings() {
@@ -123,7 +123,7 @@ public class LyricsRequestsJsonTest {
         assertTrue(result.isEmpty());
     }
 
-    // ── stringList(JSONObject, String) ──
+    // -- stringList(JSONObject, String) --
 
     @Test
     public void stringListFromObjectKey() throws JSONException {
@@ -140,7 +140,7 @@ public class LyricsRequestsJsonTest {
         assertTrue(result.isEmpty());
     }
 
-    // ── encode ──
+    // -- encode --
 
     @Test
     public void encodeSimpleString() throws Exception {
@@ -157,7 +157,7 @@ public class LyricsRequestsJsonTest {
         assertEquals("a%2Bb%3Dc", LyricsRequests.encode("a+b=c"));
     }
 
-    // ── parsePlainTextLines ──
+    // -- parsePlainTextLines --
 
     @Test
     public void parsePlainTextLinesMultiLine() {
@@ -202,7 +202,7 @@ public class LyricsRequestsJsonTest {
         assertEquals("Hello", lines.get(0).text());
     }
 
-    // ── jaccard ──
+    // -- jaccard --
 
     @Test
     public void jaccardIdenticalStrings() {

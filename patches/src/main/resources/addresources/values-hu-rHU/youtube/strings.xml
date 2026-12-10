@@ -500,9 +500,6 @@ A javításhoz kapcsolja be a „Videostreamek meghamisítása” beállítást,
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Legtöbbször újrajátszott</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Engedélyezze a keresősáv bélyegképeit</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Videó bélyegképet jelenít meg a keresősáv húzásakor</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Sima keresősáv engedélyezése</string>
-  <string name="morphe_smooth_seekbar_summary">A keresősáv haladása folyamatosan mozog a videó lejátszása közben, nem pedig másodenként ugrik</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Zónák</string>
   <string name="morphe_swipe_seek_category_title">Keresés</string>
@@ -643,6 +640,13 @@ A javításhoz kapcsolja be a „Videostreamek meghamisítása” beállítást,
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Megjeleníti az Előfizetéseket a navigációs sávban, ha a YouTube a Kezdőlap tetejére helyezi át</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Kezdőlap gomb elrejtése</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Saját gomb elrejtése</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Ez elrejti a \"Saját\" gombot, amely a Beállítások eléréséhez szolgál.
+
+A Beállítások eléréséhez engedélyezze a Beállítások gombot itt:
+• Navigáció $\rightarrow$ Navigációs sáv $\rightarrow$ Beállítások gomb mutatása
+• Navigáció $\rightarrow$ Eszközsáv $\rightarrow$ Beállítások gomb mutatása"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Ez teljesen elrejti a navigációs sávot, beleértve a \"Saját\" fület is.
 
 A Beállítások eléréséhez aktiválja a Beállítások gombot a Navigáció → Eszköztár → Beállítások gomb megjelenítése menüpontban"</string>
@@ -757,8 +761,8 @@ A Beállítások eléréséhez aktiválja a Beállítások gombot a Navigáció 
   <string name="morphe_community_captions_unknown_author">Ismeretlen fordító</string>
   <string name="morphe_community_captions_verified">Ellenőrizve</string>
   <string name="morphe_community_captions_unverified">Nem ellenőrzött</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Kiválasztva · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Kiválasztva · %s</string>
   <string name="morphe_community_captions_no_video">Engedélyezze a közösségi feliratokat, majd nyisson meg egy videót a lejátszóban.</string>
   <string name="morphe_community_captions_no_tracks">Még nincsenek elérhető NekoCap sínnyek. Várjon a felfedezésre, majd próbálja újra.</string>
   <string name="morphe_community_captions_off">NekoCap kikapcsolása</string>
@@ -919,7 +923,7 @@ A szöveges átiratnak elérhetőnek kell lennie. Az SRT és a WebVTT a rendelke
   <string name="morphe_copy_transcript_timestamps_summary">A másolt átirathoz minden sor időbélyegzővel kezdődik</string>
   <string name="morphe_copy_transcript_chapters_title">Fejezetek beinclusionálása</string>
   <string name="morphe_copy_transcript_chapters_summary">A másolt átirathoz minden fejezet címe szerepel a sorok előtt</string>
-  <string name="morphe_copy_transcript_chapter_number">%1$s. fejezet</string>
+  <string name="morphe_copy_transcript_chapter_number">%s. fejezet</string>
   <string name="morphe_copy_transcript_language_title">Nyelv</string>
   <string name="morphe_copy_transcript_auto_generated">%s (automatikusan generálva)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Az 'Audio Track' menü megjelenítéséhez állítsa a 'Videóstream-ek megtéve
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">A dupla koppintásos lájkolás letiltása</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Vízszintes görgetés letiltása</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Függélyes csúsztatás kikapcsolása</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Az akciógombok címkéinek elrejtése</string>
   <string name="morphe_hide_shorts_ai_button_title">AI gomb elrejtése</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Rejtsd el az „Automatikus szinkronizálás” címkét</string>
@@ -1727,6 +1732,12 @@ Az 'Audio Track' menü megjelenítéséhez állítsa a 'Videóstream-ek megtéve
   <string name="morphe_niconico_comments_display_area_summary">A lejátszó felső részéből mekkora területet használjanak a kommentek. Az alacsonyabb értékek tisztán tartják a videó alsó részét</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Megjelenítés befejezett premiereken</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">A befejezett premierek csevegésének visszajátszása</string>
+  <string name="morphe_niconico_comments_filter_title">Hozzászólás-szűrés</string>
+  <string name="morphe_niconico_comments_filter_all">Összes hozzászólás</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Csak emojik</string>
+  <string name="morphe_niconico_comments_filter_text_only">Csak szöveg</string>
+  <string name="morphe_niconico_comments_font_color_title">Hozzászólások betűszíne</string>
+  <string name="morphe_niconico_comments_font_color_summary">Állítson be egy hex színt a szokványos hozzászólásoknak</string>
   <string name="morphe_niconico_comments_font_size_title">Kommentek betűmérete</string>
   <string name="morphe_niconico_comments_font_size_summary">A kommentek szövegmérete (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Overlapő kommentekre vonatkozó ehrlichítés</string>
@@ -1758,6 +1769,9 @@ Az 'Audio Track' menü megjelenítéséhez állítsa a 'Videóstream-ek megtéve
   <string name="morphe_niconico_comments_timed_comments_summary">A chat nélküli videóknál a 1:23 formátumú időpontot tartalmazó legjobb kommentek az adott időpontban jelennek meg</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Időzített kommentek megjelenítése chat-visszajátszással</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Az élő közvetítések és premierek visszajátszásakor az időzített kommentek a chattel együtt is megjelennek</string>
+  <string name="morphe_niconico_comments_translate_title">Hozzászólások fordítása</string>
+  <string name="morphe_niconico_comments_translate_summary">Lefejezti a külföldönzi nyelvű kommenteket, mielőtt megjelenitenné őket a képernyőn</string>
+  <string name="morphe_niconico_comments_translation_title">Fordítás</string>
   <string name="morphe_niconico_comments_travel_duration_title">Mozgási időtartam</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Hány másodperc alatt haladjanak át a kommentek a képernyőn. Az alacsonyabb értékek gyorsabb mozgást jelentenek</string>
   <string name="morphe_niconico_comments_video_types_title">Videótípusok</string>
@@ -2125,7 +2139,7 @@ A lista a GitHubról töltődik le, és a videók az eszközödön kerülnek sz�
   <string name="morphe_ghost_play_history_limit_title">Helyi Ghost előzmények korláta</string>
   <string name="morphe_ghost_play_history_limit_summary">A készüléken tárolt videók maximális száma (a legrégebbi bejegyzések automatikusan törlődnek)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s mentett videó (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Nincsenek mentett videók</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Nincs mentett videó</string>
   <string name="morphe_ghost_play_history_limit_100">100 videó</string>
   <string name="morphe_ghost_play_history_limit_500">500 videó</string>
   <string name="morphe_ghost_play_history_limit_2000">2000 videó</string>

@@ -20,6 +20,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
+import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.FormatStreamModelToStringFingerprint
 import app.morphe.patches.shared.PlaybackStartParametersConstructorFingerprint
@@ -719,18 +720,23 @@ val rememberVideoQualityPatch = patch {
                 val insertIndex = bufferManagerMatch.index
 
                 it.method.apply {
+                    // The playback time parameter. The parameters before it are not wide.
+                    val timeRegister = p0Register + 1 + parameterTypes.indexOfFirst { type -> type.toString() == "J" }
+
                     addInstructionsAtControlFlowLabel(
                         insertIndex,
                         """
                             invoke-static { }, $EXTENSION_CLASS->shouldClearPlayedVideoSegment()Z
                             move-result t0
                             if-eqz t0, :keep_buffer
-                            iget-object t0, p0, $bufferManagerField
+                            # p0 is above v15 in 21.50+, which iget-object cannot use.
+                            move-object/from16 t0, p0
+                            iget-object t0, t0, $bufferManagerField
                             sget-object t1, $videoTrackTypeField
                             invoke-virtual { t0, t1 }, $getMediaSegmentHolderMethod
                             move-result-object t0
                             check-cast t0, ${sampleHolderDiscardBufferMethod.definingClass}
-                            invoke-virtual { t0, p1, p2 }, $sampleHolderDiscardBufferMethod
+                            invoke-virtual { t0, v$timeRegister, v${timeRegister + 1} }, $sampleHolderDiscardBufferMethod
                             move-result t0
                             if-eqz t0, :keep_buffer
                             invoke-static { }, $EXTENSION_CLASS->onPlayedVideoSegmentCleared()V

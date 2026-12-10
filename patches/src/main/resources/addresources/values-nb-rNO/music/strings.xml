@@ -241,20 +241,21 @@ Låseskjermen eller varselet kan kort vise en utdatert tilstand midt i en overga
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Pause når lyden er av</string>
   <string name="morphe_music_pause_when_muted_summary">Pauser avspillingen når systemvolumet er av og gjenopptar den når volumet økes</string>
-  <!-- interaction.sonos.sonosCastPatch -->
-  <string name="morphe_music_sonos_cast_title">Sonos Cast</string>
-  <string name="morphe_music_sonos_cast_summary">Cast-knappen kan også strømme til Sonos og andre UPnP-høyttalere på Wi-Fi-nettverket ditt</string>
-  <string name="morphe_music_sonos_cast_sheet_title">Koble til en enhet</string>
-  <string name="morphe_music_sonos_cast_searching">Søker etter høyttalere på Wi-Fi-nettverket ditt…</string>
-  <string name="morphe_music_sonos_cast_choose_speaker">Velg en høyttaler på Wi-Fi-nettverket ditt</string>
-  <string name="morphe_music_sonos_cast_casting_to">Sender til %s</string>
-  <string name="morphe_music_sonos_cast_connected">Tilkoblet</string>
-  <string name="morphe_music_sonos_cast_disconnect">Koble fra</string>
-  <string name="morphe_music_sonos_cast_speakers_header">Høyttalere på Wi-Fi</string>
-  <string name="morphe_music_sonos_cast_active">Aktiv</string>
-  <string name="morphe_music_sonos_cast_google_cast">Google Cast</string>
-  <string name="morphe_music_sonos_cast_google_cast_summary">Chromecast-, Nest- og Google TV-enheter</string>
-  <string name="morphe_music_sonos_cast_connection_failed">Kunne ikke koble til %s</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">Kasting</string>
+  <string name="morphe_music_casting_summary">Cast-knappen kan også caste uten reklamer til Cast-enheter, og strømme til Sonos og andre UPnP-høyttalere på Wi-Fi-nettverket ditt</string>
+  <string name="morphe_music_casting_sheet_title">Koble til en enhet</string>
+  <string name="morphe_music_casting_searching">Søker etter høyttalere på Wi-Fi-nettverket ditt…</string>
+  <string name="morphe_music_casting_choose_speaker">Velg en høyttaler på Wi-Fi-nettverket ditt</string>
+  <string name="morphe_music_casting_to">Caster til %s</string>
+  <string name="morphe_music_casting_connected">Tilkoblet</string>
+  <string name="morphe_music_casting_disconnect">Koble fra</string>
+  <string name="morphe_music_casting_speakers_header">Høyttalere på Wi-Fi</string>
+  <string name="morphe_music_casting_active">Aktiv</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">Chromecast-, Nest- og Google TV-enheter</string>
+  <string name="morphe_music_casting_cast_device">Cast-enhet, ingen annonser</string>
+  <string name="morphe_music_casting_connection_failed">Kunne ikke koble til %s</string>
   <!-- video.speed.playbackSpeedPatch -->
   <string name="morphe_music_playback_speed_title">Avspillingshastighet</string>
   <string name="morphe_music_playback_speed_summary">Hastighet som brukes for alle spor. Ved 100 % brukes appens hastighet, for eksempel podcastavspillingshastigheten</string>
@@ -611,7 +612,9 @@ Databasen er lisensiert under ODC Open Database License (ODbL). Oppføringer fra
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Viser den loopende Canvas-videoen som bakgrunn i spilleren. Bruker Spotify-tokenet ditt, på samme måte som Spotify-sangtekster.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music-omslag&lt;/b&gt;&lt;br&gt;Viser det animerte albumomslaget over spillerens omslag.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music-videoklipp&lt;/b&gt;&lt;br&gt;Viser det loopende videoklippet som bakgrunn i spilleren. Ingen konto er nødvendig, men Yandex Music er ikke tilgjengelig i alle land.&lt;br&gt;&lt;br&gt;&lt;b&gt;Foretrukket omslag&lt;/b&gt;&lt;br&gt;Hvis mer enn ett er aktivert, brukes det foretrukne omslaget når sangen har det. Animert omslag vises ikke mens spilleren viser en video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ansvarsfraskrivelse&lt;/b&gt;&lt;br&gt;Spotify Canvas bruker et uoffisielt Spotify-API med din Spotify-konto. Bruk det med forsiktighet.</string>
+  <string name="morphe_music_glass_action_buttons_title">Glass-handlingsknapper</string>
+  <string name="morphe_music_glass_action_buttons_summary">Viser spillerens handlingsknapper, som liker og del, med en glassstil, slik at de forblir lesbare over animert coverkunst</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Viser den loopende Canvas-videoen som spillerbakgrunn. Bruker din Spotify-token, på samme måte som Spotify-tekster.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music-coverkunst&lt;/b&gt;&lt;br&gt;Viser animert albumcover over spillerens coverkunst.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music-videoklipp&lt;/b&gt;&lt;br&gt;Viser det loopende videoklippet som spillerbakgrunn. Ingen konto er nødvendig, men Yandex Music er ikke tilgjengelig i alle land.&lt;br&gt;&lt;br&gt;&lt;b&gt;Foretrukket coverkunst&lt;/b&gt;&lt;br&gt;Hvis mer enn én er aktivert, brukes den foretrukne coverkunsten når sangen har det. Animert coverkunst vises ikke mens spilleren viser en video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glass-handlingsknapper&lt;/b&gt;&lt;br&gt;Tegner spillerens handlingsknapper, som liker og del, som glasskapsler. Fungerer med eller uten animert coverkunst.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ansvarsfraskrivelse&lt;/b&gt;&lt;br&gt;Spotify Canvas bruker et uoffisielt Spotify-API med din Spotify-konto. Bruk det med forsiktighet.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Sangtekster er ikke tilgjengelige for denne enhetsfilen.</string>
   <string name="morphe_music_lyrics_enabled_title">Bruk eksterne tekster</string>
@@ -869,7 +872,7 @@ Nødvendige informasjonskapsler: SID, HSID, SSID, SAPISID, __Secure-1PAPISID, __
   <string name="morphe_music_lyrics_share_story_loading">Bygger historie...</string>
   <string name="morphe_music_lyrics_share_story_failed">Kunne ikke opprette historien</string>
   <string name="morphe_music_lyrics_story_source_lyrics">Sangtekst-bilder</string>
-  <string name="morphe_music_lyrics_share_source_line">Generert fra %1$s</string>
+  <string name="morphe_music_lyrics_share_source_line">Generert fra %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">Generert av AI</string>
   <string name="morphe_music_lyrics_share_custom_color">Egendefinert farge</string>
   <string name="morphe_music_lyrics_share_text_color">Tekstfarge for sangtekst</string>
@@ -946,7 +949,7 @@ Nødvendige informasjonskapsler: SID, HSID, SSID, SAPISID, __Secure-1PAPISID, __
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Egendefinert bakgrunnsbilde for sangtekster er lagret</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Separat panel og fullskjerm</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Bruk ulike bakgrunnsstiler for tekstpanelet og fullskjerm</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Bruk ulike tekstfarger for tekstpanelet og fullskjerm</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Bruk ulik tekststørrelse og farge for sangtekstpanelet og fullskjerm</string>
   <string name="morphe_music_lyrics_surface_panel">Panel</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Fullskjerm</string>
   <string name="morphe_music_lyrics_surface_pair_summary">Panel: %1$s · Fullskjerm: %2$s</string>
@@ -955,8 +958,6 @@ Nødvendige informasjonskapsler: SID, HSID, SSID, SAPISID, __Secure-1PAPISID, __
   <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dynamisk (statisk)</string>
   <string name="morphe_music_lyrics_panel_bg_off">Av (app-standard)</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both">Fullskjerm &amp; panel</string>
-  <string name="morphe_music_lyrics_text_color_title">Tekstfarge for sangtekst</string>
-  <string name="morphe_music_lyrics_text_color_summary">Tilpass tekstfarge for sangtekst for panel og fullskjerm</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Tekstfarge</string>
   <string name="morphe_music_lyrics_text_color_auto">Albumfarge</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Rav</string>
@@ -966,28 +967,13 @@ Nødvendige informasjonskapsler: SID, HSID, SSID, SAPISID, __Secure-1PAPISID, __
   <string name="morphe_music_lyrics_text_color_preset_5">Lavendel</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Varm hvit</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Svart</string>
+  <string name="morphe_music_lyrics_duet_palette">Rediger duettfarger</string>
   <string name="morphe_music_lyrics_duet_colors_title">Vokalfarger for duett</string>
-  <string name="morphe_music_lyrics_duet_colors_summary">Fargekod sangere på duettspor (v1, v2, v3+ og felles linjer)</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_title">Fargekod duettsangere</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_summary">Gjelder kun når en sang har flere sangere, slik at solospor beholder normale farger</string>
-  <string name="morphe_music_lyrics_duet_off">Av</string>
-  <string name="morphe_music_lyrics_duet_on">På</string>
-  <string name="morphe_music_lyrics_duet_role_label">Sanger</string>
-  <string name="morphe_music_lyrics_duet_color_label">Farge</string>
-  <string name="morphe_music_lyrics_duet_role_v1">Sanger 1 (v1)</string>
-  <string name="morphe_music_lyrics_duet_role_v2">Sanger 2 (v2)</string>
-  <string name="morphe_music_lyrics_duet_role_v3">Sanger 3+ (v3+)</string>
-  <string name="morphe_music_lyrics_duet_role_group">Sammen (v1000)</string>
-  <string name="morphe_music_lyrics_duet_preview_v1">Første sanger på hovedvokal</string>
-  <string name="morphe_music_lyrics_duet_preview_v2">Andre sanger svarer</string>
-  <string name="morphe_music_lyrics_duet_preview_v3">Tredje sanger harmonilinje</string>
-  <string name="morphe_music_lyrics_duet_preview_group">Alle synger sammen</string>
-  <string name="morphe_music_lyrics_duet_swap">Bytt farger på duetsangere</string>
-  <string name="morphe_music_lyrics_duet_swapped">Byttet farger på sanger 1 og sanger 2</string>
-  <string name="morphe_music_lyrics_duet_restored">Gjenopprettet standard rekkefølge for sangere</string>
   <string name="morphe_music_lyrics_preview_line_active">Gjeldende tekstlinje</string>
   <string name="morphe_music_lyrics_preview_line_translation">Oversatt eller sekundær linje</string>
   <string name="morphe_music_lyrics_preview_line_next">Neste tekstlinje</string>
+  <string name="morphe_music_lyrics_preview_line_background">Bakgrunnsvokal</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">Bakgrunnsoversatt eller sekundær linje</string>
   <string name="morphe_music_lyrics_mediasession_title">Vis MediaSession-sangtekster på låseskjermen</string>
   <string name="morphe_music_lyrics_mediasession_summary">Viser gjeldende linje på låsskjermen, Android Auto og Bluetooth</string>
   <string name="morphe_music_lyrics_miniplayer_title">Vis minispillertekster</string>
@@ -1031,6 +1017,8 @@ Gjelder for begge grenser. Ved 1,75 teller fire tegn med full bredde som 7."</st
   <string name="morphe_music_lyrics_mini_next_offset_ms_title">Tidsforskyvning for minispiller og MediaSession</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Forskyver når neste linje vises i minispilleren og MediaSession. Bruk en negativ verdi hvis linjene vises for sent, for eksempel på låsskjermen</string>
   <string name="morphe_settings_music_lyrics_metadata_title">Filtre</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">Bruk LiteRT-LM-likhetsfilter</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">Fjerner også linjer og titteldekorasjoner som samsvarer med filtrene du har lagret, ved hjelp av den nedlastede embedding-modellen på enheten. Kun egennavn og stoppord beskytter teksten. Krever AI-søkemodellen; kan ikke slås på før den er lastet ned.</string>
   <string name="morphe_music_lyrics_custom_regex_title">Metadata-regex</string>
   <string name="morphe_music_lyrics_custom_regex_summary">Regulært uttrykk som brukes på titler, artister og album før sangtekster slås opp, og ved vurdering av om to titler samsvarer. La det stå tomt for å deaktivere begge. Standarden fjerner vanlig støy som «Official Video», «Remaster», «【插曲】» og «- Topic».</string>
   <string name="morphe_music_lyrics_text_filter_title">Regulært uttrykk for sangtekstfilter</string>
@@ -1043,8 +1031,9 @@ Gjelder for begge grenser. Ved 1,75 teller fire tegn med full bredde som 7."</st
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Fjerner punktum, komma, kolon og semikolon på slutten av sangtekstlinjer. Spørsmålstegn, utropstegn, ellipse, sitattegn og parenteser beholdes</string>
   <string name="morphe_music_lyrics_han_form_title">Konvertering av kinesisk form</string>
   <string name="morphe_music_lyrics_han_form_summary">Når denne er på, følger den målspråket for oversettelse for å konvertere sangtekster mellom forenklet og tradisjonell skrift</string>
-  <string name="morphe_music_lyrics_text_size_title">Tekststørrelse</string>
-  <string name="morphe_music_lyrics_text_size_summary">Størrelse på sangteksten</string>
+  <string name="morphe_music_lyrics_text_size_title">Tekststørrelse og farge</string>
+  <string name="morphe_music_lyrics_text_size_summary">Størrelse og farge på sangteksten</string>
+  <string name="morphe_music_lyrics_text_size_section_label">Tekststørrelse</string>
   <string name="morphe_music_lyrics_offset_ms_title">Global tidsforskyvning</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Synkroniserte tekster følger avspillingen. Hvis de sklider, juster tidsforskyvningen. Flytt synkroniserte tekster forover eller bakover. Bruk en positiv verdi hvis teksten ligger foran sangen</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Sveip horisontalt for å angi et midlertidig avvik
@@ -1128,11 +1117,12 @@ Sangtekster kommer fra tredjepartstjenester som ikke er tilknyttet, sponset av e
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Plassholdere: {task}, {language}, {title}, {artist}, {count}, {lines}. Ukjente beholdes slik de er skrevet</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Innstillinger lagret, men AI-endepunktet er ikke anvendelig ennå</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Innstillinger lagret</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Lagret i spor %1$s</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Lagret i %s-sporet</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Innstillinger tilbakestilt til standard</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Base-URL må starte med http:// eller https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Innstillingene er ufullstendige eller avvist av leverandøren</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">Validerer tilkobling…</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Gemini Nano er ikke installert eller er ikke tilgjengelig på denne enheten</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: Tilkoblet! (%2$s)</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">Tilkobling mislyktes: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">Test tilkobling</string>
@@ -1218,7 +1208,7 @@ Ved å slå på crossfade endres disse innstillingene for deg. Appen starter på
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">Smart lydstyrkekontroll</string>
   <string name="morphe_music_smart_loudness_ai_hint">Normaliserer lydnivået på spor på tvers av stille og høye sanger fra spiller-menyen</string>
-  <string name="morphe_music_smart_loudness_summary">Legger til Smart lydstyrkekontroll i spiller-menyen for å endre målet for lydstyrke. Har ingen effekt ved strømming til en Sonos-høyttaler eller når normalisering av lydstyrke er deaktivert</string>
+  <string name="morphe_music_smart_loudness_summary">Legger til smart lydstyrkekontroll i spiller-menyen for å endre målet for lydstyrke. Har ingen effekt under strømming til en høyttaler eller når lydstyrkenormalisering er deaktivert</string>
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">Mål for lydstyrke</string>

@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Slēpt</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Plūsmas automātiskā ritēšana</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Plūsmās tiek rādīta atskaidīšanas poga, kas lēni ritina plūsmu. Pieskaroties plūsmai, ritēšana apstājas</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Plūdiem tiek rādīta atskaidīšanas poga, kas lēni skrolē plūdi. Izmantojot Slēpt navigācijas pogas, tālruņos šī poga tiek rādīta navigācijas joslā. Pieskaroties plūdei, skrolēšana tiek apturēta</string>
   <string name="morphe_feed_auto_scroll_summary_off">Plūsmās netiek rādīta atskaidīšanas poga</string>
   <string name="morphe_feed_auto_scroll_speed_title">Automātiskās ritēšanas ātrums</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Lēni</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Ātri</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Ļoti ātri</string>
   <string name="morphe_feed_auto_scroll_start">Sākt automātisko ritināšanu</string>
-  <string name="morphe_feed_auto_scroll_stop">Apturēt automātisko ritināšanu</string>
+  <string name="morphe_feed_auto_scroll_pause">Apturēt automātisko skrolēšanu</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Sīruma plūmes ritēšana</string>
   <string name="morphe_snap_feed_scroll_summary_on">Katrs ātrs glīdienu kustinājums pārvieto ekrānu uz nākamā vai iepriekšējā ieraksta augšdaļas. Lēna velšana ritē szokārtīgi</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Atbildes (galvenie komentāri paliek atvērti)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Atbildes uz atbildēm (tiešās atbildes paliek atvērtas)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Slēpt lietotāju avatarus komentāros</string>
+  <string name="morphe_hide_comment_avatars_summary">Slēpj avataru blakus komentāru autoru vārdiem</string>
   <string name="morphe_hide_comment_community_badges_title">Slēpt kopienas aplcdnēm komentāros</string>
   <string name="morphe_hide_comment_community_badges_summary">Slēpj kopienas sasniegumu aplcdnē blakus komentāru autoru vārdiem</string>
   <string name="morphe_hide_comment_user_flairs_title">Slēpt lietotāju marķējumus komentāros</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Profila poga augšējā joslā</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">\"Tūs\" ir noņemts no navigācijas joslas. Pieskarieties profila ikonai augšējā joslā, lai to atvērtu</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Noņem \"Tūs\" no navigācijas joslas un rāda to kā ikonu augšējā joslā</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Skrolēt</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Plūdes automātiskā skrolēšana (atskaidīt/apturēt)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Tērzēšana</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Tērzēšana (ātrā piekļuve)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Vai arī ielīmējiet pielāgota plūmes saiti</string>
@@ -682,7 +686,7 @@ Lai izmantotu vecāku versiju, jums jāveic &lt;b&gt;atinstalēšana&lt;/b&gt; R
   <string name="morphe_filters_saved">Atjaunini plūmi, lai pielāgotu izmaiņas</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">piem., padarīt apakšjoslu caurskatu, apturēt video automātisku atskaņošanu</string>
-  <string name="morphe_settings_assistant_offtopic_note">Es atrodas tikai iestatījumus %1$s lietotnes pielāgošanai un modificēšanai. Pamēģiniet kaut ko šādu: \"slēpt reklamējos ierakstus\" vai \"padarīt joslu caurskatu\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Es atrodu tikai iestatījumus %s lietotnes pielagošanai un modifikācijai. Pamēģini kaut ko šādu: \"slēpt reklamētos ierakstus\" vai \"izdarīt joslu caurskatu\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Atver redaktoru: velciet pogas, lai mainītu to secību, nospiediet \"Noņemt\", lai paslēptu kādu, izmantojiet \"Pievienot\", lai atgūtu meklēšanu, tērzēšanu, izveidi vai iesūtnumkasti, vai pievienojiet saites uz kopienu. Pēc saglabāšanas restartējiet Reddit.</string>
   <string name="morphe_finer_text_size_ai_hint">Atver Reddit teksta izmēra slaideru ar precīzākiem soļiem no 85% līdz 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Tumšais režīms</string>

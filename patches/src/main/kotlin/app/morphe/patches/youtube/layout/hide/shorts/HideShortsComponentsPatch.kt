@@ -429,6 +429,26 @@ val hideShortsComponentsPatch = patch(
             }
         }
 
+        SwipeRefreshLayoutCanChildScrollUpFingerprint.let {
+            val childField = it.instructionMatches.first().fieldReference
+
+            it.method.addInstructions(
+                0,
+                """
+                    invoke-static { }, $EXTENSION_FILTER->disablePullToRefresh()Z
+                    move-result v0
+                    if-eqz v0, :pull_to_refresh_allowed
+                    iget-object v0, p0, $childField
+                    instance-of v0, v0, $REEL_RECYCLER_VIEW_CLASS
+                    if-eqz v0, :pull_to_refresh_allowed
+                    const/4 v0, 0x1
+                    return v0
+                    :pull_to_refresh_allowed
+                    nop
+                """
+            )
+        }
+
         // endregion
 
         // region Filter the Shorts sequence.

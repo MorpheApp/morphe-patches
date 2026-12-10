@@ -500,9 +500,6 @@ Lai to labotu, ieslēdziet \"Viltot video straumes\" un mainiet \"Noklusējuma k
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Visbiežāk atkārtotais</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Iespējot meklēšanas joslas miniatūras</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Rāda video miniaturu, velkot meklēšanas joslu</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Iespēgt vienmērīgu norēzeslīdēju</string>
-  <string name="morphe_smooth_seekbar_summary">Norēzeslīdēja progress pārvietojas nepārtraukti video atskaņošanas laikā, nevis lec reizi sekundē</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Zonas</string>
   <string name="morphe_swipe_seek_category_title">Meklēšana</string>
@@ -643,6 +640,13 @@ Lai to labotu, ieslēdziet \"Viltot video straumes\" un mainiet \"Noklusējuma k
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Rāda abonementus navigācijas joslā, ja YouTube pārvieto tos uz cilni mājaslapas augšdaļā</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Paslēpt pogu Sākums</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Slēpt pogu \"Jūs\"</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Tas slēpj pogu \"Tūs\", kuru izmanto, lai piekļūtu iestatījumiem.
+
+Lai piekļūtu iestatījumiem, iespējojiet iestatījumu pogu šeit:
+• Navigācija $\to$ Navigācijas josla $\to$ Rādīt iestatījumu pogu
+• Navigācija $\to$ Rīku josla $\to$ Rādīt iestatījumu pogu"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Tas pilnībā slēpj navigācijas joslu, ieskaitot cilni \"Jūs\".
 
 Lai piekļūtu iestatījumiem, iespējojiet iestatījumu pogu sadaļā Navigācija $\rightarrow$ Rīkjosla $\rightarrow$ Rādīt iestatījumu pogu"</string>
@@ -757,8 +761,8 @@ Jānorāda subtitru sīkfaili"</string>
   <string name="morphe_community_captions_unknown_author">Nezināms tulkotājs</string>
   <string name="morphe_community_captions_verified">Apstiprināts</string>
   <string name="morphe_community_captions_unverified">Neapstiprināti</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Atlasīts · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Atlasīts · %s</string>
   <string name="morphe_community_captions_no_video">Iespējojiet kopienas titrus un atveriet video skatītājā.</string>
   <string name="morphe_community_captions_no_tracks">NekoCap izsekumi vēl nav pieejami. Uzgaidiet to atklāšanu un mēģiniet vēlreiz.</string>
   <string name="morphe_community_captions_off">Izslēgt NekoCap</string>
@@ -919,7 +923,7 @@ Transkripts jābūt pieejamam. SRT un WebVTT izmanto pieejamos laika zīmju inte
   <string name="morphe_copy_transcript_timestamps_summary">Katra kopētas transkripcijas rinda sākas ar tās laika zīmi</string>
   <string name="morphe_copy_transcript_chapters_title">Iekļaut nodaļas</string>
   <string name="morphe_copy_transcript_chapters_summary">Kopētajam transkriptam pirms rindām ir norādīts katras nodaļas nosaukums</string>
-  <string name="morphe_copy_transcript_chapter_number">Nodaļa %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Nodaļa %s</string>
   <string name="morphe_copy_transcript_language_title">Valoda</string>
   <string name="morphe_copy_transcript_auto_generated">%s (automātiski ģenerēts)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Lai rādītu izvēlni 'Audio Track', mainiet 'Spoof video streams' uz jebkuru kl
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Aizliegt dubulto pieskārumu, lai patiktu</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Aizliegt horizontālu slīdīšanu</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Aizliegt vertikālo slīdīšanu</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Slēpt darbības pogu etiķetes</string>
   <string name="morphe_hide_shorts_ai_button_title">Slēpt AI pogu</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Slēpt etiķeti \"Auto-dubbed\"</string>
@@ -1727,6 +1732,12 @@ Lai rādītu izvēlni 'Audio Track', mainiet 'Spoof video streams' uz jebkuru kl
   <string name="morphe_niconico_comments_display_area_summary">Cik lielu video daļu no augšas aizņem komentāri. Zemākas vērtības atstāj video apakšdaļu tukšu</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Rādīt beigušās pirmizrādēs</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Beigušos pirmizrāžu tērzēšanas atkārtojums</string>
+  <string name="morphe_niconico_comments_filter_title">Komentāru filtrs</string>
+  <string name="morphe_niconico_comments_filter_all">Visi komentāri</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Tikai emoji</string>
+  <string name="morphe_niconico_comments_filter_text_only">Tikai teksts</string>
+  <string name="morphe_niconico_comments_font_color_title">Komentāru fonti krāsa</string>
+  <string name="morphe_niconico_comments_font_color_summary">Iestatīiet parasto komentāru hex krāsu</string>
   <string name="morphe_niconico_comments_font_size_title">Komentāru šrifta lielums</string>
   <string name="morphe_niconico_comments_font_size_summary">Komentāru teksta lielums (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Slēpt komentārus, kas pārklājtos</string>
@@ -1758,6 +1769,9 @@ Lai rādītu izvēlni 'Audio Track', mainiet 'Spoof video streams' uz jebkuru kl
   <string name="morphe_niconico_comments_timed_comments_summary">Video bez tērzēšanas rādīs augstāk vērtētos komentārus, kuriem ir norādīts laiks, piemēram, 1:23, attiecīgajā laikpunktā</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Rādīt laikotos komentārus kopā ar tērzēšanas atkārtošanu</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Tiešraides un pirmieru atkārtošanās laikā laikotie komentāri tiek rādīti arī kopā ar tērzēšanu</string>
+  <string name="morphe_niconico_comments_translate_title">Tulkot komentārus</string>
+  <string name="morphe_niconico_comments_translate_summary">Tulko ļaunduvas komentārus citā valodā pirms to rādīšanas ekrānā</string>
+  <string name="morphe_niconico_comments_translation_title">Tulkojums</string>
   <string name="morphe_niconico_comments_travel_duration_title">Kustības ilgums</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Cik sekundes komentāriem vajag, lai šķērsotu ekrānu. Mazākas vērtības nozīmē ātrāku kustību</string>
   <string name="morphe_niconico_comments_video_types_title">Video veidi</string>
@@ -2125,7 +2139,7 @@ Saraksts tiek lejupielādēts no GitHub, un video tiek filtrēti jūsu ierīcē"
   <string name="morphe_ghost_play_history_limit_title">Vietējā Ghost vēstures robeža</string>
   <string name="morphe_ghost_play_history_limit_summary">Maksimālais ierīcē saglabāto video skaits (vecākās ierakstītas tiek dzēstas automātiski)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · saglabāti %2$s video (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Neviens video nav saglabāts</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Nav saglabāti video</string>
   <string name="morphe_ghost_play_history_limit_100">100 video</string>
   <string name="morphe_ghost_play_history_limit_500">500 video</string>
   <string name="morphe_ghost_play_history_limit_2000">2 000 video</string>

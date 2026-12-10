@@ -500,9 +500,6 @@ Second \"item\" text"</string>
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Највише репродуковано</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Омогући минијатуре на траци за премотавање</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Приказује минијатуру видеа док се премотава трака за премотавање</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Омогући глатко премотавање</string>
-  <string name="morphe_smooth_seekbar_summary">Напредак премотавања се помера континуирано док се видео пушта, уместо да скочи једном у секунди</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Зоне</string>
   <string name="morphe_swipe_seek_category_title">Претраживање</string>
@@ -643,6 +640,13 @@ Second \"item\" text"</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Приказује Претплате у навигационој траци, ако YouTube их пребаци у картицу на врху Почетне стране</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Сакриј дугме „Насловна страна“</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Сакриј дугме „Ви”</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Ово скрива дугме \"Ви\", које се користи за приступ Подешавањима.
+
+Да бисте приступили Подешавањима, омогућите дугме Подешавања преко:
+• Навигација → Навигациона трака → Прикажи дугме Подешавања
+• Навигација → Алатна трака → Прикажи дугме Подешавања"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Ово потпуно скрива навигациону траку, укључујући картицу „Ви“.
 
 Да бисте приступили подешавањима, омогућите дугме за подешавања путем Навигација → Алатна трака → Прикажи дугме за подешавања"</string>
@@ -757,8 +761,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unknown_author">Непознат преводилац</string>
   <string name="morphe_community_captions_verified">Верификовано</string>
   <string name="morphe_community_captions_unverified">Неверификовано</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Изабрано · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Изабрано · %s</string>
   <string name="morphe_community_captions_no_video">Омогући заједничке титлове и отвори видео у плејеру за гледање.</string>
   <string name="morphe_community_captions_no_tracks">NekoCap траке још нису доступне. Сачекајте откривање и покушајте поново.</string>
   <string name="morphe_community_captions_off">Искључи NekoCap</string>
@@ -919,7 +923,7 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_timestamps_summary">Свака линија копираног транскрипта почиње својим временом</string>
   <string name="morphe_copy_transcript_chapters_title">Укључи поглавља</string>
   <string name="morphe_copy_transcript_chapters_summary">Копирани транскрипт има наслов сваког поглавља испред његових редова</string>
-  <string name="morphe_copy_transcript_chapter_number">Поглавље %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Поглавље %s</string>
   <string name="morphe_copy_transcript_language_title">Језик</string>
   <string name="morphe_copy_transcript_auto_generated">%s (автоматички генерисано)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Second \"item\" text"</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Онемогући двапут додир за свиђање</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Онемогући хоризонтално превлачење</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Онемогући вертикално превлачење</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Сакриј ознаке дугмади за акције</string>
   <string name="morphe_hide_shorts_ai_button_title">Сакриј дугме \"АИ\"</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Сакриј етикету „Аутоматски синхронизовано”</string>
@@ -1727,6 +1732,12 @@ Second \"item\" text"</string>
   <string name="morphe_niconico_comments_display_area_summary">Колики део плеера, од врха, коменте заузимају. Ниже вредности задржавају доњи део видеа празним</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Прикажи на завршеним премијерама</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Снимак ћаскања за премијере које су завршене</string>
+  <string name="morphe_niconico_comments_filter_title">Филтер коментара</string>
+  <string name="morphe_niconico_comments_filter_all">Сви коментари</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Само емоџији</string>
+  <string name="morphe_niconico_comments_filter_text_only">Само текст</string>
+  <string name="morphe_niconico_comments_font_color_title">Боја фонта коментара</string>
+  <string name="morphe_niconico_comments_font_color_summary">Подесите хекс боју за обичне коментаре</string>
   <string name="morphe_niconico_comments_font_size_title">Величина фонта коментара</string>
   <string name="morphe_niconico_comments_font_size_summary">Величина текста коментара (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Сакриј коментаре који би се преклапали</string>
@@ -1758,6 +1769,9 @@ Second \"item\" text"</string>
   <string name="morphe_niconico_comments_timed_comments_summary">На видео снимцима без чет-а, најпопуларнији коментари који садрже време, као што је 1:23, приказују се у том временском тренутку</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Прикажи временски одређене коментаре уз репродукцију разговора</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">При репродукцији стримова uživo и премијерних емисија, временски одређени коментари се такође приказују уз разговор</string>
+  <string name="morphe_niconico_comments_translate_title">Преведи коментаре</string>
+  <string name="morphe_niconico_comments_translate_summary">Преводи коментаре на страним језицима пре њиховог приказивања на екрану</string>
+  <string name="morphe_niconico_comments_translation_title">Превод</string>
   <string name="morphe_niconico_comments_travel_duration_title">Трајање кретања</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Колико секунда је потребно коментарима да пређу екран. Мање вредности се померају брже</string>
   <string name="morphe_niconico_comments_video_types_title">Типови видео записа</string>
@@ -2125,7 +2139,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_history_limit_title">Лимит локалне Ghost историје</string>
   <string name="morphe_ghost_play_history_limit_summary">Максималан број видео снимака који се чувају на уређају (најстарији уписи се аутоматски уклањају)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · сачувано %2$s видео снима (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Нема сачуваних видео снимака</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Нема сачуваних видео снимака</string>
   <string name="morphe_ghost_play_history_limit_100">100 видео снимака</string>
   <string name="morphe_ghost_play_history_limit_500">500 видео снимака</string>
   <string name="morphe_ghost_play_history_limit_2000">2.000 видео снимака</string>

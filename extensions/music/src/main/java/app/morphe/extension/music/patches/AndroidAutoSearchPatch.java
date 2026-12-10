@@ -8,7 +8,6 @@
 package app.morphe.extension.music.patches;
 
 import static app.morphe.extension.music.patches.AndroidAutoPatch.BACKGROUND_EXECUTOR;
-import static app.morphe.extension.music.patches.AndroidAutoPatch.DEADLINE_MS;
 import static app.morphe.extension.music.patches.AndroidAutoPatch.createPlayableSearchResults;
 import static app.morphe.extension.music.patches.AndroidAutoPatch.mainHandler;
 
@@ -72,7 +71,7 @@ public final class AndroidAutoSearchPatch {
         phoneSearchClient = client;
     }
 
-    /** Injection point. Gives YTM-handled searches a deadline so an offline request cannot keep loading indefinitely. */
+    /** Injection point. Ends a YTM-handled search that cannot get an answer, so it does not keep loading indefinitely. */
     public static void onSearchRequest(SearchRequest request) {
         SearchLoad previous;
         synchronized (AndroidAutoSearchPatch.class) {
@@ -83,17 +82,17 @@ public final class AndroidAutoSearchPatch {
         if (previous != null) previous.finish(Collections.emptyList());
         synchronized (searchCompletions) {
             SearchCompletion completion = searchCompletions.computeIfAbsent(request, ignored -> new SearchCompletion());
-            if (completion.delivered || completion.timeout != null) return;
+            if (completion.delivered || completion.deadline != null) return;
             // A completed request may still receive a late native callback. Keep its completion state until YTM
-            // releases it, without letting this timer or the map keep the request alive.
+            // releases it, without letting this deadline or the map keep the request alive.
             WeakReference<SearchRequest> reference = new WeakReference<>(request);
-            completion.timeout = () -> {
+            completion.deadline = new AndroidAutoDeadline(true, () -> {
                 SearchRequest pending = reference.get();
                 if (pending == null) return;
                 try { pending.patch_deliverSearchResults(null); }
                 catch (Exception ex) { Logger.printException(() -> "Could not finish Android Auto search", ex); }
-            };
-            mainHandler.postDelayed(completion.timeout, DEADLINE_MS);
+            });
+            completion.deadline.start();
         }
     }
 
@@ -111,11 +110,11 @@ public final class AndroidAutoSearchPatch {
     private static final class SearchCompletion {
         boolean delivered;
         @Nullable
-        Runnable timeout;
+        AndroidAutoDeadline deadline;
 
         void cancelDeadline() {
-            if (timeout != null) mainHandler.removeCallbacks(timeout);
-            timeout = null;
+            if (deadline != null) deadline.cancel();
+            deadline = null;
         }
     }
 
@@ -147,7 +146,7 @@ public final class AndroidAutoSearchPatch {
             pendingSearch = load = new SearchLoad(request, client, query);
         }
         if (previous != null) previous.finish(Collections.emptyList());
-        mainHandler.postDelayed(load.timeout, DEADLINE_MS);
+        load.deadline.start();
         mainHandler.postDelayed(load.submit, TYPING_DELAY_MS);
         return true;
     }
@@ -160,7 +159,8 @@ public final class AndroidAutoSearchPatch {
         final CompletableFuture<List<SearchResult>> catalog = new CompletableFuture<>();
         final CompletableFuture<List<SearchResult>> uploads = new CompletableFuture<>();
         final List<ListenableFuture<PhoneSearchResponse>> pendingResponses = new ArrayList<>();
-        final Runnable timeout = this::finishAvailableResults;
+        /** Once the catalog or the uploads have answered, or failed, the other is waited for only so long. */
+        final AndroidAutoDeadline deadline = new AndroidAutoDeadline(true, this::finishAvailableResults);
         final List<SearchRequest> requests = new ArrayList<>();
         final Runnable submit;
 
@@ -178,6 +178,7 @@ public final class AndroidAutoSearchPatch {
                 return;
             }
             CompletableFuture.allOf(catalog, uploads).whenComplete((ignored, error) -> finishAvailableResults());
+            CompletableFuture.anyOf(catalog, uploads).whenComplete((ignored, error) -> deadline.answerArrived());
             request(false, null, catalog);
             request(true, null, uploads);
         }
@@ -194,7 +195,7 @@ public final class AndroidAutoSearchPatch {
 
         void finish(@Nullable List<MediaBrowserCompat.MediaItem> playableResults) {
             if (!finished.compareAndSet(false, true)) return;
-            mainHandler.removeCallbacks(timeout);
+            deadline.cancel();
             mainHandler.removeCallbacks(submit);
             synchronized (AndroidAutoSearchPatch.class) {
                 if (pendingSearch == this) pendingSearch = null;

@@ -212,7 +212,8 @@ public final class PetitLyricsProvider implements LyricsProvider {
                                 case "duration" -> {
                                     try {
                                         current.durationMs = Long.parseLong(value.trim());
-                                    } catch (NumberFormatException ignored) {
+                                    } catch (NumberFormatException ex) {
+                                        Logger.printDebug(() -> "parseResponse failure", ex);
                                         current.durationMs = 0;
                                     }
                                 }

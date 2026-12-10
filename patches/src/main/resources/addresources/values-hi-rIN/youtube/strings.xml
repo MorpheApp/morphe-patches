@@ -500,9 +500,6 @@ Second \"item\" text"</string>
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">सबसे अधिक दोहराया गया</string>
   <string name="morphe_seekbar_thumbnail_preview_title">सीकबार थंबनेल सक्षम करें</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">सीकबार को ड्रैग करते समय एक वीडियो थंबनेल दिखाता है</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">स्मूथ सीकबार सक्षम करें</string>
-  <string name="morphe_smooth_seekbar_summary">वीडियो चलते समय सीकबार की प्रोग्रेस हर सेकंड कूदने के बजाय लगातार आगे बढ़ती है</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">ज़ोन</string>
   <string name="morphe_swipe_seek_category_title">सीकिंग</string>
@@ -643,6 +640,13 @@ Second \"item\" text"</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">यदि YouTube इसे होम के शीर्ष पर एक टैब में ले जाता है, तो नेविगेशन बार में सब्सक्रिप्शन दिखाएं</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">होम बटन छुपाएं</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">\"आप\" बटन छुपाएं</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"इससे 'You' बटन छिप जाता है, जिसका उपयोग Settings तक पहुँचने के लिए किया जाता है।
+
+Settings तक पहुँचने के लिए, निम्न के माध्यम से Settings बटन को सक्षम करें:
+• Navigation → Navigation bar → Show Settings button
+• Navigation → Toolbar → Show Settings button"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"यह 'आप' टैब सहित नेविगेशन बार को पूरी तरह से छिपा देता है।
 
 सेटिंग्स तक पहुँचने के लिए, नेविगेशन → टूलबार → सेटिंग्स बटन दिखाएँ के माध्यम से सेटिंग्स बटन सक्षम करें"</string>
@@ -757,8 +761,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unknown_author">अज्ञात अनुवादक</string>
   <string name="morphe_community_captions_verified">सत्यापित</string>
   <string name="morphe_community_captions_unverified">अनवेरिफ़ाइड</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">चुना गया · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">चुना गया · %s</string>
   <string name="morphe_community_captions_no_video">कम्युनिटी कैप्शन सक्षम करें और वॉच प्लेयर में वीडियो खोलें।</string>
   <string name="morphe_community_captions_no_tracks">अभी तक कोई NekoCap ट्रैक उपलब्ध नहीं हैं। खोज होने तक प्रतीक्षा करें और पुन: प्रयास करें।</string>
   <string name="morphe_community_captions_off">NekoCap बंद करें</string>
@@ -919,7 +923,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_copy_transcript_timestamps_summary">कॉपी किए गए ट्रांसक्रिप्ट की प्रत्येक पंक्ति उसके समय के साथ शुरू होती है</string>
   <string name="morphe_copy_transcript_chapters_title">अध्यायों को शामिल करें</string>
   <string name="morphe_copy_transcript_chapters_summary">कॉपी किए गए ट्रांसक्रिप्ट में उसकी लाइनों से पहले प्रत्येक अध्याय का शीर्षक होता है</string>
-  <string name="morphe_copy_transcript_chapter_number">अध्याय %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">अध्याय %s</string>
   <string name="morphe_copy_transcript_language_title">भाषा</string>
   <string name="morphe_copy_transcript_auto_generated">%s (स्वचालित रूप से जनरेट किया गया)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">डबल टैप से लाइक को अक्षम करें</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">क्षैतिज स्वाइपिंग अक्षम करें</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">वर्टिकल स्वाइपिंग अक्षम करें</string>
   <string name="morphe_hide_shorts_action_button_labels_title">एक्शन बटन लेबल छिपाएं</string>
   <string name="morphe_hide_shorts_ai_button_title">AI बटन छुपाएं</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">शॉर्ट्स \'ऑटो-डब्ब्ड\' लेबल छुपाएं</string>
@@ -1727,6 +1732,12 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_niconico_comments_display_area_summary">प्लेयर के ऊपरी हिस्से से टिप्पणियाँ कितनी जगह का उपयोग करती हैं। कम मान वीडियो के निचले हिस्से को साफ़ रखते हैं</string>
   <string name="morphe_niconico_comments_ended_premieres_title">समाप्त हो चुके प्रीमियर पर दिखाएं</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">समाप्त हो चुके प्रीमियर का चैट रीप्ले</string>
+  <string name="morphe_niconico_comments_filter_title">कमेंट फ़िल्टर</string>
+  <string name="morphe_niconico_comments_filter_all">सभी कमेंट्स</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">केवल इमोजी</string>
+  <string name="morphe_niconico_comments_filter_text_only">केवल टेक्स्ट</string>
+  <string name="morphe_niconico_comments_font_color_title">कमेंट फ़ॉन्ट रंग</string>
+  <string name="morphe_niconico_comments_font_color_summary">सामान्य कमेंट्स का हेक्स रंग सेट करें</string>
   <string name="morphe_niconico_comments_font_size_title">कमेंट फ़ॉन्ट आकार</string>
   <string name="morphe_niconico_comments_font_size_summary">कमेंट्स के टेक्स्ट का आकार (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">उन कमेंट्स को छिपाएं जो ओवरलैप हो सकते हैं</string>
@@ -1758,6 +1769,9 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_niconico_comments_timed_comments_summary">बिना चैट वाले वीडियो पर, वे शीर्ष टिप्पणियाँ जिनमें 1:23 जैसा समय होता है, उसी समय पर दिखाई देती हैं</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">चैट रीप्ले के साथ समयबद्ध टिप्पणियाँ दिखाएं</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">लाइव स्ट्रीम और प्रीमियर के रीप्ले पर, समयबद्ध टिप्पणियाँ चैट के साथ भी दिखाई जाती हैं</string>
+  <string name="morphe_niconico_comments_translate_title">कमेंट्स का अनुवाद करें</string>
+  <string name="morphe_niconico_comments_translate_summary">स्क्रीन पर दिखाने से पहले विदेशी भाषा के कमेंट्स का अनुवाद करता है</string>
+  <string name="morphe_niconico_comments_translation_title">अनुवाद</string>
   <string name="morphe_niconico_comments_travel_duration_title">ट्रैवल ड्यूरेशन</string>
   <string name="morphe_niconico_comments_travel_duration_summary">कमेंट्स को स्क्रीन पार करने में कितने सेकंड लगते हैं। कम वैल्यू तेज़ी से चलती हैं</string>
   <string name="morphe_niconico_comments_video_types_title">वीडियो प्रकार</string>
@@ -2125,7 +2139,7 @@ Android एक्सेसिबिलिटी सेटिंग्स और 
   <string name="morphe_ghost_play_history_limit_title">लोकल Ghost हिस्ट्री लिमिट</string>
   <string name="morphe_ghost_play_history_limit_summary">डिवाइस पर रखे गए अधिकतम वीडियो (सबसे पुराने एंट्रीज़ अपने आप हटा दिए जाते हैं)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s वीडियो सहेजे गए (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · कोई वीडियो सेव नहीं किया गया</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · कोई वीडियो सहेजा नहीं गया</string>
   <string name="morphe_ghost_play_history_limit_100">100 वीडियो</string>
   <string name="morphe_ghost_play_history_limit_500">500 वीडियो</string>
   <string name="morphe_ghost_play_history_limit_2000">2,000 वीडियो</string>

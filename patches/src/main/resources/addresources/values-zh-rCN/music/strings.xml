@@ -241,20 +241,21 @@ Second \"item\" text"</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">静音时暂停 playback playback</string>
   <string name="morphe_music_pause_when_muted_summary">当系统音量静音时暂停播放，并在提高音量时恢复播放</string>
-  <!-- interaction.sonos.sonosCastPatch -->
-  <string name="morphe_music_sonos_cast_title">Sonos Cast</string>
-  <string name="morphe_music_sonos_cast_summary">投放按钮还可以将音频流传输到您的 Wi-Fi 网络上的 Sonos 和其他 UPnP 扬声器</string>
-  <string name="morphe_music_sonos_cast_sheet_title">连接到设备</string>
-  <string name="morphe_music_sonos_cast_searching">正在搜索 Wi-Fi 网络上的扬声器……</string>
-  <string name="morphe_music_sonos_cast_choose_speaker">选择 Wi-Fi 网络上的扬声器</string>
-  <string name="morphe_music_sonos_cast_casting_to">正在投射到 %s</string>
-  <string name="morphe_music_sonos_cast_connected">已连接</string>
-  <string name="morphe_music_sonos_cast_disconnect">断开连接</string>
-  <string name="morphe_music_sonos_cast_speakers_header">Wi-Fi 扬声器</string>
-  <string name="morphe_music_sonos_cast_active">活跃</string>
-  <string name="morphe_music_sonos_cast_google_cast">Google Cast</string>
-  <string name="morphe_music_sonos_cast_google_cast_summary">Chromecast、Nest 和 Google TV 设备</string>
-  <string name="morphe_music_sonos_cast_connection_failed">无法连接到 %s</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">投放</string>
+  <string name="morphe_music_casting_summary">投屏按钮还可以将无广告内容投射到投屏设备，并流式传输到您 Wi-Fi 网络上的 Sonos 和其他 UPnP 扬声器</string>
+  <string name="morphe_music_casting_sheet_title">连接到设备</string>
+  <string name="morphe_music_casting_searching">正在搜索 Wi-Fi 网络上的扬声器……</string>
+  <string name="morphe_music_casting_choose_speaker">选择 Wi-Fi 网络上的扬声器</string>
+  <string name="morphe_music_casting_to">正在投射到 %s</string>
+  <string name="morphe_music_casting_connected">已连接</string>
+  <string name="morphe_music_casting_disconnect">断开连接</string>
+  <string name="morphe_music_casting_speakers_header">Wi-Fi 上的扬声器</string>
+  <string name="morphe_music_casting_active">活动</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">Chromecast、Nest 和 Google TV 设备</string>
+  <string name="morphe_music_casting_cast_device">投放设备，无广告</string>
+  <string name="morphe_music_casting_connection_failed">无法连接到 %s</string>
   <!-- video.speed.playbackSpeedPatch -->
   <string name="morphe_music_playback_speed_title">播放速度</string>
   <string name="morphe_music_playback_speed_summary">用于所有曲目的速度。在 100% 时，使用应用速度，例如播客播放速度。</string>
@@ -611,7 +612,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;将循环播放的 Canvas 视频显示为播放器背景。使用与 Spotify 歌词相同的 Spotify 令牌。&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music 封面&lt;/b&gt;&lt;br&gt;在播放器封面之上显示动态专辑封面。&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music 视频片段&lt;/b&gt;&lt;br&gt;将循环播放的视频片段显示为播放器背景。无需账号，但 Yandex Music 并非在所有国家/地区都可用。&lt;br&gt;&lt;br&gt;&lt;b&gt;首选封面&lt;/b&gt;&lt;br&gt;如果启用了多个选项，当歌曲拥有相应封面时将使用首选封面。当播放器显示视频时，不会显示动态封面。&lt;br&gt;&lt;br&gt;&lt;b&gt;免责声明&lt;/b&gt;&lt;br&gt;Spotify Canvas 通过您的 Spotify 账户使用非官方的 Spotify API。请谨慎使用。</string>
+  <string name="morphe_music_glass_action_buttons_title">玻璃质感操作按钮</string>
+  <string name="morphe_music_glass_action_buttons_summary">以玻璃质感显示播放器的操作按钮，如点赞和分享，使其在动画封面之上依然清晰可见</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;将循环的 Canvas 视频作为播放器背景。使用您的 Spotify 令牌，与 Spotify 歌词相同。&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music 封面&lt;/b&gt;&lt;br&gt;在播放器封面之上显示动画专辑封面。&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music 视频片段&lt;/b&gt;&lt;br&gt;将循环的视频片段作为播放器背景。无需账户，但 Yandex Music 并非在所有国家/地区可用。&lt;br&gt;&lt;br&gt;&lt;b&gt;首选封面&lt;/b&gt;&lt;br&gt;如果启用了多个选项，当歌曲拥有该封面时将使用首选封面。当播放器显示视频时，不显示动画封面。&lt;br&gt;&lt;br&gt;&lt;b&gt;玻璃质感操作按钮&lt;/b&gt;&lt;br&gt;将播放器的操作按钮，如点赞和分享，绘制为玻璃胶囊形状。无论是否使用动画封面均可生效。&lt;br&gt;&lt;br&gt;&lt;b&gt;免责声明&lt;/b&gt;&lt;br&gt;Spotify Canvas 使用非官方的 Spotify API 连接您的 Spotify 账户。请谨慎使用。</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">此设备文件不支持歌词。</string>
   <string name="morphe_music_lyrics_enabled_title">使用第三方歌词</string>
@@ -869,7 +872,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_story_loading">正在创建快拍……</string>
   <string name="morphe_music_lyrics_share_story_failed">无法创建快拍</string>
   <string name="morphe_music_lyrics_story_source_lyrics">歌词意象</string>
-  <string name="morphe_music_lyrics_share_source_line">由 %1$s 生成</string>
+  <string name="morphe_music_lyrics_share_source_line">生成自 %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">由 AI 生成</string>
   <string name="morphe_music_lyrics_share_custom_color">自定义颜色</string>
   <string name="morphe_music_lyrics_share_text_color">歌词文本颜色</string>
@@ -946,7 +949,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_panel_bg_photo_applied">自定义歌词背景照片已保存</string>
   <string name="morphe_music_lyrics_appearance_separate_title">面板与全屏分离</string>
   <string name="morphe_music_lyrics_bg_separate_summary">为歌词面板和全屏使用不同的背景样式</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">为歌词面板和全屏使用不同的文本颜色</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">为歌词面板和全屏使用不同的文本大小和颜色</string>
   <string name="morphe_music_lyrics_surface_panel">面板</string>
   <string name="morphe_music_lyrics_surface_fullscreen">全屏</string>
   <string name="morphe_music_lyrics_surface_pair_summary">面板：%1$s · 全屏：%2$s</string>
@@ -955,8 +958,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic_static">动态（静态）</string>
   <string name="morphe_music_lyrics_panel_bg_off">关闭（应用默认）</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both">全屏 &amp; 面板</string>
-  <string name="morphe_music_lyrics_text_color_title">歌词文本颜色</string>
-  <string name="morphe_music_lyrics_text_color_summary">自定义面板和全屏的歌词文本颜色</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">文本颜色</string>
   <string name="morphe_music_lyrics_text_color_auto">专辑颜色</string>
   <string name="morphe_music_lyrics_text_color_preset_1">琥珀色</string>
@@ -966,28 +967,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_5">薰衣草色</string>
   <string name="morphe_music_lyrics_text_color_preset_6">暖白色</string>
   <string name="morphe_music_lyrics_text_color_preset_7">黑色</string>
+  <string name="morphe_music_lyrics_duet_palette">编辑合唱颜色</string>
   <string name="morphe_music_lyrics_duet_colors_title">合唱人声颜色</string>
-  <string name="morphe_music_lyrics_duet_colors_summary">为合唱曲目中的歌手区分颜色（v1、v2、v3+ 及合唱行）</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_title">区分合唱歌手颜色</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_summary">仅适用于歌曲有多个歌手的情况，以便独唱轨道保持正常颜色</string>
-  <string name="morphe_music_lyrics_duet_off">关</string>
-  <string name="morphe_music_lyrics_duet_on">开</string>
-  <string name="morphe_music_lyrics_duet_role_label">歌手</string>
-  <string name="morphe_music_lyrics_duet_color_label">颜色</string>
-  <string name="morphe_music_lyrics_duet_role_v1">歌手 1 (v1)</string>
-  <string name="morphe_music_lyrics_duet_role_v2">歌手 2 (v2)</string>
-  <string name="morphe_music_lyrics_duet_role_v3">歌手 3+ (v3+)</string>
-  <string name="morphe_music_lyrics_duet_role_group">合唱 (v1000)</string>
-  <string name="morphe_music_lyrics_duet_preview_v1">首位歌手为主唱</string>
-  <string name="morphe_music_lyrics_duet_preview_v2">第二位歌手回应</string>
-  <string name="morphe_music_lyrics_duet_preview_v3">第三位歌手和声</string>
-  <string name="morphe_music_lyrics_duet_preview_group">全体合唱</string>
-  <string name="morphe_music_lyrics_duet_swap">交换合唱歌手颜色</string>
-  <string name="morphe_music_lyrics_duet_swapped">已交换歌手 1 和歌手 2 的颜色</string>
-  <string name="morphe_music_lyrics_duet_restored">已恢复默认歌手顺序</string>
   <string name="morphe_music_lyrics_preview_line_active">当前歌词行</string>
   <string name="morphe_music_lyrics_preview_line_translation">翻译或次要行</string>
   <string name="morphe_music_lyrics_preview_line_next">下一句歌词</string>
+  <string name="morphe_music_lyrics_preview_line_background">背景人声</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">背景翻译或次要行</string>
   <string name="morphe_music_lyrics_mediasession_title">在锁屏上显示媒体通知卡片歌词</string>
   <string name="morphe_music_lyrics_mediasession_summary">在锁屏、Android Auto 和蓝牙上显示当前行</string>
   <string name="morphe_music_lyrics_miniplayer_title">显示迷你播放器歌词</string>
@@ -1031,6 +1017,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_title">迷你播放器和 MediaSession 时间偏移</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">偏移迷你播放器和 MediaSession 中显示下一行歌词的时间。如果歌词显示延迟，例如在锁屏界面上，请使用负值</string>
   <string name="morphe_settings_music_lyrics_metadata_title">过滤规则</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">使用 LiteRT-LM 相似度过滤器</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">使用下载的设备端嵌入模型，同时删除与您保存的过滤器匹配的行和标题装饰。仅专有名词和停用词可保护文本。需要 AI 搜索模型；在下载完成前无法开启。</string>
   <string name="morphe_music_lyrics_custom_regex_title">元数据正则表达式</string>
   <string name="morphe_music_lyrics_custom_regex_summary">用于标题、艺术家和专辑的正则表达式，在查找歌词前以及为两个标题是否匹配评分时使用。留空可同时禁用两者。默认值会移除常见干扰项，如\"Official Video\"、\"Remaster\"、\"【插曲】\"和\"- Topic\"。</string>
   <string name="morphe_music_lyrics_text_filter_title">歌词过滤正则表达式</string>
@@ -1043,8 +1031,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">移除歌词行末尾的句号、逗号、冒号和分号。保留问号、感叹号、省略号、引号和括号</string>
   <string name="morphe_music_lyrics_han_form_title">中文形式转换</string>
   <string name="morphe_music_lyrics_han_form_summary">开启后，将根据您的翻译目标语言在简体和繁体之间转换歌词</string>
-  <string name="morphe_music_lyrics_text_size_title">文本大小</string>
-  <string name="morphe_music_lyrics_text_size_summary">歌词文本的大小</string>
+  <string name="morphe_music_lyrics_text_size_title">文本大小和颜色</string>
+  <string name="morphe_music_lyrics_text_size_summary">歌词文本的大小和颜色</string>
+  <string name="morphe_music_lyrics_text_size_section_label">文本大小</string>
   <string name="morphe_music_lyrics_offset_ms_title">全局时间偏移</string>
   <string name="morphe_music_lyrics_offset_ms_summary">同步歌词会跟随播放。如果出现偏移，请调整时间偏移。将同步歌词向前或向后移动。如果歌词比歌曲超前，请使用正值</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"水平滑动以设置临时偏移
@@ -1128,11 +1117,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">占位符：{task}、{language}、{title}、{artist}、{count}、{lines}。未知占位符将按原样保留</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">设置已保存，但 AI 端点尚不可用</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">设置已保存</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">已保存至 %1$s 插槽</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">已保存至 %s 槽位</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">设置已重置为默认</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">基础 URL 必须以 http:// 或 https:// 开头</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">设置不完整或被提供商拒绝</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">正在验证连接…</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">此设备未安装或无法使用 Gemini Nano</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s：已连接！（%2$s）</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">连接失败：%s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">测试连接</string>
@@ -1218,7 +1208,7 @@ Second \"item\" text"</string>
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">智能响度控制</string>
   <string name="morphe_music_smart_loudness_ai_hint">通过播放器菜单规范化安静和嘈杂歌曲的曲目音量</string>
-  <string name="morphe_music_smart_loudness_summary">在播放器菜单中添加智能响度控制，以更改响度目标。在向 Sonos 扬声器串流或禁用响度标准化时无效</string>
+  <string name="morphe_music_smart_loudness_summary">在播放器菜单中添加智能响度控制，以更改响度目标。在向扬声器流式传输或禁用响度归一化时无效</string>
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">响度目标</string>

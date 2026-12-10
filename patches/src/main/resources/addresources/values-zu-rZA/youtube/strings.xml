@@ -500,9 +500,6 @@ Ukuze ukulungise lokhu, vula 'Spoof video streams' bese ushintsha 'Default clien
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Kudlalwa kakhulu</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Vula ama-thumbnails e-seekbar</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Ikhombisa i-thumbnail yevidiyo ngenkathi udonsa i-seekbar</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Vula i-seekbar elula</string>
-  <string name="morphe_smooth_seekbar_summary">Inqubo ye-seekbar ihamba ngokuqhubeka ngenkathi i-video idlala, esikhundleni sokugxuma kanye ngomzuzu</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Izona</string>
   <string name="morphe_swipe_seek_category_title">Ukufuna</string>
@@ -643,6 +640,13 @@ Ukuze ukulungise lokhu, vula 'Spoof video streams' bese ushintsha 'Default clien
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Ikhombisa izibhaliso kubala lokuzula, uma iYouTube ikuyisa ethebini eliphezulu kweKhaya</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Fihla inkinobho yeKhaya</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Fihla inkinobho ye-You</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Lokhu kufihla inkinobho ethi 'Wena', esetshenziselwa ukungena ku-Settings.
+
+Ukuze ungene ku-Settings, vula inkinobho ye-Settings ngokusebenzisa:
+• Navigation → Navigation bar → Show Settings button
+• Navigation → Toolbar → Show Settings button"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Lokhu kufihla ngokuphelele ibha yokuzungeza, kuhlanganise nethebhu ethi 'Wena'.
 
 Ukuze ufike ku-Settings, vula inkinobho ye-Settings nge-Navigation → Toolbar → Show Settings button"</string>
@@ -757,8 +761,8 @@ Kumele kunikezwe ama-'Caption cookies'"</string>
   <string name="morphe_community_captions_unknown_author">Uhumusi ongaziwa</string>
   <string name="morphe_community_captions_verified">Kuqinisekisiwe</string>
   <string name="morphe_community_captions_unverified">Akukaqinisekile</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Kukhethiwe · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Kukhethwe · %s</string>
   <string name="morphe_community_captions_no_video">Vula izincazelo zomphakathi bese uvula ividiyo kumdlali wokubuka.</string>
   <string name="morphe_community_captions_no_tracks">Azikho izikhali zeNekoCap ezitholakala okwamanje. Linda ukutholakala kwazo bese uzama futhi.</string>
   <string name="morphe_community_captions_off">Cima iNekoCap</string>
@@ -919,7 +923,7 @@ Kumele kube nokuhumushwa kwemibhalo okutholakala. I-SRT ne-WebVTT zisebenzisa iz
   <string name="morphe_copy_transcript_timestamps_summary">Umline yoholo lwe-transcript elikopiwe iqala ngesikhathi sayo</string>
   <string name="morphe_copy_transcript_chapters_title">Faka izahluko</string>
   <string name="morphe_copy_transcript_chapters_summary">Umibhalo okopishwe unesihloko saso sonke isahluko ngaphambi kwemigqa yaso</string>
-  <string name="morphe_copy_transcript_chapter_number">Isahluko %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Isahluko %s</string>
   <string name="morphe_copy_transcript_language_title">Ulimi</string>
   <string name="morphe_copy_transcript_auto_generated">%s (ukuzenzakalelayo)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Ukuze ubonise imenyu ye-'Audio Track', shintsha 'Spoof video streams' kube yikla
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Khubaza ukuthinta kabili ukuze uthande</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Vala ukusula ngokunyakazisa ohlangothini</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Khubaza ukuswepha phansi nophenya</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Fihla amagama ezinikinobho zezenzo</string>
   <string name="morphe_hide_shorts_ai_button_title">Fihla inkinobho ye-AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Fihla irebhula ethi \'Ihhumushwe ngokuzenzakalelayo\'</string>
@@ -1727,6 +1732,12 @@ Ukuze ubonise imenyu ye-'Audio Track', shintsha 'Spoof video streams' kube yikla
   <string name="morphe_niconico_comments_display_area_summary">Ingxenye yomdlali, kusukela phezulu, imibhalo ehlala kuyo. Amanani aphansi agcina ingxenye engezansi yevidiyo icwebile</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Bonisa ku-Premieres eziphelile</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Ukuphinda ukuxoxa kwe-Premieres eziphelile</string>
+  <string name="morphe_niconico_comments_filter_title">Ihlolo lamaziphawulo</string>
+  <string name="morphe_niconico_comments_filter_all">Onke amaziphawulo</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Ama-emoji kuphela</string>
+  <string name="morphe_niconico_comments_filter_text_only">Umbhalo kuphela</string>
+  <string name="morphe_niconico_comments_font_color_title">Umbala wofonthi wamaziphawulo</string>
+  <string name="morphe_niconico_comments_font_color_summary">Beka umbala we-hex wamaziphawulo ajwayelekile</string>
   <string name="morphe_niconico_comments_font_size_title">Usayizi wefonti yombhalo</string>
   <string name="morphe_niconico_comments_font_size_summary">Usayizi wombhalo wemibhalo (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Fihla imibono engingahlangana</string>
@@ -1758,6 +1769,9 @@ Ukuze ubonise imenyu ye-'Audio Track', shintsha 'Spoof video streams' kube yikla
   <string name="morphe_niconico_comments_timed_comments_summary">Kuvidiyo engenalo ishadi, imibhalo ephezulu equkethe isikhathi esifana no-1:23 ikhombiswa ngaleso sikhathi</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Khombisa imibhalo enemikhathi ngokudluliswa kwe-chat</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Ekudluliseni kabusha kwe-live streams ne-Premieres, imibhalo enemikhathi iyabonakala futhi ne-chat</string>
+  <string name="morphe_niconico_comments_translate_title">Humusha amaziphawulo</string>
+  <string name="morphe_niconico_comments_translate_summary">Ihumusha imibhalo yamazwe ngaphandle ngaphambi kokuba ibonakale esikrinini</string>
+  <string name="morphe_niconico_comments_translation_title">Ukuhumusha</string>
   <string name="morphe_niconico_comments_travel_duration_title">Isikhathi sokuhamba</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Imizuzwana embalwa imibhalo ithatha ukundiza esikrinini. Amanani aphansi ahamba ngokushesha</string>
   <string name="morphe_niconico_comments_video_types_title">Izinhlobo zezividiyo</string>
@@ -2125,7 +2139,7 @@ Uhlu lulandwa ku-GitHub futhi amavidiyo ahlukaniswa kudivayisi yakho"</string>
   <string name="morphe_ghost_play_history_limit_title">Umunyaka womlando we-Ghost owendawu</string>
   <string name="morphe_ghost_play_history_limit_summary">Amaviyo amaningi agcinwe kudivayisi (izinto ezindala zisuswa ngokuzenzakalela)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · amavidiyo amazinga %2$s agcinwe (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Azividiyo azigcinwanga</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Azikho izividiyo ezongwe</string>
   <string name="morphe_ghost_play_history_limit_100">amavidiyo ayi-100</string>
   <string name="morphe_ghost_play_history_limit_500">amavidiyo ayi-500</string>
   <string name="morphe_ghost_play_history_limit_2000">amavidiyo ayi-2,000</string>

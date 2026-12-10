@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Ocultar</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Rolagem automática do feed</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Os feeds exibem um botão de reprodução que rola o feed lentamente. Tocar no feed interrompe a rolagem</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Os feeds mostram um botão de reprodução que rola o feed lentamente. Com a opção Ocultar botões de navegação, os celulares mostram o botão na barra de navegação. Tocar no feed pausa a rolagem</string>
   <string name="morphe_feed_auto_scroll_summary_off">Os feeds não exibem um botão de reprodução</string>
   <string name="morphe_feed_auto_scroll_speed_title">Velocidade da rolagem automática</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Lento</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Rápido</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Muito rápido</string>
   <string name="morphe_feed_auto_scroll_start">Iniciar rolagem automática</string>
-  <string name="morphe_feed_auto_scroll_stop">Parar rolagem automática</string>
+  <string name="morphe_feed_auto_scroll_pause">Pausar rolagem automática</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Encaixe de rolagem no feed</string>
   <string name="morphe_snap_feed_scroll_summary_on">Cada deslize rápido vai para o topo do post seguinte ou anterior. Arrastes lentos rolam como de costume.</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Respostas (comentários principais permanecem abertos)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Respostas de respostas (respostas diretas permanecem abertas)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Ocultar avatares de usuário nos comentários</string>
+  <string name="morphe_hide_comment_avatars_summary">Oculta o avatar ao lado dos nomes dos autores dos comentários</string>
   <string name="morphe_hide_comment_community_badges_title">Ocultar emblemas da comunidade nos comentários</string>
   <string name="morphe_hide_comment_community_badges_summary">Oculta o emblema de conquista da comunidade ao lado dos nomes dos autores dos comentários</string>
   <string name="morphe_hide_comment_user_flairs_title">Ocultar flairs de usuário nos comentários</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Botão de perfil na barra superior</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Você foi removido da barra de navegação. Toque no ícone de perfil na barra superior para abri-lo</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Remove Você da barra de navegação e o exibe como um ícone na barra superior</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Rolar</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Rolagem automática do feed (reproduzir/pausar)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Chat</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (atalho)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Ou cole um link personalizado do feed</string>
@@ -682,7 +686,7 @@ Para usar uma versão mais antiga, você deve &lt;b&gt;desinstalar&lt;/b&gt; o R
   <string name="morphe_filters_saved">Atualize o feed para aplicar as alterações</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">ex: deixar a barra inferior transparente, impedir a reprodução automática de vídeos</string>
-  <string name="morphe_settings_assistant_offtopic_note">Eu só encontro configurações para personalizar e modificar o app %1$s. Tente algo como \"ocultar posts promovidos\" ou \"tornar a barra transparente\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Eu só encontro configurações para personalizar e moddar o app %s. Tente algo como \"ocultar posts promovidos\" ou \"tornar a barra transparente\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Abre um editor: arraste os botões para reordenar, toque em Remover para ocultar um, use Adicionar para trazer de volta a Busca, Chat, Criar ou Caixa de Entrada, ou adicione um atalho de comunidade. Reinicie o Reddit após salvar.</string>
   <string name="morphe_finer_text_size_ai_hint">Abre o controle deslizante de tamanho de texto do Reddit com etapas mais precisas de 85% a 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Modo escuro</string>

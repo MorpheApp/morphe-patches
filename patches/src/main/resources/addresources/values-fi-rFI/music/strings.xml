@@ -241,20 +241,21 @@ Crossfaden keskeyttäminen musiikkivideon katsomiseksi voi jättää jotkin vide
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Tauota, kun mykistetty</string>
   <string name="morphe_music_pause_when_muted_summary">Tauottaa toiston, kun järjestelmän äänenvoimakkuus on mykistetty, ja jatkaa sitä, kun äänenvoimakkuutta nostetaan</string>
-  <!-- interaction.sonos.sonosCastPatch -->
-  <string name="morphe_music_sonos_cast_title">Sonos Cast</string>
-  <string name="morphe_music_sonos_cast_summary">Cast-painikkeella voidaan suoratoistaa sisältöä myös Sonosiin ja muihin Wi-Fi-verkkosi UPnP-kaiuttimiin</string>
-  <string name="morphe_music_sonos_cast_sheet_title">Yhdistä laitteeseen</string>
-  <string name="morphe_music_sonos_cast_searching">Etsitään Wi-Fi-verkkosi kaiuttimia…</string>
-  <string name="morphe_music_sonos_cast_choose_speaker">Valitse Wi-Fi-verkkosi kaiutin</string>
-  <string name="morphe_music_sonos_cast_casting_to">Lähetetään kohteeseen %s</string>
-  <string name="morphe_music_sonos_cast_connected">Yhdistetty</string>
-  <string name="morphe_music_sonos_cast_disconnect">Katkaise yhteys</string>
-  <string name="morphe_music_sonos_cast_speakers_header">Kaiuttimet Wi-Fi-verkossa</string>
-  <string name="morphe_music_sonos_cast_active">Aktiivinen</string>
-  <string name="morphe_music_sonos_cast_google_cast">Google Cast</string>
-  <string name="morphe_music_sonos_cast_google_cast_summary">Chromecast-, Nest- ja Google TV -laitteet</string>
-  <string name="morphe_music_sonos_cast_connection_failed">Yhteyttä ei voitu muodostaa kohteeseen %s</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">Striimaus</string>
+  <string name="morphe_music_casting_summary">Cast-painikkeella voit myös lähettää sisältöä ilman mainoksia Cast-laitteisiin sekä suoratoistaa musiikkia Sonos- ja muihin UPnP-kaiuttimiin Wi-Fi-verkossasi</string>
+  <string name="morphe_music_casting_sheet_title">Yhdistä laitteeseen</string>
+  <string name="morphe_music_casting_searching">Etsitään kaiuttimia Wi-Fi-verkostasi…</string>
+  <string name="morphe_music_casting_choose_speaker">Valitse kaiutin Wi-Fi-verkostasi</string>
+  <string name="morphe_music_casting_to">Lähetetään kohteeseen %s</string>
+  <string name="morphe_music_casting_connected">Yhdistetty</string>
+  <string name="morphe_music_casting_disconnect">Katkaise yhteys</string>
+  <string name="morphe_music_casting_speakers_header">Wi-Fi-kaiuttimet</string>
+  <string name="morphe_music_casting_active">Aktiivinen</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">Chromecast-, Nest- ja Google TV -laitteet</string>
+  <string name="morphe_music_casting_cast_device">Cast-laite, ei mainoksia</string>
+  <string name="morphe_music_casting_connection_failed">Yhteyden muodostaminen kohteeseen %s epäonnistui</string>
   <!-- video.speed.playbackSpeedPatch -->
   <string name="morphe_music_playback_speed_title">Toistonopeus</string>
   <string name="morphe_music_playback_speed_summary">Nopeus, jota käytetään kaikille kappaleille. 100 %:n kohdalla käytetään sovelluksen nopeutta, kuten podcastin toistonopeutta.</string>
@@ -611,7 +612,9 @@ Tietokanta on lisensoitu ODC Open Database License (ODbL) -lisenssillä. xoundby
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Näyttää silmukassa pyörivän Canvas-videon soittimen taustana. Käyttää Spotify-tokeniasi, samoin kuin Spotifyn sanoitukset.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music -kansikuva&lt;/b&gt;&lt;br&gt;Näyttää animoidun albumikannen soittimen kansikuvan päällä.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music -videopätkät&lt;/b&gt;&lt;br&gt;Näyttää silmukassa pyörivän videopätkän soittimen taustana. Tiliä ei tarvita, mutta Yandex Music ei ole saatavilla kaikissa maissa.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ensisijainen kansikuva&lt;/b&gt;&lt;br&gt;Jos useampi on käytössä, ensisijaista kansikuvaa käytetään, kun kappaleella on sellainen. Animoitua kansikuvaa ei näytetä, kun soitin näyttää videota.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vastuuvapauslauseke&lt;/b&gt;&lt;br&gt;Spotify Canvas käyttää epävirallista Spotify-rajapintaa Spotify-tililläsi. Käytä sitä varovaisuudella.</string>
+  <string name="morphe_music_glass_action_buttons_title">Lasimaiset toimintopainikkeet</string>
+  <string name="morphe_music_glass_action_buttons_summary">Näyttää soittimen toimintopainikkeet, kuten tykkää ja jaa, lasimaisella tyylillä, jotta ne pysyvät luettavina animoidun kansikuvan päällä</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Näyttää toistuvan Canvas-videon soittimen taustana. Käyttää Spotify-tokeniasi, samalla tavalla kuin Spotifyn sanoitukset.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music -kansikuva&lt;/b&gt;&lt;br&gt;Näyttää animoidun albuminkansikuvan soittimen kansikuvan päällä.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music -videopätkät&lt;/b&gt;&lt;br&gt;Näyttää toistuvan videopätkän soittimen taustana. Tiliä ei tarvita, mutta Yandex Music ei ole saatavilla kaikissa maissa.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ensisijainen kansikuva&lt;/b&gt;&lt;br&gt;Jos useampi on käytössä, ensisijainen kansikuva käytetään, kun kappaleella on sellainen. Animoitua kansikuvaa ei näytetä, kun soitin näyttää videota.&lt;br&gt;&lt;br&gt;&lt;b&gt;Lasimaiset toimintopainikkeet&lt;/b&gt;&lt;br&gt;Piirtää soittimen toimintopainikkeet, kuten tykkää ja jaa, lasikapseleina. Toimii animoidun kansikuvan kanssa tai ilman sitä.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vastuuvapauslauseke&lt;/b&gt;&lt;br&gt;Spotify Canvas käyttää epävirallista Spotify-rajapintaa Spotify-tililläsi. Käytä sitä varovasti.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Sanoituksia ei ole saatavilla tämän laitetyypin tiedostolle.</string>
   <string name="morphe_music_lyrics_enabled_title">Käytä kolmannen osapuolen lyriikoita</string>
@@ -869,7 +872,7 @@ Vaaditut evästeet: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_share_story_loading">Luodaan tarinaa…</string>
   <string name="morphe_music_lyrics_share_story_failed">Tarinan luominen epäonnistui</string>
   <string name="morphe_music_lyrics_story_source_lyrics">Sanoitusten kuvitus</string>
-  <string name="morphe_music_lyrics_share_source_line">Luotu kohteesta %1$s</string>
+  <string name="morphe_music_lyrics_share_source_line">Luotu kohteesta %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">Tekoälyn luoma</string>
   <string name="morphe_music_lyrics_share_custom_color">Oma väri</string>
   <string name="morphe_music_lyrics_share_text_color">Sanoitusten tekstin väri</string>
@@ -946,7 +949,7 @@ Vaaditut evästeet: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Sanoitusten mukautettu taustakuva tallennettu</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Erillinen paneeli ja koko näyttö</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Käytä eri taustatyylejä sanoituspaneelissa ja koko näytöllä</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Käytä eri tekstivärejä sanoituspaneelissa ja koko näytöllä</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Käytä eri tekstikokoa ja -väriä sanoituspaneelissa ja koko näytön tilassa</string>
   <string name="morphe_music_lyrics_surface_panel">Paneeli</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Koko näyttö</string>
   <string name="morphe_music_lyrics_surface_pair_summary">Paneeli: %1$s · Koko näyttö: %2$s</string>
@@ -955,8 +958,6 @@ Vaaditut evästeet: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dynaaminen (staattinen)</string>
   <string name="morphe_music_lyrics_panel_bg_off"> pois päältä (sovelluksen oletus)</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both">Koko näyttö &amp; paneeli</string>
-  <string name="morphe_music_lyrics_text_color_title">Sanoitusten tekstin väri</string>
-  <string name="morphe_music_lyrics_text_color_summary">Muokkaa sanoitusten tekstin väriä paneelille ja koko näytölle</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Tekstin väri</string>
   <string name="morphe_music_lyrics_text_color_auto">Albumin väri</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Meripihka</string>
@@ -966,28 +967,13 @@ Vaaditut evästeet: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_text_color_preset_5">Laventeli</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Lämmin valkoinen</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Musta</string>
+  <string name="morphe_music_lyrics_duet_palette">Muokkaa duettin värejä</string>
   <string name="morphe_music_lyrics_duet_colors_title">Duet-vokaalivärit</string>
-  <string name="morphe_music_lyrics_duet_colors_summary">Värikoodaa laulajat duettiradoilla (v1, v2, v3+ ja yhdessä-rivit)</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_title">Värikoodaa duetin laulajat</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_summary">Koskee vain kappaleita, joissa on useita laulajia, jotta sooloraidat säilyttävät normaalit värit</string>
-  <string name="morphe_music_lyrics_duet_off">Pois</string>
-  <string name="morphe_music_lyrics_duet_on">Päällä</string>
-  <string name="morphe_music_lyrics_duet_role_label">Laulaja</string>
-  <string name="morphe_music_lyrics_duet_color_label">Väri</string>
-  <string name="morphe_music_lyrics_duet_role_v1">Laulaja 1 (v1)</string>
-  <string name="morphe_music_lyrics_duet_role_v2">Laulaja 2 (v2)</string>
-  <string name="morphe_music_lyrics_duet_role_v3">Laulaja 3+ (v3+)</string>
-  <string name="morphe_music_lyrics_duet_role_group">Yhdessä (v1000)</string>
-  <string name="morphe_music_lyrics_duet_preview_v1">Ensimmäinen laulaja päävokaaleissa</string>
-  <string name="morphe_music_lyrics_duet_preview_v2">Toinen laulaja vastaa</string>
-  <string name="morphe_music_lyrics_duet_preview_v3">Kolmannen laulajan harmonialaulun linja</string>
-  <string name="morphe_music_lyrics_duet_preview_group">Kaikki laulavat yhdessä</string>
-  <string name="morphe_music_lyrics_duet_swap">Vaihda duettilaulajien värejä</string>
-  <string name="morphe_music_lyrics_duet_swapped">Laulajan 1 ja laulajan 2 värit vaihdettu</string>
-  <string name="morphe_music_lyrics_duet_restored">Palautettu laulajien oletusjärjestys</string>
   <string name="morphe_music_lyrics_preview_line_active">Nykyinen sanoitusrivi</string>
   <string name="morphe_music_lyrics_preview_line_translation">Käännetty tai toissijainen rivi</string>
   <string name="morphe_music_lyrics_preview_line_next">Seuraava sanoitusrivi</string>
+  <string name="morphe_music_lyrics_preview_line_background">Taustalaulu</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">Käännetty taustarivi tai toissijainen rivi</string>
   <string name="morphe_music_lyrics_mediasession_title">Näytä MediaSession-lyriikat lukitusnäytöllä</string>
   <string name="morphe_music_lyrics_mediasession_summary">Näyttää nykyisen rivin lukitusnäytöllä, Android Autossa ja Bluetoothissa</string>
   <string name="morphe_music_lyrics_miniplayer_title">Näytä minisoittimen lyriikat</string>
@@ -1031,6 +1017,8 @@ Koskee molempia rajoja. Arvolla 1,75 neljä täyslevyistä merkkiä lasketaan se
   <string name="morphe_music_lyrics_mini_next_offset_ms_title">Minisoittimen ja MediaSessionin ajoitusoffset</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Siirtää aikaa, jolloin seuraava rivi näytetään Miniplayerissa ja MediaSessionissa. Käytä negatiivista arvoa, jos rivit ilmestyvät myöhässä, esimerkiksi lukitusnäytöllä</string>
   <string name="morphe_settings_music_lyrics_metadata_title">Suodattimet</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">Käytä LiteRT-LM-samankaltaisuussuodatinta</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">Poistaa myös rivit ja otsikkokoristelut, jotka vastaavat tallentamiasi suodattimia, käyttämällä ladattua laitteen omaa embedding-mallia. Vain erisnimet ja stop-sanat suojaavat tekstiä. Edellyttää AI-hakumallia; ei voida ottaa käyttöön ennen sen lataamista.</string>
   <string name="morphe_music_lyrics_custom_regex_title">Metadatan säännöllinen lauseke</string>
   <string name="morphe_music_lyrics_custom_regex_summary">Säännöllinen lauseke, jota sovelletaan kappaleiden nimiin, artisteihin ja albumeihin ennen sanoitusten hakua ja arvioitaessa, vastaavatko kaksi kappaleen nimeä toisiaan. Jätä tyhjäksi poistaaksesi molemmat käytöstä. Oletusarvo poistaa yleisiä turhia lisäyksiä, kuten \"Official Video\", \"Remaster\", \"【插曲】\" ja \"- Topic\"</string>
   <string name="morphe_music_lyrics_text_filter_title">Lyriikoiden suodatuksen säännöllinen lauseke</string>
@@ -1043,8 +1031,9 @@ Koskee molempia rajoja. Arvolla 1,75 neljä täyslevyistä merkkiä lasketaan se
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Poistaa pisteet, pilkut, kaksoispisteet ja puolipisteet lyriikkarivien lopusta. Kysymysmerkit, huutomerkit, kolme pistettä, lainausmerkit ja sulkeet säilytetään</string>
   <string name="morphe_music_lyrics_han_form_title">Kiinalaisen kirjoitusmuodon muunnos</string>
   <string name="morphe_music_lyrics_han_form_summary">Kun käytössä, seuraa käännöksen kohdekieltä muuntaakseen sanoitukset yksinkertaistetun ja perinteisen kirjoitusasun välillä</string>
-  <string name="morphe_music_lyrics_text_size_title">Tekstin koko</string>
-  <string name="morphe_music_lyrics_text_size_summary">Sanoitusten tekstin koko</string>
+  <string name="morphe_music_lyrics_text_size_title">Tekstin koko ja väri</string>
+  <string name="morphe_music_lyrics_text_size_summary">Sanoitustekstin koko ja väri</string>
+  <string name="morphe_music_lyrics_text_size_section_label">Tekstin koko</string>
   <string name="morphe_music_lyrics_offset_ms_title">Globaali ajoitussiirtymä</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Synkronoidut lyriikat seuraavat toistoa. Jos ne erkanevat, säädä ajoituksen siirtymää. Siirrä synkronoituja lyriikoita eteen- tai taaksepäin. Käytä positiivista arvoa, jos lyriikat ovat kappaletta edellä</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Pyyhkäise vaakasuoraan asettaaksesi tilapäisen siirtymän
@@ -1128,11 +1117,12 @@ Laulutekstit tulevat kolmannen osapuolen palveluista, jotka eivät ole Morphen a
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Paikkamerkit: {task}, {language}, {title}, {artist}, {count}, {lines}. Tuntemattomat jätetään sellaisinaan</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Asetukset tallennettu, mutta tekoälyn päätepiste ei ole vielä käytettävissä</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Asetukset tallennettu</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Tallennettu paikkaan %1$s</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Tallennettu paikkaan %s</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Asetukset nollattiin</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Perus-URL-osoitteen on alettava http:// tai https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Asetukset ovat puutteellisia tai provider hylkäsi ne</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">Tarkistetaan yhteyttä…</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Gemini Nano ei ole asennettu tai se ei ole käytettävissä tällä laitteella</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: Yhdistetty! (%2$s)</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">Yhteys epäonnistui: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">Testaa yhteys</string>
@@ -1218,7 +1208,7 @@ Crossfaden aktivoiminen muuttaa nämä asetukset puolestasi. Sovellus käynnisty
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">Älykäs voimakkuuden hallinta</string>
   <string name="morphe_music_smart_loudness_ai_hint">Tasoittaa kappaleiden voimakkuutta hiljaisten ja kovien kappaleiden välillä soittimen valikosta</string>
-  <string name="morphe_music_smart_loudness_summary">Lisää soittimen valikkoon älykkään voimakkuuden hallinnan voimakkuustavoitteen muuttamiseksi. Ei vaikuta Sonos-kaiuttimeen suoratoistettaessa tai jos voimakkuuden normalisointi on poistettu käytöstä</string>
+  <string name="morphe_music_smart_loudness_summary">Lisää soittimen valikkoon älykkään voimakkuuden säädön, jolla voi muuttaa tavoitevoimakkuutta. Ei vaikuta striimattaessa kaiuttimelle tai kun voimakkuuden normalisointi on poistettu käytöstä</string>
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">Voimakkuustavoite</string>

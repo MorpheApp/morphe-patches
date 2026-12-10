@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Veşêre</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Xwe-scrollkirina feedê</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Feed buttonekî playê nîşan didin ku feedê hêdî hêdî scroll dike. Ger tu feedê bigirî, scrollkirin disekine</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Feed buttonekî lîstana nîşan didin ku feedê hêdî hêdî li jor û jêr dibe. Bi \"Buttonên navîgasyonê veşêre\", telefon buttonê di şirîta navîgasyonê de nîşan didin. Girtina feedê scrollingê rawestîne</string>
   <string name="morphe_feed_auto_scroll_summary_off">Feed buttonekî playê nîşan nadin</string>
   <string name="morphe_feed_auto_scroll_speed_title">Leza xwe-scrollkirinê</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Hêdî</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Lez</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Gelek lez</string>
   <string name="morphe_feed_auto_scroll_start">Destpêkirina auto-scroll</string>
-  <string name="morphe_feed_auto_scroll_stop">Rawestandina auto-scroll</string>
+  <string name="morphe_feed_auto_scroll_pause">Auto-scroll rawestîne</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Skrêla feedê ya snap</string>
   <string name="morphe_snap_feed_scroll_summary_on">Her flick bi wekîyê diçe ser postê dê paşê an yê berê. Kishandinên hêdî wekî her carê diskrêlin</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Bersiv (şîroveyên sereke vekirî dimînin)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Bersivên bersivan (bersivên rasterast vekirî dimînin)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Avatarên bikaran di şîroveyan de veşêre</string>
+  <string name="morphe_hide_comment_avatars_summary">Avatarê li kêleka navên nivîskarên şîroveyan veşêre</string>
   <string name="morphe_hide_comment_community_badges_title">Nîşanên civakê di şînovan de veşêre</string>
   <string name="morphe_hide_comment_community_badges_summary">Nîşana destkeftên civakê ya li yanê navên nivîskarên şînovan veşêre</string>
   <string name="morphe_hide_comment_user_flairs_title">Flairên bikaran di şînovan de veşêre</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Bişka profîlê di bara jorîn de</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Tu ji barê navîgasyonê hat jêbirin. Ji bo vekirina wê li îkona profîlê di bara jorîn de bitikîne</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Tu ji barê navîgasyonê dijêbire û wekî îkonekê di bara jorîn de nîşan dide</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Scroll bike</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Auto-scroll-a feedê (lîstane/rawestîne)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Chat</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (kurtkirin)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">An jî linkeke feedê ya taybet bikele</string>
@@ -682,7 +686,7 @@ Ji bo bikaranîna versiyoneke kevin, divê hûn Reddit &lt;b&gt;jêderkeşin&lt;
   <string name="morphe_filters_saved">Ji bo sepandina guhertinan, feedê nû bike</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">mînak: şirîteya xwarê şefaf bike, autoplaykirina vîdyoyan rawestîne</string>
-  <string name="morphe_settings_assistant_offtopic_note">Ez tenê mîhengên ji bo kişandina û modkirina appa %1$s dibînim. Tشتek mîna \"postên pêşniyarkirî veşêre\" an \"barê şefaf bike\" biceribîne.</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ez tenê mîhengên ji bo kişandina û modkirina appa %s dibînim. Tiştekî wekî \"postên reklameyan veşêre\" an \"şirîta jêrîn şefaf bike\" biceribîne.</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Edîterekî vedike: bi kişandina bişkan rêzbike, li Remove bitikîne da ku yekê veşêre, Add bikar bîne da ku Search, Chat, Create yan Inbox bîne ve, an jî kurtbaşekî civatê zêde bike. Piştî savekirinê Reddit restart bike.</string>
   <string name="morphe_finer_text_size_ai_hint">Sliderê mezinahiya nivîsê yê Reddit vedike bi gavên hîn hûrtir ji 85% heta 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Moda tarî</string>

@@ -500,9 +500,6 @@ Ili kurekebisha hili, washa 'Ghushi mkondo wa video' na ubadilishe 'Mteja chaguo
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Imerejewa zaidi</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Washa picha ndogo za seekbar</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Huonyesha picha ndogo ya video unapovuta seekbar</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Washa seekbar nyororo</string>
-  <string name="morphe_smooth_seekbar_summary">Maendeleo ya seekbar husogea mfululizo wakati video inacheza, badala ya kuruka mara moja kwa sekunde</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Kanda</string>
   <string name="morphe_swipe_seek_category_title">Kutafuta</string>
@@ -643,6 +640,13 @@ Ili kurekebisha hili, washa 'Ghushi mkondo wa video' na ubadilishe 'Mteja chaguo
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Inaonyesha Usajili kwenye upau wa urambazaji, ikiwa YouTube itaihamishia kwenye kichupo cha juu ya Nyumbani</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Ficha kitufe cha Nyumbani</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Ficha kitufe cha Wewe</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Hii huficha kitufe cha 'Wewe', ambacho hutumiwa kufikia Mipangilio.
+
+Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia:
+• Urambazaji → Upau wa urambazaji → Onyesha kitufe cha Mipangilio
+• Urambazaji → Zana za juu → Onyesha kitufe cha Mipangilio"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Hii huficha kabisa chapa ya urambazaji, ikiwa ni pamoja na tabo ya 'Wewe'.
 
 Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia Urambazaji → Choombo cha zana → Onyesha kitufe cha Mipangilio"</string>
@@ -757,8 +761,8 @@ Ili kufikia Mipangilio, wezesha kitufe cha Mipangilio kupitia Urambazaji → Cho
   <string name="morphe_community_captions_unknown_author">Mtafsiri hajulikani</string>
   <string name="morphe_community_captions_verified">Imethibitishwa</string>
   <string name="morphe_community_captions_unverified">Haijathibitishwa</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Imechaguliwa · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Imechaguliwa · %s</string>
   <string name="morphe_community_captions_no_video">Washa maelezo ya jamii na ufungue video kwenye kinawiri cha kutazama.</string>
   <string name="morphe_community_captions_no_tracks">Hakuna nyimbo za NekoCap zinazopatikana bado. Subiri ugunduzi na ujaribu tena.</string>
   <string name="morphe_community_captions_off">Zima NekoCap</string>
@@ -919,7 +923,7 @@ Nakala ya maandishi lazima ipatikane. SRT na WebVTT hutumia alama za muda zinazo
   <string name="morphe_copy_transcript_timestamps_summary">Kila mstari wa nakala ya maandishi iliyonakiliwa huanza na muda wake</string>
   <string name="morphe_copy_transcript_chapters_title">Jumuisha sura</string>
   <string name="morphe_copy_transcript_chapters_summary">Nakala ya maandishi iliyanakiliwa ina kichwa cha kila sura kabla ya mistari yake</string>
-  <string name="morphe_copy_transcript_chapter_number">Sura ya %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Sura ya %s</string>
   <string name="morphe_copy_transcript_language_title">Lugha</string>
   <string name="morphe_copy_transcript_auto_generated">%s (imeundwa kiotomatiki)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Zima kugusa mara mbili ili kupenda</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Zima kutelezesha kwa mlalo</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Zima kutelezesha kwenda juu na chini</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Ficha lebo za kitufe cha kitendo</string>
   <string name="morphe_hide_shorts_ai_button_title">Ficha kitufe cha AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Ficha lebo ya \'Imeongezewa sauti kiotomatiki\'</string>
@@ -1727,6 +1732,12 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <string name="morphe_niconico_comments_display_area_summary">Kiasi cha kicheza video, kuanzia juu, ambacho maoni yanatumia. Thamani ndogo huacha sehemu ya chini ya video ikiwa wazi</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Onyesha kwenye Premieres zilizomalizika</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Rudia soga ya Premieres zilizokwisha</string>
+  <string name="morphe_niconico_comments_filter_title">Chujio cha maoni</string>
+  <string name="morphe_niconico_comments_filter_all">Maoni yote</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Emoji pekee</string>
+  <string name="morphe_niconico_comments_filter_text_only">Maandishi pekee</string>
+  <string name="morphe_niconico_comments_font_color_title">Rangi ya maandishi ya maoni</string>
+  <string name="morphe_niconico_comments_font_color_summary">Weka rangi ya hex ya maoni ya kawaida</string>
   <string name="morphe_niconico_comments_font_size_title">Ukubwa wa herufi za maoni</string>
   <string name="morphe_niconico_comments_font_size_summary">Ukubwa wa maandishi ya maoni (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Ficha maoni ambayo yangepingana</string>
@@ -1758,6 +1769,9 @@ Ili kuonyesha menyu ya 'Audio Track', badilisha 'Spoof video streams' kuwa mteja
   <string name="morphe_niconico_comments_timed_comments_summary">Kwenye video zisizo na soga, maoni ya juu yenye muda kama 1:23 huonyeshwa wakati huo</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Onyesha maoni ya muda na urudishaji wa soga</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Katika marudio ya mitiririko ya moja kwa moja na Premieres, maoni ya muda pia huonyeshwa pamoja na soga</string>
+  <string name="morphe_niconico_comments_translate_title">Tafsiri maoni</string>
+  <string name="morphe_niconico_comments_translate_summary">Hutafsiri maoni ya lugha za kigeni kabla ya kuyaonyesha kwenye skrini</string>
+  <string name="morphe_niconico_comments_translation_title">Tafsiri</string>
   <string name="morphe_niconico_comments_travel_duration_title">Muda wa kusafiri</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Sekunde ngapi maoni yanachukua kuvuka skrini. Thamani ndogo husonga haraka zaidi</string>
   <string name="morphe_niconico_comments_video_types_title">Aina za video</string>
@@ -2125,7 +2139,7 @@ Orodha hii hupakuliwa kutoka GitHub na video huchujwa kwenye kifaa chako"</strin
   <string name="morphe_ghost_play_history_limit_title">Kikomo cha historia ya Ghost ya ndani</string>
   <string name="morphe_ghost_play_history_limit_summary">Idadi ya juu ya video zinazohifadhiwa kwenye kifaa (ingizo za zamani huondolewa kiotomatiki)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">Video %1$s · %2$s zimehifadhiwa (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Hakuna video zilizohifadhiwa</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Hakuna video zilizohifadhiwa</string>
   <string name="morphe_ghost_play_history_limit_100">video 100</string>
   <string name="morphe_ghost_play_history_limit_500">video 500</string>
   <string name="morphe_ghost_play_history_limit_2000">video 2,000</string>

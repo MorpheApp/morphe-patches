@@ -33,22 +33,25 @@ public final class ProcessingProviders {
     public static final String ICU = "icu";
     public static final String OPENAI_COMPATIBLE = "openai_compatible";
     public static final String DEEPL = "deepl";
+    /** On-device Gemini Nano through Android ML Kit. Used only when the model is installed. */
+    public static final String GEMINI_NANO = "gemini_nano";
 
     /** Brand names, kept out of the string resources so no translation can restate them. */
     public static final String EMBEDDED_LABEL = "Embedded";
     public static final String GOOGLE_LABEL = "Google Translate";
     public static final String OPENAI_COMPATIBLE_LABEL = "OpenAI Compatible";
     public static final String DEEPL_LABEL = "DeepL";
+    public static final String GEMINI_NANO_LABEL = "Gemini Nano (On-device)";
 
     public static final List<String> TRANSLATION_ORDER =
-            List.of(EMBEDDED, GOOGLE, OPENAI_COMPATIBLE, DEEPL);
+            List.of(EMBEDDED, GOOGLE, OPENAI_COMPATIBLE, DEEPL, GEMINI_NANO);
     public static final List<String> ROMANIZATION_ORDER =
-            List.of(EMBEDDED, GOOGLE, LOCAL, RIME, ICU, OPENAI_COMPATIBLE);
+            List.of(EMBEDDED, GOOGLE, LOCAL, RIME, ICU, OPENAI_COMPATIBLE, GEMINI_NANO);
 
     public static final String DEFAULT_TRANSLATION_ORDER =
-            "embedded,google,-openai_compatible,-deepl";
+            "embedded,google,-openai_compatible,-deepl,-gemini_nano";
     public static final String DEFAULT_ROMANIZATION_ORDER =
-            "embedded,google,-local,-rime,icu,-openai_compatible";
+            "embedded,google,-local,-rime,icu,-openai_compatible,-gemini_nano";
     /** Endpoints offered by name, in the order they are listed. */
     public static final List<EndpointPreset> ENDPOINT_PRESETS = List.of(
             EndpointPreset.of("OpenAI", "https://api.openai.com/v1"),
@@ -105,6 +108,11 @@ public final class ProcessingProviders {
                     // Rime Wordlist fetches word lists; leave it off for stored lists that predate
                     // it rather than downloading data an upgrade did not ask for.
                     entries.add(afterLocal(entries), new ProviderEntry(id, false));
+                } else if (GEMINI_NANO.equals(id)) {
+                    // Gemini Nano needs a model installed by Android AICore; leave it off for
+                    // stored lists that predate it rather than relying on a model that may be
+                    // missing. The user opts in explicitly once it is available.
+                    entries.add(new ProviderEntry(id, false));
                 } else {
                     entries.add(new ProviderEntry(id, true));
                 }
@@ -168,10 +176,43 @@ public final class ProcessingProviders {
         return OPENAI_COMPATIBLE.equals(provider);
     }
 
+    /**
+     * The on-device provider is kept separate from {@link #isAi(String)} so callers that only
+     * handle cloud AI (notably ruby generation) do not pick it up by accident.
+     */
+    public static boolean isOnDevice(@Nullable String provider) {
+        return GEMINI_NANO.equals(provider);
+    }
+
+    /**
+     * Generates a reply with on-device Gemini Nano if it is installed. Null when it is missing
+     * or failed, so the caller can treat this provider as having answered nothing.
+     */
+    @Nullable
+    private static Result onDeviceMapLines(String prompt, List<String> lines) {
+        if (!OpenAIClient.fitsOneRequest(lines)) {
+            return null;
+        }
+        final String response = app.morphe.extension.assistant.LyricsGenerativeAiBridge.generate(
+                app.morphe.extension.shared.Utils.getContext(), prompt);
+        if (response == null) {
+            return null;
+        }
+        final String model = app.morphe.extension.assistant.LyricsGenerativeAiBridge.modelName();
+        if (OpenAIClient.skipsEveryLine(response, lines)) {
+            return new Result(null, model, true);
+        }
+        final List<String> mapped = OpenAIClient.mapResponse(response, lines);
+        return mapped == null ? null : new Result(mapped, model);
+    }
+
     /** Null when the provider cannot answer, so the caller can try the next one. */
     @Nullable
     public static Result mapLines(String provider, LyricsAiEndpointConfig.Endpoint config,
                                   String prompt, List<String> lines) {
+        if (GEMINI_NANO.equals(provider)) {
+            return onDeviceMapLines(prompt, lines);
+        }
         if (!OPENAI_COMPATIBLE.equals(provider)) {
             return null;
         }

@@ -500,9 +500,6 @@ Pentru a remedia, activează 'Falsifică fluxurile video' și schimbă 'clientul
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Cele mai redate</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Activează miniaturile barei de căutare</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Afișează o miniatură video în timpul glisării pe bara de căutare</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Activează bara de căutare fluidă</string>
-  <string name="morphe_smooth_seekbar_summary">Progresul barei de căutare se deplasează continuu în timp ce videoclipul este redat, în loc să sară o dată pe secundă</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Zone</string>
   <string name="morphe_swipe_seek_category_title">Căutare</string>
@@ -643,6 +640,13 @@ Pentru a remedia, activează 'Falsifică fluxurile video' și schimbă 'clientul
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Afișează Abonările în bara de navigare, dacă YouTube le mută într-un tab în partea superioară a paginii Home</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Ascunde butonul Home</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Ascunde butonul You</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Această opțiune ascunde butonul \"Tu\", care este utilizat pentru a accesa Setările.
+
+Pentru a accesa Setările, activați butonul de Setări prin:
+• Navigare $\rightarrow$ Bara de navigare $\rightarrow$ Afișează butonul Setări
+• Navigare $\rightarrow$ Bara de instrumente $\rightarrow$ Afișează butonul Setări"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Aceasta ascunde complet bara de navigare, inclusiv fila „Tu”.
 
 Pentru a accesa Setările, activați butonul de Setări prin Navigare → Bara de instrumente → Afișare buton Setări"</string>
@@ -757,8 +761,8 @@ Trebuie furnizate „Cookie-uri pentru subtitrări”"</string>
   <string name="morphe_community_captions_unknown_author">Traducător necunoscut</string>
   <string name="morphe_community_captions_verified">Verificat</string>
   <string name="morphe_community_captions_unverified">Neverificat</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Selectat · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Selectat · %s</string>
   <string name="morphe_community_captions_no_video">Activează subtitrările comunității și deschide un videoclip în playerul de vizionare.</string>
   <string name="morphe_community_captions_no_tracks">Nu sunt disponibile încă piste NekoCap. Așteaptă descoperirea acestora și încearcă din nou.</string>
   <string name="morphe_community_captions_off">Oprește NekoCap</string>
@@ -919,7 +923,7 @@ O transcriere trebuie să fie disponibilă. Formatele SRT și WebVTT utilizează
   <string name="morphe_copy_transcript_timestamps_summary">Fiecare linie a unei transcrieri copiate începe cu marcajul temporal</string>
   <string name="morphe_copy_transcript_chapters_title">Include capitolele</string>
   <string name="morphe_copy_transcript_chapters_summary">O transcriere copiată are titlul fiecărui capitol înainte de liniile sale</string>
-  <string name="morphe_copy_transcript_chapter_number">Capitolul %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Capitolul %s</string>
   <string name="morphe_copy_transcript_language_title">Limbă</string>
   <string name="morphe_copy_transcript_auto_generated">%s (generat automat)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Dezactivează dubla atingere pentru a aprecia</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Dezactivează glisarea orizontală</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Dezactivează glisarea verticală</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Ascunde etichetele butoanelor de acțiune</string>
   <string name="morphe_hide_shorts_ai_button_title">Ascunde butonul AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Ascunde eticheta \'Auto-dubbed\'</string>
@@ -1727,6 +1732,12 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_niconico_comments_display_area_summary">Cât din player, începând de sus, este utilizat pentru comentarii. Valorile mai mici mențin partea de jos a videoclipului liberă</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Afișează la Premiere-urile încheiate</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Redare chat pentru Premiere-uri care s-au încheiat</string>
+  <string name="morphe_niconico_comments_filter_title">Filtru comentarii</string>
+  <string name="morphe_niconico_comments_filter_all">Toate comentariile</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Doar emoji</string>
+  <string name="morphe_niconico_comments_filter_text_only">Doar text</string>
+  <string name="morphe_niconico_comments_font_color_title">Culoarea fontului comentariilor</string>
+  <string name="morphe_niconico_comments_font_color_summary">Setați culoarea hex a comentariilor obișnuite</string>
   <string name="morphe_niconico_comments_font_size_title">Dimensiunea fontului comentariilor</string>
   <string name="morphe_niconico_comments_font_size_summary">Dimensiunea textului comentariilor (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Ascunde comentariile care s-ar suprapune</string>
@@ -1758,6 +1769,9 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_niconico_comments_timed_comments_summary">La videoclipurile fără chat, comentariile de top care conțin o oră, cum ar fi 1:23, sunt afișate la acel moment</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Afișează comentariile temporizate cu redarea chat-ului</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">La redările fluxurilor live și Premiere-uri, comentariile temporizate sunt afișate împreună cu chat-ul</string>
+  <string name="morphe_niconico_comments_translate_title">Traducere comentarii</string>
+  <string name="morphe_niconico_comments_translate_summary">Traduce comentariile în limbi străine înainte de a le afișa pe ecran</string>
+  <string name="morphe_niconico_comments_translation_title">Traducere</string>
   <string name="morphe_niconico_comments_travel_duration_title">Durata tranzitului</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Câte secunde durează ca comentariile să traverseze ecranul. Valorile mai mici se deplasează mai rapid</string>
   <string name="morphe_niconico_comments_video_types_title">Tipuri de videoclipuri</string>
@@ -2125,7 +2139,7 @@ Lista este descărcată de pe GitHub și videoclipurile sunt filtrate pe dispozi
   <string name="morphe_ghost_play_history_limit_title">Limita istoricului Ghost local</string>
   <string name="morphe_ghost_play_history_limit_summary">Numărul maxim de videoclipuri păstrate pe dispozitiv (intrările cele mai vechi sunt eliminate automat)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s videoclipuri salvate (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Nu sunt salvate videoclipuri</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Nu există videoclipuri salvate</string>
   <string name="morphe_ghost_play_history_limit_100">100 de videoclipuri</string>
   <string name="morphe_ghost_play_history_limit_500">500 de videoclipuri</string>
   <string name="morphe_ghost_play_history_limit_2000">2.000 de videoclipuri</string>

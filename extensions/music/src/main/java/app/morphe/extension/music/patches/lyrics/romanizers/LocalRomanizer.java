@@ -52,7 +52,13 @@ public final class LocalRomanizer {
     /** Null when nothing here applies, which tells the caller to leave the lyrics alone. */
     @Nullable
     public static Result romanize(List<String> lines) {
-        return romanize(lines, false);
+        return romanizeTrack(lines, false, null);
+    }
+
+    /** The same reading, with background lines classified on their own in a mixed-language song. */
+    @Nullable
+    public static Result romanize(List<String> lines, @Nullable boolean[] background) {
+        return romanizeTrack(lines, false, background);
     }
 
     /**
@@ -62,7 +68,7 @@ public final class LocalRomanizer {
      */
     @Nullable
     public static Result romanizeRime(List<String> lines) {
-        return romanize(lines, true);
+        return romanizeTrack(lines, true, null);
     }
 
     /**
@@ -140,7 +146,8 @@ public final class LocalRomanizer {
     }
 
     @Nullable
-    private static Result romanize(List<String> lines, boolean rime) {
+    private static Result romanizeTrack(List<String> lines, boolean rime,
+                                        @Nullable boolean[] background) {
         if (lines == null || lines.isEmpty()) return null;
         final Script songScript = ScriptDetector.detect(lines);
         if (songScript == Script.OTHER) return null;
@@ -149,9 +156,13 @@ public final class LocalRomanizer {
         String dictionary = null;
         List<String> result = new ArrayList<>(lines.size());
 
-        for (String line : lines) {
+        for (int i = 0; i < lines.size(); i++) {
+            final String line = lines.get(i);
             Script lineScript = ScriptDetector.detect(line);
-            if (!rime && songScript == Script.JAPANESE && lineScript == Script.HAN) {
+            final boolean backgroundLine = background != null
+                    && i < background.length && background[i];
+            if (!rime && !backgroundLine
+                    && songScript == Script.JAPANESE && lineScript == Script.HAN) {
                 lineScript = Script.JAPANESE;
             }
             final Read read = readAs(line, lineScript, rime);
@@ -186,9 +197,12 @@ public final class LocalRomanizer {
 
         for (int i = 0; i < lines.size(); i++) {
             final LyricsLine line = lines.get(i);
-            // Kana marks a line Japanese; a pure-kanji line inside a Japanese song is Japanese too.
+            // Kana marks a line Japanese; a pure-kanji sung line inside a Japanese song is Japanese too.
+            // Background lines in another language keep their own script; a Chinese BG vocal in a
+            // Japanese song must not inherit Japanese readings merely because the song is Japanese.
             Script script = ScriptDetector.detect(line.text());
-            if (!rime && songScript == Script.JAPANESE && script == Script.HAN) {
+            if (!rime && !line.isBG()
+                    && songScript == Script.JAPANESE && script == Script.HAN) {
                 script = Script.JAPANESE;
             }
             List<Word> read = null;

@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Elrejtés</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Hírfolyam automatikus görgetése</string>
-  <string name="morphe_feed_auto_scroll_summary_on">A hírfolyamoknál megjelenik egy lejátszási gomb, amely lassú görgetést indít a hírfolyamban. A hírfolyam érintése leállítja a görgetést</string>
+  <string name="morphe_feed_auto_scroll_summary_on">A hírfolyamok egy lejátszási gombot mutatnak, amely lassú görgetéssel halad a hírfolyamon. A \"Navigációs gombok elrejtése\" beállítás mellett a telefonok a navigációs sávban jelenítik a gombot. A hírfolyam érintése szünetelteti a görgetést</string>
   <string name="morphe_feed_auto_scroll_summary_off">A hírfolyamoknál nem jelenik meg lejátszási gomb</string>
   <string name="morphe_feed_auto_scroll_speed_title">Automatikus görgetési sebesség</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Lassan</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Gyors</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Nagyon gyors</string>
   <string name="morphe_feed_auto_scroll_start">Automatikusan görgetésindítás</string>
-  <string name="morphe_feed_auto_scroll_stop">Automatikusan görgetésleállítás</string>
+  <string name="morphe_feed_auto_scroll_pause">Auto-görgetés szüneteltetése</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Ruhás feed görgetés</string>
   <string name="morphe_snap_feed_scroll_summary_on">Minden csúsztatás egyből a következő vagy az előző bejegyzés tetejére ugrik. A lassú húzás szokásos módon görgeti a tartalmat</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Válaszok (a főbb kommentek nyitva maradnak)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Válaszok a válaszokra (a közvetlen válaszok nyitva maradnak)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Felhasználói avatarok elrejtése a kommentekben</string>
+  <string name="morphe_hide_comment_avatars_summary">Elrejti az avatarokat a komment szerzők nevei mellett</string>
   <string name="morphe_hide_comment_community_badges_title">Közösségi jelvények elrejtése a kommentekben</string>
   <string name="morphe_hide_comment_community_badges_summary">Elrejti a közösségi eredményjelvényt a komment szerzők neve mellett</string>
   <string name="morphe_hide_comment_user_flairs_title">Felhasználói jelzések elrejtése a kommentekben</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Profil gomb a felső sávban</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">A Te fül eltávolítva lett a navigációs sávból. Koppints a felső sávban lévő profil ikonra a megnyitáshoz</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Eltávolítja a Te fület a navigációs sávból, és ikonként jeleníti meg a felső sávban</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Görgetés</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Hírfolyam auto-görgetése (lejátszás/szüneteltetés)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Chat</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Csevegés (parancsikon)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Vagy illessz be egy egyedi feed hivatkozást</string>
@@ -682,7 +686,7 @@ A régebbi verzió használatához &lt;b&gt;törölnie&lt;/b&gt; kell a Redditet
   <string name="morphe_filters_saved">Frissítse a hírfolyamot a változtatások alkalmazásához</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">pl. tegye átlátszóvá az alsó sávot, állítsa le a videók automatikus lejátszását</string>
-  <string name="morphe_settings_assistant_offtopic_note">Csak olyan beállításokat találok, amelyekkel a %1$s alkalmazás testre szabható és módosítható. Próbálj ki olyasmit, mint a \"elrejtett szponzorált bejegyzések\" vagy a \"átlátszó sáv\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Csak olyan beállításokat találok, amelyekkel a %s alkalmazás testre szabható és módosítható. Próbálj ki olyasmit, mint a \"szpromoteált bejegyzések elrejtése\" vagy a \"sáv átlátszóvá tétele\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Megnyit egy szerkesztőt: húzza a gombokat az újrarendezéshez, koppintson a Törlésre egyre isrejtéshez, használja a Hozzáadás funkciót a Keresés, Csevegés, Létrehozás vagy Beérek sélyme visszaadásához, vagy adjon hozzá egy közösségi gyorsirányítót. A mentés után indítsa újra a Redditet.</string>
   <string name="morphe_finer_text_size_ai_hint">Megnyitja a Reddit szömexméret-csúszkóját finomabb lépésekkel 85% és 200% között.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Sötét mód</string>

@@ -499,9 +499,6 @@ Chcete-li to opravit, zapněte 'Spoof video streams' a změňte 'Default client'
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Nejvíce přehrávané</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Povolit miniatury na posuvníku</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Zobrazuje miniaturu videa při táhnutí posuvníku</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Povolit plynulý posuvník</string>
-  <string name="morphe_smooth_seekbar_summary">Průběh posuvníku se během přehrávání videa pohybuje plynule, namísto skoků jednou za sekundu</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Zóny</string>
   <string name="morphe_swipe_seek_category_title">Vyhledávání</string>
@@ -642,6 +639,13 @@ Chcete-li to opravit, zapněte 'Spoof video streams' a změňte 'Default client'
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Zobrazí Odběry v navigační liště, pokud YouTube přesune tuto sekci do karty v horní části Domovské stránky</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Skrýt tlačítko Domů</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Skrýt tlačítko Vy</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Tímto se skryje tlačítko „Vy“, které slouží k přístupu do Nastavení.
+
+Pro přístup do Nastavení povolte tlačítko Nastavení pomocí:
+• Navigace → Navigační lišta → Zobrazit tlačítko Nastavení
+• Navigace → Nástrojný panel → Zobrazit tlačítko Nastavení"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Zcela skryje navigační lištu, včetně záložky 'Vy'.
 
 Pro přístup k Nastavení povolte tlačítko Nastavení přes Navigace → Nástrojová lišta → Zobrazit tlačítko Nastavení"</string>
@@ -756,8 +760,8 @@ Pro přístup k Nastavení povolte tlačítko Nastavení přes Navigace → Nás
   <string name="morphe_community_captions_unknown_author">Neznámý překladatel</string>
   <string name="morphe_community_captions_verified">Ověřeno</string>
   <string name="morphe_community_captions_unverified">Neověřeno</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Vybráno · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Vybráno · %s</string>
   <string name="morphe_community_captions_no_video">Zapněte si titulky komunity a otevřete video v přehrávači watch player.</string>
   <string name="morphe_community_captions_no_tracks">Zatím nejsou k dispozici žádné stopy NekoCap. Počkejte na jejich vyhledání a zkuste to znovu.</string>
   <string name="morphe_community_captions_off">Vypnout NekoCap</string>
@@ -918,7 +922,7 @@ Vyhledávání odesílá ID videa, nikoli soubory cookie YouTube ani přihlašov
   <string name="morphe_copy_transcript_timestamps_summary">Každý řádek zkopírovaného přepisu začíná časovým razítkem</string>
   <string name="morphe_copy_transcript_chapters_title">Zahrnout kapitoly</string>
   <string name="morphe_copy_transcript_chapters_summary">Zkopírovaný přepis obsahuje název každé kapitoly před jejími řádky</string>
-  <string name="morphe_copy_transcript_chapter_number">Kapitola %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Kapitola %s</string>
   <string name="morphe_copy_transcript_language_title">Jazyk</string>
   <string name="morphe_copy_transcript_auto_generated">%s (automaticky vygenerovano)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1603,6 +1607,7 @@ Chcete-li zobrazit nabídku „Audio Track“, změňte možnost „Spoof video 
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Zakázat dvojité klepnutí pro lajk</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Zakázat horizontální posouvání</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Zakázat svislé posouvání</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Skrýt štítky tlačítek akcí</string>
   <string name="morphe_hide_shorts_ai_button_title">Skrýt tlačítko AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Skrýt označení \'Automaticky dabován\'</string>
@@ -1726,6 +1731,12 @@ Chcete-li zobrazit nabídku „Audio Track“, změňte možnost „Spoof video 
   <string name="morphe_niconico_comments_display_area_summary">Kolik prostoru přehrávače od horního okraje komentáře zaberou. Nižší hodnoty ponechají spodní část videa prázdnou</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Zobrazit u ukončených premiér</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Záznam chatu z premiér, které již skončily</string>
+  <string name="morphe_niconico_comments_filter_title">Filtr komentářů</string>
+  <string name="morphe_niconico_comments_filter_all">Všechny komentáře</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Pouze emoji</string>
+  <string name="morphe_niconico_comments_filter_text_only">Pouze text</string>
+  <string name="morphe_niconico_comments_font_color_title">Barva písma komentářů</string>
+  <string name="morphe_niconico_comments_font_color_summary">Nastavte hex barvu běžných komentářů</string>
   <string name="morphe_niconico_comments_font_size_title">Velikost písma komentářů</string>
   <string name="morphe_niconico_comments_font_size_summary">Velikost textu komentářů (12–40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Skrýt překrývající se komentáře</string>
@@ -1757,6 +1768,9 @@ Chcete-li zobrazit nabídku „Audio Track“, změňte možnost „Spoof video 
   <string name="morphe_niconico_comments_timed_comments_summary">U videí bez chatu se nejlepší komentáře obsahující čas, jako například 1:23, zobrazí v daný čas</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Zobrazovat časované komentáře s přehrávkou chatu</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Při přehrávkách živých přenosů a premiér se časované komentáře zobrazují také s chatem</string>
+  <string name="morphe_niconico_comments_translate_title">Překládat komentáře</string>
+  <string name="morphe_niconico_comments_translate_summary">Překládá komentáře v cizím jazyce před jejich zobrazením na obrazovce</string>
+  <string name="morphe_niconico_comments_translation_title">Překlad</string>
   <string name="morphe_niconico_comments_travel_duration_title">Doba průjezdu</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Kolik sekund komentářům trvá překročit obrazovku. Nižší hodnoty znamenají rychlejší pohyb</string>
   <string name="morphe_niconico_comments_video_types_title">Typy videí</string>
@@ -2124,7 +2138,7 @@ Seznam se stahuje z GitHubu a videa jsou filtrována na vašem zařízení"</str
   <string name="morphe_ghost_play_history_limit_title">Limit místní historie Ghost</string>
   <string name="morphe_ghost_play_history_limit_summary">Maximální počet videí uložených na zařízení (nejstarší záznamy jsou automaticky odstraněny)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · uloženo %2$s videí (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · žádná uložená videa</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Žádná uložená videa</string>
   <string name="morphe_ghost_play_history_limit_100">100 videí</string>
   <string name="morphe_ghost_play_history_limit_500">500 videí</string>
   <string name="morphe_ghost_play_history_limit_2000">2 000 videí</string>

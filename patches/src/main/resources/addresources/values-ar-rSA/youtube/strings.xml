@@ -135,7 +135,7 @@ Second \"item\" text"</string>
   <string name="morphe_discord_rpc_activity_name_entry_title">عنوان الفيديو</string>
   <string name="morphe_discord_rpc_button_label_summary">نص الزر الذي يفتح الفيديو</string>
   <string name="morphe_discord_rpc_details_template_summary">عناصر نائبة: {video.name}، {channel.name}</string>
-  <string name="morphe_discord_rpc_hide_when_paused_summary">إزالة الفيديو من ملف تعريفك عند إيقاف التشغيل مؤقتًا</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">إزالة الفيديو من ملف تعريفك عند إيقاف التشغيل</string>
   <string name="morphe_discord_rpc_show_buttons_summary">إظهار زر يفتح الفيديو في YouTube</string>
   <string name="morphe_discord_rpc_show_timestamps_summary">إظهار الوقت المنقضي والمتبقي من الفيديو</string>
   <string name="morphe_discord_rpc_state_template_summary">عناصر نائبة: {video.name}، {channel.name}</string>
@@ -364,25 +364,25 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_panel_button_summary">انقر لفتح لوحة قائمة التشغيل. يظهر فقط عند تشغيل قائمة تشغيل</string>
   <!-- interaction.playlistcleanup.playlistCleanupPatch -->
   <string name="morphe_playlist_cleanup_title">إظهار تنظيف قائمة التشغيل</string>
-  <string name="morphe_playlist_cleanup_summary">يضيف عنصراً إلى قوائم التشغيل الخاصة بك يتيح إزالة العديد من مقاطع الفيديو من قائمة التشغيل دفعة واحدة</string>
+  <string name="morphe_playlist_cleanup_summary">يضيف عنصرًا إلى قوائم التشغيل الخاصة بك يتيح إزالة العديد الفيديوهات من قائمة التشغيل دفعة واحدة</string>
   <string name="morphe_playlist_cleanup_menu_item">تنظيف قائمة التشغيل</string>
   <string name="morphe_playlist_cleanup_open_title">تنظيف قائمة تشغيل</string>
-  <string name="morphe_playlist_cleanup_open_summary">اختر إحدى قوائم التشغيل الخاصة بك، مثل \"المشاهدة لاحقاً\"، وقم بإزالة العديد من مقاطع الفيديو الخاصة بها دفعة واحدة</string>
+  <string name="morphe_playlist_cleanup_open_summary">اختر إحدى قوائم التشغيل الخاصة بك، مثل المشاهدة لاحقًا، وقم بإزالة العديد من الفيديوهات الخاصة بها دفعة واحدة</string>
   <string name="morphe_playlist_cleanup_choose">اختر قائمة تشغيل</string>
   <string name="morphe_playlist_cleanup_loading_playlists">جارٍ تحميل قوائم التشغيل الخاصة بك...</string>
   <string name="morphe_playlist_cleanup_load_playlists_failed">تعذر تحميل قوائم التشغيل الخاصة بك</string>
   <string name="morphe_playlist_cleanup_not_logged_in">سجل الدخول لتنظيف قوائم التشغيل الخاصة بك</string>
   <string name="morphe_playlist_cleanup_not_editable">يمكن تنظيف قوائم التشغيل الخاصة بك فقط</string>
-  <string name="morphe_playlist_cleanup_message">يحتوي %1$s على %2$s من مقاطع الفيديو. يشير الأول والأخير إلى الترتيب الموضح في صفحة قائمة التشغيل.</string>
-  <string name="morphe_playlist_cleanup_keep_first">احتفظ بمقاطع الفيديو الأولى، واحذف الباقي</string>
-  <string name="morphe_playlist_cleanup_keep_number">عدد مقاطع الفيديو المراد الاحتفاظ بها:</string>
+  <string name="morphe_playlist_cleanup_message">يحتوي %1$s على %2$s من الفيديوهات. يشير الأول والأخير إلى الترتيب الموضح في صفحة قائمة التشغيل.</string>
+  <string name="morphe_playlist_cleanup_keep_first">احتفظ بالفيديوهات الأولى، واحذف الباقي</string>
+  <string name="morphe_playlist_cleanup_keep_number">عدد الفيديوهات المراد الاحتفاظ بها:</string>
   <string name="morphe_playlist_cleanup_keep_last">الاحتفاظ بآخر الفيديوهات وإزالة الباقي</string>
-  <string name="morphe_playlist_cleanup_remove_watched">إزالة الفيديوهات المشاهدة</string>
+  <string name="morphe_playlist_cleanup_remove_watched">إزالة الفيديوهات التي تمت مشاهدتها</string>
   <string name="morphe_playlist_cleanup_remove_watched_number">تمت مشاهدة هذه النسبة المئوية على الأقل من الفيديو:</string>
   <string name="morphe_playlist_cleanup_remove_unavailable">إزالة الفيديوهات الخاصة والمحذوفة</string>
   <string name="morphe_playlist_cleanup_remove_shorts">إزالة Shorts</string>
   <string name="morphe_playlist_cleanup_remove_all">إزالة كل الفيديوهات</string>
-  <string name="morphe_playlist_cleanup_preview">إزالة %1$s من أصل %2$s فيديوهات</string>
+  <string name="morphe_playlist_cleanup_preview">إزالة %1$s من أصل %2$s فيديو</string>
   <string name="morphe_playlist_cleanup_remove">إزالة</string>
   <string name="morphe_playlist_cleanup_confirm">إزالة %1$s من أصل %2$s من فيديوهات %3$s؟ لا يمكن التراجع عن هذا الإجراء.</string>
   <string name="morphe_playlist_cleanup_progress">تمت إزالة %1$s من أصل %2$s من الفيديوهات</string>
@@ -501,9 +501,6 @@ Second \"item\" text"</string>
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">الأكثر إعادة</string>
   <string name="morphe_seekbar_thumbnail_preview_title">تفعيل صور شريط التقدم المصغرة</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">يعرض صورة مصغرة للفيديو أثناء سحب شريط التقدم</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">تفعيل شريط التقدم السلس</string>
-  <string name="morphe_smooth_seekbar_summary">يتحرك تقدم شريط التقدم باستمرار أثناء تشغيل الفيديو، بدلًا من القفز مرة واحدة كل ثانية</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">المناطق</string>
   <string name="morphe_swipe_seek_category_title">التقدم</string>
@@ -644,6 +641,13 @@ Second \"item\" text"</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">يعرض الاشتراكات في شريط التنقل، إذا قام YouTube بنقلها إلى علامة تبويب في أعلى الصفحة الرئيسية</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">إخفاء زر الصفحة الرئيسية</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">إخفاء زر أنت</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"يؤدي هذا إلى إخفاء زر 'أنت'، والذي يُستخدم للوصول إلى الإعدادات.
+
+للوصول إلى الإعدادات، قم بتفعيل زر الإعدادات عبر:
+• التنقل ← شريط التنقل ← عرض زر الإعدادات
+• التنقل ← شريط الأدوات ← عرض زر الإعدادات"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"يخفي شريط التنقل بالكامل، بما في ذلك تبويب 'أنت'.
 
 للوصول إلى الإعدادات، قم بتفعيل زر الإعدادات عبر التنقل ← شريط الأدوات ← عرض زر الإعدادات"</string>
@@ -758,8 +762,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unknown_author">مترجم غير معروف</string>
   <string name="morphe_community_captions_verified">موثق</string>
   <string name="morphe_community_captions_unverified">غير معتمد</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">محدد · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">محدد · %s</string>
   <string name="morphe_community_captions_no_video">قم بتفعيل ترجمات المجتمع التوضيحية وافتح مقطع فيديو في مشغل المشاهدة.</string>
   <string name="morphe_community_captions_no_tracks">لا تتوفر مسارات NekoCap بعد. انتظر حتى يتم اكتشافها وحاول مرة أخرى.</string>
   <string name="morphe_community_captions_off">إيقاف NekoCap</string>
@@ -920,7 +924,7 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_timestamps_summary">يبدأ كل سطر من النص المنسوخ بطابعه الزمني</string>
   <string name="morphe_copy_transcript_chapters_title">تضمين الفصول</string>
   <string name="morphe_copy_transcript_chapters_summary">يحتوي النص المنسوخ على عنوان كل فصل قبل أسطره</string>
-  <string name="morphe_copy_transcript_chapter_number">الفصل %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">الفصل %s</string>
   <string name="morphe_copy_transcript_language_title">اللغة</string>
   <string name="morphe_copy_transcript_auto_generated">%s (تم إنشاؤه تلقائيًا)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1024,7 +1028,7 @@ Second \"item\" text"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">علامة تبويب الصفحة الرئيسية</string>
   <string name="morphe_dearrow_titles_icon_title">عرض أيقونة DeArrow</string>
-  <string name="morphe_dearrow_titles_icon_summary">يعرض أيقونة DeArrow على عناوين الفيديوهات التي تحتوي على عنوان أو صورة مصغرة من مصادر جماعية، أو صورة مصغرة مأخوذة من لقطة ثابتة. اضغط على الأيقونة لعرض العنوان والصورة المصغرة الأصليين</string>
+  <string name="morphe_dearrow_titles_icon_summary">يعرض أيقونة DeArrow على عناوين الفيديوهات التي تحتوي على عنوان أو صورة مصغرة من مصادر جماعية، أو صورة مصغرة مأخوذة من لقطة ثابتة. انقر على الأيقونة لعرض العنوان والصورة المصغرة الأصليين</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">علامة تبويب أنت</string>
   <string name="morphe_dearrow_titles_player_title">قوائم تشغيل المشغل &amp; الاقتراحات</string>
@@ -1605,6 +1609,7 @@ Second \"item\" text"</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">تعطيل النقر المزدوج للإعجاب في Shorts</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">تعطيل السحب الأفقي</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">تعطيل التمرير العمودي</string>
   <string name="morphe_hide_shorts_action_button_labels_title">إخفاء تسميات زر الإجراء</string>
   <string name="morphe_hide_shorts_ai_button_title">إخفاء زر الذكاء الاصطناعي</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">إخفاء علامة \'مُدبلج تلقائيًا\'</string>
@@ -1728,6 +1733,12 @@ Second \"item\" text"</string>
   <string name="morphe_niconico_comments_display_area_summary">كم من مساحة مشغل الفيديو تستخدمه التعليقات من الأعلى. القيم الأقل تحافظ على وضوح الجزء السفلي من الفيديو</string>
   <string name="morphe_niconico_comments_ended_premieres_title">عرض على عروض البث الأولى المنتهية</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">إعادة المحادثة لعروض البث الأولى التي انتهت</string>
+  <string name="morphe_niconico_comments_filter_title">تصفية التعليقات</string>
+  <string name="morphe_niconico_comments_filter_all">كل التعليقات</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">الرموز التعبيرية فقط</string>
+  <string name="morphe_niconico_comments_filter_text_only">النص فقط</string>
+  <string name="morphe_niconico_comments_font_color_title">لون خط التعليقات</string>
+  <string name="morphe_niconico_comments_font_color_summary">تعيين رمز اللون السداسي للتعليقات العادية</string>
   <string name="morphe_niconico_comments_font_size_title">حجم خط التعليقات</string>
   <string name="morphe_niconico_comments_font_size_summary">حجم نص التعليقات (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">إخفاء التعليقات التي قد تتداخل</string>
@@ -1759,6 +1770,9 @@ Second \"item\" text"</string>
   <string name="morphe_niconico_comments_timed_comments_summary">في الفيديوهات التي لا تحتوي على محادثة، يتم عرض التعليقات العلوية التي تحتوي على وقت مثل 1:23 في ذلك الوقت</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">إظهار التعليقات الموقوتة مع إعادة تشغيل الدردشة</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">في عمليات إعادة تشغيل البث المباشر والعروض الأولى، تظهر التعليقات المحددة بوقت أيضًا مع الدردشة</string>
+  <string name="morphe_niconico_comments_translate_title">ترجمة التعليقات</string>
+  <string name="morphe_niconico_comments_translate_summary">يترجم التعليقات باللغات الأجنبية قبل عرضها على الشاشة</string>
+  <string name="morphe_niconico_comments_translation_title">الترجمة</string>
   <string name="morphe_niconico_comments_travel_duration_title">مدة الانتقال</string>
   <string name="morphe_niconico_comments_travel_duration_summary">عدد الثواني التي تستغرقها التعليقات لعبور الشاشة. القيم الأقل تجعلها تتحرك بشكل أسرع</string>
   <string name="morphe_niconico_comments_video_types_title">أنواع الفيديو</string>
@@ -2126,7 +2140,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_history_limit_title">حد سجل وضع الشبح المحلي</string>
   <string name="morphe_ghost_play_history_limit_summary">أقصى عدد من الفيديوهات التي يتم الاحتفاظ بها على الجهاز (تتم إزالة الإدخالات الأقدم تلقائيًا)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s من الفيديوهات تم حفطها (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · لم يتم حفظ أي فيديوهات</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · لم يتم حفظ أي فيديوهات</string>
   <string name="morphe_ghost_play_history_limit_100">100 فيديو</string>
   <string name="morphe_ghost_play_history_limit_500">500 فيديو</string>
   <string name="morphe_ghost_play_history_limit_2000">2,000 فيديو</string>

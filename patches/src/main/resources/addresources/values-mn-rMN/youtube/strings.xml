@@ -500,9 +500,6 @@ Second \"item\" text"</string>
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Хамгийн их давтан үзсэн</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Seekbar-ийн миниатюрыг идэвхжүүлэх</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Seekbar-ийг чирж байх үед видеоны миниатюрыг харуулна</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Зөөлөн seekbar-ыг идэвхжүүлэх</string>
-  <string name="morphe_smooth_seekbar_summary">Видео тоглогдох үед seekbar-ын явц секунд бүрээр үсрэхгүйгээр тасралтгүй хөдөлнө</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Бүснүүд</string>
   <string name="morphe_swipe_seek_category_title">Хайх</string>
@@ -643,6 +640,13 @@ Second \"item\" text"</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">YouTube-ийг Нүүр хуудасны дээд хэсэгт таб болгон шилжүүлсэн тохиолдолд Навигацийн хэсэгт Бүртгэлүүдийг харуулна</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Нүүр хуудасны товчийг нуух</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">\"Та\" товчийг нуух</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Энэ нь Тохиргоо руу нэвтрэхэд ашиглагддаг 'Та' товчлуурыг нуух болно.
+
+Тохиргоо руу нэвтрэхийн тулд дараах замаар Тохиргооны товчлуурыг идэвхжүүлнэ үү:
+• Навигаци → Навигацийн мөр → Тохиргооны товчлуурыг харуулах
+• Навигаци → Баруун талын цэс → Тохиргооны товчлуурыг харуулах"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Энэ нь 'Та' таб-тай навигацийн панелийг бүрэн нууна.
 
 Тохиргоонд хандахын тулд Навигаци → Баруун дээд хэсэг → Тохиргооны товчийг харуулах гэж идэвхжүүлнэ үү"</string>
@@ -757,8 +761,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unknown_author">Үл мэдэгдэх орчуулагч</string>
   <string name="morphe_community_captions_verified">Баталгаажсан</string>
   <string name="morphe_community_captions_unverified">Баталгаажаагүй</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Сонгогдсон · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Сонгосон · %s</string>
   <string name="morphe_community_captions_no_video">Нийгэмлэгийн хадмал гарчгийг идэвхжүүлж, видеог тоглуулагчаар нээгээрэй.</string>
   <string name="morphe_community_captions_no_tracks">NekoCap-ийн трек одоогоор боломжгүй байна. Хайж олохыг хүлээгээд дахин оролдоно уу.</string>
   <string name="morphe_community_captions_off">NekoCap-ийг унтраах</string>
@@ -919,7 +923,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_copy_transcript_timestamps_summary">Хуулсан транскриптын мөр бүр цаг хугацаагаараа эхэлнэ</string>
   <string name="morphe_copy_transcript_chapters_title">Бүлгүүдийг багтаах</string>
   <string name="morphe_copy_transcript_chapters_summary">Хуулбарласан хэвлэлд бүлэг бүрийн гарчиг мөрүүдийнх нь өмнө байрлана</string>
-  <string name="morphe_copy_transcript_chapter_number">Бүлэг %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">%s бүлэг</string>
   <string name="morphe_copy_transcript_language_title">Хэл</string>
   <string name="morphe_copy_transcript_auto_generated">%s (автоматаар үүсгэсэн)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Хоёр удаа товшлон лайк дарахыг идэвхгүй болгох</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Хэвтээ чиглэлд гүйлгэх функцийг идэвхгүй болгох</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Босоо гүйлгэхийг идэвхгүй болгох</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Үйлдэл товчны шовгог нуух</string>
   <string name="morphe_hide_shorts_ai_button_title">AI товчийг нуух</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\'Автоматаар орчуулсан\' шовгийг нуух</string>
@@ -1727,6 +1732,12 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_niconico_comments_display_area_summary">Тоглуулагчийн дээрээс хэдэн хувийг сэтгэгдэл ашиглахыг заана. Бага утга нь видеоны доод хэсгийг цэвэрхэн байлгах болно</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Дууссан нээлт дээр харуулах</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Дууссан нээлттүүдийн чатын давталт</string>
+  <string name="morphe_niconico_comments_filter_title">Сэтгэгдлийн шүүлтүүр</string>
+  <string name="morphe_niconico_comments_filter_all">Бүх сэтгэгдэл</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Зөвхөн эможи</string>
+  <string name="morphe_niconico_comments_filter_text_only">Зөвхөн текст</string>
+  <string name="morphe_niconico_comments_font_color_title">Сэтгэгдлийн фонтын өнгө</string>
+  <string name="morphe_niconico_comments_font_color_summary">Энгийн сэтгэгдлүүдийн hex өнгийг тохируулах</string>
   <string name="morphe_niconico_comments_font_size_title">Сэтгэгдлийн үсгийн хэмжээ</string>
   <string name="morphe_niconico_comments_font_size_summary">Сэтгэгдлийн текстийн хэмжээ (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Давхцаж гарч буй сэтгэгдлүүдийг нуух</string>
@@ -1758,6 +1769,9 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_niconico_comments_timed_comments_summary">Чатгүй видеонууд дээр 1:23 гэх мэт цаг хугацааг агуулсан шилдэг сэтгэгдлүүдийг тухайн хугацаанд нь харуулна</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Чатны давталтын үеэр хугацаагаар тохируулсан сэтгэгдлийг харуулах</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Шууд дамжуулалт болон Нэвтрүүлгэтийн давталтын үеэр хугацаагаар тохируулсан сэтгэгдлүүд чаттай хамт харагдана</string>
+  <string name="morphe_niconico_comments_translate_title">Сэтгэгдлийг орчуулах</string>
+  <string name="morphe_niconico_comments_translate_summary">Гадаад хэл дээрх сэтгэгдлүүдийг дэлгэцэнд харуулахаас өмнө орчуулна</string>
+  <string name="morphe_niconico_comments_translation_title">Орчуулга</string>
   <string name="morphe_niconico_comments_travel_duration_title">Аялах хугацаа</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Сэтгэгдэл дэлгэцийг огтлохыг хэдэн секунд болгохыг заана. Бага утга нь илүү хурдан хөдөлнө</string>
   <string name="morphe_niconico_comments_video_types_title">Видео төрлүүд</string>
@@ -2125,7 +2139,7 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_ghost_play_history_limit_title">Локал Ghost түүхийн хязгаар</string>
   <string name="morphe_ghost_play_history_limit_summary">Төхөөрөмж дээр хадгалах дээд видеоны тоо (хамгийн хуучин бичлэгүүд автоматаар устна)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s видео хадгалагдсан (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Хадгалагдсан видео байхгүй</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Хадгалсан видео байхгүй</string>
   <string name="morphe_ghost_play_history_limit_100">100 видео</string>
   <string name="morphe_ghost_play_history_limit_500">500 видео</string>
   <string name="morphe_ghost_play_history_limit_2000">2,000 видео</string>

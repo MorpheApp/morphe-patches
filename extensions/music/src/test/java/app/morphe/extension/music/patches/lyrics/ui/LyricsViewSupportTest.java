@@ -32,6 +32,17 @@ public class LyricsViewSupportTest {
     }
 
     @Test
+    public void currentTextSizeUsesFullscreenOnlyWhenSeparate() {
+        Settings.LYRICS_TEXT_SIZE.save(24);
+        Settings.LYRICS_FULLSCREEN_TEXT_SIZE.save(32);
+        Settings.LYRICS_TEXT_COLOR_SEPARATE.save(false);
+        assertEquals(24, LyricsViewSupport.currentTextSizeSp(true));
+        Settings.LYRICS_TEXT_COLOR_SEPARATE.save(true);
+        assertEquals(24, LyricsViewSupport.currentTextSizeSp(false));
+        assertEquals(32, LyricsViewSupport.currentTextSizeSp(true));
+    }
+
+    @Test
     public void readingSpansInheritMainWordGroups() {
         List<WordTiming> main = List.of(
                 new WordTiming(0, 3, 0L, 300L, "a", false, null, false, 0),

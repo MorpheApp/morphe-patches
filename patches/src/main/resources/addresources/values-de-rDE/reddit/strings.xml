@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Ausblenden</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Feed-Auto-Scroll</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Feeds zeigen eine Wiedergabetaste an, mit der der Feed langsam gescrollt wird. Durch Berühren des Feeds wird das Scrollen gestoppt</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Feeds zeigen eine Play-Schaltfläche, die den Feed langsam scrollt. Bei aktivierter Option \"Navigationsschaltflächen ausblenden\" wird die Schaltfläche auf Telefonen in der Navigationsleiste angezeigt. Durch Berühren des Feeds wird das Scrollen pausiert</string>
   <string name="morphe_feed_auto_scroll_summary_off">Feeds zeigen keine Wiedergabetaste an</string>
   <string name="morphe_feed_auto_scroll_speed_title">Auto-Scroll-Geschwindigkeit</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Langsam</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Schnell</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Sehr schnell</string>
   <string name="morphe_feed_auto_scroll_start">Auto-Scroll starten</string>
-  <string name="morphe_feed_auto_scroll_stop">Auto-Scroll stoppen</string>
+  <string name="morphe_feed_auto_scroll_pause">Auto-Scroll pausieren</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Snap-Feed-Scrolling</string>
   <string name="morphe_snap_feed_scroll_summary_on">Jedes Wischen gleitet zum oberen Rand des nächsten oder vorherigen Beitrags. Langsame Ziehbewegungen scrollen wie gewohnt</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Antworten (Top-Kommentare bleiben geöffnet)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Antworten auf Antworten (direkte Antworten bleiben geöffnet)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Benutzer-Avatare in Kommentaren ausblenden</string>
+  <string name="morphe_hide_comment_avatars_summary">Blendet den Avatar neben den Namen der Kommentarautoren aus</string>
   <string name="morphe_hide_comment_community_badges_title">Community-Abzeichen in Kommentaren ausblenden</string>
   <string name="morphe_hide_comment_community_badges_summary">Blendet das Community-Leistungsabzeichen neben den Namen der Kommentarautoren aus</string>
   <string name="morphe_hide_comment_user_flairs_title">User-Flairs in Kommentaren ausblenden</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Profil-Button in der oberen Leiste</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">„Du“ wurde aus der Navigationsleiste entfernt. Tippe auf das Profil-Symbol in der oberen Leiste, um es zu öffnen</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Entfernt „Du“ aus der Navigationsleiste und zeigt es als Symbol in der oberen Leiste an</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Scrollen</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Feed-Auto-Scroll (Play/Pause)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Chat</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (Kurzbefehl)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Oder einen benutzerdefinierten Feed-Link einfügen</string>
@@ -682,7 +686,7 @@ Um eine ältere Version zu verwenden, musst du Reddit &lt;b&gt;deinstallieren&lt
   <string name="morphe_filters_saved">Aktualisieren Sie den Feed, um die Änderungen zu übernehmen</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">z. B. die untere Leiste transparent machen, Video-Autoplay stoppen</string>
-  <string name="morphe_settings_assistant_offtopic_note">Ich finde nur Einstellungen, um die %1$s-App anzupassen und zu modden. Versuche es mit etwas wie \"gesponserte Beiträge ausblenden\" oder \"Leiste transparent machen\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ich finde nur Einstellungen, um die %s-App anzupassen und zu modden. Versuche es mit etwas wie \"gesponserte Posts ausblenden\" oder \"Leiste transparent machen\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Öffnet einen Editor: Ziehe Buttons zum Neuordnen, tippe auf Entfernen, um einen auszublenden, nutze Hinzufügen, um Suche, Chat, Erstellen oder Posteingang wiederherzustellen, oder füge eine Community-Verknüpfung hinzu. Starte Reddit nach dem Speichern neu.</string>
   <string name="morphe_finer_text_size_ai_hint">Öffnet den Schieberegler für die Textgröße von Reddit mit feineren Schritten von 85% bis 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Dunkelmodus</string>

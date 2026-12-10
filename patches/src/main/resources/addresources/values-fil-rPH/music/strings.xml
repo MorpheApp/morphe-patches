@@ -241,20 +241,21 @@ Ang pag-pause ng crossfade para manood ng music video ay maaaring mag-iwan ng il
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">I-pause kapag naka-mute</string>
   <string name="morphe_music_pause_when_muted_summary">I-pa-pause ang playback kapag ang system volume ay naka-mute at itutuloy ito kapag itinaas ang volume</string>
-  <!-- interaction.sonos.sonosCastPatch -->
-  <string name="morphe_music_sonos_cast_title">Sonos Cast</string>
-  <string name="morphe_music_sonos_cast_summary">Ang Cast button ay maaari ring mag-stream sa Sonos at iba pang mga UPnP speaker sa iyong Wi-Fi network</string>
-  <string name="morphe_music_sonos_cast_sheet_title">Kumonekta sa isang device</string>
-  <string name="morphe_music_sonos_cast_searching">Naghahanap ng mga speaker sa iyong Wi-Fi network…</string>
-  <string name="morphe_music_sonos_cast_choose_speaker">Pumili ng speaker sa iyong Wi-Fi network</string>
-  <string name="morphe_music_sonos_cast_casting_to">Nagca-cast sa %s</string>
-  <string name="morphe_music_sonos_cast_connected">Konektado</string>
-  <string name="morphe_music_sonos_cast_disconnect">I-disconnect</string>
-  <string name="morphe_music_sonos_cast_speakers_header">Mga speaker sa Wi-Fi</string>
-  <string name="morphe_music_sonos_cast_active">Aktibo</string>
-  <string name="morphe_music_sonos_cast_google_cast">Google Cast</string>
-  <string name="morphe_music_sonos_cast_google_cast_summary">Mga device na Chromecast, Nest at Google TV</string>
-  <string name="morphe_music_sonos_cast_connection_failed">Hindi makakonekta sa %s</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">Casting</string>
+  <string name="morphe_music_casting_summary">Ang Cast button ay maaari ring mag-cast nang walang mga ad sa mga Cast device, at mag-stream sa Sonos at iba pang mga UPnP speaker sa iyong Wi-Fi network</string>
+  <string name="morphe_music_casting_sheet_title">Kumonekta sa isang device</string>
+  <string name="morphe_music_casting_searching">Naghahanap ng mga speaker sa iyong Wi-Fi network…</string>
+  <string name="morphe_music_casting_choose_speaker">Pumili ng speaker sa iyong Wi-Fi network</string>
+  <string name="morphe_music_casting_to">Nagka-cast sa %s</string>
+  <string name="morphe_music_casting_connected">Konekta na</string>
+  <string name="morphe_music_casting_disconnect">I-disconnect</string>
+  <string name="morphe_music_casting_speakers_header">Mga speaker sa Wi-Fi</string>
+  <string name="morphe_music_casting_active">Aktibo</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">Mga device na Chromecast, Nest at Google TV</string>
+  <string name="morphe_music_casting_cast_device">Cast device, walang mga ad</string>
+  <string name="morphe_music_casting_connection_failed">Hindi makakonekta sa %s</string>
   <!-- video.speed.playbackSpeedPatch -->
   <string name="morphe_music_playback_speed_title">Bilis ng pag-playback</string>
   <string name="morphe_music_playback_speed_summary">Bilis na ginagamit para sa lahat ng mga track. Sa 100%, ginagamit ang bilis ng app, gaya ng bilis ng pag-playback ng podcast</string>
@@ -611,7 +612,9 @@ Ang database ay lisensyado sa ilalim ng ODC Open Database License (ODbL). Ang mg
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Ipinapakita ang looping Canvas video bilang background ng player. Ginagamit ang iyong Spotify token, gaya ng sa Spotify lyrics.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;Ipinapakita ang animated album artwork sa ibabaw ng player artwork.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;Ipinapakita ang looping video shot bilang background ng player. Walang account na kinakailangan, ngunit ang Yandex Music ay hindi available sa lahat ng bansa.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferred artwork&lt;/b&gt;&lt;br&gt;Kung higit sa isa ang naka-enable, ginagamit ang preferred artwork kapag mayroon nito ang kanta. Ang animated artwork ay hindi ipinapakita habang nagpapalabas ng video ang player.&lt;br&gt;&lt;br&gt;&lt;b&gt;Disclaimer&lt;/b&gt;&lt;br&gt;Ang Spotify Canvas ay gumagamit ng unofficial Spotify API gamit ang iyong Spotify account. Gamitin ito nang may pag-iingat.</string>
+  <string name="morphe_music_glass_action_buttons_title">Mga glass action button</string>
+  <string name="morphe_music_glass_action_buttons_summary">Ipinapakita ang mga action button ng player, tulad ng like at share, gamit ang glass style, upang manatili itong nababasa sa ibabaw ng animated artwork</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Ipinapakita ang looping Canvas video bilang background ng player. Ginagamit ang iyong Spotify token, katulad ng sa Spotify lyrics.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;Ipinapakita ang animated album artwork sa ibabaw ng player artwork.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;Ipinapakita ang looping video shot bilang background ng player. Hindi kailangan ng account, ngunit ang Yandex Music ay hindi available sa lahat ng bansa.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferred artwork&lt;/b&gt;&lt;br&gt;Kung higit sa isa ang naka-enable, ang preferred artwork ang ginagamit kapag mayroon nito ang kanta. Hindi ipinapakita ang animated artwork habang nagpapakita ng video ang player.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glass action buttons&lt;/b&gt;&lt;br&gt;Iginuguhit ang mga action button ng player, tulad ng like at share, bilang mga glass capsule. Gumagana ito mayroon man o walang animated artwork.&lt;br&gt;&lt;br&gt;&lt;b&gt;Disclaimer&lt;/b&gt;&lt;br&gt;Ang Spotify Canvas ay gumagamit ng hindi opisyal na Spotify API gamit ang iyong Spotify account. Gamitin ito nang may pag-iingat.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Hindi available ang lyrics para sa file ng device na ito.</string>
   <string name="morphe_music_lyrics_enabled_title">Gumamit ng mga liriko mula sa third-party</string>
@@ -864,7 +867,7 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_share_story_loading">Binu-buo ang story…</string>
   <string name="morphe_music_lyrics_share_story_failed">Hindi mabuo ang story</string>
   <string name="morphe_music_lyrics_story_source_lyrics">Imagery ng lyrics</string>
-  <string name="morphe_music_lyrics_share_source_line">Nilikha mula sa %1$s</string>
+  <string name="morphe_music_lyrics_share_source_line">Nilikha mula sa %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">Nilikha ng AI</string>
   <string name="morphe_music_lyrics_share_custom_color">Pasadyang kulay</string>
   <string name="morphe_music_lyrics_share_text_color">Kulay ng text ng lyrics</string>
@@ -941,7 +944,7 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Naisave na ang custom na larawan sa background ng lyrics</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Hiwalay na panel at fullscreen</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Gumamit ng magkaibang estilo ng background para sa lyrics panel at fullscreen</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Gumamit ng magkaibang kulay ng teksto para sa lyrics panel at fullscreen</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Gumamit ng magkaibang laki ng teksto at kulay para sa lyrics panel at fullscreen</string>
   <string name="morphe_music_lyrics_surface_panel">Panel</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Fullscreen</string>
   <string name="morphe_music_lyrics_surface_pair_summary">Panel: %1$s · Fullscreen: %2$s</string>
@@ -950,8 +953,6 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dynamic (Static)</string>
   <string name="morphe_music_lyrics_panel_bg_off">Off (Default ng app)</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both">Fullscreen &amp; panel</string>
-  <string name="morphe_music_lyrics_text_color_title">Kulay ng teksto ng lyrics</string>
-  <string name="morphe_music_lyrics_text_color_summary">I-customize ang kulay ng teksto ng lyrics para sa panel at fullscreen</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Kulay ng teksto</string>
   <string name="morphe_music_lyrics_text_color_auto">Kulay ng album</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Amber</string>
@@ -961,28 +962,13 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_text_color_preset_5">Lavender</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Warm white</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Itim</string>
+  <string name="morphe_music_lyrics_duet_palette">I-edit ang mga kulay ng duet</string>
   <string name="morphe_music_lyrics_duet_colors_title">Mga kulay ng boses sa duet</string>
-  <string name="morphe_music_lyrics_duet_colors_summary">Lagyan ng color-code ang mga mang-aawit sa mga duet track (v1, v2, v3+, at mga linyang magkasama)</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_title">Lagyan ng color-code ang mga duet singer</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_summary">Nalalapat lamang kapag ang kanta ay may maraming mang-aawit upang mapanatili ng mga solo track ang mga normal na kulay</string>
-  <string name="morphe_music_lyrics_duet_off">Naka-off</string>
-  <string name="morphe_music_lyrics_duet_on">Naka-on</string>
-  <string name="morphe_music_lyrics_duet_role_label">Mang-aawit</string>
-  <string name="morphe_music_lyrics_duet_color_label">Kulay</string>
-  <string name="morphe_music_lyrics_duet_role_v1">Mang-aawit 1 (v1)</string>
-  <string name="morphe_music_lyrics_duet_role_v2">Mang-aawit 2 (v2)</string>
-  <string name="morphe_music_lyrics_duet_role_v3">Mang-aawit 3+ (v3+)</string>
-  <string name="morphe_music_lyrics_duet_role_group">Sabay (v1000)</string>
-  <string name="morphe_music_lyrics_duet_preview_v1">Unang mang-aawit sa lead vocal</string>
-  <string name="morphe_music_lyrics_duet_preview_v2">Pangalawang mang-aawit na sumasagot</string>
-  <string name="morphe_music_lyrics_duet_preview_v3">Harmony line ng ikatlong mang-aawit</string>
-  <string name="morphe_music_lyrics_duet_preview_group">Lahat ay sabay-sabay na kumakanta</string>
-  <string name="morphe_music_lyrics_duet_swap">Pagpalitin ang mga kulay ng duet singer</string>
-  <string name="morphe_music_lyrics_duet_swapped">Napalitan ang mga kulay ng Singer 1 at Singer 2</string>
-  <string name="morphe_music_lyrics_duet_restored">Naibalik ang default na pagkakasunod-sunod ng singer</string>
   <string name="morphe_music_lyrics_preview_line_active">Kasalukuyang linya ng liriko</string>
   <string name="morphe_music_lyrics_preview_line_translation">Isinalin o sekondaryang linya</string>
   <string name="morphe_music_lyrics_preview_line_next">Susunod na linya ng liriko</string>
+  <string name="morphe_music_lyrics_preview_line_background">Background vocal</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">Background na isinalin o pangalawang linya</string>
   <string name="morphe_music_lyrics_mediasession_title">Ipakita ang MediaSession Lyrics sa lock screen</string>
   <string name="morphe_music_lyrics_mediasession_summary">Ipinapakita ang kasalukuyang linya sa lock screen, Android Auto at Bluetooth</string>
   <string name="morphe_music_lyrics_miniplayer_title">Ipakita ang Lyrics sa Miniplayer</string>
@@ -1026,6 +1012,8 @@ Nalalapat sa parehong limitasyon. Sa 1.75, ang apat na full-width character ay m
   <string name="morphe_music_lyrics_mini_next_offset_ms_title">Timing offset ng miniplayer at MediaSession</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Inililipat kung kailan ipapakita ang susunod na linya sa Miniplayer at MediaSession. Gumamit ng negatibong halaga kung huling lumalabas ang mga linya, halimbawa sa lock screen</string>
   <string name="morphe_settings_music_lyrics_metadata_title">Mga Filter</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">Gamitin ang LiteRT-LM similarity filter</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">Tinatanggal din nito ang mga linya at dekorasyon ng titulo na tumutugma sa mga filter na iyong na-save, gamit ang na-download na on-device embedding model. Ang mga proper noun at stopword lamang ang nagpoprotekta sa teksto. Kinakailangan ang AI search model; hindi ito maaaring i-on hangga\'t hindi ito na-download.</string>
   <string name="morphe_music_lyrics_custom_regex_title">Regex ng filter ng lyrics</string>
   <string name="morphe_music_lyrics_custom_regex_summary">Regular expression na inilalapat sa mga pamagat, artist, at album bago maghanap ng mga liriko at kapag nagmamarka kung magkatugma ang dalawang pamagat. Iwanang blangko upang i-disable ang pareho. Ang default ay nag-aalis ng karaniwang kalat tulad ng \"Official Video\", \"Remaster\", \"【插曲】\", at \"- Topic\"</string>
   <string name="morphe_music_lyrics_text_filter_title">Regex ng filter ng lyrics</string>
@@ -1038,8 +1026,9 @@ Nalalapat sa parehong limitasyon. Sa 1.75, ang apat na full-width character ay m
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Inaalis ang mga tuldok, kuwit, colon at semicolon sa dulo ng mga linya ng liriko. Pinananatili ang mga question mark, exclamation mark, ellipses, panipi at panaklong</string>
   <string name="morphe_music_lyrics_han_form_title">Conversion ng anyong Chinese</string>
   <string name="morphe_music_lyrics_han_form_summary">Kapag naka-on, sinusunod ang iyong target na wika ng pagsasalin upang i-convert ang mga liriko sa pagitan ng Simplified at Traditional na pagsulat</string>
-  <string name="morphe_music_lyrics_text_size_title">Laki ng teksto</string>
-  <string name="morphe_music_lyrics_text_size_summary">Laki ng teksto ng lyrics</string>
+  <string name="morphe_music_lyrics_text_size_title">Laki at kulay ng teksto</string>
+  <string name="morphe_music_lyrics_text_size_summary">Laki at kulay ng teksto ng lyrics</string>
+  <string name="morphe_music_lyrics_text_size_section_label">Laki ng teksto</string>
   <string name="morphe_music_lyrics_offset_ms_title">Pandaigdigang offset ng timing</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Ang naka-sync na lyrics ay sumusunod sa playback. Kung lumilihis ang mga ito, ayusin ang timing offset. Ilipat ang naka-sync na lyrics pasulong o paatras. Gumamit ng positibong halaga kung ang lyrics ay nauuna sa kanta.</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"I-swipe nang pahalang para magtakda ng pansamantalang offset
@@ -1123,11 +1112,12 @@ Ang mga lyrics ay galing sa mga third-party service na hindi konektado sa, hindi
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Mga Placeholder: {task}, {language}, {title}, {artist}, {count}, {lines}. Ang mga hindi kilala ay mananatili kung paano ito itinaype</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Nailigtas ang mga setting, ngunit hindi pa magagamit ang AI endpoint</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Nailigtas ang mga setting</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Naisave sa %1$s slot</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Na-save sa %s slot</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Ibinalik sa default ang mga setting</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Ang Base URL ay dapat magsimula sa http:// o https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Hindi kumpleto ang settings o tinanggihan ng provider</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">Tinitignan ang koneksyon…</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Hindi naka-install o hindi available ang Gemini Nano sa device na ito</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: Nakakonekta! (%2$s)</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">Bigo ang koneksyon: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">I-test ang koneksyon</string>
@@ -1213,7 +1203,7 @@ Ang pag-on ng crossfade ay babaguhin ang mga setting na ito para sa iyo. Magre-r
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">Matalinong kontrol sa lakas ng tunog</string>
   <string name="morphe_music_smart_loudness_ai_hint">Ino-normalize ang volume ng track sa pagitan ng mga tahimik at malakas na kanta mula sa player menu</string>
-  <string name="morphe_music_smart_loudness_summary">Nagdaragdag ng Smart loudness control sa menu ng player para baguhin ang loudness target. Walang epekto habang nag-i-stream sa isang Sonos speaker o kapag naka-disable ang loudness normalization</string>
+  <string name="morphe_music_smart_loudness_summary">Nagdaragdag ng Smart loudness control sa player menu para baguhin ang loudness target. Walang epekto habang nag-i-stream sa isang speaker o kapag naka-disable ang loudness normalization</string>
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">Target na lakas ng tunog</string>

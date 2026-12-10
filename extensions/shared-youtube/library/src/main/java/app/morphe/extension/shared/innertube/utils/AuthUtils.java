@@ -7,7 +7,6 @@
 
 package app.morphe.extension.shared.innertube.utils;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.Map;
@@ -20,11 +19,8 @@ public class AuthUtils {
     private static final String AUTHORIZATION_HEADER = "Authorization";
     private static final String PAGE_ID_HEADER = "X-Goog-PageId";
     private static final String VISITOR_ID_HEADER = "X-Goog-Visitor-Id";
-    @NonNull
     private static String authorization = "";
-    @NonNull
     private static String pageId = "";
-    @NonNull
     private static String visitorId = "";
     private static volatile boolean incognitoStatus;
     private static volatile Object accountEpoch = new Object();
@@ -82,12 +78,10 @@ public class AuthUtils {
         );
     }
 
-    @NonNull
     public static String getAuthorization() {
         return authorization;
     }
 
-    @NonNull
     public static String getVisitorId() {
         return visitorId;
     }

@@ -241,20 +241,21 @@ Musiqa videosini tomosha qilish uchun krossfeydni to'xtatish ba'zi videolarni qo
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Ovoz o\'chirilganda to\'xtatish</string>
   <string name="morphe_music_pause_when_muted_summary">Tizim ovozi o\'chirilganda ijroni to\'xtatadi va ovoz ko\'tarilganda uni davom ettiradi</string>
-  <!-- interaction.sonos.sonosCastPatch -->
-  <string name="morphe_music_sonos_cast_title">Sonos Cast</string>
-  <string name="morphe_music_sonos_cast_summary">Cast tugmasi shuningdek Sonos va Wi-Fi tarmog\'ingizdagi boshqa UPnP karnaylariga uzatish imkonini beradi</string>
-  <string name="morphe_music_sonos_cast_sheet_title">Qurilmaga ulaning</string>
-  <string name="morphe_music_sonos_cast_searching">Wi-Fi tarmog\'ingizdan karnaylar qidirilmoqda…</string>
-  <string name="morphe_music_sonos_cast_choose_speaker">Wi-Fi tarmog\'ingizdagi karnayni tanlang</string>
-  <string name="morphe_music_sonos_cast_casting_to">%s qurilmasiga uzatilmoqda</string>
-  <string name="morphe_music_sonos_cast_connected">Ulangan</string>
-  <string name="morphe_music_sonos_cast_disconnect">Ulanishni uzish</string>
-  <string name="morphe_music_sonos_cast_speakers_header">Wi-Fi dagi karnaylar</string>
-  <string name="morphe_music_sonos_cast_active">Faol</string>
-  <string name="morphe_music_sonos_cast_google_cast">Google Cast</string>
-  <string name="morphe_music_sonos_cast_google_cast_summary">Chromecast, Nest va Google TV qurilmalari</string>
-  <string name="morphe_music_sonos_cast_connection_failed">%s ga ulanib bo\"lmadi</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">Translyatsiya</string>
+  <string name="morphe_music_casting_summary">Cast tugmasi yordamida Cast qurilmalariga reklamasiz uzatish, shuningdek, Wi-Fi tarmog\'ingizdagi Sonos va boshqa UPnP karnaylariga striming qilish mumkin</string>
+  <string name="morphe_music_casting_sheet_title">Qurilmaga ulanish</string>
+  <string name="morphe_music_casting_searching">Wi-Fi tarmog\'ingizdagi karnaylar qidirilmoqda…</string>
+  <string name="morphe_music_casting_choose_speaker">Wi-Fi tarmog\'ingizdagi karnayni tanlang</string>
+  <string name="morphe_music_casting_to">%s qurilmasiga uzatilmoqda</string>
+  <string name="morphe_music_casting_connected">Ulangan</string>
+  <string name="morphe_music_casting_disconnect">Ulanishni uzish</string>
+  <string name="morphe_music_casting_speakers_header">Wi-Fi karnaylari</string>
+  <string name="morphe_music_casting_active">Faol</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">Chromecast, Nest va Google TV qurilmalari</string>
+  <string name="morphe_music_casting_cast_device">Cast qurilmasi, reklamasiz</string>
+  <string name="morphe_music_casting_connection_failed">%s ga ulanib bo\"lib iloj qilmadi</string>
   <!-- video.speed.playbackSpeedPatch -->
   <string name="morphe_music_playback_speed_title">Ijro tezligi</string>
   <string name="morphe_music_playback_speed_summary">Barcha treklar uchun foydalaniladigan tezlik. 100% da ilova tezligi, masalan, podkast ijro tezligi ishlatiladi</string>
@@ -611,7 +612,9 @@ Ma'lumotlar bazasi ODC Open Database License (ODbL) litsenziyasi ostida taqdim e
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Pleyer fonida takrorlanuvchi Canvas videosini ko\'rsatadi. Spotify matnlari kabi, sizning Spotify tokeningizdan foydalanadi.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;Pleyer tasviri ustida animatsiyali albom muqovasini ko\'rsatadi.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;Pleyer fonida takrorlanuvchi video lavhani ko\'rsatadi. Hisob kerak emas, ammo Yandex Music barcha mamlakatlarda mavjud emas.&lt;br&gt;&lt;br&gt;&lt;b&gt;Afzal ko\'rilgan muqova&lt;/b&gt;&lt;br&gt;Agar bir nechta variant yoqilgan bo\'lsa, qo\'shiqda mavjud bo\'lganda afzal ko\'rilgan muqovadan foydalaniladi. Pleyer video ko\'rsatayotganda animatsiyali muqova ko\'rsatilmaydi.&lt;br&gt;&lt;br&gt;&lt;b&gt;Rad etish&lt;/b&gt;&lt;br&gt;Spotify Canvas sizning Spotify hisobingiz bilan norasmiy Spotify API\'dan foydalanadi. Undan ehtiyotkorlik bilan foydalaning.</string>
+  <string name="morphe_music_glass_action_buttons_title">Shishasimon amallar tugmalari</string>
+  <string name="morphe_music_glass_action_buttons_summary">Pleerning yoqtirish va ulash kabi amallar tugmalarini shishasimon uslubda ko\'rsatadi, shunda ular animatsiyali tasvirlar ustida o\'qiladigan bo\'ladi</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Takrorlanuvchi Canvas videosini pleer foni sifatida ko\'rsatadi. Spotify matnlari kabi sizning Spotify tokeningizdan foydalanadi.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music tasviri&lt;/b&gt;&lt;br&gt;Pleer tasviri ustida animatsiyali albom tasvirini ko\'rsatadi.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video lavhalari&lt;/b&gt;&lt;br&gt;Takrorlanuvchi video lavhani pleer foni sifatida ko\'rsatadi. Hisob raqami shart emas, ammo Yandex Music barcha mamlakatlarda mavjud emas.&lt;br&gt;&lt;br&gt;&lt;b&gt;Afzal ko\'rilgan tasvir&lt;/b&gt;&lt;br&gt;Agar birdan ortiq tasvir yoqilgan bo\'lsa, qo\'shiqda mavjud bo\'lgan afzal ko\'rilgan tasvirdan foydalaniladi. Pleer video ko\'rsatayotganda animatsiyali tasvir ko\'rsatilmaydi.&lt;br&gt;&lt;br&gt;&lt;b&gt;Shishasimon amallar tugmalari&lt;/b&gt;&lt;br&gt;Pleerning yoqtirish va ulash kabi amallar tugmalarini shishasimon kapsulalar ko\'rinishida chizadi. Animatsiyali tasvirlar bilan yoki ularsiz ishlaydi.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ogohlantirish&lt;/b&gt;&lt;br&gt;Spotify Canvas sizning Spotify hisobingiz bilan rasmiy bo\'lmagan Spotify API-dan foydalanadi. Undan ehtiyotkorlik bilan foydalaning.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Ushbu qurilma fayli uchun matnlar mavjud emas.</string>
   <string name="morphe_music_lyrics_enabled_title">Uchinchi tomon matnlaridan foydalanish</string>
@@ -869,7 +872,7 @@ Talab qilinadigan cookie-lar: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Sec
   <string name="morphe_music_lyrics_share_story_loading">Story yaratilmoqda…</string>
   <string name="morphe_music_lyrics_share_story_failed">Storyni yaratib bo\'lmadi</string>
   <string name="morphe_music_lyrics_story_source_lyrics">Matn tasvirlari</string>
-  <string name="morphe_music_lyrics_share_source_line">%1$s dan yaratilgan</string>
+  <string name="morphe_music_lyrics_share_source_line">%s dan yaratilgan</string>
   <string name="morphe_music_lyrics_share_source_ai_line">AI tomonidan yaratilgan</string>
   <string name="morphe_music_lyrics_share_custom_color">Maxsus rang</string>
   <string name="morphe_music_lyrics_share_text_color">Matn rangi</string>
@@ -946,7 +949,7 @@ Talab qilinadigan cookie-lar: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Sec
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Matnlar uchun maxsus orqa fon fotosurati saqlandi</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Panel va to\'liq ekranni ajratish</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Matnlar paneli va to\'liq ekran uchun turli orqa fon uslublaridan foydalaning</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Matnlar paneli va to\'liq ekran uchun turli matn ranglaridan foydalaning</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Lirika paneli va to\'liq ekran uchun matnning turli o\'lchami va rangidan foydalanish</string>
   <string name="morphe_music_lyrics_surface_panel">Panel</string>
   <string name="morphe_music_lyrics_surface_fullscreen">To\'liq ekran</string>
   <string name="morphe_music_lyrics_surface_pair_summary">Panel: %1$s · To\'liq ekran: %2$s</string>
@@ -955,8 +958,6 @@ Talab qilinadigan cookie-lar: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Sec
   <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinamik (Statik)</string>
   <string name="morphe_music_lyrics_panel_bg_off">O\"chirilgan (Ilova standarti)</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both">To\"liq ekran &amp; panel</string>
-  <string name="morphe_music_lyrics_text_color_title">Matn rangi</string>
-  <string name="morphe_music_lyrics_text_color_summary">Panel va to\"liq ekran uchun matn rangini sozlang</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Matn rangi</string>
   <string name="morphe_music_lyrics_text_color_auto">Albom rangi</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Sariq</string>
@@ -966,28 +967,13 @@ Talab qilinadigan cookie-lar: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Sec
   <string name="morphe_music_lyrics_text_color_preset_5">Lavanda rang</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Iliq oq</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Qora</string>
+  <string name="morphe_music_lyrics_duet_palette">Duet ranglarini tahrirlash</string>
   <string name="morphe_music_lyrics_duet_colors_title">Duet vokal ranglari</string>
-  <string name="morphe_music_lyrics_duet_colors_summary">Duet treklaridagi xonandalarni ranglar bilan belgilash (v1, v2, v3+ va birgalikdagi satrlar)</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_title">Duet xonandalarini ranglar bilan belgilash</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_summary">Faqat qo\'shiqda bir nechta xonanda bo\'lganda amal qiladi, shuning uchun solo treklar odatdagi ranglarda qoladi</string>
-  <string name="morphe_music_lyrics_duet_off">O\'chiq</string>
-  <string name="morphe_music_lyrics_duet_on">Yoqilgan</string>
-  <string name="morphe_music_lyrics_duet_role_label">Xonanda</string>
-  <string name="morphe_music_lyrics_duet_color_label">Rang</string>
-  <string name="morphe_music_lyrics_duet_role_v1">1-xonanda (v1)</string>
-  <string name="morphe_music_lyrics_duet_role_v2">2-xonanda (v2)</string>
-  <string name="morphe_music_lyrics_duet_role_v3">3+ xonanda (v3+)</string>
-  <string name="morphe_music_lyrics_duet_role_group">Birgalikda (v1000)</string>
-  <string name="morphe_music_lyrics_duet_preview_v1">Birinchi xonanda asosiy vokalda</string>
-  <string name="morphe_music_lyrics_duet_preview_v2">Ikkinchi xonanda javob qaytarmoqda</string>
-  <string name="morphe_music_lyrics_duet_preview_v3">Uchinchi xonanda uyg\'unlik chizig\'i</string>
-  <string name="morphe_music_lyrics_duet_preview_group">Hamma birgalikda kuylamoqda</string>
-  <string name="morphe_music_lyrics_duet_swap">Duet xonandalarining ranglarini almashtirish</string>
-  <string name="morphe_music_lyrics_duet_swapped">1-xonanda va 2-xonanda ranglari almashtirildi</string>
-  <string name="morphe_music_lyrics_duet_restored">Xonandalarning standart tartibi tiklandi</string>
   <string name="morphe_music_lyrics_preview_line_active">Hozirgi matn satri</string>
   <string name="morphe_music_lyrics_preview_line_translation">Tarjima qilingan yoki ikkinchi darajali satr</string>
   <string name="morphe_music_lyrics_preview_line_next">Keyingi matn satri</string>
+  <string name="morphe_music_lyrics_preview_line_background">Fon vokali</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">Fon tarjimasi yoki ikkilamchi satr</string>
   <string name="morphe_music_lyrics_mediasession_title">Qulflangan ekranda MediaSession matnlarini ko\'rsatish</string>
   <string name="morphe_music_lyrics_mediasession_summary">Bloklash ekrani, Android Auto va Bluetooth-da joriy satrni ko\'rsatadi</string>
   <string name="morphe_music_lyrics_miniplayer_title">Miniplayer matnlarini ko\'rsatish</string>
@@ -1031,6 +1017,8 @@ Ikkala chegaraga ham ta'sir qiladi. 1.75 da to'rtta to'liq kenglikdagi belgi 7 g
   <string name="morphe_music_lyrics_mini_next_offset_ms_title">Miniplayer va MediaSession vaqt offseti</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Miniplayer va MediaSession-da keyingi qator ko\'rsatiladigan vaqtni suradi. Agar qatorlar kech ko\'rinsa, masalan, blokirovka ekranida, manfiy qiymatdan foydalaning</string>
   <string name="morphe_settings_music_lyrics_metadata_title">Filtrlar</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">LiteRT-LM o\'xshashlik filtridan foydalanish</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">Shuningdek, yuklab olingan qurilmadagi embedding modeli yordamida siz saqlagan filtrlarga mos keladigan satrlar va sarlavha bezaklarini olib tashlaydi. Faqat atoqli otlar va stop-so\'zlar matnni himoya qiladi. AI qidiruv modeli talab qilinadi; u yuklab olinguniga qadar yoqib bo\'lmaydi.</string>
   <string name="morphe_music_lyrics_custom_regex_title">Metadata regex</string>
   <string name="morphe_music_lyrics_custom_regex_summary">Matnlarni qidirishdan oldin va ikkita sarlavha mos kelishini aniqlashda sarlavhalar, ijrochilar va albomlarga qo\'llaniladigan muntazam ifoda. Ikkalasini ham o\'chirish uchun bo\'sh qoldiring. Standart sozlama \"Official Video\", \"Remaster\", \"【插曲】\" va \"- Topic\" kabi keng tarqalgan ortiqcha ma\'lumotlarni olib tashlaydi.</string>
   <string name="morphe_music_lyrics_text_filter_title">Matnlar filtri regex</string>
@@ -1043,8 +1031,9 @@ Ikkala chegaraga ham ta'sir qiladi. 1.75 da to'rtta to'liq kenglikdagi belgi 7 g
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Lyrics qatorlari oxiridagi nuqta, vergul, ikki nuqta va nuqta-vergullarni olib tashlaydi. So\'roq belgilari, undov belgilari, ko\'p nuqtalar, qo\'shtirnoqlar va qavslar saqlab qolinadi</string>
   <string name="morphe_music_lyrics_han_form_title">Xitoy shaklini o\'zgartirish</string>
   <string name="morphe_music_lyrics_han_form_summary">Yoqilganda, matnlarni soddalashtirilgan va an\'anaviy yozuvlar orasida o\'zgartirish uchun tarjima maqsadli tilingizga amal qiladi</string>
-  <string name="morphe_music_lyrics_text_size_title">Matn hajmi</string>
-  <string name="morphe_music_lyrics_text_size_summary">Lirikalar matnining hajmi</string>
+  <string name="morphe_music_lyrics_text_size_title">Matn o\'lchami va rangi</string>
+  <string name="morphe_music_lyrics_text_size_summary">Lirika matnining o\'lchami va rangi</string>
+  <string name="morphe_music_lyrics_text_size_section_label">Matn hajmi</string>
   <string name="morphe_music_lyrics_offset_ms_title">Global vaqt siljishi</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Sinxronizatsiya qilingan matnlar ijroga mos keladi. Agar ular siljisa, vaqt offsetini sozlang. Sinxronizatsiya qilingan matnlarni oldinga yoki orqaga suring. Agar matnlar qo\'shiqdan oldin ketsa, musbat qiymatdan foydalaning</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Vaqtinchalik siljitishni sozlash uchun gorizontal holda suring
@@ -1128,11 +1117,12 @@ Matnlar Morphe bilan bog'liq bo'lmagan, u tomonidan homiylik qilinmagan yoki tas
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Pleysholderlar: {task}, {language}, {title}, {artist}, {count}, {lines}. Noma\'lumlar yozilganidek qoldiriladi</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Sozlamalar saqlandi, ammo AI nuqtasi hali ishlamayapti</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Sozlamalar saqlandi</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">%1$s slotiga saqlandi</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">%s slotiga saqlandi</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Sozlamalar standart holatiga qaytarildi</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Asosiy URL http:// yoki https:// bilan boshlanishi kerak</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Sozlamalar tugallanmagan yoki provayder tomonidan rad etilgan</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">Ulanish tekshirilmoqda…</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Gemini Nano ushbu qurilmaga o\'rnatilmagan yoki mavjud emas</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: Ulandi! (%2$s)</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">Ulanish amalga oshmadi: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">Ulanishni tekshirish</string>
@@ -1218,7 +1208,7 @@ Silliq ulashni yoqish ushbu sozlamalarni siz uchun o'zgartiradi. Sozlamalardan c
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">Aqlli balandlikni boshqarish</string>
   <string name="morphe_music_smart_loudness_ai_hint">Pleyer menyusi orqali past va baland ovozli qo\'shiqlarda trekka xos tovush darajasini normallashtiradi</string>
-  <string name="morphe_music_smart_loudness_summary">Balandlik maqsadini o\'zgartirish uchun pleyer menyusiga Aqlli balandlikni boshqarishni qo\'shadi. Sonos karnayiga striming qilinganda yoki balandlikni normallashtirish o\'chirilgan bo\'lganda ta\'sir qilmaydi</string>
+  <string name="morphe_music_smart_loudness_summary">Ovoz balandligi maqsadini o\'zgartirish uchun pleer menyusiga Smart ovoz balandligi boshqaruvini qo\'shadi. Karnayga uzatishda yoki ovoz balandligini normallashtirish o\'chirilgan bo\'lganda ta\'sir qilmaydi</string>
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">Balandlik maqsadi</string>

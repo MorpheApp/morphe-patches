@@ -213,7 +213,7 @@ public final class HideNavigationButtonsPatch {
         if (TAB_PROFILE.equals(name)) {
             return NavigationProfileButtonPatch.isPatchIncluded();
         }
-        return !TAB_HOME.equals(name);
+        return !TAB_HOME.equals(name) && !NavigationShortcuts.AUTO_SCROLL_ID.equals(name);
     }
 
     @Nullable
@@ -367,10 +367,16 @@ public final class HideNavigationButtonsPatch {
         }
 
         // Tabs the setting doesn't mention keep their app position relative to their neighbors.
+        boolean appendAutoScroll = false;
         List<String> appList = new ArrayList<>(appOrder);
         for (int i = 0, size = appList.size(); i < size; i++) {
             String tab = appList.get(i);
             if (outVisible.contains(tab) || outRemoved.contains(tab)) {
+                continue;
+            }
+            // Auto-scroll is at the end until it is moved.
+            if (NavigationShortcuts.AUTO_SCROLL_ID.equals(tab)) {
+                appendAutoScroll = true;
                 continue;
             }
             if (extra.contains(tab)) {
@@ -389,6 +395,9 @@ public final class HideNavigationButtonsPatch {
                 insertAt = outVisible.indexOf(appList.get(next));
             }
             outVisible.add(insertAt < 0 ? outVisible.size() : insertAt, tab);
+        }
+        if (appendAutoScroll) {
+            outVisible.add(NavigationShortcuts.AUTO_SCROLL_ID);
         }
     }
 
@@ -541,6 +550,7 @@ public final class HideNavigationButtonsPatch {
             navigationScreenRef = new WeakReference<>(screen);
             navigationParams = params;
 
+            final boolean autoScrollShown = NavigationShortcuts.isAutoScrollShortcutShown();
             Map<String, Integer> seenOffered = new LinkedHashMap<>();
             Map<String, Object> itemsByName = new LinkedHashMap<>();
             List<Object> unmappedItems = new ArrayList<>();
@@ -548,6 +558,9 @@ public final class HideNavigationButtonsPatch {
                 if (item instanceof NavigationTabInterface tabItem) {
                     String name = getTabName(item);
                     if (name != null) {
+                        if (NavigationShortcuts.AUTO_SCROLL_ID.equals(name) && !autoScrollShown) {
+                            continue;
+                        }
                         // The icon getter is only added with the profile button.
                         if (TAB_PROFILE.equals(name) && NavigationProfileButtonPatch.isPatchIncluded()) {
                             profileTabModel = item;
@@ -580,13 +593,21 @@ public final class HideNavigationButtonsPatch {
             computeTabLists(seenOffered.keySet(), visibleNames, new ArrayList<>());
 
             // A saved list can have more buttons than the bar holds. Home is always kept.
+            // Auto-scroll is always kept and does not count toward the limit.
             int maxVisible = Math.max(1, getMaxVisibleTabs(visibleNames.contains(TAB_SEARCH)) - unmappedItems.size());
+            final int autoScrollIndex = visibleNames.indexOf(NavigationShortcuts.AUTO_SCROLL_ID);
+            if (autoScrollIndex >= 0) {
+                visibleNames.remove(autoScrollIndex);
+            }
             if (visibleNames.size() > maxVisible) {
                 boolean hasHome = visibleNames.contains(TAB_HOME);
                 visibleNames = new ArrayList<>(visibleNames.subList(0, maxVisible));
                 if (hasHome && !visibleNames.contains(TAB_HOME)) {
                     visibleNames.set(maxVisible - 1, TAB_HOME);
                 }
+            }
+            if (autoScrollIndex >= 0) {
+                visibleNames.add(Math.min(autoScrollIndex, visibleNames.size()), NavigationShortcuts.AUTO_SCROLL_ID);
             }
 
             List<Object> result = new ArrayList<>(visibleNames.size() + unmappedItems.size());

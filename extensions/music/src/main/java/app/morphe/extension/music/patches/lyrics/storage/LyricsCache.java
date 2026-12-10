@@ -31,6 +31,7 @@ import app.morphe.extension.music.patches.lyrics.LyricsMatch;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsAiEndpointConfig;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsAiEndpointConfig.Feature;
 import app.morphe.extension.music.patches.lyrics.derive.OpenAIClient;
+import app.morphe.extension.music.patches.lyrics.derive.ProcessingProviders;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.LyricsMerge;
@@ -775,7 +776,8 @@ public final class LyricsCache {
         final String providerPrefix = provider == null ? "" : provider + ".";
         return derivedCacheFile(track, source,
                 ".ai." + providerPrefix
-                        + aiConfigKey(Feature.TRANSLATION, Settings.LYRICS_AI_TRANSLATION_PROMPT.get())
+                        + aiConfigKey(Feature.TRANSLATION, Settings.LYRICS_AI_TRANSLATION_PROMPT.get(),
+                                provider)
                         + "." + language + ".txt", sourceLines);
     }
 
@@ -795,7 +797,8 @@ public final class LyricsCache {
         final String providerPrefix = provider == null ? "" : provider + ".";
         return derivedCacheFile(track, source,
                 ".ai." + providerPrefix
-                        + aiConfigKey(Feature.ROMANIZATION, Settings.LYRICS_AI_ROMANIZATION_PROMPT.get())
+                        + aiConfigKey(Feature.ROMANIZATION, Settings.LYRICS_AI_ROMANIZATION_PROMPT.get(),
+                                provider)
                         + ".rom." + LyricsRequests.romanizationLanguage() + ".txt", sourceLines);
     }
 
@@ -810,11 +813,22 @@ public final class LyricsCache {
     }
 
     private static String aiConfigKey(Feature feature, String prompt) {
-        final LyricsAiEndpointConfig.Endpoint endpoint = LyricsAiEndpointConfig.effective(feature);
-        String config = endpoint.baseUrl() + '\n'
-                + endpoint.model() + '\n'
-                + (endpoint.protocol() == null ? "openai_compatible" : endpoint.protocol().persistedId) + '\n'
-                + prompt;
+        return aiConfigKey(feature, prompt, null);
+    }
+
+    private static String aiConfigKey(Feature feature, String prompt, @Nullable String provider) {
+        String config;
+        if (ProcessingProviders.GEMINI_NANO.equals(provider)) {
+            // On-device results must not change key when the user edits a cloud endpoint that
+            // they never used for this provider. The provider prefix already isolates the file.
+            config = "gemini_nano\n" + prompt;
+        } else {
+            final LyricsAiEndpointConfig.Endpoint endpoint = LyricsAiEndpointConfig.effective(feature);
+            config = endpoint.baseUrl() + '\n'
+                    + endpoint.model() + '\n'
+                    + (endpoint.protocol() == null ? "openai_compatible" : endpoint.protocol().persistedId) + '\n'
+                    + prompt;
+        }
         return Integer.toHexString(config.hashCode());
     }
 

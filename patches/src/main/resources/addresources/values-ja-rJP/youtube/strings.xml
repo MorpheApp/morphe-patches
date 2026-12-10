@@ -500,9 +500,6 @@ Second \"item\" text"</string>
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">リプレイ回数が最も多い部分</string>
   <string name="morphe_seekbar_thumbnail_preview_title">シーク位置の映像を縮小表示</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">シークバーをドラッグしてシークしているときに、シーク位置の映像を縮小した画像をシークバーの上に表示します</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">スムーズなシークバーを有効にする</string>
-  <string name="morphe_smooth_seekbar_summary">ビデオの再生中、シークバーの進行状況が1秒ごとにジャンプするのではなく、連続的に移動します</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">ゾーン</string>
   <string name="morphe_swipe_seek_category_title">シーク</string>
@@ -643,6 +640,13 @@ Second \"item\" text"</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">YouTube が「登録チャンネル」ボタンをホームの最上部に移動するレイアウトを有効にした場合に、このレイアウトを無効にし、最下部のナビゲーション バーに戻します</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">ホームボタンを非表示</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">「あなた」ボタンを非表示</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"これにより、設定にアクセスするために使用される「あなた」ボタンが非表示になります。
+
+設定にアクセスするには、以下から設定ボタンを有効にしてください：
+• ナビゲーション → ナビゲーションバー → 設定ボタンを表示
+• ナビゲーション → ツールバー → 設定ボタンを表示"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"これにより、「あなた」タブを含むナビゲーションバーが完全に非表示になります
 
 設定にアクセスするには、「ナビゲーション」→「ツールバー」→「設定ボタンを表示」から設定ボタンを有効にしてください"</string>
@@ -757,8 +761,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unknown_author">不明な翻訳者</string>
   <string name="morphe_community_captions_verified">検証済み</string>
   <string name="morphe_community_captions_unverified">未検証</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">選択済み · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">選択済み · %s</string>
   <string name="morphe_community_captions_no_video">コミュニティ字幕を有効にして、ウォッチプレイヤーでビデオを開いてください。</string>
   <string name="morphe_community_captions_no_tracks">利用可能なNekoCapトラックがまだありません。検出されるまで待ってから、もう一度お試しください。</string>
   <string name="morphe_community_captions_off">NekoCapをオフにする</string>
@@ -919,7 +923,7 @@ Androidのユーザー補助設定や、配信者が意図的に配置した設�
   <string name="morphe_copy_transcript_timestamps_summary">コピーされた文字起こしの各行には、タイムスタンプが付加されます</string>
   <string name="morphe_copy_transcript_chapters_title">チャプターを含める</string>
   <string name="morphe_copy_transcript_chapters_summary">コピーされた文字起こしには、各行の前にチャプターのタイトルが表示されます</string>
-  <string name="morphe_copy_transcript_chapter_number">第%1$s章</string>
+  <string name="morphe_copy_transcript_chapter_number">チャプター %s</string>
   <string name="morphe_copy_transcript_language_title">言語</string>
   <string name="morphe_copy_transcript_auto_generated">%s (自動生成)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Automotive レイアウト
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">ダブルタップによる高評価を無効化</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">横方向のスワイプを無効化</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">垂直方向のスワイプを無効にする</string>
   <string name="morphe_hide_shorts_action_button_labels_title">アクションボタンのラベルを非表示</string>
   <string name="morphe_hide_shorts_ai_button_title">AI ボタンを非表示</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">「オートダビング」ラベルを非表示</string>
@@ -1727,6 +1732,12 @@ Automotive レイアウト
   <string name="morphe_niconico_comments_display_area_summary">プレーヤーの上端からどの程度の範囲までコメントを使用するかを指定します。値を小さくすると、ビデオの下部をクリアに保つことができます</string>
   <string name="morphe_niconico_comments_ended_premieres_title">終了したプレミア公開で表示</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">終了したプレミア公開のチャットリプレイ</string>
+  <string name="morphe_niconico_comments_filter_title">コメント フィルタ</string>
+  <string name="morphe_niconico_comments_filter_all">すべてのコメント</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">絵文字のみ</string>
+  <string name="morphe_niconico_comments_filter_text_only">テキストのみ</string>
+  <string name="morphe_niconico_comments_font_color_title">コメントのフォント色</string>
+  <string name="morphe_niconico_comments_font_color_summary">通常コメントの16進数カラーを設定します</string>
   <string name="morphe_niconico_comments_font_size_title">コメントの大きさ</string>
   <string name="morphe_niconico_comments_font_size_summary">ニコニコ風コメントのフォントサイズ (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">重なり合うコメントを非表示</string>
@@ -1758,6 +1769,9 @@ Automotive レイアウト
   <string name="morphe_niconico_comments_timed_comments_summary">チャットのない動画では、「1:23」のように時間が含まれている上位コメントが、その時間に表示されます</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">チャットのリプレイでタイムスタンプ付きコメントを表示</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">ライブ配信やプレミア公開のリプレイでは、タイムスタンプ付きコメントもチャットと共に表示されます</string>
+  <string name="morphe_niconico_comments_translate_title">コメントを翻訳</string>
+  <string name="morphe_niconico_comments_translate_summary">画面に表示する前に外国語のコメントを翻訳します</string>
+  <string name="morphe_niconico_comments_translation_title">翻訳</string>
   <string name="morphe_niconico_comments_travel_duration_title">表示時間</string>
   <string name="morphe_niconico_comments_travel_duration_summary">ニコニコ風コメントが表示されてから画面を横切って消えるまでの時間 (秒)。この値を小さくすると、コメントの移動速度が速くなります</string>
   <string name="morphe_niconico_comments_video_types_title">ビデオタイプ</string>
@@ -2126,7 +2140,7 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_ghost_play_history_limit_title">ローカル ゴースト履歴の上限</string>
   <string name="morphe_ghost_play_history_limit_summary">デバイスに履歴を保存する動画数の上限 (超過した場合は古い履歴から自動的に削除されます)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s 本の動画が履歴に保存されています (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · 履歴に保存されている動画はありません</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · 履歴に保存されている動画はありません</string>
   <string name="morphe_ghost_play_history_limit_100">動画 100 本</string>
   <string name="morphe_ghost_play_history_limit_500">動画 500 本</string>
   <string name="morphe_ghost_play_history_limit_2000">動画 2,000 本</string>

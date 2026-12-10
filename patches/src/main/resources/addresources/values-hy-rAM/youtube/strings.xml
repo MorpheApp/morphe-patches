@@ -500,9 +500,6 @@ Second \"item\" text"</string>
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Ամենաշատ դիտված հատվածը</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Միացնել սահիչի նկարները</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Ցուցադրում է տեսանյութի նկարը սահիչը քաշելիս</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Միացնել սահուն առաջդիմության սահիչը</string>
-  <string name="morphe_smooth_seekbar_summary">Առաջդիմության սահիչի ընթացքը շարժվում է անընդհատ տեսանյութի ընթացքում, փոխանակ վայրկյանում մեկ անգամ թռիչք կատարելու</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Գոտիներ</string>
   <string name="morphe_swipe_seek_category_title">Փնտրում</string>
@@ -643,6 +640,13 @@ Second \"item\" text"</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Ցուցադրում է «Բաժանորդագրությունները» նավիգացիոն վահանակում, եթե YouTube-ը այն տեղափոխի Գլխավոր էջի վերևի ներդիրի մեջ</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Թաքցնել «Գլխավոր» կոճակը</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Թաքցնել «Դու» կոճակը</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Սա թաքցնում է \"Դուք\" կոճակը, որն օգտագործվում է Կարգավորումների բաժին մուտք գործելու համար:
+
+Կարգավորումների բաժին մուտք գործելու համար ակտիվացրեք Կարգավորումների կոճակը հետևյալ ճանապարհով.
+• Navigation → Navigation bar → Show Settings button
+• Navigation → Toolbar → Show Settings button"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Սա ամբողջությամբ թաքցնում է կողմնավարի սալը, ներառյալ «Դուք» ներդիրը
 
 Կարգավորումների բաժինը բացելու համար ակտիվացրեք «Կարգավորումներ» կոճակը՝ Կողմնավարում → Գործիքների սալ → Ցուցադրել կարգավորումների կոճակը"</string>
@@ -757,8 +761,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unknown_author">Անհայտ թարգմանիչ</string>
   <string name="morphe_community_captions_verified">Հաստատված</string>
   <string name="morphe_community_captions_unverified">Չհաստատված</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Ընտրված · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Ընտրված · %s</string>
   <string name="morphe_community_captions_no_video">Միացրեք համայնքային ենթագրերը և բացեք տեսանյութ դիտիչով:</string>
   <string name="morphe_community_captions_no_tracks">NekoCap-ի հետևումները դեռ հասանելի չեն: Սպասեք հայտնաբերմանը և փորձեք նորից:</string>
   <string name="morphe_community_captions_off">Անջատել NekoCap-ը</string>
@@ -919,7 +923,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_copy_transcript_timestamps_summary">Պատճենված տրանսկրիբի յուրաքանչյուր տող սկսվում է իր ժամանակային նշումով</string>
   <string name="morphe_copy_transcript_chapters_title">Ներառել գլուխները</string>
   <string name="morphe_copy_transcript_chapters_summary">Պատճենված տառադարձման մեջ յուրաքանչյուր գլխի վերնագիրը նշված է տողերից առաջ</string>
-  <string name="morphe_copy_transcript_chapter_number">Գլուխ %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Գլուխ %s</string>
   <string name="morphe_copy_transcript_language_title">Լեզու</string>
   <string name="morphe_copy_transcript_auto_generated">%s (ավտոմատ գեներացված)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Անջատել կրկնակի հպումը՝ հավանելու համար</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Անջատել հորիզոնական սլայդումը</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Անջատել ուղղահայաց սվայփումը</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Թաքցնել գործողությունների կոճակների պիտակները</string>
   <string name="morphe_hide_shorts_ai_button_title">Թաքցնել AI կոճակը</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Թաքցնել «Ավտոմատ թարգմանված» պիտակը</string>
@@ -1727,6 +1732,12 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_niconico_comments_display_area_summary">Թե ինչքան մաս է զբաղեցնում մեկնաբանությունների հատվածը վերևից սկսած: Ավելի փոքր արժեքները թույլ են տալիս պահպանել տեսանյութի ստորին մասը մաքուր</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Ցուցադրել ավարտված պրեմիերաների ժամանակ</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Ավարտված Պրեմիերների չատի կրկնություն</string>
+  <string name="morphe_niconico_comments_filter_title">Մեկնաբանությունների զտիչ</string>
+  <string name="morphe_niconico_comments_filter_all">Բոլոր մեկնաբանությունները</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Միայն էմոջիներ</string>
+  <string name="morphe_niconico_comments_filter_text_only">Միայն տեքստ</string>
+  <string name="morphe_niconico_comments_font_color_title">Մեկնաբանությունների տառատեսակի գույնը</string>
+  <string name="morphe_niconico_comments_font_color_summary">Սահմանեք սովորական մեկնաբանությունների hex գույնը</string>
   <string name="morphe_niconico_comments_font_size_title">Մեկնաբանության տառատեսակի չափսը</string>
   <string name="morphe_niconico_comments_font_size_summary">Մեկնաբանությունների տեքստի չափսը (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Թաքցնել մեկնաբանությունները, որոնք կհամընկնեն</string>
@@ -1758,6 +1769,9 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_niconico_comments_timed_comments_summary">Առանց չատի տեսանյութերի դեպքում, ժամանակ ներառող լավագույն մեկնաբանությունները, օրինակ՝ 1:23, ցուցադրվում են հենց այդ ժամանակահատվածում</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Ցուցադրել ժամանակավոր մեկնաբանությունները չատի կրկնությամբ</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Ուղիղ եթերների և Պրեմիերաների կրկնությունների ժամանակ ժամանակավոր մեկնաբանությունները ցուցադրվում են նաև չատի հետ</string>
+  <string name="morphe_niconico_comments_translate_title">Թարգմանել մեկնաբանությունները</string>
+  <string name="morphe_niconico_comments_translate_summary">Թարգմանում է օտար լեզվով մեկնաբանությունները նախքան դրանք էկրանին ցուցադրելը</string>
+  <string name="morphe_niconico_comments_translation_title">Թարգմանություն</string>
   <string name="morphe_niconico_comments_travel_duration_title">Շարժման տևողությունը</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Քանի վայրկյան է պահանջվում մեկնաբանություններին անցնել էկրանով: Ավելի ցածր արժեքները շարժվում են ավելի արագ</string>
   <string name="morphe_niconico_comments_video_types_title">Տեսանյութերի տեսակներ</string>
@@ -2125,7 +2139,7 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_ghost_play_history_limit_title">Տեղային Ghost պատմության սահմանափակում</string>
   <string name="morphe_ghost_play_history_limit_summary">Սարքի վրա պահվող տեսանյութերի առավելագույն քանակը (հին գրառումները հեռացվում են ավտոմատ կերպով)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">Պահպանված է %1$s · %2$s տեսանյութ (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Պահպանված տեսանյութեր չկան</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Պահպանված տեսանյութեր չկան</string>
   <string name="morphe_ghost_play_history_limit_100">100 տեսանյութ</string>
   <string name="morphe_ghost_play_history_limit_500">500 տեսանյութ</string>
   <string name="morphe_ghost_play_history_limit_2000">2,000 տեսանյութ</string>

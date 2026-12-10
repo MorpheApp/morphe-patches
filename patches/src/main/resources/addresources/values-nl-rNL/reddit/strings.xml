@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Verbergen</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Feed auto-scrollen</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Feeds tonen een afspeelknop waarmee de feed langzaam scrollt. Tikken op de feed stopt het scrollen</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Feeds tonen een afspeelknop die de feed langzaam scrollt. Met Navigatieknoppen verbergen tonen telefoons de knop in de navigatiebalk. Door de feed aan te raken, wordt het scrollen gepauzeerd</string>
   <string name="morphe_feed_auto_scroll_summary_off">Feeds tonen geen afspeelknop</string>
   <string name="morphe_feed_auto_scroll_speed_title">Auto-scroll-snelheid</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Langzaam</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Snel</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Zeer snel</string>
   <string name="morphe_feed_auto_scroll_start">Start automatisch scrollen</string>
-  <string name="morphe_feed_auto_scroll_stop">Stop automatisch scrollen</string>
+  <string name="morphe_feed_auto_scroll_pause">Auto-scroll pauzeren</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Snap-scrollen van de feed</string>
   <string name="morphe_snap_feed_scroll_summary_on">Elke swipe glijdt naar de bovenkant van het volgende of vorige bericht. Langzame sleepbewegingen scrollen zoals gewoonlijk</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Antwoorden (topreacties blijven open)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Antwoorden op antwoorden (directe antwoorden blijven open)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Gebruikersavatars in reacties verbergen</string>
+  <string name="morphe_hide_comment_avatars_summary">Verbergt de avatar naast de namen van reactieauteurs</string>
   <string name="morphe_hide_comment_community_badges_title">Community-badges in reacties verbergen</string>
   <string name="morphe_hide_comment_community_badges_summary">Verbergt de community-prestatiebadge naast de namen van reactieauteurs</string>
   <string name="morphe_hide_comment_user_flairs_title">Gebruikersflairs in reacties verbergen</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Profielknop in bovenbalk</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Jij is verwijderd uit de navigatiebalk. Tik op het profielpictogram in de bovenbalk om deze te openen</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Verwijdert Jij uit de navigatiebalk en toont dit als een pictogram in de bovenbalk</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Scrollen</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Feed auto-scroll (afspelen/pauzeren)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Chat</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (snelkoppeling)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Of plak een link naar een aangepaste feed</string>
@@ -682,7 +686,7 @@ Om een oudere versie te gebruiken, moet je Reddit &lt;b&gt;deïnstalleren&lt;/b&
   <string name="morphe_filters_saved">Vernieuw de feed om de wijzigingen toe te passen</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">bijv. maak de onderste balk transparant, stop het automatisch afspelen van video\'s</string>
-  <string name="morphe_settings_assistant_offtopic_note">Ik vind alleen instellingen om de %1$s-app aan te passen en te modden. Probeer iets als \"promotieberichten verbergen\" of \"maak de balk transparant\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ik vind alleen instellingen om de %s-app aan te passen en te modden. Probeer iets als \"verberg gesponsorde berichten\" of \"maak de balk transparant\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Opent een editor: sleep knoppen om de volgorde te wijzigen, tik op Verwijderen om er een te verbergen, gebruik Toevoegen om Zoeken, Chat, Maak of Inbox terug te brengen, of voeg een snelkoppeling naar een community toe. Start Reddit opnieuw op na het opslaan.</string>
   <string name="morphe_finer_text_size_ai_hint">Opent de schuifregelaar voor tekstgrootte van Reddit met fijnere stappen van 85% tot 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Donkere modus thanked</string>

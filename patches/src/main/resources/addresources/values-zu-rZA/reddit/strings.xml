@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Fihla</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Ukuzisondela kwe-feed ngokuzenzakalela</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Ama-feed akhombisa inkinobho yokudlala esondla i-feed kancane. Uma uthinta i-feed, ukuzisondela kuyama</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Ama-feed akhombisa inkinobho yokudlala eskrola i-feed kancane. Ngokufihla izinkinobho zokuzikhethela, omakhalipha bakhombisa inkinobho ebhani lokuqondisa. Ukuthinta i-feed kumisa ukuskrola</string>
   <string name="morphe_feed_auto_scroll_summary_off">Ama-feed awakukhombisani inkinobho yokudlala</string>
   <string name="morphe_feed_auto_scroll_speed_title">Isivinywa sokuzisondela ngokuzenzakalela</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Kancane</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Shesha</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Shesha kakhulu</string>
   <string name="morphe_feed_auto_scroll_start">Qala ukuskrola ngokuzenzakalelayo</string>
-  <string name="morphe_feed_auto_scroll_stop">Yemisa ukuskrola ngokuzenzakalelayo</string>
+  <string name="morphe_feed_auto_scroll_pause">Misa ukuskrola ngokuzenzakalela</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Ukugubuzela kwe-feed</string>
   <string name="morphe_snap_feed_scroll_summary_on">Ukuhudulela ngokushesha kukusa phezulu kweposti elandelayo noma ephambilini. Ukukweba kancane kukugubuzela njengoku</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Izimpendulo (izikhomenti eziphezulu zihlala zivulekile)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Izimpendulo zezimpendulo (izimpendulo eziqondile zihlala zivulekile)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Fihla ama-avatar abasebenzisi emibhalweni</string>
+  <string name="morphe_hide_comment_avatars_summary">Kufihla i-avatar eseduze namagama ababhali bemibhalo</string>
   <string name="morphe_hide_comment_community_badges_title">Fihla ama-badge omphakathi emibhalweni</string>
   <string name="morphe_hide_comment_community_badges_summary">Ifihla i-badge yephawu lomphakathi eseduze namagama ababhali bemiBhalo</string>
   <string name="morphe_hide_comment_user_flairs_title">Fihla ama-flair abasebenzisi emibhalweni</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Inkinobho ye-Profile ebheni engenhla</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">I-You isuswe ebheni yokuzulazula. Thinta isithombe se-profile ebheni engenhla ukuze uyivule</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Isusa i-You ebheni yokuzulazula futhi iyibonise njengesithombe esibukwayo ebheni engenhla</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Skrola</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Ukuskrola kwe-feed ngokuzenzakalela (dlala/misa)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Ixoxo</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Ingxoxo (isifushane)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Noma namathisela i-link ye-feed okukhethekile</string>
@@ -682,7 +686,7 @@ Ukuze usebenzise inguqulwana endala, kumele &lt;b&gt;ususe&lt;/b&gt; i-Reddit be
   <string name="morphe_filters_saved">Vuselela ifidi ukuze ukwengeze izinguquko</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">is. yenza ibha yezansi ibonakale, mise izividiyo ezizidlala zodwa</string>
-  <string name="morphe_settings_assistant_offtopic_note">Ngithola izilungiselelo zokulungisa nokushintsha i-app ye-%1$s kuphela. Zama okungafana nokuthi \"fihla izithumo ezikhutsazwayo\" noma \"enza ibha iboneke\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ngithola izilungiselelo zokulungisa nokushintsha i-app ye-%s kuphela. Zama okuthile okufana nokuthi \"fihla izintshumayelo\" noma \"enza ibha iboneke\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Ivula umhleli: hanka izinkinobho ukuze uzihlele kabusha, thinta u-Remove ukuze ufihle eyodwa, sebenzisa u-Add ukuze ubuyise i-Search, i-Chat, i-Create noma i-Inbox, noma wengeze isifushane somphakathi. Qala kabusha i-Reddit emva kokulonda.</string>
   <string name="morphe_finer_text_size_ai_hint">Ivula islayidha yosayizi yombhalo kaReddit enezigaba ezincane kusuka ku-85% kuya ku-200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Imode emnyama</string>

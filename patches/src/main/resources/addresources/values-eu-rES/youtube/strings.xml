@@ -500,9 +500,6 @@ Hau konpontzeko, aktibatu 'Spoof video streams' eta aldatu 'Default client' 'TV 
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Gehien berriz erreproduzitua</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Gaitu bilatzailearen miniaturak</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Bideo miniatura bat erakusten du bilatzailea arrastatzean</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Gaitu bilatzaile leuna</string>
-  <string name="morphe_smooth_seekbar_summary">Bilatzaile leunaren progresua etengabe mugitzen da bideoa erreproduzitzen den bitartean, segundoko salto bat egiteko ordez</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Karakterak</string>
   <string name="morphe_swipe_seek_category_title">Bilatzen</string>
@@ -643,6 +640,13 @@ Hau konpontzeko, aktibatu 'Spoof video streams' eta aldatu 'Default client' 'TV 
   <string name="morphe_disable_toolbar_navigation_tabs_summary">YouTube-k Hasiera-ren goiko fitxa batera mugitu badu, Harpidetzak erakutsiko ditu nabigazio-barran</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Ezkutatu Hasiera botoia</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Ezkutatu Zu botoia</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Honek ezkutatzen du 'Zu' botoia, Konfigurazioan sartzeko erabiltzen dena.
+
+Konfigurazioan sartzeko, aktibatu Konfigurazio botoia honen bidez:
+• Nabigazioa $\rightarrow$ Nabigazio barra $\rightarrow$ Erakutsi Konfigurazio botoia
+• Nabigazioa $\rightarrow$ Toolbar $\rightarrow$ Erakutsi Konfigurazio botoia"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Honek nabigazio barra guztiz ezkutatzen du, 'Zu' fitxa barne.
 
 Konfigurazioa atzitzeko, gaitu Konfigurazio botoia Nabigazioa → Tresna-barra → Erakutsi Konfigurazio botoia bidez"</string>
@@ -757,8 +761,8 @@ Konfigurazioa atzitzeko, gaitu Konfigurazio botoia Nabigazioa → Tresna-barra �
   <string name="morphe_community_captions_unknown_author">Itzulle ezaguna</string>
   <string name="morphe_community_captions_verified">Egiaztatuta</string>
   <string name="morphe_community_captions_unverified">Egiaztatu gabe</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Hautatua · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Hautatuta · %s</string>
   <string name="morphe_community_captions_no_video">Gaitu komunitateko subtituluak eta ireki bideo bat ikusteko sekatzailean.</string>
   <string name="morphe_community_captions_no_tracks">NekoCap pistaik ez dagoen orduan. Itxaron aurikuntza eta saiatu berriro.</string>
   <string name="morphe_community_captions_off">Tutsatu NekoCap</string>
@@ -919,7 +923,7 @@ Transkripzio bat eskuragarri izan behar da. SRT eta WebVTT-k gai diren denbora-z
   <string name="morphe_copy_transcript_timestamps_summary">Kopiatutako transkripzioaren lerro bakoitza denborarekin hasten da</string>
   <string name="morphe_copy_transcript_chapters_title">Inklitu kapituluak</string>
   <string name="morphe_copy_transcript_chapters_summary">Kopiatu zen transkripzioak kapitulu bakoitzaren izenburua dauka bere lerroen aurretik</string>
-  <string name="morphe_copy_transcript_chapter_number">%1$s kapitulua</string>
+  <string name="morphe_copy_transcript_chapter_number">%s kapitulua</string>
   <string name="morphe_copy_transcript_language_title">Hizkuntza</string>
   <string name="morphe_copy_transcript_auto_generated">%s (automatikoki sortua)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Mugaak:
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Desaktibatu bi-sakatzea gustuko izateko</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Desaktibatu irraspen horizontala</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Desgaitu bertikal kiemuna</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Ezkutatu ekintza botoien etiketak</string>
   <string name="morphe_hide_shorts_ai_button_title">Ezkutatu AI botoia</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Ezkutatu \'Automatikoki doblatua\' etiketa</string>
@@ -1727,6 +1732,12 @@ Mugaak:
   <string name="morphe_niconico_comments_display_area_summary">Zenbat erabiltzen duten iruzkinek erreproduzigailutik goitik behera. Balio baxuagoek bideoaren beheko zatia garbi mantentzen dute</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Erakutsi amaitutako Premiere-etan</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Amaitutako Premiere-en txataren berrerreproduzioa</string>
+  <string name="morphe_niconico_comments_filter_title">Iruzkinen iragazkia</string>
+  <string name="morphe_niconico_comments_filter_all">Iruzkin guztiak</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Emojiak soilik</string>
+  <string name="morphe_niconico_comments_filter_text_only">Testua soilik</string>
+  <string name="morphe_niconico_comments_font_color_title">Iruzkinen letra-kolorea</string>
+  <string name="morphe_niconico_comments_font_color_summary">Ezarri iruzkin arrunten hex kolorea</string>
   <string name="morphe_niconico_comments_font_size_title">Komentarioen letra-tamana</string>
   <string name="morphe_niconico_comments_font_size_summary">Komentarioen testu-tamana (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Gainez jarrekin litezkeen iruzkinak ezkutatu</string>
@@ -1758,6 +1769,9 @@ Mugaak:
   <string name="morphe_niconico_comments_timed_comments_summary">Txatik gabeko bideoetan, 1:23 bezalako denbora duten goi iruzkinak ordu horretan erakusten dira</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Erakutsi denbora-iruzkinak txat berrerreproduzioarekin</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Zuzeneko emisioen eta Premiere-en berrerreproduzioetan, denbora-iruzkinak txatarekin batera ere erakusten dira</string>
+  <string name="morphe_niconico_comments_translate_title">Itzuli iruzkinak</string>
+  <string name="morphe_niconico_comments_translate_summary">Atzerriko hizkuntsuko iruzkinak itzultzen ditu pantailan erakutsi aurretik</string>
+  <string name="morphe_niconico_comments_translation_title">Itzulpena</string>
   <string name="morphe_niconico_comments_travel_duration_title">Bidaia-iraupena</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Iruzkinek pantaila zeharkatzeko behar duten segundu kopurua. Balio txikiagoek azkarrago mugitzen dute</string>
   <string name="morphe_niconico_comments_video_types_title">Bideo motak</string>
@@ -2125,7 +2139,7 @@ Zerrenda GitHub-etik deskargatzen da eta bideoak zure gailuan iragazten dira"</s
   <string name="morphe_ghost_play_history_limit_title">Gogo-historia lokalaren limitea</string>
   <string name="morphe_ghost_play_history_limit_summary">Gailuan gordetzen diren bideo gehienak (sarrerak zaharrenak automatikoki kenden dira)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s bideo gordeak (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Ez da bideoik gorduta</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Ez da bideoik gorde</string>
   <string name="morphe_ghost_play_history_limit_100">100 bideo</string>
   <string name="morphe_ghost_play_history_limit_500">500 bideo</string>
   <string name="morphe_ghost_play_history_limit_2000">2.000 bideo</string>

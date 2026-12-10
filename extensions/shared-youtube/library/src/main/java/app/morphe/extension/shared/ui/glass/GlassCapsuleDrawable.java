@@ -121,6 +121,15 @@ public final class GlassCapsuleDrawable extends Drawable {
         default View getTabCoordinateRoot() {
             return null;
         }
+
+        /**
+         * @param out Set to the text of the label of the tab, in the coordinates of the tab.
+         * @return If the tab shows a label. The selected tab indicator is then made wider if its round
+         *         corners would cut the label, such as a label longer than the labels of the other tabs.
+         */
+        default boolean getTabLabelBounds(View tab, RectF out) {
+            return false;
+        }
     }
 
     private static final int STYLE_UNKNOWN = -1;
@@ -177,6 +186,7 @@ public final class GlassCapsuleDrawable extends Drawable {
     private final Paint indicatorPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
     private final RectF capsule = new RectF();
+    private final RectF labelBounds = new RectF();
     private final Path capsulePath = new Path();
 
     /**
@@ -618,11 +628,18 @@ public final class GlassCapsuleDrawable extends Drawable {
 
         // The position of the tab inside the navigation bar or common container.
         View root = host.getTabCoordinateRoot();
-        final float tabLeft = GlassNavigationBarLayout.getLeftIn(tab, root != null ? root : view);
+        View coordinates = root != null ? root : view;
+        final float tabLeft = GlassNavigationBarLayout.getLeftIn(tab, coordinates);
         if (Float.isNaN(tabLeft)) return;
 
         final float indicatorTop = Math.max(capsule.top, host.getIndicatorTop(capsule));
         getIndicatorBounds(tabLeft, tab.getWidth(), capsule, indicatorTop, scratch);
+        // The corners follow the corners of the capsule, half the height with a round capsule.
+        final float radius = getIndicatorRadius(host.getCornerRadius(capsule), scratch.height());
+        if (host.getTabLabelBounds(tab, labelBounds)) {
+            labelBounds.offset(tabLeft, GlassNavigationBarLayout.getTopIn(tab, coordinates));
+            fitIndicatorToLabel(scratch, radius, labelBounds, INDICATOR_INSET, capsule.left, capsule.right);
+        }
         final float targetLeft = scratch.left;
         final float targetRight = scratch.right;
 
@@ -637,8 +654,6 @@ public final class GlassCapsuleDrawable extends Drawable {
 
         scratch.set(left, scratch.top, right, scratch.bottom);
         if (scratch.height() <= 0) return;
-        // The corners follow the corners of the capsule, half the height with a round capsule.
-        final float radius = getIndicatorRadius(host.getCornerRadius(capsule), scratch.height());
         canvas.drawRoundRect(scratch, radius, radius, indicatorPaint);
 
         lastIndicatorLeft = left;
@@ -664,6 +679,28 @@ public final class GlassCapsuleDrawable extends Drawable {
         }
         out.set(Math.max(left, capsule.left + INDICATOR_INSET), top + INDICATOR_INSET,
                 Math.min(right, capsule.right - INDICATOR_INSET), capsule.bottom - INDICATOR_INSET);
+    }
+
+    /**
+     * Makes a selected button indicator wider if its round corners would cut the label of the button,
+     * such as a label longer than the usual labels, which the width of the buttons comes from.
+     *
+     * @param indicator    The indicator, made wider if needed.
+     * @param radius       The corner radius of the indicator.
+     * @param label        The text of the label, in the coordinates of the indicator.
+     * @param inset        The least room between the label and the edges of the indicator,
+     *                     also between the indicator and the ends of the capsule.
+     * @param capsuleLeft  The left end of the capsule.
+     * @param capsuleRight The right end of the capsule.
+     */
+    public static void fitIndicatorToLabel(RectF indicator, float radius, RectF label, float inset,
+                                           float capsuleLeft, float capsuleRight) {
+        // How far the top or the bottom of the label reaches into the round corners.
+        final float depth = Math.min(radius, Math.max(indicator.top + radius - label.top,
+                label.bottom - (indicator.bottom - radius)));
+        final float cornerRoom = depth > 0 ? radius - (float) Math.sqrt(radius * radius - depth * depth) : 0;
+        indicator.left = Math.max(capsuleLeft + inset, Math.min(indicator.left, label.left - inset - cornerRoom));
+        indicator.right = Math.min(capsuleRight - inset, Math.max(indicator.right, label.right + inset + cornerRoom));
     }
 
     /**

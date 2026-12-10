@@ -55,7 +55,6 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.LyricsTextFormatter;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.romanizers.ScriptDetector;
-import app.morphe.extension.music.patches.lyrics.storage.TrackDuetSwapStore;
 import app.morphe.extension.music.patches.lyrics.ui.GapLineView.GapInterval;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsGlyphMaskCache.ClusterMaskCache;
 import app.morphe.extension.music.patches.lyrics.ui.PlayerLiveLyricsSupport.DotPhase;
@@ -428,9 +427,7 @@ public final class PlayerLiveLyricsView extends View
 
     private int activeForegroundRgb(int lineIndex) {
         if (duetPlan == null) {
-            TrackInfo track = LyricsManager.getInstance().getCurrentTrack();
-            duetPlan = LyricsDuetColors.activePlanFor(
-                    currentLyrics, TrackDuetSwapStore.isSwapped(track));
+            duetPlan = LyricsDuetColors.activePlanFor(currentLyrics);
         }
         int duet = duetPlan.colorForLine(lineIndex);
         return duet != 0 ? (duet & 0x00FFFFFF) : defaultForegroundRgb;

@@ -500,9 +500,6 @@ For at løse dette skal du slå 'Spoof video streams' til og ændre 'Standardkli
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Mest genafspillet</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Aktiver miniaturer på søgelinjen</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Viser et videominiaturebillede, når du trækker i søgelinjen</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Aktiver jævn søgelinje</string>
-  <string name="morphe_smooth_seekbar_summary">Søgelinjens fremdrift bevæger sig kontinuerligt, mens videoen afspilles, i stedet for at springe én gang i sekundet</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Zoner</string>
   <string name="morphe_swipe_seek_category_title">Søgning</string>
@@ -643,6 +640,13 @@ For at løse dette skal du slå 'Spoof video streams' til og ændre 'Standardkli
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Viser abonnementer i navigationslinjen, hvis YouTube flytter dem til en fane øverst på Hjem</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Skjul knappen Hjem</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Skjul Dig-knap</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Dette skjuler knappen \"Dig\", som bruges til at få adgang til Indstillinger.
+
+For at få adgang til Indstillinger skal du aktivere knappen Indstillinger via:
+• Navigation $\rightarrow$ Navigationslinje $\rightarrow$ Vis knap til Indstillinger
+• Navigation $\rightarrow$ Værktøjslinje $\rightarrow$ Vis knap til Indstillinger"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Dette skjuler navigationslinjen fuldstændigt, inklusive fanen 'Dig'.
 
 For at få adgang til Indstillinger skal du aktivere Indstillinger-knappen via Navigation → Værktøjslinje → Vis Indstillinger-knap"</string>
@@ -757,8 +761,8 @@ For at få adgang til Indstillinger skal du aktivere Indstillinger-knappen via N
   <string name="morphe_community_captions_unknown_author">Ukendt oversætter</string>
   <string name="morphe_community_captions_verified">Verificeret</string>
   <string name="morphe_community_captions_unverified">Uverificeret</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Valgt · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Valgt · %s</string>
   <string name="morphe_community_captions_no_video">Aktiver fællesskabets undertekster og åbn en video i afspilleren.</string>
   <string name="morphe_community_captions_no_tracks">Der er endnu ingen NekoCap-spor tilgængelige. Vent på opdagelse og prøv igen.</string>
   <string name="morphe_community_captions_off">Slå NekoCap fra</string>
@@ -919,7 +923,7 @@ En transskription skal være tilgængelig. SRT og WebVTT bruger de tilgængelige
   <string name="morphe_copy_transcript_timestamps_summary">Hver linje i en kopieret transkription starter med dens tidspunkt</string>
   <string name="morphe_copy_transcript_chapters_title">Inkluder kapitler</string>
   <string name="morphe_copy_transcript_chapters_summary">En kopieret transskription har titlen på hvert kapitel før linjerne</string>
-  <string name="morphe_copy_transcript_chapter_number">Kapitel %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Kapitel %s</string>
   <string name="morphe_copy_transcript_language_title">Sprog</string>
   <string name="morphe_copy_transcript_auto_generated">%s (auto-genereret)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ For at vise 'Lydspor'-menuen skal du ændre 'Spoof video streams' til enhver kli
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Deaktiver dobbeltklik for at like</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Deaktiver vandret swiping</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Deaktiver lodret strygning</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Skjul labels for handlingsknapper</string>
   <string name="morphe_hide_shorts_ai_button_title">Skjul AI-knappen</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Skjul \'Auto-dubbed\' label</string>
@@ -1727,6 +1732,12 @@ For at vise 'Lydspor'-menuen skal du ændre 'Spoof video streams' til enhver kli
   <string name="morphe_niconico_comments_display_area_summary">Hvor meget af afspilleren, fra toppen, kommentarerne bruger. Lavere værdier holder den nederste del af videoen fri</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Vis ved afsluttede premierer</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Chat-genafspilning af premierer, der er afsluttet</string>
+  <string name="morphe_niconico_comments_filter_title">Kommentarfilter</string>
+  <string name="morphe_niconico_comments_filter_all">Alle kommentarer</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Kun emoji</string>
+  <string name="morphe_niconico_comments_filter_text_only">Kun tekst</string>
+  <string name="morphe_niconico_comments_font_color_title">Kommentarernes skriftfarve</string>
+  <string name="morphe_niconico_comments_font_color_summary">Indstil hex-farven for almindelige kommentarer</string>
   <string name="morphe_niconico_comments_font_size_title">Kommentarernes skrifttypestørrelse</string>
   <string name="morphe_niconico_comments_font_size_summary">Tekststørrelse for kommentarerne (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Skjul kommentarer, der ville overlappe</string>
@@ -1758,6 +1769,9 @@ For at vise 'Lydspor'-menuen skal du ændre 'Spoof video streams' til enhver kli
   <string name="morphe_niconico_comments_timed_comments_summary">På videoer uden chat vises topkommentarer, der indeholder et tidspunkt som f.eks. 1:23, på det pågældende tidspunkt</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Vis tidsbestemte kommentarer med chat-afspilning</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Ved afspilning af livestreams og premierer vises tidsbestemte kommentarer også sammen med chatten</string>
+  <string name="morphe_niconico_comments_translate_title">Oversæt kommentarer</string>
+  <string name="morphe_niconico_comments_translate_summary">Oversætter kommentarer på fremmedsprog, før de vises på skærmen</string>
+  <string name="morphe_niconico_comments_translation_title">Oversættelse</string>
   <string name="morphe_niconico_comments_travel_duration_title">Rejsetid</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Hvor mange sekunder kommentarerne bruger på at krydse skærmen. Lavere værdier bevæger sig hurtigere</string>
   <string name="morphe_niconico_comments_video_types_title">Videotyper</string>
@@ -2125,7 +2139,7 @@ Listen downloades fra GitHub, og videoer filtreres på din enhed"</string>
   <string name="morphe_ghost_play_history_limit_title">Grænse for lokal Ghost-historik</string>
   <string name="morphe_ghost_play_history_limit_summary">Maksimalt antal videoer gemt på enheden (ældste poster fjernes automatisk)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s videoer gemt (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Ingen videoer gemt</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Ingen gemte videoer</string>
   <string name="morphe_ghost_play_history_limit_100">100 videoer</string>
   <string name="morphe_ghost_play_history_limit_500">500 videoer</string>
   <string name="morphe_ghost_play_history_limit_2000">2.000 videoer</string>

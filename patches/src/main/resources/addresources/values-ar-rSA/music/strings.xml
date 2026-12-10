@@ -241,20 +241,21 @@ Second \"item\" text"</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">إيقاف مؤقت عند كتم الصوت</string>
   <string name="morphe_music_pause_when_muted_summary">يوقف التشغيل مؤقتاً عند كتم صوت النظام ويستأنفه عند رفع مستوى الصوت</string>
-  <!-- interaction.sonos.sonosCastPatch -->
-  <string name="morphe_music_sonos_cast_title">بث Sonos</string>
-  <string name="morphe_music_sonos_cast_summary">يمكن لزر البث أيضًا البث إلى Sonos ومكبرات الصوت الأخرى التي تدعم UPnP على شبكة Wi-Fi الخاصة بك</string>
-  <string name="morphe_music_sonos_cast_sheet_title">الاتصال بجهاز</string>
-  <string name="morphe_music_sonos_cast_searching">جاري البحث عن مكبرات صوت على شبكة Wi-Fi الخاصة بك…</string>
-  <string name="morphe_music_sonos_cast_choose_speaker">اختر مكبر صوت على شبكة Wi-Fi الخاصة بك</string>
-  <string name="morphe_music_sonos_cast_casting_to">بث إلى %s</string>
-  <string name="morphe_music_sonos_cast_connected">متصل</string>
-  <string name="morphe_music_sonos_cast_disconnect">قطع الاتصال</string>
-  <string name="morphe_music_sonos_cast_speakers_header">مكبرات الصوت عبر Wi-Fi</string>
-  <string name="morphe_music_sonos_cast_active">نشط</string>
-  <string name="morphe_music_sonos_cast_google_cast">Google Cast</string>
-  <string name="morphe_music_sonos_cast_google_cast_summary">أجهزة Chromecast وNest وGoogle TV</string>
-  <string name="morphe_music_sonos_cast_connection_failed">تعذر الاتصال بـ %s</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">البث</string>
+  <string name="morphe_music_casting_summary">يمكن لزر Cast أيضاً البث بدون إعلانات إلى أجهزة Cast، والبث إلى Sonos ومكبرات الصوت الأخرى التي تدعم UPnP على شبكة Wi-Fi الخاصة بك</string>
+  <string name="morphe_music_casting_sheet_title">الاتصال بجهاز</string>
+  <string name="morphe_music_casting_searching">جارٍ البحث عن مكبرات الصوت على شبكة Wi-Fi الخاصة بك...</string>
+  <string name="morphe_music_casting_choose_speaker">اختر مكبر صوت على شبكة Wi-Fi الخاصة بك</string>
+  <string name="morphe_music_casting_to">جارٍ البث إلى %s</string>
+  <string name="morphe_music_casting_connected">متصل</string>
+  <string name="morphe_music_casting_disconnect">قطع الاتصال</string>
+  <string name="morphe_music_casting_speakers_header">مكبرات الصوت على Wi-Fi</string>
+  <string name="morphe_music_casting_active">نشط</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">أجهزة Chromecast وNest وGoogle TV</string>
+  <string name="morphe_music_casting_cast_device">جهاز بث، بدون إعلانات</string>
+  <string name="morphe_music_casting_connection_failed">تعذر الاتصال بـ %s</string>
   <!-- video.speed.playbackSpeedPatch -->
   <string name="morphe_music_playback_speed_title">سرعة التشغيل</string>
   <string name="morphe_music_playback_speed_summary">السرعة المستخدمة لجميع المسارات. عند 100%، تُستخدم سرعة التطبيق، مثل سرعة تشغيل البودكاست</string>
@@ -611,7 +612,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;يعرض فيديو Canvas المتكرر كخلفية للمشغل. يستخدم رمز Spotify الخاص بك، تمامًا مثل كلمات أغاني Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;غلاف Apple Music&lt;/b&gt;&lt;br&gt;يعرض غلاف الألبوم المتحرك فوق غلاف المشغل.&lt;br&gt;&lt;br&gt;&lt;b&gt;لقطات فيديو Yandex Music&lt;/b&gt;&lt;br&gt;يعرض لقطة فيديو متكررة كخلفية للمشغل. لا يلزم وجود حساب، ولكن Yandex Music غير متوفر في جميع البلدان.&lt;br&gt;&lt;br&gt;&lt;b&gt;الغلاف المفضل&lt;/b&gt;&lt;br&gt;إذا تم تفعيل أكثر من خيار، يتم استخدام الغلاف المفضل عندما تكون الأغنية تحتوي عليه. لا يتم عرض الغلاف المتحرك عندما يعرض المشغل فيديو.&lt;br&gt;&lt;br&gt;&lt;b&gt;إخلاء مسؤولية&lt;/b&gt;&lt;br&gt;يستخدم Spotify Canvas واجهة برمجة تطبيقات Spotify غير رسمية مع حساب Spotify الخاص بك. استخدمه بحذر.</string>
+  <string name="morphe_music_glass_action_buttons_title">أزرار الإجراءات الزجاجية</string>
+  <string name="morphe_music_glass_action_buttons_summary">يعرض أزرار الإجراءات الخاصة بالمشغل، مثل الإعجاب والمشاركة، بنمط زجاجي، بحيث تظل مقروءة فوق الأعمال الفنية المتحركة</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;يعرض فيديو Canvas المتكرر كخلفية للمشغل. يستخدم رمز Spotify الخاص بك، تماماً مثل كلمات أغاني Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;غلاف Apple Music&lt;/b&gt;&lt;br&gt;يعرض غلاف الألبوم المتحرك فوق غلاف المشغل.&lt;br&gt;&lt;br&gt;&lt;b&gt;لقطات فيديو Yandex Music&lt;/b&gt;&lt;br&gt;يعرض لقطة فيديو متكررة كخلفية للمشغل. لا يلزم وجود حساب، ولكن Yandex Music غير متاح في جميع البلدان.&lt;br&gt;&lt;br&gt;&lt;b&gt;الغلاف المفضل&lt;/b&gt;&lt;br&gt;إذا تم تمكين أكثر من خيار، يتم استخدام الغلاف المفضل عندما تتوفر الأغنية عليه. لا يتم عرض الغلاف المتحرك أثناء عرض المشغل لفيديو.&lt;br&gt;&lt;br&gt;&lt;b&gt;أزرار الإجراءات الزجاجية&lt;/b&gt;&lt;br&gt;يرسم أزرار الإجراءات الخاصة بالمشغل، مثل الإعجاب والمشاركة، على شكل كبسولات زجاجية. تعمل مع الغلاف المتحرك أو بدونه.&lt;br&gt;&lt;br&gt;&lt;b&gt;إخلاء مسؤولية&lt;/b&gt;&lt;br&gt;يستخدم Spotify Canvas واجهة برمجة تطبيقات Spotify غير رسمية مع حساب Spotify الخاص بك. استخدمها بحذر.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">كلمات الأغاني غير متوفرة لملف الجهاز هذا.</string>
   <string name="morphe_music_lyrics_enabled_title">استخدام كلمات أغاني من طرف ثالث</string>
@@ -869,7 +872,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_story_loading">جاري إنشاء القصة…</string>
   <string name="morphe_music_lyrics_share_story_failed">تعذر إنشاء القصة</string>
   <string name="morphe_music_lyrics_story_source_lyrics">صور كلمات الأغاني</string>
-  <string name="morphe_music_lyrics_share_source_line">تم الإنشاء من %1$s</string>
+  <string name="morphe_music_lyrics_share_source_line">تم الإنشاء من %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">تم الإنشاء بواسطة الذكاء الاصطناعي</string>
   <string name="morphe_music_lyrics_share_custom_color">اللون المخصص</string>
   <string name="morphe_music_lyrics_share_text_color">لون نص كلمات الأغاني</string>
@@ -946,7 +949,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_panel_bg_photo_applied">تم حفظ صورة خلفية كلمات الأغاني المخصصة</string>
   <string name="morphe_music_lyrics_appearance_separate_title">فصل اللوحة ووضع ملء الشاشة</string>
   <string name="morphe_music_lyrics_bg_separate_summary">استخدام أنماط خلفية مختلفة للوحة كلمات الأغاني ووضع ملء الشاشة</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">استخدام ألوان نص مختلفة للوحة كلمات الأغاني ووضع ملء الشاشة</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">استخدام حجم نص ولون مختلفين للوحة كلمات الأغاني والشاشة الكاملة</string>
   <string name="morphe_music_lyrics_surface_panel">اللوحة</string>
   <string name="morphe_music_lyrics_surface_fullscreen">ملء الشاشة</string>
   <string name="morphe_music_lyrics_surface_pair_summary">اللوحة: %1$s · ملء الشاشة: %2$s</string>
@@ -955,8 +958,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic_static">ديناميكي (ثابت)</string>
   <string name="morphe_music_lyrics_panel_bg_off">متوقف (الافتراضي للتطبيق)</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both">ملء الشاشة &amp; اللوحة</string>
-  <string name="morphe_music_lyrics_text_color_title">لون نص كلمات الأغاني</string>
-  <string name="morphe_music_lyrics_text_color_summary">تخصيص لون نص كلمات الأغاني للوحة وملء الشاشة</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">لون النص</string>
   <string name="morphe_music_lyrics_text_color_auto">لون الألبوم</string>
   <string name="morphe_music_lyrics_text_color_preset_1">كهرماني</string>
@@ -966,28 +967,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_5">لافندر</string>
   <string name="morphe_music_lyrics_text_color_preset_6">أبيض دافئ</string>
   <string name="morphe_music_lyrics_text_color_preset_7">أسود</string>
+  <string name="morphe_music_lyrics_duet_palette">تعديل ألوان الدويتو</string>
   <string name="morphe_music_lyrics_duet_colors_title">ألوان صوت الدويتو</string>
-  <string name="morphe_music_lyrics_duet_colors_summary">ترميز المغنين بالألوان في مسارات الدويتو (v1 و v2 و +v3 والأسطر المشتركة)</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_title">ترميز مغني الدويتو بالألوان</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_summary">يُطبق فقط عندما تحتوي الأغنية على مغنين متعددين، لذا تحتفظ المسارات المنفردة بألوانها العادية</string>
-  <string name="morphe_music_lyrics_duet_off">متوقف</string>
-  <string name="morphe_music_lyrics_duet_on">تشغيل</string>
-  <string name="morphe_music_lyrics_duet_role_label">المغني</string>
-  <string name="morphe_music_lyrics_duet_color_label">اللون</string>
-  <string name="morphe_music_lyrics_duet_role_v1">المغني 1 (v1)</string>
-  <string name="morphe_music_lyrics_duet_role_v2">المغني 2 (v2)</string>
-  <string name="morphe_music_lyrics_duet_role_v3">المغني 3+ (+v3)</string>
-  <string name="morphe_music_lyrics_duet_role_group">معاً (v1000)</string>
-  <string name="morphe_music_lyrics_duet_preview_v1">المغني الأول في الغناء الرئيسي</string>
-  <string name="morphe_music_lyrics_duet_preview_v2">المغني الثاني في الرد</string>
-  <string name="morphe_music_lyrics_duet_preview_v3">خط التناغم للمغني الثالث</string>
-  <string name="morphe_music_lyrics_duet_preview_group">الجميع يغنون معاً</string>
-  <string name="morphe_music_lyrics_duet_swap">تبديل ألوان مغني الدويتو</string>
-  <string name="morphe_music_lyrics_duet_swapped">تم تبديل ألوان المغني 1 والمغني 2</string>
-  <string name="morphe_music_lyrics_duet_restored">تم استعادة ترتيب المغنين الافتراضي</string>
   <string name="morphe_music_lyrics_preview_line_active">سطر كلمات الأغنية الحالي</string>
   <string name="morphe_music_lyrics_preview_line_translation">السطر المترجم أو الثانوي</string>
   <string name="morphe_music_lyrics_preview_line_next">سطر كلمات الأغنية القادم</string>
+  <string name="morphe_music_lyrics_preview_line_background">صوت خلفي</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">سطر مترجم في الخلفية أو سطر ثانوي</string>
   <string name="morphe_music_lyrics_mediasession_title">أظهار كلمات \"MediaSession\" في شاشة القفل</string>
   <string name="morphe_music_lyrics_mediasession_summary">يعرض السطر الحالي على شاشة القفل، وAndroid Auto والبلوتوث</string>
   <string name="morphe_music_lyrics_miniplayer_title">إظهار الكلمات في المشغّل المصغّر</string>
@@ -1031,6 +1017,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_title">إزاحة التوقيت في المشغل المصغر و MediaSession</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">يحدد موعد ظهور السطر التالي في المشغل المصغر وMediaSession. استخدم قيمة سالبة إذا كانت الأسطر تظهر متأخرة، على سبيل المثال في شاشة القفل</string>
   <string name="morphe_settings_music_lyrics_metadata_title">الفلاتر</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">استخدام مرشح التشابه LiteRT-LM</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">يقوم أيضًا بإزالة الأسطر وزخارف العناوين التي تطابق المرشحات التي حفظتها، باستخدام نموذج التضمين المدمج الذي تم تنزيله. تحمي الأسماء العلم وكلمات التوقف النص فقط. يتطلب نموذج بحث الذكاء الاصطناعي؛ ولا يمكن تفعيله حتى يتم تنزيله.</string>
   <string name="morphe_music_lyrics_custom_regex_title">تعبير نمطي للبيانات الوصفية</string>
   <string name="morphe_music_lyrics_custom_regex_summary">تعبير نمطي يُطبَّق على العناوين والفنانين والألبومات قبل البحث عن كلمات الأغاني وعند تقييم درجة تطابق عنوانين. اتركه فارغًا لتعطيل الاستخدامين معًا. الإعداد الافتراضي يزيل العبارات الزائدة الشائعة مثل \"Official Video\" و\"Remaster\" و\"【插曲】\" و\"- Topic\".</string>
   <string name="morphe_music_lyrics_text_filter_title">\"Regex\" فلترة الكلمات</string>
@@ -1043,8 +1031,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">يزيل النقاط والفواصل والنقطتين الرأسيتين والفاصلة المنقوطة في نهاية أسطر كلمات الأغاني. مع الإبقاء على علامات الاستفهام وعلامات التعجب وعلامات الحذف وعلامات الاقتباس والأقواس</string>
   <string name="morphe_music_lyrics_han_form_title">تحويل الصيغة الصينية</string>
   <string name="morphe_music_lyrics_han_form_summary">عند تفعيل هذا الخيار، يتم اتباع لغة الترجمة المستهدفة لتحويل كلمات الأغاني بين الكتابة المبسطة والتقليدية</string>
-  <string name="morphe_music_lyrics_text_size_title">حجم النص</string>
-  <string name="morphe_music_lyrics_text_size_summary">حجم نص كلمات الأغنية</string>
+  <string name="morphe_music_lyrics_text_size_title">حجم النص ولونه</string>
+  <string name="morphe_music_lyrics_text_size_summary">حجم ولون نص كلمات الأغاني</string>
+  <string name="morphe_music_lyrics_text_size_section_label">حجم النص</string>
   <string name="morphe_music_lyrics_offset_ms_title">إزاحة التوقيت العامة</string>
   <string name="morphe_music_lyrics_offset_ms_summary">تتبع الكلمات المتزامنة التشغيل. إذا انحرفت، فاضبط إزاحة التوقيت. قدّم الكلمات المتزامنة أو أخّرها. استخدم قيمة موجبة إذا كانت الكلمات تسبق الأغنية.</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"اسحب أفقيًا لتعيين إزاحة مؤقتة
@@ -1128,11 +1117,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">عناصر نائبة: {task}، {language}، {title}، {artist}، {count}، {lines}. تترك العناصر غير المعروفة كما هي مكتوبة</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">تم حفظ الإعدادات، ولكن نقطة نهاية الذكاء الاصطناعي غير قابلة للاستخدام بعد</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">تم حفظ الإعدادات</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">تم الحفظ في الخانة %1$s</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">تم الحفظ في خانة %s</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">إعادة تعيين الإعدادات إلى الوضع الافتراضي</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">يجب أن يبدأ عنوان URL الأساسي بـ http:// أو https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">الإعدادات غير مكتملة أو تم رفضها من قبل المزود</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">جارٍ التحقق من الاتصال…</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Gemini Nano غير مثبت أو غير متوفر على هذا الجهاز</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: متصل! (%2$s)</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">فشل الاتصال: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">اختبار الاتصال</string>
@@ -1218,7 +1208,7 @@ Second \"item\" text"</string>
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">التحكم الذكي في مستوى الصوت</string>
   <string name="morphe_music_smart_loudness_ai_hint">يوحد مستوى صوت المسارات بين الأغاني الهادئة والصاخبة من قائمة المشغل</string>
-  <string name="morphe_music_smart_loudness_summary">يضيف التحكم الذكي في مستوى الصوت إلى قائمة المشغل لتغيير مستوى الصوت المستهدف. لا يوجد تأثير عند البث إلى مكبر صوت Sonos أو عند تعطيل تسوية مستوى الصوت</string>
+  <string name="morphe_music_smart_loudness_summary">يضيف تحكمًا ذكيًا في مستوى الصوت إلى قائمة المشغل لتغيير مستوى الصوت المستهدف. ليس له أي تأثير أثناء البث إلى مكبر صوت أو عند تعطيل تسوية مستوى الصوت</string>
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">مستوى الصوت المستهدف</string>

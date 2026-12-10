@@ -241,20 +241,21 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Դադարեցնել ձայնազրկման ժամանակ</string>
   <string name="morphe_music_pause_when_muted_summary">Դադարեցնում է հետազոտումը, երբ համակարգի ձայնը ձայնազրկված է, և վերսկսում է այն, երբ ձայնը բարձրացվում է</string>
-  <!-- interaction.sonos.sonosCastPatch -->
-  <string name="morphe_music_sonos_cast_title">Sonos Cast</string>
-  <string name="morphe_music_sonos_cast_summary">Cast կոճակը կարող է հոսք ուղարկել նաև Sonos-ին և ձեր Wi-Fi ցանցի այլ UPnP բարձրախոսներին</string>
-  <string name="morphe_music_sonos_cast_sheet_title">Միացեք սարքին</string>
-  <string name="morphe_music_sonos_cast_searching">Փնտրվում են բարձրախոսներ ձեր Wi-Fi ցանցում…</string>
-  <string name="morphe_music_sonos_cast_choose_speaker">Ընտրեք բարձրախոս ձեր Wi-Fi ցանցում</string>
-  <string name="morphe_music_sonos_cast_casting_to">Հեռարձակվում է դեպի %s</string>
-  <string name="morphe_music_sonos_cast_connected">Միացված է</string>
-  <string name="morphe_music_sonos_cast_disconnect">Անջատել</string>
-  <string name="morphe_music_sonos_cast_speakers_header">Բարձրախոսներ Wi-Fi-ի միջոցով</string>
-  <string name="morphe_music_sonos_cast_active">Ակտիվ</string>
-  <string name="morphe_music_sonos_cast_google_cast">Google Cast</string>
-  <string name="morphe_music_sonos_cast_google_cast_summary">Chromecast, Nest և Google TV սարքեր</string>
-  <string name="morphe_music_sonos_cast_connection_failed">Չհաջողվեց միանալ %s-ին</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">Հեռարձակում</string>
+  <string name="morphe_music_casting_summary">Cast կոճակը կարող է նաև առանց գովազդների հեռարձակել Cast սարքերին, ինչպես նաև հոսք ուղարկել Sonos և ձեր Wi-Fi ցանցի այլ UPnP բարձրախոսների</string>
+  <string name="morphe_music_casting_sheet_title">Միացեք սարքին</string>
+  <string name="morphe_music_casting_searching">Ձեր Wi-Fi ցանցում բարձրախոսների փնտրում…</string>
+  <string name="morphe_music_casting_choose_speaker">Ընտրեք բարձրախոս ձեր Wi-Fi ցանցում</string>
+  <string name="morphe_music_casting_to">Հեռարձակվում է դեպի %s</string>
+  <string name="morphe_music_casting_connected">Միացված է</string>
+  <string name="morphe_music_casting_disconnect">Անջատել</string>
+  <string name="morphe_music_casting_speakers_header">Բարձրախոսներ Wi-Fi-ով</string>
+  <string name="morphe_music_casting_active">Ակտիվ</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">Chromecast, Nest և Google TV սարքեր</string>
+  <string name="morphe_music_casting_cast_device">Cast սարք, առանց գովազդների</string>
+  <string name="morphe_music_casting_connection_failed">Չհաջողվեց միանալ %s-ին</string>
   <!-- video.speed.playbackSpeedPatch -->
   <string name="morphe_music_playback_speed_title">Վերարտադրման արագություն</string>
   <string name="morphe_music_playback_speed_summary">Արագությունը, որն օգտագործվում է բոլոր թրեկների համար: 100%-ի դեպքում օգտագործվում է հավելվածի արագությունը, օրինակ՝ փոդքասթի վերարտադրման արագությունը</string>
@@ -611,7 +612,9 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Ցուցադրում է Canvas-ի կրկնվող տեսանյութը որպես նվագարկիչի ֆոն։ Օգտագործում է ձեր Spotify տոկենը, ինչպես Spotify լիրիկան։&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;Ցուցադրում է ալբոմի անիմացիոն պատկերը նվագարկիչի պատկերի վրա։&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;Ցուցադրում է կրկնվող տեսանյութը որպես նվագարկիչի ֆոն։ Հաշիվը պարտադիր չէ, սակայն Yandex Music-ը հասանելի չէ բոլոր երկրներում։&lt;br&gt;&lt;br&gt;&lt;b&gt;Նախընտրելի պատկեր&lt;/b&gt;&lt;br&gt;Եթե միացված է մեկից ավելի տարբերակ, օգտագործվում է նախընտրելի պատկերը, եթե երգն այն ունի։ Անիմացիոն պատկերը չի ցուցադրվում, երբ նվագարկիչը ցուցադրում է տեսանյութ։&lt;br&gt;&lt;br&gt;&lt;b&gt;Հրաժարում պատասխանատվությունից&lt;/b&gt;&lt;br&gt;Spotify Canvas-ը օգտագործում է ոչ պաշտոնական Spotify API ձեր Spotify հաշվի հետ։ Օգտագործեք զգուշությամբ։</string>
+  <string name="morphe_music_glass_action_buttons_title">Ապակե գործողությունների կոճակներ</string>
+  <string name="morphe_music_glass_action_buttons_summary">Ցուցադրում է նվագարկիչի գործողությունների կոճակները, ինչպիսիք են «հավանելը» և «կիսվելը», ապակե ոճով, որպեսզի դրանք մնան ընթեռնելի անիմացիոն պատկերների վրա</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Ցուցադրում է Canvas-ի կրկնվող տեսանյութը որպես նվագարկիչի ֆոն։ Օգտագործում է ձեր Spotify տոկենը, ինչպես Spotify-ի տեքստերի դեպքում։&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music-ի պատկերներ&lt;/b&gt;&lt;br&gt;Ցուցադրում է ալբոմի անիմացիոն պատկերը նվագարկիչի պատկերի վրա։&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music-ի տեսանյութեր&lt;/b&gt;&lt;br&gt;Ցուցադրում է կրկնվող տեսանյութը որպես նվագարկիչի ֆոն։ Հաշիվը պահանջված չէ, սակայն Yandex Music-ը հասանելի չէ բոլոր երկրներում։&lt;br&gt;&lt;br&gt;&lt;b&gt;Նախընտրելի պատկեր&lt;/b&gt;&lt;br&gt;Եթե միացված է մեկից ավելի տարբերակ, օգտագործվում է նախընտրելի պատկերը, եթե երգն այն ունի։ Անիմացիոն պատկերը չի ցուցադրվում, երբ նվագարկիչը ցուցադրում է տեսանյութ։&lt;br&gt;&lt;br&gt;&lt;b&gt;Ապակե գործողությունների կոճակներ&lt;/b&gt;&lt;br&gt;Նվագարկիչի գործողությունների կոճակները, ինչպիսիք են «հավանելը» և «կիսվելը», պատկերում է որպես ապակե պատիճներ։ Աշխատում է թե՛ անիմացիոն պատկերների հետ, թե՛ առանց դրանց։&lt;br&gt;&lt;br&gt;&lt;b&gt;Հրաժարում պատասխանատվությունից&lt;/b&gt;&lt;br&gt;Spotify Canvas-ն օգտագործում է ոչ պաշտոնական Spotify API ձեր Spotify հաշվի միջոցով։ Օգտագործեք զգուշությամբ։</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Տեքստերը հասանելի չեն այս սարքի ֆայլի համար:</string>
   <string name="morphe_music_lyrics_enabled_title">Օգտագործել երրորդ կողմի բառերը</string>
@@ -869,7 +872,7 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_share_story_loading">Պատմությունը ստեղծվում է…</string>
   <string name="morphe_music_lyrics_share_story_failed">Չհաջողվեց ստեղծել պատմությունը</string>
   <string name="morphe_music_lyrics_story_source_lyrics">Բառերի պատկերներ</string>
-  <string name="morphe_music_lyrics_share_source_line">Ստեղծված է %1$s-ից</string>
+  <string name="morphe_music_lyrics_share_source_line">Ստեղծված է %s-ից</string>
   <string name="morphe_music_lyrics_share_source_ai_line">Ստեղծված է AI-ի կողմից</string>
   <string name="morphe_music_lyrics_share_custom_color">Անհատական գույն</string>
   <string name="morphe_music_lyrics_share_text_color">Բառերի տեքստի գույնը</string>
@@ -946,7 +949,7 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Բառերի հատուկ ֆոնային լուսանկարը պահպանված է</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Առանձնացնել վահանակը և ամբողջ էկրանը</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Օգտագործել ֆոնի տարբեր ոճեր բառերի վահանակի և ամբողջ էկրանի համար</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Օգտագործել տեքստի տարբեր գույներ բառերի վահանակի և ամբողջ էկրանի համար</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Օգտագործեք տեքստի տարբեր չափսեր և գույներ երգերի վահանակի և լրիվ էկրանի համար</string>
   <string name="morphe_music_lyrics_surface_panel">Վահանակ</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Լրամասն էկրան</string>
   <string name="morphe_music_lyrics_surface_pair_summary">Պատուհան՝ %1$s · Լրամասն էկրան՝ %2$s</string>
@@ -955,8 +958,6 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_panel_bg_dynamic_static">Դինամիկ (Ստատիկ)</string>
   <string name="morphe_music_lyrics_panel_bg_off">Անջատված (Հավելվածի լռելյայն)</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both">Լրամասն էկրան &amp; պատուհան</string>
-  <string name="morphe_music_lyrics_text_color_title">Բառերի տեքստի գույնը</string>
-  <string name="morphe_music_lyrics_text_color_summary">Պรับ 맞춤ပြုկարել բառերի տեքստի գույնը պատուհանի և լրամասն էկրանի համար</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Տեքստի գույնը</string>
   <string name="morphe_music_lyrics_text_color_auto">Ալբոմի գույնը</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Հնարյուն</string>
@@ -966,28 +967,13 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_text_color_preset_5">Լավանդա</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Տաք սպիտակ</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Սև</string>
+  <string name="morphe_music_lyrics_duet_palette">Խմբագրել դուետի գույները</string>
   <string name="morphe_music_lyrics_duet_colors_title">Դուետի վոկալի գույները</string>
-  <string name="morphe_music_lyrics_duet_colors_summary">Գունավորել երգիչներին դուետային թրեքներում (v1, v2, v3+, և համատեղ տողեր)</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_title">Գունավորել դուետի երգիչներին</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_summary">Կիրառվում է միայն այն դեպքում, երբ երգն ունի մի քանի երգիչ, որպեսզի սոլո թրեքները պահպանեն սովորական գույները</string>
-  <string name="morphe_music_lyrics_duet_off">Անջատված</string>
-  <string name="morphe_music_lyrics_duet_on">Միացված</string>
-  <string name="morphe_music_lyrics_duet_role_label">Երգիչ</string>
-  <string name="morphe_music_lyrics_duet_color_label">Գույն</string>
-  <string name="morphe_music_lyrics_duet_role_v1">Երգիչ 1 (v1)</string>
-  <string name="morphe_music_lyrics_duet_role_v2">Երգիչ 2 (v2)</string>
-  <string name="morphe_music_lyrics_duet_role_v3">Երգիչ 3+ (v3+)</string>
-  <string name="morphe_music_lyrics_duet_role_group">Միասին (v1000)</string>
-  <string name="morphe_music_lyrics_duet_preview_v1">Առաջին երգիչը՝ գլխավոր վոկալով</string>
-  <string name="morphe_music_lyrics_duet_preview_v2">Երկրորդ երգիչը՝ պատասխանելով</string>
-  <string name="morphe_music_lyrics_duet_preview_v3">Երրորդ երգիչը՝ ներդաշնակ գծով</string>
-  <string name="morphe_music_lyrics_duet_preview_group">Բոլորը երգում են միասին</string>
-  <string name="morphe_music_lyrics_duet_swap">Փոխել դուետի երգիչների գույները</string>
-  <string name="morphe_music_lyrics_duet_swapped">Փոխվեցին Կատարող 1-ի և Կատարող 2-ի գույները</string>
-  <string name="morphe_music_lyrics_duet_restored">Վերականգնվեց կատարողների լռելյայն հաջորդականությունը</string>
   <string name="morphe_music_lyrics_preview_line_active">Տեքստի ընթացիկ տողը</string>
   <string name="morphe_music_lyrics_preview_line_translation">Թարգմանված կամ երկրորդային տողը</string>
   <string name="morphe_music_lyrics_preview_line_next">Տեքստի հաջորդ տողը</string>
+  <string name="morphe_music_lyrics_preview_line_background">Ֆոնային վոկալ</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">Ֆոնային թարգմանված կամ լրացուցիչ տող</string>
   <string name="morphe_music_lyrics_mediasession_title">Ցուցադրել MediaSession-ի տեքստերը կողպված էկրանին</string>
   <string name="morphe_music_lyrics_mediasession_summary">Ցուցադրում է ընթացիկ տողը կողպելու էկրանին, Android Auto-ում և Bluetooth-ով</string>
   <string name="morphe_music_lyrics_miniplayer_title">Ցուցադրել մինի-նվագարկիչի տեքստերը</string>
@@ -1031,6 +1017,8 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_mini_next_offset_ms_title">Փոքրացված նվագարկիչի և MediaSession-ի ժամանակային շեղում</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Տեղաշարժում է այն պահը, երբ հաջորդ տողը ցուցադրվում է փոքրացված նվագարկիչում և MediaSession-ում: Օգտագործեք բացասական արժեք, եթե տողերը ուշ են հայտնվում, օրինակ՝ կողպեքի էկրանին</string>
   <string name="morphe_settings_music_lyrics_metadata_title">Զտիչներ</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">Օգտագործել LiteRT-LM նմանության զտիչը</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">Նաև հեռացնում է այն տողերը և վերնագրի զարդարանքները, որոնք համապատասխանում են ձեր պահպանած զտիչներին՝ օգտագործելով սարքի վրա ներբեռնված ներդրման մոդելը: Սեփական անունները և ստոփ-բառերը պաշտպանում են միայն տեքստը: Պահանջվում է AI որոնման մոդել. հնարավոր չէ միացնել, քանի դեռ այն ներբեռնված չէ</string>
   <string name="morphe_music_lyrics_custom_regex_title">Մետատվյալների regex</string>
   <string name="morphe_music_lyrics_custom_regex_summary">Կանոնավոր արտահայտություն, որը կիրառվում է վերնագրերի, կատարողների և ալբոմների վրա՝ նախքան տեքստերի որոնումը և երկու վերնագրերի համապատասխանությունը գնահատելիս: Թողեք դատարկ՝ երկուսն էլ անջատելու համար: Լռելյայն տարբերակը հեռացնում է տարածված ավելորդությունները, ինչպիսիք են \"Official Video\"-ն, \"Remaster\"-ը, \"【插曲】\"-ը և \"- Topic\"-ը</string>
   <string name="morphe_music_lyrics_text_filter_title">Տեքստերի զտիչի regex</string>
@@ -1043,8 +1031,9 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Հեռացնում է վերջակետները, ստորակետները, երկչնակները և կիսավերջակետները երգի տողերի վերջից: Հարցականները, բացականչական նշանները, ellipsis-ները, չակերտները և փակագծերը պահպանվում են:</string>
   <string name="morphe_music_lyrics_han_form_title">Չինարենի ձևի փոխակերպում</string>
   <string name="morphe_music_lyrics_han_form_summary">Միացված լինելիս հետևում է թարգմանության թիրախ լեզվին՝ լիրիկան պարզեցված և ավանդական գրության միջև փոխակերպելու համար</string>
-  <string name="morphe_music_lyrics_text_size_title">Տեքստի չափը</string>
-  <string name="morphe_music_lyrics_text_size_summary">Բառերի տեքստի չափը</string>
+  <string name="morphe_music_lyrics_text_size_title">Տեքստի չափսը և գույնը</string>
+  <string name="morphe_music_lyrics_text_size_summary">Երգերի տեքստի չափսը և գույնը</string>
+  <string name="morphe_music_lyrics_text_size_section_label">Տեքստի չափսը</string>
   <string name="morphe_music_lyrics_offset_ms_title">Ժամանակային գլոբալ շեղում</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Սինխրոնացված տեքստերը հետևում են վերարտադրմանը: Եթե դրանք շեղվում են, կարգավորեք ժամանակային շեղումը: Տեղափոխեք սինխրոնացված տեքստերը առաջ կամ հետ: Օգտագործեք դրական արժեք, եթե տեքստերը գնում են երգից առաջ</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Սլիդ하세요 հորիզոնականորեն՝ ժամանակավոր շեղում սահմանելու համար
@@ -1128,11 +1117,12 @@ Lyrics-ները տրամադրվում են երրորդ կողմի ծառայո
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Տեղապահներ՝ {task}, {language}, {title}, {artist}, {count}, {lines}: Անհայտները թողնվում են այնպես, ինչպես գրված են</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Կարգավորումները պահվեցին, բայց AI վերջնակետը դեռ հասանելի չէ</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Կարգավորումները պահվեցին</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Պահվեց %1$s սլոթում</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Պահվեց %s սլոտում</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Կարգավորումները վերականգնվեցին լռելյայն արժեքներին</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Հիմնական URL-ը պետք է սկսվի http:// կամ https://-ով</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Կարգավորումները թերի են կամ մերժվել են մատակարարի կողմից</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">Կապի ստուգում...</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Gemini Nano-ն տեղադրված չէ կամ հասանելի չէ այս սարքի վրա</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: Միացված է: (%2$s)</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">Միացումը ձախողվեց. %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">Ստուգել կապը</string>
@@ -1218,7 +1208,7 @@ Crossfade-ի միացումը փոխում է այս կարգավորումնե�
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">Ձայնի ուժի խելացի կառավարում</string>
   <string name="morphe_music_smart_loudness_ai_hint">Հավասարեցնում է թրեկների ձայնի մակարդակը՝ հաշվի առնելով դանդաղ և բարձր երգերը, նվագարկի մենյուից</string>
-  <string name="morphe_music_smart_loudness_summary">Ավելացնում է ձայնի ուժի խելացի կառավարումը նվագարկիչի մենյուին՝ ձայնի ուժի թիրախը փոխելու համար: Չի ազդում Sonos բարձրախոսով հոսքի ժամանակ կամ երբ ձայնի ուժի նորմալացումն անջատված է</string>
+  <string name="morphe_music_smart_loudness_summary">Ավելացնում է Smart բարձրության կառավարում նվագարկիչի մենյուին՝ բարձրության թիրախը փոխելու համար: Չի ունենա ազդեցություն բարձրախոսի միջոցով հոսքի ժամանակ կամ բարձրության նորմալացումը անջատված լինելու դեպքում</string>
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">Ձայնի ուժի թիրախ</string>

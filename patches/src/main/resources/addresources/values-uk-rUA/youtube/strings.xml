@@ -124,11 +124,11 @@ Second \"item\" text"</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Посилання з позначкою часу скопійовано в буфер обміну</string>
   <!-- interaction.discordrpc.discordRpcPatch -->
   <string name="morphe_discord_rpc_screen_ai_hint">Показує відео, яке ви дивитеся, у статусі профілю користувача Discord</string>
-  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence відображає відео, яке ви переглядаєте, у вашому профілі Discord
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence показує відео, яке ви переглядаєте, у вашому профілі Discord
 
-Якщо додаток Discord встановлено на цьому пристрої, відео відображатиметься в обліковому записі, в якому виконано вхід. В іншому випадку увійдіть у свій обліковий запис Discord
+Якщо застосунок Discord встановлено на цьому пристрої, відео показуватиметься в обліковому записі, в якому виконано вхід. В іншому випадку увійдіть у свій обліковий запис Discord
 
-Якщо відео не відображається, увімкніть \"Поділитися виявленою активністю з іншими\" в налаштуваннях конфіденційності активності Discord
+Якщо відео не показується, увімкніть \"Поділитися виявленими діями з іншими\" в налаштуваннях конфіденційності дій Discord
 
 Щоб функція працювала під час фонового відтворення, встановіть використання батареї для YouTube на \"Не обмежено\""</string>
   <string name="morphe_discord_rpc_activity_name_entry_author">Назва каналу</string>
@@ -366,7 +366,7 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_cleanup_summary">Додає в меню ваших списків відтворення пункт, який дозволяє одночасно видалити багато відео зі списку відтворення</string>
   <string name="morphe_playlist_cleanup_menu_item">Очистити список відтворення</string>
   <string name="morphe_playlist_cleanup_open_title">Очистити список відтворення</string>
-  <string name="morphe_playlist_cleanup_open_summary">Виберіть один зі своїх списків відтворення, наприклад «Переглянути пізніше», і видаліть багато відео з нього одночасно</string>
+  <string name="morphe_playlist_cleanup_open_summary">Виберіть один зі своїх списків відтворення, наприклад \"Переглянути пізніше\", і видаліть багато відео з нього одночасно</string>
   <string name="morphe_playlist_cleanup_choose">Виберіть список відтворення</string>
   <string name="morphe_playlist_cleanup_loading_playlists">Завантаження ваших списків відтворення…</string>
   <string name="morphe_playlist_cleanup_load_playlists_failed">Не вдалося завантажити ваші списки відтворення</string>
@@ -391,7 +391,7 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_cleanup_load_failed">Не вдалося завантажити весь список відтворення</string>
   <string name="morphe_playlist_cleanup_empty">У цьому списку відтворення немає відео</string>
   <string name="morphe_playlist_cleanup_nothing">Відео не знайдено</string>
-  <string name="morphe_playlist_cleanup_running">Очищення плейлиста вже виконується</string>
+  <string name="morphe_playlist_cleanup_running">Очищення списку відтворення вже виконується</string>
   <!-- interaction.playlistsearch.playlistSearchPatch -->
   <string name="morphe_playlist_search_title">Пошук у списку відтворення</string>
   <string name="morphe_playlist_search_summary">Додає другу кнопку пошуку на сторінках списків відтворення для пошуку лише в цьому списку</string>
@@ -500,9 +500,6 @@ Second \"item\" text"</string>
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Найпопулярніші моменти</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Увімкнути мініатюри на смузі перемотування</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Показує мініатюру відео під час перетягування смуги відтворення</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Увімкнути плавний повзунок перемотування</string>
-  <string name="morphe_smooth_seekbar_summary">Прогрес повзунка перемотування рухається безперервно під час відтворення відео, а не стрибками раз на секунду</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Зони</string>
   <string name="morphe_swipe_seek_category_title">Перемотування</string>
@@ -643,6 +640,13 @@ Second \"item\" text"</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Показує \"Підписки\" на панелі навігації, якщо YouTube переносить їх на вкладку вгорі \"Головної\"</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Приховати кнопку \"Головна\"</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Приховати кнопку \"Ви\"</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Це приховує кнопку \"Ви\", яка використовується для доступу до Налаштувань.
+
+Щоб отримати доступ до Налаштувань, увімкніть кнопку Налаштувань через:
+• Навігація → Панель навігації → Показати кнопку Налаштувань
+• Навігація → Панель інструментів → Показати кнопку Налаштувань"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Це повністю приховує панель навігації, включно з вкладкою \"Ви\".
 
 Щоб отримати доступ до налаштувань, увімкніть кнопку налаштувань через Навігація → Панель інструментів → Показувати кнопку \"Налаштування\""</string>
@@ -757,8 +761,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unknown_author">Невідомий перекладач</string>
   <string name="morphe_community_captions_verified">Перевірено</string>
   <string name="morphe_community_captions_unverified">Не підтверджено</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Вибрано · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Вибрано · %s</string>
   <string name="morphe_community_captions_no_video">Увімкніть спільнотні субтитри та відкрийте відео у плеєрі для перегляду.</string>
   <string name="morphe_community_captions_no_tracks">Доріжки NekoCap поки що недоступні. Зачекайте на їх пошук і спробуйте ще раз.</string>
   <string name="morphe_community_captions_off">Вимкнути NekoCap</string>
@@ -919,7 +923,7 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_timestamps_summary">Кожен рядок скопійованого транскрипту починається з часу</string>
   <string name="morphe_copy_transcript_chapters_title">Додати розділи</string>
   <string name="morphe_copy_transcript_chapters_summary">У копію транскрипту перед рядками кожного розділу додається його назва</string>
-  <string name="morphe_copy_transcript_chapter_number">Розділ %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Розділ %s</string>
   <string name="morphe_copy_transcript_language_title">Мова</string>
   <string name="morphe_copy_transcript_auto_generated">%s (створено автоматично)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Second \"item\" text"</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Вимкнути подвійне натискання для вподобання</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Вимкнути горизонтальні жести</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Вимкнути вертикальні жести</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Приховати підписи кнопок дій</string>
   <string name="morphe_hide_shorts_ai_button_title">Приховати кнопку \"ШІ\"</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Приховати мітку \"Дубляж\"</string>
@@ -1727,6 +1732,12 @@ Second \"item\" text"</string>
   <string name="morphe_niconico_comments_display_area_summary">Яку частину плеєра від верхнього краю використовують коментарі. Менші значення залишають нижню частину відео вільною</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Показувати в завершених прем\'єрах</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Повтор чату завершених прем\'єр</string>
+  <string name="morphe_niconico_comments_filter_title">Фільтр коментарів</string>
+  <string name="morphe_niconico_comments_filter_all">Усі коментарі</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Лише емодзі</string>
+  <string name="morphe_niconico_comments_filter_text_only">Лише текст</string>
+  <string name="morphe_niconico_comments_font_color_title">Колір шрифту коментарів</string>
+  <string name="morphe_niconico_comments_font_color_summary">Задайте hex-колір звичайних коментарів</string>
   <string name="morphe_niconico_comments_font_size_title">Розмір шрифту коментарів</string>
   <string name="morphe_niconico_comments_font_size_summary">Розмір тексту коментарів (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Приховати коментарі, які перекривалися б</string>
@@ -1758,6 +1769,9 @@ Second \"item\" text"</string>
   <string name="morphe_niconico_comments_timed_comments_summary">У відео без чату найпопулярніші коментарі, що містять час, наприклад 1:23, показуються в цей момент</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Показувати коментарі з позначками часу разом із повтором чату</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Під час повторів прямих трансляцій і прем\'єр коментарі з позначками часу також показуються разом із чатом</string>
+  <string name="morphe_niconico_comments_translate_title">Перекладати коментарі</string>
+  <string name="morphe_niconico_comments_translate_summary">Перекладає коментарі іноземною мовою перед показом на екрані</string>
+  <string name="morphe_niconico_comments_translation_title">Переклад</string>
   <string name="morphe_niconico_comments_travel_duration_title">Тривалість проходження</string>
   <string name="morphe_niconico_comments_travel_duration_summary">За скільки секунд коментарі перетинають екран. Менші значення означають швидший рух</string>
   <string name="morphe_niconico_comments_video_types_title">Типи відео</string>
@@ -2125,7 +2139,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_history_limit_title">Ліміт локальної історії режиму привида</string>
   <string name="morphe_ghost_play_history_limit_summary">Максимальна кількість відео, що зберігаються на пристрої (найстаріші записи видаляються автоматично)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · збережено відео: %2$s (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Збережених відео немає</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Збережених відео немає</string>
   <string name="morphe_ghost_play_history_limit_100">100 відео</string>
   <string name="morphe_ghost_play_history_limit_500">500 відео</string>
   <string name="morphe_ghost_play_history_limit_2000">2 000 відео</string>

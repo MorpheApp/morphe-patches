@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">ซ่อน</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">เลื่อนฟีดอัตโนมัติ</string>
-  <string name="morphe_feed_auto_scroll_summary_on">ฟีดจะแสดงปุ่มเล่นเพื่อเลื่อนฟีดอย่างช้าๆ การแตะที่ฟีดจะหยุดการเลื่อน</string>
+  <string name="morphe_feed_auto_scroll_summary_on">ฟีดจะแสดงปุ่มเล่นที่เลื่อนฟีดอย่างช้าๆ เมื่อเลือกซ่อนปุ่มนำทาง โทรศัพท์จะแสดงปุ่มนี้ในแถบนำทาง การแตะที่ฟีดจะหยุดการเลื่อนชั่วคราว</string>
   <string name="morphe_feed_auto_scroll_summary_off">ฟีดจะไม่แสดงปุ่มเล่น</string>
   <string name="morphe_feed_auto_scroll_speed_title">ความเร็วในการเลื่อนอัตโนมัติ</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">ช้า</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">เร็ว</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">เร็วมาก</string>
   <string name="morphe_feed_auto_scroll_start">เริ่มเลื่อนอัตโนมัติ</string>
-  <string name="morphe_feed_auto_scroll_stop">หยุดเลื่อนอัตโนมัติ</string>
+  <string name="morphe_feed_auto_scroll_pause">หยุดการเลื่อนอัตโนมัติชั่วคราว</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">การเลื่อนฟีดแบบ Snap</string>
   <string name="morphe_snap_feed_scroll_summary_on">การปัดแต่ละครั้งจะเลื่อนไปยังด้านบนของโพสต์ถัดไปหรือก่อนหน้า การลากช้าๆ จะเลื่อนตามปกติ</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">การตอบกลับ (ความคิดเห็นหลักยังคงเปิดอยู่)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">การตอบกลับของการตอบกลับ (การตอบกลับโดยตรงยังคงเปิดอยู่)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">ซ่อนรูปประจำตัวผู้ใช้ในความคิดเห็น</string>
+  <string name="morphe_hide_comment_avatars_summary">ซ่อนรูปประจำตัวที่อยู่ถัดจากชื่อของผู้เขียนความคิดเห็น</string>
   <string name="morphe_hide_comment_community_badges_title">ซ่อนตราสัญลักษณ์ชุมชนในความคิดเห็น</string>
   <string name="morphe_hide_comment_community_badges_summary">ซ่อนตราสัญลักษณ์ความสำเร็จของชุมชนที่อยู่ถัดจากชื่อของผู้เขียนความคิดเห็น</string>
   <string name="morphe_hide_comment_user_flairs_title">ซ่อน flair ของผู้ใช้ในความคิดเห็น</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">ปุ่มโปรไฟล์ในแถบด้านบน</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">นำ คุณ ออกจากแถบนำทางแล้ว แตะที่ไอคอนโปรไฟล์ในแถบด้านบนเพื่อเปิด</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">นำ คุณ ออกจากแถบนำทางและแสดงเป็นไอคอนในแถบด้านบน</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">เลื่อน</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">การเลื่อนฟีดอัตโนมัติ (เล่น/หยุดชั่วคราว)</string>
   <string name="morphe_navigation_bar_shortcut_chat">แชท</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">แชท (ทางลัด)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">หรือวางลิงก์ฟีดที่กำหนดเอง</string>
@@ -682,7 +686,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">รีเฟรชฟีดเพื่อใช้การเปลี่ยนแปลง</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">เช่น ทำให้แถบด้านล่างโปร่งใส, หยุดการเล่นวิดีโออัตโนมัติ</string>
-  <string name="morphe_settings_assistant_offtopic_note">ฉันพบเพียงการตั้งค่าสำหรับปรับแต่งและดัดแปลงแอป %1$s เท่านั้น ลองใช้คำอย่าง \"ซ่อนโพสต์ที่ได้รับการโปรโมต\" หรือ \"ทำให้แถบโปร่งใส\" ดูนะ</string>
+  <string name="morphe_settings_assistant_offtopic_note">ฉันพบเพียงการตั้งค่าเพื่อปรับแต่งและดัดแปลงแอป %s เท่านั้น ลองใช้อย่างเช่น \"ซ่อนโพสต์ที่ได้รับการโปรโมต\" หรือ \"ทำให้แถบโปร่งใส\"</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">เปิดตัวแก้ไข: ลากปุ่มเพื่อจัดลำดับใหม่, แตะ Remove เพื่อซ่อน, ใช้ Add เพื่อนำ Search, Chat, Create หรือ Inbox กลับมา หรือเพิ่มทางลัดชุมชน ให้รีสตาร์ท Reddit หลังจากบันทึก</string>
   <string name="morphe_finer_text_size_ai_hint">เปิดแถบเลื่อนขนาดข้อความของ Reddit ด้วยขั้นตอนที่ละเอียดขึ้นตั้งแต่ 85% ถึง 200%</string>
   <string name="morphe_reddit_builtin_dark_mode_title">โหมดมืด</string>

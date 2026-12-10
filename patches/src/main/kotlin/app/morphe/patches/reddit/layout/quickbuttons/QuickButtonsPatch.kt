@@ -15,9 +15,11 @@ import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.reddit.layout.postbuttons.ActionBarActionToStringFingerprint
 import app.morphe.patches.reddit.layout.postbuttons.ActionBarButtonFingerprint
 import app.morphe.patches.reddit.layout.postbuttons.PostFooterFingerprint
+import app.morphe.patches.reddit.misc.compose.composePatch
 import app.morphe.patches.reddit.misc.downloads.ShareActionDownloadMediaFingerprint
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_45_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_47_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
@@ -36,6 +38,9 @@ private const val EXTENSION_SHARE_ACTION_HANDLER_INTERFACE =
 private const val EXTENSION_VIEW_MODEL_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/QuickButtonsPatch$ShareSheetViewModel;"
 private const val FUNCTION0_TYPE = "Lkotlin/jvm/functions/Function0;"
+
+/** Compose changed bits for the action and icon parameters. */
+private const val ACTION_AND_ICON_CHANGED_FLAGS = 0x7e
 
 /**
  * Drawables of the icons of the buttons. The extension has the same names.
@@ -61,7 +66,7 @@ val quickButtonsPatch = patch(
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
-    dependsOn(settingsPatch, versionCheckPatch)
+    dependsOn(settingsPatch, versionCheckPatch, composePatch)
 
     execute {
         if (!is_2026_45_0_or_greater) {
@@ -80,6 +85,7 @@ val quickButtonsPatch = patch(
         hookFeedPostMenu()
         hookFeedPostMenuItems()
         hookPostDetail()
+        if (is_2026_47_0_or_greater) hookSavedPostState()
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
     }
@@ -93,6 +99,7 @@ private fun addActionBarActionInterface() = ActionBarActionFieldsFingerprint.let
 
     it.classDef.apply {
         addPatchInterface(EXTENSION_ACTION_INTERFACE, "patch_getOnClick", onClick)
+        addPatchInterface(EXTENSION_ACTION_INTERFACE, "patch_getContentDescription", contentDescription)
 
         // No label, enabled, and no defaults.
         addPatchInterface(
@@ -155,11 +162,12 @@ private fun hookActionBar() {
 }
 
 /**
- * Replaces the icons of the replaced buttons, in the outlined or filled style of the other buttons.
+ * Replaces the icons of the replaced buttons with the drawable variant selected by the extension.
  * The style is read without a composable call, as this runs before the button starts its restart group.
  */
 private fun hookActionBarIcons() = ActionBarButtonFingerprint.let {
     // Parameters: action, icon, appearance, modifier, ..., composer, flags.
+    val actionType = it.method.parameterTypes[0].toString()
     val iconType = it.method.parameterTypes[1].toString()
     val composerType = it.method.parameterTypes[7].toString()
 
@@ -171,16 +179,16 @@ private fun hookActionBarIcons() = ActionBarButtonFingerprint.let {
         val filled = iconFingerprint("${name}_fill", iconType).instructionMatches.last().fieldReference
 
         """
-            const-string v2, "$name"
-            invoke-virtual { v2, p1 }, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-            move-result v2
-            if-eqz v2, :next_$index
-            if-eq v0, v1, :filled_$index
-            sget-object p0, $outlined
-            return-object p0
+            const-string v1, "$name"
+            invoke-virtual { v1, p2 }, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+            move-result v1
+            if-eqz v1, :next_$index
+            if-nez v0, :filled_$index
+            sget-object p1, $outlined
+            return-object p1
             :filled_$index
-            sget-object p0, $filled
-            return-object p0
+            sget-object p1, $filled
+            return-object p1
             :next_$index
         """
     }
@@ -190,15 +198,17 @@ private fun hookActionBarIcons() = ActionBarButtonFingerprint.let {
         name = "patch_getQuickButtonIcon",
         accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
         returnType = iconType,
-        parameters = listOf(iconType, "Ljava/lang/String;", composerType),
+        parameters = listOf(actionType, iconType, "Ljava/lang/String;", composerType),
         smali = """
-            check-cast p2, ${consumeMethod.definingClass}
+            check-cast p3, ${consumeMethod.definingClass}
             sget-object v0, ${iconStyleMatches[0].fieldReference}
-            invoke-virtual { p2, v0 }, $consumeMethod
+            invoke-virtual { p3, v0 }, $consumeMethod
             move-result-object v0
             sget-object v1, $ICON_STYLE_CLASS->Filled:$ICON_STYLE_CLASS
+            invoke-static { p0, p2, v0, v1 }, $EXTENSION_CLASS->useFilledIcon(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)Z
+            move-result v0
             $iconBranches
-            return-object p0
+            return-object p1
         """
     )
 
@@ -206,13 +216,23 @@ private fun hookActionBarIcons() = ActionBarButtonFingerprint.let {
         0,
         """
             invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->getIconName(Ljava/lang/Object;)Ljava/lang/String;
-            move-result-object t1
-            if-eqz t1, :keep_icon
-            move-object/from16 t0, p1
-            move-object/from16 t2, p7
-            invoke-static/range { t0 .. t2 }, $getIconMethod
+            move-result-object t2
+            if-eqz t2, :keep_icon
+            move-object/from16 t0, p0
+            move-object/from16 t1, t2
+            invoke-static/range { t0 .. t1 }, $EXTENSION_CLASS->updateSaveDescription(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+            move-result-object t0
+            check-cast t0, $actionType
+            move-object/from16 p0, t0
+            move-object/from16 t1, p1
+            move-object/from16 t3, p7
+            invoke-static/range { t0 .. t3 }, $getIconMethod
             move-result-object t0
             move-object/from16 p1, t0
+            # Recheck the action description and icon after substituting them.
+            move/from16 t0, p8
+            and-int/lit8 t0, t0, ${ACTION_AND_ICON_CHANGED_FLAGS.inv()}
+            move/from16 p8, t0
             :keep_icon
             nop
         """

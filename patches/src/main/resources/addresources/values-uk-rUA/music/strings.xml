@@ -241,20 +241,21 @@ Second \"item\" text"</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Пауза за вимкненого звуку</string>
   <string name="morphe_music_pause_when_muted_summary">Призупиняє відтворення, коли системний звук вимкнено, і відновлює його, коли гучність збільшується</string>
-  <!-- interaction.sonos.sonosCastPatch -->
-  <string name="morphe_music_sonos_cast_title">Трансляція на Sonos</string>
-  <string name="morphe_music_sonos_cast_summary">Кнопка Cast також може транслювати звук на Sonos та інші колонки UPnP у вашій мережі Wi-Fi</string>
-  <string name="morphe_music_sonos_cast_sheet_title">Підключитися до пристрою</string>
-  <string name="morphe_music_sonos_cast_searching">Пошук колонок у вашій мережі Wi-Fi…</string>
-  <string name="morphe_music_sonos_cast_choose_speaker">Виберіть колонку у вашій мережі Wi-Fi</string>
-  <string name="morphe_music_sonos_cast_casting_to">Трансляція на %s</string>
-  <string name="morphe_music_sonos_cast_connected">Підключено</string>
-  <string name="morphe_music_sonos_cast_disconnect">Від\'єднати</string>
-  <string name="morphe_music_sonos_cast_speakers_header">Колонки в Wi-Fi</string>
-  <string name="morphe_music_sonos_cast_active">Активно</string>
-  <string name="morphe_music_sonos_cast_google_cast">Google Cast</string>
-  <string name="morphe_music_sonos_cast_google_cast_summary">Пристрої Chromecast, Nest і Google TV</string>
-  <string name="morphe_music_sonos_cast_connection_failed">Не вдалося підключитися до %s</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">Трансляція</string>
+  <string name="morphe_music_casting_summary">Кнопка Cast також може транслювати звук без реклами на пристрої Cast, а також на Sonos і інші колонки UPnP у вашій мережі Wi-Fi</string>
+  <string name="morphe_music_casting_sheet_title">Підключитися до пристрою</string>
+  <string name="morphe_music_casting_searching">Пошук колонок у вашій мережі Wi-Fi…</string>
+  <string name="morphe_music_casting_choose_speaker">Виберіть колонку у вашій мережі Wi-Fi</string>
+  <string name="morphe_music_casting_to">Трансляція на %s</string>
+  <string name="morphe_music_casting_connected">Підключено</string>
+  <string name="morphe_music_casting_disconnect">Від\'єднати</string>
+  <string name="morphe_music_casting_speakers_header">Колонки в Wi-Fi</string>
+  <string name="morphe_music_casting_active">Активно</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">Пристрої Chromecast, Nest і Google TV</string>
+  <string name="morphe_music_casting_cast_device">Пристрій Cast, без реклами</string>
+  <string name="morphe_music_casting_connection_failed">Не вдалося підключитися до %s</string>
   <!-- video.speed.playbackSpeedPatch -->
   <string name="morphe_music_playback_speed_title">Швидкість відтворення</string>
   <string name="morphe_music_playback_speed_summary">Швидкість, що використовується для всіх треків. За 100% використовується швидкість застосунку, наприклад швидкість відтворення подкасту</string>
@@ -611,7 +612,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Показує зациклене відео Canvas як фон плеєра. Використовує ваш токен Spotify, так само як і тексти пісень Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Обкладинка Apple Music&lt;/b&gt;&lt;br&gt;Показує анімовану обкладинку альбому поверх обкладинки плеєра.&lt;br&gt;&lt;br&gt;&lt;b&gt;Відеокадри Yandex Music&lt;/b&gt;&lt;br&gt;Показує зациклений відеокадр як фон плеєра. Обліковий запис не потрібен, але Yandex Music доступна не в усіх країнах.&lt;br&gt;&lt;br&gt;&lt;b&gt;Пріоритетна обкладинка&lt;/b&gt;&lt;br&gt;Якщо увімкнено кілька варіантів, пріоритетна обкладинка використовується, коли вона є в пісні. Анімована обкладинка не показується, поки плеєр показує відео.&lt;br&gt;&lt;br&gt;&lt;b&gt;Відмова від відповідальності&lt;/b&gt;&lt;br&gt;Spotify Canvas використовує неофіційний Spotify API з вашим обліковим записом Spotify. Використовуйте його з обережністю.</string>
+  <string name="morphe_music_glass_action_buttons_title">Скляні кнопки дій</string>
+  <string name="morphe_music_glass_action_buttons_summary">Показує кнопки дій плеєра, такі як \"Подобається\" та \"Поділитися\", у скляному стилі, щоб вони залишалися читабельними на фоні анімованих обкладинок</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Показує зациклене відео Canvas як фон плеєра. Використовує ваш токен Spotify, так само як і тексти пісень Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Обкладинка Apple Music&lt;/b&gt;&lt;br&gt;Показує анімовану обкладинку альбому поверх обкладинки плеєра.&lt;br&gt;&lt;br&gt;&lt;b&gt;Відеокадри Yandex Music&lt;/b&gt;&lt;br&gt;Показує зациклений відеокадр як фон плеєра. Обліковий запис не потрібен, але Yandex Music доступний не в усіх країнах.&lt;br&gt;&lt;br&gt;&lt;b&gt;Пріоритетна обкладинка&lt;/b&gt;&lt;br&gt;Якщо увімкнено кілька варіантів, використовується пріоритетна обкладинка, якщо вона є у пісні. Анімована обкладинка не показується, коли плеєр показує відео.&lt;br&gt;&lt;br&gt;&lt;b&gt;Скляні кнопки дій&lt;/b&gt;&lt;br&gt;Малює кнопки дій плеєра, такі як \"подобається\" та \"поділитися\", у вигляді скляних капсул. Працює з анімованою обкладинкою або без неї.&lt;br&gt;&lt;br&gt;&lt;b&gt;Відмова від відповідальності&lt;/b&gt;&lt;br&gt;Spotify Canvas використовує неофіційний API Spotify з вашим обліковим записом Spotify. Використовуйте його з обережністю.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Тексти пісень недоступні для цього файлу на пристрої.</string>
   <string name="morphe_music_lyrics_enabled_title">Використовувати сторонні тексти пісень</string>
@@ -869,7 +872,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_story_loading">Створення історії…</string>
   <string name="morphe_music_lyrics_share_story_failed">Не вдалося створити історію</string>
   <string name="morphe_music_lyrics_story_source_lyrics">Образність тексту пісні</string>
-  <string name="morphe_music_lyrics_share_source_line">Створено на основі %1$s</string>
+  <string name="morphe_music_lyrics_share_source_line">Створено на основі %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">Створено за допомогою ШІ</string>
   <string name="morphe_music_lyrics_share_custom_color">Власний колір</string>
   <string name="morphe_music_lyrics_share_text_color">Колір тексту пісні</string>
@@ -946,7 +949,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Власне фонове фото для тексту пісні збережено</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Окремо для панелі та повноекранного режиму</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Використовувати різні стилі фону для панелі тексту пісні та повноекранного режиму</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Використовувати різні кольори тексту для панелі тексту пісні та повноекранного режиму</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Використовувати різні розміри та кольори тексту для панелі тексту пісні та повноекранного режиму</string>
   <string name="morphe_music_lyrics_surface_panel">Панель</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Повноекранний режим</string>
   <string name="morphe_music_lyrics_surface_pair_summary">Панель: %1$s · Повноекранний режим: %2$s</string>
@@ -955,8 +958,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic_static">Динамічний (статичний)</string>
   <string name="morphe_music_lyrics_panel_bg_off">Вимкнено (типово для застосунку)</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both">Повноекранний режим і панель</string>
-  <string name="morphe_music_lyrics_text_color_title">Колір тексту пісні</string>
-  <string name="morphe_music_lyrics_text_color_summary">Налаштуйте колір тексту пісні для панелі та повноекранного режиму</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Колір тексту</string>
   <string name="morphe_music_lyrics_text_color_auto">Колір альбому</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Бурштиновий</string>
@@ -966,28 +967,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_5">Лавандовий</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Теплий білий</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Чорний</string>
+  <string name="morphe_music_lyrics_duet_palette">Редагувати кольори дуету</string>
   <string name="morphe_music_lyrics_duet_colors_title">Кольори вокалу дуету</string>
-  <string name="morphe_music_lyrics_duet_colors_summary">Кольорове позначення співаків у дуетних треках (рядки v1, v2, v3+ та спільні)</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_title">Кольорове позначення співаків дуету</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_summary">Застосовується лише тоді, коли в пісні кілька співаків, щоб сольні треки зберігали звичайні кольори</string>
-  <string name="morphe_music_lyrics_duet_off">Вимк.</string>
-  <string name="morphe_music_lyrics_duet_on">Увімк.</string>
-  <string name="morphe_music_lyrics_duet_role_label">Співак</string>
-  <string name="morphe_music_lyrics_duet_color_label">Колір</string>
-  <string name="morphe_music_lyrics_duet_role_v1">Співак 1 (v1)</string>
-  <string name="morphe_music_lyrics_duet_role_v2">Співак 2 (v2)</string>
-  <string name="morphe_music_lyrics_duet_role_v3">Співак 3+ (v3+)</string>
-  <string name="morphe_music_lyrics_duet_role_group">Разом (v1000)</string>
-  <string name="morphe_music_lyrics_duet_preview_v1">Перший співак на головному вокалі</string>
-  <string name="morphe_music_lyrics_duet_preview_v2">Другий співак відповідає</string>
-  <string name="morphe_music_lyrics_duet_preview_v3">Лінія гармонії третього співака</string>
-  <string name="morphe_music_lyrics_duet_preview_group">Усі співають разом</string>
-  <string name="morphe_music_lyrics_duet_swap">Поміняти кольори співаків дуету</string>
-  <string name="morphe_music_lyrics_duet_swapped">Кольори співака 1 та співака 2 поміняно місцями</string>
-  <string name="morphe_music_lyrics_duet_restored">Відновлено типовий порядок співаків</string>
   <string name="morphe_music_lyrics_preview_line_active">Поточний рядок тексту</string>
   <string name="morphe_music_lyrics_preview_line_translation">Перекладений або допоміжний рядок</string>
   <string name="morphe_music_lyrics_preview_line_next">Наступний рядок тексту пісні</string>
+  <string name="morphe_music_lyrics_preview_line_background">Бек-вокал</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">Перекладений або допоміжний рядок на фоні</string>
   <string name="morphe_music_lyrics_mediasession_title">Показувати текст пісні MediaSession на екрані блокування</string>
   <string name="morphe_music_lyrics_mediasession_summary">Показує поточний рядок на екрані блокування, в Android Auto та через Bluetooth</string>
   <string name="morphe_music_lyrics_miniplayer_title">Показувати текст пісні в міні плеєрі</string>
@@ -1031,6 +1017,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_title">Зсув синхронізації міні плеєра та MediaSession</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Зсуває момент показу наступного рядка в міні плеєрі та MediaSession. Використовуйте від\'ємне значення, якщо рядки з\'являються із запізненням, наприклад на екрані блокування</string>
   <string name="morphe_settings_music_lyrics_metadata_title">Фільтри</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">Використовувати фільтр подібності LiteRT-LM</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">Також видаляє рядки та оформлення заголовків, що відповідають збереженим фільтрам, за допомогою завантаженої локальної моделі ембедингів. Власні назви та стоп-слова лише захищають текст. Потребує моделі AI-пошуку; неможливо увімкнути до її завантаження.</string>
   <string name="morphe_music_lyrics_custom_regex_title">Регулярний вираз для метаданих</string>
   <string name="morphe_music_lyrics_custom_regex_summary">Регулярний вираз, застосований до назв, виконавців та альбомів перед пошуком тексту пісні та під час оцінювання відповідності двох назв. Залиште порожнім, щоб вимкнути обидва. Типове значення видаляє типове сміття, наприклад \"Official Video\", \"Remaster\", \"【插曲】\" та \"- Topic\"</string>
   <string name="morphe_music_lyrics_text_filter_title">Регулярний вираз для фільтрації текстів пісень</string>
@@ -1043,8 +1031,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Прибирає крапки, коми, двокрапки та крапки з комою в кінці рядків тексту пісні. Знаки питання, знаки оклику, трикрапки, лапки та дужки залишаються</string>
   <string name="morphe_music_lyrics_han_form_title">Перетворення китайського письма</string>
   <string name="morphe_music_lyrics_han_form_summary">Якщо ввімкнено, відповідно до цільової мови перекладу перетворює текст пісні між спрощеним і традиційним письмом</string>
-  <string name="morphe_music_lyrics_text_size_title">Розмір тексту</string>
-  <string name="morphe_music_lyrics_text_size_summary">Розмір тексту пісні</string>
+  <string name="morphe_music_lyrics_text_size_title">Розмір і колір тексту</string>
+  <string name="morphe_music_lyrics_text_size_summary">Розмір і колір тексту пісні</string>
+  <string name="morphe_music_lyrics_text_size_section_label">Розмір тексту</string>
   <string name="morphe_music_lyrics_offset_ms_title">Глобальний зсув часу</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Синхронізовані тексти пісень слідують за відтворенням. Якщо вони збиваються, налаштуйте зсув часу. Зсуває синхронізовані тексти пісень уперед або назад. Використовуйте позитивне значення, якщо текст випереджає пісню</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Жестом по горизонталі задайте тимчасовий зсув
@@ -1128,11 +1117,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Заповнювачі: {task}, {language}, {title}, {artist}, {count}, {lines}. Невідомі залишаються як введено</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Налаштування збережено, але кінцева точка ШІ ще не придатна до використання</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Налаштування збережено</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Збережено в слот %1$s</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Збережено в слот %s</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Налаштування скинуто до типових</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Базова URL-адреса має починатися з http:// або https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Налаштування неповні або відхилені постачальником</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">Перевірка з\'єднання…</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Gemini Nano не встановлено або він недоступний на цьому пристрої</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: підключено! (%2$s)</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">Помилка підключення: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">Перевірити з\'єднання</string>
@@ -1218,7 +1208,7 @@ Second \"item\" text"</string>
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">Інтелектуальний контроль гучності</string>
   <string name="morphe_music_smart_loudness_ai_hint">Нормалізує гучність треків для тихих і гучних пісень через меню плеєра</string>
-  <string name="morphe_music_smart_loudness_summary">Додає інтелектуальний контроль гучності до меню плеєра, щоб змінити цільовий рівень гучності. Не діє під час трансляції на динамік Sonos або коли нормалізацію гучності вимкнено</string>
+  <string name="morphe_music_smart_loudness_summary">Додає розумний контроль гучності до меню плеєра, щоб змінити цільовий рівень гучності. Не діє під час трансляції на колонку або коли нормалізацію гучності вимкнено</string>
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">Цільовий рівень гучності</string>

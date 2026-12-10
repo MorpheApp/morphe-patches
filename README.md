@@ -35,23 +35,24 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v2.6.0-dev.7](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.6.0-dev.7)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;303 patches total
+> **[v2.6.0-dev.9](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.6.0-dev.9)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;303 patches total
 <details>
 <summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;70 patches</summary>
 <br>
 
 **🎯 Supported versions:**
 
-| 🧪&nbsp;9.49.51 | 🧪&nbsp;9.47.53 | 🧪&nbsp;9.44.56 | 9.35.54 | 9.30.53 | 9.15.51 |
-| :---: | :---: | :---: | :---: | :---: | :---: |
+| 🧪&nbsp;9.49.53 | 🧪&nbsp;9.47.53 | 🧪&nbsp;9.44.56 | 9.35.54 | 9.15.51 |
+| :---: | :---: | :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
 | [A-B loop](#a-b-loop) | Adds an option to loop part of a song by long-pressing the seekbar to set the loop start and end. |  |
 | [Android Auto](#android-auto) | Bypasses certificate checks and restores YouTube Music Home recommendations, Library collections, and podcasts in Android Auto. |  |
 | [Android Auto third-party apps](#android-auto-third-party-apps) | Allows third-party Android Auto apps, such as DriveDeck, Gearslip, AARE and Flywheel, to browse Home and Library. Any installed app can then browse YouTube Music. |  |
-| [Animated artwork](#animated-artwork) | Adds options to show the animated artwork of Spotify (Canvas), Apple Music and Yandex Music (video shots) in the player. |  |
+| [Animated artwork](#animated-artwork) | Adds options to show the animated artwork of Spotify (Canvas), Apple Music and Yandex Music (video shots) in the player, and to show the player action buttons with a glass style. |  |
 | [App refresh rate](#app-refresh-rate) | Adds an option to change the app refresh rate. |  |
+| [Casting](#casting) | Adds an option to cast without ads to Cast devices, and to stream the audio to Sonos and other UPnP speakers on the same Wi-Fi network, from the Cast button. |  |
 | [Change header](#change-header) | Adds an option to change the header logo in the top left corner of the app. | • Custom header logo |
 | [Change miniplayer color](#change-miniplayer-color) | Adds an option to change the miniplayer background color to match the fullscreen player. |  |
 | [Change start page](#change-start-page) | Adds an option to set which page the app opens in instead of the homepage. |  |
@@ -109,7 +110,6 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Skip silence](#skip-silence) | Adds an option to automatically skip silent pauses in audio playback. |  |
 | [Smart downloads](#smart-downloads) | Adds an option to automatically download the songs that are played often, and to remove them when they are no longer played. |  |
 | [Smart loudness control](#smart-loudness-control) | Adds an option to change the loudness target of loudness normalization from the player menu, and to raise the volume of quiet tracks. |  |
-| [Sonos Cast](#sonos-cast) | Adds an option to stream the audio to Sonos and other UPnP speakers on the same Wi-Fi network from the Cast button. |  |
 | [SoundProof](#soundproof) | Adds an option to skip tracks of artists reported as AI in the SoundProof community database. |  |
 | [SponsorBlock](#sponsorblock) | Adds options to enable and configure SponsorBlock, which can skip non-music segments. |  |
 | [Spoof app version](#spoof-app-version) | Adds an option to trick the app into thinking you are running an older version. |  |
@@ -126,8 +126,8 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 
 **🎯 Supported versions:**
 
-| 🧪&nbsp;21.49.124 | 🧪&nbsp;21.47.484 | 🧪&nbsp;21.46.524 | 21.35.448 | 21.30.216 | 21.28.208 | 21.23.492 | 20.26.46 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 🧪&nbsp;21.49.127-SECONDARY | 🧪&nbsp;21.47.484 | 🧪&nbsp;21.46.524 | 21.35.448 | 21.28.208 | 21.23.492 | 20.26.46 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
@@ -183,7 +183,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Feed card layout](#feed-card-layout) | Adds an option to show or hide the card layout of feed videos, which YouTube sends as an A/B test. |  |
 | [Feed video actions](#feed-video-actions) | Adds a Watch later button to video thumbnails in feeds, and opens the video menu by tapping and holding anywhere on a video. |  |
 | [Feed view count](#feed-view-count) | Adds the view count to the bottom left of the thumbnails of feed videos. |  |
-| [Force animations](#force-animations) | Adds an option to always turn on or off the app animations that YouTube can turn off, such as the player transitions, and to animate the floating menus. |  |
+| [Force animations](#force-animations) | Adds an option to always turn on or off the app animations that YouTube can turn off, such as the player transitions, to animate the floating menus, and to move the seekbar progress continuously while the video plays. |  |
 | [Force fullscreen landscape](#force-fullscreen-landscape) | Adds an option to rotate the player to landscape when entering fullscreen mode on tablets and other large screen devices. |  |
 | [Force original audio](#force-original-audio) | Adds an option to always use the original audio track. |  |
 | [Fullscreen playlist panel](#fullscreen-playlist-panel) | Adds an option to show the playlist panel over the fullscreen player on tablets, instead of exiting fullscreen. |  |
@@ -246,7 +246,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Reverse playlist autoplay](#reverse-playlist-autoplay) | Adds an option to autoplay playlists in reverse order, from the last video to the first. |  |
 | [Sanitize sharing links](#sanitize-sharing-links) | Removes the tracking query parameters from shared links. |  |
 | [Save to Watch later](#save-to-watch-later) | Adds an option to display save to Watch later button in the video player, and adds a setting to redirect Watch later saves to a playlist of your choice. |  |
-| [Seekbar](#seekbar) | Adds options to show old seekbar thumbnails, disable precise seeking when swiping up on the seekbar, slide to seek instead of playing at 2x speed when pressing and holding, tapping the player seekbar to seek, hiding the video player seekbar, enabling seeking in live streams, customizing the seekbar thumb with an image or GIF, moving the seekbar progress continuously, and expanding the live stream DVR duration. |  |
+| [Seekbar](#seekbar) | Adds options to show old seekbar thumbnails, disable precise seeking when swiping up on the seekbar, slide to seek instead of playing at 2x speed when pressing and holding, tapping the player seekbar to seek, hiding the video player seekbar, enabling seeking in live streams, customizing the seekbar thumb with an image or GIF, and expanding the live stream DVR duration. |  |
 | [Series tracking](#series-tracking) | Adds a series library to History with local progress and episode continuation. This patch works with YouTube 21.02 and newer. |  |
 | [Settings assistant](#settings-assistant) | Adds AI search to the settings search: describe what you want to do, and on-device Gemini Nano or a downloaded AI model finds the settings. |  |
 | [Settings menu filter](#settings-menu-filter) | Adds an option to hide items on the standard YouTube settings screen by their visible name. |  |
@@ -279,8 +279,8 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 
 **🎯 Supported versions:**
 
-| 🧪&nbsp;2026.49.0 | 🧪&nbsp;2026.48.2 | 🧪&nbsp;2026.47.0 | 2026.40.0 | 2026.37.0 | 2026.24.0 | 2026.10.0 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 🧪&nbsp;2026.49.0 | 🧪&nbsp;2026.48.2 | 🧪&nbsp;2026.47.0 | 2026.40.0 | 2026.24.0 | 2026.10.0 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
 |----------|----------------|-----------|
@@ -325,7 +325,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Hide Trending shelves](#hide-trending-shelves) | Adds an option to hide the Trending shelves from feed and search suggestions. |  |
 | [Hide Videos for you shelf](#hide-videos-for-you-shelf) | Adds an option to hide the 'Videos for you' shelf in the home feed. This patch works with Reddit 2026.40.0 and newer. |  |
 | [Hide ads](#hide-ads) | Adds options to hide ads. |  |
-| [Hide comment flairs and badges](#hide-comment-flairs-and-badges) | Adds options to hide user flairs and community badges next to the authors of comments. |  |
+| [Hide comment flairs and badges](#hide-comment-flairs-and-badges) | Adds options to hide user avatars, user flairs and community badges next to the authors of comments. |  |
 | [Hide communities shelf](#hide-communities-shelf) | Adds an option to hide the related or suggested communities shelf in subreddits. |  |
 | [Hide community highlights](#hide-community-highlights) | Adds an option to hide the Community highlights section at the top of subreddits. |  |
 | [Hide community menu badge](#hide-community-menu-badge) | Adds an option to hide the red dot on the community menu button. |  |

@@ -502,9 +502,6 @@ Second \"item\" text"</string>
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">가장 많이 다시 본 장면</string>
   <string name="morphe_seekbar_thumbnail_preview_title">재생바 썸네일 활성화하기</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">재생바를 드래그하는 동안에 동영상 썸네일을 표시합니다</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">부드러운 재생바 활성화</string>
-  <string name="morphe_smooth_seekbar_summary">동영상이 재생되는 동안 재생바 진행 표시가 초 단위로 끊기지 않고 연속적으로 이동합니다</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">영역</string>
   <string name="morphe_swipe_seek_category_title">탐색</string>
@@ -645,6 +642,13 @@ Second \"item\" text"</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">YouTube에서 구독 탭이 홈 화면 상단으로 이동한 경우, 구독 탭을 하단바에 표시합니다</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">홈 버튼 숨기기</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">나 버튼 숨기기</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"설정으로 들어가는 데 사용되는 '나' 버튼을 숨깁니다.
+
+설정에 액세스하려면 다음 경로를 통해 설정 버튼을 활성화하세요:
+• 탐색 → 탐색 바 → 설정 버튼 표시
+• 탐색 → 도구 모음 → 설정 버튼 표시"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"'내 페이지' 탭을 포함한 하단바 메뉴가 완전히 숨겨집니다
 
 설정에 접근하려면, '탐색 → 툴바 → 설정 버튼 표시하기'를 통해 설정 버튼을 활성화하세요"</string>
@@ -759,8 +763,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unknown_author">알 수 없는 번역가</string>
   <string name="morphe_community_captions_verified">검증됨</string>
   <string name="morphe_community_captions_unverified">검증되지 않음</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">선택됨 · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">선택됨 · %s</string>
   <string name="morphe_community_captions_no_video">커뮤니티 자막을 활성화하고 시청 플레이어에서 동영상을 여세요.</string>
   <string name="morphe_community_captions_no_tracks">사용 가능한 NekoCap 트랙이 아직 없습니다. 검색될 때까지 기다린 후 다시 시도하세요.</string>
   <string name="morphe_community_captions_off">NekoCap 끄기</string>
@@ -921,7 +925,7 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <string name="morphe_copy_transcript_timestamps_summary">복사된 스크립트의 각 줄은 시간 정보로 시작합니다</string>
   <string name="morphe_copy_transcript_chapters_title">챕터 포함</string>
   <string name="morphe_copy_transcript_chapters_summary">복사된 스크립트의 각 줄 앞에는 챕터 제목이 포함됩니다</string>
-  <string name="morphe_copy_transcript_chapter_number">제 %1$s장</string>
+  <string name="morphe_copy_transcript_chapter_number">챕터 %s</string>
   <string name="morphe_copy_transcript_language_title">언어</string>
   <string name="morphe_copy_transcript_auto_generated">%s (자동 생성됨)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1605,6 +1609,7 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">두 번 탭하여 좋아요 표시 비활성화하기</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">수평 스와이프 비활성화</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">세로 스와이프 비활성화</string>
   <string name="morphe_hide_shorts_action_button_labels_title">동작 버튼 라벨 숨기기</string>
   <string name="morphe_hide_shorts_ai_button_title">AI 버튼 숨기기</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">자동 더빙 라벨 숨기기</string>
@@ -1728,6 +1733,12 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <string name="morphe_niconico_comments_display_area_summary">댓글이 화면 상단부터 플레이어의 어느 정도 영역을 차지할지 설정할 수 있습니다. 값을 낮출수록 동영상 화면의 아래쪽 영역이 더 넓게 확보됩니다</string>
   <string name="morphe_niconico_comments_ended_premieres_title">종료된 Premieres 동영상에서 표시하기</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">종료된 Premieres 동영상의 채팅 다시보기에서 표시합니다</string>
+  <string name="morphe_niconico_comments_filter_title">댓글 필터</string>
+  <string name="morphe_niconico_comments_filter_all">모든 댓글</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">이모지만</string>
+  <string name="morphe_niconico_comments_filter_text_only">텍스트만</string>
+  <string name="morphe_niconico_comments_font_color_title">댓글 글꼴 색상</string>
+  <string name="morphe_niconico_comments_font_color_summary">일반 댓글의 헥스 색상을 설정하세요</string>
   <string name="morphe_niconico_comments_font_size_title">댓글 글꼴 크기</string>
   <string name="morphe_niconico_comments_font_size_summary">댓글 텍스트 크기 (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">겹치는 댓글 숨기기</string>
@@ -1759,6 +1770,9 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <string name="morphe_niconico_comments_timed_comments_summary">채팅이 없는 동영상에서 1:23과 같이 특정 재생 시간을 포함한 인기 댓글은 해당 시간에 맞춰 표시합니다</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">채팅 재생과 함께 시간 설정 댓글 표시</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">라이브 스트림 및 최초 공개의 재생 시 시간 설정 댓글이 채팅과 함께 표시됩니다</string>
+  <string name="morphe_niconico_comments_translate_title">댓글 번역</string>
+  <string name="morphe_niconico_comments_translate_summary">화면에 표시하기 전에 외국어 댓글을 번역합니다</string>
+  <string name="morphe_niconico_comments_translation_title">번역</string>
   <string name="morphe_niconico_comments_travel_duration_title">이동 지속 시간</string>
   <string name="morphe_niconico_comments_travel_duration_summary">댓글이 화면을 가로지르는 데 걸리는 시간을 설정할 수 있습니다 (초). 값이 낮을수록 댓글이 더 빠르게 이동합니다.</string>
   <string name="morphe_niconico_comments_video_types_title">동영상 유형</string>
@@ -2126,7 +2140,7 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <string name="morphe_ghost_play_history_limit_title">로컬 Ghost 기록 제한</string>
   <string name="morphe_ghost_play_history_limit_summary">기기에 저장할 최대 동영상 수 (가장 오래된 항목부터 자동으로 삭제됨)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s개 동영상 저장됨 (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · 저장된 동영상 없음</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · 저장된 동영상이 없습니다</string>
   <string name="morphe_ghost_play_history_limit_100">동영상 100개</string>
   <string name="morphe_ghost_play_history_limit_500">동영상 500개</string>
   <string name="morphe_ghost_play_history_limit_2000">동영상 2,000개</string>

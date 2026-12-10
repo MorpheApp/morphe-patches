@@ -241,20 +241,21 @@ Kui peatad sujuva ülemineku muusikavideo vaatamiseks, võib video jääda musta
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Peata, kui heli on vaigistatud</string>
   <string name="morphe_music_pause_when_muted_summary">Peatab taespelutuse, kui süsteemi heli on vaigistatud, ja jätkab seda, kui heli tõstetakse</string>
-  <!-- interaction.sonos.sonosCastPatch -->
-  <string name="morphe_music_sonos_cast_title">Sonos Cast</string>
-  <string name="morphe_music_sonos_cast_summary">Cast-nupuga saab voimida helid ka Sonosile ja teile teie Wi-Fi võrgus olevatele UPnP kõlaritele</string>
-  <string name="morphe_music_sonos_cast_sheet_title">Ühenda seadmega</string>
-  <string name="morphe_music_sonos_cast_searching">Otsitakse teie Wi-Fi võrgust kõlarid…</string>
-  <string name="morphe_music_sonos_cast_choose_speaker">Valige teie Wi-Fi võrgust kõlar</string>
-  <string name="morphe_music_sonos_cast_casting_to">Streaming %s seadmesse</string>
-  <string name="morphe_music_sonos_cast_connected">Ühendatud</string>
-  <string name="morphe_music_sonos_cast_disconnect">Lülita ühendus lahti</string>
-  <string name="morphe_music_sonos_cast_speakers_header">Kõlarid Wi-Fi võrgus</string>
-  <string name="morphe_music_sonos_cast_active">Aktiivne</string>
-  <string name="morphe_music_sonos_cast_google_cast">Google Cast</string>
-  <string name="morphe_music_sonos_cast_google_cast_summary">Chromecast-, Nest- ja Google TV seadmed</string>
-  <string name="morphe_music_sonos_cast_connection_failed">Ühendamine %s seadmega ebaõnnestus</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">Streaming</string>
+  <string name="morphe_music_casting_summary">Nupp Cast võimaldab ülekannet teha ka ilma reklaamideta Cast-seadmetesse ning voimeda Sonosile ja teisidele UPnP-kõlaritele teie Wi-Fi võrgus</string>
+  <string name="morphe_music_casting_sheet_title">Ühenda seadmega</string>
+  <string name="morphe_music_casting_searching">Otsitakse kõlareid teie Wi-Fi võrgust…</string>
+  <string name="morphe_music_casting_choose_speaker">Valige kõlar oma Wi-Fi võrgust</string>
+  <string name="morphe_music_casting_to">Ülekanne seadmesse %s</string>
+  <string name="morphe_music_casting_connected">Ühendatud</string>
+  <string name="morphe_music_casting_disconnect">Katka ühendus</string>
+  <string name="morphe_music_casting_speakers_header">Kõlarid Wi-Fi võrgus</string>
+  <string name="morphe_music_casting_active">Aktiivne</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">Chromecast-, Nest- ja Google TV seadmed</string>
+  <string name="morphe_music_casting_cast_device">Teisendusseade, ilma reklaamideta</string>
+  <string name="morphe_music_casting_connection_failed">Ei saanud ühendada seadmega %s</string>
   <!-- video.speed.playbackSpeedPatch -->
   <string name="morphe_music_playback_speed_title">Taasesituskiirus</string>
   <string name="morphe_music_playback_speed_summary">Kiirus, mida rakendatakse kõigi lugude puhul. 100% juures kasutatakse rakenduse kiirust, näiteks taskuhäälingusaadete taasesituskiirust</string>
@@ -426,7 +427,7 @@ Kui peatad sujuva ülemineku muusikavideo vaatamiseks, võib video jääda musta
   <string name="morphe_music_navigation_bar_glass_size_summary">Reguleerige klaasise navigeerimisriba kõrgust, laialgust, nuppude vahemaad, läbipaistvust ja serva heledust koos eelvaatega. Nupud, mis ei mahu ekraani laialgusse, on peidetud</string>
   <string name="morphe_music_navigation_bar_glass_full_width_title">Täielaia klaasist navigeerimisriba</string>
   <string name="morphe_music_navigation_bar_glass_full_width_summary">Laiendab klaasist navigeerimisriba selle suurusega määratud laiusele, mis on 100% juures sama lai kui minipleier, ning sisaldab mõnda nuppu</string>
-  <string name="morphe_music_navigation_bar_glass_round_title">Ümar klaasist navigeerimisriba</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">Ümar klaasine navigeerimisriba</string>
   <string name="morphe_music_navigation_bar_glass_round_summary">Annab klaasist navigeerimisribale ümarad servad, mitte nurgad nagu klaasist minipleieril</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Klaasi hägusetus</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">Kui palju on klaasist navigatsiooniriba taga olev lehekülg hägustatud (Android 12 ja uuem). Väärtuse 0 korral on lehekülg terav ning enne Android 12 versiooni on lehekülg varjatud</string>
@@ -611,7 +612,9 @@ Andmebaas on litsentseeritud ODC Open Database License (ODbL) järgi. xoundbyte'
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Kuvat korduva Canvasi videofaili mängija taustana. Kasutab teie Spotify tokent, samamoodi kui Spotify laulutekstid.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Musici albumikaanid&lt;/b&gt;&lt;br&gt;Kuvatab animeeritud albumikaanid mängija albumikaanide kohal.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Musici videolõigud&lt;/b&gt;&lt;br&gt;Kuvatab korduvat videolõiku mängija taustana. Kontot ei ole vaja, kuid Yandex Music ei ole kõigis riikides saadaval.&lt;br&gt;&lt;br&gt;&lt;b&gt;Eelistatud kaanid&lt;/b&gt;&lt;br&gt;Kui on aktiveeritud rohkem kui üks, kasutatakse eelistatud kaane siis, kui laulul on see saadaval. Animeeritud kaane ei kuvata, kui mängija näitab videot.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vastutuse piiramine&lt;/b&gt;&lt;br&gt;Spotify Canvas kasutab teie Spotify kontoga mitteofitsiaalset Spotify API-t. Kasutage seda ettevaatavalt.</string>
+  <string name="morphe_music_glass_action_buttons_title">Klaasist toimingunupud</string>
+  <string name="morphe_music_glass_action_buttons_summary">Kuvab pleieri toimingunuppe, näiteks meeldimist ja jagamist, klaasistiilis, et need püsiksid animeeritud kujunduse peal loetavad</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Kuvab korduvate Canvasi videoid pleier taustal. Kasutab teie Spotify tokenit, samamoodi kui Spotify laulusõnad.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music albumikunst&lt;/b&gt;&lt;br&gt;Kuvab animeeritud albumikunsti pleier albumikunsti kohal.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music videolõigud&lt;/b&gt;&lt;br&gt;Kuvab korduvat videolõiku pleier taustal. Konto ei ole vajalik, kuid Yandex Music ei ole kõigis riikides saadaval.&lt;br&gt;&lt;br&gt;&lt;b&gt;Eelistatud albumikunst&lt;/b&gt;&lt;br&gt;Kui on lubatud rohkem kui üks, kasutatakse eelistatud albumikunsti, kui laulul on see olemas. Animeeritud albumikunsti ei kuvata, kui pleier kuvab videot.&lt;br&gt;&lt;br&gt;&lt;b&gt;Klaasjased toimingunupud&lt;/b&gt;&lt;br&gt;Joonistab pleier toimingunupud, näiteks meeldivaks märkimise ja jagamise, klaasjasete kapslitena. Toimib nii animeeritud albumikunstiga kui ka ilma selleta.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vastutuse välistamine&lt;/b&gt;&lt;br&gt;Spotify Canvas kasutab teie Spotify kontoga mitteofitsiaalset Spotify API-d. Kasutage seda ettevaatlikult.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Laulusõnad ei ole selle seadme faili jaoks saadaval.</string>
   <string name="morphe_music_lyrics_enabled_title">Kasuta kolmandate osapoolte laulusõnu</string>
@@ -870,7 +873,7 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_share_story_loading">Luuakse lugu…</string>
   <string name="morphe_music_lyrics_share_story_failed">Lugu ei õnnestunud luua</string>
   <string name="morphe_music_lyrics_story_source_lyrics">Laulusõnade visuaal</string>
-  <string name="morphe_music_lyrics_share_source_line">Loodud %1$s abil</string>
+  <string name="morphe_music_lyrics_share_source_line">Loodud %s abil</string>
   <string name="morphe_music_lyrics_share_source_ai_line">AI loodud</string>
   <string name="morphe_music_lyrics_share_custom_color">Kohandatud värv</string>
   <string name="morphe_music_lyrics_share_text_color">Laulusõnade teksti värv</string>
@@ -947,7 +950,7 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Lauluteksti kohandatud taustafoto on salvestatud</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Paneel ja täisekraan eraldi</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Kasuta lauluteksti paneeli ja täisekraani jaoks erinevaid taustastiile</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Kasuta lauluteksti paneeli ja täisekraani jaoks erinevaid tekstivärve</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Kasuta laulusõnade paneeli ja täisekraani jaoks erinevat tekstisuurust ja värvi</string>
   <string name="morphe_music_lyrics_surface_panel">Paneel</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Täisekraan</string>
   <string name="morphe_music_lyrics_surface_pair_summary">Paneel: %1$s · Täisekraan: %2$s</string>
@@ -956,8 +959,6 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dünaamiline (staatiline)</string>
   <string name="morphe_music_lyrics_panel_bg_off">Väljas (rakenduse vaikeseade)</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both">Täisekraan &amp; paneel</string>
-  <string name="morphe_music_lyrics_text_color_title">Lauluteksti värv</string>
-  <string name="morphe_music_lyrics_text_color_summary">Kohandage lauluteksti värvi paneeli ja täisekraani jaoks</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Teksti värv</string>
   <string name="morphe_music_lyrics_text_color_auto">Albumi värv</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Merevaik</string>
@@ -967,28 +968,13 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_text_color_preset_5">Lavendel</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Soe valge</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Must</string>
+  <string name="morphe_music_lyrics_duet_palette">Muuda dueti värve</string>
   <string name="morphe_music_lyrics_duet_colors_title">Dueti vokaali värvid</string>
-  <string name="morphe_music_lyrics_duet_colors_summary">Märgi dueti esitajad värviga (v1, v2, v3+ ja ühised read)</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_title">Märgi dueti esitajad värviga</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_summary">Kehtib ainult siis, kui laulul on mitu lauljat, et soloradad säilitaksid tavavärvid</string>
-  <string name="morphe_music_lyrics_duet_off">Väljas</string>
-  <string name="morphe_music_lyrics_duet_on">Sees</string>
-  <string name="morphe_music_lyrics_duet_role_label">Laulja</string>
-  <string name="morphe_music_lyrics_duet_color_label">Värv</string>
-  <string name="morphe_music_lyrics_duet_role_v1">Laulja 1 (v1)</string>
-  <string name="morphe_music_lyrics_duet_role_v2">Laulja 2 (v2)</string>
-  <string name="morphe_music_lyrics_duet_role_v3">Laulja 3+ (v3+)</string>
-  <string name="morphe_music_lyrics_duet_role_group">Koos (v1000)</string>
-  <string name="morphe_music_lyrics_duet_preview_v1">Esimene laulja peamise vokaaliga</string>
-  <string name="morphe_music_lyrics_duet_preview_v2">Teine laulja vastab</string>
-  <string name="morphe_music_lyrics_duet_preview_v3">Kolmanda laulja harmoonia liin</string>
-  <string name="morphe_music_lyrics_duet_preview_group">Kõik laulavad koos</string>
-  <string name="morphe_music_lyrics_duet_swap">Vaheta dueti lauljate värve</string>
-  <string name="morphe_music_lyrics_duet_swapped">Vahetati laulja 1 ja laulja 2 värvid</string>
-  <string name="morphe_music_lyrics_duet_restored">Taastati lauljate vaikimiskord</string>
   <string name="morphe_music_lyrics_preview_line_active">Käesolev lüürika liin</string>
   <string name="morphe_music_lyrics_preview_line_translation">Tõlgitud või sekundaarne liin</string>
   <string name="morphe_music_lyrics_preview_line_next">Järgmine lüürika liin</string>
+  <string name="morphe_music_lyrics_preview_line_background">Taustavokaal</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">Taustal olev tõlgitud või sekundaarne rida</string>
   <string name="morphe_music_lyrics_mediasession_title">Kuva lukustuskuval MediaSessioni laulusõnu</string>
   <string name="morphe_music_lyrics_mediasession_summary">Kuvab praegust rida lukustuskuval, Android Autos ja Bluetoothi kaudu</string>
   <string name="morphe_music_lyrics_miniplayer_title">Kuva minipleieri laulusõnad</string>
@@ -1032,6 +1018,8 @@ Kehtib mõlema piirmäära puhul. Väärtuse 1,75 korral arvestatakse nelja täi
   <string name="morphe_music_lyrics_mini_next_offset_ms_title">Minipleieri ja MediaSessioni ajastusnihe</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Muudab hetke, mil järgmine rida miniplayeris ja MediaSessionis kuvatakse. Kasuta negatiivset väärtust, kui read ilmuvad hilinemisega – näiteks lukustuskuval</string>
   <string name="morphe_settings_music_lyrics_metadata_title">Filtrid</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">Kasuta LiteRT-LM sarnasuse filtrit</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">Eemaldab ka read ja pealkirja kaunistused, mis vastavad teie salvestatud filtritele, kasutades allalaaditud seadmesisest vektoriesindusmudelit. Ainikunimed ja stop-sõnad kaitsevad teksti. Vajalik on AI otsingumudel; ei saa sisse lülitada enne selle allalaadimist.</string>
   <string name="morphe_music_lyrics_custom_regex_title">Metaandmete regex</string>
   <string name="morphe_music_lyrics_custom_regex_summary">Regulaaravaldis, mida rakendatakse pealkirjadele, esitajatele ja albumitele enne laulusõnade otsimist ning kahe pealkirja vastavuse hindamisel. Jätke tühjaks, et mõlemad funktsioonid välja lülitada. Vaikimisi eemaldatakse levinud lisandid, nagu \"Official Video\", \"Remaster\", \"【插曲】\" ja \"- Topic\"</string>
   <string name="morphe_music_lyrics_text_filter_title">Laulusõnade filtreerimise regex</string>
@@ -1044,8 +1032,9 @@ Kehtib mõlema piirmäära puhul. Väärtuse 1,75 korral arvestatakse nelja täi
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Eemaldab laulusõnade ridade lõpust punktid, komad, koolonid ja semikoolonid. Küsimärgid, hüüumärgid, mitmikpunktid, jutumärgid ja sulud jäetakse alles</string>
   <string name="morphe_music_lyrics_han_form_title">Hiina vormi konverteerimine</string>
   <string name="morphe_music_lyrics_han_form_summary">Kui see on sisse lülitatud, järgib see teie tõlke sihtkeelt, et konverteerida lüüblikud lihtsustatud ja traditsioonilise kirjutamise vahel</string>
-  <string name="morphe_music_lyrics_text_size_title">Teksti suurus</string>
-  <string name="morphe_music_lyrics_text_size_summary">Laulusõnade teksti suurus</string>
+  <string name="morphe_music_lyrics_text_size_title">Teksti suurus ja värv</string>
+  <string name="morphe_music_lyrics_text_size_summary">Laulusõnade teksti suurus ja värv</string>
+  <string name="morphe_music_lyrics_text_size_section_label">Teksti suurus</string>
   <string name="morphe_music_lyrics_offset_ms_title">Globaalne ajaline nihe</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Sünkroonitud laulusõnad järgivad taasesitust. Kui need lähevad paigast, korrigeeri ajalist nihet. Nihuta sünkroonitud laulusõnu edasi või tagasi. Kasuta positiivset väärtust, kui laulusõnad jõuavad laulust ette</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Liiguta horisontaalselt, et määrata ajutine nihke
@@ -1129,11 +1118,12 @@ Laulutekstid pärinevad kolmandate osapoolte teenustest, mis ei ole Morphega seo
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Kohatäited: {task}, {language}, {title}, {artist}, {count}, {lines}. Tundmatud jäetakse nii, nagu need kirjutati</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Seadistused salvestati, kuid AI lõpppunkt ei ole veel saadaval</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Seaded salvestatud</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Salvestatud pesasse %1$s</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Salvestatud pesa %s</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Seaded lähtestatud vaikeseadetele</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Põhi-URL peab algama http:// või https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Seaded on mittetäielikud või tagasi lükatud teenusepakkuja pool</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">Ühendust kontrollitakse…</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Gemini Nano ei ole selle seadmele installitud või ei ole saadaval</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: Ühendatud! (%2$s)</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">Ühendamine ebaõnnestus: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">Testi ühendust</string>
@@ -1219,7 +1209,7 @@ Ristuvate üleminekute sisselülitamine muudab need seaded automaatselt. Rakendu
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">Nutikas helitugekontroll</string>
   <string name="morphe_music_smart_loudness_ai_hint">Normaliseerib esitajamenüüs kappade helitugevuse vahevalikus vaiksete ja valjete laulude vahel</string>
-  <string name="morphe_music_smart_loudness_summary">Lisab pleier menüüsse nutika helituge kontrolli, et muuta helituge sihttaset. Ei mõjuta Sonos kõlarisse streamimise korral või kui helituge normaliseerimine on keelatud</string>
+  <string name="morphe_music_smart_loudness_summary">Lisab pleieri menüüsse nutika helitugevuse kontrolli, muutmaks helitugevuse sihttaset. Ei mõjuta kõlarisse streamimise korral või kui helitugevuse normaliseerimine on keelatud</string>
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">Helituge sihttase</string>

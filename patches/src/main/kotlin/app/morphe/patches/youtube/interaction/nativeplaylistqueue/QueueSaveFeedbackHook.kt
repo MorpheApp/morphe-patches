@@ -11,7 +11,6 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.cloneParameters
-import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
@@ -59,15 +58,15 @@ internal fun installQueueSaveFeedback(endpointType: String) {
         else -> error("Native playlist queue: unsupported save callback constructor encoding")
     }
 
-    val endpoint = creation.originalMethod.p0Register + 1
-    check(receiver <= 15 && endpoint <= 15) { "Native playlist queue: save context requires low registers" }
-
     // The constructor has completed. The original endpoint parameter is still
     // live here, before the resolver proceeds to either native request branch.
+    // The endpoint parameter is above v15 in 21.50+, so it is copied to a temporary register,
+    // and the patcher changes the call to a range call if the registers are high.
     creation.method.addInstructionsAtControlFlowLabel(
         construct.index + 1,
         """
-            invoke-static {v$receiver, v$endpoint}, $SAVE_ACTIONS_CLASS->onEditCreated(${SAVE_CALLBACK_INTERFACE}Lcom/google/protobuf/MessageLite;)V
+            move-object/from16 t0, p1
+            invoke-static { v$receiver, t0 }, $SAVE_ACTIONS_CLASS->onEditCreated(${SAVE_CALLBACK_INTERFACE}Lcom/google/protobuf/MessageLite;)V
         """
     )
 

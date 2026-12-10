@@ -500,9 +500,6 @@ Ji bo rastkirina vê, 'Spoof video streams' çalak bike û 'Default client' bike
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Herî zêde temaşekirî</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Thumbnailên barê lêgerînê çalak bike</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Dema barê lêgerînê radikişe thumbnaila vîdyoyê nîşan dide</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Seekbara nerm çalak bike</string>
-  <string name="morphe_smooth_seekbar_summary">Piştî ku vîdyo tê lîstinkirin, pêşkefta seekbarê bi şêweyekî berdewam dimeşe, li şûmê ku her saniyekê carekê baz dide</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Herêm</string>
   <string name="morphe_swipe_seek_category_title">Lêgerîn</string>
@@ -643,6 +640,13 @@ Ji bo rastkirina vê, 'Spoof video streams' çalak bike û 'Default client' bike
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Subscriptions di barê navîgasyonê de nîşan dide, heke YouTube wê bike tabek li serê Home</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Bişkoja Home veşêre</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Bişkoja You veşêre</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Ev bişka 'Tu' veşerîne, ku ji bo gihîştina Mîhengên tê bikaranîn.
+
+Ji bo gihîştina Mîhengên, bi vî rengî bişka Mîhengên çalak bike:
+• Navberî → Şirîta navberiyê → Bişka Mîhengên nîşan bide
+• Navberî → Amûrgeh → Bişka Mîhengên nîşan bide"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Ev bi temamî şirîta navîgasyonê vedişêre, di navê wê de tabê 'Tu' jî heye.
 
 Ji bo gihîştina Mîhengên, bi rêya Navîgasyon → Toolbar → Buttona Mîhengên nîşan bide, buttona Mîhengên çalak bike"</string>
@@ -757,8 +761,8 @@ Divê 'Caption cookies' bêne dayîn."</string>
   <string name="morphe_community_captions_unknown_author">Wergera nediyar</string>
   <string name="morphe_community_captions_verified">Hat pişkirin</string>
   <string name="morphe_community_captions_unverified">Nehatiye piştrastkirin</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Hilbijartî · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Hilbijartî · %s</string>
   <string name="morphe_community_captions_no_video">Captionsên civakê çalak bike û vîdyoyekê di playerê de veke.</string>
   <string name="morphe_community_captions_no_tracks">Hîna tu trackên NekoCap tune ne. Li benda dîtinê be û dîsa biceribîne.</string>
   <string name="morphe_community_captions_off">NekoCap veguherîne</string>
@@ -919,7 +923,7 @@ Divê transkrîptek hebe. SRT û WebVTT timestampên wan ên berdest bikar tîni
   <string name="morphe_copy_transcript_timestamps_summary">Her rêzeka transcriptê ya kopîkirî bi demê xwe dest pê dike</string>
   <string name="morphe_copy_transcript_chapters_title">Beşên beşên bishînin</string>
   <string name="morphe_copy_transcript_chapters_summary">Transkriptê kopyakirî, berî rêzên xwe navê her beşekî hildigire</string>
-  <string name="morphe_copy_transcript_chapter_number">Beşa %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Beşa %s</string>
   <string name="morphe_copy_transcript_language_title">Ziman</string>
   <string name="morphe_copy_transcript_auto_generated">%s (bixweber hatiye çêkirin)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Ji bo nîşandana menûya 'Audio Track', 'Spoof video streams' biguherîne her c
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Hezkirina bi du-tikandinê asteng bike</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Kişandina horizontal asteng bike</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Swarîna vertîkal bêkar bike</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Etîketên bişkojên çalakiyê veşêre</string>
   <string name="morphe_hide_shorts_ai_button_title">Bişkoja AI veşêre</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Etîketa \'Auto-dubbed\' veşêre</string>
@@ -1727,6 +1732,12 @@ Ji bo nîşandana menûya 'Audio Track', 'Spoof video streams' biguherîne her c
   <string name="morphe_niconico_comments_display_area_summary">Ka çend ji playerê, ji jor ve, şîroveyên wê bikar tîne. Nirxên kêm beşê jêrîn a vîdyoyê paqij dihilatin</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Li Premieran yên bi dawî bûyî nîşan bide</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Dubarekirina chatê ya Premieran ku bi dawî bûne</string>
+  <string name="morphe_niconico_comments_filter_title">Fîltra şîroveyan</string>
+  <string name="morphe_niconico_comments_filter_all">Hemû şîrove</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Tenê emoji</string>
+  <string name="morphe_niconico_comments_filter_text_only">Tenê nivîs</string>
+  <string name="morphe_niconico_comments_font_color_title">Rengê fontê yê şîroveyan</string>
+  <string name="morphe_niconico_comments_font_color_summary">Rengê hex ê şîroveyên asayî bicihkine</string>
   <string name="morphe_niconico_comments_font_size_title">Mezinahiya fontê ya şîroveyan</string>
   <string name="morphe_niconico_comments_font_size_summary">Mezinahiya nivîsa komentan (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Komentên ku li ser hev dikevin veşêre</string>
@@ -1758,6 +1769,9 @@ Ji bo nîşandana menûya 'Audio Track', 'Spoof video streams' biguherîne her c
   <string name="morphe_niconico_comments_timed_comments_summary">Li ser vîdyoyan ku chatê nîn e, komentên sereke yên ku wextekî mîna 1:23 tê de heye, di wê demê de tên nîşandan</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Komentên demdar bi replay-ê chatê nîşan bide</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Di replay-ên streamên zind û Premiereyan de, komentên demdar bi chatê re tên nîşandan</string>
+  <string name="morphe_niconico_comments_translate_title">Şîroveyan wergerîne</string>
+  <string name="morphe_niconico_comments_translate_summary">Komentarên bi zimanên biyanî berî ku li ekranê were nîşandan wergerîne</string>
+  <string name="morphe_niconico_comments_translation_title">Werger</string>
   <string name="morphe_niconico_comments_travel_duration_title">Demdirêjiya rêwitiyê</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Çend saniye şîrove hewce dike ku ekranê derbas bike. Nirxên kêm zûtir diçin</string>
   <string name="morphe_niconico_comments_video_types_title">Tîpên vîdyoyê</string>
@@ -2125,7 +2139,7 @@ Lîste ji GitHub tê daxistin û vîdyoyên li ser cîhaza te têne fîltrekirin
   <string name="morphe_ghost_play_history_limit_title">Sînora dîroka Ghost a herêmî</string>
   <string name="morphe_ghost_play_history_limit_summary">Hejmara herî zêde ya vîdyoyan ku li ser amûrê tên girtin (tomara herî kevin bi xwe ve têne jêbor kirin)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s vîdyoyên hatin savekirin (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Tu vîdyo nehatin save kirin</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Tu vîdyoyên saved nehatin parastin</string>
   <string name="morphe_ghost_play_history_limit_100">100 vîdyo</string>
   <string name="morphe_ghost_play_history_limit_500">500 vîdyo</string>
   <string name="morphe_ghost_play_history_limit_2000">2,000 vîdyo</string>

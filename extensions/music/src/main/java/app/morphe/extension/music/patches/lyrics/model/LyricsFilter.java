@@ -10,15 +10,26 @@ package app.morphe.extension.music.patches.lyrics.model;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import app.morphe.extension.assistant.LyricsEmbeddingBridge;
+import app.morphe.extension.assistant.LyricsEmbeddingBridge.Category;
+import app.morphe.extension.assistant.LyricsEmbeddingBridge.Scores;
+import app.morphe.extension.music.patches.lyrics.derive.WordCloudStopwords;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
+import app.morphe.extension.music.patches.lyrics.romanizers.ProperNounStore;
 import app.morphe.extension.music.patches.lyrics.utils.CharactersConverter;
+import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 
 /**
  * Drops provider credit blocks and lines matching {@link LyricsFilterDefaults#LYRICS_TEXT_FILTER}.
@@ -30,6 +41,11 @@ public final class LyricsFilter {
     private static final Pattern ARTIST_SONG_PATTERN =
             Pattern.compile("^[^\\-]+\\s*-\\s*[^\\-]+$");
     private static final int CREDIT_LINE_GAP_TOLERANCE = 3;
+    /** Bound the semantic body scan so a long lyric never spends minutes on the model. */
+    private static final int MAX_SCORED_LINES = 240;
+    /** Credit blocks live at the top and bottom; only scan this many lines at each end. */
+    private static final int CREDIT_SCAN_LINES = 15;
+    private static final Pattern TOKEN_PATTERN = Pattern.compile("[\\p{L}\\p{N}']+");
     @Nullable
     private static volatile String cachedCreditMarkers;
     @Nullable
@@ -39,6 +55,15 @@ public final class LyricsFilter {
     }
 
     public static Lyrics filterCreditLines(Lyrics lyrics, TrackInfo track) {
+        return filterCreditLines(lyrics, track, false);
+    }
+
+    /**
+     * @param allowEmbedding when true and the caller is off the main thread, lines near the top
+     *                       or bottom that are semantically close to a user credit label are
+     *                       also treated as credits. The deterministic labels always run.
+     */
+    public static Lyrics filterCreditLines(Lyrics lyrics, TrackInfo track, boolean allowEmbedding) {
         if (lyrics == null || lyrics == Lyrics.NOT_FOUND || lyrics.isEmpty()) {
             return lyrics;
         }
@@ -50,6 +75,9 @@ public final class LyricsFilter {
         for (int i = 0; i < size; i++) {
             String text = original.get(i).text().trim();
             isCredit[i] = isCreditLine(text, track);
+        }
+        if (allowEmbedding) {
+            markEmbeddingCredits(original, isCredit);
         }
 
         int startBlockEnd = -1;
@@ -139,6 +167,443 @@ public final class LyricsFilter {
                 lyrics.songwriters(), credits.isEmpty() ? null : credits,
                 lyrics.rawFormat(), lyrics.formatType(), lyrics.sourceUrl(),
                 lyrics.about(), lyrics.agentNames());
+    }
+
+    /**
+     * Optional on-device similarity filter. Removes whole lines much closer to a user junk seed
+     * than to any protection seed, without rewriting text, timings or aligned translations.
+     *
+     * <p>Exact protection (custom and downloaded proper nouns, stopword-only lines) runs first.
+     * A removal cap and an optional dry-run keep a bad threshold from wiping a song.
+     */
+    public static Lyrics filterLyricsEmbedding(Lyrics lyrics) {
+        if (lyrics == null || lyrics == Lyrics.NOT_FOUND || lyrics.isEmpty()
+                || !LyricsFilterDefaults.LYRICS_EMBEDDING_FILTER.get()) {
+            return lyrics;
+        }
+        if (Utils.isCurrentlyOnMainThread()) {
+            // Scoring blocks on the model thread. The caller schedules it off the main thread.
+            return lyrics;
+        }
+        if (!LyricsEmbeddingBridge.hasCategory(Category.LYRIC_JUNK)) {
+            LyricsEmbeddingIndex.ensure(Utils.getContext(),
+                    Category.LYRIC_JUNK, Category.PROPER_NOUN);
+            return lyrics;
+        }
+
+        List<LyricsLine> original = lyrics.lines();
+        int size = original.size();
+        boolean[] kept = new boolean[size];
+        Arrays.fill(kept, true);
+        try {
+            float removeThreshold = clamp(
+                    LyricsFilterDefaults.LYRICS_EMBEDDING_REMOVE_THRESHOLD.get(), 0f, 1f);
+            float margin = clamp(
+                    LyricsFilterDefaults.LYRICS_EMBEDDING_MARGIN.get(), 0f, 2f);
+            float maxRatio = clamp(
+                    LyricsFilterDefaults.LYRICS_EMBEDDING_MAX_REMOVE_RATIO.get(), 0f, 1f);
+            float baselineSigmasRaw = LyricsFilterDefaults.LYRICS_EMBEDDING_BASELINE_SIGMAS.get();
+            float baselineSigmas = Float.isNaN(baselineSigmasRaw)
+                    ? 0f : clamp(baselineSigmasRaw, 0f, 10f);
+            float minSamplesRaw = LyricsFilterDefaults.LYRICS_EMBEDDING_BASELINE_MIN_SAMPLES.get();
+            int minSamples = Float.isNaN(minSamplesRaw)
+                    ? 8 : (int) clamp(minSamplesRaw, 2f, 64f);
+            float minOverlapRaw = LyricsFilterDefaults.LYRICS_EMBEDDING_MIN_LEXICAL_OVERLAP.get();
+            float minOverlap = Float.isNaN(minOverlapRaw) ? 0f : clamp(minOverlapRaw, 0f, 1f);
+            float middleBonusRaw = LyricsFilterDefaults.LYRICS_EMBEDDING_MIDDLE_LEXICAL_BONUS.get();
+            float middleBonus = Float.isNaN(middleBonusRaw) ? 0f : clamp(middleBonusRaw, 0f, 0.5f);
+            if (Float.isNaN(removeThreshold) || Float.isNaN(margin) || Float.isNaN(maxRatio)) {
+                return lyrics;
+            }
+
+            Set<String> properNouns = customProperNouns();
+            Set<String> stopwords = WordCloudStopwords.parse(MetadataCleaner.resolveSetting(
+                    Settings.LYRICS_WORD_CLOUD_STOPWORDS.get()));
+
+            // Bound model work while keeping lyric order intact.
+            List<Integer> candidates = new ArrayList<>();
+            for (int i = 0; i < size; i++) {
+                String text = original.get(i).text().trim();
+                if (isCandidateLine(text, properNouns, stopwords)) {
+                    candidates.add(i);
+                }
+            }
+            if (candidates.size() > MAX_SCORED_LINES) {
+                candidates = new ArrayList<>(candidates.subList(0, MAX_SCORED_LINES));
+            }
+            if (candidates.isEmpty()) {
+                return lyrics;
+            }
+
+            List<String> texts = new ArrayList<>(candidates.size());
+            for (int index : candidates) {
+                texts.add(original.get(index).text().trim());
+            }
+            List<Scores> scores = LyricsEmbeddingBridge.scoreBatch(Utils.getContext(), texts);
+            if (scores.size() != texts.size()) {
+                return lyrics;
+            }
+
+            List<Float> junkScores = new ArrayList<>(scores.size());
+            for (Scores score : scores) {
+                float junk = score.junk();
+                if (!Float.isNaN(junk)) {
+                    junkScores.add(junk);
+                }
+            }
+            float effectiveThreshold = adaptiveThreshold(
+                    junkScores, removeThreshold, baselineSigmas, minSamples);
+            List<String> junkSeeds = LyricsEmbeddingBridge.seeds(Category.LYRIC_JUNK);
+            if (junkSeeds.isEmpty()) {
+                return lyrics;
+            }
+
+            // {line index, junk score as int bits}, so the removal cap can sort by score.
+            List<int[]> removals = new ArrayList<>();
+            for (int k = 0; k < candidates.size(); k++) {
+                Scores score = scores.get(k);
+                float junk = score.junk();
+                int lineIndex = candidates.get(k);
+                String text = original.get(lineIndex).text().trim();
+                float protection = maxProtection(score);
+                float overlap = lexicalOverlap(text, junkSeeds);
+                boolean edgeLine = lineIndex < CREDIT_SCAN_LINES
+                        || lineIndex >= size - CREDIT_SCAN_LINES;
+                float requiredOverlap = Math.min(1f,
+                        minOverlap + (edgeLine ? 0f : middleBonus));
+                if (Float.isNaN(junk) || junk < effectiveThreshold) {
+                    continue;
+                }
+                if (!Float.isNaN(protection) && junk - protection < margin) {
+                    continue;
+                }
+                if (overlap < requiredOverlap) {
+                    continue;
+                }
+                removals.add(new int[]{lineIndex, Float.floatToIntBits(junk)});
+            }
+            if (removals.isEmpty()) {
+                return lyrics;
+            }
+
+            // Safety valve: keep the least junk-like lines when too many candidates appear.
+            int maxRemove = Math.max(1, (int) Math.floor(maxRatio * size));
+            if (removals.size() > maxRemove) {
+                removals.sort((a, b) -> Float.compare(
+                        Float.intBitsToFloat(b[1]), Float.intBitsToFloat(a[1])));
+                removals = new ArrayList<>(removals.subList(0, maxRemove));
+            }
+            // Never empty the lyrics.
+            int removeCount = Math.min(removals.size(), Math.max(0, size - 1));
+            if (removeCount == 0) {
+                return lyrics;
+            }
+
+            boolean dryRun = LyricsFilterDefaults.LYRICS_EMBEDDING_DRY_RUN.get();
+            for (int i = 0; i < removeCount; i++) {
+                int[] removal = removals.get(i);
+                int lineIndex = removal[0];
+                float junkScore = Float.intBitsToFloat(removal[1]);
+                String text = original.get(lineIndex).text().trim();
+                Logger.printDebug(() -> (dryRun ? "Lyrics embedding would remove ("
+                        : "Lyrics embedding removes (") + junkScore + "): " + text);
+                if (!dryRun) {
+                    kept[lineIndex] = false;
+                }
+            }
+            if (dryRun) {
+                return lyrics;
+            }
+            Logger.printDebug(() -> "Lyrics embedding removed " + removeCount
+                    + "/" + size + " lines");
+
+            List<LyricsLine> filteredLines = new ArrayList<>(size);
+            for (int i = 0; i < size; i++) {
+                if (kept[i]) {
+                    filteredLines.add(original.get(i));
+                }
+            }
+            if (filteredLines.isEmpty()) {
+                return lyrics;
+            }
+            return new Lyrics(filteredLines, lyrics.providerName(), lyrics.synced(),
+                    filterAlignedList(lyrics.romanization(), kept),
+                    filterAlignedMap(lyrics.translations(), kept),
+                    filterAlignedMap(lyrics.romanizations(), kept),
+                    lyrics.songwriters(), lyrics.credits(), lyrics.rawFormat(),
+                    lyrics.formatType(), lyrics.sourceUrl(), lyrics.about(),
+                    lyrics.agentNames());
+        } catch (Throwable ex) {
+            // A missing extension or model must never break the deterministic filters.
+            Logger.printDebug(() -> "Lyrics embedding filter unavailable: " + ex);
+            return lyrics;
+        }
+    }
+
+    /**
+     * Marks lines near the start/end of the lyric as credits when they are semantically close to
+     * a user credit label. Only runs off the main thread; {@code isCredit} is updated in place.
+     */
+    private static void markEmbeddingCredits(List<LyricsLine> lines, boolean[] isCredit) {
+        if (!LyricsFilterDefaults.LYRICS_EMBEDDING_FILTER.get()
+                || Utils.isCurrentlyOnMainThread()) {
+            return;
+        }
+        if (!LyricsEmbeddingBridge.hasCategory(Category.CREDIT)) {
+            LyricsEmbeddingIndex.ensure(Utils.getContext(), Category.CREDIT);
+            return;
+        }
+        float threshold = clamp(
+                LyricsFilterDefaults.LYRICS_EMBEDDING_CREDIT_THRESHOLD.get(), 0f, 1f);
+        if (Float.isNaN(threshold)) {
+            return;
+        }
+        float baselineSigmasRaw = LyricsFilterDefaults.LYRICS_EMBEDDING_BASELINE_SIGMAS.get();
+        float baselineSigmas = Float.isNaN(baselineSigmasRaw)
+                ? 0f : clamp(baselineSigmasRaw, 0f, 10f);
+        float minSamplesRaw = LyricsFilterDefaults.LYRICS_EMBEDDING_BASELINE_MIN_SAMPLES.get();
+        int minSamples = Float.isNaN(minSamplesRaw) ? 8 : (int) clamp(minSamplesRaw, 2f, 64f);
+        float minOverlapRaw = LyricsFilterDefaults.LYRICS_EMBEDDING_MIN_LEXICAL_OVERLAP.get();
+        float minOverlap = Float.isNaN(minOverlapRaw) ? 0f : clamp(minOverlapRaw, 0f, 1f);
+        Set<String> properNouns = customProperNouns();
+        Set<String> stopwords = WordCloudStopwords.parse(MetadataCleaner.resolveSetting(
+                Settings.LYRICS_WORD_CLOUD_STOPWORDS.get()));
+
+        int size = lines.size();
+        List<Integer> candidates = new ArrayList<>();
+        for (int i = 0; i < size; i++) {
+            if (isCredit[i] || i >= CREDIT_SCAN_LINES && i < size - CREDIT_SCAN_LINES) {
+                continue;
+            }
+            String text = lines.get(i).text().trim();
+            if (isCandidateLine(text, properNouns, stopwords)) {
+                candidates.add(i);
+            }
+        }
+        if (candidates.isEmpty()) {
+            return;
+        }
+        List<String> texts = new ArrayList<>(candidates.size());
+        for (int index : candidates) {
+            texts.add(lines.get(index).text().trim());
+        }
+        List<Scores> scores;
+        try {
+            scores = LyricsEmbeddingBridge.scoreBatch(Utils.getContext(), texts);
+        } catch (Throwable ex) {
+            Logger.printDebug(() -> "markEmbeddingCredits failure: " + ex);
+            return;
+        }
+        if (scores.size() != texts.size()) {
+            return;
+        }
+        List<Float> creditScores = new ArrayList<>(scores.size());
+        for (Scores score : scores) {
+            float credit = score.credit();
+            if (!Float.isNaN(credit)) {
+                creditScores.add(credit);
+            }
+        }
+        float effectiveThreshold = adaptiveThreshold(
+                creditScores, threshold, baselineSigmas, minSamples);
+        List<String> creditSeeds = LyricsEmbeddingBridge.seeds(Category.CREDIT);
+        if (creditSeeds.isEmpty()) {
+            return;
+        }
+        for (int k = 0; k < candidates.size(); k++) {
+            float credit = scores.get(k).credit();
+            int lineIndex = candidates.get(k);
+            String text = lines.get(lineIndex).text().trim();
+            float overlap = lexicalOverlap(text, creditSeeds);
+            if (!Float.isNaN(credit) && credit >= effectiveThreshold
+                    && overlap >= minOverlap) {
+                isCredit[lineIndex] = true;
+            }
+        }
+    }
+
+    private static float clamp(float value, float min, float max) {
+        if (Float.isNaN(value)) {
+            return Float.NaN;
+        }
+        return Math.max(min, Math.min(max, value));
+    }
+
+    static float adaptiveThreshold(List<Float> scores, float absolute, float sigmas, int minSamples) {
+        if (scores.size() < minSamples || Float.isNaN(sigmas) || sigmas <= 0f) {
+            return absolute;
+        }
+        List<Float> sorted = new ArrayList<>(scores);
+        sorted.sort(Float::compare);
+        float median = median(sorted);
+        List<Float> deviations = new ArrayList<>(sorted.size());
+        for (float score : sorted) {
+            deviations.add(Math.abs(score - median));
+        }
+        deviations.sort(Float::compare);
+        float mad = median(deviations);
+        float adaptive = median + sigmas * (1.4826f * mad);
+        if (Float.isNaN(adaptive)) {
+            return absolute;
+        }
+        return clamp(Math.max(absolute, adaptive), 0f, 1f);
+    }
+
+    private static float median(List<Float> sorted) {
+        int size = sorted.size();
+        if (size == 0) {
+            return Float.NaN;
+        }
+        int middle = size / 2;
+        return size % 2 == 1 ? sorted.get(middle)
+                : (sorted.get(middle - 1) + sorted.get(middle)) / 2f;
+    }
+
+    public static float lexicalOverlap(String text, List<String> seeds) {
+        Set<String> lineGrams = grams(text);
+        if (lineGrams.isEmpty()) {
+            return 0f;
+        }
+        float best = 0f;
+        for (String seed : seeds) {
+            Set<String> seedGrams = grams(seed);
+            if (seedGrams.isEmpty()) {
+                continue;
+            }
+            int common = 0;
+            for (String gram : seedGrams) {
+                if (lineGrams.contains(gram)) {
+                    common++;
+                }
+            }
+            float overlap = (float) common / Math.min(seedGrams.size(), lineGrams.size());
+            if (overlap > best) {
+                best = overlap;
+            }
+        }
+        return best;
+    }
+
+    private static Set<String> grams(String text) {
+        int[] points = text.toLowerCase(Locale.ROOT).codePoints()
+                .filter(Character::isLetterOrDigit).toArray();
+        Set<String> out = new LinkedHashSet<>();
+        if (points.length == 1) {
+            out.add(new String(points, 0, 1));
+            return out;
+        }
+        for (int i = 0; i + 1 < points.length; i++) {
+            out.add(new String(points, i, 2));
+        }
+        return out;
+    }
+
+    private static float maxProtection(Scores score) {
+        float best = Float.NaN;
+        float[] values = {score.properNoun(), score.stopword(), score.credit(), score.decoration()};
+        for (float value : values) {
+            if (!Float.isNaN(value) && (Float.isNaN(best) || value > best)) {
+                best = value;
+            }
+        }
+        return best;
+    }
+
+    private static Set<String> customProperNouns() {
+        Set<String> out = new LinkedHashSet<>();
+        String value = MetadataCleaner.resolveSetting(
+                Settings.LYRICS_WORD_CLOUD_PROPER_NOUNS.get());
+        if (value == null || value.trim().isEmpty()) {
+            return out;
+        }
+        for (String part : value.split("[\\s,，、;；]+")) {
+            String token = part.trim().toLowerCase(Locale.ROOT);
+            if (!token.isEmpty()) {
+                out.add(token);
+            }
+        }
+        return out;
+    }
+
+    /** @return true when any token is a user or downloaded proper noun. */
+    static boolean isProtectedByProperNoun(String text) {
+        Set<String> properNouns = customProperNouns();
+        Matcher matcher = TOKEN_PATTERN.matcher(text);
+        while (matcher.find()) {
+            if (isProperNoun(matcher.group().toLowerCase(Locale.ROOT), properNouns)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * @return true when the line is non-empty, contains no proper noun, and has at least one
+     *         non-stopword token so it is eligible for semantic scoring.
+     */
+    private static boolean isCandidateLine(String text, Set<String> properNouns,
+                                           Set<String> stopwords) {
+        if (text.isEmpty()) {
+            return false;
+        }
+        boolean hasContent = false;
+        Matcher matcher = TOKEN_PATTERN.matcher(text);
+        while (matcher.find()) {
+            String token = matcher.group().toLowerCase(Locale.ROOT);
+            if (isProperNoun(token, properNouns)) {
+                return false;
+            }
+            if (!WordCloudStopwords.isStopword(token, stopwords)) {
+                hasContent = true;
+            }
+        }
+        return hasContent;
+    }
+
+    private static boolean isProperNoun(String token, Set<String> custom) {
+        if (token.isEmpty()) {
+            return false;
+        }
+        if (custom.contains(token) || ProperNounStore.mightContain(token)) {
+            return true;
+        }
+        for (String noun : custom) {
+            if (token.contains(noun)) {
+                return true;
+            }
+        }
+        // CJK has no spaces, so check short substrings against the gazetteer.
+        if (containsCjk(token)) {
+            int[] codePoints = token.codePoints().toArray();
+            int max = Math.min(4, codePoints.length);
+            for (int length = 2; length <= max; length++) {
+                for (int start = 0; start + length <= codePoints.length; start++) {
+                    if (ProperNounStore.mightContain(
+                            new String(codePoints, start, length))) {
+                        return true;
+                    }
+                }
+            }
+        }
+        return false;
+    }
+
+    private static boolean containsCjk(String value) {
+        for (int i = 0; i < value.length(); ) {
+            int codePoint = value.codePointAt(i);
+            if (isCjkCodePoint(codePoint)) {
+                return true;
+            }
+            i += Character.charCount(codePoint);
+        }
+        return false;
+    }
+
+    private static boolean isCjkCodePoint(int codePoint) {
+        // 0x2E80..0x9FFF spans CJK Radicals through Unified Ideographs (including Hiragana/Katakana).
+        return (codePoint >= 0x2E80 && codePoint <= 0x9FFF)
+                || (codePoint >= 0xAC00 && codePoint <= 0xD7AF)
+                || (codePoint >= 0xF900 && codePoint <= 0xFAFF);
     }
 
     private static List<LyricsLine> filterAlignedList(List<LyricsLine> aligned, boolean[] kept) {

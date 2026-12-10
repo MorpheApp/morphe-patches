@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Сакриј</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Аутоматско скроловање фида</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Фидови приказују дугме за пуштање које полако скролује фид. Додиривање фида зауставља скроловање</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Фидови приказују дугме за репродукцију које полако скролује фид. Уз опцију Скрий дугмади за навигацију, телефони приказују дугме у导航 навигационој траци. Додиром фида зауставља се скроловање</string>
   <string name="morphe_feed_auto_scroll_summary_off">Фидови не приказују дугме за пуштање</string>
   <string name="morphe_feed_auto_scroll_speed_title">Брзина аутоматског скроловања</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Sporo</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Брзо</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Веома брзо</string>
   <string name="morphe_feed_auto_scroll_start">Покрени аутоматско скроловање</string>
-  <string name="morphe_feed_auto_scroll_stop">Заустави аутоматско скроловање</string>
+  <string name="morphe_feed_auto_scroll_pause">Заустави ауто-скроловање</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Snap скроловање фида</string>
   <string name="morphe_snap_feed_scroll_summary_on">Сваки брзи покрет клиза до врха следеће или претходне објаве. Спори покрети скролују као и обично</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Одговори (главни коментари остају отворени)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Одговори на одговоре (директни одговори остају отворени)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Сакриј аватаре корисника у коментарима</string>
+  <string name="morphe_hide_comment_avatars_summary">Сакрива аватар поред имена аутора коментара</string>
   <string name="morphe_hide_comment_community_badges_title">Сакриј знаке заједнице у коментарима</string>
   <string name="morphe_hide_comment_community_badges_summary">Сакрива знак за постигнућа заједнице поред имена аутора коментара</string>
   <string name="morphe_hide_comment_user_flairs_title">Сакриј корисничке ознаке у коментарима</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Дугме за профил у горњој траци</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Ви је уклоњено из траке за навигацију. Додирните икону профила у горњој траци да бисте је otvorili</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Уклања Ви из траке за навигацију и приказује је као икону у горњој траци</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Скролуј</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Ауто-скроловање фида (репродукција/пауза)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Ћат</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Ћат (пречица)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Или залепите линк за прилагођени фид</string>
@@ -682,7 +686,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">Освежите фид да бисте применили измене</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">нпр. учините доњу траку провидном, зауставите аутоматско пуштање видеозаписа</string>
-  <string name="morphe_settings_assistant_offtopic_note">Проналазим само подешавања за прилагођавање и модификовање апликације %1$s. Пробајте нешто као \"сакрий промотисане објаве\" или \"начини траку провидном\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Проналазим само подешавања за прилагођавање и модификовање апликације %s. Пробајте нешто као \"сакрий промовисане објаве\" или \"начини траку провидном\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Отвора уређивач: превуците дугмад да бисте их редоследовали, додирните „Уклони” да сакријете једно, користите „Додај” да вратите Претрагу, Ћаскање, Креирање или Inbox, или додајте пречицу за заједницу. Рестартујте Reddit након чувања.</string>
   <string name="morphe_finer_text_size_ai_hint">Отвора клизач за величину текста на Reddit-у са прецизнијим корацима од 85% до 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Темни режим</string>

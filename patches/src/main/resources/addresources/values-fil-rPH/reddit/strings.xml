@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Itago</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Auto-scroll ng feed</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Nagpapakita ang mga feed ng play button na dahan-dahang nag-i-scroll ng feed. Ang pagtap sa feed ay nagpapatigil sa pag-scroll</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Ang mga feed ay nagpapakita ng play button na dahan-dahang nag-i-scroll ng feed. Gamit ang Itago ang mga navigation button, ipinapakita ng mga phone ang button sa navigation bar. Ang pagtap sa feed ay nagpapatigil sa pag-i-scroll</string>
   <string name="morphe_feed_auto_scroll_summary_off">Hindi nagpapakita ng play button ang mga feed</string>
   <string name="morphe_feed_auto_scroll_speed_title">Bilis ng auto-scroll</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Mabagal</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Mabilis</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Napakabilis</string>
   <string name="morphe_feed_auto_scroll_start">Simulan ang auto-scroll</string>
-  <string name="morphe_feed_auto_scroll_stop">Itigil ang auto-scroll</string>
+  <string name="morphe_feed_auto_scroll_pause">I-pause ang auto-scroll</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Pag-scroll sa snap feed</string>
   <string name="morphe_snap_feed_scroll_summary_on">Ang bawat flick ay dumudulas sa tuktok ng susunod o nakaraang post. Ang mabagal na drag ay nag-i-scroll gaya ng dati</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Mga reply (nananatiling open ang mga pangunahing comment)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Mga reply sa mga reply (nananatiling open ang mga direktang reply)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Itago ang mga avatar ng user sa mga komento</string>
+  <string name="morphe_hide_comment_avatars_summary">Itinatago ang avatar sa tabi ng mga pangalan ng mga may-akda ng komento</string>
   <string name="morphe_hide_comment_community_badges_title">Itago ang mga community badge sa mga komento</string>
   <string name="morphe_hide_comment_community_badges_summary">Itinatago ang community achievement badge sa tabi ng mga pangalan ng mga may-akda ng komento</string>
   <string name="morphe_hide_comment_user_flairs_title">Itago ang mga user flair sa mga komento</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Button ng Profile sa top bar</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Ang You ay inalis mula sa navigation bar. I-tap ang profile icon sa top bar para buksan ito</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Inaalis ang You mula sa navigation bar at ipinapakita ito bilang isang icon sa top bar</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">I-scroll</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Auto-scroll ng feed (play/pause)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Chat</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (shortcut)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">O i-paste ang custom feed link</string>
@@ -682,7 +686,7 @@ Para gumamit ng mas lumang bersyon, kailangang &lt;b&gt;i-uninstall&lt;/b&gt; an
   <string name="morphe_filters_saved">I-refresh ang feed para mailapat ang mga pagbabago</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">hal. gawing transparent ang bottom bar, itigil ang autoplay ng mga video</string>
-  <string name="morphe_settings_assistant_offtopic_note">Nakakahanap lang ako ng mga setting para i-customize at i-mod ang %1$s app. Subukan ang mga bagay na tulad ng \"hide promoted posts\" o \"make the bar see-through\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Mga setting lang para i-customize at i-mod ang %s app ang nahahanap ko. Subukan ang mga tulad ng \"hide promoted posts\" o \"make the bar see-through\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Nagbubukas ng editor: i-drag ang mga button para i-reorder, i-tap ang Remove para itago ang isa, gamitin ang Add para ibalik ang Search, Chat, Create o Inbox, o magdagdag ng shortcut ng community. I-restart ang Reddit pagkatapos i-save.</string>
   <string name="morphe_finer_text_size_ai_hint">Binubuksan ang text size slider ng Reddit na may mas maliliit na hakbang mula 85% hanggang 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Dark mode</string>

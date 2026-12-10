@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Gizlət</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Axın avtomatik sürüşdürməsi</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Axınlar lenti yavaşca sürüşdürən oynat düyməsini göstərir. Lentə toxunmaq sürüşdürməni dayandırır</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Lentlər lentin yavaş-yavaş sürüşdürülməsini təmin edən oxutma düyməsini göstərir. Naviqasiya düymələrini gizlə seçimi ilə telefonlarda düymə naviqasiya panelində göstərilir. Lentə toxunduqda sürüşdürmə dayanır</string>
   <string name="morphe_feed_auto_scroll_summary_off">Axınlar oynat düyməsi göstərmir</string>
   <string name="morphe_feed_auto_scroll_speed_title">Avtomatik sürüşdürmə sürəti</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Yavaş</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Sürətli</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Çox sürətli</string>
   <string name="morphe_feed_auto_scroll_start">Avtomatik sürüşdürməni başlat</string>
-  <string name="morphe_feed_auto_scroll_stop">Avtomatik sürüşdürməni dayandır</string>
+  <string name="morphe_feed_auto_scroll_pause">Avtomatik sürüşdürməni dayandır</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Lenti snap sürüşdürmə</string>
   <string name="morphe_snap_feed_scroll_summary_on">Hər bir sürətli hərəkət növbəti və ya əvvəlki postun yuxarı hissəsinə keçid edir. Yavaş sürüşdürmə isə həmişəki kimi işləyir</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Cavablar (ən yaxşı şərhlər açıq qalır)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Cavablara cavablar (birbaşa cavablar açıq qalır)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Şərhlərdə istifadəçi avatarlarını gizlət</string>
+  <string name="morphe_hide_comment_avatars_summary">Şərh müəlliflərinin adlarının yanındakı avatarı gizlədir</string>
   <string name="morphe_hide_comment_community_badges_title">Şərhlərdə icma nişanlarını gizlət</string>
   <string name="morphe_hide_comment_community_badges_summary">Şərh müəlliflərinin adlarının yanında icma nailiyyəti nişanını gizlədir</string>
   <string name="morphe_hide_comment_user_flairs_title">Şərhlərdə istifadəçi flair-lərini gizlət</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Yuxarı zolaqdakı profil düyməsi</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Siz fəaliyyət zolağından silinib. Onu açmaq üçün yuxarı zolaqdakı profil simvoluna toxun</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Sizi fəaliyyət zolağından silir və yuxarı zolaqda simvol kimi göstərir</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Sürüşdür</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Lentin avtomatik sürüşdürülməsi (oxut/dayandır)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Söhbət</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Söhbət (qısayol)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Və ya fərdi lent linki yapışdır</string>
@@ -682,7 +686,7 @@ Köhnə versiyanı istifadə etmək üçün Reddit-i &lt;b&gt;silməlisiz&lt;/b&
   <string name="morphe_filters_saved">Dəyişiklikləri tətbiq etmək üçün axını yenilə</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">məsələn, alt paneli şəffaf edin, videoların avtomatik oxutulmasını dayandırın</string>
-  <string name="morphe_settings_assistant_offtopic_note">Mən yalnız %1$s tətbiqini fərdiləşdirmək və modifikasiya etmək üçün parametrlər tapıram. \"reklam postlarını gizlə\" və ya \"paneli şəffaf et\" kimi bir şeylər sınayın.</string>
+  <string name="morphe_settings_assistant_offtopic_note">Mən yalnız %s tətbiqini fərdiləşdirmək və modifikasiya etmək üçün parametrlər tapıram. \"reklam postlarını gizlə\" və ya \"paneli şəffaf et\" kimi bir şeyləri yoxlayın.</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Redaktoru açır: düymələrin sırasını dəyişmək üçün onları sürüşdürün, birini gizlətmək üçün Sil düyməsinə toxunun, Axtarış, Çat, Yarat və ya Gələnlər qutusunu geri qaytarmaq üçün Əlavə et düyməsindən istifadə edin və ya icma qısayolu əlavə edin. Yadda saxladıqdan sonra Reddit-i yenidən başladın.</string>
   <string name="morphe_finer_text_size_ai_hint">Reddit-in mətn ölçüsü sürgüsünü 85%-dən 200%-ə qədər daha dəqiq addımlarla açır.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Tünd rejim</string>

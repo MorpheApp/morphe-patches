@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">הסתר</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">גלילה אוטומטית של פיד</string>
-  <string name="morphe_feed_auto_scroll_summary_on">פידים מציגים כפתור הפעלה שגולל את הפיד לאט. נגיעה בפיד תעצור את הגלילה</string>
+  <string name="morphe_feed_auto_scroll_summary_on">בפיד מוצג כפתור נגן שגולל את הפיד לאט. כאשר \"הסתר כפתורי ניווט\" פעיל, בטלפונים הכפתור יוצג בסרגל הניווט. נגיעה בפיד תעצור את הגלילה</string>
   <string name="morphe_feed_auto_scroll_summary_off">פידים אינם מציגים כפתור הפעלה</string>
   <string name="morphe_feed_auto_scroll_speed_title">מהירות גלילה אוטומטית</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">איטי</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">מהיר</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">מהיר מאוד</string>
   <string name="morphe_feed_auto_scroll_start">הפעל גלילה אוטומטית</string>
-  <string name="morphe_feed_auto_scroll_stop">עצור גלילה אוטומטית</string>
+  <string name="morphe_feed_auto_scroll_pause">השהיית גלילה אוטומטית</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">גלילה מהירה של הפיד</string>
   <string name="morphe_snap_feed_scroll_summary_on">כל החלקה גולשת לראש הפוסט הבא או הקודם. גרירות איטיות גוללות כרגיל</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">תגובות מקננות (תגובות ראשיות נשארות פתוחות)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">תגובות לתגובות (תגובות ישירות נשארות פתוחות)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">הסתרת אווטארים של משתמשים בתגובות</string>
+  <string name="morphe_hide_comment_avatars_summary">מסתיר את האווטאר לצד שמותיהם של מחברי התגובות</string>
   <string name="morphe_hide_comment_community_badges_title">הסתר תגי קהילה בתגובות</string>
   <string name="morphe_hide_comment_community_badges_summary">מסתיר את תג הישגי הקהילה ליד שמותיהם של מחברי התגובות</string>
   <string name="morphe_hide_comment_user_flairs_title">הסתר תגי משתמש בתגובות</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">כפתור פרופיל בסרגל העליון</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">\'אתה\' הוסר מסרגל הניווט. הקש על אייקון הפרופיל בסרגל העליון כדי לפתוח אותו</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">מסיר את \'אתה\' מסרגל הניווט ומציג אותו כאייקון בסרגל העליון</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">גלילה</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">גלילה אוטומטית של פיד (הפעלה/השהיה)</string>
   <string name="morphe_navigation_bar_shortcut_chat">צ\'אט</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">צ\'אט (קיצור דרך)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">או הדבק קישור לפיד מותאם אישית</string>
@@ -682,7 +686,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">רענן את הפיד כדי להחיל את השינויים</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">למשל: הפיכת הסרגל התחתון לשקוף, עצירת הפעלה אוטומטית של סרטונים</string>
-  <string name="morphe_settings_assistant_offtopic_note">אני מוצא רק הגדרות להתאמה אישית ושינוי של אפליקציית %1$s. נסה משהו כמו \"הסתר פוסטים מקודמים\" או \"הפוך את הסרגל לשקוף\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">אני מוצא רק הגדרות להתאמה אישית ושינוי של אפליקציית %s. נסה משהו כמו \"הסתר פוסטים מקודמים\" או \"הפוך את הסרגל לשקוף\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">פותח עורך: גררו כפתורים כדי לשנות את הסדר, הקישו על \"הסר\" כדי להסתיר אחד, השתמשו ב-\"הוסף\" כדי להחזיר את החיפוש, הצ\'אט, היצירה או תיבת הדואר, או הוסיפו קיצור דרך לקהילה. הפעילו מחדש את Reddit לאחר השמירה.</string>
   <string name="morphe_finer_text_size_ai_hint">פותח את סרגל גודל הטקסט של Reddit עם שלבים מדויקים יותר מ-85% עד 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">מצב כהה</string>

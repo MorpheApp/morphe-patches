@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Ezkutatu</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Feed-aren auto-scroll-a</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Feed-ek play botoi bat erakusten dute, eta honek feed-a poliki scroll egiten du. Feed-ean ukitzeak scroll-a geldituta utzi egiten du</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Feed-ek play botoi bat erakutsi dute feed-a poliki scrollatzeko. Nabigazio botoiak ezkutatzeko aukerarekin, telefonoek botoia nabigazio barran erakutsiko dute. Feed-ean ukitzeak scroll-a pausedu egingo du</string>
   <string name="morphe_feed_auto_scroll_summary_off">Feed-ek ez dute play botoiik erakusten</string>
   <string name="morphe_feed_auto_scroll_speed_title">Auto-scroll-aren abiadura</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Motela</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Azkar</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Oso azkar</string>
   <string name="morphe_feed_auto_scroll_start">Hasi auto-scroll-a</string>
-  <string name="morphe_feed_auto_scroll_stop">Stop auto-scroll-a</string>
+  <string name="morphe_feed_auto_scroll_pause">Auto-scroll pausedu</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Feed-aren snap-scrollatzea</string>
   <string name="morphe_snap_feed_scroll_summary_on">Ezustaldikada bakoitzak hurrengo edo aurreko postuaren goialdera glide egiten du. Arrastrakazio motelak ohiko moduan scrollatzea dute</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Erantzunak (komentario nagusiak zabal geratzen dira)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Erantzunen erantzunak (erantzun zuzenak zabal geratzen dira)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Ezkutatu erabiltzaileen avatarrak iruzkinetan remercie</string>
+  <string name="morphe_hide_comment_avatars_summary">Iruzkin-egileen izenen ondoan dagoen avatara ezkutatzen du</string>
   <string name="morphe_hide_comment_community_badges_title">Ezkutatu komunitateen badgetak komentarioetan</string>
   <string name="morphe_hide_comment_community_badges_summary">Komentarioen egileken izenen ondoan dagoen komunitatearen loralde badgea ezkutatzen du</string>
   <string name="morphe_hide_comment_user_flairs_title">Ezkutatu erabiltzaileen flairrak komentarioetan</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Profil botoia goiko barran</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Zu nabigazio-barratik kenduta dago. Sakatu goiko barran dagoen profil-ikonoan irekitzeko</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Zu nabigazio-barratik kendu eta goiko barran ikono gisa erakutsi</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Scrollatu</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Feed-aren auto-scroll (play/pause)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Txata</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Txata (bilduak)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Etaitsu feed baten esteka pertsonalizatua</string>
@@ -682,7 +686,7 @@ Bertsio zaharragoa erabiltzeko, Reddit &lt;b&gt;desinstalatu&lt;/b&gt; behar duz
   <string name="morphe_filters_saved">Aktualizatu feed-a aldaketak aplikatzeko</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">adib. egin beheko barra garduna, stop bideoen autoplaya</string>
-  <string name="morphe_settings_assistant_offtopic_note">%1$s aplikazioa pertsonalizatzeko eta modifikatzeko arau Soilik aurkitzen ditut. Probatu \"postu sustapenak ezkutatu\" edo \"barra 투명 egin\" bezalako zerbait.</string>
+  <string name="morphe_settings_assistant_offtopic_note">%s aplikazioa pertsonalizatzeko eta modifikatzeko arau soilik aurkitzen dut. Probatu \"ezagutziek promoteren postak ezkutatu\" edo \"barra garduna egin\" bezalako zerbait.</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Editatzailea irekitzen du: arrastatu botoiak ordena aldatzeko, sakatu Kendu bat ezkutatzeko, erabili Gehitu Bilaketa, Txat, Sortu edo Sarrera berreskuratzeko, edo komunitate-bilakaia bat gehitu. Reddit berrantzarazi gorde ondoren.</string>
   <string name="morphe_finer_text_size_ai_hint">Ireki Redditren testu-tamainako irpuskaileak %85tik %200ra arteko urrats zehatzagoekin.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Modo iluna</string>

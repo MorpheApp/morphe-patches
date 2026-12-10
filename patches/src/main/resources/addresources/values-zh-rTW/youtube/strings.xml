@@ -498,9 +498,6 @@ Second \"item\" text"</string>
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">最多重播</string>
   <string name="morphe_seekbar_thumbnail_preview_title">啟用跳轉列縮圖預覽</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">在拖動搜尋條時顯示影片縮圖</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">啟用平滑進度條</string>
-  <string name="morphe_smooth_seekbar_summary">影片播放時，進度條會連續移動，而不是每秒跳轉一次</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">區域</string>
   <string name="morphe_swipe_seek_category_title">尋找</string>
@@ -641,6 +638,13 @@ Second \"item\" text"</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">如果 YouTube 將「訂閱」移至首頁頂端的分頁，則在導覽列中顯示訂閱</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">隱藏首頁按鈕</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">隱藏「您」按鈕</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"這將隱藏用於進入「設定」的「您」按鈕。
+
+若要進入設定，請透過以下路徑啟用設定按鈕：
+• 導覽 → 導覽列 → 顯示設定按鈕
+• 導覽 → 工具列 → 顯示設定按鈕"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"這將完全隱藏導覽列，包括「您」分頁。
 
 若要存取設定，請透過「導覽」→「工具列」→「顯示設定按鈕」啟用設定按鈕"</string>
@@ -755,8 +759,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unknown_author">未知翻譯者</string>
   <string name="morphe_community_captions_verified">已驗證</string>
   <string name="morphe_community_captions_unverified">未驗證</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">已選取 · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">已選取 · %s</string>
   <string name="morphe_community_captions_no_video">啟用社群字幕並在觀看播放器中開啟影片。</string>
   <string name="morphe_community_captions_no_tracks">尚無可用的 NekoCap 軌道。請稍候發現後再試一次。</string>
   <string name="morphe_community_captions_off">關閉 NekoCap</string>
@@ -917,7 +921,7 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <string name="morphe_copy_transcript_timestamps_summary">複製的逐字稿每一行都以其時間開始</string>
   <string name="morphe_copy_transcript_chapters_title">包含章節</string>
   <string name="morphe_copy_transcript_chapters_summary">複製的逐字稿會在每段內容前加上章節標題</string>
-  <string name="morphe_copy_transcript_chapter_number">第 %1$s 章</string>
+  <string name="morphe_copy_transcript_chapter_number">第 %s 章</string>
   <string name="morphe_copy_transcript_language_title">語言</string>
   <string name="morphe_copy_transcript_auto_generated">%s (自動產生)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1602,6 +1606,7 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">停用兩下讚</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">停用水平滑動</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">停用垂直滑動</string>
   <string name="morphe_hide_shorts_action_button_labels_title">隱藏操作按鈕標籤</string>
   <string name="morphe_hide_shorts_ai_button_title">隱藏人工智慧按鈕</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">隱藏「自動配音」標籤</string>
@@ -1725,6 +1730,12 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <string name="morphe_niconico_comments_display_area_summary">註解從播放器頂部開始使用的範圍。較低的值可保持影片底部清晰</string>
   <string name="morphe_niconico_comments_ended_premieres_title">在「已結束的首播」影片中顯示</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">已結束的首播聊天室回放</string>
+  <string name="morphe_niconico_comments_filter_title">留言篩選</string>
+  <string name="morphe_niconico_comments_filter_all">所有留言</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">僅限表情符號</string>
+  <string name="morphe_niconico_comments_filter_text_only">僅限文字</string>
+  <string name="morphe_niconico_comments_font_color_title">留言字體顏色</string>
+  <string name="morphe_niconico_comments_font_color_summary">設定一般留言的十六進位顏色</string>
   <string name="morphe_niconico_comments_font_size_title">評論字體大小</string>
   <string name="morphe_niconico_comments_font_size_summary">評論的文字大小 (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">隱藏會重疊的評論</string>
@@ -1756,6 +1767,9 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <string name="morphe_niconico_comments_timed_comments_summary">在沒有聊天室的影片中，包含時間（例如 1:23）的頂級評論將在該時間點顯示</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">在聊天回放中顯示定時評論</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">在直播和首播的回放中，定時評論也會與聊天內容一同顯示</string>
+  <string name="morphe_niconico_comments_translate_title">翻譯留言</string>
+  <string name="morphe_niconico_comments_translate_summary">在螢幕上顯示外國語言評論之前將其翻譯</string>
+  <string name="morphe_niconico_comments_translation_title">翻譯</string>
   <string name="morphe_niconico_comments_travel_duration_title">移動時長</string>
   <string name="morphe_niconico_comments_travel_duration_summary">評論橫跨螢幕所需秒數。數值越低，移動速度越快</string>
   <string name="morphe_niconico_comments_video_types_title">影片類型</string>
@@ -2123,7 +2137,7 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <string name="morphe_ghost_play_history_limit_title">本地 Ghost 歷史記錄上限</string>
   <string name="morphe_ghost_play_history_limit_summary">裝置上保留的最大影片數量（最舊的項目將自動移除）</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · 已儲存 %2$s 部影片 (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · 未儲存任何影片</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · 未儲存任何影片</string>
   <string name="morphe_ghost_play_history_limit_100">100 部影片</string>
   <string name="morphe_ghost_play_history_limit_500">500 部影片</string>
   <string name="morphe_ghost_play_history_limit_2000">2,000 部影片</string>

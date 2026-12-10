@@ -500,9 +500,6 @@ Per solucionar-ho, activa \"Simular retransmissions de vídeo\" i canvia el \"Cl
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Més reproduït</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Habilitar les miniatures de la barra de progressió</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Mostra una miniatura del vídeo mentre s\'arrossega la barra de progressió</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Activa la barra de cerca suau</string>
-  <string name="morphe_smooth_seekbar_summary">El progrés de la barra de cerca es mou contínuament mentre es reprodueix el vídeo, en lloc de saltar una vegada per segon</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Zones</string>
   <string name="morphe_swipe_seek_category_title">Cerca</string>
@@ -643,6 +640,13 @@ Per solucionar-ho, activa \"Simular retransmissions de vídeo\" i canvia el \"Cl
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Mostra les Subscripcions a la barra de navegació si YouTube les mou a una pestanya a la part superior de l\'Inici</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Amaga el botó d\'Inici</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Oculta el botó \"Tu\"</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Això oculta el botó \"You\", que s'utilitza per accedir a la Configuració.
+
+Per accedir a la Configuració, activeu el botó de Configuració a través de:
+• Navegació → Barra de navegació → Mostrar botó de Configuració
+• Navegació → Barra d'eines → Mostrar botó de Configuració"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Això amaga completament la barra de navigació, incloent la pestanya \"Tu\".
 
 Per accedir a la Configuració, activa el botó de Configuració a través de Navegació $\rightarrow$ Barra d'eines $\rightarrow$ Mostrar botó de Configuració"</string>
@@ -757,8 +761,8 @@ Cal proporcionar les 'cookies de subtítols'"</string>
   <string name="morphe_community_captions_unknown_author">Traductor desconegut</string>
   <string name="morphe_community_captions_verified">Verificat</string>
   <string name="morphe_community_captions_unverified">No verificat</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Seleccionat · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Seleccionat · %s</string>
   <string name="morphe_community_captions_no_video">Activa els subtítols de la comunitat i obre un vídeo al reproductor.</string>
   <string name="morphe_community_captions_no_tracks">Encara no hi ha pistes de NekoCap disponibles. Espera a que es detectin i torna-ho a intentar.</string>
   <string name="morphe_community_captions_off">Desactiva NekoCap</string>
@@ -919,7 +923,7 @@ Ha de haver-hi una transcripció disponible. Els formats SRT i WebVTT utilitzen 
   <string name="morphe_copy_transcript_timestamps_summary">Cada línia d\'una transcripció copiada comença amb la seva hora</string>
   <string name="morphe_copy_transcript_chapters_title">Inclou capítols</string>
   <string name="morphe_copy_transcript_chapters_summary">Una transcripció copiada té el títol de cada capítol abans de les seves línies</string>
-  <string name="morphe_copy_transcript_chapter_number">Capítol %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Capítol %s</string>
   <string name="morphe_copy_transcript_language_title">Idioma</string>
   <string name="morphe_copy_transcript_auto_generated">%s (generat automàticament)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Per mostrar el menú 'Audio Track', canvia 'Spoof video streams' a qualsevol cli
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Desactivar el toc doble per a M\'agrada</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Desactivar el desplaçament horitzontal</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Desactivar el desllisement vertical</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Ocultar les etiquetes dels botons d\'acció</string>
   <string name="morphe_hide_shorts_ai_button_title">Ocultar botó d\'IA</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Amaga l\'etiqueta \"Doblat automàticament\"</string>
@@ -1727,6 +1732,12 @@ Per mostrar el menú 'Audio Track', canvia 'Spoof video streams' a qualsevol cli
   <string name="morphe_niconico_comments_display_area_summary">Quina part del reproductor, des de dalt, utilitzen els comentaris. Els valors més baixos mantenen neta la part inferior del vídeo</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Mostrar en els Estrens finalitzats</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Repetició del xat de les Estrenes que han acabat</string>
+  <string name="morphe_niconico_comments_filter_title">Filtre de comentaris</string>
+  <string name="morphe_niconico_comments_filter_all">Tots els comentaris</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Només emojis</string>
+  <string name="morphe_niconico_comments_filter_text_only">Només text</string>
+  <string name="morphe_niconico_comments_font_color_title">Color de la font dels comentaris</string>
+  <string name="morphe_niconico_comments_font_color_summary">Estableix el color hex dels comentaris regulars</string>
   <string name="morphe_niconico_comments_font_size_title">Mida de la font dels comentaris</string>
   <string name="morphe_niconico_comments_font_size_summary">Mida del text dels comentaris (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Ocultar comentaris que es solaparien</string>
@@ -1758,6 +1769,9 @@ Per mostrar el menú 'Audio Track', canvia 'Spoof video streams' a qualsevol cli
   <string name="morphe_niconico_comments_timed_comments_summary">En els vídeos sense xat, els comentaris superiors que contenen una hora com 1:23 es mostren en aquest moment</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Mostra els comentaris temporitzats amb la reproducció del xat</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">En les reproduccions de transmissions en directe i Estrenes, els comentaris temporitzats també es mostren amb el xat</string>
+  <string name="morphe_niconico_comments_translate_title">Traduir comentaris</string>
+  <string name="morphe_niconico_comments_translate_summary">Tradueix els comentaris en llengües estranyes abans de mostrar-los a la pantalla</string>
+  <string name="morphe_niconico_comments_translation_title">Traducció</string>
   <string name="morphe_niconico_comments_travel_duration_title">Durada del trajecte</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Quants segons triguen els comentaris a creuar la pantalla. Els valors més baixos es mouen més ràpid</string>
   <string name="morphe_niconico_comments_video_types_title">Tipus de vídeo</string>
@@ -2125,7 +2139,7 @@ La llista es descarrega des de GitHub i els vídeos es filtren al vostre disposi
   <string name="morphe_ghost_play_history_limit_title">Límit de l\'historial local de Ghost</string>
   <string name="morphe_ghost_play_history_limit_summary">Màxim de vídeos conservats al dispositiu (les entrades més antigues s\'eliminen automàticament)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s vídeos desats (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · No hi ha vídeos desats</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · No s\'han desat vídeos</string>
   <string name="morphe_ghost_play_history_limit_100">100 vídeos</string>
   <string name="morphe_ghost_play_history_limit_500">500 vídeos</string>
   <string name="morphe_ghost_play_history_limit_2000">2.000 vídeos</string>

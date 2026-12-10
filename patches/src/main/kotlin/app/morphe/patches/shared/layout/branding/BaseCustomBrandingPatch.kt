@@ -28,7 +28,6 @@ import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.patch.stringOption
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.all.misc.clone.setOrGetFallbackPackageName
-import app.morphe.patches.shared.misc.fix.bitmap.fixRecycledBitmapPatch
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
 import app.morphe.patches.shared.misc.settings.preference.BasePreferenceScreen
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
@@ -235,7 +234,6 @@ internal fun baseCustomBrandingPatch(
     block()
 
     dependsOn(
-        fixRecycledBitmapPatch,
         patch {
             execute {
                 // Custom branding changes the default splash screen style to the Morphe animation.

@@ -500,9 +500,6 @@ Lưu ý: Có thể không hoạt động với video phát trực tiếp"</strin
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Được phát lại nhiều nhất</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Bật hình thu nhỏ trên thanh tiến trình</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Hiển thị hình thu nhỏ trong khi vuốt để tua trên thanh tiến trình</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Bật thanh tua mượt mà</string>
-  <string name="morphe_smooth_seekbar_summary">Tiến trình của thanh tua di chuyển liên tục trong khi video phát, thay vì nhảy một lần mỗi giây</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Vùng</string>
   <string name="morphe_swipe_seek_category_title">Tìm kiếm</string>
@@ -643,6 +640,13 @@ Lưu ý: Có thể không hoạt động với video phát trực tiếp"</strin
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Hiển thị Mục đăng ký trong thanh điều hướng, nếu YouTube chuyển nó thành một tab ở đầu Trang chủ</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Ẩn nút Trang chủ</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Ẩn nút Bạn</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Tùy chọn này sẽ ẩn nút 'Bạn', nút được dùng để truy cập Cài đặt.
+
+Để truy cập Cài đặt, hãy bật nút Cài đặt thông qua:
+• Điều hướng → Thanh điều hướng → Hiển thị nút Cài đặt
+• Điều hướng → Thanh công cụ → Hiển thị nút Cài đặt"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Điều này sẽ ẩn hoàn toàn thanh điều hướng, bao gồm cả tab 'Bạn'.
 
 Để truy cập Cài đặt, hãy bật nút Cài đặt thông qua Điều hướng → Thanh công cụ → Hiện nút Cài đặt"</string>
@@ -757,8 +761,8 @@ Cần thiết lập \"Cookie phụ đề\""</string>
   <string name="morphe_community_captions_unknown_author">Người dịch không xác định</string>
   <string name="morphe_community_captions_verified">Đã xác minh</string>
   <string name="morphe_community_captions_unverified">Chưa xác minh</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Đã chọn · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Đã chọn · %s</string>
   <string name="morphe_community_captions_no_video">Bật phụ đề cộng đồng và mở một video trong trình phát.</string>
   <string name="morphe_community_captions_no_tracks">Hiện chưa có bản NekoCap nào. Hãy đợi tìm kiếm và thử lại.</string>
   <string name="morphe_community_captions_off">Tắt NekoCap</string>
@@ -919,7 +923,7 @@ Phải có sẵn bản chép lời. SRT và WebVTT sử dụng các dấu thời
   <string name="morphe_copy_transcript_timestamps_summary">Mỗi dòng của bản chép lời được sao chép đều bắt đầu bằng mốc thời gian của nó</string>
   <string name="morphe_copy_transcript_chapters_title">Bao gồm các chương</string>
   <string name="morphe_copy_transcript_chapters_summary">Bản chép lời được sao chép sẽ có tiêu đề của mỗi chương trước các dòng tương ứng</string>
-  <string name="morphe_copy_transcript_chapter_number">Chương %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Chương %s</string>
   <string name="morphe_copy_transcript_language_title">Ngôn ngữ</string>
   <string name="morphe_copy_transcript_auto_generated">%s (tự động tạo)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Hạn chế:
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Tắt chạm hai lần để thích</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Tắt vuốt ngang</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Tắt vuốt dọc</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Ẩn nhãn nút tác vụ</string>
   <string name="morphe_hide_shorts_ai_button_title">Ẩn nút AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Ẩn nhãn \"Bản lồng tiếng\"</string>
@@ -1727,6 +1732,12 @@ Hạn chế:
   <string name="morphe_niconico_comments_display_area_summary">Phần bình luận sẽ chiếm bao nhiêu diện tích trình phát tính từ trên xuống. Giá trị thấp hơn sẽ giữ cho phần dưới của video được thông thoáng</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Hiển thị trên các buổi Công chiếu đã kết thúc</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Phát lại chat của các buổi Công chiếu đã kết thúc</string>
+  <string name="morphe_niconico_comments_filter_title">Bộ lọc bình luận</string>
+  <string name="morphe_niconico_comments_filter_all">Tất cả bình luận</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Chỉ emoji</string>
+  <string name="morphe_niconico_comments_filter_text_only">Chỉ văn bản</string>
+  <string name="morphe_niconico_comments_font_color_title">Màu phông chữ bình luận</string>
+  <string name="morphe_niconico_comments_font_color_summary">Đặt mã màu hex cho các bình luận thông thường</string>
   <string name="morphe_niconico_comments_font_size_title">Kích thước phông chữ bình luận</string>
   <string name="morphe_niconico_comments_font_size_summary">Kích thước văn bản của các bình luận (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Ẩn các bình luận bị chồng lấp</string>
@@ -1758,6 +1769,9 @@ Hạn chế:
   <string name="morphe_niconico_comments_timed_comments_summary">Đối với những video không có khung chat, các bình luận hàng đầu có chứa mốc thời gian như 1:23 sẽ được hiển thị tại thời điểm đó</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Hiển thị bình luận theo thời gian với phát lại trò chuyện</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Trong các bản phát lại của luồng trực tiếp và Premiere, các bình luận theo thời gian cũng được hiển thị cùng với trò chuyện</string>
+  <string name="morphe_niconico_comments_translate_title">Dịch bình luận</string>
+  <string name="morphe_niconico_comments_translate_summary">Dịch các bình luận bằng tiếng nước ngoài trước khi hiển thị chúng trên màn hình</string>
+  <string name="morphe_niconico_comments_translation_title">Dịch thuật</string>
   <string name="morphe_niconico_comments_travel_duration_title">Thời gian di chuyển</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Số giây mà các bình luận cần để đi hết màn hình. Giá trị càng thấp thì di chuyển càng nhanh</string>
   <string name="morphe_niconico_comments_video_types_title">Loại video</string>
@@ -2125,7 +2139,7 @@ Danh sách được tải xuống từ GitHub và video được lọc trên thi
   <string name="morphe_ghost_play_history_limit_title">Giới hạn lịch sử Ghost cục bộ</string>
   <string name="morphe_ghost_play_history_limit_summary">Số lượng video tối đa được lưu trên thiết bị (các mục cũ nhất sẽ tự động bị xóa)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s video đã lưu (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Không có video nào được lưu</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Không có video nào được lưu</string>
   <string name="morphe_ghost_play_history_limit_100">100 video</string>
   <string name="morphe_ghost_play_history_limit_500">500 video</string>
   <string name="morphe_ghost_play_history_limit_2000">2.000 video</string>

@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Приховати</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Автопрокручування стрічки</string>
-  <string name="morphe_feed_auto_scroll_summary_on">У стрічках показується кнопка відтворення, яка повільно прокручує стрічку. Натискання на стрічку зупиняє прокручування</string>
+  <string name="morphe_feed_auto_scroll_summary_on">У стрічках відображається кнопка відтворення, яка повільно прокручує стрічку. При увімкненні параметра «Приховати кнопки навігації» на телефонах кнопка відображається в навігаційній панелі. Натискання на стрічку призупиняє прокручування</string>
   <string name="morphe_feed_auto_scroll_summary_off">У стрічках не показується кнопка відтворення</string>
   <string name="morphe_feed_auto_scroll_speed_title">Швидкість автопрокручування</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Повільно</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Швидко</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Дуже швидко</string>
   <string name="morphe_feed_auto_scroll_start">Почати автопрокручування</string>
-  <string name="morphe_feed_auto_scroll_stop">Зупинити автопрокручування</string>
+  <string name="morphe_feed_auto_scroll_pause">Призупинити автопрокручування</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Покрокова прокрутка стрічки</string>
   <string name="morphe_snap_feed_scroll_summary_on">Кожен швидкий жест переміщує до верхньої частини наступного або попереднього допису. Повільне перетягування працює як зазвичай</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Відповіді (головні коментарі залишаються відкритими)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Відповіді на відповіді (прямі відповіді залишаються відкритими)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Приховати аватари користувачів у коментарях</string>
+  <string name="morphe_hide_comment_avatars_summary">Приховує аватар поруч із іменами авторів коментарів</string>
   <string name="morphe_hide_comment_community_badges_title">Приховати значки спільноти в коментарях</string>
   <string name="morphe_hide_comment_community_badges_summary">Приховує значок досягнень спільноти поруч з іменами авторів коментарів</string>
   <string name="morphe_hide_comment_user_flairs_title">Приховати флейри користувачів у коментарях</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Кнопка профілю у верхній панелі</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Розділ \"Ви\" видалено з панелі навігації. Натисніть значок профілю у верхній панелі, щоб відкрити його</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Видаляє розділ \"Ви\" з панелі навігації та показує його як значок у верхній панелі</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Прокрутка</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Автопрокручування стрічки (відтворення/пауза)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Чат</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Чат (ярлик)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Або вставте посилання на власну стрічку</string>
@@ -381,7 +385,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_post_text_in_feed_title">Показувати текст допису в стрічці</string>
   <string name="morphe_show_post_text_in_feed_summary">Показує текст дописів із зображеннями, галереями та відео під медіафайлами у стрічках</string>
   <string name="morphe_post_text_in_feed_max_lines_title">Рядки тексту допису</string>
-  <string name="morphe_post_text_in_feed_max_lines_summary">Максимальна кількість рядків тексту допису, що відображаються під медіафайлом</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Максимальна кількість рядків тексту допису, що показуються під медіафайлом</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Пошук прихованих профілів</string>
   <string name="morphe_search_hidden_profiles_summary">Змушує пошук профілів знаходити дописи профілів, які приховують свої дописи або коментарі</string>
@@ -682,7 +686,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">Оновіть стрічку, щоб застосувати зміни</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">наприклад, зробити нижню панель прозорою, вимкнути автовідтворення відео</string>
-  <string name="morphe_settings_assistant_offtopic_note">Я знаходжу лише налаштування для зміни вигляду та роботи застосунку %1$s. Спробуйте щось на кшталт \"приховати рекламні дописи\" або \"зробити панель прозорою\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Я знаходжу лише налаштування для зміни вигляду та роботи застосунку %s. Спробуйте щось на кшталт \"приховати рекламні дописи\" або \"зробити панель прозорою\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Відкриває редактор: перетягуйте кнопки, щоб змінити їхній порядок, натисніть \"Видалити\", щоб приховати одну, використовуйте \"Додати\", щоб повернути \"Пошук\", \"Чат\", \"Створити\" або \"Вхідні\", або додайте ярлик спільноти. Перезапустіть Reddit після збереження.</string>
   <string name="morphe_finer_text_size_ai_hint">Відкриває повзунок розміру тексту Reddit із точнішими кроками від 85% до 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Темний режим</string>

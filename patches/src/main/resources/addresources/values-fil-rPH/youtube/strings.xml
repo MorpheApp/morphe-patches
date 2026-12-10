@@ -500,9 +500,6 @@ Para ayusin ito, i-on ang 'I-spoof ang mga video stream' at baguhin ang 'Default
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Pinakamaraming nireplay</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Paganahin ang mga thumbnail ng seekbar</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Nagpapakita ng thumbnail ng video habang hinihila ang seekbar</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">I-enable ang smooth seekbar</string>
-  <string name="morphe_smooth_seekbar_summary">Ang progress ng seekbar ay gumagalaw nang tuloy-tuloy habang nagpe-play ang video, sa halip na tumalon bawat segundo</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Mga Zone</string>
   <string name="morphe_swipe_seek_category_title">Paghahanap</string>
@@ -643,6 +640,13 @@ Para ayusin ito, i-on ang 'I-spoof ang mga video stream' at baguhin ang 'Default
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Ipinapakita ang mga Subscriptions sa navigation bar, kung ililipat ito ng YouTube sa isang tab sa itaas ng Home</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Itago ang Home button</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Itago ang You button</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Itinatago nito ang button na 'Ikaw', na ginagamit para ma-access ang Settings.
+
+Para ma-access ang Settings, i-enable ang Settings button sa pamamagitan ng:
+• Navigation $\rightarrow$ Navigation bar $\rightarrow$ Ipakita ang Settings button
+• Navigation $\rightarrow$ Toolbar $\rightarrow$ Ipakita ang Settings button"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Lubos nitong itinatago ang navigation bar, kabilang ang tab na 'Ikaw'.
 
 Para ma-access ang Settings, i-enable ang Settings button sa pamamagitan ng Navigation → Toolbar → Ipakita ang Settings button"</string>
@@ -757,8 +761,8 @@ Dapat ibigay ang 'Caption cookies'"</string>
   <string name="morphe_community_captions_unknown_author">Hindi kilalang tagasalin</string>
   <string name="morphe_community_captions_verified">Beripikado</string>
   <string name="morphe_community_captions_unverified">Hindi beripikado</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Pinili · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Napili · %s</string>
   <string name="morphe_community_captions_no_video">I-enable ang community captions at magbukas ng video sa watch player.</string>
   <string name="morphe_community_captions_no_tracks">Wala pang available na NekoCap track. Maghintay para sa discovery at subukan muli.</string>
   <string name="morphe_community_captions_off">I-off ang NekoCap</string>
@@ -919,7 +923,7 @@ Dapat may available na transcript. Ginagamit ng SRT at WebVTT ang available na t
   <string name="morphe_copy_transcript_timestamps_summary">Ang bawat linya ng kinopyang transcript ay nagsisimula sa oras nito</string>
   <string name="morphe_copy_transcript_chapters_title">Isama ang mga kabanata</string>
   <string name="morphe_copy_transcript_chapters_summary">Ang nakopyang transcript ay may pamagat ng bawat kabanata bago ang mga linya nito</string>
-  <string name="morphe_copy_transcript_chapter_number">Kabanata %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Kabanata %s</string>
   <string name="morphe_copy_transcript_language_title">Wika</string>
   <string name="morphe_copy_transcript_auto_generated">%s (awtomatikong nabuo)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">I-disable ang double-tap to like</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">I-disable ang horizontal swiping</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">I-disable ang vertical swiping</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Itago ang mga label ng action button</string>
   <string name="morphe_hide_shorts_ai_button_title">Itago ang button ng AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Itago ang label na \'Auto-dubbed\'</string>
@@ -1727,6 +1732,12 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_niconico_comments_display_area_summary">Gaano kalaki ng player, mula sa itaas, ang gagamitin ng mga komento. Pinapanatili ng mas mababang value na malinis ang ibabang bahagi ng video</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Ipakita sa mga tapos nang Premiere</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Chat replay ng mga Premieres na natapos na</string>
+  <string name="morphe_niconico_comments_filter_title">Filter ng komento</string>
+  <string name="morphe_niconico_comments_filter_all">Lahat ng komento</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Emoji lang</string>
+  <string name="morphe_niconico_comments_filter_text_only">Teksto lang</string>
+  <string name="morphe_niconico_comments_font_color_title">Kulay ng font ng komento</string>
+  <string name="morphe_niconico_comments_font_color_summary">I-set ang hex color ng mga regular na komento</string>
   <string name="morphe_niconico_comments_font_size_title">Laki ng font ng komento</string>
   <string name="morphe_niconico_comments_font_size_summary">Laki ng teksto ng mga komento (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Itago ang mga comment na magpapatong-patong</string>
@@ -1758,6 +1769,9 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_niconico_comments_timed_comments_summary">Sa mga video na walang chat, ang mga top comment na may oras gaya ng 1:23 ay ipapakita sa oras na iyon</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Ipakita ang mga timed comment kasama ang chat replay</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Sa mga replay ng live stream at Premiere, ang mga timed comment ay ipinapakita rin kasama ng chat</string>
+  <string name="morphe_niconico_comments_translate_title">Isalin ang mga komento</string>
+  <string name="morphe_niconico_comments_translate_summary">Isinasalin ang mga komento sa dayuhang wika bago ipakita ang mga ito sa screen</string>
+  <string name="morphe_niconico_comments_translation_title">Pagsasalin</string>
   <string name="morphe_niconico_comments_travel_duration_title">Tagal ng pagdaan</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Ilang segundo ang ginugugol ng mga komento para tawirin ang screen. Ang mas mababang value ay mas mabilis gumalaw</string>
   <string name="morphe_niconico_comments_video_types_title">Mga uri ng video</string>
@@ -2125,7 +2139,7 @@ Ang listahan ay idinada-download mula sa GitHub at ang mga video ay sinasala sa 
   <string name="morphe_ghost_play_history_limit_title">Limitasyon ng Local Ghost history</string>
   <string name="morphe_ghost_play_history_limit_summary">Maximum na mga video na itatabi sa device (awtomatikong tinatanggal ang mga pinakalumang entry)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s na video ang na-save (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Walang na-save na mga video</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Walang na-save na mga video</string>
   <string name="morphe_ghost_play_history_limit_100">100 na video</string>
   <string name="morphe_ghost_play_history_limit_500">500 na video</string>
   <string name="morphe_ghost_play_history_limit_2000">2,000 na video</string>

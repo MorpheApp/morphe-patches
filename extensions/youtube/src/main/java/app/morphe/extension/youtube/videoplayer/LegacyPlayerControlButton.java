@@ -275,7 +275,7 @@ public class LegacyPlayerControlButton {
     }
 
     /**
-     * Sets the alpha of the button's image drawable (0–255).
+     * Sets the alpha of the button's image drawable (0-255).
      * Unlike {@link View#setAlpha}, this is not overridden by visibility animations.
      */
     public void setImageAlpha(int alpha) {

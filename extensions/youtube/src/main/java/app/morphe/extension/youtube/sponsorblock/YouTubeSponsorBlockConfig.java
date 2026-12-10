@@ -10,7 +10,6 @@ package app.morphe.extension.youtube.sponsorblock;
 import android.graphics.Canvas;
 import android.graphics.Rect;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.List;
@@ -191,11 +190,11 @@ public final class YouTubeSponsorBlockConfig implements Configuration {
     @Override public boolean compactSkipButtonEnabled()    { return Settings.SB_COMPACT_SKIP_BUTTON.get(); }
     @Override public boolean viewTrackingEnabled()         { return true; }
 
-    @Override public @NonNull VideoInformationAdapter video()        { return YT_VIDEO; }
-    @Override public @NonNull SettingsAdapter settings()             { return YT_SETTINGS; }
-    @Override public @NonNull CategorySettingsProvider categorySettings() { return YT_CATEGORY_SETTINGS; }
-    @Override public @NonNull PlayerStateAdapter playerState()       { return YT_PLAYER_STATE; }
-    @Override public @NonNull UiBridge ui()                          { return YT_UI; }
+    @Override public VideoInformationAdapter video()        { return YT_VIDEO; }
+    @Override public SettingsAdapter settings()             { return YT_SETTINGS; }
+    @Override public CategorySettingsProvider categorySettings() { return YT_CATEGORY_SETTINGS; }
+    @Override public PlayerStateAdapter playerState()       { return YT_PLAYER_STATE; }
+    @Override public UiBridge ui()                          { return YT_UI; }
     @Override public @Nullable ChannelWhitelistAdapter channelWhitelist() { return YT_CHANNEL_WHITELIST; }
 
     private static final VideoInformationAdapter YT_VIDEO = new VideoInformationAdapter() {
@@ -206,21 +205,21 @@ public final class YouTubeSponsorBlockConfig implements Configuration {
     };
 
     private static final SettingsAdapter YT_SETTINGS = new SettingsAdapter() {
-        @Override public @NonNull BooleanSetting sbEnabled()                { return Settings.SB_ENABLED; }
-        @Override public @NonNull BooleanSetting toastOnSkip()              { return Settings.SB_TOAST_ON_SKIP; }
-        @Override public @NonNull BooleanSetting toastOnConnectionError()   { return Settings.SB_TOAST_ON_CONNECTION_ERROR; }
-        @Override public @NonNull StringSetting  apiUrl()                   { return Settings.SB_API_URL; }
-        @Override public @NonNull BooleanSetting videoLengthWithoutSegments()  { return Settings.SB_VIDEO_LENGTH_WITHOUT_SEGMENTS; }
-        @Override public @NonNull BooleanSetting offlineSegments()             { return Settings.SB_OFFLINE_SEGMENTS; }
-        @Override public @NonNull BooleanSetting toastOnWhitelistedChannel()   { return Settings.SB_TOAST_ON_WHITELISTED_CHANNEL; }
-        @Override public @NonNull BooleanSetting autoHideSkipButton()          { return Settings.SB_AUTO_HIDE_SKIP_BUTTON; }
-        @Override public @NonNull BooleanSetting userIsVip()                   { return Settings.SB_USER_IS_VIP; }
-        @Override public @NonNull StringSetting  privateUserId()               { return Settings.SB_PRIVATE_USER_ID; }
-        @Override public @NonNull FloatSetting   segmentMinDurationSeconds()   { return Settings.SB_SEGMENT_MIN_DURATION; }
-        @Override public @NonNull LongSetting    lastVipCheck()                { return Settings.SB_LAST_VIP_CHECK; }
-        @Override public @NonNull BooleanSetting trackSkipCount()              { return Settings.SB_TRACK_SKIP_COUNT; }
-        @Override public @NonNull LongSetting    localTimeSavedMilliseconds()  { return Settings.SB_LOCAL_TIME_SAVED_MILLISECONDS; }
-        @Override public @NonNull IntegerSetting localTimeSavedNumberSegments(){ return Settings.SB_LOCAL_TIME_SAVED_NUMBER_SEGMENTS; }
+        @Override public BooleanSetting sbEnabled()                { return Settings.SB_ENABLED; }
+        @Override public BooleanSetting toastOnSkip()              { return Settings.SB_TOAST_ON_SKIP; }
+        @Override public BooleanSetting toastOnConnectionError()   { return Settings.SB_TOAST_ON_CONNECTION_ERROR; }
+        @Override public StringSetting  apiUrl()                   { return Settings.SB_API_URL; }
+        @Override public BooleanSetting videoLengthWithoutSegments()  { return Settings.SB_VIDEO_LENGTH_WITHOUT_SEGMENTS; }
+        @Override public BooleanSetting offlineSegments()             { return Settings.SB_OFFLINE_SEGMENTS; }
+        @Override public BooleanSetting toastOnWhitelistedChannel()   { return Settings.SB_TOAST_ON_WHITELISTED_CHANNEL; }
+        @Override public BooleanSetting autoHideSkipButton()          { return Settings.SB_AUTO_HIDE_SKIP_BUTTON; }
+        @Override public BooleanSetting userIsVip()                   { return Settings.SB_USER_IS_VIP; }
+        @Override public StringSetting  privateUserId()               { return Settings.SB_PRIVATE_USER_ID; }
+        @Override public FloatSetting   segmentMinDurationSeconds()   { return Settings.SB_SEGMENT_MIN_DURATION; }
+        @Override public LongSetting    lastVipCheck()                { return Settings.SB_LAST_VIP_CHECK; }
+        @Override public BooleanSetting trackSkipCount()              { return Settings.SB_TRACK_SKIP_COUNT; }
+        @Override public LongSetting    localTimeSavedMilliseconds()  { return Settings.SB_LOCAL_TIME_SAVED_MILLISECONDS; }
+        @Override public IntegerSetting localTimeSavedNumberSegments(){ return Settings.SB_LOCAL_TIME_SAVED_NUMBER_SEGMENTS; }
         @Override public long autoHideSkipButtonDurationMs() { return Settings.SB_AUTO_HIDE_SKIP_BUTTON_DURATION.get().adjustedDuration; }
         @Override public long toastOnSkipDurationMs()        { return Settings.SB_TOAST_ON_SKIP_DURATION.get().adjustedDuration; }
         @Override public boolean fetchChapters()             { return Settings.SB_CHAPTERS.get() != SponsorBlockChapters.ChaptersMode.NEVER; }
@@ -228,7 +227,7 @@ public final class YouTubeSponsorBlockConfig implements Configuration {
 
     private static final CategorySettingsProvider YT_CATEGORY_SETTINGS = new CategorySettingsProvider() {
         @Override
-        public @NonNull StringSetting behaviorFor(@NonNull SegmentCategory category) {
+        public StringSetting behaviorFor(SegmentCategory category) {
             return switch (category) {
                 case SPONSOR        -> Settings.SB_CATEGORY_SPONSOR;
                 case SELF_PROMO     -> Settings.SB_CATEGORY_SELF_PROMO;
@@ -245,7 +244,7 @@ public final class YouTubeSponsorBlockConfig implements Configuration {
         }
 
         @Override
-        public @NonNull StringSetting colorFor(@NonNull SegmentCategory category) {
+        public StringSetting colorFor(SegmentCategory category) {
             return switch (category) {
                 case SPONSOR        -> Settings.SB_CATEGORY_SPONSOR_COLOR;
                 case SELF_PROMO     -> Settings.SB_CATEGORY_SELF_PROMO_COLOR;
@@ -275,16 +274,16 @@ public final class YouTubeSponsorBlockConfig implements Configuration {
     };
 
     private static final UiBridge YT_UI = new UiBridge() {
-        @Override public void showSkipSegmentButton(@NonNull SponsorSegment segment)   { SponsorBlockViewController.showSkipSegmentButton(segment); }
+        @Override public void showSkipSegmentButton(SponsorSegment segment)   { SponsorBlockViewController.showSkipSegmentButton(segment); }
         @Override public void hideSkipSegmentButton()                                  { SponsorBlockViewController.hideSkipSegmentButton(); }
-        @Override public void setSkipSegment(@NonNull SponsorSegment segment)          { SponsorBlockViewController.setSkipSegment(segment); }
-        @Override public void showSkipHighlightButton(@NonNull SponsorSegment segment) { SponsorBlockViewController.showSkipHighlightButton(segment); }
+        @Override public void setSkipSegment(SponsorSegment segment)          { SponsorBlockViewController.setSkipSegment(segment); }
+        @Override public void showSkipHighlightButton(SponsorSegment segment) { SponsorBlockViewController.showSkipHighlightButton(segment); }
         @Override public void hideSkipHighlightButton()                                { SponsorBlockViewController.hideSkipHighlightButton(); }
         @Override public void hideAll()                                                { SponsorBlockViewController.hideAll(); }
-        @Override public void showErrorDialog(@NonNull String message)                 { SponsorBlockUtils.showErrorDialog(message); }
+        @Override public void showErrorDialog(String message)                 { SponsorBlockUtils.showErrorDialog(message); }
         @Override public void notifyNewSegmentPreviewed()                              { SponsorBlockUtils.setNewSponsorSegmentPreviewed(); }
         @Override public void clearUnsubmittedSegmentTimes()                           { SponsorBlockUtils.clearUnsubmittedSegmentTimes(); }
-        @Override public void setChapters(@NonNull List<SponsorChapter> chapters)      { SponsorBlockChapters.setChapters(chapters); }
+        @Override public void setChapters(List<SponsorChapter> chapters)      { SponsorBlockChapters.setChapters(chapters); }
     };
 
     private static final ChannelWhitelistAdapter YT_CHANNEL_WHITELIST = new ChannelWhitelistAdapter() {

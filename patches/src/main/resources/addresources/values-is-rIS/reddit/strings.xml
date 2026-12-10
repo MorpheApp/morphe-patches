@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Fela</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Sjálfvirk skrunning á spjaldlistum</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Á spjaldlistum birtist spilunhnappur sem skrunnar hægt í gegnum listann. Með því að snerta spjaldlistann stöðvast skrunningin</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Feed-ar sýna spilunarhnapp sem skrollar hægt í gegnum feed-ið. Með „Fela stýristýringu“, sýna símar hnappinn í stýristangunni. Með því að snerta feed-ið stöðvast skrollingin</string>
   <string name="morphe_feed_auto_scroll_summary_off">Á spjaldlistum birtist enginn spilunhnappur</string>
   <string name="morphe_feed_auto_scroll_speed_title">Hraði sjálfvirkar skrunningar</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Hægt</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Hraðt</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Mjög hraðt</string>
   <string name="morphe_feed_auto_scroll_start">Hefja sjálfvirka skrollun</string>
-  <string name="morphe_feed_auto_scroll_stop">Stöðva sjálfvirka skrollun</string>
+  <string name="morphe_feed_auto_scroll_pause">Stöðva sjálfvirka skrollingu</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Snap-skrolling á straumnum</string>
   <string name="morphe_snap_feed_scroll_summary_on">Hvert bragð rennur upp í toppinn á næsta eða fyrra færslunni. Hægur dragg skrollar eins og venjulega</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Svör (efstu athugasemdir halda sér opnar)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Svör við svörum (bein svör halda sér opnum)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Fela notendamyndir í athugasmdum</string>
+  <string name="morphe_hide_comment_avatars_summary">Felur myndina við hliðinnar nöfnum höfundar athugasemda</string>
   <string name="morphe_hide_comment_community_badges_title">Fela samfélagamerki í athugasmdum</string>
   <string name="morphe_hide_comment_community_badges_summary">Felur samfélagamerki við hliðnaf nafna þeirra sem skrifa athugasmdir</string>
   <string name="morphe_hide_comment_user_flairs_title">Fela notandamerki í athugasmdum</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Prófílhnappur í efstustiku</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Þú hefur verið fjarlægð úr leiðsögustiku. Ýttu á prófíltákn í efstustiku til að opna það</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Fjarlægir Þú úr leiðsögustiku og sýnir hana sem tákn í efstustiku</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Skrolla</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Sjálfvirk skrolling feed-s (spila/stöðva)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Spjall</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Spjall (stuttstafir)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Eða límdu inn hlekk á sérsniðna feed</string>
@@ -682,7 +686,7 @@ Til að nota eldri útgáfu þarftu að &lt;b&gt;fjarlægja&lt;/b&gt; Reddit og 
   <string name="morphe_filters_saved">Endurnýrðu feed-ið til að beita breytingunum</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">t.d. gera neðra slána gegnsæja, stöðva sjálfspilun myndbanda</string>
-  <string name="morphe_settings_assistant_offtopic_note">Ég finn aðeins stillingar til að sérsniða og breyta %1$s appinu. Prófðu eitthvað eins og \"fela kynnt færslur\" eða \"gera slasa gegnsæla\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ég finn aðeins stillingar til að sérsniða og breyta %s appinu. Reyndu eitthvað eins og \"fela kynnt færslur\" eða \"gera slasa gegnsæla\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Opnar ritstjórn: draga hnappa til að endurskipuleggja, smella á Fجirra til að fela einn, nota Bæta við til að fá Leitar, Spjall, Búa til eða Innkassa aftur, eða bæta við flýttileið fyrir samfélag. Endurræsa Reddit eftir að hafa vistað.</string>
   <string name="morphe_finer_text_size_ai_hint">Opnar stærðarstika texta hjá Reddit með nákvæmari skrefum frá 85% til 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Myrkur hamur</string>

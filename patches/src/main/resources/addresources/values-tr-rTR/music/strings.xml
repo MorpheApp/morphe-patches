@@ -241,20 +241,21 @@ Müzik videosu izlemek için çapraz geçişi duraklatmak bazı videoların siya
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Sessizken duraklat</string>
   <string name="morphe_music_pause_when_muted_summary">Sistem sesi sessiz iken oynatmayı duraklatır ve ses yükseltildiğinde devam ettirir</string>
-  <!-- interaction.sonos.sonosCastPatch -->
-  <string name="morphe_music_sonos_cast_title">Sonos Cast</string>
-  <string name="morphe_music_sonos_cast_summary">Yayınla düğmesi ayrıca Sonos\'a ve Wi-Fi ağınızdaki diğer UPnP hoparlörlere akış sağlayabilir</string>
-  <string name="morphe_music_sonos_cast_sheet_title">Bir cihaza bağlan</string>
-  <string name="morphe_music_sonos_cast_searching">Wi-Fi ağınızdaki hoparlörler aranıyor…</string>
-  <string name="morphe_music_sonos_cast_choose_speaker">Wi-Fi ağınızdaki bir hoparlörü seçin</string>
-  <string name="morphe_music_sonos_cast_casting_to">%s cihazına aktarılıyor</string>
-  <string name="morphe_music_sonos_cast_connected">Bağlandı</string>
-  <string name="morphe_music_sonos_cast_disconnect">Bağlantıyı Kes</string>
-  <string name="morphe_music_sonos_cast_speakers_header">Wi-Fi üzerindeki hoparlörler</string>
-  <string name="morphe_music_sonos_cast_active">Aktif</string>
-  <string name="morphe_music_sonos_cast_google_cast">Google Cast</string>
-  <string name="morphe_music_sonos_cast_google_cast_summary">Chromecast, Nest ve Google TV cihazları</string>
-  <string name="morphe_music_sonos_cast_connection_failed">%s cihazına bağlanamadı</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">Yansıtma</string>
+  <string name="morphe_music_casting_summary">Yayınla düğmesi, Cast cihazlarına reklamsız yayın yapabilir ve Wi-Fi ağınızdaki Sonos ile diğer UPnP hoparlörlere akış sağlayabilir</string>
+  <string name="morphe_music_casting_sheet_title">Bir cihaza bağlan</string>
+  <string name="morphe_music_casting_searching">Wi-Fi ağınızdaki hoparlörler aranıyor…</string>
+  <string name="morphe_music_casting_choose_speaker">Wi-Fi ağınızdan bir hoparlör seçin</string>
+  <string name="morphe_music_casting_to">%s cihazına yayınlanıyor</string>
+  <string name="morphe_music_casting_connected">Bağlandı</string>
+  <string name="morphe_music_casting_disconnect">Bağlantıyı kes</string>
+  <string name="morphe_music_casting_speakers_header">Wi-Fi üzerindeki hoparlörler</string>
+  <string name="morphe_music_casting_active">Aktif</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">Chromecast, Nest ve Google TV cihazları</string>
+  <string name="morphe_music_casting_cast_device">Yansıtma cihazı, reklamsız</string>
+  <string name="morphe_music_casting_connection_failed">%s cihazına bağlanılamadı</string>
   <!-- video.speed.playbackSpeedPatch -->
   <string name="morphe_music_playback_speed_title">Oynatma hızı</string>
   <string name="morphe_music_playback_speed_summary">Tüm parçalar için kullanılan hız. Yüzde 100\'de uygulama hızı kullanılır, örneğin podcast oynatma hızı gibi</string>
@@ -611,7 +612,9 @@ Veritabanı ODC Açık Veritabanı Lisansı (ODbL) kapsamında lisanslanmıştı
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Müzik</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Döngü halindeki Canvas videosunu oynatıcı arka planı olarak gösterir. Spotify şarkı sözlerinde olduğu gibi Spotify token\'ınızı kullanır.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music kapak resmi&lt;/b&gt;&lt;br&gt;Animasyonlu albüm kapağını oynatıcı kapak resminin üzerinde gösterir.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video çekimleri&lt;/b&gt;&lt;br&gt;Döngü halindeki video çekimini oynatıcı arka planı olarak gösterir. Hesap gerekmez ancak Yandex Music tüm ülkelerde mevcut değildir.&lt;br&gt;&lt;br&gt;&lt;b&gt;Tercih edilen kapak resmi&lt;/b&gt;&lt;br&gt;Birden fazlası etkinleştirilmişse, şarkının kapağı olduğunda tercih edilen kapak resmi kullanılır. Oynatıcı bir video gösterirken animasyonlu kapak resmi gösterilmez.&lt;br&gt;&lt;br&gt;&lt;b&gt;Sorumluluk Reddi&lt;/b&gt;&lt;br&gt;Spotify Canvas, Spotify hesabınızla resmi olmayan bir Spotify API\'si kullanır. Dikkatli kullanın.</string>
+  <string name="morphe_music_glass_action_buttons_title">Cam işlem düğmeleri</string>
+  <string name="morphe_music_glass_action_buttons_summary">Beğen ve paylaş gibi oynatıcı işlem düğmelerini, animasyonlu kapak görselleri üzerinde okunabilir kalmaları için cam stilinde gösterir</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Döngü halindeki Canvas videosunu oynatıcı arka planı olarak gösterir. Spotify şarkı sözlerinde olduğu gibi Spotify token\'ınızı kullanır.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music kapak görseli&lt;/b&gt;&lt;br&gt;Animasyonlu albüm kapağını, oynatıcı kapak görselinin üzerinde gösterir.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video klipleri&lt;/b&gt;&lt;br&gt;Döngü halindeki video klibi oynatıcı arka planı olarak gösterir. Hesap gerekmez ancak Yandex Music tüm ülkelerde mevcut değildir.&lt;br&gt;&lt;br&gt;&lt;b&gt;Tercih edilen kapak görseli&lt;/b&gt;&lt;br&gt;Birden fazlası etkinse, şarkıda mevcut olduğunda tercih edilen kapak görseli kullanılır. Oynatıcı bir video gösterirken animasyonlu kapak görseli gösterilmez.&lt;br&gt;&lt;br&gt;&lt;b&gt;Cam işlem düğmeleri&lt;/b&gt;&lt;br&gt;Beğen ve paylaş gibi oynatıcı işlem düğmelerini cam kapsüller şeklinde çizer. Animasyonlu kapak görseli olan veya olmayan durumlarda çalışır.&lt;br&gt;&lt;br&gt;&lt;b&gt;Sorumluluk Reddi&lt;/b&gt;&lt;br&gt;Spotify Canvas, Spotify hesabınızla resmi olmayan bir Spotify API\'si kullanır. Dikkatli kullanın.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Bu cihaz dosyası için şarkı sözleri mevcut değil.</string>
   <string name="morphe_music_lyrics_enabled_title">Üçüncü taraf şarkı sözlerini kullan</string>
@@ -869,7 +872,7 @@ Gerekli çerezler: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_share_story_loading">Hikaye oluşturuluyor…</string>
   <string name="morphe_music_lyrics_share_story_failed">Hikaye oluşturulamadı</string>
   <string name="morphe_music_lyrics_story_source_lyrics">Şarkı sözü görselleri</string>
-  <string name="morphe_music_lyrics_share_source_line">%1$s üzerinden oluşturuldu</string>
+  <string name="morphe_music_lyrics_share_source_line">%s tarafından oluşturuldu</string>
   <string name="morphe_music_lyrics_share_source_ai_line">AI tarafından oluşturuldu</string>
   <string name="morphe_music_lyrics_share_custom_color">Özel renk</string>
   <string name="morphe_music_lyrics_share_text_color">Şarkı sözü metin rengi</string>
@@ -946,7 +949,7 @@ Gerekli çerezler: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Özel şarkı sözü arka plan fotoğrafı kaydedildi</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Panel ve tam ekranı ayır</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Şarkı sözü paneli ve tam ekran için farklı arka plan stilleri kullan</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Şarkı sözü paneli ve tam ekran için farklı metin renkleri kullan</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Şarkı sözleri paneli ve tam ekran için farklı metin boyutu ve rengi kullanın</string>
   <string name="morphe_music_lyrics_surface_panel">Panel</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Tam ekran</string>
   <string name="morphe_music_lyrics_surface_pair_summary">Panel: %1$s · Tam ekran: %2$s</string>
@@ -955,8 +958,6 @@ Gerekli çerezler: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinamik (Statik)</string>
   <string name="morphe_music_lyrics_panel_bg_off">Kapalı (Uygulama varsayılanı)</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both">Tam ekran &amp; panel</string>
-  <string name="morphe_music_lyrics_text_color_title">Şarkı sözü metin rengi</string>
-  <string name="morphe_music_lyrics_text_color_summary">Panel ve tam ekran için şarkı sözü metin rengini özelleştirin</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Metin rengi</string>
   <string name="morphe_music_lyrics_text_color_auto">Albüm rengi</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Kehribar</string>
@@ -966,28 +967,13 @@ Gerekli çerezler: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_text_color_preset_5">Lavanta</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Sıcak beyaz</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Siyah</string>
+  <string name="morphe_music_lyrics_duet_palette">Düet renklerini düzenle</string>
   <string name="morphe_music_lyrics_duet_colors_title">Düet vokal renkleri</string>
-  <string name="morphe_music_lyrics_duet_colors_summary">Düet parçalardaki şarkıcıları renklerle kodlayın (v1, v2, v3+ ve birlikte satırları)</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_title">Düet şarkıcılarını renklerle kodla</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_summary">Yalnızca bir şarkının birden fazla şarkıcısı olduğunda geçerlidir, böylece solo parçalar normal renklerini korur</string>
-  <string name="morphe_music_lyrics_duet_off">Kapalı</string>
-  <string name="morphe_music_lyrics_duet_on">Açık</string>
-  <string name="morphe_music_lyrics_duet_role_label">Şarkıcı</string>
-  <string name="morphe_music_lyrics_duet_color_label">Renkli</string>
-  <string name="morphe_music_lyrics_duet_role_v1">Şarkıcı 1 (v1)</string>
-  <string name="morphe_music_lyrics_duet_role_v2">Şarkıcı 2 (v2)</string>
-  <string name="morphe_music_lyrics_duet_role_v3">Şarkıcı 3+ (v3+)</string>
-  <string name="morphe_music_lyrics_duet_role_group">Birlikte (v1000)</string>
-  <string name="morphe_music_lyrics_duet_preview_v1">İlk şarkıcı ana vokalde</string>
-  <string name="morphe_music_lyrics_duet_preview_v2">İkinci şarkıcı cevap veriyor</string>
-  <string name="morphe_music_lyrics_duet_preview_v3">Üçüncü şarkıcı armoni hattı</string>
-  <string name="morphe_music_lyrics_duet_preview_group">Herkes birlikte söylüyor</string>
-  <string name="morphe_music_lyrics_duet_swap">Düet şarkıcı renklerini değiştir</string>
-  <string name="morphe_music_lyrics_duet_swapped">Şarkıcı 1 ve Şarkıcı 2 renkleri değiştirildi</string>
-  <string name="morphe_music_lyrics_duet_restored">Varsayılan şarkıcı sırası geri yüklendi</string>
   <string name="morphe_music_lyrics_preview_line_active">Güncel şarkı sözü satırı</string>
   <string name="morphe_music_lyrics_preview_line_translation">Çevrilmiş veya ikincil satır</string>
   <string name="morphe_music_lyrics_preview_line_next">Gelecek şarkı sözü satırı</string>
+  <string name="morphe_music_lyrics_preview_line_background">Arka plan vokali</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">Arka plan çevirisi veya ikincil satır</string>
   <string name="morphe_music_lyrics_mediasession_title">Kilit ekranında MediaSession şarkı sözlerini göster</string>
   <string name="morphe_music_lyrics_mediasession_summary">Mevcut satırı kilit ekranında, Android Auto\'da ve Bluetooth\'ta gösterir</string>
   <string name="morphe_music_lyrics_miniplayer_title">Mini oynatıcıda şarkı sözlerini göster</string>
@@ -1031,6 +1017,8 @@ Her iki sınır için de geçerlidir. 1,75 değerinde, dört tam genişlikteki k
   <string name="morphe_music_lyrics_mini_next_offset_ms_title">Mini oynatıcı ve MediaSession zamanlama ofseti</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Mini oynatıcı ve MediaSession\'da sonraki satırın ne zaman gösterileceğini kaydırır. Satırlar geç görünüyorsa, örneğin kilit ekranında, negatif bir değer kullanın</string>
   <string name="morphe_settings_music_lyrics_metadata_title">Filtreler</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">LiteRT-LM benzerlik filtresini kullan</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">Ayrıca, indirilen cihaz içi gömme modelini kullanarak kaydettiğiniz filtrelerle eşleşen satırları ve başlık süslemelerini kaldırır. Yalnızca özel isimler ve durdurma sözcükleri metni korur. Yapay zeka arama modelini gerektirir; indirilene kadar açılamaz.</string>
   <string name="morphe_music_lyrics_custom_regex_title">Şarkı sözü filtresi normal ifadesi</string>
   <string name="morphe_music_lyrics_custom_regex_summary">Düzenli ifade; şarkı sözleri aranmadan önce ve iki başlığın eşleşip eşleşmediği değerlendirilirken başlıklara, sanatçılara ve albümlere uygulanır. Her ikisini de devre dışı bırakmak için boş bırakın. Varsayılan ayar, \"Official Video\", \"Remaster\", \"【插曲】\" ve \"- Topic\" gibi yaygın gereksiz ifadeleri kaldırır.</string>
   <string name="morphe_music_lyrics_text_filter_title">Şarkı sözü filtresi düzenli ifadesi</string>
@@ -1043,8 +1031,9 @@ Her iki sınır için de geçerlidir. 1,75 değerinde, dört tam genişlikteki k
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Şarkı sözü satırlarının sonundaki noktaları, virgülleri, iki noktaları ve noktalı virgülleri kaldırır. Soru işaretleri, ünlem işaretleri, üç noktalar, tırnaklar ve parantezler korunur</string>
   <string name="morphe_music_lyrics_han_form_title">Çince form dönüştürme</string>
   <string name="morphe_music_lyrics_han_form_summary">Açık olduğunda, sözleri Basitleştirilmiş ve Geleneksel yazı arasında dönüştürmek için çeviri hedef dilinizi takip eder</string>
-  <string name="morphe_music_lyrics_text_size_title">Yazı tipi boyutu</string>
-  <string name="morphe_music_lyrics_text_size_summary">Şarkı sözü metninin boyutu</string>
+  <string name="morphe_music_lyrics_text_size_title">Metin boyutu ve rengi</string>
+  <string name="morphe_music_lyrics_text_size_summary">Şarkı sözü metninin boyutu ve rengi</string>
+  <string name="morphe_music_lyrics_text_size_section_label">Metin boyutu</string>
   <string name="morphe_music_lyrics_offset_ms_title">Genel zamanlama farkı</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Senkronize şarkı sözleri oynatmayı takip eder. Senkronizasyon kayarsa zamanlama ofsetini ayarlayın. Senkronize şarkı sözlerini ileri veya geri kaydırın. Şarkı sözleri şarkının önünde gidiyorsa pozitif bir değer kullanın</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Geçici bir kaydırma ayarlamak için yatay olarak kaydırın
@@ -1128,11 +1117,12 @@ SponsorBlock segmenti kaydetmek için aşağıya iki kez dokunun"</string>
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Yer tutucular: {task}, {language}, {title}, {artist}, {count}, {lines}. Bilinmeyenler yazıldığı gibi bırakılır</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Ayarlar kaydedildi, ancak yapay zeka uç noktası henüz kullanılamıyor</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Ayarlar kaydedildi</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">%1$s yuvasına kaydedildi</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">%s yuvasına kaydedildi</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Ayarlar varsayılanlara sıfırlandı</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Temel URL http:// veya https:// ile başlamalıdır</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Ayarlar eksik veya sağlayıcı tarafından reddedildi</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">Bağlantı doğrulanıyor…</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Gemini Nano bu cihaza yüklü değil veya mevcut değil</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: Bağlandı! (%2$s)</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">Bağlantı başarısız: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">Bağlantıyı test et</string>
@@ -1218,7 +1208,7 @@ Crossfade'i açmak, bu ayarları sizin için değiştirir. Ayarlardan çıktığ
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">Akıllı ses yüksekliği kontrolü</string>
   <string name="morphe_music_smart_loudness_ai_hint">Oynatıcı menüsünden sessiz ve yüksek sesli şarkılar arasındaki parça sesini normalleştirir</string>
-  <string name="morphe_music_smart_loudness_summary">Ses yüksekliği hedefini değiştirmek için oynatıcı menüsüne Akıllı ses yüksekliği kontrolü ekler. Bir Sonos hoparlöre akış yapılırken veya ses yüksekliği normalleştirmesi devre dışı bırakıldığında etkisi olmaz</string>
+  <string name="morphe_music_smart_loudness_summary">Ses yüksekliği hedefini değiştirmek için oynatıcı menüsüne Akıllı ses yüksekliği kontrolü ekler. Bir hoparlöre aktarma yaparken veya ses yüksekliği normalleştirmesi devre dışıyken etkisizdir</string>
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">Ses yüksekliği hedefi</string>

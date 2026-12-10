@@ -112,10 +112,10 @@ internal object FeedListPaddingFingerprint : Fingerprint(
  * Sets the bottom padding of the list of the search results page, laid out behind the navigation bar,
  * to the navigation bar height plus the bottom window inset, once the window insets are known.
  * The list is the RecyclerView field of the search results fragment.
+ * 21.49 and older set it in a lambda, 21.50+ in a method of the fragment.
  */
 internal class SearchResultsListBottomPaddingFingerprint(searchResultsFragmentClass: String) : Fingerprint(
     returnType = "V",
-    parameters = listOf("Ljava/lang/Object;"),
     filters = listOf(
         fieldAccess(
             opcode = Opcode.IGET_OBJECT,

@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Ẩn</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Tự động cuộn nguồn cấp dữ liệu</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Nguồn cấp dữ liệu hiển thị nút phát để cuộn chậm nguồn cấp dữ liệu. Chạm vào nguồn cấp dữ liệu sẽ dừng cuộn</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Các feed hiển thị một nút phát để cuộn feed chậm rãi. Với tùy chọn Ẩn các nút điều hướng, điện thoại sẽ hiển thị nút này trong thanh điều hướng. Chạm vào feed sẽ tạm dừng cuộn</string>
   <string name="morphe_feed_auto_scroll_summary_off">Nguồn cấp dữ liệu không hiển thị nút phát</string>
   <string name="morphe_feed_auto_scroll_speed_title">Tốc độ tự động cuộn</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Chậm</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Nhanh</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Rất nhanh</string>
   <string name="morphe_feed_auto_scroll_start">Bắt đầu tự động cuộn</string>
-  <string name="morphe_feed_auto_scroll_stop">Dừng tự động cuộn</string>
+  <string name="morphe_feed_auto_scroll_pause">Tạm dừng tự động cuộn</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Cuộn feed dạng snap</string>
   <string name="morphe_snap_feed_scroll_summary_on">Mỗi lần vuốt nhanh sẽ lướt đến đầu bài đăng tiếp theo hoặc trước đó. Kéo chậm sẽ cuộn như bình thường</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Các phản hồi (giữ nguyên các bình luận hàng đầu)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Phản hồi của phản hồi (giữ nguyên các phản hồi trực tiếp)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Ẩn ảnh đại diện của người dùng trong bình luận</string>
+  <string name="morphe_hide_comment_avatars_summary">Ẩn ảnh đại diện bên cạnh tên của tác giả bình luận</string>
   <string name="morphe_hide_comment_community_badges_title">Ẩn huy hiệu cộng đồng trong bình luận</string>
   <string name="morphe_hide_comment_community_badges_summary">Ẩn huy hiệu thành tích cộng đồng bên cạnh tên của tác giả bình luận</string>
   <string name="morphe_hide_comment_user_flairs_title">Ẩn flair người dùng trong bình luận</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Nút hồ sơ ở thanh trên cùng</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Mục Bạn đã bị xóa khỏi thanh điều hướng. Hãy nhấn vào biểu tượng hồ sơ ở thanh trên cùng để mở mục này</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Xóa mục Bạn khỏi thanh điều hướng và hiển thị dưới dạng một biểu tượng ở thanh trên cùng</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Cuộn</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Tự động cuộn feed (phát/tạm dừng)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Trò chuyện</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (phím tắt)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Hoặc dán liên kết nguồn cấp dữ liệu tùy chỉnh</string>
@@ -682,7 +686,7 @@ Dữ liệu ứng dụng từ phiên bản mới hơn không hoạt động vớ
   <string name="morphe_filters_saved">Làm mới bảng tin để áp dụng các thay đổi</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">ví dụ: làm cho thanh dưới cùng trở nên trong suốt, dừng tự động phát video</string>
-  <string name="morphe_settings_assistant_offtopic_note">Tôi chỉ tìm thấy các cài đặt để tùy chỉnh và mod ứng dụng %1$s. Hãy thử nội dung như \"ẩn các bài viết được quảng cáo\" hoặc \"làm cho thanh công cụ trong suốt\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Tôi chỉ tìm thấy các cài đặt để tùy chỉnh và mod ứng dụng %s. Hãy thử nội dung như \"ẩn bài viết được quảng cáo\" hoặc \"làm cho thanh điều hướng trong suốt\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Mở trình chỉnh sửa: kéo các nút để sắp xếp lại, nhấn Xóa để ẩn một nút, sử dụng Thêm để mang trở lại Tìm kiếm, Chat, Tạo hoặc Hộp thư, hoặc thêm phím tắt cộng đồng. Khởi động lại Reddit sau khi lưu.</string>
   <string name="morphe_finer_text_size_ai_hint">Mở thanh trượt kích thước văn bản của Reddit với các bước chi tiết hơn từ 85% đến 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Chế độ tối</string>

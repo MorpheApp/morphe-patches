@@ -499,9 +499,6 @@ Second \"item\" text"</string>
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">ຖືກເປີດຊ້ຳຫຼາຍທີ່ສຸດ</string>
   <string name="morphe_seekbar_thumbnail_preview_title">ເປີດໃຊ້ຮູບຕົວຢ່າງຂອງ seekbar</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">ສະແດງຮູບຕົວຢ່າງຂອງວິດີໂອໃນຂະນະທີ່ລາກ seekbar</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">ເປີດໃຊ້ງານ seekbar ແບບລະອຽດ</string>
-  <string name="morphe_smooth_seekbar_summary">ແຖບຄວາມຄືບໜ້າຂອງ seekbar ຈະເຄື່ອນທີ່ຢ່າງຕໍ່ເນື່ອງໃນຂະນະທີ່ວິດີໂອກຳລັງຫຼິ້ນ, ແທນທີ່ຈະໂດດເທື່ອລະວິນາທີ</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">ເຂດ</string>
   <string name="morphe_swipe_seek_category_title">ການຊອກຫາ</string>
@@ -642,6 +639,13 @@ Second \"item\" text"</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">ສະແດງລາຍການຕິດຕາມໃນແຖບການນຳທາງ, ຖ້າ YouTube ຍ້າຍມັນໄປໄວ້ທີ່ແຖບດ້ານເທິງຂອງໜ້າຫຼັກ</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">ເຊື່ອງປຸ່ມໜ້າຫຼັກ</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">ເຊື່ອງປຸ່ມ ທ່ານ</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"ສິ່ງນີ້ຈະເຊື່ອງປຸ່ມ 'ທ່ານ', ເຊິ່ງໃຊ້ເພື່ອເຂົ້າເຖິງການຕັ້ງຄ່າ.
+
+ເພື່ອເຂົ້າເຖິງການຕັ້ງຄ່າ, ໃຫ້ເປີດໃຊ້ປຸ່ມການຕັ້ງຄ່າຜ່ານ:
+• ການນຳທາງ → ແຖບການນຳທາງ → ສະແດງປຸ່ມການຕັ້ງຄ່າ
+• ການນຳທາງ → ແຖບເຄື່ອງມື → ສະແດງປຸ່ມການຕັ້ງຄ່າ"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"ສິ່ງນີ້ຈະເຊື່ອງແຖບການນຳທາງທັງໝົດ, ລວມທັງແທັບ 'ທ່ານ'.
 
 ເພື່ອເຂົ້າເຖິງການຕັ້ງຄ່າ, ໃຫ້ເປີດປຸ່ມການຕັ້ງຄ່າຜ່ານ ການນຳທາງ → ແຖບເຄື່ອງມື → ສະແດງປຸ່ມການຕັ້ງຄ່າ"</string>
@@ -756,8 +760,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unknown_author">ຜູ້ແປທີ່ບໍ່ຮູ້ຈັກ</string>
   <string name="morphe_community_captions_verified">ຢືນຢັນແລ້ວ</string>
   <string name="morphe_community_captions_unverified">ບໍ່ໄດ້ຢືນຢັນ</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">ເລືອກແລ້ວ · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">ເລືອກແລ້ວ · %s</string>
   <string name="morphe_community_captions_no_video">ເປີດໃຊ້ຄຳບັນຍາຍຊຸມຊົນ ແລະ ເປີດວິດີໂອໃນເຄື່ອງຫຼິ້ນ</string>
   <string name="morphe_community_captions_no_tracks">ຍັງບໍ່ມີແທຣັກ NekoCap ທີ່ສາມາດໃຊ້ໄດ້. ກະລຸນາລໍຖ້າການຄົ້ນຫາ ແລະ ລອງໃໝ່ອີກຄັ້ງ.</string>
   <string name="morphe_community_captions_off">ປິດ NekoCap</string>
@@ -918,7 +922,7 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_timestamps_summary">ແຕ່ລະແຖວຂອງບົດບັນທຶກທີ່ຄັດລອກມາຈະເລີ່ມດ້ວຍເວລາຂອງມັນ</string>
   <string name="morphe_copy_transcript_chapters_title">ລວມເອົາບົດ</string>
   <string name="morphe_copy_transcript_chapters_summary">ບົດບັນທຶກທີ່ຄັດລອກມາຈະມີຫົວຂໍ້ຂອງແຕ່ລະບົດຢູ່ກ່ອນແຖວຂອງມັນ</string>
-  <string name="morphe_copy_transcript_chapter_number">ບົດທີ %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">ບົດທີ %s</string>
   <string name="morphe_copy_transcript_language_title">ພາສາ</string>
   <string name="morphe_copy_transcript_auto_generated">%s (ສ້າງຂຶ້ນໂດຍອັດຕະໂນມັດ)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1603,6 +1607,7 @@ Second \"item\" text"</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">ປິດການໃຊ້ງານການແຕະສອງຄັ້ງເພື່ອຖືກໃຈ</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">ປິດການປັດໄປທາງຂ້າງ</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">ປິດການປັດຂຶ້ນລົງ</string>
   <string name="morphe_hide_shorts_action_button_labels_title">ເຊື່ອງປ້າຍຊື່ປຸ່ມການເຮັດວຽກ</string>
   <string name="morphe_hide_shorts_ai_button_title">ເຊື່ອງປຸ່ມ AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">ເຊື່ອງປ້າຍກຳກັບ \'ພາກສຽງອັດຕະໂນມັດ\'</string>
@@ -1726,6 +1731,12 @@ Second \"item\" text"</string>
   <string name="morphe_niconico_comments_display_area_summary">ຄອມເມັ້ນຈະໃຊ້ພື້ນທີ່ຂອງເຄື່ອງຫຼິ້ນຫຼາຍປານໃດ ໂດຍນັບຈາກດ້ານເທິງ. ຄ່າທີ່ຕ່ຳກວ່າຈະເຮັດໃຫ້ສ່ວນລຸ່ມຂອງວິດີໂອວ່າງ</string>
   <string name="morphe_niconico_comments_ended_premieres_title">ສະແດງໃນ Premiere ທີ່ສິ້ນສຸດແລ້ວ</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">ການຫຼິ້ນຄືນຂອງແຊັດສຳລັບການເປີດຕົວພິເສດທີ່ສິ້ນສຸດລົງແລ້ວ</string>
+  <string name="morphe_niconico_comments_filter_title">ຕົວຕອງຄອມເມັ້ນ</string>
+  <string name="morphe_niconico_comments_filter_all">ທຸກຄອມເມັ້ນ</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">ສະໝີໂມຈິເທົ່ານັ້ນ</string>
+  <string name="morphe_niconico_comments_filter_text_only">ຂໍ້ຄວາມເທົ່ານັ້ນ</string>
+  <string name="morphe_niconico_comments_font_color_title">ສີຕົວອັກສອນຄອມເມັ້ນ</string>
+  <string name="morphe_niconico_comments_font_color_summary">ກຳນົດສີ hex ຂອງຄອມເມັ້ນທົ່ວໄປ</string>
   <string name="morphe_niconico_comments_font_size_title">ຂະໜາດຕົວອັກສອນຂອງຄຳຄິດເຫັນ</string>
   <string name="morphe_niconico_comments_font_size_summary">ຂະໜາດຕົວອັກສອນຂອງຄຳຄິດເຫັນ (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">ເຊື່ອງຄຳເຫັນທີ່ທັບຊ້ອນກັນ</string>
@@ -1757,6 +1768,9 @@ Second \"item\" text"</string>
   <string name="morphe_niconico_comments_timed_comments_summary">ສຳລັບວິດີໂອທີ່ບໍ່ມີແຊັດ, ຄຳເຫັນຍອດນິຍົມທີ່ມີເວລາ ເຊັ່ນ 1:23 ຈະຖືກສະແດງໃນເວລານັ້ນ</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">ສະແດງຄຳເຫັນຕາມເວລາພ້ອມກັບການສາຍຊ້ຳຂອງແຊັດ</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">ໃນການສາຍຊ້ຳຂອງການຖ່າຍທອດສົດ ແລະ ວິດີໂອ Premiere, ຄຳເຫັນຕາມເວລາຈະຖືກສະແດງພ້ອມກັບແຊັດ</string>
+  <string name="morphe_niconico_comments_translate_title">ແປຄອມເມັ້ນ</string>
+  <string name="morphe_niconico_comments_translate_summary">ແປຄຳຄິດເຫັນພາສາຕ່າງປະເທດກ່ອນທີ່ຈະສະແດງພວກມັນເທິງໜ້າຈໍ</string>
+  <string name="morphe_niconico_comments_translation_title">ການແປ</string>
   <string name="morphe_niconico_comments_travel_duration_title">ໄລຍະເວລາໃນການເຄື່ອນທີ່</string>
   <string name="morphe_niconico_comments_travel_duration_summary">ຈຳນວນວິນາທີທີ່ຄຳຄິດເຫັນໃຊ້ໃນການເລື່ອນຜ່ານໜ້າຈໍ. ຄ່າທີ່ຕ່ຳກວ່າຈະເຄື່ອນທີ່ໄວຂຶ້ນ</string>
   <string name="morphe_niconico_comments_video_types_title">ປະເພດວິດີໂອ</string>
@@ -2124,7 +2138,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_history_limit_title">ຂີດຈຳກັດປະຫວັດ Ghost ໃນເຄື່ອງ</string>
   <string name="morphe_ghost_play_history_limit_summary">ຈຳນວນວິດີໂອສູງສຸດທີ່ເກັບໄວ້ໃນອຸປະກອນ (ລາຍການທີ່ເກົ່າທີ່ສຸດຈະຖືກລຶບອອກໂດຍອັດຕະໂນມັດ)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">ບັນທຶກວິດີໂອ %1$s · %2$s ແລ້ວ (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · ບໍ່ມີວິດີໂອທີ່ຖືກບັນທຶກ</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · ບໍ່ມີວິດີໂອທີ່ບັນທຶກໄວ້</string>
   <string name="morphe_ghost_play_history_limit_100">100 ວິດີໂອ</string>
   <string name="morphe_ghost_play_history_limit_500">ວິດີໂອ 500 ລາຍການ</string>
   <string name="morphe_ghost_play_history_limit_2000">ວິດີໂອ 2,000 ລາຍການ</string>

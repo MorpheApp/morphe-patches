@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Peida</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Uuenduste voo automaatne kerimine</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Uuenduste voogudel kuvatakse esitusnupp, mis kerib voogu aeglaselt. Voogu puudutamine peatab kerimise</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Uuenduste voogudes kuvatakse esitusnupp, mis kerib voogu aeglaselt. Kui navigatsiooninupud on peidetud, kuvatakse nupp telefonides navigatsiooniribas. Voogu puudutades peatub kerimine</string>
   <string name="morphe_feed_auto_scroll_summary_off">Uuenduste voogudel ei kuvata esitusnuppu</string>
   <string name="morphe_feed_auto_scroll_speed_title">Automaatse kerimise kiirus</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Aeglane</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Kiire</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Väga kiire</string>
   <string name="morphe_feed_auto_scroll_start">Alusta autoskrollimist</string>
-  <string name="morphe_feed_auto_scroll_stop">Lõpeta autoskrollimine</string>
+  <string name="morphe_feed_auto_scroll_pause">Peata automaatne kerimine</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Voo kerimine</string>
   <string name="morphe_snap_feed_scroll_summary_on">Iga kiire liigutus liigutab ekraani järgmise või eelmise postituse algusesse. Aeglane lohistamine kerib nagu tavaliselt</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Vastused (ülemised kommentaarid jäävad avatud)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Vastused vastustele (otseedised vastused jäävad avatud)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Peida kasutajate avatārid kommentaarides</string>
+  <string name="morphe_hide_comment_avatars_summary">Peidab avatāri kommentaarite autorite nimede kõrvalt</string>
   <string name="morphe_hide_comment_community_badges_title">Peida kogukonna märki kommentaarides</string>
   <string name="morphe_hide_comment_community_badges_summary">Peidab kommentaaride autorite nimede kõrval oleva kogukonna saavutuse märgi</string>
   <string name="morphe_hide_comment_user_flairs_title">Peida kasutajate märgiseid kommentaarides</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Profiilinupp ülaribas</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Jaotist \"Sina\" on eemaldatud navigeerimisribalt. Selle avamiseks puudutage ülariba profiilikooni</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Eemaldab jaotise \"Sina\" navigeerimisribalt ja kuvab selle ikoonina ülaribas</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Kerimine</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Voo automaatne kerimine (esita/peata)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Vestlus</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Vestlus (otsetee)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Või kleepige kohandatud uudisvoogu-link</string>
@@ -378,10 +382,10 @@ Second \"item\" text"</string>
   <string name="morphe_disable_post_detail_swipe_title">Keela postituse detailide pühkimine</string>
   <string name="morphe_disable_post_detail_swipe_summary">Postituses külgidele pühkimine ei ava enam järgmist või eelmist postitust</string>
   <!-- layout.posttext.showPostTextInFeedPatch -->
-  <string name="morphe_show_post_text_in_feed_title">Kuva postituse tekst voodus</string>
-  <string name="morphe_show_post_text_in_feed_summary">Kuvab pildi-, galerii- ja videopostituste teksti meedia all voodes</string>
-  <string name="morphe_post_text_in_feed_max_lines_title">Postituse tekstiradad</string>
-  <string name="morphe_post_text_in_feed_max_lines_summary">Maksimaalne postituse tekstiradade arv, mida kuvatakse meedia all</string>
+  <string name="morphe_show_post_text_in_feed_title">Kuva postituse tekst voogus</string>
+  <string name="morphe_show_post_text_in_feed_summary">Kuvab pildi-, galerii- ja videopostituste teksti meedia all voogudes</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Postituse tekstirida</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Maksimaalne postituse tekstiride arv, mida kuvatakse meedia all</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Otsi peidetud profiile</string>
   <string name="morphe_search_hidden_profiles_summary">Võimaldab profiiliotsingul leida postitused neilt profiilidelt, kes peidavad oma postitusi või kommentaare</string>
@@ -682,7 +686,7 @@ Vanema versiooni kasutamiseks peate Reddit'i &lt;b&gt;desinstalleerima&lt;/b&gt;
   <string name="morphe_filters_saved">Muudatuste rakendamiseks värskendage voogu</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">nt. muuda alumine riba läbipaistvaks, keela videote automaatne esitamine</string>
-  <string name="morphe_settings_assistant_offtopic_note">Leian ainult seadeid %1$s rakenduse kohandamiseks ja modifitsemiseks. Proovige midagi nagu \"peita reklaamipostitused\" või \"tee riba läbipaistv\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Leian ainult seadeid %s rakenduse kohandamiseks ja modifitsemiseks. Proovige midagi nagu \"peita reklaamipostitused\" või \"tee riba läbipaistv\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Avab redaktori: lohista nuppe, et muuta järjekorda, puuduta \"Eemalda\", et peita üks neist, kasuta \"Lisa\", et tuua tagasi Otsing, Chat, Loomine või Postituse kast, või lisa kogukonna otsetee. Taaskäivita Reddit pärast salvestamist.</string>
   <string name="morphe_finer_text_size_ai_hint">Avab Redditi teksti suuruse liugutaja täpsamate sammudega vahemikus 85% kuni 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Tume režiim</string>

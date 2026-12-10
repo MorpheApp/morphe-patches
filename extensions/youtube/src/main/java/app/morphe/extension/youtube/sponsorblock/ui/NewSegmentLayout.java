@@ -188,7 +188,7 @@ public final class NewSegmentLayout extends FrameLayout {
             if (parent != null && parent.getWidth() > 0 && parent.getHeight() > 0) {
                 final long saved = Settings.SB_NEW_SEGMENT_PANEL_POSITION.get();
                 // Position is packed as two 32-bit float bit patterns: X fraction in the upper
-                // 32 bits, Y fraction in the lower 32 bits. Default 0L → (0f, 0f) → no translation.
+                // 32 bits, Y fraction in the lower 32 bits. Default 0L -> (0f, 0f) -> no translation.
                 setTranslationX(Float.intBitsToFloat((int) (saved >> 32)) * parent.getWidth());
                 setTranslationY(Float.intBitsToFloat((int) saved) * parent.getHeight());
                 clampTranslationToBounds();

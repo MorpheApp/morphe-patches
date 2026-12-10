@@ -156,7 +156,7 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
      * Thanks to {@link #getItemViewType(int)} and {@link #getViewTypeCount()}, ListView knows
      * how many different row types exist and keeps a separate "recycling pool" for each.
      * That means convertView passed here is ALWAYS of the correct type for this position.
-     * So only need to check if (view == null), and if so – inflate a new layout and create the proper ViewHolder.
+     * So only need to check if (view == null), and if so - inflate a new layout and create the proper ViewHolder.
      */
     protected View createPreferenceView(BaseSearchResultItem item, View convertView,
                                         BaseSearchResultItem.ViewType viewType, ViewGroup parent) {

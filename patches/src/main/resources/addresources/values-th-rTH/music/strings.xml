@@ -241,20 +241,21 @@ Second \"item\" text"</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">หยุดชั่วคราวเมื่อปิดเสียง</string>
   <string name="morphe_music_pause_when_muted_summary">หยุดการเล่นเมื่อปิดเสียงระบบ และเล่นต่อเมื่อเพิ่มระดับเสียง</string>
-  <!-- interaction.sonos.sonosCastPatch -->
-  <string name="morphe_music_sonos_cast_title">Sonos Cast</string>
-  <string name="morphe_music_sonos_cast_summary">ปุ่มแคสต์ยังสามารถสตรีมไปยัง Sonos และลำโพง UPnP อื่นๆ ในเครือข่าย Wi-Fi ของคุณได้ด้วย</string>
-  <string name="morphe_music_sonos_cast_sheet_title">เชื่อมต่อกับอุปกรณ์</string>
-  <string name="morphe_music_sonos_cast_searching">กำลังค้นหาลำโพงในเครือข่าย Wi-Fi ของคุณ…</string>
-  <string name="morphe_music_sonos_cast_choose_speaker">เลือกลำโพงในเครือข่าย Wi-Fi ของคุณ</string>
-  <string name="morphe_music_sonos_cast_casting_to">กำลังแคสต์ไปยัง %s</string>
-  <string name="morphe_music_sonos_cast_connected">เชื่อมต่อแล้ว</string>
-  <string name="morphe_music_sonos_cast_disconnect">ยกเลิกการเชื่อมต่อ</string>
-  <string name="morphe_music_sonos_cast_speakers_header">ลำโพงบน Wi-Fi</string>
-  <string name="morphe_music_sonos_cast_active">ใช้งานอยู่</string>
-  <string name="morphe_music_sonos_cast_google_cast">Google Cast</string>
-  <string name="morphe_music_sonos_cast_google_cast_summary">อุปกรณ์ Chromecast, Nest และ Google TV</string>
-  <string name="morphe_music_sonos_cast_connection_failed">ไม่สามารถเชื่อมต่อกับ %s ได้</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">การแคสต์</string>
+  <string name="morphe_music_casting_summary">ปุ่มแคสต์ยังสามารถแคสต์ไปยังอุปกรณ์ Cast แบบไม่มีโฆษณา และสตรีมไปยัง Sonos รวมถึงลำโพง UPnP อื่นๆ ในเครือข่าย Wi-Fi ของคุณได้ด้วย</string>
+  <string name="morphe_music_casting_sheet_title">เชื่อมต่อกับอุปกรณ์</string>
+  <string name="morphe_music_casting_searching">กำลังค้นหาลำโพงในเครือข่าย Wi-Fi ของคุณ…</string>
+  <string name="morphe_music_casting_choose_speaker">เลือกลำโพงในเครือข่าย Wi-Fi ของคุณ</string>
+  <string name="morphe_music_casting_to">กำลังแคสต์ไปยัง %s</string>
+  <string name="morphe_music_casting_connected">เชื่อมต่อแล้ว</string>
+  <string name="morphe_music_casting_disconnect">ยกเลิกการเชื่อมต่อ</string>
+  <string name="morphe_music_casting_speakers_header">ลำโพงบน Wi-Fi</string>
+  <string name="morphe_music_casting_active">ใช้งานอยู่</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">อุปกรณ์ Chromecast, Nest และ Google TV</string>
+  <string name="morphe_music_casting_cast_device">อุปกรณ์แคสต์, ไม่มีโฆษณา</string>
+  <string name="morphe_music_casting_connection_failed">ไม่สามารถเชื่อมต่อกับ %s ได้</string>
   <!-- video.speed.playbackSpeedPatch -->
   <string name="morphe_music_playback_speed_title">ความเร็วในการเล่น</string>
   <string name="morphe_music_playback_speed_summary">ความเร็วที่ใช้สำหรับทุกแทร็ก ที่ 100% จะใช้ความเร็วของแอป เช่น ความเร็วในการเล่นพอดแคสต์</string>
@@ -611,7 +612,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;แสดงวิดีโอ Canvas แบบวนลูปเป็นพื้นหลังของเครื่องเล่น ใช้โทเค็น Spotify ของคุณ เช่นเดียวกับเนื้อเพลงของ Spotify&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;แสดงภาพหน้าปกอัลบั้มแบบเคลื่อนไหวทับบนภาพหน้าปกของเครื่องเล่น&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;แสดงวิดีโอช็อตแบบวนลูปเป็นพื้นหลังของเครื่องเล่น ไม่จำเป็นต้องมีบัญชี แต่ Yandex Music ไม่พร้อมใช้งานในทุกประเทศ&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferred artwork&lt;/b&gt;&lt;br&gt;หากเปิดใช้งานมากกว่าหนึ่งรายการ จะใช้ภาพหน้าปกที่ต้องการเมื่อเพลงนั้นมีภาพหน้าปกดังกล่าว จะไม่แสดงภาพหน้าปกแบบเคลื่อนไหวในขณะที่เครื่องเล่นกำลังแสดงวิดีโอ&lt;br&gt;&lt;br&gt;&lt;b&gt;ข้อสงวนสิทธิ์&lt;/b&gt;&lt;br&gt;Spotify Canvas ใช้ Spotify API ที่ไม่เป็นทางการด้วยบัญชี Spotify ของคุณ โปรดใช้งานด้วยความระมัดระวัง</string>
+  <string name="morphe_music_glass_action_buttons_title">ปุ่มดำเนินการแบบกระจก</string>
+  <string name="morphe_music_glass_action_buttons_summary">แสดงปุ่มดำเนินการของผู้เล่น เช่น ถูกใจและแชร์ ในสไตล์กระจก เพื่อให้สามารถอ่านได้ชัดเจนเมื่ออยู่บนภาพอาร์ตเวิร์กที่มีการเคลื่อนไหว</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;แสดงวิดีโอ Canvas แบบวนซ้ำเป็นพื้นหลังของผู้เล่น โดยใช้โทเค็น Spotify ของคุณ เช่นเดียวกับเนื้อเพลงของ Spotify&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;แสดงภาพอาร์ตเวิร์กอัลบั้มแบบเคลื่อนไหวซ้อนทับบนอาร์ตเวิร์กของผู้เล่น&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;แสดงช็อตวิดีโอแบบวนซ้ำเป็นพื้นหลังของผู้เล่น ไม่จำเป็นต้องมีบัญชีผู้ใช้ แต่ Yandex Music อาจไม่มีให้บริการในบางประเทศ&lt;br&gt;&lt;br&gt;&lt;b&gt;อาร์ตเวิร์กที่ต้องการ&lt;/b&gt;&lt;br&gt;หากเปิดใช้งานมากกว่าหนึ่งรายการ จะใช้อาร์ตเวิร์กที่ต้องการเมื่อเพลงนั้นมีภาพดังกล่าว โดยจะไม่แสดงอาร์ตเวิร์กเคลื่อนไหวในขณะที่ผู้เล่นแสดงวิดีโอ&lt;br&gt;&lt;br&gt;&lt;b&gt;ปุ่มดำเนินการแบบกระจก&lt;/b&gt;&lt;br&gt;วาดปุ่มดำเนินการของผู้เล่น เช่น ถูกใจและแชร์ ให้เป็นรูปแคปซูลกระจก ใช้งานได้ทั้งแบบที่มีและไม่มีอาร์ตเวิร์กเคลื่อนไหว&lt;br&gt;&lt;br&gt;&lt;b&gt;ข้อสงวนสิทธิ์&lt;/b&gt;&lt;br&gt;Spotify Canvas ใช้ API ที่ไม่เป็นทางการของ Spotify ร่วมกับบัญชี Spotify ของคุณ โปรดใช้งานด้วยความระมัดระวัง</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">ไม่มีเนื้อเพลงสำหรับไฟล์ในอุปกรณ์นี้</string>
   <string name="morphe_music_lyrics_enabled_title">ใช้เนื้อเพลงของบุคคลที่สาม</string>
@@ -869,7 +872,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_story_loading">กำลังสร้างสตอรี่…</string>
   <string name="morphe_music_lyrics_share_story_failed">ไม่สามารถสร้างสตอรี่ได้</string>
   <string name="morphe_music_lyrics_story_source_lyrics">จินตภาพของเนื้อเพลง</string>
-  <string name="morphe_music_lyrics_share_source_line">สร้างจาก %1$s</string>
+  <string name="morphe_music_lyrics_share_source_line">สร้างจาก %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">สร้างโดย AI</string>
   <string name="morphe_music_lyrics_share_custom_color">สีแบบกำหนดเอง</string>
   <string name="morphe_music_lyrics_share_text_color">สีข้อความเนื้อเพลง</string>
@@ -946,7 +949,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_panel_bg_photo_applied">บันทึกรูปภาพพื้นหลังเนื้อเพลงที่กำหนดเองแล้ว</string>
   <string name="morphe_music_lyrics_appearance_separate_title">แยกแผงควบคุมและเต็มหน้าจอ</string>
   <string name="morphe_music_lyrics_bg_separate_summary">ใช้สไตล์พื้นหลังที่แตกต่างกันสำหรับแผงเนื้อเพลงและแบบเต็มหน้าจอ</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">ใช้สีข้อความที่แตกต่างกันสำหรับแผงเนื้อเพลงและแบบเต็มหน้าจอ</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">ใช้ขนาดข้อความและสีที่แตกต่างกันสำหรับแผงเนื้อเพลงและโหมดเต็มหน้าจอ</string>
   <string name="morphe_music_lyrics_surface_panel">แผงควบคุม</string>
   <string name="morphe_music_lyrics_surface_fullscreen">เต็มหน้าจอ</string>
   <string name="morphe_music_lyrics_surface_pair_summary">แผงควบคุม: %1$s · เต็มหน้าจอ: %2$s</string>
@@ -955,8 +958,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic_static">ไดนามิก (แบบคงที่)</string>
   <string name="morphe_music_lyrics_panel_bg_off">ปิด (ค่าเริ่มต้นของแอป)</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both">เต็มหน้าจอ &amp; แผงควบคุม</string>
-  <string name="morphe_music_lyrics_text_color_title">สีข้อความเนื้อเพลง</string>
-  <string name="morphe_music_lyrics_text_color_summary">ปรับแต่งสีข้อความเนื้อเพลงสำหรับแผงควบคุมและแบบเต็มหน้าจอ</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">สีข้อความ</string>
   <string name="morphe_music_lyrics_text_color_auto">สีของอัลบั้ม</string>
   <string name="morphe_music_lyrics_text_color_preset_1">สีอำพัน</string>
@@ -966,28 +967,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_5">สีลาเวนเดอร์</string>
   <string name="morphe_music_lyrics_text_color_preset_6">สีขาววอร์มไวท์</string>
   <string name="morphe_music_lyrics_text_color_preset_7">สีดำ</string>
+  <string name="morphe_music_lyrics_duet_palette">แก้ไขสีสำหรับการร้องคู่</string>
   <string name="morphe_music_lyrics_duet_colors_title">สีเสียงร้องสำหรับการร้องคู่</string>
-  <string name="morphe_music_lyrics_duet_colors_summary">กำหนดรหัสสีให้นักร้องในเพลงร้องคู่ (บรรทัด v1, v2, v3+ และร้องร่วมกัน)</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_title">กำหนดรหัสสีให้นักร้องเพลงร้องคู่</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_summary">ใช้เฉพาะเมื่อเพลงมีนักร้องหลายคนเท่านั้น เพื่อให้เพลงร้องเดี่ยวยังคงใช้สีปกติ</string>
-  <string name="morphe_music_lyrics_duet_off">ปิด</string>
-  <string name="morphe_music_lyrics_duet_on">เปิด</string>
-  <string name="morphe_music_lyrics_duet_role_label">นักร้อง</string>
-  <string name="morphe_music_lyrics_duet_color_label">สี</string>
-  <string name="morphe_music_lyrics_duet_role_v1">นักร้อง 1 (v1)</string>
-  <string name="morphe_music_lyrics_duet_role_v2">นักร้อง 2 (v2)</string>
-  <string name="morphe_music_lyrics_duet_role_v3">นักร้อง 3+ (v3+)</string>
-  <string name="morphe_music_lyrics_duet_role_group">ร้องร่วมกัน (v1000)</string>
-  <string name="morphe_music_lyrics_duet_preview_v1">นักร้องคนแรกในเสียงร้องนำ</string>
-  <string name="morphe_music_lyrics_duet_preview_v2">นักร้องคนที่สองร้องตอบ</string>
-  <string name="morphe_music_lyrics_duet_preview_v3">ไลน์ประสานของนักร้องคนที่สาม</string>
-  <string name="morphe_music_lyrics_duet_preview_group">ทุกคนร้องพร้อมกัน</string>
-  <string name="morphe_music_lyrics_duet_swap">สลับสีนักร้องเพลงคู่</string>
-  <string name="morphe_music_lyrics_duet_swapped">สลับสีนักร้องคนที่ 1 และคนที่ 2 แล้ว</string>
-  <string name="morphe_music_lyrics_duet_restored">คืนค่าลำดับนักร้องเริ่มต้น</string>
   <string name="morphe_music_lyrics_preview_line_active">บรรทัดเนื้อเพลงปัจจุบัน</string>
   <string name="morphe_music_lyrics_preview_line_translation">บรรทัดที่แปลหรือบรรทัดรอง</string>
   <string name="morphe_music_lyrics_preview_line_next">บรรทัดเนื้อเพลงถัดไป</string>
+  <string name="morphe_music_lyrics_preview_line_background">เสียงร้องประสาน</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">บรรทัดแปลพื้นหลังหรือบรรทัดรอง</string>
   <string name="morphe_music_lyrics_mediasession_title">แสดงเนื้อเพลง MediaSession บนหน้าจอล็อก</string>
   <string name="morphe_music_lyrics_mediasession_summary">แสดงบรรทัดปัจจุบันบนหน้าจอล็อก, Android Auto และ Bluetooth</string>
   <string name="morphe_music_lyrics_miniplayer_title">แสดงเนื้อเพลงในมินิเพลเยอร์</string>
@@ -1031,6 +1017,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_title">การชดเชยเวลาของมินิเพลเยอร์และ MediaSession</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">ปรับเวลาแสดงบรรทัดถัดไปในมินิเพลเยอร์และ MediaSession ใช้ค่าติดลบหากบรรทัดแสดงขึ้นช้าเกินไป เช่น บนหน้าจอล็อก</string>
   <string name="morphe_settings_music_lyrics_metadata_title">ตัวกรอง</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">ใช้ตัวกรองความคล้ายคลึง LiteRT-LM</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">ลบบรรทัดและการตกแต่งชื่อเรื่องที่ตรงกับตัวกรองที่คุณบันทึกไว้ โดยใช้โมเดล embedding บนอุปกรณ์ที่ดาวน์โหลดมา วิสามานยนามและคำหยุดจะช่วยปกป้องข้อความเท่านั้น จำเป็นต้องมีโมเดลการค้นหา AI และไม่สามารถเปิดใช้งานได้จนกว่าจะดาวน์โหลดเสร็จสิ้น</string>
   <string name="morphe_music_lyrics_custom_regex_title">รีเจ็กซ์ของเมทาดาตา</string>
   <string name="morphe_music_lyrics_custom_regex_summary">นิพจน์ปกติที่ใช้กับชื่อเพลง ศิลปิน และอัลบั้มก่อนค้นหาเนื้อเพลง และใช้เมื่อให้คะแนนว่าชื่อสองชื่อตรงกันหรือไม่ เว้นว่างไว้เพื่อปิดใช้งานทั้งสองอย่าง ค่าเริ่มต้นจะลบคำที่ไม่จำเป็นทั่วไป เช่น \"Official Video\", \"Remaster\", \"【插曲】\" และ \"- Topic\"</string>
   <string name="morphe_music_lyrics_text_filter_title">นิพจน์ทั่วไปสำหรับกรองเนื้อเพลง</string>
@@ -1043,8 +1031,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">ลบจุดทศนิยม จุลภาค ทวิภาค และอัฒภาคที่ท้ายบรรทัดของเนื้อเพลง โดยจะยังคงเครื่องหมายคำถาม เครื่องหมายตกใจ จุดไข่ปลา อัญประกาศ และวงเล็บไว้</string>
   <string name="morphe_music_lyrics_han_form_title">การแปลงรูปแบบอักษรจีน</string>
   <string name="morphe_music_lyrics_han_form_summary">เมื่อเปิดใช้งาน จะทำตามภาษาเป้าหมายของการแปลเพื่อแปลงเนื้อเพลงระหว่างตัวย่อและตัวเต็ม</string>
-  <string name="morphe_music_lyrics_text_size_title">ขนาดข้อความ</string>
-  <string name="morphe_music_lyrics_text_size_summary">ขนาดของข้อความเนื้อเพลง</string>
+  <string name="morphe_music_lyrics_text_size_title">ขนาดและสีของข้อความ</string>
+  <string name="morphe_music_lyrics_text_size_summary">ขนาดและสีของข้อความเนื้อเพลง</string>
+  <string name="morphe_music_lyrics_text_size_section_label">ขนาดข้อความ</string>
   <string name="morphe_music_lyrics_offset_ms_title">ออฟเซ็ตเวลาโดยรวม</string>
   <string name="morphe_music_lyrics_offset_ms_summary">เนื้อเพลงแบบซิงก์จะติดตามการเล่น หากคลาดเคลื่อน ให้ปรับค่าชดเชยเวลา เลื่อนเนื้อเพลงแบบซิงก์ไปข้างหน้าหรือข้างหลัง ใช้ค่าเป็นบวกหากเนื้อเพลงเร็วกว่าเพลง</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"ปัดแนวนอนเพื่อตั้งค่าการชดเชยชั่วคราว
@@ -1128,11 +1117,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">ตัวสำรอง: {task}, {language}, {title}, {artist}, {count}, {lines}. ส่วนที่ไม่รู้จักจะคงไว้ตามที่พิมพ์</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">บันทึกการตั้งค่าแล้ว แต่ยังไม่สามารถใช้งาน AI endpoint ได้</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">บันทึกการตั้งค่าแล้ว</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">บันทึกไปยังช่อง %1$s แล้ว</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">บันทึกไปยังช่อง %s แล้ว</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">รีเซ็ตการตั้งค่าเป็นค่าเริ่มต้นแล้ว</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">URL ฐานต้องเริ่มต้นด้วย http:// หรือ https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">การตั้งค่าไม่ครบถ้วนหรือถูกปฏิเสธโดยผู้ให้บริการ</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">กำลังตรวจสอบการเชื่อมต่อ…</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">ไม่ได้ติดตั้ง Gemini Nano หรือไม่พร้อมใช้งานในอุปกรณ์นี้</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: เชื่อมต่อแล้ว! (%2$s)</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">การเชื่อมต่อล้มเหลว: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">ทดสอบการเชื่อมต่อ</string>
@@ -1218,7 +1208,7 @@ Second \"item\" text"</string>
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">การควบคุมระดับความดังอัจฉริยะ</string>
   <string name="morphe_music_smart_loudness_ai_hint">ปรับระดับเสียงของแทร็กให้สมดุลระหว่างเพลงที่เบาและดังจากเมนูเครื่องเล่น</string>
-  <string name="morphe_music_smart_loudness_summary">เพิ่มการควบคุมระดับความดังอัจฉริยะในเมนูเครื่องเล่นเพื่อเปลี่ยนเป้าหมายความดัง จะไม่มีผลขณะสตรีมไปยังลำโพง Sonos หรือเมื่อปิดการปรับระดับความดังให้เท่ากัน</string>
+  <string name="morphe_music_smart_loudness_summary">เพิ่มการควบคุมระดับความดังอัจฉริยะในเมนูเครื่องเล่นเพื่อเปลี่ยนเป้าหมายระดับความดัง จะไม่มีผลขณะสตรีมไปยังลำโพงหรือเมื่อปิดการปรับระดับความดังให้เท่ากัน</string>
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">เป้าหมายความดัง</string>

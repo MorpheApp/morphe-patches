@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Slėpti</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Terapios automatinis ritinimas</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Terapioje rodomas grodamo mygtukas, kuris lėtai ritina terapiją. Palietus terapiją, ritinimas sustoja</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Srautuose rodomas grovomio mygtukas, kuris lėtai slanksto srautą. Įjungus „Slėpti navigacijos mygtukus“, telefonuose mygtukas rodomas navigacijos juostoje. Bakstelėjus srautą, slankstymas sustopstoma</string>
   <string name="morphe_feed_auto_scroll_summary_off">Terapijose nerodomas grodamo mygtukas</string>
   <string name="morphe_feed_auto_scroll_speed_title">Automatinio ritinimo greitis</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Lėtai</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Greitai</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Labai greitai</string>
   <string name="morphe_feed_auto_scroll_start">Pradėti automatinį ritinimą</string>
-  <string name="morphe_feed_auto_scroll_stop">Stop automatinį ritinimą</string>
+  <string name="morphe_feed_auto_scroll_pause">Sustabdyti automatinį slankstymą</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Tientumų srauto scrolls</string>
   <string name="morphe_snap_feed_scroll_summary_on">Kiekvienas potrykis slypia į kitos arba ankstesnės įrašo viršų. Lėtas vilkimas scrolls įprastai</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Atsakymai (pagrindiniai komentarai lieka išskleisti)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Atsakymai į atsakymus (tiesioginiai atsakymai lieka išskleisti)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Slėpti vartotojų avatarus komentaruose</string>
+  <string name="morphe_hide_comment_avatars_summary">Slėpia avatarą šalia komentarų autorių vardų</string>
   <string name="morphe_hide_comment_community_badges_title">Slėpti bendruomenės ženkelius komentaruose</string>
   <string name="morphe_hide_comment_community_badges_summary">Slėpia bendruomenės pasiekimo ženklą šalia komentarų autorių vardų</string>
   <string name="morphe_hide_comment_user_flairs_title">Slėpti vartotojų žymas komentaruose</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Profilio mygtukas viršutinėje juostoje</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Skirtukas „Jūsų“ pašalintas iš naršymo juostos. Norėdami jį atidaryti, bakstelėkite profilio piktogramą viršutinėje juostoje</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Pašalina skirtuką „Jūsų“ iš naršymo juostos ir rodo jį kaip piktogramą viršutinėje juostoje</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Scrollinti</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Srauto automatinis scrollinimas (leisti/sustabdyti)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Susirašinėjimai</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Chatas (trumpinis)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Arba įklijuokite렇 custom feed nuorodą</string>
@@ -682,7 +686,7 @@ Norėdami naudoti senesnę versiją, turite &lt;b&gt;pašalinti&lt;/b&gt; „Red
   <string name="morphe_filters_saved">Atnaujinkite naujienų srautą, kad pritaikytumėte pakeitimus</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">pvz., padarykite apatinę juostą skaidrią, sustabdykite vaizdo įrašų automatinį paleidimą</string>
-  <string name="morphe_settings_assistant_offtopic_note">Randu tik nustatymus, leidžiančius pritaikyti ir modifikuoti %1$s programėlę. Pabandykite įvesti ką nors panašaus į \"slėpti reklamuojamus įrašus\" arba \"padaryti juostą skaidrią\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Randu tik nustatymus, kaip pritaikyti ir modifikuoti programėlę %s. Pabandykite įvesti ką nors panašaus į \"hide promoted posts\" arba \"make the bar see-through\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Atidaro redaktorius: vilkite mygtukus, kad pakeistumėte tvarką, bakstelėkite „Pašalinti“, kad paslėptumėte vieną, naudokite „Pridėti“, kad grąžintumėte Paiešką, Chat\'ą, Kūrimą arba Inboksą, arba pridėkite bendruomenės shortcut\'ą. Išsaugojus, perkraukite „Reddit“.</string>
   <string name="morphe_finer_text_size_ai_hint">Atidaro „Reddit“ teksto dydžio slaidikliumą su tikslesniais žingsniais nuo 85 % iki 200 %.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Tamsus režimas</string>

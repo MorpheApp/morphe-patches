@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">लपावा</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">फीड ऑटो-स्क्रोल</string>
-  <string name="morphe_feed_auto_scroll_summary_on">फीड्समध्ये एक प्ले बटण दिसते जे हळूहळू फीड स्क्रोल करते. फीडला स्पर्श केल्यास स्क्रोलिंग थांबते</string>
+  <string name="morphe_feed_auto_scroll_summary_on">फीड्समध्ये प्ले बटण दिसते जे फीड हळूहळू स्क्रोल करते. \'Hide navigation buttons\' सेटिंगसह, फोनमध्ये हे बटण नेव्हिगेशन बारमध्ये दिसते. फीडला स्पर्श केल्यास स्क्रोलिंग थांबते</string>
   <string name="morphe_feed_auto_scroll_summary_off">फीड्समध्ये प्ले बटण दिसत नाही</string>
   <string name="morphe_feed_auto_scroll_speed_title">ऑटो-स्क्रोल गती</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">हळू</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">वेगवान</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">खूप वेगवान</string>
   <string name="morphe_feed_auto_scroll_start">ऑटो-स्क्रोल सुरू करा</string>
-  <string name="morphe_feed_auto_scroll_stop">ऑटो-स्क्रोल थांबवा</string>
+  <string name="morphe_feed_auto_scroll_pause">ऑटो-स्क्रोल थांबवा</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">स्नॅप फीड स्क्रोलिंग</string>
   <string name="morphe_snap_feed_scroll_summary_on">प्रत्येक फ्लिक पुढील किंवा मागील पोस्टच्या वरच्या भागापर्यंत सरकते. हळुवारपणे ओढल्यास नेहमीप्रमाणे स्क्रोल होते</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">रिप्लाय (टॉप कमेंट्स उघडे राहतात)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">रिप्लायचे रिप्लाय (थेट रिप्लाय उघडे राहतात)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">कमेंट्समधील वापरकर्त्यांचे अवतार लपवा</string>
+  <string name="morphe_hide_comment_avatars_summary">कमेंट लेखकांच्या नावांच्या बाजूला असलेला अवतार लपवतो</string>
   <string name="morphe_hide_comment_community_badges_title">कमेंट्समधील कम्युनिटी बॅजेस लपवा</string>
   <string name="morphe_hide_comment_community_badges_summary">कमेंट लेखकांच्या नावापुढील कम्युनिटी अचिव्हमेंट बॅज लपवते</string>
   <string name="morphe_hide_comment_user_flairs_title">कमेंट्समधील युझर फ्लेअर्स लपवा</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">टॉप बारमधील प्रोफाइल बटण</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">\'तुम्ही\' नेव्हिगेशन बारमधून रिमूव्ह केले आहे. ते उघडण्यासाठी टॉप बारमधील प्रोफाइल आयकॉनवर टॅप करा</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">नेव्हिगेशन बारमधून \'तुम्ही\' रिमूव्ह करते आणि टॉप बारमध्ये आयकॉन म्हणून दर्शवते</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">स्क्रोल</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">फीड ऑटो-स्क्रोल (प्ले/पॉज)</string>
   <string name="morphe_navigation_bar_shortcut_chat">चॅट</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">चॅट (शॉर्टकट)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">किंवा कस्टम फीड लिंक पेस्ट करा</string>
@@ -682,7 +686,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">बदल लागू करण्यासाठी फीड रिफ्रेश करा</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">उदा. खालचा बार पारदर्शक करा, व्हिडिओ ऑटोप्ले होणे थांबवा</string>
-  <string name="morphe_settings_assistant_offtopic_note">मला फक्त %1$s ॲप कस्टमाइझ आणि मॉड करण्यासाठीची सेटिंग्ज सापडतात. \"प्रमोटेड पोस्ट्स लपवा\" किंवा \"बार पारदर्शक करा\" यांसारखे काहीतरी शोधून पहा.</string>
+  <string name="morphe_settings_assistant_offtopic_note">मला फक्त %s ॲप कस्टमाइझ आणि मॉड करण्यासाठी सेटिंग्ज सापडतात. \"प्रमोट केलेल्या पोस्ट लपवा\" किंवा \"बार पारदर्शक करा\" यासारखे काहीतरी वापरून पहा.</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">एडीटर उघडतो: बटणे रीऑर्डर करण्यासाठी ड्रॅग करा, एक लपवण्यासाठी \'Remove\' वर टॅप करा, Search, Chat, Create किंवा Inbox परत आणण्यासाठी \'Add\' वापरा, किंवा कम्युनिटी शॉर्टकट जोडा. सेव्ह केल्यानंतर Reddit रीस्टार्ट करा.</string>
   <string name="morphe_finer_text_size_ai_hint">८५% ते २००% पर्यंतच्या अधिक सूक्ष्म स्टेप्ससह Reddit चा टेक्स्ट साईझ स्लाइडर उघडते.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">डार्क मोड</string>

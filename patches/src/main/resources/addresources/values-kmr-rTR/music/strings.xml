@@ -241,20 +241,21 @@ Rawestandina crossfade ji bo temaşekirina vîdyoyeke muzîkê dikare hin vîdyo
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Dema bêdeng be rawestîne</string>
   <string name="morphe_music_pause_when_muted_summary">Dema dengê sîstemê bêdeng be lîstina muzîkê rawestîne û gava deng zêde dibe dîsa dest pê bike</string>
-  <!-- interaction.sonos.sonosCastPatch -->
-  <string name="morphe_music_sonos_cast_title">Sonos Cast</string>
-  <string name="morphe_music_sonos_cast_summary">Bişkokeya Cast dikare her wiha berbi Sonos û speakerên din ên UPnP li ser tora Wi-Fi ya we stream bike</string>
-  <string name="morphe_music_sonos_cast_sheet_title">Bi amûrekê ve girê bide</string>
-  <string name="morphe_music_sonos_cast_searching">Li speakeran li ser tora Wi-Fi ya we digere…</string>
-  <string name="morphe_music_sonos_cast_choose_speaker">Speakerê li ser tora Wi-Fi ya we hilbijêre</string>
-  <string name="morphe_music_sonos_cast_casting_to">Vegerandina ber bi %s</string>
-  <string name="morphe_music_sonos_cast_connected">Hatiye girêdan</string>
-  <string name="morphe_music_sonos_cast_disconnect">Ji girêdanê derxe</string>
-  <string name="morphe_music_sonos_cast_speakers_header">Speakerên li ser Wi-Fi</string>
-  <string name="morphe_music_sonos_cast_active">Çalak</string>
-  <string name="morphe_music_sonos_cast_google_cast">Google Cast</string>
-  <string name="morphe_music_sonos_cast_google_cast_summary">Amûrên Chromecast, Nest û Google TV</string>
-  <string name="morphe_music_sonos_cast_connection_failed">Neskêrt bi %s girêdar bû</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">Castkirin</string>
+  <string name="morphe_music_casting_summary">Butonek Cast her wiha reklamên li amûrên Cast bişîne, û li ser torên Wi-Fi yên xwe bo Sonos û spîkerên din ên UPnP stream bike</string>
+  <string name="morphe_music_casting_sheet_title">Bi amûrekê ve girê bide</string>
+  <string name="morphe_music_casting_searching">Lêgerîna spîkeran li ser torên Wi-Fi yên we...</string>
+  <string name="morphe_music_casting_choose_speaker">Spîkerekî li ser torên Wi-Fi yên xwe hilbijêre</string>
+  <string name="morphe_music_casting_to">Cast kirin bo %s</string>
+  <string name="morphe_music_casting_connected">Hat girêdan</string>
+  <string name="morphe_music_casting_disconnect">Jê bibe</string>
+  <string name="morphe_music_casting_speakers_header">Spîkerên li ser Wi-Fi</string>
+  <string name="morphe_music_casting_active">Çalak</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">Amûrên Chromecast, Nest û Google TV</string>
+  <string name="morphe_music_casting_cast_device">Amûra Cast, bêyî reklamên</string>
+  <string name="morphe_music_casting_connection_failed">Nexebitî girêdan bi %s</string>
   <!-- video.speed.playbackSpeedPatch -->
   <string name="morphe_music_playback_speed_title">Leza lêdanê</string>
   <string name="morphe_music_playback_speed_summary">Leza ku ji bo hemû trakan tê bikaranîn. Li %100 leza sepanê tê bikaranîn, wekî leza lêdana podkastê</string>
@@ -611,7 +612,9 @@ Database bi lisansa ODC Open Database License (ODbL) ye. Tomarên ji Soul Over A
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Vîdyoya Canvas a ku li ser xwe dubare dibe wekî paşbingehê playerê nîşan dide. Tokena we ya Spotify bikar tîne, wekî gotinên Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Artwork-a Apple Music&lt;/b&gt;&lt;br&gt;Artwork-a albûma animate li ser artwork-a playerê nîşan dide.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vîdyoyên kurt ên Yandex Music&lt;/b&gt;&lt;br&gt;Vîdyoya kurt a ku li ser xwe dubare dibe wekî paşbingehê playerê nîşan dide. Hesab nabe, lê Yandex Music li hemû welatan nîn e.&lt;br&gt;&lt;br&gt;&lt;b&gt;Artwork-a pêşîtrast&lt;/b&gt;&lt;br&gt;Heke ji yekê zêdetir hatbin çalakkirin, gava stran wê hebe, artwork-a pêşîtrast tê bikaranîn. Gava player vîdyoyekê nîşan dide, artwork-a animate nayê nîşandan.&lt;br&gt;&lt;br&gt;&lt;b&gt;Agahdariya girîng&lt;/b&gt;&lt;br&gt;Spotify Canvas APIyeke nefermî ya Spotify bi hesaba we ya Spotify re bikar tîne. Bi baldarî bikar bînin.</string>
+  <string name="morphe_music_glass_action_buttons_title">Bişkojên çalakiyê yên şûşeya</string>
+  <string name="morphe_music_glass_action_buttons_summary">Bi şêوازek şûşeya, bişkojên çalakiyê yên lêyêrê, wekî hez kirin û parvekirinê nîşan dide, da ku li ser hunera animate hatin xwendin</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Vîdyoya Canvas a ku dubare dibe wekî bingehê lêyêrê nîşan dide. Tokena we ya Spotify bikar tîne, wekî gotinên Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Hunera Apple Music&lt;/b&gt;&lt;br&gt;Hunera albûma animate li ser hunera lêyêrê nîşan dide.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vîdyoyên kurt ên Yandex Music&lt;/b&gt;&lt;br&gt;Vîdyoya kurt a ku dubare dibe wekî bingehê lêyêrê nîşan dide. Hesabek nayê xwestin, lê Yandex Music li hemû welatan tune ye.&lt;br&gt;&lt;br&gt;&lt;b&gt;Hunera tercîhkirî&lt;/b&gt;&lt;br&gt;Heke ji yekê zêdetir hatin çalakkirin, gava stran wê hebe, hunera tercîhkirî tê bikaranîn. Gava lêyêrê vîdyoyekê nîşan dide, hunera animate nayê nîşandan.&lt;br&gt;&lt;br&gt;&lt;b&gt;Bişkojên çalakiyê yên şûşeya&lt;/b&gt;&lt;br&gt;Bişkojên çalakiyê yên lêyêrê, wekî hez kirin û parvekirinê, wekî kapsûlên şûşeya xêz dike. Bi hunera animate yan bêyî wê dixebite.&lt;br&gt;&lt;br&gt;&lt;b&gt;Agahdarî&lt;/b&gt;&lt;br&gt;Spotify Canvas APIyeke ne fermî ya Spotify bi hesaba we ya Spotify re bikar tîne. Bi baldarî bikar bînin.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Ji bo vê şopa amûrê, gotinên stranê nîn in.</string>
   <string name="morphe_music_lyrics_enabled_title">Şarkîyên partiyê sêyemîn bikar bîne</string>
@@ -869,7 +872,7 @@ Kukiyên pêwîst: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_share_story_loading">Çîrok tê avakirin…</string>
   <string name="morphe_music_lyrics_share_story_failed">Çîrok nehat avakirin</string>
   <string name="morphe_music_lyrics_story_source_lyrics">Wêneya gotinan</string>
-  <string name="morphe_music_lyrics_share_source_line">Ji %1$s hat çêkirin</string>
+  <string name="morphe_music_lyrics_share_source_line">Ji %s hat çêkirin</string>
   <string name="morphe_music_lyrics_share_source_ai_line">Ji hêla AI­ê ve hat çêkirin</string>
   <string name="morphe_music_lyrics_share_custom_color">Rengê taybet</string>
   <string name="morphe_music_lyrics_share_text_color">Rengê nivîsa gotinan</string>
@@ -946,7 +949,7 @@ Kukiyên pêwîst: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Wêneya paşbingehê lyricsan a taybet hatne savekirin</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Panela taybet û ekrana tam</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Ji bo panela lyricsan û ekrana tam şêwazên paşbingehê yên cuda bikar bîne</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Ji bo panela lyricsan û ekrana tam rengên nivîsê yên cuda bikar bîne</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Ji bo panela stranan û ekrana tamê mezinahî û rengê nivîsê yê cuda bikar bîne</string>
   <string name="morphe_music_lyrics_surface_panel">Panel</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Ekran tam</string>
   <string name="morphe_music_lyrics_surface_pair_summary">Panel: %1$s · Ekran tam: %2$s</string>
@@ -955,8 +958,6 @@ Kukiyên pêwîst: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dînamîk (Statîk)</string>
   <string name="morphe_music_lyrics_panel_bg_off">Vegirandine (Defaultê App)</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both">Tam-ekran û panel</string>
-  <string name="morphe_music_lyrics_text_color_title">Rengê nivîsa Gotinan</string>
-  <string name="morphe_music_lyrics_text_color_summary">Rengê nivîsa gotinan ji bo panelê û tam-ekranê bidastkirin</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Rengê nivîsê</string>
   <string name="morphe_music_lyrics_text_color_auto">Rengê albûmê</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Amber</string>
@@ -966,28 +967,13 @@ Kukiyên pêwîst: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISI
   <string name="morphe_music_lyrics_text_color_preset_5">Lavand</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Spîya germ</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Reş</string>
+  <string name="morphe_music_lyrics_duet_palette">Rengên duetê biguherîne</string>
   <string name="morphe_music_lyrics_duet_colors_title">Rengên dengên duêtan</string>
-  <string name="morphe_music_lyrics_duet_colors_summary">Rengên stranbêjên li ser şopên duêtan kod bike (v1, v2, v3+, û xetên bi hev re)</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_title">Rengên stranbêjên duêtan kod bike</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_summary">Tenê gava stranek çend stranbêjên wê hebin tê bikaranîn da ku trackên solo rengên normal bigirin</string>
-  <string name="morphe_music_lyrics_duet_off">Girtî</string>
-  <string name="morphe_music_lyrics_duet_on">Vekirî</string>
-  <string name="morphe_music_lyrics_duet_role_label">Stranbêj</string>
-  <string name="morphe_music_lyrics_duet_color_label">Reng</string>
-  <string name="morphe_music_lyrics_duet_role_v1">Stranbêj 1 (v1)</string>
-  <string name="morphe_music_lyrics_duet_role_v2">Stranbêj 2 (v2)</string>
-  <string name="morphe_music_lyrics_duet_role_v3">Stranbêj 3+ (v3+)</string>
-  <string name="morphe_music_lyrics_duet_role_group">Bi hev re (v1000)</string>
-  <string name="morphe_music_lyrics_duet_preview_v1">Stranbêjê yekem li ser dengê sereke</string>
-  <string name="morphe_music_lyrics_duet_preview_v2">Stranbêjê duyem bersiv dide</string>
-  <string name="morphe_music_lyrics_duet_preview_v3">Xeta harmoniya stranbêjê sêyem</string>
-  <string name="morphe_music_lyrics_duet_preview_group">Herkes bi xwe stran dibêje</string>
-  <string name="morphe_music_lyrics_duet_swap">Rengên stranbêjên duetê biguherîne</string>
-  <string name="morphe_music_lyrics_duet_swapped">Rengên Stranbêj 1 û Stranbêj 2 hatin guhertin</string>
-  <string name="morphe_music_lyrics_duet_restored">Rêza stranbêjan a pêşîn hat vegerandin</string>
   <string name="morphe_music_lyrics_preview_line_active">Hêla stranê ya niha</string>
   <string name="morphe_music_lyrics_preview_line_translation">Hêla wergêrî yan jî ya duyem</string>
   <string name="morphe_music_lyrics_preview_line_next">Hêla stranê ya得 pêşyār</string>
+  <string name="morphe_music_lyrics_preview_line_background">Dengê paşzemîn</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">Xeta wergirtî an xeta duyem a paşzemîn</string>
   <string name="morphe_music_lyrics_mediasession_title">Gotinên MediaSession ên li ser ekranê ya qiflockê nîşan bide</string>
   <string name="morphe_music_lyrics_mediasession_summary">Xeta current li ser ekranê ya qulkirî, Android Auto û Bluetooth nîşan dide</string>
   <string name="morphe_music_lyrics_miniplayer_title">Gotinên miniplayer-î nîşan bide</string>
@@ -1031,6 +1017,8 @@ Li her du sînoran tê sepandin. Li ser 1.75, çar karakterên tam-berz wekî 7 
   <string name="morphe_music_lyrics_mini_next_offset_ms_title">Offsetê wextê Miniplayer û MediaSession</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Dema ku xeta din di Miniplayer û MediaSession de tê nîşandan diguherîne. Heke xet dereng derkevin, bo nimûne li ser ekrana qifil, nirxek negatîf bikar bîne</string>
   <string name="morphe_settings_music_lyrics_metadata_title">Fîltre</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">Fîltra wekheviyê ya LiteRT-LM bikar bîne</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">Her wiha xet û xêzên nivîsê yên ku bi fîltreyên te yên savekirî dihevine, bi karanîna modela embedding a li ser amûrî dijê. Tenê navên taybet û peyvên rawestandinê nivîsê diparêzin. Modelê lêgerîna AI pêwîst e; heta ku neyê daxistin, nayê vekirin.</string>
   <string name="morphe_music_lyrics_custom_regex_title">Regex-ê metadata-yê</string>
   <string name="morphe_music_lyrics_custom_regex_summary"> îfadeya regular (regex) li ser navên stranan, hunermendan û albûman tê bikaranîn berî lêgerîna gotinên stranan û gava tê nirxandin ka du nav li hev tên an na. Ji bo herduyan bêkarhînin, wê vala bihêle. Ya default tiştên bêwate wekî \"Official Video\", \"Remaster\", \"【插曲】\", û \"- Topic\" radike</string>
   <string name="morphe_music_lyrics_text_filter_title">Regex-ê fîltreya gotinên stranê</string>
@@ -1043,8 +1031,9 @@ Li her du sînoran tê sepandin. Li ser 1.75, çar karakterên tam-berz wekî 7 
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Xalan, komayan, kolonan û nîşanên nîv-xutmekirinê yên li dawiya xetên gotinên stranê jêdide. Nîşanên pirsê, nîşanên bangsaziyê, xalên sê, quotation mark û bracket tên parastin</string>
   <string name="morphe_music_lyrics_han_form_title">Veguhastina formê ya Çînî</string>
   <string name="morphe_music_lyrics_han_form_summary">Dema ku vekirî be, li gorî zimanê hedefa wergera we, gotinên stranê di navbera nivîsê ya Sadekar û ya Kevnî de diguhere</string>
-  <string name="morphe_music_lyrics_text_size_title">Mezinahiyê nivîsê</string>
-  <string name="morphe_music_lyrics_text_size_summary">Mezinahiyê nivîsa stranê</string>
+  <string name="morphe_music_lyrics_text_size_title">Mezinahî û rengê nivîsê</string>
+  <string name="morphe_music_lyrics_text_size_summary">Mezinahî û rengê nivîsa stranan</string>
+  <string name="morphe_music_lyrics_text_size_section_label">Mezinahiya nivîsê</string>
   <string name="morphe_music_lyrics_offset_ms_title">Offset-a demê ya global</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Gotinên senkronize li pey lîstina stranê tên. Heke wan li şaşî bikevin, offseta demê rast bike. Gotinên senkronize ber bi pêş an paş ve biguherîne. Heke gotin ji stranê pêş ketibin, nirxekê pozîtîf bikar bîne</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Ji bo diyarkirina offsetekê ya demkî bi horizontal bikişîne
@@ -1128,11 +1117,12 @@ Gotinên stranê ji xizmetên third-party tên ku bi Morphe ve girêdayî nîn i
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Placeholder: {task}, {language}, {title}, {artist}, {count}, {lines}. Yênên nezan hatine hiştin wekî ku hatine nivîsandin</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Mîheng hate tomarkirin, lê xalê dawî yê AI hîn neyê bikaranîn</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Mîheng hate tomarkirin</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Hatî tomar kirin di slotê %1$s de</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Di slotê %s de hat parastin</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Mîheng hatin vegerandin ser default</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">URL-ê bingehîn divê bi http:// an https:// dest pê bike</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Mîhengên kêm in an ji hêla dabinker ve hatine redkirin</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">Gihîştan tê kontrolkirin…</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Gemini Nano li ser vê amûrê nayê sazkirin an jî berhev nîn e</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: Hat girêdan! (%2$s)</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">Têkilî bi ser neket: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">Taqîkirina girêdanê</string>
@@ -1218,7 +1208,7 @@ Veşandina crossfade van mîhengên ji bo we diguhert. App wê vefireye gava hû
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">Kontrola ya balandiya ya jîr</string>
   <string name="morphe_music_smart_loudness_ai_hint">Ji menuya lêyêrê, dengê trackan di navbera stranên bêdeng û بلند de normale dike</string>
-  <string name="morphe_music_smart_loudness_summary">Kontrola balandiya jîr li menyuya dildarê muzîkê zêde dike da ku armanca balandiyê biguherîne. Gava streaming ji bo spîkerê Sonos tê kirin an jî normalîzekirina balandiyê hatî ragirtin, چو bandor nîne</string>
+  <string name="morphe_music_smart_loudness_summary">Kontrola loudness a Smart li menyuya player-î zêde dike da ku armanca loudness-ê biguherîne. Gava streaming bo speaker-ekî tê kirin yan jî gava normalization-a loudness-ê hatiye ragirtin, چو bandorekê nake</string>
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">Armanca balandiyê</string>

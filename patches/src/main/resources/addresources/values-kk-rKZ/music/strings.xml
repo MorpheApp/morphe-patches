@@ -241,20 +241,21 @@ Second \"item\" text"</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Дыбыс өшірілгенде кідірту</string>
   <string name="morphe_music_pause_when_muted_summary">Жүйе дыбысы өшірілгенде ойнатуды кідіртеді және дыбыс көтерілгенде қайта бастайды</string>
-  <!-- interaction.sonos.sonosCastPatch -->
-  <string name="morphe_music_sonos_cast_title">Sonos Cast</string>
-  <string name="morphe_music_sonos_cast_summary">Cast түймесі Sonos-қа және Wi-Fi желіңіздегі басқа UPnP динамиктеріне де ағындарды жібере алады</string>
-  <string name="morphe_music_sonos_cast_sheet_title">Құрылғыға қосылыңыз</string>
-  <string name="morphe_music_sonos_cast_searching">Wi-Fi желіңіздегі динамиктер ізделіп жатыр…</string>
-  <string name="morphe_music_sonos_cast_choose_speaker">Wi-Fi желіңіздегі динамикті таңдаңыз</string>
-  <string name="morphe_music_sonos_cast_casting_to">%s құрылғысына жіберілгенде</string>
-  <string name="morphe_music_sonos_cast_connected">Қосылды</string>
-  <string name="morphe_music_sonos_cast_disconnect">Ажырату</string>
-  <string name="morphe_music_sonos_cast_speakers_header">Wi-Fi желісіндегі динамиктер</string>
-  <string name="morphe_music_sonos_cast_active">Белсенді</string>
-  <string name="morphe_music_sonos_cast_google_cast">Google Cast</string>
-  <string name="morphe_music_sonos_cast_google_cast_summary">Chromecast, Nest және Google TV құрылғылары</string>
-  <string name="morphe_music_sonos_cast_connection_failed">%s құрылғысына қосылу мүмкін болмады</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">Трансляция</string>
+  <string name="morphe_music_casting_summary">Cast түймесі арқылы Cast құрылғыларына жарнамасыз таратуға, сондай-ақ Wi-Fi желіңіздегі Sonos және басқа да UPnP динамиктеріне әзірлеме жіберуге болады</string>
+  <string name="morphe_music_casting_sheet_title">Құрылғыға қосылу</string>
+  <string name="morphe_music_casting_searching">Wi-Fi желіңізден динамиктер ізделіп жатыр…</string>
+  <string name="morphe_music_casting_choose_speaker">Wi-Fi желіңіздегі динамикті таңдаңыз</string>
+  <string name="morphe_music_casting_to">%s құрылғысына таратылуда</string>
+  <string name="morphe_music_casting_connected">Қосылды</string>
+  <string name="morphe_music_casting_disconnect">Ажырату</string>
+  <string name="morphe_music_casting_speakers_header">Wi-Fi-дағы динамиктер</string>
+  <string name="morphe_music_casting_active">Белсенді</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">Chromecast, Nest және Google TV құрылғылары</string>
+  <string name="morphe_music_casting_cast_device">Трансляция құрылғысы, жарнамасыз</string>
+  <string name="morphe_music_casting_connection_failed">%s құрылғысына қосылу мүмкін болмады</string>
   <!-- video.speed.playbackSpeedPatch -->
   <string name="morphe_music_playback_speed_title">Ойнату жылдамдығы</string>
   <string name="morphe_music_playback_speed_summary">Барлық тректер үшін қолданылатын жылдамдық. 100% кезінде қолданбаның жылдамдығы, мысалы, подкастты ойнату жылдамдығы қолданылады</string>
@@ -611,7 +612,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Плеер фоны ретінде циклдік Canvas видеосын көрсетеді. Spotify мәтіндері сияқты, сіздің Spotify токеніңізді қолданады.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;Плеер суретінің үстінде анимацияланған альбом мұқабасын көрсетеді.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;Плеер фоны ретінде циклдік видео кадрын көрсетеді. Аккаунт қажет емес, бірақ Yandex Music барлық елдерде қолжетімді емес.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferred artwork&lt;/b&gt;&lt;br&gt;Біреуден көп нұсқа қосылған болса, әнде ол болған жағдайда артықшылықты мұқаба қолданылады. Плеер видеоны көрсетіп тұрғанда анимацияланған мұқаба көрсетілмейді.&lt;br&gt;&lt;br&gt;&lt;b&gt;Жауапкершіліктен бас тарту&lt;/b&gt;&lt;br&gt;Spotify Canvas сіздің Spotify аккаунтыңызбен ресми емес Spotify API-ін қолданады. Оны абайлап қолданыңыз.</string>
+  <string name="morphe_music_glass_action_buttons_title">Шиша әрекет батырмалары</string>
+  <string name="morphe_music_glass_action_buttons_summary">Плеердің «ұнатылды» және «бөлісу» сияқты әрекет батырмаларын шиша стилінде көрсетеді, сонда олар анимацияланған суреттердің үстінде оқыла береді</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Циклдік Canvas видеосын плеер фоны ретінде көрсетеді. Spotify мәтіндері сияқты сіздің Spotify токеніңізді қолданады.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music суреті&lt;/b&gt;&lt;br&gt;Плеер суретінің үстінде анимацияланған альбом суретін көрсетеді.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music видео кадрлары&lt;/b&gt;&lt;br&gt;Циклдік видео кадрды плеер фоны ретінде көрсетеді. Аккаунт қажет емес, бірақ Yandex Music барлық елдерде қолжетімді емес.&lt;br&gt;&lt;br&gt;&lt;b&gt;Басым сурет&lt;/b&gt;&lt;br&gt;Егер бірнешеуі қосулы болса, әнде болған жағдайда басым сурет қолданылады. Плеер видеоны көрсетіп тұрғанда анимацияланған сурет көрсетілмейді.&lt;br&gt;&lt;br&gt;&lt;b&gt;Шиша әрекет батырмалары&lt;/b&gt;&lt;br&gt;Плеердің «ұнатылды» және «бөлісу» сияқты әрекет батырмаларын шиша капсулалары ретінде салады. Анимацияланған суреттермен немесе онсыз жұмыс істейді.&lt;br&gt;&lt;br&gt;&lt;b&gt;Жауапкершіліктен бас тарту&lt;/b&gt;&lt;br&gt;Spotify Canvas сіздің Spotify аккаунтыңызбен бересми Spotify API-ін қолданады. Оны абайлап қолданыңыз.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Бұл құрылғы файлы үшін мәтіндер қолжетімді емес.</string>
   <string name="morphe_music_lyrics_enabled_title">Үшінші тарап мәтіндерін қолдану</string>
@@ -869,7 +872,7 @@ Spotify аккаунтын осылай қолдану Spotify пайдалан�
   <string name="morphe_music_lyrics_share_story_loading">Сторис жасалуда…</string>
   <string name="morphe_music_lyrics_share_story_failed">Стористі жасау мүмкін болмады</string>
   <string name="morphe_music_lyrics_story_source_lyrics">Лирика бейнелері</string>
-  <string name="morphe_music_lyrics_share_source_line">%1$s негізінде жасалды</string>
+  <string name="morphe_music_lyrics_share_source_line">%s дерегінен жасалды</string>
   <string name="morphe_music_lyrics_share_source_ai_line">ЖИ арқылы жасалды</string>
   <string name="morphe_music_lyrics_share_custom_color">Жеке түс</string>
   <string name="morphe_music_lyrics_share_text_color">Лирика мәтінінің түсі</string>
@@ -946,7 +949,7 @@ Spotify аккаунтын осылай қолдану Spotify пайдалан�
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Лириканың жеке фондық фотосуреті сақталды</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Панель мен толық экранды бөлектеу</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Лирика панелі және толық экран үшін әртүрлі фон стильдерін қолданыңыз</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Лирика панелі және толық экран үшін әртүрлі мәтін түстерін қолданыңыз</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Лирика панелі және толық экран үшін әртүрлі мәтін өлшемі мен түсін қолдану</string>
   <string name="morphe_music_lyrics_surface_panel">Панель</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Толық экран</string>
   <string name="morphe_music_lyrics_surface_pair_summary">Панель: %1$s · Толық экран: %2$s</string>
@@ -955,8 +958,6 @@ Spotify аккаунтын осылай қолдану Spotify пайдалан�
   <string name="morphe_music_lyrics_panel_bg_dynamic_static">Динамикалық (Статикалық)</string>
   <string name="morphe_music_lyrics_panel_bg_off">Өшіру (Қолданбаның әдепкі мәні)</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both">Толық экран &amp; панель</string>
-  <string name="morphe_music_lyrics_text_color_title">Лирика мәтінінің түсі</string>
-  <string name="morphe_music_lyrics_text_color_summary">Панель және толық экран үшін лирика мәтінінің түсін баптаңыз</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Мәтін түсі</string>
   <string name="morphe_music_lyrics_text_color_auto">Альбом түсі</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Жарық сары</string>
@@ -966,28 +967,13 @@ Spotify аккаунтын осылай қолдану Spotify пайдалан�
   <string name="morphe_music_lyrics_text_color_preset_5">Лаванда</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Жылы ақ</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Қара</string>
+  <string name="morphe_music_lyrics_duet_palette">Дуэт түстерін өңдеу</string>
   <string name="morphe_music_lyrics_duet_colors_title">Дуэт вокал түстері</string>
-  <string name="morphe_music_lyrics_duet_colors_summary">Дуэт тректеріндегі әншілерді түстермен белгілеу (v1, v2, v3+ және бірге айтылатын жолдар)</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_title">Дуэт әншілерін түстермен белгілеу</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_summary">Тек ән бірнеше әнші орындағанда қолданылады, сонда соло тректер қалыпты түстерін сақтайды</string>
-  <string name="morphe_music_lyrics_duet_off">Өшірулі</string>
-  <string name="morphe_music_lyrics_duet_on">Қосулы</string>
-  <string name="morphe_music_lyrics_duet_role_label">Әнші</string>
-  <string name="morphe_music_lyrics_duet_color_label">Түс</string>
-  <string name="morphe_music_lyrics_duet_role_v1">1-әнші (v1)</string>
-  <string name="morphe_music_lyrics_duet_role_v2">2-әнші (v2)</string>
-  <string name="morphe_music_lyrics_duet_role_v3">3+ әнші (v3+)</string>
-  <string name="morphe_music_lyrics_duet_role_group">Бірге (v1000)</string>
-  <string name="morphe_music_lyrics_duet_preview_v1">Бірінші әншінің жетекші вокалы</string>
-  <string name="morphe_music_lyrics_duet_preview_v2">Екінші әншінің жауабы</string>
-  <string name="morphe_music_lyrics_duet_preview_v3">Үшінші әншінің гармония жолы</string>
-  <string name="morphe_music_lyrics_duet_preview_group">Барлығы бірге айтып жатыр</string>
-  <string name="morphe_music_lyrics_duet_swap">Дуэт әншілерінің түстерін ауыстыру</string>
-  <string name="morphe_music_lyrics_duet_swapped">1-әнші мен 2-әншінің түстері ауыстырылды</string>
-  <string name="morphe_music_lyrics_duet_restored">Әншілердің әдепкі реті қалпына келтірілді</string>
   <string name="morphe_music_lyrics_preview_line_active">Ағымдағы мәтін жолы</string>
   <string name="morphe_music_lyrics_preview_line_translation">Аударылған немесе қосымша жол</string>
   <string name="morphe_music_lyrics_preview_line_next">Келесі мәтін жолы</string>
+  <string name="morphe_music_lyrics_preview_line_background">Фондық вокал</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">Фондық аударылған немесе қосалқы жол</string>
   <string name="morphe_music_lyrics_mediasession_title">Бұғатталған экранда MediaSession мәтінін көрсету</string>
   <string name="morphe_music_lyrics_mediasession_summary">Блоктау экранында, Android Auto және Bluetooth-та ағымдағы жолды көрсетеді</string>
   <string name="morphe_music_lyrics_miniplayer_title">Миниплеер мәтіндерін көрсету</string>
@@ -1031,6 +1017,8 @@ Spotify аккаунтын осылай қолдану Spotify пайдалан�
   <string name="morphe_music_lyrics_mini_next_offset_ms_title">Миниплеер мен MediaSession уақыт ығысуы</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Келесі жол Миниплеерде және MediaSession-да көрсетілетін уақытты ығыстырады. Егер жолдар кешігіп көрсетілсе, мысалы, бұғатталған экранда, теріс мәнді қолданыңыз</string>
   <string name="morphe_settings_music_lyrics_metadata_title">Сүзгілер</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">LiteRT-LM ұқсастық сүзгісін қолдану</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">Сондай-ақ, жүктелген құрылғы ішіндегі embedding моделін пайдалана отырып, сақтаған сүзгілеріңізге сәйкес келетін жолдар мен тақырыптық безендірулерді жояды. Тек жоғары есімдер мен стоп-сөздер мәтінді қорғайды. AI іздеу моделі қажет; ол жүктелгенше қосу мүмкін емес.</string>
   <string name="morphe_music_lyrics_custom_regex_title">Метадеректер regex-і</string>
   <string name="morphe_music_lyrics_custom_regex_summary">Мәтіндерді іздегенде және екі атаудың сәйкестігін бағалағанда атауларға, орындаушыларға және альбомдарға қолданылатын тұрақты өрнек. Екеуін де өшіру үшін бос қалдырыңыз. Әдепкі параметрлер \"Official Video\", \"Remaster\", \"【插曲】\" және \"- Topic\" сияқты жиі кездесетін артық мәтіндерді алып тастайды</string>
   <string name="morphe_music_lyrics_text_filter_title">Мәтін сүзгісінің regex-і</string>
@@ -1043,8 +1031,9 @@ Spotify аккаунтын осылай қолдану Spotify пайдалан�
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Лирика жолдарының соңындағы нүктелерді, үтірлерді, қос нүктелерді және нүктелі үтірлерді жояды. Сұрақ белгілері, леп белгілері, көп нүктелер, тырнақшалар мен жақшалар сақталады</string>
   <string name="morphe_music_lyrics_han_form_title">Қытай формасын түрлендіру</string>
   <string name="morphe_music_lyrics_han_form_summary">Қосылып тұрғанда, мәтінді оңайлатылған және дәстүрлі жазу арасында түрлендіру үшін аударманың нысаналы тілін қолданады</string>
-  <string name="morphe_music_lyrics_text_size_title">Мәтін өлшемі</string>
-  <string name="morphe_music_lyrics_text_size_summary">Ән мәтінінің өлшемі</string>
+  <string name="morphe_music_lyrics_text_size_title">Мәтін өлшемі мен түсі</string>
+  <string name="morphe_music_lyrics_text_size_summary">Лирика мәтінінің өлшемі мен түсі</string>
+  <string name="morphe_music_lyrics_text_size_section_label">Мәтін өлшемі</string>
   <string name="morphe_music_lyrics_offset_ms_title">Жалпы уақытты ығыстыру</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Синхрондалған мәтіндер ойнатуды бақылайды. Егер олар ауытқыса, уақытты ығысуды реттеңіз. Синхрондалған мәтіндерді алға немесе артқа жылжытыңыз. Егер мәтіндер әннен озып кетсе, оң мәнді қолданыңыз</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Уақытша ығысуды орнату үшін көлденеңінен сырғытыңыз
@@ -1128,11 +1117,12 @@ SponsorBlock сегментін жазу үшін төменгі жағын ек
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Плейсхолдерлер: {task}, {language}, {title}, {artist}, {count}, {lines}. Белгісіз плейсхолдерлер жазылған күйінде қалдырылады</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Баптаулар сақталды, бірақ AI нүктесі әлі қолжетімді емес</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Баптаулар сақталды</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">%1$s слотқа сақталды</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">%s слотқа сақталды</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Баптаулар әдепті мәнге қайтарылды</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Базалық URL http:// немесе https:// басталуы керек</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Баптаулар толық емес немесе провайдермен қабылданбады</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">Байланыс тексерілуде…</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Gemini Nano бұл құрылғыға орнатылмаған немесе қолжетімді емес</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: Қосылды! (%2$s)</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">Қосылым сәтсіз аяқталды: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">Байланысты тексеру</string>
@@ -1218,7 +1208,7 @@ Crossfade-ті қосу бұл параметрлерді сіз үшін өзг
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">Дыбыс деңгейін ақылды басқару</string>
   <string name="morphe_music_smart_loudness_ai_hint">Плеер мәзірі арқылы баяу және дауысы қатты әндердің дыбыс деңгейін нормалайды</string>
-  <string name="morphe_music_smart_loudness_summary">Дыбыс деңгейінің нысанасын өзгерту үшін плеер мәзіріне Дыбыс деңгейін ақылды басқаруды қосады. Sonos динамигіне стриминг жасағанда немесе дыбыс деңгейін нормализациялау өшірілгенде әсер етпейді</string>
+  <string name="morphe_music_smart_loudness_summary">Дыбыс күшінің нысанасын өзгерту үшін плеер мәзіріне Ақылды дыбыс күші бақылауын қосады. Динамикке трансляциялау кезінде немесе дыбыс күшінің нормализациясы өшірілгенде әсер етпейді</string>
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">Дыбыс деңгейінің нысанасы</string>

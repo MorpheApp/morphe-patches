@@ -241,20 +241,21 @@ Second \"item\" text"</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Παύση όταν είναι σε σίγαση</string>
   <string name="morphe_music_pause_when_muted_summary">Παύει την αναπαραγωγή όταν η ένταση του συστήματος είναι σε σίγαση και την συνεχίζει όταν η ένταση αυξηθεί</string>
-  <!-- interaction.sonos.sonosCastPatch -->
-  <string name="morphe_music_sonos_cast_title">Sonos Cast</string>
-  <string name="morphe_music_sonos_cast_summary">Το κουμπί Cast μπορεί επίσης να μεταδίδει σε συσκευές Sonos και άλλα ηχεία UPnP στο δίκτυο Wi-Fi σας</string>
-  <string name="morphe_music_sonos_cast_sheet_title">Σύνδεση σε συσκευή</string>
-  <string name="morphe_music_sonos_cast_searching">Αναζήτηση ηχείων στο δίκτυο Wi-Fi σας…</string>
-  <string name="morphe_music_sonos_cast_choose_speaker">Επιλέξτε ένα ηχείο στο δίκτυο Wi-Fi σας</string>
-  <string name="morphe_music_sonos_cast_casting_to">Μεταφορά στο %s</string>
-  <string name="morphe_music_sonos_cast_connected">Συνδεδεμένο</string>
-  <string name="morphe_music_sonos_cast_disconnect">Αποσύνδεση</string>
-  <string name="morphe_music_sonos_cast_speakers_header">Ηχεία σε Wi-Fi</string>
-  <string name="morphe_music_sonos_cast_active">Ενεργό</string>
-  <string name="morphe_music_sonos_cast_google_cast">Google Cast</string>
-  <string name="morphe_music_sonos_cast_google_cast_summary">Συσκευές Chromecast, Nest και Google TV</string>
-  <string name="morphe_music_sonos_cast_connection_failed">Δεν ήταν δυνατή η σύνδεση στο %s</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">Μετάδοση</string>
+  <string name="morphe_music_casting_summary">Το κουμπί Cast μπορεί επίσης να μεταδίδει χωρίς διαφημίσεις σε συσκευές Cast, καθώς και σε ηχεία Sonos και άλλα ηχεία UPnP στο δίκτυο Wi-Fi σας</string>
+  <string name="morphe_music_casting_sheet_title">Σύνδεση σε συσκευή</string>
+  <string name="morphe_music_casting_searching">Αναζήτηση ηχεία στο δίκτυο Wi-Fi σας…</string>
+  <string name="morphe_music_casting_choose_speaker">Επιλέξτε ένα ηχείο στο δίκτυο Wi-Fi σας</string>
+  <string name="morphe_music_casting_to">Μετάδοση στο %s</string>
+  <string name="morphe_music_casting_connected">Συνδεδεμένο</string>
+  <string name="morphe_music_casting_disconnect">Αποσύνδεση</string>
+  <string name="morphe_music_casting_speakers_header">Ηχεία σε Wi-Fi</string>
+  <string name="morphe_music_casting_active">Ενεργό</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">Συσκευές Chromecast, Nest και Google TV</string>
+  <string name="morphe_music_casting_cast_device">Συσκευή Cast, χωρίς διαφημίσεις</string>
+  <string name="morphe_music_casting_connection_failed">Δεν ήταν δυνατή η σύνδεση στο %s</string>
   <!-- video.speed.playbackSpeedPatch -->
   <string name="morphe_music_playback_speed_title">Ταχύτητα αναπαραγωγής</string>
   <string name="morphe_music_playback_speed_summary">Ταχύτητα που χρησιμοποιείται για όλα τα κομμάτια. Στο 100% χρησιμοποιείται η ταχύτητα της εφαρμογής, όπως η ταχύτητα αναπαραγωγής podcast</string>
@@ -611,7 +612,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Εμφανίζει το βίντεο Canvas σε κύκλο ως φόντο του παίκτη. Χρησιμοποιεί το διακριτικό (token) του Spotify, όπως και οι στίχοι του Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Εξώφυλλο Apple Music&lt;/b&gt;&lt;br&gt;Εμφανίζει το κινουμένο εξώφυλλο του άλμπουμ πάνω από το εξώφυλλο του παίκτη.&lt;br&gt;&lt;br&gt;&lt;b&gt;Video shots του Yandex Music&lt;/b&gt;&lt;br&gt;Εμφανίζει το βίντεο shot σε κύκλο ως φόντο του παίκτη. Δεν απαιτείται λογαριασμός, αλλά το Yandex Music δεν είναι διαθέσιμο σε όλες τις χώρες.&lt;br&gt;&lt;br&gt;&lt;b&gt;Προτιμώμενο εξώφυλλο&lt;/b&gt;&lt;br&gt;Εάν είναι ενεργοποιημένα περισσότερα από ένα, χρησιμοποιείται το προτιμώμενο εξώφυλλο όταν το τραγούδι το διαθέτει. Το κινουμένο εξώφυλλο δεν εμφανίζεται όταν ο παίκτης προβάλλει βίντεο.&lt;br&gt;&lt;br&gt;&lt;b&gt;Αποποίηση ευθύνης&lt;/b&gt;&lt;br&gt;Το Spotify Canvas χρησιμοποιεί ένα ανεπίσημο API του Spotify με τον λογαριασμό σας στο Spotify. Χρησιμοποιήστε το με προσοχή.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Οι στίχοι δεν είναι διαθέσιμοι για το αρχείο αυτής της συσκευής.</string>
   <string name="morphe_music_lyrics_enabled_title">Χρήση στίχων από τρίτους</string>
@@ -869,7 +869,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_story_loading">Δημιουργία ιστορίας…</string>
   <string name="morphe_music_lyrics_share_story_failed">Δεν ήταν δυνατή η δημιουργία της ιστορίας</string>
   <string name="morphe_music_lyrics_story_source_lyrics">Εικονογράφηση στίχων</string>
-  <string name="morphe_music_lyrics_share_source_line">Δημιουργήθηκε από %1$s</string>
+  <string name="morphe_music_lyrics_share_source_line">Δημιουργήθηκε από %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">Δημιουργήθηκε από AI</string>
   <string name="morphe_music_lyrics_share_custom_color">Προσαρμοσμένο χρώμα</string>
   <string name="morphe_music_lyrics_share_text_color">Χρώμα κειμένου στίχων</string>
@@ -946,7 +946,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Η προσαρμοσμένη φωτογραφία φόντου των στίχων αποθηκεύτηκε</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Διαχωρισμός πίνακα και πλήρους οθόνης</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Χρήση διαφορετικών στυλ φόντου για τον πίνακα στίχων και την πλήρη οθόνη</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Χρήση διαφορετικών χρωμάτων κειμένου για τον πίνακα στίχων και την πλήρη οθόνη</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Χρήση διαφορετικού μεγέθους και χρώματος κειμένου για το πάνελ στίχων και την πλήρη οθόνη</string>
   <string name="morphe_music_lyrics_surface_panel">Πίνακας</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Πλήρης οθόνη</string>
   <string name="morphe_music_lyrics_surface_pair_summary">Πίνακας: %1$s · Πλήρης οθόνη: %2$s</string>
@@ -955,8 +955,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic_static">Δυναμικό (Στατικό)</string>
   <string name="morphe_music_lyrics_panel_bg_off">Απενεργοποίηση (Προεπιλογή εφαρμογής)</string>
   <string name="morphe_music_lyrics_panel_bg_scope_both">Πλήρης οθόνη &amp; πάνελ</string>
-  <string name="morphe_music_lyrics_text_color_title">Χρώμα κειμένου στίχων</string>
-  <string name="morphe_music_lyrics_text_color_summary">Προσαρμογή χρώματος κειμένου στίχων για το πάνελ και την πλήρη οθόνη</string>
   <string name="morphe_music_lyrics_text_color_swatch_label">Χρώμα κειμένου</string>
   <string name="morphe_music_lyrics_text_color_auto">Χρώμα άλμπου</string>
   <string name="morphe_music_lyrics_text_color_preset_1">Κεχριμπαρένιο</string>
@@ -966,28 +964,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_5">Λιλά</string>
   <string name="morphe_music_lyrics_text_color_preset_6">Θερμό λευκό</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Μαύρο</string>
+  <string name="morphe_music_lyrics_duet_palette">Επεξεργασία χρωμάτων ντουέτου</string>
   <string name="morphe_music_lyrics_duet_colors_title">Χρώματα φωνητικών για ντουέτο</string>
-  <string name="morphe_music_lyrics_duet_colors_summary">Χρωματικός κωδικοποίηση τραγουδιστών σε κομμάτια ντουέτο (γραμμές v1, v2, v3+ και κοινές γραμμές)</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_title">Χρωματική κωδικοποίηση τραγουδιστών ντουέτο</string>
-  <string name="morphe_music_lyrics_duet_colors_toggle_summary">Ισχύει μόνο όταν ένα τραγούδι έχει πολλούς τραγουδιστές, ώστε τα σόλο κομμάτια να διατηρούν τα κανονικά χρώματα</string>
-  <string name="morphe_music_lyrics_duet_off">Ανενεργό</string>
-  <string name="morphe_music_lyrics_duet_on">Ενεργό</string>
-  <string name="morphe_music_lyrics_duet_role_label">Τραγουδιστής</string>
-  <string name="morphe_music_lyrics_duet_color_label">Χρωματιστή</string>
-  <string name="morphe_music_lyrics_duet_role_v1">Τραγουδιστής 1 (v1)</string>
-  <string name="morphe_music_lyrics_duet_role_v2">Τραγουδιστής 2 (v2)</string>
-  <string name="morphe_music_lyrics_duet_role_v3">Τραγουδιστής 3+ (v3+)</string>
-  <string name="morphe_music_lyrics_duet_role_group">Μαζί (v1000)</string>
-  <string name="morphe_music_lyrics_duet_preview_v1">Πρώτος τραγουδιστής σε κύρια φωνή</string>
-  <string name="morphe_music_lyrics_duet_preview_v2">Δεύτερος τραγουδιστής που απαντά</string>
-  <string name="morphe_music_lyrics_duet_preview_v3">Γραμμή αρμονίας τρίτου τραγουδιστή</string>
-  <string name="morphe_music_lyrics_duet_preview_group">Όλοι τραγουδούν μαζί</string>
-  <string name="morphe_music_lyrics_duet_swap">Αλλαγή χρωμάτων τραγουδιστών ντουέτου</string>
-  <string name="morphe_music_lyrics_duet_swapped">Αλλαγή χρωμάτων Τραγουδιστή 1 και Τραγουδιστή 2</string>
-  <string name="morphe_music_lyrics_duet_restored">Επαναφορά προεπιλεγμένης σειράς τραγουδιστών</string>
   <string name="morphe_music_lyrics_preview_line_active">Τρέχουσα γραμμή στίχων</string>
   <string name="morphe_music_lyrics_preview_line_translation">Μεταφρασμένη ή δευτερεύουσα γραμμή</string>
   <string name="morphe_music_lyrics_preview_line_next">Επόμενη γραμμή στίχων</string>
+  <string name="morphe_music_lyrics_preview_line_background">Φωνητικά φόντου</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">Φόντο μεταφρασμένης ή δευτερεύουσας γραμμής</string>
   <string name="morphe_music_lyrics_mediasession_title">Εμφάνιση στίχων MediaSession στην οθόνη κλειδώματος</string>
   <string name="morphe_music_lyrics_mediasession_summary">Εμφανίζει την τρέχουσα γραμμή στην οθόνη κλειδώματος, στο Android Auto και στο Bluetooth</string>
   <string name="morphe_music_lyrics_miniplayer_title">Εμφάνιση στίχων στο Miniplayer.</string>
@@ -1031,6 +1014,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_title">Απόκλιση χρονισμού miniplayer και MediaSession</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Μετατοπίζει το πότε εμφανίζεται η επόμενη γραμμή στο ελαχιστοποιημένο πρόγραμμα αναπαραγωγής και στο MediaSession. Χρησιμοποιήστε μια αρνητική τιμή εάν οι γραμμές εμφανίζονται αργά, για παράδειγμα στην οθόνη κλειδώματος</string>
   <string name="morphe_settings_music_lyrics_metadata_title">Φίλτρα</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">Χρήση φίλτρου ομοιότητας LiteRT-LM</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">Αφαιρεί επίσης γραμμές και διακοσμήσεις τίτλου που ταιριάζουν με τα φίλτρα που αποθηκεύσατε, χρησιμοποιώντας το ληφθέν μοντέλο ενσωμάτωσης στη συσκευή. Μόνο τα ειδικά ονόματα και οι λέξεις-στοιχεία προστατεύουν το κείμενο. Απαιτεί το μοντέλο αναζήτησης AI· δεν μπορεί να ενεργοποιηθεί μέχρι να ληφθεί.</string>
   <string name="morphe_music_lyrics_custom_regex_title">Regex μεταδεδομένων.</string>
   <string name="morphe_music_lyrics_custom_regex_summary">Κανονική έκφραση που εφαρμόζεται σε τίτλους, καλλιτέχνες και άλμπουμ πριν από την αναζήτηση στίχων και κατά τη βαθμολόγηση του αν δύο τίτλοι ταιριάζουν. Αφήστε το κενό για να απενεργοποιήσετε και τα δύο. Η προεπιλογή αφαιρεί συνηθισμένα περιττά στοιχεία, όπως \"Official Video\", \"Remaster\", \"【插曲】\" και \"- Topic\".</string>
   <string name="morphe_music_lyrics_text_filter_title">Κανονική έκφραση φίλτρου στίχων</string>
@@ -1043,8 +1028,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Αφαιρεί τελείες, κόμματα, άνω και κάτω τελείες και άνω τελείες (·) στο τέλος των γραμμών των στίχων. Τα ερωτηματικά, τα θαυμαστικά, τα αποσιωπητικά, τα εισαγωγικά και οι παρενθέσεις διατηρούνται</string>
   <string name="morphe_music_lyrics_han_form_title">Μετατροπή κινεζικής μορφής</string>
   <string name="morphe_music_lyrics_han_form_summary">Όταν είναι ενεργό, ακολουθεί τη γλώσσα-στόχο της μετάφρασής σας για να μετατρέψει τους στίχους μεταξύ Απλοποιημένης και Παραδοσιακής γραφής</string>
-  <string name="morphe_music_lyrics_text_size_title">Μέγεθος κειμένου</string>
-  <string name="morphe_music_lyrics_text_size_summary">Μέγεθος κειμένου των στίχων</string>
+  <string name="morphe_music_lyrics_text_size_title">Μέγεθος και χρώμα κειμένου</string>
+  <string name="morphe_music_lyrics_text_size_summary">Μέγεθος και χρώμα του κειμένου των στίχων</string>
+  <string name="morphe_music_lyrics_text_size_section_label">Μέγεθος κειμένου</string>
   <string name="morphe_music_lyrics_offset_ms_title">Καθολική χρονική μετατόπιση</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Οι συγχρονισμένοι στίχοι ακολουθούν την αναπαραγωγή. Αν αποκλίνουν, προσαρμόστε τη μετατόπιση χρονισμού. Μετακινήστε τους συγχρονισμένους στίχους μπροστά ή πίσω. Χρησιμοποιήστε θετική τιμή αν οι στίχοι προηγούνται του τραγουδιού.</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Σύρετε οριζόντια για να ορίσετε μια προσωρινή απόκλιση
@@ -1128,11 +1114,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Μεταβλητές: {task}, {language}, {title}, {artist}, {count}, {lines}. Όσες δεν αναγνωρίζονται παραμένουν όπως πληκτρολογήθηκαν</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Οι ρυθμίσεις αποθηκεύτηκαν, αλλά το endpoint του AI δεν είναι ακόμα διαθέσιμο</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Οι ρυθμίσεις αποθηκεύτηκαν</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Αποθηκεύτηκε στη θέση %1$s</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Αποθηκεύτηκε στη θέση %s</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Οι ρυθμίσεις επαναφέρθηκαν στις προεπιλεγμένες</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Το βασικό URL πρέπει να ξεκινά με http:// ή https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Ρυθμίσεις μη συμπληρωμένες ή απορριφθείσες από τον πάροχο</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">Έλεγχος σύνδεσης…</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Το Gemini Nano δεν είναι εγκατεστημένο ή δεν είναι διαθέσιμο σε αυτή τη συσκευή</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: Συνδέθηκε! (%2$s)</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">Αποτυχία σύνδεσης: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">Δοκιμή σύνδεσης</string>
@@ -1218,7 +1205,7 @@ Second \"item\" text"</string>
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">Έξυπνος έλεγχος έντασης ήχου</string>
   <string name="morphe_music_smart_loudness_ai_hint">Εξομαλύνει την ένταση των κομματιών σε ήσυχες και δυνατές τραγουδιές από το μενού του παίκτη</string>
-  <string name="morphe_music_smart_loudness_summary">Προσθέτει τον Έξυπνο έλεγχο έντασης ήχου στο μενού του παίκτη για την αλλαγή του στόχου έντασης. Δεν έχει αποτέλεσμα κατά τη διάρκεια αναπαραγωγής σε ηχείο Sonos ή όταν η εξισορρόπηση έντασης είναι απενεργοποιημένη</string>
+  <string name="morphe_music_smart_loudness_summary">Προσθέτει τον Έξυπνο έλεγχο έντασης στο μενού του προγράμματος αναπαραγωγής για την αλλαγή του στόχου έντασης. Δεν έχει αποτέλεσμα κατά τη ροή σε ηχείο ή όταν η εξισορρόπηση έντασης είναι απενεργοποιημένη</string>
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">Στόχος έντασης ήχου</string>

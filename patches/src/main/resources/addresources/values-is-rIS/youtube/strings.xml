@@ -500,9 +500,6 @@ Til að laga þetta skaltu kveikja á 'Falsa myndstrauma' og breyta 'Sjálfgefin
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Mest endurspilað</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Virkja smámyndir á leitarstiku</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Sýnir smámynd myndskeiðs meðan dregið er á leitarstiku</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Virkja hnauðslétta spólustöng</string>
-  <string name="morphe_smooth_seekbar_summary">Framför spólustönginnar hreyfist stöðugt á meðan myndbandið spilar, í stað þess að stökkva einu sinni á sekúnd</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Svæði</string>
   <string name="morphe_swipe_seek_category_title">Leit</string>
@@ -643,6 +640,13 @@ Til að laga þetta skaltu kveikja á 'Falsa myndstrauma' og breyta 'Sjálfgefin
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Sýnir áskriftir í leiðsögustikunni, ef YouTube færir þær í flipa efst á forsíðu</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Fela Heim-hnappinn</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Fela Ég-hnappinn</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Þetta felur fyrir hnappinn \"Þú\", sem er notaður til að aðganga Stillingar.
+
+Til að aðganga Stillingar, virkjaðu Stillingahnappinn í gegnum:
+• Siglingar $\rightarrow$ Siglingsslasa $\rightarrow$ Sýna stillingahnapp
+• Siglingar $\rightarrow$ Verkfærastsika $\rightarrow$ Sýna stillingahnapp"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Þetta felur leiðsögustikuna alveg, þar á meðal flipann \"Þú\".
 
 Til að opna stillingar skaltu virkja stillingahnappinn undir Leiðsaga → Tækjastika → Sýna stillingahnapp"</string>
@@ -757,8 +761,8 @@ Til að opna stillingar skaltu virkja stillingahnappinn undir Leiðsaga → Tæk
   <string name="morphe_community_captions_unknown_author">Óþekktur þýðandi</string>
   <string name="morphe_community_captions_verified">Staðfest</string>
   <string name="morphe_community_captions_unverified">Óstaðfest</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Valið · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Valið · %s</string>
   <string name="morphe_community_captions_no_video">Virkja samfélagsundirtexta og opna myndband í spilara.</string>
   <string name="morphe_community_captions_no_tracks">Engar NekoCap brautir eru í boði enn þá. Bifaðu eftir uppgötvun og reyndu aftur.</string>
   <string name="morphe_community_captions_off">Slökkva á NekoCap</string>
@@ -919,7 +923,7 @@ Texti verður að vera tiltæk. SRT og WebVTT nota tiltæka tíðstempla; úthag
   <string name="morphe_copy_transcript_timestamps_summary">Hver lína í afrituðum texta byrjar á tímasetningu</string>
   <string name="morphe_copy_transcript_chapters_title">Koma með kafla</string>
   <string name="morphe_copy_transcript_chapters_summary">Afritað textakopy hefur titil hvers kafla fyrir línurnar</string>
-  <string name="morphe_copy_transcript_chapter_number">Kafli %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Kapp %s</string>
   <string name="morphe_copy_transcript_language_title">Tungumál</string>
   <string name="morphe_copy_transcript_auto_generated">%s (sjálfvirkt búið til)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Slökkva á tvísmelli til að líka við</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Slökkva á láréttri sveiflu</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Óvirkja lóðrétta sveiflu</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Fela merki aðgerðahnappa</string>
   <string name="morphe_hide_shorts_ai_button_title">Fela AI-hnapp</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Fela merkið „Sjálfvirk talsetning“</string>
@@ -1727,6 +1732,12 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_niconico_comments_display_area_summary">Hversu stór hluti spilarans, ofan frá, athugasemdirnar nota. Lægri gildi halda neðri hluta myndbandsins skýrum</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Sýna í liðnum frumsýningum</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Endurspilun spjalls fyrir liðnar frumsýningar</string>
+  <string name="morphe_niconico_comments_filter_title">Sía fyrir athugasemdir</string>
+  <string name="morphe_niconico_comments_filter_all">Allar athugasemdir</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Eingöngu tákn</string>
+  <string name="morphe_niconico_comments_filter_text_only">Eingöngu texti</string>
+  <string name="morphe_niconico_comments_font_color_title">Litur leturs í athugasemdum</string>
+  <string name="morphe_niconico_comments_font_color_summary">Stilltu hex-lit fyrir venjulegar athugasemdir</string>
   <string name="morphe_niconico_comments_font_size_title">Leturstærð athugasemda</string>
   <string name="morphe_niconico_comments_font_size_summary">Textastærð athugasemda (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Fela athugasemdir sem myndu skera hverja öðru</string>
@@ -1758,6 +1769,9 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_niconico_comments_timed_comments_summary">Á myndböndum án spjalls eru efstu athugasemdir sem innihalda tíma, eins og 1:23, sýndar á þeim tímapunkti</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Sýna tímaskráða athugasemdir með endspilun spjalls</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Á endurspilunum af beinum útsendingum og frumsýningum eru tímaskráðar athugasemdir einnig sýndar með spjallinu</string>
+  <string name="morphe_niconico_comments_translate_title">Þýða athugasemdir</string>
+  <string name="morphe_niconico_comments_translate_summary">Þýðir athugasemdir á erlendum tungumálum áður en þær eru sýndar á skjá</string>
+  <string name="morphe_niconico_comments_translation_title">Þýðing</string>
   <string name="morphe_niconico_comments_travel_duration_title">Ferðatími</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Hversu margar sekúndur athugasemdir taka að fara yfir skjáinn. Lægri gildi hreyfast hraðar</string>
   <string name="morphe_niconico_comments_video_types_title">Vídegerðir</string>
@@ -2125,7 +2139,7 @@ Listinn er sóttur af GitHub og myndskeið eru síuð í tækinu þínu"</string
   <string name="morphe_ghost_play_history_limit_title">Markmörk fyrir staðbundna Ghost-sögu</string>
   <string name="morphe_ghost_play_history_limit_summary">Hátækni myndbanda geymdra á tækinu (eldsta efni fjarlægð sjálfkrafa)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s myndböndum vistaðum (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Engin myndbönd vistuð</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Engar myndbönd vistuð</string>
   <string name="morphe_ghost_play_history_limit_100">100 myndbönd</string>
   <string name="morphe_ghost_play_history_limit_500">500 myndbönd</string>
   <string name="morphe_ghost_play_history_limit_2000">2.000 myndbönd</string>

@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Skjul</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Auto-scroll af feed</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Feeds viser en afspilningsknap, der ruller feedet langsomt. Berøring af feedet stopper rulningen</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Feeds viser en afspilningsknap, der ruller feedet langsomt. Med \"Skjul navigationsknapper\" viser telefoner knappen i navigationslinjen. Ved at berøre feedet pauses rulningen</string>
   <string name="morphe_feed_auto_scroll_summary_off">Feeds viser ikke en afspilningsknap</string>
   <string name="morphe_feed_auto_scroll_speed_title">Auto-scroll-hastighed</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Langsom</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Hurtig</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Meget hurtig</string>
   <string name="morphe_feed_auto_scroll_start">Start automatisk rulning</string>
-  <string name="morphe_feed_auto_scroll_stop">Stop automatisk rulning</string>
+  <string name="morphe_feed_auto_scroll_pause">Pause auto-rulning</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Snap-scrolling i feed</string>
   <string name="morphe_snap_feed_scroll_summary_on">Hvert swipe glider til toppen af det næste eller forrige opslag. Langsomme træk scroller som normalt</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Svar (topkommentarer forbliver åbne)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Svar på svar (direkte svar forbliver åbne)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Skjul brugeravatarer i kommentarer</string>
+  <string name="morphe_hide_comment_avatars_summary">Skjuler avataren ved siden af navnene på kommentarforfatterne</string>
   <string name="morphe_hide_comment_community_badges_title">Skjul fællesskabsbadges i kommentarer</string>
   <string name="morphe_hide_comment_community_badges_summary">Skjuler badge for fællesskabspræstationer ved siden af navnene på kommentarforskrivere</string>
   <string name="morphe_hide_comment_user_flairs_title">Skjul bruger-flairs i kommentarer</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Profilknap i øverste bjælke</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Dig er fjernet fra navigationsbjælken. Tryk på profilikonet i den øverste bjælke for at åbne det</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Fjerner Dig fra navigationsbjælken og viser det som et ikon i den øverste bjælke</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Rul</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Auto-rulning af feed (afspil/pause)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Chat</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (genvej)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Eller indsæt et link til et brugerdefineret feed</string>
@@ -682,7 +686,7 @@ For at bruge en ældre version skal du &lt;b&gt;afinstallere&lt;/b&gt; Reddit og
   <string name="morphe_filters_saved">Opdater feedet for at anvende ændringerne</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">f.eks. gør den nederste bjælke gennemsigtig, stop videoer fra at afspille automatisk</string>
-  <string name="morphe_settings_assistant_offtopic_note">Jeg finder kun indstillinger til at tilpasse og modde %1$s-appen. Prøv noget i retning af \"skjul promoverede indlæg\" eller \"gør bjælken gennemsigtig\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Jeg finder kun indstillinger til at tilpasse og modde %s-appen. Prøv noget i stil med \"skjul promoverede opslag\" eller \"gør bjælken gennemsigtig\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Åbner en redigeringstilstand: træk i knapperne for at ændre rækkefølgen, tryk på Fjern for at skjule en, brug Tilføj for at få Søg, Chat, Opret eller Indbakke tilbage, eller tilføj en genvej til et community. Genstart Reddit efter lagring.</string>
   <string name="morphe_finer_text_size_ai_hint">Åbner Reddits skyder til tekststørrelse med finere trin fra 85% til 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Mørk tilstand</string>

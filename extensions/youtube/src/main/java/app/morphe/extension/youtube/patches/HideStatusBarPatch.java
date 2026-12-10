@@ -802,6 +802,22 @@ public final class HideStatusBarPatch {
         return insets;
     }
 
+    /**
+     * Injection point.
+     * <p>
+     * With the edge to edge top bar, the views laid out with the window insets are laid out again
+     * every time the system UI visibility is applied. Without it, they are laid out again only when
+     * the window insets change, which they don't with the status bar hidden. After the player leaves
+     * fullscreen, the player overlays then keep the padding computed while the player was still in
+     * fullscreen, which moves their top buttons down by the height of the display cutout
+     * (<a href="https://github.com/MorpheApp/morphe-patches/issues/5885">issue 5885</a>).
+     *
+     * @return If the views are told to lay out again, the same as with the edge to edge top bar.
+     */
+    public static boolean notifySystemUiChanged() {
+        return HIDE_STATUS_BAR || HIDE_STATUS_BAR_TABLETOP;
+    }
+
     private static int getDisplayCutoutInsetTop(WindowInsets insets) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             return insets.getInsets(WindowInsets.Type.displayCutout()).top;

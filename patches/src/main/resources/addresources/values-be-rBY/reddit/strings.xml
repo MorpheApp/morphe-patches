@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Схаваць</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Аўтапракрутка стужкі</string>
-  <string name="morphe_feed_auto_scroll_summary_on">У стужках паказваецца кнопка прайгравання, якая павольна пракручвае стужку. Націсканне на стужку спыняе пракрутку</string>
+  <string name="morphe_feed_auto_scroll_summary_on">У стрымовых навінах паказваецца кнопка прайгравання, якая павольна пракручвае стрымовую навіну. Пры ўключанні функцыі \"Схаваць кнопкі навігацыі\" на тэлефонах кнопка паказваецца ў панэлі навігацыі. Націсканне на стрымовую навіну прыпыняе пракручванне</string>
   <string name="morphe_feed_auto_scroll_summary_off">У стужках не паказваецца кнопка прайгравання</string>
   <string name="morphe_feed_auto_scroll_speed_title">Шумасць аўтапракруткі</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Павольна</string>
@@ -61,7 +61,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Хутка</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Вельмі хутка</string>
   <string name="morphe_feed_auto_scroll_start">Пачаць аўтапракрутку</string>
-  <string name="morphe_feed_auto_scroll_stop">Спыніць аўтапракрутку</string>
+  <string name="morphe_feed_auto_scroll_pause">Прыпыніць аўтапракручванне</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Прыгаючая пракрутка стужкі</string>
   <string name="morphe_snap_feed_scroll_summary_on">Кожны рэзкі рух перамяшчае ў верхнюю частку наступнага або папярэдняга паста. Павольныя перамішчэнні пракручваюць як звычайна</string>
@@ -94,6 +94,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Адказы (галоўныя каментарыі застаюцца разгарнутымі)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Адказы на адказы (прамыя адказы застаюцца разгарнутымі)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Схаваць аватары карыстальнікаў у каментарах</string>
+  <string name="morphe_hide_comment_avatars_summary">Схавае аватар побач з імёнамі аўтараў каментарыяў</string>
   <string name="morphe_hide_comment_community_badges_title">Схаваць значкі супольнасці ў каментарах</string>
   <string name="morphe_hide_comment_community_badges_summary">Схаваць значок дасягнення супольнасці побач з імёнамі аўтараў каментарыяў</string>
   <string name="morphe_hide_comment_user_flairs_title">Схаваць флеры карыстальнікаў у каментарах</string>
@@ -294,6 +296,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Кнопка профілю ў верхняй панэлі</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Раздзел «Вы» выдалены з панэлі навігацыі. Націсніце іконку профілю ў верхняй панэлі, каб адкрыць яго</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Выдаляе раздзел «Вы» з панэлі навігацыі і адлюстроўвае яго ў выглядзе іконкі ў верхняй панэлі</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Пракручванне</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Аўтапракручванне стрымовых навін (прайграць/прыпыніць)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Чат</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Чат (скаротка)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Або ўстаўце спасылку на кастомную стужку</string>
@@ -682,7 +686,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">Абнавіце стужку, каб прымяніць змены</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">напрыклад, зрабіць ніжнюю панэль празрыстай, спыніць аўтазапуск відэа</string>
-  <string name="morphe_settings_assistant_offtopic_note">Я знаходжу толькі налады для налады і мадыфікацыі праграмы %1$s. Паспрабуйце што-небудзь накшталт \"схаваць рэкламныя пасты\" або \"зрабіць панэль празрыстай\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Я знаходжу толькі налады для настройстваў і мадыфікацыі праграмы %s. Паспрабуйце штосьці накліту \"схаваць рэкламныя пасты\" або \"зрабіць панэль празрыстай\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Адкрывае рэдактар: перацягвайце кнопкі, каб змяніць іх парадность, націсніце \"Выдаліць\", каб схаваць кнопку, выкарыстоўвайце \"Дадаць\", каб вернуць Пошук, Чат, Стварыць або Уваходныя, або дадаць спасылку на супольнасць. Перазапусціце Reddit пасля захавання.</string>
   <string name="morphe_finer_text_size_ai_hint">Адкрывае паўсувак памераў тэксту Reddit з больш дакладнымі крокамі ад 85% да 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Цёмны рэжым</string>

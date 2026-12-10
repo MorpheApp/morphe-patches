@@ -500,9 +500,6 @@ Bunu düzəltmək üçün 'Video yayımlarını saxtalaşdır'-ı aktivləşdir 
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Ən çox təkrar oynadılan</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Çəkmə cizgisinin miniatürlərini aktiv et</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Çəkmə cizgisin sürükləyərkən video miniatürün göstərir</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Hamar çevirmə zolağını aktivləşdir</string>
-  <string name="morphe_smooth_seekbar_summary">Video oynadıldıqda çevirmə zolağı saniyədə bir dəfə hoppanmaq əvəzinə, davamlı hərəkət edir</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Zonalar</string>
   <string name="morphe_swipe_seek_category_title">Axtarış</string>
@@ -643,6 +640,13 @@ Bunu düzəltmək üçün 'Video yayımlarını saxtalaşdır'-ı aktivləşdir 
   <string name="morphe_disable_toolbar_navigation_tabs_summary">YouTube onu Əsas Səhifənin yuxarısındakı vərəqə köçürərsə, fəaliyyət cərgəsində Abunəlikləri göstərir</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Ev düyməsini gizlət</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">\"Siz\" düyməsini gizlət</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Bu, Ayarlara daxil olmaq üçün istifadə edilən \"Siz\" düyməsini gizlədir.
+
+Ayarlara daxil olmaq üçün Ayarlar düyməsini aşağıdakı yolla aktivləşdirin:
+• Naviqasiya $\rightarrow$ Naviqasiya paneli $\rightarrow$ Ayarlar düyməsini göstər
+• Naviqasiya $\rightarrow$ Alətlər paneli $\rightarrow$ Ayarlar düyməsini göstər"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Bu, \"Siz\" tabeli də daxil olmaqla fəaliyyət cərgəsini tamamilə gizlədir.
 
 Tənzimləmələrə daxil olmaq üçün Naviqasiya → Alət Cərgəsi → Tənzimləmələr düyməsini göstər vasitəsilə Tənzimləmələr düyməsini aktivləşdirin"</string>
@@ -757,8 +761,8 @@ Tənzimləmələrə daxil olmaq üçün Naviqasiya → Alət Cərgəsi → Tənz
   <string name="morphe_community_captions_unknown_author">Naməlum tərcüməçi</string>
   <string name="morphe_community_captions_verified">Təsdiqləndi</string>
   <string name="morphe_community_captions_unverified">Təsdiqlənməmiş</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Seçilmiş · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Seçilmiş · %s</string>
   <string name="morphe_community_captions_no_video">İcma altyazılarını aktivləşdirin və izləmə pleyerində video açın.</string>
   <string name="morphe_community_captions_no_tracks">Hələlik heç bir NekoCap treki mövcud deyil. Kəşf olunmasını gözləyin və yenidən cəhd edin.</string>
   <string name="morphe_community_captions_off">NekoCap-i söndür</string>
@@ -919,7 +923,7 @@ Transkript mövcud olmalıdır. SRT və WebVTT mövcud vaxt möhürlərindən is
   <string name="morphe_copy_transcript_timestamps_summary">Kopyalanmış transkriptin hər sətri öz vaxtı ilə başlayır</string>
   <string name="morphe_copy_transcript_chapters_title">Fəsilləri daxil et</string>
   <string name="morphe_copy_transcript_chapters_summary">Kopyalanmış transkriptdə hər bir fəsil başlığı öz sətirlərindən əvvəl gəlir</string>
-  <string name="morphe_copy_transcript_chapter_number">Fəsil %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Fəsil %s</string>
   <string name="morphe_copy_transcript_language_title">Dil</string>
   <string name="morphe_copy_transcript_auto_generated">%s (avtomatik yaradılmış)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Alətlər panelindəki keçid səhifəni yeniləyir. Buradakı filtri dəyişdik
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Bəyənmək üçün cüt toxunuşu qapat</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Üfüqi sürüşdürməni bağla</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Şaquli sürüşdürməni bağla</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Fəaliyyət düymə etiketlərini gizlət</string>
   <string name="morphe_hide_shorts_ai_button_title">Sİ düyməsini gizlət</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\'Avtomatik dublyaj olunub\' etiketini gizlət</string>
@@ -1727,6 +1732,12 @@ Alətlər panelindəki keçid səhifəni yeniləyir. Buradakı filtri dəyişdik
   <string name="morphe_niconico_comments_display_area_summary">Şərhlərin yuxarıdan oynadıcının nə qədər hissəsini tutduğu. Daha aşağı dəyərlər videonun aşağı hissəsini təmiz saxlayır</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Sonlanmış Premyeralarda göstər</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Sonlanmış Premyeraların söhbət təkrarı</string>
+  <string name="morphe_niconico_comments_filter_title">Şərh filtri</string>
+  <string name="morphe_niconico_comments_filter_all">Bütün şərhlər</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Yalnız emoji</string>
+  <string name="morphe_niconico_comments_filter_text_only">Yalnız mətn</string>
+  <string name="morphe_niconico_comments_font_color_title">Şərhlərin şrift rəngi</string>
+  <string name="morphe_niconico_comments_font_color_summary">Adi şərhlərin altı dəyərli rəngini təyin et</string>
   <string name="morphe_niconico_comments_font_size_title">Şərh şriftinin ölçüsü</string>
   <string name="morphe_niconico_comments_font_size_summary">Şərhlərin mətn ölçüsü (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Üst-üstə düşəcək şərhləri gizlət</string>
@@ -1758,6 +1769,9 @@ Alətlər panelindəki keçid səhifəni yeniləyir. Buradakı filtri dəyişdik
   <string name="morphe_niconico_comments_timed_comments_summary">Söhbəti olmayan videolarda 1:23 kimi vaxtı olan ən yaxşı şərhlər həmin vaxtda göstərilir</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Söhbətin təkrar oxudulması ilə zamanlanmış şərhləri göstər</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Canlı yayımların və Premyeraların təkrar oxudulmasında zamanlanmış şərhlər də söhbət ilə göstərilir</string>
+  <string name="morphe_niconico_comments_translate_title">Şərhləri tərcümə et</string>
+  <string name="morphe_niconico_comments_translate_summary">Xarici dildə olan şərhləri ekranda göstərməzdən əvvəl tərcümə edir</string>
+  <string name="morphe_niconico_comments_translation_title">Tərcümə</string>
   <string name="morphe_niconico_comments_travel_duration_title">Səyahət müddəti</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Şərhlərin ekrandan neçə saniyəyə keçməsi. Daha kiçik dəyərlər daha sürətli hərəkət edir</string>
   <string name="morphe_niconico_comments_video_types_title">Video növləri</string>
@@ -2125,7 +2139,7 @@ Məhdudiyyətlər:
   <string name="morphe_ghost_play_history_limit_title">Yerli Kabus tarixçəsi limiti</string>
   <string name="morphe_ghost_play_history_limit_summary">Cihazda saxlanılan ən çox video (ən köhnə qeydlər avtomatik silinir)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s video saxlanıldı (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Saxlanılan video yoxdur</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Saxlanılan video yoxdur</string>
   <string name="morphe_ghost_play_history_limit_100">100 video</string>
   <string name="morphe_ghost_play_history_limit_500">500 video</string>
   <string name="morphe_ghost_play_history_limit_2000">2,000 video</string>

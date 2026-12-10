@@ -701,7 +701,7 @@ private fun installPublisherPlacement(nativePlacement: MethodReference, basePres
             .takeIf { fields -> fields.distinct().size == count &&
                     fields.all { it.definingClass == presenterClass.type && it.type == "I" && it in measureFields } }
     }
-    val reservations = reservationSetters.filter { it.size == 2 }.singleOrNull()
+    val reservations = reservationSetters.singleOrNull { it.size == 2 }
         ?: reservationSetters.singleOrNull { it.size == 1 }
     reservations?.let { fields ->
         presenterClass.addPatchInterface(EXTENSION_VIEWPORT_INTERFACE, "patch_getCaptionLeftReservation", fields[0])
@@ -720,7 +720,7 @@ private fun installPublisherPlacement(nativePlacement: MethodReference, basePres
         val calls = instructions.mapNotNull { (it as? ReferenceInstruction)?.reference as? MethodReference }
         if (calls.none { it.name == "getWidth" } || calls.none { it.name == "getHeight" })
             emptyList()
-        else instructions.filter { it.opcode == Opcode.IPUT }.mapNotNull {
+        else instructions.filter { it.opcode == Opcode.IPUT }.mapNotNull { it ->
             val field = (it as? ReferenceInstruction)?.reference as? FieldReference
             field?.takeIf { it.definingClass == presenterClass.type && it.type == "F" }
         }
@@ -759,7 +759,7 @@ private fun installPublisherPlacement(nativePlacement: MethodReference, basePres
     }
 
     val watchClasses = Fingerprint(filters = listOf(literal(WATCH_CAPTION_RELOCATION_FLAG)))
-        .matchAllOrNull().orEmpty().map { it.classDef.type }.distinct()
+        .matchAll().map { it.classDef.type }.distinct()
     val overrides = watchClasses.mapNotNull { type ->
         val owner = mutableClassDefBy(type)
         val override = owner.methods.singleOrNull {

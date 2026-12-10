@@ -332,6 +332,7 @@ public final class SettingsAssistant {
         AUTOMATIC_DOWNLOAD_DECLINED.save(true);
         AssistantLocalModel.cancelDownload();
         AssistantLocalModel.deleteModel(context);
+        LyricsEmbeddingBridge.reset();
         refreshGuide();
     }
 

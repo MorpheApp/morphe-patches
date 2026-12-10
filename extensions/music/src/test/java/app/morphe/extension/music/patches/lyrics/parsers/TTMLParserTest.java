@@ -394,6 +394,25 @@ public class TTMLParserTest {
     }
 
     @Test
+    public void parsesAgentNameAttributeChildAndMissingNameFallbackSeparately() {
+        String named = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
+                + "<tt xmlns=\"http://www.w3.org/ns/ttml\""
+                + " xmlns:ttm=\"http://www.w3.org/ns/ttml#metadata\">"
+                + "<head>"
+                + "<ttm:agent xml:id=\"v1\" type=\"person\" name=\"Alice\"/>"
+                + "<ttm:agent xml:id=\"v2\" type=\"person\"><ttm:name>Bob</ttm:name></ttm:agent>"
+                + "<ttm:agent xml:id=\"v3\" type=\"person\"/>"
+                + "</head><body><div><p begin=\"00:01.000\" end=\"00:02.000\" ttm:agent=\"v1\">Hello</p>"
+                + "</div></body></tt>";
+        Lyrics lyrics = TTMLParser.ttmlToLyrics(named, "Unison", null);
+        assertNotNull(lyrics);
+        assertNotNull(lyrics.agentNames());
+        assertEquals("Alice", lyrics.agentNames().get("v1"));
+        assertEquals("Bob", lyrics.agentNames().get("v2"));
+        assertFalse(lyrics.agentNames().containsKey("v3"));
+    }
+
+    @Test
     public void parsesInlineAgentWithoutXmlIdAsCredit() {
         // An inline agent has no xml:id to key a line tag by, but must still surface.
         String ttml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"

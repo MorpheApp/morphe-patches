@@ -36,7 +36,6 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.io.IOException;
@@ -724,7 +723,6 @@ final class DeArrowVoteDialog {
         }
     }
 
-    @NonNull
     private static Runnable getUpdateViews(ChosenFrame chosen, TextView messageView, ImageView imageView) {
         Runnable updateViews = () -> {
             String message = str("morphe_dearrow_vote_current_frame_content",

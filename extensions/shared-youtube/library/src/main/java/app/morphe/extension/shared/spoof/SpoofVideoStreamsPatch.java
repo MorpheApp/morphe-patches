@@ -20,7 +20,6 @@ import static app.morphe.extension.shared.patches.AppCheckPatch.IS_YOUTUBE_MUSIC
 import android.net.Uri;
 import android.os.SystemClock;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.google.protobuf.MessageLite;
@@ -89,7 +88,6 @@ public class SpoofVideoStreamsPatch {
     private static final boolean SPOOF_VIDEO_STREAMS = isPatchIncluded()
             && SharedYouTubeSettings.SPOOF_VIDEO_STREAMS.get();
 
-    @NonNull
     private static volatile Locale localeOverride = AppLanguage.DEFAULT.getLocale();
 
     private static volatile ClientType preferredClient = ClientType.VISIONOS_1_02;
@@ -261,7 +259,6 @@ public class SpoofVideoStreamsPatch {
         return false;  // Modified during patching.
     }
 
-    @NonNull
     public static Locale getLocaleOverride() {
         return localeOverride;
     }
@@ -321,7 +318,7 @@ public class SpoofVideoStreamsPatch {
         /**
          * @return Length in seconds, or zero to keep the length of the app.
          */
-        long getVideoLengthSeconds(@NonNull String videoId);
+        long getVideoLengthSeconds(String videoId);
     }
 
     @Nullable
@@ -376,7 +373,7 @@ public class SpoofVideoStreamsPatch {
      * @return If the player response is of a video that is saved and can be played,
      *         such as a video the app is saving. Its streams are the streams the app saves.
      */
-    private static boolean isOfflinePlayerResponse(@NonNull String videoId, @Nullable Object playerProto) {
+    private static boolean isOfflinePlayerResponse(String videoId, @Nullable Object playerProto) {
         try {
             if (!(playerProto instanceof MessageLite message)) {
                 return false;

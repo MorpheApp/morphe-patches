@@ -500,9 +500,6 @@ Second \"item\" text"</string>
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">সবচেয়ে বেশি রিপ্লে করা</string>
   <string name="morphe_seekbar_thumbnail_preview_title">সিকবার থাম্বনেইল সক্ষম করুন</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">সিকবার টেনে আনার সময় একটি ভিডিও থাম্বনেইল দেখায়</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">স্মুথ সিকবার সক্রিয় করুন</string>
-  <string name="morphe_smooth_seekbar_summary">ভিডিও চলাকালীন সিকবারের প্রগ্রেস প্রতি সেকেন্ডে একবার লাফ দেওয়ার পরিবর্তে অবিরামভাবে সামনে এগোবে</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">জোনস</string>
   <string name="morphe_swipe_seek_category_title">সিকিং</string>
@@ -643,6 +640,13 @@ Second \"item\" text"</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">যদি YouTube এটিকে হোমের উপরের একটি ট্যাবে সরিয়ে নেয়, তবে এটি নেভিগেশন বারে সাবস্ক্রিপশনগুলো দেখাবে</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">হোম বোতাম লুকান</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">\"আপনি\" বোতামটি লুকান</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"এটি 'You' বাটনটি হাইড করে, যা সেটিংস অ্যাক্সেস করতে ব্যবহৃত হয়।
+
+সেটিংস অ্যাক্সেস করতে, নিচের মাধ্যমে সেটিংস বাটনটি এনাবল করুন:
+• Navigation → Navigation bar → Show Settings button
+• Navigation → Toolbar → Show Settings button"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"এটি নেভিগেশন বারটি সম্পূর্ণ লুকিয়ে ফেলে, যার মধ্যে 'আপনি' ট্যাবটিও অন্তর্ভুক্ত।
 
 সেটিংস অ্যাক্সেস করতে, Navigation → Toolbar → Show Settings button-এর মাধ্যমে সেটিংস বোতামটি সক্রিয় করুন"</string>
@@ -757,8 +761,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unknown_author">অজানা অনুবাদক</string>
   <string name="morphe_community_captions_verified">যাচাইকৃত</string>
   <string name="morphe_community_captions_unverified">অনিশ্চিত</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">নির্বাচিত · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">নির্বাচিত · %s</string>
   <string name="morphe_community_captions_no_video">কমিউনিটি ক্যাপশন চালু করুন এবং ওয়াচ প্লেয়ারে একটি ভিডিও খুলুন।</string>
   <string name="morphe_community_captions_no_tracks">এখনো কোনো NekoCap ট্র্যাক উপলব্ধ নেই। খুঁজে বের করার জন্য অপেক্ষা করুন এবং আবার চেষ্টা করুন।</string>
   <string name="morphe_community_captions_off">NekoCap বন্ধ করুন</string>
@@ -919,7 +923,7 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_copy_transcript_timestamps_summary">কপি করা ট্রান্সক্রিপ্টের প্রতিটি লাইন তার সময় দিয়ে শুরু হয়</string>
   <string name="morphe_copy_transcript_chapters_title">অধ্যায়গুলো অন্তর্ভুক্ত করুন</string>
   <string name="morphe_copy_transcript_chapters_summary">কপি করা ট্রান্সক্রিপ্টের প্রতিটি লাইনের আগে সংশ্লিষ্ট অধ্যায়ের শিরোনাম থাকে</string>
-  <string name="morphe_copy_transcript_chapter_number">অধ্যায় %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">অধ্যায় %s</string>
   <string name="morphe_copy_transcript_language_title">ভাষা</string>
   <string name="morphe_copy_transcript_auto_generated">%s (স্বয়ংক্রিয়ভাবে তৈরি)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">ডাবল ট্যাপে লাইক করা অক্ষম করুন</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">অনুভূমিক সোয়াইপিং নিষ্ক্রিয় করুন</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">ভার্টিক্যাল সোয়াইপিং নিষ্ক্রিয় করুন</string>
   <string name="morphe_hide_shorts_action_button_labels_title">অ্যাকশন বোতাম লেবেল লুকান</string>
   <string name="morphe_hide_shorts_ai_button_title">এআই বোতাম লুকান</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\'অটো-ডাব\' লেবেল লুকান</string>
@@ -1727,6 +1732,12 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_niconico_comments_display_area_summary">প্লেয়ারের উপরের অংশ থেকে কমেন্টগুলো কতটা জায়গা ব্যবহার করবে। কম মান ভিডিওর নিচের অংশটি পরিষ্কার রাখে</string>
   <string name="morphe_niconico_comments_ended_premieres_title">শেষ হয়ে যাওয়া প্রিমিয়ারে দেখান</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">শেষ হয়ে যাওয়া প্রিমিয়ারগুলোর চ্যাট রিপ্লে</string>
+  <string name="morphe_niconico_comments_filter_title">কমেন্ট ফিল্টার</string>
+  <string name="morphe_niconico_comments_filter_all">সব কমেন্ট</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">শুধুমাত্র ইমোজি</string>
+  <string name="morphe_niconico_comments_filter_text_only">শুধুমাত্র টেক্সট</string>
+  <string name="morphe_niconico_comments_font_color_title">কমেন্ট ফন্টের রঙ</string>
+  <string name="morphe_niconico_comments_font_color_summary">সাধারণ কমেন্টের হেক্স রঙ সেট করুন</string>
   <string name="morphe_niconico_comments_font_size_title">মন্তব্যের ফন্ট সাইজ</string>
   <string name="morphe_niconico_comments_font_size_summary">মন্তব্যের টেক্সটের আকার (১২-৪০ sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">ওভারল্যাপ হতে পারে এমন কমেন্টগুলো হাইড করুন</string>
@@ -1758,6 +1769,9 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_niconico_comments_timed_comments_summary">চ্যাট নেই এমন ভিডিওতে, যে সমস্ত শীর্ষ মন্তব্যে ১:২৩ এর মতো সময় উল্লেখ থাকে, সেগুলো সেই সময়ে দেখানো হয়</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">চ্যাট রিপ্লে-র সাথে টাইমড কমেন্টগুলি দেখান</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">লাইভ স্ট্রিম এবং প্রিমিয়ারের রিপ্লে-তে, চ্যাটের সাথে টাইমড কমেন্টগুলিও দেখানো হয়</string>
+  <string name="morphe_niconico_comments_translate_title">কমেন্ট অনুবাদ করুন</string>
+  <string name="morphe_niconico_comments_translate_summary">স্ক্রিনে দেখানোর আগে বিদেশী ভাষার মন্তব্যগুলো অনুবাদ করে</string>
+  <string name="morphe_niconico_comments_translation_title">অনুবাদ</string>
   <string name="morphe_niconico_comments_travel_duration_title">ট্রাভেল ডিউরেশন</string>
   <string name="morphe_niconico_comments_travel_duration_summary">মন্তব্যগুলো স্ক্রিন পার করতে কত সেকেন্ড সময় নেবে। কম মান হলে দ্রুত মুভ করবে</string>
   <string name="morphe_niconico_comments_video_types_title">ভিডিওর ধরন</string>
@@ -2125,7 +2139,7 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_ghost_play_history_limit_title">লোকাল Ghost হিস্ট্রি লিমিট</string>
   <string name="morphe_ghost_play_history_limit_summary">ডিভাইসে রাখা ভিডিওর সর্বোচ্চ সংখ্যা (পুরানো এন্ট্রিগুলো স্বয়ংক্রিয়ভাবে মুছে ফেলা হয়)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s টি ভিডিও সংরক্ষিত (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · কোনো ভিডিও সংরক্ষিত নেই</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · কোনো ভিডিও সংরক্ষিত নেই</string>
   <string name="morphe_ghost_play_history_limit_100">১০০টি ভিডিও</string>
   <string name="morphe_ghost_play_history_limit_500">৫০০টি ভিডিও</string>
   <string name="morphe_ghost_play_history_limit_2000">২,০০০টি ভিডিও</string>

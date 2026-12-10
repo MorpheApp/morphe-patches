@@ -500,9 +500,6 @@ Second \"item\" text"</string>
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Найбольш пракручаны</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Уключаць мініятуры ў паўзунку пракруткі</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Паказвае мініятуру відэа пры перамішчэнні паўзунка пракруткі</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Уключаць плаўны паўзунок перамоткі</string>
-  <string name="morphe_smooth_seekbar_summary">Прагрэс паўзунка перамоткі рухаецца бесперапынна падчас пракрыслоўка відэа, замест таго каб скакаць раз у секунду</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Зоны</string>
   <string name="morphe_swipe_seek_category_title">Пераматыванне</string>
@@ -643,6 +640,13 @@ Second \"item\" text"</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Паказвае \"Падпіскі\" ў панэлі навігацыі, калі YouTube перанясе іх у ўкладку ў верхняй частцы Галоўнай старонкі</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Схаваць кнопку \"Галоўная\"</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Схаваць кнопку «Вы»</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Гэта скрое кнопку \"Вы\", якая выкарыстоўваецца для доступу да Налад.
+
+Каб атрымаць доступ да Налад, уключыце кнопку Налад праз:
+• Навігацыя → Панель навігацыі → Паказваць кнопку Налад
+• Навігацыя → Панель інструментаў → Паказваць кнопку Налад"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Гэта цалкам схавае панэль навігацыі, уключаючы ўкладку \"Вы\".
 
 Каб атрымаць доступ да Налад, уключыце кнопку Налад праз Навігацыя → Панэль інструментаў → Паказваць кнопку Налад"</string>
@@ -757,8 +761,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unknown_author">Невядомы перакладчык</string>
   <string name="morphe_community_captions_verified">Пацверджана</string>
   <string name="morphe_community_captions_unverified">Не пацверджана</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Выбрана · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Выбрана · %s</string>
   <string name="morphe_community_captions_no_video">Уключыце суправадныя тэксты супольнасці і адкрыйце відэа ў плеяры прагляду.</string>
   <string name="morphe_community_captions_no_tracks">Трэкі NekoCap пакуль недаступныя. Пачакайце пошуку і паспрабуйце зноў.</string>
   <string name="morphe_community_captions_off">Выключыць NekoCap</string>
@@ -919,7 +923,7 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_timestamps_summary">Кожны радок скапіяванай транскрыпцыі пачынаецца з часу</string>
   <string name="morphe_copy_transcript_chapters_title">Уключаць раздзелы</string>
   <string name="morphe_copy_transcript_chapters_summary">У скапіяванай транскрыпцыі перад радкамі кожнага раздзела пазначаны яго загаловак</string>
-  <string name="morphe_copy_transcript_chapter_number">Разадзел %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Раздзел %s</string>
   <string name="morphe_copy_transcript_language_title">Мова</string>
   <string name="morphe_copy_transcript_auto_generated">%s (аўтагенераваны)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1604,6 +1608,7 @@ Second \"item\" text"</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Адключаць пастаўленне лайка па двайным націсканні</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Адхіліць гарызантальнае прагартванне</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Адключаць вертыкальны свайпінг</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Схаваць подпісы кнопак дзеянняў</string>
   <string name="morphe_hide_shorts_ai_button_title">Схаваць кнопку AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Схаваць пазначку \"Аўтаматычна дубляваны\"</string>
@@ -1727,6 +1732,12 @@ Second \"item\" text"</string>
   <string name="morphe_niconico_comments_display_area_summary">Якую частку плеера, пачынаючы з верхняга краю, займаюць каментарыі. Меншыя значэнні пакідаюць ніжнюю частку відэа вольнай</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Паказваць на завяршаных прэм\'ерах</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Паўтор чата прэм\'ер, якія скончыліся</string>
+  <string name="morphe_niconico_comments_filter_title">Фільтр каментарыяў</string>
+  <string name="morphe_niconico_comments_filter_all">Усе каментарыі</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Толькі эмодзі</string>
+  <string name="morphe_niconico_comments_filter_text_only">Толькі тэкст</string>
+  <string name="morphe_niconico_comments_font_color_title">Колер шрыфта каментарыяў</string>
+  <string name="morphe_niconico_comments_font_color_summary">Усталюйце hex-колер звычайных каментарыяў</string>
   <string name="morphe_niconico_comments_font_size_title">Памер шрыфта каментарыяў</string>
   <string name="morphe_niconico_comments_font_size_summary">Памер тэксту каментарыяў (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Схаваць каментары, якія накладваюцца адзін на аднога</string>
@@ -1758,6 +1769,9 @@ Second \"item\" text"</string>
   <string name="morphe_niconico_comments_timed_comments_summary">У відэа без чата верхнія каментары, якія ўтрымліваюць час, напрыклад 1:23, паказваюцца ў гэты момант</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Паказваць часовыя каментары з паўторам чата</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">У паўторах прамых трансляцый і прэм\'ераў часовыя каментары таксама паказваюцца разам з чатам</string>
+  <string name="morphe_niconico_comments_translate_title">Перакласці каментарыі</string>
+  <string name="morphe_niconico_comments_translate_summary">Перакладае каментары на замежных мовах перад іх паказам на экране</string>
+  <string name="morphe_niconico_comments_translation_title">Пераклад</string>
   <string name="morphe_niconico_comments_travel_duration_title">Час руху</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Колькі секунд патрабуецца каментарам, каб перасекчы экран. Меншыя значэнні робяць рух хутчэйшым</string>
   <string name="morphe_niconico_comments_video_types_title">Тыпы відэа</string>
@@ -2125,7 +2139,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_history_limit_title">Ліміт лакальнай гісторыі Ghost</string>
   <string name="morphe_ghost_play_history_limit_summary">Максімальная колькасць відэа, якія застаюцца на прыладнасці (старыя запісы выдаляюцца аўтаматычна)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · захавана відэа (%3$s) %2$s</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Відэа не захаваны</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Відыёа не захаваны</string>
   <string name="morphe_ghost_play_history_limit_100">100 відэа</string>
   <string name="morphe_ghost_play_history_limit_500">500 відэа</string>
   <string name="morphe_ghost_play_history_limit_2000">2 000 відэа</string>
