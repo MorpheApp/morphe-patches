@@ -19,12 +19,14 @@ import org.json.JSONObject;
 import org.junit.Before;
 import org.junit.Test;
 
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
 
 public class GhostPlayLogicTest {
@@ -180,6 +182,94 @@ public class GhostPlayLogicTest {
         assertFalse(GhostPlayPatch.isSearchRequest("https://youtubei.googleapis.com/youtubei/v1/browse"));
         assertFalse(GhostPlayPatch.isSearchRequest("https://youtubei.googleapis.com/youtubei/v1/music/get_search_suggestions"));
         assertFalse(GhostPlayPatch.isSearchRequest("https://suggestqueries-clients6.youtube.com/complete/search?q=a"));
+    }
+
+    private static byte[] varintField(int fieldNumber, int value) {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        writeVarint(out, (fieldNumber << 3));
+        writeVarint(out, value);
+        return out.toByteArray();
+    }
+
+    @Test
+    public void stripsAccountOnlyContextFieldsFromAnonymizedBodiesOnly() throws Exception {
+        byte[] clientPlain = lengthDelimitedField(1, "ANDROID".getBytes(StandardCharsets.UTF_8));
+        byte[] clientWithAuthFlag = concat(clientPlain, varintField(107, 1));
+        byte[] userWithBrand = concat(
+                lengthDelimitedField(1, "safety".getBytes(StandardCharsets.UTF_8)),
+                lengthDelimitedField(3, "104321098765432109876".getBytes(StandardCharsets.UTF_8))
+        );
+        byte[] contextWithAccountFields = concat(
+                lengthDelimitedField(1, clientWithAuthFlag),
+                lengthDelimitedField(3, userWithBrand)
+        );
+        byte[] videoIdField = lengthDelimitedField(2, "dQw4w9WgXcQ".getBytes(StandardCharsets.UTF_8));
+        byte[] bodyWithAccountFields = concat(lengthDelimitedField(1, contextWithAccountFields), videoIdField);
+
+        byte[] contextWithClientFlagOnly = lengthDelimitedField(1, clientWithAuthFlag);
+        byte[] bodyWithClientFlagOnly = concat(lengthDelimitedField(1, contextWithClientFlagOnly), videoIdField);
+
+        byte[] contextPlain = lengthDelimitedField(1, clientPlain);
+        byte[] bodyPlain = concat(lengthDelimitedField(1, contextPlain), videoIdField);
+
+        String nextUrl = "https://youtubei.googleapis.com/youtubei/v1/next?prettyPrint=false";
+        Map<String, String> authed = sampleAuthHeaders();
+        Map<String, String> stripped = GhostPlayPatch.stripAuthHeaders(authed);
+
+        // Authenticated requests keep the original body untouched.
+        assertSame(bodyWithAccountFields, GhostPlayPatch.processRequestBody(nextUrl, authed, bodyWithAccountFields));
+
+        // Bodies without account-only fields keep the exact same array reference.
+        assertSame(bodyPlain, GhostPlayPatch.processRequestBody(nextUrl, stripped, bodyPlain));
+
+        // Anonymized request with only context.client.107 strips it to match the plain body.
+        byte[] sanitizedClientFlagOnly = GhostPlayPatch.processRequestBody(nextUrl, stripped, bodyWithClientFlagOnly);
+        assertNotSame(bodyWithClientFlagOnly, sanitizedClientFlagOnly);
+        assertEquals(bodyPlain.length, sanitizedClientFlagOnly.length);
+        assertEquals("dQw4w9WgXcQ", GhostPlayPatch.readVideoIdFromBody(sanitizedClientFlagOnly, false));
+
+        // Anonymized request with both context.client.107 and context.user.onBehalfOfUser strips both
+        // while preserving videoId and other fields.
+        byte[] sanitized = GhostPlayPatch.processRequestBody(nextUrl, stripped, bodyWithAccountFields);
+        assertNotSame(bodyWithAccountFields, sanitized);
+        assertEquals("dQw4w9WgXcQ", GhostPlayPatch.readVideoIdFromBody(sanitized, false));
+        String sanitizedAscii = new String(sanitized, StandardCharsets.ISO_8859_1);
+        assertFalse(sanitizedAscii.contains("104321098765432109876"));
+        assertTrue(sanitizedAscii.contains("ANDROID"));
+        assertTrue(sanitizedAscii.contains("safety"));
+
+        // GZIP-compressed body is decompressed, stripped, and re-compressed.
+        byte[] gzipped = gzip(bodyWithAccountFields);
+        byte[] sanitizedGzip = GhostPlayPatch.processRequestBody(nextUrl, stripped, gzipped);
+        assertNotSame(gzipped, sanitizedGzip);
+        assertEquals(0x1F, sanitizedGzip[0] & 0xFF);
+        assertEquals(0x8B, sanitizedGzip[1] & 0xFF);
+        assertEquals("dQw4w9WgXcQ", GhostPlayPatch.readVideoIdFromBody(sanitizedGzip, false));
+        try (GZIPInputStream gis = new GZIPInputStream(new ByteArrayInputStream(sanitizedGzip))) {
+            String decompressed = new String(gis.readAllBytes(), StandardCharsets.ISO_8859_1);
+            assertFalse(decompressed.contains("104321098765432109876"));
+            assertTrue(decompressed.contains("ANDROID"));
+        }
+
+        // Nested get_watch playerRequest/watchNextRequest contexts are also sanitized.
+        byte[] getWatchBody = concat(
+                lengthDelimitedField(1, contextWithAccountFields),
+                lengthDelimitedField(2, bodyWithAccountFields),
+                lengthDelimitedField(3, bodyWithAccountFields)
+        );
+        byte[] sanitizedGetWatch = GhostPlayPatch.processRequestBody(
+                "https://youtubei.googleapis.com/youtubei/v1/get_watch", stripped, getWatchBody);
+        assertNotSame(getWatchBody, sanitizedGetWatch);
+        assertEquals("dQw4w9WgXcQ", GhostPlayPatch.readVideoIdFromBody(sanitizedGetWatch, true));
+        assertFalse(new String(sanitizedGetWatch, StandardCharsets.ISO_8859_1).contains("104321098765432109876"));
+    }
+
+    private static byte[] concat(byte[]... parts) throws Exception {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        for (byte[] part : parts) {
+            out.write(part);
+        }
+        return out.toByteArray();
     }
 
     @Test

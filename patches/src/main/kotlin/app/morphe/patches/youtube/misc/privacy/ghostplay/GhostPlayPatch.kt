@@ -260,6 +260,15 @@ val ghostPlayPatch = patch(
             )
         }
 
+        // Runs after overrideRequestHeaders (both insert at firstBuilderIndex) so it strips
+        // account-only protobuf context fields (client auth flag and Brand Account onBehalfOfUser)
+        // only from requests whose account headers were removed.
+        hookBuildRequest(
+            "$EXTENSION_CLASS->overrideRequestBody",
+            hookBody = true,
+            first = true
+        )
+
         // Before the other hooks, so they also use the headers without the account.
         hookBuildRequest(
             "$EXTENSION_CLASS->overrideRequestHeaders",
