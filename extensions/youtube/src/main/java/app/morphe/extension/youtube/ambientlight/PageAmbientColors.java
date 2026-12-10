@@ -2141,9 +2141,13 @@ public final class PageAmbientColors {
             root.getLocationInWindow(pageLocation);
             final int left = pageLocation[0] - overlayLocation[0];
             final int top = pageLocation[1] - overlayLocation[1];
+            // While one lit page slides over the other, as a channel left with back, the page is
+            // not where its layout puts it, and each page fills its part with the page color.
+            // The glow is drawn under them, and not cut out where the page will be.
+            final boolean clipPage = root.getAnimation() == null || handoverFragmentRef.get() == null;
             if (opaque) {
                 canvas.save();
-                canvas.clipOutRect(left, top, left + root.getWidth(), top + root.getHeight());
+                if (clipPage) canvas.clipOutRect(left, top, left + root.getWidth(), top + root.getHeight());
                 drawOverlay(canvas, view, original, bounds, true, false);
                 canvas.restore();
                 return;
@@ -2157,7 +2161,7 @@ public final class PageAmbientColors {
                     : canvas.saveLayer(bounds.left, bounds.top, bounds.right, bounds.bottom, null);
             original.draw(canvas);
             canvas.save();
-            canvas.clipOutRect(left, top, left + root.getWidth(), top + root.getHeight());
+            if (clipPage) canvas.clipOutRect(left, top, left + root.getWidth(), top + root.getHeight());
             light.drawGlow(canvas, bounds, overlayLocation[0], overlayLocation[1], false, alpha != 255);
             canvas.restore();
             if (layer >= 0) canvas.restoreToCount(layer);
