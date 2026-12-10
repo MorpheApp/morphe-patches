@@ -34,6 +34,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.view.Window;
+import android.view.animation.Animation;
 import android.widget.ImageView;
 import android.widget.Toolbar;
 
@@ -1456,10 +1457,47 @@ public final class PageAmbientColors {
             float dy = -viewWindowY;
             if (dy + reach <= bounds.top || dy >= bounds.bottom) return;
 
+            // A page that is not lit, as the search page, slides in over this one below the status
+            // bar, and this page is still drawn above it. The glow fades with the animation of this
+            // page, instead of going at once when the page is hidden, or coming back at once.
+            int alpha = 255;
+            Animation animation = root.getAnimation();
+            if (animation != null && handoverFragmentRef.get() == null) {
+                // Between two lit pages, as a channel opened from the home page or left with back,
+                // each keeps its glow, also before the new page is given.
+                boolean litPageAnimates = false;
+                for (Map.Entry<View, PageLight> entry : lights.entrySet()) {
+                    View other = entry.getKey();
+                    if (other != null && other != root && other.getAnimation() != null
+                            && entry.getValue().isLit()) {
+                        litPageAnimates = true;
+                        break;
+                    }
+                }
+                if (!litPageAnimates) {
+                    final long duration = animation.computeDurationHint();
+                    final float progress = !animation.hasStarted() ? 0f : duration <= 0 ? 1f
+                            : Math.max(0f, Math.min(1f, (root.getDrawingTime() - animation.getStartTime()) / (float) duration));
+                    alpha = Math.round(255 * (root.getVisibility() == View.VISIBLE ? progress : 1f - progress));
+                    if (animate && progress < 1f) {
+                        // While it animates the page is drawn from what it and its views drew last.
+                        invalidateSelf();
+                        for (View view : drawnLocations.keySet()) {
+                            if (view != null && isInside(view, root)) view.invalidate();
+                        }
+                        invalidateToolbar();
+                    }
+                    if (alpha == 0) return;
+                }
+            }
+
             PorterDuffXfermode mode = atop ? SRC_ATOP : null;
             verticalPaint.setXfermode(mode);
             cornerPaint.setXfermode(mode);
             accentPaint.setXfermode(mode);
+            verticalPaint.setAlpha(alpha);
+            cornerPaint.setAlpha(alpha);
+            accentPaint.setAlpha(alpha);
             canvas.save();
             canvas.clipRect(bounds);
             canvas.translate(dx, dy);
