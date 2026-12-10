@@ -8,25 +8,17 @@
 package app.morphe.extension.reddit.settings.search;
 
 import android.app.Activity;
-import android.app.Dialog;
-import android.content.res.ColorStateList;
-import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
 import android.preference.PreferenceScreen;
-import android.view.MenuItem;
 import android.view.Window;
 import android.widget.FrameLayout;
 import android.widget.Toolbar;
 
 import androidx.annotation.Nullable;
 
-import java.util.Objects;
-
 import app.morphe.extension.reddit.patches.ThemePatch;
 import app.morphe.extension.reddit.settings.preference.RedditPreferenceFragment;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 
 /**
@@ -35,75 +27,55 @@ import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 @SuppressWarnings("deprecation")
 public class RedditSearchViewController extends BaseSearchViewController {
 
+    /**
+     * Closes the settings dialog. Null for a sub-page, which the base class closes.
+     */
+    @Nullable
     private final Runnable closeSettings;
 
     /**
-     * Constructs a search controller for the main Reddit settings dialog.
+     * Constructs a search controller for the main screen of the settings dialog.
      */
     public RedditSearchViewController(Activity activity, Window window, Toolbar toolbar,
                                       FrameLayout searchContainer, FrameLayout overlayParent,
                                       RedditPreferenceFragment fragment, Runnable closeSettings) {
-        this(activity, window, toolbar, searchContainer, overlayParent, fragment, closeSettings, null);
+        super(activity, window, toolbar, searchContainer, overlayParent, fragment);
+        this.closeSettings = closeSettings;
+        styleOverlay();
     }
 
     /**
-     * Constructs a search controller for a nested Reddit settings sub-page dialog.
+     * Constructs a search controller for a sub-page.
      */
-    public RedditSearchViewController(Activity activity, Dialog dialog, Toolbar toolbar,
-                                      FrameLayout searchContainer, PreferenceScreen subPage,
+    public RedditSearchViewController(Activity activity, Toolbar toolbar, PreferenceScreen subPage,
                                       RedditPreferenceFragment fragment) {
-        this(activity,
-                Objects.requireNonNull(dialog.getWindow()),
-                toolbar,
-                searchContainer,
-                dialog.findViewById(android.R.id.content),
-                fragment,
-                dialog::dismiss,
-                subPage);
+        super(activity, toolbar, subPage, fragment);
+        this.closeSettings = null;
+        styleOverlay();
     }
 
-    private RedditSearchViewController(Activity activity, Window window, Toolbar toolbar,
-                                       FrameLayout searchContainer, FrameLayout overlayParent,
-                                       RedditPreferenceFragment fragment, Runnable closeSettings,
-                                       @Nullable PreferenceScreen scopeScreen) {
-        super(activity, window, toolbar, searchContainer, overlayParent, fragment, scopeScreen);
-        this.closeSettings = closeSettings;
-
+    private void styleOverlay() {
         if (RedditSettingsStyle.isModernStyle()) {
             overlayContainer.setBackgroundColor(RedditSettingsStyle.getBackgroundColor());
-            if (ThemePatch.isPatchIncluded()
-                    && searchView.getBackground() instanceof GradientDrawable background) {
-                // Same fill as the Reddit search fields.
-                ColorStateList fill = background.getColor();
-                if (fill != null) {
-                    background.setColor(ThemePatch.getSecondaryBackgroundColor(
-                            fill.getDefaultColor(), Utils.isDarkModeEnabled()));
-                }
-            }
-            // Same color as the back button.
-            final int textColor = RedditSettingsStyle.getTextColor();
-            searchMenuItem.getIcon().setTint(textColor);
-            for (MenuItem item : otherMenuItems) {
-                Drawable icon = item.getIcon();
-                if (icon != null) {
-                    icon.setTint(textColor);
-                }
-            }
-            Drawable startIcon = searchEditText.getCompoundDrawablesRelative()[0];
-            if (startIcon != null) {
-                startIcon.setTint(textColor);
-            }
         }
     }
 
     @Override
-    protected boolean useWideSearchBar() {
-        return SharedSettings.SETTINGS_SEARCH_BAR.get();
+    protected int getIconColor() {
+        // Same color as the back button.
+        return RedditSettingsStyle.isModernStyle()
+                ? RedditSettingsStyle.getTextColor()
+                : super.getIconColor();
     }
 
     @Override
-    protected boolean showLanguageAndAboutButtons() {
-        return SharedSettings.SETTINGS_SEARCH_BAR.get();
+    protected int getSearchFieldColor() {
+        final int color = super.getSearchFieldColor();
+        if (RedditSettingsStyle.isModernStyle() && ThemePatch.isPatchIncluded()) {
+            // Same fill as the Reddit search fields.
+            return ThemePatch.getSecondaryBackgroundColor(color, Utils.isDarkModeEnabled());
+        }
+        return color;
     }
 
     @Override
@@ -118,6 +90,8 @@ public class RedditSearchViewController extends BaseSearchViewController {
 
     @Override
     protected void closeSettings() {
-        closeSettings.run();
+        if (closeSettings != null) {
+            closeSettings.run();
+        }
     }
 }

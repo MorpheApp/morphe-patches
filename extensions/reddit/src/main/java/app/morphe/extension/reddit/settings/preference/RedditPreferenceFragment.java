@@ -19,7 +19,6 @@ import android.os.Bundle;
 import android.preference.Preference;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
-import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
@@ -74,6 +73,7 @@ public class RedditPreferenceFragment extends AbstractPreferenceFragment
         setPreferenceScreen(preferenceScreen);
 
         // About is at the top, like the YouTube and YouTube Music settings.
+        // The search bar has an About button instead.
         MorpheAboutPreference.showVancedAsPastContributor(false);
         if (!SharedSettings.SETTINGS_SEARCH_BAR.get()) {
             Preference about = new MorpheAboutPreference(context);
@@ -171,29 +171,13 @@ public class RedditPreferenceFragment extends AbstractPreferenceFragment
             RedditSettingsStyle.styleList(dialog.findViewById(android.R.id.list));
 
             Activity activity = getActivity();
-            RedditSearchViewController subPageSearchController = activity == null
-                    ? null
-                    : new RedditSearchViewController(
-                            activity,
-                            dialog,
-                            toolbar,
-                            (FrameLayout) toolbarHolder.getChildAt(1),
-                            subPage,
-                            this);
-            if (subPageSearchController != null) {
-                subPageSearchController.initializeSearchData();
-                dialog.setOnKeyListener((d, keyCode, event) ->
-                        keyCode == KeyEvent.KEYCODE_BACK
-                                && event.getAction() == KeyEvent.ACTION_UP
-                                && subPageSearchController.handleBackPress());
+            if (activity != null) {
+                new RedditSearchViewController(activity, toolbar, subPage, this).initializeSearchData();
             }
 
             // Rows of any open screen that change while a sub-page covers it, such as a
             // nested page summary, are not redrawn until its adapter is notified.
             dialog.setOnDismissListener(dialogInterface -> {
-                if (subPageSearchController != null && subPageSearchController.isSearchActive()) {
-                    subPageSearchController.closeSearch();
-                }
                 subPage.onDismiss(dialogInterface);
                 PreferenceScreen rootScreen = getPreferenceScreen();
                 if (rootScreen != null) {

@@ -14,10 +14,8 @@
 package app.morphe.extension.youtube.settings.search;
 
 import android.app.Activity;
-import android.app.Dialog;
 import android.preference.PreferenceScreen;
 import android.view.View;
-import android.widget.FrameLayout;
 import android.widget.Toolbar;
 
 import app.morphe.extension.shared.settings.search.BaseYouTubeSearchViewController;
@@ -39,12 +37,11 @@ public class YouTubeSearchViewController extends BaseYouTubeSearchViewController
     }
 
     /**
-     * Constructs a search controller for a nested YouTube settings sub-page dialog.
+     * Constructs a search controller for a sub-page.
      */
-    public YouTubeSearchViewController(Activity activity, Dialog dialog, Toolbar toolbar,
-                                       FrameLayout searchContainer, PreferenceScreen subPage,
+    public YouTubeSearchViewController(Activity activity, Toolbar toolbar, PreferenceScreen subPage,
                                        YouTubePreferenceFragment fragment) {
-        super(activity, dialog, toolbar, searchContainer, subPage, new PreferenceFragmentAdapter(fragment));
+        super(activity, toolbar, subPage, new PreferenceFragmentAdapter(fragment));
     }
 
     // Adapter to wrap YouTubePreferenceFragment to BasePreferenceFragment interface.

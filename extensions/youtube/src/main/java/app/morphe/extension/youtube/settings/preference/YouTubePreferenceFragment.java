@@ -14,10 +14,7 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
 import android.preference.PreferenceScreen;
-import android.widget.FrameLayout;
 import android.widget.Toolbar;
-
-import androidx.annotation.Nullable;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.patches.GmsCoreSupportPatch;
@@ -141,15 +138,9 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
     }
 
     @Override
-    @Nullable
-    protected BaseSearchViewController createSubPageSearchController(Dialog dialog, Toolbar toolbar,
-                                                                     FrameLayout searchContainer,
-                                                                     PreferenceScreen subPage) {
-        Activity activity = getActivity();
-        if (activity == null) {
-            return null;
-        }
-        return new YouTubeSearchViewController(activity, dialog, toolbar, searchContainer, subPage, this);
+    protected BaseSearchViewController createSubPageSearchController(
+            Activity activity, Toolbar toolbar, PreferenceScreen subPage) {
+        return new YouTubeSearchViewController(activity, toolbar, subPage, this);
     }
 
     /**
