@@ -153,6 +153,7 @@ public final class LyricsBackgroundStyle {
         if (Settings.SHARE_BG_COVER.equals(value)) return BackgroundMode.ALBUM_COVER;
         if (Settings.SHARE_BG_COLOR.equals(value)) return BackgroundMode.SOLID_COLOR;
         if (Settings.SHARE_BG_PHOTO.equals(value)) return BackgroundMode.CUSTOM_IMAGE;
+        if (Settings.SHARE_BG_CANVAS.equals(value)) return BackgroundMode.CANVAS;
         return BackgroundMode.BLUR_MESH;
     }
 
@@ -161,6 +162,7 @@ public final class LyricsBackgroundStyle {
             case ALBUM_COVER -> Settings.SHARE_BG_COVER;
             case SOLID_COLOR -> Settings.SHARE_BG_COLOR;
             case CUSTOM_IMAGE -> Settings.SHARE_BG_PHOTO;
+            case CANVAS -> Settings.SHARE_BG_CANVAS;
             default -> Settings.SHARE_BG_BLUR;
         };
     }
@@ -278,6 +280,10 @@ public final class LyricsBackgroundStyle {
 
     public static BackgroundMode savedSurfaceMode(boolean fullscreen) {
         return parseMode(modeSettingFor(fullscreen).get());
+    }
+
+    public static boolean isCanvas(boolean fullscreen) {
+        return savedSurfaceMode(fullscreen) == BackgroundMode.CANVAS;
     }
 
     public static void saveSurfaceMode(boolean fullscreen, BackgroundMode mode) {
@@ -474,6 +480,10 @@ public final class LyricsBackgroundStyle {
             boolean dynamicBlur,
             int solidColorArgb,
             @Nullable Bitmap previewPhoto) {
+        if (mode == BackgroundMode.CANVAS) {
+            return createPanelPreviewDrawable(
+                    BackgroundMode.BLUR_MESH, true, solidColorArgb, previewPhoto);
+        }
         if (mode == BackgroundMode.ALBUM_COVER) {
             Bitmap artwork = LyricsManager.getInstance().getCurrentArtworkBitmap();
             if (artwork != null && !artwork.isRecycled()) {
@@ -502,6 +512,9 @@ public final class LyricsBackgroundStyle {
 
     static boolean shouldShowSurfaceDynamicBlur(boolean fullscreen, @Nullable Bitmap photo) {
         BackgroundMode mode = savedSurfaceMode(fullscreen);
+        if (mode == BackgroundMode.CANVAS) {
+            return true;
+        }
         if (mode == BackgroundMode.CUSTOM_IMAGE && (photo == null || photo.isRecycled())) {
             return false;
         }

@@ -61,7 +61,8 @@ public class LyricsBackgroundPreference extends Preference {
         DYNAMIC(BackgroundMode.BLUR_MESH, true),
         COVER(BackgroundMode.ALBUM_COVER, true),
         COLOR(BackgroundMode.SOLID_COLOR, true),
-        PHOTO(BackgroundMode.CUSTOM_IMAGE, true);
+        PHOTO(BackgroundMode.CUSTOM_IMAGE, true),
+        CANVAS(BackgroundMode.CANVAS, true);
 
         final BackgroundMode mode;
         final boolean enableDynamicBlur;
@@ -77,6 +78,7 @@ public class LyricsBackgroundPreference extends Preference {
                 case ALBUM_COVER -> COVER;
                 case SOLID_COLOR -> COLOR;
                 case CUSTOM_IMAGE -> PHOTO;
+                case CANVAS -> StyleOption.CANVAS;
                 default -> LyricsBackgroundStyle.isDynamicBlurEnabled(fullscreen) ? DYNAMIC : DEFAULT;
             };
         }
@@ -180,6 +182,7 @@ public class LyricsBackgroundPreference extends Preference {
             case COVER -> str("morphe_music_lyrics_share_bg_cover");
             case COLOR -> str("morphe_music_lyrics_share_bg_color");
             case PHOTO -> str("morphe_music_lyrics_share_bg_photo");
+            case CANVAS -> str("morphe_music_lyrics_panel_bg_canvas");
             default -> str("morphe_music_lyrics_panel_bg_off");
         };
     }
@@ -253,28 +256,38 @@ public class LyricsBackgroundPreference extends Preference {
                 StyleOption.DYNAMIC,
                 StyleOption.COVER,
                 StyleOption.COLOR,
-                StyleOption.PHOTO
+                StyleOption.PHOTO,
+                StyleOption.CANVAS
         };
         String[] gridTitles = {
                 str("morphe_music_lyrics_panel_bg_dynamic"),
                 str("morphe_music_lyrics_share_bg_cover"),
                 str("morphe_music_lyrics_share_bg_color"),
-                str("morphe_music_lyrics_share_bg_photo")
+                str("morphe_music_lyrics_share_bg_photo"),
+                str("morphe_music_lyrics_panel_bg_canvas")
         };
         TextView[] gridButtons = new TextView[gridStyles.length];
 
+        int gridColumns = 3;
+        int gridRows = (gridStyles.length + gridColumns - 1) / gridColumns;
         LinearLayout modeGrid = new LinearLayout(context);
         modeGrid.setOrientation(LinearLayout.VERTICAL);
-        for (int rowIdx = 0; rowIdx < 2; rowIdx++) {
+        for (int rowIdx = 0; rowIdx < gridRows; rowIdx++) {
             LinearLayout row = new LinearLayout(context);
             row.setOrientation(LinearLayout.HORIZONTAL);
-            for (int colIdx = 0; colIdx < 2; colIdx++) {
-                int idx = rowIdx * 2 + colIdx;
-                TextView btn = LyricsAppearanceUi.createModeChip(context, gridTitles[idx]);
+            for (int colIdx = 0; colIdx < gridColumns; colIdx++) {
+                int idx = rowIdx * gridColumns + colIdx;
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                         0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-                if (colIdx == 0) lp.setMarginEnd(Dim.dp8);
+                if (colIdx > 0) lp.setMarginStart(Dim.dp8);
                 if (rowIdx == 0) lp.bottomMargin = Dim.dp8;
+                if (idx >= gridStyles.length) {
+                    View placeholder = new View(context);
+                    placeholder.setVisibility(View.INVISIBLE);
+                    row.addView(placeholder, lp);
+                    continue;
+                }
+                TextView btn = LyricsAppearanceUi.createModeChip(context, gridTitles[idx]);
                 gridButtons[idx] = btn;
                 row.addView(btn, lp);
             }
@@ -654,6 +667,7 @@ public class LyricsBackgroundPreference extends Preference {
             case PHOTO -> hasPhoto
                     ? str("morphe_music_lyrics_share_bg_photo")
                     : str("morphe_music_lyrics_panel_bg_off");
+            case CANVAS -> str("morphe_music_lyrics_panel_bg_canvas");
         };
     }
 

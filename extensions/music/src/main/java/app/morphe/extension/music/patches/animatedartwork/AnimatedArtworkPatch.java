@@ -239,11 +239,17 @@ public final class AnimatedArtworkPatch {
 
     @Nullable
     public static View attachAnimatedArtwork(ImageView thumbnail) {
+        return attachAnimatedArtwork(thumbnail, null);
+    }
+
+    @Nullable
+    public static View attachAnimatedArtwork(ImageView thumbnail, @Nullable Runnable onPlaybackError) {
         File file = currentArtworkFile();
         if (file == null) return null;
         try {
             Utils.verifyOnMainThread();
             AnimatedArtworkView view = AnimatedArtworkView.addAbove(thumbnail, file);
+            view.setPlaybackErrorListener(onPlaybackError);
             extraArtworkViews.add(new WeakReference<>(view));
             view.updatePlayback();
             return view;

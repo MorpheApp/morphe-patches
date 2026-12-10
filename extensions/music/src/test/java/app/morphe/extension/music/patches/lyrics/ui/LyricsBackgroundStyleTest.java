@@ -133,6 +133,63 @@ public class LyricsBackgroundStyleTest {
     }
 
     @Test
+    public void canvasUsesDynamicBlurFallbackWhenNoCanvasVideoIsActive() {
+        Settings.LYRICS_PANEL_BG_SEPARATE.save(false);
+        LyricsBackgroundStyle.saveSurfaceMode(false, BackgroundMode.CANVAS);
+
+        assertTrue(LyricsBackgroundStyle.isCanvas(false));
+        assertTrue(LyricsBackgroundStyle.isCanvas(true));
+        assertTrue(LyricsBackgroundStyle.usesSurfaceBlurMeshFallback(false, null, null));
+        assertTrue(LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(false, null));
+        assertTrue(LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(true, null));
+        LyricsBackgroundStyle.saveDynamicBlurEnabled(false, false);
+        assertTrue(LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(false, null));
+    }
+
+    @Test
+    public void canvasSurfaceModeRoundTripsWithoutChangingShareCardMode() {
+        Settings.LYRICS_PANEL_BG_SEPARATE.save(false);
+        LyricsBackgroundStyle.saveMode(BackgroundMode.BLUR_MESH);
+        LyricsBackgroundStyle.saveSurfaceMode(false, BackgroundMode.CANVAS);
+
+        assertEquals(BackgroundMode.CANVAS, LyricsBackgroundStyle.savedSurfaceMode(false));
+        assertEquals(BackgroundMode.CANVAS, LyricsBackgroundStyle.savedSurfaceMode(true));
+        assertEquals(Settings.SHARE_BG_CANVAS,
+                Settings.LYRICS_PANEL_BG_MODE.get());
+        assertEquals(BackgroundMode.BLUR_MESH, LyricsBackgroundStyle.savedMode());
+    }
+
+    @Test
+    public void canvasFullscreenSeparateModeRoundTrips() {
+        Settings.LYRICS_PANEL_BG_SEPARATE.save(true);
+        LyricsBackgroundStyle.saveSurfaceMode(false, BackgroundMode.BLUR_MESH);
+        LyricsBackgroundStyle.saveSurfaceMode(true, BackgroundMode.CANVAS);
+
+        assertEquals(BackgroundMode.BLUR_MESH, LyricsBackgroundStyle.savedSurfaceMode(false));
+        assertEquals(BackgroundMode.CANVAS, LyricsBackgroundStyle.savedSurfaceMode(true));
+        assertTrue(LyricsBackgroundStyle.isCanvas(true));
+        assertFalse(LyricsBackgroundStyle.isCanvas(false));
+    }
+
+    @Test
+    public void resetPanelBackgroundClearsCanvas() {
+        LyricsBackgroundStyle.saveSurfaceMode(false, BackgroundMode.CANVAS);
+        LyricsBackgroundStyle.saveSurfaceMode(true, BackgroundMode.CANVAS);
+
+        LyricsBackgroundStyle.resetPanelBackground(null);
+
+        assertEquals(BackgroundMode.BLUR_MESH, LyricsBackgroundStyle.savedSurfaceMode(false));
+        assertEquals(BackgroundMode.BLUR_MESH, LyricsBackgroundStyle.savedSurfaceMode(true));
+        assertFalse(LyricsBackgroundStyle.isCanvas(false));
+        assertFalse(LyricsBackgroundStyle.isCanvas(true));
+    }
+
+    @Test
+    public void canvasPreviewFallsBackWithoutBreakingDrawableRendering() {
+        assertTrue(LyricsBackgroundStyle.createPanelPreviewDrawable(BackgroundMode.CANVAS, true, 0, null) != null);
+    }
+
+    @Test
     public void panelBackgroundIsIsolatedFromShareCardBackground() {
         Settings.LYRICS_SHARE_BG_MODE.resetToDefault();
         Settings.LYRICS_PANEL_BG_MODE.resetToDefault();

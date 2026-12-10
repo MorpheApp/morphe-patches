@@ -379,10 +379,15 @@ final class LyricsFullscreenController {
             return;
         }
         panel.setDynamicBackgroundFullscreen(true);
+        boolean canvasActive = panel.syncCanvasBackground();
         Bitmap artwork = LyricsManager.getInstance().getCurrentArtworkBitmap();
         Bitmap photo = LyricsBackgroundStyle.getCachedSurfacePhoto(panel.getContext(), true);
-        boolean showBlurMesh = LyricsBackgroundStyle.usesSurfaceBlurMeshFallback(true, artwork, photo);
-        if (showBlurMesh) {
+        boolean showBlurMesh = !canvasActive
+                && LyricsBackgroundStyle.usesSurfaceBlurMeshFallback(true, artwork, photo);
+        if (canvasActive) {
+            panel.setBackground(null);
+            panel.setDynamicBackgroundVisibility(View.GONE);
+        } else if (showBlurMesh) {
             // Fullscreen reparents the panel to the content view, losing the app panel that
             // carried the entity color. Reuse the color captured on entry, not the Morphe
             // theme color, which is black by default and was the reason this stayed black.
@@ -746,7 +751,7 @@ final class LyricsFullscreenController {
             splitRoot = root;
             this.lyricsPane = lyricsPane;
             applyLyricsCutoutInset(panel.getRootWindowInsets());
-            panel.addView(root, 1, new FrameLayout.LayoutParams(
+            panel.addView(root, 2, new FrameLayout.LayoutParams(
                     FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
             if (withCover) {
                 AnimatedArtworkPatch.addArtworkFileListener(artworkFileListener);
