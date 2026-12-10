@@ -18,6 +18,7 @@ import app.morphe.extension.shared.patches.DownloadMode;
 import app.morphe.extension.shared.patches.ExportVideoDownloader;
 import app.morphe.extension.shared.settings.preference.ExternalDownloaderPreference;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.PipDismissHelper;
 import app.morphe.extension.youtube.videoplayer.ExternalDownloadButton;
 
 @SuppressWarnings("unused")
@@ -89,7 +90,7 @@ public final class DownloadsPatch {
             }
 
             if (Settings.DOWNLOAD_MODE.get() == DownloadMode.EXPORT) {
-                ExportVideoDownloader.download(videoId);
+                ExportVideoDownloader.download(videoId, PipDismissHelper::dismissOnPip);
                 return true;
             }
 
