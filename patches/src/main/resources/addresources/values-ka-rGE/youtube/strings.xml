@@ -761,8 +761,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unknown_author">უცნობი მთარგმნელი</string>
   <string name="morphe_community_captions_verified">ვერიფიცირებული</string>
   <string name="morphe_community_captions_unverified">უვერიფიკატო</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">შერჩეული · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">შერჩეულია · %s</string>
   <string name="morphe_community_captions_no_video">გააქტიურეთ საზოგადოების სუბტიტრები და გახსენით ვიდეო პლეერში.</string>
   <string name="morphe_community_captions_no_tracks">NekoCap-ის ტრეკები ჯერჯერობით არ არის ხელმისაწვდომი. დაელოდეთ აღმოჩენას და სცადეთ மீண்டும்.</string>
   <string name="morphe_community_captions_off">გამორთეთ NekoCap</string>
@@ -923,7 +923,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_copy_transcript_timestamps_summary">გკოპირებული ტრანსკრიპტის თითოეული ხაზი იწყება მისი დროით</string>
   <string name="morphe_copy_transcript_chapters_title">თავების ჩართვა</string>
   <string name="morphe_copy_transcript_chapters_summary">გკოპირებულ ტრანსკრიპტს თითოეული თავის სათაური ახლავს შესაბამის სტრიქონებს</string>
-  <string name="morphe_copy_transcript_chapter_number">თავი %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">თავი %s</string>
   <string name="morphe_copy_transcript_language_title">ენა</string>
   <string name="morphe_copy_transcript_auto_generated">%s (ავტომატურად გენერირებული)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -2139,7 +2139,7 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_ghost_play_history_limit_title">ლოკალური Ghost ისტორიის ლიმიტი</string>
   <string name="morphe_ghost_play_history_limit_summary">მოწყობილობაზე შენახული ვიდეოების მაქსიმალური რაოდენობა (ძველი ჩანაწერები ავტომატურად იშლება)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">შენახულია %1$s · %2$s ვიდეო (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · ვიდეოები არ არის შენახული</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · შენახული ვიდეოები არ არის</string>
   <string name="morphe_ghost_play_history_limit_100">100 ვიდეო</string>
   <string name="morphe_ghost_play_history_limit_500">500 ვიდეო</string>
   <string name="morphe_ghost_play_history_limit_2000">2,000 ვიდეო</string>

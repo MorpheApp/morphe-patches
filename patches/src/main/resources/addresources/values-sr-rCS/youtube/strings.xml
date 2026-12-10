@@ -761,8 +761,8 @@ Da biste pristupili podešavanjima, omogućite dugme za podešavanja putem Navig
   <string name="morphe_community_captions_unknown_author">Nepoznat prevodilac</string>
   <string name="morphe_community_captions_verified">Verifikovano</string>
   <string name="morphe_community_captions_unverified">Neverifikovano</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Izabrano · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Izabrano · %s</string>
   <string name="morphe_community_captions_no_video">Omogući zajedničke titlove i otvori video u plejeru za gledanje.</string>
   <string name="morphe_community_captions_no_tracks">NekoCap trake još uvek nisu dostupne. Sačekaj otkrivanje i pokušaj ponovo.</string>
   <string name="morphe_community_captions_off">Isključi NekoCap</string>
@@ -923,7 +923,7 @@ Transkript mora biti dostupan. SRT i WebVTT koriste dostupne vremenske oznake; i
   <string name="morphe_copy_transcript_timestamps_summary">Svaki red kopiranog transkripta počinje svojim vremenskim oznakaom</string>
   <string name="morphe_copy_transcript_chapters_title">Uključi poglavlja</string>
   <string name="morphe_copy_transcript_chapters_summary">Kopirani transkript ima naslov svakog poglavlja pre njegovih redova</string>
-  <string name="morphe_copy_transcript_chapter_number">Poglavlje %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Poglavlje %s</string>
   <string name="morphe_copy_transcript_language_title">Jezik</string>
   <string name="morphe_copy_transcript_auto_generated">%s (automatski generisano)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -2139,7 +2139,7 @@ Lista se preuzima sa GitHub-a, a video snimci se filtriraju na vašem uređaju"<
   <string name="morphe_ghost_play_history_limit_title">Limit lokalne Ghost istorijeに着</string>
   <string name="morphe_ghost_play_history_limit_summary">Maksimalan broj video snimaka koji se čuvaju na uređaju (najstariji unosi se automatski uklanjaju)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · sačuvano %2$s video zapisa (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Nema sačuvanih video snimaka</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Nema sačuvanih video-snimaka</string>
   <string name="morphe_ghost_play_history_limit_100">100 video snimaka</string>
   <string name="morphe_ghost_play_history_limit_500">500 video snimaka</string>
   <string name="morphe_ghost_play_history_limit_2000">2.000 video snimaka</string>

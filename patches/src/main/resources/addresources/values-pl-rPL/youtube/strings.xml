@@ -761,8 +761,8 @@ Aby przejść do ustawień, włącz przycisk w menu: Nawigacja → Pasek narzęd
   <string name="morphe_community_captions_unknown_author">Nieznany tłumacz</string>
   <string name="morphe_community_captions_verified">Zweryfikowane</string>
   <string name="morphe_community_captions_unverified">Niezweryfikowane</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Wybrano · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Wybrano · %s</string>
   <string name="morphe_community_captions_no_video">Włącz napisy społeczności i otwórz film w odtwarzaczu</string>
   <string name="morphe_community_captions_no_tracks">Brak dostępnych ścieżek NekoCap. Poczekaj na ich wykrycie i spróbuj ponownie</string>
   <string name="morphe_community_captions_off">Wyłącz NekoCap</string>
@@ -923,7 +923,7 @@ Transkrypcja musi być dostępna. Pliki SRT i WebVTT wykorzystują jej dostępne
   <string name="morphe_copy_transcript_timestamps_summary">Każdy wiersz skopiowanej transkrypcji zaczyna się od znacznika czasu</string>
   <string name="morphe_copy_transcript_chapters_title">Uwzględnij rozdziały</string>
   <string name="morphe_copy_transcript_chapters_summary">Skopiowana transkrypcja zawiera tytuł każdego rozdziału przed jego wierszami</string>
-  <string name="morphe_copy_transcript_chapter_number">Rozdział %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Rozdział %s</string>
   <string name="morphe_copy_transcript_language_title">Język</string>
   <string name="morphe_copy_transcript_auto_generated">%s (wygenerowane automatycznie)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -2138,7 +2138,7 @@ Lista jest pobierana z GitHuba, a filmy są filtrowane na Twoim urządzeniu"</st
   <string name="morphe_ghost_play_history_limit_title">Limit lokalnej historii trybu ducha</string>
   <string name="morphe_ghost_play_history_limit_summary">Maksymalna liczba filmów przechowywanych na urządzeniu (najstarsze wpisy są usuwane automatycznie)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · Zapisane filmy: %2$s (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Brak zapisanych filmów</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Brak zapisanych filmów</string>
   <string name="morphe_ghost_play_history_limit_100">100 filmów</string>
   <string name="morphe_ghost_play_history_limit_500">500 filmów</string>
   <string name="morphe_ghost_play_history_limit_2000">2 000 filmów</string>

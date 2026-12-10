@@ -608,7 +608,7 @@ La base de données est sous licence ODC Open Database License (ODbL). Les entr�
   <string name="morphe_music_artwork_background_brightness_title">Luminosité de la vidéo d\'arrière-plan</string>
   <string name="morphe_music_apple_music_artwork_title">Pochette animée Apple Music</string>
   <string name="morphe_music_apple_music_artwork_summary">Affiche la pochette d\'album animée d\'Apple Music dans le lecteur, si l\'album en possède une</string>
-  <string name="morphe_music_animated_artwork_priority_title">Illustration préférée</string>
+  <string name="morphe_music_animated_artwork_priority_title">Pochette préférée</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
@@ -872,7 +872,7 @@ Cookies nécessaires : SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_share_story_loading">Création de l\'histoire…</string>
   <string name="morphe_music_lyrics_share_story_failed">Impossible de créer l\'histoire</string>
   <string name="morphe_music_lyrics_story_source_lyrics">Imagerie des paroles</string>
-  <string name="morphe_music_lyrics_share_source_line">Généré à partir de %1$s</string>
+  <string name="morphe_music_lyrics_share_source_line">Généré à partir de %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">Généré par l\'IA</string>
   <string name="morphe_music_lyrics_share_custom_color">Couleur personnalisée</string>
   <string name="morphe_music_lyrics_share_text_color">Couleur du texte des paroles</string>
@@ -972,7 +972,7 @@ Cookies nécessaires : SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_preview_line_active">Ligne de paroles actuelle</string>
   <string name="morphe_music_lyrics_preview_line_translation">Ligne traduite ou secondaire</string>
   <string name="morphe_music_lyrics_preview_line_next">Ligne de paroles suivante</string>
-  <string name="morphe_music_lyrics_preview_line_background">Vocal d\'accompagnement</string>
+  <string name="morphe_music_lyrics_preview_line_background">Chœurs</string>
   <string name="morphe_music_lyrics_preview_line_background_translation">Ligne traduite ou secondaire en arrière-plan</string>
   <string name="morphe_music_lyrics_mediasession_title">Afficher les paroles MediaSession sur l\'écran de verrouillage</string>
   <string name="morphe_music_lyrics_mediasession_summary">Affiche la ligne en cours sur l\'écran de verrouillage, Android Auto et Bluetooth</string>
@@ -1017,8 +1017,8 @@ S'applique aux deux limites. À 1,75, quatre caractères pleine largeur comptent
   <string name="morphe_music_lyrics_mini_next_offset_ms_title">Décalage temporel du mini-lecteur et de la MediaSession</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Décale le moment où la ligne suivante s\'affiche dans le mini-lecteur et la MediaSession. Utilisez une valeur négative si les lignes s\'affichent en retard, par exemple sur l\'écran de verrouillage</string>
   <string name="morphe_settings_music_lyrics_metadata_title">Filtres</string>
-  <string name="morphe_music_lyrics_embedding_filter_title">Utiliser le filtre de similitude LiteRT-LM</string>
-  <string name="morphe_music_lyrics_embedding_filter_summary">Supprime également les lignes et les décorations de titre qui correspondent aux filtres que vous avez enregistrés, en utilisant le modèle d\'incorporation téléchargé sur l\'appareil. Seuls les noms propres et les mots vides protègent le texte. Nécessite le modèle de recherche IA ; ne peut pas être activé tant qu\'il n\'est pas téléchargé.</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">Utiliser le filtre de similarité LiteRT-LM</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">Supprime également les lignes et les décorations de titre qui correspondent aux filtres que vous avez enregistrés, en utilisant le modèle d\'intégration téléchargé sur l\'appareil. Les noms propres et les mots vides servent uniquement à protéger le texte. Nécessite le modèle de recherche par IA ; ne peut pas être activée tant que celui-ci n\'a pas été téléchargé.</string>
   <string name="morphe_music_lyrics_custom_regex_title">Expression régulière des métadonnées</string>
   <string name="morphe_music_lyrics_custom_regex_summary">Expression régulière appliquée aux titres, artistes, et albums avant la recherche des paroles et lors de l\'évaluation de la correspondance entre deux titres. Laissez vide pour désactiver les deux fonctions. Par défaut supprime les éléments superflus courants comme \"Official Video\", \"Remaster\", \"【插曲】\",  et \"- Topic\"</string>
   <string name="morphe_music_lyrics_text_filter_title">Expression régulière de filtrage des paroles</string>
@@ -1117,7 +1117,7 @@ Les paroles proviennent de services tiers qui ne sont ni affiliés, ni sponsoris
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Espaces réservés : {task}, {language}, {title}, {artist}, {count}, {lines}. Ceux qui sont inconnus sont laissés tels quels</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Paramètres enregistrés, mais le point de terminaison de l\'IA n\'est pas encore utilisable</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Paramètres enregistrés</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Enregistré dans l\'emplacement %1$s</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Enregistré dans l\'emplacement %s</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Paramètres réinitialisés par défaut</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">L\'URL de base doit commencer par http:// ou https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Paramètres incomplets ou rejetés par le fournisseur</string>

@@ -761,8 +761,8 @@ A Beállítások eléréséhez aktiválja a Beállítások gombot a Navigáció 
   <string name="morphe_community_captions_unknown_author">Ismeretlen fordító</string>
   <string name="morphe_community_captions_verified">Ellenőrizve</string>
   <string name="morphe_community_captions_unverified">Nem ellenőrzött</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Kiválasztva · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Kiválasztva · %s</string>
   <string name="morphe_community_captions_no_video">Engedélyezze a közösségi feliratokat, majd nyisson meg egy videót a lejátszóban.</string>
   <string name="morphe_community_captions_no_tracks">Még nincsenek elérhető NekoCap sínnyek. Várjon a felfedezésre, majd próbálja újra.</string>
   <string name="morphe_community_captions_off">NekoCap kikapcsolása</string>
@@ -923,7 +923,7 @@ A szöveges átiratnak elérhetőnek kell lennie. Az SRT és a WebVTT a rendelke
   <string name="morphe_copy_transcript_timestamps_summary">A másolt átirathoz minden sor időbélyegzővel kezdődik</string>
   <string name="morphe_copy_transcript_chapters_title">Fejezetek beinclusionálása</string>
   <string name="morphe_copy_transcript_chapters_summary">A másolt átirathoz minden fejezet címe szerepel a sorok előtt</string>
-  <string name="morphe_copy_transcript_chapter_number">%1$s. fejezet</string>
+  <string name="morphe_copy_transcript_chapter_number">%s. fejezet</string>
   <string name="morphe_copy_transcript_language_title">Nyelv</string>
   <string name="morphe_copy_transcript_auto_generated">%s (automatikusan generálva)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -2139,7 +2139,7 @@ A lista a GitHubról töltődik le, és a videók az eszközödön kerülnek sz�
   <string name="morphe_ghost_play_history_limit_title">Helyi Ghost előzmények korláta</string>
   <string name="morphe_ghost_play_history_limit_summary">A készüléken tárolt videók maximális száma (a legrégebbi bejegyzések automatikusan törlődnek)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s mentett videó (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Nincsenek mentett videók</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Nincs mentett videó</string>
   <string name="morphe_ghost_play_history_limit_100">100 videó</string>
   <string name="morphe_ghost_play_history_limit_500">500 videó</string>
   <string name="morphe_ghost_play_history_limit_2000">2000 videó</string>

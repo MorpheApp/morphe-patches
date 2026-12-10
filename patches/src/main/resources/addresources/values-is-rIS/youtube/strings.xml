@@ -761,8 +761,8 @@ Til að opna stillingar skaltu virkja stillingahnappinn undir Leiðsaga → Tæk
   <string name="morphe_community_captions_unknown_author">Óþekktur þýðandi</string>
   <string name="morphe_community_captions_verified">Staðfest</string>
   <string name="morphe_community_captions_unverified">Óstaðfest</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Valið · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Valið · %s</string>
   <string name="morphe_community_captions_no_video">Virkja samfélagsundirtexta og opna myndband í spilara.</string>
   <string name="morphe_community_captions_no_tracks">Engar NekoCap brautir eru í boði enn þá. Bifaðu eftir uppgötvun og reyndu aftur.</string>
   <string name="morphe_community_captions_off">Slökkva á NekoCap</string>
@@ -923,7 +923,7 @@ Texti verður að vera tiltæk. SRT og WebVTT nota tiltæka tíðstempla; úthag
   <string name="morphe_copy_transcript_timestamps_summary">Hver lína í afrituðum texta byrjar á tímasetningu</string>
   <string name="morphe_copy_transcript_chapters_title">Koma með kafla</string>
   <string name="morphe_copy_transcript_chapters_summary">Afritað textakopy hefur titil hvers kafla fyrir línurnar</string>
-  <string name="morphe_copy_transcript_chapter_number">Kafli %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Kapp %s</string>
   <string name="morphe_copy_transcript_language_title">Tungumál</string>
   <string name="morphe_copy_transcript_auto_generated">%s (sjálfvirkt búið til)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -2139,7 +2139,7 @@ Listinn er sóttur af GitHub og myndskeið eru síuð í tækinu þínu"</string
   <string name="morphe_ghost_play_history_limit_title">Markmörk fyrir staðbundna Ghost-sögu</string>
   <string name="morphe_ghost_play_history_limit_summary">Hátækni myndbanda geymdra á tækinu (eldsta efni fjarlægð sjálfkrafa)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s myndböndum vistaðum (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Engin myndbönd vistuð</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Engar myndbönd vistuð</string>
   <string name="morphe_ghost_play_history_limit_100">100 myndbönd</string>
   <string name="morphe_ghost_play_history_limit_500">500 myndbönd</string>
   <string name="morphe_ghost_play_history_limit_2000">2.000 myndbönd</string>

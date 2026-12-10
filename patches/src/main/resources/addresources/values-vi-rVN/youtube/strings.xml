@@ -761,8 +761,8 @@ Cần thiết lập \"Cookie phụ đề\""</string>
   <string name="morphe_community_captions_unknown_author">Người dịch không xác định</string>
   <string name="morphe_community_captions_verified">Đã xác minh</string>
   <string name="morphe_community_captions_unverified">Chưa xác minh</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Đã chọn · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Đã chọn · %s</string>
   <string name="morphe_community_captions_no_video">Bật phụ đề cộng đồng và mở một video trong trình phát.</string>
   <string name="morphe_community_captions_no_tracks">Hiện chưa có bản NekoCap nào. Hãy đợi tìm kiếm và thử lại.</string>
   <string name="morphe_community_captions_off">Tắt NekoCap</string>
@@ -923,7 +923,7 @@ Phải có sẵn bản chép lời. SRT và WebVTT sử dụng các dấu thời
   <string name="morphe_copy_transcript_timestamps_summary">Mỗi dòng của bản chép lời được sao chép đều bắt đầu bằng mốc thời gian của nó</string>
   <string name="morphe_copy_transcript_chapters_title">Bao gồm các chương</string>
   <string name="morphe_copy_transcript_chapters_summary">Bản chép lời được sao chép sẽ có tiêu đề của mỗi chương trước các dòng tương ứng</string>
-  <string name="morphe_copy_transcript_chapter_number">Chương %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Chương %s</string>
   <string name="morphe_copy_transcript_language_title">Ngôn ngữ</string>
   <string name="morphe_copy_transcript_auto_generated">%s (tự động tạo)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -2139,7 +2139,7 @@ Danh sách được tải xuống từ GitHub và video được lọc trên thi
   <string name="morphe_ghost_play_history_limit_title">Giới hạn lịch sử Ghost cục bộ</string>
   <string name="morphe_ghost_play_history_limit_summary">Số lượng video tối đa được lưu trên thiết bị (các mục cũ nhất sẽ tự động bị xóa)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s video đã lưu (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Không có video nào được lưu</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Không có video nào được lưu</string>
   <string name="morphe_ghost_play_history_limit_100">100 video</string>
   <string name="morphe_ghost_play_history_limit_500">500 video</string>
   <string name="morphe_ghost_play_history_limit_2000">2.000 video</string>

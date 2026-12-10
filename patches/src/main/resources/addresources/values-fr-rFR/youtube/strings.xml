@@ -761,8 +761,8 @@ Les 'Cookies des sous-titres' doivent être fournis"</string>
   <string name="morphe_community_captions_unknown_author">Traducteur inconnu</string>
   <string name="morphe_community_captions_verified">Vérifié</string>
   <string name="morphe_community_captions_unverified">Non vérifié</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Sélectionnées · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Sélectionnée · %s</string>
   <string name="morphe_community_captions_no_video">Activez les sous-titres de la communauté et ouvrez une vidéo dans le lecteur.</string>
   <string name="morphe_community_captions_no_tracks">Aucune piste NekoCap n\'est disponible pour le moment. Attendez la fin de la recherche puis réessayez.</string>
   <string name="morphe_community_captions_off">Désactiver NekoCap</string>
@@ -924,7 +924,7 @@ Une transcription doit être disponible. Les formats SRT et WebVTT utilisent les
   <string name="morphe_copy_transcript_timestamps_summary">Chaque ligne d\'une transcription copiée commence par son horodatage</string>
   <string name="morphe_copy_transcript_chapters_title">Inclure les chapitres</string>
   <string name="morphe_copy_transcript_chapters_summary">Une transcription copiée comporte le titre de chaque chapitre avant ses lignes</string>
-  <string name="morphe_copy_transcript_chapter_number">Chapitre %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Chapitre %s</string>
   <string name="morphe_copy_transcript_language_title">Langue</string>
   <string name="morphe_copy_transcript_auto_generated">%s (généré automatiquement)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -2141,7 +2141,7 @@ La liste est téléchargée depuis GitHub et les vidéos sont filtrées sur votr
   <string name="morphe_ghost_play_history_limit_title">Limite de l\'historique local du mode Fantôme</string>
   <string name="morphe_ghost_play_history_limit_summary">Nombre maximal de vidéos conservées sur l\'appareil (les entrées les plus anciennes sont automatiquement supprimées)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s vidéos enregistrées (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Aucune vidéo enregistrée</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Aucune vidéo enregistrée</string>
   <string name="morphe_ghost_play_history_limit_100">100 vidéos</string>
   <string name="morphe_ghost_play_history_limit_500">500 vidéos</string>
   <string name="morphe_ghost_play_history_limit_2000">2 000 vidéos</string>

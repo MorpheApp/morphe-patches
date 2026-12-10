@@ -761,8 +761,8 @@ Om toegang te krijgen tot Instellingen, schakel de Instellingen-knop in via Navi
   <string name="morphe_community_captions_unknown_author">Onbekende vertaler</string>
   <string name="morphe_community_captions_verified">Geverifieerd</string>
   <string name="morphe_community_captions_unverified">Niet geverifieerd</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Geselecteerd · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Geselecteerd · %s</string>
   <string name="morphe_community_captions_no_video">Schakel community-ondertitels in en open een video in de videospeler.</string>
   <string name="morphe_community_captions_no_tracks">Er zijn nog geen NekoCap-tracks beschikbaar. Wacht tot ze zijn ontdekt en probeer het opnieuw.</string>
   <string name="morphe_community_captions_off">Zet NekoCap uit</string>
@@ -923,7 +923,7 @@ Er moet een transcript beschikbaar zijn. SRT en WebVTT maken gebruik van de besc
   <string name="morphe_copy_transcript_timestamps_summary">Elke regel van een gekopieerd transcript begint met de tijdstempel</string>
   <string name="morphe_copy_transcript_chapters_title">Hoofdstukken opnemen</string>
   <string name="morphe_copy_transcript_chapters_summary">Een gekopieerd transcript bevat de titel van elk hoofdstuk voor de bijbehorende regels</string>
-  <string name="morphe_copy_transcript_chapter_number">Hoofdstuk %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Hoofdstuk %s</string>
   <string name="morphe_copy_transcript_language_title">Taal</string>
   <string name="morphe_copy_transcript_auto_generated">%s (automatisch gegenereerd)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -2139,7 +2139,7 @@ De lijst wordt gedownload van GitHub en video's worden op uw apparaat gefilterd"
   <string name="morphe_ghost_play_history_limit_title">Limiet lokale Ghost-geschiedenis</string>
   <string name="morphe_ghost_play_history_limit_summary">Maximaal aantal video\'s dat op het apparaat wordt bewaard (oudste vermeldingen worden automatisch verwijderd)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s video\'s opgeslagen (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Geen video\'s opgeslagen</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Geen video\'s opgeslagen</string>
   <string name="morphe_ghost_play_history_limit_100">100 video\'s</string>
   <string name="morphe_ghost_play_history_limit_500">500 video\'s</string>
   <string name="morphe_ghost_play_history_limit_2000">2.000 video\'s</string>

@@ -763,8 +763,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unknown_author">알 수 없는 번역가</string>
   <string name="morphe_community_captions_verified">검증됨</string>
   <string name="morphe_community_captions_unverified">검증되지 않음</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">선택됨 · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">선택됨 · %s</string>
   <string name="morphe_community_captions_no_video">커뮤니티 자막을 활성화하고 시청 플레이어에서 동영상을 여세요.</string>
   <string name="morphe_community_captions_no_tracks">사용 가능한 NekoCap 트랙이 아직 없습니다. 검색될 때까지 기다린 후 다시 시도하세요.</string>
   <string name="morphe_community_captions_off">NekoCap 끄기</string>
@@ -925,7 +925,7 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <string name="morphe_copy_transcript_timestamps_summary">복사된 스크립트의 각 줄은 시간 정보로 시작합니다</string>
   <string name="morphe_copy_transcript_chapters_title">챕터 포함</string>
   <string name="morphe_copy_transcript_chapters_summary">복사된 스크립트의 각 줄 앞에는 챕터 제목이 포함됩니다</string>
-  <string name="morphe_copy_transcript_chapter_number">제 %1$s장</string>
+  <string name="morphe_copy_transcript_chapter_number">챕터 %s</string>
   <string name="morphe_copy_transcript_language_title">언어</string>
   <string name="morphe_copy_transcript_auto_generated">%s (자동 생성됨)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -2140,7 +2140,7 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <string name="morphe_ghost_play_history_limit_title">로컬 Ghost 기록 제한</string>
   <string name="morphe_ghost_play_history_limit_summary">기기에 저장할 최대 동영상 수 (가장 오래된 항목부터 자동으로 삭제됨)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s개 동영상 저장됨 (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · 저장된 동영상 없음</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · 저장된 동영상이 없습니다</string>
   <string name="morphe_ghost_play_history_limit_100">동영상 100개</string>
   <string name="morphe_ghost_play_history_limit_500">동영상 500개</string>
   <string name="morphe_ghost_play_history_limit_2000">동영상 2,000개</string>

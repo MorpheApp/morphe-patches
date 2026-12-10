@@ -760,8 +760,8 @@ Pro přístup k Nastavení povolte tlačítko Nastavení přes Navigace → Nás
   <string name="morphe_community_captions_unknown_author">Neznámý překladatel</string>
   <string name="morphe_community_captions_verified">Ověřeno</string>
   <string name="morphe_community_captions_unverified">Neověřeno</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Vybráno · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Vybráno · %s</string>
   <string name="morphe_community_captions_no_video">Zapněte si titulky komunity a otevřete video v přehrávači watch player.</string>
   <string name="morphe_community_captions_no_tracks">Zatím nejsou k dispozici žádné stopy NekoCap. Počkejte na jejich vyhledání a zkuste to znovu.</string>
   <string name="morphe_community_captions_off">Vypnout NekoCap</string>
@@ -922,7 +922,7 @@ Vyhledávání odesílá ID videa, nikoli soubory cookie YouTube ani přihlašov
   <string name="morphe_copy_transcript_timestamps_summary">Každý řádek zkopírovaného přepisu začíná časovým razítkem</string>
   <string name="morphe_copy_transcript_chapters_title">Zahrnout kapitoly</string>
   <string name="morphe_copy_transcript_chapters_summary">Zkopírovaný přepis obsahuje název každé kapitoly před jejími řádky</string>
-  <string name="morphe_copy_transcript_chapter_number">Kapitola %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Kapitola %s</string>
   <string name="morphe_copy_transcript_language_title">Jazyk</string>
   <string name="morphe_copy_transcript_auto_generated">%s (automaticky vygenerovano)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -2138,7 +2138,7 @@ Seznam se stahuje z GitHubu a videa jsou filtrována na vašem zařízení"</str
   <string name="morphe_ghost_play_history_limit_title">Limit místní historie Ghost</string>
   <string name="morphe_ghost_play_history_limit_summary">Maximální počet videí uložených na zařízení (nejstarší záznamy jsou automaticky odstraněny)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · uloženo %2$s videí (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · žádná uložená videa</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Žádná uložená videa</string>
   <string name="morphe_ghost_play_history_limit_100">100 videí</string>
   <string name="morphe_ghost_play_history_limit_500">500 videí</string>
   <string name="morphe_ghost_play_history_limit_2000">2 000 videí</string>

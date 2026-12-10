@@ -761,8 +761,8 @@ Za dostop do nastavitev omogočite gumb Nastavitve prek Navigacija → Orodna vr
   <string name="morphe_community_captions_unknown_author">Neznan prevajalnik</string>
   <string name="morphe_community_captions_verified">Preverjeno</string>
   <string name="morphe_community_captions_unverified">Nepotrjen</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Izbrano · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Izbrano · %s</string>
   <string name="morphe_community_captions_no_video">Omogočite skupnostne podnapise in odprite video v predvajalniku.</string>
   <string name="morphe_community_captions_no_tracks">Zase NekoCap zapisov še ni na voljo. Počakajte na iskanje in poskusite znova.</string>
   <string name="morphe_community_captions_off">Izklopi NekoCap</string>
@@ -923,7 +923,7 @@ Prepis mora biti na voljo. SRT in WebVTT uporabljata razpoložljive časovne ži
   <string name="morphe_copy_transcript_timestamps_summary">Vsaka vrstica kopiranega prepisa se začne z časovnim žigom</string>
   <string name="morphe_copy_transcript_chapters_title">Vključi poglavja</string>
   <string name="morphe_copy_transcript_chapters_summary">Kopiran prepis ima naslov vsakega poglavja pred njegovimi vrsticami</string>
-  <string name="morphe_copy_transcript_chapter_number">Poglavje %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Poglavje %s</string>
   <string name="morphe_copy_transcript_language_title">Jezik</string>
   <string name="morphe_copy_transcript_auto_generated">%s (avtomatsko generirano)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -2139,7 +2139,7 @@ Seznam se prenese iz GitHub-a, videoposnetki pa se filtrirajo na vaši napravi"<
   <string name="morphe_ghost_play_history_limit_title">Meja lokalne Ghost zgodovine</string>
   <string name="morphe_ghost_play_history_limit_summary">Maksimalno število videoposnetkov, shranjenih na napravi (najstarejši vnosi so samodejno odstranjeni)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · shranjenih videoposnetkov %2$s (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Ni shranjenih videoposnetkov</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Ni shranjenih videoposnetkov</string>
   <string name="morphe_ghost_play_history_limit_100">100 videoposnetkov</string>
   <string name="morphe_ghost_play_history_limit_500">500 videoposnetkov</string>
   <string name="morphe_ghost_play_history_limit_2000">2.000 videoposnetkov</string>

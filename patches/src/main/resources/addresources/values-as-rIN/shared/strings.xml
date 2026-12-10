@@ -325,9 +325,9 @@ MicroG-ৰ বাবে ব্যাটাৰী অপ্টিমাইজে�
   <string name="morphe_settings_ai_search_delete_message">%s খালী কৰে। যদি আপুনি পুনৰ Gemma Embeddings বাছি লয়, তেন্তে ই Wi-Fi ৰ সহায়ত পুনৰ ডাউনলোড হ\'ব।</string>
   <string name="morphe_settings_ai_search_delete_confirm">ডিলিট কৰক</string>
   <string name="morphe_settings_ai_search_delete_keep">ৰাখক</string>
-  <string name="morphe_settings_assistant_downloading">Gemini সাজু কৰা হৈছে… %d%%</string>
+  <string name="morphe_settings_assistant_downloading">Gemini প্ৰস্তুত কৰা হৈছে… %s%%</string>
   <string name="morphe_settings_assistant_downloading_starting">Gemini সাজু কৰা হৈছে…</string>
-  <string name="morphe_settings_assistant_looking">%1$s ত খোজোৱা হৈছে…</string>
+  <string name="morphe_settings_assistant_looking">%s ত অনুসন্ধান কৰা হৈছে…</string>
   <string name="morphe_settings_assistant_unavailable">স্মাৰ্ট উত্তৰৰ বাবে Gemini Nano থকা ফোনৰ প্ৰয়োজন। তাৰ পৰিৱৰ্তে চাৰ্চ ব্যৱহাৰ কৰা হৈছে</string>
   <string name="morphe_settings_assistant_unavailable_download">এই ফোনটোত Gemini Nano নাই। আপুনি কি বুজাব বিচাৰিছে তাৰ ভিত্তিত ছেটিংছবোৰ বিচাৰি পাবলৈ AI search ডাউনলোড কৰক, অথবা word search ব্যৱহাৰ কৰি থাকক</string>
   <string name="morphe_settings_assistant_model_failed">এই ফোনটোত AI search আৰম্ভ কৰিব পৰা নগ\'ল। তাৰ পৰিবৰ্তে word search ব্যৱহাৰ কৰা হৈছে</string>
@@ -336,17 +336,17 @@ MicroG-ৰ বাবে ব্যাটাৰী অপ্টিমাইজে�
   <string name="morphe_settings_assistant_model_download_message">AI search-এ কেৱল আপুনি টাইপ কৰা শব্দৰ দ্বাৰেই নহয়, বৰঞ্চ আপুনি কি বুজাব বিচাৰিছে তাৰ ওপৰতো ভিত্তি কৰি ছেটিংছবোৰ বিচাৰি উলিয়ায়। ই এবাৰ %s ডাউনলোড কৰে আৰু আপোনাৰ ফোনটোতে চলে, গতিকে আপুনি কি টাইপ কৰে সেয়া কেতিয়াও ফোনৰ পৰা বাহিৰলৈ নাযায়।</string>
   <string name="morphe_settings_assistant_model_download_confirm">ডাউনলোড কৰক</string>
   <string name="morphe_settings_assistant_model_cancel">ডাউনলোড বাতিল কৰক</string>
-  <string name="morphe_settings_assistant_model_downloading">AI search ডাউনলোড কৰা হৈছে... %d%%</string>
+  <string name="morphe_settings_assistant_model_downloading">AI চাৰ্চ ডাউনলোড কৰা হৈছে… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">ডাউনলোডটো পৰীক্ষা কৰা হৈছে...</string>
   <string name="morphe_settings_assistant_model_loading">AI সন্ধান আৰম্ভ হৈছে…</string>
-  <string name="morphe_settings_assistant_model_indexing">AI সন্ধান প্ৰস্তুত কৰা হৈছে… %d%%</string>
+  <string name="morphe_settings_assistant_model_indexing">AI চাৰ্চ প্ৰস্তুত কৰা হৈছে… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">ডাউনলোড বিফল হৈছে। আপোনাৰ সংযোগটো পৰীক্ষা কৰক আৰু পুনৰ চেষ্টা কৰক।</string>
   <string name="morphe_settings_assistant_model_no_space">পৰ্যাপ্ত ষ্টোৰেজ নাই। ডাউনলোডৰ বাবে %s খালী ঠাইৰ প্ৰয়োজন।</string>
   <string name="morphe_settings_assistant_no_match">Morphe-এ এতিয়াও সেইটো কৰিব নোৱাৰে</string>
   <string name="morphe_settings_assistant_reason_match">“%s” ৰ সৈতে মিল আছে</string>
-  <string name="morphe_settings_assistant_linked_reason">ওপৰত %1$s-ৰ দ্বাৰা উল্লেখ কৰা হৈছে</string>
+  <string name="morphe_settings_assistant_linked_reason">ওপৰত %s দ্বাৰা উল্লেখ কৰা হৈছে</string>
   <string name="morphe_settings_assistant_more">অন্যান্য ছেটিংস যিবোৰে সহায় কৰিব পাৰে</string>
-  <string name="morphe_settings_assistant_builtin_header">%1$s-ৰ নিজস্ব ছেটিংসত</string>
-  <string name="morphe_settings_assistant_builtin_help">%1$s ৰ ছেটিংছ খোলাৰ বাবে টেপ কৰক, তাৰ পিছত পথটো অনুসৰণ কৰক।</string>
+  <string name="morphe_settings_assistant_builtin_header">%s-ৰ নিজৰ ছেটিংছত</string>
+  <string name="morphe_settings_assistant_builtin_help">%s-ৰ ছেটিংছ খুলিবলৈ টেপ কৰক, তাৰ পিছত পথটো অনুসৰণ কৰক।</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, %2$s ছেটিংছ খোলক</string>
 </resources>

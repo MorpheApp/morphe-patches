@@ -761,8 +761,8 @@ For å få tilgang til Innstillinger, aktiver Innstillinger-knappen via Navigasj
   <string name="morphe_community_captions_unknown_author">Ukjent oversetter</string>
   <string name="morphe_community_captions_verified">Verifisert</string>
   <string name="morphe_community_captions_unverified">Uverifisert</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Valgt · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Valgt · %s</string>
   <string name="morphe_community_captions_no_video">Aktiver fellesskapsteksting og åpne en video i videospilleren.</string>
   <string name="morphe_community_captions_no_tracks">Ingen NekoCap-spor er tilgjengelige ennå. Vent på oppdagelse og prøv igjen.</string>
   <string name="morphe_community_captions_off">Slå av NekoCap</string>
@@ -923,7 +923,7 @@ En transkripsjon må være tilgjengelig. SRT og WebVTT bruker tilgjengelige tids
   <string name="morphe_copy_transcript_timestamps_summary">Hver linje i en kopiert transkripsjon starter med tidsstempel</string>
   <string name="morphe_copy_transcript_chapters_title">Inkluder kapitler</string>
   <string name="morphe_copy_transcript_chapters_summary">En kopiert transkripsjon har tittelen på hvert kapittel før linjene</string>
-  <string name="morphe_copy_transcript_chapter_number">Kapittel %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Kapittel %s</string>
   <string name="morphe_copy_transcript_language_title">Språk</string>
   <string name="morphe_copy_transcript_auto_generated">%s (autogenerert)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -2139,7 +2139,7 @@ Listen lastes ned fra GitHub og videoer filtreres på enheten din"</string>
   <string name="morphe_ghost_play_history_limit_title">Grense for lokal Ghost-historikk</string>
   <string name="morphe_ghost_play_history_limit_summary">Maksimalt antall videoer som lagres på enheten (eldste oppføringer fjernes automatisk)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s videoer lagret (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Ingen videoer lagret</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Ingen lagrede videoer</string>
   <string name="morphe_ghost_play_history_limit_100">100 videoer</string>
   <string name="morphe_ghost_play_history_limit_500">500 videoer</string>
   <string name="morphe_ghost_play_history_limit_2000">2 000 videoer</string>

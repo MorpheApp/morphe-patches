@@ -873,7 +873,7 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_share_story_loading">Luuakse lugu…</string>
   <string name="morphe_music_lyrics_share_story_failed">Lugu ei õnnestunud luua</string>
   <string name="morphe_music_lyrics_story_source_lyrics">Laulusõnade visuaal</string>
-  <string name="morphe_music_lyrics_share_source_line">Loodud %1$s abil</string>
+  <string name="morphe_music_lyrics_share_source_line">Loodud %s abil</string>
   <string name="morphe_music_lyrics_share_source_ai_line">AI loodud</string>
   <string name="morphe_music_lyrics_share_custom_color">Kohandatud värv</string>
   <string name="morphe_music_lyrics_share_text_color">Laulusõnade teksti värv</string>
@@ -950,7 +950,7 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_panel_bg_photo_applied">Lauluteksti kohandatud taustafoto on salvestatud</string>
   <string name="morphe_music_lyrics_appearance_separate_title">Paneel ja täisekraan eraldi</string>
   <string name="morphe_music_lyrics_bg_separate_summary">Kasuta lauluteksti paneeli ja täisekraani jaoks erinevaid taustastiile</string>
-  <string name="morphe_music_lyrics_text_color_separate_summary">Kasuta laulusõnade paneeli ja täisekraani jaoks erinevat teksti suurust ja värvi</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Kasuta laulusõnade paneeli ja täisekraani jaoks erinevat tekstisuurust ja värvi</string>
   <string name="morphe_music_lyrics_surface_panel">Paneel</string>
   <string name="morphe_music_lyrics_surface_fullscreen">Täisekraan</string>
   <string name="morphe_music_lyrics_surface_pair_summary">Paneel: %1$s · Täisekraan: %2$s</string>
@@ -974,7 +974,7 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_preview_line_translation">Tõlgitud või sekundaarne liin</string>
   <string name="morphe_music_lyrics_preview_line_next">Järgmine lüürika liin</string>
   <string name="morphe_music_lyrics_preview_line_background">Taustavokaal</string>
-  <string name="morphe_music_lyrics_preview_line_background_translation">Taustal tõlgitud või sekundaarne rida</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">Taustal olev tõlgitud või sekundaarne rida</string>
   <string name="morphe_music_lyrics_mediasession_title">Kuva lukustuskuval MediaSessioni laulusõnu</string>
   <string name="morphe_music_lyrics_mediasession_summary">Kuvab praegust rida lukustuskuval, Android Autos ja Bluetoothi kaudu</string>
   <string name="morphe_music_lyrics_miniplayer_title">Kuva minipleieri laulusõnad</string>
@@ -1019,7 +1019,7 @@ Kehtib mõlema piirmäära puhul. Väärtuse 1,75 korral arvestatakse nelja täi
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Muudab hetke, mil järgmine rida miniplayeris ja MediaSessionis kuvatakse. Kasuta negatiivset väärtust, kui read ilmuvad hilinemisega – näiteks lukustuskuval</string>
   <string name="morphe_settings_music_lyrics_metadata_title">Filtrid</string>
   <string name="morphe_music_lyrics_embedding_filter_title">Kasuta LiteRT-LM sarnasuse filtrit</string>
-  <string name="morphe_music_lyrics_embedding_filter_summary">Eemaldab ka read ja pealkirja kaunistused, mis vastavad teie salvestatud filtritele, kasutades allalaaditud seadmesisest sisemäestustuse mudelit. Ainikunimed ja stop-sõnad kaitsevad teksti. Vajalik on AI otsingumudel; ei saa sisse lülitada enne selle allalaadimist.</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">Eemaldab ka read ja pealkirja kaunistused, mis vastavad teie salvestatud filtritele, kasutades allalaaditud seadmesisest vektoriesindusmudelit. Ainikunimed ja stop-sõnad kaitsevad teksti. Vajalik on AI otsingumudel; ei saa sisse lülitada enne selle allalaadimist.</string>
   <string name="morphe_music_lyrics_custom_regex_title">Metaandmete regex</string>
   <string name="morphe_music_lyrics_custom_regex_summary">Regulaaravaldis, mida rakendatakse pealkirjadele, esitajatele ja albumitele enne laulusõnade otsimist ning kahe pealkirja vastavuse hindamisel. Jätke tühjaks, et mõlemad funktsioonid välja lülitada. Vaikimisi eemaldatakse levinud lisandid, nagu \"Official Video\", \"Remaster\", \"【插曲】\" ja \"- Topic\"</string>
   <string name="morphe_music_lyrics_text_filter_title">Laulusõnade filtreerimise regex</string>
@@ -1118,7 +1118,7 @@ Laulutekstid pärinevad kolmandate osapoolte teenustest, mis ei ole Morphega seo
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Kohatäited: {task}, {language}, {title}, {artist}, {count}, {lines}. Tundmatud jäetakse nii, nagu need kirjutati</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Seadistused salvestati, kuid AI lõpppunkt ei ole veel saadaval</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Seaded salvestatud</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Salvestatud pesasse %1$s</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Salvestatud pesa %s</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Seaded lähtestatud vaikeseadetele</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Põhi-URL peab algama http:// või https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Seaded on mittetäielikud või tagasi lükatud teenusepakkuja pool</string>

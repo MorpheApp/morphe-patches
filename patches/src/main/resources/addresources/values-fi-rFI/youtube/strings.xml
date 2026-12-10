@@ -761,8 +761,8 @@ Päästäksesi asetuksiin, ota Asetukset-painike käyttöön kohdassa Navigointi
   <string name="morphe_community_captions_unknown_author">Tuntematon kääntäjä</string>
   <string name="morphe_community_captions_verified">Vahvistettu</string>
   <string name="morphe_community_captions_unverified">Vahvistamaton</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Valittu · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Valittu · %s</string>
   <string name="morphe_community_captions_no_video">Ota yhteisön tekstitykset käyttöön ja avaa video soittimessa.</string>
   <string name="morphe_community_captions_no_tracks">NekoCap-raitoja ei ole vielä saatavilla. Odota löytymistä ja yritä uudelleen.</string>
   <string name="morphe_community_captions_off">Kytke NekoCap pois päältä</string>
@@ -923,7 +923,7 @@ Tekstityksen on oltava saatavilla. SRT ja WebVTT käyttävät saatavilla olevia 
   <string name="morphe_copy_transcript_timestamps_summary">Jokainen kopioidun tekstityksen rivi alkaa aikaleimalla</string>
   <string name="morphe_copy_transcript_chapters_title">Sisällytä luvut</string>
   <string name="morphe_copy_transcript_chapters_summary">Kopioitu tekstivastine sisältää jokaisen luvun otsikon ennen sen rivejä</string>
-  <string name="morphe_copy_transcript_chapter_number">Luku %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Luku %s</string>
   <string name="morphe_copy_transcript_language_title">Kieli</string>
   <string name="morphe_copy_transcript_auto_generated">%s (automaattisesti luotu)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -2139,7 +2139,7 @@ Luettelo ladataan GitHubista ja videot suodatetaan laitteellasi."</string>
   <string name="morphe_ghost_play_history_limit_title">Paikallisen Ghost-historian raja</string>
   <string name="morphe_ghost_play_history_limit_summary">Laitteella säilytettävien videoiden enimmäismäärä (vanhimmat merkinnät poistetaan automaattisesti)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s videota tallennettu (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Ei tallennettuja videoita</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Ei tallennettuja videoita</string>
   <string name="morphe_ghost_play_history_limit_100">100 videota</string>
   <string name="morphe_ghost_play_history_limit_500">500 videota</string>
   <string name="morphe_ghost_play_history_limit_2000">2 000 videota</string>

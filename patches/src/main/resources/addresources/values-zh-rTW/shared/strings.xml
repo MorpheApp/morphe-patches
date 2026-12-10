@@ -325,9 +325,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_ai_search_delete_message">可釋出 %s 空間。如果您再次選擇 Gemma Embeddings，它將透過 Wi-Fi 重新下載。</string>
   <string name="morphe_settings_ai_search_delete_confirm">刪除</string>
   <string name="morphe_settings_ai_search_delete_keep">保留</string>
-  <string name="morphe_settings_assistant_downloading">正在準備 Gemini… %d%%</string>
+  <string name="morphe_settings_assistant_downloading">正在準備 Gemini… %s%%</string>
   <string name="morphe_settings_assistant_downloading_starting">正在準備 Gemini……</string>
-  <string name="morphe_settings_assistant_looking">正在 %1$s 中搜尋……</string>
+  <string name="morphe_settings_assistant_looking">正在搜尋 %s……</string>
   <string name="morphe_settings_assistant_unavailable">智慧回答需要搭載 Gemini Nano 的電話。改用搜尋功能</string>
   <string name="morphe_settings_assistant_unavailable_download">這部電話未搭載 Gemini Nano。請下載 AI 搜尋以根據您的意圖尋找設定，或繼續使用文字搜尋</string>
   <string name="morphe_settings_assistant_model_failed">此手機無法啟動 AI 搜尋，將改用文字搜尋</string>
@@ -336,17 +336,17 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_download_message">AI 搜尋能根據您的意圖而非僅憑輸入的文字來尋找設定。它僅需下載一次 %s 並在您的手機上運行，因此您輸入的內容絕不會離開手機。</string>
   <string name="morphe_settings_assistant_model_download_confirm">下載</string>
   <string name="morphe_settings_assistant_model_cancel">取消下載</string>
-  <string name="morphe_settings_assistant_model_downloading">正在下載 AI 搜尋… %d%%</string>
+  <string name="morphe_settings_assistant_model_downloading">正在下載 AI 搜尋… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">正在檢查下載內容……</string>
   <string name="morphe_settings_assistant_model_loading">正在啟動 AI 搜尋……</string>
-  <string name="morphe_settings_assistant_model_indexing">正在準備 AI 搜尋… %d%%</string>
+  <string name="morphe_settings_assistant_model_indexing">正在準備 AI 搜尋… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">下載失敗。請檢查您的連線後再試一次。</string>
   <string name="morphe_settings_assistant_model_no_space">儲存空間不足。下載需要 %s 的可用空間。</string>
   <string name="morphe_settings_assistant_no_match">Morphe 目前還無法執行此操作</string>
   <string name="morphe_settings_assistant_reason_match">符合 \"%s\"</string>
-  <string name="morphe_settings_assistant_linked_reason">上方由 %1$s 提及</string>
+  <string name="morphe_settings_assistant_linked_reason">上方由 %s 提及</string>
   <string name="morphe_settings_assistant_more">其他可能有幫助的設定</string>
-  <string name="morphe_settings_assistant_builtin_header">在 %1$s 的自有設定中</string>
-  <string name="morphe_settings_assistant_builtin_help">點擊以開啟 %1$s 的設定，然後按照路徑操作。</string>
+  <string name="morphe_settings_assistant_builtin_header">在 %s 的自有設定中</string>
+  <string name="morphe_settings_assistant_builtin_help">點擊以開啟 %s 的設定，然後按照路徑操作。</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s，開啟 %2$s 設定</string>
 </resources>

@@ -761,8 +761,8 @@ För att komma åt Inställningar, aktivera knappen Inställningar via Navigerin
   <string name="morphe_community_captions_unknown_author">Okänd översättare</string>
   <string name="morphe_community_captions_verified">Verifierad</string>
   <string name="morphe_community_captions_unverified">Overifierad</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Vald · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Valt · %s</string>
   <string name="morphe_community_captions_no_video">Aktivera community-textning och öppna en video i videospelaren.</string>
   <string name="morphe_community_captions_no_tracks">Inga NekoCap-spår är tillgängliga ännu. Vänta på upptäckt och försök igen.</string>
   <string name="morphe_community_captions_off">Stäng av NekoCap</string>
@@ -923,7 +923,7 @@ En transkription måste finnas tillgänglig. SRT och WebVTT använder tillgängl
   <string name="morphe_copy_transcript_timestamps_summary">Varje rad i en kopierad transkription börjar med sin tidstämpel</string>
   <string name="morphe_copy_transcript_chapters_title">Inkludera kapitel</string>
   <string name="morphe_copy_transcript_chapters_summary">En kopierad transkription har titeln för varje kapitel före dess rader</string>
-  <string name="morphe_copy_transcript_chapter_number">Kapitel %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Kapitel %s</string>
   <string name="morphe_copy_transcript_language_title">Språk</string>
   <string name="morphe_copy_transcript_auto_generated">%s (automatiskt genererad)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -2139,7 +2139,7 @@ Listan laddas ner från GitHub och videor filtreras på din enhet"</string>
   <string name="morphe_ghost_play_history_limit_title">Gräns för lokal Ghost-historik</string>
   <string name="morphe_ghost_play_history_limit_summary">Maximalt antal videor som sparas på enheten (äldsta posterna tas bort automatiskt)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s videor sparade (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Inga videor sparade</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Inga videor sparade</string>
   <string name="morphe_ghost_play_history_limit_100">100 videor</string>
   <string name="morphe_ghost_play_history_limit_500">500 videor</string>
   <string name="morphe_ghost_play_history_limit_2000">2 000 videor</string>

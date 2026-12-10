@@ -325,9 +325,9 @@ MicroG-এর জন্য ব্যাটারি অপ্টিমাইজ�
   <string name="morphe_settings_ai_search_delete_message">%s মুক্ত করে। আপনি যদি আবার Gemma Embeddings বেছে নেন, তবে এটি ওয়াই-ফাইয়ের মাধ্যমে আবার ডাউনলোড হবে।</string>
   <string name="morphe_settings_ai_search_delete_confirm">মুছে ফেলুন</string>
   <string name="morphe_settings_ai_search_delete_keep">রাখুন</string>
-  <string name="morphe_settings_assistant_downloading">Gemini প্রস্তুত করা হচ্ছে… %d%%</string>
+  <string name="morphe_settings_assistant_downloading">Gemini প্রস্তুত করা হচ্ছে… %s%%</string>
   <string name="morphe_settings_assistant_downloading_starting">Gemini প্রস্তুত করা হচ্ছে…</string>
-  <string name="morphe_settings_assistant_looking">%1$s-এ খোঁজা হচ্ছে…</string>
+  <string name="morphe_settings_assistant_looking">%s-এ খোঁজা হচ্ছে…</string>
   <string name="morphe_settings_assistant_unavailable">স্মার্ট উত্তরের জন্য Gemini Nano যুক্ত একটি ফোন প্রয়োজন। পরিবর্তে সার্চ ব্যবহার করা হচ্ছে</string>
   <string name="morphe_settings_assistant_unavailable_download">এই ফোনটিতে Gemini Nano নেই। আপনার যা বোঝাতে চাইছেন তা দিয়ে সেটিংস খুঁজে পেতে AI search ডাউনলোড করুন, অথবা word search ব্যবহার করা চালিয়ে যান</string>
   <string name="morphe_settings_assistant_model_failed">এই ফোনটিতে AI search শুরু করা যায়নি। পরিবর্তে word search ব্যবহার করা হচ্ছে</string>
@@ -336,17 +336,17 @@ MicroG-এর জন্য ব্যাটারি অপ্টিমাইজ�
   <string name="morphe_settings_assistant_model_download_message">AI search শুধুমাত্র আপনার টাইপ করা শব্দ নয়, বরং আপনি যা বোঝাতে চাইছেন তার ভিত্তিতে সেটিংস খুঁজে বের করে। এটি একবার %s ডাউনলোড করে এবং আপনার ফোনেই চলে, তাই আপনি যা টাইপ করেন তা কখনোই ফোনের বাইরে যায় না।</string>
   <string name="morphe_settings_assistant_model_download_confirm">ডাউনলোড</string>
   <string name="morphe_settings_assistant_model_cancel">ডাউনলোড বাতিল করুন</string>
-  <string name="morphe_settings_assistant_model_downloading">AI সার্চ ডাউনলোড করা হচ্ছে… %d%%</string>
+  <string name="morphe_settings_assistant_model_downloading">AI সার্চ ডাউনলোড করা হচ্ছে… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">ডাউনলোড যাচাই করা হচ্ছে…</string>
   <string name="morphe_settings_assistant_model_loading">AI সার্চ শুরু করা হচ্ছে…</string>
-  <string name="morphe_settings_assistant_model_indexing">AI সার্চ প্রস্তুত করা হচ্ছে… %d%%</string>
+  <string name="morphe_settings_assistant_model_indexing">AI সার্চ প্রস্তুত করা হচ্ছে… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">ডাউনলোড ব্যর্থ হয়েছে। আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।</string>
   <string name="morphe_settings_assistant_model_no_space">পর্যাপ্ত স্টোরেজ নেই। ডাউনলোডের জন্য %s খালি জায়গার প্রয়োজন।</string>
   <string name="morphe_settings_assistant_no_match">Morphe এখনও এটি করতে পারে না</string>
   <string name="morphe_settings_assistant_reason_match">“%s”-এর সাথে মিলে যায়</string>
-  <string name="morphe_settings_assistant_linked_reason">উপরে %1$s দ্বারা উল্লেখ করা হয়েছে</string>
+  <string name="morphe_settings_assistant_linked_reason">উপরে %s দ্বারা উল্লেখ করা হয়েছে</string>
   <string name="morphe_settings_assistant_more">অন্যান্য সেটিংস যা সাহায্য করতে পারে</string>
-  <string name="morphe_settings_assistant_builtin_header">%1$s-এর নিজস্ব সেটিংসে</string>
-  <string name="morphe_settings_assistant_builtin_help">%1$s-এর সেটিংস খুলতে ট্যাপ করুন, তারপর পাথটি অনুসরণ করুন।</string>
+  <string name="morphe_settings_assistant_builtin_header">%s-এর নিজস্ব সেটিংসে</string>
+  <string name="morphe_settings_assistant_builtin_help">%s-এর সেটিংস খুলতে ট্যাপ করুন, তারপর পাথটি অনুসরণ করুন।</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, %2$s সেটিংস খুলুন</string>
 </resources>

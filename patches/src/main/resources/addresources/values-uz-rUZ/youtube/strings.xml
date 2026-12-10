@@ -761,8 +761,8 @@ Sozlamalarga kirish uchun Navigation → Toolbar → Show Settings button orqali
   <string name="morphe_community_captions_unknown_author">Noma\'lum tarjimon</string>
   <string name="morphe_community_captions_verified">Tasdiqlangan</string>
   <string name="morphe_community_captions_unverified">Tasdiqlanmagan</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Tanlangan · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Tanlangan · %s</string>
   <string name="morphe_community_captions_no_video">Hamjamiyat subtitrlarini yoqing va videoni pleyerda oching.</string>
   <string name="morphe_community_captions_no_tracks">Hali NekoCap treklarining mavjud emas. Topilishini kuting va qaytadan urinib ko\'ring.</string>
   <string name="morphe_community_captions_off">NekoCap-ni o\'chirish</string>
@@ -923,7 +923,7 @@ Transkript mavjud bo'lishi kerak. SRT va WebVTT mavjud vaqt belgilaridan foydala
   <string name="morphe_copy_transcript_timestamps_summary">Nusxalangan transkriptning har bir qatori vaqti bilan boshlanadi</string>
   <string name="morphe_copy_transcript_chapters_title">Boblarni kiritish</string>
   <string name="morphe_copy_transcript_chapters_summary">Nusxa olingan transkriptda har bir bobning sarlavhasi uning satrlaridan oldin keladi</string>
-  <string name="morphe_copy_transcript_chapter_number">%1$s-bob</string>
+  <string name="morphe_copy_transcript_chapter_number">%s-bob</string>
   <string name="morphe_copy_transcript_language_title">Til</string>
   <string name="morphe_copy_transcript_auto_generated">%s (avtomatik yaratilgan)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -2139,7 +2139,7 @@ Ro'yxat GitHub'dan yuklab olinadi va videolar qurilmangizda filtrlanadi"</string
   <string name="morphe_ghost_play_history_limit_title">Mahalliy Ghost tarix limiti</string>
   <string name="morphe_ghost_play_history_limit_summary">Qurilmada saqlanadigan maksimal videolar soni (eng eski yozuvlar avtomatik ravishda oưchiriladi)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s ta video saqlandi (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Hech qanday video saqlanmadi</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Saqlangan videolar yo\"q</string>
   <string name="morphe_ghost_play_history_limit_100">100 ta video</string>
   <string name="morphe_ghost_play_history_limit_500">500 ta video</string>
   <string name="morphe_ghost_play_history_limit_2000">2,000 ta video</string>

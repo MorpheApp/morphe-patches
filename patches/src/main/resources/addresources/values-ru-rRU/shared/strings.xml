@@ -325,9 +325,9 @@ Second \"item\" text"</string>
   <string name="morphe_settings_ai_search_delete_message">Освобождает %s. Если вы снова выберете Gemma Embeddings, она будет повторно загружена через Wi-Fi.</string>
   <string name="morphe_settings_ai_search_delete_confirm">Удалить</string>
   <string name="morphe_settings_ai_search_delete_keep">Оставить</string>
-  <string name="morphe_settings_assistant_downloading">Подготовка Gemini… %d%%</string>
+  <string name="morphe_settings_assistant_downloading">Подготовка Gemini… %s%%</string>
   <string name="morphe_settings_assistant_downloading_starting">Подготовка Gemini…</string>
-  <string name="morphe_settings_assistant_looking">Поиск в %1$s…</string>
+  <string name="morphe_settings_assistant_looking">Поиск в %s…</string>
   <string name="morphe_settings_assistant_unavailable">Для умных ответов нужен телефон с Gemini Nano. Вместо этого используется обычный поиск</string>
   <string name="morphe_settings_assistant_unavailable_download">В этом телефоне нет Gemini Nano. Загрузите поиск с ИИ, чтобы находить настройки по смыслу, или продолжайте использовать поиск по словам</string>
   <string name="morphe_settings_assistant_model_failed">ИИ-поиск не удалось запустить на этом телефоне. Вместо этого используется поиск по словам</string>
@@ -336,17 +336,17 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_download_message">ИИ-поиск находит настройки по смыслу, а не только по словам, которые вы вводите. Он один раз загружает %s и работает на вашем телефоне, поэтому вводимый текст никогда не покидает устройство.</string>
   <string name="morphe_settings_assistant_model_download_confirm">Загрузить</string>
   <string name="morphe_settings_assistant_model_cancel">Отменить загрузку</string>
-  <string name="morphe_settings_assistant_model_downloading">Загрузка AI-поиска… %d%%</string>
+  <string name="morphe_settings_assistant_model_downloading">Загрузка ИИ-поиска… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Проверка загрузки…</string>
   <string name="morphe_settings_assistant_model_loading">Запуск AI-поиска…</string>
-  <string name="morphe_settings_assistant_model_indexing">Подготовка AI-поиска… %d%%</string>
+  <string name="morphe_settings_assistant_model_indexing">Подготовка ИИ-поиска… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Ошибка загрузки. Проверьте подключение и попробуйте снова.</string>
   <string name="morphe_settings_assistant_model_no_space">Недостаточно места. Для загрузки требуется %s свободного места.</string>
   <string name="morphe_settings_assistant_no_match">Morphe пока не умеет этого делать</string>
   <string name="morphe_settings_assistant_reason_match">Соответствует «%s»</string>
-  <string name="morphe_settings_assistant_linked_reason">Упомянуто %1$s выше</string>
+  <string name="morphe_settings_assistant_linked_reason">Упомянуто %s выше</string>
   <string name="morphe_settings_assistant_more">Другие настройки, которые могут помочь</string>
-  <string name="morphe_settings_assistant_builtin_header">В собственных настройках %1$s</string>
-  <string name="morphe_settings_assistant_builtin_help">Нажмите, чтобы открыть настройки %1$s, затем перейдите по указанному пути.</string>
+  <string name="morphe_settings_assistant_builtin_header">В собственных настройках %s</string>
+  <string name="morphe_settings_assistant_builtin_help">Нажмите, чтобы открыть настройки %s, затем перейдите по указанному пути.</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, открой настройки %2$s</string>
 </resources>

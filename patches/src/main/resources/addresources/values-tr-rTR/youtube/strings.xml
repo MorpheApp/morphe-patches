@@ -761,8 +761,8 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin: Gezinti �
   <string name="morphe_community_captions_unknown_author">Bilinmeyen çevirmen</string>
   <string name="morphe_community_captions_verified">Doğrulandı</string>
   <string name="morphe_community_captions_unverified">Doğrulanmamış</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Seçildi · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Seçildi · %s</string>
   <string name="morphe_community_captions_no_video">Topluluk altyazılarını etkinleştirin ve izleme oynatıcısında bir video açın.</string>
   <string name="morphe_community_captions_no_tracks">Henüz mevcut NekoCap parçası yok. Keşfedilmesini bekleyin ve tekrar deneyin.</string>
   <string name="morphe_community_captions_off">NekoCap\'i kapat</string>
@@ -923,7 +923,7 @@ Bir transkript mevcut olmalıdır. SRT ve WebVTT mevcut zaman damgalarını kull
   <string name="morphe_copy_transcript_timestamps_summary">Kopyalanan transkriptin her satırı zaman damgasıyla başlar</string>
   <string name="morphe_copy_transcript_chapters_title">Bölümleri dahil et</string>
   <string name="morphe_copy_transcript_chapters_summary">Kopyalanan bir transkript, satırlarından önce her bölümün başlığını içerir</string>
-  <string name="morphe_copy_transcript_chapter_number">Bölüm %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Bölüm %s</string>
   <string name="morphe_copy_transcript_language_title">Dil</string>
   <string name="morphe_copy_transcript_auto_generated">%s (otomatik oluşturuldu)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -2139,7 +2139,7 @@ Liste GitHub'dan indirilir ve videolar cihazınızda filtrelenir"</string>
   <string name="morphe_ghost_play_history_limit_title">Yerel Hayalet geçmişi sınırı</string>
   <string name="morphe_ghost_play_history_limit_summary">Cihazda tutulan maksimum video sayısı (en eski girişler otomatik olarak kaldırılır)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s video kaydedildi (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Kaydedilmiş video yok</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Kaydedilmiş video yok</string>
   <string name="morphe_ghost_play_history_limit_100">100 video</string>
   <string name="morphe_ghost_play_history_limit_500">500 video</string>
   <string name="morphe_ghost_play_history_limit_2000">2.000 video</string>

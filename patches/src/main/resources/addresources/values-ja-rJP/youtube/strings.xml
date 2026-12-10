@@ -761,8 +761,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unknown_author">不明な翻訳者</string>
   <string name="morphe_community_captions_verified">検証済み</string>
   <string name="morphe_community_captions_unverified">未検証</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">選択済み · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">選択済み · %s</string>
   <string name="morphe_community_captions_no_video">コミュニティ字幕を有効にして、ウォッチプレイヤーでビデオを開いてください。</string>
   <string name="morphe_community_captions_no_tracks">利用可能なNekoCapトラックがまだありません。検出されるまで待ってから、もう一度お試しください。</string>
   <string name="morphe_community_captions_off">NekoCapをオフにする</string>
@@ -923,7 +923,7 @@ Androidのユーザー補助設定や、配信者が意図的に配置した設�
   <string name="morphe_copy_transcript_timestamps_summary">コピーされた文字起こしの各行には、タイムスタンプが付加されます</string>
   <string name="morphe_copy_transcript_chapters_title">チャプターを含める</string>
   <string name="morphe_copy_transcript_chapters_summary">コピーされた文字起こしには、各行の前にチャプターのタイトルが表示されます</string>
-  <string name="morphe_copy_transcript_chapter_number">第%1$s章</string>
+  <string name="morphe_copy_transcript_chapter_number">チャプター %s</string>
   <string name="morphe_copy_transcript_language_title">言語</string>
   <string name="morphe_copy_transcript_auto_generated">%s (自動生成)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -2140,7 +2140,7 @@ AI について扱っているだけのチャンネルや、動画の一部に A
   <string name="morphe_ghost_play_history_limit_title">ローカル ゴースト履歴の上限</string>
   <string name="morphe_ghost_play_history_limit_summary">デバイスに履歴を保存する動画数の上限 (超過した場合は古い履歴から自動的に削除されます)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s 本の動画が履歴に保存されています (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · 履歴に保存されている動画はありません</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · 履歴に保存されている動画はありません</string>
   <string name="morphe_ghost_play_history_limit_100">動画 100 本</string>
   <string name="morphe_ghost_play_history_limit_500">動画 500 本</string>
   <string name="morphe_ghost_play_history_limit_2000">動画 2,000 本</string>

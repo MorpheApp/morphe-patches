@@ -180,8 +180,8 @@ Ekspordikaust: %s"</string>
   <!-- interaction.feedactions.feedVideoActionsPatch -->
   <string name="morphe_feed_long_press_menu_title">Puudutage ja hoidke sõrm all, et avada videomenüü</string>
   <string name="morphe_feed_long_press_menu_summary">Video feedil puudutamine ja hoidmine avab selle menüü</string>
-  <string name="morphe_feed_watch_later_button_title">Kuva \"Vaata hiljem\" nupp pisipiltedel</string>
-  <string name="morphe_feed_watch_later_button_summary">Vooguvideode pisipiltidel on nähtav nupp \"Vaata hiljem\", mis on märgitud linnuks, kui video on salvestatud. Nupu vajutamine salvestab või eemaldab video ning nupu vajutamine ja hoidmine avab valiku \"Salvesta esitusloendisse\"</string>
+  <string name="morphe_feed_watch_later_button_title">Kuva \"Hiljem vaatamiseks\" nupp pisipiltedel</string>
+  <string name="morphe_feed_watch_later_button_summary">Vooguvideode pisipiltidel on nähtav nupp \"Hiljem vaatamiseks\", mis on märgitud linnuks, kui video on salvestatud. Nupu vajutamine salvestab või eemaldab video ning nupu vajutamine ja hoidmine avab valiku \"Salvesta esitusloendisse\"</string>
   <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
   <string name="morphe_disable_haptic_feedback_title">Haptiline tagasiside</string>
   <string name="morphe_disable_haptic_feedback_summary">Valige, millised interaktsioonid käivitavad seadme vibramise</string>
@@ -366,7 +366,7 @@ Info: Ei pruugi töötada otseülekannetele"</string>
   <string name="morphe_playlist_cleanup_summary">Lisab teie esitlusloendide menüüssese valiku, mis võimaldab korraga palju esitlusloendi videoid eemaldada</string>
   <string name="morphe_playlist_cleanup_menu_item">Puhasta esitlusloend</string>
   <string name="morphe_playlist_cleanup_open_title">Puhasta esitlusloend</string>
-  <string name="morphe_playlist_cleanup_open_summary">Valige üks oma esitlusloenditest, näiteks \"Vaata hiljem\", ja eemaldage sellest korraga palju videoid</string>
+  <string name="morphe_playlist_cleanup_open_summary">Valige üks oma esitlusloenditest, näiteks \"Hiljem vaatamiseks\", ja eemaldage sellest korraga palju videoid</string>
   <string name="morphe_playlist_cleanup_choose">Vali esitusloend</string>
   <string name="morphe_playlist_cleanup_loading_playlists">Laaditakse esitusloende...</string>
   <string name="morphe_playlist_cleanup_load_playlists_failed">Esitusloende laadimine ebaõnnestus</string>
@@ -448,14 +448,14 @@ Info: Ei pruugi töötada otseülekannetele"</string>
   <string name="morphe_queue_manager_save_queue">Salvesta järjekord loendisse</string>
   <string name="morphe_queue_restore_title">Säilita järjekord istunde vahel</string>
   <string name="morphe_queue_restore_summary">Järjekord säilib pärast rakenduse taaskäivitamist</string>
-  <string name="morphe_save_to_watch_later_already_exists_toast">See video on juba salvestatud loendisse \"Vaata hiljem\"</string>
-  <string name="morphe_save_to_watch_later_button_title">Näita nuppu \"Salvesta hiljem vaatamiseks\"</string>
+  <string name="morphe_save_to_watch_later_already_exists_toast">See video on juba salvestatud loendisse \"Hiljem vaatamiseks\"</string>
+  <string name="morphe_save_to_watch_later_button_title">Näita nuppu \"Salvesta Hiljem vaatamiseks\"</string>
   <string name="morphe_save_to_watch_later_button_summary">Puudutage, et salvestada hiljem vaatamiseks; puudutage ja hoidke nuppu, et näha järjekorra valikuid</string>
-  <string name="morphe_save_to_watch_later_error_toast">Seda videot ei saa salvestada loendisse \"Vaata hiljem\"</string>
-  <string name="morphe_save_to_watch_later_flyout_button_title">Kuva nupp \"Salvesta hiljem vaatamiseks\" pleier seadete menüüs</string>
-  <string name="morphe_save_to_watch_later_flyout_button_summary">Võimaldab salvestada praegu vaadatavat videot jaotisse \"Hiljem vaadata\" video seadete menüüst</string>
-  <string name="morphe_save_to_watch_later_redirect_playlist_id_title">Suuna \"Vaata hiljem\" esitusloendisse</string>
-  <string name="morphe_save_to_watch_later_success_toast">Video salvestati edukalt loendisse \"Vaata hiljem\"</string>
+  <string name="morphe_save_to_watch_later_error_toast">Seda videot ei saa salvestada loendisse \"Hiljem vaatamiseks\"</string>
+  <string name="morphe_save_to_watch_later_flyout_button_title">Kuva nupp \"Salvesta Hiljem vaatamiseks\" pleier seadete menüüs</string>
+  <string name="morphe_save_to_watch_later_flyout_button_summary">Võimaldab salvestada praegu vaadatavat videot jaotisse \"Hiljem vaatamiseks\" video seadete menüüst</string>
+  <string name="morphe_save_to_watch_later_redirect_playlist_id_title">Suuna \"Hiljem vaatamiseks\" esitusloendisse</string>
+  <string name="morphe_save_to_watch_later_success_toast">Video salvestati edukalt loendisse \"Hiljem vaatamiseks\"</string>
   <string name="morphe_swap_save_and_queue_actions_title">Vaheta toimingud Salvesta ja Lisa järjekorda</string>
   <string name="morphe_swap_save_and_queue_actions_summary">Puudutage, et näha järjekorra valikuid; puudutage ja hoidke nuppu, et salvestada hiljem vaatamiseks</string>
   <!-- interaction.seekbar.customSeekbarThumbPatch -->
@@ -685,7 +685,7 @@ Seadetele ligipääsemiseks luba seadete nupp menüüs: Navigeerimine → Töör
   <string name="morphe_show_search_button_title">Näita Otsi-nuppu</string>
   <string name="morphe_show_settings_button_type_summary">Kui see on sisse lülitatud, avab lühike puudutus Morphe seaded ja pikk vajutus YouTube\'i seaded. Funktsioonide vastupidiseks muutmiseks lülita see välja</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
-  <string name="morphe_show_watch_later_button_title">Kuva nupp \"Vaata Hiljem\"</string>
+  <string name="morphe_show_watch_later_button_title">Kuva nupp \"Hiljem vaatamiseks\"</string>
   <string name="morphe_swap_create_with_notifications_button_title">Vaheta Loo nuppu Teavituste nupuga</string>
   <string name="morphe_swap_create_with_notifications_button_summary">Liigutab Teavituste nuppu navigeerimisribale ja Loomise nuppu tööriisturibale. Kui muudatused ei jõusta, proovige lülitada Incognito-režiimi</string>
   <string name="morphe_toolbar_buttons_order_title">Tööriistariba nuppude järjekord</string>
@@ -761,8 +761,8 @@ Seadetele ligipääsemiseks luba seadete nupp menüüs: Navigeerimine → Töör
   <string name="morphe_community_captions_unknown_author">Tundmatu tõlkija</string>
   <string name="morphe_community_captions_verified">Kinnitatud</string>
   <string name="morphe_community_captions_unverified">Kinnitamata</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Valitud · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Valitud · %s</string>
   <string name="morphe_community_captions_no_video">Lülita kogukonna altekstid sisse ja ava video esitaja abil.</string>
   <string name="morphe_community_captions_no_tracks">NekoCapi rajad pole veel saadaval. Oota leidmist ja proovi uuesti.</string>
   <string name="morphe_community_captions_off">Lülita NekoCap välja</string>
@@ -923,7 +923,7 @@ Transkript peab olema saadaval. SRT ja WebVTT kasutavad selle olemasolevaid ajat
   <string name="morphe_copy_transcript_timestamps_summary">Iga kopeeritud transkripti rida algab ajatsähviga</string>
   <string name="morphe_copy_transcript_chapters_title">Lisa peatukid</string>
   <string name="morphe_copy_transcript_chapters_summary">Kopeeritud ärakirjas on iga peatüki pealkiri enne selle ride</string>
-  <string name="morphe_copy_transcript_chapter_number">Peatükk %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Peatükk %s</string>
   <string name="morphe_copy_transcript_language_title">Keel</string>
   <string name="morphe_copy_transcript_auto_generated">%s (autoloogitud)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1202,7 +1202,7 @@ Seaded → Esitus (või Automaatne esitus) → Järgmise video automaatne esitus
   <string name="morphe_hide_account_menu_filter_strings_summary">Sisestage Kogu / Teie alumise menüü nimed filtreerimiseks, eraldades neid uue rea abil</string>
   <string name="morphe_hide_account_menu_liked_videos_title">Peida \"Meeldivad videod\"</string>
   <string name="morphe_hide_account_menu_privacy_tos_footer_title">Peita jalusest \"Privaatsuspoliitika\" ja \"Kasutustingimused\"</string>
-  <string name="morphe_hide_account_menu_watch_later_title">Peida \"Vaata hiljem\"</string>
+  <string name="morphe_hide_account_menu_watch_later_title">Peida \"Hiljem vaatamiseks\"</string>
   <string name="morphe_hide_album_cards_title">Peida albumikaardid</string>
   <string name="morphe_hide_album_cards_summary">Peidab albumikaardid artisti kirjelduse alt</string>
   <string name="morphe_hide_artist_cards_title">Peida artistikaardid</string>
@@ -2139,7 +2139,7 @@ Nimekiri allalaaditakse GitHubist ja videod filtreeritakse teie seadmel"</string
   <string name="morphe_ghost_play_history_limit_title">Kohaliku Ghost-ajaloo piirang</string>
   <string name="morphe_ghost_play_history_limit_summary">Seadmes hoitavate videode maksimaalne arv (vanimad kirjed eemaldatakse automaatselt)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s videot salvestatud (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Videoid ei ole salvatud</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Videoid ei ole salvestatud</string>
   <string name="morphe_ghost_play_history_limit_100">100 videot</string>
   <string name="morphe_ghost_play_history_limit_500">500 videot</string>
   <string name="morphe_ghost_play_history_limit_2000">2000 videot</string>
@@ -2611,14 +2611,14 @@ Puudutage siia, et avada OpenRouter.ai"</string>
   <string name="morphe_queue_added">Lisatud järjekorda</string>
   <string name="morphe_queue_play_last">Esita järjekorras viimasena</string>
   <string name="morphe_queue_play_next">Esita järjekorras järgmisena</string>
-  <string name="morphe_save_to_watch_later_title">Salvesta jahtkuule</string>
+  <string name="morphe_save_to_watch_later_title">Salvesta hiljem vaatamiseks</string>
   <string name="morphe_search">Otsing</string>
   <string name="morphe_set">Määra</string>
   <string name="morphe_shorts_title">Shorts</string>
   <string name="morphe_speed_step_title">Kiirussamm</string>
   <string name="morphe_tablet">Tahvel</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
-  <string name="morphe_watch_later">Vaata hiljem</string>
+  <string name="morphe_watch_later">Hiljem vaatamiseks</string>
   <string name="morphe_get_caption_cookies_loading">Hangi altekstide küpsiseid…</string>
   <string name="morphe_export_transcript_title">Salvesta transkript</string>
   <string name="morphe_export_transcript_saved">Transkript salvestatud</string>

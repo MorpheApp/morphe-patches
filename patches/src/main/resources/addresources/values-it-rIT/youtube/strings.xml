@@ -761,8 +761,8 @@ Per accedere alle Impostazioni, abilita il pulsante Impostazioni tramite Navigaz
   <string name="morphe_community_captions_unknown_author">Traduttore sconosciuto</string>
   <string name="morphe_community_captions_verified">Verificato</string>
   <string name="morphe_community_captions_unverified">Non verificato</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Selezionato · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Selezionato · %s</string>
   <string name="morphe_community_captions_no_video">Abilita i sottotitoli della community e apri un video nel player di riproduzione.</string>
   <string name="morphe_community_captions_no_tracks">Non ci sono ancora tracce NekoCap disponibili. Attendi la ricerca e riprova.</string>
   <string name="morphe_community_captions_off">Disattiva NekoCap</string>
@@ -923,7 +923,7 @@ Deve essere disponibile una trascrizione. SRT e WebVTT utilizzano i timestamp di
   <string name="morphe_copy_transcript_timestamps_summary">Ogni riga di una trascrizione copiata inizia con il relativo timestamp</string>
   <string name="morphe_copy_transcript_chapters_title">Includi capitoli</string>
   <string name="morphe_copy_transcript_chapters_summary">Una trascrizione copiata presenta il titolo di ogni capitolo prima delle relative righe</string>
-  <string name="morphe_copy_transcript_chapter_number">Capitolo %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Capitolo %s</string>
   <string name="morphe_copy_transcript_language_title">Lingua</string>
   <string name="morphe_copy_transcript_auto_generated">%s (generato automaticamente)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -2138,7 +2138,7 @@ L'elenco viene scaricato da GitHub e i video vengono filtrati sul tuo dispositiv
   <string name="morphe_ghost_play_history_limit_title">Limite cronologia Ghost locale</string>
   <string name="morphe_ghost_play_history_limit_summary">Numero massimo di video conservati sul dispositivo (le voci più vecchie vengono rimosse automaticamente)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s video salvati (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Nessun video salvato</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Nessun video salvato</string>
   <string name="morphe_ghost_play_history_limit_100">100 video</string>
   <string name="morphe_ghost_play_history_limit_500">500 video</string>
   <string name="morphe_ghost_play_history_limit_2000">2.000 video</string>
