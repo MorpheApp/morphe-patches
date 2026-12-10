@@ -488,6 +488,12 @@ final class FeedThumbnailStoryboard {
         }
     }
 
+    static boolean isSpecFetchInFlight(String videoId) {
+        synchronized (cacheLock) {
+            return inFlightSpecs.contains(videoId);
+        }
+    }
+
     static void finishSpecFetch(String videoId, @Nullable SpecResult result, long nowMs) {
         synchronized (cacheLock) {
             inFlightSpecs.remove(videoId);
@@ -520,6 +526,12 @@ final class FeedThumbnailStoryboard {
                 sheetFailureUntilMs.remove(sheetUrl);
             }
             return inFlightSheets.add(sheetUrl);
+        }
+    }
+
+    static boolean isSheetFetchInFlight(String sheetUrl) {
+        synchronized (cacheLock) {
+            return inFlightSheets.contains(sheetUrl);
         }
     }
 

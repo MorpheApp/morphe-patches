@@ -139,11 +139,6 @@ public final class FeedThumbnailScrubPatch {
     @Nullable
     private static BitmapRegionDecoder cachedDecoderB;
     private static boolean replaceDecoderA = true;
-    @Nullable
-    private static Bitmap decodeBufferA;
-    @Nullable
-    private static Bitmap decodeBufferB;
-    private static boolean useBufferA = true;
 
     // Active / prepared gesture state (main thread only).
     private static WeakReference<ComponentHost> rootHostRef = new WeakReference<>(null);
@@ -169,7 +164,7 @@ public final class FeedThumbnailScrubPatch {
     @Nullable
     private static ScrubOverlayDrawable activeOverlay;
     @Nullable
-    private static volatile Bitmap displayedBitmap;
+    private static Bitmap displayedBitmap;
 
     private static final View.OnAttachStateChangeListener rootDetachListener =
             new View.OnAttachStateChangeListener() {
@@ -326,8 +321,19 @@ public final class FeedThumbnailScrubPatch {
         }
     }
 
-    static void onCardRebound(ComponentHost rootHost, @Nullable String newVideoId) {
-        if (rootHostRef.get() == rootHost && activeVideoId != null && !activeVideoId.equals(newVideoId)) {
+    /**
+     * Ends the scrub if Litho reused its host for another video.
+     *
+     * @param videoId The video of the host, or null if not known.
+     */
+    static void onCardRebound(ComponentHost rootHost, @Nullable String videoId) {
+        if (rootHostRef.get() != rootHost || activeVideoId == null) {
+            return;
+        }
+        String shownVideoId = videoId != null
+                ? videoId
+                : FeedVideoCardsPatch.findVideoIdByDescription(rootHost, false);
+        if (shownVideoId != null && !activeVideoId.equals(shownVideoId)) {
             FeedVideoActionsPatch.onScrubHostInvalidated();
         }
     }
@@ -412,22 +418,33 @@ public final class FeedThumbnailScrubPatch {
                 activeInCancelZone
         );
 
-        StoryboardLevel level = activeLevel;
-        if (!cancelNow && level != null) {
-            final long totalDurationMs = activeDurationSeconds > 0 ? activeDurationSeconds * 1000L : 0L;
-            final long targetTimeMs = totalDurationMs > 0
-                    ? Math.round(activeFraction * totalDurationMs)
-                    : Math.round(activeFraction * Math.max(1, level.frameCount() - 1) * Math.max(1, level.intervalMs()));
-            requestFrameAtTime(sessionId, level, targetTimeMs, totalDurationMs);
+        if (!cancelNow) {
+            requestSelectedFrame(sessionId);
         }
+    }
+
+    /**
+     * Shows the storyboard frame of the selected time, once the storyboard is known.
+     */
+    private static void requestSelectedFrame(int sessionId) {
+        StoryboardLevel level = activeLevel;
+        if (level == null) {
+            return;
+        }
+        final long totalDurationMs = activeDurationSeconds * 1000L;
+        final long targetTimeMs = totalDurationMs > 0
+                ? Math.round(activeFraction * totalDurationMs)
+                : Math.round(activeFraction * Math.max(1, level.frameCount() - 1) * Math.max(1, level.intervalMs()));
+        requestFrameAtTime(sessionId, level, targetTimeMs, totalDurationMs);
     }
 
     private static void requestSpecAsync(int sessionId, String videoId) {
         final long nowMs = System.currentTimeMillis();
         if (!FeedThumbnailStoryboard.beginSpecFetch(videoId, nowMs)) {
-            ScrubOverlayDrawable overlay = activeOverlay;
-            if (overlay != null && FeedThumbnailStoryboard.getCachedSpec(videoId, nowMs) == null) {
-                overlay.setLoading(false);
+            // A fetch of an earlier scrub of the same video gives its result to this scrub when it ends.
+            // Otherwise the spec failed recently and is not fetched again yet.
+            if (activeOverlay != null && !FeedThumbnailStoryboard.isSpecFetchInFlight(videoId)) {
+                activeOverlay.setLoading(false);
             }
             return;
         }
@@ -487,14 +504,7 @@ public final class FeedThumbnailScrubPatch {
                 return;
             }
         }
-        StoryboardLevel level = activeLevel;
-        if (level != null) {
-            final long totalDurationMs = activeDurationSeconds > 0 ? activeDurationSeconds * 1000L : 0L;
-            final long targetTimeMs = totalDurationMs > 0
-                    ? Math.round(activeFraction * totalDurationMs)
-                    : 0L;
-            requestFrameAtTime(sessionId, level, targetTimeMs, totalDurationMs);
-        }
+        requestSelectedFrame(sessionId);
     }
 
     private static void requestFrameAtTime(int sessionId, StoryboardLevel level, long timeMs, long totalDurationMs) {
@@ -520,6 +530,11 @@ public final class FeedThumbnailScrubPatch {
         String videoId = activeVideoId;
         final long nowMs = System.currentTimeMillis();
         if (!FeedThumbnailStoryboard.beginSheetFetch(sheetUrl, nowMs)) {
+            if (activeOverlay != null && displayedBitmap == null
+                    && !FeedThumbnailStoryboard.isSheetFetchInFlight(sheetUrl)
+                    && FeedThumbnailStoryboard.getCachedSheet(sheetUrl) == null) {
+                activeOverlay.setLoading(false);
+            }
             return;
         }
         Utils.runOnBackgroundThread(() -> {
@@ -540,12 +555,8 @@ public final class FeedThumbnailScrubPatch {
                 if (!activeScrubbing || (sessionId != activeSessionId.get() && (videoId == null || !videoId.equals(activeVideoId)))) {
                     return;
                 }
-                final int currentSession = activeSessionId.get();
-                StoryboardLevel currentLevel = activeLevel;
-                if (ok && currentLevel != null) {
-                    final long durMs = activeDurationSeconds > 0 ? activeDurationSeconds * 1000L : 0L;
-                    final long curTimeMs = durMs > 0 ? Math.round(activeFraction * durMs) : 0L;
-                    requestFrameAtTime(currentSession, currentLevel, curTimeMs, durMs);
+                if (ok) {
+                    requestSelectedFrame(activeSessionId.get());
                 } else if (activeOverlay != null) {
                     activeOverlay.setLoading(false);
                 }
@@ -677,41 +688,11 @@ public final class FeedThumbnailScrubPatch {
                 return null;
             }
 
-            Bitmap candidate = useBufferA ? decodeBufferA : decodeBufferB;
-            if (candidate == displayedBitmap) {
-                useBufferA = !useBufferA;
-                candidate = useBufferA ? decodeBufferA : decodeBufferB;
-            }
-
+            // A new bitmap for each frame, since the shown frame can still be drawn
+            // by the main thread while the next one is decoded. Frames are small.
             BitmapFactory.Options options = new BitmapFactory.Options();
             options.inPreferredConfig = Bitmap.Config.ARGB_8888;
-            options.inMutable = true;
-
-            Bitmap result = null;
-            if (candidate != null && !candidate.isRecycled() && candidate != displayedBitmap
-                    && candidate.getWidth() == cropRect.width()
-                    && candidate.getHeight() == cropRect.height()) {
-                options.inBitmap = candidate;
-                try {
-                    result = decoder.decodeRegion(cropRect, options);
-                } catch (IllegalArgumentException ex) {
-                    Logger.printDebug(() -> "inBitmap reuse skipped: " + ex.getMessage());
-                    options.inBitmap = null;
-                }
-            }
-            if (result == null) {
-                options.inBitmap = null;
-                result = decoder.decodeRegion(cropRect, options);
-            }
-            if (result != null) {
-                if (useBufferA) {
-                    decodeBufferA = result;
-                } else {
-                    decodeBufferB = result;
-                }
-                useBufferA = !useBufferA;
-            }
-            return result;
+            return decoder.decodeRegion(cropRect, options);
         } catch (Exception ex) {
             Logger.printException(() -> "decodeFrameOffUiThread failure", ex);
             return null;
@@ -1216,7 +1197,7 @@ public final class FeedThumbnailScrubPatch {
             if (activeChapterIndex >= 0 && activeChapterIndex < chapters.size()) {
                 String rawChapter = chapters.get(activeChapterIndex).title();
                 if (!rawChapter.isEmpty()) {
-                    String dot = " \u00B7 ";
+                    String dot = " · ";
                     final float dotW = secondaryTextPaint.measureText(dot);
                     final float maxPillWidth = thumbBounds.width() - 2f * PILL_SIDE_MARGIN_DP * density;
                     final float availableForChapter = maxPillWidth - (2f * padX + baseContentWidth + dotW);

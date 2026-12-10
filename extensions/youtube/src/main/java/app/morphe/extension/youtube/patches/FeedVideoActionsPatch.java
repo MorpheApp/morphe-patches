@@ -177,7 +177,8 @@ public final class FeedVideoActionsPatch {
     private static final StringRef VIDEO_ID_NOT_FOUND = StringRef.sfc("morphe_queue_manager_check_failed_video_id");
 
     private static final int GESTURE_NONE = 0;
-    private static final int GESTURE_LONG_PRESS_PENDING = 1;
+    /** Waiting for a long press, a thumbnail scrub, or both, as told by longPressPending and scrubState. */
+    private static final int GESTURE_PENDING = 1;
     private static final int GESTURE_BADGE = 2;
     private static final int GESTURE_CONSUMED = 3;
     private static final int GESTURE_SCRUBBING = 4;
@@ -1112,12 +1113,7 @@ public final class FeedVideoActionsPatch {
         }
         try {
             if (FeedThumbnailScrubPatch.ENABLED) {
-                String reboundVideoId = videoId != null
-                        ? videoId
-                        : FeedVideoCardsPatch.findVideoIdByDescription(host, false);
-                if (reboundVideoId != null) {
-                    FeedThumbnailScrubPatch.onCardRebound(host, reboundVideoId);
-                }
+                FeedThumbnailScrubPatch.onCardRebound(host, videoId);
             }
             if (!CARD_ACTIONS_ENABLED) {
                 return;
@@ -1167,7 +1163,7 @@ public final class FeedVideoActionsPatch {
 
             // A second finger is a zoom or a scroll, never a long press or a scrub.
             if (action == MotionEvent.ACTION_POINTER_DOWN) {
-                if (gestureMode == GESTURE_LONG_PRESS_PENDING) {
+                if (gestureMode == GESTURE_PENDING) {
                     resetGesture();
                     return false;
                 }
@@ -1205,7 +1201,7 @@ public final class FeedVideoActionsPatch {
                     }
                     return true;
                 }
-                case GESTURE_LONG_PRESS_PENDING -> {
+                case GESTURE_PENDING -> {
                     if (gestureEnded) {
                         resetGesture();
                         return false;
@@ -1326,7 +1322,7 @@ public final class FeedVideoActionsPatch {
         downRawX = rawX;
         downRawY = rawY;
         host.getLocationOnScreen(downLocation);
-        gestureMode = GESTURE_LONG_PRESS_PENDING;
+        gestureMode = GESTURE_PENDING;
 
         if (trackLongPress) {
             longPressPending = true;
@@ -1388,7 +1384,7 @@ public final class FeedVideoActionsPatch {
     private static void onScrubArmTimeout() {
         try {
             ComponentHost host = gestureHostRef.get();
-            if (host == null || gestureMode != GESTURE_LONG_PRESS_PENDING || scrubState != SCRUB_PENDING) {
+            if (host == null || gestureMode != GESTURE_PENDING || scrubState != SCRUB_PENDING) {
                 return;
             }
             if (hasHostMoved(host) || !FeedThumbnailScrubPatch.canArmPreparedHost(host)) {
@@ -1409,7 +1405,7 @@ public final class FeedVideoActionsPatch {
     private static void onLongPressTimeout() {
         try {
             ComponentHost host = gestureHostRef.get();
-            if (host == null || gestureMode != GESTURE_LONG_PRESS_PENDING || !longPressPending) {
+            if (host == null || gestureMode != GESTURE_PENDING || !longPressPending) {
                 return;
             }
             VideoCard card = cards.get(host);

@@ -205,11 +205,6 @@ Export folder: %s"</string>
     <string name="morphe_feed_watch_later_button_title">Show Watch later button on thumbnails</string>
     <string name="morphe_feed_watch_later_button_summary">A Watch later button is shown on the thumbnails of feed videos, with a check mark if the video is saved. Tapping it saves or removes the video, and tapping and holding it opens Save to playlist</string>
 
-    <!-- interaction.feedscrub.feedThumbnailScrubPatch -->
-    <string name="morphe_feed_thumbnail_scrub_title">Scrub thumbnails to preview</string>
-    <string name="morphe_feed_thumbnail_scrub_summary">Hold briefly on a feed video thumbnail and drag sideways to preview the video and open it at the selected time. Slide up or down outside the thumbnail to cancel</string>
-    <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Release to cancel</string>
-
     <!-- interaction.hapticfeedback.disableHapticFeedbackPatch -->
     <string name="morphe_disable_haptic_feedback_title">Haptic feedback</string>
     <string name="morphe_disable_haptic_feedback_summary">Choose which interactions trigger device vibration</string>
@@ -521,6 +516,11 @@ Info: May not work on live streams"</string>
     <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
     <string name="morphe_disable_precise_seeking_gesture_title">Disable precise seeking gesture</string>
     <string name="morphe_disable_precise_seeking_gesture_summary">Disables the precise seeking mode that activates when pulling up the seekbar</string>
+
+    <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+    <string name="morphe_feed_thumbnail_scrub_title">Scrub thumbnails to preview</string>
+    <string name="morphe_feed_thumbnail_scrub_summary">Hold briefly on a feed video thumbnail and drag sideways to preview the video and open it at the selected time. Slide up or down outside the thumbnail to cancel</string>
+    <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Release to cancel</string>
 
     <!-- interaction.seekbar.enableSlideToSeekPatch -->
     <string name="morphe_slide_to_seek_title">Enable slide to seek</string>
