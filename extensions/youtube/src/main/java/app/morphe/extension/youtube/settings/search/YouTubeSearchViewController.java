@@ -36,6 +36,14 @@ public class YouTubeSearchViewController extends BaseYouTubeSearchViewController
         super(activity, toolbar, new PreferenceFragmentAdapter(fragment));
     }
 
+    /**
+     * Constructs a search controller for a sub-page.
+     */
+    public YouTubeSearchViewController(Activity activity, Toolbar toolbar, PreferenceScreen subPage,
+                                       YouTubePreferenceFragment fragment) {
+        super(activity, toolbar, subPage, new PreferenceFragmentAdapter(fragment));
+    }
+
     // Adapter to wrap YouTubePreferenceFragment to BasePreferenceFragment interface.
     private record PreferenceFragmentAdapter(YouTubePreferenceFragment fragment) implements BasePreferenceFragment {
         @Override

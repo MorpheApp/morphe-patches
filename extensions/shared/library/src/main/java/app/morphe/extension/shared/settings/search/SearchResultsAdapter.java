@@ -358,11 +358,16 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
 
         Preference targetPreference = prefItem.preference;
 
-        if (targetScreen == fragment.getPreferenceScreenForSearch()) {
+        PreferenceScreen subPage = searchViewController.getSubPage();
+        if (targetScreen == fragment.getPreferenceScreenForSearch() || targetScreen == subPage) {
             searchViewController.closeSearch();
         }
 
-        fragment.getView().post(() -> {
+        // The view of the fragment is not shown while searching on a sub-page.
+        View postView = subPage != null
+                ? subPage.getDialog().getWindow().getDecorView()
+                : fragment.getView();
+        postView.post(() -> {
             ListView listView = targetScreen == fragment.getPreferenceScreenForSearch()
                     ? getPreferenceListView()
                     : targetScreen.getDialog().findViewById(android.R.id.list);
@@ -450,7 +455,10 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
         }
 
         if (targetPref instanceof PreferenceScreen targetScreen) {
-            handlePreferenceClick(targetScreen);
+            // The sub-page of the search is already open.
+            if (targetScreen != searchViewController.getSubPage()) {
+                handlePreferenceClick(targetScreen);
+            }
             return targetScreen;
         }
 

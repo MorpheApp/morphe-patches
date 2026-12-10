@@ -100,6 +100,8 @@ val settingsPatch = patch(
                     "settings",
                     ResourceGroup("drawable",
                         "morphe_ic_dialog_alert.xml",
+                        "morphe_settings_about.xml",
+                        "morphe_settings_about_bold.xml",
                         "morphe_settings_custom_checkmark.xml",
                         "morphe_settings_custom_checkmark_bold.xml",
                         "morphe_settings_icon_reddit.xml"

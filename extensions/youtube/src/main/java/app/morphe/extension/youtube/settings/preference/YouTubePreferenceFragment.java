@@ -18,13 +18,16 @@ import android.widget.Toolbar;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.patches.GmsCoreSupportPatch;
+import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.preference.NewSettingsIndicator;
 import app.morphe.extension.shared.settings.preference.ToolbarPreferenceFragment;
+import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 import app.morphe.extension.youtube.patches.HideStatusBarPatch;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.settings.YouTubeActivityHook;
 import app.morphe.extension.youtube.settings.preference.captions.CaptionAppearancePreference;
+import app.morphe.extension.youtube.settings.search.YouTubeSearchViewController;
 
 /**
  * Preference fragment for Morphe settings.
@@ -67,7 +70,7 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
             }
 
             // The search bar of the main screen has an About button instead.
-            if (SharedYouTubeSettings.SETTINGS_SEARCH_BAR.get()) {
+            if (SharedSettings.SETTINGS_SEARCH_BAR.get()) {
                 removePreferences("morphe_about");
             }
 
@@ -132,6 +135,12 @@ public class YouTubePreferenceFragment extends ToolbarPreferenceFragment {
                 && YouTubeActivityHook.searchViewController.isSearchActive()) {
             toolbar.post(() -> YouTubeActivityHook.searchViewController.closeSearch());
         }
+    }
+
+    @Override
+    protected BaseSearchViewController createSubPageSearchController(
+            Activity activity, Toolbar toolbar, PreferenceScreen subPage) {
+        return new YouTubeSearchViewController(activity, toolbar, subPage, this);
     }
 
     /**
