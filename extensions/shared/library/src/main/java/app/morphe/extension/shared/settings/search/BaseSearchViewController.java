@@ -129,9 +129,10 @@ public abstract class BaseSearchViewController {
 
     /**
      * If the search field is shown in place of the title, with Language and About buttons,
-     * instead of a search button. Read once, so a changed setting does not apply to open settings.
+     * instead of a search button. Only the main screen has it, sub-pages always use a search button.
+     * Read once, so a changed setting does not apply to open settings.
      */
-    private final boolean wideSearchBar = SharedSettings.SETTINGS_SEARCH_BAR.get();
+    private final boolean wideSearchBar;
 
     /**
      * The query the result rows highlight, or null when nothing is being searched.
@@ -261,6 +262,7 @@ public abstract class BaseSearchViewController {
         this.searchContainer = searchContainer;
         this.fragment = fragment;
         this.subPage = subPage;
+        this.wideSearchBar = subPage == null && SharedSettings.SETTINGS_SEARCH_BAR.get();
         this.subPageKey = subPage != null && Utils.isNotEmpty(subPage.getKey())
                 ? subPage.getKey()
                 : null;
