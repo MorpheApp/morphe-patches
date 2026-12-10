@@ -188,6 +188,56 @@ internal object WeightElementFingerprint : Fingerprint(
     )
 )
 
+private object RoundedCornerShapeToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
+    filters = listOf(
+        string("RoundedCornerShape(topStart = ")
+    )
+)
+
+/**
+ * RoundedCornerShape(size: Dp), 2026.45.0+
+ */
+internal object RoundedCornerShapeFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = { RoundedCornerShapeToStringFingerprint.originalClassDef.type },
+    parameters = listOf("F"),
+    filters = listOf(
+        // DpCornerSize(size)
+        methodCall(
+            opcode = Opcode.INVOKE_DIRECT,
+            name = "<init>",
+            parameters = listOf("F")
+        )
+    )
+)
+
+internal object NewRoundedCornerShapeFingerprint : Fingerprint(
+    definingClass = "Lapp/morphe/extension/reddit/utils/ComposeUtils;",
+    name = "newRoundedCornerShape",
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("F")
+)
+
+private object VerticalAlignmentToStringFingerprint : Fingerprint(
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    filters = listOf(
+        string("Vertical(bias=", comparison = StringComparisonType.STARTS_WITH)
+    )
+)
+
+/**
+ * Compose BiasAlignment.Vertical(bias).
+ */
+internal object VerticalAlignmentConstructorFingerprint : Fingerprint(
+    classFingerprint = VerticalAlignmentToStringFingerprint,
+    name = "<init>",
+    parameters = listOf("F")
+)
+
 internal object NewWeightModifierFingerprint : Fingerprint(
     definingClass = "Lapp/morphe/extension/reddit/utils/ComposeUtils;",
     name = "newWeightModifier",

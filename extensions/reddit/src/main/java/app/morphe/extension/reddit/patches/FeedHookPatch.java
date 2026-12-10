@@ -36,6 +36,13 @@ public final class FeedHookPatch {
     }
 
     /**
+     * Compose ScrollableState of a list or grid feed. Interface added during patching.
+     */
+    public interface ScrollableState {
+        float patch_dispatchRawDelta(float delta);
+    }
+
+    /**
      * Scroll state of a feed, and when it was last shown.
      */
     private static final class Feed {

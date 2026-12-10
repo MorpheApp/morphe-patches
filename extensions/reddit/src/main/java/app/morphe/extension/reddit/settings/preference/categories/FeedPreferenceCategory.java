@@ -234,10 +234,12 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
                     context,
                     Settings.FEED_CARDS_STACK_DIM_AMOUNT
             ));
-            addIndentedPreference(group, new SeekBarSettingPreference(
-                    context,
-                    Settings.FEED_CARDS_STACK_BLUR_AMOUNT
-            ));
+            if (RoundedPostCardsPatch.isStackBlurSupported()) {
+                addIndentedPreference(group, new SeekBarSettingPreference(
+                        context,
+                        Settings.FEED_CARDS_STACK_BLUR_AMOUNT
+                ));
+            }
         }
 
         if (CollapsedHeadersPatch.isPatchIncluded()) {

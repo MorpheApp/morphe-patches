@@ -26,6 +26,7 @@ import app.morphe.patches.reddit.layout.autoscroll.ScreenAttachFingerprint
 import app.morphe.patches.reddit.layout.autoscroll.ScreenDetachFingerprint
 import app.morphe.patches.reddit.misc.compose.MODIFIER_INTERFACE
 import app.morphe.patches.reddit.misc.compose.ModifierCompanionFingerprint
+import app.morphe.patches.reddit.misc.compose.VerticalAlignmentConstructorFingerprint
 import app.morphe.patches.reddit.misc.compose.composePatch
 import app.morphe.patches.reddit.misc.compose.modifierType
 import app.morphe.patches.reddit.misc.feed.feedHookPatch
@@ -514,17 +515,6 @@ val glassNavigationBarPatch = patch(
                     invoke-static/range { p3 .. p3 }, $TOP_TABS_EXTENSION_CLASS->getTabBarModifier($MODIFIER_INTERFACE)Ljava/lang/Object;
                     move-result-object p3
                     check-cast p3, $modifierType
-                """
-            )
-
-            val roundedCornerShapeMethod = TabRowIndicatorFingerprint.instructionMatches[1].methodReference
-
-            NewRoundedCornerShapeFingerprint.method.addInstructions(
-                0,
-                """
-                    invoke-static { p0 }, $roundedCornerShapeMethod
-                    move-result-object t0
-                    return-object t0
                 """
             )
 

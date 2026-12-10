@@ -7,8 +7,9 @@
 
 package app.morphe.extension.reddit.patches;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
+import static app.morphe.extension.reddit.utils.ComposeUtils.unpackFirst;
+import static app.morphe.extension.reddit.utils.ComposeUtils.unpackSecond;
+
 import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.content.res.Resources;
@@ -20,22 +21,17 @@ import android.graphics.Path;
 import android.graphics.RectF;
 import android.os.Build;
 import android.view.MotionEvent;
-import android.view.View;
 import android.view.ViewConfiguration;
 import android.view.Window;
 import android.view.animation.DecelerateInterpolator;
 
+import androidx.annotation.ChecksSdkIntAtLeast;
+import androidx.annotation.ColorInt;
 import androidx.annotation.Nullable;
+import androidx.core.graphics.ColorUtils;
 
-import java.lang.ref.WeakReference;
-import java.lang.reflect.InvocationHandler;
-import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
-import java.lang.reflect.Proxy;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
-import java.util.HashSet;
 import java.util.IdentityHashMap;
 import java.util.Iterator;
 import java.util.List;
@@ -43,60 +39,55 @@ import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
 
+import app.morphe.extension.reddit.patches.FeedHookPatch.ScrollableState;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.utils.ComposeUtils;
-import app.morphe.extension.reddit.utils.ComposeUtils.ComposeCanvas;
 import app.morphe.extension.reddit.utils.ComposeUtils.ContentDrawScope;
+import app.morphe.extension.reddit.utils.ComposeUtils.Modifier;
 import app.morphe.extension.reddit.utils.ComposeUtils.MutableState;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
+import app.morphe.extension.shared.ui.WindowTouchInterceptor;
 import kotlin.jvm.functions.Function1;
 
+/**
+ * Shows feed posts as rounded cards, optionally with the upcoming posts of home feeds
+ * stacked as a deck above the bottom bar.
+ * <p>
+ * Function1 implementations must not be created during class init, because the settings
+ * load this class and Function1 is obfuscated in Reddit 2026.10.0.
+ */
 @SuppressWarnings("unused")
 public final class RoundedPostCardsPatch {
 
     /**
-     * Feed list composable owner holding the FeedType field.
-     */
-    public interface FeedListOwner {
-        // Method is added during patching.
-        @Nullable
-        Object patch_getFeedType();
-    }
-
-    /**
-     * Compose Modifier additions for rounded post cards and stacked deck transforms.
+     * Compose Modifier. Interface added during patching.
      */
     public interface CardModifier {
-        // Methods are added during patching.
         Object patch_graphicsLayer(Function1<?, ?> block);
 
         Object patch_onGloballyPositioned(Function1<?, ?> callback);
 
-        Object patch_wrapContentHeight(Object align, boolean unbounded);
+        /**
+         * Lets the content be taller than the space it gets, and aligns it to the top.
+         */
+        Object patch_unboundedHeight(float heightDp);
 
-        Object patch_requiredHeight(float heightDp);
-
-        Object patch_then(Object other);
+        /**
+         * @param onTouchEvent Gets the MotionEvent and returns if it is consumed.
+         */
+        Object patch_pointerInteropFilter(Function1<?, ?> onTouchEvent);
     }
 
     /**
-     * Compose LazyListState of a feed. Interface added during patching.
-     */
-    public interface ListState {
-        // Method is added during patching.
-        float patch_scrollBy(float delta);
-    }
-
-    /**
-     * Compose LayoutCoordinates.
+     * Compose LayoutCoordinates. Interface added during patching.
+     * Offsets and sizes are two packed values.
      */
     public interface LayoutCoordinates {
-        // Methods are added during patching.
         @Nullable
-        Object patch_getParentCoords();
+        LayoutCoordinates patch_getParent();
 
-        long patch_localPositionOf(Object child, long relativeToLocal);
+        long patch_localPositionOf(LayoutCoordinates child, long relativeToChild);
 
         boolean patch_isAttached();
 
@@ -104,10 +95,9 @@ public final class RoundedPostCardsPatch {
     }
 
     /**
-     * Compose GraphicsLayerScope.
+     * Compose GraphicsLayerScope. Interface added during patching.
      */
     public interface GraphicsLayerScope {
-        // Methods are added during patching.
         void patch_setScaleX(float scaleX);
 
         void patch_setScaleY(float scaleY);
@@ -127,80 +117,119 @@ public final class RoundedPostCardsPatch {
 
     private static final boolean ENABLED = Settings.FEED_CARDS.get();
     private static final boolean STACKED = ENABLED && Settings.FEED_CARDS_STACKED.get();
-    private static final float DIM_MAX = STACKED
-            ? SeekBarPreference.clampToRange(Settings.FEED_CARDS_STACK_DIM_AMOUNT) / 100f
-            : 0f;
-    private static final int BLUR_DP = (STACKED && Build.VERSION.SDK_INT >= 31)
-            ? SeekBarPreference.clampToRange(Settings.FEED_CARDS_STACK_BLUR_AMOUNT)
-            : 0;
-    private static final int DECK_CARDS =
-            STACKED ? Math.max(1, Math.min(5, SeekBarPreference.clampToRange(Settings.FEED_CARDS_STACK_COUNT))) : 3;
-    private static final int CORNER_DP =
-            ENABLED ? SeekBarPreference.clampToRange(Settings.FEED_CARDS_CORNER) : 0;
-    private static final int SPACING_DP =
-            ENABLED ? SeekBarPreference.clampToRange(Settings.FEED_CARDS_SPACING) : 0;
+    private static final int CORNER_DP = ENABLED
+            ? SeekBarPreference.clampToRange(Settings.FEED_CARDS_CORNER) : 0;
+    private static final int SPACING_DP = ENABLED
+            ? SeekBarPreference.clampToRange(Settings.FEED_CARDS_SPACING) : 0;
+    private static final int STACK_CARDS = STACKED
+            ? SeekBarPreference.clampToRange(Settings.FEED_CARDS_STACK_COUNT) : 0;
+    private static final float STACK_DIM = STACKED
+            ? SeekBarPreference.clampToRange(Settings.FEED_CARDS_STACK_DIM_AMOUNT) / 100f : 0;
+    private static final int STACK_BLUR_DP = STACKED && isStackBlurSupported()
+            ? SeekBarPreference.clampToRange(Settings.FEED_CARDS_STACK_BLUR_AMOUNT) : 0;
 
-    private static final int SHADOW_DP = 6;
-    private static final int TRAVEL_DP = 160;
-    private static final float MIN_SCALE = 0.94f;
-    private static final float MIN_ALPHA = 0.55f;
-    private static final int PEEK_DP = 58;
-    private static final int BOTTOM_INSET_DP = 88;
-    private static final int EXTRA_DP = 2500;
+    /**
+     * Feed types with the stacked cards. Other feeds, such as subreddits, show plain cards.
+     */
+    private static final Set<String> STACK_FEED_TYPES = Set.of("HOME", "POPULAR", "LATEST", "NEWS", "FOLLOWING");
+    /**
+     * Feed of the post detail page. It can be shown over a home feed, and keeps that feed's stacked cards.
+     */
+    private static final String POST_DETAIL_FEED_TYPE = "PDP";
+
     private static final float DENSITY = Resources.getSystem().getDisplayMetrics().density;
-    private static final float SHADOW_BLUR_DP = 10f;
-    private static final float SHADOW_OFFSET_DP = 3f;
-    private static final float SHADOW_SIDE_INSET_DP = 2f;
+
+    private static final float CARD_ELEVATION_DP = 6;
+    /**
+     * Light cards are darkened by this factor.
+     */
+    private static final float LIGHT_CARD_FACTOR = 0.95f;
+    /**
+     * Dark cards are moved this much towards white.
+     */
+    private static final float DARK_CARD_LIFT = 0.09f;
+    private static final double DARK_LUMINANCE = 0.5;
+    /**
+     * Bits of a Compose Color long that hold the color space. sRGB is 0.
+     */
+    private static final long COLOR_SPACE_MASK = 0x3F;
+
+    /**
+     * Scroll distance over which a card that leaves the top shrinks and fades.
+     */
+    private static final float EXIT_DISTANCE_DP = 160;
+    private static final float EXIT_MIN_SCALE = 0.94f;
+    private static final float EXIT_MIN_ALPHA = 0.55f;
+    /**
+     * Visible height of each card in the stack.
+     */
+    private static final float STACK_PEEK_DP = 58;
+    /**
+     * Space between the bottom of the stack and the bottom of the window, for the bottom bar.
+     */
+    private static final float STACK_BOTTOM_INSET_DP = 88;
+    /**
+     * Height the feed list gets in addition to the screen height, so the posts below the
+     * screen are laid out and can be placed in the stack.
+     */
+    private static final float EXTRA_LIST_HEIGHT_DP = 2500;
+    /**
+     * Smallest changes written to the states, to not redraw for changes that cannot be seen.
+     */
+    private static final float MIN_PROGRESS_CHANGE = 0.002f;
+    private static final float MIN_SHIFT_CHANGE_PX = 0.5f;
+
+    private static final float SHADOW_BLUR_DP = 10;
+    private static final float SHADOW_OFFSET_DP = 3;
+    private static final float SHADOW_SIDE_INSET_DP = 2;
     private static final int SHADOW_ALPHA_LIGHT = 70;
     private static final int SHADOW_ALPHA_DARK = 170;
-    private static final double LUMINANCE_THRESHOLD = 0.5;
-    private static final float LIGHT_CARD_FACTOR = 0.95f;
-    private static final float DARK_CARD_LIFT = 0.09f;
-    private static final float PROGRESS_EPSILON = 0.002f;
-    private static final float SHIFT_EPSILON_PX = 0.5f;
-    private static final long SCROLL_DURATION_MS = 350L;
-    private static final int MAX_BLUR_SLIDER_DP = 8;
 
-    private static final Paint SHADOW_PAINT = createShadowPaint();
-    private static final Paint DIM_PAINT = createDimPaint();
+    private static final long SCROLL_DURATION_MS = 350;
+
+    private static final Paint SHADOW_PAINT = new Paint(Paint.ANTI_ALIAS_FLAG);
     private static final Path SHADOW_PATH = new Path();
     private static final RectF SHADOW_RECT = new RectF();
-    private static final Object[] BLUR_CACHE =
-            new Object[Math.max(1, Math.round(MAX_BLUR_SLIDER_DP * DENSITY)) + 1];
-    private static final CardElevationBlock CARD_ELEVATION_BLOCK = new CardElevationBlock();
-    private static final IdentityHashMap<Object, PositionCallback> LIVE = new IdentityHashMap<>();
-    private static final IdentityHashMap<Object, ListPositionCallback> LISTS = new IdentityHashMap<>();
-    private static final Map<Window, Boolean> WRAPPED_WINDOWS = new WeakHashMap<>();
-    private static final Set<String> DECK_FEEDS = Collections.unmodifiableSet(
-            new HashSet<>(Arrays.asList("HOME", "POPULAR", "LATEST", "NEWS", "FOLLOWING")));
 
-    private static volatile Object cachedShape;
-    private static volatile boolean deckFeed;
-    private static volatile boolean listDeck;
-    private static volatile boolean darkCards;
-    private static float lastRootW;
+    /**
+     * Blur effects by radius in pixels.
+     */
+    private static final Object[] BLUR_EFFECTS = new Object[Math.round(STACK_BLUR_DP * DENSITY) + 1];
+
+    /**
+     * Cards and feed lists on screen, by their layout coordinates.
+     */
+    private static final Map<LayoutCoordinates, StackedCard> cards = new IdentityHashMap<>();
+    private static final Map<LayoutCoordinates, FeedList> lists = new IdentityHashMap<>();
+
+    private static final Set<Window> tapWindows = Collections.newSetFromMap(new WeakHashMap<>());
+
+    static {
+        SHADOW_PAINT.setColor(Color.BLACK);
+        SHADOW_PAINT.setMaskFilter(new BlurMaskFilter(SHADOW_BLUR_DP * DENSITY, BlurMaskFilter.Blur.NORMAL));
+    }
+
     @Nullable
-    private static PositionCallback touchedCard;
+    private static Object cardShape;
+    /**
+     * If the posts being composed belong to a feed with stacked cards.
+     */
+    private static boolean isStackFeed;
+    /**
+     * If the feed list being composed has stacked cards.
+     */
+    private static boolean isStackFeedList;
+    private static boolean isDarkTheme;
+    private static float lastRootWidth;
+    /**
+     * Card in the stack that got the last touch down, if the touch can still be a tap.
+     */
     @Nullable
-    private static PendingTap pending;
+    private static StackedCard touchedCard;
     @Nullable
     private static ValueAnimator scrollAnimator;
 
     private RoundedPostCardsPatch() {
-    }
-
-    private static Paint createShadowPaint() {
-        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        paint.setStyle(Paint.Style.FILL);
-        paint.setColor(Color.BLACK);
-        paint.setMaskFilter(new BlurMaskFilter(SHADOW_BLUR_DP * DENSITY, BlurMaskFilter.Blur.NORMAL));
-        return paint;
-    }
-
-    private static Paint createDimPaint() {
-        Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        paint.setStyle(Paint.Style.FILL);
-        return paint;
     }
 
     /**
@@ -211,165 +240,135 @@ public final class RoundedPostCardsPatch {
         return false; // Modified during patching.
     }
 
-    /**
-     * Injection point.
-     */
-    public static boolean isEnabled() {
-        return ENABLED;
-    }
-
     static boolean isTrackingFeeds() {
         return STACKED;
     }
 
     /**
-     * Injection point.
+     * Compose blur effects need Android 12.
      */
-    public static void onMainActivityResumed(@Nullable Activity activity) {
-        if (activity == null || !STACKED) {
-            return;
-        }
-        try {
-            installWindowCallback(activity);
-        } catch (Exception ex) {
-            Logger.printException(() -> "onMainActivityResumed failure", ex);
-        }
+    @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
+    public static boolean isStackBlurSupported() {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.S;
     }
+
+    @SuppressWarnings("SameReturnValue")
+    @Nullable
+    private static Object newBlurEffect(float radius) {
+        return null; // Modified during patching.
+    }
+
+    private static Object getShape() {
+        if (cardShape == null) {
+            cardShape = ComposeUtils.newRoundedCornerShape(CORNER_DP);
+        }
+        return cardShape;
+    }
+
+    // region Cards.
 
     /**
      * Injection point.
+     *
+     * @param modifier Modifier the feed gives the post unit.
      */
-    @Nullable
-    public static Object outerModifier(@Nullable Object modifier) {
-        if (!ENABLED || modifier == null) {
+    public static Object getOuterModifier(Object modifier) {
+        if (!ENABLED) {
             return modifier;
         }
+
         try {
-            Object current = modifier;
+            Object outer = modifier;
             if (SPACING_DP > 0) {
-                final float horizontal = (float) SPACING_DP;
-                final float vertical = horizontal / 2f;
-                Object padded = ((ComposeUtils.Modifier) current)
-                        .patch_padding(horizontal, vertical, horizontal, vertical);
-                if (padded == null) {
-                    return modifier;
-                }
-                current = padded;
+                outer = ((Modifier) outer).patch_padding(SPACING_DP, SPACING_DP / 2f,
+                        SPACING_DP, SPACING_DP / 2f);
             }
-            if (!STACKED || !deckFeed) {
-                Object elevated = ((CardModifier) current).patch_graphicsLayer(CARD_ELEVATION_BLOCK);
-                return elevated != null ? elevated : current;
+
+            if (!STACKED || !isStackFeed) {
+                return ((CardModifier) outer).patch_graphicsLayer(CardElevationBlock.INSTANCE);
             }
-            Object progressState = ComposeUtils.newMutableState(0f);
-            Object shiftState = ComposeUtils.newMutableState(0f);
-            Object visibleState = ComposeUtils.newMutableState(1f);
-            Object shadowState = ComposeUtils.newMutableState(0f);
-            Object depthState = ComposeUtils.newMutableState(0f);
-            if (progressState == null
-                    || shiftState == null
-                    || visibleState == null
-                    || shadowState == null
-                    || depthState == null) {
-                return modifier;
+
+            final StackedCard card = new StackedCard();
+            // The position is measured outside the graphics layer, so the layer transform does not change it.
+            outer = ((CardModifier) outer).patch_onGloballyPositioned(card);
+            outer = ((CardModifier) outer).patch_graphicsLayer(new StackLayerBlock(card));
+            outer = ((Modifier) outer).patch_drawWithContent(new StackCardDraw(card));
+            if (STACK_BLUR_DP > 0) {
+                outer = ((CardModifier) outer).patch_graphicsLayer(new StackBlurBlock(card));
             }
-            PositionCallback cb =
-                    new PositionCallback(progressState, shiftState, visibleState, shadowState, depthState);
-            // Measure outside the graphics layer so the layer's own transform does not affect top.
-            Object positioned = ((CardModifier) current).patch_onGloballyPositioned(cb);
-            if (positioned == null) {
-                return modifier;
-            }
-            Object layered = ((CardModifier) positioned).patch_graphicsLayer(
-                    new StackLayerBlock(progressState, shiftState, visibleState));
-            if (layered == null) {
-                return modifier;
-            }
-            Object shadowed = ((ComposeUtils.Modifier) layered).patch_drawWithContent(
-                    new CardShadowDraw(shadowState, depthState));
-            Object result = shadowed != null ? shadowed : layered;
-            if (BLUR_DP > 0) {
-                Object blurred = ((CardModifier) result).patch_graphicsLayer(
-                        new StackBlurBlock(depthState));
-                if (blurred != null) {
-                    result = blurred;
-                }
-            }
-            return touchFilter(result, new CardTouch(cb));
+            return ((CardModifier) outer).patch_pointerInteropFilter(new StackCardTouch(card));
         } catch (Exception ex) {
-            Logger.printException(() -> "outerModifier failure", ex);
+            Logger.printException(() -> "getOuterModifier failure", ex);
             return modifier;
         }
     }
 
     /**
      * Injection point.
+     *
+     * @param shape Background shape of the post unit.
      */
-    public static Object cardShape(Object rect) {
-        if (!ENABLED || CORNER_DP <= 0) {
-            return rect;
+    public static Object getCardShape(Object shape) {
+        if (!ENABLED || CORNER_DP == 0) {
+            return shape;
         }
+
         try {
-            Object shape = getShape();
-            return shape != null ? shape : rect;
+            return getShape();
         } catch (Exception ex) {
-            Logger.printException(() -> "cardShape failure", ex);
-            return rect;
+            Logger.printException(() -> "getCardShape failure", ex);
+            return shape;
         }
     }
 
     /**
      * Injection point.
+     *
+     * @param color Background color of the post unit, as a Compose Color.
      */
-    @Nullable
-    public static Object clipCard(@Nullable Object modifier) {
-        if (!ENABLED || modifier == null || CORNER_DP <= 0) {
+    public static long getCardColor(long color) {
+        if (!ENABLED || (color & COLOR_SPACE_MASK) != 0) {
+            return color;
+        }
+
+        final int argb = (int) (color >>> 32);
+        final int alpha = Color.alpha(argb);
+        if (alpha == 0) {
+            return color;
+        }
+
+        int red = Color.red(argb);
+        int green = Color.green(argb);
+        int blue = Color.blue(argb);
+        final double luminance = (0.2126 * red + 0.7152 * green + 0.0722 * blue) / 255.0;
+        isDarkTheme = luminance <= DARK_LUMINANCE;
+        if (isDarkTheme) {
+            red = Math.round(red + (255 - red) * DARK_CARD_LIFT);
+            green = Math.round(green + (255 - green) * DARK_CARD_LIFT);
+            blue = Math.round(blue + (255 - blue) * DARK_CARD_LIFT);
+        } else {
+            red = Math.round(red * LIGHT_CARD_FACTOR);
+            green = Math.round(green * LIGHT_CARD_FACTOR);
+            blue = Math.round(blue * LIGHT_CARD_FACTOR);
+        }
+        return toComposeColor(Color.argb(alpha, red, green, blue));
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param modifier Modifier of the post unit with its background.
+     */
+    public static Object clipCard(Object modifier) {
+        if (!ENABLED || CORNER_DP == 0) {
             return modifier;
         }
+
         try {
-            Object shape = getShape();
-            if (shape == null) {
-                return modifier;
-            }
-            Object clipped = ((ComposeUtils.Modifier) modifier).patch_clip(shape);
-            return clipped != null ? clipped : modifier;
+            return ((Modifier) modifier).patch_clip(getShape());
         } catch (Exception ex) {
             Logger.printException(() -> "clipCard failure", ex);
             return modifier;
-        }
-    }
-
-    /**
-     * Injection point.
-     */
-    public static long cardColor(long color) {
-        if (!ENABLED || (color & 0x3FL) != 0L) {
-            return color;
-        }
-        try {
-            final int argb = (int) (color >>> 32);
-            final int a = (argb >>> 24) & 0xFF;
-            if (a == 0) {
-                return color;
-            }
-            int r = (argb >>> 16) & 0xFF;
-            int g = (argb >>> 8) & 0xFF;
-            int b = argb & 0xFF;
-            final double luminance = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255.0;
-            darkCards = luminance <= LUMINANCE_THRESHOLD;
-            if (luminance > LUMINANCE_THRESHOLD) {
-                r = Math.round(r * LIGHT_CARD_FACTOR);
-                g = Math.round(g * LIGHT_CARD_FACTOR);
-                b = Math.round(b * LIGHT_CARD_FACTOR);
-            } else {
-                r = Math.round(r + (255 - r) * DARK_CARD_LIFT);
-                g = Math.round(g + (255 - g) * DARK_CARD_LIFT);
-                b = Math.round(b + (255 - b) * DARK_CARD_LIFT);
-            }
-            final int out = (a << 24) | (r << 16) | (g << 8) | b;
-            return ((long) out) << 32;
-        } catch (Exception ex) {
-            Logger.printException(() -> "cardColor failure", ex);
-            return color;
         }
     }
 
@@ -381,334 +380,293 @@ public final class RoundedPostCardsPatch {
     }
 
     /**
-     * Injection point.
+     * Injection point. Called before the LazyColumn of a feed is composed.
      */
-    public static int arrangementGivenMask(int mask) {
-        return mask & ~0x10;
-    }
-
-    /**
-     * Injection point.
-     */
-    public static float feedSpacingDp(@Nullable Object owner) {
+    public static void setFeedListType(@Nullable Enum<?> feedType) {
         if (!STACKED) {
-            deckFeed = false;
-            listDeck = false;
-            return 0f;
+            return;
         }
+
         try {
-            Object feedType = owner != null ? ((FeedListOwner) owner).patch_getFeedType() : null;
-            if (feedType instanceof Enum<?> feedEnum) {
-                String name = feedEnum.name();
-                final boolean isDeck = DECK_FEEDS.contains(name);
-                listDeck = isDeck;
-                if (!"PDP".equals(name)) {
-                    deckFeed = isDeck;
-                }
-            } else {
-                listDeck = false;
-                deckFeed = false;
+            isStackFeedList = feedType != null && STACK_FEED_TYPES.contains(feedType.name());
+            if (feedType == null || !POST_DETAIL_FEED_TYPE.equals(feedType.name())) {
+                isStackFeed = isStackFeedList;
             }
-            return 0f;
         } catch (Exception ex) {
-            Logger.printException(() -> "feedSpacingDp failure", ex);
-            deckFeed = false;
-            listDeck = false;
-            return 0f;
+            Logger.printException(() -> "setFeedListType failure", ex);
         }
     }
 
     /**
      * Injection point.
+     *
+     * @param modifier Modifier of the LazyColumn of a feed.
      */
-    @Nullable
-    public static Object feedListModifier(@Nullable Object modifier) {
-        if (!listDeck || modifier == null) {
+    public static Object getFeedListModifier(Object modifier) {
+        if (!isStackFeedList) {
             return modifier;
         }
+
         try {
-            Object align = newBiasVertical(-1f);
-            if (align == null) {
-                return modifier;
-            }
-            // Extend LazyColumn max height past the screen so off-screen deck cards stay composed.
-            Object wrapped = ((CardModifier) modifier).patch_wrapContentHeight(align, true);
-            if (wrapped == null) {
-                return modifier;
-            }
             final float screenHeightDp = Resources.getSystem().getDisplayMetrics().heightPixels / DENSITY;
-            Object sized = ((CardModifier) wrapped).patch_requiredHeight(screenHeightDp + EXTRA_DP);
-            if (sized == null) {
-                return modifier;
-            }
-            Object positioned = ((CardModifier) sized).patch_onGloballyPositioned(new ListPositionCallback());
-            return positioned != null ? positioned : sized;
+            Object list = ((CardModifier) modifier).patch_unboundedHeight(screenHeightDp + EXTRA_LIST_HEIGHT_DP);
+            return ((CardModifier) list).patch_onGloballyPositioned(new FeedList());
         } catch (Exception ex) {
-            Logger.printException(() -> "feedListModifier failure", ex);
+            Logger.printException(() -> "getFeedListModifier failure", ex);
             return modifier;
         }
     }
 
-    @Nullable
-    private static Object getShape() {
-        if (CORNER_DP <= 0) {
+    private static long toComposeColor(@ColorInt int color) {
+        // Compose stores an sRGB color in the upper 32 bits.
+        return (long) color << 32;
+    }
+
+    private static void setFloat(MutableState state, float value) {
+        state.patch_setValue(value);
+    }
+
+    private static float getFloat(MutableState state) {
+        return (Float) state.patch_getValue();
+    }
+
+    /**
+     * Shadow of a plain card.
+     */
+    private static final class CardElevationBlock implements Function1<GraphicsLayerScope, Object> {
+        private static final CardElevationBlock INSTANCE = new CardElevationBlock();
+
+        @Override
+        public Object invoke(GraphicsLayerScope scope) {
+            try {
+                scope.patch_setShadowElevation(CARD_ELEVATION_DP * DENSITY);
+                scope.patch_setShape(getShape());
+                scope.patch_setClip(false);
+            } catch (Exception ex) {
+                Logger.printException(() -> "CardElevationBlock failure", ex);
+            }
             return null;
         }
-        Object shape = cachedShape;
-        if (shape == null) {
-            shape = newRoundedCornerShape((float) CORNER_DP);
-            if (shape != null) {
-                cachedShape = shape;
-            }
+    }
+
+    // endregion
+
+    // region Stacked cards.
+
+    private static LayoutCoordinates findRoot(LayoutCoordinates coordinates) {
+        LayoutCoordinates root = coordinates;
+        LayoutCoordinates parent;
+        while ((parent = root.patch_getParent()) != null) {
+            root = parent;
         }
-        return shape;
+        return root;
     }
 
     /**
-     * Tracks a card's root coordinates and updates its scroll progress and stacked deck position.
+     * A card of a feed with stacked cards. Gets the position of the card in the window.
+     * The states are read by the graphics layer and draw blocks, so changing them redraws the card.
      */
-    private static final class PositionCallback implements Function1<Object, Object> {
-        private final Object progressState;
-        private final Object shiftState;
-        private final Object visibleState;
-        private final Object shadowState;
-        private final Object depthState;
-        private Object root;
-        private Object coords;
-        private float topPx;
-        private float leftPx;
-        private boolean hasPos;
-        private float lastProgress;
+    private static final class StackedCard implements Function1<LayoutCoordinates, Object> {
+        /**
+         * How far the card has left the top of the window, from 0 to 1.
+         */
+        final MutableState exitState = newFloatState(0);
+        /**
+         * Vertical offset that moves the card into the stack.
+         */
+        final MutableState shiftState = newFloatState(0);
+        /**
+         * 1 if the card is shown, 0 if it is below the stack.
+         */
+        final MutableState visibleState = newFloatState(1);
+        /**
+         * 1 if the card is in the stack and has a shadow on its top edge.
+         */
+        final MutableState shadowState = newFloatState(0);
+        /**
+         * How deep the card is in the stack, from 0 to 1.
+         */
+        final MutableState depthState = newFloatState(0);
+
+        @Nullable
+        LayoutCoordinates coordinates;
+        @Nullable
+        LayoutCoordinates root;
+        boolean hasPosition;
+        float left;
+        float top;
+        boolean isInStack;
+
+        private float lastExit;
         private float lastShift;
-        private float lastVisible = 1f;
+        private float lastVisible = 1;
         private float lastShadow;
         private float lastDepth;
-        private float stripTop = Float.NaN;
 
-        PositionCallback(
-                Object progressState,
-                Object shiftState,
-                Object visibleState,
-                Object shadowState,
-                Object depthState) {
-            this.progressState = progressState;
-            this.shiftState = shiftState;
-            this.visibleState = visibleState;
-            this.shadowState = shadowState;
-            this.depthState = depthState;
+        private static MutableState newFloatState(float value) {
+            return (MutableState) ComposeUtils.newMutableState(value);
         }
 
         @Override
-        public Object invoke(@Nullable Object rawCoords) {
-            if (rawCoords == null) {
-                return null;
-            }
+        public Object invoke(LayoutCoordinates newCoordinates) {
             try {
-                LayoutCoordinates coords = (LayoutCoordinates) rawCoords;
-                if (this.coords != null && this.coords != coords && LIVE.get(this.coords) == this) {
-                    LIVE.remove(this.coords);
+                if (coordinates != null && coordinates != newCoordinates && cards.get(coordinates) == this) {
+                    cards.remove(coordinates);
                 }
-                this.coords = coords;
-                LIVE.put(coords, this);
+                coordinates = newCoordinates;
+                cards.put(newCoordinates, this);
                 if (root == null) {
-                    root = findRootCoords(coords);
+                    root = findRoot(newCoordinates);
                 }
-                final long rSize = ((LayoutCoordinates) root).patch_getSize();
-                final float rootW = (float) (int) (rSize >>> 32);
-                final float rootH = (float) (int) (rSize & 0xFFFFFFFFL);
-                final long pos = ((LayoutCoordinates) root).patch_localPositionOf(coords, 0L);
-                leftPx = ComposeUtils.unpackFirst(pos);
-                topPx = ComposeUtils.unpackSecond(pos);
-                hasPos = true;
-                updateProgress();
-                relayout(root, rootW, rootH);
+
+                final long position = root.patch_localPositionOf(newCoordinates, 0);
+                left = unpackFirst(position);
+                top = unpackSecond(position);
+                hasPosition = true;
+
+                float exit = -top / (EXIT_DISTANCE_DP * DENSITY);
+                exit = Math.max(0, Math.min(1, exit));
+                if (Math.abs(exit - lastExit) >= MIN_PROGRESS_CHANGE) {
+                    lastExit = exit;
+                    setFloat(exitState, exit);
+                }
+
+                final long rootSize = root.patch_getSize();
+                layOutStack(root, (int) (rootSize >>> 32), (int) rootSize);
             } catch (Exception ex) {
-                Logger.printException(() -> "PositionCallback failure", ex);
+                Logger.printException(() -> "StackedCard failure", ex);
             }
             return null;
         }
 
-        private void updateProgress() {
-            final float travel = TRAVEL_DP * DENSITY;
-            float progress = travel > 0f ? -topPx / travel : 0f;
-            if (!(progress > 0f)) {
-                progress = 0f;
-            } else if (progress > 1f) {
-                progress = 1f;
-            }
-            if (Math.abs(progress - lastProgress) >= PROGRESS_EPSILON) {
-                lastProgress = progress;
-                ((MutableState) progressState).patch_setValue(Float.valueOf(progress));
-            }
-        }
-
-        void writeDeck(float shift, float visible, float shadow, float depth) {
-            if (Math.abs(shift - lastShift) >= SHIFT_EPSILON_PX) {
+        void setStackPosition(float shift, float visible, float shadow, float depth) {
+            if (Math.abs(shift - lastShift) >= MIN_SHIFT_CHANGE_PX) {
                 lastShift = shift;
-                ((MutableState) shiftState).patch_setValue(Float.valueOf(shift));
+                setFloat(shiftState, shift);
             }
             if (visible != lastVisible) {
                 lastVisible = visible;
-                ((MutableState) visibleState).patch_setValue(Float.valueOf(visible));
+                setFloat(visibleState, visible);
             }
             if (shadow != lastShadow) {
                 lastShadow = shadow;
-                ((MutableState) shadowState).patch_setValue(Float.valueOf(shadow));
+                setFloat(shadowState, shadow);
             }
             if (depth != lastDepth) {
                 lastDepth = depth;
-                ((MutableState) depthState).patch_setValue(Float.valueOf(depth));
+                setFloat(depthState, depth);
             }
         }
 
-        void clearStripZone() {
-            stripTop = Float.NaN;
-        }
-    }
-
-    private static Object findRootCoords(Object coords) {
-        Object curr = coords;
-        while (true) {
-            Object parent = ((LayoutCoordinates) curr).patch_getParentCoords();
-            if (parent == null) {
-                return curr;
-            }
-            curr = parent;
-        }
-    }
-
-    private static void relayout(Object root, float rootW, float rootH) {
-        if (rootH <= 0f || rootW <= 0f) {
-            return;
-        }
-        lastRootW = rootW;
-        final float peek = PEEK_DP * DENSITY;
-        final float deckTop = rootH - BOTTOM_INSET_DP * DENSITY - DECK_CARDS * peek;
-        List<PositionCallback> candidates = collectCandidates(root, rootW);
-        Collections.sort(candidates, (a, b) -> Float.compare(a.topPx, b.topPx));
-        int rank = 0;
-        float d0 = 0f;
-        for (int i = 0; i < candidates.size(); i++) {
-            PositionCallback cb = candidates.get(i);
-            if (cb.topPx <= deckTop) {
-                cb.writeDeck(0f, 1f, 0f, 0f);
-                cb.clearStripZone();
-            } else {
-                if (rank == 0) {
-                    d0 = cb.topPx - deckTop;
-                }
-                final float display;
-                final float visible;
-                if (rank == DECK_CARDS) {
-                    // The next card rises from below the screen at scroll speed into the bottom slot.
-                    final float slot = deckTop + DECK_CARDS * peek;
-                    display = Math.min(rootH, slot + d0);
-                    visible = 1f;
-                } else {
-                    display = deckTop + Math.min(d0, peek) + rank * peek;
-                    visible = rank < DECK_CARDS ? 1f : 0f;
-                }
-                final boolean isStrip =
-                        rank <= DECK_CARDS
-                                && (rank > 0 || d0 > peek)
-                                && display > deckTop + 1f
-                                && display < rootH;
-                final float shadow = isStrip ? 1f : 0f;
-                final float stackSpan = DECK_CARDS * peek;
-                float depth = stackSpan > 0f ? (display - deckTop) / stackSpan : 0f;
-                if (depth < 0f) {
-                    depth = 0f;
-                } else if (depth > 1f) {
-                    depth = 1f;
-                }
-                cb.writeDeck(display - cb.topPx, visible, shadow, depth);
-                if (isStrip) {
-                    cb.stripTop = display;
-                } else {
-                    cb.clearStripZone();
-                }
-                rank++;
-            }
-        }
-    }
-
-    private static List<PositionCallback> collectCandidates(Object root, float rootW) {
-        List<PositionCallback> candidates = new ArrayList<>();
-        final float halfW = rootW * 0.5f;
-        Iterator<Map.Entry<Object, PositionCallback>> it = LIVE.entrySet().iterator();
-        while (it.hasNext()) {
-            PositionCallback cb = it.next().getValue();
-            if (cb.coords == null || !isAttachedSafe(cb.coords)) {
-                it.remove();
-                continue;
-            }
-            if (cb.root != root) {
-                if (!isAttachedSafe(cb.root)) {
-                    it.remove();
-                }
-                continue;
-            }
-            if (cb.hasPos && cb.leftPx > -halfW && cb.leftPx < halfW) {
-                candidates.add(cb);
-            } else {
-                cb.writeDeck(0f, 1f, 0f, 0f);
-                cb.clearStripZone();
-            }
-        }
-        return candidates;
-    }
-
-    private static boolean isAttachedSafe(@Nullable Object coords) {
-        if (coords == null) {
-            return false;
-        }
-        try {
-            return ((LayoutCoordinates) coords).patch_isAttached();
-        } catch (Exception ex) {
-            Logger.printException(() -> "isAttachedSafe failure", ex);
-            return false;
+        void removeFromStack() {
+            setStackPosition(0, 1, 0, 0);
+            isInStack = false;
         }
     }
 
     /**
-     * Applies scale, alpha, translation, and shadow elevation to a card's graphics layer.
+     * Places the cards below the top of the stack into the stack.
      */
-    private static final class StackLayerBlock implements Function1<Object, Object> {
-        private final Object progressState;
-        private final Object shiftState;
-        private final Object visibleState;
+    private static void layOutStack(LayoutCoordinates root, float rootWidth, float rootHeight) {
+        if (rootWidth <= 0 || rootHeight <= 0) {
+            return;
+        }
+        lastRootWidth = rootWidth;
 
-        StackLayerBlock(
-                Object progressState,
-                Object shiftState,
-                Object visibleState) {
-            this.progressState = progressState;
-            this.shiftState = shiftState;
-            this.visibleState = visibleState;
+        final float peek = STACK_PEEK_DP * DENSITY;
+        final float stackHeight = STACK_CARDS * peek;
+        final float stackTop = rootHeight - STACK_BOTTOM_INSET_DP * DENSITY - stackHeight;
+
+        List<StackedCard> stackCards = findCardsOnScreen(root, rootWidth);
+        Collections.sort(stackCards, (a, b) -> Float.compare(a.top, b.top));
+
+        int rank = 0;
+        // How far the first card below the stack top is from the stack top.
+        float firstDistance = 0;
+        for (StackedCard card : stackCards) {
+            if (card.top <= stackTop) {
+                card.removeFromStack();
+                continue;
+            }
+
+            if (rank == 0) {
+                firstDistance = card.top - stackTop;
+            }
+
+            final float position;
+            final float visible;
+            if (rank == STACK_CARDS) {
+                // The next card rises from below the screen at scroll speed into the bottom slot.
+                position = Math.min(rootHeight, stackTop + stackHeight + firstDistance);
+                visible = 1;
+            } else {
+                position = stackTop + Math.min(firstDistance, peek) + rank * peek;
+                visible = rank < STACK_CARDS ? 1 : 0;
+            }
+
+            final boolean inStack = rank <= STACK_CARDS
+                    && (rank > 0 || firstDistance > peek)
+                    && position > stackTop + 1
+                    && position < rootHeight;
+            final float depth = Math.max(0, Math.min(1, (position - stackTop) / stackHeight));
+            card.setStackPosition(position - card.top, visible, inStack ? 1 : 0, depth);
+            card.isInStack = inStack;
+            rank++;
+        }
+    }
+
+    /**
+     * @return The cards with the root, that are horizontally on screen. Cards of other feed pages are removed from the stack.
+     */
+    private static List<StackedCard> findCardsOnScreen(LayoutCoordinates root, float rootWidth) {
+        List<StackedCard> onScreen = new ArrayList<>();
+        final float halfWidth = rootWidth / 2;
+
+        Iterator<StackedCard> iterator = cards.values().iterator();
+        while (iterator.hasNext()) {
+            StackedCard card = iterator.next();
+            if (card.coordinates == null || !card.coordinates.patch_isAttached()) {
+                iterator.remove();
+                continue;
+            }
+            if (card.root != root) {
+                if (card.root == null || !card.root.patch_isAttached()) {
+                    iterator.remove();
+                }
+                continue;
+            }
+
+            if (card.hasPosition && card.left > -halfWidth && card.left < halfWidth) {
+                onScreen.add(card);
+            } else {
+                card.removeFromStack();
+            }
+        }
+
+        return onScreen;
+    }
+
+    /**
+     * Moves the card into the stack, and shrinks and fades it when it leaves the top.
+     */
+    private static final class StackLayerBlock implements Function1<GraphicsLayerScope, Object> {
+        private final StackedCard card;
+
+        StackLayerBlock(StackedCard card) {
+            this.card = card;
         }
 
         @Override
-        public Object invoke(@Nullable Object rawScope) {
-            if (rawScope == null) {
-                return null;
-            }
+        public Object invoke(GraphicsLayerScope scope) {
             try {
-                GraphicsLayerScope scope = (GraphicsLayerScope) rawScope;
-                // Reading states inside the layer block subscribes the draw phase to scroll updates.
-                final float p = readFloatState(progressState, 0f);
-                final float shift = readFloatState(shiftState, 0f);
-                final float visible = readFloatState(visibleState, 1f);
-                final float scale = 1f - (1f - MIN_SCALE) * p;
-                final float alpha = (1f - (1f - MIN_ALPHA) * p) * visible;
+                final float exit = getFloat(card.exitState);
+                final float scale = 1 - (1 - EXIT_MIN_SCALE) * exit;
                 scope.patch_setScaleX(scale);
                 scope.patch_setScaleY(scale);
-                scope.patch_setAlpha(alpha);
-                scope.patch_setTranslationY(shift);
-                scope.patch_setShadowElevation(SHADOW_DP * DENSITY);
-                Object shape = getShape();
-                if (shape != null) {
-                    scope.patch_setShape(shape);
-                }
+                scope.patch_setAlpha((1 - (1 - EXIT_MIN_ALPHA) * exit) * getFloat(card.visibleState));
+                scope.patch_setTranslationY(getFloat(card.shiftState));
+                scope.patch_setShadowElevation(CARD_ELEVATION_DP * DENSITY);
+                scope.patch_setShape(getShape());
                 scope.patch_setClip(false);
             } catch (Exception ex) {
                 Logger.printException(() -> "StackLayerBlock failure", ex);
@@ -718,29 +676,21 @@ public final class RoundedPostCardsPatch {
     }
 
     /**
-     * Applies a shape-clipped blur effect to a stacked card's inner graphics layer.
+     * Blurs the content of a card in the stack, more the deeper it is.
      */
-    private static final class StackBlurBlock implements Function1<Object, Object> {
-        private final Object depthState;
+    private static final class StackBlurBlock implements Function1<GraphicsLayerScope, Object> {
+        private final StackedCard card;
 
-        StackBlurBlock(Object depthState) {
-            this.depthState = depthState;
+        StackBlurBlock(StackedCard card) {
+            this.card = card;
         }
 
         @Override
-        public Object invoke(@Nullable Object rawScope) {
-            if (rawScope == null) {
-                return null;
-            }
+        public Object invoke(GraphicsLayerScope scope) {
             try {
-                GraphicsLayerScope scope = (GraphicsLayerScope) rawScope;
-                final float depth = readFloatState(depthState, 0f);
-                Object shape = getShape();
-                if (shape != null) {
-                    scope.patch_setShape(shape);
-                }
+                scope.patch_setShape(getShape());
                 scope.patch_setClip(true);
-                scope.patch_setRenderEffect(blurFor(depth));
+                scope.patch_setRenderEffect(getBlurEffect(getFloat(card.depthState)));
             } catch (Exception ex) {
                 Logger.printException(() -> "StackBlurBlock failure", ex);
             }
@@ -748,521 +698,312 @@ public final class RoundedPostCardsPatch {
         }
     }
 
-    /**
-     * Applies elevation shadow to plain rounded cards without stack transforms.
-     */
-    private static final class CardElevationBlock implements Function1<Object, Object> {
-        @Override
-        public Object invoke(@Nullable Object rawScope) {
-            if (rawScope == null) {
-                return null;
-            }
-            try {
-                GraphicsLayerScope scope = (GraphicsLayerScope) rawScope;
-                scope.patch_setShadowElevation(SHADOW_DP * DENSITY);
-                Object shape = getShape();
-                if (shape != null) {
-                    scope.patch_setShape(shape);
-                }
-                scope.patch_setClip(false);
-            } catch (Exception ex) {
-                Logger.printException(() -> "CardElevationBlock failure", ex);
-            }
+    @Nullable
+    private static Object getBlurEffect(float depth) {
+        final int radius = Math.min(Math.round(STACK_BLUR_DP * DENSITY * depth), BLUR_EFFECTS.length - 1);
+        if (radius <= 0) {
             return null;
         }
+
+        Object effect = BLUR_EFFECTS[radius];
+        if (effect == null) {
+            effect = newBlurEffect(radius);
+            BLUR_EFFECTS[radius] = effect;
+        }
+        return effect;
     }
 
     /**
-     * Draws a soft top-edge shadow behind stacked deck cards before drawing card content.
+     * Draws the shadow on the top edge of a card in the stack, and dims the card the deeper it is.
      */
-    private static final class CardShadowDraw implements Function1<Object, Object> {
-        private final Object shadowState;
-        private final Object depthState;
+    private static final class StackCardDraw implements Function1<ContentDrawScope, Object> {
+        private final StackedCard card;
 
-        CardShadowDraw(Object shadowState, Object depthState) {
-            this.shadowState = shadowState;
-            this.depthState = depthState;
+        StackCardDraw(StackedCard card) {
+            this.card = card;
         }
 
         @Override
-        public Object invoke(@Nullable Object rawScope) {
-            if (rawScope == null) {
-                return null;
-            }
-            ContentDrawScope scope = null;
-            float depth = 0f;
+        public Object invoke(ContentDrawScope scope) {
             try {
-                scope = (ContentDrawScope) rawScope;
-                if (DIM_MAX > 0f) {
-                    // Reading depth inside the draw block subscribes it to depth changes.
-                    depth = readFloatState(depthState, 0f);
+                if (getFloat(card.shadowState) > 0) {
+                    drawTopShadow(scope);
                 }
-                if (readFloatState(shadowState, 0f) > 0f) {
-                    final long size = scope.patch_getSize();
-                    final float w = ComposeUtils.unpackFirst(size);
-                    final float h = ComposeUtils.unpackSecond(size);
-                    final float inset = SHADOW_SIDE_INSET_DP * DENSITY;
-                    if (w > inset * 2f && h > 0f) {
-                        ComposeCanvas composeC = scope.patch_getCanvas();
-                        Canvas c = composeC != null ? composeC.patch_getNativeCanvas() : null;
-                        if (c != null) {
-                            final float r = CORNER_DP * DENSITY;
-                            final float blur = SHADOW_BLUR_DP * DENSITY;
-                            final float offset = SHADOW_OFFSET_DP * DENSITY;
-                            SHADOW_PAINT.setAlpha(darkCards ? SHADOW_ALPHA_DARK : SHADOW_ALPHA_LIGHT);
-                            final int saveCount = c.save();
-                            try {
-                                c.clipRect(-2f * blur, -3f * blur, w + 2f * blur, r + blur);
-                                SHADOW_PATH.reset();
-                                SHADOW_RECT.set(0f, 0f, w, h);
-                                SHADOW_PATH.addRoundRect(SHADOW_RECT, r, r, Path.Direction.CW);
-                                c.clipOutPath(SHADOW_PATH);
-                                SHADOW_RECT.set(inset, -offset, w - inset, 2f * r + blur);
-                                c.drawRoundRect(SHADOW_RECT, r, r, SHADOW_PAINT);
-                            } finally {
-                                c.restoreToCount(saveCount);
-                            }
-                        }
+            } catch (Exception ex) {
+                Logger.printException(() -> "StackCardDraw shadow failure", ex);
+            }
+
+            scope.patch_drawContent();
+
+            try {
+                if (STACK_DIM > 0) {
+                    // The depth is read even if it is 0, so the card is drawn again when it changes.
+                    final float depth = getFloat(card.depthState);
+                    if (depth > 0) {
+                        final int dimRgb = isDarkTheme ? Color.BLACK : Color.WHITE;
+                        final int dimColor = ColorUtils.setAlphaComponent(dimRgb, Math.round(255 * STACK_DIM * depth));
+                        final float radius = CORNER_DP * DENSITY;
+                        scope.patch_drawRoundRect(toComposeColor(dimColor), 0,
+                                scope.patch_getSize(), ComposeUtils.pack(radius, radius));
                     }
                 }
             } catch (Exception ex) {
-                Logger.printException(() -> "CardShadowDraw failure", ex);
-            } finally {
-                if (scope != null) {
-                    scope.patch_drawContent();
-                    if (DIM_MAX > 0f && depth > 0f) {
-                        drawCardDim(scope, depth);
-                    }
+                Logger.printException(() -> "StackCardDraw dim failure", ex);
+            }
+            return null;
+        }
+    }
+
+    private static void drawTopShadow(ContentDrawScope scope) {
+        final long size = scope.patch_getSize();
+        final float width = unpackFirst(size);
+        final float height = unpackSecond(size);
+        final float inset = SHADOW_SIDE_INSET_DP * DENSITY;
+        if (width <= inset * 2 || height <= 0) {
+            return;
+        }
+
+        final Canvas canvas = scope.patch_getCanvas().patch_getNativeCanvas();
+        final float radius = CORNER_DP * DENSITY;
+        final float blur = SHADOW_BLUR_DP * DENSITY;
+        final float offset = SHADOW_OFFSET_DP * DENSITY;
+        SHADOW_PAINT.setAlpha(isDarkTheme ? SHADOW_ALPHA_DARK : SHADOW_ALPHA_LIGHT);
+
+        final int saveCount = canvas.save();
+        // Only the shadow above the card is drawn, not the part behind or below it.
+        canvas.clipRect(-2 * blur, -3 * blur, width + 2 * blur, radius + blur);
+        SHADOW_PATH.reset();
+        SHADOW_RECT.set(0, 0, width, height);
+        SHADOW_PATH.addRoundRect(SHADOW_RECT, radius, radius, Path.Direction.CW);
+        canvas.clipOutPath(SHADOW_PATH);
+        SHADOW_RECT.set(inset, -offset, width - inset, 2 * radius + blur);
+        canvas.drawRoundRect(SHADOW_RECT, radius, radius, SHADOW_PAINT);
+        canvas.restoreToCount(saveCount);
+    }
+
+    // endregion
+
+    // region Tap a stacked card to scroll to it.
+
+    /**
+     * Gets the position of a feed list in the window.
+     */
+    private static final class FeedList implements Function1<LayoutCoordinates, Object> {
+        @Nullable
+        LayoutCoordinates coordinates;
+        @Nullable
+        LayoutCoordinates root;
+        boolean hasPosition;
+        float left;
+        float top;
+
+        @Override
+        public Object invoke(LayoutCoordinates newCoordinates) {
+            try {
+                if (coordinates != null && coordinates != newCoordinates && lists.get(coordinates) == this) {
+                    lists.remove(coordinates);
                 }
-            }
-            return null;
-        }
-    }
-
-    private static void drawCardDim(ContentDrawScope scope, float depth) {
-        try {
-            final long size = scope.patch_getSize();
-            final float w = ComposeUtils.unpackFirst(size);
-            final float h = ComposeUtils.unpackSecond(size);
-            if (w <= 0f || h <= 0f) {
-                return;
-            }
-            ComposeCanvas composeC = scope.patch_getCanvas();
-            Canvas c = composeC != null ? composeC.patch_getNativeCanvas() : null;
-            if (c == null) {
-                return;
-            }
-            final float r = CORNER_DP * DENSITY;
-            DIM_PAINT.setColor(darkCards ? Color.BLACK : Color.WHITE);
-            DIM_PAINT.setAlpha(Math.round(255 * DIM_MAX * depth));
-            SHADOW_RECT.set(0f, 0f, w, h);
-            c.drawRoundRect(SHADOW_RECT, r, r, DIM_PAINT);
-        } catch (Exception ex) {
-            Logger.printException(() -> "drawCardDim failure", ex);
-        }
-    }
-
-    @Nullable
-    private static Object blurFor(float depth) {
-        if (!(depth > 0f)) {
-            return null;
-        }
-        try {
-            int r = Math.round(BLUR_DP * DENSITY * depth);
-            if (r <= 0) {
-                return null;
-            }
-            if (r >= BLUR_CACHE.length) {
-                r = BLUR_CACHE.length - 1;
-            }
-            Object effect = BLUR_CACHE[r];
-            if (effect == null) {
-                effect = newBlurEffect((float) r, (float) r);
-                if (effect != null) {
-                    BLUR_CACHE[r] = effect;
+                coordinates = newCoordinates;
+                lists.put(newCoordinates, this);
+                if (root == null) {
+                    root = findRoot(newCoordinates);
                 }
+
+                final long position = root.patch_localPositionOf(newCoordinates, 0);
+                left = unpackFirst(position);
+                top = unpackSecond(position);
+                hasPosition = true;
+            } catch (Exception ex) {
+                Logger.printException(() -> "FeedList failure", ex);
             }
-            return effect;
-        } catch (Exception ex) {
-            Logger.printException(() -> "blurFor failure", ex);
             return null;
         }
     }
 
     /**
-     * BlurEffect(radiusX, radiusY, TileMode.Clamp).
+     * @return The feed list with the root that is horizontally on screen, or any list with the root if none is.
      */
-    @SuppressWarnings("SameReturnValue")
     @Nullable
-    private static Object newBlurEffect(float radiusX, float radiusY) {
-        return null; // Modified during patching.
-    }
+    private static FeedList findList(LayoutCoordinates root) {
+        FeedList onScreen = null;
+        FeedList other = null;
+        final float halfWidth = lastRootWidth / 2;
 
-    private static float readFloatState(Object state, float fallback) {
-        Object raw = ((MutableState) state).patch_getValue();
-        return raw instanceof Number number ? number.floatValue() : fallback;
-    }
-
-    /**
-     * RoundedCornerShape(radius, radius, radius, radius, 0).
-     */
-    @SuppressWarnings("SameReturnValue")
-    @Nullable
-    public static Object newRoundedCornerShape(float radius) {
-        return null; // Modified during patching.
-    }
-
-    /**
-     * BiasAlignment.Vertical(bias).
-     */
-    @SuppressWarnings("SameReturnValue")
-    @Nullable
-    public static Object newBiasVertical(float bias) {
-        return null; // Modified during patching.
-    }
-
-    @SuppressWarnings("SameReturnValue")
-    @Nullable
-    private static Object newTouchFilter(Function1<?, ?> handler) {
-        return null; // Modified during patching.
-    }
-
-    private static Object touchFilter(Object modifier, Function1<?, ?> fn) {
-        try {
-            Object elem = newTouchFilter(fn);
-            if (elem == null) {
-                return modifier;
+        Iterator<FeedList> iterator = lists.values().iterator();
+        while (iterator.hasNext()) {
+            FeedList list = iterator.next();
+            if (list.coordinates == null || !list.coordinates.patch_isAttached()
+                    || list.root == null || !list.root.patch_isAttached()) {
+                iterator.remove();
+                continue;
             }
-            Object out = ((CardModifier) modifier).patch_then(elem);
-            return out != null ? out : modifier;
-        } catch (Exception ex) {
-            Logger.printException(() -> "touchFilter failure", ex);
-            return modifier;
+            if (list.root != root || !list.hasPosition) {
+                continue;
+            }
+
+            if (lastRootWidth <= 0 || (list.left > -halfWidth && list.left < halfWidth)) {
+                onScreen = list;
+            } else {
+                other = list;
+            }
         }
+
+        return onScreen != null ? onScreen : other;
     }
 
-    private static final class CardTouch implements Function1<Object, Object> {
-        private final PositionCallback cb;
+    /**
+     * Notes which stacked card a touch starts on. Never consumes the touch,
+     * so views drawn over the stack, such as a floating navigation bar, still get it.
+     */
+    private static final class StackCardTouch implements Function1<MotionEvent, Object> {
+        private final StackedCard card;
 
-        CardTouch(PositionCallback cb) {
-            this.cb = cb;
+        StackCardTouch(StackedCard card) {
+            this.card = card;
         }
 
         @Override
-        public Object invoke(@Nullable Object rawEvent) {
-            try {
-                if (rawEvent instanceof MotionEvent ev
-                        && ev.getActionMasked() == MotionEvent.ACTION_DOWN
-                        && !Float.isNaN(cb.stripTop)) {
-                    touchedCard = cb;
-                }
-            } catch (Exception ex) {
-                Logger.printException(() -> "CardTouch failure", ex);
+        public Object invoke(MotionEvent event) {
+            if (event.getActionMasked() == MotionEvent.ACTION_DOWN && card.isInStack) {
+                touchedCard = card;
             }
             return Boolean.FALSE;
         }
     }
 
-    private static final class ListPositionCallback implements Function1<Object, Object> {
-        private Object root;
-        private Object coords;
-        private float leftPx;
-        private float topPx;
-        private boolean hasPos;
+    /**
+     * Turns a short tap on a stacked card into a scroll to that card, instead of opening the post.
+     */
+    private static final class StackTapHandler implements WindowTouchInterceptor.TouchHandler {
+        private final int touchSlop;
+        private float downX;
+        private float downY;
+        private long downTime;
+
+        StackTapHandler(Activity activity) {
+            touchSlop = ViewConfiguration.get(activity).getScaledTouchSlop();
+        }
+
+        private boolean isBeyondTouchSlop(MotionEvent event) {
+            return Math.hypot(event.getX() - downX, event.getY() - downY) > touchSlop;
+        }
 
         @Override
-        public Object invoke(@Nullable Object rawCoords) {
-            if (rawCoords == null) {
-                return null;
-            }
+        public boolean onWindowTouchEvent(WindowTouchInterceptor source, MotionEvent event) {
             try {
-                LayoutCoordinates coords = (LayoutCoordinates) rawCoords;
-                if (this.coords != null && this.coords != coords && LISTS.get(this.coords) == this) {
-                    LISTS.remove(this.coords);
-                }
-                this.coords = coords;
-                LISTS.put(coords, this);
-                pruneDetachedLists();
-                if (root == null) {
-                    root = findRootCoords(coords);
-                }
-                final long pos = ((LayoutCoordinates) root).patch_localPositionOf(coords, 0L);
-                leftPx = ComposeUtils.unpackFirst(pos);
-                topPx = ComposeUtils.unpackSecond(pos);
-                hasPos = true;
-            } catch (Exception ex) {
-                Logger.printException(() -> "ListPositionCallback failure", ex);
-            }
-            return null;
-        }
-    }
-
-    private static void pruneDetachedLists() {
-        Iterator<Map.Entry<Object, ListPositionCallback>> it = LISTS.entrySet().iterator();
-        while (it.hasNext()) {
-            ListPositionCallback cb = it.next().getValue();
-            if (cb.coords == null
-                    || !isAttachedSafe(cb.coords)
-                    || (cb.root != null && !isAttachedSafe(cb.root))) {
-                it.remove();
-            }
-        }
-    }
-
-    @Nullable
-    private static ListPositionCallback findListForRoot(@Nullable Object root) {
-        if (root == null) {
-            return null;
-        }
-        ListPositionCallback preferred = null;
-        ListPositionCallback fallback = null;
-        final float halfW = lastRootW * 0.5f;
-        Iterator<Map.Entry<Object, ListPositionCallback>> it = LISTS.entrySet().iterator();
-        while (it.hasNext()) {
-            ListPositionCallback cb = it.next().getValue();
-            if (cb.coords == null || !isAttachedSafe(cb.coords)) {
-                it.remove();
-                continue;
-            }
-            if (cb.root != root) {
-                if (!isAttachedSafe(cb.root)) {
-                    it.remove();
-                }
-                continue;
-            }
-            if (cb.hasPos) {
-                if (lastRootW <= 0f || (cb.leftPx > -halfW && cb.leftPx < halfW)) {
-                    preferred = cb;
-                } else {
-                    fallback = cb;
-                }
-            }
-        }
-        return preferred != null ? preferred : fallback;
-    }
-
-    private static final class PendingTap {
-        final PositionCallback cb;
-        final float downX;
-        final float downY;
-        final long downTime;
-
-        PendingTap(PositionCallback cb, float downX, float downY, long downTime) {
-            this.cb = cb;
-            this.downX = downX;
-            this.downY = downY;
-            this.downTime = downTime;
-        }
-    }
-
-    private static void installWindowCallback(Activity activity) {
-        Window window = activity.getWindow();
-        if (window == null) {
-            return;
-        }
-        synchronized (WRAPPED_WINDOWS) {
-            if (WRAPPED_WINDOWS.containsKey(window)) {
-                return;
-            }
-            Window.Callback orig = window.getCallback();
-            if (orig == null) {
-                return;
-            }
-            if (Proxy.isProxyClass(orig.getClass())
-                    && Proxy.getInvocationHandler(orig) instanceof StackWindowCallbackHandler) {
-                WRAPPED_WINDOWS.put(window, Boolean.TRUE);
-                return;
-            }
-            Window.Callback proxy = (Window.Callback) Proxy.newProxyInstance(
-                    Window.Callback.class.getClassLoader(),
-                    new Class<?>[] {Window.Callback.class},
-                    new StackWindowCallbackHandler(window, orig));
-            window.setCallback(proxy);
-            WRAPPED_WINDOWS.put(window, Boolean.TRUE);
-        }
-    }
-
-    private static final class StackWindowCallbackHandler implements InvocationHandler {
-        private final WeakReference<Window> windowRef;
-        private final Window.Callback orig;
-
-        StackWindowCallbackHandler(Window window, Window.Callback orig) {
-            this.windowRef = new WeakReference<>(window);
-            this.orig = orig;
-        }
-
-        @Override
-        public Object invoke(Object proxy, Method method, Object[] args) throws Throwable {
-            String name = method.getName();
-            if ("equals".equals(name) && args != null && args.length == 1) {
-                return proxy == args[0];
-            }
-            if ("hashCode".equals(name) && (args == null || args.length == 0)) {
-                return System.identityHashCode(proxy);
-            }
-            if ("dispatchTouchEvent".equals(name)
-                    && args != null
-                    && args.length == 1
-                    && args[0] instanceof MotionEvent touchEv) {
-                if (touchEv.getActionMasked() == MotionEvent.ACTION_DOWN) {
-                    final boolean singlePointer = touchEv.getPointerCount() == 1;
-                    final float downX = touchEv.getX();
-                    final float downY = touchEv.getY();
-                    final long downTime = touchEv.getEventTime();
-                    try {
-                        cancelScrollAnimator();
-                        pending = null;
+                switch (event.getActionMasked()) {
+                    case MotionEvent.ACTION_DOWN -> {
+                        cancelScroll();
+                        // Set by StackCardTouch while the views get this event.
                         touchedCard = null;
-                    } catch (Exception ex) {
-                        Logger.printException(() -> "dispatchTouchEvent reset failure", ex);
-                        pending = null;
-                        touchedCard = null;
+                        downX = event.getX();
+                        downY = event.getY();
+                        downTime = event.getEventTime();
                     }
-                    final boolean handled = orig.dispatchTouchEvent(touchEv);
-                    try {
-                        PositionCallback hit = touchedCard;
-                        touchedCard = null;
-                        if (singlePointer && hit != null) {
-                            pending = new PendingTap(hit, downX, downY, downTime);
+                    case MotionEvent.ACTION_MOVE -> {
+                        if (touchedCard != null && isBeyondTouchSlop(event)) {
+                            touchedCard = null;
                         }
-                    } catch (Exception ex) {
-                        Logger.printException(() -> "dispatchTouchEvent down failure", ex);
-                        pending = null;
+                    }
+                    case MotionEvent.ACTION_UP -> {
+                        final StackedCard card = touchedCard;
                         touchedCard = null;
-                    }
-                    return handled;
-                }
-                PendingTap tapToScroll = handleWindowTouch(windowRef.get(), touchEv);
-                if (tapToScroll != null) {
-                    // Replace UP with CANCEL so the card does not open after triggering a stack scroll.
-                    MotionEvent cancel = MotionEvent.obtain(touchEv);
-                    try {
-                        cancel.setAction(MotionEvent.ACTION_CANCEL);
-                        orig.dispatchTouchEvent(cancel);
-                    } finally {
-                        cancel.recycle();
-                    }
-                    try {
-                        startScrollToCard(tapToScroll.cb);
-                    } catch (Exception ex) {
-                        Logger.printException(() -> "startScrollToCard failure", ex);
-                    }
-                    return Boolean.TRUE;
-                }
-            }
-            try {
-                return method.invoke(orig, args);
-            } catch (InvocationTargetException e) {
-                throw e.getTargetException();
-            }
-        }
-    }
+                        if (card == null || isBeyondTouchSlop(event)
+                                || event.getEventTime() - downTime >= ViewConfiguration.getLongPressTimeout()) {
+                            return false;
+                        }
 
-    @Nullable
-    private static PendingTap handleWindowTouch(@Nullable Window window, MotionEvent ev) {
-        try {
-            final int action = ev.getActionMasked();
-            if (action == MotionEvent.ACTION_MOVE) {
-                if (pending != null) {
-                    final float dx = ev.getX() - pending.downX;
-                    final float dy = ev.getY() - pending.downY;
-                    if (Math.hypot(dx, dy) > touchSlop(window)) {
-                        pending = null;
+                        // Cancel the touch of the views, so the post does not open.
+                        MotionEvent cancel = MotionEvent.obtain(event);
+                        cancel.setAction(MotionEvent.ACTION_CANCEL);
+                        source.dispatchToViews(cancel);
+                        cancel.recycle();
+
+                        scrollToCard(card);
+                        return true;
                     }
+                    default -> touchedCard = null;
                 }
-                return null;
-            }
-            if (action == MotionEvent.ACTION_UP) {
-                PendingTap tap = pending;
-                pending = null;
-                if (tap != null) {
-                    final long elapsed = ev.getEventTime() - tap.downTime;
-                    final float dx = ev.getX() - tap.downX;
-                    final float dy = ev.getY() - tap.downY;
-                    if (elapsed < ViewConfiguration.getLongPressTimeout()
-                            && Math.hypot(dx, dy) <= touchSlop(window)) {
-                        return tap;
-                    }
-                }
-                return null;
-            }
-            if (action == MotionEvent.ACTION_CANCEL || action == MotionEvent.ACTION_POINTER_DOWN) {
-                pending = null;
+            } catch (Exception ex) {
+                Logger.printException(() -> "onWindowTouchEvent failure", ex);
                 touchedCard = null;
             }
+            return false;
+        }
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void onMainActivityResumed(Activity activity) {
+        if (!STACKED) {
+            return;
+        }
+
+        try {
+            Window window = activity.getWindow();
+            if (tapWindows.add(window)) {
+                WindowTouchInterceptor.install(window, new StackTapHandler(activity), null);
+            }
         } catch (Exception ex) {
-            Logger.printException(() -> "handleWindowTouch failure", ex);
-            pending = null;
+            Logger.printException(() -> "onMainActivityResumed failure", ex);
         }
-        return null;
     }
 
-    @SuppressWarnings("deprecation")
-    private static int touchSlop(@Nullable Window window) {
-        View decor = window != null ? window.getDecorView() : null;
-        return decor != null
-                ? ViewConfiguration.get(decor.getContext()).getScaledTouchSlop()
-                : ViewConfiguration.getTouchSlop();
-    }
+    private static void scrollToCard(StackedCard card) {
+        if (card.coordinates == null || !card.coordinates.patch_isAttached() || card.root == null) {
+            return;
+        }
+        FeedList list = findList(card.root);
+        if (list == null || !(FeedHookPatch.findOnScreenFeedState() instanceof ScrollableState state)) {
+            return;
+        }
+        final float distance = card.top - list.top;
+        if (distance <= 0) {
+            return;
+        }
 
-    private static void startScrollToCard(@Nullable PositionCallback card) {
-        if (card == null || card.coords == null || !isAttachedSafe(card.coords)) {
-            return;
-        }
-        ListPositionCallback list = findListForRoot(card.root);
-        if (list == null) {
-            return;
-        }
-        Object state = FeedHookPatch.findOnScreenFeedState();
-        if (!(state instanceof ListState listState)) {
-            return;
-        }
-        final float delta = card.topPx - list.topPx;
-        if (delta <= 0f) {
-            return;
-        }
-        cancelScrollAnimator();
-        ValueAnimator animator = ValueAnimator.ofFloat(0f, delta);
+        ValueAnimator animator = ValueAnimator.ofFloat(0, distance);
         animator.setDuration(SCROLL_DURATION_MS);
         animator.setInterpolator(new DecelerateInterpolator());
-        float[] lastValue = new float[1];
-        animator.addUpdateListener(anim -> {
-            final float value = (Float) anim.getAnimatedValue();
-            final float step = value - lastValue[0];
-            lastValue[0] = value;
-            if (step != 0f) {
-                try {
-                    listState.patch_scrollBy(step);
-                } catch (Exception ex) {
-                    Logger.printException(() -> "scrollBy failure", ex);
-                    anim.cancel();
-                }
-            }
-        });
-        animator.addListener(new AnimatorListenerAdapter() {
-            @Override
-            public void onAnimationEnd(Animator animation) {
-                if (scrollAnimator == animation) {
-                    scrollAnimator = null;
-                }
-            }
-
-            @Override
-            public void onAnimationCancel(Animator animation) {
-                if (scrollAnimator == animation) {
-                    scrollAnimator = null;
-                }
-            }
-        });
+        animator.addUpdateListener(new ScrollUpdater(state));
         scrollAnimator = animator;
         animator.start();
     }
 
-    private static void cancelScrollAnimator() {
-        ValueAnimator anim = scrollAnimator;
-        if (anim != null) {
+    private static void cancelScroll() {
+        if (scrollAnimator != null) {
+            scrollAnimator.cancel();
             scrollAnimator = null;
-            anim.cancel();
         }
     }
+
+    /**
+     * Scrolls the feed by the change of the animated distance.
+     */
+    private static final class ScrollUpdater implements ValueAnimator.AnimatorUpdateListener {
+        private final ScrollableState state;
+        private float scrolled;
+
+        ScrollUpdater(ScrollableState state) {
+            this.state = state;
+        }
+
+        @Override
+        public void onAnimationUpdate(ValueAnimator animation) {
+            try {
+                final float value = (Float) animation.getAnimatedValue();
+                final float delta = value - scrolled;
+                scrolled = value;
+                if (delta != 0) {
+                    state.patch_dispatchRawDelta(delta);
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "onAnimationUpdate failure", ex);
+                animation.cancel();
+            }
+        }
+    }
+
+    // endregion
 }
