@@ -22,10 +22,11 @@ import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.Shader;
 import android.graphics.SurfaceTexture;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.ShapeDrawable;
 import android.graphics.drawable.shapes.RectShape;
 import android.media.MediaPlayer;
-import android.graphics.drawable.Drawable;
 import android.view.Surface;
 import android.view.TextureView;
 import android.view.View;
@@ -195,7 +196,7 @@ final class AnimatedArtworkView extends TextureView
         if (playerBackground) {
             View fade = new View(thumbnail.getContext());
             view.fadeBrightness = getFadeBrightness();
-            fade.setBackground(createFade(view.fadeBrightness));
+            fade.setBackground(createFadeWithScrim(view.fadeBrightness));
             fade.setAlpha(0);
             fade.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
             parent.addView(fade, index + 1, new ViewGroup.LayoutParams(thumbnail.getLayoutParams()));
@@ -212,12 +213,19 @@ final class AnimatedArtworkView extends TextureView
 
         // The background video is fit into the player page, so the page shows next to it.
         setOpaque(!playerBackground);
-        if (playerBackground) {
-            setForeground(new PlayerBackgroundScrimDrawable());
-        }
         setAlpha(0);
         setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
         setSurfaceTextureListener(this);
+    }
+
+    /**
+     * The fade with the control scrim above it. TextureView can't draw a foreground,
+     * so the scrim is drawn by the fade view.
+     */
+    private static Drawable createFadeWithScrim(int brightness) {
+        return new LayerDrawable(new Drawable[]{
+                createFade(brightness), new PlayerBackgroundScrimDrawable()
+        });
     }
 
     private static int getFadeBrightness() {
@@ -397,7 +405,7 @@ final class AnimatedArtworkView extends TextureView
         final int brightness = getFadeBrightness();
         if (fadeBrightness != brightness) {
             fadeBrightness = brightness;
-            fade.setBackground(createFade(brightness));
+            fade.setBackground(createFadeWithScrim(brightness));
         }
 
         ViewGroup.LayoutParams params = getLayoutParams();
