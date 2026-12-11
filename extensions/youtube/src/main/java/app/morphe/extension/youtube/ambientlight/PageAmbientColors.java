@@ -1140,6 +1140,10 @@ public final class PageAmbientColors {
             if (!isCurrent()) {
                 handler.removeCallbacks(sampleRunnable);
                 scrollSamplePending = false;
+            } else if (isLit() && hasColors) {
+                // A page shown again, as the home page after a channel left with back, keeps colors
+                // that are not set again, and a channel opened from it starts with them.
+                rememberColors();
             }
             invalidateSelf();
             invalidateStatusBarCover();
@@ -1988,19 +1992,24 @@ public final class PageAmbientColors {
             fadeStart = SystemClock.uptimeMillis();
             fading = true;
             if (isCurrent()) {
-                hasSeedColors = true;
-                seedPrimary = primary;
-                seedAccent = accent;
-                if (page == Page.FEED) {
-                    hasFeedColors = true;
-                    feedPrimary = primary;
-                    feedAccent = accent;
-                }
+                rememberColors();
                 View root = rootRef.get();
                 if (root != null) updateLithoDrawables(root);
             }
             invalidateSelf();
             invalidateToolbar();
+        }
+
+        /** The colors of the page shown, which a new page starts with. */
+        private void rememberColors() {
+            hasSeedColors = true;
+            seedPrimary = toPrimary;
+            seedAccent = toAccent;
+            if (page == Page.FEED) {
+                hasFeedColors = true;
+                feedPrimary = toPrimary;
+                feedAccent = toAccent;
+            }
         }
 
         @Override
