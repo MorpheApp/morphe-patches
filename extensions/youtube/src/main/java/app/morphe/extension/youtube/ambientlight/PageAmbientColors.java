@@ -464,12 +464,19 @@ public final class PageAmbientColors {
      */
     private static volatile boolean navigatingAway;
 
+    /**
+     * A tab of the navigation bar that is not a feed was selected, and its page is not given yet.
+     * Its top bar keeps the background of the theme at once.
+     */
+    private static volatile boolean feedTabLeft;
+
     static {
         if (ENABLED) {
             NavigationBar.addOnNavigationButtonChangedListener(button -> Utils.runOnMainThread(() -> {
-                final boolean away = button != NavigationBar.NavigationButton.HOME
-                        && button != NavigationBar.NavigationButton.SUBSCRIPTIONS
-                        && button != NavigationBar.NavigationButton.LIBRARY;
+                final boolean feed = button == NavigationBar.NavigationButton.HOME
+                        || button == NavigationBar.NavigationButton.SUBSCRIPTIONS;
+                feedTabLeft = !feed;
+                final boolean away = !feed && button != NavigationBar.NavigationButton.LIBRARY;
                 if (away == navigatingAway) return;
                 navigatingAway = away;
                 for (PageLight light : lights.values()) {
@@ -491,6 +498,21 @@ public final class PageAmbientColors {
     }
 
     /**
+     * The page of the last browse id, set at once, as the app reads its flags of the top bar
+     * while it shows the page.
+     */
+    private static volatile Page shownPage = Page.NONE;
+
+    /**
+     * @return If the page shown glows below a transparent top bar, as the app has it.
+     *         The search pages and the 'You' tab keep the top bar of the theme, which hides
+     *         YouTube's own glow of the 'You' tab.
+     */
+    public static boolean hasTransparentTopBar() {
+        return ENABLED && !feedTabLeft && (shownPage == Page.FEED || shownPage == Page.CHANNEL);
+    }
+
+    /**
      * Injection point. Called with every browse page that is shown, including cached ones.
      */
     public static void setBrowsePage(NavigationBar.BrowsePage fragment, @Nullable String browseId) {
@@ -508,6 +530,7 @@ public final class PageAmbientColors {
 
     private static void showPage(Object fragment, Page page) {
         try {
+            shownPage = page;
             Utils.runOnMainThread(() -> {
                 Object previous = currentFragmentRef.get();
                 currentFragmentRef = new WeakReference<>(fragment);
@@ -515,7 +538,10 @@ public final class PageAmbientColors {
                 Page previousPage = previous == null ? null : fragmentPages.get(previous);
                 final boolean handOver = previous != fragment && !navigatingAway && page != Page.NONE
                         && previousPage != null && previousPage != Page.NONE;
-                if (previous != fragment) navigatingAway = false;
+                if (previous != fragment) {
+                    navigatingAway = false;
+                    feedTabLeft = false;
+                }
                 fragmentPages.put(fragment, page);
                 if (previous != fragment) {
                     handler.removeCallbacks(checkHandoverRunnable);
@@ -2357,7 +2383,11 @@ public final class PageAmbientColors {
         private final ColorDrawable original;
         final boolean opaque;
         boolean outsidePage;
-        /** Draws nothing while a page glows. */
+        /**
+         * Draws nothing while a page with a transparent top bar glows. On a page that keeps the
+         * top bar of the theme, it is filled as the top bar when the page scrolls, and is drawn
+         * with the glow as the top bar.
+         */
         boolean hiddenWhenLit;
 
         ColorLight(View view, ColorDrawable background, boolean opaque) {
@@ -2391,11 +2421,15 @@ public final class PageAmbientColors {
             keepCallback(original, this);
             drewUnlit = shownLight() == null;
             if (hiddenWhenLit) {
-                if (shownLight() == null && original != null) {
-                    original.setBounds(getBounds());
-                    original.draw(canvas);
+                PageLight light = shownLight();
+                if (light == null) {
+                    if (original != null) {
+                        original.setBounds(getBounds());
+                        original.draw(canvas);
+                    }
+                    return;
                 }
-                return;
+                if (light.page != Page.FEED_COLORED) return;
             }
             drawOverlay(canvas, viewRef.get(), original, getBounds(), opaque, outsidePage);
         }
