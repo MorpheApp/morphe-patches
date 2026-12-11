@@ -10,11 +10,21 @@
 
 package app.morphe.patches.youtube.misc.parkedapp
 
+import app.morphe.patcher.patch.booleanOption
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 
 private const val CAR_LAUNCHER_CATEGORY = "android.intent.category.CAR_LAUNCHER"
+
+private val declareAsGameOption = booleanOption(
+    key = "declareAsGame",
+    default = false,
+    title = "Enable Parked Mode (Game Mode)",
+    description = "Declares YouTube a parked game instead of a video app. " +
+        "Use this if Android Auto does not list YouTube on your car: Android Auto lists parked games on more cars. " +
+        "YouTube still opens only while the car is parked."
+)
 
 @Suppress("unused")
 val parkedAppPatch = patch(
@@ -26,12 +36,19 @@ val parkedAppPatch = patch(
 ) {
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
+    declareAsGameOption()
+
     // In finalize, so launcher entries other patches add in execute get the category too.
     // Custom branding adds its entries in finalize by copying the original intent filters,
     // so those keep the category.
     finalize {
+        val declareAsGame by declareAsGameOption
+
         resourceXml("AndroidManifest.xml").use { manifest ->
-            manifest.elements("application").first().setAttribute("android:appCategory", "video")
+            manifest.elements("application").first().setAttribute(
+                "android:appCategory",
+                if (declareAsGame == true) "game" else "video"
+            )
 
             manifest.elements("intent-filter").forEach { filter ->
                 fun declares(tag: String, name: String) =
