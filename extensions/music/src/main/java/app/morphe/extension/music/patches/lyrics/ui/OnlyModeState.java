@@ -22,7 +22,7 @@ final class OnlyModeState {
     enum Event {
         ENTER_DUAL, EXIT_DUAL_KEEP, EXIT_DUAL_DROP,
         CLEAR_TRANSLATE, CLEAR_ROMANIZE, DUAL_FAILED, TRACK_CHANGED,
-        HIDE_TRANSLATE, HIDE_ROMANIZE
+        HIDE_TRANSLATE, HIDE_ROMANIZE, TRANSLATE_SKIPPED, ROMANIZE_SKIPPED
     }
 
     record Context(Mode current, boolean translateOnlyHeld, boolean romanizeOnlyHeld,
@@ -43,6 +43,8 @@ final class OnlyModeState {
     private static final OnlyModeEffect SHOW_LYRICS_KEEP_IF_DRAWN =
             new OnlyModeEffect.ShowLyricsKeepRubyIfDrawn();
     private static final OnlyModeEffect UPDATE_LABELS = new OnlyModeEffect.UpdateLabels();
+    private static final OnlyModeEffect UPDATE_TRANSLATE_LABEL = new OnlyModeEffect.UpdateTranslateLabel();
+    private static final OnlyModeEffect UPDATE_ROMANIZE_LABEL = new OnlyModeEffect.UpdateRomanizeLabel();
     private static final OnlyModeEffect UPDATE_FOOTER = new OnlyModeEffect.UpdateFooter();
     private static final OnlyModeEffect REBUILD = new OnlyModeEffect.RebuildAfterOnlyEnded();
 
@@ -52,6 +54,12 @@ final class OnlyModeState {
     private boolean dualPillActive;
     private boolean translateInProgress;
     private boolean romanizeInProgress;
+    /**
+     * The current track had nothing to convert on that side. Its only-flag stays saved for the
+     * next track, but this track does not show that side.
+     */
+    private boolean translateSkipped;
+    private boolean romanizeSkipped;
     private int translateRequestId;
     private int romanizeRequestId;
 
@@ -93,6 +101,7 @@ final class OnlyModeState {
 
     void beginTranslate() {
         translateInProgress = true;
+        translateSkipped = false;
     }
 
     void finishTranslate() {
@@ -101,6 +110,7 @@ final class OnlyModeState {
 
     void beginRomanize() {
         romanizeInProgress = true;
+        romanizeSkipped = false;
     }
 
     void finishRomanize() {
@@ -150,7 +160,7 @@ final class OnlyModeState {
     }
 
     Mode resolveOnly(boolean translate, boolean otherOnlyHeld) {
-        if (otherOnlyHeld) {
+        if (otherOnlyHeld && !(translate ? romanizeSkipped : translateSkipped)) {
             return Mode.BOTH;
         }
         return translate ? Mode.TRANS : Mode.ROMA;
@@ -166,7 +176,19 @@ final class OnlyModeState {
                 save(fx, SettingKey.ROMANIZE, false);
                 fx.add(APPLY_MODE);
                 fx.add(UPDATE_DUAL_PILL);
-                return new Transition(Mode.BOTH, fx);
+                // A side with nothing on this track cannot be shown, so the pill waits for the
+                // next track; both flags are still saved for it.
+                final Mode next;
+                if (!translateSkipped && !romanizeSkipped) {
+                    next = Mode.BOTH;
+                } else if (!translateSkipped && ctx.hasTranslate()) {
+                    next = Mode.TRANS;
+                } else if (!romanizeSkipped && ctx.hasRomanize()) {
+                    next = Mode.ROMA;
+                } else {
+                    next = Mode.NONE;
+                }
+                return new Transition(next, fx);
             }
             case EXIT_DUAL_KEEP, EXIT_DUAL_DROP -> {
                 if (ctx.current() != Mode.BOTH) {
@@ -193,7 +215,7 @@ final class OnlyModeState {
                 fx.add(new OnlyModeEffect.CancelNormal(Side.TRANSLATE));
                 final Mode next;
                 if (ctx.current() == Mode.TRANS || ctx.current() == Mode.BOTH) {
-                    next = ctx.romanizeOnlyHeld() ? Mode.ROMA : Mode.NONE;
+                    next = ctx.romanizeOnlyHeld() && !romanizeSkipped ? Mode.ROMA : Mode.NONE;
                     fx.add(APPLY_MODE);
                 } else {
                     next = ctx.current();
@@ -207,7 +229,7 @@ final class OnlyModeState {
                 fx.add(new OnlyModeEffect.CancelNormal(Side.ROMANIZE));
                 final Mode next;
                 if (ctx.current() == Mode.ROMA || ctx.current() == Mode.BOTH) {
-                    next = ctx.translateOnlyHeld() ? Mode.TRANS : Mode.NONE;
+                    next = ctx.translateOnlyHeld() && !translateSkipped ? Mode.TRANS : Mode.NONE;
                     fx.add(APPLY_MODE);
                 } else {
                     next = ctx.current();
@@ -219,9 +241,15 @@ final class OnlyModeState {
             case DUAL_FAILED -> {
                 final boolean dualClaimed = ctx.current() == Mode.BOTH
                         || (ctx.translateOnlyHeld() && ctx.romanizeOnlyHeld());
-                if (!dualClaimed) {
-                    return dispatch(ctx.romanizeFailed()
+                // A side that was skipped is only waiting for the next track, so the failure
+                // of the other side must not take its flag.
+                final boolean otherSkipped = ctx.romanizeFailed() ? translateSkipped : romanizeSkipped;
+                if (!dualClaimed || otherSkipped) {
+                    final Transition cleared = dispatch(ctx.romanizeFailed()
                             ? Event.CLEAR_ROMANIZE : Event.CLEAR_TRANSLATE, ctx);
+                    // The button still shows the loading text of the request that failed.
+                    return new Transition(cleared.mode(), with(cleared.effects(),
+                            ctx.romanizeFailed() ? UPDATE_ROMANIZE_LABEL : UPDATE_TRANSLATE_LABEL));
                 }
                 save(fx, SettingKey.TRANSLATE_ONLY, false);
                 save(fx, SettingKey.ROMANIZE_ONLY, false);
@@ -241,7 +269,34 @@ final class OnlyModeState {
             }
             case TRACK_CHANGED -> {
                 // Settings survive a track switch; DUAL_FAILED recovers a dual claim.
+                translateSkipped = false;
+                romanizeSkipped = false;
                 return new Transition(Mode.NONE, fx);
+            }
+            case TRANSLATE_SKIPPED, ROMANIZE_SKIPPED -> {
+                // Nothing to convert on this track is not a failure, so the flag stays saved and
+                // the next track tries again. Until then only the other side can be shown.
+                final boolean translate = event == Event.TRANSLATE_SKIPPED;
+                if (translate) {
+                    translateSkipped = true;
+                } else {
+                    romanizeSkipped = true;
+                }
+                final boolean otherShown = translate
+                        ? ctx.romanizeOnlyHeld() && ctx.hasRomanize()
+                        : ctx.translateOnlyHeld() && ctx.hasTranslate();
+                final Mode next = !otherShown ? Mode.NONE : translate ? Mode.ROMA : Mode.TRANS;
+                final boolean modeChanged = next != ctx.current();
+                if (modeChanged) {
+                    fx.add(APPLY_MODE);
+                }
+                fx.add(UPDATE_DUAL_PILL);
+                fx.add(UPDATE_FOOTER);
+                if (modeChanged) {
+                    fx.add(SHOW_LYRICS_KEEP_IF_DRAWN);
+                }
+                fx.add(translate ? UPDATE_TRANSLATE_LABEL : UPDATE_ROMANIZE_LABEL);
+                return new Transition(next, fx);
             }
             case HIDE_TRANSLATE, HIDE_ROMANIZE -> {
                 // Capture both release flags before either mode changes.
@@ -253,8 +308,7 @@ final class OnlyModeState {
                 }
                 save(fx, translate ? SettingKey.TRANSLATE_ONLY : SettingKey.ROMANIZE_ONLY, false);
                 fx.add(new OnlyModeEffect.CancelNormal(translate ? Side.TRANSLATE : Side.ROMANIZE));
-                fx.add(translate ? new OnlyModeEffect.UpdateTranslateLabel()
-                        : new OnlyModeEffect.UpdateRomanizeLabel());
+                fx.add(translate ? UPDATE_TRANSLATE_LABEL : UPDATE_ROMANIZE_LABEL);
                 return new Transition(Mode.NONE, fx);
             }
         }

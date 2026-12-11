@@ -165,7 +165,7 @@ public class OnlyModeStateTest {
         OnlyModeState.Transition t = state.dispatch(Event.DUAL_FAILED,
                 ctx(Mode.TRANS, true, false, false, false, false, false));
         assertEquals(Mode.NONE, t.mode());
-        assertEquals("save:TRANSLATE_ONLY=false,cancel:TRANSLATE,apply,pill,footer",
+        assertEquals("save:TRANSLATE_ONLY=false,cancel:TRANSLATE,apply,pill,footer,transLabel",
                 sig(t.effects()));
     }
 
@@ -193,6 +193,96 @@ public class OnlyModeStateTest {
         OnlyModeState.Transition t = state.dispatch(Event.HIDE_ROMANIZE, ctx(Mode.NONE));
         assertEquals(Mode.NONE, t.mode());
         assertEquals("save:ROMANIZE_ONLY=false,cancel:ROMANIZE,romaLabel", sig(t.effects()));
+    }
+
+    @Test
+    public void skippedSideKeepsItsSavedFlag() {
+        OnlyModeState state = new OnlyModeState();
+        OnlyModeState.Transition t = state.dispatch(Event.TRANSLATE_SKIPPED,
+                ctx(Mode.NONE, true, false, false, false, false, false));
+        assertEquals(Mode.NONE, t.mode());
+        assertEquals("pill,footer,transLabel", sig(t.effects()));
+    }
+
+    @Test
+    public void skippedSideInDualFallsBackToTheOtherSideForThisTrack() {
+        OnlyModeState state = new OnlyModeState();
+        OnlyModeState.Transition t = state.dispatch(Event.TRANSLATE_SKIPPED,
+                ctx(Mode.BOTH, true, true, false, true, true, false));
+        assertEquals(Mode.ROMA, t.mode());
+        assertEquals("apply,pill,footer,show:ifRubyDrawn,transLabel", sig(t.effects()));
+    }
+
+    @Test
+    public void skippedRomanizeInDualFallsBackToTranslate() {
+        OnlyModeState state = new OnlyModeState();
+        OnlyModeState.Transition t = state.dispatch(Event.ROMANIZE_SKIPPED,
+                ctx(Mode.BOTH, true, true, true, false, true, false));
+        assertEquals(Mode.TRANS, t.mode());
+        assertEquals("apply,pill,footer,show:ifRubyDrawn,romaLabel", sig(t.effects()));
+    }
+
+    @Test
+    public void enteringDualAfterASkipSavesBothFlagsWithoutThePill() {
+        OnlyModeState state = new OnlyModeState();
+        state.dispatch(Event.TRANSLATE_SKIPPED, ctx(Mode.NONE, true, false, false, false, false, false));
+        OnlyModeState.Transition t = state.dispatch(Event.ENTER_DUAL,
+                ctx(Mode.NONE, true, false, false, false, false, false));
+        assertEquals(Mode.NONE, t.mode());
+        assertEquals("save:TRANSLATE_ONLY=true,save:TRANSLATE=false,"
+                        + "save:ROMANIZE_ONLY=true,save:ROMANIZE=false,apply,pill",
+                sig(t.effects()));
+        assertEquals(Mode.ROMA, state.resolveOnly(false, true));
+    }
+
+    @Test
+    public void skippedSideIsNotJoinedIntoTheDualModeUntilTheTrackChanges() {
+        OnlyModeState state = new OnlyModeState();
+        state.commit(state.dispatch(Event.ROMANIZE_SKIPPED,
+                ctx(Mode.NONE, true, true, false, false, false, false)));
+        assertEquals(Mode.TRANS, state.resolveOnly(true, true));
+        assertEquals(Mode.BOTH, state.resolveOnly(false, true));
+
+        state.commit(state.dispatch(Event.TRACK_CHANGED, ctx(Mode.TRANS)));
+        assertEquals(Mode.BOTH, state.resolveOnly(true, true));
+    }
+
+    @Test
+    public void newRequestForgetsTheSkip() {
+        OnlyModeState state = new OnlyModeState();
+        state.dispatch(Event.TRANSLATE_SKIPPED, ctx(Mode.NONE, true, true, false, false, false, false));
+        assertEquals(Mode.ROMA, state.resolveOnly(false, true));
+        state.beginTranslate();
+        assertEquals(Mode.BOTH, state.resolveOnly(false, true));
+    }
+
+    @Test
+    public void clearingTheShownSideDoesNotLandOnASkippedSide() {
+        OnlyModeState state = new OnlyModeState();
+        state.dispatch(Event.TRANSLATE_SKIPPED, ctx(Mode.NONE, true, true, false, false, false, false));
+        OnlyModeState.Transition t = state.dispatch(Event.CLEAR_ROMANIZE,
+                ctx(Mode.ROMA, true, true, false, true, false, false));
+        assertEquals(Mode.NONE, t.mode());
+    }
+
+    @Test
+    public void enteringDualAfterASkipKeepsTheOtherSideOnScreen() {
+        OnlyModeState state = new OnlyModeState();
+        state.dispatch(Event.TRANSLATE_SKIPPED, ctx(Mode.ROMA, true, true, false, true, false, false));
+        OnlyModeState.Transition t = state.dispatch(Event.ENTER_DUAL,
+                ctx(Mode.ROMA, false, true, false, true, false, false));
+        assertEquals(Mode.ROMA, t.mode());
+    }
+
+    @Test
+    public void failureAfterTheOtherSideSkippedKeepsTheSkippedFlag() {
+        OnlyModeState state = new OnlyModeState();
+        state.dispatch(Event.TRANSLATE_SKIPPED, ctx(Mode.NONE, true, true, false, false, false, false));
+        OnlyModeState.Transition t = state.dispatch(Event.DUAL_FAILED,
+                ctx(Mode.NONE, true, true, false, false, false, true));
+        assertEquals(Mode.NONE, t.mode());
+        assertEquals("save:ROMANIZE_ONLY=false,cancel:ROMANIZE,pill,footer,romaLabel",
+                sig(t.effects()));
     }
 
     @Test
