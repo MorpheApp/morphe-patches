@@ -57,7 +57,7 @@ val roundedPostCardsPatch = patch(
 
         // region Cards.
 
-        FeedPostUnitFingerprint.matchAll().forEach { match ->
+        PostUnitFingerprint.matchAll().forEach { match ->
             match.method.apply {
                 val backgroundMatch = match.instructionMatches[1]
                 val backgroundRegisters = backgroundMatch.instruction.registersUsed
