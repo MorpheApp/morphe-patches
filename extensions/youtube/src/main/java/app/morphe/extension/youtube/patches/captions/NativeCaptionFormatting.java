@@ -194,7 +194,7 @@ public final class NativeCaptionFormatting {
         return opacity == null ? userColor : (userColor & 0xFFFFFF) | (opacity << 24);
     }
 
-    public static int resolveAlternateLineBackground(View view, int userColor, @Nullable Object cue) {
+    public static int resolveAlternateLineBackground(int userColor, @Nullable Object cue) {
         int nativeColor = resolveLineBackground(userColor, cue);
         CaptionAppearanceStyle appearance = CaptionAppearanceStyle.forCue(cue);
         if (!appearance.overridesColor(Field.LINE_COLOR, Field.LINE_OPACITY)) return nativeColor;
@@ -1123,11 +1123,8 @@ public final class NativeCaptionFormatting {
     }
 
     static int resolveWindowFill(WindowStyle style, int userColor) {
-        // Android represents an unspecified/none window as transparent blue (0x000000FF).
-        // Its invisible RGB is not a publisher color and must not become visible when wfo is supplied.
-        int rgb = style.fillColor == null
-                ? ((userColor >>> 24) == 0 ? 0 : userColor & 0xFFFFFF)
-                : style.fillColor;
+        // An opacity-only publisher window must not reveal the RGB of a transparent user window.
+        int rgb = style.fillColor == null ? CaptionAppearanceStyle.visibleRgb(userColor) : style.fillColor;
         int alpha = style.fillOpacity != null ? style.fillOpacity
                 : style.fillColor == null ? userColor >>> 24 : 255;
         return rgb | (alpha << 24);

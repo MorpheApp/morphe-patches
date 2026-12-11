@@ -212,16 +212,17 @@ public final class CaptionAppearanceStyle {
         return current();
     }
 
+    /**
+     * The RGB of a fully transparent color is not visible, such as Android's transparent blue
+     * "no window" color, so raising its opacity must show black and not that RGB.
+     */
+    static int visibleRgb(int color) {
+        return (color >>> 24) == 0 ? 0 : color & 0xFFFFFF;
+    }
+
     static int resolveColor(int inherited, int rgb, int alphaStep) {
-        int color;
-        if (rgb != INHERIT) {
-            color = COLORS[rgb];
-        } else if (inherited == CaptionBaseStyle.windowColor() && alphaStep > 0) {
-            // The base window is transparent blue. Raising its opacity must not reveal the blue.
-            color = 0;
-        } else {
-            color = inherited & 0xFFFFFF;
-        }
+        int color = rgb != INHERIT ? COLORS[rgb]
+                : alphaStep > 0 ? visibleRgb(inherited) : inherited & 0xFFFFFF;
         int alpha = alphaStep == INHERIT ? inherited >>> 24 : (alphaStep * 255 + 5) / 10;
         return color | (alpha << 24);
     }

@@ -31,6 +31,7 @@ import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_46_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
+import app.morphe.util.findInstructionIndicesReversed
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.insertLiteralOverride
@@ -258,7 +259,7 @@ internal fun installNativeCaptionFormatting() {
             """
                 iget v0, p0, $alternateUserColorField
                 iget-object v1, p0, $alternateCueField
-                invoke-static { p0, v0, v1 }, $EXTENSION_CLASS->resolveAlternateLineBackground(Landroid/view/View;ILjava/lang/Object;)I
+                invoke-static { v0, v1 }, $EXTENSION_CLASS->resolveAlternateLineBackground(ILjava/lang/Object;)I
                 move-result v0
                 return v0
             """
@@ -342,24 +343,21 @@ private fun hookIndependentCaptionDefaults() {
     check(adapters.isNotEmpty()) { "Native caption style adapter not found" }
 
     adapters.forEach { match ->
-        val method = match.method
-        val replaced = mutableSetOf<String>()
-        method.implementation!!.instructions.withIndex().reversed().forEach { (index, instruction) ->
-            val reference = (instruction as? ReferenceInstruction)?.reference
-            if (reference is FieldReference && instruction.opcode == Opcode.IGET
-                && reference.definingClass == PLATFORM_CAPTION_STYLE && reference.name in styleFields
-            ) {
-                val register = (instruction as TwoRegisterInstruction).registerA
-                method.replaceInstruction(index, "invoke-static {}, $CAPTION_BASE_STYLE_CLASS->${reference.name}()I")
-                method.addInstruction(index + 1, "move-result v$register")
-                replaced += reference.name
-            } else if (reference is MethodReference && reference.definingClass == PLATFORM_CAPTION_STYLE
-                && reference.name == "hasBackgroundColor"
-            ) {
-                method.replaceInstruction(index, "invoke-static {}, $CAPTION_BASE_STYLE_CLASS->hasBackgroundColor()Z")
+        match.method.apply {
+            styleFields.forEach { field ->
+                findInstructionIndicesReversedOrThrow(
+                    fieldAccess(definingClass = PLATFORM_CAPTION_STYLE, name = field, opcode = Opcode.IGET)
+                ).forEach { index ->
+                    val register = getInstruction<TwoRegisterInstruction>(index).registerA
+                    replaceInstruction(index, "invoke-static {}, $CAPTION_BASE_STYLE_CLASS->$field()I")
+                    addInstruction(index + 1, "move-result v$register")
+                }
             }
+            replaceCalls(
+                "$PLATFORM_CAPTION_STYLE->hasBackgroundColor()Z",
+                "hasBackgroundColor()Z",
+            )
         }
-        check(replaced == styleFields) { "Incomplete native caption style adapter: $replaced" }
     }
 
     replaceNativeCaptionCalls(
@@ -392,15 +390,16 @@ private fun replaceNativeCaptionCalls(platformCall: String, baseMethod: String) 
     val callers = Fingerprint(filters = listOf(methodCall(smali = platformCall))).matchAll()
         .filterNot { it.classDef.type.startsWith("Lapp/morphe/") }
     check(callers.isNotEmpty()) { "No native caller of $platformCall" }
-    callers.forEach { match ->
-        val method = match.method
-        // A method can read the same preference more than once.
-        method.implementation!!.instructions.withIndex()
-            .filter { (_, instruction) -> (instruction as? ReferenceInstruction)?.reference?.toString() == platformCall }
-            .reversed()
-            .forEach { (index, _) ->
-                method.replaceInstruction(index, "invoke-static {}, $CAPTION_BASE_STYLE_CLASS->$baseMethod")
-            }
+    callers.forEach { it.method.replaceCalls(platformCall, baseMethod) }
+}
+
+/**
+ * Replaces every call to [platformCall] in this method, since a method can read the same preference
+ * more than once. The default takes no arguments and returns the same type as the platform call.
+ */
+private fun MutableMethod.replaceCalls(platformCall: String, baseMethod: String) {
+    findInstructionIndicesReversed(methodCall(smali = platformCall)).forEach { index ->
+        replaceInstruction(index, "invoke-static {}, $CAPTION_BASE_STYLE_CLASS->$baseMethod")
     }
 }
 

@@ -8,7 +8,9 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
+import android.graphics.Color;
 import android.graphics.Typeface;
+import android.view.accessibility.CaptioningManager;
 
 import androidx.annotation.Nullable;
 
@@ -20,12 +22,12 @@ import androidx.annotation.Nullable;
 public final class CaptionBaseStyle {
     private CaptionBaseStyle() {}
 
-    public static int foregroundColor() { return 0xFFFFFFFF; }
-    public static int backgroundColor() { return 0xFF000000; }
+    public static int foregroundColor() { return Color.WHITE; }
+    public static int backgroundColor() { return Color.BLACK; }
     /** Android's "no window" color: fully transparent blue. */
     public static int windowColor() { return 0x000000FF; }
-    public static int edgeColor() { return 0xFF000000; }
-    public static int edgeType() { return 0; }
+    public static int edgeColor() { return Color.BLACK; }
+    public static int edgeType() { return CaptioningManager.CaptionStyle.EDGE_TYPE_NONE; }
     /** False keeps the native fallback background, including the alternate presenter opacity. */
     public static boolean hasBackgroundColor() { return false; }
     @Nullable

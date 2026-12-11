@@ -558,6 +558,8 @@ public class NativeCaptionFormattingTest {
         assertNull(CaptionBaseStyle.typeface());
         assertEquals(1f, CaptionBaseStyle.fontScale(), 0f);
         assertEquals(0x80000000, CaptionAppearanceStyle.DEFAULT.with(CaptionAppearanceStyle.Field.WINDOW_OPACITY, 5).windowColor(CaptionBaseStyle.windowColor()));
+        assertEquals(0x80000000, CaptionAppearanceStyle.DEFAULT.with(CaptionAppearanceStyle.Field.LINE_OPACITY, 5).lineColor(0x00123456));
+        assertEquals(0x00123456, CaptionAppearanceStyle.DEFAULT.with(CaptionAppearanceStyle.Field.LINE_OPACITY, 0).lineColor(0x80123456));
     }
 
     @Test
