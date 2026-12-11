@@ -31,11 +31,6 @@ public class RememberShuffleStatePatch {
          * Turns shuffle on and shuffles the tracks of the queue.
          */
         void patch_shuffleTracks();
-
-        /**
-         * @return The current shuffle state ordinal, or -1 if unavailable.
-         */
-        int patch_getShuffleOrdinal();
     }
 
     /** Ordinal of SHUFFLE_ALL in the app's shuffle state enum. */
@@ -68,11 +63,6 @@ public class RememberShuffleStatePatch {
      */
     public static void setShuffleController(@Nullable ShuffleController controller) {
         shuffleController = controller;
-    }
-
-    static int albumShuffleOrdinal() {
-        ShuffleController controller = shuffleController;
-        return controller == null ? -1 : controller.patch_getShuffleOrdinal();
     }
 
     /**

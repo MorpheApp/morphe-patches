@@ -57,25 +57,8 @@ val rememberShuffleStatePatch = patch(
             val queueManagerField = it.instructionMatches[0].fieldReference
             val queueTracksMethod = it.instructionMatches[1].methodReference
             val shuffleAllField = ShuffleEnumFingerprint.instructionMatches[2].fieldReference
-            val getShuffleStateMethod = ShuffleOnClickFingerprint.instructionMatches.first().methodReference
 
             it.classDef.apply {
-                addPatchInterface(
-                    EXTENSION_SHUFFLE_CONTROLLER,
-                    "patch_getShuffleOrdinal",
-                    """
-                        invoke-virtual { p0 }, $getShuffleStateMethod
-                        move-result-object v0
-                        if-eqz v0, :unavailable
-                        invoke-virtual { v0 }, Ljava/lang/Enum;->ordinal()I
-                        move-result v0
-                        return v0
-                        :unavailable
-                        const/4 v0, -0x1
-                        return v0
-                    """
-                )
-
                 addPatchInterface(
                     EXTENSION_SHUFFLE_CONTROLLER,
                     "patch_getQueueSize",
