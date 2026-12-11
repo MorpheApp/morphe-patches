@@ -30,9 +30,11 @@ internal object AccountIdentityConstructorFingerprint : Fingerprint(
     classFingerprint = AccountIdentityToStringFingerprint,
     name = "<init>",
     filters = listOf(
+        opcode(Opcode.IF_EQZ),
         fieldAccess(
             opcode = Opcode.IPUT_OBJECT,
-            reference = { AccountIdentityToStringFingerprint.method.findFieldFromToString(GET_ACCOUNT_NAME_STRING) }
+            reference = { AccountIdentityToStringFingerprint.method.findFieldFromToString(GET_ACCOUNT_NAME_STRING) },
+            location = MatchAfterWithin(3)
         )
     )
 )

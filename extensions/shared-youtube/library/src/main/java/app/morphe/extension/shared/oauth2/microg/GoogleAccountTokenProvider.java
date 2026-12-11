@@ -14,7 +14,6 @@ import android.os.Bundle;
 import android.util.Patterns;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 
 import java.util.Objects;
 
@@ -88,11 +87,9 @@ public class GoogleAccountTokenProvider {
      * @param newAccountName Current account email (morphe@example.com).
      *                       In Incognito mode, this value is always 'INCOGNITO_ACCOUNT_NAME'.
      */
-    public static synchronized void setAccountName(@Nullable String newAccountName) {
-        if (newAccountName != null
-                // Since 'new Account("INCOGNITO_ACCOUNT_NAME", ACCOUNT_TYPE);' is an invalid account, the email format must be validated.
-                && Patterns.EMAIL_ADDRESS.matcher(newAccountName).matches()
-                && !accountName.equals(newAccountName)) {
+    public static synchronized void setAccountName(@NonNull String newAccountName) {
+        // Since 'new Account("INCOGNITO_ACCOUNT_NAME", ACCOUNT_TYPE);' is an invalid account, the email format must be validated.
+        if (Patterns.EMAIL_ADDRESS.matcher(newAccountName).matches() && !accountName.equals(newAccountName)) {
             accountName = newAccountName;
 
             Logger.printDebug(() -> "Account name updated: " + maskEmail(newAccountName));

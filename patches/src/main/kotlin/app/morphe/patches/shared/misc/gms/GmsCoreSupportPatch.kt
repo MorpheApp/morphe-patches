@@ -261,7 +261,7 @@ fun gmsCoreSupportPatch(
 
         AccountIdentityConstructorFingerprint.let {
             it.method.apply {
-                val match = it.instructionMatches.first()
+                val match = it.instructionMatches.last()
                 val index = match.index
                 val register = match.instruction.registersUsed[0]
 

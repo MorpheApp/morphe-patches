@@ -111,9 +111,9 @@ public class YouTubeVRAccountTokenProvider extends GoogleAccountTokenProvider {
         return null;
     }
 
-    public static void revokeToken(String oldToken) {
+    public static void revokeToken(String oldAccessToken) {
         if (accountManager != null) {
-            accountManager.invalidateAuthToken(ACCOUNT_TYPE, oldToken);
+            accountManager.invalidateAuthToken(ACCOUNT_TYPE, oldAccessToken);
         }
     }
 }
