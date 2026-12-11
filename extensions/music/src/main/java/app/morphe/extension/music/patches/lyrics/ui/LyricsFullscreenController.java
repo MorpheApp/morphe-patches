@@ -283,6 +283,10 @@ final class LyricsFullscreenController {
         else enter();
     }
 
+    void openFullscreen() {
+        if (!isFullscreen) enter();
+    }
+
     private void enter() {
         Activity activity = Utils.getActivity();
         ViewGroup parent = (ViewGroup) panel.getParent();

@@ -5571,6 +5571,10 @@ public final class LyricsPanelView extends FrameLayout
         return fullscreenController != null && fullscreenController.isFullscreen();
     }
 
+    public void openFullscreen() {
+        if (fullscreenController != null) fullscreenController.openFullscreen();
+    }
+
     ScrollView getScrollView() {
         return scrollView;
     }

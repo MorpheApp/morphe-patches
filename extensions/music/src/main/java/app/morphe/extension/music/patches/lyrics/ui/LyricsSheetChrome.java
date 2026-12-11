@@ -35,6 +35,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.ui.Dim;
 
 /** The header, padding and action dock shared by the lyrics slide-up sheets. */
@@ -101,6 +102,17 @@ public final class LyricsSheetChrome {
         background.setColor(0xFFFFFFFF);
         attachInteractiveBackground(button, background, radius, 0x22000000);
         button.setTextColor(0xFF0F0F14);
+    }
+
+    public static void styleInvertedButton(Button button) {
+        GradientDrawable background = new GradientDrawable();
+        background.setShape(GradientDrawable.RECTANGLE);
+        background.setCornerRadius(Dim.dp(20));
+        background.setColor(ResourceUtils.getColor("ytm_color_white_at_10pct", 0x1AFFFFFF));
+        button.setBackground(background);
+        button.setTextColor(DIALOG_BUTTON_TEXT_COLOR);
+        button.setTypeface(null, Typeface.BOLD);
+        button.setPadding(Dim.dp16, Dim.dp6, Dim.dp16, Dim.dp6);
     }
 
     /** Transparent at rest, outlined when focused, rippled when pressed. */

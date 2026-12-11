@@ -698,7 +698,11 @@ final class AnimatedArtworkView extends TextureView
                 final boolean onLyrics = overlay != null && overlay.isOnLyrics(e.getRawX(), e.getRawY());
                 setControlsHidden(false);
                 if (onLyrics) {
-                    LyricsPanelInstaller.openLyricsTab();
+                    if (LyricsPanelInstaller.isLandscape(getContext())) {
+                        LyricsPanelInstaller.openFullscreenLyrics();
+                    } else {
+                        LyricsPanelInstaller.openLyricsTab();
+                    }
                 }
                 return true;
             }
