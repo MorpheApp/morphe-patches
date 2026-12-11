@@ -1,3 +1,42 @@
+## [2.6.0-dev.10](https://github.com/MorpheApp/morphe-patches/compare/v2.6.0-dev.9...v2.6.0-dev.10) (2026-12-11)
+
+### ✨ New Features
+
+* **Reddit - Subreddit filters:** Add option to hide posts by community name regex ([#6212](https://github.com/MorpheApp/morphe-patches/issues/6212)) ([68c86c4](https://github.com/MorpheApp/morphe-patches/commit/68c86c4f629a3604d956f43ea19d5b290d390a34))
+* **Reddit:** Add `Rounded post cards` patch ([#6176](https://github.com/MorpheApp/morphe-patches/issues/6176)) ([898ee98](https://github.com/MorpheApp/morphe-patches/commit/898ee98e0570232cf49a272acf0c67fa5bdfcfd4))
+* **Settings:** Morphe Search hint and AI glow on the new search bars ([#6222](https://github.com/MorpheApp/morphe-patches/issues/6222)) ([be3ba4a](https://github.com/MorpheApp/morphe-patches/commit/be3ba4aa38874970ee435727f8fce6d97479f4a8))
+* **Settings:** Search on every settings page ([#6220](https://github.com/MorpheApp/morphe-patches/issues/6220)) ([b31821d](https://github.com/MorpheApp/morphe-patches/commit/b31821d1839944108e5363e9454211cc2780f97e))
+* **YouTube - Ambient mode:** With "Enhanced Ambient mode", the cards of "Feed card layout" below the player are see-through as on the home feed with "Interface ambient colors" ([1806114](https://github.com/MorpheApp/morphe-patches/commit/1806114bcf4df3e8ab6da55ed9f8b552e67a40bc))
+* **YouTube - Change start page:** Add "Your videos", "Premium member hub", "Purchases" ([35502c7](https://github.com/MorpheApp/morphe-patches/commit/35502c7981927bcd88d472318b0f9d05fdadc6c7))
+* **YouTube - Seekbar:** Add "Scrub thumbnails to preview" setting ([#6213](https://github.com/MorpheApp/morphe-patches/issues/6213)) ([fd02ff9](https://github.com/MorpheApp/morphe-patches/commit/fd02ff98fd0271021cbb2a7c65466248fd2e9f4b))
+* **YouTube Music - Animated artwork:** Add full-screen animated player mode ([#6190](https://github.com/MorpheApp/morphe-patches/issues/6190)) ([f9079d9](https://github.com/MorpheApp/morphe-patches/commit/f9079d94ad07f5cfbed12fbec895924be64e874b))
+* **YouTube Music - Change start page:** Add "Device files", "Downloads", "Moods and genres", "New releases", "Uploads" ([ef39987](https://github.com/MorpheApp/morphe-patches/commit/ef39987cd25f73488d9e332a1b48269db3c944b0))
+* **YouTube Music - Third-party lyrics:** Canvas background ([#6206](https://github.com/MorpheApp/morphe-patches/issues/6206)) ([0bae327](https://github.com/MorpheApp/morphe-patches/commit/0bae327c137168f0c2f26da15efded9640fe5102))
+* **YouTube:** Add `Glass thumbnail badges` patch ([#6239](https://github.com/MorpheApp/morphe-patches/issues/6239)) ([b8cf439](https://github.com/MorpheApp/morphe-patches/commit/b8cf439ff4df5e8d7e5645d0115af99d32f680dc))
+
+### 🐛 Bug Fixes
+
+* **YouTube - Ambient mode:** App can crash when going back to the home feed from Shorts with "Interface ambient colors" ([6626afb](https://github.com/MorpheApp/morphe-patches/commit/6626afba2bf0359c8896e47e6460cec2c3c98332))
+* **YouTube - Ambient mode:** Fix channel ambient colors on newer YouTube layouts ([#6249](https://github.com/MorpheApp/morphe-patches/issues/6249)) ([b69c17b](https://github.com/MorpheApp/morphe-patches/commit/b69c17bf6cdd04b8a39953259e94ca07c604dba8))
+* **YouTube - Ambient mode:** Fix channel ambient colors with custom foreground themes ([#6223](https://github.com/MorpheApp/morphe-patches/issues/6223)) ([b7b6b42](https://github.com/MorpheApp/morphe-patches/commit/b7b6b42cb34e962aaa933ca4dbf61d88cad9fc30))
+* **YouTube - Ambient mode:** The related videos cards under the player were sometimes displayed cut in half when the new card style card with glow was forced on ([b1e1e15](https://github.com/MorpheApp/morphe-patches/commit/b1e1e15e4dd70a8e17b87928793bddaee9b8c4f6))
+* **YouTube - DeArrow:** Thumbnails that YouTube blurs as sensitive content are not blurred with DeArrow thumbnails or still captures, add "Show unblurred thumbnails" setting ([bda0299](https://github.com/MorpheApp/morphe-patches/commit/bda0299768b042674561f90f71cefeb0fdf5ae9a))
+* **YouTube - Disable auto feed refresh:** Search opens without the search query after going back to search results from a page opened after changing a search filter ([4a58f54](https://github.com/MorpheApp/morphe-patches/commit/4a58f5438da9d4de1983491e7b6954310d07d761))
+* **YouTube - Downloads:** Add 'Export' video download mode with audio/language selection ([#6218](https://github.com/MorpheApp/morphe-patches/issues/6218)) ([ea3ba1b](https://github.com/MorpheApp/morphe-patches/commit/ea3ba1b8ca034ea32203770be79ab8913fdc9f39))
+* **YouTube - Downloads:** Downloading recommended videos may not show export flyout m enu ([cf0efe8](https://github.com/MorpheApp/morphe-patches/commit/cf0efe86e71ab3e7d4c787b164c7b62121a1644b))
+* **YouTube - Downloads:** Keep saved videos playable in regions with free offline downloads ([#6214](https://github.com/MorpheApp/morphe-patches/issues/6214)) ([eaf7df7](https://github.com/MorpheApp/morphe-patches/commit/eaf7df76a7ddcfd7437a67dce8fc0ae11d444c4d))
+* **YouTube - Feed card layout:** Mixes converted to cards are drawn as videos, with the action buttons and without the background below the thumbnail ([722ca1c](https://github.com/MorpheApp/morphe-patches/commit/722ca1c58cefa8fba04eeb6801784b405e3ade18))
+* **YouTube - Force animations:** Closing a glass floating menu shows a snapshot failure toast on Android 12 and 13 ([082a3d7](https://github.com/MorpheApp/morphe-patches/commit/082a3d7a1dfc3a1b6f11106cca75157e65efb5f9))
+* **YouTube - Interface ambient colors:** Fade the status bar glow while the search page slides in and out ([78381d6](https://github.com/MorpheApp/morphe-patches/commit/78381d62ec984fcaf0f2502c260f3ccf65509072))
+* **YouTube - Interface ambient colors:** Home feed cards lose their tint while a channel opened from them slides in ([676229a](https://github.com/MorpheApp/morphe-patches/commit/676229a637078b465e6a06dfeeb102de1b2bfaa1))
+* **YouTube - Interface ambient colors:** Status bar is partly black while going back from a channel ([c55140a](https://github.com/MorpheApp/morphe-patches/commit/c55140acd24f8154f412f1d800ccb121072bfc50))
+* **YouTube Music - Third-party lyrics:** Stop the lyrics panel ticker while the app is in the background ([#6257](https://github.com/MorpheApp/morphe-patches/issues/6257)) ([17d9379](https://github.com/MorpheApp/morphe-patches/commit/17d93790bd031b75ba480866c5f4e32a54e9e078))
+* **YouTube Music- Glass Navigation Bar:** Button spacing ignored when merged is on ([#6256](https://github.com/MorpheApp/morphe-patches/issues/6256)) ([1305661](https://github.com/MorpheApp/morphe-patches/commit/130566138671c1d75ec719d50581ce636d85e995))
+
+### 🚀 Updated App Support
+
+* **Reddit:** Add experimental support for `2026.50.0` ([adb6ddb](https://github.com/MorpheApp/morphe-patches/commit/adb6ddb50e4179c235bd42b9059ce871c4b97e6b))
+
 ## [2.6.0-dev.9](https://github.com/MorpheApp/morphe-patches/compare/v2.6.0-dev.8...v2.6.0-dev.9) (2026-12-10)
 
 ### 🐛 Bug Fixes
