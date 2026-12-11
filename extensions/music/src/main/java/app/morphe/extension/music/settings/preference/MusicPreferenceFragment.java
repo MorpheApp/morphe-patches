@@ -14,7 +14,10 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
 import android.preference.PreferenceScreen;
+import android.view.View;
 import android.widget.Toolbar;
+
+import androidx.annotation.Nullable;
 
 import app.morphe.extension.music.settings.MusicActivityHook;
 import app.morphe.extension.music.settings.search.MusicSearchViewController;
@@ -35,6 +38,12 @@ public class MusicPreferenceFragment extends ToolbarPreferenceFragment {
      * The main PreferenceScreen used to display the current set of preferences.
      */
     private PreferenceScreen preferenceScreen;
+    @Nullable
+    private static String pendingPreferenceKey;
+
+    public static void requestPreferenceNavigation(String preferenceKey) {
+        pendingPreferenceKey = preferenceKey;
+    }
 
     @Override
     public void onActivityResult(int requestCode, int resultCode, Intent data) {
@@ -95,6 +104,22 @@ public class MusicPreferenceFragment extends ToolbarPreferenceFragment {
             }
         } catch (Exception ex) {
             Logger.printException(() -> "onStart failure", ex);
+        }
+        schedulePendingPreferenceNavigation();
+    }
+
+    private void schedulePendingPreferenceNavigation() {
+        String preferenceKey = pendingPreferenceKey;
+        if (preferenceKey == null) return;
+        View view = getView();
+        if (view == null) return;
+        pendingPreferenceKey = null;
+        view.post(() -> navigateToPreference(preferenceKey));
+    }
+
+    private void navigateToPreference(String preferenceKey) {
+        if (MusicActivityHook.searchViewController != null) {
+            MusicActivityHook.searchViewController.navigateAndScrollToPreferenceByKey(preferenceKey);
         }
     }
 

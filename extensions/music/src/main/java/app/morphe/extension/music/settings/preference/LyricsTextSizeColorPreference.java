@@ -192,43 +192,29 @@ public class LyricsTextSizeColorPreference extends Preference {
         container.addView(LyricsAppearanceUi.createSectionHeader(
                 context, str("morphe_music_lyrics_text_size_section_label"), fg));
 
-        TextView sizeLabel = new TextView(context);
-        sizeLabel.setGravity(Gravity.CENTER);
-        sizeLabel.setTextColor(colorAccent);
-        sizeLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-        updateSizeLabel(sizeLabel, panelSize[0], sizeConfig);
-
         SeekBar sizeSeek = new SeekBar(context);
         sizeSeek.setMax((sizeMax - sizeMin) / sizeConfig.step());
         sizeSeek.setProgress(SeekBarPreference.valueToProgress(sizeConfig, panelSize[0]));
         sizeSeek.setProgressTintList(ColorStateList.valueOf(colorAccent));
         sizeSeek.setThumbTintList(ColorStateList.valueOf(colorAccent));
 
-        LinearLayout seekCenter = new LinearLayout(context);
-        seekCenter.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout.LayoutParams labelLp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        labelLp.topMargin = Dim.dp8;
-        labelLp.bottomMargin = Dim.dp8;
-        seekCenter.addView(sizeLabel, labelLp);
-        seekCenter.addView(sizeSeek, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-
         LinearLayout sizeRow = new LinearLayout(context);
         sizeRow.setOrientation(LinearLayout.HORIZONTAL);
-        sizeRow.setGravity(Gravity.BOTTOM);
+        sizeRow.setGravity(Gravity.CENTER_VERTICAL);
 
-        TextView minLabel = new TextView(context);
-        minLabel.setText(String.valueOf(sizeMin));
-        minLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-        sizeRow.addView(minLabel, new LinearLayout.LayoutParams(
+        TextView currentSizeLabel = new TextView(context);
+        currentSizeLabel.setText(String.valueOf(panelSize[0]));
+        currentSizeLabel.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
+        sizeRow.addView(currentSizeLabel, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
-        LinearLayout.LayoutParams centerLp = new LinearLayout.LayoutParams(
+        LinearLayout.LayoutParams seekLp = new LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-        centerLp.setMarginStart(Dim.dp8);
-        centerLp.setMarginEnd(Dim.dp8);
-        sizeRow.addView(seekCenter, centerLp);
+        seekLp.setMarginStart(Dim.dp8);
+        seekLp.setMarginEnd(Dim.dp8);
+        seekLp.topMargin = Dim.dp8;
+        seekLp.bottomMargin = Dim.dp8;
+        sizeRow.addView(sizeSeek, seekLp);
 
         TextView maxLabel = new TextView(context);
         maxLabel.setText(String.valueOf(sizeMax));
@@ -259,7 +245,7 @@ public class LyricsTextSizeColorPreference extends Preference {
             if (sizeSeek.getProgress() != activeProgress) {
                 sizeSeek.setProgress(activeProgress);
             }
-            updateSizeLabel(sizeLabel, activeSize, sizeConfig);
+            currentSizeLabel.setText(String.valueOf(activeSize));
             previewCard.updateTextSize(activeSize);
 
             for (int i = 0; i < slots.length; i++) {
@@ -296,7 +282,7 @@ public class LyricsTextSizeColorPreference extends Preference {
                 } else {
                     panelSize[0] = value;
                 }
-                updateSizeLabel(sizeLabel, value, sizeConfig);
+                currentSizeLabel.setText(String.valueOf(value));
                 refreshUi.run();
             }
 
@@ -363,7 +349,7 @@ public class LyricsTextSizeColorPreference extends Preference {
                     panelSize[0] = sizeDefault;
                     fullscreenSize[0] = sizeDefault;
                     sizeSeek.setProgress(SeekBarPreference.valueToProgress(sizeConfig, sizeDefault));
-                    updateSizeLabel(sizeLabel, sizeDefault, sizeConfig);
+                    currentSizeLabel.setText(String.valueOf(sizeDefault));
                     LyricsBackgroundStyle.resetPanelTextColor();
                     panelDraft.slot = 0;
                     panelDraft.customHex = null;
@@ -383,10 +369,6 @@ public class LyricsTextSizeColorPreference extends Preference {
     private static boolean hasSavedFullscreenTextSize() {
         return app.morphe.extension.shared.settings.Setting.preferences.preferences
                 .contains(Settings.LYRICS_FULLSCREEN_TEXT_SIZE.key);
-    }
-
-    private static void updateSizeLabel(TextView label, int value, SeekBarConfig config) {
-        label.setText(SeekBarPreference.formatLabel(value, config));
     }
 
     private static int normalizeSlot(int slot) {

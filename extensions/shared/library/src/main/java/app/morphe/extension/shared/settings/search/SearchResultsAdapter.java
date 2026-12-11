@@ -349,6 +349,14 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
      * Navigates to the settings screen containing the given search result item and triggers scrolling.
      */
     public void navigateAndScrollToPreference(BaseSearchResultItem item) {
+        navigateAndScrollToPreference(item, false);
+    }
+
+    public void navigateAndScrollToPreferenceAccurately(BaseSearchResultItem item) {
+        navigateAndScrollToPreference(item, true);
+    }
+
+    private void navigateAndScrollToPreference(BaseSearchResultItem item, boolean accurateScrolling) {
         // No navigation for URL_LINK items.
         if (item.preferenceType == BaseSearchResultItem.ViewType.URL_LINK) return;
 
@@ -376,6 +384,11 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
 
             int targetPosition = findPreferencePosition(targetPreference, listView);
             if (targetPosition == -1) return;
+
+            if (accurateScrolling) {
+                scrollPreferenceToTop(listView, targetPosition, 8);
+                return;
+            }
 
             int firstVisible = listView.getFirstVisiblePosition();
             int lastVisible = listView.getLastVisiblePosition();
@@ -430,6 +443,33 @@ public class SearchResultsAdapter extends ArrayAdapter<BaseSearchResultItem> {
                 });
             }
         });
+    }
+
+    private void scrollPreferenceToTop(ListView listView, int targetPosition, int attemptsLeft) {
+        if (attemptsLeft <= 0) {
+            highlightPreferenceAtPosition(listView, targetPosition);
+            return;
+        }
+
+        int firstVisible = listView.getFirstVisiblePosition();
+        int lastVisible = listView.getLastVisiblePosition();
+        if (targetPosition >= firstVisible && targetPosition <= lastVisible) {
+            View child = listView.getChildAt(targetPosition - firstVisible);
+            if (child != null) {
+                int scrollAmount = child.getTop() - listView.getListPaddingTop();
+                if (scrollAmount == 0) {
+                    highlightPreferenceAtPosition(listView, targetPosition);
+                    return;
+                }
+                listView.smoothScrollBy(scrollAmount, 0);
+                listView.postOnAnimation(
+                        () -> scrollPreferenceToTop(listView, targetPosition, attemptsLeft - 1));
+                return;
+            }
+        }
+
+        listView.setSelectionFromTop(targetPosition, listView.getListPaddingTop());
+        listView.postOnAnimation(() -> scrollPreferenceToTop(listView, targetPosition, attemptsLeft - 1));
     }
 
     /**

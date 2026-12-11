@@ -674,6 +674,13 @@ public abstract class BaseSearchViewController {
         }
     }
 
+    public boolean navigateAndScrollToPreferenceByKey(String preferenceKey) {
+        BaseSearchResultItem item = keyToSearchItem.get(preferenceKey);
+        if (item == null) return false;
+        searchResultsAdapter.navigateAndScrollToPreferenceAccurately(item);
+        return true;
+    }
+
     /**
      * Closes the settings, such as with the toolbar back button of the main screen while
      * search is not open.

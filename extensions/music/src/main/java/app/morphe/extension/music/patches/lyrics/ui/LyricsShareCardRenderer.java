@@ -172,7 +172,8 @@ public final class LyricsShareCardRenderer {
         BLUR_MESH,
         ALBUM_COVER,
         SOLID_COLOR,
-        CUSTOM_IMAGE
+        CUSTOM_IMAGE,
+        ANIMATED_ARTWORK
     }
 
     /** Overall visual layout of the share card. Currently, all modes render identically (placeholders). */

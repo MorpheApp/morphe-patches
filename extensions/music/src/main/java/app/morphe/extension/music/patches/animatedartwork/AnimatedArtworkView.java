@@ -229,6 +229,11 @@ final class AnimatedArtworkView extends TextureView
     private MediaPlayer player;
     @Nullable
     private Surface surface;
+    /**
+     * Called when the file could not be played, for views not managed by {@link AnimatedArtworkPatch}.
+     */
+    @Nullable
+    private Runnable playbackErrorListener;
     private boolean prepared;
     /**
      * If the video shows its first frame. Until then the view is transparent.
@@ -343,6 +348,7 @@ final class AnimatedArtworkView extends TextureView
 
     void remove() {
         resetFullscreenState();
+        playbackErrorListener = null;
         if (getParent() instanceof ViewGroup parent) {
             parent.removeView(this);
         }
@@ -365,6 +371,10 @@ final class AnimatedArtworkView extends TextureView
         releasePlayer();
     }
 
+    void setPlaybackErrorListener(@Nullable Runnable listener) {
+        playbackErrorListener = listener;
+    }
+
     /**
      * Plays the video while the music plays and the view is shown, and pauses it otherwise.
      */
@@ -372,20 +382,38 @@ final class AnimatedArtworkView extends TextureView
         MediaPlayer player = this.player;
         if (player == null || !prepared) return;
 
-        final boolean play = AnimatedArtworkPatch.isMusicPlaying() && getVisibility() == VISIBLE;
-        if (play != player.isPlaying()) {
-            if (play) {
-                player.start();
-            } else {
-                player.pause();
+        try {
+            final boolean play = AnimatedArtworkPatch.isMusicPlaying() && isShown();
+            if (play != player.isPlaying()) {
+                if (play) {
+                    player.start();
+                } else {
+                    player.pause();
+                }
             }
+        } catch (IllegalStateException ex) {
+            Logger.printException(() -> "updatePlayback failure", ex);
+            reportPlaybackError();
         }
+    }
+
+    @Override
+    protected void onVisibilityChanged(@NonNull View changedView, int visibility) {
+        super.onVisibilityChanged(changedView, visibility);
+        updatePlayback();
     }
 
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
         getViewTreeObserver().addOnPreDrawListener(this);
+        updatePlayback();
+    }
+
+    @Override
+    public void onWindowVisibilityChanged(int visibility) {
+        super.onWindowVisibilityChanged(visibility);
+        updatePlayback();
     }
 
     @Override
@@ -416,8 +444,8 @@ final class AnimatedArtworkView extends TextureView
                 visibility = INVISIBLE;
             }
             if (getVisibility() != visibility) {
+                // Updates the playback in onVisibilityChanged().
                 setVisibility(visibility);
-                updatePlayback();
             }
 
             final float alpha = rendering ? thumbnail.getAlpha() : 0;
@@ -670,7 +698,11 @@ final class AnimatedArtworkView extends TextureView
                 final boolean onLyrics = overlay != null && overlay.isOnLyrics(e.getRawX(), e.getRawY());
                 setControlsHidden(false);
                 if (onLyrics) {
-                    LyricsPanelInstaller.openLyricsTab();
+                    if (LyricsPanelInstaller.isLandscape(getContext())) {
+                        LyricsPanelInstaller.openFullscreenLyrics();
+                    } else {
+                        LyricsPanelInstaller.openLyricsTab();
+                    }
                 }
                 return true;
             }
@@ -825,6 +857,14 @@ final class AnimatedArtworkView extends TextureView
         }
     }
 
+    private void reportPlaybackError() {
+        Runnable listener = playbackErrorListener;
+        if (listener != null) {
+            listener.run();
+        }
+        AnimatedArtworkPatch.onArtworkPlaybackError(this);
+    }
+
     @Override
     public void onSurfaceTextureAvailable(@NonNull SurfaceTexture surfaceTexture, int width, int height) {
         try {
@@ -838,7 +878,7 @@ final class AnimatedArtworkView extends TextureView
         }
         // This is called while the view draws, and removing the view now
         // crashes the TextureView that still uses its surface.
-        post(() -> AnimatedArtworkPatch.onArtworkPlaybackError(this));
+        post(this::reportPlaybackError);
     }
 
     @Override
@@ -884,7 +924,7 @@ final class AnimatedArtworkView extends TextureView
         });
         player.setOnErrorListener((mediaPlayer, what, extra) -> {
             Logger.printInfo(() -> "Artwork playback error: " + what + " extra: " + extra + " file: " + file);
-            AnimatedArtworkPatch.onArtworkPlaybackError(this);
+            reportPlaybackError();
             return true;
         });
         player.prepareAsync();
