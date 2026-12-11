@@ -379,12 +379,6 @@ public class FeedThumbnailScrubPatchTest {
         assertEquals(1119, FeedThumbnailStoryboard.computeOpenStartSeconds(1120, 1120));
         assertEquals(652, FeedThumbnailStoryboard.computeOpenStartSeconds(652, 1120));
         assertEquals(0, FeedThumbnailStoryboard.computeOpenStartSeconds(0, 1120));
-
-        // Release behavior respects the "Scrubbing opens video" setting and cancel zone.
-        assertTrue(FeedThumbnailStoryboard.shouldOpenVideoOnRelease(true, true, false));
-        assertFalse(FeedThumbnailStoryboard.shouldOpenVideoOnRelease(true, true, true));
-        assertFalse(FeedThumbnailStoryboard.shouldOpenVideoOnRelease(true, false, false));
-        assertFalse(FeedThumbnailStoryboard.shouldOpenVideoOnRelease(false, true, false));
     }
 
     @Test

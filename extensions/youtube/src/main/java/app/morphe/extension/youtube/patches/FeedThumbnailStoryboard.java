@@ -297,10 +297,6 @@ final class FeedThumbnailStoryboard {
         return touchY > thumbnailBottom + cancelBelowPx && touchY - downY >= minDownwardTravelPx;
     }
 
-    static boolean shouldOpenVideoOnRelease(boolean openOnReleaseSetting, boolean activeScrubbing, boolean inCancelZone) {
-        return openOnReleaseSetting && activeScrubbing && !inCancelZone;
-    }
-
     static int computeOpenStartSeconds(int selectedSeconds, int durationSeconds) {
         if (selectedSeconds <= 0) {
             return 0;

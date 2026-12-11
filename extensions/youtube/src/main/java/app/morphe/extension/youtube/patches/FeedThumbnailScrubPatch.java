@@ -261,36 +261,10 @@ public final class FeedThumbnailScrubPatch {
                 && !FeedVideoCardsPatch.isLiveCard(cardHost);
     }
 
-    private static boolean shouldOpenOnRelease() {
-        return Settings.FEED_THUMBNAIL_SCRUB_OPEN_ON_RELEASE.get();
-    }
-
     /**
-     * Shows the scrub overlay as soon as the hold delay elapses so the user gets immediate
-     * visual and haptic confirmation before dragging sideways.
+     * Shows the preview once the thumbnail is held, before the finger is dragged sideways.
      */
-    static void showArmedPreview(float touchX, float touchY) {
-        beginOverlaySession(touchX, touchY, false);
-    }
-
-    static void updateArmedPreview(float touchX, float touchY) {
-        ComponentHost rootHost = rootHostRef.get();
-        if (!activeScrubbing || rootHost == null || activeOverlay == null) {
-            return;
-        }
-        applyTouchPosition(rootHost, activeSessionId.get(), touchX, touchY, false);
-    }
-
     static void startScrubbing(float touchX, float touchY) {
-        ComponentHost rootHost = rootHostRef.get();
-        if (activeScrubbing && rootHost != null && activeOverlay != null) {
-            applyTouchPosition(rootHost, activeSessionId.get(), touchX, touchY, shouldOpenOnRelease());
-            return;
-        }
-        beginOverlaySession(touchX, touchY, shouldOpenOnRelease());
-    }
-
-    private static void beginOverlaySession(float touchX, float touchY, boolean allowCancelZone) {
         ComponentHost rootHost = rootHostRef.get();
         String videoId = activeVideoId;
         if (rootHost == null || videoId == null) {
@@ -306,17 +280,13 @@ public final class FeedThumbnailScrubPatch {
         lastRequestedSheetUrl = null;
         displayedBitmap = null;
 
-        ScrubOverlayDrawable overlay = new ScrubOverlayDrawable(
-                rootHost,
-                activeThumbnailRect,
-                activeCornerRadiusPx,
-                shouldOpenOnRelease()
-        );
+        ScrubOverlayDrawable overlay = new ScrubOverlayDrawable(rootHost, activeThumbnailRect,
+                activeCornerRadiusPx, Settings.FEED_THUMBNAIL_SCRUB_OPEN_ON_RELEASE.get());
         activeOverlay = overlay;
         rootHost.getOverlay().add(overlay);
         rootHost.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
 
-        applyTouchPosition(rootHost, sessionId, touchX, touchY, allowCancelZone);
+        applyTouchPosition(rootHost, sessionId, touchX, touchY);
 
         final long nowMs = System.currentTimeMillis();
         SpecResult cached = FeedThumbnailStoryboard.getCachedSpec(videoId, nowMs);
@@ -333,27 +303,23 @@ public final class FeedThumbnailScrubPatch {
         if (!activeScrubbing || rootHost == null || activeOverlay == null) {
             return;
         }
-        applyTouchPosition(rootHost, activeSessionId.get(), touchX, touchY, shouldOpenOnRelease());
+        applyTouchPosition(rootHost, activeSessionId.get(), touchX, touchY);
     }
 
     static void finishScrubbing(float touchX, float touchY) {
         ComponentHost rootHost = rootHostRef.get();
-        final boolean openOnRelease = shouldOpenOnRelease();
         if (activeScrubbing && rootHost != null) {
-            applyTouchPosition(rootHost, activeSessionId.get(), touchX, touchY, openOnRelease);
+            applyTouchPosition(rootHost, activeSessionId.get(), touchX, touchY);
         }
-        final boolean shouldOpen = FeedThumbnailStoryboard.shouldOpenVideoOnRelease(
-                openOnRelease,
-                activeScrubbing,
-                activeInCancelZone
-        );
+        final boolean open = Settings.FEED_THUMBNAIL_SCRUB_OPEN_ON_RELEASE.get()
+                && activeScrubbing && !activeInCancelZone;
         String videoId = activeVideoId;
         final int selectedSec = activeSelectedSeconds;
         final int durationSec = activeDurationSeconds;
 
         cleanup();
 
-        if (shouldOpen && videoId != null) {
+        if (open && videoId != null) {
             openAtTimestamp(videoId, selectedSec, durationSec);
         }
     }
@@ -403,39 +369,30 @@ public final class FeedThumbnailScrubPatch {
         cardHostRef = new WeakReference<>(null);
     }
 
-    private static void applyTouchPosition(
-            ComponentHost rootHost,
-            int sessionId,
-            float touchX,
-            float touchY,
-            boolean allowCancelZone
-    ) {
+    private static void applyTouchPosition(ComponentHost rootHost, int sessionId, float touchX, float touchY) {
         ScrubOverlayDrawable overlay = activeOverlay;
         if (overlay == null) {
             return;
         }
-        final boolean cancelNow;
-        if (allowCancelZone) {
-            final int cancelAbovePx = dp(rootHost, FeedThumbnailStoryboard.CANCEL_ABOVE_THUMBNAIL_DP);
-            final int cancelBelowPx = dp(rootHost, FeedThumbnailStoryboard.CANCEL_BELOW_THUMBNAIL_DP);
-            final int minUpwardTravelPx = dp(rootHost, FeedThumbnailStoryboard.CANCEL_MIN_UPWARD_TRAVEL_DP);
-            final int minDownwardTravelPx = dp(rootHost, FeedThumbnailStoryboard.CANCEL_MIN_DOWNWARD_TRAVEL_DP);
-            final int hysteresisPx = dp(rootHost, FeedThumbnailStoryboard.CANCEL_HYSTERESIS_DP);
-            cancelNow = FeedThumbnailStoryboard.isInVerticalCancelZone(
-                    touchY,
-                    activeDownY,
-                    activeThumbnailRect.top,
-                    activeThumbnailRect.bottom,
-                    cancelAbovePx,
-                    cancelBelowPx,
-                    minUpwardTravelPx,
-                    minDownwardTravelPx,
-                    activeInCancelZone,
-                    hysteresisPx
-            );
-        } else {
-            cancelNow = false;
-        }
+        final int cancelAbovePx = dp(rootHost, FeedThumbnailStoryboard.CANCEL_ABOVE_THUMBNAIL_DP);
+        final int cancelBelowPx = dp(rootHost, FeedThumbnailStoryboard.CANCEL_BELOW_THUMBNAIL_DP);
+        final int minUpwardTravelPx = dp(rootHost, FeedThumbnailStoryboard.CANCEL_MIN_UPWARD_TRAVEL_DP);
+        final int minDownwardTravelPx = dp(rootHost, FeedThumbnailStoryboard.CANCEL_MIN_DOWNWARD_TRAVEL_DP);
+        final int hysteresisPx = dp(rootHost, FeedThumbnailStoryboard.CANCEL_HYSTERESIS_DP);
+        // If releasing does not open the video, then there is nothing to cancel.
+        final boolean cancelNow = Settings.FEED_THUMBNAIL_SCRUB_OPEN_ON_RELEASE.get()
+                && FeedThumbnailStoryboard.isInVerticalCancelZone(
+                        touchY,
+                        activeDownY,
+                        activeThumbnailRect.top,
+                        activeThumbnailRect.bottom,
+                        cancelAbovePx,
+                        cancelBelowPx,
+                        minUpwardTravelPx,
+                        minDownwardTravelPx,
+                        activeInCancelZone,
+                        hysteresisPx
+                );
         if (cancelNow != activeInCancelZone) {
             activeInCancelZone = cancelNow;
             rootHost.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);

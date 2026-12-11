@@ -202,7 +202,6 @@ public final class FeedVideoActionsPatch {
     @Nullable
     private static ThumbnailButtonContainer.ThumbnailButton gestureButton;
     private static float downX, downY;
-    private static float lastX, lastY;
     private static float downRawX, downRawY;
     /** Position of the video on the screen when touched, to notice that the feed has moved. */
     private static final int[] downLocation = new int[2];
@@ -1193,15 +1192,12 @@ public final class FeedVideoActionsPatch {
                     || action == MotionEvent.ACTION_CANCEL;
 
             // A second finger is a zoom or a scroll, never a long press or a scrub.
-            if (action == MotionEvent.ACTION_POINTER_DOWN) {
-                if (gestureMode == GESTURE_PENDING) {
-                    resetGesture();
-                    return false;
-                }
-                if (gestureMode == GESTURE_SCRUBBING) {
-                    resetGesture();
-                    return true;
-                }
+            if (action == MotionEvent.ACTION_POINTER_DOWN
+                    && (gestureMode == GESTURE_PENDING || gestureMode == GESTURE_SCRUBBING)) {
+                // The children get no more of the gesture if their touch was already cancelled.
+                final boolean childrenCancelled = gestureMode == GESTURE_SCRUBBING || scrubState == SCRUB_ARMED;
+                resetGesture();
+                return childrenCancelled;
             }
             switch (gestureMode) {
                 case GESTURE_BADGE -> {
@@ -1234,13 +1230,12 @@ public final class FeedVideoActionsPatch {
                 }
                 case GESTURE_PENDING -> {
                     if (gestureEnded) {
-                        final boolean wasArmed = scrubState == SCRUB_ARMED;
+                        // Lifting without dragging only closes the preview.
+                        final boolean previewShown = scrubState == SCRUB_ARMED;
                         resetGesture();
-                        return wasArmed;
+                        return previewShown;
                     }
                     if (action == MotionEvent.ACTION_MOVE) {
-                        lastX = event.getX();
-                        lastY = event.getY();
                         if (longPressPending && hasMoved(host, event)) {
                             longPressPending = false;
                             handler.removeCallbacks(longPressRunnable);
@@ -1257,9 +1252,6 @@ public final class FeedVideoActionsPatch {
                                     hasHostMoved(host)
                             );
                             if (decision == FeedThumbnailStoryboard.MoveDecision.START_SCRUB) {
-                                longPressPending = false;
-                                handler.removeCallbacks(longPressRunnable);
-                                handler.removeCallbacks(scrubArmRunnable);
                                 scrubState = SCRUB_NONE;
                                 gestureMode = GESTURE_SCRUBBING;
                                 ViewParent parent = host.getParent();
@@ -1267,8 +1259,7 @@ public final class FeedVideoActionsPatch {
                                     parent.requestDisallowInterceptTouchEvent(true);
                                     disallowInterceptParentRef = new WeakReference<>(parent);
                                 }
-                                cancelChildrenTouch(host);
-                                FeedThumbnailScrubPatch.startScrubbing(event.getX(), event.getY());
+                                FeedThumbnailScrubPatch.updateScrubbing(event.getX(), event.getY());
                                 return true;
                             }
                             if (decision == FeedThumbnailStoryboard.MoveDecision.DISARM_PASS_THROUGH) {
@@ -1281,8 +1272,7 @@ public final class FeedVideoActionsPatch {
                             resetGesture();
                         }
                         if (scrubState == SCRUB_ARMED) {
-                            FeedThumbnailScrubPatch.updateArmedPreview(event.getX(), event.getY());
-                            return true;
+                            FeedThumbnailScrubPatch.updateScrubbing(event.getX(), event.getY());
                         }
                     }
                     return scrubState == SCRUB_ARMED;
@@ -1347,11 +1337,9 @@ public final class FeedVideoActionsPatch {
             }
         }
 
+        final boolean trackLongPress = LONG_PRESS_MENU && card != null && card.getMenuButton() != null;
         final boolean trackScrub = FeedThumbnailScrubPatch.ENABLED
                 && FeedThumbnailScrubPatch.prepareTouchDown(host, touchX, touchY, rawX);
-        // Holding on a scrubbable thumbnail arms thumbnail scrub instead of the 3-dot video menu;
-        // holding on the title or details below the thumbnail still opens the menu.
-        final boolean trackLongPress = !trackScrub && LONG_PRESS_MENU && card != null && card.getMenuButton() != null;
         if (!trackLongPress && !trackScrub) {
             return false;
         }
@@ -1359,8 +1347,6 @@ public final class FeedVideoActionsPatch {
         gestureHostRef = new WeakReference<>(host);
         downX = touchX;
         downY = touchY;
-        lastX = touchX;
-        lastY = touchY;
         downRawX = rawX;
         downRawY = rawY;
         host.getLocationOnScreen(downLocation);
@@ -1438,8 +1424,13 @@ public final class FeedVideoActionsPatch {
                 return;
             }
             scrubState = SCRUB_ARMED;
+            // Holding the thumbnail shows the preview instead of opening the video menu,
+            // which is still opened by holding below the thumbnail.
+            longPressPending = false;
+            handler.removeCallbacks(longPressRunnable);
+            // Lifting the finger must not open the video.
             cancelChildrenTouch(host);
-            FeedThumbnailScrubPatch.showArmedPreview(lastX, lastY);
+            FeedThumbnailScrubPatch.startScrubbing(downX, downY);
         } catch (Exception ex) {
             Logger.printException(() -> "onScrubArmTimeout failure", ex);
             resetGesture();
@@ -1460,13 +1451,7 @@ public final class FeedVideoActionsPatch {
                 return;
             }
 
-            // Disarm thumbnail scrub before consuming the gesture for the 3-dot menu.
             longPressPending = false;
-            scrubState = SCRUB_NONE;
-            handler.removeCallbacks(scrubArmRunnable);
-            if (FeedThumbnailScrubPatch.ENABLED) {
-                FeedThumbnailScrubPatch.cleanup();
-            }
 
             // The rest of the gesture is not given to the children,
             // so lifting the finger does not open the video.
