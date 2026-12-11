@@ -116,42 +116,6 @@ internal object DefaultNavigationButtonsFingerprint : Fingerprint(
 )
 
 /**
- * Matches the method that creates the menu of the toolbar.
- * The last filter is the id of the search button, used right after the app sets the icons of the menu items.
- */
-internal object MusicActivityOnCreateOptionsMenuFingerprint : Fingerprint(
-    definingClass = "Lcom/google/android/apps/youtube/music/activities/MusicActivity;",
-    name = "onCreateOptionsMenu",
-    returnType = "Z",
-    parameters = listOf("Landroid/view/Menu;"),
-    filters = listOf(
-        resourceLiteral(ResourceType.MENU, "main_menu"),
-        methodCall(
-            smali = "Landroid/view/MenuInflater;->inflate(ILandroid/view/Menu;)V",
-            location = MatchAfterWithin(5)
-        ),
-        resourceLiteral(ResourceType.ID, "action_search")
-    )
-)
-
-/**
- * Matches the method that replaces the buttons of the toolbar menu with the buttons a page
- * gets from the server. Depending on a server flag, it removes all the buttons of the menu first.
- */
-internal object ToolbarServerButtonsFingerprint : Fingerprint(
-    returnType = "V",
-    // 9.47+ has a second parameter with the list of the buttons.
-    filters = listOf(
-        methodCall(smali = "Ljava/util/List;->isEmpty()Z"),
-        methodCall(smali = "Landroid/view/Menu;->clear()V"),
-        methodCall(
-            name = "forEach",
-            location = MatchAfterWithin(10)
-        )
-    )
-)
-
-/**
  * Matches the onMeasure method of the watch-while layout, which gives the view the pages are in
  * its height, the height of the layout without the height of the navigation bar.
  * The height is the third argument of the first static call that takes a view and two sizes
