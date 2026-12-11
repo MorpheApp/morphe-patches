@@ -516,10 +516,12 @@ public final class PageAmbientColors {
     /**
      * @return If the page shown glows below a transparent top bar, as the app has it.
      *         The search pages and the 'You' tab keep the top bar of the theme, which hides
-     *         YouTube's own glow of the 'You' tab.
+     *         YouTube's own glow of the 'You' tab. A channel keeps it too: its transparent top
+     *         bar and tabs bar show the page under them while it slides in and out, and its bars
+     *         of the theme are drawn with the glow.
      */
     public static boolean hasTransparentTopBar() {
-        return ENABLED && !feedTabLeft && (shownPage == Page.FEED || shownPage == Page.CHANNEL);
+        return ENABLED && !feedTabLeft && shownPage == Page.FEED;
     }
 
     /**
