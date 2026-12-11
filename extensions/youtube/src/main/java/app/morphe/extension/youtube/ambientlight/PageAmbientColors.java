@@ -517,6 +517,12 @@ public final class PageAmbientColors {
      */
     public static void setBrowsePage(NavigationBar.BrowsePage fragment, @Nullable String browseId) {
         if (!ENABLED) return;
+        if (fragment != currentFragmentRef.get()) {
+            // A page hidden below another one, as the home feed below the search page,
+            // is given its browse id again when the app returns from the background.
+            View view = viewOf(fragment);
+            if (view != null && view.getVisibility() != View.VISIBLE) return;
+        }
         showPage(fragment, pageOf(browseId));
     }
 
