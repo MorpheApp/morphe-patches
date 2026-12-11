@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">Zawsze odtwarzaj wersję utworu</string>
   <string name="morphe_music_auto_song_version_summary">Zastępuje w kolejce oficjalne teledyski odpowiadającymi im utworami. Wymaga włączenia w ustawieniach aplikacji opcji \"Nie odtwarzaj teledysków\". Utwory bez dokładnego odpowiednika pozostają bez zmian</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Pobieraj teledyski, podcasty lub utwory za pomocą zewnętrznych aplikacji do pobierania</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Użyj zewnętrznej aplikacji dla opcji \"Pobierz\" w menu</string>
   <string name="morphe_external_downloader_menu_summary">Opcja \"Pobierz\" w menu otwiera zamiast tego zewnętrzną aplikację do pobierania</string>
@@ -144,6 +143,13 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_notification_channel">Eksport pobranych plików</string>
   <string name="morphe_export_download_saved">Pobrany plik wyeksportowano do: %s</string>
   <string name="morphe_export_download_failed">Nie udało się wyeksportować pobranego pliku</string>
+  <string name="morphe_export_video_download_load_failed">Nie udało się wczytać formatów pobierania</string>
+  <string name="morphe_export_video_download_in_progress">Pobieranie już trwa</string>
+  <string name="morphe_export_video_download_started">Pobieranie</string>
+  <string name="morphe_export_video_download_progress">Pobieranie: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Anulowano pobieranie</string>
+  <string name="morphe_export_video_download_failed">Nie udało się pobrać</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Albumów i playlist nie można eksportować do dokumentów. Zamiast tego pobierz każdy utwór osobno</string>
   <string name="morphe_export_download_all_flyout_title">Eksportuj wszystko na urządzenie</string>
   <string name="morphe_export_download_all_started">Eksportowanie wszystkich pobranych plików</string>
   <string name="morphe_export_download_all_title">Wszystkie pobrane</string>
@@ -390,8 +396,15 @@ Wstrzymanie przenikania, aby obejrzeć teledysk, może skutkować czarnym ekrane
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">Ukryj menu \"Wyświetl informacje o autorach utworu\"</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">Listy przebojów</string>
+  <string name="morphe_change_start_page_entry_device_files">Pliki na urządzeniu</string>
+  <string name="morphe_change_start_page_entry_downloads">Pobrane</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Odcinki na później</string>
   <string name="morphe_change_start_page_entry_liked_music">Muzyka, która Ci się podoba</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Nastroje i gatunki</string>
+  <string name="morphe_change_start_page_entry_new_releases">Nowości</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Nowości (albumy)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">Nowości (teledyski)</string>
+  <string name="morphe_change_start_page_entry_uploads">Przesłane</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Wymuś orientację pionową</string>
   <string name="morphe_music_force_portrait_orientation_summary">Utrzymuje aplikację w orientacji pionowej po obróceniu urządzenia</string>
@@ -614,7 +627,11 @@ Aby zapewnić ciągłość synchronizacji podczas odtwarzania w tle, upewnij si�
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Szklane przyciski akcji</string>
   <string name="morphe_music_glass_action_buttons_summary">Wyświetla przyciski akcji odtwarzacza, takie jak polubienie i udostępnienie, w szklanym stylu, aby pozostały czytelne na tle animowanej okładki</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Wyświetla zapętlony film Canvas jako tło odtwarzacza. Używa Twojego tokenu Spotify, tego samego co teksty utworów ze Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Okładki Apple Music&lt;/b&gt;&lt;br&gt;Wyświetla animowaną okładkę albumu zamiast standardowej okładki w odtwarzaczu.&lt;br&gt;&lt;br&gt;&lt;b&gt;Klipy filmowe Yandex Music&lt;/b&gt;&lt;br&gt;Wyświetla zapętlony klip filmowy jako tło odtwarzacza. Konto nie jest wymagane, ale usługa Yandex Music nie jest dostępna we wszystkich krajach.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferowana okładka&lt;/b&gt;&lt;br&gt;Jeśli włączono więcej niż jedną opcję, używana jest preferowana okładka, gdy utwór ją posiada. Animowana okładka nie jest wyświetlana, gdy odtwarzacz odtwarza film.&lt;br&gt;&lt;br&gt;&lt;b&gt;Szklane przyciski akcji&lt;/b&gt;&lt;br&gt;Wyświetla przyciski akcji odtwarzacza, takie jak polubienie i udostępnienie, jako szklane kapsułki. Działa z animowaną okładką lub bez niej.&lt;br&gt;&lt;br&gt;&lt;b&gt;Zastrzeżenie&lt;/b&gt;&lt;br&gt;Spotify Canvas korzysta z nieoficjalnego API Spotify z Twoim kontem Spotify. Używaj ostrożnie.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">Odtwarzacz pełnoekranowy</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Wyświetla wszystkie animowane okładki jako tło odtwarzacza i ukrywa przyciski sterowania po 5 sekundach lub po dotknięciu okładki</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">Ukryj pasek stanu w odtwarzaczu pełnoekranowym</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">Ukrywa pasek stanu, gdy przyciski sterowania odtwarzacza są ukryte</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Wyświetla zapętlony film Canvas jako tło odtwarzacza. Używa Twojego tokenu Spotify, tego samego co teksty utworów ze Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Okładki Apple Music&lt;/b&gt;&lt;br&gt;Wyświetla animowaną okładkę albumu zamiast standardowej okładki w odtwarzaczu.&lt;br&gt;&lt;br&gt;&lt;b&gt;Klipy filmowe Yandex Music&lt;/b&gt;&lt;br&gt;Wyświetla zapętlony klip filmowy jako tło odtwarzacza. Konto nie jest wymagane, ale usługa Yandex Music nie jest dostępna we wszystkich krajach.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferowana okładka&lt;/b&gt;&lt;br&gt;Jeśli włączono więcej niż jedną opcję, używana jest preferowana okładka, gdy utwór ją posiada. Animowana okładka nie jest wyświetlana, gdy odtwarzacz odtwarza film.&lt;br&gt;&lt;br&gt;&lt;b&gt;Odtwarzacz pełnoekranowy&lt;/b&gt;&lt;br&gt;Wyświetla animowane okładki ze wszystkich źródeł jako tło odtwarzacza. Przyciski sterowania są ukrywane po 5 sekundach lub po dotknięciu okładki, a pasek pokazuje utwór, zsynchronizowany tekst i postęp. Dotknij, aby ponownie pokazać sterowanie, lub dotknij tekstu utworu, aby go otworzyć.&lt;br&gt;&lt;br&gt;&lt;b&gt;Szklane przyciski akcji&lt;/b&gt;&lt;br&gt;Wyświetla przyciski akcji odtwarzacza, takie jak polubienie i udostępnienie, jako szklane kapsułki. Działa z animowaną okładką lub bez niej.&lt;br&gt;&lt;br&gt;&lt;b&gt;Zastrzeżenie&lt;/b&gt;&lt;br&gt;Spotify Canvas korzysta z nieoficjalnego API Spotify z Twoim kontem Spotify. Używaj ostrożnie.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Tekst utworu nie jest dostępny dla tego pliku z urządzenia</string>
   <string name="morphe_music_lyrics_enabled_title">Używaj zewnętrznych tekstów</string>
@@ -935,11 +952,13 @@ Wymagane ciasteczka: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Animuj dynamiczne tło</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Porusza tłem podczas odtwarzania i pulsuje nim w rytm muzyki, jeśli YouTube Music ma uprawnienia do mikrofonu. Wyłącz, aby uzyskać statyczne tło zużywające mniej baterii</string>
   <string name="morphe_music_lyrics_panel_bg_title">Tło tekstu utworu</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">Skonfiguruj domyślne tło, dynamiczne tło, okładkę albumu, jednolity kolor lub zdjęcie</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Skonfiguruj domyślne tło, dynamiczne tło, okładkę albumu, jednolity kolor, zdjęcie lub animowaną grafikę</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">Styl tła</string>
   <string name="morphe_music_lyrics_panel_bg_default">Domyślne (tło aplikacji)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">Dynamiczne</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Animowane okładki</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">Używa zwykłego domyślnego tła YouTube Music bez dynamicznego tła ani własnych nakładek</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Odtwarza animowaną okładkę utworu, jeśli animowana okładka jest włączona i utwór ją posiada. W przeciwnym razie używa dynamicznego tła</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Używa okładki bieżącego utworu z ciemną nakładką poprawiającą czytelność pod tekstem</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Kolor tła</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Własne zdjęcie</string>
@@ -969,6 +988,7 @@ Wymagane ciasteczka: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_text_color_preset_7">Czarny</string>
   <string name="morphe_music_lyrics_duet_palette">Edytuj kolory duetu</string>
   <string name="morphe_music_lyrics_duet_colors_title">Kolory wokali w duetach</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Dotknij agenta, aby zmienić kolory predefiniowane. Przytrzymaj, aby ustawić własny kolor</string>
   <string name="morphe_music_lyrics_preview_line_active">Bieżący wers tekstu</string>
   <string name="morphe_music_lyrics_preview_line_translation">Przetłumaczony lub dodatkowy wers</string>
   <string name="morphe_music_lyrics_preview_line_next">Następny wers tekstu</string>
@@ -1018,7 +1038,7 @@ Dotyczy obu limitów. Przy wartości 1.75 cztery znaki pełnej szerokości licz�
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Przesuwa moment wyświetlenia kolejnego wersu w miniodtwarzaczu i MediaSession. Użyj wartości ujemnej, jeśli wersy pojawiają się za późno, np. na ekranie blokady</string>
   <string name="morphe_settings_music_lyrics_metadata_title">Filtry</string>
   <string name="morphe_music_lyrics_embedding_filter_title">Użyj filtra podobieństwa LiteRT-LM</string>
-  <string name="morphe_music_lyrics_embedding_filter_summary">Usuwa również wersy i dekoracje tytułu pasujące do zapisanych filtrów, korzystając z pobranego modelu osadzeń na urządzeniu. Wyłącznie nazwy własne i stop-słowa chronią tekst. Wymaga modelu wyszukiwania AI; nie można go włączyć do momentu pobrania.</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">Usuwa również wersy i ozdobniki tytułów pasujące do zapisanych filtrów za pomocą pobranego modelu osadzania na urządzeniu. Nazwy własne i ignorowane słowa tylko chronią tekst. Wymaga modelu wyszukiwania AI, nie można włączyć przed jego pobraniem</string>
   <string name="morphe_music_lyrics_custom_regex_title">Wyrażenie regularne dla metadanych</string>
   <string name="morphe_music_lyrics_custom_regex_summary">Wyrażenie regularne stosowane do tytułów, wykonawców i albumów przed wyszukaniem tekstu oraz podczas oceniania zgodności dwóch tytułów. Pozostaw puste, aby wyłączyć obie funkcje. Domyślne ustawienie usuwa powszechne zbędne elementy, takie jak \"Official Video\", \"Remaster\", \"【插曲】\" i \"- Topic\"</string>
   <string name="morphe_music_lyrics_text_filter_title">Wyrażenie regularne filtra tekstu</string>
@@ -1122,7 +1142,7 @@ Teksty pochodzą z zewnętrznych usług, które nie są powiązane z Morphe, prz
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Bazowy adres musi zaczynać się od http:// lub https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Ustawienia są niekompletne lub zostały odrzucone przez dostawcę</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">Sprawdzanie połączenia…</string>
-  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Gemini Nano nie jest zainstalowane lub niedostępne na tym urządzeniu</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Gemini Nano nie jest zainstalowane lub nie jest dostępne na tym urządzeniu</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: Połączono! (%2$s)</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">Błąd połączenia: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">Testuj połączenie</string>

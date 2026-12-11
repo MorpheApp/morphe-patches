@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">Reproduir sempre la versió de la cançó</string>
   <string name="morphe_music_auto_song_version_summary">Substitueix els vídeos musicals oficials a la cua per la cançó corresponent. Requereix que l\'ajust de l\'app \'No reproduir vídeos musicals\' estigui activat. Les cançons sense una coincidència exacta es deixen sense canvis</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Descarrega vídeos musicals, podcasts o cançons amb aplicacions de descàrrega de tercers</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Utilitza un descarregador extern per al menú de Descàrrega</string>
   <string name="morphe_external_downloader_menu_summary">L\'opció de Descàrrega dels menus obre el teu descarregador extern en el seu lloc</string>
@@ -144,6 +143,13 @@ Carpeta d'exportació: %s"</string>
   <string name="morphe_export_download_notification_channel">Exportacions de descàrregues</string>
   <string name="morphe_export_download_saved">Descàrrega exportada a %s</string>
   <string name="morphe_export_download_failed">No s\'ha pogut exportar la descàrrega</string>
+  <string name="morphe_export_video_download_load_failed">No s\'han pogut carregar els formats de descàrrega</string>
+  <string name="morphe_export_video_download_in_progress">Ja s\'està descarregant</string>
+  <string name="morphe_export_video_download_started">Descarregant</string>
+  <string name="morphe_export_video_download_progress">Descarregant: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Descàrrega cancel·lada</string>
+  <string name="morphe_export_video_download_failed">No s\'ha pogut descarregar</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Els àlbums i les llistes de reproducció no es poden exportar a documents. Descarregue cada cançó per separat</string>
   <string name="morphe_export_download_all_flyout_title">Exportar-ho tot al dispositiu</string>
   <string name="morphe_export_download_all_started">Exportant totes les descàrregues</string>
   <string name="morphe_export_download_all_title">Totes les descàrregues</string>
@@ -390,8 +396,15 @@ Pausar el crossfade per veure un vídeo musical pot deixar alguns vídeos en neg
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">Ocultar el menú \"Veure crèdits de la cançó\"</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">Llistes d\'èxits</string>
+  <string name="morphe_change_start_page_entry_device_files">Fitxers del dispositiu</string>
+  <string name="morphe_change_start_page_entry_downloads">Descàrregues</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Episodis per a més tard</string>
   <string name="morphe_change_start_page_entry_liked_music">Música agradada</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Estats d\'ànim i gèneres</string>
+  <string name="morphe_change_start_page_entry_new_releases">Noves publicacions</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Noves publicacions (àlbums)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">Noves publicacions (vídeos)</string>
+  <string name="morphe_change_start_page_entry_uploads">Pujades</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Forçar l\'orientació vertical</string>
   <string name="morphe_music_force_portrait_orientation_summary">Manté l\'aplicació en orientació vertical quan es gira el dispositiu</string>
@@ -614,7 +627,11 @@ La base de dades està llicenciada sota la llicència ODC Open Database License 
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Botons d\'acció de vidre</string>
   <string name="morphe_music_glass_action_buttons_summary">Mostra els botons d\'acció del reproductor, com ara \"m\'agrada\" i compartir, amb un estil de vidre, perquè siguin llegibles sobre l\'art animat</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Mostra el vídeo Canvas en bucle com a fons del reproductor. Utilitza el teu token de Spotify, el mateix que les lletres de Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Art d\'Apple Music&lt;/b&gt;&lt;br&gt;Mostra l\'art de l\'àlbum animat sobre l\'art del reproductor.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vídeos curts de Yandex Music&lt;/b&gt;&lt;br&gt;Mostra el vídeo curt en bucle com a fons del reproductor. No cal compte, però Yandex Music no està disponible a tots els països.&lt;br&gt;&lt;br&gt;&lt;b&gt;Art preferit&lt;/b&gt;&lt;br&gt;Si n\'hi ha més d\'un activat, s\'utilitza l\'art preferit quan la cançó el té. L\'art animat no es mostra mentre el reproductor mostra un vídeo.&lt;br&gt;&lt;br&gt;&lt;b&gt;Botons d\'acció de vidre&lt;/b&gt;&lt;br&gt;Dibuixa els botons d\'acció del reproductor, com ara \"m\'agrada\" i compartir, com a càpsules de vidre. Funciona amb o sense art animat.&lt;br&gt;&lt;br&gt;&lt;b&gt;Descargo de responsabilitat&lt;/b&gt;&lt;br&gt;Spotify Canvas utilitza una API de Spotify no oficial amb el teu compte de Spotify. Utilitza\'l amb precaució.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">Reproductor a pantalla completa</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Mostra totes les portades animades com a fons del reproductor, i amaga els controls del reproductor després de 5 segons o quan es toca la portada</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">Amagar la barra d\'estat al reproductor a pantalla completa</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">Amaga la barra d\'estat mentre els controls del reproductor estan ocults</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Mostra el vídeo Canvas en bucle com a fons del reproductor. Utilitza el teu token de Spotify, el mateix que les lletres de Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Artwork d\'Apple Music&lt;/b&gt;&lt;br&gt;Mostra l\'artwork animat de l\'àlbum sobre l\'artwork del reproductor.&lt;br&gt;&lt;br&gt;&lt;b&gt;Video shots de Yandex Music&lt;/b&gt;&lt;br&gt;Mostra el vídeo curt en bucle com a fons del reproductor. No cal tenir compte, però Yandex Music no està disponible a tots els països.&lt;br&gt;&lt;br&gt;&lt;b&gt;Artwork preferit&lt;/b&gt;&lt;br&gt;Si n\'hi ha més d\'un activat, s\'utilitza l\'artwork preferit quan la cançó en tingui. L\'artwork animat no es mostra mentre el reproductor mostra un vídeo.&lt;br&gt;&lt;br&gt;&lt;b&gt;Reproductor a pantalla sencera&lt;/b&gt;&lt;br&gt;Mostra l\'artwork animat de totes les fonts com a fons del reproductor. Els controls del reproductor s\'oculten després de 5 segons, o quan es toca l\'artwork, i una barra mostra la cançó, les lletres en viu i el progrés. Toca per mostrar els controls novament, o toca les lletres per obrir-les.&lt;br&gt;&lt;br&gt;&lt;b&gt;Botons d\'acció de vidre&lt;/b&gt;&lt;br&gt;Dibuixa els botons d\'acció del reproductor, com ara \"m\'agrada\" i \"comparteix\", com a càpsules de vidre. Funciona amb o sense artwork animat.&lt;br&gt;&lt;br&gt;&lt;b&gt;Avís legal&lt;/b&gt;&lt;br&gt;Spotify Canvas utilitza una API de Spotify no oficial amb el teu compte de Spotify. Utilitza\'l amb precaució.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">La lletra no està disponible per a aquest arxiu del dispositiu.</string>
   <string name="morphe_music_lyrics_enabled_title">Utilitzar lletres de tercers</string>
@@ -935,11 +952,13 @@ Cookies requerides: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Animar el fons dinàmic</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Mou el fons mentre es reprodueix, i fes-lo pulsar amb la música si YouTube Music té el permís del micròfon. Desactiva\'ho per tenir un fons estàtic que consumeixi menys bateria</string>
   <string name="morphe_music_lyrics_panel_bg_title">Fons de la lletra</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">Configureu el fons per defecte, el fons dinàmic, la portada de l\'àlbum, un color sòlid o una foto</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Configureu el fons predeterminat, el fons dinàmic, la portada de l\'àlbum, un color sòlid, una foto o una obra artística animada</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">Estil del fons</string>
   <string name="morphe_music_lyrics_panel_bg_default">Per defecte (fons de l\'aplicació)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">Dinàmic</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Obra artística animada</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">Utilitza el fons per defecte simple de YouTube Music sense fons dinàmic ni capes personalitzades</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Reprodueix l\'art animat de la cançó, si l\'Art animat està activat i la cançó en té un. Si no, utilitza el fons dinàmic</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Utilitza la portada de l\'àlbum de la pista activa amb una capa fosca de llegibilitat darrere de la lletra</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Color del fons</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Foto personalitzada</string>
@@ -969,6 +988,7 @@ Cookies requerides: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_text_color_preset_7">Negre</string>
   <string name="morphe_music_lyrics_duet_palette">Edita els colors del duet</string>
   <string name="morphe_music_lyrics_duet_colors_title">Colors de veus de duet</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Toca un agent per canviar els colors predefinits. Manté premut per establir un color personalitzat</string>
   <string name="morphe_music_lyrics_preview_line_active">Línia de lletra actual</string>
   <string name="morphe_music_lyrics_preview_line_translation">Línia traduïda o secundària</string>
   <string name="morphe_music_lyrics_preview_line_next">Pròxima línia de lletra</string>

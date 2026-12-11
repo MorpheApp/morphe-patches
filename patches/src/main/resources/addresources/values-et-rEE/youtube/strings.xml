@@ -144,7 +144,6 @@ Et see töötaks ka taustal esituse ajal, määrake YouTube'i akukasutus seadeks
   <string name="morphe_disable_chapter_skip_double_tap_summary">Keelab kahe sõrmega topeltpuudutuse žesti, mis hüppab peatükkide vahel ja mida võib kogemata ühe sõrmega käivitada</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Laadige alla videoid, podcaste või lugusid kolmandate osapoolte allalaadimisrakendustega</string>
   <string name="morphe_download_force_4k_summary">Pakub 1440p ja 4K allalaadimist, isegi kui YouTube otsustab, et see seade ei saa neid esitada</string>
   <string name="morphe_download_audio_language_title">Eelistatud allalaaditava heli keel</string>
   <string name="morphe_download_audio_language_summary">Selles keeles helirajata videote puhul säilitatakse vaikimisi helirada</string>
@@ -152,6 +151,13 @@ Et see töötaks ka taustal esituse ajal, määrake YouTube'i akukasutus seadeks
   <string name="morphe_download_audio_language_entry_default">Vaikimisi heliraja</string>
   <string name="morphe_download_quality_about_title">1080p pole saadaval</string>
   <string name="morphe_download_quality_about_summary">Kui rakenduse sisesed allalaadimised ei paku 1080p lahutust, lülitage Täpsemate seadete alt sisse \"Imiteeri seadme mõõtmeid\"</string>
+  <string name="morphe_export_video_download_load_failed">Videoformaatide laadimine ebaõnnestus</string>
+  <string name="morphe_export_video_download_in_progress">Videot laaditakse juba alla</string>
+  <string name="morphe_export_video_download_started">Video allalaadimine</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Playliste ei saa eksportida dokumentideks. Laadige selle asemel iga video eraldi alla</string>
+  <string name="morphe_export_video_download_progress">Video allalaadimine: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Allalaadimine katkestatud</string>
+  <string name="morphe_export_video_download_failed">Video allalaadimine ebaõnnestus</string>
   <string name="morphe_export_download_failed">Video eksportimine ebaõnnestus</string>
   <string name="morphe_export_download_folder_title">Salvestatud videote eksportimine</string>
   <string name="morphe_export_download_folder_summary">"Eksportige rakenduses salvestatud videod oma seadme mällu, kasutades rakendusesse integreeritud allalaadimiste menüüd. Ekspordikausta muutmiseks puudutage siia
@@ -471,6 +477,10 @@ Info: Ei pruugi töötada otseülekannetele"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Keela täpse liigutamine</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Keelab täpse otsingurežiimi, mis aktiveerub otsimisriba esiletoomisel</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Liiguta pookile, et vaadata eelvaadet</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Hoidke lühitalt all feedi videopookil ja lohistage küljele, et vaadata videost eelvaadet ja avada see valitud ajakohal. Tühistamiseks lohistage pookist välja üles või all</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Lase lahti, et tühistada</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Luba libistamine otsingu jaoks</string>
   <string name="morphe_slide_to_seek_summary">Vajuta ja hoia videot, et kerida, selle asemel et esitada seda kahekordse kiirusega</string>
@@ -1034,6 +1044,8 @@ Videoid küsitakse räsitud video ID lühikese prefiksi abil, et server ei saaks
   <string name="morphe_dearrow_titles_search_title">Otsingutulemused</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Tellimused</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Kuva mitte-hägusetatud põialtähjed</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">Asendab ka põialtähjed, mille YouTube hägustab kui tundlik sisu, et need ei oleks hägustatud</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">Kuva DeArrow-nupp</string>
   <string name="morphe_dearrow_vote_button_summary">Lisab videopleieri ülaossa nupu, mille abil saab DeArrow pealkirjade ja pisipiltide poolt hääletada või esitada uusi</string>
@@ -1097,6 +1109,9 @@ Muudatused hõlmavad:
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Kuva vaatamiste arv miniatuurpiltedel</string>
   <string name="morphe_feed_view_count_summary">Vooguvideote vaatamiste arv kuvatakse nende miniatuurpilte vasakus alumises nurgas, mitte pealkirja all. Mõne video puhul, näiteks riiulitel, ei pruugida vaatamiste arvu kuvatada</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Klaasjased minipildi märgid</string>
+  <string name="morphe_feed_glass_badges_summary">Feed\'i videote minipiltide märgid, näiteks kestus, vaatamiskordade arv, meeldiste arv ja nupp \"Vaata hiljem\", on kujundatud kui matte klaasid. Järequires Android 12 või uuem</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Järjekorras pole midagi</string>
   <string name="morphe_local_queue_empty_hint">Kasutage funktsiooni \"Esita järgmisena\" mõnel või teisel videol</string>
@@ -1926,11 +1941,14 @@ Menüü \"Audio Track\" kuvamiseks muutke \"Videovoogude imiteerimine\" suvalise
   <string name="morphe_change_start_page_entry_music">Muusika</string>
   <string name="morphe_change_start_page_entry_news">Uutised</string>
   <string name="morphe_change_start_page_entry_notifications">Teavitused</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Premium-liikme keskus</string>
+  <string name="morphe_change_start_page_entry_purchases">Ostud</string>
   <string name="morphe_change_start_page_entry_shopping">Ostlemine</string>
   <string name="morphe_change_start_page_entry_sports">Sport</string>
   <string name="morphe_change_start_page_entry_trending">Trendis</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Virtuaalne reaalsus</string>
   <string name="morphe_change_start_page_entry_your_clips">Sinu klipid</string>
+  <string name="morphe_change_start_page_entry_your_videos">Sinu videod</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Paranda staatusriba asukoha, et see ei kataks ülaribasid</string>
   <string name="morphe_fix_status_bar_layout_summary">Hoiab olekuriba paigutuse ühtsena, et see ei kataks ülemisi ribasid ega jätaks pleier kohale tühja ruumi. Lülita see välja, kui rakenduses esineb tõrkeid või kui ülemised ribad kuvatakse valesti.</string>

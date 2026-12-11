@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">快照動態快遞滾動</string>
   <string name="morphe_snap_feed_scroll_summary_on">每次快速撥動都會滑動到下一個或上一個貼文的頂部。慢速拖曳則照常滾動</string>
   <string name="morphe_snap_feed_scroll_summary_off">快速撥動可自由滾動動態</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">圓角貼文卡片</string>
+  <string name="morphe_feed_cards_summary_on">動態貼文將顯示為帶有周圍間距的圓角卡片</string>
+  <string name="morphe_feed_cards_summary_off">動態貼文將顯示為帶有分隔線的扁平清單</string>
+  <string name="morphe_feed_cards_ai_hint">將動態貼文從帶有分隔線的扁平清單變更為獨立的圓角卡片</string>
+  <string name="morphe_feed_cards_corner_title">角落圓角程度</string>
+  <string name="morphe_feed_cards_corner_summary">卡片角落的圓角程度。0 表示方形卡片</string>
+  <string name="morphe_feed_cards_spacing_title">卡片間距</string>
+  <string name="morphe_feed_cards_spacing_summary">每張卡片周圍的間距</string>
+  <string name="morphe_feed_cards_stacked_title">疊加卡片</string>
+  <string name="morphe_feed_cards_stacked_summary_on">在主頁 feed 中，接下來的貼文會像一疊帶有柔和陰影的卡片一樣堆疊在底部欄上方</string>
+  <string name="morphe_feed_cards_stacked_summary_off">接下來的貼文將以一般列表形式捲入</string>
+  <string name="morphe_feed_cards_stack_count_title">堆疊中的卡片數量</string>
+  <string name="morphe_feed_cards_stack_count_summary">堆疊在底部欄上方的接下來貼文數量</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">堆疊變暗</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">堆疊中的卡片淡入背景的程度。設定為 0 即關閉</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">堆疊模糊</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">堆疊中模糊卡片的數量。0 為關閉</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">高品質頭像</string>
   <string name="morphe_high_quality_avatars_summary">以全解析度顯示使用者頭像</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">正規表達式</string>
   <string name="morphe_keyword_filters_empty">沒有關鍵字篩選</string>
   <string name="morphe_keyword_filters_invalid">無效的正規表達式：%s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit 篩選器</string>
+  <string name="morphe_subreddit_filters_summary">隱藏名稱符合正規表達式的 subreddit 的動態消息貼文。比對時不區分大小寫。貼文在 subreddit 內部不會被隱藏</string>
+  <string name="morphe_subreddit_filters_hint">正規表達式</string>
+  <string name="morphe_subreddit_filters_empty">沒有 subreddit 篩選器</string>
+  <string name="morphe_subreddit_filters_invalid">無效的正規表達式：%s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">動態消息媒體最大高度</string>
   <string name="morphe_feed_media_max_height_summary">動態消息中圖片、影片和圖庫的最大高度，以寬度的倍數表示。超過此高度的媒體會被裁切。1.33 是 Reddit 的預設值</string>

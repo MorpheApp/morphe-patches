@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Лентаны snap-скроллинг</string>
   <string name="morphe_snap_feed_scroll_summary_on">Әрбір жылдам сырғыту келесі немесе алдыңғы жазбаның жоғарғы жағына ауысады. Баяу сырғыту әдеттегідей жұмыс істейді</string>
   <string name="morphe_snap_feed_scroll_summary_off">Жылдам сырғыту лентаны еркін айналдырады</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Дөңгелектетілген жазба карточкалары</string>
+  <string name="morphe_feed_cards_summary_on">Лента жазбалары айналасында бос орын бар дөңгелектетілген карточкалар ретінде көрсетіледі</string>
+  <string name="morphe_feed_cards_summary_off">Лента жазбалары бөлуші сызықтары бар жазық тізім ретінде көрсетіледі</string>
+  <string name="morphe_feed_cards_ai_hint">Лента жазбаларын бөлуші сызықтары бар жазық тізімнің орнына жеке дөңгелектетілген карточкаларға айналдырыңыз</string>
+  <string name="morphe_feed_cards_corner_title">Бұрыштардың дөңгелектігі</string>
+  <string name="morphe_feed_cards_corner_summary">Карточка бұрыштарының қаншалықты дөңгелек екендігі. 0 мәні төртбұрышты карточкаларды береді</string>
+  <string name="morphe_feed_cards_spacing_title">Карточкалар арасындағы қашықтық</string>
+  <string name="morphe_feed_cards_spacing_summary">Әр карточканың айналасындағы бос орын</string>
+  <string name="morphe_feed_cards_stacked_title">Жиналған карточкалар</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Басты беттегі ленталарда келесі жазбалар төменгі панельдің үстінде жұмсақ көлеңкелері бар карточкалар жинағы ретінде жиналады</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Келесі жазбалар әдеттегі тізім ретінде жылжиды</string>
+  <string name="morphe_feed_cards_stack_count_title">Жинақтағы карточкалар саны</string>
+  <string name="morphe_feed_cards_stack_count_summary">Төменгі панельдің үстінде қанша келесі жазба жиналатыны</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Жинақты күңгіртету</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Жинақтағы карточкалардың фонға қаншалықты сіңіп кететіні. 0 мәні оны өшіреді</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Стек бұлыңғыртылығы</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Стектегі карталардың қаншалықты бұлыңғырт болатыны. 0 мәні оны өшіреді</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Жоғары сапалы аватарлар</string>
   <string name="morphe_high_quality_avatars_summary">Пайдаланушы аватарларын толық разрешениеде көрсетеді</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Тұрақты өрнек</string>
   <string name="morphe_keyword_filters_empty">Кілт сөздер сүзгілері жоқ</string>
   <string name="morphe_keyword_filters_invalid">Жарамсыз тұрақты өрнек: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit сүзгілері</string>
+  <string name="morphe_subreddit_filters_summary">Атауы тұрақты өрнекке сәйкес келетін subreddit-терден лента жазбаларын жасырыңыз. Сәйкестік регистрге қарамай анықталады. Жазбалар subreddit-тің ішінде жасырылмайды</string>
+  <string name="morphe_subreddit_filters_hint">Тұрақты өрнек</string>
+  <string name="morphe_subreddit_filters_empty">Subreddit сүзгілері жоқ</string>
+  <string name="morphe_subreddit_filters_invalid">Жарамсыз тұрақты өрнек: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Лента медиафайлдарының максималды биіктігі</string>
   <string name="morphe_feed_media_max_height_summary">Лентадағы кескіндердің, бейнелердің және галереялардың енінің еселігі ретіндегі максималды биіктігі. Биік медиафайлдар қиылады. 1.33 — Reddit-тің әдепкі мәні</string>

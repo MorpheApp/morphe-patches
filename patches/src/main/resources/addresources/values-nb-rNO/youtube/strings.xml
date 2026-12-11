@@ -144,7 +144,6 @@ For at dette skal fungere under avspilling i bakgrunnen, må batteribruken for Y
   <string name="morphe_disable_chapter_skip_double_tap_summary">Deaktiverer kapittelhopping med tofinger-dobbeltrykk, som kan utløses ved et uhell med én finger</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Last ned videoer, podkaster eller sanger med nedlastingsapper fra tredjeparter</string>
   <string name="morphe_download_force_4k_summary">Tilbyr 1440p og 4K-nedlastinger selv om YouTube avgjør at denne enheten ikke kan spille dem av</string>
   <string name="morphe_download_audio_language_title">Foretrukket språk for nedlasting av lyd</string>
   <string name="morphe_download_audio_language_summary">Videoer uten lydspor på dette språket lagrer standardsporet</string>
@@ -152,6 +151,13 @@ For at dette skal fungere under avspilling i bakgrunnen, må batteribruken for Y
   <string name="morphe_download_audio_language_entry_default">Standardlydspor</string>
   <string name="morphe_download_quality_about_title">1080p er ikke tilgjengelig</string>
   <string name="morphe_download_quality_about_summary">Hvis nedlastinger i appen ikke tilbyr 1080p, slå på \"Simuler enhetsdimensjoner\" i Avanserte innstillinger</string>
+  <string name="morphe_export_video_download_load_failed">Kunne ikke laste videoformater</string>
+  <string name="morphe_export_video_download_in_progress">Videoen lastes allerede ned</string>
+  <string name="morphe_export_video_download_started">Laster ned video</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Spillelister kan ikke eksporteres til dokumenter. Last ned hver video i stedet</string>
+  <string name="morphe_export_video_download_progress">Laster ned video: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Nedlasting avbrutt</string>
+  <string name="morphe_export_video_download_failed">Kunne ikke laste ned videoen</string>
   <string name="morphe_export_download_failed">Kunne ikke eksportere videoen</string>
   <string name="morphe_export_download_folder_title">Eksporter lagrede videoer</string>
   <string name="morphe_export_download_folder_summary">"Eksporter videoer lagret i appen til enhetens lagring ved hjelp av flyout-menyen for nedlastinger i appen. Trykk her for å endre eksportmappen
@@ -471,6 +477,10 @@ Info: Fungerer kanskje ikke på direktesendinger"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Deaktiver presis søking med gest</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Deaktiverer den presise søkemodusen som aktiveres når du drar opp søkefeltet</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Sveip over miniatyrbilder for å få forhåndsvisning</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Hold kort på et miniatyrbilde i feeden og dra sidelengs for å få forhåndsvisning av videoen og åpne den på det valgte tidspunktet. Sveip opp eller ned utenfor miniatyrbildet for å avbryte</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Slipp for å avbryte</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Aktiver glidekontroll for søk</string>
   <string name="morphe_slide_to_seek_summary">Trykk og hold på videoen for å gli og spole i stedet for å spille av i 2x hastighet</string>
@@ -1034,6 +1044,8 @@ Videoer blir forespurt med et kort prefiks av den hashet video-ID-en, så server
   <string name="morphe_dearrow_titles_search_title">Søkeresultater</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Abonnementer-fanen</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Vis uskarpede miniatyrbilder</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">Erstatter også miniatyrbilder som YouTube uskarpgjør som sensitivt innhold, slik at de ikke er uskarpe</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">Vis DeArrow-knapp</string>
   <string name="morphe_dearrow_vote_button_summary">Legger til en knapp øverst i videospilleren for å stemme på DeArrow-titler og miniatyrbilder, eller sende inn nye</string>
@@ -1097,6 +1109,9 @@ Endringer inkluderer:
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Vis visningstall på miniatyrbilder</string>
   <string name="morphe_feed_view_count_summary">Visningstall for feed-videoer vises nederst til venstre på miniatyrbildene i stedet for under tittelen. Noen videoer, for eksempel i hyller, kan ikke vise et visningstall</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Glass-merker på miniatyrbilder</string>
+  <string name="morphe_feed_glass_badges_summary">Merkene på miniatyrbildene til videoer i feeden, som varighet, visningstall, antall likerklikk og knappen \"Se senere\", tegnes som frostet glass. Krever Android 12 eller nyere</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Ingenting i kø</string>
   <string name="morphe_local_queue_empty_hint">Bruk Spill neste i kø på en hvilken som helst video</string>
@@ -1926,11 +1941,14 @@ For å vise 'Audio Track'-menyen, endre 'Forfalsk videostrømmer' til en hvilken
   <string name="morphe_change_start_page_entry_music">Musikk</string>
   <string name="morphe_change_start_page_entry_news">Nyheter</string>
   <string name="morphe_change_start_page_entry_notifications">Varsler</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Premium-medlemssenter</string>
+  <string name="morphe_change_start_page_entry_purchases">Kjøp</string>
   <string name="morphe_change_start_page_entry_shopping">Shopping</string>
   <string name="morphe_change_start_page_entry_sports">Sport</string>
   <string name="morphe_change_start_page_entry_trending">Trending</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Virtual Reality</string>
   <string name="morphe_change_start_page_entry_your_clips">Dine klipp</string>
+  <string name="morphe_change_start_page_entry_your_videos">Dine videoer</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Fiks at statuslinjen dekker toppbaren</string>
   <string name="morphe_fix_status_bar_layout_summary">Holder utseendet til statuslinjen konsistent, slik at den ikke dekker topparene og etterlater ingen tom plass over avspilleren. Skru dette av hvis appen krasjer eller topparene ser feil ut</string>

@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">स्नैप फ़ीड स्क्रॉलिंग</string>
   <string name="morphe_snap_feed_scroll_summary_on">प्रत्येक फ्लिक अगले या पिछले पोस्ट के शीर्ष तक सरकता है। धीरे से ड्रैग करने पर सामान्य रूप से स्क्रॉल होता है</string>
   <string name="morphe_snap_feed_scroll_summary_off">फ्लिक्स फ़ीड को स्वतंत्र रूप से स्क्रॉल करते हैं</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">राउंडेड पोस्ट कार्ड्स</string>
+  <string name="morphe_feed_cards_summary_on">फीड पोस्ट उनके चारों ओर जगह वाले राउंडेड कार्ड के रूप में दिखाई देते हैं</string>
+  <string name="morphe_feed_cards_summary_off">फीड पोस्ट डिवाइडर लाइनों वाली एक फ्लैट लिस्ट के रूप में दिखाई देते हैं</string>
+  <string name="morphe_feed_cards_ai_hint">फीड पोस्ट को डिवाइडर लाइनों वाली फ्लैट लिस्ट के बजाय अलग-अलग राउंडेड कार्ड में बदलें</string>
+  <string name="morphe_feed_cards_corner_title">कॉर्नर राउंडनेस</string>
+  <string name="morphe_feed_cards_corner_summary">कार्ड के कोने कितने राउंड हैं। 0 देने पर कार्ड स्क्वायर हो जाते हैं</string>
+  <string name="morphe_feed_cards_spacing_title">कार्ड स्पेसिंग</string>
+  <string name="morphe_feed_cards_spacing_summary">प्रत्येक कार्ड के चारों ओर की जगह</string>
+  <string name="morphe_feed_cards_stacked_title">स्टैक्ड कार्ड</string>
+  <string name="morphe_feed_cards_stacked_summary_on">होम फीड्स पर, आने वाले पोस्ट सॉफ्ट शैडो वाले कार्ड्स के डेक के रूप में बॉटम बार के ऊपर जमा हो जाते हैं</string>
+  <string name="morphe_feed_cards_stacked_summary_off">आने वाले पोस्ट एक सामान्य सूची के रूप में स्क्रॉल होते हैं</string>
+  <string name="morphe_feed_cards_stack_count_title">स्टैक में कार्ड</string>
+  <string name="morphe_feed_cards_stack_count_summary">बॉटम बार के ऊपर कितने आने वाले पोस्ट जमा हों</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">स्टैक डिमिंग</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">स्टैक में कार्ड बैकग्राउंड में कितने धुंधले हों। 0 इसे बंद कर देता है</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">स्टैक ब्लर</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">स्टैक में कितने कार्ड ब्लर होते हैं। 0 इसे बंद कर देता है</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">उच्च गुणवत्ता वाले अवतार</string>
   <string name="morphe_high_quality_avatars_summary">उपयोगकर्ता अवतारों को पूर्ण रिज़ॉल्यूशन में दिखाता है</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">रेगुलर एक्सप्रेशन</string>
   <string name="morphe_keyword_filters_empty">कोई कीवर्ड फ़िल्टर नहीं</string>
   <string name="morphe_keyword_filters_invalid">अमान्य रेगुलर एक्सप्रेशन: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit फ़िल्टर</string>
+  <string name="morphe_subreddit_filters_summary">उन subreddits के फ़ीड पोस्ट्स को छिपाएं जिनका नाम रेगुलर एक्सप्रेशन से मेल खाता है। मिलान के दौरान केस को अनदेखा किया जाता है। subreddit के अंदर पोस्ट्स नहीं छिपाए जाते हैं</string>
+  <string name="morphe_subreddit_filters_hint">रेगुलर एक्सप्रेशन</string>
+  <string name="morphe_subreddit_filters_empty">कोई subreddit फ़िल्टर नहीं</string>
+  <string name="morphe_subreddit_filters_invalid">अमान्य रेगुलर एक्सप्रेशन: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">फ़ीड मीडिया की अधिकतम ऊँचाई</string>
   <string name="morphe_feed_media_max_height_summary">फ़ीड में छवियों, वीडियो और गैलरी की अधिकतम ऊँचाई, उनकी चौड़ाई के गुणक के रूप में। अधिक लंबे मीडिया को क्रॉप किया जाता है। 1.33 Reddit का डिफ़ॉल्ट है</string>

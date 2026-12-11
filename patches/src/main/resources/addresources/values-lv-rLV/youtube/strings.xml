@@ -144,7 +144,6 @@ Lai tas turpinātu darboties fona atskaņošanas laikā, YouTube akumulatora izm
   <string name="morphe_disable_chapter_skip_double_tap_summary">Atslēgt divu pirkstu dubultā pieskāriena žestu nodaļu izlaišanai, kuru var nejauši aktivizēt ar vienu pirkstu</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Lejupielādēt video, podkastus vai dziesmas, izmantojot trešo pušu lejupielādes lietotnes</string>
   <string name="morphe_download_force_4k_summary">Piedāvā 1440p un 4K lejupielādes, pat ja YouTube uzskata, ka šī ierīce tos nevar atskaņot</string>
   <string name="morphe_download_audio_language_title">Izvēlētā audio lejupielādes valoda</string>
   <string name="morphe_download_audio_language_summary">Video bez audio izsekas šajā valodā saglabā noklusināto izseku</string>
@@ -152,6 +151,13 @@ Lai tas turpinātu darboties fona atskaņošanas laikā, YouTube akumulatora izm
   <string name="morphe_download_audio_language_entry_default">Noklusinātā audio izseka</string>
   <string name="morphe_download_quality_about_title">1080p nav pieejams</string>
   <string name="morphe_download_quality_about_summary">Ja lietotnē lejupielādes nepiedāvā 1080p, iespējojiet \"Imitēt ierīces izmērus\" papildsetienos</string>
+  <string name="morphe_export_video_download_load_failed">Neizdevās ielādēt video formātus</string>
+  <string name="morphe_export_video_download_in_progress">Video jau tiek lejupielādēts</string>
+  <string name="morphe_export_video_download_started">Lejupielādē video</string>
+  <string name="morphe_export_video_download_playlist_unsupported">At 재생asrakstus nevar eksportēt dokumentos. Tā vietā lejupielādējiet katru video</string>
+  <string name="morphe_export_video_download_progress">Lejupielādē video: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Lejupielāde atcelta</string>
+  <string name="morphe_export_video_download_failed">Neizdevās lejupielādēt video</string>
   <string name="morphe_export_download_failed">Neizdevās eksportēt video</string>
   <string name="morphe_export_download_folder_title">Eksportēt saglabātos video</string>
   <string name="morphe_export_download_folder_summary">"Eksportēj lietotnē saglabātos video uz ierīces pastas izmantojot lietotnes lejupielādes izvēlni. Pieskarieties šeit, lai mainītu eksportēšanas mapi
@@ -471,6 +477,10 @@ Info: Var nedarboties tiešraidēs"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Atslēgt precīzas pārvirzīšanas žestu</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Atslēdz precīzas meklēšanas režīmu, kas aktivizējas, velkot meklēšanas joslu uz augšu</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Skrubējiet miniaturu, lai apskatītu</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Īsi aizturiet plūsmas video miniaturu un velciet sāniski, lai apskatītu video un atvērtu to izvēlētajā laikā. Lai atceltu, slīdziniet uz augšu vai lejup ārpus miniaturas</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Atlaidiet, lai atceltu</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Iespējot pārvilkšanu meklēšanai</string>
   <string name="morphe_slide_to_seek_summary">Nospiediet un turiet video, lai pārvietotu un meklētu, nevis atskaņotu ar 2x ātrumu</string>
@@ -1034,6 +1044,8 @@ Video tiek pieprasīti, izmantojot īsu hašēta video ID prefiksu, tādēļ ser
   <string name="morphe_dearrow_titles_search_title">Meklēšanas rezultāti</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Abonementu cilne</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Rādīt neatplūminātus miniaturu attēlus</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">Tārpēc aizstāj miniaturu attēlus, kurus YouTube plūminā kā sensitivu saturu, lai tie nebūtu plūmināti</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">Rādīt DeArrow pogu</string>
   <string name="morphe_dearrow_vote_button_summary">Pievieno pogu video plejera augšdaļā, lai vēlētos par DeArrow virsrakstiem un miniaturēm vai iesendātu jaunus</string>
@@ -1097,6 +1109,9 @@ Izmaiņas ietver:
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Rādīt skatījumu skaitu miniaturēs</string>
   <string name="morphe_feed_view_count_summary">Plūsmas video skatījumu skaits tiek rādīts miniatūru apakšējā kreisajā stūrī, nevis zem virsraksta. Daži video, piemēram, plauktos, var nerādīt skatījumu skaitu</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Stikla miniaturu zīmes</string>
+  <string name="morphe_feed_glass_badges_summary">Zīmes uz plūsmas video miniaturēm, piemēram, ilgums, skatījumu skaits, patīkošanas skaits un poga \"Skatīt vēlāk\", tiek attēlotas kā matēts stikls. Nepieciešams Android 12 vai jaunāka versija</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Rinda ir tukša</string>
   <string name="morphe_local_queue_empty_hint">Jebkurā video izmantojiet \"Atskaņot nākamo rindā\"</string>
@@ -1926,11 +1941,14 @@ Lai rādītu izvēlni 'Audio Track', mainiet 'Spoof video streams' uz jebkuru kl
   <string name="morphe_change_start_page_entry_music">Mūzika</string>
   <string name="morphe_change_start_page_entry_news">Ziņas</string>
   <string name="morphe_change_start_page_entry_notifications">Paziņojumi</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Premium biedra centrs</string>
+  <string name="morphe_change_start_page_entry_purchases">Pirkumi</string>
   <string name="morphe_change_start_page_entry_shopping">Iepirkšanās</string>
   <string name="morphe_change_start_page_entry_sports">Sports</string>
   <string name="morphe_change_start_page_entry_trending">Pašlaik populārs</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Virtuālā realitāte</string>
   <string name="morphe_change_start_page_entry_your_clips">Jūsu klipi</string>
+  <string name="morphe_change_start_page_entry_your_videos">Tavi video</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Labot statusa joslas pārklājumu augšējām joslām</string>
   <string name="morphe_fix_status_bar_layout_summary">Uztur statusa joslas izkārtojumu konsekventu, lai tā nepārklātu augšējās joslas un neatstātu tukšu vietu virs atskaņotāja. Izslēdziet šo iespēju, ja lietotne avarē vai augšējās joslas izskatās nepareizi</string>

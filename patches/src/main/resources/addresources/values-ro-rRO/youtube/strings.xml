@@ -144,7 +144,6 @@ Pentru a menține funcționarea în timpul redării în fundal, setați utilizar
   <string name="morphe_disable_chapter_skip_double_tap_summary">Dezactivează gestul de dublă atingere cu două degete care sare peste capitole, care poate fi declanșat accidental cu un singur deget</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Descarcă videoclipuri, podcasturi sau melodii folosind aplicații de descărcare terțe</string>
   <string name="morphe_download_force_4k_summary">Oferă descărcări 1440p și 4K chiar dacă YouTube decide că acest dispozitiv nu le poate reda</string>
   <string name="morphe_download_audio_language_title">Limba preferată pentru descărcarea audio</string>
   <string name="morphe_download_audio_language_summary">Videoclipurile fără o pistă audio în această limbă salvează pista implicită</string>
@@ -152,6 +151,13 @@ Pentru a menține funcționarea în timpul redării în fundal, setați utilizar
   <string name="morphe_download_audio_language_entry_default">Pistă audio implicită</string>
   <string name="morphe_download_quality_about_title">1080p nu este disponibil</string>
   <string name="morphe_download_quality_about_summary">Dacă descărcările din aplicație nu oferă 1080p, activați \"Simularea dimensiunilor dispozitivului\" în setările Avansate</string>
+  <string name="morphe_export_video_download_load_failed">Nu s-au putut încărca formatele video</string>
+  <string name="morphe_export_video_download_in_progress">Videoclipul se descarcă deja</string>
+  <string name="morphe_export_video_download_started">Se descarcă videoclipul</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Playlist-urile nu pot fi exportate în documente. Descărcați fiecare videoclip în parte</string>
+  <string name="morphe_export_video_download_progress">Se descarcă videoclipul: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Descărcare anulată</string>
+  <string name="morphe_export_video_download_failed">Nu s-a putut descărca videoclipul</string>
   <string name="morphe_export_download_failed">Nu s-a putut exporta videoclipul</string>
   <string name="morphe_export_download_folder_title">Exportă videoclipurile salvate</string>
   <string name="morphe_export_download_folder_summary">"Exportă videoclipurile salvate în aplicație în memoria de stocare a dispozitivului folosind meniul extensibil de descărcări din aplicație. Apasă aici pentru a schimba folderul de export
@@ -471,6 +477,10 @@ Info: S-ar putea să nu funcționeze pe transmisiuni live"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Dezactivează gestul de căutare precis</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Dezactivează modul de căutare precisă care se activează atunci când tragi de bara de căutare</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Parcurge miniaturile pentru previzualizare</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Ține apăsat scurt pe o miniatură de videoclip din feed și trage lateral pentru a previzualiza videoclipul și a-l deschide la momentul selectat. Glisează în sus sau în jos în afara miniaturii pentru a anula</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Eliberează pentru a anula</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Activează glisarea pentru a căuta</string>
   <string name="morphe_slide_to_seek_summary">Apăsați și mențineți apăsat pe video pentru a glisa și a căuta în loc de redarea la viteza de 2x</string>
@@ -1034,6 +1044,8 @@ Videoclipurile sunt solicitate printr-un prefix scurt al ID-ului video cu hash, 
   <string name="morphe_dearrow_titles_search_title">Rezultatele căutării</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Fila Abonamente</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Afișare miniaturi neestompare</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">De asemenea, înlocuiește miniaturile pe care YouTube le estompează ca fiind conținut sensibil, astfel încât acestea să nu mai fie estompate</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">Afișează butonul DeArrow</string>
   <string name="morphe_dearrow_vote_button_summary">Adaugă un buton în partea superioară a playerului video pentru a vota titlurile și miniaturile DeArrow sau pentru a trimite unele noi</string>
@@ -1097,6 +1109,9 @@ Modificările includ:
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Afișează numărul de vizualizări pe miniaturi</string>
   <string name="morphe_feed_view_count_summary">Numărul de vizualizări ale videoclipurilor din flux este afișat în colțul stânga-jos al miniaturilor acestora, în loc să fie afișat sub titlu. Unele videoclipuri, cum ar fi cele din rafturi, pot să nu afișeze un număr de vizualizări</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Badge-uri de sticlă pentru miniatură</string>
+  <string name="morphe_feed_glass_badges_summary">Badge-urile de pe miniaturile videoclipurilor din feed, cum ar fi durata, numărul de vizualizări, numărul de like-uri și butonul „Vizionare mai târziu”, sunt desenate ca sticlă mată. Necesită Android 12 sau o versiune mai recentă</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Nimic în coadă</string>
   <string name="morphe_local_queue_empty_hint">Folosește „Redare în continuare în coadă” pe orice videoclip</string>
@@ -1926,11 +1941,14 @@ Pentru a afișa meniul 'Audio Track', schimbați 'Spoof video streams' în orice
   <string name="morphe_change_start_page_entry_music">Muzică</string>
   <string name="morphe_change_start_page_entry_news">Știri</string>
   <string name="morphe_change_start_page_entry_notifications">Notificări</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Hub-ul membrilor Premium</string>
+  <string name="morphe_change_start_page_entry_purchases">Achiziții</string>
   <string name="morphe_change_start_page_entry_shopping">Cumpărături</string>
   <string name="morphe_change_start_page_entry_sports">Sport</string>
   <string name="morphe_change_start_page_entry_trending">În tendințe</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Realitate virtuală</string>
   <string name="morphe_change_start_page_entry_your_clips">Clipurile tale</string>
+  <string name="morphe_change_start_page_entry_your_videos">Videoclipurile tale</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Corectează bara de stare pentru a nu acoperi barele superioare</string>
   <string name="morphe_fix_status_bar_layout_summary">Păstrează aspectul barei de stare constant, astfel încât să nu acopere barele superioare și să lase spațiu liber deasupra player-ului. Dezactivează această opțiune dacă aplicația se blochează sau dacă barele superioare arată incorect</string>

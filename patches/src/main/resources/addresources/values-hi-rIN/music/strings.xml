@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">हमेशा गाने का वर्शन चलाएं</string>
   <string name="morphe_music_auto_song_version_summary">कतार में आधिकारिक संगीत वीडियो को मिलते-जुलते गाने से बदल देता है। इसके लिए ऐप सेटिंग \'संगीत वीडियो न चलाएं\' का चालू होना आवश्यक है। बिना सटीक मिलान वाले ट्रैक अपरिवर्तित रहते हैं</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">थर्ड-पार्टी डाउनलोडर ऐप्स से म्यूज़िक वीडियो, पॉडकास्ट या गाने डाउनलोड करें</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">डाउनलोड मेनू के लिए बाहरी डाउनलोडर का उपयोग करें</string>
   <string name="morphe_external_downloader_menu_summary">मेनू का डाउनलोड विकल्प आपके बाहरी डाउनलोडर को खोलता है</string>
@@ -144,6 +143,13 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_notification_channel">डाउनलोड एक्सपोर्ट</string>
   <string name="morphe_export_download_saved">डाउनलोड %s में एक्सपोर्ट किया गया</string>
   <string name="morphe_export_download_failed">डाउनलोड एक्सपोर्ट नहीं किया जा सका</string>
+  <string name="morphe_export_video_download_load_failed">डाउनलोड फॉर्मेट लोड नहीं किए जा सके</string>
+  <string name="morphe_export_video_download_in_progress">पहले से डाउनलोड हो रहा है</string>
+  <string name="morphe_export_video_download_started">डाउनलोड हो रहा है</string>
+  <string name="morphe_export_video_download_progress">%s%% डाउनलोड हो रहा है</string>
+  <string name="morphe_export_video_download_canceled">डाउनलोड रद्द कर दिया गया</string>
+  <string name="morphe_export_video_download_failed">डाउनलोड नहीं किया जा सका</string>
+  <string name="morphe_export_video_download_playlist_unsupported">एल्बम और प्लेलिस्ट को डॉक्यूमेंट्स में एक्सपोर्ट नहीं किया जा सकता। इसके बजाय हर गाने को अलग से डाउनलोड करें</string>
   <string name="morphe_export_download_all_flyout_title">सभी को डिवाइस में एक्सपोर्ट करें</string>
   <string name="morphe_export_download_all_started">सभी डाउनलोड एक्सपोर्ट किए जा रहे हैं</string>
   <string name="morphe_export_download_all_title">सभी डाउनलोड</string>
@@ -390,8 +396,15 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">\'गाने के क्रेडिट देखें\' मेनू छुपाएं</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">चार्ट्स</string>
+  <string name="morphe_change_start_page_entry_device_files">डिवाइस फ़ाइलें</string>
+  <string name="morphe_change_start_page_entry_downloads">डाउनलोड</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">बाद में देखने के लिए एपिसोड</string>
   <string name="morphe_change_start_page_entry_liked_music">पसंदीदा संगीत</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">मूड और शैलियां</string>
+  <string name="morphe_change_start_page_entry_new_releases">नई रिलीज़</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">नई रिलीज़ (एल्बम)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">नई रिलीज़ (वीडियो)</string>
+  <string name="morphe_change_start_page_entry_uploads">अपलोड</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">पोर्ट्रेट ओरिएंटेशन बलपूर्वक लागू करें</string>
   <string name="morphe_music_force_portrait_orientation_summary">जब डिवाइस घुमाया जाए, ऐप को पोर्ट्रेट ओरिएंटेशन में रखता है</string>
@@ -614,7 +627,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">ग्लास एक्शन बटन</string>
   <string name="morphe_music_glass_action_buttons_summary">प्लेयर के एक्शन बटन, जैसे कि लाइक और शेयर, को ग्लास स्टाइल में दिखाता है, ताकि वे एनिमेटेड आर्टवर्क पर भी पढ़े जा सकें</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;लूपिंग Canvas वीडियो को प्लेयर बैकग्राउंड के रूप में दिखाता है। आपके Spotify टोकन का उपयोग करता है, वही जो Spotify लिरिक्स के लिए उपयोग होता है।&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;प्लेयर आर्टवर्क के ऊपर एनिमेटेड एल्बम आर्टवर्क दिखाता है।&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;लूपिंग वीडियो शॉट को प्लेयर बैकग्राउंड के रूप में दिखाता है। किसी खाते की आवश्यकता नहीं है, लेकिन Yandex Music सभी देशों में उपलब्ध नहीं है।&lt;br&gt;&lt;br&gt;&lt;b&gt;पसंदीदा आर्टवर्क&lt;/b&gt;&lt;br&gt;यदि एक से अधिक सक्षम हैं, तो गाने में होने पर पसंदीदा आर्टवर्क का उपयोग किया जाता है। जब प्लेयर वीडियो दिखाता है तब एनिमेटेड आर्टवर्क नहीं दिखाया जाता है।&lt;br&gt;&lt;br&gt;&lt;b&gt;ग्लास एक्शन बटन&lt;/b&gt;&lt;br&gt;प्लेयर के एक्शन बटन, जैसे कि लाइक और शेयर, को ग्लास कैप्सूल के रूप में खींचता है। यह एनिमेटेड आर्टवर्क के साथ या उसके बिना काम करता है।&lt;br&gt;&lt;br&gt;&lt;b&gt;अस्वीकरण&lt;/b&gt;&lt;br&gt;Spotify Canvas आपके Spotify खाते के साथ एक अनौपचारिक Spotify API का उपयोग करता है। इसका उपयोग सावधानी से करें।</string>
+  <string name="morphe_music_fullscreen_animated_player_title">फुल-स्क्रीन प्लेयर</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">सभी एनिमेटेड आर्टवर्क को प्लेयर बैकग्राउंड के रूप में दिखाता है, और 5 सेकंड बाद या आर्टवर्क पर टैप करने पर प्लेयर कंट्रोल्स को छिपा देता है</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">फुल-स्क्रीन प्लेयर में स्टेटस बार छिपाएं</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">जब प्लेयर कंट्रोल्स छिपे होते हैं तब स्टेटस बार को छिपा देता है</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;प्लेयर बैकग्राउंड के रूप में लूपिंग Canvas वीडियो दिखाता है। यह आपके Spotify टोकन का उपयोग करता है, वही जो Spotify लिरिक्स के लिए उपयोग होता है।&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;प्लेयर आर्टवर्क के ऊपर एनिमेटेड एल्बम आर्टवर्क दिखाता है।&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;प्लेयर बैकग्राउंड के रूप में लूपिंग वीडियो शॉट दिखाता है। किसी अकाउंट की आवश्यकता नहीं है, लेकिन Yandex Music सभी देशों में उपलब्ध नहीं है।&lt;br&gt;&lt;br&gt;&lt;b&gt;पसंदीदा आर्टवर्क&lt;/b&gt;&lt;br&gt;यदि एक से अधिक सक्षम हैं, तो पसंदीदा आर्टवर्क का उपयोग तब किया जाता है जब गाने में वह उपलब्ध हो। जब प्लेयर वीडियो दिखाता है तब एनिमेटेड आर्टवर्क नहीं दिखाया जाता है।&lt;br&gt;&lt;br&gt;&lt;b&gt;फुल-स्क्रीन प्लेयर&lt;/b&gt;&lt;br&gt;सभी स्रोतों के एनिमेटेड आर्टवर्क को प्लेयर बैकग्राउंड के रूप में दिखाता है। प्लेयर कंट्रोल 5 सेकंड के बाद, या आर्टवर्क पर टैप करने पर छिप जाते हैं, और एक बार गाना, लाइव लिरिक्स और प्रोग्रेस दिखाता है। कंट्रोल को फिर से दिखाने के लिए टैप करें, या लिरिक्स खोलने के लिए उन पर टैप करें।&lt;br&gt;&lt;br&gt;&lt;b&gt;ग्लास एक्शन बटन&lt;/b&gt;&lt;br&gt;प्लेयर के एक्शन बटन, जैसे लाइक और शेयर, को ग्लास कैप्सूल के रूप में बनाता है। यह एनिमेटेड आर्टवर्क के साथ या उसके बिना काम करता है।&lt;br&gt;&lt;br&gt;&lt;b&gt;अस्वीकरण&lt;/b&gt;&lt;br&gt;Spotify Canvas आपके Spotify अकाउंट के साथ एक अनौपचारिक Spotify API का उपयोग करता है। इसका उपयोग सावधानी से करें।</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">इस डिवाइस फ़ाइल के लिए लिरिक्स उपलब्ध नहीं हैं।</string>
   <string name="morphe_music_lyrics_enabled_title">तृतीय-पक्ष गीत का उपयोग करें</string>
@@ -930,11 +947,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">डायनामिक बैकग्राउंड को एनिमेट करें</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">चलाते समय बैकग्राउंड को मूव करें, और यदि YouTube Music के पास माइक्रोफ़ोन अनुमति है तो इसे संगीत के साथ पल्स करें। कम बैटरी उपयोग करने वाले स्थिर बैकग्राउंड के लिए इसे बंद करें</string>
   <string name="morphe_music_lyrics_panel_bg_title">लिरिक्स बैकग्राउंड</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">डिफ़ॉल्ट बैकग्राउंड, डायनेमिक बैकग्राउंड, एल्बम कवर, सॉलिड कलर या फोटो कॉन्फ़िगर करें</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">डिफ़ॉल्ट बैकग्राउंड, डायनामिक बैकग्राउंड, एल्बम कवर, सॉलिड कलर, फोटो, या एनिमेटेड आर्टवर्क कॉन्फ़िगर करें</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">बैकग्राउंड स्टाइल</string>
   <string name="morphe_music_lyrics_panel_bg_default">डिफ़ॉल्ट (ऐप बैकग्राउंड)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">डायनामिक</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">एनिमेटेड आर्टवर्क</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">डायनामिक बैकग्राउंड या कस्टम ओवरले के बिना YouTube Music के सादे डिफ़ॉल्ट बैकग्राउंड का उपयोग करता है</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">यदि एनिमेटेड आर्टवर्क चालू है और गाने में वह उपलब्ध है, तो यह गाने के एनिमेटेड आर्टवर्क को चलाता है। अन्यथा यह डायनामिक बैकग्राउंड का उपयोग करता है</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">लिरिक्स के पीछे एक डार्क रीडेबिलिटी ओवरले के साथ सक्रिय ट्रैक एल्बम आर्ट का उपयोग करता है</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">बैकग्राउंड रंग</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">कस्टम फ़ोटो</string>
@@ -964,6 +983,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_7">ब्लैक</string>
   <string name="morphe_music_lyrics_duet_palette">डुएट रंग बदलें</string>
   <string name="morphe_music_lyrics_duet_colors_title">डुएट वोकल कलर्स</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">प्रीसेट रंगों को बदलने के लिए किसी एजेंट पर टैप करें। कस्टम रंग सेट करने के लिए देर तक दबाएं</string>
   <string name="morphe_music_lyrics_preview_line_active">वर्तमान लिरिक्स लाइन</string>
   <string name="morphe_music_lyrics_preview_line_translation">अनुवादित या माध्यमिक लाइन</string>
   <string name="morphe_music_lyrics_preview_line_next">आगामी लिरिक्स लाइन</string>

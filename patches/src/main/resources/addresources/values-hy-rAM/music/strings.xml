@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">Միշտ նվագարկել երգի տարբերակը</string>
   <string name="morphe_music_auto_song_version_summary">Հերթի պաշտոնական երաժշտական հոլովակները փոխարինում է համապատասխան երգով: Պահանջում է հավելվածի «Չնվագարկել երաժշտական հոլովակներ» կարգավորումը միացնված լինի: Առանց ճշգրիտ համընկնման գրկերը մնում են անփոփոխ</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Ներբեռնեք երաժշտական տեսահոլովակներ, փոդքասթներ կամ երգեր երրորդ կողմի ներբեռնման հավելվածների միջոցով</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Օգտագործել արտաքին ներբեռնիչ «Ներբեռնում» մենյուի համար</string>
   <string name="morphe_external_downloader_menu_summary">Մենյուների «Ներբեռնում» տարբերակը փոխարենը կբացի ձեր արտաքին ներբեռնիչը</string>
@@ -144,6 +143,13 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_notification_channel">Ներբեռնումների արտահանում</string>
   <string name="morphe_export_download_saved">Ներբեռնումը արտահանված է դեպի %s</string>
   <string name="morphe_export_download_failed">Չհաջողվեց արտահանել ներբեռնումը</string>
+  <string name="morphe_export_video_download_load_failed">Չհաջողվեց բեռնել ներբեռնման ձևաչափերը</string>
+  <string name="morphe_export_video_download_in_progress">Արդեն ներբեռնվում է</string>
+  <string name="morphe_export_video_download_started">Ներբեռնվում է</string>
+  <string name="morphe_export_video_download_progress">Ներբեռնվում է. %s%%</string>
+  <string name="morphe_export_video_download_canceled">Ներբեռնումը չեղարկվեց</string>
+  <string name="morphe_export_video_download_failed">Չհաջողվեց ներբեռնել</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Ալբոմները և пլեյլիստները չեն կարող արտահանվել փաստաթղթերի մեջ: Փոխարենը ներբեռնեք յուրաքանչյուր երգ առանձին</string>
   <string name="morphe_export_download_all_flyout_title">Արտահանել ամենը սարքի մեջ</string>
   <string name="morphe_export_download_all_started">Բոլոր ներբեռնումների արտահանում</string>
   <string name="morphe_export_download_all_title">Բոլոր ներբեռնումները</string>
@@ -390,8 +396,15 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">Թաքցնել \"Տեսնել երգի հեղինակներին\" մենյուն</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">Չարթեր</string>
+  <string name="morphe_change_start_page_entry_device_files">Սարքի ֆայլերը</string>
+  <string name="morphe_change_start_page_entry_downloads">Ներբեռնումներ</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Էպիզոդներ ավելի ուշ լսելու համար</string>
   <string name="morphe_change_start_page_entry_liked_music">Հավանած երաժշտություն</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Տրամադրություններ և ժանրեր</string>
+  <string name="morphe_change_start_page_entry_new_releases">Նոր թողարկումներ</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Նոր թողարկումներ (ալբոմներ)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">Նոր թողարկումներ (տեսանյութեր)</string>
+  <string name="morphe_change_start_page_entry_uploads">Վերբեռնումներ</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Հարկադիր դիմանկար կողմնորոշում</string>
   <string name="morphe_music_force_portrait_orientation_summary">Պահպանում է հավելվածը դիմանկար կողմնորոշմամբ, երբ սարքը պտտվում է</string>
@@ -614,7 +627,11 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Ապակե գործողությունների կոճակներ</string>
   <string name="morphe_music_glass_action_buttons_summary">Ցուցադրում է նվագարկիչի գործողությունների կոճակները, ինչպիսիք են «հավանելը» և «կիսվելը», ապակե ոճով, որպեսզի դրանք մնան ընթեռնելի անիմացիոն պատկերների վրա</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Ցուցադրում է Canvas-ի կրկնվող տեսանյութը որպես նվագարկիչի ֆոն։ Օգտագործում է ձեր Spotify տոկենը, ինչպես Spotify-ի տեքստերի դեպքում։&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music-ի պատկերներ&lt;/b&gt;&lt;br&gt;Ցուցադրում է ալբոմի անիմացիոն պատկերը նվագարկիչի պատկերի վրա։&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music-ի տեսանյութեր&lt;/b&gt;&lt;br&gt;Ցուցադրում է կրկնվող տեսանյութը որպես նվագարկիչի ֆոն։ Հաշիվը պահանջված չէ, սակայն Yandex Music-ը հասանելի չէ բոլոր երկրներում։&lt;br&gt;&lt;br&gt;&lt;b&gt;Նախընտրելի պատկեր&lt;/b&gt;&lt;br&gt;Եթե միացված է մեկից ավելի տարբերակ, օգտագործվում է նախընտրելի պատկերը, եթե երգն այն ունի։ Անիմացիոն պատկերը չի ցուցադրվում, երբ նվագարկիչը ցուցադրում է տեսանյութ։&lt;br&gt;&lt;br&gt;&lt;b&gt;Ապակե գործողությունների կոճակներ&lt;/b&gt;&lt;br&gt;Նվագարկիչի գործողությունների կոճակները, ինչպիսիք են «հավանելը» և «կիսվելը», պատկերում է որպես ապակե պատիճներ։ Աշխատում է թե՛ անիմացիոն պատկերների հետ, թե՛ առանց դրանց։&lt;br&gt;&lt;br&gt;&lt;b&gt;Հրաժարում պատասխանատվությունից&lt;/b&gt;&lt;br&gt;Spotify Canvas-ն օգտագործում է ոչ պաշտոնական Spotify API ձեր Spotify հաշվի միջոցով։ Օգտագործեք զգուշությամբ։</string>
+  <string name="morphe_music_fullscreen_animated_player_title">Լիաէկրան նվագարկիչ</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Ցուցադրում է բոլոր անիմացիոն պատկերները որպես նվագարկիչի ֆոն և թաքցնում է կառավարման կոճակները 5 վայրկյան անց կամ պատկերի վրա հպումից հետո</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">Թաքցնել կարգավիճակի տողը լիաէկրան նվագարկիչում</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">Թաքցնում է կարգավիճակի տողը, քանի դեռ նվագարկիչի կառավարման կոճակները թաքցված են</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Ցուցադրում է Canvas-ի կրկնվող տեսանյութը որպես նվագարկիչի ֆոն։ Օգտագործում է ձեր Spotify տոկենը, ինչպես Spotify-ի տեքստերի դեպքում։&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music-ի պատկերնյութ&lt;/b&gt;&lt;br&gt;Ցուցադրում է ալբոմի անիմացիոն պատկերնյութը նվագարկիչի պատկերնյութի վրա։&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music-ի տեսանյութեր&lt;/b&gt;&lt;br&gt;Ցուցադրում է կրկնվող տեսանյութը որպես նվագարկիչի ֆոն։ Հաշիվը պահանջվ지 չէ, սակայն Yandex Music-ը հասանելի չէ բոլոր երկրներում։&lt;br&gt;&lt;br&gt;&lt;b&gt;Նախընտրելի պատկերնյութ&lt;/b&gt;&lt;br&gt;Եթե միացված է մեկից ավելի տարբերակ, օգտագործվում է նախընտրելի պատկերնյութը, եթե երգն այն ունի։ Անիմացիոն պատկերնյութը չի ցուցադրվում, երբ նվագարկիչը ցուցադրում է տեսանյութ։&lt;br&gt;&lt;br&gt;&lt;b&gt;Լիաէկրան նվագարկիչ&lt;/b&gt;&lt;br&gt;Ցուցադրում է բոլոր աղբյուրների անիմացիոն պատկերնյութը որպես նվագարկիչի ֆոն։ Նվագարկիչի կառավարման կոճակները թաքցվում են 5 վայրկյան հետո կամ պատկերնյութին հպվելիս, իսկ զողովը ցույց է տալիս երգը, կենդանի տեքստերը և ընթացքը։ Հպվեք կառավարման կոճակները նորից ցուցադրելու համար կամ հպվեք տեքստերին՝ դրանք բացելու համար։&lt;br&gt;&lt;br&gt;&lt;b&gt;Ապակե գործողությունների կոճակներ&lt;/b&gt;&lt;br&gt;Նվագարկիչի գործողությունների կոճակները, ինչպիսիք են «հավանելը» և «կիսվելը», նկարում է որպես ապակե պատիճներ։ Աշխատում է թե՛ անիմացիոն պատկերնյութի հետ, թե՛ առանց դրա։&lt;br&gt;&lt;br&gt;&lt;b&gt;Հրաժարում պատասխանատվությունից&lt;/b&gt;&lt;br&gt;Spotify Canvas-ն օգտագործում է ոչ պաշտոնական Spotify API ձեր Spotify հաշվի հետ։ Օգտագործեք զգուշությամբ։</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Տեքստերը հասանելի չեն այս սարքի ֆայլի համար:</string>
   <string name="morphe_music_lyrics_enabled_title">Օգտագործել երրորդ կողմի բառերը</string>
@@ -935,11 +952,13 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Անիմացնել դինամիկ ֆոնը</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Շարժել ֆոնը նվագարկման ժամանակ և համաժամեցնել այն երաժշտության հետ, եթե YouTube Music-ը ունի միկրոֆոնի թույլտվություն: Անջատեք՝ անշարժ ֆոնի համար, որն ավելի քիչ է սպառում մարտկոցը</string>
   <string name="morphe_music_lyrics_panel_bg_title">Լիրիկայի ֆոնը</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">Կարգավորեք լռելյայն ֆոնը, դինամիկ ֆոնը, ալբոմի շապիկը, միագույնը կամ լուսանկարը</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Կարգավորեք լռելյայն ֆոնը, դինամիկ ֆոնը, ալբոմի շապիկը, միագույնը, լուսանկարը կամ անիմացիոն պատկերը</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">Ֆոնի ոճը</string>
   <string name="morphe_music_lyrics_panel_bg_default">Լռելյայն (Հավելվածի ֆոն)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">Դինամիկ</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Անիմացիոն պատկեր</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">Օգտագործում է YouTube Music-ի սովորական լռելյայն ֆոնը՝ առանց դինամիկ ֆոնի կամ հատուկ շերտերի</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Նվագում է երգի անիմացիոն պատկերը, եթե Անիմացիոն պատկերը միացված է և երգն ունի այդպիսին: Հակառակ դեպքում օգտագործում է դինամիկ ֆոնը</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Օգտագործում է ակտիվ թրեքի ալբոմի շապիկը՝ բառերի հետևում մուգ շերտով՝ ընթեռնելիության համար</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Ֆոնի գույնը</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Անհատական լուսանկար</string>
@@ -969,6 +988,7 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_text_color_preset_7">Սև</string>
   <string name="morphe_music_lyrics_duet_palette">Խմբագրել դուետի գույները</string>
   <string name="morphe_music_lyrics_duet_colors_title">Դուետի վոկալի գույները</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Հպեք գործակալին՝ նախապես սահմանված գույները փոխելու համար: Սեղմած պահեք՝ հատուկ գույն սահմանելու համար</string>
   <string name="morphe_music_lyrics_preview_line_active">Տեքստի ընթացիկ տողը</string>
   <string name="morphe_music_lyrics_preview_line_translation">Թարգմանված կամ երկրորդային տողը</string>
   <string name="morphe_music_lyrics_preview_line_next">Տեքստի հաջորդ տողը</string>

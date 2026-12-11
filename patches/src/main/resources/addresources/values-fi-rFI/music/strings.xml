@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">Toista aina kappaleversio</string>
   <string name="morphe_music_auto_song_version_summary">Korvaa jonossa olevat viralliset musiikkivideot vastaavalla kappaleella. Edellyttää, että sovelluksen asetus \"Älä toista musiikkivideoita\" on päällä. Kappaleet, joille ei löydy tarkkaa vastinetta, jätetään ennalleen</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Lataa musiikkivideoita, podcasteja tai kappaleita kolmannen osapuolen lataussovelluksilla</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Käytä ulkoista lataussovellusta Lataukset-valikossa</string>
   <string name="morphe_external_downloader_menu_summary">Valikoiden Lataus-vaihtoehto avaa ulkoisen lataussovelluksen sen sijaan</string>
@@ -144,6 +143,13 @@ Vientikansio: %s"</string>
   <string name="morphe_export_download_notification_channel">Latausten vienti</string>
   <string name="morphe_export_download_saved">Lataus vietiin kohteeseen %s</string>
   <string name="morphe_export_download_failed">Latausta ei voitu viedä</string>
+  <string name="morphe_export_video_download_load_failed">Latausmuotoja ei voitu ladata</string>
+  <string name="morphe_export_video_download_in_progress">Lataus on jo käynnissä</string>
+  <string name="morphe_export_video_download_started">Ladataan</string>
+  <string name="morphe_export_video_download_progress">Ladataan: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Lataus peruttu</string>
+  <string name="morphe_export_video_download_failed">Lataus epäonnistui</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Albumeita ja soittolistoja ei voi viedä asiakirjoihin. Lataa sen sijaan jokainen kappale erikseen</string>
   <string name="morphe_export_download_all_flyout_title">Vie kaikki laitteelle</string>
   <string name="morphe_export_download_all_started">Viedään kaikkia latauksia</string>
   <string name="morphe_export_download_all_title">Kaikki lataukset</string>
@@ -390,8 +396,15 @@ Crossfaden keskeyttäminen musiikkivideon katsomiseksi voi jättää jotkin vide
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">Piilota ’Näytä kappaleen tiedot’-valikko</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">Kaaviot</string>
+  <string name="morphe_change_start_page_entry_device_files">Laitteen tiedostot</string>
+  <string name="morphe_change_start_page_entry_downloads">Lataukset</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Myöhempiä jaksoja</string>
   <string name="morphe_change_start_page_entry_liked_music">Musiikin suosikit</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Tunnelmat ja genret</string>
+  <string name="morphe_change_start_page_entry_new_releases">Uudet julkaisut</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Uudet julkaisut (albumit)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">Uudet julkaisut (videot)</string>
+  <string name="morphe_change_start_page_entry_uploads">Lataukset</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Pakota pystysuunta</string>
   <string name="morphe_music_force_portrait_orientation_summary">Pitää sovelluksen pystyasennossa, kun laitetta käännetään</string>
@@ -614,7 +627,11 @@ Tietokanta on lisensoitu ODC Open Database License (ODbL) -lisenssillä. xoundby
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Lasimaiset toimintopainikkeet</string>
   <string name="morphe_music_glass_action_buttons_summary">Näyttää soittimen toimintopainikkeet, kuten tykkää ja jaa, lasimaisella tyylillä, jotta ne pysyvät luettavina animoidun kansikuvan päällä</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Näyttää toistuvan Canvas-videon soittimen taustana. Käyttää Spotify-tokeniasi, samalla tavalla kuin Spotifyn sanoitukset.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music -kansikuva&lt;/b&gt;&lt;br&gt;Näyttää animoidun albuminkansikuvan soittimen kansikuvan päällä.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music -videopätkät&lt;/b&gt;&lt;br&gt;Näyttää toistuvan videopätkän soittimen taustana. Tiliä ei tarvita, mutta Yandex Music ei ole saatavilla kaikissa maissa.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ensisijainen kansikuva&lt;/b&gt;&lt;br&gt;Jos useampi on käytössä, ensisijainen kansikuva käytetään, kun kappaleella on sellainen. Animoitua kansikuvaa ei näytetä, kun soitin näyttää videota.&lt;br&gt;&lt;br&gt;&lt;b&gt;Lasimaiset toimintopainikkeet&lt;/b&gt;&lt;br&gt;Piirtää soittimen toimintopainikkeet, kuten tykkää ja jaa, lasikapseleina. Toimii animoidun kansikuvan kanssa tai ilman sitä.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vastuuvapauslauseke&lt;/b&gt;&lt;br&gt;Spotify Canvas käyttää epävirallista Spotify-rajapintaa Spotify-tililläsi. Käytä sitä varovasti.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">Koko ruudun soitin</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Näyttää kaiken animoidun kansitaiteen soittimen taustana ja piilottaa soittimen ohjaimet 5 sekunnin kuluttua tai kun kansitaidetta napautetaan</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">Piilota tilapalkki koko ruudun soittimessa</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">Piilottaa tilapalkin, kun soittimen ohjaimet on piilotettu</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Näyttää toistuvan Canvas-videon soittimen taustana. Käyttää Spotify-tokeniasi, samalla tavalla kuin Spotifyn sanoitukset.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music -kansikuva&lt;/b&gt;&lt;br&gt;Näyttää animoidun albuminkansikuvan soittimen kansikuvan päällä.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music -videopätkät&lt;/b&gt;&lt;br&gt;Näyttää toistuvan videopätkän soittimen taustana. Tiliä ei tarvita, mutta Yandex Music ei ole saatavilla kaikissa maissa.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ensisijainen kansikuva&lt;/b&gt;&lt;br&gt;Jos useampi on käytössä, ensisijaista kansikuvaa käytetään, kun kappaleella on sellainen. Animoitua kansikuvaa ei näytetä, kun soitin näyttää videota.&lt;br&gt;&lt;br&gt;&lt;b&gt;Koko näytön soitin&lt;/b&gt;&lt;br&gt;Näyttää kaikkien lähteiden animoidun kansikuvan soittimen taustana. Soittimen ohjaimet piilotetaan 5 sekunnin kuluttua tai kun kansikuvaa napautetaan, ja palkki näyttää kappaleen, reaaliaikaiset sanoitukset ja edistymisen. Napauta näyttääksesi ohjaimet uudelleen tai napauta sanoituksia avataksesi ne.&lt;br&gt;&lt;br&gt;&lt;b&gt;Lasimaiset toimintopainikkeet&lt;/b&gt;&lt;br&gt;Piirtää soittimen toimintopainikkeet, kuten tykkää ja jaa, lasikapseleina. Toimii animoidun kansikuvan kanssa tai ilman.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vastuuvapauslauseke&lt;/b&gt;&lt;br&gt;Spotify Canvas käyttää epävirallista Spotify-rajapintaa Spotify-tililläsi. Käytä sitä varovaisuudella.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Sanoituksia ei ole saatavilla tämän laitetyypin tiedostolle.</string>
   <string name="morphe_music_lyrics_enabled_title">Käytä kolmannen osapuolen lyriikoita</string>
@@ -935,11 +952,13 @@ Vaaditut evästeet: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Animoi dynaaminen tausta</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Liikuta taustaa toiston aikana ja sykkii sitä musiikin tahdissa, jos YouTube Musicilla on mikrofonilupa. Kytke pois päältä käyttääksesi staattista taustaa, joka kuluttaa vähemmän akkua</string>
   <string name="morphe_music_lyrics_panel_bg_title">Sanoitusten tausta</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">Määritä oletustausta, dynaaminen tausta, albumin kansi, yksivärinen tai valokuva</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Määritä oletustausta, dynaaminen tausta, albumin kansikuva, yksivärinen tausta, valokuva tai animoitu taideteos</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">Taustan tyyli</string>
   <string name="morphe_music_lyrics_panel_bg_default">Oletus (Sovelluksen tausta)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">Dynaaminen</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Animoitu taideteos</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">Käyttää YouTube Musicin tavallista oletustaustaa ilman dynaamista taustaa tai mukautettuja peittoja</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Toistaa kappaleen animoidun kansitaiteen, jos animoitu kansitaide on käytössä ja kappaleella on sellainen. Muussa tapauksessa käytetään dynaamista taustaa</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Käyttää aktiivisen kappaleen albuminkansia, jossa on tumma luettavuutta parantava peitto sanoitusten takana</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Taustaväri</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Mukautettu kuva</string>
@@ -969,6 +988,7 @@ Vaaditut evästeet: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_text_color_preset_7">Musta</string>
   <string name="morphe_music_lyrics_duet_palette">Muokkaa duettin värejä</string>
   <string name="morphe_music_lyrics_duet_colors_title">Duet-vokaalivärit</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Napauta agenttia vaihtaaksesi esiasetettuja värejä. Paina pitkään asettaaksesi mukautetun värin</string>
   <string name="morphe_music_lyrics_preview_line_active">Nykyinen sanoitusrivi</string>
   <string name="morphe_music_lyrics_preview_line_translation">Käännetty tai toissijainen rivi</string>
   <string name="morphe_music_lyrics_preview_line_next">Seuraava sanoitusrivi</string>

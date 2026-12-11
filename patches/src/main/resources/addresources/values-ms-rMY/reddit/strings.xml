@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Skrol suapan snap</string>
   <string name="morphe_snap_feed_scroll_summary_on">Setiap sentuhan pantas meluncur ke bahagian atas hantaran seterusnya atau sebelumnya. Seretan perlahan skrol seperti biasa</string>
   <string name="morphe_snap_feed_scroll_summary_off">Sentuhan pantas skrol suapan secara bebas</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Kad pos bulat</string>
+  <string name="morphe_feed_cards_summary_on">Hantaran feed dipaparkan sebagai kad bulat dengan ruang di sekelilingnya</string>
+  <string name="morphe_feed_cards_summary_off">Hantaran feed dipaparkan sebagai senarai rata dengan garis pembahagi</string>
+  <string name="morphe_feed_cards_ai_hint">Tukarkan hantaran feed menjadi kad bulat berasingan dan bukannya senarai rata dengan garis pembahagi</string>
+  <string name="morphe_feed_cards_corner_title">Kebulatan bucu</string>
+  <string name="morphe_feed_cards_corner_summary">Tahap kebulatan bucu kad. 0 memberikan kad berbentuk segi empat</string>
+  <string name="morphe_feed_cards_spacing_title">Jarak kad</string>
+  <string name="morphe_feed_cards_spacing_summary">Ruang di sekeliling setiap kad</string>
+  <string name="morphe_feed_cards_stacked_title">Kad bertumpuk</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Pada feed utama, hantaran akan datang bertumpuk di atas bar bawah sebagai satu dek kad dengan bayang lembut</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Hantaran akan datang tatal sebagai senarai biasa</string>
+  <string name="morphe_feed_cards_stack_count_title">Kad dalam tumpukan</string>
+  <string name="morphe_feed_cards_stack_count_summary">Berapa banyak hantaran akan datang yang bertumpuk di atas bar bawah</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Pemudaran tumpukan</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Sejauh mana kad dalam tumpukan pudar ke latar belakang. 0 untuk menutupnya</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Kabur timbunan</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Berapa banyak kad dalam timbunan yang dikaburkan. 0 untuk mematikannya</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatar berkualiti tinggi</string>
   <string name="morphe_high_quality_avatars_summary">Menunjukkan avatar pengguna dalam resolusi penuh</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Ungkapan nalar</string>
   <string name="morphe_keyword_filters_empty">Tiada penapis kata kunci</string>
   <string name="morphe_keyword_filters_invalid">Ungkapan nalar tidak sah: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Penapis subreddit</string>
+  <string name="morphe_subreddit_filters_summary">Sembunyikan hantaran suapan daripada subreddit dengan nama yang sepadan dengan ungkapan nalar. Padanan mengabaikan huruf besar/kecil. Hantaran tidak disembunyikan di dalam subreddit itu sendiri</string>
+  <string name="morphe_subreddit_filters_hint">Ungkapan nalar</string>
+  <string name="morphe_subreddit_filters_empty">Tiada penapis subreddit</string>
+  <string name="morphe_subreddit_filters_invalid">Ungkapan nalar tidak sah: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Tinggi maksimum media suapan</string>
   <string name="morphe_feed_media_max_height_summary">Tinggi maksimum imej, video dan galeri dalam suapan, sebagai gandaan lebarnya. Media yang lebih tinggi akan dipotong. 1.33 adalah lalai Reddit</string>

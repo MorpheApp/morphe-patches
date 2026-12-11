@@ -144,7 +144,6 @@ Para manatili itong gumagana habang naka-background playback, i-set ang battery 
   <string name="morphe_disable_chapter_skip_double_tap_summary">Hindi pinapagana ang double-tap gesture gamit ang dalawang daliri na lumalaktaw sa mga chapter, na maaaring hindi sinasadyang ma-trigger gamit ang isang daliri</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Mag-download ng mga video, podcast, o kanta gamit ang mga app na pang-download ng third-party</string>
   <string name="morphe_download_force_4k_summary">Nag-aalok ng mga download na 1440p at 4K kahit magpasya ang YouTube na hindi ito maaaring i-play ng device na ito</string>
   <string name="morphe_download_audio_language_title">Ninanais na wika ng audio para sa download</string>
   <string name="morphe_download_audio_language_summary">Ang mga video na walang audio track sa wikang ito ay magse-save ng default track</string>
@@ -152,6 +151,13 @@ Para manatili itong gumagana habang naka-background playback, i-set ang battery 
   <string name="morphe_download_audio_language_entry_default">Default na audio track</string>
   <string name="morphe_download_quality_about_title">Hindi available ang 1080p</string>
   <string name="morphe_download_quality_about_summary">Kung hindi nag-aalok ng 1080p ang mga in-app download, i-on ang \'Spoof device dimensions\' sa Advanced settings</string>
+  <string name="morphe_export_video_download_load_failed">Hindi ma-load ang mga video format</string>
+  <string name="morphe_export_video_download_in_progress">Kasalukuyang dina-download na ang video</string>
+  <string name="morphe_export_video_download_started">Dina-download ang video</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Hindi maaaring i-export ang mga playlist sa mga dokumento. I-download na lang ang bawat video</string>
+  <string name="morphe_export_video_download_progress">Dina-download ang video: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Kinansela ang download</string>
+  <string name="morphe_export_video_download_failed">Hindi ma-download ang video</string>
   <string name="morphe_export_download_failed">Hindi ma-export ang video</string>
   <string name="morphe_export_download_folder_title">I-export ang mga na-save na video</string>
   <string name="morphe_export_download_folder_summary">"I-export ang mga video na na-save sa app sa storage ng iyong device gamit ang flyout menu ng mga download sa app. I-tap dito para baguhin ang folder ng export
@@ -471,6 +477,10 @@ Impormasyon: Maaaring hindi gumana sa mga live stream"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">I-disable ang precise seeking gesture</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Hindi pinapagana ang precise seeking mode na nag-a-activate kapag hinihila pataas ang seekbar</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">I-scrub ang mga thumbnail para sa preview</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Sandaling pindutin ang thumbnail ng video sa feed at i-drag nang pabalagbag para i-preview ang video at buksan ito sa piniling oras. I-slide pataas o pababa sa labas ng thumbnail para ikansela</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Bitawan para ikansela</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Paganahin ang slide to seek</string>
   <string name="morphe_slide_to_seek_summary">Pindutin at itagal ang video para i-slide at i-seek sa halip na mag-play sa 2x speed</string>
@@ -1034,6 +1044,8 @@ Ang mga video ay hinihiling ng isang maikling prefix ng hashed video ID, kaya hi
   <string name="morphe_dearrow_titles_search_title">Mga resulta ng paghahanap</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Mga subscription tab</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Ipakita ang mga hindi blurred na thumbnail</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">Pinapalitan din nito ang mga thumbnail na bina-blur ng YouTube bilang sensitive content, para hindi na sila maging blurred</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">Ipakita ang button na DeArrow</string>
   <string name="morphe_dearrow_vote_button_summary">Nagdaragdag ng button sa itaas ng video player para bumoto sa mga pamagat at thumbnail ng DeArrow, o magpasa ng mga bago</string>
@@ -1097,6 +1109,9 @@ Kasama sa mga pagbabago ang:
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Ipakita ang bilang ng panonood sa mga thumbnail</string>
   <string name="morphe_feed_view_count_summary">Ipinapakita ang bilang ng panonood ng mga video sa feed sa kaliwang ibaba ng kanilang mga thumbnail sa halip na sa ilalim ng pamagat. Maaaring hindi ipakita ang bilang ng panonood sa ilang video, tulad ng nasa mga shelf</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Mga glass thumbnail badge</string>
+  <string name="morphe_feed_glass_badges_summary">Ang mga badge sa mga thumbnail ng mga video sa feed, tulad ng tagal, bilang ng view, bilang ng like at ang button na Panoorin mamaya, ay iginuhit bilang frosted glass. Nangangailangan ng Android 12 o mas bago</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Walang nakapila</string>
   <string name="morphe_local_queue_empty_hint">Gamitin ang I-play sa susunod sa pila sa anumang video</string>
@@ -1926,11 +1941,14 @@ Upang ipakita ang menu na 'Audio Track', baguhin ang 'I-spoof ang mga video stre
   <string name="morphe_change_start_page_entry_music">Musika</string>
   <string name="morphe_change_start_page_entry_news">Balita</string>
   <string name="morphe_change_start_page_entry_notifications">Mga Abiso</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Hub ng Premium member</string>
+  <string name="morphe_change_start_page_entry_purchases">Mga binili</string>
   <string name="morphe_change_start_page_entry_shopping">Pamimili</string>
   <string name="morphe_change_start_page_entry_sports">Palakasan</string>
   <string name="morphe_change_start_page_entry_trending">Trending</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Virtual na Katotohanan</string>
   <string name="morphe_change_start_page_entry_your_clips">Mga clip mo</string>
+  <string name="morphe_change_start_page_entry_your_videos">Iyong mga video</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Ayusin ang layout ng status bar na sumasakop sa mga itaas na bar</string>
   <string name="morphe_fix_status_bar_layout_summary">Pinapanatiling pare-pareho ang layout ng status bar upang hindi ito sumakop sa mga itaas na bar at walang bakanteng espasyo sa itaas ng player. I-off ito kung nagka-crash ang app o mali ang itsura ng mga itaas na bar</string>

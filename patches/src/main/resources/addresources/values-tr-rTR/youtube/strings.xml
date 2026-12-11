@@ -144,7 +144,6 @@ Arka planda oynatma sırasında çalışmaya devam etmesi için YouTube'un pil k
   <string name="morphe_disable_chapter_skip_double_tap_summary">Bölümleri atlayan ve tek parmakla yanlışlıkla tetiklenebilecek iki parmakla çift dokunma hareketini devre dışı bırakır</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Üçüncü taraf indirme uygulamalarıyla videolar, podcast\'ler veya şarkılar indirin</string>
   <string name="morphe_download_force_4k_summary">YouTube bu cihazın oynatamayacağına karar verse bile 1440p ve 4K indirmeler sunar</string>
   <string name="morphe_download_audio_language_title">Tercih edilen ses indirme dili</string>
   <string name="morphe_download_audio_language_summary">Bu dilde ses izi bulunmayan videolar varsayılan izi kaydeder</string>
@@ -152,6 +151,13 @@ Arka planda oynatma sırasında çalışmaya devam etmesi için YouTube'un pil k
   <string name="morphe_download_audio_language_entry_default">Varsayılan ses izi</string>
   <string name="morphe_download_quality_about_title">1080p mevcut değil</string>
   <string name="morphe_download_quality_about_summary">Uygulama içi indirmeler 1080p sunmuyorsa, Gelişmiş ayarlar\'dan \'Cihaz boyutlarını taklit et\' seçeneğini açın</string>
+  <string name="morphe_export_video_download_load_failed">Video formatları yüklenemedi</string>
+  <string name="morphe_export_video_download_in_progress">Video zaten indiriliyor</string>
+  <string name="morphe_export_video_download_started">Video indiriliyor</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Oynatma listeleri belgelere aktarılamaz. Bunun yerine her videoyu ayrı ayrı indirin</string>
+  <string name="morphe_export_video_download_progress">Video indiriliyor: %s%%</string>
+  <string name="morphe_export_video_download_canceled">İndirme iptal edildi</string>
+  <string name="morphe_export_video_download_failed">Video indirilemedi</string>
   <string name="morphe_export_download_failed">Video dışa aktarılamadı</string>
   <string name="morphe_export_download_folder_title">Kaydedilen videoları dışa aktar</string>
   <string name="morphe_export_download_folder_summary">"Uygulama içi indirmeler açılır menüsünü kullanarak uygulama içinde kaydedilen videoları cihaz depolama alanınıza aktarın. Dışa aktarma klasörünü değiştirmek için buraya dokunun
@@ -471,6 +477,10 @@ Bilgi: Canlı yayınlarda çalışmayabilir"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Hassas sardırma hareketini devre dışı bırak</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Sardırma çubuğunu yukarı çekince etkinleşen hassas sardırma modunu devre dışı bırakır</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Önizleme için küçük resimler üzerinde gezinin</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Bir akış videosu küçük resminin üzerine kısa süre basılı tutun ve videoyu önizlemek ve seçilen sürede açmak için yanlara doğru sürükleyin. İptal etmek için küçük resmin dışına yukarı veya aşağı kaydırın</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">İptal etmek için bırakın</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Kaydırarak sardırmayı etkinleştir</string>
   <string name="morphe_slide_to_seek_summary">Videoya basılı tutunca 2x hızda oynatmak yerine kaydırarak sardırma yapın</string>
@@ -642,11 +652,11 @@ Bunu düzeltmek için 'Video akışlarını taklit et' seçeneğini etkinleştir
   <string name="morphe_hide_home_button_title">Ana Sayfa düğmesini gizle</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_you_button_title">Siz düğmesini gizle</string>
-  <string name="morphe_hide_you_button_user_dialog_message">"Bu, Ayarlar'a erişmek için kullanılan 'Siz' butonunu gizler.
+  <string name="morphe_hide_you_button_user_dialog_message">"Bu, Ayarlara erişmek için kullanılan 'Siz' düğmesini gizler.
 
-Ayarlar'a erişmek için, Ayarlar butonunu şuradan etkinleştirin:
-• Gezinme $\rightarrow$ Gezinme çubuğu $\rightarrow$ Ayarlar butonunu göster
-• Gezinme $\rightarrow$ Araç çubuğu $\rightarrow$ Ayarlar butonunu göster"</string>
+Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin:
+• Gezinme → Gezinme çubuğu → Ayarlar düğmesini göster
+• Gezinme → Araç çubuğu → Ayarlar düğmesini göster"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Bu, 'Siz' sekmesi de dahil olmak üzere gezinti çubuğunu tamamen gizler.
 
 Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin: Gezinti → Araç çubuğu → Ayarlar düğmesini göster"</string>
@@ -1034,6 +1044,8 @@ Videolar, karma video kimliğinin kısa bir önekiyle istenir; bu nedenle sunucu
   <string name="morphe_dearrow_titles_search_title">Arama sonuçları</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Abonelikler sekmesi</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Bulanıklaştırılmamış küçük resimleri göster</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">YouTube\'un hassas içerik olarak bulanıklaştırdığı küçük resimleri de değiştirir, böylece bulanık görünmezler</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">DeArrow düğmesini göster</string>
   <string name="morphe_dearrow_vote_button_summary">DeArrow başlıklarına ve küçük resimlerine oy vermek veya yenilerini göndermek için video oynatıcısının üst kısmına bir düğme ekler</string>
@@ -1097,6 +1109,9 @@ Değişiklikler şunları içerir:
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">İzlenme sayısını kapak resimlerinde göster</string>
   <string name="morphe_feed_view_count_summary">Akış videolarının izlenme sayısı başlığın altı yerine kapak resminin sol altında gösterilir. Raflardaki gibi bazı videolar izlenme sayısı göstermeyebilir</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Cam küçük resim rozetleri</string>
+  <string name="morphe_feed_glass_badges_summary">Akış videolarının küçük resimlerindeki süre, izlenme sayısı, beğeni sayısı ve Daha sonra izle düğmesi gibi rozetler, buzlu cam şeklinde çizilir. Android 12 veya sonrası gereklidir</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Sırada hiçbir şey yok</string>
   <string name="morphe_local_queue_empty_hint">Herhangi bir videoda Sıradakini Oynat\'ı kullanın</string>
@@ -1926,11 +1941,14 @@ Sınırlamalar:
   <string name="morphe_change_start_page_entry_music">Müzik</string>
   <string name="morphe_change_start_page_entry_news">Haberler</string>
   <string name="morphe_change_start_page_entry_notifications">Bildirimler</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Premium üye merkezi</string>
+  <string name="morphe_change_start_page_entry_purchases">Satın alınanlar</string>
   <string name="morphe_change_start_page_entry_shopping">Alışveriş</string>
   <string name="morphe_change_start_page_entry_sports">Spor</string>
   <string name="morphe_change_start_page_entry_trending">Trendler</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Sanal Gerçeklik</string>
   <string name="morphe_change_start_page_entry_your_clips">Klipleriniz</string>
+  <string name="morphe_change_start_page_entry_your_videos">Videolarınız</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Durum çubuğunun üst barları kapatmasını düzelt</string>
   <string name="morphe_fix_status_bar_layout_summary">Üst barları kapatmaması ve oynatıcının üzerinde boş alan bırakmaması için durum çubuğu düzenini tutarlı hale getirir. Uygulama çöktüğünde veya üst barlar yanlış göründüğünde bu özelliği kapatın</string>

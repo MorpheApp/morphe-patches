@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">Να αναπαράγεται πάντα η έκδοση του τραγουδιού</string>
   <string name="morphe_music_auto_song_version_summary">Αντικαθιστά τα επίσημα μουσικά βίντεο στην ουρά με το αντίστοιχο τραγούδι. Απαιτεί η ρύθμιση της εφαρμογής \"Μην αναπαράγετε μουσικά βίντεο\" να είναι ενεργή. Τα κομμάτια χωρίς ακριβή αντιστοιχία παραμένουν αλλαγμένα</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Λήψη μουσικών βίντεο, podcast ή τραγουδιών με εφαρμογές λήψης τρίτων</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Χρησιμοποιήστε εξωτερική εφαρμογή λήψης για το μενού Λήψης</string>
   <string name="morphe_external_downloader_menu_summary">Η επιλογή Λήψη στα μενού ανοίγει την εξωτερική σας εφαρμογή λήψης αντί</string>
@@ -144,6 +143,13 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_notification_channel">Εξαγωγές λήψεων</string>
   <string name="morphe_export_download_saved">Η λήψη εξήχθη στο %s</string>
   <string name="morphe_export_download_failed">Δεν ήταν δυνατή η εξαγωγή της λήψης</string>
+  <string name="morphe_export_video_download_load_failed">Δεν ήταν δυνατή η φόρτωση των μορφών λήψης</string>
+  <string name="morphe_export_video_download_in_progress">Η λήψη είναι ήδη σε εξέλιξη</string>
+  <string name="morphe_export_video_download_started">Λήψη</string>
+  <string name="morphe_export_video_download_progress">Λήψη: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Η λήψη ακυρώθηκε</string>
+  <string name="morphe_export_video_download_failed">Δεν ήταν δυνατή η λήψη</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Τα άλμπουμ και οι λίστες αναπαραγωγής δεν μπορούν να εξαχθούν σε έγγραφα. Κατεβάστε αντί για αυτό κάθε τραγούδι ξεχωριστά</string>
   <string name="morphe_export_download_all_flyout_title">Εξαγωγή όλων στη συσκευή</string>
   <string name="morphe_export_download_all_started">Εξαγωγή όλων των λήψεων</string>
   <string name="morphe_export_download_all_title">Όλες οι λήψεις</string>
@@ -390,8 +396,15 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">Απόκρυψη μενού «Προβολή στοιχείων τραγουδιού»</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">Τσαρτς</string>
+  <string name="morphe_change_start_page_entry_device_files">Αρχεία συσκευής</string>
+  <string name="morphe_change_start_page_entry_downloads">Λήψεις</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Επεισόδια για αργότερα</string>
   <string name="morphe_change_start_page_entry_liked_music">Αγαπημένη μουσική</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Διαθέσεις και είδη</string>
+  <string name="morphe_change_start_page_entry_new_releases">Νέες κυκλοφορίες</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Νέες κυκλοφορίες (άλμπουμ)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">Νέες κυκλοφορίες (βίντεο)</string>
+  <string name="morphe_change_start_page_entry_uploads">Ανεβασμένα</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Εξαναγκασμός κατακόρυφου προσανατολισμού</string>
   <string name="morphe_music_force_portrait_orientation_summary">Διατηρεί την εφαρμογή σε κατακόρυφο προσανατολισμό όταν η συσκευή περιστρέφεται</string>
@@ -932,11 +945,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Κινούμενο δυναμικό φόντο</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Μετακίνηση του φόντου κατά την αναπαραγωγή και παλμική κίνηση με τη μουσική εάν το YouTube Music έχει άδεια χρήσης του μικροφώνου. Απενεργοποιήστε το για ένα στατικό φόντο που καταναλώνει λιγότερη μπαταρία</string>
   <string name="morphe_music_lyrics_panel_bg_title">Φόντο στίχων</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">Διαμόρφωση προεπιλεγμένου φόντου, δυναμικού φόντου, εξόφιλου άλμπουμ, απλού χρώματος ή φωτογραφίας</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Διαμορφώστε προεπιλεγμένο φόντο, δυναμικό φόντο, εξόφυλλο άλμπουμ, στερεό χρώμα, φωτογραφία ή κινούμενο έργο τέχνης</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">Στυλ φόντου</string>
   <string name="morphe_music_lyrics_panel_bg_default">Προεπιλογή (Φόντο εφαρμογής)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">Δυναμικό</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Κινούμενο έργο τέχνης</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">Χρησιμοποιεί το απλό προεπιλεγμένο φόντο του YouTube Music χωρίς δυναμικό φόντο ή προσαρμοσμένα επίπεδα</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Αναπαράγει το κινούμενο έργο τέχνης του τραγουδιού, εάν το Κινούμενο έργο τέχνης είναι ενεργοποιημένο και το τραγούδι διαθέτει ένα τέτοιο. Διαφορετικά, χρησιμοποιεί το δυναμικό φόντο</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Χρησιμοποιεί το εξώφυλλο του ενεργού κομματιού με ένα σκούρο επίπεδο αναγνωσιμότητας πίσω από τους στίχους</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Χρώμα φόντου</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Προσαρμοσμένη φωτογραφία</string>
@@ -966,6 +981,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Μαύρο</string>
   <string name="morphe_music_lyrics_duet_palette">Επεξεργασία χρωμάτων ντουέτου</string>
   <string name="morphe_music_lyrics_duet_colors_title">Χρώματα φωνητικών για ντουέτο</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Πατήξτε έναν πράκτορα για να αλλάξετε τα προεπιλεγμένα χρώματα. Πατήξτε παρατεταμένα για να ορίσετε ένα προσαρμοσμένο χρώμα</string>
   <string name="morphe_music_lyrics_preview_line_active">Τρέχουσα γραμμή στίχων</string>
   <string name="morphe_music_lyrics_preview_line_translation">Μεταφρασμένη ή δευτερεύουσα γραμμή</string>
   <string name="morphe_music_lyrics_preview_line_next">Επόμενη γραμμή στίχων</string>

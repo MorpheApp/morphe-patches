@@ -144,7 +144,6 @@ Jotta toiminto pysyy käytössä taustatoiston aikana, aseta YouTuben akun käyt
   <string name="morphe_disable_chapter_skip_double_tap_summary">Poistaa käytöstä kaksoisnapautusliikkeen, joka ohittaa luvut, mikä voi vahingossa laukaistua yhdellä sormella</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Lataa videoita, podcasteja tai kappaleita kolmannen osapuolen lataussovelluksilla</string>
   <string name="morphe_download_force_4k_summary">Tarjoaa 1440p- ja 4K-lataukset, vaikka YouTube päättäisi, ettei tämä laite voi toistaa niitä</string>
   <string name="morphe_download_audio_language_title">Ensisijainen latausäänen kieli</string>
   <string name="morphe_download_audio_language_summary">Videot, joissa ei ole ääniraitaa tällä kielellä, tallentavat oletusraidan</string>
@@ -152,6 +151,13 @@ Jotta toiminto pysyy käytössä taustatoiston aikana, aseta YouTuben akun käyt
   <string name="morphe_download_audio_language_entry_default">Oletusääniraita</string>
   <string name="morphe_download_quality_about_title">1080p ei ole saatavilla</string>
   <string name="morphe_download_quality_about_summary">Jos sovelluksen lataukset eivät tarjoa 1080p-laatua, ota käyttöön \"Hämäys laitteen mitoista\" Lisäasetuksista</string>
+  <string name="morphe_export_video_download_load_failed">Videomuotoja ei voitu ladata</string>
+  <string name="morphe_export_video_download_in_progress">Video on jo latautumassa</string>
+  <string name="morphe_export_video_download_started">Ladataan videota</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Soittolistoja ei voi viedä asiakirjoihin. Lataa sen sijaan jokainen video erikseen</string>
+  <string name="morphe_export_video_download_progress">Ladataan videota: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Lataus peruttu</string>
+  <string name="morphe_export_video_download_failed">Videota ei voitu ladata</string>
   <string name="morphe_export_download_failed">Videon vienti epäonnistui</string>
   <string name="morphe_export_download_folder_title">Vie tallennetut videot</string>
   <string name="morphe_export_download_folder_summary">"Vie sovellukseen tallennetut videot laitteesi tallennustilaan sovelluksen latausten valikon kautta. Napauta tästä vaihtaaksesi vientikansion
@@ -471,6 +477,10 @@ Tieto: Ei välttämättä toimi suoratoistoissa"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Poista tarkka etsintäele käytöstä</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Poistaa käytöstä tarkan hakutoiminnon, joka aktivoituu, kun vedät hakupalkkia ylöspäin</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Selaa pikkukuvia esikatselua varten</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Pidä hetken feedin videon pikkukuvaa painettuna ja vedä sivusuunnassa esikatsellaksesi videota ja avataksesi sen valitulla ajanhetkellä. Liukasta ylös tai alas pikkukuvan ulkopuolella peruuttaaksesi</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Vapauta peruuttaaksesi</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Ota kelaus liu\'uttamalla käyttöön</string>
   <string name="morphe_slide_to_seek_summary">Painamalla ja pitämällä videota voit liukua ja kelata sen sijaan, että video toistettaisiin 2x-nopeudella</string>
@@ -1034,6 +1044,8 @@ Videoita pyydetään lyhyellä etuliitteellä hajautetusta video-ID:stä, joten 
   <string name="morphe_dearrow_titles_search_title">Hakutulokset</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Tilaukset-välilehti</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Näytä sumeettomat pikkukuvat</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">Korvaa myös ne pikkukuvat, jotka YouTube sumentaa arkaluonteisena sisältönä, jotta ne eivät ole sumeita</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">Näytä DeArrow-painike</string>
   <string name="morphe_dearrow_vote_button_summary">Lisää videosoittimen yläosaan painike, jolla voi äänestää DeArrow-otsikoita ja -pikkukuvia tai lähettää uusia</string>
@@ -1097,6 +1109,9 @@ Muutoksia ovat muun muassa:
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Näytä katselukerrat pikkukuvissa</string>
   <string name="morphe_feed_view_count_summary">Syötteen videoiden katselukerrat näytetään niiden pikkukuvan vasemmassa alareunassa eikä otsikon alapuolella. Jotkin videot, kuten hyllyissä olevat, eivät välttämättä näytä katselukertaa</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Lasimaiset pikkukuvan merkit</string>
+  <string name="morphe_feed_glass_badges_summary">Feedin videoiden pikkukuvissa olevat merkit, kuten kesto, näyttökertojen määrä, tykkäysten määrä ja Katso myöhemmin -painike, piirretään huurretun lasin näköisinä. Vaatii Android 12:n tai uudemman version</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Jonossa ei ole mitään</string>
   <string name="morphe_local_queue_empty_hint">Käytä Toista seuraavaksi jonossa -toimintoa missä tahansa videossa</string>
@@ -1926,11 +1941,14 @@ Jos haluat näyttää ääniraitavalikon, vaihda \"Naamioi videovirrat\" -asetuk
   <string name="morphe_change_start_page_entry_music">Musiikki</string>
   <string name="morphe_change_start_page_entry_news">Uutiset</string>
   <string name="morphe_change_start_page_entry_notifications">Ilmoitukset</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Premium-jäsenten keskus</string>
+  <string name="morphe_change_start_page_entry_purchases">Ostokset</string>
   <string name="morphe_change_start_page_entry_shopping">Ostokset</string>
   <string name="morphe_change_start_page_entry_sports">Urheilu</string>
   <string name="morphe_change_start_page_entry_trending">Trendit</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Virtuaalitodellisuus</string>
   <string name="morphe_change_start_page_entry_your_clips">Omat klipit</string>
+  <string name="morphe_change_start_page_entry_your_videos">Omat videot</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Korjaa tilapalkin peittämät yläpalkit</string>
   <string name="morphe_fix_status_bar_layout_summary">Pitää tilapalkin asettelun johdonmukaisena, joten se ei peitä yläpalkkeja eikä jätä tyhjää tilaa soittimen yläpuolelle. Poista tämä käytöstä, jos sovellus kaatuu tai yläpalkit näyttävät vääriltä</string>

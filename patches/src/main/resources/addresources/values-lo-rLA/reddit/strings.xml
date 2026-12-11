@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">ການເລື່ອນ feed ແບບ Snap</string>
   <string name="morphe_snap_feed_scroll_summary_on">ການປັດແຕ່ລະຄັ້ງຈະເລື່ອນໄປຫາສ່ວນເທິງຂອງໂພສຖັດໄປ ຫຼື ໂພສກ່ອນໜ້ານີ້. ການລາກຊ້າໆຈະເລື່ອນຕາມປົກກະຕິ</string>
   <string name="morphe_snap_feed_scroll_summary_off">ການປັດຈະເລື່ອນ feed ຢ່າງອິດສະຫຼະ</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">ບັດໂພສມຸມມົນ</string>
+  <string name="morphe_feed_cards_summary_on">ໂພສໃນ feed ຈະສະແດງເປັນບັດມຸມມົນ ໂດຍມີໄລຍະຫ່າງອ້ອມຮອບ</string>
+  <string name="morphe_feed_cards_summary_off">ໂພສໃນ feed ຈະສະແດງເປັນລາຍການແບບພຽງ ພ້ອມດ້ວຍເສັ້ນແບ່ງ</string>
+  <string name="morphe_feed_cards_ai_hint">ປ່ຽນໂພສໃນ feed ໃຫ້ເປັນບັດມຸມມົນແຍກກັນ ແທນທີ່ຈະເປັນລາຍການແບບພຽງ ພ້ອມດ້ວຍເສັ້ນແບ່ງ</string>
+  <string name="morphe_feed_cards_corner_title">ຄວາມມົນຂອງມຸມ</string>
+  <string name="morphe_feed_cards_corner_summary">ລະດັບຄວາມມົນຂອງມຸມບັດ. ຖ້າເລືອກ 0 ຈະໄດ້ບັດເປັນຮູບສີ່ລ່ຽມ</string>
+  <string name="morphe_feed_cards_spacing_title">ໄລຍະຫ່າງຂອງບັດ</string>
+  <string name="morphe_feed_cards_spacing_summary">ໄລຍະຫ່າງອ້ອມແຕ່ລະກາດ</string>
+  <string name="morphe_feed_cards_stacked_title">ກາດທີ່ຊ້ອນກັນ</string>
+  <string name="morphe_feed_cards_stacked_summary_on">ໃນຟີດໜ້າຫຼັກ, ໂພສທີ່ຈະມາເຖິງຈະຖືກຊ້ອນກັນຢູ່ເໜືອແຖບລຸ່ມ ຄືກັບຊຸດຂອງກາດທີ່ມີເງົາອ່ອນໆ</string>
+  <string name="morphe_feed_cards_stacked_summary_off">ໂພສທີ່ຈະມາເຖິງຈະເລື່ອນເຂົ້າມາເປັນລາຍການປົກກະຕິ</string>
+  <string name="morphe_feed_cards_stack_count_title">ຈຳນວນກາດໃນຊຸດຊ້ອນ</string>
+  <string name="morphe_feed_cards_stack_count_summary">ຈຳນວນໂພສທີ່ຈະມາເຖິງທີ່ຊ້ອນກັນຢູ່ເໜືອແຖບລຸ່ມ</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">ຄວາມມືດຂອງຊຸດຊ້ອນ</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">ລະດັບທີ່ກາດໃນຊຸດຊ້ອນຈະຈາງຫາຍເຂົ້າໄປໃນພື້ນຫຼັງ. 0 ແມ່ນການປິດໃຊ້ງານ</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">ຄວາມມົວຂອງກອງ</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">ຈຳນວນບັດໃນກອງທີ່ຖືກເຮັດໃຫ້ມົວ. 0 ແມ່ນປິດການນຳໃຊ້</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">ຮູບໂປຣຟາຍຄຸນນະພາບສູງ</string>
   <string name="morphe_high_quality_avatars_summary">ສະແດງຮູບໂປຣຟາຍຂອງຜູ້ໃຊ້ໃນຄວາມລະອຽດເຕັມ</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">ນິພົດປົກກະຕິ</string>
   <string name="morphe_keyword_filters_empty">ບໍ່ມີຕົວຕອງຄຳສັບຫຼັກ</string>
   <string name="morphe_keyword_filters_invalid">Regular expression ບໍ່ຖືກຕ້ອງ: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">ຕົວຕອງ Subreddit</string>
+  <string name="morphe_subreddit_filters_summary">ເຊື່ອງໂພສໃນ feed ຈາກ subreddit ທີ່ມີຊື່ກົງກັບ regular expression. ການກວດສອບຈະບໍ່ຄຳນຶງເຖິງຕົວພິມໃຫຍ່ ຫຼື ຕົວພິມນ້ອຍ. ໂພສຈະບໍ່ຖືກເຊື່ອງພາຍໃນ subreddit ນັ້ນເອງ</string>
+  <string name="morphe_subreddit_filters_hint">Regular expression</string>
+  <string name="morphe_subreddit_filters_empty">ບໍ່ມີຕົວຕອງ subreddit</string>
+  <string name="morphe_subreddit_filters_invalid">Regular expression ບໍ່ຖືກຕ້ອງ: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">ຄວາມສູງສູງສຸດຂອງສື່ໃນ feed</string>
   <string name="morphe_feed_media_max_height_summary">ຄວາມສູງສູງສຸດຂອງຮູບພາບ, ວິດີໂອ ແລະ ແກ Lເລີຣີ ໃນ feed, ໂດຍຄິດໄລ່ເປັນຕົວຄູນຂອງຄວາມກວ້າງ. ສື່ທີ່ສູງກວ່ານີ້ຈະຖືກຕັດອອກ. 1.33 ແມ່ນຄ່າເລີ່ມຕົ້ນຂອງ Reddit</string>

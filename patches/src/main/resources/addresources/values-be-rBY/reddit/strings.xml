@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Прыгаючая пракрутка стужкі</string>
   <string name="morphe_snap_feed_scroll_summary_on">Кожны рэзкі рух перамяшчае ў верхнюю частку наступнага або папярэдняга паста. Павольныя перамішчэнні пракручваюць як звычайна</string>
   <string name="morphe_snap_feed_scroll_summary_off">Рэзкія рухі пракручваюць стужку свабодна</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Закругленыя карткі пастоў</string>
+  <string name="morphe_feed_cards_summary_on">Пасты ў стужцы паказваюцца ў выглядзе закругленых картак з адступамі вакол іх</string>
+  <string name="morphe_feed_cards_summary_off">Пасты ў стужцы паказваюцца ў выглядзе плоскага спіса з лініямі-раздзельнікамі</string>
+  <string name="morphe_feed_cards_ai_hint">Ператварыце пасты ў стужцы ў асобныя закругленыя карткі замест плоскага спіса з лініямі-раздзельнікамі</string>
+  <string name="morphe_feed_cards_corner_title">Закругленасць углаў</string>
+  <string name="morphe_feed_cards_corner_summary">Насколько закругленыя углы карткі. 0 робіць карткі квадратнымі</string>
+  <string name="morphe_feed_cards_spacing_title">Адступы паміж карткамі</string>
+  <string name="morphe_feed_cards_spacing_summary">Просторы вакол кожнай карткі</string>
+  <string name="morphe_feed_cards_stacked_title">Штабелькі картак</string>
+  <string name="morphe_feed_cards_stacked_summary_on">У галоўных стужках наступныя публікацыінакапаюцца над ніжняй панэллю ў выглядзе калоды картак з мяккімі ценямі</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Наступныя публікацыі пракручваюцца як звычайны спіс</string>
+  <string name="morphe_feed_cards_stack_count_title">Карткі ў штабельку</string>
+  <string name="morphe_feed_cards_stack_count_summary">Колькі наступных публікацый накапаюцца над ніжняй панэллю</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Заціменне штабелькі</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Насколько карткі ў штабельку зліваюцца з фонам. 0 выключае гэтую функцыю</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Размыццё стоса</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Колькі карт у стосе размыты. 0 выключае гэтую функцыю</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Выявы аватарў высокай якасці</string>
   <string name="morphe_high_quality_avatars_summary">Паказвае аватары карыстальнікаў у поўным раздыле</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Рэгулярны выраз</string>
   <string name="morphe_keyword_filters_empty">Няма фільтраў па ключавых словах</string>
   <string name="morphe_keyword_filters_invalid">Няправільны рэгулярны выраз: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Фільтры сабрэдытаў</string>
+  <string name="morphe_subreddit_filters_summary">Схавайце пасты ў стужцы з сабрэдытаў, назва якіх адпавядае рэгулярнаму выразе. Рэгістр пры пошуку ігнаруецца. Пасты не будуць схаваны ўнутры самога сабрэдыта</string>
+  <string name="morphe_subreddit_filters_hint">Рэгулярны выраз</string>
+  <string name="morphe_subreddit_filters_empty">Няма фільтраў сабрэдытаў</string>
+  <string name="morphe_subreddit_filters_invalid">Некарэктны рэгулярны выраз: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Макс. вышыня медыя ў стужцы</string>
   <string name="morphe_feed_media_max_height_summary">Максімальная вышыня выяваў, відэа і галерэй у стужцы, як множнік іх шырыні. Вышэйшыя матэрыялы абрэзаюцца. 1.33 — значэнне Reddit па змаўчанні</string>

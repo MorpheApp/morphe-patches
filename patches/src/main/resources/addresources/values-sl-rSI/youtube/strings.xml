@@ -144,7 +144,6 @@ Da bo funkcija delovala tudi med predvajanjem v ozadju, nastavite uporabo bateri
   <string name="morphe_disable_chapter_skip_double_tap_summary">Onemogoči gesto dvojnega tapkanja s prstom, ki preskoči poglavja, ki bi se jo lahko pomotoma sprožila s prstom</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Prenesite videoposnetke, podkaste ali pesmi z aplikacijami za prenos tretje osebe</string>
   <string name="morphe_download_force_4k_summary">Omogoča prenose v 1440p in 4K, tudi če YouTube ugotovi, da ta naprava ne lahko predvaja teh videov</string>
   <string name="morphe_download_audio_language_title">Prednostni jezik za j jezikovni zapis zvoka</string>
   <string name="morphe_download_audio_language_summary">Videi brez zvočne proge v tem jeziku shranijo privzeto progo</string>
@@ -152,6 +151,13 @@ Da bo funkcija delovala tudi med predvajanjem v ozadju, nastavite uporabo bateri
   <string name="morphe_download_audio_language_entry_default">Privzeta zvočna proga</string>
   <string name="morphe_download_quality_about_title">1080p ni na voljo</string>
   <string name="morphe_download_quality_about_summary">Če v aplikaciji niso na voljo prenosniki v razločljivosti 1080p, vnaprej v Napreditnih nastavitvah vklopite »Posimuliiraj dimenzije naprave«</string>
+  <string name="morphe_export_video_download_load_failed">Ni bilo mogoče naložiti video formatov</string>
+  <string name="morphe_export_video_download_in_progress">Video se že prenosi</string>
+  <string name="morphe_export_video_download_started">Prenašanje videa</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Seznami predvajanja se ne morejo izvoziti v dokumente. Namesto tega prenesite posamezne videoposnetke</string>
+  <string name="morphe_export_video_download_progress">Prenašanje videa: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Prenos preklican</string>
+  <string name="morphe_export_video_download_failed">Ni bilo mogoče prenesti videa</string>
   <string name="morphe_export_download_failed">Videoposnetka ni bilo mogoče izvoziti</string>
   <string name="morphe_export_download_folder_title">Izvozi shranjene videoposnetke</string>
   <string name="morphe_export_download_folder_summary">"Izvozite v aplikaciji shranjene videoposnetke v pomnilnik naprave prek menija za prenose v aplikaciji. Dotaknite se tukaj za spremembo izvozne mape
@@ -471,6 +477,10 @@ Opozorilo: morda ne deluje na prenosih v živo"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Onemogoči natančen premik z gesto</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Onemogoči način natančnega iskanja, ki se aktivira, ko povlečete drsnik</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Precakajte po sličicah za predogled</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Kratko pridržite sličico videa v feedu in povlecite v stran, da si videoglednete predogled videa in ga odprete izbranega časa. Za prekinitve povlecite navzgor ali navzdol zunaj sličice</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Spustite za prekinitve</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Omogoči drsenje za iskanje</string>
   <string name="morphe_slide_to_seek_summary">Pridržite video za drsenje in iskanje namesto predvajanja s hitrostjo 2x</string>
@@ -1034,6 +1044,8 @@ Videoposnetki so zahtevani s kratko predpono zgoščenega ID-ja videoposnetka, t
   <string name="morphe_dearrow_titles_search_title">Rezultati iskanja</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Zavihek Naročnine</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Prikaži nezamegljene sličice</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">Zamenja tudi tiste sličice, ki jih YouTube zamegli kot občutljivo vsebino, tako da ne bodo zamegljene</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">Prikaži gumb DeArrow</string>
   <string name="morphe_dearrow_vote_button_summary">Na vrh predvornika za predvajanje videov doda gumb za glasovanje za naslove in sličice DeArrow ali pa za oddajo novih</string>
@@ -1097,6 +1109,9 @@ Spremembe vključujejo:
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Prikaži število ogledov na sličicah</string>
   <string name="morphe_feed_view_count_summary">Število ogledov videoposnetkov v viru je prikazano spodaj levo na njihovih sličicah namesto pod naslovom. Nekateri videoposnetki, na primer v policah, morda ne bodo prikazali števila ogledov</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Steklena znamenja na sličicah</string>
+  <string name="morphe_feed_glass_badges_summary">Znamenja na sličicah videov v feedu, kot so trajanje, število ogledov, število všečkov in gumb Glej pozneje, so prikazana kot matirano steklo. Zahteva Android 12 ali novejši</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Nič ni v čakalni vrsti</string>
   <string name="morphe_local_queue_empty_hint">Na katerem koli videoposnetku uporabi možnost »Predvajaj naslednje v čakalni vrsti«</string>
@@ -1926,11 +1941,14 @@ Za prikaz menija 'Audio Track' spremenite 'Spoofanje video tokov' v katerega kol
   <string name="morphe_change_start_page_entry_music">Glasba</string>
   <string name="morphe_change_start_page_entry_news">Novice</string>
   <string name="morphe_change_start_page_entry_notifications">Obvestila</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Premium središče za člane</string>
+  <string name="morphe_change_start_page_entry_purchases">Nakupi</string>
   <string name="morphe_change_start_page_entry_shopping">Nakupovanje</string>
   <string name="morphe_change_start_page_entry_sports">Šport</string>
   <string name="morphe_change_start_page_entry_trending">Trendi</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Virtualna resničnost</string>
   <string name="morphe_change_start_page_entry_your_clips">Vaši posnetki</string>
+  <string name="morphe_change_start_page_entry_your_videos">Vaši videoposnetki</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Odpravi pokritje zgornjih vrstic s strani vrstice stanja</string>
   <string name="morphe_fix_status_bar_layout_summary">Ohranja dosledno zasnovo vrstice stanja, tako da ne prekriva zgornjih vrstic in ne pušča praznega prostora nad predvajalnikom. To funkcijo izklopite, če se aplikacija sesuje ali zgornje vrstice ne izgledajo pravilno</string>

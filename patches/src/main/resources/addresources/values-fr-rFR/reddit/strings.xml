@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Défilement par publication dans le flux</string>
   <string name="morphe_snap_feed_scroll_summary_on">Chaque mouvement rapide fait glisser vers le haut de la publication suivante ou précédente. Les glissements lents défilent normalement</string>
   <string name="morphe_snap_feed_scroll_summary_off">Les mouvements rapides font défiler le flux librement</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Cartes de publications arrondies</string>
+  <string name="morphe_feed_cards_summary_on">Les publications du flux s\'affichent sous forme de cartes arrondies espacées entre elles</string>
+  <string name="morphe_feed_cards_summary_off">Les publications du flux s\'affichent sous forme d\'une liste plate avec des lignes de séparation</string>
+  <string name="morphe_feed_cards_ai_hint">Transformez les publications du flux en cartes arrondies distinctes plutôt qu\'en une liste plate avec des lignes de séparation</string>
+  <string name="morphe_feed_cards_corner_title">Arrondi des coins</string>
+  <string name="morphe_feed_cards_corner_summary">Niveau d\'arrondi des coins des cartes. 0 donne des cartes carrées</string>
+  <string name="morphe_feed_cards_spacing_title">Espacement des cartes</string>
+  <string name="morphe_feed_cards_spacing_summary">Espace autour de chaque carte</string>
+  <string name="morphe_feed_cards_stacked_title">Cartes empilées</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Dans les flux d\'accueil, les publications à venir s\'empilent au-dessus de la barre inférieure comme un jeu de cartes aux ombres douces</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Les publications à venir défilent comme une liste normale</string>
+  <string name="morphe_feed_cards_stack_count_title">Cartes de la pile</string>
+  <string name="morphe_feed_cards_stack_count_summary">Nombre de publications à venir qui s\'empilent au-dessus de la barre inférieure</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Assombrissement de la pile</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Nombre de cartes de la pile qui s\'estompent en arrière-plan. 0 pour désactiver</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Flou de la pile</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Nombre de cartes de la pile qui sont floutées. 0 pour désactiver</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatars en haute qualité</string>
   <string name="morphe_high_quality_avatars_summary">Affiche les avatars des utilisateurs en pleine résolution</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Expression régulière</string>
   <string name="morphe_keyword_filters_empty">Aucun filtre par mot-clé</string>
   <string name="morphe_keyword_filters_invalid">Expression régulière invalide : %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Filtres de subreddit</string>
+  <string name="morphe_subreddit_filters_summary">Masquer les publications du flux provenant de subreddits dont le nom correspond à une expression régulière. La correspondance ne tient pas compte de la casse. Les publications ne sont pas masquées à l\'intérieur du subreddit lui-même</string>
+  <string name="morphe_subreddit_filters_hint">Expression régulière</string>
+  <string name="morphe_subreddit_filters_empty">Aucun filtre de subreddit</string>
+  <string name="morphe_subreddit_filters_invalid">Expression régulière invalide : %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Hauteur maximale des médias du flux</string>
   <string name="morphe_feed_media_max_height_summary">Hauteur maximale des images, vidéos et galeries dans le flux, exprimée en multiple de leur largeur. Les médias plus hauts sont recadrés. 1,33 est la valeur par défaut de Reddit</string>

@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Voo kerimine</string>
   <string name="morphe_snap_feed_scroll_summary_on">Iga kiire liigutus liigutab ekraani järgmise või eelmise postituse algusesse. Aeglane lohistamine kerib nagu tavaliselt</string>
   <string name="morphe_snap_feed_scroll_summary_off">Kiired liigutused kerivad voogu vabalt</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Ümarad postkaardid</string>
+  <string name="morphe_feed_cards_summary_on">Uuenduste postitused kuvatakse kui ümarad kaardid, mille ümber on tühimik</string>
+  <string name="morphe_feed_cards_summary_off">Uuenduste postitused kuvatakse kui lihtne loend eraldusjoontega</string>
+  <string name="morphe_feed_cards_ai_hint">Muuda uuenduste postitused eraldi ümarate kaartideks lihtse loendi asemel eraldusjoontega</string>
+  <string name="morphe_feed_cards_corner_title">Nurkade ümarus</string>
+  <string name="morphe_feed_cards_corner_summary">Kui ümarad kaardi nurgad on. Väärtus 0 annab ruudikujulised kaardid</string>
+  <string name="morphe_feed_cards_spacing_title">Kaartide vahemaa</string>
+  <string name="morphe_feed_cards_spacing_summary">Vahe iga kaardi ümber</string>
+  <string name="morphe_feed_cards_stacked_title">Võrjadud kaardid</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Avalehe voogudes kogunevad tulevad postitused alumise riba kohale kui kaardipakk pehmete varjudega</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Tulevad postitused kuvatakse tavalise nimekirjana</string>
+  <string name="morphe_feed_cards_stack_count_title">Kaartide arv pakis</string>
+  <string name="morphe_feed_cards_stack_count_summary">Kui palju tulevaid postitusi koguneb alumise riba kohale</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Paki häminemine</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Kui palju kaarte virnast taustasse hajub. Väärtus 0 lülitab selle välja</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Virna hägustamine</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Kui palju kaarte virnas on hägustatud. 0 lülitab selle välja</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Kvaliteetsed avatarid</string>
   <string name="morphe_high_quality_avatars_summary">Kuvab kasutajate avatarid täislahendusega</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Regulaarne väljend</string>
   <string name="morphe_keyword_filters_empty">Märksõnafiltreid pole</string>
   <string name="morphe_keyword_filters_invalid">Vale regulaarne väljend: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subredditi filtrid</string>
+  <string name="morphe_subreddit_filters_summary">Peida feedi postitused subreddititest, mille nimi vastab regulaarsele väljendile. Üksustamine ei sõltu tajutest. Postitused ei peidata ära seesama subredditis</string>
+  <string name="morphe_subreddit_filters_hint">Regulaarne väljend</string>
+  <string name="morphe_subreddit_filters_empty">Subredditi filtreid pole</string>
+  <string name="morphe_subreddit_filters_invalid">Vale regulaarne väljend: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Feedi meedia maksimaalne kõrgus</string>
   <string name="morphe_feed_media_max_height_summary">Piltide, videote ja galeriide maksimaalne kõrgus voos, väljendatud nende laia kordades. Kõrgemad meedialuused lõigatakse. 1,33 on Redditi vaikimisseade</string>

@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Ukryj</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Automatyczne przewijanie kanałów</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Kanały wyświetlają przycisk odtwarzania, który powoli przewija kanał. Przy włączonej opcji Ukryj przyciski nawigacji, telefony wyświetlają ten przycisk w pasku nawigacji. Dotknięcie kanału wstrzymuje przewijanie</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Kanały wyświetlają przycisk odtwarzania, który powoli przewija treść. Przy włączonej opcji \"Ukryj przyciski nawigacji\" telefony pokazują ten przycisk na pasku nawigacji. Dotknięcie kanału wstrzymuje przewijanie</string>
   <string name="morphe_feed_auto_scroll_summary_off">Na kanałach nie jest wyświetlany przycisk odtwarzania</string>
   <string name="morphe_feed_auto_scroll_speed_title">Prędkość automatycznego przewijania</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Wolno</string>
@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Przyciąganie przy przewijaniu kanału</string>
   <string name="morphe_snap_feed_scroll_summary_on">Każde szybkie przesunięcie ustawia górę następnego lub poprzedniego posta. Powolne przeciąganie przewija jak zwykle</string>
   <string name="morphe_snap_feed_scroll_summary_off">Szybkie przesunięcia przewijają kanał swobodnie</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Zaokrąglone karty postów</string>
+  <string name="morphe_feed_cards_summary_on">Posty w kanale są wyświetlane jako zaokrąglone karty z odstępem wokół nich</string>
+  <string name="morphe_feed_cards_summary_off">Posty w kanale są wyświetlane jako płaska lista z liniami podziału</string>
+  <string name="morphe_feed_cards_ai_hint">Zamień posty w kanale w osobne zaokrąglone karty zamiast płaskiej listy z liniami podziału</string>
+  <string name="morphe_feed_cards_corner_title">Zaokrąglenie narożników</string>
+  <string name="morphe_feed_cards_corner_summary">Stopień zaokrąglenia narożników kart. 0 daje kwadratowe karty</string>
+  <string name="morphe_feed_cards_spacing_title">Odstępy między kartami</string>
+  <string name="morphe_feed_cards_spacing_summary">Odstęp wokół każdej karty</string>
+  <string name="morphe_feed_cards_stacked_title">Karty w stosie</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Na stronie głównej nadchodzące posty układają się nad dolnym paskiem w stos kart z miękkimi cieniami</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Nadchodzące posty przewijają się jako zwykła lista</string>
+  <string name="morphe_feed_cards_stack_count_title">Liczba kart w stosie</string>
+  <string name="morphe_feed_cards_stack_count_summary">Ile nadchodzących postów układa się nad dolnym paskiem</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Przyciemnienie stosu</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Jak mocno karty w stosie wtapiają się w tło. 0 wyłącza ten efekt</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Rozmycie stosu</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Jak mocno rozmyte są karty w stosie. 0 wyłącza ten efekt</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Awatary w wysokiej jakości</string>
   <string name="morphe_high_quality_avatars_summary">Wyświetla awatary użytkowników w pełnej rozdzielczości</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Wyrażenie regularne</string>
   <string name="morphe_keyword_filters_empty">Brak filtrów słów</string>
   <string name="morphe_keyword_filters_invalid">Nieprawidłowe wyrażenie regularne: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Filtry subredditów</string>
+  <string name="morphe_subreddit_filters_summary">Ukryj posty z kanału z subredditów, których nazwa pasuje do wyrażenia regularnego. Dopasowanie ignoruje wielkość liter. Posty nie są ukrywane wewnątrz samego subreddita</string>
+  <string name="morphe_subreddit_filters_hint">Wyrażenie regularne</string>
+  <string name="morphe_subreddit_filters_empty">Brak filtrów subredditów</string>
+  <string name="morphe_subreddit_filters_invalid">Nieprawidłowe wyrażenie regularne: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Maksymalna wysokość multimediów w kanale</string>
   <string name="morphe_feed_media_max_height_summary">Maksymalna wysokość obrazów, filmów i galerii w kanale, wyrażona jako wielokrotność ich szerokości. Wyższe multimedia są przycinane. 1.33 to domyślna wartość Reddita</string>
@@ -296,8 +320,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Przycisk profilu na górnym pasku</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Zakładka \"Ty\" została usunięta z paska nawigacji. Dotknij ikony profilu na górnym pasku, aby ją otworzyć</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Usuwa zakładkę \"Ty\" z paska nawigacji i wyświetla ją jako ikonę na górnym pasku</string>
-  <string name="morphe_navigation_bar_shortcut_auto_scroll">Przewiń</string>
-  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Automatyczne przewijanie kanałów (odtwarzaj/wstrzymaj)</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Przewijaj</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Automatyczne przewijanie kanałów (odtwórz/wstrzymaj)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Czat</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Czat (skrót)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Lub wklej link do niestandardowego kanału</string>

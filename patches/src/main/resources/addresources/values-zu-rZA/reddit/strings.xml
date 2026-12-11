@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Ukugubuzela kwe-feed</string>
   <string name="morphe_snap_feed_scroll_summary_on">Ukuhudulela ngokushesha kukusa phezulu kweposti elandelayo noma ephambilini. Ukukweba kancane kukugubuzela njengoku</string>
   <string name="morphe_snap_feed_scroll_summary_off">Ukuhudulela ngokushesha kukugubuzela i-feed ngokukhululeka</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Amakhadi e-post ayindilinga</string>
+  <string name="morphe_feed_cards_summary_on">Izithamo ze-feed zibonakala njengamakhadi ayindilinga anemba ezungezile</string>
+  <string name="morphe_feed_cards_summary_off">Izithamo ze-feed zibonakala njengohlu oluqondile olunemigqa eyahlukanisayo</string>
+  <string name="morphe_feed_cards_ai_hint">Yenza izithamo ze-feed zibe amakhadi ayindilinga ahlukaniswe esikhundleni sohlu oluqondile olunemigqa eyahlukanisayo</string>
+  <string name="morphe_feed_cards_corner_title">Ukuyindilinga kwamakhona</string>
+  <string name="morphe_feed_cards_corner_summary">Ukuthi amakhona ekhadi ayindilinga kangakanani. 0 kunikeza amakhadi ayisikwele</string>
+  <string name="morphe_feed_cards_spacing_title">Ispacing lamakhadi</string>
+  <string name="morphe_feed_cards_spacing_summary">Isikhala ezungezeni ikhadi ngalinye</string>
+  <string name="morphe_feed_cards_stacked_title">Amakhadi abekwe ngokulanda</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Kuma-feed asekhaya, izintshumayelo ezizayo zibeka phakathi ngenhla kwebha yaphansi njengekhadi lama khadi anemithunzi ethambile</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Izintshumayelo ezizayo zishona njengohlu olujwayelekile</string>
+  <string name="morphe_feed_cards_stack_count_title">Amakhadi ekulandeni</string>
+  <string name="morphe_feed_cards_stack_count_summary">Ukuthi zingaki izintshumayelo ezizayo ezibeka phakathi ngenhla kwebha yaphansi</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Ukufiphaza kokulanda</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Ukuthi amakhadi ekulandeni afiphala kangakanani emuva. 0 kuyicima</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">I-blur yensetshenzo</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Ukuthi amakhadi amangaki ensetshenzo anembeze. 0 kuyicisha</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Ama-avatar asezingeni eliphezulu</string>
   <string name="morphe_high_quality_avatars_summary">Ikhombisa ama-avatar abasebenzisi ngesulushini ephelele</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">I-ekisipreshini ejwayelekile</string>
   <string name="morphe_keyword_filters_empty">Azikho izihlungi zamagama angukhiye</string>
   <string name="morphe_keyword_filters_invalid">I-regular expression ayilungile: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Izifiltha zeSubreddit</string>
+  <string name="morphe_subreddit_filters_summary">Fihla izithamo ze-feed ezivela kuma-subreddit anegama elihambisana ne-regular expression. Ukufuna akukheli amagama amakhulu naphansi. Izithamo azifihli phakathi kwe-subreddit uqobo lwayo</string>
+  <string name="morphe_subreddit_filters_hint">I-Regular expression</string>
+  <string name="morphe_subreddit_filters_empty">Azikho izifiltha ze-subreddit</string>
+  <string name="morphe_subreddit_filters_invalid">I-regular expression ayilungile: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Ubude obukhulu bemidlalo ye-feed</string>
   <string name="morphe_feed_media_max_height_summary">Ubude obuphezulu bezithombe, amavidiyo namagalleries ku-feed, njenge-multiple yobubanzi bwawo. Izithombe ezinde ziyasikwa. u-1.33 uyisetingi seqala se-Reddit</string>

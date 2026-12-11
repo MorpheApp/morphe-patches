@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">Үргэлж дууны хувилбарыг тоглуулах</string>
   <string name="morphe_music_auto_song_version_summary">Дарааллын албан ёсны хөгжмийн бичлэгүүдийг тохирох дуугаар сольж солино. Үүний тулд апп-ын \'Хөгжмийн бичлэгүүдийг тоглуулахгүй\' гэсэн тохиргоо идэвхтэй байх шаардлагатай. Яг таарсан хувилбаргүй дуунууд өөрчлөгдөөгүй хэвээр үлдэнэ</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Гуравдагч талын татаж авах аппликейшн ашиглан хөгжмийн бичлэг, подкаст эсвэл дуу татаж авах</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Татаж авах цэсэнд гаднах татаж авагчийг ашиглах</string>
   <string name="morphe_external_downloader_menu_summary">Цэсийн Татаж авах сонголт нь гаднах татаж авагчийг нээх болно</string>
@@ -144,6 +143,13 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_notification_channel">Экспорт татаж авах</string>
   <string name="morphe_export_download_saved">Экспорт %s рүү хадгалагдлаа</string>
   <string name="morphe_export_download_failed">Татаж авсан файлыг экспортлож чадсангүй</string>
+  <string name="morphe_export_video_download_load_failed">Татаж авах форматуудыг ачаалж чадсангүй</string>
+  <string name="morphe_export_video_download_in_progress">Татаж авч байна</string>
+  <string name="morphe_export_video_download_started">Татаж байна</string>
+  <string name="morphe_export_video_download_progress">Татаж авчиллаа: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Татаж авах үйлдлийг цуцаллаа</string>
+  <string name="morphe_export_video_download_failed">Татаж авж чадсангүй</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Цомг болон тоглолтын жагсаалтыг баримт бичиг болгон гаргаж авж болохгүй. Үүний оронд дуу бүрийг тусад нь татаж авна уу</string>
   <string name="morphe_export_download_all_flyout_title">Бүгдийг төхөөрөмж рүү экспортлох</string>
   <string name="morphe_export_download_all_started">Бүх татаж авсан файлуудыг экспортлож байна</string>
   <string name="morphe_export_download_all_title">Бүх татаж авалтууд</string>
@@ -390,8 +396,15 @@ Fade-ийн хугацаанаас богино дуунууд crossfade хий�
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">\'Дууны зохиогчдыг харах\'-ий цэсийг нуух</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">Чартууд</string>
+  <string name="morphe_change_start_page_entry_device_files">Төхөөрөмжийн файлууд</string>
+  <string name="morphe_change_start_page_entry_downloads">Татаж авсан файлууд</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Дараа сонсох цувралууд</string>
   <string name="morphe_change_start_page_entry_liked_music">Таалагдсан хөгжим</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Сэтгэл хөдлөл ба төрөл</string>
+  <string name="morphe_change_start_page_entry_new_releases">Шинэ бүтээлүүд</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Шинэ бүтээлүүд (альбумууд)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">Шинэ бүтээлүүд (видеонууд)</string>
+  <string name="morphe_change_start_page_entry_uploads">Хуургалтүүд</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Босоо чиглэлийг албадах</string>
   <string name="morphe_music_force_portrait_orientation_summary">Төхөөрөмжийг эргүүлсэн ч аппликейшнийг босоо горимд байлгах</string>
@@ -614,7 +627,11 @@ Fade-ийн хугацаанаас богино дуунууд crossfade хий�
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Шилэн үйлдлийн товчнууд</string>
   <string name="morphe_music_glass_action_buttons_summary">Тоглуулагчийн \"таалагдах\" болон \"хуваалцах\" гэх мэт үйлдлийн товчнуудыг шилэн загвараар харуулж, хөдөлгөөнт зургийн дээр уншигдах байдлыг хангана</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Давтагддаг Canvas видеог тоглуулагчийн арын дэвсгэр болгон харуулна. Spotify-ийн дууны үгтэй адил таны Spotify токенийг ашиглана.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music-ийн зураг&lt;/b&gt;&lt;br&gt;Тоглуулагчийн зургийн дээр хөдөлгөөнт цомгийн зургийг харуулна.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music-ийн видео хэсгүүд&lt;/b&gt;&lt;br&gt;Давтагддаг видео хэсгийг тоглуулагчийн арын дэвсгэр болгон харуулна. Данс шаардлагагүй боловч Yandex Music бүх улс оронд боломжгүй.&lt;br&gt;&lt;br&gt;&lt;b&gt;Гол зург&lt;/b&gt;&lt;br&gt;Нэгээс олон сонголт идэвхжсэн бол дууны гол зурагт тохирсон зургийг ашиглана. Тоглуулагч видео харуулж байх үед хөдөлгөөнт зураг харагдахгүй.&lt;br&gt;&lt;br&gt;&lt;b&gt;Шилэн үйлдлийн товчнууд&lt;/b&gt;&lt;br&gt;Тоглуулагчийн \"таалагдах\" болон \"хуваалцах\" гэх мэт үйлдлийн товчнуудыг шилэн капсул хэлбэрээр зурна. Хөдөлгөөнт зурагтай эсвэл зураггүйгээр ажиллана.&lt;br&gt;&lt;br&gt;&lt;b&gt;Мэдэгдэл&lt;/b&gt;&lt;br&gt;Spotify Canvas нь таны Spotify дансаар албан бус Spotify API-г ашигладаг. Болгоомжтой ашиглана уу.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">Бүрэн дэлгэцийн тоглуулагч</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Бүх хөдөлгөөнт урлагийн бүтээлийг тоглуулагчийн дэвсгэр болгож харуулна бөгөөд удирдлагын хэсгийг 5 секундын дараа эсвэл бүтээл дээр товших үед нуух болно</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">Бүрэн дэлгэцийн тоглуулагчид төлөвийн мөрийг нуух</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">Тоглуулагчийн удирдлагын хэсэг нуугдсан үед төлөвийн мөрийг нуух болно</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Тоглуулагчийн арын дэвсгэр болгон давталттай Canvas видеог харуулна. Spotify-ийн шүлгэртэй адил таны Spotify токеныг ашиглана.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;Тоглуулагчийн зургийн дээр хөдөлгөөнт цомгийн зургийг харуулна.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;Тоглуулагчийн арын дэвсгэр болгон давталттай видео бичлэгийг харуулна. Бүртгэл шаардлагагүй боловч Yandex Music бүх улс оронд боломжгүй.&lt;br&gt;&lt;br&gt;&lt;b&gt;Гол artwork&lt;/b&gt;&lt;br&gt;Нэгээс олон сонголт идэвхжсэн бол дууны гол artwork-ыг ашиглана. Тоглуулагч видео харуулах үед хөдөлгөөнт artwork харуулахгүй.&lt;br&gt;&lt;br&gt;&lt;b&gt;Бүрэн дэлгэц тоглуулагч&lt;/b&gt;&lt;br&gt;Бүх эх сурвалжийн хөдөлгөөнт artwork-ыг тоглуулагчийн арын дэвсгэр болгон харуулна. Тоглуулагчийн удирдлага нь 5 секундын дараа эсвэл artwork дээр товшоод дарахад алга болж, дуу, шууд шүлэг болон явцын хэсэг харагдана. Удирдлагыг дахин харуулахын тулд товшож, эсвэл шүлгийг нээхийн тулд шүлэг дээр товш. &lt;br&gt;&lt;br&gt;&lt;b&gt;Шилэн үйлдлийн товчнууд&lt;/b&gt;&lt;br&gt;Тоглуулагчийн таалагдах, хуваалцах гэх мэт үйлдлийн товчнуудыг шилэн капсул хэлбэрээр зурна. Хөдөлгөөнт artwork-тай болон тэдгээргүй ажиллана.&lt;br&gt;&lt;br&gt;&lt;b&gt;Мэдэгдэл&lt;/b&gt;&lt;br&gt;Spotify Canvas нь таны Spotify бүртгэлээр албан бус Spotify API-г ашигладаг. Болгоомжтой ашиглана уу.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Энэ төхөөрөмжийн файлд дууны үг байхгүй байна.</string>
   <string name="morphe_music_lyrics_enabled_title">Гуравдагч талын дууны үг ашиглах</string>
@@ -935,11 +952,13 @@ Spotify-ийн бүртгэлийг ингэж ашиглах нь Spotify-ий�
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Динамик дэвсгэрийг хөдөлгөөнд оруулах</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Тоглуулах үед дэвсгэрийг хөдөлгөх бөгөөд хэрэв YouTube Music микрофоны зөвшөөрөлтэй бол хөгжмийн хэмнэлээр гүрэлзүүлнэ. Батерейг бага зарцуулах хөдөлгөөнгүй дэвсгэр ашиглахын тулд үүнийг унтраана уу</string>
   <string name="morphe_music_lyrics_panel_bg_title">Дууны үгний дэвсгэр</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">Үндсэн дэвсгэр, динамик дэвсгэр, цомгийн хавсарга, нэг өнгө эсвэл зураг тохируулна</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Үндсэн дэвсгэр, динамик дэвсгэр, альбомын хавтас, нэгэн төрлийн өнгө, зураг эсвэл хөдөлгөөнт уран бүтээлийг тохируулах</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">Арын дэвсгэрийн загвар</string>
   <string name="morphe_music_lyrics_panel_bg_default">Үндсэн (Аппликейшны арын дэвсгэр)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">Динамик</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Хөдөлгөөнт уран бүтээл</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">Динамик арын дэвсгэр эсвэл тусгай давхаргагүйгээр YouTube Music-ийн энгийн үндсэн арын дэвсгэрийг ашиглана</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Хэрэв Хөдөлгөөнт урлагийн тохиргоо асаалттай бөгөөд дууны хөдөлгөөнт урлаг байгаа бол түүнийг тоглуулна. Бусад тохиолдолд динамик арын дэвсгэр ашиглана</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Дууны үгний ард уншихад хялбар болгох бараан давхаргуудтайгээр одоо тоглож буй трекийн цомгийн зургийг ашиглана</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Арын дэвсгэрийн өнгө</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Өөрийн зураг</string>
@@ -969,6 +988,7 @@ Spotify-ийн бүртгэлийг ингэж ашиглах нь Spotify-ий�
   <string name="morphe_music_lyrics_text_color_preset_7">Хар</string>
   <string name="morphe_music_lyrics_duet_palette">Дуэт өнгөнүүдийг засах</string>
   <string name="morphe_music_lyrics_duet_colors_title">Дуэтийн хоолойны өнгө</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Урьдчилан тохируулсан өнгө рүү шилжүүлэхийн тулд агент дээр товшоорой. Өөрийн өнгийг тохируулахын тулд удаан дарна уу</string>
   <string name="morphe_music_lyrics_preview_line_active">Одоогийн дууны мөр</string>
   <string name="morphe_music_lyrics_preview_line_translation">Орчуулга эсвэл туслах мөр</string>
   <string name="morphe_music_lyrics_preview_line_next">Дараагийн дууны мөр</string>

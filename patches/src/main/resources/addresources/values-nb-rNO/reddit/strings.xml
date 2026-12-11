@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Snap-rulling av feed</string>
   <string name="morphe_snap_feed_scroll_summary_on">Hvert sveip glir til toppen av neste eller forrige innlegg. Langsomme drag ruller som vanlig</string>
   <string name="morphe_snap_feed_scroll_summary_off">Sveip ruller feeden fritt</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Avrundede innleggskort</string>
+  <string name="morphe_feed_cards_summary_on">Innlegg i feeden vises som avrundede kort med mellomrom rundt</string>
+  <string name="morphe_feed_cards_summary_off">Innlegg i feeden vises som en flat liste med skillelinjer</string>
+  <string name="morphe_feed_cards_ai_hint">Gjør om innlegg i feeden til separate avrundede kort i stedet for en flat liste med skillelinjer</string>
+  <string name="morphe_feed_cards_corner_title">Hjørneavrunding</string>
+  <string name="morphe_feed_cards_corner_summary">Hvor avrundede hjørnene på kortet er. 0 gir firkantede kort</string>
+  <string name="morphe_feed_cards_spacing_title">Kortavstand</string>
+  <string name="morphe_feed_cards_spacing_summary">Mellomrom rundt hvert kort</string>
+  <string name="morphe_feed_cards_stacked_title">Stablede kort</string>
+  <string name="morphe_feed_cards_stacked_summary_on">I hjemme-feeden stables kommende innlegg over bunnlinjen som en kortstokk med myke skygger</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Kommende innlegg rulles inn som en vanlig liste</string>
+  <string name="morphe_feed_cards_stack_count_title">Kort i stabelen</string>
+  <string name="morphe_feed_cards_stack_count_summary">Hvor mange kommende innlegg som stables over bunnlinjen</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Demping av stabel</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Hvor mye kortene i stabelen skal tones ut i bakgrunnen. 0 slår det av</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Stabel-uskarphet</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Hvor mange kort i stabelen som er uskarpe. 0 slår det av</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Høykvalitetsavatarer</string>
   <string name="morphe_high_quality_avatars_summary">Viser brukeravatarer i full oppløsning</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Regulært uttrykk</string>
   <string name="morphe_keyword_filters_empty">Ingen nøkkelordfiltre</string>
   <string name="morphe_keyword_filters_invalid">Ugyldig regulært uttrykk: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit-filtre</string>
+  <string name="morphe_subreddit_filters_summary">Skjul innlegg i feeden fra subredditter med et navn som samsvarer med et regulært uttrykk. Samsvar ignorerer store og små bokstaver. Innlegg skjules ikke inne i selve subredditten</string>
+  <string name="morphe_subreddit_filters_hint">Regulært uttrykk</string>
+  <string name="morphe_subreddit_filters_empty">Ingen subreddit-filtre</string>
+  <string name="morphe_subreddit_filters_invalid">Ugyldig regulært uttrykk: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Maks. høyde for feedmedier</string>
   <string name="morphe_feed_media_max_height_summary">Maksimal høyde for bilder, videoer og gallerier i feeden, som et multiplum av bredden deres. Medier som er høyere, blir beskåret. 1,33 er Reddits standard</string>

@@ -144,7 +144,6 @@ Second \"item\" text"</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Անջատում է երկու մատով կրկնակի հպման ժեստը, որը բաց է թողնում գլուխները, ինչը կարող է պատահաբար ակտիվանալ մեկ մատով</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Ներբեռնեք տեսանյութեր, փոդքաստեր կամ երգեր՝ օգտագործելով երրորդ կողմի ներբեռնման հավելվածներ</string>
   <string name="morphe_download_force_4k_summary">Առաջարկում է 1440p և 4K ներբեռնումներ, նույնիսկ եթե YouTube-ը որոշում է, որ այս սարքը չի կարող նվագարկել դրանք</string>
   <string name="morphe_download_audio_language_title">Աուդիո ներբեռնման նախընտրելի լեզուն</string>
   <string name="morphe_download_audio_language_summary">Այս լեզվով ձայնային տրեկ չունեցող տեսանյութերի համար պահպանվում է լռելյայն տրեկը</string>
@@ -152,6 +151,13 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_entry_default">Լռելյայն ձայնային տրեկ</string>
   <string name="morphe_download_quality_about_title">1080p-ն հասանելի չէ</string>
   <string name="morphe_download_quality_about_summary">Եթե հավելվածի ներսում ներբեռնումները չեն առաջարկում 1080p, ապա «Ընդլայնված կարգավորումներ» բաժնում միացրեք \"Սարքի չափսերի կեղծումը\"</string>
+  <string name="morphe_export_video_download_load_failed">Չհաջողվեց բեռնել տեսանյութի ձևաչափերը</string>
+  <string name="morphe_export_video_download_in_progress">Տեսանյութն արդեն ներբեռնվում է</string>
+  <string name="morphe_export_video_download_started">Տեսանյութի ներբեռնում</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Պլեյլիստները հնարավոր չէ արտահանել փաստաթղթերի մեջ: Փոխարենը ներբեռնեք յուրաքանչյուր տեսանյութ</string>
+  <string name="morphe_export_video_download_progress">Տեսանյութի ներբեռնում. %s%%</string>
+  <string name="morphe_export_video_download_canceled">Ներբեռնումը չեղարկվեց</string>
+  <string name="morphe_export_video_download_failed">Չհաջողվեց ներբեռնել տեսանյութը</string>
   <string name="morphe_export_download_failed">Չհաջողվեց արտահանել տեսանյութը</string>
   <string name="morphe_export_download_folder_title">Արտահանել պահպանված տեսանյութերը</string>
   <string name="morphe_export_download_folder_summary">"Արտահանեք հավելվածում պահպանված տեսանյութերը ձեր սարքի հիշողության մեջ՝ օգտագործելով ներբեռնումների լողացող ընտրացանկը: Հպեք այստեղ՝ արտահանման թղթապանակը փոխելու համար
@@ -471,6 +477,10 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Անջատել ճշգրիտ փնտրտուքի ժեստը</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Անջատում է ճշգրիտ փնտրման ռեժիմը, որն ակտիվանում է փնտրման սլայդերը վերև քաշելիս</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Սլայդ edin նախնական պատկերները նախադիտման համար</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Համառոտ սեղմեք ленты տեսանյութի նախնական պատկերի վրա և քաշեք դեպի կողք՝ տեսանյութը նախադիտելու և այն ընտրված ժամանակի վրա բացելու համար: Չեղարկելու համար սլայդ edin վերև կամ ներքև՝ նախնական պատկերից դուրս</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Բաց արձակեք՝ չեղարկելու համար</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Միացնել սահեցումով փնտրումը</string>
   <string name="morphe_slide_to_seek_summary">Սեղմեք և պահեք տեսանյութը՝ սահեցնելու և փնտրելու համար, 2x արագության փոխարեն</string>
@@ -1034,6 +1044,8 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_dearrow_titles_search_title">Որոնման արդյունքները</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Բաժանորդագրություններ</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Ցուցադրել չփամռագված նկարները</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">Նաև փոխարինում է այն նկարները, որոնք YouTube-ը փամռագում է որպես զգայուն բովանդակություն, որպեսզի դրանք չփամռագվեն</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">Ցույց տալ DeArrow կոճակը</string>
   <string name="morphe_dearrow_vote_button_summary">Ավելացնում է կոճակ տեսահոլովակի նվագարկիչի վերևում՝ DeArrow վերնագրերի և նկարների համար քվեարկելու կամ նորերը ներկայացնելու համար</string>
@@ -1097,6 +1109,9 @@ Android-ի հասանելիության կարգավորումները և հրա
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Ցույց տալ դիտումների քանակը նկարների վրա</string>
   <string name="morphe_feed_view_count_summary">Հոսքի տեսանյութերի դիտումների քանակը ցուցադրվում է նկարահատվածի ներքևի ձախ մասում՝ վերնագրի տակ ցուցադրելու փոխարեն: Որոշ տեսանյութեր, օրինակ՝ շելֆերում, կարող են դիտումների քանակ չցուցադրել</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Մինիատյուրների ապակե կնիքներ</string>
+  <string name="morphe_feed_glass_badges_summary">Ֆիդի տեսանյութերի մինիատյուրների կնիքները, ինչպիսիք են տևողությունը, դիտումների քանակը, հավանումների քանակը և «Դիտել ավելի ուշ» կոճակը, պատկերվում են որպես մգեցված ապակի: Պահանջվում է Android 12 կամ ավելի նոր տարբերակ</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Հերթում ոչինչ չկա</string>
   <string name="morphe_local_queue_empty_hint">Ցանկացած տեսանյութի համար օգտագործեք \"Նվագարկել հաջորդը հերթում\" տարբերակը</string>
@@ -1926,11 +1941,14 @@ Android-ի հասանելիության կարգավորումները և հրա
   <string name="morphe_change_start_page_entry_music">Երաժշտություն</string>
   <string name="morphe_change_start_page_entry_news">Լուրեր</string>
   <string name="morphe_change_start_page_entry_notifications">Ծանուցումներ</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Premium անդամների կենտրոն</string>
+  <string name="morphe_change_start_page_entry_purchases">Գնումներ</string>
   <string name="morphe_change_start_page_entry_shopping">Գնումներ</string>
   <string name="morphe_change_start_page_entry_sports">Սպորտ</string>
   <string name="morphe_change_start_page_entry_trending">Թրենդներ</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Վիրտուալ իրականություն</string>
   <string name="morphe_change_start_page_entry_your_clips">Ձեր հատվածները</string>
+  <string name="morphe_change_start_page_entry_your_videos">Ձեր տեսանյութերը</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Ուղղել կարգավիճակի տողը, որը ծածկում է վերին տողերը</string>
   <string name="morphe_fix_status_bar_layout_summary">Պահպանում է կարգավիճակի տողի դասավորությունը հետևողական, որպեսզի այն չծածկի վերին տողերը և չթողնի դատարկ տարածք նվագարկիչի վերևում: Անջատեք սա, եթե հավելվածը փակվում է կամ վերին տողերը սխալ են երևում</string>

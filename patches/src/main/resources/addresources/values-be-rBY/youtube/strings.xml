@@ -144,7 +144,6 @@ Second \"item\" text"</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Адключае жэст падвойнага пастукання двума пальцамі для пераскоку па раздзелах, які можа быць выпадкова актываваны адным пальцам</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Спампаваць відэа, падкасты або песні з дапамогай старонніх праграм для спампоўкі</string>
   <string name="morphe_download_force_4k_summary">Прапануе спампоўку ў 1440p і 4K, нават калі YouTube вырашае, што гэтая прылада не можа іх прайграваць</string>
   <string name="morphe_download_audio_language_title">Пераважная мова загрузкі аўдыя</string>
   <string name="morphe_download_audio_language_summary">Відэа без аўдыядарожкі гэтай мовай захаваюць дарожку па змаўчанні</string>
@@ -152,6 +151,13 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_entry_default">Аўдыядарожка па змаўчанні</string>
   <string name="morphe_download_quality_about_title">1080p недаступна</string>
   <string name="morphe_download_quality_about_summary">Калі ў загрузках у праграме няма 1080p, уключыце \"Імітацыю памераў прылады\" ў пашырэных наладках</string>
+  <string name="morphe_export_video_download_load_failed">Не ўдалося загрузіць фарматы відэа</string>
+  <string name="morphe_export_video_download_in_progress">Відэа ўжо спампоўваецца</string>
+  <string name="morphe_export_video_download_started">Спампоўванне відэа</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Плэйлісты нельга экспартаваць у дакументы. Загрузіце кожнае відэа асобна</string>
+  <string name="morphe_export_video_download_progress">Спампоўванне відэа: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Загрузку скасавана</string>
+  <string name="morphe_export_video_download_failed">Не ўдалося спампаваць відэа</string>
   <string name="morphe_export_download_failed">Не ўдалося экспартаваць відэа</string>
   <string name="morphe_export_download_folder_title">Экспартаваць захаваныя відэа</string>
   <string name="morphe_export_download_folder_summary">"Экспартуйце відэа, захаваныя ў праграме, у памяць вашай прылады з дапамогой выпадаючага меню загрузкі. Націсніце тут, каб змяніць папку экспарту
@@ -471,6 +477,10 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Адключыць жэст дакладнай перамоткі</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Адключае рэжым дакладнай перамоткі, які актывуецца пры пацягванні палоскі пракруткі ўверх</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Прагарайце мініятураы для прагляду thanked</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Каротка націсніце на мініятуру відэа ў стужцы і перацягніце яе ўбок, каб праглядзець відэа і адкрыць яго на выбраным моманце. Пракруціце ўверх або ўніз паза межамі мініятуры, каб скасаваць дзеянне</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Адпусціце, каб скасаваць</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Уключаць перамотку прагортваннем</string>
   <string name="morphe_slide_to_seek_summary">Націсніце і ўтрымайце відэа, каб пракручваць і пераматываць замест прайгравання на хуткасці 2x</string>
@@ -1034,6 +1044,8 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_titles_search_title">Вынікі пошуку</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Укладка \"Падпіскі\"</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Паказваць неразмытыя мініятуры</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">Таксама замяняе мініятуры, якія YouTube размывае як känтрычнага характару, каб яны не былі размытымі</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">Паказваць кнопку DeArrow</string>
   <string name="morphe_dearrow_vote_button_summary">Дадае кнопку ў верхнюю частку відэаплэера для галасавання за загалоўкі і мініятуры DeArrow або для падачы новых</string>
@@ -1097,6 +1109,9 @@ Second \"item\" text"</string>
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Паказваць колькасць праглядаў на мініятурах</string>
   <string name="morphe_feed_view_count_summary">Колькасць праглядаў відэа ў стужцы паказваецца ў ніжнім левым куце іх мініятураў замест таго, каб быць пад загалоўкам. У некаторых відэа, напрыклад, у паліцах, колькасць праглядаў можа не паказвацца</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Скляныя значкі на мініятурах</string>
+  <string name="morphe_feed_glass_badges_summary">Значкі на мініятурах відэа ў стужцы, такія як працягласць, колькасць праглядаў, колькасць лайкаў і кнопка \"Глядзець пазней\", малююцца як матавае шкло. Патрабуецца Android 12 або новейшая версія</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Чэрга пустая</string>
   <string name="morphe_local_queue_empty_hint">Выкарыстоўвайце «Прайграць наступным у чарзе» для любога відэа</string>
@@ -1926,11 +1941,14 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_music">Музыка</string>
   <string name="morphe_change_start_page_entry_news">Навіны</string>
   <string name="morphe_change_start_page_entry_notifications">Апавяшчэнні</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Цэнтр Premium-карыстальнікаў</string>
+  <string name="morphe_change_start_page_entry_purchases">Пакупкі</string>
   <string name="morphe_change_start_page_entry_shopping">Пакупкі</string>
   <string name="morphe_change_start_page_entry_sports">Спорт</string>
   <string name="morphe_change_start_page_entry_trending">У трэндзе</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Віртуальная рэальнасць</string>
   <string name="morphe_change_start_page_entry_your_clips">Вашы кліпы</string>
+  <string name="morphe_change_start_page_entry_your_videos">Вашы відэа</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Выправіць перакрыццё верхніх панэляў панэллю стану</string>
   <string name="morphe_fix_status_bar_layout_summary">Забяспечвае стабільнасць размяшчаўкі панэлі стану, каб яна не перакрывала верхнія панэлі і не пакідала пустога месца над плэерам. Выключайце гэтую функцыю, калі праграма вылетае або верхнія панэлі выглядаюць няправільна</string>

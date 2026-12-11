@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Լրահոսի snap-թողարկում</string>
   <string name="morphe_snap_feed_scroll_summary_on">Յուրաքանչյուր արագ շարժումը սահում է դեպի հաջորդ կամ նախորդ հրապարակման վերևը: Դանդաղ քաշելը թողարկում է ինչպես սովորաբար</string>
   <string name="morphe_snap_feed_scroll_summary_off">Արագ շարժումները ազատ թողարկում են լրահոսը</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Կլորացված սեղմնակարտեր</string>
+  <string name="morphe_feed_cards_summary_on">Ֆիդի հրապարակումները ցուցադրվում են որպես կլորացված քարտեր՝ շուրջը ազատ տարածքով</string>
+  <string name="morphe_feed_cards_summary_off">Ֆիդի հրապարակումները ցուցադրվում են որպես հարթ ցուցակ՝ բաժանիչ գծերով</string>
+  <string name="morphe_feed_cards_ai_hint">Ֆիդի հրապարակումները դարձրեք առանձին կլորացված քարտեր՝ բաժանիչ գծերով հարթ ցուցակի փոխարեն</string>
+  <string name="morphe_feed_cards_corner_title">Անկյունների կլորացում</string>
+  <string name="morphe_feed_cards_corner_summary">Քարտի անկյունների կլորացման աստիճանը: 0-ն տալիս է քառակուսի քարտեր</string>
+  <string name="morphe_feed_cards_spacing_title">Քարտերի միջև տարածություն</string>
+  <string name="morphe_feed_cards_spacing_summary">Տարածությունը յուրաքանչյուր քարտի շուրջ</string>
+  <string name="morphe_feed_cards_stacked_title">Շերտավորված քարտեր</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Գլխավոր էջի ленտաներում հաջորդող գրառումները կուտակվում են ներքևի սահմանի վերևում՝ որպես փափուկ ստվերներով քարտերի տուփ</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Հաջորդող գրառումները թողնվում են որպես սովորական ցուցակ</string>
+  <string name="morphe_feed_cards_stack_count_title">Քարտերը շերտում</string>
+  <string name="morphe_feed_cards_stack_count_summary">Թե քանի հաջորդող գրառում կուտակվի ներքևի սահմանի վերևում</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Շերտի մգացում</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Թե որքանով են շերտի քարտերը մգնում ու միախառնվում ֆոնին: 0-ն անջատում է այս ֆունկցիան</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Շերտավոր լղոզում</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Թե որքանով են լղոզված շերտի քարտերը: 0-ն անջատում է այն</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Բարձրորակ ավատարներ</string>
   <string name="morphe_high_quality_avatars_summary">Ցուցադրում է օգտատերերի ավատարները լիարժեք роздіլ resolution-ով</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Կանոնավոր արտահայտություն</string>
   <string name="morphe_keyword_filters_empty">Բանալի բառերի զտիչներ չկան</string>
   <string name="morphe_keyword_filters_invalid">Անվալիդ կանոնավոր արտահայտություն. %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit-ի զտիչներ</string>
+  <string name="morphe_subreddit_filters_summary">Թաքցրեք լրահոսի հրապարակումները այն subreddit-ներից, որոնց անվանումը համապատասխանում է կանոնավոր արտահայտությանը: Համապատասխանությունը չի կախվի մեծատառ-փոքրատառից: Հրապարակումները չեն թաքցվում հենց subreddit-ի ներսում</string>
+  <string name="morphe_subreddit_filters_hint">Կանոնավոր արտահայտություն</string>
+  <string name="morphe_subreddit_filters_empty">Չկան subreddit-ի զտիչներ</string>
+  <string name="morphe_subreddit_filters_invalid">Անվալիդ կանոնավոր արտահայտություն. %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Հոսքի մեդիայի առավելագույն բարձրությունը</string>
   <string name="morphe_feed_media_max_height_summary">Հոսքում նկարների, տեսանյութերի և պատկերասրահների առավելագույն բարձրությունը՝ որպես դրանց լայնության բազմապատիկ: Ավելի բարձր մեդիան կտրվում է: 1.33-ը Reddit-ի լռելյայն արժեքն է</string>

@@ -144,7 +144,6 @@ Aby funkcia fungovala aj pri prehrávaní na pozadí, nastavte spotrebu batérie
   <string name="morphe_disable_chapter_skip_double_tap_summary">Zakáže gestá dvojitého ťuknutia dvoma prstami, ktoré preskakujú kapitoly, ktoré sa môžu neúmyselne spustiť jedným prstom</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Stiahnite si videá, podcasty alebo piesne pomocou aplikácií na sťahovanie tretích strán</string>
   <string name="morphe_download_force_4k_summary">Ponúka sťahovanie vo 1440p a 4K, aj keď YouTube rozhodne, že toto zariadenie ich neprehrá</string>
   <string name="morphe_download_audio_language_title">Preferovaný jazyk sťahovania zvuku</string>
   <string name="morphe_download_audio_language_summary">Videá bez zvukovej stopy v tomto jazyku uložia predvolenú stopu</string>
@@ -152,6 +151,13 @@ Aby funkcia fungovala aj pri prehrávaní na pozadí, nastavte spotrebu batérie
   <string name="morphe_download_audio_language_entry_default">Predvolená zvuková stopa</string>
   <string name="morphe_download_quality_about_title">1080p nie je k dispozícii</string>
   <string name="morphe_download_quality_about_summary">Ak sťahovania v aplikácii nen ponúkajú 1080p, zapnite možnosť \"Simulovať rozmery zariadenia\" v Pokročilých nastaveniach</string>
+  <string name="morphe_export_video_download_load_failed">Nepodarilo sa načítať formáty videa</string>
+  <string name="morphe_export_video_download_in_progress">Video sa už sťahuje</string>
+  <string name="morphe_export_video_download_started">Sťahujem video</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Zoznamy videí sa nedajú exportovať do dokumentov. Namiesto toho sťahujte každé video samostatne</string>
+  <string name="morphe_export_video_download_progress">Sťahovanie videa: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Sťahovanie zrušené</string>
+  <string name="morphe_export_video_download_failed">Nepodarilo sa sťahovať video</string>
   <string name="morphe_export_download_failed">Nepodarilo sa exportovať video</string>
   <string name="morphe_export_download_folder_title">Exportovať uložené videá</string>
   <string name="morphe_export_download_folder_summary">"Exportujte videá uložené v aplikácii do úložiska vášho zariadenia pomocou vysuvacieho menu sťahovaní v aplikácii. Ťuknite sem na zmenu priečinka na export
@@ -471,6 +477,10 @@ Poznámka: Možno nebude fungovať na živých prenosoch"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Zakázať presné gesto posúvania</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Zakáže režim presného vyhľadávania, ktorý sa aktivuje pri vyťahovaní ukazovateľa vyhľadávania</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Posúvaním nad náhľadmi si môžete zobraziť ukážku</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Krátko podržte náhľad videa vo feede a potiahnite do strany, aby ste si zobrazili ukážku videa a otvorili ho v zvolenom čase. Zrušite to potiahnutím nahor alebo nadol mimo náhľadu</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Puštite na zrušenie</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Povoliť posúvanie pre vyhľadávanie</string>
   <string name="morphe_slide_to_seek_summary">Stlačte a podržte video pre posúvanie a vyhľadávanie namiesto prehrávania rýchlosťou 2x</string>
@@ -1034,6 +1044,8 @@ Videá sú vyžadované krátkym prefixom hashed video ID, takže server nemôž
   <string name="morphe_dearrow_titles_search_title">Výsledky vyhľadávania</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Karty Odbery</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Zobraziť ostré náhľady</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">Takisto nahradí náhľady, ktoré YouTube rozostreľuje ako citlivý obsah, aby neboli rozostrené</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">Zobraziť tlačidlo DeArrow</string>
   <string name="morphe_dearrow_vote_button_summary">Pridá do vrchu videoprehrávača tlačidlo na hlasovanie o názvoch a náhľadებზე DeArrow alebo na odoslanie nových</string>
@@ -1097,6 +1109,9 @@ Zmeny zahŕňajú:
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Zobraziť počet zobrazení na miniatúrach</string>
   <string name="morphe_feed_view_count_summary">Počet zobrazení videí v kanáli sa zobrazuje vľavo dole pri ich miniaturách namiesto pod nadpisom. Niektoré videá, napríklad v poličkách, nemusia zobrazovať počet zobrazení</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Odznaky náhľadov z mraveného skla</string>
+  <string name="morphe_feed_glass_badges_summary">Odznaky na náhľadoch videí vo feede, ako sú dĺžka, počet zobrazení, počet páči sa mi a tlačidlo Pozrieť neskôr, sa vykreslia ako mravené sklo. Vyžaduje Android 12 alebo novší</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Vo fronte nie je nič</string>
   <string name="morphe_local_queue_empty_hint">Na ľubovoľnom videu použite možnosť Prehrať ako ďalšie vo fronte</string>
@@ -1926,11 +1941,14 @@ Ak chcete zobraziť menu 'Audio Track', zmeňte 'Spoofovanie video streamov' na 
   <string name="morphe_change_start_page_entry_music">Hudba</string>
   <string name="morphe_change_start_page_entry_news">Správy</string>
   <string name="morphe_change_start_page_entry_notifications">Upozornenia</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Centrum pre členov Premium</string>
+  <string name="morphe_change_start_page_entry_purchases">Nákupy</string>
   <string name="morphe_change_start_page_entry_shopping">Nakupovanie</string>
   <string name="morphe_change_start_page_entry_sports">Športy</string>
   <string name="morphe_change_start_page_entry_trending">Trendy</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Virtuálna realita</string>
   <string name="morphe_change_start_page_entry_your_clips">Vaše videá</string>
+  <string name="morphe_change_start_page_entry_your_videos">Vaše videá</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Opraviť stavový riadok, ktorý zakrýva horné panely</string>
   <string name="morphe_fix_status_bar_layout_summary">Udržuje konzistentné rozloženie stavového riadka, takže nezakrýva horné panely a nenecháva prázdny priestor nad prehrávačom. Toto vypnite, ak sa aplikácia zrúti alebo horné panely vyzerajú nesprávne</string>
@@ -2167,6 +2185,8 @@ Zoznam sa sťahuje z GitHubu a videá sú filtrované vo vašom zariadení"</str
   <string name="morphe_ghost_play_quick_channel_manage_btn">Zoznam (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost VYPNUTÉ pre tento kanál</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost ZAPNUTÉ pre tento kanál</string>
+  <string name="morphe_ghost_play_quick_history_sub">%s videí · obnoviť alebo uložiť na YouTube</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s videí · klepnutím obnoviť do Ghost módu</string>
   <string name="morphe_ghost_play_quick_power_hint">Ťuknite na prepnutie Ghost modu</string>
   <string name="morphe_ghost_play_quick_save_btn">Uložiť</string>
   <string name="morphe_ghost_play_quick_save_history_title">Uložiť do histórie pozerania</string>

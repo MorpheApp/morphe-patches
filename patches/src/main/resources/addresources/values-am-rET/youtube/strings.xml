@@ -144,7 +144,6 @@ Second \"item\" text"</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">ምዕራፎችን የሚዘልለውን የሁለት ጣት ባለ ሁለት ጊዜ መነካካት ምልክትን ያጠፋል፤ ይህም በአንድ ጣት በስህተት ሊነካ ስለሚችል ነው</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">ቪዲዮዎችን፣ ፖድካስቶችን ወይም ዘፈኖችን በሶስተኛ ወገን ማውረጃ መተግበሪያዎች ያውርዱ</string>
   <string name="morphe_download_force_4k_summary">YouTube ይህ መሳሪያ ሊያጫውታቸው አይችልም ብሎ ቢወስንም እንኳ የ1440p እና 4K ማውረድ አማራጮችን ያቀርባል</string>
   <string name="morphe_download_audio_language_title">የሚመረጥ የድምጽ ማውረጃ ቋንቋ</string>
   <string name="morphe_download_audio_language_summary">በዚህ ቋንቋ የድምጽ ትራክ የሌላቸው ቪዲዮዎች ነባራዊውን ትራክ ያስቀጥላሉ</string>
@@ -152,6 +151,13 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_entry_default">ነባራዊ የድምጽ ትራክ</string>
   <string name="morphe_download_quality_about_title">1080p አይገኝም</string>
   <string name="morphe_download_quality_about_summary">በመተግበሪያው ውስጥ የሚደረጉ ዳውንሎዶች 1080p ካልሰጡ፣ በAdvanced settings ውስጥ \'Spoof device dimensions\'ን ያብሩ</string>
+  <string name="morphe_export_video_download_load_failed">የቪዲዮ ቅርጾችን መጫን አልተቻለም</string>
+  <string name="morphe_export_video_download_in_progress">ቪዲዮው ቀድሞውኑ እየወረደ ነው</string>
+  <string name="morphe_export_video_download_started">ቪዲዮ እየወረደ ነው</string>
+  <string name="morphe_export_video_download_playlist_unsupported">የመጫኛ ዝርዝሮች ወደ ሰነዶች ሊላኩ አይችሉም። በምትኩ እያንዳንዱን ቪዲዮ ያውርዱ</string>
+  <string name="morphe_export_video_download_progress">ቪዲዮ እየወረደ ነው፦ %s%%</string>
+  <string name="morphe_export_video_download_canceled">ማውረድ ተሰርዟል</string>
+  <string name="morphe_export_video_download_failed">ቪዲዮውን ማውረድ አልተቻለም</string>
   <string name="morphe_export_download_failed">ቪዲዮውን መላክ አልተቻለም</string>
   <string name="morphe_export_download_folder_title">የተቀመጡ ቪዲዮዎችን ላክ</string>
   <string name="morphe_export_download_folder_summary">"በመተግበሪያው ውስጥ ያሉትን የተቀመጡ ቪዲዮዎች በመተግበሪያው የውረيدات ዝርዝር ሜኑ በመጠቀም ወደ መሣሪያዎ ማከማቻ ይላኩ። የኤክስፖርት ፎልደሩን ለመለወጥ እዚህ ይጫኑ
@@ -471,6 +477,10 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">ትክክለኛ የፍለጋ እንቅስቃሴን አጥፋ</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">የፍለጋ አሞሌውን ወደ ላይ ሲጎትቱ የሚነቃውን ትክክለኛ የፍለጋ ዘዴ ያጠፋል</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">ለቅድመ እይታ ትምኒልሮችን ያሽቆልሽቆሉ</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">የፊድ ቪዲዮ ትምኒልር ላይ ለጥቂት ጊዜ ተጭነው በመያዝ ወደ ጎን በመሳብ ቪዲዮውን በቅድመ እይታ ይመልከቱ እና በተመረጠው ሰዓት ይክፈቱት። ለመሰረዝ ከትምኒልሩ ውጪ ወደ ላይ ወይም ወደ ታች ያንሸራትቱ</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">ለመሰረዝ ይልቀቁ</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">በማንሸራተት ፍለጋን አግብር</string>
   <string name="morphe_slide_to_seek_summary">በ 2x ፍጥነት ከመጫወት ይልቅ ለማንሸራተት እና ለመፈለግ ቪዲዮውን ተጭነው ይያዙ</string>
@@ -1034,6 +1044,8 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_titles_search_title">የፍለጋ ውጤቶች</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">የደንበኝነት ምዝገባዎች ታብ</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">ያልተደበቁ ትናንሽ ምስሎችን አሳይ</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">YouTube እንደ ስሜታዊ ይዘት አድርጎ የሚደብቃቸውን ትናንሽ ምስሎችም ይቀይራል፣ ስለዚህ እንዳይደበቁ ያደርጋቸዋል</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">የDeArrow ቁልፍን አሳይ</string>
   <string name="morphe_dearrow_vote_button_summary">በDeArrow ርዕሶች እና ምስሎች ላይ ለመምረጥ ወይም አዳዲስ ለማስገባት በቪዲዮ ማጫወቻው አናት ላይ ቁልፍን ይጨምራል</string>
@@ -1097,6 +1109,9 @@ Second \"item\" text"</string>
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">የዕይታ ብዛትን በቲምብኔል ላይ አሳይ</string>
   <string name="morphe_feed_view_count_summary">የፊድ ቪዲዮዎች የዕይታ ብዛት ከርዕሱ በታች ከመሆን ይልቅ በቲምብኔላቸው ግርጌ በግራ በኩል ይታያል። እንደ መደርደሪያዎች ያሉ አንዳንድ ቪዲዮዎች የዕይታ ብዛት ላያሳዩ ይችላሉ</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">የብርጭቆ ትምኒል ባጅዎች</string>
+  <string name="morphe_feed_glass_badges_summary">በፊድ ቪዲዮዎች ትምኒሎች ላይ የሚገኙት ባጅዎች፣ ለምሳሌ የቆይታ ጊዜ፣ የዕይታ ብዛት፣ የላይክ ብዛት እና የلاحق በኋላ እይ ቁልፍ፣ እንደ በረዶ የረጋ ብርጭቆ ተደርገው ይሳላሉ። Android 12 ወይም ከዚያ በላይ ይፈልጋል</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">ምንም ተረኛ የለም</string>
   <string name="morphe_local_queue_empty_hint">በማንኛውም ቪዲዮ ላይ \'በተረኛው ቀጥሎ አጫውት\' የሚለውን ይጠቀሙ</string>
@@ -1926,11 +1941,14 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_music">ሙዚቃ</string>
   <string name="morphe_change_start_page_entry_news">ዜናዎች</string>
   <string name="morphe_change_start_page_entry_notifications">ማሳወቂያዎች</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">የPremium አባል ማዕከል</string>
+  <string name="morphe_change_start_page_entry_purchases">ግዢዎች</string>
   <string name="morphe_change_start_page_entry_shopping">የገበያ ቦታ</string>
   <string name="morphe_change_start_page_entry_sports">ስፖርቶች</string>
   <string name="morphe_change_start_page_entry_trending">ወቅታዊ ጉዳዮች</string>
   <string name="morphe_change_start_page_entry_virtual_reality">ቨርቹዋል ሪያሊቲ</string>
   <string name="morphe_change_start_page_entry_your_clips">የእርስዎ ክሊፖች</string>
+  <string name="morphe_change_start_page_entry_your_videos">ቪዲዮዎችዎ</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">የሁኔታ አሞሌ የላይኛውን ባሮች እንዳይሸፍን ያስተካክላል</string>
   <string name="morphe_fix_status_bar_layout_summary">የሁኔታ አሞሌው አቀማመጥ ወጥ እንዲሆን በማድረግ የላይኞቹን ባሮች እንዳይሸፍን እና ከቪዲዮ ማጫወቻው በላይ ምንም ባዶ ቦታ እንዳይኖር ያደርጋል። መተግበሪያው ካቆመ ወይም የላይኞቹ ባሮች የተሳሳተ አቀማመጥ ካሳዩ ይህንን ያጥፉት</string>

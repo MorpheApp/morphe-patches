@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">Dlala ngaso sonke isikhathi uhlobo lweingoma</string>
   <string name="morphe_music_auto_song_version_summary">Thatha izividiyo zomculo ezisemthethweni ohlelweni uzisele uhlobo lweingoma oluhambelanayo. Kudinga ukuthi isetingu sohlelo esithi \'Ungadlali izividiyo zomculo\' sikhanye. I-tracks engenayo imilinganisho ecashile ayishintshwa</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Landa amavidiyo omculo, ama-podcast, noma amahubo usebenzisa izinhlelo zokulanda zangaphandle</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Sebenzisa isilandisi sangaphandle kumenyu ye-Download</string>
   <string name="morphe_external_downloader_menu_summary">Inketho ye-Download emenywini ivula isilandisi sakho sangaphandle esikhundleni salokhu</string>
@@ -144,6 +143,13 @@ Ifolder yokuthumela: %s"</string>
   <string name="morphe_export_download_notification_channel">Ukuthunyelwa kwe-download ngaphandle</string>
   <string name="morphe_export_download_saved">I-download ithunyelwe ngaphandle ku %s</string>
   <string name="morphe_export_download_failed">Kukwazekile ukuthumela i-download ngaphandle</string>
+  <string name="morphe_export_video_download_load_failed">Kukwazekile ukulanda amafomathi okulanda</string>
+  <string name="morphe_export_video_download_in_progress">Sekulandiwe manje</string>
+  <string name="morphe_export_video_download_started">Kulandwa</string>
+  <string name="morphe_export_video_download_progress">Kulandwa: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Ukulanda kunqunywe</string>
+  <string name="morphe_export_video_download_failed">Akukwazanga ukulanda</string>
+  <string name="morphe_export_video_download_playlist_unsupported">I-albhamu kanye nohlu lwezingoma ngeke kwazi ukuthunyelwa emadokumentini. Landisa ingoma ngayinye esikhundleni salokho</string>
   <string name="morphe_export_download_all_flyout_title">Thumela konke ngaphandle kudivayisi</string>
   <string name="morphe_export_download_all_started">Kuthunyelwa zonke izinto ezilandiwe ngaphandle</string>
   <string name="morphe_export_download_all_title">Zonke izinto ezilandiwe</string>
@@ -390,8 +396,15 @@ Ukumisa i-crossfade ukuze ubuke ividiyo yomculo kungashiye amanye amavidiyo emny
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">Fihla imenyu ethi \'View song credits\'</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">Amashadi</string>
+  <string name="morphe_change_start_page_entry_device_files">Amafaili edivayisi</string>
+  <string name="morphe_change_start_page_entry_downloads">Okulandiwe</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Ama-episode okuzolalelwa kamuva</string>
   <string name="morphe_change_start_page_entry_liked_music">Umculo othandwayo</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Imizwa nohlobo lomculo</string>
+  <string name="morphe_change_start_page_entry_new_releases">Okushicilelwe okusha</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Okushicilelwe okusha (ama-album)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">Okushicilelwe okusha (amavidiyo)</string>
+  <string name="morphe_change_start_page_entry_uploads">Okufakwe</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Phushela ekubonakaleni kwe-portrait</string>
   <string name="morphe_music_force_portrait_orientation_summary">Igcina i-app isebenza ngokubonakala kwe-portrait lapho idivayisi izungeziswa</string>
@@ -614,7 +627,11 @@ Idatha ibhaliswe ngaphansi kwe-ODC Open Database License (ODbL). Okubhalwe ku-So
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Izinkinobho zezenzo zengilazi</string>
   <string name="morphe_music_glass_action_buttons_summary">Ikhombisa izinkinobho zezenzo zomdlali, njengokuthanda nokwabelana, ngendlela yengilazi, ukuze zihlale zifundeka phezu kwemidwebo ehambayo</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Ikhombisa ividiyo yeCanvas ephindaphindayo njengengemuva lomdlali. Isebenzisa i-token yakho ye-Spotify, efana neyamagama engoma ye-Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;Ikhombisa umdwebo we-album ohambayo phezu komdwebo womdlali.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;Ikhombisa isithombe sevidiyo ephindaphindayo njengengemuva lomdlali. Akudingeki i-akhawunti, kodwa i-Yandex Music ayitholakali kuzo zonke izwe.&lt;br&gt;&lt;br&gt;&lt;b&gt;Umdwebo okukhethwe kho&lt;/b&gt;&lt;br&gt;Uma kuneminingi evuliwe, umdwebo okukhethwe kho usetshenziswa lapho iculo linayo. Umdwebo ohambayo awukhonjiswa ngenkathi umdlali ekhombisa ividiyo.&lt;br&gt;&lt;br&gt;&lt;b&gt;Izinkinobho zezenzo zengilazi&lt;/b&gt;&lt;br&gt;Idweba izinkinobho zezenzo zomdlali, njengokuthanda nokwabelana, njengezikapshuli zengilazi. Isebenza nomdwebo ohambayo noma ngaphandle kwawo.&lt;br&gt;&lt;br&gt;&lt;b&gt;Isixwayiso&lt;/b&gt;&lt;br&gt;I-Spotify Canvas isebenzisa i-API ye-Spotify engasebenzi ngokusemthethweni ngakhawunti yakho ye-Spotify. Isebenzise ngokucophelela.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">Umdlali osipha isikrini sonke</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Ikhombisa wonke ama-artwork anamathisela njengengxamu yomdlali, futhi ifihle izilawuli zomdlali emva kwemizuzwana eyi-5 noma lapho ama-artwork echaphazelwe</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">Fihla ibha yesimo kumdlali osipha isikrini sonke</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">Ifihla ibha yesimo ngenkathi izilawuli zomdlali zifihlele</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Ikhombisa i-Canvas video ephindaphindayo njengengemuva lomdlali. Isebenzisa i-Spotify token yakho, efana neyama-Spotify lyrics.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;Ikhombisa i-album artwork enamandla phezu kwe-player artwork.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;Ikhombisa i-video shot ephindaphindayo njengengemuva lomdlali. Akudingeki i-akhawunti, kodwa i-Yandex Music ayitholakali kuzo zonke izwe.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferred artwork&lt;/b&gt;&lt;br&gt;Uma kuningi kunanye okuvunyelwe, i-artwork ekhethiwe isetshenziswa lapho iculo linayo. I-Animated artwork ayikhonjiswa ngenkathi umdlali ekhombisa i-video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Full-screen player&lt;/b&gt;&lt;br&gt;Ikhombisa i-animated artwork yakho zonke izimithombo njengengemuva lomdlali. Izilawuli zomdlali zifihliwe ngemva kwemizuzwana eyi-5, noma lapho i-artwork ithintshwe, kanti ibha ikhombisa iculo, ama-live lyrics kanye nenqubo. Thinta ukuze ukhombise izilawuli futhi, noma uthinte ama-lyrics ukuze uvule.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glass action buttons&lt;/b&gt;&lt;br&gt;Idweba izinkinobho zezenzo zomdlali, njengokuthanda nokwabelana, njenge-glass capsules. Isebenza nange-animated artwork noma ngaphandle kwayo.&lt;br&gt;&lt;br&gt;&lt;b&gt;Disclaimer&lt;/b&gt;&lt;br&gt;I-Spotify Canvas isebenzisa i-Spotify API engasebenzi ngokusemthethweni ne-akhawunti yakho ye-Spotify. Isebenzise ngokucophelela.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Amazwi awatholakali kule fayela ledivayisi.</string>
   <string name="morphe_music_lyrics_enabled_title">Sebenzisa amazwi angaphandle</string>
@@ -935,11 +952,13 @@ I-cookies ezidingekayo: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Yenza isizinda esishintshashintshayo sishintshe</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Hambisa isizinda ngenkathi udlala, futhi usenze sishintshe ngokuhambisana nomculo uma i-YouTube Music inemvume yomakhalifoni. Cisha ukuze uthole isizinda esingashintshi esisebenzisa ibhethri kancane</string>
   <string name="morphe_music_lyrics_panel_bg_title">Isizinda samagama engoma</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">Lungisa isizinda esijwayelekile, isizanda esishintshashintshayo, isikhipha-albhamu, umbala owodwa, noma isithombe</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Lungisa i-background ejwayelekile, i-background eshintshayo, isigubhu sealbhamu, umbala owodwa, isithombe, noma ubuciko obunyakazayo</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">Isitayela sengemuva</string>
   <string name="morphe_music_lyrics_panel_bg_default">Okujwayelekile (Ingemuva ye-App)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">Okushintshashintshayo</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Ubuciko obunyakazayo</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">Sisebenzisa ingemuva ejwayelekile ye-YouTube Music engashintshashintshayo noma engenazo izimbobo ezikhethekile</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Idlala ubuciko obuhambayo beculo, uma ubuCiko obuhambayo buvuliwe futhi iculo linabo. Kungeke kube njalo, basebenzisa ingemuva elishintshashintshayo</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Sisebenzisa isithombe salbum somculo osebenza njengamanje sibe nesikhiye esimnyama ngemuva kwamazwi omculo</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Umbala wengemuva</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Isithombe esikhethekile</string>
@@ -969,6 +988,7 @@ I-cookies ezidingekayo: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_text_color_preset_7">Omnyama</string>
   <string name="morphe_music_lyrics_duet_palette">Hlela imibala ye-duet</string>
   <string name="morphe_music_lyrics_duet_colors_title">Imibala yezwi le-duet</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Thinta i-agent ukuze ushintshe imibala eyisampula. Cindezela isikhathi eside ukuze ubeke umbala owakho</string>
   <string name="morphe_music_lyrics_preview_line_active">Umgqa wamagama oculwayo samanje</string>
   <string name="morphe_music_lyrics_preview_line_translation">Umgqa ohunyushwe noma omisela</string>
   <string name="morphe_music_lyrics_preview_line_next">Umgqa wamagama oculwayo olandelayo</string>

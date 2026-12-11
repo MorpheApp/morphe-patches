@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">Afspil altid sangversionen</string>
   <string name="morphe_music_auto_song_version_summary">Erstatter officielle musikvideoer i køen med den matchende sang. Kræver at app-indstillingen \'Afspil ikke musikvideoer\' er slået til. Numre uden et præcist match forbliver uændrede</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Download musikvideoer, podcasts eller sange med tredjeparts download-apps</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Brug ekstern downloader til Download-menuen</string>
   <string name="morphe_external_downloader_menu_summary">Download-indstillingen i menuerne åbner i stedet din eksterne downloader</string>
@@ -144,6 +143,13 @@ Eksportermappe: %s"</string>
   <string name="morphe_export_download_notification_channel">Download-eksport</string>
   <string name="morphe_export_download_saved">Download eksporteret til %s</string>
   <string name="morphe_export_download_failed">Kunne ikke eksportere downloaden</string>
+  <string name="morphe_export_video_download_load_failed">Kunne ikke indlæse downloadformater</string>
+  <string name="morphe_export_video_download_in_progress">Downloader allerede</string>
+  <string name="morphe_export_video_download_started">Downloader</string>
+  <string name="morphe_export_video_download_progress">Downloader: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Download annulleret</string>
+  <string name="morphe_export_video_download_failed">Kunne ikke downloade</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Albummer og playlister kan ikke eksporteres til dokumenter. Download i stedet hver sang</string>
   <string name="morphe_export_download_all_flyout_title">Eksporter alle til enhed</string>
   <string name="morphe_export_download_all_started">Eksporterer alle downloads</string>
   <string name="morphe_export_download_all_title">Alle downloads</string>
@@ -390,8 +396,15 @@ Hvis du sætter crossfade på pause for at se en musikvideo, kan nogle videoer f
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">Skjul ‘Vis sangkreditter’ menu</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">Charts</string>
+  <string name="morphe_change_start_page_entry_device_files">Enhedsfiler</string>
+  <string name="morphe_change_start_page_entry_downloads">Downloads</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Episoder til senere</string>
   <string name="morphe_change_start_page_entry_liked_music">Liked musik</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Stemninger og genrer</string>
+  <string name="morphe_change_start_page_entry_new_releases">Nyheder</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Nyheder (albummer)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">Nyheder (videoer)</string>
+  <string name="morphe_change_start_page_entry_uploads">Uploads</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Tving portrætorientering</string>
   <string name="morphe_music_force_portrait_orientation_summary">Bevarer appen i portrætorientering, når enheden roteres</string>
@@ -614,7 +627,11 @@ Databasen er licenseret under ODC Open Database License (ODbL). Indlæg fra Soul
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Glas-handlingsknapper</string>
   <string name="morphe_music_glass_action_buttons_summary">Viser afspillerens handlingsknapper, såsom synes godt om og del, med en glasstil, så de forbliver læsbare over animerede coverbilleder</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Viser den loopende Canvas-video som afspillerens baggrund. Bruger dit Spotify-token, ligesom Spotify-sangtekster.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music coverbillede&lt;/b&gt;&lt;br&gt;Viser det animerede albumcover over afspillerens coverbillede.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music videoklip&lt;/b&gt;&lt;br&gt;Viser det loopende videoklip som afspillerens baggrund. Ingen konto er nødvendig, men Yandex Music er ikke tilgængelig i alle lande.&lt;br&gt;&lt;br&gt;&lt;b&gt;Foretrukket coverbillede&lt;/b&gt;&lt;br&gt;Hvis mere end ét er aktiveret, bruges det foretrukne coverbillede, når sangen har det. Animerede coverbilleder vises ikke, mens afspilleren viser en video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glas-handlingsknapper&lt;/b&gt;&lt;br&gt;Tegner afspillerens handlingsknapper, såsom synes godt om og del, som glaskapsler. Fungerer med eller uden animerede coverbilleder.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ansvarsfraskrivelse&lt;/b&gt;&lt;br&gt;Spotify Canvas bruger en uofficiel Spotify API med din Spotify-konto. Brug det med forsigtighed.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">Fuldskærmsafspiller</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Viser alt animeret coverart som afspillerens baggrund, og skjuler afspillerens betjeningselementer efter 5 sekunder eller når der trykkes på coverarten</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">Skjul statuslinje i fuldskærmsafspiller</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">Skjuler statuslinjen, mens afspillerens betjeningselementer er skjult</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Viser den loopende Canvas-video som afspillerbaggrund. Bruger din Spotify-token, ligesom Spotify-sangtekster.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;Viser det animerede albumcover over afspillerens artwork.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;Viser det loopende videoklip som afspillerbaggrund. Ingen konto er nødvendig, men Yandex Music er ikke tilgængelig i alle lande.&lt;br&gt;&lt;br&gt;&lt;b&gt;Foretrukket artwork&lt;/b&gt;&lt;br&gt;Hvis mere end ét er aktiveret, bruges det foretrukne artwork, når sangen har det. Animeret artwork vises ikke, mens afspilleren viser en video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Fuldskærmsafspiller&lt;/b&gt;&lt;br&gt;Viser det animerede artwork fra alle kilder som afspillerbaggrund. Afspillerens kontroller skjules efter 5 sekunder, eller når der trykkes på artworket, og en bjælke viser sangen, de live sangtekster og fremskridtet. Tryk for at vise kontrollerne igen, eller tryk på sangteksterne for at åbne dem.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glas-handlingsknapper&lt;/b&gt;&lt;br&gt;Tegner afspillerens handlingsknapper, såsom synes godt om og del, som glaskapsler. Fungerer med eller uden animeret artwork.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ansvarsfraskrivelse&lt;/b&gt;&lt;br&gt;Spotify Canvas bruger en uofficiel Spotify-API med din Spotify-konto. Brug det med forsigtighed.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Sangtekster er ikke tilgængelige for denne enhedsfil.</string>
   <string name="morphe_music_lyrics_enabled_title">Brug tredjeparts-tekster</string>
@@ -935,11 +952,13 @@ Krævede cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Animer dynamisk baggrund</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Flyt baggrunden under afspilning, og lad den pulsere med musikken, hvis YouTube Music har mikrofontilladelse. Slå det fra for en statisk baggrund, der bruger mindre batteri</string>
   <string name="morphe_music_lyrics_panel_bg_title">Sangtekstbaggrund</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">Konfigurer standardbaggrund, dynamisk baggrund, albumcover, ensfarvet eller foto</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Konfigurer standardbaggrund, dynamisk baggrund, albumcover, ensfarvet, foto eller animeret kunstværk</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">Baggrundsstil</string>
   <string name="morphe_music_lyrics_panel_bg_default">Standard (App-baggrund)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">Dynamisk</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Animeret kunstværk</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">Bruger YouTube Music\'s almindelige standardbaggrund uden dynamisk baggrund eller brugerdefinerede overlays</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Afspiller sangens animerede coverbillede, hvis animeret coverbillede er slået til, og sangen har et. Ellers bruges den dynamiske baggrund</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Bruger det aktive nummers albumcover med et mørkt overlay for læsbarhed bag teksten</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Baggrundsfarve</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Brugerdefineret foto</string>
@@ -969,6 +988,7 @@ Krævede cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_text_color_preset_7">Sort</string>
   <string name="morphe_music_lyrics_duet_palette">Rediger duetfarver</string>
   <string name="morphe_music_lyrics_duet_colors_title">Vokalfarver til duet</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Tryk på en agent for at skifte forudindstillede farver. Hold trykket nede for at indstille en brugerdefineret farve</string>
   <string name="morphe_music_lyrics_preview_line_active">Aktuel sanglinje</string>
   <string name="morphe_music_lyrics_preview_line_translation">Oversat eller sekundær linje</string>
   <string name="morphe_music_lyrics_preview_line_next">Kommende tekstlinje</string>

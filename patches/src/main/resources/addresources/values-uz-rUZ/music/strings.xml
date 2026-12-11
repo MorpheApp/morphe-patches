@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">Har doim qo\'shiq versiyasini ijro etish</string>
   <string name="morphe_music_auto_song_version_summary">Navbatdagi rasmiy musiqa videolarini mos keladigan qo\'shiq bilan almashtiradi. Ilova sozlamalaridagi \'Musiqa videolarini ijro etmaslik\' funksiyasi yoqilgan bo\'lishi kerak. To\'liq mos kelmaydigan treklar o\'zgarishsiz qoladi</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Uchinchi tomon yuklab olish ilovalari yordamida musiqa videolari, podkastlar yoki qo‘shiqlarni yuklab oling</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Yuklab olish menyusi uchun tashqi yuklovchidan foydalanish</string>
   <string name="morphe_external_downloader_menu_summary">Menyulardagi Yuklab olish opsiyasi o\'rniga tashqi yuklovchingiz ochiladi</string>
@@ -144,6 +143,13 @@ Eksport papkasi: %s"</string>
   <string name="morphe_export_download_notification_channel">Yuklab olishlar eksporti</string>
   <string name="morphe_export_download_saved">Yuklab olingan fayl %s manziliga eksport qilindi</string>
   <string name="morphe_export_download_failed">Yuklab olingan faylni eksport qilib bo\'lmadi</string>
+  <string name="morphe_export_video_download_load_failed">Yuklab olish formatlarini yuklab bo\'lmadi</string>
+  <string name="morphe_export_video_download_in_progress">Yuklab olinmoqda</string>
+  <string name="morphe_export_video_download_started">Yuklab olish boshlandi</string>
+  <string name="morphe_export_video_download_progress">Yuklanmoqda: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Yuklab olish bekor qilindi</string>
+  <string name="morphe_export_video_download_failed">Yuklab bo librarian olib bo\'lmadi</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Albomlar va pleylistlarni hujjatlarga eksport qilib bo\'lmaydi. Buning o\'rniga har bir qo\'shiqni alohida yuklab oling</string>
   <string name="morphe_export_download_all_flyout_title">Barchasini qurilmaga eksport qilish</string>
   <string name="morphe_export_download_all_started">Barcha yuklab olishlar eksport qilinmoqda</string>
   <string name="morphe_export_download_all_title">Barcha yuklab olishlar</string>
@@ -390,8 +396,15 @@ Musiqa videosini tomosha qilish uchun krossfeydni to'xtatish ba'zi videolarni qo
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">\'Qo‘shiq mualliflari’ menyusini yashirish</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">Jadval</string>
+  <string name="morphe_change_start_page_entry_device_files">Qurilma fayllari</string>
+  <string name="morphe_change_start_page_entry_downloads">Yuklamalar</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Keyinroq ko‘rish uchun epizodlar</string>
   <string name="morphe_change_start_page_entry_liked_music">Yoqtirilgan musiqa</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Kayfiyatlar va janrlar</string>
+  <string name="morphe_change_start_page_entry_new_releases">Yangi chiqishlar</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Yangi chiqishlar (albomlar)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">Yangi chiqishlar (videolar)</string>
+  <string name="morphe_change_start_page_entry_uploads">Yuklamalar</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Portret orientatsiyasini majburlash</string>
   <string name="morphe_music_force_portrait_orientation_summary">Qurilma aylantirilganda ilovani portret yo\"nalishida saqlaydi</string>
@@ -614,7 +627,11 @@ Ma'lumotlar bazasi ODC Open Database License (ODbL) litsenziyasi ostida taqdim e
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Shishasimon amallar tugmalari</string>
   <string name="morphe_music_glass_action_buttons_summary">Pleerning yoqtirish va ulash kabi amallar tugmalarini shishasimon uslubda ko\'rsatadi, shunda ular animatsiyali tasvirlar ustida o\'qiladigan bo\'ladi</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Takrorlanuvchi Canvas videosini pleer foni sifatida ko\'rsatadi. Spotify matnlari kabi sizning Spotify tokeningizdan foydalanadi.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music tasviri&lt;/b&gt;&lt;br&gt;Pleer tasviri ustida animatsiyali albom tasvirini ko\'rsatadi.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video lavhalari&lt;/b&gt;&lt;br&gt;Takrorlanuvchi video lavhani pleer foni sifatida ko\'rsatadi. Hisob raqami shart emas, ammo Yandex Music barcha mamlakatlarda mavjud emas.&lt;br&gt;&lt;br&gt;&lt;b&gt;Afzal ko\'rilgan tasvir&lt;/b&gt;&lt;br&gt;Agar birdan ortiq tasvir yoqilgan bo\'lsa, qo\'shiqda mavjud bo\'lgan afzal ko\'rilgan tasvirdan foydalaniladi. Pleer video ko\'rsatayotganda animatsiyali tasvir ko\'rsatilmaydi.&lt;br&gt;&lt;br&gt;&lt;b&gt;Shishasimon amallar tugmalari&lt;/b&gt;&lt;br&gt;Pleerning yoqtirish va ulash kabi amallar tugmalarini shishasimon kapsulalar ko\'rinishida chizadi. Animatsiyali tasvirlar bilan yoki ularsiz ishlaydi.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ogohlantirish&lt;/b&gt;&lt;br&gt;Spotify Canvas sizning Spotify hisobingiz bilan rasmiy bo\'lmagan Spotify API-dan foydalanadi. Undan ehtiyotkorlik bilan foydalaning.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">To\'liq ekranli pleyer</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Barcha animatsion muqovalarni pleyer foni sifatida ko\'rsatadi va 5 soniyadan keyin yoki muqova bosilganda pleyer boshqaruvini yashiradi</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">To\'liq ekranli pleyerda holat panelini yashirish</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">Pleyer boshqaruvlari yashirilgan vaqtda holat panelini yashiradi</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Takrorlanuvchi Canvas videosini pleyer foni sifatida koÑrsatadi. Spotify matnlari kabi, sizning Spotify tokeningizdan foydalanadi.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;Pleyer tasviri ustida animatsiyali albom tasvirini koÑrsatadi.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;Takrorlanuvchi video lavhani pleyer foni sifatida koÑrsatadi. Hisob raqami shart emas, lekin Yandex Music barcha mamlakatlarda mavjud emas.&lt;br&gt;&lt;br&gt;&lt;b&gt;Afzal koÑrilgan tasvir&lt;/b&gt;&lt;br&gt;Agar birdan ortiq tasvir yoqilgan boÑlsa, qoÑshiqda mavjud boÑlgan afzal tasvir ishlatiladi. Pleyer video koÑrsatayotgan vaqtda animatsiyali tasvir koÑrsatilmaydi.&lt;br&gt;&lt;br&gt;&lt;b&gt;ToÑliq ekranli pleyer&lt;/b&gt;&lt;br&gt;Barcha manbalarning animatsiyali tasvirini pleyer foni sifatida koÑrsatadi. Pleyer boshqaruvlari 5 soniyadan soÑng yoki tasvir bosilganda yashiriladi va panelda qoÑshiq, jonli matnlar hamda progress koÑrsatiladi. Boshqaruvlarni qayta koÑrsatish uchun bosing yoki matnlarni ochish uchun ularni bosing.&lt;br&gt;&lt;br&gt;&lt;b&gt;Shishasimon amal tugmalari&lt;/b&gt;&lt;br&gt;Pleyerning yoqtirish va ulash kabi amal tugmalarini shishasimon kapsulalar koÑrinishida chizadi. Animatsiyali tasvir bilan yoki usiz ishlaydi.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ogohlantirish&lt;/b&gt;&lt;br&gt;Spotify Canvas sizning Spotify hisobingiz bilan rasmiy boÑlmagan Spotify API’dan foydalanadi. Undan ehtiyotkorlik bilan foydalaning.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Ushbu qurilma fayli uchun matnlar mavjud emas.</string>
   <string name="morphe_music_lyrics_enabled_title">Uchinchi tomon matnlaridan foydalanish</string>
@@ -935,11 +952,13 @@ Talab qilinadigan cookie-lar: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Sec
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Dinamik fonni animatsiya qilish</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Ijro davomida fonni harakatlantirish va agar YouTube Music mikrofon ruxsatiga ega bo\'lsa, uni musiqa bilan pulsatsiya qilish. Batareyani kamroq sarflash uchun statik fon rejimiga o\'tkazing</string>
   <string name="morphe_music_lyrics_panel_bg_title">Lyrics foni</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">Standart fon, dinamik fon, albom muqovasi, bir xil rang yoki fotoni sozlang</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Standart fon, dinamik fon, albom muqovasi, bir xil rang, foto yoki animatsiyali san\'at asarini sozlang</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">Fon uslubi</string>
   <string name="morphe_music_lyrics_panel_bg_default">Standart (Ilova foni)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">Dinamik</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Animatsiyali san\'at asari</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">YouTube Music\'ning dinamik fonlarsiz yoki maxsus qatlamlarsiz oddiy standart fonidan foydalanadi</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Agar Animatsiyalash yoqilgan bo\'lsa va qo\'shiqda mavjud bo\'lsa, qo\'shiqning animatsiyali muqovasini namoyish etadi. Aks holda, dinamik fondan foydalaniladi</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Matnlar orqasida qorong\'u o\'qish qatlami bilan faol trek albom muqovasi ishlatiladi</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Fon rangi</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Maxsus rasm</string>
@@ -969,6 +988,7 @@ Talab qilinadigan cookie-lar: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Sec
   <string name="morphe_music_lyrics_text_color_preset_7">Qora</string>
   <string name="morphe_music_lyrics_duet_palette">Duet ranglarini tahrirlash</string>
   <string name="morphe_music_lyrics_duet_colors_title">Duet vokal ranglari</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Tayyor ranglarni almashtirish uchun agentni bosing. Maxsus rangni o\'rnatish uchun uzoq bosib turing</string>
   <string name="morphe_music_lyrics_preview_line_active">Hozirgi matn satri</string>
   <string name="morphe_music_lyrics_preview_line_translation">Tarjima qilingan yoki ikkinchi darajali satr</string>
   <string name="morphe_music_lyrics_preview_line_next">Keyingi matn satri</string>

@@ -144,7 +144,6 @@ Untuk memastikan ia terus berfungsi semasa main balik latar belakang, tetapkan p
   <string name="morphe_disable_chapter_skip_double_tap_summary">Nyahaktifkan gerak isyarat ketik dua kali dengan dua jari yang melangkau bab, yang mungkin dicetuskan secara tidak sengaja dengan satu jari</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Muat turun video, podcast atau lagu dengan apl muat turun pihak ketiga</string>
   <string name="morphe_download_force_4k_summary">Menawarkan muat turun 1440p dan 4K walaupun YouTube memutuskan peranti ini tidak dapat memutarkannya</string>
   <string name="morphe_download_audio_language_title">Bahasa audio muat turun pilihan</string>
   <string name="morphe_download_audio_language_summary">Video tanpa trek audio dalam bahasa ini akan menyimpan trek lalai</string>
@@ -152,6 +151,13 @@ Untuk memastikan ia terus berfungsi semasa main balik latar belakang, tetapkan p
   <string name="morphe_download_audio_language_entry_default">Trek audio lalai</string>
   <string name="morphe_download_quality_about_title">1080p tidak tersedia</string>
   <string name="morphe_download_quality_about_summary">Jika muat turun dalam aplikasi tidak menawarkan 1080p, hidupkan \'Tiru dimensi peranti\' dalam tetapan Lanjutan</string>
+  <string name="morphe_export_video_download_load_failed">Tidak dapat memuatkan format video</string>
+  <string name="morphe_export_video_download_in_progress">Video sedang dimuat turun</string>
+  <string name="morphe_export_video_download_started">Memuat turun video</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Senarai main tidak boleh dieksport ke dokumen. Sebaliknya, muat turun setiap video</string>
+  <string name="morphe_export_video_download_progress">Memuat turun video: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Muat turun dibatalkan</string>
+  <string name="morphe_export_video_download_failed">Tidak dapat memuat turun video</string>
   <string name="morphe_export_download_failed">Tidak dapat mengeksport video</string>
   <string name="morphe_export_download_folder_title">Eksport video yang disimpan</string>
   <string name="morphe_export_download_folder_summary">"Eksport video yang disimpan dalam aplikasi ke storan peranti anda menggunakan menu terbang keluar muat turun dalam aplikasi. Ketik di sini untuk menukar folder eksport
@@ -471,6 +477,10 @@ Info: Mungkin tidak berfungsi pada strim langsung"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Nyahaktifkan gerak isyarat pencarian tepat</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Nyahaktifkan mod pencarian tepat yang diaktifkan apabila menarik ke atas bar pencarian</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Sental imej kecil untuk pratonton</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Tekan lama pada imej kecil video feed dan seret ke sisi untuk pratonton video dan bukanya pada masa yang dipilih. Leret ke atas atau ke bawah di luar imej kecil untuk membatalkan</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Lepaskan untuk membatalkan</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Dayakan gelongsor untuk cari</string>
   <string name="morphe_slide_to_seek_summary">Tekan dan tahan video untuk gelongsor dan cari berbanding memainkan pada kelajuan 2x</string>
@@ -1034,6 +1044,8 @@ Video diminta melalui awalan pendek ID video yang dihash, jadi pelayan tidak dap
   <string name="morphe_dearrow_titles_search_title">Hasil carian</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Tab Langganan</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Tunjukkan gambar kenit yang tidak kabur</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">Juga menggantikan gambar kenit yang dikaburkan oleh YouTube sebagai kandungan sensitif, supaya ia tidak dikaburkan</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">Tunjukkan butang DeArrow</string>
   <string name="morphe_dearrow_vote_button_summary">Menambah butang di bahagian atas pemain video untuk mengundi tajuk dan gambar kenit DeArrow, atau menghantar yang baharu</string>
@@ -1097,6 +1109,9 @@ Perubahan termasuk:
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Tunjukkan jumlah tontonan pada imej kecil</string>
   <string name="morphe_feed_view_count_summary">Jumlah tontonan video feed dipaparkan di bahagian bawah kiri imej kecil dan bukannya di bawah tajuk. Sesetengah video, seperti dalam rak, mungkin tidak memaparkan jumlah tontonan</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Lencana kecil kaca</string>
+  <string name="morphe_feed_glass_badges_summary">Lencana pada gambar kecil video feed, seperti tempoh, jumlah tontonan, jumlah suka dan butang Tonton kemudian, dilukis sebagai kaca fros. Memerlukan Android 12 atau versi terbaru</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Tiada dalam giliran</string>
   <string name="morphe_local_queue_empty_hint">Gunakan Main seterusnya dalam giliran pada mana-mana video</string>
@@ -1926,11 +1941,14 @@ Untuk memaparkan menu 'Audio Track', tukar 'Spoof video streams' kepada mana-man
   <string name="morphe_change_start_page_entry_music">Muzik</string>
   <string name="morphe_change_start_page_entry_news">Berita</string>
   <string name="morphe_change_start_page_entry_notifications">Pemberitahuan</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Hab ahli Premium</string>
+  <string name="morphe_change_start_page_entry_purchases">Pembelian</string>
   <string name="morphe_change_start_page_entry_shopping">Beli-belah</string>
   <string name="morphe_change_start_page_entry_sports">Sukan</string>
   <string name="morphe_change_start_page_entry_trending">Tular</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Realiti Maya</string>
   <string name="morphe_change_start_page_entry_your_clips">Klip anda</string>
+  <string name="morphe_change_start_page_entry_your_videos">Video anda</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Betulkan bar status yang menutup bar atas</string>
   <string name="morphe_fix_status_bar_layout_summary">Kekalkan susun atur bar status agar konsisten, supaya ia tidak menutup bar atas dan tidak meninggalkan ruang kosong di atas pemain. Matikan fungsi ini jika aplikasi terhenti atau bar atas kelihatan tidak betul</string>

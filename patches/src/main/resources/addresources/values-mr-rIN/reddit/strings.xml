@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">स्नॅप फीड स्क्रोलिंग</string>
   <string name="morphe_snap_feed_scroll_summary_on">प्रत्येक फ्लिक पुढील किंवा मागील पोस्टच्या वरच्या भागापर्यंत सरकते. हळुवारपणे ओढल्यास नेहमीप्रमाणे स्क्रोल होते</string>
   <string name="morphe_snap_feed_scroll_summary_off">फ्लिक्स फीड मुक्तपणे स्क्रोल करतात</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">गोलाकार पोस्ट कार्ड्स</string>
+  <string name="morphe_feed_cards_summary_on">फीड पोस्ट्स त्यांच्या आजूबाजूला रिकाम्या जागेसह गोलाकार कार्ड्स म्हणून दिसतात</string>
+  <string name="morphe_feed_cards_summary_off">फीड पोस्ट्स डिव्हायडर लाइन्ससह फ्लॅट लिस्ट म्हणून दिसतात</string>
+  <string name="morphe_feed_cards_ai_hint">डिव्हायडर लाइन्स असलेल्या फ्लॅट लिस्टऐवजी फीड पोस्ट्सना स्वतंत्र गोलाकार कार्ड्समध्ये बदला</string>
+  <string name="morphe_feed_cards_corner_title">कोपऱ्यांची गोलाकारता</string>
+  <string name="morphe_feed_cards_corner_summary">कार्डचे कोपरे किती गोलाकार आहेत. 0 दिल्यास कार्ड्स चौरस दिसतात</string>
+  <string name="morphe_feed_cards_spacing_title">कार्डमधील अंतर</string>
+  <string name="morphe_feed_cards_spacing_summary">प्रत्येक कार्डच्या आसपासची जागा</string>
+  <string name="morphe_feed_cards_stacked_title">थप्पी केलेले कार्ड्स</string>
+  <string name="morphe_feed_cards_stacked_summary_on">होम फीड्सवर, आगामी पोस्ट्स खालच्या बारच्या वर सॉफ्ट शॅडो असलेल्या कार्ड्सच्या डेकप्रमाणे साचतात</string>
+  <string name="morphe_feed_cards_stacked_summary_off">आगामी पोस्ट्स सामान्य सूचीप्रमाणे स्क्रोल होतात</string>
+  <string name="morphe_feed_cards_stack_count_title">थप्पीतील कार्ड्स</string>
+  <string name="morphe_feed_cards_stack_count_summary">खालच्या बारच्या वर किती आगामी पोस्ट्स साचतात</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">थप्पी डिमिंग</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">थप्पीतील कार्ड्स बॅकग्राउंडमध्ये किती फिकट होतात. 0 हे बंद करते</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">स्टॅक ब्लर</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">स्टॅकमधील किती कार्ड्स ब्लर करायचे आहेत. 0 मुळे ते बंद होते</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">उच्च दर्जाचे अवतार</string>
   <string name="morphe_high_quality_avatars_summary">वापरकर्त्याचे अवतार पूर्ण रिझोल्यूशनमध्ये दाखवते</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">नियमित अभिव्यक्ती</string>
   <string name="morphe_keyword_filters_empty">कोणतेही कीवर्ड फिल्टर्स नाहीत</string>
   <string name="morphe_keyword_filters_invalid">अवैध नियमित अभिव्यक्ती: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">सबरेडिट फिल्टर्स</string>
+  <string name="morphe_subreddit_filters_summary">रेग्युलर एक्स्प्रेशनशी जुळणाऱ्या नावाच्या सबरेडिट्समधील फीड पोस्ट्स लपवा. मॅचिंगमध्ये केस दुर्लक्षित केले जाते. सबरेडिटच्या आत पोस्ट्स लपवल्या जात नाहीत</string>
+  <string name="morphe_subreddit_filters_hint">रेग्युलर एक्स्प्रेशन</string>
+  <string name="morphe_subreddit_filters_empty">कोणतेही सबरेडिट फिल्टर्स नाहीत</string>
+  <string name="morphe_subreddit_filters_invalid">अवैध रेग्युलर एक्स्प्रेशन: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">फीड मीडियाची कमाल उंची</string>
   <string name="morphe_feed_media_max_height_summary">फीडमधील प्रतिमा, व्हिडिओ आणि गॅलरीची कमाल उंची, त्यांच्या रुंदीच्या पटीत. अधिक उंचीचे मीडिया क्रॉप केले जातात. 1.33 हे Reddit चे डीफॉल्ट आहे</string>

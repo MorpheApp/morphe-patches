@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">ሁልጊዜ የዘፈኑን ስሪት አጫውት</string>
   <string name="morphe_music_auto_song_version_summary">በቅድሚያ በተደረጀው ዝርዝር ውስጥ ያሉ ይፋዊ የሙዚቃ ቪዲዮዎችን ተዛማጅ ከሆነው ዘፈን ይተካቸዋል። ይህ \'የሙዚቃ ቪዲዮዎችን አታጫውት\' የሚለው መተግበሪያ ቅንብር እንዲበራ ያደርጋል። ትክክለኛ ተዛማጅ የሌላቸው ትራኮች ሳይለወጡ ይቆያሉ</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">የሙዚቃ ቪዲዮዎችን፣ ፖድካስቶችን ወይም ዘፈኖችን በሶስተኛ ወገን ማውረጃ አፕሊኬሽኖች ያውርዱ</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">ለማውረጃ ማውጫ ውጫዊ ማውረጃን ይጠቀሙ</string>
   <string name="morphe_external_downloader_menu_summary">የማውጫው የማውረድ አማራጭ በምትኩ የእርስዎን ውጫዊ ማውረጃ ይከፍታል</string>
@@ -144,6 +143,13 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_notification_channel">የወረዱ ፋይሎች ላክ</string>
   <string name="morphe_export_download_saved">የወረደው ፋይል ወደ %s ተላከ</string>
   <string name="morphe_export_download_failed">የወረደውን ፋይል ላክ ማድረግ አልተቻለም</string>
+  <string name="morphe_export_video_download_load_failed">የማውረጃ ቅርጸቶቹን መጫን አልተቻለም</string>
+  <string name="morphe_export_video_download_in_progress">ቀድሞውኑ በማውረድ ላይ ነው</string>
+  <string name="morphe_export_video_download_started">በማውረድ ላይ ነው</string>
+  <string name="morphe_export_video_download_progress">በማውረድ ላይ፦ %s%%</string>
+  <string name="morphe_export_video_download_canceled">ማውረድ ተቋርጧል</string>
+  <string name="morphe_export_video_download_failed">ማውረድ አልተቻለም</string>
+  <string name="morphe_export_video_download_playlist_unsupported">አልበሞች እና የዘፈን ዝርዝሮች ወደ ሰነዶች ሊላኩ አይችሉም። በምትኩ እያንዳንዱን ዘፈን ያውርዱ</string>
   <string name="morphe_export_download_all_flyout_title">ሁሉንም ወደ መሣሪያው ላክ</string>
   <string name="morphe_export_download_all_started">ሁሉንም የወረዱ ፋይሎች እየተላኩ ነው</string>
   <string name="morphe_export_download_all_title">ሁሉም ውርዶች</string>
@@ -390,8 +396,15 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">\'የዘፈኑን ዝርዝር እወቅ\' የሚለውን ሜኑ ደብቅ</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">ቻርቶች</string>
+  <string name="morphe_change_start_page_entry_device_files">የመሣሪያ ፋይሎች</string>
+  <string name="morphe_change_start_page_entry_downloads">ውርዶች</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">ለበኋላ የተቀመጡ ክፍሎች</string>
   <string name="morphe_change_start_page_entry_liked_music">የተወደዱ ሙዚቃዎች</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">ስሜቶች እና ዘውጎች</string>
+  <string name="morphe_change_start_page_entry_new_releases">አዳዲስ ስሪቶች</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">አዳዲስ ስሪቶች (አልበሞች)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">አዳዲስ ስሪቶች (ቪዲዮዎች)</string>
+  <string name="morphe_change_start_page_entry_uploads">የተጫኑ ፋይሎች</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">የቁም አቀማመጥን ያስገድድ</string>
   <string name="morphe_music_force_portrait_orientation_summary">መሣሪያው ሲሽከረከር መተግበሪያው በቁም አቀማመጥ እንዲቆይ ያደርጋል</string>
@@ -614,7 +627,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">የመስታወት የድርጊት ቁልፎች</string>
   <string name="morphe_music_glass_action_buttons_summary">የተጫዋቹን የድርጊት ቁልፎች፣ ለምሳሌ ‘ወደሚወዱት ዝርዝር ማከል’ እና ‘ማጋራት’ን በመስታወት ስታይል ያሳያል፤ በዚህም በተንቀሳቃሽ የጥበብ ስራዎች ላይ ተነብቦ እንዲቆዩ ያደርጋቸዋል</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;የሚደጋገመውን የCanvas ቪዲዮ እንደ ተጫዋቹ ዳራ ያሳያል። ልክ እንደ Spotify ግጥሞች ሁሉ የእርስዎን የSpotify ቶክን ይጠቀማል።&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;ከተንቀሳቃሹ የአልበም የጥበብ ስራ በላዩ ላይ ያሳያል።&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;የሚደጋገመውን የቪዲዮ ቀረጻ እንደ ተጫዋቹ ዳራ ያሳያል። ምንም ዓይነት አካውንት አያስፈልግም፣ ነገር ግን Yandex Music በሁሉም አገሮች አይገኝም።&lt;br&gt;&lt;br&gt;&lt;b&gt;ተመራጭ የጥበብ ስራ (Preferred artwork)&lt;/b&gt;&lt;br&gt;ከአንዱ በላይ ከተበሩ፣ ዘፈኑ ካለው ተመራጩ የጥበብ ስራ ጥቅም ላይ ይውላል። ተጫዋቹ ቪዲዮን በሚያሳይበት ጊዜ ተንቀሳቃሽ የጥበብ ስራዎች አይታዩም።&lt;br&gt;&lt;br&gt;&lt;b&gt;የመስታወት የድርጊት ቁልፎች&lt;/b&gt;&lt;br&gt;የተጫዋቹን የድርጊት ቁልፎች፣ ለምሳሌ ‘ወደሚወዱት ዝርዝር ማከል’ እና ‘ማጋራት’ን እንደ መስታወት ካፕሱሎች ይስላል። ከተንቀሳቃሽ የጥበብ ስራዎች ጋር ወይም ያለ እነሱ ይሰራል።&lt;br&gt;&lt;br&gt;&lt;b&gt;ማሳሰቢያ&lt;/b&gt;&lt;br&gt;Spotify Canvas ከእርስዎ የSpotify አካውንት ጋር ይፋዊ ያልሆነ የSpotify API ይጠቀማል። በጥንቃቄ ይጠቀሙበት።</string>
+  <string name="morphe_music_fullscreen_animated_player_title">ሙሉ ስክሪን ማጫወቻ</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">ሁሉንም ተንቀሳቃሽ የሥነ-ጥበብ ስራዎች እንደ ማጫወቻው ዳራ ያሳያል፣ እና ከ5 ሰከንዶች በኋላ ወይም የሥነ-ጥበብ ስራው ሲነካ የማጫወቻውን መቆጣጠሪያዎች ይደብቃል</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">በሙሉ ስክሪን ማጫወቻ ውስጥ የሁኔታ አጥባቂውን ደብቅ</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">የማጫወቻ መቆጣጠሪያዎቹ ተደብቀው ሳሉ የሁኔታ አጥባቂውን ይደብቃል</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;ተደጋጋሚውን የCanvas ቪዲዮ እንደ ተጫዋች የጀርባ ምስል ያሳያል። እንደ Spotify ግጥሞች ሁሉ የእርስዎን የSpotify ટોከን ይጠቀማል።&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;የተንቀሳቃሽ አልበም ስዕሉን ከተጫዋቹ ስዕል በላይ ያሳያል።&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;ተደጋጋሚውን የቪዲዮ ምስል እንደ ተጫዋች የጀርባ ምስል ያሳያል። ምንም ዓይነት አካውንት አያስፈልግም፣ ነገር ግን Yandex Music በሁሉም አገሮች አይገኝም።&lt;br&gt;&lt;br&gt;&lt;b&gt;ተመራጭ ስዕል&lt;/b&gt;&lt;br&gt;ከአንድ በላይ ከተበሩ፣ ዘፈኑ ሲኖረው ተመራጩ ስዕል ጥቅም ላይ ይውላል። ተጫዋቹ ቪዲዮን በሚያሳይበት ጊዜ ተንቀሳቃሽ ስዕል አይታይም።&lt;br&gt;&lt;br&gt;&lt;b&gt;ሙሉ ስክሪን ተጫዋች&lt;/b&gt;&lt;br&gt;የሁሉንም ምንጮች ተንቀሳቃሽ ስዕል እንደ ተጫዋች የጀርባ ምስል ያሳያል። የተጫዋቹ መቆጣጠሪያዎች ከ5 ሰከንዶች በኋላ፣ ወይም ስዕሉ ሲነካ ይጠፋሉ፣ እና አንድ ባር ዘፈኑን፣ የቀጥታ ግጥሞቹን እና ሂደቱን ያሳያል። መቆጣጠሪያዎቹን እንደገና ለማሳየት ይንኩ፣ ወይም ግጥሞቹን ለመክፈት ግጥሞቹን ይንኩ።&lt;br&gt;&lt;br&gt;&lt;b&gt;የመስታወት የድርጊት ቁልፎች&lt;/b&gt;&lt;br&gt;እንደ ላክ እና አጋራ ያሉ የተጫዋቹን የድርጊት ቁልፎች እንደ መስታወት ካፕሱሎች ይስላል። ከተንቀሳቃሽ ስዕል ጋር ወይም ያለ ስዕል ይሰራል።&lt;br&gt;&lt;br&gt;&lt;b&gt;ማስጠንቀቂያ&lt;/b&gt;&lt;br&gt;Spotify Canvas ከእርስዎ የSpotify አካውንት ጋር ይፋዊ ያልሆነ የSpotify API ይጠቀማል። በጥንቃቄ ይጠቀሙት።</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">ለዚህ የጥበብ ፋይል ግጥሞች አይገኙም።</string>
   <string name="morphe_music_lyrics_enabled_title">የሶስተኛ ወገን ግጥሞችን ተጠቀም</string>
@@ -935,11 +952,13 @@ Rime Wordlist ሊያነባቸው የሚገቡትን ዝርዝሮች ምልክት
   <string name="morphe_music_lyrics_dynamic_background_animated_title">ተለዋዋጭ የጀርባ ምስልን አነቃቃ</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">በሚጫወትበት ጊዜ የጀርባ ምስሉን አንቀሳቅስ፣ እና YouTube Music የማይክሮፎን ፈቃድ ካለው ከሙዚቃው ጋር አብሮ እንዲርገበገብ አድርግ። ባትሪ ቆጣቢ እንዲሆን ለቋሚ የጀርባ ምስል አጥፋው</string>
   <string name="morphe_music_lyrics_panel_bg_title">የግጥም ዳራ</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">የመደበኛ ዳራን፣ ተለዋዋጭ ዳራን፣ የአልበም ሽፋን፣ አንድ ዓይነት ቀለምን ወይም ፎቶን ያዋቅሩ</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">መደበኛ የጀርባ ምስል፣ ተለዋዋጭ የጀርባ ምስል፣ የአልበም ሽፋን፣ አንድ አይነት ቀለም፣ ፎቶ ወይም የሚንቀሳቀስ የጥበብ ስራ ያ configuring ያድርጉ</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">የዳራ ስታይል</string>
   <string name="morphe_music_lyrics_panel_bg_default">መደበኛ (የመተግበሪያ ዳራ)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">ዳይናሚክ</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">የሚንቀሳቀስ የጥበብ ስራ</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">ያለ ዳይናሚክ ዳራ ወይም የተበጁ ኦቨርሌዎች የYouTube Musicን ተራ መደበኛ ዳራ ይጠቀማል</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">ተንቀሳቃሽ የጥበብ ስራ (Animated artwork) በር ተደርጎ እና ዘፈኑ ካለው፣ የዘፈኑን ተንቀሳቃሽ የጥበብ ስራ ያጫውታል። ካልሆነ ግን ተለዋዋጭ የጀርባ ምስልን ይጠቀማል።</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">ከግጥሞቹ በስተጀርባ ጥቁር የማንበቢያ ኦቨርሌ ያለው ንቁውን የትራክ አልበም ምስል ይጠቀማል</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">የዳራ ቀለም</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">የተበጀ ፎቶ</string>
@@ -969,6 +988,7 @@ Rime Wordlist ሊያነባቸው የሚገቡትን ዝርዝሮች ምልክት
   <string name="morphe_music_lyrics_text_color_preset_7">ጥቁር</string>
   <string name="morphe_music_lyrics_duet_palette">የዱエット ቀለሞችን ያርሙ</string>
   <string name="morphe_music_lyrics_duet_colors_title">የዱኤት የድምፅ ቀለሞች</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">ቅድመ-ተክሊያ ቀለሞችን ለመቀየር ወኪልን ይንኩ። የራስዎን ቀለም ለመወሰን አጥብቀው ይጫኑ</string>
   <string name="morphe_music_lyrics_preview_line_active">የአሁኑ የዘፈን ግጥም መስመር</string>
   <string name="morphe_music_lyrics_preview_line_translation">የተተረጎመ ወይም ሁለተኛ መስመር</string>
   <string name="morphe_music_lyrics_preview_line_next">ቀጣዩ የዘፈን ግጥም መስመር</string>

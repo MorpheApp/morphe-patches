@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">항상 곡 버전으로 재생</string>
   <string name="morphe_music_auto_song_version_summary">대기열의 공식 뮤직비디오를 일치하는 곡으로 바꿉니다. 앱 설정의 \'뮤직비디오 재생 안 함\'이 켜져 있어야 합니다. 정확히 일치하는 곡이 없는 트랙은 그대로 유지됨</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">서드파티 다운로드 앱을 사용하여 뮤직비디오, 팟캐스트 또는 노래를 다운로드할 수 있습니다</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">다운로드 메뉴에 외부 다운로더 사용하기</string>
   <string name="morphe_external_downloader_menu_summary">메뉴에서 다운로드 옵션을 탭하면 외부 다운로더를 실행합니다</string>
@@ -144,6 +143,13 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_notification_channel">다운로드 내보내기</string>
   <string name="morphe_export_download_saved">다운로드를 \'%s\'로 내보냈습니다</string>
   <string name="morphe_export_download_failed">다운로드를 내보낼 수 없습니다</string>
+  <string name="morphe_export_video_download_load_failed">다운로드 형식을 불러올 수 없습니다</string>
+  <string name="morphe_export_video_download_in_progress">이미 다운로드 중입니다</string>
+  <string name="morphe_export_video_download_started">다운로드 중</string>
+  <string name="morphe_export_video_download_progress">%s%% 다운로드 중</string>
+  <string name="morphe_export_video_download_canceled">다운로드 취소됨</string>
+  <string name="morphe_export_video_download_failed">다운로드할 수 없습니다</string>
+  <string name="morphe_export_video_download_playlist_unsupported">앨범 및 재생목록은 문서로 내보낼 수 없습니다. 대신 각 곡을 개별적으로 다운로드하세요</string>
   <string name="morphe_export_download_all_flyout_title">모두 기기로 내보내기</string>
   <string name="morphe_export_download_all_started">모든 다운로드를 내보내는 중</string>
   <string name="morphe_export_download_all_title">모든 다운로드</string>
@@ -390,8 +396,15 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">\'노래 크레딧 보기\' 메뉴 숨기기</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">차트</string>
+  <string name="morphe_change_start_page_entry_device_files">기기 파일</string>
+  <string name="morphe_change_start_page_entry_downloads">다운로드</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">나중에 감상할 에피소드</string>
   <string name="morphe_change_start_page_entry_liked_music">좋아요 표시한 음악</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">무드 및 장르</string>
+  <string name="morphe_change_start_page_entry_new_releases">개의 새 릴리스</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">신보 (앨범)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">신보 (비디오)</string>
+  <string name="morphe_change_start_page_entry_uploads">업로드</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">세로 방향 강제 활성화하기</string>
   <string name="morphe_music_force_portrait_orientation_summary">기기를 회전해도 앱이 세로 방향을 유지합니다</string>
@@ -614,7 +627,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">글래스 액션 버튼</string>
   <string name="morphe_music_glass_action_buttons_summary">좋아요 및 공유와 같은 플레이어의 액션 버튼을 글래스 스타일로 표시하여 애니메이션 아트워크 위에서도 읽기 쉽게 유지합니다</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;루핑 Canvas 비디오를 플레이어 배경으로 표시합니다. Spotify 가사와 동일하게 Spotify 토큰을 사용합니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music 아트워크&lt;/b&gt;&lt;br&gt;플레이어 아트워크 위에 애니메이션 앨범 아트워크를 표시합니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music 비디오 샷&lt;/b&gt;&lt;br&gt;루핑 비디오 샷을 플레이어 배경으로 표시합니다. 계정은 필요하지 않지만, Yandex Music은 모든 국가에서 사용할 수 없습니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;기본 아트워크&lt;/b&gt;&lt;br&gt;두 개 이상이 활성화된 경우, 곡에 해당 아트워크가 있으면 기본 아트워크가 사용됩니다. 플레이어에 비디오가 표시되는 동안에는 애니메이션 아트워크가 표시되지 않습니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;글래스 액션 버튼&lt;/b&gt;&lt;br&gt;좋아요 및 공유와 같은 플레이어의 액션 버튼을 글래스 캡슐 형태로 그립니다. 애니메이션 아트워크의 유무와 관계없이 작동합니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;면책 조항&lt;/b&gt;&lt;br&gt;Spotify Canvas는 사용자의 Spotify 계정으로 비공식 Spotify API를 사용합니다. 주의하여 사용하십시오.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">전체 화면 플레이어</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">모든 애니메이션 아트워크를 플레이어 배경으로 표시하며, 5초 후 또는 아트워크를 탭했을 때 플레이어 컨트롤을 숨깁니다</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">전체 화면 플레이어에서 상태 표시줄 숨기기</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">플레이어 컨트롤이 숨겨진 동안 상태 표시줄을 숨깁니다</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;루프 형태의 Canvas 비디오를 플레이어 배경으로 표시합니다. Spotify 가사와 동일하게 Spotify 토큰을 사용합니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music 아트워크&lt;/b&gt;&lt;br&gt;플레이어 아트워크 위에 애니메이션 앨범 아트워크를 표시합니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music 비디오 샷&lt;/b&gt;&lt;br&gt;루프 형태의 비디오 샷을 플레이어 배경으로 표시합니다. 계정은 필요하지 않으나, Yandex Music은 모든 국가에서 제공되지 않습니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;기본 아트워크&lt;/b&gt;&lt;br&gt;둘 이상 활성화된 경우, 곡에 해당 아트워크가 있으면 기본 아트워크가 사용됩니다. 플레이어에 비디오가 표시되는 동안에는 애니메이션 아트워크가 표시되지 않습니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;전체 화면 플레이어&lt;/b&gt;&lt;br&gt;모든 소스의 애니메이션 아트워크를 플레이어 배경으로 표시합니다. 5초 후 또는 아트워크를 탭하면 플레이어 컨트롤이 숨겨지며, 곡 정보, 라이브 가사 및 진행 상태가 표시되는 바가 나타납니다. 다시 탭하면 컨트롤이 표시되고, 가사를 탭하면 가사 창이 열립니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;글래스 액션 버튼&lt;/b&gt;&lt;br&gt;좋아요 및 공유와 같은 플레이어 액션 버튼을 글래스 캡슐 형태로 그립니다. 애니메이션 아트워크 유무와 상관없이 작동합니다.&lt;br&gt;&lt;br&gt;&lt;b&gt;면책 조항&lt;/b&gt;&lt;br&gt;Spotify Canvas는 사용자의 Spotify 계정으로 비공식 Spotify API를 사용합니다. 주의해서 사용하시기 바랍니다.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">이 기기 파일에서는 가사를 사용할 수 없습니다.</string>
   <string name="morphe_music_lyrics_enabled_title">서드파티 가사 사용하기</string>
@@ -937,11 +954,13 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">동적 배경 애니메이션</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">음악을 재생하는 중에 배경이 움직이고, YouTube Music에 마이크 권한이 허용되어 있으면 음악에 맞춰 배경이 반응합니다. 배터리 소모를 줄이려면 이 기능을 비활성화하세요. 그러면 배경이 움직이지 않고 고정됩니다</string>
   <string name="morphe_music_lyrics_panel_bg_title">가사 배경</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">기본 배경, 동적 배경, 앨범 커버, 단색 또는 사진을 설정하십시오</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">기본 배경, 다이내믹 배경, 앨범 커버, 단색, 사진 또는 애니메이션 아트워크를 설정하세요</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">배경 스타일</string>
   <string name="morphe_music_lyrics_panel_bg_default">기본값 (앱 배경)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">다이내믹</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">애니메이션 아트워크</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">다이내믹 배경이나 사용자 정의 오버레이 없이 YouTube Music의 일반 기본 배경을 사용합니다</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">애니메이션 아트워크 설정이 켜져 있고 곡에 아트워크가 있는 경우 해당 애니메이션 아트워크를 재생합니다. 그렇지 않으면 다이내믹 배경을 사용합니다</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">가사 뒤에 어두운 가독성 오버레이가 있는 현재 트랙의 앨범 아트를 사용합니다</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">배경 색상</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">사용자 정의 사진</string>
@@ -971,6 +990,7 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_text_color_preset_7">검정</string>
   <string name="morphe_music_lyrics_duet_palette">듀엣 색상 편집</string>
   <string name="morphe_music_lyrics_duet_colors_title">듀엣 보컬 색상</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">에이전트를 탭하여 프리셋 색상을 변경하세요. 길게 누르면 사용자 정의 색상을 설정할 수 있습니다</string>
   <string name="morphe_music_lyrics_preview_line_active">현재 가사 줄</string>
   <string name="morphe_music_lyrics_preview_line_translation">번역 또는 보조 줄</string>
   <string name="morphe_music_lyrics_preview_line_next">다음 가사 줄</string>

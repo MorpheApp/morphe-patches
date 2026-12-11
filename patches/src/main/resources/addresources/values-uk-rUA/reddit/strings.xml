@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Покрокова прокрутка стрічки</string>
   <string name="morphe_snap_feed_scroll_summary_on">Кожен швидкий жест переміщує до верхньої частини наступного або попереднього допису. Повільне перетягування працює як зазвичай</string>
   <string name="morphe_snap_feed_scroll_summary_off">Швидкі жести дозволяють вільно прокручувати стрічку</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Заокруглені картки дописів</string>
+  <string name="morphe_feed_cards_summary_on">Дописи стрічки відображаються як заокруглені картки з відступами навколо них</string>
+  <string name="morphe_feed_cards_summary_off">Дописи стрічки відображаються як плоский список із роздільними лініями</string>
+  <string name="morphe_feed_cards_ai_hint">Перетворити дописи стрічки на окремі заокруглені картки замість плоского списку з роздільними лініями</string>
+  <string name="morphe_feed_cards_corner_title">Радіус кутів</string>
+  <string name="morphe_feed_cards_corner_summary">Ступінь заокруглення кутів картки. 0 створює квадратні картки</string>
+  <string name="morphe_feed_cards_spacing_title">Відстань між картками</string>
+  <string name="morphe_feed_cards_spacing_summary">Відступ навколо кожної картки</string>
+  <string name="morphe_feed_cards_stacked_title">Стек карт</string>
+  <string name="morphe_feed_cards_stacked_summary_on">У стрічках на головній сторінці наступні дописи накопичуються над нижньою панеллю як колода карток із м\'якими тінями</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Наступні дописи прокручуються як звичайний список</string>
+  <string name="morphe_feed_cards_stack_count_title">Кількість карток у стеку</string>
+  <string name="morphe_feed_cards_stack_count_summary">Скільки наступних дописів накопичується над нижньою панеллю</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Затемнення стопки</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Наскільки картки в стопці зникають на фоні. 0 вимикає цю функцію</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Розмиття стопки</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Наскільки картки в стопці розмиті. 0 вимикає цю функцію</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Аватари високої якості</string>
   <string name="morphe_high_quality_avatars_summary">Показує аватари користувачів у повній роздільній здатності</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Регулярний вираз</string>
   <string name="morphe_keyword_filters_empty">Немає фільтрів за ключовими словами</string>
   <string name="morphe_keyword_filters_invalid">Недійсний регулярний вираз: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Фільтри сабреддитів</string>
+  <string name="morphe_subreddit_filters_summary">Приховати дописи у стрічці з сабреддитів, назва яких відповідає регулярному виразу. Регістр ігнорується. Дописи не приховуються всередині самого сабреддиту</string>
+  <string name="morphe_subreddit_filters_hint">Регулярний вираз</string>
+  <string name="morphe_subreddit_filters_empty">Немає фільтрів сабреддитів</string>
+  <string name="morphe_subreddit_filters_invalid">Недійсний регулярний вираз: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Максимальна висота медіа в стрічці</string>
   <string name="morphe_feed_media_max_height_summary">Максимальна висота зображень, відео та галерей у стрічці, як кратне їхньої ширини. Вищі медіа обрізаються. Типове значення Reddit: 1.33</string>

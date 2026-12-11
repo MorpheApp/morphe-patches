@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Snap-stroomblaai</string>
   <string name="morphe_snap_feed_scroll_summary_on">Elke vinnige vee gly na die bokant van die volgende of vorige plasing. Stadige sleur-bewegings blaai soos gewoonlik</string>
   <string name="morphe_snap_feed_scroll_summary_off">Vinnige vee-bewegings blaai die stroom vrylik</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Afgeronde poskaarte</string>
+  <string name="morphe_feed_cards_summary_on">Feed-plasings verskyn as afgeronde kaarte met spasie rondom hulle</string>
+  <string name="morphe_feed_cards_summary_off">Feed-plasings verskyn as \'n plat lys met skeidingslyne</string>
+  <string name="morphe_feed_cards_ai_hint">Verander feed-plasings in aparte afgeronde kaarte in plaas van \'n plat lys met skeidingslyne</string>
+  <string name="morphe_feed_cards_corner_title">Hoek-rondheid</string>
+  <string name="morphe_feed_cards_corner_summary">Hoe rond die kaart-hoeke is. 0 gee vierkantige kaarte</string>
+  <string name="morphe_feed_cards_spacing_title">Kaartspasiëring</string>
+  <string name="morphe_feed_cards_spacing_summary">Spasie rondom elke kaart</string>
+  <string name="morphe_feed_cards_stacked_title">Gestapelde kaarte</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Op tuis-feeds hoop komende plasinge bokant die onderste balk op as \'n pak kaarte met sagte skaduwees</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Komende plasinge rol in as \'n normale lys</string>
+  <string name="morphe_feed_cards_stack_count_title">Kaarte in die stapel</string>
+  <string name="morphe_feed_cards_stack_count_summary">Hoeveel komende plasinge bokant die onderste balk op hoop</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Stapel-dimming</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Hoeveel kaarte in die stapel in die agtergrond vervaag. 0 skakel dit af</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Stapel vervaag</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Hoeveel kaarte in die stapel vervaag is. 0 skakel dit af</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Hoëgehalte-avatars</string>
   <string name="morphe_high_quality_avatars_summary">Wys gebruiker-avatars in volle resolusie</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Reguliere uitdrukking</string>
   <string name="morphe_keyword_filters_empty">Geen sleutelwoordfilters nie</string>
   <string name="morphe_keyword_filters_invalid">Ongeldige reguliere uitdrukking: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit-filters</string>
+  <string name="morphe_subreddit_filters_summary">Steek feed-plasings van subreddits met \'n naam wat \'n reguliere uitdrukking pas, weg. Paswerk ignoreer hoofletters. Plasings word nie binne die subreddit self versteek nie</string>
+  <string name="morphe_subreddit_filters_hint">Reguliere uitdrukking</string>
+  <string name="morphe_subreddit_filters_empty">Geen subreddit-filters nie</string>
+  <string name="morphe_subreddit_filters_invalid">Ongeldige reguliere uitdrukking: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Maksimum hoogte vir voermedia</string>
   <string name="morphe_feed_media_max_height_summary">Maksimum hoogte van beelde, video\'s en galerye in die voer, as \'n veelvoud van hul breedte. Hoër media word afgesny. 1.33 is Reddit se verstek</string>

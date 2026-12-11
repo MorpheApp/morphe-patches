@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Tientumų srauto scrolls</string>
   <string name="morphe_snap_feed_scroll_summary_on">Kiekvienas potrykis slypia į kitos arba ankstesnės įrašo viršų. Lėtas vilkimas scrolls įprastai</string>
   <string name="morphe_snap_feed_scroll_summary_off">Potryksiai scrolls srautą laisvai</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Apvalgus įrašų kortelius</string>
+  <string name="morphe_feed_cards_summary_on">T sluostnio įrašai rodomi kaip apvalgus korteliai su tarpais aplink juos</string>
+  <string name="morphe_feed_cards_summary_off">T sluostnio įrašai rodomi kaip paprastas sąrašas su skirtukais</string>
+  <string name="morphe_feed_cards_ai_hint">Paverskite t sluostnio įrašus atskirais apvalgiu korteliais vietoj paprasto sąrašo su skirtukais</string>
+  <string name="morphe_feed_cards_corner_title">Kampų apvalgumas</string>
+  <string name="morphe_feed_cards_corner_summary">Kuo labiau yra apvalgūs kortelio kampai. 0 reiškia kvadratines korteles</string>
+  <string name="morphe_feed_cards_spacing_title">Kortelių tarpai</string>
+  <string name="morphe_feed_cards_spacing_summary">Atstumas aplink kiekvieną kortelę</string>
+  <string name="morphe_feed_cards_stacked_title">Sudėtos kortelės</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Pradžios ekrano feed\'uose būsimi įrašai susidedina virš apatinės juostos kaip kortelių kalva su švelniais šešėliais</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Būsimi įrašai slydo į ekraną kaip įprasta sąrašas</string>
+  <string name="morphe_feed_cards_stack_count_title">Kortelių skaičius kalvoje</string>
+  <string name="morphe_feed_cards_stack_count_summary">Kiek būsimų įrašų susidės virš apatinės juostos</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Kalvos prislankstymas</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Kiek kortelės kalvoje išbluksta į foną. 0 išjungia šią funkciją</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Krūvos aptrumpinimas</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Kokia krūvos kortelių dalis yra aptrumpinta. 0 išjungia šią funkciją</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Aukštos kokybės avatarai</string>
   <string name="morphe_high_quality_avatars_summary">Rodo vartotojų avatarus pilna raišyba</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Reguliarus išraiškis</string>
   <string name="morphe_keyword_filters_empty">Nėra raktinių žodžių filtrų</string>
   <string name="morphe_keyword_filters_invalid">Neteisingas reguliarus išraiškis: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit filtrų nustatymai</string>
+  <string name="morphe_subreddit_filters_summary">Slėpkite naujienų srauto įrašus iš subredditų, kurių pavadinimas atitinka reguliarų išraiškį. Atitikimo metu registras nebus laikomas. Įrašai nebus slėpiami pačiame subreddite</string>
+  <string name="morphe_subreddit_filters_hint">Reguliarus išraiškis</string>
+  <string name="morphe_subreddit_filters_empty">Nėra jokių subreddit filtrų</string>
+  <string name="morphe_subreddit_filters_invalid">Neteisingas reguliarus išraiškis: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Maksimalus srauto medijos aukštis</string>
   <string name="morphe_feed_media_max_height_summary">Maksimalus paveikslėlių, vaizdo įrašų ir galerijų aukštis sraute, kaip jų pločio kartotinis. Aukštesnė medija apkarpoma. 1,33 yra Reddit numatytoji reikšmė</string>

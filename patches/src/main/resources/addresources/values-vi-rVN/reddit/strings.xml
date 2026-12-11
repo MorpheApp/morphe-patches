@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Cuộn feed dạng snap</string>
   <string name="morphe_snap_feed_scroll_summary_on">Mỗi lần vuốt nhanh sẽ lướt đến đầu bài đăng tiếp theo hoặc trước đó. Kéo chậm sẽ cuộn như bình thường</string>
   <string name="morphe_snap_feed_scroll_summary_off">Vuốt nhanh để cuộn feed tự do</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Thẻ bài viết bo góc</string>
+  <string name="morphe_feed_cards_summary_on">Các bài viết trong feed hiển thị dưới dạng thẻ bo góc với khoảng cách xung quanh</string>
+  <string name="morphe_feed_cards_summary_off">Các bài viết trong feed hiển thị dưới dạng danh sách phẳng với các đường phân cách</string>
+  <string name="morphe_feed_cards_ai_hint">Chuyển các bài viết trong feed thành các thẻ bo góc riêng biệt thay vì danh sách phẳng với các đường phân cách</string>
+  <string name="morphe_feed_cards_corner_title">Độ bo góc</string>
+  <string name="morphe_feed_cards_corner_summary">Độ bo của các góc thẻ. Giá trị 0 sẽ tạo ra các thẻ hình vuông</string>
+  <string name="morphe_feed_cards_spacing_title">Khoảng cách giữa các thẻ</string>
+  <string name="morphe_feed_cards_spacing_summary">Khoảng cách xung quanh mỗi thẻ</string>
+  <string name="morphe_feed_cards_stacked_title">Xếp chồng thẻ</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Trên các feed chính, các bài đăng sắp tới sẽ xếp chồng lên nhau phía trên thanh dưới cùng như một bộ bài với đổ bóng mềm</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Các bài đăng sắp tới sẽ cuộn như một danh sách bình thường</string>
+  <string name="morphe_feed_cards_stack_count_title">Số thẻ trong chồng</string>
+  <string name="morphe_feed_cards_stack_count_summary">Số lượng bài đăng sắp tới xếp chồng lên nhau phía trên thanh dưới cùng</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Làm mờ chồng thẻ</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Mức độ các thẻ trong chồng mờ dần vào nền. 0 để tắt</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Làm mờ chồng</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Số lượng thẻ trong chồng được làm mờ. 0 để tắt</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Ảnh đại diện chất lượng cao</string>
   <string name="morphe_high_quality_avatars_summary">Hiển thị ảnh đại diện của người dùng ở độ phân giải đầy đủ</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Biểu thức chính quy</string>
   <string name="morphe_keyword_filters_empty">Không có bộ lọc từ khóa</string>
   <string name="morphe_keyword_filters_invalid">Biểu thức chính quy không hợp lệ: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Bộ lọc Subreddit</string>
+  <string name="morphe_subreddit_filters_summary">Ẩn các bài viết trong feed từ các subreddit có tên khớp với biểu thức chính quy. Việc khớp sẽ bỏ qua phân biệt chữ hoa chữ thường. Các bài viết không bị ẩn bên trong chính subreddit đó</string>
+  <string name="morphe_subreddit_filters_hint">Biểu thức chính quy</string>
+  <string name="morphe_subreddit_filters_empty">Không có bộ lọc subreddit</string>
+  <string name="morphe_subreddit_filters_invalid">Biểu thức chính quy không hợp lệ: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Chiều cao tối đa của media trên bảng tin</string>
   <string name="morphe_feed_media_max_height_summary">Chiều cao tối đa của hình ảnh, video và thư viện ảnh trong bảng tin, tính theo bội số của chiều rộng. Media cao hơn sẽ bị cắt. 1.33 là mặc định của Reddit</string>

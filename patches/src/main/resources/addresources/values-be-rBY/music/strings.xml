@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">Заўсёды праўцяваць версію песні</string>
   <string name="morphe_music_auto_song_version_summary">Замяняе афіцыйныя музычныя кліпы ў чарзе на адпаведную песню. Патрабуецца, каб настройка праграмы \"Не праўцяляць музычныя кліпы\" была ўключана. Трэкі без дакладнага супадання застаюцца нязменнымі</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Спампоўвайце музыкальныя кліпы, падкасты або песні з дапамогай старонніх праграм для спампоўкі</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Выкарыстоўваць знешні загрузчык для меню \"Спампаваць\"</string>
   <string name="morphe_external_downloader_menu_summary">Пункт \"Спампаваць\" у меню будзе адкрываць ваш знешні загрузчык</string>
@@ -144,6 +143,13 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_notification_channel">Экспарт загрузак</string>
   <string name="morphe_export_download_saved">Загрузку экспартавана ў %s</string>
   <string name="morphe_export_download_failed">Не ўдалося экспартаваць загрузку</string>
+  <string name="morphe_export_video_download_load_failed">Не ўдалося загрузіць фарматы спампоўвання</string>
+  <string name="morphe_export_video_download_in_progress">Ужо спампоўваецца</string>
+  <string name="morphe_export_video_download_started">Спампоўванне</string>
+  <string name="morphe_export_video_download_progress">Спампоўванне: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Спампоўванне скасавана</string>
+  <string name="morphe_export_video_download_failed">Не ўдалося загрузіць</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Альбомы і плэйлісты нельга экспартаваць у дакументы. Загрузіце кожную песню асобна</string>
   <string name="morphe_export_download_all_flyout_title">Экспартаваць усё на прыладу</string>
   <string name="morphe_export_download_all_started">Экспартацыя ўсіх загрузак</string>
   <string name="morphe_export_download_all_title">Усе спампоўквы</string>
@@ -390,8 +396,15 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">Схаваць меню \"Паказаць аўтараў песні\"</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">Дыяграмы</string>
+  <string name="morphe_change_start_page_entry_device_files">Файлы прылады</string>
+  <string name="morphe_change_start_page_entry_downloads">Загрузкі</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Эпізоды на пазней</string>
   <string name="morphe_change_start_page_entry_liked_music">Пастаўленая музыка</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Настрой і жанры</string>
+  <string name="morphe_change_start_page_entry_new_releases">Новыя рэлізы</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Новыя рэлізы (альбомы)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">Новыя рэлізы (відэа)</string>
+  <string name="morphe_change_start_page_entry_uploads">Загрузкі</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Прымусовая кніжная арыентацыя</string>
   <string name="morphe_music_force_portrait_orientation_summary">Захоўвае праграму ў кніжнай арыентацыі пры павароце прылады</string>
@@ -614,7 +627,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Яндекс Музыка</string>
   <string name="morphe_music_glass_action_buttons_title">Шкляныя кнопкі дзеянняў</string>
   <string name="morphe_music_glass_action_buttons_summary">Паказвае кнопкі дзеянняў плэера, такія як \"пазбачыць\" і \"паділіцца\", у шкляным стылі, каб яны заставаліся чытальнымі на фоне анімаванага малюнка</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Паказвае зацыкленае відэа Canvas у якасці фона плэера. Выкарыстоўвае ваш токен Spotify, як і для тэкстаў песень Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Малюнак Apple Music&lt;/b&gt;&lt;br&gt;Паказвае анімаваную абложку альбома поверх малюнка плэера.&lt;br&gt;&lt;br&gt;&lt;b&gt;Відэакадры Yandex Music&lt;/b&gt;&lt;br&gt;Паказвае зацыклены відэакадр у якасці фона плэера. Уліхоўка не патрабуецца, але Yandex Music даступны не ва ўсіх краінах.&lt;br&gt;&lt;br&gt;&lt;b&gt;Прыярытэтны малюнак&lt;/b&gt;&lt;br&gt;Калі ўключана больш за адзін варыянт, прыярытэтны малюнак выкарыстоўваецца, калі ён ёсць у песні. Анімаваны малюнак не паказваецца, пакуль плэер паказвае відэа.&lt;br&gt;&lt;br&gt;&lt;b&gt;Шкляныя кнопкі дзеянняў&lt;/b&gt;&lt;br&gt;Малюе кнопкі дзеянняў плэера, такія як \"пазбачыць\" і \"паділіцца\", у выглядзе шкляных капсул. Працуе з анімаваным малюнкам і без яго.&lt;br&gt;&lt;br&gt;&lt;b&gt;Адказнасць&lt;/b&gt;&lt;br&gt;Spotify Canvas выкарыстоўвае неафіцыйны API Spotify з вашай уліхоўкай Spotify. Карыстайцеся з асцярожнасцю.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">Поўнаэкранны прайгравач</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Паказвае ўсю анімаваную обложку як фон прайгравача і схаўвае элементы кіравання праз 5 секунд або пры націсканні на обложку</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">Схаваць панэль стану ў поўнаэкранным прайгравачы</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">Схаўвае панэль стану, пакуль элементы кіравання прайгравачом схаваны</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Паказвае зацыкленае відэа Canvas у якасці фона плэера. Выкарыстоўвае ваш токен Spotify, таксама як і тэксты песень Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Абкладынка Apple Music&lt;/b&gt;&lt;br&gt;Паказвае анімаваную абкладынку альбома поверх абкладынкі плэера.&lt;br&gt;&lt;br&gt;&lt;b&gt;Відэафрагменты Яндекс Музыки&lt;/b&gt;&lt;br&gt;Паказвае зацыклены відэафрагмент у якасці фона плэера. Уліхоўка не патрабуецца, але Яндекс Музыка даступная не ў усіх краінах.&lt;br&gt;&lt;br&gt;&lt;b&gt;Прыярытэтная абкладынка&lt;/b&gt;&lt;br&gt;Калі ўключана больш за адну опцыю, прыярытэтная абкладынка выкарыстоўваецца, калі яна ёсць у песні. Анімаваная абкладынка не паказваецца, пакуль плэер паказвае відэа.&lt;br&gt;&lt;br&gt;&lt;b&gt;Поўнаэкранны плэер&lt;/b&gt;&lt;br&gt;Паказвае анімаваныя абкладынкі з усіх крыніц у якасці фона плэера. Элементы кіравання плэерам схаваюцца праз 5 секунд або пры націсканні на абкладынку, а палоска пакажа песню, тэксты ў рэальным часе і прагрэс. Націсніце, каб зноў паказаць элементы кіравання, або націсніце на тэкст, каб адкрыць яго.&lt;br&gt;&lt;br&gt;&lt;b&gt;Шкляныя кнопкі дзеянняў&lt;/b&gt;&lt;br&gt;Малюе кнопкі дзеянняў плэера, такія як «падабаецца» і «паділіцца», у выглядзе шкляных капсул. Працуе з анімаванай абкладынкай і без яе.&lt;br&gt;&lt;br&gt;&lt;b&gt;Адмова ад адказнасці&lt;/b&gt;&lt;br&gt;Spotify Canvas выкарыстоўвае неафіцыйны API Spotify з вашай уліхоўкай Spotify. Выкарыстоўвайце яго асцярожна.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Тэксты песень недаступныя для гэтага файла прылады.</string>
   <string name="morphe_music_lyrics_enabled_title">Выкарыстоўваць тэксты іншых пастаўшчыкаў</string>
@@ -935,11 +952,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Анімацыя дынамічнага фона</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Рухаць фон падчас прайгравання і пульсаваць яго у такт музыцы, калі YouTube Music мае дазвол на выкарыстанне мікрафона. Выключайце для статычнага фона, які выкарыстоўвае менш зарада батарэі</string>
   <string name="morphe_music_lyrics_panel_bg_title">Фон тэксту песні</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">Настройце фонавы рэжым па змаўчанні, дынамічны фон, абложку альбома, аднотонны колер або фота</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Настройце фон па змаўчанні, дынамічны фон, вокладку альбома, аднотонны колер, фота або анімаванае мастацтва</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">Стыль фона</string>
   <string name="morphe_music_lyrics_panel_bg_default">Па defaults (фон праграмы)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">Дынамічны</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Анімаванае мастацтва</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">Выкарыстоўваецца звычайны стандартны фон YouTube Music без дынамічнага фона або карыстальніцкіх накладанняў</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Працяе анімэваная абложка песні, калі ўключана «Анімэваная абложка» і яна ёсць у песні. У іншым выпадку выкарыстоўваецца дынамічны фон</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Выкарыстоўваецца обложка альбома актыўнага трэка з цёмным накладаннем для лепшага чытання тэксту песні</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Колер фона</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Уласнае фота</string>
@@ -969,6 +988,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Чорны</string>
   <string name="morphe_music_lyrics_duet_palette">Рэдагаваць колеры дуэту</string>
   <string name="morphe_music_lyrics_duet_colors_title">Колеры вакалу ў дуэце</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Націсніце на агента, каб змяніць кольеры прэсета. Зацісніце і ўтрымайце, каб усталяваць уласны колер</string>
   <string name="morphe_music_lyrics_preview_line_active">Пазіцыя тэксту ў дадзены момант</string>
   <string name="morphe_music_lyrics_preview_line_translation">Пераклад або дапаможны радок</string>
   <string name="morphe_music_lyrics_preview_line_next">Наступны радок тэксту</string>

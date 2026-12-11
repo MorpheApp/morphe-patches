@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">চৰ্ত ফিড স্ক্ৰলিং</string>
   <string name="morphe_snap_feed_scroll_summary_on">প্ৰতিটো ফ্লিকে পৰৱৰ্তী বা পূৰ্বৰ পোষ্টৰ শীৰ্ষলৈ পিছলি যায়। লাহে লাহে টানিলে সদায়ৰ দৰে স্ক্ৰল হয়</string>
   <string name="morphe_snap_feed_scroll_summary_off">ফ্লিকৰ দ্বাৰা ফিডটো মুক্তভাৱে স্ক্ৰল কৰক</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">গোলাকৃতি পোষ্ট কাৰ্ডসমূহ</string>
+  <string name="morphe_feed_cards_summary_on">ফিড পোষ্টবোৰ ইয়াৰ চাৰিওফালে খালী ঠাই থকা গোলাকৃতি কাৰ্ড হিচাপে দেখা যাব</string>
+  <string name="morphe_feed_cards_summary_off">ফিড পোষ্টবোৰ বিভাজক ৰেখাসমূহৰ সৈতে এটা সমান তালিকা হিচাপে দেখা যাব</string>
+  <string name="morphe_feed_cards_ai_hint">বিভাজক ৰেখাসমূহ থকা এটা সমান তালিকাৰ পৰিৱৰ্তে ফিড পোষ্টবোৰক পৃথক গোলাকৃতি কাৰ্ডলৈ পৰিৱৰ্তন কৰক</string>
+  <string name="morphe_feed_cards_corner_title">কোণৰ গোলাকৃতি</string>
+  <string name="morphe_feed_cards_corner_summary">কাৰ্ডৰ কোণবোৰ কিমান গোলাকৃতি হ\'ব। 0 দিলে বৰ্গাকাৰ কাৰ্ড হ\'ব</string>
+  <string name="morphe_feed_cards_spacing_title">কাৰ্ডৰ খালী ঠাই</string>
+  <string name="morphe_feed_cards_spacing_summary">প্ৰতিটো কাৰ্ডৰ চাৰিওফালৰ খালী ঠাই</string>
+  <string name="morphe_feed_cards_stacked_title">স্তূপীকৃত কাৰ্ডসমূহ</string>
+  <string name="morphe_feed_cards_stacked_summary_on">ঘৰুৱা ফিডবোৰত, আগন্তুক পোষ্টবোৰ তলৰ বাৰটোৰ ওপৰত কোমল ছাঁ থকা কাৰ্ডৰ ডেকৰ দৰে জমা হয়</string>
+  <string name="morphe_feed_cards_stacked_summary_off">আগন্তুক পোষ্টবোৰ এটা স্বাভাৱিক তালিকাৰ দৰে স্ক্ৰল হয়</string>
+  <string name="morphe_feed_cards_stack_count_title">স্তূপত থকা কাৰ্ডসমূহ</string>
+  <string name="morphe_feed_cards_stack_count_summary">তলৰ বাৰটোৰ ওপৰত কিমানটা আগন্তুক পোষ্ট জমা হ\'ব</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">স্তূপৰ ম্লানতা</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">স্তূপৰ কাৰ্ডবোৰ পটভূমিত কিমান পৰিমাণে ম্লান হ\'ব। ০ দিলে ই বন্ধ হৈ যাব</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">ষ্টেক ব্লাৰ</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">ষ্টেকৰ কিমানখন কাৰ্ড ব্লাৰ হ\'ব। ০ দিলে ই বন্ধ হৈ যাব</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">উচ্চ মানৰ এভাটাৰ</string>
   <string name="morphe_high_quality_avatars_summary">পূৰ্ণ ৰিজলিউচনত ব্যৱহাৰকাৰীৰ এভাটাৰবোৰ দেখুৱায়</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">ৰিজুলাৰ এক্সপ্ৰেছন</string>
   <string name="morphe_keyword_filters_empty">কোনো কীৱৰ্ড ফিল্টাৰ নাই</string>
   <string name="morphe_keyword_filters_invalid">অবৈধ ৰিজুলাৰ এক্সপ্ৰেছন: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit ফিল্টাৰসমূহ</string>
+  <string name="morphe_subreddit_filters_summary">ৰেগুলৰ এক্সপ্ৰেছনৰ সৈতে মিল থকা নামৰ subreddit সমূহৰ পৰা ফিডৰ পোষ্টসমূহ লুকুৱাই থৈক। মিলৰ ক্ষেত্ৰত কেচ গুৰুত্বপূৰ্ণ নহয়। subreddit ৰ ভিতৰত পোষ্টসমূহ লুকাই নাথাকে</string>
+  <string name="morphe_subreddit_filters_hint">ৰেগুলৰ এক্সপ্ৰেছন</string>
+  <string name="morphe_subreddit_filters_empty">কোনো subreddit ফিল্টাৰ নাই</string>
+  <string name="morphe_subreddit_filters_invalid">অবৈধ ৰেগুলৰ এক্সপ্ৰেছন: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">ফিড মিডিয়াৰ সৰ্বাধিক উচ্চতা</string>
   <string name="morphe_feed_media_max_height_summary">ফিডত ছবি, ভিডিঅ\' আৰু গেলাৰীৰ সৰ্বাধিক উচ্চতা, ইয়াৰ প্ৰস্থৰ গুণক হিচাপে। অধিক ওখ মিডিয়া কাটি দিয়া হয়। ১.৩৩ হৈছে Reddit-ৰ ডিফল্ট</string>

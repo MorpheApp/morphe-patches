@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">Laging i-play ang bersyon ng kanta</string>
   <string name="morphe_music_auto_song_version_summary">Pinapalitan ang mga opisyal na music video sa queue ng tugmang kanta. Kinakailangan na naka-on ang app setting na \'Huwag i-play ang mga music video\'. Ang mga track na walang eksaktong tugma ay mananatiling hindi mababago</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">I-download ang mga music video, podcast, o kanta gamit ang mga app sa pag-download mula sa third-party</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Gumamit ng panlabas na downloader para sa Download menu</string>
   <string name="morphe_external_downloader_menu_summary">Ang opsyong Download ng mga menu ay magbubukas sa iyong panlabas na downloader sa halip</string>
@@ -144,6 +143,13 @@ Export folder: %s"</string>
   <string name="morphe_export_download_notification_channel">Mga export ng download</string>
   <string name="morphe_export_download_saved">Na-export ang download sa %s</string>
   <string name="morphe_export_download_failed">Hindi ma-export ang download</string>
+  <string name="morphe_export_video_download_load_failed">Hindi ma-load ang mga download format</string>
+  <string name="morphe_export_video_download_in_progress">Kasalukuyang dina-download</string>
+  <string name="morphe_export_video_download_started">Dina-download</string>
+  <string name="morphe_export_video_download_progress">Dina-download: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Kinansela ang download</string>
+  <string name="morphe_export_video_download_failed">Hindi ma-download</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Ang mga album at playlist ay hindi maaaring i-export sa mga dokumento. I-download na lang ang bawat kanta</string>
   <string name="morphe_export_download_all_flyout_title">I-export ang lahat sa device</string>
   <string name="morphe_export_download_all_started">Inie-export ang lahat ng download</string>
   <string name="morphe_export_download_all_title">Lahat ng mga download</string>
@@ -390,8 +396,15 @@ Ang pag-pause ng crossfade para manood ng music video ay maaaring mag-iwan ng il
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">Itago ang \'Tingnan ang mga credits ng kanta\' na menu</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">Charts</string>
+  <string name="morphe_change_start_page_entry_device_files">Mga file ng device</string>
+  <string name="morphe_change_start_page_entry_downloads">Mga download</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Episodes for later</string>
   <string name="morphe_change_start_page_entry_liked_music">Nagingustuhan ang musika</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Mga mood at genre</string>
+  <string name="morphe_change_start_page_entry_new_releases">Mga bagong release</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Mga bagong release (album)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">Mga bagong release (video)</string>
+  <string name="morphe_change_start_page_entry_uploads">Mga upload</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Pilitin ang portrait na oryentasyon</string>
   <string name="morphe_music_force_portrait_orientation_summary">Pinapanatili ang app sa portrait na oryentasyon kapag iniikot ang device</string>
@@ -614,7 +627,11 @@ Ang database ay lisensyado sa ilalim ng ODC Open Database License (ODbL). Ang mg
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Mga glass action button</string>
   <string name="morphe_music_glass_action_buttons_summary">Ipinapakita ang mga action button ng player, tulad ng like at share, gamit ang glass style, upang manatili itong nababasa sa ibabaw ng animated artwork</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Ipinapakita ang looping Canvas video bilang background ng player. Ginagamit ang iyong Spotify token, katulad ng sa Spotify lyrics.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;Ipinapakita ang animated album artwork sa ibabaw ng player artwork.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;Ipinapakita ang looping video shot bilang background ng player. Hindi kailangan ng account, ngunit ang Yandex Music ay hindi available sa lahat ng bansa.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferred artwork&lt;/b&gt;&lt;br&gt;Kung higit sa isa ang naka-enable, ang preferred artwork ang ginagamit kapag mayroon nito ang kanta. Hindi ipinapakita ang animated artwork habang nagpapakita ng video ang player.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glass action buttons&lt;/b&gt;&lt;br&gt;Iginuguhit ang mga action button ng player, tulad ng like at share, bilang mga glass capsule. Gumagana ito mayroon man o walang animated artwork.&lt;br&gt;&lt;br&gt;&lt;b&gt;Disclaimer&lt;/b&gt;&lt;br&gt;Ang Spotify Canvas ay gumagamit ng hindi opisyal na Spotify API gamit ang iyong Spotify account. Gamitin ito nang may pag-iingat.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">Full-screen player</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Ipinapakita ang lahat ng animated artwork bilang background ng player, at itinatago ang mga player control pagkatapos ng 5 segundo o kapag tinap ang artwork</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">Itago ang status bar sa full-screen player</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">Itinatago ang status bar habang nakatago ang mga player control</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Ipinapakita ang looping Canvas video bilang background ng player. Ginagamit ang iyong Spotify token, katulad ng sa Spotify lyrics.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;Ipinapakita ang animated album artwork sa ibabaw ng player artwork.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;Ipinapakita ang looping video shot bilang background ng player. Hindi kailangan ng account, ngunit ang Yandex Music ay hindi available sa lahat ng bansa.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferred artwork&lt;/b&gt;&lt;br&gt;Kung higit sa isa ang naka-enable, ang preferred artwork ang ginagamit kapag mayroon nito ang kanta. Ang animated artwork ay hindi ipinapakita habang ang player ay nagpapakita ng video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Full-screen player&lt;/b&gt;&lt;br&gt;Ipinapakita ang animated artwork ng lahat ng source bilang background ng player. Ang mga control ng player ay nakatago pagkatapos ng 5 segundo, o kapag tinap ang artwork, at may bar na nagpapakita ng kanta, ng live lyrics at ng progress. Tap para ipakita muli ang mga control, o tap ang lyrics para buksan ang mga ito.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glass action buttons&lt;/b&gt;&lt;br&gt;Iginuguhit ang mga action button ng player, tulad ng like at share, bilang mga glass capsule. Gumagana ito nang may o walang animated artwork.&lt;br&gt;&lt;br&gt;&lt;b&gt;Disclaimer&lt;/b&gt;&lt;br&gt;Ang Spotify Canvas ay gumagamit ng unofficial Spotify API gamit ang iyong Spotify account. Gamitin ito nang may pag-iingat.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Hindi available ang lyrics para sa file ng device na ito.</string>
   <string name="morphe_music_lyrics_enabled_title">Gumamit ng mga liriko mula sa third-party</string>
@@ -930,11 +947,13 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_dynamic_background_animated_title">I-animate ang dynamic na background</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Igalaw ang background habang nagpapatugtog, at i-pulse ito kasabay ng musika kung may permiso ang YouTube Music sa mikropono. I-off para sa isang hindi gumagalaw na background na mas matipid sa baterya</string>
   <string name="morphe_music_lyrics_panel_bg_title">Background ng lyrics</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">I-configure ang default background, dynamic background, cover ng album, solid color, o larawan</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">I-configure ang default background, dynamic background, album cover, solid color, photo, o animated artwork</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">Estilo ng background</string>
   <string name="morphe_music_lyrics_panel_bg_default">Default (Background ng App)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">Dynamic</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Animated na artwork</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">Gumagamit ng plain default background ng YouTube Music nang walang dynamic background o pasadyang overlay</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Pinapatugtog ang animated artwork ng kanta, kung naka-on ang Animated artwork at mayroon nito ang kanta. Kung wala, gagamit ng dynamic background</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Gumagamit ng album art ng aktibong track na may dark readability overlay sa likod ng mga liriko</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Likurang kulay</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Pasadyang larawan</string>
@@ -964,6 +983,7 @@ Mga kinakailangang cookie: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_text_color_preset_7">Itim</string>
   <string name="morphe_music_lyrics_duet_palette">I-edit ang mga kulay ng duet</string>
   <string name="morphe_music_lyrics_duet_colors_title">Mga kulay ng boses sa duet</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">I-tap ang isang agent para magpalit ng preset colors. I-long-press para mag-set ng custom color</string>
   <string name="morphe_music_lyrics_preview_line_active">Kasalukuyang linya ng liriko</string>
   <string name="morphe_music_lyrics_preview_line_translation">Isinalin o sekondaryang linya</string>
   <string name="morphe_music_lyrics_preview_line_next">Susunod na linya ng liriko</string>

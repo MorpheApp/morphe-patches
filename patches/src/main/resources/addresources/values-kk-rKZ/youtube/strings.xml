@@ -144,7 +144,6 @@ Second \"item\" text"</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Бөлімдерді өткізетін екі саусақпен екі рет түрту қимылын өшіреді, ол бір саусақпен байқаусызда іске қосылуы мүмкін</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Бейнелерді, подкасттарды немесе әндерді үшінші тараптың жүктеу қосымшалары арқылы жүктеңіз</string>
   <string name="morphe_download_force_4k_summary">YouTube бұл құрылғы оларды ойната алмайды деп шешсе де, 1440p және 4K сапасында жүктеу мүмкіндігін ұсынады</string>
   <string name="morphe_download_audio_language_title">Таңдаулы аудио жүктеу тілі</string>
   <string name="morphe_download_audio_language_summary">Осы тілдегі аудио жолағы жоқ бейнелер үшін әдепкі жолақ сақталады</string>
@@ -152,6 +151,13 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_entry_default">Әдепкі аудио жолақ</string>
   <string name="morphe_download_quality_about_title">1080p қолжетімді емес</string>
   <string name="morphe_download_quality_about_summary">Егер қолданба ішіндегі жүктеулер 1080p ұсынбаса, Кеңейтілген баптаулардағы \"Құрылғы өлшемдерін имитациялау\" функциясын қосыңыз</string>
+  <string name="morphe_export_video_download_load_failed">Бейне форматтарын жүктеу мүмкін болмады</string>
+  <string name="morphe_export_video_download_in_progress">Бейне жүктелуде</string>
+  <string name="morphe_export_video_download_started">Бейнені жүктеу</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Плейлисттерді құжаттарға экспорттау мүмкін емес. Оның орнына әр бейнені жеке жүктеңіз</string>
+  <string name="morphe_export_video_download_progress">Бейне жүктелуде: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Жүктеу тоқтатылды</string>
+  <string name="morphe_export_video_download_failed">Бейнені жүктеу мүмкін болмады</string>
   <string name="morphe_export_download_failed">Бейнені экспорттау мүмкін болмады</string>
   <string name="morphe_export_download_folder_title">Сақталған видеоларды экспорттау</string>
   <string name="morphe_export_download_folder_summary">"Қосымшада сақталған видеоларды жүктеу мәзірі арқылы құрылғыңыздың жадына экспорттаңыз. Экспорттау папкасын өзгерту үшін осында түртіңіз
@@ -471,6 +477,10 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Дәл іздеу қимылын өшіру</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Іздеу жолағын жоғары тартқанда іске қосылатын дәл іздеу режимін өшіреді</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Алдын ала қарау үшін мынтырақтарды жылжытыңыз</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Лентадағы бейне мынтырағын қысқа уақыт басып тұрып, бейнені алдын ала қарау және оны таңдалған уақытта ашу үшін бүйірге жылжытыңыз. Бас тарту үшін мынтырақтан тыс жерде жоғары немесе төмен сырғытыңыз</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Бас тарту үшін қойыңыз</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Іздеуді сырғытуды қосу</string>
   <string name="morphe_slide_to_seek_summary">2x жылдамдықпен ойнатудың орнына, сырғыту және іздеу үшін бейнені басып тұрыңыз</string>
@@ -1034,6 +1044,8 @@ Android қолжетімділік параметрлері және жария�
   <string name="morphe_dearrow_titles_search_title">Іздеу нәтижелері</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Жазылымдар қойындысы</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Бұлдыр емес миниатюраларды көрсету</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">Сондай-ақ YouTube сезімтал мазмұн ретінде бұлдыртатын миниатюраларды ауыстырып, оларды бұлдыр емес етеді</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">DeArrow батырмасын көрсету</string>
   <string name="morphe_dearrow_vote_button_summary">DeArrow тақырыптары мен мұқабаларына дауыс беру немесе жаңаларын ұсыну үшін бейнеойнатқыштың жоғарғы жағына батырма қосады</string>
@@ -1097,6 +1109,9 @@ Android қолжетімділік параметрлері және жария�
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Мұқабаларда қаралым санын көрсету</string>
   <string name="morphe_feed_view_count_summary">Лентадағы бейнелердің қаралым саны тақырыптың астында емес, мұқабаларының төменгі сол жағында көрсетіледі. Кейбір бейнелерде, мысалы, сөрелерде, қаралым саны көрсетілмеуі мүмкін</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Шаблондардың шыны белгілері</string>
+  <string name="morphe_feed_glass_badges_summary">Лентадағы бейнелер шаблондарындағы ұзақтығы, қаралым саны, лайк саны және \"Кейінірек көру\" батырмасы сияқты белгілер күңгірт шыны ретінде көрсетіледі. Android 12 немесе одан кейінгі нұсқасы қажет</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Кезекте ештеңе жоқ</string>
   <string name="morphe_local_queue_empty_hint">Кез келген видео үшін «Кезектегі келесіні ойнату» функциясын қолданыңыз</string>
@@ -1926,11 +1941,14 @@ Android қолжетімділік параметрлері және жария�
   <string name="morphe_change_start_page_entry_music">Музыка</string>
   <string name="morphe_change_start_page_entry_news">Жаңалықтар</string>
   <string name="morphe_change_start_page_entry_notifications">Хабарламалар</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Premium мүшелер хабы</string>
+  <string name="morphe_change_start_page_entry_purchases">Сатып алулар</string>
   <string name="morphe_change_start_page_entry_shopping">Сауда</string>
   <string name="morphe_change_start_page_entry_sports">Спорт</string>
   <string name="morphe_change_start_page_entry_trending">Трендтегілер</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Виртуалды шындық</string>
   <string name="morphe_change_start_page_entry_your_clips">Сіздің клиптеріңіз</string>
+  <string name="morphe_change_start_page_entry_your_videos">Сіздің видеоларыңыз</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Жоғарғы жолақтарды жауып тұрған күй жолағын түзету</string>
   <string name="morphe_fix_status_bar_layout_summary">Күй жолағының макетін біркелкі сақтайды, сонда ол жоғарғы жолақтарды жаппайды және плеердің үстінде бос орын қалдырмайды. Қолданба қате берсе немесе жоғарғы жолақтар дұрыс көрінбесе, бұл функцияны өшіріңіз</string>

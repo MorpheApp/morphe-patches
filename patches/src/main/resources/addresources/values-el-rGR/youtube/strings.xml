@@ -144,7 +144,6 @@ Second \"item\" text"</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Απενεργοποιεί τη χειρονομία διπλού αγγίγματος με δύο δάχτυλα που παραλείπει κεφάλαια, η οποία μπορεί να ενεργοποιηθεί κατά λάθος με ένα δάχτυλο</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Κάντε λήψη βίντεο, podcast ή τραγούδια με εφαρμογές λήψης τρίτων</string>
   <string name="morphe_download_force_4k_summary">Προσφέρει λήψεις 1440p και 4K ακόμα και αν το YouTube αποφασίσει ότι αυτή η συσκευή δεν μπορεί να τις αναπαράγει</string>
   <string name="morphe_download_audio_language_title">Προτιμώμενη γλώσσα λήψης ήχου</string>
   <string name="morphe_download_audio_language_summary">Τα βίντεο χωρίς κομμάτι ήχου σε αυτή τη γλώσσα αποθηκεύουν το προεπιλεγμένο κομμάτι</string>
@@ -152,6 +151,13 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_entry_default">Προεπιλεγμένο κομμάτι ήχου</string>
   <string name="morphe_download_quality_about_title">Το 1080p δεν είναι διαθέσιμο</string>
   <string name="morphe_download_quality_about_summary">Εάν οι λήψεις εντός της εφαρμογής δεν προσφέρουν 1080p, ενεργοποιήστε την επιλογή \"Προσποίηση διαστάσεων συσκευής\" στις Προθερμισμένες ρυθμίσεις</string>
+  <string name="morphe_export_video_download_load_failed">Δεν ήταν δυνατή η φόρτωση των μορφών βίντεο</string>
+  <string name="morphe_export_video_download_in_progress">Το βίντεο αποκαλύπτεται ήδη</string>
+  <string name="morphe_export_video_download_started">Λήψη βίντεο</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Οι λίστες αναπαραγωγής δεν μπορούν να εξαχθούν σε έγγραφα. Κατεβάστε κάθε βίντεο ξεχωριστά</string>
+  <string name="morphe_export_video_download_progress">Λήψη βίντεο: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Η λήψη ακυρώθηκε</string>
+  <string name="morphe_export_video_download_failed">Δεν ήταν δυνατή η λήψη του βίντεο</string>
   <string name="morphe_export_download_failed">Δεν ήταν δυνατή η εξαγωγή του βίντεο</string>
   <string name="morphe_export_download_folder_title">Εξαγωγή αποθηκευμένων βίντεο</string>
   <string name="morphe_export_download_folder_summary">"Εξάγετε τα βίντεο που αποθηκεύθηκαν στην εφαρμογή στην αποθήκευση της συσκευής σας χρησιμοποιώντας το αναδυόμενο μενού λήψιμο της εφαρμογής. Πατήστε εδώ για να αλλάξετε τον φάκελο εξαγωγής
@@ -471,6 +477,10 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Απενεργοποίηση ακριβής αναζήτησης</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Απενεργοποιεί τη λειτουργία ακριβούς αναζήτησης που ενεργοποιείται όταν τραβάτε επάνω τη γραμμή αναζήτησης</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Σύρτετε τις μικρογραφίες για προεπισκόπηση</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Κρατήστε σύντομα τη μικρογραφία ενός βίντεο στο feed και σύρετε πλευρικά για προεπισκόπηση του βίντεο και άνοιγμά του στην επιλεγμένη χρονική στιγμή. Σύρετε προς τα πάνω ή τα κάτω έξω από τη μικρογραφία για ακύρωση</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Αφήστε για ακύρωση</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Χειρονομία συρσίματος για αναζήτηση</string>
   <string name="morphe_slide_to_seek_summary">Πατήστε και κρατήστε το βίντεο για να μετακινηθείτε και να αναζητήσετε αντί να αναπαράγεται σε ταχύτητα 2x</string>
@@ -1034,6 +1044,8 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_titles_search_title">Αποτελέσματα αναζήτησης</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Καρτέλα «Εγγραφές»</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Εμφάνιση μη θολών μικρογραφιών</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">Αντικαθιστά επίσης τις μικρογραφίες που το YouTube θολώνει ως ευαίσθητο περιεχόμενο, ώστε να μην είναι θολές</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">Εμφάνιση κουμπιού DeArrow</string>
   <string name="morphe_dearrow_vote_button_summary">Προσθέτει ένα κουμπί στο πάνω μέρος του προγράμματος αναπαραγωγής βίντεο για να ψηφίζετε τίτλους και μικρογραφίες DeArrow ή να υποβάλετε νέους</string>
@@ -1097,6 +1109,9 @@ Second \"item\" text"</string>
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Εμφάνιση αριθμού προβολών στις μικρογραφίες</string>
   <string name="morphe_feed_view_count_summary">Ο αριθμός προβολών των βίντεο της ροής εμφανίζεται στο κάτω αριστερό μέρος της μικρογραφίας αντί για κάτω από τον τίτλο. Κάποια βίντεο, όπως σε ράφια, ενδέχεται να μην εμφανίζουν αριθμό προβολών</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Σήματα μικρογραφιών με γυάλινη εμφάνιση</string>
+  <string name="morphe_feed_glass_badges_summary">Τα σήματα στις μικρογραφίες των βίντεο της ροής, όπως η διάρκεια, ο αριθμός προβολών, ο αριθμός likes και το κουμπί \"Προσθήκη στην ουρά\", σχεδιάζονται με εμφάνιση θολρού γυαλιού. Απαιτείται Android 12 ή μεταγενέστερη έκδοση</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Δεν υπάρχει τίποτα στην ουρά</string>
   <string name="morphe_local_queue_empty_hint">Χρησιμοποιήστε την επιλογή «Αναπαραγωγή επόμενου στην ουρά» σε οποιοδήποτε βίντεο</string>
@@ -1926,11 +1941,14 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_music">Μουσική</string>
   <string name="morphe_change_start_page_entry_news">Ειδήσεις</string>
   <string name="morphe_change_start_page_entry_notifications">Ειδοποιήσεις</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Κέντρο μελών Premium</string>
+  <string name="morphe_change_start_page_entry_purchases">Αγορές</string>
   <string name="morphe_change_start_page_entry_shopping">Αγορές</string>
   <string name="morphe_change_start_page_entry_sports">Αθλητικά</string>
   <string name="morphe_change_start_page_entry_trending">Τάσεις</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Εικονική Πραγματικότητα</string>
   <string name="morphe_change_start_page_entry_your_clips">Τα κλιπ σας</string>
+  <string name="morphe_change_start_page_entry_your_videos">Τα βίντεό σας</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Διόρθωση της μπάρας κατάστασης που καλύπτει τις πάνω μπάρες</string>
   <string name="morphe_fix_status_bar_layout_summary">Διατηρεί τη διάταξη της μπάρας κατάστασης συνεπή, ώστε να μην καλύπτει τις πάνω μπάρες και δεν αφήνει κενό χώρο πάνω από το πρόγραμμα αναπαραγωγής. Απενεργοποιήστε αυτό αν η εφαρμογή καταρρεύσει ή οι πάνω μπάρες φαίνονται λάθος</string>

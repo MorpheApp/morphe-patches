@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Akışa göre kaydırma</string>
   <string name="morphe_snap_feed_scroll_summary_on">Her hızlı kaydırma hareketi, bir sonraki veya bir önceki gönderinin başına kayar. Yavaş sürüklemeler normal şekilde kaydırır</string>
   <string name="morphe_snap_feed_scroll_summary_off">Hızlı kaydırmalar akışı serbestçe kaydırır</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Yuvarlatılmış gönderi kartları</string>
+  <string name="morphe_feed_cards_summary_on">Akış gönderileri, etraflarında boşluk olan yuvarlatılmış kartlar şeklinde görünür</string>
+  <string name="morphe_feed_cards_summary_off">Akış gönderileri, ayırıcı çizgileri olan düz bir liste şeklinde görünür</string>
+  <string name="morphe_feed_cards_ai_hint">Akış gönderilerini, ayırıcı çizgileri olan düz bir liste yerine ayrı yuvarlatılmış kartlara dönüştürün</string>
+  <string name="morphe_feed_cards_corner_title">Köşe yuvarlaklığı</string>
+  <string name="morphe_feed_cards_corner_summary">Kart köşelerinin ne kadar yuvarlak olduğu. 0 değeri kare kartlar sağlar</string>
+  <string name="morphe_feed_cards_spacing_title">Kart boşluğu</string>
+  <string name="morphe_feed_cards_spacing_summary">Her kartın etrafındaki boşluk</string>
+  <string name="morphe_feed_cards_stacked_title">Üst üste binmiş kartlar</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Ana akışlarda, gelecek gönderiler alt çubuğun üzerinde yumuşak gölgeli bir kart destesi şeklinde birikir</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Gelecek gönderiler normal bir liste şeklinde kaydırılır</string>
+  <string name="morphe_feed_cards_stack_count_title">Destedeki kartlar</string>
+  <string name="morphe_feed_cards_stack_count_summary">Alt çubuğun üzerinde kaç gelecek gönderinin birikeceği</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Deste karartma</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Destedeki kartların arka plana ne kadar solacağı. 0 değeri bu özelliği kapatır</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Yığın bulanıklığı</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Yığındaki kartların ne kadar bulanık olacağını belirler. 0 değeri özelliği kapatır</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Yüksek kaliteli avatarlar</string>
   <string name="morphe_high_quality_avatars_summary">Kullanıcı avatarlarını tam çözünürlükte gösterir</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Düzenli ifade</string>
   <string name="morphe_keyword_filters_empty">Anahtar kelime filtresi yok</string>
   <string name="morphe_keyword_filters_invalid">Geçersiz düzenli ifade: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit filtreleri</string>
+  <string name="morphe_subreddit_filters_summary">Adı bir düzenli ifadeyle eşleşen subreddit\'lerden gelen akış gönderilerini gizle. Eşleşmede büyük/küçük harf gözetilmez. Gönderiler, subreddit\'in kendi içinde gizlenmez</string>
+  <string name="morphe_subreddit_filters_hint">Düzenli ifade</string>
+  <string name="morphe_subreddit_filters_empty">Subreddit filtresi yok</string>
+  <string name="morphe_subreddit_filters_invalid">Geçersiz düzenli ifade: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Akış medyası maksimum yüksekliği</string>
   <string name="morphe_feed_media_max_height_summary">Akıştaki görsellerin, videoların ve galerilerin genişliklerinin katı olarak maksimum yüksekliği. Daha uzun medya kırpılır. 1,33 Reddit\'in varsayılanıdır</string>

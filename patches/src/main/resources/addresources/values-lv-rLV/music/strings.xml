@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">Vienmēr atskaņot dziesmas versiju</string>
   <string name="morphe_music_auto_song_version_summary">Aizstāj oficiālos mūzikas video rindā ar atbilstošo dziesmu. aprasa: lietotnes iestatījumam \"Neatskaņot mūzikas video\" ir jābūt ieslēgtam. Dziesmas bez precīza atbilstošuma paliek nemainītas</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Lejupielādēt mūzikas video, podkastus vai dziesmas, izmantojot trešo pušu lejupielādes lietotnes</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Izmantot ārējo lejupielādētāju Lejupielādēt izvēlnē</string>
   <string name="morphe_external_downloader_menu_summary">Izvēlnes Lejupielādēt opcija tā vietā atvērs jūsu ārējo lejupielādētāju</string>
@@ -144,6 +143,13 @@ Eksporta mapi: %s"</string>
   <string name="morphe_export_download_notification_channel">Lejupielāžu eksports</string>
   <string name="morphe_export_download_saved">Lejupielāde eksportēta uz %s</string>
   <string name="morphe_export_download_failed">Neizdevās eksportēt lejupielādi</string>
+  <string name="morphe_export_video_download_load_failed">Neizdevās ielādēt lejupielādes formātus</string>
+  <string name="morphe_export_video_download_in_progress">Lejupielāde jau notiek</string>
+  <string name="morphe_export_video_download_started">Lejupielādē</string>
+  <string name="morphe_export_video_download_progress">Lejupielādē: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Lejupielāde atcelta</string>
+  <string name="morphe_export_video_download_failed">Neizdevās lejupielādēt</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Albumus un atskaņošanas sarakstus nevar eksportēt dokumentos. Tā vietā lejupielādējiet katru dziesmu atsevišķi</string>
   <string name="morphe_export_download_all_flyout_title">Eksportēt visu uz ierīci</string>
   <string name="morphe_export_download_all_started">Eksportē visas lejupielādes</string>
   <string name="morphe_export_download_all_title">Visas lejupielādes</string>
@@ -390,8 +396,15 @@ Pāreju apturēšana mūzikas video skatīšanai var izraisīt melnu ekrānu da�
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">Slēpt izvēlni \"Skatīt dziesmas autorus\"</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">Toplistes</string>
+  <string name="morphe_change_start_page_entry_device_files">Ierīces faili</string>
+  <string name="morphe_change_start_page_entry_downloads">Lejupielādes</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Epizodes vēlākai</string>
   <string name="morphe_change_start_page_entry_liked_music">Patikusī mūzika</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Noskaņas un žanri</string>
+  <string name="morphe_change_start_page_entry_new_releases">Jaunumi</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Jaunumi (albumi)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">Jaunumi (video)</string>
+  <string name="morphe_change_start_page_entry_uploads">Augšupielādes</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Piespiedu portreta orientācija</string>
   <string name="morphe_music_force_portrait_orientation_summary">Saglabā lietotni portreta orientācijā, kad ierīce tiek pagriezta</string>
@@ -614,7 +627,11 @@ Datubāze ir licencēta saskaņā ar ODC Open Database License (ODbL). Soul Over
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Stikla darbības pogas</string>
   <string name="morphe_music_glass_action_buttons_summary">Rāda atskaites pogas, piemēram, \"patīkt\" un \"kopīgot\", stikla stilā, lai tās paliktu lasījamas uz animēta mākslas darba</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Rāda Canvas video cilku kā atskaites fona attēlu. Izmanto jūsu Spotify tokenu, tāpat kā Spotify dziesmu teksti.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music mākslas darbs&lt;/b&gt;&lt;br&gt;Rāda animētu albuma vāršanumu virs atskaites mākslas darba.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video fragmenti&lt;/b&gt;&lt;br&gt;Rāda video fragmenta cilku kā atskaites fona attēlu. Konts nav nepieciešams, taču Yandex Music nav pieejams visās valstīs.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferētais mākslas darbs&lt;/b&gt;&lt;br&gt;Ja iespējoti vairāki, tiek izmantots preferētais mākslas darbs, ja dziesmai tas ir pieejams. Animēts mākslas darbs netiek rādīts, kamēr atskaite rāda video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Stikla darbības pogas&lt;/b&gt;&lt;br&gt;Attēla atskaites darbības pogas, piemēram, \"patīkt\" un \"kopīgot\", kā stikla kapsulas. Darbojas gan ar animētu mākslas darbu, gan bez tā.&lt;br&gt;&lt;br&gt;&lt;b&gt;Atsakīšanās no atbildības&lt;/b&gt;&lt;br&gt;Spotify Canvas izmanto neoficiālu Spotify API ar jūsu Spotify kontu. Izmantojiet to uzmanīgi.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">Piln ekrāna s Skaņas playeris</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Rāda visu animēto mākslas darbu kā spelēkļa fonu un slēpj spelēkļa vadības elementus pēc 5 sekundēm vai, kad tiek pieskarts mākslas darbam</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">Slēpt statusa joslu piln ekrāna spelēklī</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">Slēpj statusa joslu, kamēr spelēkļa vadības elementi ir slēpti</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Rāda Canvas video ciklu kā atskaņātāja fonu. Izmanto jūsu Spotify tokenu, tāpat kā Spotify dziesmu teksti.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music albuma vāršanums&lt;/b&gt;&lt;br&gt;Rāda animēto albuma vāršanumu virs atskaņātāja vāršanuma.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video fragmenti&lt;/b&gt;&lt;br&gt;Rāda video fragmenta ciklu kā atskaņātāja fonu. Konts nav nepieciešams, taču Yandex Music nav pieejams visās valstīs.&lt;br&gt;&lt;br&gt;;&lt;b&gt;Preferētais vāršanums&lt;/b&gt;&lt;br&gt;Ja iespējoti vairāki, tiek izmantots preferētais vāršanums, ja dziesmai tas ir pieejams. Animētais vāršanums netiek rādīts, kamēr atskaņātājs rāda video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Pilna ekrāna atskaņātājs&lt;/b&gt;&lt;br&gt;Rāda visu avotu animēto vāršanumu kā atskaņātāja fonu. Atskaņātāja vadības elementi tiek slēgti pēc 5 sekundēm vai, kad vāršanums tiek pieskārsies, un josla rāda dziesmu, tiešraides tekstu un progresu. Pieskarieties, lai atkal rādītu vadības elementus, vai pieskarieties tekstu, lai tos atvērtu.&lt;br&gt;&lt;br&gt;&lt;b&gt;Stikla darbības pogas&lt;/b&gt;&lt;br&gt;Zīmē atskaņātāja darbības pogas, piemēram, \"patīk\" un \"kopēt\", kā stikla kapsulas. Strādā ar animētu vāršanumu vai bez tā.&lt;br&gt;&lt;br&gt;&lt;b&gt;Atbildības atteikšanās&lt;/b&gt;&lt;br&gt;Spotify Canvas izmanto neoficiālu Spotify API ar jūsu Spotify kontu. Izmantojiet to uzmanīgi.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Dziesmu teksti šai ierīces failam nav pieejami.</string>
   <string name="morphe_music_lyrics_enabled_title">Izmantot trešo pušu dziesmu tekstus</string>
@@ -935,11 +952,13 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Animēt dinamisko fonu</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Kustināt fonu atskaņošanas laikā un pulsēt to kopā ar mūziku, ja YouTube Music ir piešķirta mikrofona piekļuve. Izslēgt, lai fons būtu statisks un patērētu mazāk akumulatora</string>
   <string name="morphe_music_lyrics_panel_bg_title">Dziesmu teksta fons</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">Konfigurējiet noklūstējošo fonu, dinamisko fonu, albuma vāku, vienmērīgu krāsu vai fotoattēlu</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Konfigurējiet noklusēto fonu, dinamisko fonu, albuma vāku, vienmērīgu krāsu, fotoattēlu vai animētu mākslas darbu</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">Fona stils</string>
   <string name="morphe_music_lyrics_panel_bg_default">Noklusējums (lietotnes fons)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">Dinamisks</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Animēts mākslas darbs</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">Izmanto YouTube Music vienkāršo noklusējuma fonu bez dinamiski mainīga fona vai pielāgotiem pārklājumiem</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Atskaņo dziesmas animēto mākslas darbu, ja animētais mākslas darbs ir ieslēgts un dziesmai tas ir pieejams. Pretējā gadījumā tiek izmantots dinamiskais fons</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Izmanto aktīvā trekuma albuma vrsārdu ar tumšu lasām atvieglinošu pārklājumu aiz dziesmu teksta</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Fona krāsa</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Pielāgota fotoattēls</string>
@@ -969,6 +988,7 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_text_color_preset_7">Melnā</string>
   <string name="morphe_music_lyrics_duet_palette">Rediģēt dueta krāsas</string>
   <string name="morphe_music_lyrics_duet_colors_title">Dueta vokāla krāsas</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Krāsojamais agents — pieskarieties, lai mainītu sagatavotās krāsas. Ilgi nospiediet, lai iestatītu pielāgotu krāsu</string>
   <string name="morphe_music_lyrics_preview_line_active">Pašreizējā dziesmas teksta līnija</string>
   <string name="morphe_music_lyrics_preview_line_translation">Tulkota vai sekundārā līnija</string>
   <string name="morphe_music_lyrics_preview_line_next">Nākamā dziesmas teksta līnija</string>

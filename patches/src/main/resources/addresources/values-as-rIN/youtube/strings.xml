@@ -144,7 +144,6 @@ Second \"item\" text"</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">দুটি আঙুলিৰে ডাবল-টেপ গেচ্চাৰটো নিষ্ক্ৰীয় কৰে যিয়ে অধ্যায়সমূহ স্কিপ কৰে, যিটো ভুলবশতঃ এটা আঙুলিৰ দ্বাৰা ট্রিগাৰ হ\'ব পাৰে</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">তৃতীয় পক্ষৰ ডাউনলোড এপৰ সহায়ত ভিডিঅ\', পডকাস্ট বা গান ডাউনলোড কৰক</string>
   <string name="morphe_download_force_4k_summary">YouTube-এ এই ডিভাইচটোত প্লে কৰিব নোৱাৰিব বুলি সিদ্ধান্ত ল’লেও ই 1440p আৰু 4K ডাউনলোডৰ সুবিধা দিয়ে</string>
   <string name="morphe_download_audio_language_title">পছন্দৰ ডাউনলোড অডিঅ’ ভাষা</string>
   <string name="morphe_download_audio_language_summary">এই ভাষাত অডিঅ’ ট্ৰেক নথকা ভিডিঅ’বোৰৰ বাবে ডিফল্ট ট্ৰেকটো সংৰক্ষিত হ’ব</string>
@@ -152,6 +151,13 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_entry_default">ডিফল্ট অডিঅ’ ট্ৰেক</string>
   <string name="morphe_download_quality_about_title">১০৮০পি উপলব্ধ নহয়</string>
   <string name="morphe_download_quality_about_summary">যদি ইন-এপ ডাউনলোডত 1080p উপলব্ধ নহয়, তেন্তে Advanced settings-ত \'Spoof device dimensions\' অন কৰক</string>
+  <string name="morphe_export_video_download_load_failed">ভিডিঅ\' ফৰ্মেটসমূহ লোড কৰিব পৰা নগ\'ল</string>
+  <string name="morphe_export_video_download_in_progress">ভিডিঅ\'টো ইতিমধ্যে ডাউনলোড হৈ আছে</string>
+  <string name="morphe_export_video_download_started">ভিডিঅ\' ডাউনলোড কৰা হৈছে</string>
+  <string name="morphe_export_video_download_playlist_unsupported">প্লেইলিষ্টসমূহ ডকুমেন্টলৈ এক্সপোর্ট কৰিব নোৱাৰি। তাৰ পৰিবৰ্তে প্ৰতিটো ভিডিঅ\' ডাউনলোড কৰক</string>
+  <string name="morphe_export_video_download_progress">ভিডিঅ\' ডাউনলোড কৰা হৈছে: %s%%</string>
+  <string name="morphe_export_video_download_canceled">ডাউনলোড বাতিল কৰা হৈছে</string>
+  <string name="morphe_export_video_download_failed">ভিডিঅ\'টো ডাউনলোড কৰিব পৰা নগ\'ল</string>
   <string name="morphe_export_download_failed">ভিডিঅ\'টো এক্সপোর্ট কৰিব পৰা নগ\'ল</string>
   <string name="morphe_export_download_folder_title">সংৰক্ষিত ভিডিঅ\'সমূহ এক্সপোর্ট কৰক</string>
   <string name="morphe_export_download_folder_summary">"ইন-এপ ডাউনলোড ফ্লাইআউট মেনু ব্যৱহাৰ কৰি ইন-এপত সংৰক্ষিত ভিডিঅ'সমূহ আপোনাৰ ডিভাইচ ষ্টোরেজলৈ এক্সপৰ্ট কৰক। এক্সপৰ্ট ফোল্ডাৰটো সলনি কৰিবলৈ ইয়াত টেপ কৰক
@@ -471,6 +477,10 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">প্ৰিসাইজ ছীকিং জেষ্টাৰ নিষ্ক্ৰিয় কৰক</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">ছিকবাৰখন ওপৰলৈ টানিলে সক্ৰিয় হোৱা প্ৰিচাইচ ছিকিং মোডটো নিষ্ক্ৰিয় কৰে</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">প্ৰিভিউ কৰিবলৈ থাম্বনেইলসমূহ স্ক্ৰাব কৰক</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">ফিড ভিডিঅ\' থাম্বনেইল এটাৰ ওপৰত কিছু সময়ৰ বাবে টিপি ধৰক আৰু ভিডিঅ\'টোৰ প্ৰিভিউ কৰিবলৈ আৰু নিৰ্বাচিত সময়ত ইয়াক খুলিবলৈ কাষলৈ টানি লওক। বাতিল কৰিবলৈ থাম্বনেইলটোৰ বাহিৰত ওপৰলৈ বা তললৈ সৰক</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">বাতিল কৰিবলৈ এৰি দিয়ক</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">স্লাইড টু ছিক সক্ৰিয় কৰক</string>
   <string name="morphe_slide_to_seek_summary">2x গতিৰত খেলাৰ পৰিৱৰ্তে স্লাইড আৰু ছিক কৰিবলৈ ভিডিঅ\'টোত চেপি ধৰক</string>
@@ -1034,6 +1044,8 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <string name="morphe_dearrow_titles_search_title">অনুসন্ধানৰ ফলাফল</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">সদস্যতাসমূহ টেব</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">অস্পষ্ট নহয় এনেকুৱা থাম্বনেইলসমূহ দেখুওক</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">YouTube-এ সংবেদনশীল সমল হিচাপে অস্পষ্ট কৰা থাম্বনেইলসমূহকো প্ৰতিস্থাপন কৰে, যাতে সেইবোৰ অস্পষ্ট নহয়</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">DeArrow বুটাম দেখুৱাওক</string>
   <string name="morphe_dearrow_vote_button_summary">ভিডিও প্লেয়াৰৰ ওপৰত এটা বুটাম যোগ কৰে যাৰ জৰিয়তে DeArrow শিৰোনাম আৰু থাম্বনেইলত ভোট দিব পৰা যায়, অথবা নতুনকৈ জমা কৰিব পৰা যায়</string>
@@ -1097,6 +1109,9 @@ Discovery-এ কেৱল ভিডিঅ' ID পঠিয়ায়, YouTube
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">থাম্বনেইলত ভিউ গণনা দেখুৱাওক</string>
   <string name="morphe_feed_view_count_summary">ফীড ভিডিঅ’ৰ ভিউ গণনাটো শীৰ্ষকৰ তলত থকাৰ পৰিৱৰ্তে সিহঁতৰ থাম্বনেইলৰ তলৰ বাওঁফালে দেখুৱা হয়। কিছুমান ভিডিঅ’, যেনে শ্বেল্ফৰ ভিতৰত থকা, তাত ভিউ গণনা দেখা নাযাবও পাৰে</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">গ্লাছ থাম্বনেইল বেজ</string>
+  <string name="morphe_feed_glass_badges_summary">ফিড ভিডিঅ\'ৰ থাম্বনেইলত থকা বেজবোৰ, যেনে সময়সীমা, ভিউৰ সংখ্যা, লাইকৰ সংখ্যা আৰু Watch later বুটামটো, ফ্ৰষ্টেড গ্লাছৰ দৰে দেখুৱাব। ইয়াৰ বাবে Android 12 বা তাৰ পিছৰ সংস্কৰণৰ প্ৰয়োজন</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">কিউত একো নাই</string>
   <string name="morphe_local_queue_empty_hint">যিকোনো ভিডিঅ\'ত কিউৰ পৰা \'Play next in queue\' ব্যৱহাৰ কৰক</string>
@@ -1926,11 +1941,14 @@ Settings → Playback (বা Autoplay) → Autoplay next video"</string>
   <string name="morphe_change_start_page_entry_music">সংগীত</string>
   <string name="morphe_change_start_page_entry_news">সংবাদ</string>
   <string name="morphe_change_start_page_entry_notifications">জাননী</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Premium সদস্য হাব</string>
+  <string name="morphe_change_start_page_entry_purchases">ক্ৰয়</string>
   <string name="morphe_change_start_page_entry_shopping">শ্বপিং</string>
   <string name="morphe_change_start_page_entry_sports">ক্ৰীড়া</string>
   <string name="morphe_change_start_page_entry_trending">ট্ৰেণ্ডিং</string>
   <string name="morphe_change_start_page_entry_virtual_reality">ভাৰ্চুৱেল ৰিয়েলিটি</string>
   <string name="morphe_change_start_page_entry_your_clips">আপোনাৰ ক্লিপসমূহ</string>
+  <string name="morphe_change_start_page_entry_your_videos">আপোনাৰ ভিডিঅ’সমূহ</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">ষ্টেটাছ বাৰে টপ বাৰসমূহ ঢাকি থকা সমস্যাটো সমাধান কৰক</string>
   <string name="morphe_fix_status_bar_layout_summary">ষ্টেটাছ বাৰৰ লেআউটো সংগত কৰি ৰাখে, যাতে ই টপ বাৰসমূহক ঢাকি নেৰাখে আৰু প্লেয়াৰৰ ওপৰত কোনো খালী ঠাই নেৰে। যদি এপটো ক্ৰাশ কৰে বা টপ বাৰবোৰ ভুলকৈ দেখায় তেন্তে ইয়াক বন্ধ কৰক</string>

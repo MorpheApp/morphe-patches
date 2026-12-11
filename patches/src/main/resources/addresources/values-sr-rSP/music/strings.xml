@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">Увек пуштај верзију песме</string>
   <string name="morphe_music_auto_song_version_summary">Замењује званичне музичке спотове у реди за пуштање одговарајућом песмом. Захтева да поставка апликације „Не пуштај музичке спотове“ буде укључена. Песме без идентичног преклопа остају непромењене</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Преузмите музичке спотове, подкасте или песме помоћу апликација за преузимање од трећих страна</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Користите спољни преузимач за мени Преузимање</string>
   <string name="morphe_external_downloader_menu_summary">Опција Преузимање у менијима отвара ваш спољни преузимач</string>
@@ -144,6 +143,13 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_notification_channel">Извоз преузимања</string>
   <string name="morphe_export_download_saved">Преузето је извезено у %s</string>
   <string name="morphe_export_download_failed">Није могуће извезти преузето</string>
+  <string name="morphe_export_video_download_load_failed">Није било могуће учитати формате преузимања</string>
+  <string name="morphe_export_video_download_in_progress">Преузимање је већ у току</string>
+  <string name="morphe_export_video_download_started">Преузимање</string>
+  <string name="morphe_export_video_download_progress">Преузимање: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Преузимање отказано</string>
+  <string name="morphe_export_video_download_failed">Није могуће преузети</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Албуми и плейлисте не могу се извезти у документе. Уместо тога преузмите сваку песму појединачно</string>
   <string name="morphe_export_download_all_flyout_title">Извези све на уређај</string>
   <string name="morphe_export_download_all_started">Извоз svih преузимања у току</string>
   <string name="morphe_export_download_all_title">Сва преузимања</string>
@@ -390,8 +396,15 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">Сакриј мени „Погледај заслуге за песму“</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">Графици</string>
+  <string name="morphe_change_start_page_entry_device_files">Датотеке уређаја</string>
+  <string name="morphe_change_start_page_entry_downloads">Преузимања</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Епизоде за касније</string>
   <string name="morphe_change_start_page_entry_liked_music">Омиљена музика</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Расположења и жанрови</string>
+  <string name="morphe_change_start_page_entry_new_releases">Нова издања</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Нова издања (албуми)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">Нова издања (видео снимци)</string>
+  <string name="morphe_change_start_page_entry_uploads">Отпремљен садржај</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Присили портретну оријентацију</string>
   <string name="morphe_music_force_portrait_orientation_summary">Задржава апликацију у портретној оријентацији када се уређај ротира</string>
@@ -614,7 +627,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Стаклена дугмад за акције</string>
   <string name="morphe_music_glass_action_buttons_summary">Приказује дугмади за акције плејера, као што су „свиђа ми се“ и „дели“, у стакленом стилу, како би остала читљива преко анимиране уметности</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Приказује Canvas видео који се понавља као позадину плејера. Користи ваш Spotify токен, исто као и Spotify текстови песама.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music уметност&lt;/b&gt;&lt;br&gt;Приказује анимирану уметност албума преко уметности плејера.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music видео снимци&lt;/b&gt;&lt;br&gt;Приказује видео снимак који се понавља као позадину плејера. Налог није потребан, али Yandex Music није доступан у свим земљама.&lt;br&gt;&lt;br&gt;&lt;b&gt;Преферирана уметност&lt;/b&gt;&lt;br&gt;Ако је омогућено више опција, преферирана уметност се користи када песма то поседује. Анимирана уметност се не приказује док плејер приказује видео.&lt;br&gt;&lt;br&gt;&lt;b&gt;Стаклена дугмади за акције&lt;/b&gt;&lt;br&gt;Црта дугмади за акције плејера, као што су „свиђа ми се“ и „дели“, као стаклене капсуле. Ради са анимираном уметношћу или без ње.&lt;br&gt;&lt;br&gt;&lt;b&gt;Одрицање од одговорности&lt;/b&gt;&lt;br&gt;Spotify Canvas користи неофицијални Spotify API са вашим Spotify налогом. Користите га с опрезом.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">Плејер у пуном екрану</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Приказује све анимиране умотне слике као позадину плејера и скрива контроле плејера након 5 секунди или када се додирне умотна слика</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">Сакриј статусну траку у плејеру у пуном екрану</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">Сакрива статусну траку док су контроле плејера сакривене</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Приказује запетљани Canvas видео као позадину плеера. Користи ваш Spotify токен, исто као и Spotify текстови песама.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music омот&lt;/b&gt;&lt;br&gt;Приказује анимирани омот албума преко омота плеера.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music видео снимци&lt;/b&gt;&lt;br&gt;Приказује запетљани видео снимак као позадину плеера. Налог није потребан, али Yandex Music није доступан у svim земљама.&lt;br&gt;&lt;br&gt;&lt;b&gt;Предпочитани омот&lt;/b&gt;&lt;br&gt;Ако је омогућено више од једног, користи се предпочитани омот када песма то поседује. Анимирани омот се не приказује док плеер приказује видео.&lt;br&gt;&lt;br&gt;&lt;b&gt;Плеер у пуном екрану&lt;/b&gt;&lt;br&gt;Приказује анимирани омот из свих извора као позадину плеера. Контроле плеера се скривају након 5 секунди или када се додирне омот, а трака приказује песму, текст уживо и напредак. Додирните да поново прикажете контроле или додирните текст да га отворите.&lt;br&gt;&lt;br&gt;&lt;b&gt;Стаклене акционе дугмад&lt;/b&gt;&lt;br&gt;Црта акционе дугмади плеера, као што су „свиђа ми се“ и „дели“, као стаклене капсуле. Ради са анимираним омотом или без њега.&lt;br&gt;&lt;br&gt;&lt;b&gt;Одрицање од одговорности&lt;/b&gt;&lt;br&gt;Spotify Canvas користи неофицијални Spotify API са вашим Spotify налогом. Користите га с опрезом.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Текст песме није доступан за овај фајл на уређају.</string>
   <string name="morphe_music_lyrics_enabled_title">Користи текстове песама треће стране</string>
@@ -935,11 +952,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Анимирај динамичку позадину</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Померај позадину током репродукције и пулсирај је у складу са музиком ако YouTube Music има дозволу за приступ микрофону. Искључи за статичну позадину која троши мање батерије</string>
   <string name="morphe_music_lyrics_panel_bg_title">Позадина текста песме</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">Конфигуришите подразмевану позадину, динамичку позадину, омот албума, јединствену боју или фотографију</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Подесите подразмевану позадину, динамичку позадину, омотач албума, јединствену боју, фотографију или анимирани уметнички рад</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">Стил позадине</string>
   <string name="morphe_music_lyrics_panel_bg_default">Подразмевано (Позадина апликације)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">Динамички</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Анимирани уметнички рад</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">Користи једноставну подразмевану позадину YouTube Music-а без динамичке позадине или прилагођених прекривача</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Пушта анимирани уметнички рад песме, ако је анимирани уметнички рад укључен и ако песма поседује такав. У супротном користи динамичку позадину</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Користи омотач албума активне траке са тамним прекривачем за бољу читљивост иза текста песме</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Боја позадине</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Прилагођена фотографија</string>
@@ -969,6 +988,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_7">Црна</string>
   <string name="morphe_music_lyrics_duet_palette">Уредите боје дуета</string>
   <string name="morphe_music_lyrics_duet_colors_title">Боје вокала у дуету</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Додирните агента да промените пресетovane боје. Задржите притиснуто да поставите прилагођену боју</string>
   <string name="morphe_music_lyrics_preview_line_active">Тренутна линија текста</string>
   <string name="morphe_music_lyrics_preview_line_translation">Преведена или секундарна линија</string>
   <string name="morphe_music_lyrics_preview_line_next">Следећа линија текста</string>

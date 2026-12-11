@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">پیمایش سریع فید</string>
   <string name="morphe_snap_feed_scroll_summary_on">هر ضربه سریع، صفحه را به بالای پست بعدی یا قبلی می‌برد. کشیدن‌های آرام طبق معمول پیمایش می‌کنند</string>
   <string name="morphe_snap_feed_scroll_summary_off">ضربه‌های سریع، فید را آزادانه پیمایش می‌کنند</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">کارت‌های پست گرد</string>
+  <string name="morphe_feed_cards_summary_on">پست‌های فید به صورت کارت‌های گرد با فضای خالی در اطراف آن‌ها نمایش داده می‌شوند</string>
+  <string name="morphe_feed_cards_summary_off">پست‌های فید به صورت یک لیست تخت با خطوط جداکننده نمایش داده می‌شوند</string>
+  <string name="morphe_feed_cards_ai_hint">پست‌های فید را به جای یک لیست تخت با خطوط جداکننده، به کارت‌های گرد مجزا تبدیل کنید</string>
+  <string name="morphe_feed_cards_corner_title">گردی گوشه‌ها</string>
+  <string name="morphe_feed_cards_corner_summary">میزان گردی گوشه‌های کارت. مقدار ۰ کارت‌ها را مربع می‌کند</string>
+  <string name="morphe_feed_cards_spacing_title">فاصله‌گذاری کارت‌ها</string>
+  <string name="morphe_feed_cards_spacing_summary">فاصله اطراف هر کارت</string>
+  <string name="morphe_feed_cards_stacked_title">کارت‌های روی هم</string>
+  <string name="morphe_feed_cards_stacked_summary_on">در فیدهای صفحه اصلی، پست‌های آینده به صورت دسته‌ای از کارت‌ها با سایه‌های ملایم روی نوار پایین جمع می‌شوند</string>
+  <string name="morphe_feed_cards_stacked_summary_off">پست‌های آینده به صورت یک لیست معمولی اسکرول می‌شوند</string>
+  <string name="morphe_feed_cards_stack_count_title">تعداد کارت‌ها در دسته</string>
+  <string name="morphe_feed_cards_stack_count_summary">چه تعداد از پست‌های آینده روی نوار پایین جمع شوند</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">تاریک شدن دسته</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">میزان محو شدن کارت‌های دسته در پس‌زمینه. مقدار ۰ آن را غیرفعال می‌کند</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">تاری پشته</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">میزان تاری کارت‌های موجود در پشته. عدد ۰ آن را غیرفعال می‌کند</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">آواتارهای با کیفیت بالا</string>
   <string name="morphe_high_quality_avatars_summary">آواتارهای کاربران را با رزولوشن کامل نمایش می‌دهد</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">عبارت منظم</string>
   <string name="morphe_keyword_filters_empty">هیچ فیلتر کلمهٔ کلیدی وجود ندارد</string>
   <string name="morphe_keyword_filters_invalid">عبارت منظم نامعتبر: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">فیلترهای ساب‌ردیت</string>
+  <string name="morphe_subreddit_filters_summary">پست‌های فید را از ساب‌ردیت‌هایی که نامشان با یک عبارت منظم مطابقت دارد پنهان کنید. مطابقت بدون در نظر گرفتن حروف کوچک و بزرگ است. پست‌ها در داخل خودِ ساب‌ردیت پنهان نمی‌شوند</string>
+  <string name="morphe_subreddit_filters_hint">عبارت منظم</string>
+  <string name="morphe_subreddit_filters_empty">هیچ فیلتر ساب‌ردیتی وجود ندارد</string>
+  <string name="morphe_subreddit_filters_invalid">عبارت منظم نامعتبر: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">حداکثر ارتفاع رسانه‌های خوراک</string>
   <string name="morphe_feed_media_max_height_summary">حداکثر ارتفاع تصاویر، ویدیوها و گالری‌ها در خوراک، به‌صورت مضربی از عرضشان. رسانه‌های بلندتر برش داده می‌شوند. ۱٫۳۳ پیش‌فرض ردیت است</string>

@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Desplaçament snap del feed</string>
   <string name="morphe_snap_feed_scroll_summary_on">Cada toc llisca fins a la part superior de la publicació següent o anterior. Els arrossegaments llents es desplacen com de costum</string>
   <string name="morphe_snap_feed_scroll_summary_off">Els tocs desplacen el feed lliurement</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Targetes de publicacions arrodonades</string>
+  <string name="morphe_feed_cards_summary_on">Les publicacions del feed s\'esten com a targetes arrodonades amb espai al voltant</string>
+  <string name="morphe_feed_cards_summary_off">Les publicacions del feed s\'esten com una llista plana amb línies divisores</string>
+  <string name="morphe_feed_cards_ai_hint">Converteix les publicacions del feed en targetes arrodonades separades en lloc d\'una llista plana amb línies divisores</string>
+  <string name="morphe_feed_cards_corner_title">Arrodoniment de les cantonades</string>
+  <string name="morphe_feed_cards_corner_summary">Quina arrodonides tenen les cantonades de la targeta. El 0 genera targetes quadrades</string>
+  <string name="morphe_feed_cards_spacing_title">Espai entre targetes</string>
+  <string name="morphe_feed_cards_spacing_summary">Espai al voltant de cada targeta</string>
+  <string name="morphe_feed_cards_stacked_title">Targetes apilades</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Als feeds d\'inici, els posts propers s\'apileuen sobre la barra inferior com un Joc de targetes amb ombres suaus</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Els posts propers apareixen com una llista normal</string>
+  <string name="morphe_feed_cards_stack_count_title">Targetes de la pila</string>
+  <string name="morphe_feed_cards_stack_count_summary">Quants posts propers s\'apileuen sobre la barra inferior</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Atenuació de la pila</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Quant es desvanئين les targetes de la pila cap al fons. El 0 l\'desactiva</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Desenfoque de pila</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Quantes cartes de la pila estan desenfocades. El 0 el desactiva</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatars de alta qualitat</string>
   <string name="morphe_high_quality_avatars_summary">Mostra els avatars dels usuaris en resolució completa</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Expressió regular</string>
   <string name="morphe_keyword_filters_empty">No hi ha filtres de paraules clau</string>
   <string name="morphe_keyword_filters_invalid">Expressió regular no vàlida: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Filtres de subreddit</string>
+  <string name="morphe_subreddit_filters_summary">Oculte les publicacions del feed de subreddits amb un nom que coincideixi amb una expressió regular. La coincidència ignora les majúscules i minúscules. Les publicacions no s\'oculten dins del mateix subreddit</string>
+  <string name="morphe_subreddit_filters_hint">Expressió regular</string>
+  <string name="morphe_subreddit_filters_empty">No hi ha filtres de subreddit</string>
+  <string name="morphe_subreddit_filters_invalid">Expressió regular no vàlida: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Alçada màxima dels mitjans del feed</string>
   <string name="morphe_feed_media_max_height_summary">Alçada màxima de les imatges, els vídeos i les galeries al feed, com a múltiple de la seva amplada. El contingut més alt es retalla. 1,33 és el valor per defecte de Reddit</string>

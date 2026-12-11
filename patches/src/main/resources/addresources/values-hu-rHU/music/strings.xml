@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">Mindig a dal verzióját játssza le</string>
   <string name="morphe_music_auto_song_version_summary">A sorban lévő hivatalos videóklipeket a megfelelő dalszámmal cseréli. Ehhez az alkalmazásbeállításban a „Ne játsszon videóklipeket” opciójának be kell swimmerne. Azok a számok, amelyeknek nincs pontos egyezése, változatlanok maradnak</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Töltsön le zenei videókat, podcastokat vagy dalokat külső letöltő alkalmazásokkal</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Külső letöltő használata a Letöltés menüben</string>
   <string name="morphe_external_downloader_menu_summary">A menük Letöltés lehetősége a külső letöltőt nyitja meg</string>
@@ -144,6 +143,13 @@ Export mappa: %s"</string>
   <string name="morphe_export_download_notification_channel">Letöltések exportálása</string>
   <string name="morphe_export_download_saved">Letöltés exportálva a következőbe: %s</string>
   <string name="morphe_export_download_failed">Nem sikerült exportálni a letöltést</string>
+  <string name="morphe_export_video_download_load_failed">Nem sikerült betölteni a letöltési formátumokat</string>
+  <string name="morphe_export_video_download_in_progress">A letöltés már folyamatban van</string>
+  <string name="morphe_export_video_download_started">Letöltés</string>
+  <string name="morphe_export_video_download_progress">Letöltés: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Letöltés törölve</string>
+  <string name="morphe_export_video_download_failed">Nem sikerült letölteni</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Az albumok és lejátszási listák nem exportálhatók dokumentumokba. Kérjük, töltse le külön each dalt</string>
   <string name="morphe_export_download_all_flyout_title">Összes letöltés exportálása a készülékre</string>
   <string name="morphe_export_download_all_started">Összes letöltés exportálása</string>
   <string name="morphe_export_download_all_title">Összes letöltés</string>
@@ -390,8 +396,15 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">Dal kreditjeinek megtekintése menü elrejtése</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">Sikerlisták</string>
+  <string name="morphe_change_start_page_entry_device_files">Eszköz fájjai</string>
+  <string name="morphe_change_start_page_entry_downloads">Letöltések</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Epizódok későbbre</string>
   <string name="morphe_change_start_page_entry_liked_music">Kedvelt dalok</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Hangulatok és műfajok</string>
+  <string name="morphe_change_start_page_entry_new_releases">Új megjelenések</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Új megjelenések (albumok)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">Új megjelenések (videók)</string>
+  <string name="morphe_change_start_page_entry_uploads">Feltöltések</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Kényszerített álló tájolás</string>
   <string name="morphe_music_force_portrait_orientation_summary">Az alkalmazás álló tájolásban marad, ha a készüléket elforgatják</string>
@@ -614,7 +627,6 @@ Az adatbázis az ODC Open Database License (ODbL) licenc alatt áll. Az xoundbyt
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Üveges műveletgombok</string>
   <string name="morphe_music_glass_action_buttons_summary">Üveges stílusban jeleníti meg a lejátszó műveletgombjait, például a kedvelést és a megosztást, hogy azok olvashatóak maradjanak az animált borítók felett</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;A lejátszó háttérként egy ciklikusan futó Canvas videót jelenít meg. A Spotify tokenját használja, ugyanúgy, mint a Spotify dalszövegek esetében.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music borítók&lt;/b&gt;&lt;br&gt;Animált albumborítót jelenít meg a lejátszó borítókját felett.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music videófelvételek&lt;/b&gt;&lt;br&gt;A lejátszó háttérként egy ciklikusan futó videófelvételt jelenít meg. Fiók nem szükséges hozzá, de a Yandex Music nem minden országban érhető el.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferált borítók&lt;/b&gt;&lt;br&gt;Ha több opció is bekapcsolva van, a preferált borítót használja, amennyiben a dal rendelkezik azzal. Az animált borítók nem jelennek meg, amíg a lejátszó videót sugároz.&lt;br&gt;&lt;br&gt;&lt;b&gt;Üveges műveletgombok&lt;/b&gt;&lt;br&gt;A lejátszó műveletgombjait, például a kedvelést és a megosztást, üveges kapszulákként rajzolja. Animált borítók nélkül is működik.&lt;br&gt;&lt;br&gt;&lt;b&gt;Jogi nyilatkozat&lt;/b&gt;&lt;br&gt;A Spotify Canvas egy nem hivatalos Spotify API-t használ a Spotify fiókjával. Óvatosan használja.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Ehhez az eszközfájlhoz nincsenek elérhető dalszövegek.</string>
   <string name="morphe_music_lyrics_enabled_title">Külső szolgáltató dalszövegeinek használata</string>
@@ -935,11 +947,13 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Dinamikus háttér animálása</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Mozgassa a hátteret lejátszás közben, és ha a YouTube Musicnak van mikrofon-engedélye, a zenéhez igazodva pulzáljon. Kapcsolja ki a kevésbé akkumulátort fogyasztó, álló háttérhez</string>
   <string name="morphe_music_lyrics_panel_bg_title">Szöveg háttér</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">Állítsa be az alapértelmezett hátteret, a dinamikus hátteret, az albumborítót, az egyszínes színt vagy a fotót</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Állítsa be az alapértelmezett hátteret, a dinamikus hátteret, az albumborítót, egy egységes színt, egy fotót vagy egy animált műalkotást</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">Háttérstílus</string>
   <string name="morphe_music_lyrics_panel_bg_default">Alapérték (Alkalmazásháttér)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">Dinamikus</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Animált műalkotás</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">A YouTube Music egyszerű alapértelmezett hátterét használja, dinamikus háttér vagy egyedi rétegek nélkül</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Lejátsza a dal animált borítóját, ha az Animált borító be van kapcsolva, és a dal rendelkezik azzal. Egyébként a dinamikus hátteret használja</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Az aktív szám albumborítóját használja, a dalszövegek mögött egy sötét, a olvashatóságot javító réteggel</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Háttérszín</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Egyedi fotó</string>
@@ -969,6 +983,7 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_text_color_preset_7">Fekete</string>
   <string name="morphe_music_lyrics_duet_palette">Duett színek szerkesztése</string>
   <string name="morphe_music_lyrics_duet_colors_title">Duett énekesek színei</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Koppintson egy ügynökre az előre beállított színek váltásához. Tartsa hosszan nyomva egy egyedi szín beállításához</string>
   <string name="morphe_music_lyrics_preview_line_active">Aktuális dalszabály sor</string>
   <string name="morphe_music_lyrics_preview_line_translation">Fordított vagy másodlagos sor</string>
   <string name="morphe_music_lyrics_preview_line_next">Következő dalszabály sor</string>

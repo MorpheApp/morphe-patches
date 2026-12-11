@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Defilare snap a feed-ului</string>
   <string name="morphe_snap_feed_scroll_summary_on">Fiecare glisare rapidă ajunge la partea superioară a postării următoare sau anterioare. Tragerile lente defilează ca de obicei</string>
   <string name="morphe_snap_feed_scroll_summary_off">Glisările rapide defilează feed-ul liber</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Carduri rotunjite</string>
+  <string name="morphe_feed_cards_summary_on">Postările din feed sunt afișate ca carduri rotunjite cu spațiu în jurul lor</string>
+  <string name="morphe_feed_cards_summary_off">Postările din feed sunt afișate ca o listă simplă cu linii de separare</string>
+  <string name="morphe_feed_cards_ai_hint">Transformă postările din feed în carduri rotunjite separate, în loc de o listă simplă cu linii de separare</string>
+  <string name="morphe_feed_cards_corner_title">Rotunjirea colțurilor</string>
+  <string name="morphe_feed_cards_corner_summary">Cât de rotunjite sunt colțurile cardului. Valoarea 0 creează carduri pătrate</string>
+  <string name="morphe_feed_cards_spacing_title">Spațierea cardurilor</string>
+  <string name="morphe_feed_cards_spacing_summary">Spațiul din jurul fiecărui card</string>
+  <string name="morphe_feed_cards_stacked_title">Carduri stivuite</string>
+  <string name="morphe_feed_cards_stacked_summary_on">În feed-urile de pornire, postările viitoare se stivuiesc deasupra barei de jos ca un pachet de carduri cu umbre difuze</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Postările viitoare sunt derulate ca o listă normală</string>
+  <string name="morphe_feed_cards_stack_count_title">Carduri în stivă</string>
+  <string name="morphe_feed_cards_stack_count_summary">Câte postări viitoare se stivuiesc deasupra barei de jos</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Întunecarea stivei</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Cât de mult se estompează cardurile din stivă în fundal. 0 dezactivează această opțiune</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Estompare stivă</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Câte carduri din stivă sunt estompate. 0 dezactivează această opțiune</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatare de înaltă calitate</string>
   <string name="morphe_high_quality_avatars_summary">Afișează avatarele utilizatorilor la rezoluție completă</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Expresie regulată</string>
   <string name="morphe_keyword_filters_empty">Nu există filtre de cuvinte-cheie</string>
   <string name="morphe_keyword_filters_invalid">Expresie regulată invalidă: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Filtre de subreddit</string>
+  <string name="morphe_subreddit_filters_summary">Ascunde postările din feed-ul de pe subredditurile cu un nume care corespunde unei expresii regulate. Corespondența ignoră majusculele. Postările nu sunt ascunse în interiorul subredditului respectiv</string>
+  <string name="morphe_subreddit_filters_hint">Expresie regulată</string>
+  <string name="morphe_subreddit_filters_empty">Nu există filtre de subreddit</string>
+  <string name="morphe_subreddit_filters_invalid">Expresie regulată invalidă: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Înălțimea maximă a conținutului media din flux</string>
   <string name="morphe_feed_media_max_height_summary">Înălțimea maximă a imaginilor, videoclipurilor și galeriilor din flux, ca multiplu al lățimii lor. Conținutul media mai înalt este decupat. 1,33 este valoarea implicită Reddit</string>

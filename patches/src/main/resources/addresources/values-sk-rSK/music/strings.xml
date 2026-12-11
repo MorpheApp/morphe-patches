@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">Vždy hrať verziu skladby</string>
   <string name="morphe_music_auto_song_version_summary">Nahrádza oficiálne hudobné videá v zozname skladob zodpovedajúcou skladbou. Vyžaduje zapnuté nastavenie aplikácie „Nehrať hudobné videá“. Skladby bez presnej shody zostanú nezmenené</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Stiahnite si hudobné videá, podcasty alebo piesne pomocou sťahovacích aplikácií tretích strán</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Použiť externý sťahovač pre menu Sťahovanie</string>
   <string name="morphe_external_downloader_menu_summary">Možnosť stiahnuť v menu otvorí váš externý sťahovač</string>
@@ -144,6 +143,13 @@ Priečinok na export: %s"</string>
   <string name="morphe_export_download_notification_channel">Exporty sťahovaní</string>
   <string name="morphe_export_download_saved">Sťahovanie bolo exportované do %s</string>
   <string name="morphe_export_download_failed">Nepodarilo sa exportovať sťahovanie</string>
+  <string name="morphe_export_video_download_load_failed">Nepodarilo sa načítať formáty sťahovania</string>
+  <string name="morphe_export_video_download_in_progress">Už sa sťahuje</string>
+  <string name="morphe_export_video_download_started">Sťahovanie</string>
+  <string name="morphe_export_video_download_progress">Sťahujem: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Sťahovanie zrušené</string>
+  <string name="morphe_export_video_download_failed">Nepodarilo sa sťahovať</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Albumy a zoznamy skladieb nemožno exportovať do dokumentov. Namiesto toho sťahujte každú skladbu samostatne</string>
   <string name="morphe_export_download_all_flyout_title">Exportovať všetko do zariadenia</string>
   <string name="morphe_export_download_all_started">Exportovanie všetkých sťahovaní</string>
   <string name="morphe_export_download_all_title">Všetky sťahovania</string>
@@ -390,8 +396,15 @@ Pozastavenie crossfade kvôli sledovaniu hudobného videa môže spôsobiť, že
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">Skryť menu \'Zobraziť autorské práva skladby\'</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">Rebríčky</string>
+  <string name="morphe_change_start_page_entry_device_files">Súbory zariadenia</string>
+  <string name="morphe_change_start_page_entry_downloads">Sťahované súbory</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Epizódy na neskôr</string>
   <string name="morphe_change_start_page_entry_liked_music">Obľubená hudba</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Nálady a žánre</string>
+  <string name="morphe_change_start_page_entry_new_releases">Novinky</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Novinky (albumy)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">Novinky (videá)</string>
+  <string name="morphe_change_start_page_entry_uploads">Nahrané súbory</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Vynútiť orientáciu na výšku</string>
   <string name="morphe_music_force_portrait_orientation_summary">Ponechá aplikáciu v orientácii na výšku, keď je zariadenie otočené</string>
@@ -614,7 +627,11 @@ Databáza je licencovaná podľa ODC Open Database License (ODbL). Zápisy zo So
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Sklenené tlačidlá akcií</string>
   <string name="morphe_music_glass_action_buttons_summary">Zobrazuje tlačidlá akcií prehrávača, ako napríklad páči sa mi a zdieľať, v sklenennom štýle, aby zostali čitateľné nad animovaným obalom</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Zobrazuje slučkované video Canvas ako pozadie prehrávača. Používa váš token Spotify, rovnako ako texty piesní Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Obidlov Apple Music&lt;/b&gt;&lt;br&gt;Zobrazuje animovaný obal albumu nad obalom prehrávača.&lt;br&gt;&lt;br&gt;&lt;b&gt;Video zábery Yandex Music&lt;/b&gt;&lt;br&gt;Zobrazuje slučkovaný video záber ako pozadie prehrávača. Účet nie je potrebný, ale Yandex Music nie je dostupný vo všetkých krajinách.&lt;br&gt;&lt;br&gt;;&lt;b&gt;Preferovaný obal&lt;/b&gt;&lt;br&gt;Ak je zapnutých viacero, použije sa preferovaný obal, keď ho pesнь má. Animovaný obal sa nezobrazuje, kým prehrávač zobrazuje video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Sklenené tlačidlá akcií&lt;/b&gt;&lt;br&gt;Zobrazuje tlačidlá akcií prehrávača, ako napríklad páči sa mi a zdieľať, ako sklenené kapsuly. Funguje s animovaným obalom aj bez neho.&lt;br&gt;&lt;br&gt;&lt;b&gt;Zásah do zodpovednosti&lt;/b&gt;&lt;br&gt;Spotify Canvas používa neoficiálne API Spotify s vaším účtom Spotify. Používajte ho s opatrnosťou.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">Prehrávač na celú obrazovku</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Zobrazuje všetky animované obaly ako pozadie prehrávača a po 5 sekundách alebo po klepnutí na obal skryje ovládacie prvky prehrávača</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">Skryť stavový riadok v prehrávači na celú obrazovku</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">Skryje stavový riadok, kým sú skryté ovládacie prvky prehrávača</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Zobrazuje opakujúce sa video Canvas ako pozadie prehrávača. Používa váš token Spotify, rovnako ako texty piesní Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Obrazovka Apple Music&lt;/b&gt;&lt;br&gt;Zobrazuje animovanú obalovú grafiku albumu nad grafickou podobou prehrávača.&lt;br&gt;&lt;br&gt;&lt;b&gt;Videoklipy Yandex Music&lt;/b&gt;&lt;br&gt;Zobrazuje opakujúci sa videoklip ako pozadie prehrávača. Účet nie je potrebný, ale Yandex Music nie je dostupný vo všetkých krajinách.&lt;br&gt;&lt;br&gt;;&lt;b&gt;Preferovaná grafika&lt;/b&gt;&lt;br&gt;Ak je zapnutých viacero zdrojov, pri piesni s preferovanou grafikou sa použije práve tá. Animovaná grafika sa nezobrazuje, kým prehrávač zobrazuje video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Prehrávač na celú obrazovku&lt;/b&gt;&lt;br&gt;Zobrazuje animovanú grafiku zo všetkých zdrojov ako pozadie prehrávača. Ovládacie prvky prehrávača sa po 5 sekundách alebo po klepnutí na grafiku skryjú a lišta zobrazí pieseň, live texty a pribeh. Klepnutím zobrazíte ovládacie prvky znova alebo klepnutím na texty ich otvoríte.&lt;br&gt;&lt;br&gt;&lt;b&gt;Sklenené akčné tlačidlá&lt;/b&gt;&lt;br&gt;Zobrazuje akčné tlačidlá prehrávača, ako napríklad „páči sa mi to“ a zdieľať, ako sklenené kapsule. Funguje s animovanou grafikou aj bez nej.&lt;br&gt;&lt;br&gt;&lt;b&gt;K exhale&lt;/b&gt;&lt;br&gt;Spotify Canvas používa neoficiálne API Spotify s vaším účtom Spotify. Používajte ho s opatrnosťou.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Pre súbor zariadenia nie sú k dispozícii texty piesní.</string>
   <string name="morphe_music_lyrics_enabled_title">Použiť texty od tretej strany</string>
@@ -935,11 +952,13 @@ Vyžadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Animovať dynamické pozadie</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Počas prehrávania pohýba pozadím a pulzuje ho podľa hudby, ak má YouTube Music povolenie na prístup k mikrofónu. Vypnite pre statické pozadie, ktoré spotrebuje menej batérie</string>
   <string name="morphe_music_lyrics_panel_bg_title">Pozadie textu piesne</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">Konfigurujte predvolené pozadie, dynamické pozadie, obal albumu, plnú farbu alebo fotografiu</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Konfigurujte predvolené pozadie, dynamické pozadie, obal albumu, jednolitú farbu, fotografiu alebo animované umelecké dielo</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">Štýl pozadia</string>
   <string name="morphe_music_lyrics_panel_bg_default">Predvolené (pozadie aplikácie)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">Dynamické</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Animované umelecké dielo</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">Používa obyčajné predvolené pozadie YouTube Music bez dynamického pozadia alebo vlastných vrstiev</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Prehráva animované umelecké dielo skladby, ak je animované umelecké dielo zapnuté a skladba ho obsahuje. V opačnom prípade používa dynamické pozadie</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Používa obal albumu aktívnej skladby s tmavou vrstvou pod textom piesne pre lepšiu čitateľnosť</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Farba pozadia</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Vlastná fotka</string>
@@ -969,6 +988,7 @@ Vyžadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_text_color_preset_7">Čierna</string>
   <string name="morphe_music_lyrics_duet_palette">Upraviť farby duetov</string>
   <string name="morphe_music_lyrics_duet_colors_title">Farby vokálov v duete</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Ťuknite na agenta a prepnite prednastavené farby. Dlhým stlačením nastavte vlastnú farbu</string>
   <string name="morphe_music_lyrics_preview_line_active">Aktuálny riadok textu</string>
   <string name="morphe_music_lyrics_preview_line_translation">Preložený alebo sekundárny riadok</string>
   <string name="morphe_music_lyrics_preview_line_next">Nasledujúci riadok textu</string>

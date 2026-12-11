@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">始终播放歌曲版本</string>
   <string name="morphe_music_auto_song_version_summary">将队列中的官方音乐视频替换为匹配的歌曲。需要开启应用设置中的“不播放音乐视频”。没有精确匹配的曲目将保持不变</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">使用第三方下载应用下载音乐视频、播客或歌曲</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">在“下载”菜单中使用外部下载器</string>
   <string name="morphe_external_downloader_menu_summary">菜单中的下载选项将打开你的外部下载器</string>
@@ -144,6 +143,13 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_notification_channel">下载导出</string>
   <string name="morphe_export_download_saved">下载内容已导出至 %s</string>
   <string name="morphe_export_download_failed">无法导出下载内容</string>
+  <string name="morphe_export_video_download_load_failed">无法加载下载格式</string>
+  <string name="morphe_export_video_download_in_progress">正在下载中</string>
+  <string name="morphe_export_video_download_started">正在下载</string>
+  <string name="morphe_export_video_download_progress">正在下载：%s%%</string>
+  <string name="morphe_export_video_download_canceled">下载已取消</string>
+  <string name="morphe_export_video_download_failed">无法下载</string>
+  <string name="morphe_export_video_download_playlist_unsupported">专辑和播放列表无法导出到文档。请改为下载每首歌曲</string>
   <string name="morphe_export_download_all_flyout_title">全部导出到设备</string>
   <string name="morphe_export_download_all_started">正在导出所有下载内容</string>
   <string name="morphe_export_download_all_title">所有下载</string>
@@ -390,8 +396,15 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">隐藏「查看歌曲信息」菜单</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">图表</string>
+  <string name="morphe_change_start_page_entry_device_files">设备文件</string>
+  <string name="morphe_change_start_page_entry_downloads">下载</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">待看集数</string>
   <string name="morphe_change_start_page_entry_liked_music">喜欢的音乐</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">心情与流派</string>
+  <string name="morphe_change_start_page_entry_new_releases">新发行</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">新发行 (专辑)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">新发行 (视频)</string>
+  <string name="morphe_change_start_page_entry_uploads">上传</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">强制竖屏方向</string>
   <string name="morphe_music_force_portrait_orientation_summary">当设备旋转时，保持应用为竖屏方向</string>
@@ -614,7 +627,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">玻璃质感操作按钮</string>
   <string name="morphe_music_glass_action_buttons_summary">以玻璃质感显示播放器的操作按钮，如点赞和分享，使其在动画封面之上依然清晰可见</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;将循环的 Canvas 视频作为播放器背景。使用您的 Spotify 令牌，与 Spotify 歌词相同。&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music 封面&lt;/b&gt;&lt;br&gt;在播放器封面之上显示动画专辑封面。&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music 视频片段&lt;/b&gt;&lt;br&gt;将循环的视频片段作为播放器背景。无需账户，但 Yandex Music 并非在所有国家/地区可用。&lt;br&gt;&lt;br&gt;&lt;b&gt;首选封面&lt;/b&gt;&lt;br&gt;如果启用了多个选项，当歌曲拥有该封面时将使用首选封面。当播放器显示视频时，不显示动画封面。&lt;br&gt;&lt;br&gt;&lt;b&gt;玻璃质感操作按钮&lt;/b&gt;&lt;br&gt;将播放器的操作按钮，如点赞和分享，绘制为玻璃胶囊形状。无论是否使用动画封面均可生效。&lt;br&gt;&lt;br&gt;&lt;b&gt;免责声明&lt;/b&gt;&lt;br&gt;Spotify Canvas 使用非官方的 Spotify API 连接您的 Spotify 账户。请谨慎使用。</string>
+  <string name="morphe_music_fullscreen_animated_player_title">全屏播放器</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">将所有动态专辑封面显示为播放器背景，并在 5 秒后或点击封面时隐藏播放控制控件</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">在全屏播放器中隐藏状态栏</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">在播放控制控件隐藏时隐藏状态栏</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;将循环的 Canvas 视频显示为播放器背景。使用您的 Spotify 令牌，与 Spotify 歌词相同。&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music 封面&lt;/b&gt;&lt;br&gt;在播放器封面之上显示动态专辑封面。&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music 视频片段&lt;/b&gt;&lt;br&gt;将循环的视频片段显示为播放器背景。无需账户，但 Yandex Music 并非在所有国家/地区都可用。&lt;br&gt;&lt;br&gt;&lt;b&gt;首选封面&lt;/b&gt;&lt;br&gt;如果启用了多个选项，当歌曲具有首选封面时将使用该封面。当播放器显示视频时，不显示动态封面。&lt;br&gt;&lt;br&gt;&lt;b&gt;全屏播放器&lt;/b&gt;&lt;br&gt;将所有来源的动态封面显示为播放器背景。播放器控件在 5 秒后或点击封面时隐藏，并显示包含歌曲、实时歌词和进度的状态栏。点击可再次显示控件，或点击歌词以打开它们。&lt;br&gt;&lt;br&gt;&lt;b&gt;玻璃材质操作按钮&lt;/b&gt;&lt;br&gt;将播放器的操作按钮（如点赞和分享）绘制为玻璃胶囊形状。无论是否使用动态封面均有效。&lt;br&gt;&lt;br&gt;&lt;b&gt;免责声明&lt;/b&gt;&lt;br&gt;Spotify Canvas 使用非官方的 Spotify API 连接您的 Spotify 账户。请谨慎使用。</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">此设备文件不支持歌词。</string>
   <string name="morphe_music_lyrics_enabled_title">使用第三方歌词</string>
@@ -935,11 +952,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">动态背景动画</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">在播放时移动背景；如果 YouTube Music 拥有麦克风权限，背景将随音乐律动。关闭此项可使用静态背景以节省电量</string>
   <string name="morphe_music_lyrics_panel_bg_title">歌词背景</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">配置默认背景、动态背景、专辑封面、纯色或照片</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">配置默认背景、动态背景、专辑封面、纯色、照片或动态艺术作品</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">背景样式</string>
   <string name="morphe_music_lyrics_panel_bg_default">默认 (应用背景)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">动态</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">动态艺术作品</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">使用 YouTube Music 的纯默认背景，无需动态背景或自定义覆盖层</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">如果开启了动画封面且歌曲包含动画封面，则播放歌曲的动画封面。否则使用动态背景</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">使用当前曲目的专辑封面，并在歌词后方添加深色可读性覆盖层</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">背景颜色</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">自定义照片</string>
@@ -969,6 +988,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_7">黑色</string>
   <string name="morphe_music_lyrics_duet_palette">编辑合唱颜色</string>
   <string name="morphe_music_lyrics_duet_colors_title">合唱人声颜色</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">点击代理以切换预设颜色。长按可设置自定义颜色</string>
   <string name="morphe_music_lyrics_preview_line_active">当前歌词行</string>
   <string name="morphe_music_lyrics_preview_line_translation">翻译或次要行</string>
   <string name="morphe_music_lyrics_preview_line_next">下一句歌词</string>

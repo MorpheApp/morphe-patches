@@ -144,7 +144,6 @@ Second \"item\" text"</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">停用雙指輕點跳過章節的動作，這可能會因為單指操作而意外觸發</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">使用第三方下載應用程式下載影片、播客或歌曲</string>
   <string name="morphe_download_force_4k_summary">即使 YouTube 判定此裝置無法播放，仍提供 1440p 和 4K 下載</string>
   <string name="morphe_download_audio_language_title">偏好的下載音訊語言</string>
   <string name="morphe_download_audio_language_summary">沒有此語言音訊軌的影片將儲存預設軌道</string>
@@ -152,6 +151,13 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_entry_default">預設音訊軌道</string>
   <string name="morphe_download_quality_about_title">1080p 不可用</string>
   <string name="morphe_download_quality_about_summary">如果應用程式內下載不提供 1080p，請在「進階設定」中開啟「偽裝裝置尺寸」</string>
+  <string name="morphe_export_video_download_load_failed">無法載入影片格式</string>
+  <string name="morphe_export_video_download_in_progress">影片已在下載中</string>
+  <string name="morphe_export_video_download_started">正在下載影片</string>
+  <string name="morphe_export_video_download_playlist_unsupported">播放清單無法匯出至文件。請改為下載每部影片</string>
+  <string name="morphe_export_video_download_progress">正在下載影片：%s%%</string>
+  <string name="morphe_export_video_download_canceled">下載已取消</string>
+  <string name="morphe_export_video_download_failed">無法下載影片</string>
   <string name="morphe_export_download_failed">無法匯出影片</string>
   <string name="morphe_export_download_folder_title">匯出已儲存的影片</string>
   <string name="morphe_export_download_folder_summary">"使用應用程式內下載彈出式選單，將應用程式內儲存的影片匯出到裝置儲存空間。點擊此處以更改匯出資料夾
@@ -469,6 +475,10 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">停用精準跳轉手勢</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">停用向上拖曳尋找條時啟動的精確尋找模式</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">快速掃描縮圖以預覽</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">短按 feed 影片縮圖並向兩側拖曳以預覽影片，並在選定時間開啟。在縮圖之外向上或向下輕掃即可取消</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">放開以取消</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">啟用滑動預覽</string>
   <string name="morphe_slide_to_seek_summary">按住影片來滑動影片進度條，而不是以 2 倍速播放。</string>
@@ -1032,6 +1042,8 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <string name="morphe_dearrow_titles_search_title">搜尋結果</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">訂閱分頁</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">顯示未模糊的縮圖</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">同時替換 YouTube 因敏感內容而模糊處理的縮圖，使其不再模糊</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">顯示 DeArrow 按鈕</string>
   <string name="morphe_dearrow_vote_button_summary">在影片播放器頂部新增一個按鈕，用於對 DeArrow 標題和縮圖進行投票或提交新內容</string>
@@ -1095,6 +1107,9 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">在縮圖上顯示觀看次數</string>
   <string name="morphe_feed_view_count_summary">動態影片的觀看次數顯示於縮圖左下角，而非標題下方。部份影片(例如在「媒體列」中的影片)可能不會顯示觀看次數</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">玻璃材質縮圖徽章</string>
+  <string name="morphe_feed_glass_badges_summary">Feed 影片縮圖上的徽章，例如時長、觀看次數、讚數和「稍後觀看」按鈕，將以磨砂玻璃效果呈現。需要 Android 12 或更高版本</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">佇列為空</string>
   <string name="morphe_local_queue_empty_hint">在任何影片上使用「播放佇列中的下一個」</string>
@@ -1924,11 +1939,14 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <string name="morphe_change_start_page_entry_music">音樂</string>
   <string name="morphe_change_start_page_entry_news">新聞</string>
   <string name="morphe_change_start_page_entry_notifications">通知</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Premium 會員中心</string>
+  <string name="morphe_change_start_page_entry_purchases">購買項目</string>
   <string name="morphe_change_start_page_entry_shopping">購物</string>
   <string name="morphe_change_start_page_entry_sports">運動</string>
   <string name="morphe_change_start_page_entry_trending">發燒影片</string>
   <string name="morphe_change_start_page_entry_virtual_reality">虛擬實境</string>
   <string name="morphe_change_start_page_entry_your_clips">你的剪輯</string>
+  <string name="morphe_change_start_page_entry_your_videos">您的影片</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">修復狀態列遮蓋頂部工具列的問題</string>
   <string name="morphe_fix_status_bar_layout_summary">保持狀態列的版面配置一致，使其不會遮蓋頂部工具列，且在播放器上方不會留有空白。如果應用程式發生當機或頂部工具列顯示異常，請停用此選項</string>

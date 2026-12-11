@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Snap-Feed-Scrolling</string>
   <string name="morphe_snap_feed_scroll_summary_on">Jedes Wischen gleitet zum oberen Rand des nächsten oder vorherigen Beitrags. Langsame Ziehbewegungen scrollen wie gewohnt</string>
   <string name="morphe_snap_feed_scroll_summary_off">Wischbewegungen scrollen durch den Feed</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Abgerundete Postkarten</string>
+  <string name="morphe_feed_cards_summary_on">Feed-Beiträge werden als abgerundete Karten mit Abstand dazwischen angezeigt</string>
+  <string name="morphe_feed_cards_summary_off">Feed-Beiträge werden als flache Liste mit Trennlinien angezeigt</string>
+  <string name="morphe_feed_cards_ai_hint">Wandelt Feed-Beiträge in separate abgerundete Karten anstelle einer flachen Liste mit Trennlinien um</string>
+  <string name="morphe_feed_cards_corner_title">Eckenabrundung</string>
+  <string name="morphe_feed_cards_corner_summary">Wie stark die Kartenecken abgerundet sind. 0 ergibt quadratische Karten</string>
+  <string name="morphe_feed_cards_spacing_title">Kartenabstand</string>
+  <string name="morphe_feed_cards_spacing_summary">Abstand um jede Karte</string>
+  <string name="morphe_feed_cards_stacked_title">Gestapelte Karten</string>
+  <string name="morphe_feed_cards_stacked_summary_on">In Home-Feeds stapeln sich kommende Posts über der unteren Leiste wie ein Kartendeck mit weichen Schatten</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Kommende Posts werden als normale Liste gescrollt</string>
+  <string name="morphe_feed_cards_stack_count_title">Karten im Stapel</string>
+  <string name="morphe_feed_cards_stack_count_summary">Wie viele kommende Posts sich über der unteren Leiste stapeln</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Stapel-Abdunkelung</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Wie stark die Karten im Stapel in den Hintergrund treten. 0 schaltet dies aus</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Stack-Blur</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Wie viele Karten im Stapel weichgezeichnet werden. 0 schaltet dies aus</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Hochwertige Avatare</string>
   <string name="morphe_high_quality_avatars_summary">Zeigt Benutzer-Avatare in voller Auflösung</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Regulärer Ausdruck</string>
   <string name="morphe_keyword_filters_empty">Keine Stichwortfilter</string>
   <string name="morphe_keyword_filters_invalid">Ungültiger regulärer Ausdruck: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit-Filter</string>
+  <string name="morphe_subreddit_filters_summary">Feed-Beiträge von Subreddits ausblenden, deren Name einem regulären Ausdruck entspricht. Die Groß- und Kleinschreibung wird dabei ignoriert. Beiträge innerhalb des Subreddits selbst werden nicht ausgeblendet</string>
+  <string name="morphe_subreddit_filters_hint">Regulärer Ausdruck</string>
+  <string name="morphe_subreddit_filters_empty">Keine Subreddit-Filter</string>
+  <string name="morphe_subreddit_filters_invalid">Ungültiger regulärer Ausdruck: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Maximale Höhe von Feed-Medien</string>
   <string name="morphe_feed_media_max_height_summary">Maximale Höhe von Bildern, Videos und Galerien im Feed, als Vielfaches ihrer Breite. Höhere Medien werden beschnitten. 1,33 ist der Standardwert von Reddit</string>

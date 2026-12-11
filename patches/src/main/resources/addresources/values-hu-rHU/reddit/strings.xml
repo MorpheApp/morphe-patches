@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Ruhás feed görgetés</string>
   <string name="morphe_snap_feed_scroll_summary_on">Minden csúsztatás egyből a következő vagy az előző bejegyzés tetejére ugrik. A lassú húzás szokásos módon görgeti a tartalmat</string>
   <string name="morphe_snap_feed_scroll_summary_off">A csúsztatás szabadon görgeti a feedet</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Légykerek bejegyzési kártyák</string>
+  <string name="morphe_feed_cards_summary_on">A feed bejegyzései légykerek kártyákként jelennek meg, amelyek körül üres térfogat marad</string>
+  <string name="morphe_feed_cards_summary_off">A feed bejegyzései egyszerű listaként jelennek meg elválasztó vonalakBelieve</string>
+  <string name="morphe_feed_cards_ai_hint">Alapítsa át a feed bejegyzéseit egyszerű listából elválasztó vonalak helyett különálló légykerek kártyákra</string>
+  <string name="morphe_feed_cards_corner_title">SarkoLégykerekység</string>
+  <string name="morphe_feed_cards_corner_summary">A kártyák sarkainak lekerekítési mértéke. A 0 értéknél a kártyák négyzetesek lesznek</string>
+  <string name="morphe_feed_cards_spacing_title">Kártyák közötti távolság</string>
+  <string name="morphe_feed_cards_spacing_summary">Térköz az egyes kártyák körül</string>
+  <string name="morphe_feed_cards_stacked_title">Pakolt kártyák</string>
+  <string name="morphe_feed_cards_stacked_summary_on">A kezdőoldal feedjein a következő bejegyzések egy kártyapakas처럼, lágy árnyékolással halmozódnak fel az alsó sáv felett</string>
+  <string name="morphe_feed_cards_stacked_summary_off">A következő bejegyzések egy normál lista formájában görgetődnek be</string>
+  <string name="morphe_feed_cards_stack_count_title">Kártyák a pakliban</string>
+  <string name="morphe_feed_cards_stack_count_summary">Hány következő bejegyzés halmozódjon fel az alsó sáv felett</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Pakli sötétítése</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Mennyire halványulnak el a pakliban lévő kártyák a háttérben. A 0 érték kikapcsolja</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Pakett elmosítása</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Hány kártya legyen elmosódva a pakettben. A 0 érték kikapcsolja</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Kiváló minőségű avatarok</string>
   <string name="morphe_high_quality_avatars_summary">A felhasználói avatarokat teljes felbontásban jeleníti meg</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Reguláris kifejezés</string>
   <string name="morphe_keyword_filters_empty">Nincsenek kulcsszó szűrők</string>
   <string name="morphe_keyword_filters_invalid">Érvénytelen reguláris kifejezés: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit szűrők</string>
+  <string name="morphe_subreddit_filters_summary">Rejtelje a feed bejegyzéseit olyan subredditekről, amelyek neve egy reguláris kifejezésnek megfelel. Az egyezésnél a kis- és nagybetűk nem számítanak. A bejegyzések a subredditen belül nem lesznek rejtve</string>
+  <string name="morphe_subreddit_filters_hint">Reguláris kifejezés</string>
+  <string name="morphe_subreddit_filters_empty">Nincsenek subreddit szűrők</string>
+  <string name="morphe_subreddit_filters_invalid">Érvénytelen reguláris kifejezés: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Hírfolyam médiatartalmainak maximális magassága</string>
   <string name="morphe_feed_media_max_height_summary">A képek, videók és galériák maximális magassága a hírfolyamban, a szélességük többszöröseként megadva. A magasabb médiatartalmak le vannak vágva. Az 1,33 a Reddit alapértelmezése</string>

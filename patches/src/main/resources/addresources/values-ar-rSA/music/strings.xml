@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">تشغيل نسخة الأغنية دائماً</string>
   <string name="morphe_music_auto_song_version_summary">يستبدل مقاطع الفيديو الموسيقية الرسمية في قائمة الانتظار بالأغنية المطابقة. يتطلب تفعيل إعداد التطبيق \"عدم تشغيل مقاطع الفيديو الموسيقية\". تظل المسارات التي لا تملك تطابقاً تاماً دون تغيير</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">تنزيل مقاطع الفيديو الموسيقية أو البودكاست أو الأغاني باستخدام تطبيقات تنزيل خارجية</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">استخدام أداة التنزيل الخارجية لقائمة التنزيل</string>
   <string name="morphe_external_downloader_menu_summary">خيار التنزيل في القوائم يفتح أداة التنزيل الخارجية الخاصة بك بدلًا من ذلك</string>
@@ -144,6 +143,13 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_notification_channel">تنزيل الصادرات</string>
   <string name="morphe_export_download_saved">تم تصدير التنزيل إلى %s</string>
   <string name="morphe_export_download_failed">تعذر تصدير التنزيل</string>
+  <string name="morphe_export_video_download_load_failed">تعذر تحميل تنسيقات التنزيل</string>
+  <string name="morphe_export_video_download_in_progress">جارٍ التنزيل بالفعل</string>
+  <string name="morphe_export_video_download_started">جارٍ التنزيل</string>
+  <string name="morphe_export_video_download_progress">جارٍ التنزيل: %s٪</string>
+  <string name="morphe_export_video_download_canceled">تم إلغاء التنزيل</string>
+  <string name="morphe_export_video_download_failed">تعذر التنزيل</string>
+  <string name="morphe_export_video_download_playlist_unsupported">لا يمكن تصدير الألبومات وقوائم التشغيل إلى المستندات. قم بتنزيل كل أغنية على حدة بدلاً من ذلك</string>
   <string name="morphe_export_download_all_flyout_title">تصدير الكل إلى الجهاز</string>
   <string name="morphe_export_download_all_started">جاري تصدير جميع التنزيلات</string>
   <string name="morphe_export_download_all_title">جميع التنزيلات</string>
@@ -390,8 +396,15 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">إخفاء قائمة \"عرض حقوق الأغنية\"</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">الرسوم البيانية</string>
+  <string name="morphe_change_start_page_entry_device_files">ملفات الجهاز</string>
+  <string name="morphe_change_start_page_entry_downloads">التنزيلات</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">حلقات للمشاهدة لاحقًا</string>
   <string name="morphe_change_start_page_entry_liked_music">موسيقى أعجبتني</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">الأمزجة والأنواع</string>
+  <string name="morphe_change_start_page_entry_new_releases">إصدارًا جديدًا</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">الإصدارات الجديدة (ألبومات)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">الإصدارات الجديدة (فيديوهات)</string>
+  <string name="morphe_change_start_page_entry_uploads">التحميلات</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">فرض الاتجاه العمودي</string>
   <string name="morphe_music_force_portrait_orientation_summary">يحافظ على التطبيق في الاتجاه العمودي عند تدوير الجهاز</string>
@@ -614,7 +627,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">أزرار الإجراءات الزجاجية</string>
   <string name="morphe_music_glass_action_buttons_summary">يعرض أزرار الإجراءات الخاصة بالمشغل، مثل الإعجاب والمشاركة، بنمط زجاجي، بحيث تظل مقروءة فوق الأعمال الفنية المتحركة</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;يعرض فيديو Canvas المتكرر كخلفية للمشغل. يستخدم رمز Spotify الخاص بك، تماماً مثل كلمات أغاني Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;غلاف Apple Music&lt;/b&gt;&lt;br&gt;يعرض غلاف الألبوم المتحرك فوق غلاف المشغل.&lt;br&gt;&lt;br&gt;&lt;b&gt;لقطات فيديو Yandex Music&lt;/b&gt;&lt;br&gt;يعرض لقطة فيديو متكررة كخلفية للمشغل. لا يلزم وجود حساب، ولكن Yandex Music غير متاح في جميع البلدان.&lt;br&gt;&lt;br&gt;&lt;b&gt;الغلاف المفضل&lt;/b&gt;&lt;br&gt;إذا تم تمكين أكثر من خيار، يتم استخدام الغلاف المفضل عندما تتوفر الأغنية عليه. لا يتم عرض الغلاف المتحرك أثناء عرض المشغل لفيديو.&lt;br&gt;&lt;br&gt;&lt;b&gt;أزرار الإجراءات الزجاجية&lt;/b&gt;&lt;br&gt;يرسم أزرار الإجراءات الخاصة بالمشغل، مثل الإعجاب والمشاركة، على شكل كبسولات زجاجية. تعمل مع الغلاف المتحرك أو بدونه.&lt;br&gt;&lt;br&gt;&lt;b&gt;إخلاء مسؤولية&lt;/b&gt;&lt;br&gt;يستخدم Spotify Canvas واجهة برمجة تطبيقات Spotify غير رسمية مع حساب Spotify الخاص بك. استخدمها بحذر.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">مشغل ملء الشاشة</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">يعرض جميع الأعمال الفنية المتحركة كخلفية للمشغل، ويخفي عناصر التحكم في المشغل بعد 5 ثوانٍ أو عند النقر على العمل الفني</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">إخفاء شريط الحالة في مشغل ملء الشاشة</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">يخفي شريط الحالة بينما تكون عناصر التحكم في المشغل مخفية</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;يعرض فيديو Canvas المتكرر كخلفية للمشغل. يستخدم رمز Spotify الخاص بك، وهو نفس الرمز المستخدم لكلمات أغاني Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;غلاف Apple Music&lt;/b&gt;&lt;br&gt;يعرض غلاف الألبوم المتحرك فوق غلاف المشغل.&lt;br&gt;&lt;br&gt;&lt;b&gt;لقطات فيديو Yandex Music&lt;/b&gt;&lt;br&gt;يعرض لقطة فيديو متكررة كخلفية للمشغل. لا يلزم وجود حساب، ولكن Yandex Music غير متوفر في جميع البلدان.&lt;br&gt;&lt;br&gt;&lt;b&gt;الغلاف المفضل&lt;/b&gt;&lt;br&gt;إذا تم تمكين أكثر من غلاف، فسيتم استخدام الغلاف المفضل عندما تتوفر الأغنية عليه. لا يتم عرض الغلاف المتحرك أثناء عرض المشغل لفيديو.&lt;br&gt;&lt;br&gt;&lt;b&gt;مشغل ملء الشاشة&lt;/b&gt;&lt;br&gt;يعرض الغلاف المتحرك لجميع المصادر كخلفية للمشغل. يتم إخفاء عناصر تحكم المشغل بعد 5 ثوانٍ، أو عند النقر على الغلاف، ويظهر شريط يعرض الأغنية وكلمات الأغاني المباشرة والتقدم. انقر لإظهار عناصر التحكم مرة أخرى، أو انقر على الكلمات لفتحها.&lt;br&gt;&lt;br&gt;&lt;b&gt;أزرار الإجراءات الزجاجية&lt;/b&gt;&lt;br&gt;يرسم أزرار إجراءات المشغل، مثل الإعجاب والمشاركة، ككبسولات زجاجية. يعمل مع أو بدون غلاف متحرك.&lt;br&gt;&lt;br&gt;&lt;b&gt;إخلاء مسؤولية&lt;/b&gt;&lt;br&gt;يستخدم Spotify Canvas واجهة برمجة تطبيقات Spotify غير رسمية مع حساب Spotify الخاص بك. استخدمها بحذر.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">كلمات الأغاني غير متوفرة لملف الجهاز هذا.</string>
   <string name="morphe_music_lyrics_enabled_title">استخدام كلمات أغاني من طرف ثالث</string>
@@ -935,11 +952,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">تحريك الخلفية الديناميكية</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">تحريك الخلفية أثناء التشغيل، وجعلها تنبض مع الموسيقى إذا كان لدى YouTube Music إذن الوصول إلى الميكروفون. قم بإيقاف التشغيل للحصول على خلفية ثابتة تستهلك طاقة أقل من البطارية</string>
   <string name="morphe_music_lyrics_panel_bg_title">خلفية كلمات الأغاني</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">تكوين الخلفية الافتراضية، أو الخلفية الديناميكية، أو غلاف الألبوم، أو لون ثابت، أو صورة</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">قم بتكوين الخلفية الافتراضية، أو خلفية ديناميكية، أو غلاف الألبوم، أو لون ثابت، أو صورة، أو عمل فني متحرك</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">نمط الخلفية</string>
   <string name="morphe_music_lyrics_panel_bg_default">افتراضي (خلفية التطبيق)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">ديناميكي</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">عمل فني متحرك</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">يستخدم الخلفية الافتراضية البسيطة لـ YouTube Music بدون خلفية ديناميكية أو تراكبات مخصصة</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">يشغل العمل الفني المتحرك للأغنية، إذا كان خيار \"العمل الفني المتحرك\" مفعلًا وكانت الأغنية تحتوي على واحد. بخلاف ذلك، يتم استخدام الخلفية الديناميكية</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">يستخدم غلاف الألبوم للمقطع النشط مع تراكب داكن لسهولة القراءة خلف كلمات الأغاني</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">لون الخلفية</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">صورة مخصصة</string>
@@ -969,6 +988,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_7">أسود</string>
   <string name="morphe_music_lyrics_duet_palette">تعديل ألوان الدويتو</string>
   <string name="morphe_music_lyrics_duet_colors_title">ألوان صوت الدويتو</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">اضغط على وكيل لتبديل الألوان المحددة مسبقًا. اضغط مطولًا لتعيين لون مخصص</string>
   <string name="morphe_music_lyrics_preview_line_active">سطر كلمات الأغنية الحالي</string>
   <string name="morphe_music_lyrics_preview_line_translation">السطر المترجم أو الثانوي</string>
   <string name="morphe_music_lyrics_preview_line_next">سطر كلمات الأغنية القادم</string>

@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Feed-ийг гүйлгэх snap хэлбэр</string>
   <string name="morphe_snap_feed_scroll_summary_on">Хуруугаараа гүйлгэх бүрд дараагийн эсвэл өмнөх нийтлэл шууд дээгүүр гарч ирнэ. Удаан чирвэл ердийнхөөр гүйлгэнэ</string>
   <string name="morphe_snap_feed_scroll_summary_off">Хуруугаараа гүйлгэхэд feed чөлөөтэй гүйнэ</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Булангир пост карт</string>
+  <string name="morphe_feed_cards_summary_on">Feed-ийн постууд нь эргэн тойронд нь зайтай, булангир картуудаар харагдана</string>
+  <string name="morphe_feed_cards_summary_off">Feed-ийн постууд нь тусгаарлах шугамаар зааглагдсан хавтгай жагсаалтаар харагдана</string>
+  <string name="morphe_feed_cards_ai_hint">Feed-ийн постуудыг тусгаарлах шугамаар зааглагдсан хавтгай жагсаалтын оронд тусдаа булангир картууд болгох</string>
+  <string name="morphe_feed_cards_corner_title">Булангийн бөөрөнхийлэл</string>
+  <string name="morphe_feed_cards_corner_summary">Картын булангууд хэр зэрэг бөөрөнхий байхыг заана. 0 нь дөрвөлжин карт болгоно</string>
+  <string name="morphe_feed_cards_spacing_title">Картын зай</string>
+  <string name="morphe_feed_cards_spacing_summary">Картуудын хоорондох зай</string>
+  <string name="morphe_feed_cards_stacked_title">Давхарласан картууд</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Нүүр хуудасны фийд дээр ирэх постууд нь доод хэсгийн хэсэгт зөөлөн сүүдэртэй картын багц хэлбэрээр хуримтлагдана</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Ирэх постууд нь энгийн жагсаалтынх шиг гүйлгэгдэнэ</string>
+  <string name="morphe_feed_cards_stack_count_title">Багцад байгаа картууд</string>
+  <string name="morphe_feed_cards_stack_count_summary">Доод хэсгийн дээр хэдэн ирэх пост хуримтлагдахыг заана</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Багцын бүдгэрэлт</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Багц дахь картууд арын дэвсгэрт хэр их бүдгэрэхийг заана. 0 нь унтраана</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Давхарлалын бүдгэрүүлэлт</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Давхарлал дахь хэдэн карт бүдгэрүүлэхийг заана. 0 бол унтраана</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Өндөр чанартай аватарууд</string>
   <string name="morphe_high_quality_avatars_summary">Хэрэглэгчийн аватаруудыг бүтэн нягтралтайгаар харуулна</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Регуляр илэрхийлэл</string>
   <string name="morphe_keyword_filters_empty">Түлхүүр үг шүүлтүүр байхгүй байна</string>
   <string name="morphe_keyword_filters_invalid">Буруу регуляр илэрхийлэл: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit-ийн шүүлтүүрүүд</string>
+  <string name="morphe_subreddit_filters_summary">Регуляр илэрхийллээс хамаарсан нэртэй subreddit-үүдийн feed-ийн постуудыг нуух. Том жижиг үсгийг ялгахгүй. Постууд тухайн subreddit дотор нуугдахгүй</string>
+  <string name="morphe_subreddit_filters_hint">Регуляр илэрхийлэл</string>
+  <string name="morphe_subreddit_filters_empty">Subreddit-ийн шүүлтүүр байхгүй байна</string>
+  <string name="morphe_subreddit_filters_invalid">Буруу регуляр илэрхийлэл: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Фийдийн медиагийн дээд өндөр</string>
   <string name="morphe_feed_media_max_height_summary">Фийд дэх зураг, видео болон галерейн өндрийн дээд хэмжээг тэдгээрийн өргөний олон тололтоор заана. Илүү өндөр медиаг таслаж харуулна. 1.33 нь Reddit-ийн үндсэн тохиргоо юм</string>

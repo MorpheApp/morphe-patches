@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">ຫຼິ້ນເວີຊັນຂອງເພງສະເໝີ</string>
   <string name="morphe_music_auto_song_version_summary">ປ່ຽນວິດີໂອເພງທາງການໃນລາຍການຖັດໄປດ້ວຍເພງທີ່ກົງກັນ. ຕ້ອງເປີດການຕັ້ງຄ່າແອັບ \'ບໍ່ຫຼິ້ນວິດີໂອເພງ\'. ເພງທີ່ບໍ່ມີຄູ່ທີ່ກົງກັນຈະບໍ່ມີການປ່ຽນແປງ</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">ດາວໂຫຼດວິດີໂອເພງ, ພອດແຄສ, ຫຼື ເພງ ດ້ວຍແອັບດາວໂຫຼດຂອງບຸກຄົນທີສາມ</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">ໃຊ້ໂປຣແກຣມດາວໂຫຼດພາຍນອກສຳລັບເມນູ ດາວໂຫຼດ</string>
   <string name="morphe_external_downloader_menu_summary">ຕົວເລືອກ ດາວໂຫຼດ ຂອງເມນູຈະເປີດໂປຣແກຣມດາວໂຫຼດພາຍນອກຂອງທ່ານແທນ</string>
@@ -144,6 +143,13 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_notification_channel">ສົ່ງອອກລາຍການດາວໂຫຼດ</string>
   <string name="morphe_export_download_saved">ສົ່ງອອກລາຍການດາວໂຫຼດໄປຍັງ %s ແລ້ວ</string>
   <string name="morphe_export_download_failed">ບໍ່ສາມາດສົ່ງອອກລາຍການດາວໂຫຼດໄດ້</string>
+  <string name="morphe_export_video_download_load_failed">ບໍ່ສາມາດໂຫຼດຮູບແບບການດາວໂຫຼດໄດ້</string>
+  <string name="morphe_export_video_download_in_progress">ກຳລັງດາວໂຫຼດຢູ່ແລ້ວ</string>
+  <string name="morphe_export_video_download_started">ກຳລັງດາວໂຫຼດ</string>
+  <string name="morphe_export_video_download_progress">ກຳລັງດາວໂຫຼດ: %s%%</string>
+  <string name="morphe_export_video_download_canceled">ຍົກເລີກການດາວໂຫຼດແລ້ວ</string>
+  <string name="morphe_export_video_download_failed">ບໍ່ສາມາດດາວໂຫຼດໄດ້</string>
+  <string name="morphe_export_video_download_playlist_unsupported">ອັນບຳ ແລະ ລາຍການເພງ ບໍ່ສາມາດສົ່ງອອກໄປຍັງເອກະສານໄດ້. ກະລຸນາດາວໂຫຼດແຕ່ລະເພງແທນ</string>
   <string name="morphe_export_download_all_flyout_title">ສົ່ງອອກທັງໝົດໄປຍັງອຸປະກອນ</string>
   <string name="morphe_export_download_all_started">ກຳລັງສົ່ງອອກລາຍການດາວໂຫຼດທັງໝົດ</string>
   <string name="morphe_export_download_all_title">ດາວໂຫຼດທັງໝົດ</string>
@@ -390,8 +396,15 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">ເຊື່ອງເມນູ \'ເບິ່ງຂໍ້ມູນຜູ້ສ້າງເພງ\'</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">ແຜນພູມ</string>
+  <string name="morphe_change_start_page_entry_device_files">ໄຟລ໌ໃນອຸປະກອນ</string>
+  <string name="morphe_change_start_page_entry_downloads">ໄຟລ໌ທີ່ດາວໂຫຼດ</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">ຕອນໄວ້ເບິ່ງພາຍຫຼັງ</string>
   <string name="morphe_change_start_page_entry_liked_music">ເພງທີ່ມັກ</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">ອາລົມ ແລະ ແນວເພງ</string>
+  <string name="morphe_change_start_page_entry_new_releases">ຜົນງານໃໝ່</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">ຜົນງານໃໝ່ (ອັນບັ້ມ)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">ຜົນງານໃໝ່ (ວິດີໂອ)</string>
+  <string name="morphe_change_start_page_entry_uploads">ໄຟລ໌ທີ່ອັບໂຫຼດ</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">ບັງຄັບໃຫ້ເປັນແນວຕັ້ງ</string>
   <string name="morphe_music_force_portrait_orientation_summary">ຮັກສາໃຫ້ແອັບຢູ່ໃນແນວຕັ້ງ ເມື່ອໝຸນອຸປະກອນ</string>
@@ -596,7 +609,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">ປຸ່ມການເຮັດວຽກແບບແກ້ວ</string>
   <string name="morphe_music_glass_action_buttons_summary">ສະແດງປຸ່ມການເຮັດວຽກຂອງເຄື່ອງຫຼິ້ນ, ເຊັ່ນ ຖືກໃຈ ແລະ ແຊຣ໌, ດ້ວຍຮູບແບບແກ້ວ ເພື່ອໃຫ້ສາມາດອ່ານໄດ້ຢ່າງຊັດເຈນຢູ່ເທິງຮູບພາບເຄື່ອນໄຫວ</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;ສະແດງວິດີໂອ Canvas ທີ່ສືບຕໍ່ວົນຊ້ຳເປັນພື້ນຫຼັງຂອງເຄື່ອງຫຼິ້ນ. ໃຊ້ໂທເຄັນ Spotify ຂອງທ່ານ, ເຊັ່ນດຽວກັນກັບເນື້ອເພງ Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;ຮູບພາບ Apple Music&lt;/b&gt;&lt;br&gt;ສະແດງຮູບພາບອັນບັ້ມເຄື່ອນໄຫວທັບເທິງຮູບພາບຂອງເຄື່ອງຫຼິ້ນ.&lt;br&gt;&lt;br&gt;&lt;b&gt;ວິດີໂອສັ້ນຂອງ Yandex Music&lt;/b&gt;&lt;br&gt;ສະແດງວິດີໂອສັ້ນທີ່ສືບຕໍ່ວົນຊ້ຳເປັນພື້ນຫຼັງຂອງເຄື່ອງຫຼິ້ນ. ບໍ່ຈຳເປັນຕ້ອງມີບັນຊີ, ແຕ່ Yandex Music ບໍ່ມີໃຫ້ບໍລິການໃນທຸກປະເທດ.&lt;br&gt;&lt;br&gt;&lt;b&gt;ຮູບພາບທີ່ມັກ&lt;/b&gt;&lt;br&gt;ຖ້າເປີດໃຊ້ງານຫຼາຍກວ່າໜຶ່ງຢ່າງ, ຮູບພາບທີ່ມັກຈະຖືກນຳໃຊ້ເມື່ອເພງນັ້ນມີຮູບພາບດັ່ງກ່າວ. ຮູບພາບເຄື່ອນໄຫວຈະບໍ່ຖືກສະແດງໃນຂະນະທີ່ເຄື່ອງຫຼິ້ນສະແດງວິດີໂອ.&lt;br&gt;&lt;br&gt;&lt;b&gt;ປຸ່ມການເຮັດວຽກແບບແກ້ວ&lt;/b&gt;&lt;br&gt;ວາດປຸ່ມການເຮັດວຽກຂອງເຄື່ອງຫຼິ້ນ, ເຊັ່ນ ຖືກໃຈ ແລະ ແຊຣ໌, ໃຫ້ເປັນຮູບຊົງແຄບຊູນແບບແກ້ວ. ໃຊ້ໄດ້ທັງແບບມີ ແລະ ບໍ່ມີຮູບພາບເຄື່ອນໄຫວ.&lt;br&gt;&lt;br&gt;&lt;b&gt;ຂໍ້ປະຕິເສດ&lt;/b&gt;&lt;br&gt;Spotify Canvas ໃຊ້ Spotify API ທີ່ບໍ່ເປັນທາງການດ້ວຍບັນຊີ Spotify ຂອງທ່ານ. ກະລຸນາໃຊ້ດ້ວຍຄວາມລະມັດລະວັງ.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">ເຄື່ອງຫຼິ້ນແບບເຕັມໜ້າຈໍ</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">ສະແດງງານສິລະປະແບບເຄື່ອນໄຫວທັງໝົດເປັນພື້ນຫຼັງຂອງເຄື່ອງຫຼິ້ນ, ແລະ ຊ່ອນປຸ່ມຄວບຄຸມເຄື່ອງຫຼິ້ນຫຼັງຈາກ 5 ວິນາທີ ຫຼື ເມື່ອແຕະທີ່ງານສິລະປະ</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">ຊ່ອນແຖບສະຖານະໃນເຄື່ອງຫຼິ້ນແບບເຕັມໜ້າຈໍ</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">ຊ່ອນແຖບສະຖານະໃນຂະນະທີ່ປຸ່ມຄວບຄຸມເຄື່ອງຫຼິ້ນຖືກຊ່ອນຢູ່</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;ສະແດງວິດີໂອ Canvas ທີ່ສະແດງຊ້ຳເປັນພື້ນຫຼັງຂອງເຄື່ອງຫຼິ້ນ. ໃຊ້ໂທເຄັນ Spotify ຂອງທ່ານ, ເຊັ່ນດຽວກັນກັບເນື້ອເພງຂອງ Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;ຮູບໜ້າປົກ Apple Music&lt;/b&gt;&lt;br&gt;ສະແດງຮູບໜ້າປົກອັລບັ້ມແບບເຄື່ອນໄຫວທັບເທິງຮູບໜ້າປົກຂອງເຄື່ອງຫຼິ້ນ.&lt;br&gt;&lt;br&gt;&lt;b&gt;ວິດີໂອສັ້ນຂອງ Yandex Music&lt;/b&gt;&lt;br&gt;ສະແດງວິດີໂອສັ້ນທີ່ສະແດງຊ້ຳເປັນພື້ນຫຼັງຂອງເຄື່ອງຫຼິ້ນ. ບໍ່ຈຳເປັນຕ້ອງມີບັນຊີ, ແຕ່ Yandex Music ບໍ່ມີໃຫ້ບໍລິການໃນທຸກປະເທດ.&lt;br&gt;&lt;br&gt;&lt;b&gt;ຮູບໜ້າປົກທີ່ມັກ&lt;/b&gt;&lt;br&gt;ຖ້າເປີດໃຊ້ງານຫຼາຍກວ່າໜຶ່ງ, ຮູບໜ້າປົກທີ່ມັກຈະຖືກນຳໃຊ້ເມື່ອເພງນັ້ນມີໃຫ້. ຮູບໜ້າປົກເຄື່ອນໄຫວຈະບໍ່ສະແດງໃນຂະນະທີ່ເຄື່ອງຫຼິ້ນກຳລັງສະແດງວິດີໂອ.&lt;br&gt;&lt;br&gt;&lt;b&gt;ເຄື່ອງຫຼິ້ນແບບເຕັມຈໍ&lt;/b&gt;&lt;br&gt;ສະແດງຮູບໜ້າປົກເຄື່ອນໄຫວຈາກທຸກແຫຼ່ງຂໍ້ມູນເປັນພື້ນຫຼັງຂອງເຄື່ອງຫຼິ້ນ. ປຸ່ມຄວບຄຸມເຄື່ອງຫຼິ້ນຈະຖືກເຊື່ອງຫຼັງຈາກ 5 ວິນາທີ, ຫຼື ເມື່ອແຕະທີ່ຮູບໜ້າປົກ, ແລະ ແຖບຈະສະແດງເພງ, ເນື້ອເພງສົດ ແລະ ຄວາມຄືບໜ້າ. ແຕະເພື່ອສະແດງປຸ່ມຄວບຄຸມອີກຄັ້ງ, ຫຼື ແຕະທີ່ເນື້ອເພງເພື່ອເປີດພວກມັນ.&lt;br&gt;&lt;br&gt;&lt;b&gt;ປຸ່ມການ діດຳເນີນການແບບແກ້ວ&lt;/b&gt;&lt;br&gt;ວາດປຸ່ມການດຳເນີນການຂອງເຄື່ອງຫຼິ້ນ, ເຊັ່ນ ຖືກໃຈ ແລະ ແບ່ງປັນ, ໃຫ້ເປັນຮູບຊົງແຄບຊູນແບບແກ້ວ. ໃຊ້ໄດ້ທັງແບບມີ ຫຼື ບໍ່ມີຮູບໜ້າປົກເຄື່ອນໄຫວ.&lt;br&gt;&lt;br&gt;&lt;b&gt;ຄຳປະຕິເສດຄວາມຮັບຜິດຊອບ&lt;/b&gt;&lt;br&gt;Spotify Canvas ໃຊ້ Spotify API ທີ່ບໍ່ເປັນທາງການກັບບັນຊີ Spotify ຂອງທ່ານ. ກະລຸນານຳໃຊ້ດ້ວຍຄວາມລະມັດລະວັງ.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">ເນື້ອເພງບໍ່ມີໃຫ້ໃຊ້ສຳລັບໄຟລ໌ຂອງອຸປະກອນນີ້.</string>
   <string name="morphe_music_lyrics_enabled_title">ໃຊ້ເນື້ອເພງຈາກບຸກຄົນທີສາມ</string>
@@ -917,11 +934,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">ເຮັດໃຫ້ພື້ນຫຼັງແບບໄດນາມິກເຄື່ອນໄຫວ</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">ເຄື່ອນໄຫວພື້ນຫຼັງໃນຂະນະທີ່ກຳລັງຫຼິ້ນ, ແລະ ໃຫ້ມັນເຕັ້ນຕາມຈັງຫວະເພງ ຖ້າ YouTube Music ໄດ້ຮັບອະນຸຍາດໃຫ້ໃຊ້ໄມໂຄຣໂຟນ. ປິດເພື່ອໃຊ້ພື້ນຫຼັງແບບນິ່ງ ເຊິ່ງຈະຊ່ວຍປະຢັດແບັດເຕີຣີຫຼາຍຂຶ້ນ</string>
   <string name="morphe_music_lyrics_panel_bg_title">ພື້ນຫຼັງຂອງເນື້ອເພງ</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">ກຳນົດຄ່າພື້ນຫຼັງເລີ່ມຕົ້ນ, ພື້ນຫຼັງແບບໄດນາມິກ, ປົກອັລບັ້ມ, ສີລ້ວນ, ຫຼື ຮູບພາບ</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">ກຳນົດຄ່າພື້ນຫຼັງເລີ່ມຕົ້ນ, ພື້ນຫຼັງແບບໄດນາມິກ, ປົກອັນບັ້ມ, ສີລ້ວນ, ຮູບພາບ, ຫຼື ງານສິລະປະແບບເຄື່ອນໄຫວ</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">ຮູບແບບພື້ນຫຼັງ</string>
   <string name="morphe_music_lyrics_panel_bg_default">ຄ່າເລີ່ມຕົ້ນ (ພື້ນຫຼັງຂອງແອັບ)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">ໄດນາມິກ</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">ງານສິລະປະແບບເຄື່ອນໄຫວ</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">ໃຊ້ພື້ນຫຼັງເລີ່ມຕົ້ນແບບທຳມະດາຂອງ YouTube Music ໂດຍບໍ່ມີພື້ນຫຼັງໄດນາມິກ ຫຼື ການຊ້ອນທັບທີ່ກຳນົດເອງ</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">ຫຼິ້ນງານສິລະປະແບບເຄື່ອນໄຫວຂອງເພງ, ຖ້າເປີດງານສິລະປະເຄື່ອນໄຫວ ແລະ ເພງນັ້ນມີງານສິລະປະ. ຖ້າບໍ່ດັ່ງນັ້ນ ຈະໃຊ້ພື້ນຫຼັງແບບໄດນາມິກ</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">ໃຊ້ຮູບໜ້າປົກຂອງອັນບັ້ມທີ່ກຳລັງຫຼິ້ນ ພ້ອມກັບການຊ້ອນທັບສີເຂັ້ມເພື່ອໃຫ້ອ່ານເນື້ອເພງໄດ້ງ່າຍ</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">ສີພື້ນຫຼັງ</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">ຮູບພາບກຳນົດເອງ</string>
@@ -951,6 +970,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_7">ສີດຳ</string>
   <string name="morphe_music_lyrics_duet_palette">ແກ້ໄຂສີຂອງການຮ້ອງປະສົມ</string>
   <string name="morphe_music_lyrics_duet_colors_title">ສີສຽງຮ້ອງແບບຮ້ອງຄູ່</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">ແຕະທີ່ຕົວຕົນເພື່ອປ່ຽນສີທີ່ຕັ້ງໄວ້ລ່ວງໜ້າ. ກົດຄ້າງໄວ້ເພື່ອຕັ້ງສີທີ່ກຳນົດເອງ</string>
   <string name="morphe_music_lyrics_preview_line_active">ແຖວເນື້ອເພງປັດຈຸບັນ</string>
   <string name="morphe_music_lyrics_preview_line_translation">ແຖວທີ່ຖືກແປ ຫຼື ແຖວສຳຮອງ</string>
   <string name="morphe_music_lyrics_preview_line_next">ແຖວເນື້ອເພງຕໍ່ໄປ</string>

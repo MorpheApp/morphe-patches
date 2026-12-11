@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Лентаны snap-скроллинг</string>
   <string name="morphe_snap_feed_scroll_summary_on">Ар бир сыргылоо кийинки же мурунку посттун башына жылдырат. Жай суроо кадимкидей скроллинг кылат</string>
   <string name="morphe_snap_feed_scroll_summary_off">Сыргылоо лентаны эркин скроллинг кылат</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Тегеректелген пост карталары</string>
+  <string name="morphe_feed_cards_summary_on">Лентадагы посттор айланасында боштук бар тегеректелген карталар катары көрсөтүлөт</string>
+  <string name="morphe_feed_cards_summary_off">Лентадагы посттор бөлүүчү сызыктары бар жалпак тизме катары көрсөтүлөт</string>
+  <string name="morphe_feed_cards_ai_hint">Лентадагы постторду бөлүүчү сызыктары бар жалпак тизменин ордуна өзүнчө тегеректелген карталарга айландыруу</string>
+  <string name="morphe_feed_cards_corner_title">Бурчтун тегеректиги</string>
+  <string name="morphe_feed_cards_corner_summary">Картанын бурчтары канчалык тегерек экени. 0 мааниси квадраттуу карталарды берет</string>
+  <string name="morphe_feed_cards_spacing_title">Карточкалардын аралыгы</string>
+  <string name="morphe_feed_cards_spacing_summary">Ар бир карточканын айланасындагы боштук</string>
+  <string name="morphe_feed_cards_stacked_title">Үстү-үстүнө коюлган карточкалар</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Башкы ленталарда алдыдагы посттор төмөнкү панелдин үстүнө жумшак көлөкөлүү карточкалар топтому сыяктуу топтолушат</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Алдыдагы посттор кадимки тизме сыяктуу жылдырат</string>
+  <string name="morphe_feed_cards_stack_count_title">Топтомдогу карточкалар</string>
+  <string name="morphe_feed_cards_stack_count_summary">Төмөнкү панелдин үстүнө канча алдыдагы пост топтолорушу керек</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Топтомду карартыруу</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Топтомдогу карточкалар фонго канчалык деңгээлде сиңери. 0 баскычы аны өчүрөт</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Стек бүлөңдүрүү</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Стектеги карталардын канчалыгы бүлөңдүрүлөт. 0 аны өчүрөт</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Жогорку сапаттагы аватарлар</string>
   <string name="morphe_high_quality_avatars_summary">Колдонуучунун аватарларын толук резолюцияда көрсөтөт</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Регулярдык туюнтма</string>
   <string name="morphe_keyword_filters_empty">Ачкыч сөз фильтрлери жок</string>
   <string name="morphe_keyword_filters_invalid">Жарамсыз регулярдык туюнтма: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit фильтрлери</string>
+  <string name="morphe_subreddit_filters_summary">Аты регулярдык туюнтмага дал келген subredditтерден лентадагы постторду жашыруу. Дал келтирүүдө регистр эске алынбайт. Посттор subredditтин өзүнүн ичинде жашырылбайт</string>
+  <string name="morphe_subreddit_filters_hint">Регулярдык туюнтма</string>
+  <string name="morphe_subreddit_filters_empty">Subreddit фильтрлери жок</string>
+  <string name="morphe_subreddit_filters_invalid">Жараксыз регулярдык туюнтма: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Лентадагы медиа файлдардын максималдуу бийиктиги</string>
   <string name="morphe_feed_media_max_height_summary">Лентадагы сүрөттөрдүн, видеолордун жана галереялардын максималдуу бийиктиги, алардын туурасынан эселеп көрсөтүлөт. Бийик медиа файлдар кесилген. 1.33 — Reddit\'тин стандарттык мааниси</string>

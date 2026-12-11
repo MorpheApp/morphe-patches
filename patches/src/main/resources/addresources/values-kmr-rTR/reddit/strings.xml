@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Skrêla feedê ya snap</string>
   <string name="morphe_snap_feed_scroll_summary_on">Her flick bi wekîyê diçe ser postê dê paşê an yê berê. Kishandinên hêdî wekî her carê diskrêlin</string>
   <string name="morphe_snap_feed_scroll_summary_off">Flick feedê bi azadî diskrêlin</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Kartên postên yuvarî</string>
+  <string name="morphe_feed_cards_summary_on">Postên feedê wekî kartên yuvarî bi qada li dora wan nîşan didin</string>
+  <string name="morphe_feed_cards_summary_off">Postên feedê wekî lîsteyek rast bi xetên dabeşker nîşan didin</string>
+  <string name="morphe_feed_cards_ai_hint">Postên feedê li şûma lîsteyek rast bi xetên dabeşker, veguhere kartên yuvarî yên cuda</string>
+  <string name="morphe_feed_cards_corner_title">Yuvariya qunceyan</string>
+  <string name="morphe_feed_cards_corner_summary">Qunceyên kartan çi qas yuvar in. 0 kartên çargoze dide</string>
+  <string name="morphe_feed_cards_spacing_title">Spacinga kartan</string>
+  <string name="morphe_feed_cards_spacing_summary">Boşa li derdora her kartekî</string>
+  <string name="morphe_feed_cards_stacked_title">Kartên sereke</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Li ser feedên malperê, postên bêyî ku hatine dîtin wekî desteyek kartan bi sîberên nerm li ser şirîta jêrîn dicivin</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Postên bêyî ku hatine dîtin wekî lîsteyek asayî dihatin xwendin</string>
+  <string name="morphe_feed_cards_stack_count_title">Kartên di desteyê de</string>
+  <string name="morphe_feed_cards_stack_count_summary">Çend postên bêyî ku hatine dîtin li ser şirîta jêrîn dicivin</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Tirkirina desteyê</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Kartên di desteyê de heta çi derejeyê di paseyê de winda dibin. 0 wê ragire</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Blurkirên stack</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Çend kart di stack de tên blurkirin. 0 wê ragire</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatarên bi kalîteya bilind</string>
   <string name="morphe_high_quality_avatars_summary">Avatarên bikaraneran bi rezolûsyona tam nîşan dide</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Îfadeya raguhestî</string>
   <string name="morphe_keyword_filters_empty">Tu fîltreyên peyvan tune ne</string>
   <string name="morphe_keyword_filters_invalid">Îfadeya raguhestî ne rast e: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Fîltreyên Subreddit</string>
+  <string name="morphe_subreddit_filters_summary">Postên feedê ji subredditên ku navê wan li gorî îfadeyeke raguhestî be veşêre. Gava lêgerîn tê kirin, cureyê tîpan nayê hesibandin. Post di nav subredditê xwe de nayên veşandin</string>
+  <string name="morphe_subreddit_filters_hint">Îfadeya raguhestî</string>
+  <string name="morphe_subreddit_filters_empty">Tu fîltreyên subreddit tune ne</string>
+  <string name="morphe_subreddit_filters_invalid">Îfadeya raguhestî ya şaş e: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Hêchtirîn bilindiya medyayên feedê</string>
   <string name="morphe_feed_media_max_height_summary">Bilindiya herî zêde ya wêneyan, vîdyoyan û galeriyan di feedê de, wekî herêkê yaleya wan. Medyaya بلندtir tê jêbirin. 1.33 defaultê Redditê ye</string>

@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">נגן תמיד את גרסת השיר.</string>
   <string name="morphe_music_auto_song_version_summary">מחליף סרטוני מוזיקה רשמיים בתור בשיר התואם. דורש שהגדרת האפליקציה \'אל תנגן סרטוני מוזיקה\' תהיה מופעלת. רצועות ללא התאמה מדויקת נשארות ללא שינוי.</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">הורד קליפי מוזיקה, פודקאסטים או שירים באמצעות אפליקציות הורדה של צד שלישי</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">השתמש במוריד חיצוני לתפריט ההורדות</string>
   <string name="morphe_external_downloader_menu_summary">אפשרות ההורדה בתפריטים תפתח את המוריד החיצוני שלך במקום</string>
@@ -144,6 +143,13 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_notification_channel">הורדת ייצואים</string>
   <string name="morphe_export_download_saved">ההורדה יוצאה ל-%s</string>
   <string name="morphe_export_download_failed">לא ניתן היה לייצא את ההורדה</string>
+  <string name="morphe_export_video_download_load_failed">לא ניתן היה לטעון את פורמטי ההורדה</string>
+  <string name="morphe_export_video_download_in_progress">כבר נמצא בהורדה</string>
+  <string name="morphe_export_video_download_started">מוריד</string>
+  <string name="morphe_export_video_download_progress">מוריד: %s%%</string>
+  <string name="morphe_export_video_download_canceled">ההורדה בוטלה</string>
+  <string name="morphe_export_video_download_failed">לא ניתן להוריד</string>
+  <string name="morphe_export_video_download_playlist_unsupported">לא ניתן לייצא אלבומים ופלייליסטים למסמכים. יש להוריד כל שיר בנפרד</string>
   <string name="morphe_export_download_all_flyout_title">ייצוא הכל למכשיר</string>
   <string name="morphe_export_download_all_started">מייצא את כל ההורדות</string>
   <string name="morphe_export_download_all_title">כל ההורדות</string>
@@ -390,8 +396,15 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">הסתר תפריט \'צפה בקרדיטים של השיר\'</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">גרפים</string>
+  <string name="morphe_change_start_page_entry_device_files">קבצי מכשיר</string>
+  <string name="morphe_change_start_page_entry_downloads">הורדות</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">פרקים לעתיד</string>
   <string name="morphe_change_start_page_entry_liked_music">מוזיקה שאהבתי</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">מצבי רוח וז\'אנרים</string>
+  <string name="morphe_change_start_page_entry_new_releases">הוצאות חדשות</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">הוצאות חדשות (אלבומים)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">הוצאות חדשות (סרטונים)</string>
+  <string name="morphe_change_start_page_entry_uploads">העלאות</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">אלץ כיוון לאורך</string>
   <string name="morphe_music_force_portrait_orientation_summary">שומר על כיוון האפליקציה לאורך כשהמכשיר מסובב</string>
@@ -614,7 +627,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">לחצני פעולה בסגנון זכוכית</string>
   <string name="morphe_music_glass_action_buttons_summary">מציג את לחצני הפעולה של הנגן, כגון \'אהב\' ושיתוף, בסגנון זכוכית, כך שהם יישארו קריאים על גבי עטיפות אנימציה</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;מציג את סרטון ה-Canvas הלולאתי כרקע של הנגן. משתמש באסימון ה-Spotify שלך, בדומה למילות השירים של Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;עטיפה של Apple Music&lt;/b&gt;&lt;br&gt;מציג את עטיפת האלבום המונפשת מעל עטיפת הנגן.&lt;br&gt;&lt;br&gt;&lt;b&gt;סרטוני וידאו של Yandex Music&lt;/b&gt;&lt;br&gt;מציג את סרטון הווידאו הלולאתי כרקע של הנגן. אין צורך בחשבון, אך Yandex Music אינו זמין בכל המדינות.&lt;br&gt;&lt;br&gt;&lt;b&gt;עטיפה מועדפת&lt;/b&gt;&lt;br&gt;אם יותר מאחד מופעל, העטיפה המועדפת תשמש כאשר השיר כולל אותה. עטיפה מונפשת לא תוצג כאשר הנגן מציג סרטון.&lt;br&gt;&lt;br&gt;&lt;b&gt;לחצני פעולה בסגנון זכוכית&lt;/b&gt;&lt;br&gt;מצייר את לחצני הפעולה של הנגן, כגון \'אהב\' ושיתוף, כקפסולות זכוכית. עובד עם או בלי עטיפה מונפשת.&lt;br&gt;&lt;br&gt;&lt;b&gt;הסרת אחריות&lt;/b&gt;&lt;br&gt;Spotify Canvas משתמש ב-API לא רשמי של Spotify עם חשבון ה-Spotify שלך. השתמש בו בזהירות.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">נגן במסך מלא</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">מציג את כל עטיפות האלבום המונפשות כרקע של הנגן, ומסתיר את בקרי הנגן לאחר 5 שניות או כאשר לוחצים על העטיפה</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">הסתרת שורת מצב בנגן במסך מלא</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">מסתיר את שורת המצב כאשר בקרי הנגן מוסתרים</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;מציג את סרטון ה-Canvas הלולאיתי כרקע של הנגן. משתמש באסימון ה-Spotify שלך, בדומה למילות השירים של Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;עטיפת Apple Music&lt;/b&gt;&lt;br&gt;מציג את עטיפת האלבום המונפשת מעל עטיפת הנגן.&lt;br&gt;&lt;br&gt;&lt;b&gt;סרטוני Yandex Music&lt;/b&gt;&lt;br&gt;מציג את סרטון הווידאו הלולאיתי כרקע של הנגן. אין צורך בחשבון, אך Yandex Music אינו זמין בכל המדינות.&lt;br&gt;&lt;br&gt;&lt;b&gt;עטיפה מועדפת&lt;/b&gt;&lt;br&gt;אם יותר מאפשרות אחת מופעלת, העטיפה המועדפת תשמש כאשר השיר כולל כזו. עטיפה מונפשת לא תוצג בזמן שהנגן מציג סרטון.&lt;br&gt;&lt;br&gt;&lt;b&gt;נגן במסך מלא&lt;/b&gt;&lt;br&gt;מציג את העטיפה המונפשת מכל המקורות כרקע של הנגן. בקרי הנגן מוסתרים לאחר 5 שניות, או כאשר לוחצים על העטיפה, וסרגל מציג את השיר, את מילות השירים בשידור חי ואת ההתקדמות. לחץ כדי להציג את הבקרים שוב, או לחץ על מילות השירים כדי לפתוח אותן.&lt;br&gt;&lt;br&gt;&lt;b&gt;כפתורי פעולה מזכוכית&lt;/b&gt;&lt;br&gt;מצייר את כפתורי הפעולה של הנגן, כגון \"לייק\" ושיתוף, כקפסולות מזכוכית. עובד עם או בלי עטיפה מונפשת.&lt;br&gt;&lt;br&gt;&lt;b&gt;הסרת אחריות&lt;/b&gt;&lt;br&gt;Spotify Canvas משתמש ב-API לא רשמי של Spotify עם חשבון ה-Spotify שלך. השתמש בו בזהירות.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">מילים אינן זמינות עבור קובץ מכשיר זה.</string>
   <string name="morphe_music_lyrics_enabled_title">השתמש במילות שירים של צד שלישי</string>
@@ -935,11 +952,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">הנפש רקע דינמי</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">הזז את הרקע בזמן הניגון, והפעל דופק בהתאם למוזיקה אם ל-YouTube Music יש הרשאת מיקרופון. כבה לצורך רקע סטטי שצורך פחות סוללה</string>
   <string name="morphe_music_lyrics_panel_bg_title">רקע למילים</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">הגדר רקע ברירת מחדל, רקע דינמי, עטיפת אלבום, צבע אחיד או תמונה</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">הגדר רקע ברירת מחדל, רקע דינמי, עטיפת אלבום, צבע אחיד, תמונה או יצירה אנימטיבית</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">סגנון רקע</string>
   <string name="morphe_music_lyrics_panel_bg_default">ברירת מחדל (רקע אפליקציה)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">דינמי</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">יצירה אנימטיבית</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">משתמש ברקע ברירת המחדל הפשוט של YouTube Music ללא רקע דינמי או שכבות מותאמות אישית</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">מפעיל את עבודת האמנות המונפשת של השיר, אם עבודת אמנות מונפשת מופעלת וקיימת כזו עבור השיר. אחרת, משתמש ברקע הדינמי</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">משתמש בעטיפת האלבום של הרצועה הפעילה עם שכבת קריאות כהה מאחורי המילים</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">צבע רקע</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">תמונה מותאמת אישית</string>
@@ -969,6 +988,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_7">שחור</string>
   <string name="morphe_music_lyrics_duet_palette">עריכת צבעי דואט</string>
   <string name="morphe_music_lyrics_duet_colors_title">צבעי שירה לדואט</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">הקישו על סוכן כדי להחליף צבעי הגדרה מראש. לחיצה ארוכה כדי להגדיר צבע מותאם אישית</string>
   <string name="morphe_music_lyrics_preview_line_active">שורת מילים נוכחית</string>
   <string name="morphe_music_lyrics_preview_line_translation">שורה מתורגמת או שורה משנית</string>
   <string name="morphe_music_lyrics_preview_line_next">שורת מילים הבאה</string>

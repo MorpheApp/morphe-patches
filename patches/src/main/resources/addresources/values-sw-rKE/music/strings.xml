@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">Cheza toleo la wimbo kila wakati</string>
   <string name="morphe_music_auto_song_version_summary">Inabadala video rasmi za muziki kwenye foleni na wimbo unaolingana. Inahitaji mpangilio wa programu \'Usicheze video za muziki\' kuwa wazi. Nyimbo zisizo na mlingano kamili huachwa kama zilivyo</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Pakua video za muziki, podkasti, au nyimbo kwa kutumia programu za kupakulia za upande wa tatu</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Tumia kipakuzi cha nje kwa menyu ya Pakua</string>
   <string name="morphe_external_downloader_menu_summary">Chaguo la Pakua la menyu litafungua kipakuzi chako cha nje badala yake</string>
@@ -144,6 +143,13 @@ Folda ya usadirishaji: %s"</string>
   <string name="morphe_export_download_notification_channel">Uhamishaji wa vipakuliwa</string>
   <string name="morphe_export_download_saved">Upakuaji umehamishwa kwenda %s</string>
   <string name="morphe_export_download_failed">Hakuwezekana kuhamisha upakuaji</string>
+  <string name="morphe_export_video_download_load_failed">Hakuweza kupakia miundo ya kupakua</string>
+  <string name="morphe_export_video_download_in_progress">Tayari inapakua</string>
+  <string name="morphe_export_video_download_started">Inapakua</string>
+  <string name="morphe_export_video_download_progress">Inapakua: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Upakuaji umeghairiwa</string>
+  <string name="morphe_export_video_download_failed">Hakuwezekana kupakua</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Albamu na orodha za nyimbo haziwezi kuhamishiwa kwenye nyaraka. Pakua kila wimbo badala yake</string>
   <string name="morphe_export_download_all_flyout_title">Hamisha vyote kwenye kifaa</string>
   <string name="morphe_export_download_all_started">Inasafirisha upakuaji wote</string>
   <string name="morphe_export_download_all_title">Upakuaji wote</string>
@@ -390,8 +396,15 @@ Kusitisha crossfade ili kutazama video ya muziki kunaweza kuacha baadhi ya video
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">Ficha menyu ya \'Angalia sifa za wimbo\'</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">Chati</string>
+  <string name="morphe_change_start_page_entry_device_files">Faili za kifaa</string>
+  <string name="morphe_change_start_page_entry_downloads">Pakua</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Vipindi vya baadaye</string>
   <string name="morphe_change_start_page_entry_liked_music">Muziki ulioipenda</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Hali na aina za muziki</string>
+  <string name="morphe_change_start_page_entry_new_releases">Matoleo mapya</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Matoleo mapya (albums)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">Matoleo mapya (video)</string>
+  <string name="morphe_change_start_page_entry_uploads">Pakia</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Lazimisha mwelekeo wa wima</string>
   <string name="morphe_music_force_portrait_orientation_summary">Huweka programu katika mwelekeo wa wima wakati kifaa kinapozungushwa</string>
@@ -614,7 +627,11 @@ Hifadhidata hii ina leseni chini ya ODC Open Database License (ODbL). Maingizo k
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Vifungo vya vitendo vya kioo</string>
   <string name="morphe_music_glass_action_buttons_summary">Huonyesha vifungo vya vitendo vya kidchezaji, kama vile kupenda na kushiriki, kwa mtindo wa kioo, ili vibaki vinasomeka juu ya sanaa inayocheza</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Huonyesha video ya Canvas inayojirudia kama mandhari ya kidchezaji. Hutumia tokeni yako ya Spotify, sawa na mashairi ya Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Sanaa ya Apple Music&lt;/b&gt;&lt;br&gt;Huonyesha sanaa ya albamu inayocheza juu ya sanaa ya kidchezaji.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vipande vya video vya Yandex Music&lt;/b&gt;&lt;br&gt;Huonyesha kipande cha video inayojirudia kama mandhari ya kidchezaji. Hakuna akaunti inayohitajika, lakini Yandex Music haipatikani katika nchi zote.&lt;br&gt;&lt;br&gt;&lt;b&gt;Sanaa inayopendelewa&lt;/b&gt;&lt;br&gt;Ikiwa zaidi ya moja imewashwa, sanaa inayopendelewa hutumiwa wakati wimbo unapokuwa nayo. Sanaa inayocheza haionyeshwi wakati kidchezaji kinapoonyesha video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vifungo vya vitendo vya kioo&lt;/b&gt;&lt;br&gt;Huchora vifungo vya vitendo vya kidchezaji, kama vile kupenda na kushiriki, kama kapsuli za kioo. Hufanya kazi ikiwa kuna sanaa inayocheza au hapana.&lt;br&gt;&lt;br&gt;&lt;b&gt;Kanusho&lt;/b&gt;&lt;br&gt;Spotify Canvas hutumia API isiyo rasmi ya Spotify kwa akaunti yako ya Spotify. Itumie kwa tahadhari.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">Kicheza muziki cha skrini nzima</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Inaonyesha sanaa zote zinazocheza kama mandhari ya kicheza muziki, na kuficha vidhibiti vya kicheza muziki baada ya sekunde 5 au pindi sanaa inapoguswa</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">Ficha bar ya hali katika kicheza muziki cha skrini nzima</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">Inaficha bar ya hali wakati vidhibiti vya kicheza muziki vikiwa vimefichwa</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Huonyesha video ya Canvas inayojirudia kama chanya ya kidola. Hutumia tokeni yako ya Spotify, sawa na mashairi ya Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Sanaa ya Apple Music&lt;/b&gt;&lt;br&gt;Huonyesha sanaa ya albamu inayocheza juu ya sanaa ya kidola.&lt;br&gt;&lt;br&gt;&lt;b&gt;Video fupi za Yandex Music&lt;/b&gt;&lt;br&gt;Huonyesha video fupi inayojirudia kama chanya ya kidola. Hakuna akaunti inayohitajika, lakini Yandex Music haipatikani katika nchi zote.&lt;br&gt;&lt;br&gt;&lt;b&gt;Sanaa inayopendelewa&lt;/b&gt;&lt;br&gt;Ikiwa zaidi ya moja imewashwa, sanaa inayopendelewa hutumiwa wakati wimbo unapokuwa nayo. Sanaa inayocheza haionyeshwi wakati kidola kinapoonyesha video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Kidola cha skrini nzima&lt;/b&gt;&lt;br&gt;Huonyesha sanaa inayocheza ya vyanzo vyote kama chanya ya kidola. Vidhibiti vya kidola hufichwa baada ya sekunde 5, au wakati sanaa inapoguswa, na baa huonyesha wimbo, mashairi ya moja kwa moja na maendeleo. Gusa ili kuonyesha vidhibiti tena, au gusa mashairi ili kuyafungua.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vitufe vya utendaji vya kioo&lt;/b&gt;&lt;br&gt;Huchora vitufe vya utendaji vya kidola, kama vile kupenda na kushiriki, kama kapsuli za kioo. Hufanya kazi ikiwa kuna sanaa inayocheza au bila.&lt;br&gt;&lt;br&gt;&lt;b&gt;Kanusho&lt;/b&gt;&lt;br&gt;Spotify Canvas hutumia API isiyo rasmi ya Spotify kwa akaunti yako ya Spotify. Itumie kwa tahadhari.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Mashairi hayapatikani kwa faili hili la kifaa.</string>
   <string name="morphe_music_lyrics_enabled_title">Tumia mashairi ya upande wa tatu</string>
@@ -935,11 +952,13 @@ Kuki zinazohitajika: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Ipe uhuishaji mandhari inayobadilika</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Sogeza mandhari wakati wa kucheza, na kuifanya itikise kulingana na muziki ikiwa YouTube Music ina ruhusa ya maikrofoni. Zima kwa ajili ya mandhari tuli inayotumia betri kidogo</string>
   <string name="morphe_music_lyrics_panel_bg_title">Chini ya mashairi</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">Sanifu mandhari ya kawaida, mandhari inayobadilika, jalada la albamu, rangi thabiti, au picha</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Sanifu mandhari ya asili, mandhari inayobadilika, jalada la albamu, rangi thabiti, picha, au sanaa inayocheza</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">Mtindo wa mandhari</string>
   <string name="morphe_music_lyrics_panel_bg_default">Chaguo-msingi (Mandhari ya programu)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">Kina</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Sanaa inayocheza</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">Hutumia mandhari ya chaguo-msingi ya kawaida ya YouTube Music bila mandhari inayobadilika au tabaka maalum</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Inacheza sanaa ya uhuishaji ya wimbo, ikiwa sanaa ya uhuishaji imewashwa na wimbo unayo. Vinginevyo hutumia mandhari ya kulingana</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Hutumia picha ya albamu ya wimbo unaocheza ikiwa na tabaka la giza la usomaji nyuma ya mashairi</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Rangi ya mandhari</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Picha maalum</string>
@@ -969,6 +988,7 @@ Kuki zinazohitajika: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_text_color_preset_7">Nyeusi</string>
   <string name="morphe_music_lyrics_duet_palette">Hariri rangi za dueti</string>
   <string name="morphe_music_lyrics_duet_colors_title">Rangi za sauti za waimbaji wa dueti</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Gusa wakala ili kubadilisha rangi zilizowekwa awali. Bonyeza kwa muda mrefu ili kuweka rangi ya kistaili</string>
   <string name="morphe_music_lyrics_preview_line_active">Mstari wa sasa wa mashairi</string>
   <string name="morphe_music_lyrics_preview_line_translation">Mstari uliotafsiriwa au wa pili</string>
   <string name="morphe_music_lyrics_preview_line_next">Mstari wa mashairi unaofuata</string>

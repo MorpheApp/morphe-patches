@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Pag-scroll sa snap feed</string>
   <string name="morphe_snap_feed_scroll_summary_on">Ang bawat flick ay dumudulas sa tuktok ng susunod o nakaraang post. Ang mabagal na drag ay nag-i-scroll gaya ng dati</string>
   <string name="morphe_snap_feed_scroll_summary_off">Ang mga flick ay nag-i-scroll sa feed nang malaya</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Rounded post cards</string>
+  <string name="morphe_feed_cards_summary_on">Ang mga post sa feed ay ipapakita bilang mga rounded card na may espasyo sa paligid nito</string>
+  <string name="morphe_feed_cards_summary_off">Ang mga post sa feed ay ipapakita bilang flat list na may mga divider line</string>
+  <string name="morphe_feed_cards_ai_hint">Gawing magkakahiwalay na rounded card ang mga post sa feed sa halip na isang flat list na may mga divider line</string>
+  <string name="morphe_feed_cards_corner_title">Kabilugan ng kanto</string>
+  <string name="morphe_feed_cards_corner_summary">Gaano kabilugan ang mga kanto ng card. Ang 0 ay magreresulta sa mga square card</string>
+  <string name="morphe_feed_cards_spacing_title">Espasyo ng card</string>
+  <string name="morphe_feed_cards_spacing_summary">Espasyo sa paligid ng bawat card</string>
+  <string name="morphe_feed_cards_stacked_title">Naka-stack na mga card</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Sa mga home feed, ang mga darating na post ay naiipon sa itaas ng bottom bar bilang isang deck ng mga card na may soft shadow</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Ang mga darating na post ay nag-i-scroll bilang isang normal na listahan</string>
+  <string name="morphe_feed_cards_stack_count_title">Mga card sa stack</string>
+  <string name="morphe_feed_cards_stack_count_summary">Ilang darating na post ang maiipon sa itaas ng bottom bar</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Pagpapadilim ng stack</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Gaano kalaki ang pag-fade ng mga card sa stack patungo sa background. Ginagawa itong off ng 0</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Stack blur</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Gaano karaming card sa stack ang naka-blur. Patayin ito sa pamamagitan ng 0</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Mataas na kalidad na mga avatar</string>
   <string name="morphe_high_quality_avatars_summary">Nagpapakita ng mga avatar ng user sa full resolution</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Regular expression</string>
   <string name="morphe_keyword_filters_empty">Walang mga filter ng keyword</string>
   <string name="morphe_keyword_filters_invalid">Hindi wastong regular expression: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Mga filter ng Subreddit</string>
+  <string name="morphe_subreddit_filters_summary">Itago ang mga post sa feed mula sa mga subreddit na may pangalang tumutugma sa isang regular expression. Binabalewala ng pagtutugma ang case. Ang mga post ay hindi itatago sa loob mismo ng subreddit</string>
+  <string name="morphe_subreddit_filters_hint">Regular expression</string>
+  <string name="morphe_subreddit_filters_empty">Walang mga filter ng subreddit</string>
+  <string name="morphe_subreddit_filters_invalid">Hindi wastong regular expression: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Pinakamataas na taas ng media sa feed</string>
   <string name="morphe_feed_media_max_height_summary">Pinakamataas na taas ng mga larawan, mga video, at mga gallery sa feed, bilang multiple ng kanilang lapad. Ang mas matataas na media ay pinuputol. 1.33 ang default ng Reddit</string>

@@ -144,7 +144,6 @@ Second \"item\" text"</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">حرکت دوضربه‌ای با دو انگشت برای ردکردن فصل‌ها را غیرفعال می‌کند؛ این حرکت ممکن است تصادفاً با یک انگشت فعال شود</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">دانلود موزیک‌ویدئوها، پادکست‌ها یا آهنگ‌ها با برنامه‌های دانلودکنندهٔ شخص ثالث</string>
   <string name="morphe_download_force_4k_summary">امکان دانلود با کیفیت 1440p و 4K را فراهم می‌کند، حتی اگر YouTube تشخیص دهد که این دستگاه قادر به پخش آن‌ها نیست</string>
   <string name="morphe_download_audio_language_title">زبان ترجیحی برای دانلود صدا</string>
   <string name="morphe_download_audio_language_summary">ویدیوهایی که ترک صوتی به این زبان ندارند، ترک پیش‌فرض را ذخیره می‌کنند</string>
@@ -152,6 +151,13 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_entry_default">ترک صوتی پیش‌فرض</string>
   <string name="morphe_download_quality_about_title">1080p در دسترس نیست</string>
   <string name="morphe_download_quality_about_summary">اگر دانلودهای داخل برنامه کیفیت 1080p را ارائه نمی‌کنند، گزینه \"Spoof device dimensions\" را در تنظیمات پیشرفته فعال کنید</string>
+  <string name="morphe_export_video_download_load_failed">بارگذاری فرمت‌های ویدیو امکان‌پذیر نبود</string>
+  <string name="morphe_export_video_download_in_progress">ویدیو در حال دانلود است</string>
+  <string name="morphe_export_video_download_started">در حال دانلود ویدیو</string>
+  <string name="morphe_export_video_download_playlist_unsupported">لیست‌های پخش را نمی‌توان به اسناد صادر کرد. در عوض هر ویدیو را به‌صورت جداگانه دانلود کنید</string>
+  <string name="morphe_export_video_download_progress">در حال دانلود ویدیو: %s%%</string>
+  <string name="morphe_export_video_download_canceled">دانلود لغو شد</string>
+  <string name="morphe_export_video_download_failed">دانلود ویدیو امکان‌پذیر نبود</string>
   <string name="morphe_export_download_failed">صادر کردن ویدیو امکان‌پذیر نبود</string>
   <string name="morphe_export_download_folder_title">صادرکردن ویدیوهای ذخیره‌شده</string>
   <string name="morphe_export_download_folder_summary">"ویدیوهای ذخیره شده در برنامه را با استفاده از منوی flyout دانلودهای درون‌برنامه‌ای به حافظه دستگاه خود صادر کنید. برای تغییر پوشه خروجی اینجا را بزنید
@@ -471,6 +477,10 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">غیرفعال‌کردن حرکت جست‌وجوی دقیق</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">حالت جست‌وجوی دقیقی را که هنگام کشیدن نوار جست‌وجو به بالا فعال می‌شود غیرفعال می‌کند</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">برای پیش‌نمایش، روی تصاویر بندانگشتی بکشید</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">برای پیش‌نمایش ویدیو و باز کردن آن در زمان انتخاب‌شده، تصویر بندانگشتی یک ویدیو در فید را لحظاتی نگه دارید و به طرفین بکشید. برای لغو، خارج از تصویر بندانگشتی به بالا یا پایین بکشید</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">برای لغو رها کنید</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">فعال‌کردن کشیدن برای جست‌وجو</string>
   <string name="morphe_slide_to_seek_summary">برای لغزاندن و جست‌وجو به جای پخش با سرعت ۲ برابر، ویدیو را فشار داده و نگه دارید</string>
@@ -1034,6 +1044,8 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_dearrow_titles_search_title">نتایج جستجو</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">برگه اشتراک‌ها</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">نمایش تصاویر بندانگشتی بدون تاری</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">همچنین تصاویری را که YouTube به عنوان محتوای حساس تار می‌کند جایگزین می‌کند تا تار نباشند</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">نمایش دکمهٔ DeArrow</string>
   <string name="morphe_dearrow_vote_button_summary">دکمه‌ای را به بالای پخش‌کننده ویدیو اضافه می‌کند تا بتوانید به عناوین و تصاویر بندانگشتی DeArrow رأی دهید یا موارد جدیدی را ارسال کنید</string>
@@ -1097,6 +1109,9 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">نمایش تعداد بازدید روی تصاویر کوچک</string>
   <string name="morphe_feed_view_count_summary">تعداد بازدید ویدیوهای فید در گوشه پایین سمت چپ تصاویر کوچک آن‌ها نمایش داده می‌شود، به جای زیر عنوان. برخی از ویدیوها، مانند آن‌ها در قفسه‌ها، ممکن است تعداد بازدید را نشان ندهند</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">نشان‌های شیشه‌ای روی پیش‌نمایش‌ها</string>
+  <string name="morphe_feed_glass_badges_summary">نشان‌های روی پیش‌نمایش ویدیوهای فید، مانند مدت‌زمان، تعداد بازدید، تعداد لایک و دکمه \"بعداً تماشا شود\"، به صورت شیشه مات نمایش داده می‌شوند. نیازمند اندروید ۱۲ یا نسخه‌های جدیدتر است</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">هیچ چیزی در صف نیست</string>
   <string name="morphe_local_queue_empty_hint">در هر ویدیویی از «پخش بعدی در صف» استفاده کنید</string>
@@ -1925,11 +1940,14 @@ Discovery تنها شناسه ویدیو را ارسال می‌کند و کوک
   <string name="morphe_change_start_page_entry_music">موسیقی</string>
   <string name="morphe_change_start_page_entry_news">اخبار</string>
   <string name="morphe_change_start_page_entry_notifications">اعلان‌ها</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">مرکز اعضای Premium</string>
+  <string name="morphe_change_start_page_entry_purchases">خریدها</string>
   <string name="morphe_change_start_page_entry_shopping">خرید</string>
   <string name="morphe_change_start_page_entry_sports">ورزش</string>
   <string name="morphe_change_start_page_entry_trending">محبوب‌ها</string>
   <string name="morphe_change_start_page_entry_virtual_reality">واقعیت مجازی</string>
   <string name="morphe_change_start_page_entry_your_clips">کلیپ‌های شما</string>
+  <string name="morphe_change_start_page_entry_your_videos">ویدیوهای شما</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">رفع پوشانده شدن نوارهای بالا توسط نوار وضعیت</string>
   <string name="morphe_fix_status_bar_layout_summary">چیدمان نوار وضعیت را یکپارچه نگه می‌دارد، بنابراین بر نوارهای بالایی پوشانده نمی‌شود و فضای خالی در بالای پخش‌کننده باقی نمی‌گذارد. اگر برنامه کرش کرد یا نوارهای بالایی به درستی نمایش داده نشدند، این گزینه را غیرفعال کنید</string>

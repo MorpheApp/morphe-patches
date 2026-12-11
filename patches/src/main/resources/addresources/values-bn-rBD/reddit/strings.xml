@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">স্ন্যাপ ফিড স্ক্রলিং</string>
   <string name="morphe_snap_feed_scroll_summary_on">প্রতিটি ফ্লিক পরবর্তী বা পূর্ববর্তী পোস্টের একদম উপরে চলে যায়। ধীরে ড্র্যাগ করলে স্বাভাবিকভাবেই স্ক্রল হবে</string>
   <string name="morphe_snap_feed_scroll_summary_off">ফ্লিক করলে ফিডটি অবাধে স্ক্রল হবে</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">রাউন্ডেড পোস্ট কার্ড</string>
+  <string name="morphe_feed_cards_summary_on">ফিড পোস্টগুলো চারপাশের ফাঁকা জায়গা সহ রাউন্ডেড কার্ড হিসেবে প্রদর্শিত হবে</string>
+  <string name="morphe_feed_cards_summary_off">ফিড পোস্টগুলো ডিভাইডার লাইন সহ একটি ফ্ল্যাট লিস্ট হিসেবে প্রদর্শিত হবে</string>
+  <string name="morphe_feed_cards_ai_hint">ডিভাইডার লাইন সহ ফ্ল্যাট লিস্টের পরিবর্তে ফিড পোস্টগুলোকে আলাদা আলাদা রাউন্ডেড কার্ডে রূপান্তর করুন</string>
+  <string name="morphe_feed_cards_corner_title">কোণের গোলত্ব</string>
+  <string name="morphe_feed_cards_corner_summary">কার্ডের কোণগুলো কতটা গোল হবে। 0 দিলে কার্ডগুলো চারকোণা হবে</string>
+  <string name="morphe_feed_cards_spacing_title">কার্ড স্পেসিং</string>
+  <string name="morphe_feed_cards_spacing_summary">প্রতিটি কার্ডের চারপাশের জায়গা</string>
+  <string name="morphe_feed_cards_stacked_title">স্তূপীকৃত কার্ড</string>
+  <string name="morphe_feed_cards_stacked_summary_on">হোম ফিডগুলিতে, আসন্ন পোস্টগুলি বটম বারের উপরে হালকা ছায়াযুক্ত কার্ডের ডেক হিসেবে জমা হয়</string>
+  <string name="morphe_feed_cards_stacked_summary_off">আসন্ন পোস্টগুলি একটি সাধারণ তালিকার মতো স্ক্রোল করে আসে</string>
+  <string name="morphe_feed_cards_stack_count_title">স্তূপের কার্ডসমূহ</string>
+  <string name="morphe_feed_cards_stack_count_summary">বটম বারের উপরে কতগুলি আসন্ন পোস্ট জমা হবে</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">স্ট্যাক ডিমিং</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">স্তূপের কার্ডগুলি ব্যাকগ্রাউন্ডে কতটা ফিকে হয়ে যাবে। ০ দিলে এটি বন্ধ হয়ে যায়</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">স্ট্যাক ব্লার</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">স্ট্যাকের কতগুলো কার্ড ব্লার হবে। 0 দিলে এটি বন্ধ হয়ে যাবে</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">উচ্চ মানের অবতার</string>
   <string name="morphe_high_quality_avatars_summary">ব্যবহারকারীর অবতারগুলো পূর্ণ রেজোলিউশনে দেখায়</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">রেগুলার এক্সপ্রেশন</string>
   <string name="morphe_keyword_filters_empty">কোনো কীওয়ার্ড ফিল্টার নেই</string>
   <string name="morphe_keyword_filters_invalid">অকার্যকর রেগুলার এক্সপ্রেশন: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit ফিল্টারস</string>
+  <string name="morphe_subreddit_filters_summary">একটি রেগুলার এক্সপ্রেশনের সাথে মিল আছে এমন নামের সাবরেডিট থেকে ফিড পোস্টগুলি হাইড করুন। মিল খোঁজার সময় কেস উপেক্ষা করা হয়। সাবরেডিটের ভেতরে পোস্টগুলো হাইড হবে না</string>
+  <string name="morphe_subreddit_filters_hint">রেগুলার এক্সপ্রেশন</string>
+  <string name="morphe_subreddit_filters_empty">কোনো সাবরেডিট ফিল্টার নেই</string>
+  <string name="morphe_subreddit_filters_invalid">অকার্যকর রেগুলার এক্সপ্রেশন: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">ফিড মিডিয়ার সর্বোচ্চ উচ্চতা</string>
   <string name="morphe_feed_media_max_height_summary">ফিডে ছবি, ভিডিও এবং গ্যালারির সর্বোচ্চ উচ্চতা, তাদের প্রস্থের গুণিতক হিসাবে। এর চেয়ে লম্বা মিডিয়া ক্রপ করা হয়। 1.33 হল Reddit-এর ডিফল্ট</string>

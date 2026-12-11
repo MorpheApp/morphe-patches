@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">ფიდის სწრაფი სქროლინგი</string>
   <string name="morphe_snap_feed_scroll_summary_on">თითის სწრაფი მოძრაობით გადასვლა ხდება მომდევნო ან წინა პოსტის დასაწყისზე. ნელი გადაწევა სქროლავს ჩვეულებრივად</string>
   <string name="morphe_snap_feed_scroll_summary_off">სწრაფი მოძრაობებით ფიდი თავისუფლად სქროლავს</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">მრგვალკუთხიანი პოსტბარათები</string>
+  <string name="morphe_feed_cards_summary_on">ფიდის პოსტები ჩანს როგორც მომრგვალებული ბარათები მათ გარშემო თავისუფალი სივრცით</string>
+  <string name="morphe_feed_cards_summary_off">ფიდის პოსტები ჩანს როგორც ჩვეულებრივი სია გამყოფი ხაზებით</string>
+  <string name="morphe_feed_cards_ai_hint">შეცვალეთ ფიდის პოსტები ცალკეულ მომრგვალებულ ბარათებად გამყოფი ხაზების მქონე სიის ნაცვლად</string>
+  <string name="morphe_feed_cards_corner_title">კუთხეების მომრგვალება</string>
+  <string name="morphe_feed_cards_corner_summary">რამდენად მომრგვალებულია ბარათის კუთხეები. 0 ნიშნავს კვადრატულ ბარათებს</string>
+  <string name="morphe_feed_cards_spacing_title">ბარათებს შორის დაცილება</string>
+  <string name="morphe_feed_cards_spacing_summary">სივრცე თითოეული ბარათის გარშემო</string>
+  <string name="morphe_feed_cards_stacked_title">გროვებული ბარათები</string>
+  <string name="morphe_feed_cards_stacked_summary_on">მთავარი ფიდების გვერდზე, მომავალი პოსტები გროვდება ქვედა პანელის ზემოთ, როგორც ბარათების დასტა რბილი ჩრდილებით</string>
+  <string name="morphe_feed_cards_stacked_summary_off">მომავალი პოსტები ჩანს როგორც ჩვეულებრივი სია</string>
+  <string name="morphe_feed_cards_stack_count_title">ბარათები დასტაში</string>
+  <string name="morphe_feed_cards_stack_count_summary">რამდენი მომავალი პოსტი დაგროვდეს ქვედა პანელის ზემოთ</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">დასტას გაფერმკრთალება</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">რამდენად გაფერმკრთალდეს დასტაში არსებული ბარათები ფონზე. 0 რთავს ამ ფუნქციას</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">სტეკის გაბლურება</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">რამდენ ბარათია გაბლურებული სტეკში. 0 რთავს მას</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">მაღალი ხარისხის ავატარები</string>
   <string name="morphe_high_quality_avatars_summary">აჩვენებს მომხმარებლის ავატარებს სრული რეზოლუციით</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">რეგულარული გამოსახულება</string>
   <string name="morphe_keyword_filters_empty">საკვანძო სიტყვების ფილტრები არ არსებობს</string>
   <string name="morphe_keyword_filters_invalid">არასწორი რეგულარული გამოსახულება: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit-ის ფილტრები</string>
+  <string name="morphe_subreddit_filters_summary">დამალეთ ფიდის პოსტები იმ subreddit-ებიდან, რომელთა სახელიც შეესაბამება რეგულარულ გამოსახულებას. შესაბამისობისას რეგისტრი არ ითვალისწინება. პოსტები არ იმალება თავად subreddit-ის შიგნით</string>
+  <string name="morphe_subreddit_filters_hint">რეგულარული გამოსახულება</string>
+  <string name="morphe_subreddit_filters_empty">Subreddit-ის ფილტრები არ არის</string>
+  <string name="morphe_subreddit_filters_invalid">არასწორი რეგულარული გამოსახულება: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">ფიდის მედიის მაქსიმალური სიმაღლე</string>
   <string name="morphe_feed_media_max_height_summary">სურათების, ვიდეოებისა და გალერეების მაქსიმალური სიმაღლე ფიდში, როგორც მათი სიგანის ჯერადი. უფრო მაღალი მედია იჭრება. 1.33 არის Reddit-ის ნაგულისხმევი მნიშვნელობა</string>

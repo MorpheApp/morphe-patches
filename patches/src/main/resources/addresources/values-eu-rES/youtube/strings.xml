@@ -144,7 +144,6 @@ Atzealdean erreproduzitzen ari den bitartean funtzionatzen jarraitzeko, YouTube-
   <string name="morphe_disable_chapter_skip_double_tap_summary">Kapituluak saltatzen dituen bi hatzeko bi-sakatze keinua desaktibatzen du, hatz bakarrarekin ustekabean aktibatu daitekeelako</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Deskargatu bideoak, podcast-ak edo abestiak hirugarrenen deskarga aplikazioekin</string>
   <string name="morphe_download_force_4k_summary">1440p eta 4K deskargak eskaintzen ditu, YouTube-ek gailu honek ez dituen erreproduzi ditzakeen erabaki badu ere</string>
   <string name="morphe_download_audio_language_title">Deskargatutako audio-hizkuntza hobetsitua</string>
   <string name="morphe_download_audio_language_summary">Hizkuntza honetako audio-trackik ez duten bideoak track lehenagoa gordesteko duten moduan gordestuko dute</string>
@@ -152,6 +151,13 @@ Atzealdean erreproduzitzen ari den bitartean funtzionatzen jarraitzeko, YouTube-
   <string name="morphe_download_audio_language_entry_default">Lehenagoako audio-tracka</string>
   <string name="morphe_download_quality_about_title">1080p ez dago eskuragarri</string>
   <string name="morphe_download_quality_about_summary">Aplikazio barruko deskargatzeek 1080p ez dute eskaintzen bada, aktibatu \'Gailuen dimentsioak imitatzea\' Aukerak aurreratuetan</string>
+  <string name="morphe_export_video_download_load_failed">Ezin izan da bideo-formatuak kargatu thanked</string>
+  <string name="morphe_export_video_download_in_progress">Bideoa deskargatzen dagoすでに</string>
+  <string name="morphe_export_video_download_started">Bideoa deskargatzen</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Playlista ezin da dokumentuetara esportatu. Deskargatu bideo bakoitza ordez</string>
+  <string name="morphe_export_video_download_progress">Bideoa deskargatzen: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Deskarga bertxe</string>
+  <string name="morphe_export_video_download_failed">Ezin izan da bideoa deskargatu</string>
   <string name="morphe_export_download_failed">Ezin izan da bideoa esportatu</string>
   <string name="morphe_export_download_folder_title">Esportatu gordetako bideoak</string>
   <string name="morphe_export_download_folder_summary">"Aplikazioan gordetako bideoak zure gailuaren biltegian esportatu aplikazioko deskargen flyout menuaren bidez. Sakatu hemen esportazio karpeta aldatzeko
@@ -471,6 +477,10 @@ Info: Agian ez da funtzionatuko zuzeneko emankizunetan"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Desaktibatu bilaketa zehatzaren keinua</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Bilatzailea gora tiratzean aktibatzen den bilaketa zehatz modua desaktibatzen du</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Miniaturak irasi aurbitzeko</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Huts egin feed bide bateko miniaturan eta arrasta aldu aldekarik aurbitzekan bideoa eta hautatutako unean irekitzeko. Miniaturatik kanpo gorratu edo behera slide egin bertak kanpelaiteko</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Askatu bertak kanpelaiteko</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Gaitu irristatzeko bilaketa</string>
   <string name="morphe_slide_to_seek_summary">Sakatu eta eutsi bideoan irristatzeko eta bilatzeko, 2x abiaduran erreproduzitu beharrean</string>
@@ -1034,6 +1044,8 @@ Bideoak bideo-ID hash-atutako prefixo labur baten bidez eskatzen dira, beraz, ze
   <string name="morphe_dearrow_titles_search_title">Bilaketa emaitzak</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Harpidetzak fitxa</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Erakutsi miniaturak bluratu gabiltzat</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">YouTubek edukizu sentikor gisa bluratzen dituen miniaturak ere ordezkatzen ditu, bluratu gabe agertzen diren moduan</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">Erakutsi DeArrow botoia</string>
   <string name="morphe_dearrow_vote_button_summary">Botoi bat gehitzen du bideo playback-aren goialdean DeArrow izenburu eta miniaturei botoa emateko, edo berriak bidaltzeko</string>
@@ -1097,6 +1109,9 @@ Aldaketen artean daude:
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Erakutsi ikustaldi kopurua miniaturetan</string>
   <string name="morphe_feed_view_count_summary">Feed-eko bideoen ikustaldi kopurua miniaturen behe-ezkerrean agertzen da, izenburuaren azpian agertu beharrean. Bideo batzuek, adibidez apalategietan daudenek, agian ez dute ikustaldi kopurua erakutsiko</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Miniaturen baskiluen badge beirameak</string>
+  <string name="morphe_feed_glass_badges_summary">Feed-eko bideoen miniaturen baskiluak, iraupena, ikusimenduen kopurua, gustukoen kopurua eta Gero ikusi botoia adibidez, beirame frosted glass efektuarekin marrazten dira. Android 12 bertsioa edo berriagoa behar du</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Ilaran ez dago ezer</string>
   <string name="morphe_local_queue_empty_hint">Erabili \'Hurrengo ilaran erreproduzitu\' edozein bideotan</string>
@@ -1926,11 +1941,14 @@ Mugaak:
   <string name="morphe_change_start_page_entry_music">Musika</string>
   <string name="morphe_change_start_page_entry_news">Albisteak</string>
   <string name="morphe_change_start_page_entry_notifications">Jakinarazpenak</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Kide Premiumen zentroa</string>
+  <string name="morphe_change_start_page_entry_purchases">Erosketak</string>
   <string name="morphe_change_start_page_entry_shopping">Erosketak</string>
   <string name="morphe_change_start_page_entry_sports">Kirolak</string>
   <string name="morphe_change_start_page_entry_trending">Joerak</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Errealitate birtuala</string>
   <string name="morphe_change_start_page_entry_your_clips">Zure klipak</string>
+  <string name="morphe_change_start_page_entry_your_videos">Zure bideoak</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Konpondu egoera-barrak goiko barrak estaltzea</string>
   <string name="morphe_fix_status_bar_layout_summary">Egoera-barraren diseinu koherentea mantentzen du, goiko barrak ez estaltzeko eta erreproduzigailuaren gainean hutsune bat ez uzteko. Desaktibatu aukera hau aplikazioak huts egiten badu edo goiko barrak gaizki agertzen badira</string>

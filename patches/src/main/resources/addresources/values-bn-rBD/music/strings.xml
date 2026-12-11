@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">সবসময় গানের সংস্করণটি চালান</string>
   <string name="morphe_music_auto_song_version_summary">কিউ-তে থাকা অফিসিয়াল মিউজিক ভিডিওগুলিকে মিল থাকা গান দিয়ে প্রতিস্থাপন করে। এর জন্য অ্যাপ সেটিংসে \'মিউজিক ভিডিও চালাবেন না\' অপশনটি চালু থাকা প্রয়োজন। সঠিক মিল নেই এমন ট্র্যাকগুলো অপরিবর্তিত থাকে</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">তৃতীয় পক্ষের ডাউনলোডার অ্যাপ দিয়ে মিউজিক ভিডিও, পডকাস্ট বা গান ডাউনলোড করুন</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">ডাউনলোড মেনুর জন্য বহিঃস্থ ডাউনলোডার ব্যবহার করুন</string>
   <string name="morphe_external_downloader_menu_summary">মেনুগুলোর ডাউনলোড অপশন আপনার বহিঃস্থ ডাউনলোডার খুলবে</string>
@@ -144,6 +143,13 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_notification_channel">ডাউনলোড এক্সপোর্ট</string>
   <string name="morphe_export_download_saved">ডাউনলোড %s-এ এক্সপোর্ট করা হয়েছে</string>
   <string name="morphe_export_download_failed">ডাউনলোডটি এক্সপোর্ট করা সম্ভব হয়নি</string>
+  <string name="morphe_export_video_download_load_failed">ডাউনলোড ফরম্যাটগুলো লোড করা যায়নি</string>
+  <string name="morphe_export_video_download_in_progress">ইতিমধ্যে ডাউনলোড হচ্ছে</string>
+  <string name="morphe_export_video_download_started">ডাউনলোড হচ্ছে</string>
+  <string name="morphe_export_video_download_progress">ডাউনলোড হচ্ছে: %s%%</string>
+  <string name="morphe_export_video_download_canceled">ডাউনলোড বাতিল করা হয়েছে</string>
+  <string name="morphe_export_video_download_failed">ডাউনলোড করা সম্ভব হয়নি</string>
+  <string name="morphe_export_video_download_playlist_unsupported">অ্যালবাম এবং প্লেলিস্ট ডকুমেন্ট হিসেবে এক্সপোর্ট করা সম্ভব নয়। পরিবর্তে প্রতিটি গান আলাদাভাবে ডাউনলোড করুন</string>
   <string name="morphe_export_download_all_flyout_title">সব ডিভাইসে এক্সপোর্ট করুন</string>
   <string name="morphe_export_download_all_started">সমস্ত ডাউনলোড এক্সপোর্ট করা হচ্ছে</string>
   <string name="morphe_export_download_all_title">সব ডাউনলোড</string>
@@ -390,8 +396,15 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">\'গানের ক্রেডিট দেখুন\' মেনু লুকান</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">চার্ট</string>
+  <string name="morphe_change_start_page_entry_device_files">ডিভাইস ফাইলস</string>
+  <string name="morphe_change_start_page_entry_downloads">ডাউনলোডস</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">পরে শোনার এপিসোড</string>
   <string name="morphe_change_start_page_entry_liked_music">পছন্দের মিউজিক</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">মুড এবং জনরা</string>
+  <string name="morphe_change_start_page_entry_new_releases">নতুন রিলিজ</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">নতুন রিলিজ (অ্যালবাম)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">নতুন রিলিজ (ভিডিও)</string>
+  <string name="morphe_change_start_page_entry_uploads">আপলোডস</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">পোর্ট্রেট ওরিয়েন্টেশন বাধ্যতামূলক করুন</string>
   <string name="morphe_music_force_portrait_orientation_summary">ডিভাইসটি ঘোরানো হলে অ্যাপটিকে পোর্ট্রেট ওরিয়েন্টেশনে রাখে</string>
@@ -614,7 +627,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">গ্লাস অ্যাকশন বোতাম</string>
   <string name="morphe_music_glass_action_buttons_summary">প্লেয়ারের অ্যাকশন বোতামগুলো যেমন লাইক এবং শেয়ার গ্লাস স্টাইলে দেখায়, যাতে অ্যানিমেটেড আর্টওয়ার্কের উপর সেগুলো পাঠযোগ্য থাকে</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;প্লেয়ার ব্যাকগ্রাউন্ড হিসেবে লুপিং ক্যানভাস ভিডিও দেখায়। এটি Spotify লিরিকসের মতো আপনার Spotify টোকেন ব্যবহার করে।&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;প্লেয়ার আর্টওয়ার্কের উপর অ্যানিমেটেড অ্যালবাম আর্টওয়ার্ক দেখায়।&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;প্লেয়ার ব্যাকগ্রাউন্ড হিসেবে লুপিং ভিডিও শট দেখায়। কোনো অ্যাকাউন্টের প্রয়োজন নেই, তবে Yandex Music সব দেশে উপলব্ধ নয়।&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferred artwork&lt;/b&gt;&lt;br&gt;একের অধিক সক্ষম করা থাকলে, গানের জন্য উপলব্ধ পছন্দের আর্টওয়ার্কটি ব্যবহৃত হয়। প্লেয়ার যখন ভিডিও দেখায় তখন অ্যানিমেটেড আর্টওয়ার্ক দেখানো হয় না।&lt;br&gt;&lt;br&gt;&lt;b&gt;Glass action buttons&lt;/b&gt;&lt;br&gt;প্লেয়ারের অ্যাকশন বোতামগুলো (যেমন লাইক এবং শেয়ার) গ্লাস ক্যাপসুল হিসেবে আঁকে। এটি অ্যানিমেটেড আর্টওয়ার্ক সহ বা ছাড়া কাজ করে।&lt;br&gt;&lt;br&gt;&lt;b&gt;Disclaimer&lt;/b&gt;&lt;br&gt;Spotify Canvas আপনার Spotify অ্যাকাউন্টের সাথে একটি আনঅফিসিয়াল Spotify API ব্যবহার করে। এটি সতর্কতার সাথে ব্যবহার করুন।</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">এই ডিভাইস ফাইলের জন্য লিরিক্স উপলব্ধ নেই।</string>
   <string name="morphe_music_lyrics_enabled_title">তৃতীয় পক্ষের লিরিক্স ব্যবহার করুন</string>
@@ -935,11 +947,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">ডাইনামিক ব্যাকগ্রাউন্ড অ্যানিমেট করুন</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">প্লে করার সময় ব্যাকগ্রাউন্ডটি মুভ করুন, এবং YouTube Music-এর মাইক্রোফোন পারমিশন থাকলে মিউজিকের সাথে এটিকে পালস করুন। ব্যাটারি কম খরচ করতে স্থির ব্যাকগ্রাউন্ডের জন্য এটি বন্ধ করুন</string>
   <string name="morphe_music_lyrics_panel_bg_title">লিরিক্স ব্যাকগ্রাউন্ড</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">ডিফল্ট ব্যাকগ্রাউন্ড, ডাইনামিক ব্যাকগ্রাউন্ড, অ্যালবাম কভার, সলিড কালার বা ফটো কনফিগার করুন</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">ডিফল্ট ব্যাকগ্রাউন্ড, ডায়নামিক ব্যাকগ্রাউন্ড, অ্যালবাম কভার, সলিড কালার, ফটো বা অ্যানিমেটেড আর্টওয়ার্ক কনফিগার করুন</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">ব্যাকগ্রাউন্ড স্টাইল</string>
   <string name="morphe_music_lyrics_panel_bg_default">ডিফল্ট (অ্যাপ ব্যাকগ্রাউন্ড)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">ডাইনামিক</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">অ্যানিমেটেড আর্টওয়ার্ক</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">ডাইনামিক ব্যাকগ্রাউন্ড বা কাস্টম ওভারলে ছাড়াই YouTube Music-এর সাধারণ ডিফল্ট ব্যাকগ্রাউন্ড ব্যবহার করে</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">যদি অ্যানিমেটেড আর্টওয়ার্ক চালু থাকে এবং গানের একটি থাকে, তবে এটি গানের অ্যানিমেটেড আর্টওয়ার্কটি প্লে করে। অন্যথায় ডায়নামিক ব্যাকগ্রাউন্ড ব্যবহার করে</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">লিরিকসের পেছনে একটি ডার্ক রিডাবিলিটি ওভারলে সহ সক্রিয় ট্র্যাকের অ্যালবাম আর্ট ব্যবহার করে</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">ব্যাকগ্রাউন্ড রং</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">কাস্টম ফটো</string>
@@ -969,6 +983,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_7">কালো</string>
   <string name="morphe_music_lyrics_duet_palette">ডুয়েট রঙ পরিবর্তন করুন</string>
   <string name="morphe_music_lyrics_duet_colors_title">ডুয়েট ভোকাল রঙ</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">প্রিসেট রঙ পরিবর্তন করতে একটি এজেন্টের উপর ট্যাপ করুন। কাস্টম রঙ সেট করতে লং-প্রেস করুন</string>
   <string name="morphe_music_lyrics_preview_line_active">বর্তমান গানের লাইন</string>
   <string name="morphe_music_lyrics_preview_line_translation">অনূদিত বা মাধ্যমিক লাইন</string>
   <string name="morphe_music_lyrics_preview_line_next">আসন্ন গানের লাইন</string>
