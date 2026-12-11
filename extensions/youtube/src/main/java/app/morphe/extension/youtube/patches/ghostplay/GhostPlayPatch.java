@@ -64,6 +64,7 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActi
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarViewModel;
 import app.morphe.extension.youtube.innertube.NextRequestOuterClass.ContinuationToken;
 import app.morphe.extension.youtube.innertube.NextRequestOuterClass.NextRequest;
+import app.morphe.extension.youtube.patches.DiscordRpcPatch;
 import app.morphe.extension.youtube.patches.LoadVideoPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
@@ -294,6 +295,7 @@ public final class GhostPlayPatch {
                 scheduleLocalHistoryRecording(currentId);
             }
         }
+        DiscordRpcPatch.onGhostModeChanged();
         refreshAllUi();
     }
 
@@ -342,6 +344,7 @@ public final class GhostPlayPatch {
             pendingGhostVideoId = null;
             pendingGhostUntilMs = 0L;
             unmarkCurrentVideo();
+            DiscordRpcPatch.onGhostModeChanged();
             refreshAllUi();
             Utils.showSnackbarShort(str("morphe_ghost_play_video_off_toast"));
         } else {
@@ -371,6 +374,7 @@ public final class GhostPlayPatch {
                 scheduleLocalHistoryRecording(currentId);
             }
         }
+        DiscordRpcPatch.onGhostModeChanged();
         refreshAllUi();
     }
 

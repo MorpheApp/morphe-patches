@@ -142,6 +142,14 @@ final class DiscordRpcManager {
         }
     }
 
+    void clearPresence() {
+        Utils.verifyOnMainThread();
+        if (track != null) {
+            track = null;
+            publish();
+        }
+    }
+
     void onSetPlaybackState(PlaybackState playbackState) {
         Utils.verifyOnMainThread();
         final int stateCode = playbackState.getState();
