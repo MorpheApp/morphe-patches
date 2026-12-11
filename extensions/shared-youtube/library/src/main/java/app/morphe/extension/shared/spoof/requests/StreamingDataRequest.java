@@ -168,15 +168,14 @@ public class StreamingDataRequest {
                     continue;
                 }
             } else if (client.supportsOAuth2 && client.requireLogin) {
-                // MicroG-RE gives out the token when the stream is fetched.
-                if (!GmsCoreSupportPatch.isRemoteAuthEnabled()) {
-                    // Without an access token, the client is skipped.
-                    // A connection error is not shown here, because the network may not be ready yet
-                    // when the app starts, and the fetch of a video gets the token again.
-                    authorization = OAuth2Requester.getAndUpdateAccessTokenIfNeeded(false);
-                    if (!Utils.isNotEmpty(authorization)) {
-                        continue;
-                    }
+                // Without an access token, the client is skipped.
+                // A connection error is not shown here, because the network may not be ready yet
+                // when the app starts, and the fetch of a video gets the token again.
+                authorization = GmsCoreSupportPatch.isRemoteAuthEnabled()
+                        ? YouTubeVRAccountTokenProvider.getAuthorization()
+                        : OAuth2Requester.getAndUpdateAccessTokenIfNeeded(false);
+                if (!Utils.isNotEmpty(authorization)) {
+                    continue;
                 }
             }
             VisitorIdRequester.getVisitorId(client, authorization);

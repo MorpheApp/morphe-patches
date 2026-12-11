@@ -224,8 +224,7 @@ public class GmsCoreSupportPatch {
     public static boolean isRemoteAuthSupported() {
         Boolean supported = REMOTE_AUTH_SUPPORTED;
         if (supported == null) {
-            Context context = Utils.getContext();
-            if (context == null) {
+            if (!Utils.isContextSet()) {
                 // Checked again once the context is available.
                 return false;
             }
@@ -233,7 +232,7 @@ public class GmsCoreSupportPatch {
             supported = false;
             if (!isPackageNameOriginal()) {
                 try {
-                    supported = context.getPackageManager().getActivityInfo(
+                    supported = Utils.getContext().getPackageManager().getActivityInfo(
                             new ComponentName(GMS_CORE_PACKAGE_NAME, GMS_CORE_REMOTE_AUTH_ACTIVITY_CLASS), 0
                     ).exported;
                 } catch (PackageManager.NameNotFoundException ex) {
@@ -252,7 +251,8 @@ public class GmsCoreSupportPatch {
     public static boolean isRemoteAuthEnabled() {
         Boolean enabled = REMOTE_AUTH_ENABLED;
         if (enabled == null) {
-            if (Utils.getContext() == null) {
+            if (!Utils.isContextSet()) {
+                Logger.printInfo(() -> "Cannot check isRemoteAuthEnabled, context is not set");
                 return false;
             }
 
