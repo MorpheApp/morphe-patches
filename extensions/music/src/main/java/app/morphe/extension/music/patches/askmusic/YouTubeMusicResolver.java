@@ -30,6 +30,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -158,25 +159,37 @@ public final class YouTubeMusicResolver {
     }
 
     public static List<String> searchLiveCandidates(String query, int maxResults) {
-        List<String> candidates = new ArrayList<>();
+        Set<String> candidates = new LinkedHashSet<>();
         try {
-            JSONObject request = new JSONObject()
-                    .put("query", query)
-                    .put("params", SONGS_FILTER);
-            JSONObject results = requestWebRemix(SEARCH_URL, request);
-            List<JSONObject> rows = new ArrayList<>();
-            collectRenderers(results, "musicResponsiveListItemRenderer", rows);
+            // 1. Unfiltered YTM search (catches Top Results, Music Videos & TV Theme Songs)
+            collectCandidatesFromRequest(new JSONObject().put("query", query), candidates, maxResults);
 
-            for (int i = 0; i < rows.size() && candidates.size() < maxResults; i++) {
-                String label = extractRowLabel(rows.get(i));
-                if (label != null && !label.isEmpty()) {
-                    candidates.add(label);
-                }
+            // 2. Songs-filtered YTM search to fill remaining slots with official audio tracks
+            if (candidates.size() < maxResults) {
+                collectCandidatesFromRequest(
+                        new JSONObject().put("query", query).put("params", SONGS_FILTER),
+                        candidates, maxResults);
             }
         } catch (Exception ex) {
             Logger.printDebug(() -> "Live candidate search skipped: " + ex.getMessage());
         }
-        return candidates;
+        return new ArrayList<>(candidates);
+    }
+
+    private static void collectCandidatesFromRequest(JSONObject request, Set<String> out, int maxResults) {
+        try {
+            JSONObject results = requestWebRemix(SEARCH_URL, request);
+            List<JSONObject> rows = new ArrayList<>();
+            collectRenderers(results, "musicResponsiveListItemRenderer", rows);
+
+            for (int i = 0; i < rows.size() && out.size() < maxResults; i++) {
+                String label = extractRowLabel(rows.get(i));
+                if (label != null && !label.isEmpty()) {
+                    out.add(label);
+                }
+            }
+        } catch (Exception ignored) {
+        }
     }
 
     private static String fetchText(String url) {
@@ -267,23 +280,49 @@ public final class YouTubeMusicResolver {
         return resolvedCount;
     }
 
+    private static boolean prefersUnfilteredSearch(String query) {
+        String q = query.toLowerCase(Locale.US);
+        return q.contains("theme") || q.contains("teledrama") || q.contains("ost")
+                || q.contains("video") || q.contains("live") || q.contains("cover")
+                || q.contains("mashup") || q.contains("unplugged") || q.contains("remix");
+    }
+
     @Nullable
     public static String searchSongVideoId(String query) {
         try {
-            JSONObject request = new JSONObject()
-                    .put("query", query)
-                    .put("params", SONGS_FILTER);
+            if (prefersUnfilteredSearch(query)) {
+                String unfilteredId = queryFirstVideoId(new JSONObject().put("query", query));
+                if (unfilteredId != null) return unfilteredId;
+                return queryFirstVideoId(new JSONObject().put("query", query).put("params", SONGS_FILTER));
+            }
+
+            String songId = queryFirstVideoId(new JSONObject().put("query", query).put("params", SONGS_FILTER));
+            if (songId != null) return songId;
+
+            // Fallback to unfiltered search (videos/top results) when Songs filter returns nothing
+            return queryFirstVideoId(new JSONObject().put("query", query));
+        } catch (Exception ex) {
+            Logger.printDebug(() -> "Track search failed for: " + query + " -> " + ex.getMessage());
+            return null;
+        }
+    }
+
+    @Nullable
+    private static String queryFirstVideoId(JSONObject request) {
+        try {
             JSONObject results = requestWebRemix(SEARCH_URL, request);
             List<JSONObject> rows = new ArrayList<>();
             collectRenderers(results, "musicResponsiveListItemRenderer", rows);
             if (rows.isEmpty()) return null;
 
-            List<JSONObject> found = new ArrayList<>();
-            collectRenderers(rows.get(0), "playlistItemData", found);
-            String id = found.isEmpty() ? "" : found.get(0).optString("videoId", "");
-            return id.isEmpty() ? null : id;
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Track search failed for: " + query + " -> " + ex.getMessage());
+            for (int i = 0; i < Math.min(3, rows.size()); i++) {
+                List<JSONObject> found = new ArrayList<>();
+                collectRenderers(rows.get(i), "playlistItemData", found);
+                String id = found.isEmpty() ? "" : found.get(0).optString("videoId", "");
+                if (!id.isEmpty()) return id;
+            }
+            return null;
+        } catch (Exception ignored) {
             return null;
         }
     }
