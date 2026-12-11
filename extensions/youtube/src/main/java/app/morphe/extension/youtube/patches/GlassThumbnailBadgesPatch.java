@@ -33,6 +33,7 @@ import android.view.WindowManager;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.annotation.ChecksSdkIntAtLeast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
@@ -78,6 +79,7 @@ import app.morphe.extension.youtube.settings.Settings;
 @SuppressWarnings("unused")
 public final class GlassThumbnailBadgesPatch {
 
+    @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
     public static final boolean ENABLED = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
             && isPatchIncluded() && Settings.FEED_GLASS_BADGES.get();
 
