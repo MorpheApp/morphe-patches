@@ -3,7 +3,7 @@
  * https://github.com/MorpheApp/morphe-patches/pull/523
  * https://github.com/MorpheApp/morphe-patches/pull/4455
  * https://github.com/MorpheApp/morphe-patches/pull/5145
- * https://github.com/MorpheApp/morphe-patches/pull/63481
+ * https://github.com/MorpheApp/morphe-patches/pull/3481
  * https://github.com/MorpheApp/morphe-patches/pull/6189
  *
  * Original hard forked code:
@@ -253,12 +253,6 @@ fun gmsCoreSupportPatch(
         }
 
         // Remote auth support.
-        GoogleAuthUtilTokenBinderConstructorFingerprint.method.addInstruction(
-            1,
-            "invoke-static/range { p1 .. p4 }, $EXTENSION_REMOTE_AUTH_CLASS->" +
-                    "onAccessTokenRequestStart(Landroid/accounts/Account;Ljava/lang/String;Landroid/os/Bundle;Landroid/content/Context;)V"
-        )
-
         AccountIdentityConstructorFingerprint.let {
             it.method.apply {
                 val match = it.instructionMatches.last()

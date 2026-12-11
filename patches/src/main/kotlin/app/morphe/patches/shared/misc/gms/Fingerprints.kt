@@ -107,29 +107,6 @@ internal object GnpRegistrationTargetSuspendFingerprint : Fingerprint(
     )
 )
 
-/**
- * Inner class of Play Services Auth library (com.google.android.gms:play-services-auth).
- * See: https://github.com/jaredrummler/snet-decompiled/blob/b79d4edce3e3bfa92cdfa9c780d803ffa0b4fd08/decompiled/com/google/android/gms/auth/GoogleAuthUtilLight.java#L109-L137.
- */
-private object GoogleAuthUtilTokenBinderFingerprint : Fingerprint(
-    parameters = listOf("Landroid/os/IBinder;"),
-    strings = listOf("tokenDetails")
-)
-
-internal object GoogleAuthUtilTokenBinderConstructorFingerprint : Fingerprint(
-    classFingerprint = GoogleAuthUtilTokenBinderFingerprint,
-    name = "<init>",
-    parameters = listOf(
-        "Landroid/accounts/Account;",
-        "Ljava/lang/String;",
-        "Landroid/os/Bundle;",
-        "Landroid/content/Context;",
-        "L",
-        "J",
-        "J"
-    )
-)
-
 internal object GooglePlayUtilityFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     returnType = "I",

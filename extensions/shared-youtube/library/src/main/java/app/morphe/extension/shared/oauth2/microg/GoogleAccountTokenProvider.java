@@ -9,95 +9,138 @@ package app.morphe.extension.shared.oauth2.microg;
 
 import android.accounts.Account;
 import android.accounts.AccountManager;
-import android.content.Context;
+import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
+import android.util.Base64;
 import android.util.Patterns;
 
-import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 
-import java.util.Objects;
+import java.io.IOException;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.GmsCoreSupportPatch;
 
+/**
+ * Gets access tokens of other Google apps from MicroG-RE, for the account that is signed in to this app.
+ */
 @SuppressWarnings("unused")
-public class GoogleAccountTokenProvider {
-    protected static final boolean REMOTE_AUTH_ENABLED = GmsCoreSupportPatch.isRemoteAuthEnabled();
-    protected static final String ACCOUNT_TYPE = GmsCoreSupportPatch.getGmsCoreVendorGroupId();
-    protected static final String YOUTUBE_SCOPE = "https://www.googleapis.com/auth/youtube";
-    protected static final String OAUTH2_SCOPE = "oauth2:" + YOUTUBE_SCOPE;
+public final class GoogleAccountTokenProvider {
+    private static final String ACCOUNT_TYPE = GmsCoreSupportPatch.getGmsCoreVendorGroupId();
+    private static final String OAUTH2_SCOPE = "oauth2:https://www.googleapis.com/auth/youtube";
 
     /**
-     * Account recently used to update the access token.
+     * Options of the MicroG-RE account authenticator to get a token for another app.
+     * https://github.com/MorpheApp/MicroG-RE/blob/cbc2b074c55f439a7e877ed8b841c4114b04a529/play-services-core/src/main/java/org/microg/gms/auth/loginservice/AccountAuthenticator.java#L115-L116
      */
-    private static Account account = null;
-    /**
-     * Account manager for MicroG-RE.
-     * If a user opens MicroG-RE and adds an account, the account manager should be updated.
-     */
-    public static AccountManager accountManager = null;
-    /**
-     * Number of accounts registered in MicroG-RE.
-     */
-    public static int accountNum = 0;
-    /**
-     * Bundle recently used to update the access token.
-     */
-    private static Bundle options = null;
+    private static final String KEY_OVERRIDE_PACKAGE = "overridePackage";
+    private static final String KEY_OVERRIDE_CERTIFICATE = "overrideCertificate";
 
     /**
-     * Email of the currently active account.
+     * Email of the last active account that is not incognito.
      */
-    @NonNull
-    public static String accountName = "";
+    @Nullable
+    private static volatile String activeAccountName;
+
+    /**
+     * If the MicroG-RE consent dialog was shown since the app started.
+     */
+    private static final AtomicBoolean consentShown = new AtomicBoolean();
+
+    private GoogleAccountTokenProvider() {
+    }
 
     /**
      * Injection point.
      * <p>
-     * Called whenever the access token for YouTube or YouTube Music is updated.
+     * Called when the app creates the identity of the active account,
+     * on a cold start and when the account is switched.
+     *
+     * @param accountName Email of the account, or 'INCOGNITO_ACCOUNT_NAME' in incognito mode.
      */
-    public static synchronized void onAccessTokenRequestStart(Account newAccount, String scope, Bundle newOptions, Context context) {
-        if (REMOTE_AUTH_ENABLED && newAccount != null && newOptions != null && scope != null && scope.contains(YOUTUBE_SCOPE)) {
-            if (!Objects.equals(account, newAccount) && !Objects.equals(options, newOptions)) {
-                Logger.printDebug(() -> "New access token request, email: " + maskEmail(newAccount.name));
-                Utils.runOnMainThread(() -> onAccessTokenRequestStart(newAccount));
+    public static void setAccountName(String accountName) {
+        // The incognito account name is not an email and is not a MicroG-RE account.
+        if (Patterns.EMAIL_ADDRESS.matcher(accountName).matches() && !accountName.equals(activeAccountName)) {
+            activeAccountName = accountName;
+            Logger.printDebug(() -> "Account name updated: " + maskEmail(accountName));
+        }
+    }
+
+    static Bundle createOptions(String packageName, String certificate) {
+        Bundle options = new Bundle();
+        options.putString(KEY_OVERRIDE_PACKAGE, packageName);
+        options.putByteArray(KEY_OVERRIDE_CERTIFICATE, Base64.decode(certificate, Base64.DEFAULT));
+        return options;
+    }
+
+    /**
+     * Gets a token from MicroG-RE, which caches it and renews it before it expires.
+     * If the user has not allowed the token yet, shows the MicroG-RE consent dialog once per app start.
+     * Must be called off the main thread.
+     *
+     * @return The authorization header value, or null if no account is signed in,
+     *         the user has not allowed the token, or the request failed.
+     */
+    @Nullable
+    static String getAuthorization(Bundle options) {
+        Utils.verifyOffMainThread();
+
+        String accountName = activeAccountName;
+        if (accountName == null) {
+            Logger.printDebug(() -> "No signed in account");
+            return null;
+        }
+
+        try {
+            // Without an activity, AccountManager returns the consent dialog intent instead of starting it.
+            Bundle result = AccountManager.get(Utils.getContext()).getAuthToken(
+                    new Account(accountName, ACCOUNT_TYPE), OAUTH2_SCOPE, options,
+                    null, null, null
+            ).getResult();
+            String token = result.getString(AccountManager.KEY_AUTHTOKEN);
+            if (token != null && !token.isEmpty()) {
+                return "Bearer " + token;
             }
-            account = newAccount;
-            accountManager = AccountManager.get(context);
-            accountNum = accountManager.getAccounts().length;
-            options = newOptions;
+
+            Intent consentIntent = result.getParcelable(AccountManager.KEY_INTENT);
+            if (consentIntent != null) {
+                showConsentDialog(consentIntent, accountName);
+            } else {
+                Logger.printDebug(() -> "No access token for " + maskEmail(accountName));
+            }
+        } catch (IOException ex) {
+            // Network is not available.
+            Logger.printInfo(() -> "Could not get access token", ex);
+        } catch (Exception ex) {
+            Logger.printException(() -> "getAuthorization failure", ex);
         }
+        return null;
     }
 
-    private static void onAccessTokenRequestStart(Account newAccount) {
-        // YouTubeAccountTokenProvider.fetchAuthToken(newAccount);
-        YouTubeVRAccountTokenProvider.fetchAuthToken(newAccount);
+    private static void showConsentDialog(Intent intent, String accountName) {
+        if (!consentShown.compareAndSet(false, true)) {
+            Logger.printDebug(() -> "Access is not allowed for " + maskEmail(accountName));
+            return;
+        }
+
+        Logger.printDebug(() -> "Asking to allow access for " + maskEmail(accountName));
+        Utils.runOnMainThread(() -> {
+            Activity activity = Utils.getActivity();
+            if (activity == null) {
+                consentShown.set(false);
+                return;
+            }
+            activity.startActivity(intent);
+        });
     }
 
     /**
-     * Injection point.
-     * <p>
-     * {@link onAccessTokenRequestStart(Account, String, Bundle, Context)} is called not only during a cold start
-     * but also when the account switcher dialog shows.
-     * Set the email address of the currently active account in the field.
-     * <p>
-     * @param newAccountName Current account email (morphe@example.com).
-     *                       In Incognito mode, this value is always 'INCOGNITO_ACCOUNT_NAME'.
+     * morphe@example.com -> mor**e@example.com
      */
-    public static synchronized void setAccountName(@NonNull String newAccountName) {
-        // Since 'new Account("INCOGNITO_ACCOUNT_NAME", ACCOUNT_TYPE);' is an invalid account, the email format must be validated.
-        if (Patterns.EMAIL_ADDRESS.matcher(newAccountName).matches() && !accountName.equals(newAccountName)) {
-            accountName = newAccountName;
-
-            Logger.printDebug(() -> "Account name updated: " + maskEmail(newAccountName));
-        }
-    }
-
-    /**
-     * morphe@example.com -> m****e@example.com.
-     */
-    public static String maskEmail(String s) {
-        return s.replaceAll("(?<=.{3}).(?=[^@]+@)", "*");
+    private static String maskEmail(String email) {
+        return email.replaceAll("(?<=.{3}).(?=[^@]+@)", "*");
     }
 }

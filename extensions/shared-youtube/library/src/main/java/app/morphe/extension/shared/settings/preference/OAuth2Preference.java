@@ -155,7 +155,9 @@ public abstract class OAuth2Preference extends Preference implements Preference.
     }
 
     protected void updateUI(boolean currentlySignedIn) {
-        final boolean isSettingEnabled = isSettingEnabled();
+        // With 'Sign in to Google apps', MicroG-RE gives out the token instead.
+        final boolean remoteAuthEnabled = GmsCoreSupportPatch.isRemoteAuthEnabled();
+        final boolean isSettingEnabled = !remoteAuthEnabled && isSettingEnabled();
         setEnabled(isSettingEnabled);
 
         String summaryKey;
@@ -163,10 +165,10 @@ public abstract class OAuth2Preference extends Preference implements Preference.
             summaryKey = currentlySignedIn
                     ? "morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in"
                     : "morphe_spoof_video_streams_sign_in_android_vr_about_summary";
+        } else if (remoteAuthEnabled) {
+            summaryKey = "morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote";
         } else {
-            summaryKey = GmsCoreSupportPatch.isRemoteAuthEnabled()
-                    ? "morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote"
-                    : "morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic";
+            summaryKey = "morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic";
         }
         setSummary(str(summaryKey));
     }

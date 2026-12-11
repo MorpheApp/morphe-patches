@@ -168,9 +168,7 @@ public class StreamingDataRequest {
                     continue;
                 }
             } else if (client.supportsOAuth2 && client.requireLogin) {
-                // When using remote authentication, access tokens are updated in the background by MicroG-RE
-                // so pre-warming is not required.
-                // Prepare only if remote authentication is not used.
+                // MicroG-RE gives out the token when the stream is fetched.
                 if (!GmsCoreSupportPatch.isRemoteAuthEnabled()) {
                     // Without an access token, the client is skipped.
                     // A connection error is not shown here, because the network may not be ready yet
@@ -753,7 +751,7 @@ public class StreamingDataRequest {
             // ANDROID_VR (ANDROID_XR).
             else if (clientType.supportsOAuth2 && clientType.requireLogin) {
                 String oauth2Authorization = GmsCoreSupportPatch.isRemoteAuthEnabled()
-                        ? YouTubeVRAccountTokenProvider.getAccessToken()
+                        ? YouTubeVRAccountTokenProvider.getAuthorization()
                         : OAuth2Requester.getAndUpdateAccessTokenIfNeeded(true);
                 if (Utils.isNotEmpty(oauth2Authorization)) {
                     requestAuthorization = oauth2Authorization;

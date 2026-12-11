@@ -15,7 +15,6 @@ import android.content.Context;
 import android.util.AttributeSet;
 
 import app.morphe.extension.music.settings.Settings;
-import app.morphe.extension.shared.patches.GmsCoreSupportPatch;
 import app.morphe.extension.shared.settings.preference.OAuth2Preference;
 
 @SuppressWarnings("unused")
@@ -40,10 +39,7 @@ public final class SpoofVideoStreamsSignInPreference extends OAuth2Preference {
 
     @Override
     protected boolean isSettingEnabled() {
-        // TODO: Integrate with 'OAuth2Preference'
-        // return SpoofVideoStreamsPatch.isSpoofingEnabled() && SpoofVideoStreamsPatch.getPreferredClient().supportsOAuth2 && !GmsCoreSupportPatch.isRemoteAuthEnabled();
         return Settings.SPOOF_VIDEO_STREAMS.get() &&
-                Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get().supportsOAuth2 &&
-                !GmsCoreSupportPatch.isRemoteAuthEnabled();
+                Settings.SPOOF_VIDEO_STREAMS_CLIENT_TYPE.get().supportsOAuth2;
     }
 }

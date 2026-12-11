@@ -17,11 +17,13 @@ import app.morphe.extension.shared.patches.GmsCoreSupportPatch;
 @SuppressWarnings({"deprecation", "unused"})
 public class GmsCoreRemoteAuthSwitchPreference extends BooleanSettingPreference {
 
-    // GmsCore support is not included, or the MicroG-RE is outdated.
-    private static final boolean unAvailable = !GmsCoreSupportPatch.isRemoteAuthSupported();
+    /**
+     * The installed GmsCore is not MicroG-RE, or is too old.
+     */
+    private static final boolean UNAVAILABLE = !GmsCoreSupportPatch.isRemoteAuthSupported();
 
     {
-        if (unAvailable) {
+        if (UNAVAILABLE) {
             // Show why remote auth is not available.
             String summary = str("morphe_gms_core_remote_auth_not_available");
             super.setSummary(summary);
@@ -32,19 +34,22 @@ public class GmsCoreRemoteAuthSwitchPreference extends BooleanSettingPreference 
     public GmsCoreRemoteAuthSwitchPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
         super(context, attrs, defStyleAttr, defStyleRes);
     }
+
     public GmsCoreRemoteAuthSwitchPreference(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
     }
+
     public GmsCoreRemoteAuthSwitchPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
     }
+
     public GmsCoreRemoteAuthSwitchPreference(Context context) {
         super(context);
     }
 
     @Override
     public void setEnabled(boolean enabled) {
-        if (unAvailable) {
+        if (UNAVAILABLE) {
             return;
         }
 
@@ -53,11 +58,10 @@ public class GmsCoreRemoteAuthSwitchPreference extends BooleanSettingPreference 
 
     @Override
     public void setSummary(CharSequence summary) {
-        if (unAvailable) {
+        if (UNAVAILABLE) {
             return;
         }
 
         super.setSummary(summary);
     }
 }
-

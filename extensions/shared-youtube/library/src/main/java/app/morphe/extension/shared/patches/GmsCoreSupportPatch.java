@@ -22,10 +22,10 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.app.SearchManager;
 import android.content.ActivityNotFoundException;
+import android.content.ComponentName;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
-import android.content.pm.ActivityInfo;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.pm.Signature;
@@ -160,14 +160,14 @@ public class GmsCoreSupportPatch {
 
     /**
      * Whether 'Sign in to Google apps' is enabled.
-     * Field is initialized after the app has launched, as the context may be null.
+     * Set once the context is available.
      */
     @Nullable
     private static volatile Boolean REMOTE_AUTH_ENABLED;
 
     /**
-     * Whether {@link GMS_CORE_REMOTE_AUTH_ACTIVITY_CLASS} is accessible.
-     * Field is initialized after the app has launched, as the context may be null.
+     * Whether {@link #GMS_CORE_REMOTE_AUTH_ACTIVITY_CLASS} is exported.
+     * Set once the context is available.
      */
     @Nullable
     private static volatile Boolean REMOTE_AUTH_SUPPORTED;
@@ -218,37 +218,49 @@ public class GmsCoreSupportPatch {
                 || originalPackageName.equals(Utils.getContext().getPackageName());
     }
 
+    /**
+     * @return If the installed GmsCore can give out tokens of other Google apps.
+     */
     public static boolean isRemoteAuthSupported() {
-        if (REMOTE_AUTH_SUPPORTED == null) {
-            REMOTE_AUTH_SUPPORTED = false;
+        Boolean supported = REMOTE_AUTH_SUPPORTED;
+        if (supported == null) {
             Context context = Utils.getContext();
-            if (!isPackageNameOriginal() && context != null) {
+            if (context == null) {
+                // Checked again once the context is available.
+                return false;
+            }
+
+            supported = false;
+            if (!isPackageNameOriginal()) {
                 try {
-                    ActivityInfo[] activityInfos = context.getPackageManager()
-                            .getPackageInfo(GMS_CORE_PACKAGE_NAME, PackageManager.GET_ACTIVITIES)
-                            .activities;
-                    if (activityInfos != null) {
-                        for (ActivityInfo activityInfo : activityInfos) {
-                            if (GMS_CORE_REMOTE_AUTH_ACTIVITY_CLASS.equals(activityInfo.name)) {
-                                REMOTE_AUTH_SUPPORTED = activityInfo.exported;
-                                break;
-                            }
-                        }
-                    }
-                } catch (Exception ex) {
-                    Logger.printDebug(() -> "GmsCore was not found", ex);
+                    supported = context.getPackageManager().getActivityInfo(
+                            new ComponentName(GMS_CORE_PACKAGE_NAME, GMS_CORE_REMOTE_AUTH_ACTIVITY_CLASS), 0
+                    ).exported;
+                } catch (PackageManager.NameNotFoundException ex) {
+                    Logger.printDebug(() -> "GmsCore remote auth activity not found", ex);
                 }
             }
+            REMOTE_AUTH_SUPPORTED = supported;
         }
 
-        return Boolean.TRUE.equals(REMOTE_AUTH_SUPPORTED);
+        return supported;
     }
 
+    /**
+     * @return If 'Sign in to Google apps' is enabled and supported by the installed GmsCore.
+     */
     public static boolean isRemoteAuthEnabled() {
-        if (REMOTE_AUTH_ENABLED == null) {
-            REMOTE_AUTH_ENABLED = isRemoteAuthSupported() && GMS_CORE_REMOTE_AUTH.get();
+        Boolean enabled = REMOTE_AUTH_ENABLED;
+        if (enabled == null) {
+            if (Utils.getContext() == null) {
+                return false;
+            }
+
+            enabled = GMS_CORE_REMOTE_AUTH.get() && isRemoteAuthSupported();
+            REMOTE_AUTH_ENABLED = enabled;
         }
-        return Boolean.TRUE.equals(REMOTE_AUTH_ENABLED);
+
+        return enabled;
     }
 
     private static void open(Activity context, String queryOrLink) {
