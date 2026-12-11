@@ -168,14 +168,17 @@ public class StreamingDataRequest {
                     continue;
                 }
             } else if (client.supportsOAuth2 && client.requireLogin) {
-                // Without an access token, the client is skipped.
-                // A connection error is not shown here, because the network may not be ready yet
-                // when the app starts, and the fetch of a video gets the token again.
-                authorization = GmsCoreSupportPatch.isRemoteAuthEnabled()
-                        ? YouTubeVRAccountTokenProvider.getAccessToken()
-                        : OAuth2Requester.getAndUpdateAccessTokenIfNeeded(false);
-                if (!Utils.isNotEmpty(authorization)) {
-                    continue;
+                // When using remote authentication, access tokens are updated in the background by MicroG-RE
+                // so pre-warming is not required.
+                // Prepare only if remote authentication is not used.
+                if (!GmsCoreSupportPatch.isRemoteAuthEnabled()) {
+                    // Without an access token, the client is skipped.
+                    // A connection error is not shown here, because the network may not be ready yet
+                    // when the app starts, and the fetch of a video gets the token again.
+                    authorization = OAuth2Requester.getAndUpdateAccessTokenIfNeeded(false);
+                    if (!Utils.isNotEmpty(authorization)) {
+                        continue;
+                    }
                 }
             }
             VisitorIdRequester.getVisitorId(client, authorization);
