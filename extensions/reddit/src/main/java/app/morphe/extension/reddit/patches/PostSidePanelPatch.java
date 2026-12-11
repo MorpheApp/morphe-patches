@@ -262,18 +262,29 @@ public final class PostSidePanelPatch {
     }
 
     /**
+     * @return View of a panel or bottom sheet that is still shown, or null if none is.
+     */
+    @Nullable
+    private static View getShownPanelView() {
+        synchronized (panelViews) {
+            // The views of closed screens can remain until they are garbage collected.
+            for (View view : panelViews.keySet()) {
+                if (view.isAttachedToWindow()) {
+                    return view;
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
      * @return Presentation of a panel or bottom sheet that is still shown, or full screen if none is.
      */
     private static Presentation getShownPanelPresentation() {
         synchronized (panelViews) {
-            // The views of closed screens can remain until they are garbage collected.
-            for (Map.Entry<View, Presentation> entry : panelViews.entrySet()) {
-                if (entry.getKey().isAttachedToWindow()) {
-                    return entry.getValue();
-                }
-            }
+            View view = getShownPanelView();
+            return view == null ? Presentation.FULL_SCREEN : panelViews.get(view);
         }
-        return Presentation.FULL_SCREEN;
     }
 
     /**
@@ -304,6 +315,9 @@ public final class PostSidePanelPatch {
 
     /**
      * Injection point.
+     * <p>
+     * A screen pushed as the main screen opens behind a panel or bottom sheet,
+     * so a post panel or bottom sheet is closed first.
      *
      * @return If the screen is pushed as the main screen. False while the profile panel is shown,
      *         so the screen opens on top of it.
@@ -311,15 +325,26 @@ public final class PostSidePanelPatch {
     public static boolean pushAsMainScreen(boolean main) {
         if (!main) return false;
         try {
-            WeakReference<View> panelViewRef = profilePanelView;
-            if (panelViewRef == null) {
-                return true;
+            View profileView = profilePanelView == null ? null : profilePanelView.get();
+            if (profileView != null && profileView.isAttachedToWindow()) {
+                return false;
             }
-            View panelView = panelViewRef.get();
-            return panelView == null || !panelView.isAttachedToWindow();
+
+            View postView = getShownPanelView();
+            if (postView != null) {
+                closeTopScreen(postView.getContext());
+            }
         } catch (Exception ex) {
             Logger.printException(() -> "pushAsMainScreen failure", ex);
-            return true;
+        }
+        return true;
+    }
+
+    @SuppressWarnings("deprecation")
+    static void closeTopScreen(Context context) {
+        Activity activity = RedditActivityHook.unwrapActivity(context);
+        if (activity != null) {
+            activity.onBackPressed();
         }
     }
 

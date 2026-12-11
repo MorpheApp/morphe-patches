@@ -163,12 +163,6 @@ internal object ScreenPushFingerprint : Fingerprint(
     ),
     filters = listOf(
         methodCall(
-            opcode = Opcode.INVOKE_VIRTUAL,
-            definingClass = "Lcom/reddit/screen/BaseScreen;",
-            parameters = listOf(),
-            returnType = "L"
-        ),
-        methodCall(
             opcode = Opcode.INVOKE_INTERFACE,
             parameters = listOf("L", "L", "Z"),
             returnType = "V"
