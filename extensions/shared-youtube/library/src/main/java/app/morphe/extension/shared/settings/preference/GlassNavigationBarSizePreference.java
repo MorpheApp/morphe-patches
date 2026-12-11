@@ -254,6 +254,7 @@ public abstract class GlassNavigationBarSizePreference extends SeekBarsPreviewPr
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final TextPaint labelPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
         private final RectF rect = new RectF();
+        private final RectF labelRect = new RectF();
 
         /**
          * The least room between the ends of the capsule and the edges of the screen.
@@ -374,22 +375,32 @@ public abstract class GlassNavigationBarSizePreference extends SeekBarsPreviewPr
             final int selectedButton = Math.min(selected, buttons - 1);
             final int selectedSlot = Math.min(selectedButton, shownButtons - 1);
             final float inset = Dim.dp4 * scale;
+            final float contentTop = top + (capsuleHeight - contentHeight * scale) / 2;
+            final float labelBaseline = contentTop + contentHeight * scale;
+            final float labelSize = labelPaint.getTextSize();
+            labelPaint.setTextSize(labelSize * scale);
             if (indicatorShown) {
                 final float selectedLeft = left + buttonWidth * selectedSlot;
                 paint.setColor(dark ? 0x26FFFFFF : 0x14000000);
                 rect.set(selectedLeft + inset, top + inset, selectedLeft + buttonWidth - inset, bottom - inset);
                 final float indicatorRadius = GlassCapsuleDrawable.getIndicatorRadius(
                         capsuleHeight * cornerRadiusFraction, capsuleHeight - 2 * inset);
+                if (showLabels && selectedButton < labels.size()) {
+                    final float center = selectedLeft + buttonWidth / 2;
+                    final float labelWidth = labelPaint.measureText(TextUtils.ellipsize(labels.get(selectedButton),
+                            labelPaint, buttonWidth - 2 * inset, TextUtils.TruncateAt.END).toString());
+                    labelRect.set(center - labelWidth / 2, labelBaseline - labelPaint.descent() + labelPaint.ascent(),
+                            center + labelWidth / 2, labelBaseline);
+                    GlassCapsuleDrawable.fitIndicatorToLabel(rect, indicatorRadius, labelRect, inset,
+                            capsule.left, capsule.right);
+                }
                 canvas.drawRoundRect(rect, indicatorRadius, indicatorRadius, paint);
             }
 
             // The icon and the label of each button, in the middle of the capsule.
             // Buttons without a recorded icon, such as before the bar was shown, get a placeholder.
             final float iconSize = ICON_SIZE * scale;
-            final float contentTop = top + (capsuleHeight - contentHeight * scale) / 2;
             labelPaint.setColor(foreground);
-            final float labelSize = labelPaint.getTextSize();
-            labelPaint.setTextSize(labelSize * scale);
             paint.setColor(foreground);
             paint.setStyle(Paint.Style.STROKE);
             paint.setStrokeWidth(Math.max(1, Dim.dp2 * scale));
@@ -411,7 +422,7 @@ public abstract class GlassNavigationBarSizePreference extends SeekBarsPreviewPr
                     // The app cuts the labels that are longer than the button.
                     canvas.drawText(TextUtils.ellipsize(labels.get(button), labelPaint, buttonWidth - 2 * inset,
                                     TextUtils.TruncateAt.END).toString(),
-                            center, contentTop + contentHeight * scale - labelPaint.descent(), labelPaint);
+                            center, labelBaseline - labelPaint.descent(), labelPaint);
                 }
             }
             paint.setStyle(Paint.Style.FILL);

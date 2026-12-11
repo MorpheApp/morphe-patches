@@ -15,6 +15,7 @@ import android.animation.ValueAnimator;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Rect;
+import android.graphics.RenderNode;
 import android.graphics.drawable.BitmapDrawable;
 import android.transition.TransitionValues;
 import android.transition.Visibility;
@@ -25,6 +26,7 @@ import android.view.animation.AccelerateInterpolator;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.PopupWindow;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
@@ -178,7 +180,13 @@ public final class ForceAnimationsPatch {
 
             try {
                 Bitmap snapshot = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888);
-                view.draw(new Canvas(snapshot));
+                // A bitmap is drawn without hardware acceleration, which cannot draw a render node, such as
+                // the system blur behind a glass menu on Android 12 and 13. The render nodes are left out.
+                view.draw(new Canvas(snapshot) {
+                    @Override
+                    public void drawRenderNode(@NonNull RenderNode renderNode) {
+                    }
+                });
                 transitionValues.values.put(SNAPSHOT, snapshot);
                 transitionValues.values.put(BOUNDS,
                         new Rect(view.getLeft(), view.getTop(), view.getRight(), view.getBottom()));

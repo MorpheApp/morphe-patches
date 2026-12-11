@@ -91,7 +91,7 @@ internal fun hookCommunityCaptionMenu() {
     availability.method.addInstructions(
         availabilityMatches[1].index + 1,
         """
-            invoke-static/range { v$provideRegister .. v$provideRegister }, $EXTENSION_CLASS->bindWatchEntry($EXTENSION_WATCH_ENTRY_INTERFACE)V
+            invoke-static { v$provideRegister }, $EXTENSION_CLASS->bindWatchEntry($EXTENSION_WATCH_ENTRY_INTERFACE)V
             return-void
         """
     )

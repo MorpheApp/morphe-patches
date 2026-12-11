@@ -12,6 +12,7 @@ package app.morphe.extension.music.patches.lyrics.ui;
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.res.Configuration;
 import android.graphics.Rect;
 import android.os.SystemClock;
 import android.view.View;
@@ -24,9 +25,11 @@ import androidx.annotation.Nullable;
 import java.lang.ref.WeakReference;
 import java.text.Normalizer;
 
+import app.morphe.extension.assistant.LyricsEmbeddingBridge.Category;
 import app.morphe.extension.music.patches.lyrics.LyricsButtonPatch;
 import app.morphe.extension.music.patches.lyrics.LyricsManager;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsTuningConfig;
+import app.morphe.extension.music.patches.lyrics.model.LyricsEmbeddingIndex;
 import app.morphe.extension.music.patches.lyrics.model.LyricsFilterDefaults;
 import app.morphe.extension.music.patches.lyrics.session.LockScreenLyrics;
 import app.morphe.extension.music.patches.lyrics.session.MiniplayerLyrics;
@@ -151,9 +154,45 @@ public final class LyricsPanelInstaller {
             }
             if (Settings.LYRICS_SOURCE.key.equals(key)
                     || Settings.LYRICS_SPLIT_BACKGROUND.key.equals(key)
-                    || LyricsFilterDefaults.LYRICS_CUSTOM_REGEX.key.equals(key)
+                    || LyricsFilterDefaults.LYRICS_EMBEDDING_REMOVE_THRESHOLD.key.equals(key)
+                    || LyricsFilterDefaults.LYRICS_EMBEDDING_MARGIN.key.equals(key)
+                    || LyricsFilterDefaults.LYRICS_EMBEDDING_MAX_REMOVE_RATIO.key.equals(key)
+                    || LyricsFilterDefaults.LYRICS_EMBEDDING_CREDIT_THRESHOLD.key.equals(key)
+                    || LyricsFilterDefaults.LYRICS_EMBEDDING_DECORATION_THRESHOLD.key.equals(key)
+                    || LyricsFilterDefaults.LYRICS_EMBEDDING_EXCLUDE_THRESHOLD.key.equals(key)
+                    || LyricsFilterDefaults.LYRICS_EMBEDDING_DRY_RUN.key.equals(key)
+                    || LyricsFilterDefaults.LYRICS_EMBEDDING_BASELINE_SIGMAS.key.equals(key)
+                    || LyricsFilterDefaults.LYRICS_EMBEDDING_BASELINE_MIN_SAMPLES.key.equals(key)
+                    || LyricsFilterDefaults.LYRICS_EMBEDDING_MIN_LEXICAL_OVERLAP.key.equals(key)
+                    || LyricsFilterDefaults.LYRICS_EMBEDDING_MIDDLE_LEXICAL_BONUS.key.equals(key)) {
+                LyricsManager.getInstance().reloadAfterSettingsChange();
+                return;
+            }
+            if (LyricsFilterDefaults.LYRICS_CUSTOM_REGEX.key.equals(key)
                     || LyricsFilterDefaults.LYRICS_TEXT_FILTER.key.equals(key)
-                    || LyricsFilterDefaults.LYRICS_CREDIT_LINE_REGEX.key.equals(key)) {
+                    || LyricsFilterDefaults.LYRICS_CREDIT_LINE_REGEX.key.equals(key)
+                    || Settings.LYRICS_WORD_CLOUD_PROPER_NOUNS.key.equals(key)
+                    || Settings.LYRICS_WORD_CLOUD_STOPWORDS.key.equals(key)) {
+                // Rebuild the seed index from the edited dialogs off the main thread so a URL
+                // can be fetched; only seeds that changed are embedded, the rest come from disk.
+                final Context appContext = Utils.getContext();
+                LyricsEmbeddingIndex.reset();
+                Utils.runOnBackgroundThread(() -> LyricsEmbeddingIndex.ensure(
+                        appContext,
+                        () -> LyricsManager.getInstance().reloadAfterSettingsChange(),
+                        Category.values()));
+                return;
+            }
+            if (LyricsFilterDefaults.LYRICS_EMBEDDING_FILTER.key.equals(key)) {
+                // The index is built only while the filter is on; build it off the main thread
+                // so a dialog URL can be fetched, then reload so the first lyrics get cleaned.
+                if (LyricsFilterDefaults.LYRICS_EMBEDDING_FILTER.get()) {
+                    final Context appContext = Utils.getContext();
+                    Utils.runOnBackgroundThread(() -> LyricsEmbeddingIndex.prepare(appContext,
+                            () -> LyricsManager.getInstance().reloadAfterSettingsChange()));
+                } else {
+                    LyricsEmbeddingIndex.reset();
+                }
                 LyricsManager.getInstance().reloadAfterSettingsChange();
                 return;
             }
@@ -210,7 +249,9 @@ public final class LyricsPanelInstaller {
             if (panelView == null) {
                 return;
             }
-            if (Settings.LYRICS_SHOW_COPY_BUTTON.key.equals(key)
+            if (LyricsDuetColors.isSettingKey(key)) {
+                panelView.applyDuetColorSettings();
+            } else if (Settings.LYRICS_SHOW_COPY_BUTTON.key.equals(key)
                     || Settings.LYRICS_SHOW_TRANSLATE_BUTTON.key.equals(key)
                     || Settings.LYRICS_SHOW_ROMANIZE_BUTTON.key.equals(key)
                     || Settings.LYRICS_SHOW_REFRESH_BUTTON.key.equals(key)) {
@@ -233,9 +274,8 @@ public final class LyricsPanelInstaller {
                     || Settings.LYRICS_FULLSCREEN_TEXT_COLOR_SLOT.key.equals(key)
                     || Settings.LYRICS_FULLSCREEN_CUSTOM_TEXT_COLOR.key.equals(key)) {
                 panelView.applyFullscreenTextColorSetting();
-            } else if (LyricsDuetColors.isSettingKey(key)) {
-                panelView.applyDuetColorSettings();
             } else if (Settings.LYRICS_TEXT_SIZE.key.equals(key)
+                    || Settings.LYRICS_FULLSCREEN_TEXT_SIZE.key.equals(key)
                     || Settings.LYRICS_LINE_SCALE.key.equals(key)) {
                 panelView.applyTextSize();
                 panelView.applyLineScale();
@@ -290,12 +330,12 @@ public final class LyricsPanelInstaller {
                 || Settings.LYRICS_SB_MATCHING.key.equals(key)
                 || Settings.LYRICS_TRANSLATE_ONLY.key.equals(key)
                 || Settings.LYRICS_ROMANIZE_ONLY.key.equals(key)
-                || Settings.LYRICS_SWAP_TRANS_ROMA.key.equals(key)
-                || LyricsDuetColors.isSettingKey(key);
+                || Settings.LYRICS_SWAP_TRANS_ROMA.key.equals(key);
     }
 
     private static boolean affectsPlayerLiveLyricsDerived(String key) {
-        return Settings.LYRICS_TRANSLATION_PROVIDERS.key.equals(key)
+        return LyricsDuetColors.isSettingKey(key)
+                || Settings.LYRICS_TRANSLATION_PROVIDERS.key.equals(key)
                 || Settings.LYRICS_TRANSLATION_LANGUAGE.key.equals(key)
                 || Settings.LYRICS_ROMANIZATION_PROVIDERS.key.equals(key)
                 || Settings.LYRICS_ROMANIZE_LANGUAGE.key.equals(key)
@@ -1001,6 +1041,28 @@ public final class LyricsPanelInstaller {
         }
         ViewGroup itemsHost = PlayerActionBar.findItemsHost(actionBar);
         return itemsHost != null && itemsHost.getChildCount() > 0;
+    }
+
+    public static boolean isLandscape(Context context) {
+        return context.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
+    }
+
+    public static boolean openFullscreenLyrics() {
+        try {
+            LyricsPanelView panel = panelReference.get();
+            if (panel == null) return false;
+            if (panel.isFullscreen()) return true;
+            if (panel.getParent() == null) {
+                if (!openLyricsTab()) return false;
+                panel.post(panel::openFullscreen);
+                return true;
+            }
+            panel.openFullscreen();
+            return true;
+        } catch (Exception ex) {
+            Logger.printException(() -> "openFullscreenLyrics failure", ex);
+            return false;
+        }
     }
 
     /**

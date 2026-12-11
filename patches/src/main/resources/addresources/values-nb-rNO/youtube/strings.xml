@@ -144,7 +144,6 @@ For at dette skal fungere under avspilling i bakgrunnen, må batteribruken for Y
   <string name="morphe_disable_chapter_skip_double_tap_summary">Deaktiverer kapittelhopping med tofinger-dobbeltrykk, som kan utløses ved et uhell med én finger</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Last ned videoer, podkaster eller sanger med nedlastingsapper fra tredjeparter</string>
   <string name="morphe_download_force_4k_summary">Tilbyr 1440p og 4K-nedlastinger selv om YouTube avgjør at denne enheten ikke kan spille dem av</string>
   <string name="morphe_download_audio_language_title">Foretrukket språk for nedlasting av lyd</string>
   <string name="morphe_download_audio_language_summary">Videoer uten lydspor på dette språket lagrer standardsporet</string>
@@ -152,6 +151,13 @@ For at dette skal fungere under avspilling i bakgrunnen, må batteribruken for Y
   <string name="morphe_download_audio_language_entry_default">Standardlydspor</string>
   <string name="morphe_download_quality_about_title">1080p er ikke tilgjengelig</string>
   <string name="morphe_download_quality_about_summary">Hvis nedlastinger i appen ikke tilbyr 1080p, slå på \"Simuler enhetsdimensjoner\" i Avanserte innstillinger</string>
+  <string name="morphe_export_video_download_load_failed">Kunne ikke laste videoformater</string>
+  <string name="morphe_export_video_download_in_progress">Videoen lastes allerede ned</string>
+  <string name="morphe_export_video_download_started">Laster ned video</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Spillelister kan ikke eksporteres til dokumenter. Last ned hver video i stedet</string>
+  <string name="morphe_export_video_download_progress">Laster ned video: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Nedlasting avbrutt</string>
+  <string name="morphe_export_video_download_failed">Kunne ikke laste ned videoen</string>
   <string name="morphe_export_download_failed">Kunne ikke eksportere videoen</string>
   <string name="morphe_export_download_folder_title">Eksporter lagrede videoer</string>
   <string name="morphe_export_download_folder_summary">"Eksporter videoer lagret i appen til enhetens lagring ved hjelp av flyout-menyen for nedlastinger i appen. Trykk her for å endre eksportmappen
@@ -471,6 +477,10 @@ Info: Fungerer kanskje ikke på direktesendinger"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Deaktiver presis søking med gest</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Deaktiverer den presise søkemodusen som aktiveres når du drar opp søkefeltet</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Sveip over miniatyrbilder for å få forhåndsvisning</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Hold kort på et miniatyrbilde i feeden og dra sidelengs for å få forhåndsvisning av videoen og åpne den på det valgte tidspunktet. Sveip opp eller ned utenfor miniatyrbildet for å avbryte</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Slipp for å avbryte</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Aktiver glidekontroll for søk</string>
   <string name="morphe_slide_to_seek_summary">Trykk og hold på videoen for å gli og spole i stedet for å spille av i 2x hastighet</string>
@@ -500,9 +510,6 @@ For å fikse dette, slå på 'Forfalsk videostrømmer' og endre 'Standardklient'
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Mest spilt om igjen</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Aktiver miniatyrbilder for søkelinjen</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Viser et videominiatyrbilde mens du drar i søkelinjen</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Aktiver jevn søkelinje</string>
-  <string name="morphe_smooth_seekbar_summary">Fremdriften i søkelinjen beveger seg kontinuerlig mens videoen spilles av, i stedet for å hoppe én gang per sekund</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Soner</string>
   <string name="morphe_swipe_seek_category_title">Søking</string>
@@ -643,6 +650,13 @@ For å fikse dette, slå på 'Forfalsk videostrømmer' og endre 'Standardklient'
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Viser abonnementer i navigasjonsfeltet hvis YouTube flytter det til en fane øverst på Hjem</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Skjul Hjem-knappen</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Skjul Deg-knappen</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Dette skjuler \"Du\"-knappen, som brukes til å få tilgang til Innstillinger.
+
+For å få tilgang til Innstillinger, aktiver Innstillinger-knappen via:
+• Navigasjon → Navigasjonsfelt → Vis Innstillinger-knapp
+• Navigasjon → Verktøylinje → Vis Innstillinger-knapp"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Dette skjuler navigasjonsfeltet fullstendig, inkludert fanen \"Deg\".
 
 For å få tilgang til Innstillinger, aktiver Innstillinger-knappen via Navigasjon → Verktøylinje → Vis Innstillinger-knapp"</string>
@@ -757,8 +771,8 @@ For å få tilgang til Innstillinger, aktiver Innstillinger-knappen via Navigasj
   <string name="morphe_community_captions_unknown_author">Ukjent oversetter</string>
   <string name="morphe_community_captions_verified">Verifisert</string>
   <string name="morphe_community_captions_unverified">Uverifisert</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Valgt · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Valgt · %s</string>
   <string name="morphe_community_captions_no_video">Aktiver fellesskapsteksting og åpne en video i videospilleren.</string>
   <string name="morphe_community_captions_no_tracks">Ingen NekoCap-spor er tilgjengelige ennå. Vent på oppdagelse og prøv igjen.</string>
   <string name="morphe_community_captions_off">Slå av NekoCap</string>
@@ -919,7 +933,7 @@ En transkripsjon må være tilgjengelig. SRT og WebVTT bruker tilgjengelige tids
   <string name="morphe_copy_transcript_timestamps_summary">Hver linje i en kopiert transkripsjon starter med tidsstempel</string>
   <string name="morphe_copy_transcript_chapters_title">Inkluder kapitler</string>
   <string name="morphe_copy_transcript_chapters_summary">En kopiert transkripsjon har tittelen på hvert kapittel før linjene</string>
-  <string name="morphe_copy_transcript_chapter_number">Kapittel %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Kapittel %s</string>
   <string name="morphe_copy_transcript_language_title">Språk</string>
   <string name="morphe_copy_transcript_auto_generated">%s (autogenerert)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1030,6 +1044,8 @@ Videoer blir forespurt med et kort prefiks av den hashet video-ID-en, så server
   <string name="morphe_dearrow_titles_search_title">Søkeresultater</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Abonnementer-fanen</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Vis uskarpede miniatyrbilder</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">Erstatter også miniatyrbilder som YouTube uskarpgjør som sensitivt innhold, slik at de ikke er uskarpe</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">Vis DeArrow-knapp</string>
   <string name="morphe_dearrow_vote_button_summary">Legger til en knapp øverst i videospilleren for å stemme på DeArrow-titler og miniatyrbilder, eller sende inn nye</string>
@@ -1093,6 +1109,9 @@ Endringer inkluderer:
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Vis visningstall på miniatyrbilder</string>
   <string name="morphe_feed_view_count_summary">Visningstall for feed-videoer vises nederst til venstre på miniatyrbildene i stedet for under tittelen. Noen videoer, for eksempel i hyller, kan ikke vise et visningstall</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Glass-merker på miniatyrbilder</string>
+  <string name="morphe_feed_glass_badges_summary">Merkene på miniatyrbildene til videoer i feeden, som varighet, visningstall, antall likerklikk og knappen \"Se senere\", tegnes som frostet glass. Krever Android 12 eller nyere</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Ingenting i kø</string>
   <string name="morphe_local_queue_empty_hint">Bruk Spill neste i kø på en hvilken som helst video</string>
@@ -1604,6 +1623,7 @@ For å vise 'Audio Track'-menyen, endre 'Forfalsk videostrømmer' til en hvilken
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Deaktiver dobbelttrykk for å like</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Deaktiver horisontal sveiping</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Deaktiver vertikal sveiping</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Skjul etiketter for handlingsknapper</string>
   <string name="morphe_hide_shorts_ai_button_title">Skjul AI-knappen</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Skjul \'Auto-dubbed\'-etikett</string>
@@ -1727,6 +1747,12 @@ For å vise 'Audio Track'-menyen, endre 'Forfalsk videostrømmer' til en hvilken
   <string name="morphe_niconico_comments_display_area_summary">Hvor mye av spilleren, fra toppen, kommentarene skal bruke. Lavere verdier holder den nedre delen av videoen klar</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Vis på avsluttede premierer</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Chat-avspilling av premierer som er avsluttet</string>
+  <string name="morphe_niconico_comments_filter_title">Kommentarfilter</string>
+  <string name="morphe_niconico_comments_filter_all">Alle kommentarer</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Kun emoji</string>
+  <string name="morphe_niconico_comments_filter_text_only">Kun tekst</string>
+  <string name="morphe_niconico_comments_font_color_title">Skrifttypefarge for kommentarer</string>
+  <string name="morphe_niconico_comments_font_color_summary">Angi heksadesimal farge for vanlige kommentarer</string>
   <string name="morphe_niconico_comments_font_size_title">Skriftstørrelse for kommentarer</string>
   <string name="morphe_niconico_comments_font_size_summary">Tekststørrelse på kommentarene (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Skjul kommentarer som ville overlappet</string>
@@ -1758,6 +1784,9 @@ For å vise 'Audio Track'-menyen, endre 'Forfalsk videostrømmer' til en hvilken
   <string name="morphe_niconico_comments_timed_comments_summary">På videoer uten chat vises toppkommentarer som inneholder et tidspunkt, som 1:23, på det tidspunktet</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Vis tidsstemplede kommentarer med chat-avspilling</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Ved avspilling av livestreams og premierer vises tidsstemplede kommentarer også sammen med chatten</string>
+  <string name="morphe_niconico_comments_translate_title">Oversett kommentarer</string>
+  <string name="morphe_niconico_comments_translate_summary">Oversetter kommentarer på fremmedspråk før de vises på skjermen</string>
+  <string name="morphe_niconico_comments_translation_title">Oversettelse</string>
   <string name="morphe_niconico_comments_travel_duration_title">Reisetid</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Hvor mange sekunder kommentarene bruker på å krysse skjermen. Lavere verdier beveger seg raskere</string>
   <string name="morphe_niconico_comments_video_types_title">Videotyper</string>
@@ -1912,11 +1941,14 @@ For å vise 'Audio Track'-menyen, endre 'Forfalsk videostrømmer' til en hvilken
   <string name="morphe_change_start_page_entry_music">Musikk</string>
   <string name="morphe_change_start_page_entry_news">Nyheter</string>
   <string name="morphe_change_start_page_entry_notifications">Varsler</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Premium-medlemssenter</string>
+  <string name="morphe_change_start_page_entry_purchases">Kjøp</string>
   <string name="morphe_change_start_page_entry_shopping">Shopping</string>
   <string name="morphe_change_start_page_entry_sports">Sport</string>
   <string name="morphe_change_start_page_entry_trending">Trending</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Virtual Reality</string>
   <string name="morphe_change_start_page_entry_your_clips">Dine klipp</string>
+  <string name="morphe_change_start_page_entry_your_videos">Dine videoer</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Fiks at statuslinjen dekker toppbaren</string>
   <string name="morphe_fix_status_bar_layout_summary">Holder utseendet til statuslinjen konsistent, slik at den ikke dekker topparene og etterlater ingen tom plass over avspilleren. Skru dette av hvis appen krasjer eller topparene ser feil ut</string>
@@ -2125,7 +2157,7 @@ Listen lastes ned fra GitHub og videoer filtreres på enheten din"</string>
   <string name="morphe_ghost_play_history_limit_title">Grense for lokal Ghost-historikk</string>
   <string name="morphe_ghost_play_history_limit_summary">Maksimalt antall videoer som lagres på enheten (eldste oppføringer fjernes automatisk)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s videoer lagret (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Ingen videoer lagret</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Ingen lagrede videoer</string>
   <string name="morphe_ghost_play_history_limit_100">100 videoer</string>
   <string name="morphe_ghost_play_history_limit_500">500 videoer</string>
   <string name="morphe_ghost_play_history_limit_2000">2 000 videoer</string>

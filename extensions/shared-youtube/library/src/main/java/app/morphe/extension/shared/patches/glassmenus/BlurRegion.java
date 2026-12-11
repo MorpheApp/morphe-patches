@@ -38,7 +38,7 @@ import app.morphe.extension.shared.Logger;
  * of One UI, which is what {@code View.semSetBlurInfo} of Samsung uses.
  */
 @RequiresApi(Build.VERSION_CODES.S)
-final class BlurRegion {
+public final class BlurRegion {
 
     private static final String SAMSUNG_CORE_RUNE = "com.samsung.android.rune.CoreRune";
     private static final String CROSS_WINDOW_BLUR_LISTENERS = "android.view.CrossWindowBlurListeners";
@@ -101,7 +101,7 @@ final class BlurRegion {
     /**
      * @return If the device is a Samsung device that blurs behind the drawable with its own window blur.
      */
-    static boolean isSamsungWindowBlurSupported() {
+    public static boolean isSamsungWindowBlurSupported() {
         initialize();
         return samsungWindowBlurSupported;
     }
@@ -138,7 +138,7 @@ final class BlurRegion {
      * @return A drawable that blurs behind the window within its bounds, or null if it is not available.
      */
     @Nullable
-    static Drawable create(View view) {
+    public static Drawable create(View view) {
         initialize();
         if (getViewRootImpl == null || createBackgroundBlurDrawable == null) return null;
         try {
@@ -151,7 +151,7 @@ final class BlurRegion {
         }
     }
 
-    static void setBlurRadius(Drawable blur, int radius) {
+    public static void setBlurRadius(Drawable blur, int radius) {
         try {
             blur.getClass().getMethod("setBlurRadius", int.class).invoke(blur, radius);
         } catch (Throwable ex) {
@@ -160,13 +160,18 @@ final class BlurRegion {
     }
 
     static void setCornerRadius(Drawable blur, float top, float bottom) {
+        setCornerRadii(blur, top, top, bottom, bottom);
+    }
+
+    public static void setCornerRadii(Drawable blur, float topLeft, float topRight,
+                                      float bottomLeft, float bottomRight) {
         try {
             blur.getClass().getMethod("setCornerRadius", float.class, float.class, float.class, float.class)
-                    .invoke(blur, top, top, bottom, bottom);
+                    .invoke(blur, topLeft, topRight, bottomLeft, bottomRight);
         } catch (NoSuchMethodException ex) {
             try {
                 // Only one radius for all corners. The bottom of a sheet is at the bottom of the screen.
-                blur.getClass().getMethod("setCornerRadius", float.class).invoke(blur, top);
+                blur.getClass().getMethod("setCornerRadius", float.class).invoke(blur, topLeft);
             } catch (Throwable ex2) {
                 Logger.printException(() -> "setCornerRadius failure", ex2);
             }

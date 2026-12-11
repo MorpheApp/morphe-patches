@@ -115,46 +115,43 @@ internal fun installCaptionPlayerScope(nonceGetter: MethodReference) {
 
     // A session keeps its controller in fields of the callback interfaces of the controller.
     // Several fields can hold the same controller. A session with different controllers has no owner.
-    Fingerprint(name = "<init>", interfaces = listOf(session.type)).matchAll()
-        .map { it.classDef }
-        .distinctBy { it.type }
-        .forEach { sessionClass ->
-            val ownerFields = sessionClass.fields.filter {
-                it.type in controller.interfaces && AccessFlags.PUBLIC.isSet(it.accessFlags) &&
-                        !AccessFlags.STATIC.isSet(it.accessFlags)
-            }
-            // The 21.42+ session wrappers have no controller field, and are unwrapped instead.
-            if (ownerFields.isEmpty()) return@forEach
-
-            val ownerSmali = ownerFields.mapIndexed { index, field ->
-                """
-                    iget-object v1, p0, $field
-                    instance-of v2, v1, ${controller.type}
-                    if-eqz v2, :next_$index
-                    if-eqz v0, :owner_$index
-                    if-ne v0, v1, :null
-                    :owner_$index
-                    move-object v0, v1
-                    :next_$index
-                    nop
-                """
-            }.joinToString("\n")
-
-            sessionClass.addPatchInterface(
-                EXTENSION_CAPTION_SESSION_INTERFACE,
-                "patch_getCaptionPlayer",
-                """
-                    const/4 v0, 0x0
-                    $ownerSmali
-                    if-eqz v0, :null
-                    check-cast v0, ${controller.type}
-                    return-object v0
-                    :null
-                    const/4 v0, 0x0
-                    return-object v0
-                """
-            )
+    Fingerprint(name = "<init>", interfaces = listOf(session.type)).matchAllClasses().forEach { sessionClass ->
+        val ownerFields = sessionClass.fields.filter {
+            it.type in controller.interfaces && AccessFlags.PUBLIC.isSet(it.accessFlags) &&
+                    !AccessFlags.STATIC.isSet(it.accessFlags)
         }
+        // The 21.42+ session wrappers have no controller field, and are unwrapped instead.
+        if (ownerFields.isEmpty()) return@forEach
+
+        val ownerSmali = ownerFields.mapIndexed { index, field ->
+            """
+                iget-object v1, p0, $field
+                instance-of v2, v1, ${controller.type}
+                if-eqz v2, :next_$index
+                if-eqz v0, :owner_$index
+                if-ne v0, v1, :null
+                :owner_$index
+                move-object v0, v1
+                :next_$index
+                nop
+            """
+        }.joinToString("\n")
+
+        sessionClass.addPatchInterface(
+            EXTENSION_CAPTION_SESSION_INTERFACE,
+            "patch_getCaptionPlayer",
+            """
+                const/4 v0, 0x0
+                $ownerSmali
+                if-eqz v0, :null
+                check-cast v0, ${controller.type}
+                return-object v0
+                :null
+                const/4 v0, 0x0
+                return-object v0
+            """
+        )
+    }
 
     PlayerTypeFingerprint.classDef.addPatchInterface(
         EXTENSION_CAPTION_HOST_INTERFACE,

@@ -164,7 +164,7 @@ public class PlaylistPatch {
         }
 
         SheetBottomDialog.SlideDialog dialog = SheetBottomDialog
-                .createSlideDialog(context, mainLayout, 300);
+                .createSlideDialog(context, mainLayout);
 
         for (Map.Entry<View, Function<Context, Void>> entry : actionsMap.entrySet()) {
             Function<Context, Void> action = entry.getValue();
@@ -340,7 +340,7 @@ public class PlaylistPatch {
                     mainLayout.addView(scrollView);
 
                     SheetBottomDialog.SlideDialog dialog = SheetBottomDialog
-                            .createSlideDialog(context, mainLayout, 300);
+                            .createSlideDialog(context, mainLayout);
                     for (Map.Entry<View, Runnable> entry : actionsMap.entrySet()) {
                         Runnable action = entry.getValue();
                         entry.getKey().setOnClickListener(v -> {

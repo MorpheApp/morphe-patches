@@ -19,7 +19,7 @@ import java.util.Map;
 /** Tests for the secondary entry points of {@link MiniLyricsFormatter}: the variant placeholder check, the single-pass colon-segment renderer and the East Asian Width lookup. */
 public class MiniLyricsFormatterExtrasTest {
 
-    // ── usesVariant ──
+    // -- usesVariant --
 
     @Test
     public void usesVariantFallsBackToDefaultForNull() {
@@ -43,7 +43,7 @@ public class MiniLyricsFormatterExtrasTest {
         assertFalse(MiniLyricsFormatter.usesVariant(""));
     }
 
-    // ── render ──
+    // -- render --
 
     @Test
     public void renderSubstitutesPlaceholdersOutsideSegments() {
@@ -90,7 +90,7 @@ public class MiniLyricsFormatterExtrasTest {
         assertEquals("Song ", MiniLyricsFormatter.render(":{t}: :{a}:", values, true));
     }
 
-    // ── isFullWidth ──
+    // -- isFullWidth --
 
     @Test
     public void isFullWidthFalseForAsciiLetter() {

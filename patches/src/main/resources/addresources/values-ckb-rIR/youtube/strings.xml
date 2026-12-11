@@ -144,7 +144,6 @@ Second \"item\" text"</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">ئەو جوڵەی دوو پەنجارەی دوو جار لێدانی شاشەی کە بەشەکان دەپەڕێنێت ڕادەگرێت، کە ڕەنگە بە هەڵە بە یەک پەنجەرە کاربکەوێت</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">داگرتنی ڤیدیۆ، پۆدکاست، یان گۆرانی بە بەکارهێنانی ئەپەکانی داگرتنی لایەنی سێیەم</string>
   <string name="morphe_download_force_4k_summary">دابەزاندنی 1440p و 4K پێشکەش دەکات، تەنانەت ئەگەر YouTube بڕیاری بدات کە ئەم ئامێرە ناتوانێت لێیان بدات</string>
   <string name="morphe_download_audio_language_title">زمانی دەنگدانی دڵخواز بۆ داگرتن</string>
   <string name="morphe_download_audio_language_summary">ئەو ڤیدیۆیانەی کە تрэکی دەنگی بەم زمانە نییە، تрэکە سەرەکییەکە پاشکەوت دەکەن</string>
@@ -152,6 +151,13 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_entry_default">تрэکی دەنگی سەرەکی</string>
   <string name="morphe_download_quality_about_title">1080p بەردەست نییە</string>
   <string name="morphe_download_quality_about_summary">ئەگەر داگرتنی ناو ئەپڵیکەیشنەکە کوالێتی 1080p پێشنای ناکات، \'Spoof device dimensions\' چالاک بکە لە ڕێکخستنە پێشکەو tuổiەکاندا</string>
+  <string name="morphe_export_video_download_load_failed">نەتوانرا فۆرماتەکانی ڤیدیۆکە باربکرێن</string>
+  <string name="morphe_export_video_download_in_progress">ڤیدیۆکە خەریکی دابەزاندنە</string>
+  <string name="morphe_export_video_download_started">دابەزاندنی ڤیدیۆ</string>
+  <string name="morphe_export_video_download_playlist_unsupported">ناتوانیت لیستەکانی ڤیدیۆ بۆ بەڵگەنامەکان بنێریت. لەجیاتی ئەوە هەر ڤیدیۆیەکیان بەجدا دابەزێنە</string>
+  <string name="morphe_export_video_download_progress">دابەزاندنی ڤیدیۆ: %s%%</string>
+  <string name="morphe_export_video_download_canceled">دابەزاندنەکە هەڵوەشایەوە</string>
+  <string name="morphe_export_video_download_failed">نەتوانرا ڤیدیۆکە دابەزێنرێت</string>
   <string name="morphe_export_download_failed">نەتوانرا ڤیدیۆکە بگوازرێتەوە</string>
   <string name="morphe_export_download_folder_title">هەناردانی ڤیدیۆکانی پاشکەوتکراو</string>
   <string name="morphe_export_download_folder_summary">"ڤیدیۆ پاشکەوتکراوەکانی ناو ئەپ بۆ کۆگای ئامێرەکەت هەناردە بکە بە بەکارهێنانی مینیۆی داگرتنەکانی ناو ئەپەکە. لێرە کلیک بکە بۆ گۆڕینی فۆڵدەری هەناردان
@@ -471,6 +477,10 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">بێکارکردنی ئاماژەی گەڕانی ورد</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">مۆدی گەڕانی ورد بێکار دەکات کە کاتێک شریتی گەڕان بەرز دەکرێتەوە چالاک دەبێت</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">سکرابی وێنەی پێشوەکە بۆ بینینی پێشوەکە</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">بۆ ماوەیەکی کورت پەنجەت بخەرە سەر وێنەی پێشوەکەی ڤیدیۆیەکی فید و بەرەو لایەکان بیگەرێنە بۆ بینینی پێشوەکەی ڤیدیۆکە و کردنەوەی لەو کاتەی هەڵبژێری. بۆ هەڵوەشانەوە، لە دەرەوەی وێنەی پێشوەکەکە بەرەو سەرەوە یان خوارەوە بیگەرێنە</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">بەریلا بکە بۆ هەڵوەشانەوە</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">چالاککردنی پێشخستن بە ڕاکێشان</string>
   <string name="morphe_slide_to_seek_summary">ڤیدیۆکە دابگرە و ڕایبکێشە بۆ گەڕان لە ناو ڤیدیۆکەدا لەجیاتی ئەوەی بە خێرایی 2x لێبدرێت</string>
@@ -500,9 +510,6 @@ Second \"item\" text"</string>
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">زۆرترین دووبارە بینراو</string>
   <string name="morphe_seekbar_thumbnail_preview_title">چالاککردنی وێنەی پێشبینینی seekbar</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">وێنەیەکی پێشوەختەی ڤیدیۆ پیشان دەدات لە کاتی ڕاکێشانی seekbar</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">چالاککردنی سێکباری نەرم</string>
-  <string name="morphe_smooth_seekbar_summary">پێشکەوتنی سێکبارەکە بە بەردەوامی دەجوڵێت لە کاتی لێدانی ڤیدیۆکەدا، لە جیاتی ئەوەی لە هەر چرکەیەکدا جارێک باز بدات</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">زۆنەکان</string>
   <string name="morphe_swipe_seek_category_title">گەڕان</string>
@@ -643,6 +650,13 @@ Second \"item\" text"</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">بەشدارییەکان لە شریتی گەشتکردن نیشان دەدات، ئەگەر YouTube بیگوازێتەوە بۆ تابی سەرەوەی Home</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">دوگمەی ماڵەوە بشارەوە</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">شاردنەوەی دوگمەی You</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"ئەمە دوگمەی 'تۆ' دەشارێتەوە، کە بۆ گەیشتن بە ڕێکخستنەکان بەکاردێت.
+
+بۆ گەیشتن بە ڕێکخستنەکان، دوگمەی ڕێکخستنەکان چالاک بکە لە ڕێگەی:
+• گەڕان → شریتی گەڕان → پیشاندانی دوگمەی ڕێکخستنەکان
+• گەڕان → ئامرازی ئامادەکردنی ئامێرەکان → پیشاندانی دوگمەی ڕێکخستنەکان"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"ئەمە بە تەواوی شریتی گەشتکردن دەشارێتەوە، لەوانەش تابی 'You'.
 
 بۆ گەیشتن بە ڕێکخستنەکان، دوگمەی ڕێکخستنەکان چالاک بکە لە ڕێگەی Navigation → Toolbar → Show Settings button"</string>
@@ -757,8 +771,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unknown_author">وەرگێڕی نەناسراو</string>
   <string name="morphe_community_captions_verified">پشتڕاستکراوە</string>
   <string name="morphe_community_captions_unverified">پشتڕاستنەکراوە</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">دیاری کراوە · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">دیاریکراو · %s</string>
   <string name="morphe_community_captions_no_video">زیروەشانەکانی کۆمەڵگەیی چالاک بکە و ڤیدیۆیەک لە ڕەپێزەری بینیندا بکەرەوە.</string>
   <string name="morphe_community_captions_no_tracks">تا ئێستا هیچ ڕێگەی NekoCap بەردەست نییە. چاوەڕێی دۆزینەوەی بکە و دووبارە هەوڵ بدەرەوە.</string>
   <string name="morphe_community_captions_off">داخستنی NekoCap</string>
@@ -919,7 +933,7 @@ Discovery تەنها IDی ڤیدیۆکە دەنێرێت، نەک کوکییەک�
   <string name="morphe_copy_transcript_timestamps_summary">هەر دێڕێکی دەقێکی کۆپی کراو بە کاتەکانی دەست پێ دەکات</string>
   <string name="morphe_copy_transcript_chapters_title">بەشەکان ببەستە</string>
   <string name="morphe_copy_transcript_chapters_summary">تێپەڕی کۆپیکراوەکە ناونیشانی هەر بەشێکی پێش هێڵەکانی دەبێت</string>
-  <string name="morphe_copy_transcript_chapter_number">بەشی %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">بەشی %s</string>
   <string name="morphe_copy_transcript_language_title">زمان</string>
   <string name="morphe_copy_transcript_auto_generated">%s (بە شێوەیەکی ئۆتۆماتیکی دروستکراوە)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1030,6 +1044,8 @@ Discovery تەنها IDی ڤیدیۆکە دەنێرێت، نەک کوکییەک�
   <string name="morphe_dearrow_titles_search_title">ئەنجامەکانی گەڕان</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">بەشی سەبسکرایبکراوەکان</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">نیشانەدانی وێنەی پێشوەختەی لادەڕژێنراو</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">هەروەها ئەو وێنانەی پێشوەختەیە کە YouTube وەک ناوەڕۆکی هەستیار لادەڕژێنێت دەگۆڕێت، بۆ ئەوەی لادەڕژێنراو نەبن</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">دوگمەی DeArrow نیشان بدە</string>
   <string name="morphe_dearrow_vote_button_summary">دوگمەیەک زیاد دەکات بۆ سەری دیسپڵەی ڤیدیۆکە بۆ دەنگدان لەسەر ناونیشان و وێنەی پێشەکییەکانی DeArrow، یان ناردنی نوێیان</string>
@@ -1093,6 +1109,9 @@ Discovery تەنها IDی ڤیدیۆکە دەنێرێت، نەک کوکییەک�
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">ژمارەی بینەران لەسەر وێنەی پێشەکییەکان پیشان بدە</string>
   <string name="morphe_feed_view_count_summary">ژمارەی بینەرانی ڤیدیۆکانی فید لە خوارەوەی لای چەپی وێنەی پێشەکییەکانیان پیشان دەدرێت لەجیاتی ئەوەی لە خوار ناونیشانەکە بێت. هەندێک ڤیدیۆ، وەک ئەوانەی لە ڕەفەکاندان، ڕەنگە ژمارەی بینەران پیشان نادەن</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">نیشانەکانی شاشەی پێشوەختەی شووشەیی</string>
+  <string name="morphe_feed_glass_badges_summary">نیشانەکانی سەر شاشە پێشوەختەکانی ڤیدیۆکانی فید، وەک ماوەکە، ژمارەی بینەران، ژمارەی لایکن و دوگمەی \"دواتر بینە\"، وەک شووشەی لێڵ دەڕکێشرێن. پێویستی بە ئەندرۆید ١٢ یان نوێتر هەیە</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">هیچ شتێک لە ڕیزبەندی نییە</string>
   <string name="morphe_local_queue_empty_hint">بەکارهێنانی Play next in queue لەسەر هەر ڤیدیۆیەک</string>
@@ -1604,6 +1623,7 @@ Discovery تەنها IDی ڤیدیۆکە دەنێرێت، نەک کوکییەک�
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">ناچالاککردنی دووجار کلیککردن بۆ لایک</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">ناچالاککردنی ڕاکێشانی ئاسۆیی</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">بێکارکردنی سویپکردنی ستوونی</string>
   <string name="morphe_hide_shorts_action_button_labels_title">ناونیشانەکانی دوگمەی کرداری Shorts بشارەوە</string>
   <string name="morphe_hide_shorts_ai_button_title">شاردنەوەی دوگمەی AI</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">شاردنەوەی لەیبڵی \'Auto-dubbed\'</string>
@@ -1727,6 +1747,12 @@ Discovery تەنها IDی ڤیدیۆکە دەنێرێت، نەک کوکییەک�
   <string name="morphe_niconico_comments_display_area_summary">بڕی ئەو بەشەی پلەیەرەکە لە سەرەوە کە کۆمێنتەکان بەکاری دەهێنن. بەها نزمەکان بەشی خوارەوەی ڤیدیۆکە پاک دەهێڵنەوە</string>
   <string name="morphe_niconico_comments_ended_premieres_title">نیشاندان لە پریمێرە تەواوبووەکاندا</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">دووبارەکردنەوەی چاتی ئەو پریمێرانەی کە تەواو بوون</string>
+  <string name="morphe_niconico_comments_filter_title">فلتەری کۆمێنت</string>
+  <string name="morphe_niconico_comments_filter_all">هەموو کۆمێنتەکان</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">تەنها ئیمۆجی</string>
+  <string name="morphe_niconico_comments_filter_text_only">تەنها دەق</string>
+  <string name="morphe_niconico_comments_font_color_title">ڕەنگی فۆنتی کۆمێنت</string>
+  <string name="morphe_niconico_comments_font_color_summary">ڕەنگی hex بۆ کۆمێنتە ئاساییەکان دیاری بکە</string>
   <string name="morphe_niconico_comments_font_size_title">قەبارەی فۆنتی کۆمێنت</string>
   <string name="morphe_niconico_comments_font_size_summary">قەبارەی تێکستی کۆمێنتەکان (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">شاردنەوەی کۆمێنتۆکانی کە تێکەڵ دەبن</string>
@@ -1758,6 +1784,9 @@ Discovery تەنها IDی ڤیدیۆکە دەنێرێت، نەک کوکییەک�
   <string name="morphe_niconico_comments_timed_comments_summary">لە ڤیدیۆکانی بێ چات، ئەو کۆمێنتە سەرەکییانەی کە کاتێکیان تێدایە وەک 1:23 لەو کاتەدا پیشان دەدرێن</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">پیشاندانی کۆمێنتە کاتدارەکان لەگەڵ دووبارەکردنەوەی چات</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">لە دووبارەکردنەوەی پەخشە ڕاستەوخۆکان و پریمێرەکاندا، کۆمێنتە کاتدارەکانیش لەگەڵ چاتەکە پیشان دەدرێن</string>
+  <string name="morphe_niconico_comments_translate_title">وەرگێڕانی کۆمێنتەکان</string>
+  <string name="morphe_niconico_comments_translate_summary">کۆمێنتەکانی زمانە بیانییەکان وەردەگێڕێت پێش ئەوەی لە شاشەکەدا پیشانی بدات</string>
+  <string name="morphe_niconico_comments_translation_title">وەرگێڕان</string>
   <string name="morphe_niconico_comments_travel_duration_title">ماوەی گەشت</string>
   <string name="morphe_niconico_comments_travel_duration_summary">چەند چرکە کۆمێنتەکان پێ دەوێت بۆ بڕینی شاشەکە. نرخە نزمەکان خێراتر دەجولێن</string>
   <string name="morphe_niconico_comments_video_types_title">جۆرەکانی ڤیدیۆ</string>
@@ -1912,11 +1941,14 @@ Discovery تەنها IDی ڤیدیۆکە دەنێرێت، نەک کوکییەک�
   <string name="morphe_change_start_page_entry_music">موزیک</string>
   <string name="morphe_change_start_page_entry_news">هەواڵ</string>
   <string name="morphe_change_start_page_entry_notifications">ئاگادارکردنەوەکان</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">ناوەندی ئەندامانی Premium</string>
+  <string name="morphe_change_start_page_entry_purchases">کڕینەکان</string>
   <string name="morphe_change_start_page_entry_shopping">بازاڕکردن</string>
   <string name="morphe_change_start_page_entry_sports">وەرزش</string>
   <string name="morphe_change_start_page_entry_trending">باوترین</string>
   <string name="morphe_change_start_page_entry_virtual_reality">واقیعی مەجازی</string>
   <string name="morphe_change_start_page_entry_your_clips">کلیپەکانی تۆ</string>
+  <string name="morphe_change_start_page_entry_your_videos">ڤیدیۆکانی تۆ</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">چاککردنی شریتی بارودۆخی کە شریتەکانی سەرەوە دادەپۆشێت</string>
   <string name="morphe_fix_status_bar_layout_summary">شێوەی شریتی بارودۆخەکە جێگیر دەکات، بە جۆرێک کە شریتەکانی سەرەوە نەپۆشێت و هیچ بۆشاییەکی بەجێ نەهێڵێت لە سەرووی پلەیەرەکە. ئەم بژاردەیە بکە بە کوژاندنەوە ئەگەر ئەپەکە پچڕا یان شریتەکانی سەرەوە بە شێوەیەکی هەڵە دەرکەوتن</string>
@@ -2126,7 +2158,7 @@ Discovery تەنها IDی ڤیدیۆکە دەنێرێت، نەک کوکییەک�
   <string name="morphe_ghost_play_history_limit_title">سنووری مێژووی Ghostـی ناوخۆیی</string>
   <string name="morphe_ghost_play_history_limit_summary">زۆرترین ژمارەی ڤیدیۆ کە لەسەر ئامێرەکە دەمێننەوە (کۆنترین بابەتەکان بە شێوەیەکی ئۆتۆماتیکی لادەبرێن)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s ڤیدیۆ پاشکەوتکراون (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · هیچ ڤیدیۆیەک پاشکەوت نەکراوە</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · هیچ ڤیدیۆیەکی پاشکەوت نەکراوە</string>
   <string name="morphe_ghost_play_history_limit_100">١٠٠ ڤیدیۆ</string>
   <string name="morphe_ghost_play_history_limit_500">٥٠٠ ڤیدیۆ</string>
   <string name="morphe_ghost_play_history_limit_2000">٢,٠٠٠ ڤیدیۆ</string>

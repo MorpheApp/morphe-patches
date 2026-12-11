@@ -67,9 +67,9 @@ internal fun wireHistory() {
             addInstructions(
                 insertMatch.index,
                 """
-                    invoke-static/range { v$register .. v$register }, $OUR_NAV->navigation(Ljava/util/List;)Ljava/util/List;
+                    invoke-static { v$register }, $OUR_NAV->navigation(Ljava/util/List;)Ljava/util/List;
                     move-result-object v$register
-                    invoke-static/range { v$register .. v$register }, $protoListBuilderMethod
+                    invoke-static { v$register }, $protoListBuilderMethod
                     move-result-object v$register
                 """
             )

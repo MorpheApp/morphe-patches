@@ -163,7 +163,7 @@ internal fun videoEffectsPatch(
                             index,
                             """
                                 invoke-static { v$register }, $EXTENSION_CLASS->$setDataSpaceMethod
-                                invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->updateOutputColorSpace($EXTENSION_VIDEO_RENDERER_INTERFACE)V
+                                invoke-static { p0 }, $EXTENSION_CLASS->updateOutputColorSpace($EXTENSION_VIDEO_RENDERER_INTERFACE)V
                             """
                         )
                     }
@@ -174,7 +174,7 @@ internal fun videoEffectsPatch(
         VideoFrameListenerFingerprint.matchAll().forEach { match ->
             match.method.addInstruction(
                 0,
-                "invoke-static/range { p6 .. p6 }, $EXTENSION_CLASS->setVideoFormat(Landroid/media/MediaFormat;)V"
+                "invoke-static { p6 }, $EXTENSION_CLASS->setVideoFormat(Landroid/media/MediaFormat;)V"
             )
         }
 

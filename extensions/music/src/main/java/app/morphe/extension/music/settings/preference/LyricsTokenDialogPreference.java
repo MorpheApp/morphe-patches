@@ -30,6 +30,7 @@ import app.morphe.extension.music.patches.lyrics.requests.MusixmatchProvider;
 import app.morphe.extension.music.patches.lyrics.requests.SpicyLyricsProvider;
 import app.morphe.extension.music.patches.lyrics.requests.SpotifyProvider;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.theme.ThemeUtils;
@@ -308,10 +309,11 @@ public class LyricsTokenDialogPreference extends Preference {
 
         Dialog dialog = customDialog.getDialog();
 
-        if (cookieLogin != null) {
+        final CookieLoginDialog login = cookieLogin;
+        if (login != null) {
             Button loginBtn = CustomDialog.createButton(context,
                     str("morphe_music_token_dialog_log_in"),
-                    () -> cookieLogin.show(context, token -> {
+                    () -> login.show(context, token -> {
                         // Saves the token as if it was pasted.
                         dialog.dismiss();
                         saveEnteredToken(token, onDismissed);
@@ -345,7 +347,8 @@ public class LyricsTokenDialogPreference extends Preference {
         });
         try {
             dialog.show();
-        } catch (WindowManager.BadTokenException ignored) {
+        } catch (WindowManager.BadTokenException ex) {
+            Logger.printDebug(() -> "Could not show the token dialog", ex);
             activeDialog = null;
         }
     }

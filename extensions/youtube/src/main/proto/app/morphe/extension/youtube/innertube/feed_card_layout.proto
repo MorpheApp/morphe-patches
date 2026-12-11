@@ -47,6 +47,8 @@ message ElementModel {
     VideoActionBarModel videoActionBarModel = 389155117;
     // Channel bar of the watch page, in its own row above the action bar (compact_channel_bar.e).
     CompactChannelBarModel compactChannelBarModel = 391108665;
+    // Fullscreen quick action buttons (quick_actions.e).
+    QuickActionsModel quickActionsModel = 386137609;
     // Header of the shelves, such as the Shorts shelf (shelf_header.e).
     ShelfHeaderModel shelfHeaderModel = 229393850;
     // Horizontal shelf of videos, with its header (horizontal_shelf.e).
@@ -266,12 +268,40 @@ message LockupViewModelHolder {
     VideoActionBarViewModel videoActionBarViewModel = 2185;
     // Model of reel_player_overlay.e, the buttons and texts over a Short of the Shorts player.
     ReelPlayerOverlayViewModel reelPlayerOverlayViewModel = 2041;
+    // Standalone Shorts models used on older YouTube versions instead of reel_player_overlay.e.
+    ReelActionBarViewModel reelActionBarViewModel = 1092;
+    ReelMetapanelViewModel reelMetapanelViewModel = 1198;
 }
 
 message ReelPlayerOverlayViewModel {
+    ReelMetapanel metapanel = 1;
     ReelActionBar actionBar = 3;
     // Key of the visibility of the overlay, such as reel_content_visibility_trigger_condition:<video ID of the Short>.
     string contentVisibilityTriggerConditionIdentifier = 5;
+}
+
+message ReelMetapanel {
+    ReelMetapanelViewModel reelMetapanelViewModel = 1198;
+}
+
+message ReelMetapanelViewModel {
+    repeated ReelMetapanelItem metadataItems = 1;
+}
+
+message ReelMetapanelItem {
+    ReelChannelBarViewModel reelChannelBarViewModel = 1213;
+}
+
+message ReelChannelBarViewModel {
+    SubscribeButtonViewModelHolder subscribeButton = 3;
+}
+
+message QuickActionsModel {
+    repeated QuickActionButton quickActionButtons = 10;
+}
+
+message QuickActionButton {
+    VideoActionBarItemContent button = 15;
 }
 
 message ReelActionBar {
@@ -310,7 +340,13 @@ message SubscribeButtonViewModelHolder {
 }
 
 message SubscribeButtonViewModel {
+    SubscribeButtonContent subscribeButtonContent = 1;
     string stateEntityStoreKey = 3;
+    bool isSignedOut = 13;
+}
+
+message SubscribeButtonContent {
+    InnertubeCommandHolder onTapCommand = 5;
 }
 
 message ChannelBarHeaderViewModelHolder {
@@ -624,6 +660,7 @@ message ToggleButtonViewModel {
     ButtonViewModelHolder defaultButtonViewModel = 1;
     ButtonViewModelHolder toggledButtonViewModel = 2;
     string identifier = 4;
+    bool isTogglingDisabled = 7;
 }
 
 message LikeButtonViewModel {
@@ -669,6 +706,8 @@ message InnertubeCommand {
     SignInEndpoint signInEndpoint = 49706687;
     // Opens the Save to playlist panel of the video.
     AddToPlaylistEndpoint addToPlaylistEndpoint = 69487224;
+    // Subscribes to a channel (wrapped inside signInEndpoint.nextEndpoint when loaded signed out).
+    optional bytes subscribeEndpoint = 68997349;
     // Opens a panel of the video, such as the comments of the comment button of the cards sent by YouTube.
     ShowEngagementPanelEndpoint showEngagementPanelEndpoint = 138681778;
 }

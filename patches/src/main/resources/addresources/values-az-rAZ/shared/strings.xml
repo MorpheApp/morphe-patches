@@ -39,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">İdxal uğursuz oldu: %s</string>
   <string name="morphe_settings_navigate_up">Yuxarı keç</string>
   <string name="morphe_settings_search_hint">Tənzimləmələri axtar</string>
+  <string name="morphe_settings_search_bar_hint">%s Axtarış</string>
   <string name="morphe_settings_search_idle_description">Morphe tənzimləmələrində axtar</string>
   <string name="morphe_settings_screen_info_title">Haqqında</string>
   <string name="morphe_settings_search_no_results_title">‘%s’ üçün nəticə tapılmadı</string>
@@ -58,6 +59,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_empty_history_title">Axtarış tarixçəsi boşdur</string>
   <string name="morphe_settings_search_empty_history_summary">Axtarış tarixçəsini saxlamaq üçün axtarış sorğusu yazın və Daxil Et-ə basın</string>
   <string name="morphe_settings_search_history_title">Tənzimləmə axtarış tarixçəsin göstər</string>
+  <string name="morphe_settings_search_bar_title">Parametrlərdə axtarış panelini göstər</string>
+  <string name="morphe_settings_search_bar_summary">Ayarlar ekranında tənzimləmələrin adı və axtarış düyməsi əvəzinə, Dil və Haqqında düymələri olan axtarış paneli göstərilir</string>
   <string name="morphe_settings_name_title">Morphe tənzimləmələrinin adı</string>
   <string name="morphe_settings_name_default_item">İlkin</string>
   <string name="morphe_settings_name_entry_2">Əlavələr</string>
@@ -326,9 +329,9 @@ Batareya optimallaşmaları dəyişdirilməsə, görə bilərsiniz:
   <string name="morphe_settings_ai_search_delete_message">%s boşaldır. Gemma Embeddings-i yenidən seçsəniz, o, Wi-Fi vasitəsilə yenidən yüklənəcək.</string>
   <string name="morphe_settings_ai_search_delete_confirm">Sil</string>
   <string name="morphe_settings_ai_search_delete_keep">Saxla</string>
-  <string name="morphe_settings_assistant_downloading">Gemini hazırlanır… %d%%</string>
+  <string name="morphe_settings_assistant_downloading">Gemini hazırlanır… %s%%</string>
   <string name="morphe_settings_assistant_downloading_starting">Gemini hazırlanır…</string>
-  <string name="morphe_settings_assistant_looking">%1$s-də axtarılır…</string>
+  <string name="morphe_settings_assistant_looking">%s-də axtarılır…</string>
   <string name="morphe_settings_assistant_unavailable">Ağıllı cavablar üçün Gemini Nano dəstəkli telefon lazımdır. Bunun əvəzinə axtarışdan istifadə olunur</string>
   <string name="morphe_settings_assistant_unavailable_download">Bu telefonda Gemini Nano yoxdur. Nə demək istədiyinizə uyğun parametrləri tapmaq üçün süni intellekt axtarışını yükləyin və ya sözlə axtarışdan istifadə etməyə davam edin</string>
   <string name="morphe_settings_assistant_model_failed">Süni intellekt axtarışı bu telefonda başladılmadı. Bunun əvəzinə söz axtarışından istifadə olunur</string>
@@ -337,17 +340,17 @@ Batareya optimallaşmaları dəyişdirilməsə, görə bilərsiniz:
   <string name="morphe_settings_assistant_model_download_message">Süni intellekt axtarışı parametrləri təkcə yazdığınız sözlərlə deyil, həm də nəyi nəzərdə tutduğunuzla tapır. O, %s faylını bir dəfə yükləyir və telefonunuzda işləyir, buna görə də yazdığınız heç nə cihazdan kənara çıxmır.</string>
   <string name="morphe_settings_assistant_model_download_confirm">Yüklə</string>
   <string name="morphe_settings_assistant_model_cancel">Yükləməni ləğv et</string>
-  <string name="morphe_settings_assistant_model_downloading">Süni intellekt axtarışı yüklənir… %d%%</string>
+  <string name="morphe_settings_assistant_model_downloading">Süni intellekt axtarışı yüklənir… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Yükləmə yoxlanılır…</string>
   <string name="morphe_settings_assistant_model_loading">AI axtarışı başladılır…</string>
-  <string name="morphe_settings_assistant_model_indexing">AI axtarışı hazırlanır… %d%%</string>
+  <string name="morphe_settings_assistant_model_indexing">Süni intellekt axtarışı hazırlanır… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Yükləmə alınmadı. Bağlantınızı yoxlayın və təkrar cəhd edin.</string>
   <string name="morphe_settings_assistant_model_no_space">Yaddaş kifayət deyil. Yükləmə üçün %s boş yer lazımdır.</string>
   <string name="morphe_settings_assistant_no_match">Morphe hələ bunu edə bilmir</string>
   <string name="morphe_settings_assistant_reason_match">“%s” ilə uyğundur</string>
-  <string name="morphe_settings_assistant_linked_reason">Yuxarıda %1$s tərəfindən qeyd edilmişdir</string>
+  <string name="morphe_settings_assistant_linked_reason">Yuxarıda %s tərəfindən qeyd edilib</string>
   <string name="morphe_settings_assistant_more">Kömək edə biləcək digər tənzimləmələr</string>
-  <string name="morphe_settings_assistant_builtin_header">%1$s-in öz tənzimləmələrində</string>
-  <string name="morphe_settings_assistant_builtin_help">%1$s parametrlərini açmaq üçün toxunun, sonra yolu izləyin.</string>
+  <string name="morphe_settings_assistant_builtin_header">%s-in öz tənzimləmələrində</string>
+  <string name="morphe_settings_assistant_builtin_help">%s-in tənzimləmələrini açmaq üçün toxunun, sonra yolu izləyin.</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, %2$s parametrlərini aç</string>
 </resources>

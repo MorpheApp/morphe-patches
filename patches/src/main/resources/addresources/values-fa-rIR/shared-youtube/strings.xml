@@ -61,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">پیش‌فرض</string>
   <string name="morphe_download_mode_entry_in_app">دانلود درون‌برنامه‌ای</string>
   <string name="morphe_download_mode_entry_external">دانلودگر خارجی</string>
+  <string name="morphe_download_mode_entry_export">خروجی به اسناد</string>
+  <string name="morphe_export_video_download_quality">کیفیت</string>
+  <string name="morphe_export_video_download_format">فرمت</string>
+  <string name="morphe_export_video_download_audio_language">زبان صوتی</string>
+  <string name="morphe_export_video_download_audio_only">فقط صوتی</string>
+  <string name="morphe_export_video_download_button">دانلود</string>
   <string name="morphe_external_downloader_name_title">نام بستهٔ دانلودکننده</string>
   <string name="morphe_external_downloader_name_summary">نام بستهٔ برنامهٔ دانلودکنندهٔ خارجی نصب‌شدهٔ شما</string>
   <string name="morphe_external_downloader_other_item_hint">نام بسته را وارد کنید</string>
@@ -284,6 +290,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"تا زمانی که کد اصلاح شود، ویدیوها بدون افکت نمایش داده می‌شوند. این خطا را به هوش مصنوعی که کد را نوشته است بدهید:
 
 %s"</string>
+  <string name="morphe_video_effects_custom_cut_off_message">"کد در داخل یک تابع یا کامنت به پایان می‌رسد، بنابراین احتمالاً هنگام کپی یا چسباندن قطع شده است. متن چسبانده شده می‌تواند در %s کاراکتر قطع شود.
+
+از هوش مصنوعی بخواهید کد کوتاه‌تری ارائه دهد یا کد را در بخش‌های مختلف بچسبانید."</string>
   <string name="morphe_video_effects_custom_copy_error">کپی خطا</string>
   <string name="morphe_video_effects_custom_save_anyway">به‌هر‌حال ذخیره کن</string>
   <string name="morphe_video_effects_custom_delete_title">حذف افکت؟</string>
@@ -461,8 +470,6 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_navigation_screen_title">پیمایش</string>
   <string name="morphe_privacy_screen_title">حریم خصوصی &amp; لینک‌ها</string>
   <string name="morphe_morphe_settings_screen_title">تنظیمات &amp; پشتیبان‌گیری</string>
-  <string name="morphe_settings_search_bar_title">نمایش نوار جستجو در تنظیمات</string>
-  <string name="morphe_settings_search_bar_summary">صفحه تنظیمات به جای نام تنظیمات و دکمه جستجو، یک نوار جستجو به همراه دکمه‌های زبان و درباره نمایش می‌دهد</string>
   <string name="morphe_video_quality_category_title">کیفیت</string>
   <string name="morphe_video_audio_category_title">صدا</string>
   <string name="morphe_video_picture_category_title">تصویر</string>

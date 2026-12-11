@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Ocultar</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Desplaçament automàtic del feed</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Els feeds mostren un botó de reproducció que desplaça el feed lentament. Tocar el feed atura el desplaçament</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Els feeds mostren un botó de reproducció que desplaça lentament el feed. Amb l\'opció Amagar botons de navegació, els telèfons mostren el botó a la barra de navegació. Si toqueu el feed, s\'atura el desplaçament</string>
   <string name="morphe_feed_auto_scroll_summary_off">Els feeds no mostren un botó de reproducció</string>
   <string name="morphe_feed_auto_scroll_speed_title">Velocitat del desplaçament automàtic</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Lent</string>
@@ -61,11 +61,29 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Ràpid</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Molt ràpid</string>
   <string name="morphe_feed_auto_scroll_start">Inicia el desplaçament automàtic</string>
-  <string name="morphe_feed_auto_scroll_stop">Atura el desplaçament automàtic</string>
+  <string name="morphe_feed_auto_scroll_pause">Atura el desplaçament automàtic</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Desplaçament snap del feed</string>
   <string name="morphe_snap_feed_scroll_summary_on">Cada toc llisca fins a la part superior de la publicació següent o anterior. Els arrossegaments llents es desplacen com de costum</string>
   <string name="morphe_snap_feed_scroll_summary_off">Els tocs desplacen el feed lliurement</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Targetes de publicacions arrodonades</string>
+  <string name="morphe_feed_cards_summary_on">Les publicacions del feed s\'esten com a targetes arrodonades amb espai al voltant</string>
+  <string name="morphe_feed_cards_summary_off">Les publicacions del feed s\'esten com una llista plana amb línies divisores</string>
+  <string name="morphe_feed_cards_ai_hint">Converteix les publicacions del feed en targetes arrodonades separades en lloc d\'una llista plana amb línies divisores</string>
+  <string name="morphe_feed_cards_corner_title">Arrodoniment de les cantonades</string>
+  <string name="morphe_feed_cards_corner_summary">Quina arrodonides tenen les cantonades de la targeta. El 0 genera targetes quadrades</string>
+  <string name="morphe_feed_cards_spacing_title">Espai entre targetes</string>
+  <string name="morphe_feed_cards_spacing_summary">Espai al voltant de cada targeta</string>
+  <string name="morphe_feed_cards_stacked_title">Targetes apilades</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Als feeds d\'inici, els posts propers s\'apileuen sobre la barra inferior com un Joc de targetes amb ombres suaus</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Els posts propers apareixen com una llista normal</string>
+  <string name="morphe_feed_cards_stack_count_title">Targetes de la pila</string>
+  <string name="morphe_feed_cards_stack_count_summary">Quants posts propers s\'apileuen sobre la barra inferior</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Atenuació de la pila</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Quant es desvanئين les targetes de la pila cap al fons. El 0 l\'desactiva</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Desenfoque de pila</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Quantes cartes de la pila estan desenfocades. El 0 el desactiva</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatars de alta qualitat</string>
   <string name="morphe_high_quality_avatars_summary">Mostra els avatars dels usuaris en resolució completa</string>
@@ -94,6 +112,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Respostes (els comentaris principals es mantenen oberts)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Respostes a respostes (les respostes directes es mantenen obertes)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Oculta els avatars dels usuaris als comentaris</string>
+  <string name="morphe_hide_comment_avatars_summary">Oculta l\'avatar al costat dels noms dels autors dels comentaris</string>
   <string name="morphe_hide_comment_community_badges_title">Ocultar les insignies de la comunitat als comentaris</string>
   <string name="morphe_hide_comment_community_badges_summary">Oculta la insignie d\'assoliment de la comunitat al costat dels noms dels autors dels comentaris</string>
   <string name="morphe_hide_comment_user_flairs_title">Ocultar els flairs d\'usuari als comentaris</string>
@@ -254,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Expressió regular</string>
   <string name="morphe_keyword_filters_empty">No hi ha filtres de paraules clau</string>
   <string name="morphe_keyword_filters_invalid">Expressió regular no vàlida: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Filtres de subreddit</string>
+  <string name="morphe_subreddit_filters_summary">Oculte les publicacions del feed de subreddits amb un nom que coincideixi amb una expressió regular. La coincidència ignora les majúscules i minúscules. Les publicacions no s\'oculten dins del mateix subreddit</string>
+  <string name="morphe_subreddit_filters_hint">Expressió regular</string>
+  <string name="morphe_subreddit_filters_empty">No hi ha filtres de subreddit</string>
+  <string name="morphe_subreddit_filters_invalid">Expressió regular no vàlida: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Alçada màxima dels mitjans del feed</string>
   <string name="morphe_feed_media_max_height_summary">Alçada màxima de les imatges, els vídeos i les galeries al feed, com a múltiple de la seva amplada. El contingut més alt es retalla. 1,33 és el valor per defecte de Reddit</string>
@@ -294,6 +320,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Botó de perfil a la barra superior</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">El perfil \"Tu\" s\'ha eliminat de la barra de navegació. Toca la icona de perfil a la barra superior per obrir-lo</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Elimina el perfil \"Tu\" de la barra de navegació i el mostra com a icona a la barra superior</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Desplaça</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Desplaçament automàtic del feed (reproduir/aturar)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Xat</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Xat (accés directe)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">O enganxa un enllaç de feed personalitzat</string>
@@ -682,7 +710,7 @@ Per utilitzar una versió més antiga, heu de &lt;b&gt;desinstal·lar&lt;/b&gt; 
   <string name="morphe_filters_saved">Actualitza el feed per aplicar els canvis</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">p. ex. fes que la barra inferior sigui transparent, atura la reproducció automàtica de vídeos</string>
-  <string name="morphe_settings_assistant_offtopic_note">Nom trobo configuracions per personalitzar i modificar l\'aplicació %1$s. Prova alguna cosa com \"ocultar publicacions promocionades\" o \"fer la barra transparent\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Nom trobo configuracions per personalitzar i modificar l\'app %s. Prova alguna cosa com \"ocultar publicacions promocionades\" o \"fer la barra transparent\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Obre un editor: arrossega els botons per reordenar-los, toca Eliminar per ocultar-ne un, usa Afegir per recuperar Cerca, Xat, Crear o Entrada, o afegeix un accés directe a una comunitat. Reinicia Reddit després d\'enregistrar els canvis.</string>
   <string name="morphe_finer_text_size_ai_hint">Obre el lliscator de mida de text de Reddit amb passos més precisos des del 85% al 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Mode fosc</string>

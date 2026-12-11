@@ -119,7 +119,7 @@ val gradientEffectsPatch = patch(
 
                 addInstruction(
                     checkCastIndex + 1,
-                    "invoke-static/range { v$viewRegister .. v$viewRegister }, " +
+                    "invoke-static { v$viewRegister }, " +
                             "$EXTENSION_CLASS->hideHomeBackdrop(Landroid/view/View;)V"
                 )
             }

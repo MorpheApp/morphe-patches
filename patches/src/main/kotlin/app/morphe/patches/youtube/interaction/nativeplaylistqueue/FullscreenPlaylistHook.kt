@@ -76,7 +76,7 @@ internal fun installFullscreenPlaylist() {
         parameters = listOf(modelType), returnType = "V").method.addInstructions(
             0,
             """
-                invoke-static/range {p0 .. p1}, $FULLSCREEN_ACTIONS_CLASS->onModelLoaded(${FULLSCREEN_CONTROLLER_INTERFACE}Ljava/lang/Object;)Ljava/lang/Object;
+                invoke-static { p0, p1 }, $FULLSCREEN_ACTIONS_CLASS->onModelLoaded(${FULLSCREEN_CONTROLLER_INTERFACE}Ljava/lang/Object;)Ljava/lang/Object;
                 move-result-object p1
                 check-cast p1, $modelType
             """

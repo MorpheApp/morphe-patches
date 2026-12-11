@@ -12,8 +12,10 @@ import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
+import android.text.Layout;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
@@ -796,6 +798,27 @@ public final class YouTubeGlassNavigationBar {
         @Override
         public float getCornerRadius(RectF capsule) {
             return capsule.height() * CORNER_RADIUS_FRACTION;
+        }
+
+        @Override
+        public boolean getTabLabelBounds(View tab, RectF out) {
+            if (!(tab.findViewById(BUTTON_LABEL) instanceof TextView label)) return false;
+            Layout layout = label.getLayout();
+            final float labelLeft = GlassNavigationBarLayout.getLeftIn(label, tab);
+            if (layout == null || layout.getLineCount() == 0 || Float.isNaN(labelLeft)) return false;
+
+            // The lines as the label draws them, also if the app cuts a long label.
+            float left = Float.MAX_VALUE;
+            float right = -Float.MAX_VALUE;
+            final int lines = layout.getLineCount();
+            for (int line = 0; line < lines; line++) {
+                left = Math.min(left, layout.getLineLeft(line));
+                right = Math.max(right, layout.getLineRight(line));
+            }
+            final float x = labelLeft + label.getTotalPaddingLeft() - label.getScrollX();
+            final float y = GlassNavigationBarLayout.getTopIn(label, tab) + label.getTotalPaddingTop();
+            out.set(x + left, y + layout.getLineTop(0), x + right, y + layout.getLineBottom(lines - 1));
+            return true;
         }
     }
 

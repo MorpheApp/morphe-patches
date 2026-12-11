@@ -63,8 +63,6 @@ public final class SearchResultsSheet {
     private static final int THUMBNAIL_HEIGHT = Dim.dp(68);
     private static final int THUMBNAIL_TIMEOUT_MILLISECONDS = 10 * 1000;
 
-    private static final int DIALOG_ANIMATION_DURATION_MILLISECONDS = 300;
-
     /**
      * Share of the screen height the results take up at most.
      */
@@ -117,7 +115,7 @@ public final class SearchResultsSheet {
         mainLayout.addView(scrollView);
         showState(null);
 
-        dialog = SheetBottomDialog.createSlideDialog(activity, mainLayout, DIALOG_ANIMATION_DURATION_MILLISECONDS);
+        dialog = SheetBottomDialog.createSlideDialog(activity, mainLayout);
         dialog.setOnDismissListener(dismissed -> {
             onDismiss.run();
             clearThumbnails();
@@ -262,7 +260,7 @@ public final class SearchResultsSheet {
     public void open(String url) {
         dialog.dismiss();
         Utils.runOnMainThreadDelayed(() -> LoadVideoPatch.openUrl(url, false),
-                DIALOG_ANIMATION_DURATION_MILLISECONDS);
+                SheetBottomDialog.ANIMATION_DURATION);
     }
 
     /**

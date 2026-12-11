@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Fela</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Sjálfvirk skrunning á spjaldlistum</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Á spjaldlistum birtist spilunhnappur sem skrunnar hægt í gegnum listann. Með því að snerta spjaldlistann stöðvast skrunningin</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Feed-ar sýna spilunarhnapp sem skrollar hægt í gegnum feed-ið. Með „Fela stýristýringu“, sýna símar hnappinn í stýristangunni. Með því að snerta feed-ið stöðvast skrollingin</string>
   <string name="morphe_feed_auto_scroll_summary_off">Á spjaldlistum birtist enginn spilunhnappur</string>
   <string name="morphe_feed_auto_scroll_speed_title">Hraði sjálfvirkar skrunningar</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Hægt</string>
@@ -61,11 +61,29 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Hraðt</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Mjög hraðt</string>
   <string name="morphe_feed_auto_scroll_start">Hefja sjálfvirka skrollun</string>
-  <string name="morphe_feed_auto_scroll_stop">Stöðva sjálfvirka skrollun</string>
+  <string name="morphe_feed_auto_scroll_pause">Stöðva sjálfvirka skrollingu</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Snap-skrolling á straumnum</string>
   <string name="morphe_snap_feed_scroll_summary_on">Hvert bragð rennur upp í toppinn á næsta eða fyrra færslunni. Hægur dragg skrollar eins og venjulega</string>
   <string name="morphe_snap_feed_scroll_summary_off">Brögð skrolla á straumnum frjálslega</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Afrúgaðar póstkort</string>
+  <string name="morphe_feed_cards_summary_on">Póstum í feed-inu er sýnt sem afrúguðum kortum með rými í kringum þau</string>
+  <string name="morphe_feed_cards_summary_off">Póstum í feed-inu er sýnt sem flatum lista með skiljulínum</string>
+  <string name="morphe_feed_cards_ai_hint">Breyttu póstum í feed-inu í sérstök afrúguð kort í stað þess að sýna þá sem flatan lista með skiljulínum</string>
+  <string name="morphe_feed_cards_corner_title">Afrúgun hornanna</string>
+  <string name="morphe_feed_cards_corner_summary">Hvoru leyti horn kortanna séu afrúguð. 0 gefur ferkanta kort</string>
+  <string name="morphe_feed_cards_spacing_title">Fjarstæða karta</string>
+  <string name="morphe_feed_cards_spacing_summary">Rúm í kringum hvert kort</string>
+  <string name="morphe_feed_cards_stacked_title">Stafað kort</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Á heima-feedum safnast komandi færslur saman yfir neðra slánum sem kortstapi með mjúkum skuggum</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Komandi færslur skrolla inn sem venjulegur listi</string>
+  <string name="morphe_feed_cards_stack_count_title">Kort í stapnum</string>
+  <string name="morphe_feed_cards_stack_count_summary">Hvaðförn komandi færslur safnast saman yfir neðra slánum</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Dökkun stapla</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Hversu mikið kortin í staplanum dofna út í bakgrunni. 0 slökkvir á þessu</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Súfslóð</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Hversu mikið kortin í súfunni eru slóðuð. 0 slökkvir á þessu</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Hágæða myndavatör</string>
   <string name="morphe_high_quality_avatars_summary">Sýnir myndavatör notenda í fullri upplausn</string>
@@ -94,6 +112,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Svör (efstu athugasemdir halda sér opnar)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Svör við svörum (bein svör halda sér opnum)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Fela notendamyndir í athugasmdum</string>
+  <string name="morphe_hide_comment_avatars_summary">Felur myndina við hliðinnar nöfnum höfundar athugasemda</string>
   <string name="morphe_hide_comment_community_badges_title">Fela samfélagamerki í athugasmdum</string>
   <string name="morphe_hide_comment_community_badges_summary">Felur samfélagamerki við hliðnaf nafna þeirra sem skrifa athugasmdir</string>
   <string name="morphe_hide_comment_user_flairs_title">Fela notandamerki í athugasmdum</string>
@@ -254,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Regluleg myndsetning</string>
   <string name="morphe_keyword_filters_empty">Engar síur fyrir leitarorð</string>
   <string name="morphe_keyword_filters_invalid">Ógild regluleg myndsetning: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Sía fyrir subreddit</string>
+  <string name="morphe_subreddit_filters_summary">Fela færslum í feed-inu frá subredditum með heiti sem samsvarar reglulegri útsetningu. Samsvörun tekur ekki tillit til stóru stafra. Færslur eru ekki feldar innan sjálfs subreddits</string>
+  <string name="morphe_subreddit_filters_hint">Regluleg útsetning</string>
+  <string name="morphe_subreddit_filters_empty">Engar síur fyrir subreddit</string>
+  <string name="morphe_subreddit_filters_invalid">Ógild regluleg útsetning: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Hámarkshæð straummiðla</string>
   <string name="morphe_feed_media_max_height_summary">Hámarkshæð mynda, myndbanda og gallería í straumnum, sem margfeldi af breidd þeirra. Hærri miðlar eru klipptir. 1,33 er sjálfgefið hjá Reddit</string>
@@ -294,6 +320,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Prófílhnappur í efstustiku</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Þú hefur verið fjarlægð úr leiðsögustiku. Ýttu á prófíltákn í efstustiku til að opna það</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Fjarlægir Þú úr leiðsögustiku og sýnir hana sem tákn í efstustiku</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Skrolla</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Sjálfvirk skrolling feed-s (spila/stöðva)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Spjall</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Spjall (stuttstafir)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Eða límdu inn hlekk á sérsniðna feed</string>
@@ -682,7 +710,7 @@ Til að nota eldri útgáfu þarftu að &lt;b&gt;fjarlægja&lt;/b&gt; Reddit og 
   <string name="morphe_filters_saved">Endurnýrðu feed-ið til að beita breytingunum</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">t.d. gera neðra slána gegnsæja, stöðva sjálfspilun myndbanda</string>
-  <string name="morphe_settings_assistant_offtopic_note">Ég finn aðeins stillingar til að sérsniða og breyta %1$s appinu. Prófðu eitthvað eins og \"fela kynnt færslur\" eða \"gera slasa gegnsæla\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ég finn aðeins stillingar til að sérsniða og breyta %s appinu. Reyndu eitthvað eins og \"fela kynnt færslur\" eða \"gera slasa gegnsæla\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Opnar ritstjórn: draga hnappa til að endurskipuleggja, smella á Fجirra til að fela einn, nota Bæta við til að fá Leitar, Spjall, Búa til eða Innkassa aftur, eða bæta við flýttileið fyrir samfélag. Endurræsa Reddit eftir að hafa vistað.</string>
   <string name="morphe_finer_text_size_ai_hint">Opnar stærðarstika texta hjá Reddit með nákvæmari skrefum frá 85% til 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Myrkur hamur</string>

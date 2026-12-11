@@ -60,6 +60,10 @@ public class Link extends ILink {
         throw new UnsupportedOperationException("Stub");
     }
 
+    public String getSubredditNamePrefixed() {
+        throw new UnsupportedOperationException("Stub");
+    }
+
     public String getLinkFlairText() {
         throw new UnsupportedOperationException("Stub");
     }
@@ -76,7 +80,7 @@ public class Link extends ILink {
         throw new UnsupportedOperationException("Stub");
     }
 
-    public boolean getFollowed() {
+    public boolean getSubscribed() {
         throw new UnsupportedOperationException("Stub");
     }
 

@@ -9,14 +9,12 @@
 package app.morphe.extension.youtube.patches.captions;
 
 import android.content.Context;
-import android.graphics.Color;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.TextPaint;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.accessibility.CaptioningManager;
 
 import androidx.annotation.Nullable;
 
@@ -228,15 +226,11 @@ final class NekoCapPlayback {
 
     private static void drawCue(ViewGroup player, String text, Bounds video) {
         Context context = player.getContext();
-        CaptioningManager manager = (CaptioningManager) context.getSystemService(Context.CAPTIONING_SERVICE);
-        if (manager == null) return;
-        boolean accessibility = manager.isEnabled();
-        var style = manager.getUserStyle();
-        var appearance = CaptionAppearanceStyle.communitySingle().accessible(context);
+        var appearance = CaptionAppearanceStyle.communitySingle();
         var paint = new TextPaint(android.graphics.Paint.ANTI_ALIAS_FLAG);
-        paint.setTypeface(style.getTypeface());
+        paint.setTypeface(CaptionBaseStyle.typeface());
         float scale = SeekBarPreference.clampToRange(Settings.CAPTION_SCALE) / 100f;
-        paint.setTextSize(Math.max(1f, video.height() * .048f * scale * (accessibility ? manager.getFontScale() : 1f)));
+        paint.setTextSize(Math.max(1f, video.height() * .048f * scale * CaptionBaseStyle.fontScale()));
         boolean automatic = Settings.automaticCaptionWidth(false, Settings.CAPTION_WIDTH_MODE.get());
         int percentage = automatic ? 100 : SeekBarPreference.clampToRange(Settings.CAPTION_WIDTH);
         int cap = Math.max(1, video.pixelWidth() * percentage / 100);
@@ -246,10 +240,9 @@ final class NekoCapPlayback {
             player.getOverlay().add(row);
             NekoCap.trace("overlay-drawing");
         }
-        row.configure(text, paint, style, appearance, appearance.overlayLineColor(context, style.backgroundColor),
+        row.configure(text, paint, appearance, appearance.lineColor(CaptionBaseStyle.backgroundColor()),
                 true, false);
-        row.setBackgroundColor(appearance.overlayWindowColor(context,
-                accessibility && style.hasWindowColor() ? style.windowColor : Color.TRANSPARENT));
+        row.setBackgroundColor(appearance.windowColor(CaptionBaseStyle.windowColor()));
         row.setAutomaticWidth(automatic);
         int width = automatic ? row.automaticBoxWidth(cap) : cap;
         row.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),

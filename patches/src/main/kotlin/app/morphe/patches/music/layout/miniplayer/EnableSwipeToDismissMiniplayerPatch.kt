@@ -124,14 +124,14 @@ val enableSwipeToDismissMiniplayerPatch = patch(
         // The dismissed state is saved by the extension, so it is also kept after the app is closed.
         WatchWhileLayoutSetPlayerStateFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->onPlayerStateChanged(Ljava/lang/Enum;)V"
+            "invoke-static { p1 }, $EXTENSION_CLASS->onPlayerStateChanged(Ljava/lang/Enum;)V"
         )
 
         WatchWhileLayoutRequestPlayerStateFingerprint.let {
             it.method.addInstructions(
                 0,
                 """
-                    invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->ignorePlayerStateRequest(${WATCH_WHILE_LAYOUT_INTERFACE}Ljava/lang/Enum;)Z
+                    invoke-static { p0, p1 }, $EXTENSION_CLASS->ignorePlayerStateRequest(${WATCH_WHILE_LAYOUT_INTERFACE}Ljava/lang/Enum;)Z
                     move-result t0
                     if-eqz t0, :request
                     return-void

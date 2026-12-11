@@ -144,7 +144,6 @@ Second \"item\" text"</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Ја исклучува двојната допренска гестикулација со два прста што ги прескокнува поглавјата, која може случајно да се активира со еден прст</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Преземете видеа, подкасти или песни со помош на апликации за преземање од трети страни</string>
   <string name="morphe_download_force_4k_summary">Нуди преземања во 1440p и 4K дури и ако YouTube одлучи дека овој уред не може да ги репродуцира</string>
   <string name="morphe_download_audio_language_title">Препочитан јазик за преземање аудио</string>
   <string name="morphe_download_audio_language_summary">Видео материјалите без аудио трака на овој јазик ја зачувуваат стандардната трака</string>
@@ -152,6 +151,13 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_entry_default">Стандардна аудио трака</string>
   <string name="morphe_download_quality_about_title">1080p не е достапно</string>
   <string name="morphe_download_quality_about_summary">Ако преземањата во апликацијата не нудат 1080p, вклучете ја опцијата \'Лажирај ги димензиите на уредот\' во Напредни поставки</string>
+  <string name="morphe_export_video_download_load_failed">Не успеа да се вчитаат видео форматите</string>
+  <string name="morphe_export_video_download_in_progress">Видеото веќе се презема</string>
+  <string name="morphe_export_video_download_started">Преземање видео</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Плејлистите не можат да се извезат во документи. Наместо тоа, преземете го секое видео посебно</string>
+  <string name="morphe_export_video_download_progress">Преземање видео: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Преземањето е откажано</string>
+  <string name="morphe_export_video_download_failed">Не успеа да се преземе видеото</string>
   <string name="morphe_export_download_failed">Не успеа да се извезе видеото</string>
   <string name="morphe_export_download_folder_title">Експортирај зачувани видеа</string>
   <string name="morphe_export_download_folder_summary">"Експортирајте ги видеата зачувани во апликацијата во меморијата на вашиот уред преку менито за преземање во апликацијата. Допрете овде за да ја промените папката за експорт
@@ -471,6 +477,10 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Оневозможете гест за прецизно премотување</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Ја исклучува прецизната гестикулација за премотување која се активира кога ќе го повлечете лентата за премотување</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Прелистајте низ сликите за предвреден преглед</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Задржете кратко на сликата за предвреден преглед на видеото во фидото и влечете настрана за да го прегледате видеото и да го отворите во избраното време. Повлечете нагоре или надолу надвор од сликата за да откажете</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Пуштете за да откажете</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Вклучи премотување со повлекување</string>
   <string name="morphe_slide_to_seek_summary">Притиснете и држете го видеото за да се лизгате и пребарувате наместо да пуштате со брзина од 2x</string>
@@ -500,9 +510,6 @@ Second \"item\" text"</string>
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Најмногу повторно гледано</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Овозможи слики-минијатури на лентата за премотување</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Прикажува слика-минијатура од видеото додека се влече лентата за премотување</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Овозможи мазен seekbar</string>
-  <string name="morphe_smooth_seekbar_summary">Напредокот на seekbar-от се движи континуирано додека видеото се репродуцира, наместо да скока еднаш во секунда</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Зони</string>
   <string name="morphe_swipe_seek_category_title">Пребарување</string>
@@ -643,6 +650,13 @@ Second \"item\" text"</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Прикажува Претплати во лентата за навигација, доколку YouTube ги премести во таб на врвот од Почетна</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Прикријте го копчето Home</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Скриј копче „Вие“</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Ова го крие копчето \"Вие\", кое се користи за пристап до Подесувањата.
+
+За пристап до Подесувањата, овозможете го копчето Подесувања преку:
+• Навигација → Лента за навигација → Покажи копче за Подесувања
+• Навигација → Алатна лента → Покажи копче за Подесувања"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Ова целосно ја крие лентата за навигација, вклучувајќи ја и картичката „Вие“.
 
 За да пристапите до Подесувањата, овозможете го копчето за Подесувања преку Навигација → Алтка → Прикажи копче за подесувања"</string>
@@ -757,8 +771,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unknown_author">Непознат преведувач</string>
   <string name="morphe_community_captions_verified">Потврдено</string>
   <string name="morphe_community_captions_unverified">Непотврдено</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Избрано · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Избрано · %s</string>
   <string name="morphe_community_captions_no_video">Овозможете ги заедничките преводи и отворете видео во плеерот за гледање.</string>
   <string name="morphe_community_captions_no_tracks">Сè уште нема достапни NekoCap траки. Почекајте да се откријат и обидете се повторно.</string>
   <string name="morphe_community_captions_off">Исклучи го NekoCap</string>
@@ -919,7 +933,7 @@ Second \"item\" text"</string>
   <string name="morphe_copy_transcript_timestamps_summary">Секоја линија од копираниот транскрипт започнува со неговото време</string>
   <string name="morphe_copy_transcript_chapters_title">Вклучи поглавја</string>
   <string name="morphe_copy_transcript_chapters_summary">Копираниот транскрипт ја има насловот на секое поглавје пред неговите линии</string>
-  <string name="morphe_copy_transcript_chapter_number">Поглавје %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Поглавје %s</string>
   <string name="morphe_copy_transcript_language_title">Јазик</string>
   <string name="morphe_copy_transcript_auto_generated">%s (автоматички генерирано)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1030,6 +1044,8 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_titles_search_title">Резултати од пребарувањето</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Таб Претплати</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Прикажи незамималени слики</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">Исто така ги заменува сликите што YouTube ги замаглува како чувствителна содржина, за да не бидат замаглени</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">Прикажи копче за DeArrow</string>
   <string name="morphe_dearrow_vote_button_summary">Додава копче на врвот на видео плеерот за гласање за насловите и сликите на DeArrow, или за поднесување нови</string>
@@ -1093,6 +1109,9 @@ Second \"item\" text"</string>
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Прикажи број на прегледи на сликите-минијатури</string>
   <string name="morphe_feed_view_count_summary">Бројот на прегледи на видеата во фидот се прикажува во долниот лев агол на нивните слики-минијатури наместо под насловот. Некои видеа, како што е во полиците, можеби нема да прикажат број на прегледи</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Значки на слики со стакло</string>
+  <string name="morphe_feed_glass_badges_summary">Значките на сликите на видеата во фидот, како што се времетраењето, бројот на прегледи, бројот на лајкови и копчето „Гледај подоцна“, се прикажани како матирано стакло. Потребен е Android 12 или понова верзија</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Ништо нема во редот за чекање</string>
   <string name="morphe_local_queue_empty_hint">Користете „Пушти следно во редот“ на кое било видео</string>
@@ -1604,6 +1623,7 @@ Second \"item\" text"</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Исклучете го двојното допирање за Like</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Оневозможи хоризонтално бришење</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Оневозможи вертикално прелистување</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Скриј ги ознаките на копчињата за акција</string>
   <string name="morphe_hide_shorts_ai_button_title">Скриј копче со вештачка интелигенција</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Скриј ознака \"Автоматски дублиран\"</string>
@@ -1727,6 +1747,12 @@ Second \"item\" text"</string>
   <string name="morphe_niconico_comments_display_area_summary">Колку од плеерот, од врвот, користат коментарите. Пониските вредности го одржуваат долниот дел од видеото чист</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Прикажи на завршени Премиери</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Повторно репродуцирање на чет од Премиери кои завршиле</string>
+  <string name="morphe_niconico_comments_filter_title">Филтер за коментари</string>
+  <string name="morphe_niconico_comments_filter_all">Сите коментари</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Само емотикони</string>
+  <string name="morphe_niconico_comments_filter_text_only">Само текст</string>
+  <string name="morphe_niconico_comments_font_color_title">Боја на фонтот на коментарите</string>
+  <string name="morphe_niconico_comments_font_color_summary">Поставете ја хекс бојата на редовните коментари</string>
   <string name="morphe_niconico_comments_font_size_title">Големина на фонтот на коментарите</string>
   <string name="morphe_niconico_comments_font_size_summary">Големина на текстот на коментарите (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Скриј ги коментарите што би се преклопиле</string>
@@ -1758,6 +1784,9 @@ Second \"item\" text"</string>
   <string name="morphe_niconico_comments_timed_comments_summary">Кај видеата без чет, врвните коментари што содержат време како 1:23 се прикажуваат во тоа време</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Прикажи временски коментари со повторување на четот</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">При повторувањата на живи стримови и Премиери, временските коментари се прикажуваат и со чатот</string>
+  <string name="morphe_niconico_comments_translate_title">Преведи коментари</string>
+  <string name="morphe_niconico_comments_translate_summary">Преведува коментари на странски јазици пред да ги прикаже на екранот</string>
+  <string name="morphe_niconico_comments_translation_title">Превод</string>
   <string name="morphe_niconico_comments_travel_duration_title">Времетраење на движењето</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Колку секунди им треба на коментарите за да го поминат екранот. Помалите вредности се движат побрзо</string>
   <string name="morphe_niconico_comments_video_types_title">Типови видеа</string>
@@ -1912,11 +1941,14 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_music">Музика</string>
   <string name="morphe_change_start_page_entry_news">Вести</string>
   <string name="morphe_change_start_page_entry_notifications">Известувања</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Центар за Premium членови</string>
+  <string name="morphe_change_start_page_entry_purchases">Купувања</string>
   <string name="morphe_change_start_page_entry_shopping">Купување</string>
   <string name="morphe_change_start_page_entry_sports">Спорт</string>
   <string name="morphe_change_start_page_entry_trending">Трендинг</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Виртуелна реалност</string>
   <string name="morphe_change_start_page_entry_your_clips">Ваши исечоци</string>
+  <string name="morphe_change_start_page_entry_your_videos">Вашите видеа</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Поправи ја лентата со статус што ги покрива горните ленти</string>
   <string name="morphe_fix_status_bar_layout_summary">Ја одржува конзистентна поставката на лентата со статус, така што таа нема да ги покрива горните ленти и нема да остави празен простор над плеерот. Исклучете го ова ако апликацијата се руши или горните ленти изгледаат погрешно</string>
@@ -2125,7 +2157,7 @@ Second \"item\" text"</string>
   <string name="morphe_ghost_play_history_limit_title">Лимит на локална Ghost историја</string>
   <string name="morphe_ghost_play_history_limit_summary">Максимален број видеа што се чуваат на уредот (најстарите записи се отстрануваат автоматски)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">Зачувани се %1$s · %2$s видеа (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Нема зачувани видеа</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Нема зачувани видеа</string>
   <string name="morphe_ghost_play_history_limit_100">100 видеа</string>
   <string name="morphe_ghost_play_history_limit_500">500 видеа</string>
   <string name="morphe_ghost_play_history_limit_2000">2.000 видеа</string>

@@ -144,7 +144,6 @@ Arka planda oynatma sırasında çalışmaya devam etmesi için YouTube'un pil k
   <string name="morphe_disable_chapter_skip_double_tap_summary">Bölümleri atlayan ve tek parmakla yanlışlıkla tetiklenebilecek iki parmakla çift dokunma hareketini devre dışı bırakır</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Üçüncü taraf indirme uygulamalarıyla videolar, podcast\'ler veya şarkılar indirin</string>
   <string name="morphe_download_force_4k_summary">YouTube bu cihazın oynatamayacağına karar verse bile 1440p ve 4K indirmeler sunar</string>
   <string name="morphe_download_audio_language_title">Tercih edilen ses indirme dili</string>
   <string name="morphe_download_audio_language_summary">Bu dilde ses izi bulunmayan videolar varsayılan izi kaydeder</string>
@@ -152,6 +151,13 @@ Arka planda oynatma sırasında çalışmaya devam etmesi için YouTube'un pil k
   <string name="morphe_download_audio_language_entry_default">Varsayılan ses izi</string>
   <string name="morphe_download_quality_about_title">1080p mevcut değil</string>
   <string name="morphe_download_quality_about_summary">Uygulama içi indirmeler 1080p sunmuyorsa, Gelişmiş ayarlar\'dan \'Cihaz boyutlarını taklit et\' seçeneğini açın</string>
+  <string name="morphe_export_video_download_load_failed">Video formatları yüklenemedi</string>
+  <string name="morphe_export_video_download_in_progress">Video zaten indiriliyor</string>
+  <string name="morphe_export_video_download_started">Video indiriliyor</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Oynatma listeleri belgelere aktarılamaz. Bunun yerine her videoyu ayrı ayrı indirin</string>
+  <string name="morphe_export_video_download_progress">Video indiriliyor: %s%%</string>
+  <string name="morphe_export_video_download_canceled">İndirme iptal edildi</string>
+  <string name="morphe_export_video_download_failed">Video indirilemedi</string>
   <string name="morphe_export_download_failed">Video dışa aktarılamadı</string>
   <string name="morphe_export_download_folder_title">Kaydedilen videoları dışa aktar</string>
   <string name="morphe_export_download_folder_summary">"Uygulama içi indirmeler açılır menüsünü kullanarak uygulama içinde kaydedilen videoları cihaz depolama alanınıza aktarın. Dışa aktarma klasörünü değiştirmek için buraya dokunun
@@ -471,6 +477,10 @@ Bilgi: Canlı yayınlarda çalışmayabilir"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Hassas sardırma hareketini devre dışı bırak</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Sardırma çubuğunu yukarı çekince etkinleşen hassas sardırma modunu devre dışı bırakır</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Önizleme için küçük resimler üzerinde gezinin</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Bir akış videosu küçük resminin üzerine kısa süre basılı tutun ve videoyu önizlemek ve seçilen sürede açmak için yanlara doğru sürükleyin. İptal etmek için küçük resmin dışına yukarı veya aşağı kaydırın</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">İptal etmek için bırakın</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Kaydırarak sardırmayı etkinleştir</string>
   <string name="morphe_slide_to_seek_summary">Videoya basılı tutunca 2x hızda oynatmak yerine kaydırarak sardırma yapın</string>
@@ -500,9 +510,6 @@ Bunu düzeltmek için 'Video akışlarını taklit et' seçeneğini etkinleştir
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">En çok tekrar oynatılan</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Sardırma çubuğu küçük resimlerini etkinleştir</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Arama çubuğunu sürüklerken video küçük resmini gösterir</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Akıcı arama çubuğunu etkinleştir</string>
-  <string name="morphe_smooth_seekbar_summary">Arama çubuğu ilerlemesi, saniyede bir kez atlamak yerine video oynatılırken sürekli hareket eder</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Bölgeler</string>
   <string name="morphe_swipe_seek_category_title">Sardırma</string>
@@ -643,6 +650,13 @@ Bunu düzeltmek için 'Video akışlarını taklit et' seçeneğini etkinleştir
   <string name="morphe_disable_toolbar_navigation_tabs_summary">YouTube, Abonelikler\'i Ana Sayfa\'nın üstündeki bir sekmeye taşırsa, onu gezinti çubuğunda gösterir</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Ana Sayfa düğmesini gizle</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Siz düğmesini gizle</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Bu, Ayarlara erişmek için kullanılan 'Siz' düğmesini gizler.
+
+Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin:
+• Gezinme → Gezinme çubuğu → Ayarlar düğmesini göster
+• Gezinme → Araç çubuğu → Ayarlar düğmesini göster"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Bu, 'Siz' sekmesi de dahil olmak üzere gezinti çubuğunu tamamen gizler.
 
 Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin: Gezinti → Araç çubuğu → Ayarlar düğmesini göster"</string>
@@ -757,8 +771,8 @@ Ayarlara erişmek için, Ayarlar düğmesini şuradan etkinleştirin: Gezinti �
   <string name="morphe_community_captions_unknown_author">Bilinmeyen çevirmen</string>
   <string name="morphe_community_captions_verified">Doğrulandı</string>
   <string name="morphe_community_captions_unverified">Doğrulanmamış</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Seçildi · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Seçildi · %s</string>
   <string name="morphe_community_captions_no_video">Topluluk altyazılarını etkinleştirin ve izleme oynatıcısında bir video açın.</string>
   <string name="morphe_community_captions_no_tracks">Henüz mevcut NekoCap parçası yok. Keşfedilmesini bekleyin ve tekrar deneyin.</string>
   <string name="morphe_community_captions_off">NekoCap\'i kapat</string>
@@ -919,7 +933,7 @@ Bir transkript mevcut olmalıdır. SRT ve WebVTT mevcut zaman damgalarını kull
   <string name="morphe_copy_transcript_timestamps_summary">Kopyalanan transkriptin her satırı zaman damgasıyla başlar</string>
   <string name="morphe_copy_transcript_chapters_title">Bölümleri dahil et</string>
   <string name="morphe_copy_transcript_chapters_summary">Kopyalanan bir transkript, satırlarından önce her bölümün başlığını içerir</string>
-  <string name="morphe_copy_transcript_chapter_number">Bölüm %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Bölüm %s</string>
   <string name="morphe_copy_transcript_language_title">Dil</string>
   <string name="morphe_copy_transcript_auto_generated">%s (otomatik oluşturuldu)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1030,6 +1044,8 @@ Videolar, karma video kimliğinin kısa bir önekiyle istenir; bu nedenle sunucu
   <string name="morphe_dearrow_titles_search_title">Arama sonuçları</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Abonelikler sekmesi</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Bulanıklaştırılmamış küçük resimleri göster</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">YouTube\'un hassas içerik olarak bulanıklaştırdığı küçük resimleri de değiştirir, böylece bulanık görünmezler</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">DeArrow düğmesini göster</string>
   <string name="morphe_dearrow_vote_button_summary">DeArrow başlıklarına ve küçük resimlerine oy vermek veya yenilerini göndermek için video oynatıcısının üst kısmına bir düğme ekler</string>
@@ -1093,6 +1109,9 @@ Değişiklikler şunları içerir:
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">İzlenme sayısını kapak resimlerinde göster</string>
   <string name="morphe_feed_view_count_summary">Akış videolarının izlenme sayısı başlığın altı yerine kapak resminin sol altında gösterilir. Raflardaki gibi bazı videolar izlenme sayısı göstermeyebilir</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Cam küçük resim rozetleri</string>
+  <string name="morphe_feed_glass_badges_summary">Akış videolarının küçük resimlerindeki süre, izlenme sayısı, beğeni sayısı ve Daha sonra izle düğmesi gibi rozetler, buzlu cam şeklinde çizilir. Android 12 veya sonrası gereklidir</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Sırada hiçbir şey yok</string>
   <string name="morphe_local_queue_empty_hint">Herhangi bir videoda Sıradakini Oynat\'ı kullanın</string>
@@ -1604,6 +1623,7 @@ Sınırlamalar:
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Çift dokunarak beğenmeyi devre dışı bırak</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Yatay kaydırmayı devre dışı bırak</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Dikey kaydırmayı devre dışı bırak</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Eylem düğmesi etiketlerini gizle</string>
   <string name="morphe_hide_shorts_ai_button_title">Yapay zeka düğmesini gizle</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\'Dublajlı\' etiketini gizle</string>
@@ -1727,6 +1747,12 @@ Sınırlamalar:
   <string name="morphe_niconico_comments_display_area_summary">Yorumların, oynatıcının üst kısmından itibaren ne kadar alan kaplayacağı. Daha düşük değerler, videonun alt kısmının temiz kalmasını sağlar</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Bitmiş İlk gösterimlerde göster</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Bitmiş İlk gösterimlerin sohbet tekrarı</string>
+  <string name="morphe_niconico_comments_filter_title">Yorum filtresi</string>
+  <string name="morphe_niconico_comments_filter_all">Tüm yorumlar</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Yalnızca emoji</string>
+  <string name="morphe_niconico_comments_filter_text_only">Yalnızca metin</string>
+  <string name="morphe_niconico_comments_font_color_title">Yorum yazı tipi rengi</string>
+  <string name="morphe_niconico_comments_font_color_summary">Normal yorumların hex rengini ayarla</string>
   <string name="morphe_niconico_comments_font_size_title">Yorum yazı tipi boyutu</string>
   <string name="morphe_niconico_comments_font_size_summary">Yorumların metin boyutu (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Üst üste binecek yorumları gizle</string>
@@ -1758,6 +1784,9 @@ Sınırlamalar:
   <string name="morphe_niconico_comments_timed_comments_summary">Sohbeti olmayan videolarda, 1:23 gibi bir zaman içeren üst yorumlar o zamanda gösterilir</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Zamanlanmış yorumları sohbet tekrarıyla göster</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Canlı yayın ve İlk gösterim tekrarlarında, zamanlanmış yorumlar da sohbetle birlikte gösterilir</string>
+  <string name="morphe_niconico_comments_translate_title">Yorumları çevir</string>
+  <string name="morphe_niconico_comments_translate_summary">Yabancı dildeki yorumları ekranda göstermeden önce çevirir</string>
+  <string name="morphe_niconico_comments_translation_title">Çeviri</string>
   <string name="morphe_niconico_comments_travel_duration_title">Yolculuk süresi</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Yorumların ekranı geçmesi için geçen saniye sayısı. Düşük değerler daha hızlı hareket eder</string>
   <string name="morphe_niconico_comments_video_types_title">Video türleri</string>
@@ -1912,11 +1941,14 @@ Sınırlamalar:
   <string name="morphe_change_start_page_entry_music">Müzik</string>
   <string name="morphe_change_start_page_entry_news">Haberler</string>
   <string name="morphe_change_start_page_entry_notifications">Bildirimler</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Premium üye merkezi</string>
+  <string name="morphe_change_start_page_entry_purchases">Satın alınanlar</string>
   <string name="morphe_change_start_page_entry_shopping">Alışveriş</string>
   <string name="morphe_change_start_page_entry_sports">Spor</string>
   <string name="morphe_change_start_page_entry_trending">Trendler</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Sanal Gerçeklik</string>
   <string name="morphe_change_start_page_entry_your_clips">Klipleriniz</string>
+  <string name="morphe_change_start_page_entry_your_videos">Videolarınız</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Durum çubuğunun üst barları kapatmasını düzelt</string>
   <string name="morphe_fix_status_bar_layout_summary">Üst barları kapatmaması ve oynatıcının üzerinde boş alan bırakmaması için durum çubuğu düzenini tutarlı hale getirir. Uygulama çöktüğünde veya üst barlar yanlış göründüğünde bu özelliği kapatın</string>
@@ -2125,7 +2157,7 @@ Liste GitHub'dan indirilir ve videolar cihazınızda filtrelenir"</string>
   <string name="morphe_ghost_play_history_limit_title">Yerel Hayalet geçmişi sınırı</string>
   <string name="morphe_ghost_play_history_limit_summary">Cihazda tutulan maksimum video sayısı (en eski girişler otomatik olarak kaldırılır)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s video kaydedildi (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Kaydedilmiş video yok</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Kaydedilmiş video yok</string>
   <string name="morphe_ghost_play_history_limit_100">100 video</string>
   <string name="morphe_ghost_play_history_limit_500">500 video</string>
   <string name="morphe_ghost_play_history_limit_2000">2.000 video</string>

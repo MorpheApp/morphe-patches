@@ -36,7 +36,7 @@ val hideCommunityHighlightsPatch = patch(
                 addInstructions(
                     moveResultIndex + 1,
                     """
-                        invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->hideCommunityHighlights(Ljava/lang/Boolean;)Ljava/lang/Boolean;
+                        invoke-static { v$register }, $EXTENSION_CLASS->hideCommunityHighlights(Ljava/lang/Boolean;)Ljava/lang/Boolean;
                         move-result-object v$register
                     """
                 )

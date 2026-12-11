@@ -61,7 +61,7 @@ val hideMediaViewerComponentsPatch = patch(
                     addInstructions(
                         index,
                         """
-                            invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->showJoinConversationButton(Z)Z
+                            invoke-static { v$register }, $EXTENSION_CLASS->showJoinConversationButton(Z)Z
                             move-result v$register
                         """
                     )
@@ -82,7 +82,7 @@ val hideMediaViewerComponentsPatch = patch(
                     // Replace the branch, so branches to it still run the check.
                     replaceInstruction(
                         skipIndex,
-                        "invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->skipStatusBarPadding(Z)Z"
+                        "invoke-static { v$register }, $EXTENSION_CLASS->skipStatusBarPadding(Z)Z"
                     )
                     addInstructions(
                         skipIndex + 1,
@@ -103,7 +103,7 @@ val hideMediaViewerComponentsPatch = patch(
                     addInstructions(
                         index,
                         """
-                            invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->showJoinConversationButton(Z)Z
+                            invoke-static { v$register }, $EXTENSION_CLASS->showJoinConversationButton(Z)Z
                             move-result v$register
                         """
                     )
@@ -152,7 +152,7 @@ val hideMediaViewerComponentsPatch = patch(
             } else {
                 MediaViewerOnResumeFingerprint.method.addInstruction(
                     0,
-                    "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onMediaViewerResumed(Landroid/app/Activity;)V"
+                    "invoke-static { p0 }, $EXTENSION_CLASS->onMediaViewerResumed(Landroid/app/Activity;)V"
                 )
 
                 // Show and hide the status bar with the overlay of the current post.
@@ -161,7 +161,7 @@ val hideMediaViewerComponentsPatch = patch(
                     val register = visibleMatch.getInstruction<OneRegisterInstruction>().registerA
                     it.method.addInstruction(
                         visibleMatch.index + 1,
-                        "invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->onOverlayVisibilityChanged(Z)V"
+                        "invoke-static { v$register }, $EXTENSION_CLASS->onOverlayVisibilityChanged(Z)V"
                     )
                 }
 

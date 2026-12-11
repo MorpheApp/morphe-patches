@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Ocultar</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Auto-despezamento do feed</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Os feeds amosan un botón de reproducir que despeza o feed lentamente. Ao tocar o feed detense o despezamento</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Os feeds amosan un botón de reproducir que desplaza o feed lentamente. Coa opción Ocultar botóns de navegación, os teléfonos amosan o botón na barra de navegación. Ao tocar o feed, detense o desplazamiento</string>
   <string name="morphe_feed_auto_scroll_summary_off">Os feeds non amosan un botón de reproducir</string>
   <string name="morphe_feed_auto_scroll_speed_title">Velocidade do auto-despezamento</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Lento</string>
@@ -61,11 +61,29 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Rápido</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Mui rápido</string>
   <string name="morphe_feed_auto_scroll_start">Iniciar o auto-desprasamento</string>
-  <string name="morphe_feed_auto_scroll_stop">Deter o auto-desprasamento</string>
+  <string name="morphe_feed_auto_scroll_pause">Pausar o desplazamiento automático</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Deslizamento Snap do feed</string>
   <string name="morphe_snap_feed_scroll_summary_on">Cada movemento desliza ata a parte superior da seguinte publicación ou da anterior. Os arrastres lentos deslizan como de costume</string>
   <string name="morphe_snap_feed_scroll_summary_off">Os movementos deslizan o feed libremente</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Tarxetas de publicacións arredondeadas</string>
+  <string name="morphe_feed_cards_summary_on">As publicacións do feed amósanse como tarxetas arredondeadas con espazo ao seu redor</string>
+  <string name="morphe_feed_cards_summary_off">As publicacións do feed amósanse como unha lista plana con liñas divisoras</string>
+  <string name="morphe_feed_cards_ai_hint">Convierte as publicacións do feed en tarxetas arredondeadas separadas en lugar dunha lista plana con liñas divisoras</string>
+  <string name="morphe_feed_cards_corner_title">Arredondeo das esquinas</string>
+  <string name="morphe_feed_cards_corner_summary">O grao de arredondeo das esquinas da tarxeta. O 0 crea tarxetas cadradas</string>
+  <string name="morphe_feed_cards_spacing_title">Espaciado de tarxetas</string>
+  <string name="morphe_feed_cards_spacing_summary">Espazo arredor de cada tarxeta</string>
+  <string name="morphe_feed_cards_stacked_title">Tarxetas apiladas</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Nos feeds de inicio, as publicacións seguintes apílanse sobre a barra inferior como un mazo de tarxetas con sombras suaves</string>
+  <string name="morphe_feed_cards_stacked_summary_off">As publicacións seguintes desprázanse como unha lista normal</string>
+  <string name="morphe_feed_cards_stack_count_title">Tarxetas na pila</string>
+  <string name="morphe_feed_cards_stack_count_summary">Cuántas publicacións seguintes se apilan sobre a barra inferior</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Escurecemento da pila</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">O canto que as tarxetas da pila se desvanecen no fondo. O 0 desactívaa</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Desfoque de pila</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Cantidade de tarxetas na pila que están desfocadas. 0 desactivaa función</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatares de alta calidade</string>
   <string name="morphe_high_quality_avatars_summary">Mostra os avatares dos usuarios en resolución completa</string>
@@ -94,6 +112,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Respostas (os comentarios principais permanecen abertos)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Respostas a respostas (as respostas directas permanecen abertas)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Ocultar os avatares de usuario nos comentarios</string>
+  <string name="morphe_hide_comment_avatars_summary">Oculta o avatar xunto aos nomes dos autores dos comentarios</string>
   <string name="morphe_hide_comment_community_badges_title">Ocultar as insignias da comunidade nos comentarios</string>
   <string name="morphe_hide_comment_community_badges_summary">Oculta a insignia de logro da comunidade ao lado dos nomes dos autores dos comentarios</string>
   <string name="morphe_hide_comment_user_flairs_title">Ocultar as etiquetas de usuario nos comentarios</string>
@@ -254,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Expresión regular</string>
   <string name="morphe_keyword_filters_empty">Non hai filtros de palabras clave</string>
   <string name="morphe_keyword_filters_invalid">Expresión regular inválida: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Filtros de Subreddit</string>
+  <string name="morphe_subreddit_filters_summary">Oculta publicacións do feed de subreddits cun nome que coincida cunha expresión regular. A coincidencia ignora as maiúsculas. As publicacións non se ocultan dentro do propio subreddit</string>
+  <string name="morphe_subreddit_filters_hint">Expresión regular</string>
+  <string name="morphe_subreddit_filters_empty">Non hai filtros de subreddit</string>
+  <string name="morphe_subreddit_filters_invalid">Expresión regular non válida: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Altura máxima do multimedia do feed</string>
   <string name="morphe_feed_media_max_height_summary">Altura máxima de imaxes, vídeos e galerías no feed, como un múltiplo da súa largura. O multimedia máis alto recórtase. 1.33 é o valor predefinido de Reddit</string>
@@ -294,6 +320,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Botón de perfil na barra superior</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">You foi eliminado da barra de navegación. Toca o icona de perfil na barra superior para abrilo</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Elimina You da barra de navegación e amósao como un icona na barra superior</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Desplazar</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Desplazamento automático do feed (reproducir/pausar)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Chat</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (acceso directo)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Ou pega un enlace de feed personalizado</string>
@@ -682,7 +710,7 @@ Para usar unha versión máis antiga, debes &lt;b&gt;desinstalar&lt;/b&gt; Reddi
   <string name="morphe_filters_saved">Actualiza o feed para aplicar os cambios</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">ex. fai que a barra inferior sexa transparente, detén a reprodución automática de vídeos</string>
-  <string name="morphe_settings_assistant_offtopic_note">Só encontro axustes para personalizar e modificar a aplicación %1$s. Proba algo como \"ocultar publicacións promocionadas\" ou \"facer a barra transparente\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Só encontro axustes para personalizar e modificar a aplicación %s. Proba algo como \"ocultar publicacións promocionadas\" ou \"facer a barra transparente\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Abre un editor: arrastra os botóns para reordenalos, toca en Eliminar para ocultar un, usa Engadir para recuperar Busca, Chat, Crear ou Bandexa de entrada, ou engade un acceso directo a unha comunidade. Reinicia Reddit despois de gardar.</string>
   <string name="morphe_finer_text_size_ai_hint">Abre o control deslizante de tamaño de texto de Reddit con pasos máis precisos do 85% ao 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Modo escuro</string>

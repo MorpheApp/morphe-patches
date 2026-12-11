@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Скрий</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Автоматично скролване на фийда</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Фийдовете показват бутон за възпроизвеждане, който бавно скролва фийда. Докосването на фийда спира скролването</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Фидовете показват бутон за възпроизвеждане, който бавно превърта фийда. При \"Скрий бутоните за навигация“, телефоните показват бутона в навигационната лента. Докосването на фийда спира превъртането</string>
   <string name="morphe_feed_auto_scroll_summary_off">Фийдовете не показват бутон за възпроизвеждане</string>
   <string name="morphe_feed_auto_scroll_speed_title">Скорост на автоматично скролване</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Бавно</string>
@@ -61,11 +61,29 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Бързо</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Много бързо</string>
   <string name="morphe_feed_auto_scroll_start">Стартиране на автоматично скролване</string>
-  <string name="morphe_feed_auto_scroll_stop">Спиране на автоматично скролване</string>
+  <string name="morphe_feed_auto_scroll_pause">Спри автоматичното превъртане</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Прилепване при скрол на фийда</string>
   <string name="morphe_snap_feed_scroll_summary_on">Всяко бързо плъзгане премества до върха на следващия или предишния пост. Бавното плъзгане скролва като обикновено</string>
   <string name="morphe_snap_feed_scroll_summary_off">Бързото плъзгане скролва фийда свободно</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Закръглени карти на публикациите</string>
+  <string name="morphe_feed_cards_summary_on">Публикациите във фийда се показват като закръглени карти с пространство около тях</string>
+  <string name="morphe_feed_cards_summary_off">Публикациите във фийда се показват като плосък списък с разделителни линии</string>
+  <string name="morphe_feed_cards_ai_hint">Превърнете публикациите във фийда в отделни закръглени карти вместо в плосък списък с разделителни линии</string>
+  <string name="morphe_feed_cards_corner_title">Закръгляне на ъглите</string>
+  <string name="morphe_feed_cards_corner_summary">Колко закръглени са ъглите на картата. 0 прави картите квадратни</string>
+  <string name="morphe_feed_cards_spacing_title">Разстояние между картите</string>
+  <string name="morphe_feed_cards_spacing_summary">Пространство около всяка карта</string>
+  <string name="morphe_feed_cards_stacked_title">Натрупани карти</string>
+  <string name="morphe_feed_cards_stacked_summary_on">В началните фийдове предстоящите публикации се натрупват над долната лента като тесте карти с меки сенки</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Предстоящите публикации се скролват като обикновен списък</string>
+  <string name="morphe_feed_cards_stack_count_title">Карти в тестето</string>
+  <string name="morphe_feed_cards_stack_count_summary">Колко предстоящи публикации да се натрупват над долната лента</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Затъмняване на тестето</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Доколко картите в тестето да избледняват в фона. 0 ги изключва</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Размазване на стека</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Колко карти в стека са размазани. 0 го изключва</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Аватари с високо качество</string>
   <string name="morphe_high_quality_avatars_summary">Показва потребителските аватари в пълна резолюция</string>
@@ -94,6 +112,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Отговори (топ коментарите остават разгърнати)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Отговори на отговори (директните отговори остават разгърнати)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Скрий аватарите на потребителите в коментарите</string>
+  <string name="morphe_hide_comment_avatars_summary">Скрива аватара до имената на авторите на коментарите</string>
   <string name="morphe_hide_comment_community_badges_title">Скриване на значките на общността в коментарите</string>
   <string name="morphe_hide_comment_community_badges_summary">Скрива значката за постижения в общността до имената на авторите на коментарите</string>
   <string name="morphe_hide_comment_user_flairs_title">Скриване на потребителските етикети в коментарите</string>
@@ -254,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Регулярен израз</string>
   <string name="morphe_keyword_filters_empty">Няма филтри за ключови думи</string>
   <string name="morphe_keyword_filters_invalid">Невалиден регулярен израз: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Филтри за subreddit-ове</string>
+  <string name="morphe_subreddit_filters_summary">Скрийте публикации от фийда на subreddit-ове с име, което съответства на регулярен израз. Съответствието не разграничава главни и малки букви. Публикациите не се крият в самия subreddit</string>
+  <string name="morphe_subreddit_filters_hint">Регулярен израз</string>
+  <string name="morphe_subreddit_filters_empty">Няма филтри за subreddit-ове</string>
+  <string name="morphe_subreddit_filters_invalid">Невалиден регулярен израз: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Максимална височина на медиите в потока</string>
   <string name="morphe_feed_media_max_height_summary">Максимална височина на изображенията, видеоклиповете и галериите в потока, като кратно на тяхната ширина. По-високите медийни елементи се изрязват. 1,33 е стойността по подразбиране в Reddit</string>
@@ -294,6 +320,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Бутон за профил в горната лента</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">„Вие“ е премахнато от навигационната лента. Докоснете иконата на профила в горната лента, за да го отворите</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Премахва „Вие“ от навигационната лента и го показва като икона в горната лента</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Превъртай</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Автоматично превъртане на фийда (възпроизвеждане/пауза)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Чат</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Чат (прекизна)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Или поставете връзка към персонализиран фийд</string>
@@ -682,7 +710,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">Освежете фийда, за да приложите промените</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">напр. направете долната лента прозрачна, спрете автоматичното възпроизвеждане на видеоклипове</string>
-  <string name="morphe_settings_assistant_offtopic_note">Намирам само настройки за персонализиране и модификация на приложението %1$s. Опитайте нещо като \"скрий промотирани публикации\" или \"направи лентата прозрачна\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Намирам само настройки за персонализиране и модифициране на приложението %s. Опитайте нещо като \"скрий промотирани публикации\" или \"направи лентата прозрачна\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Отваря редактор: плъзгайте бутоните за пренареждане, докоснете „Премахване“, за да скриете един, използвайте „Добавяне“, за да върнете Търсене, Чат, Създаване или Входящи, или добавете преки пътища към общности. Рестартирайте Reddit след записването.</string>
   <string name="morphe_finer_text_size_ai_hint">Отваря плъзгача за размер на текста на Reddit с по-фини стъпки от 85% до 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Тъмен режим</string>

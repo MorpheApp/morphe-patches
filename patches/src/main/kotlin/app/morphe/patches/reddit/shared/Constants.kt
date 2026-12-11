@@ -15,6 +15,11 @@ internal object Constants {
         ),
         targets = listOf(
             AppTarget(
+                version = "2026.50.0",
+                minSdk = 29,
+                isExperimental = true
+            ),
+            AppTarget(
                 version = "2026.49.0",
                 minSdk = 29,
                 isExperimental = true
@@ -25,20 +30,11 @@ internal object Constants {
                 isExperimental = true
             ),
             AppTarget(
-                version = "2026.47.0",
-                minSdk = 29,
-                isExperimental = true
-            ),
-            AppTarget(
                 version = "2026.40.0",
                 minSdk = 29
             ),
             AppTarget(
-                version = "2026.37.0",
-                minSdk = 29
-            ),
-            AppTarget(
-                version = "2026.24.0", // Last version with disable modern home.
+                version = "2026.24.0", // Last version with full disable modern home.
                 minSdk = 29
             ),
             AppTarget(

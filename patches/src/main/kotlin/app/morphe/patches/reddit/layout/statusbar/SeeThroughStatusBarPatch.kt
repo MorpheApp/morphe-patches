@@ -22,10 +22,13 @@ import app.morphe.patches.reddit.misc.compose.WINDOW_INSETS_INTERFACE
 import app.morphe.patches.reddit.misc.compose.composePatch
 import app.morphe.patches.reddit.misc.compose.modifierType
 import app.morphe.patches.reddit.misc.settings.settingsPatch
-import app.morphe.patches.reddit.misc.version.is_2026_43_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_41_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
+import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import java.util.logging.Logger
 
@@ -36,16 +39,16 @@ private const val EXTENSION_CLASS =
 val seeThroughStatusBarPatch = patch(
     name = "See-through status bar",
     description = "Adds an option to let the home feed scroll up under the status bar, with an optional fade. " +
-        "This patch works with Reddit 2026.43.0 and newer."
+        "This patch works with Reddit 2026.40.0 and newer."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
     dependsOn(settingsPatch, versionCheckPatch, composePatch)
 
     execute {
-        if (!is_2026_43_0_or_greater) {
+        if (!is_2026_40_0_or_greater) {
             return@execute Logger.getLogger(this::class.java.name).warning(
-                "'See-through status bar' requires Reddit 2026.43.0+"
+                "'See-through status bar' requires Reddit 2026.40.0+"
             )
         }
 
@@ -63,13 +66,27 @@ val seeThroughStatusBarPatch = patch(
             """
         )
 
-        HomeScaffoldFingerprint.let {
+        val scaffoldFingerprint = if (is_2026_41_0_or_greater) {
+            HomeScaffoldFingerprint
+        } else {
+            HomeScaffoldLegacyFingerprint
+        }
+
+        scaffoldFingerprint.let {
+            // Positions of the matches that differ between the two fingerprints.
+            val feedMatch = if (is_2026_41_0_or_greater) 2 else 0
+            val sideRailMatch = if (is_2026_41_0_or_greater) 0 else 6
+
+            val statusBarsMatch = it.instructionMatches[feedMatch + 1]
+            val insetsPaddingMatch = it.instructionMatches[feedMatch + 3]
+            val colorMatch = it.instructionMatches[feedMatch + 5]
+
             mutableClassDefBy(modifierType).addPatchInterface(
                 MODIFIER_INTERFACE,
                 "patch_windowInsetsPadding",
                 """
-                    check-cast p1, ${it.instructionMatches[6].methodReference.parameterTypes[1]}
-                    invoke-static { p0, p1 }, ${it.instructionMatches[6].methodReference}
+                    check-cast p1, ${insetsPaddingMatch.methodReference.parameterTypes[1]}
+                    invoke-static { p0, p1 }, ${insetsPaddingMatch.methodReference}
                     move-result-object v0
                     return-object v0
                 """
@@ -77,30 +94,26 @@ val seeThroughStatusBarPatch = patch(
 
             it.method.apply {
                 // Content of the app bar, which fades out when the app bar hides.
-                val appBarIndex = it.instructionMatches[10].index
+                val appBarIndex = it.instructionMatches[9].index
                 val appBarRegister = getInstruction<OneRegisterInstruction>(appBarIndex).registerA
 
                 // Receiver modifier going into the app bar graphicsLayer, outside the layer's own node.
-                val appBarLayerIndex = it.instructionMatches[9].index
-                val appBarLayerRegister = it.instructionMatches[9].instruction.registersUsed[0]
+                val appBarLayerIndex = it.instructionMatches[8].index
+                val appBarLayerRegister = it.instructionMatches[8].instruction.registersUsed[0]
 
                 // Background of the app bar and the status bar.
-                val colorIndex = it.instructionMatches[8].index
-                val colorRegister = it.instructionMatches[8].instruction.registersUsed[1]
+                val colorIndex = colorMatch.index
+                val colorRegister = colorMatch.instruction.registersUsed[1]
 
                 // Feed.
-                val feedIndex = it.instructionMatches[6].index
-                val (modifierRegister, insetsRegister) = it.instructionMatches[6].instruction.registersUsed
+                val feedIndex = insetsPaddingMatch.index
+                val (modifierRegister, insetsRegister) = insetsPaddingMatch.instruction.registersUsed
                 val feedRegister = getInstruction<OneRegisterInstruction>(feedIndex + 1).registerA
-
-                // Phone or tablet layout.
-                val sideLayoutIndex = it.instructionMatches[1].index
-                val sideLayoutRegister = getInstruction<OneRegisterInstruction>(sideLayoutIndex).registerA
 
                 addInstructions(
                     appBarIndex + 1,
                     """
-                        invoke-static/range { v$appBarRegister .. v$appBarRegister }, $EXTENSION_CLASS->getAppBarModifier($MODIFIER_INTERFACE)Ljava/lang/Object;
+                        invoke-static { v$appBarRegister }, $EXTENSION_CLASS->getAppBarModifier($MODIFIER_INTERFACE)Ljava/lang/Object;
                         move-result-object v$appBarRegister
                         check-cast v$appBarRegister, $modifierType
                     """
@@ -109,7 +122,7 @@ val seeThroughStatusBarPatch = patch(
                 addInstructionsAtControlFlowLabel(
                     appBarLayerIndex,
                     """
-                        invoke-static/range { v$appBarLayerRegister .. v$appBarLayerRegister }, $EXTENSION_CLASS->getAppBarLayerModifier($MODIFIER_INTERFACE)Ljava/lang/Object;
+                        invoke-static { v$appBarLayerRegister }, $EXTENSION_CLASS->getAppBarLayerModifier($MODIFIER_INTERFACE)Ljava/lang/Object;
                         move-result-object v$appBarLayerRegister
                         check-cast v$appBarLayerRegister, $modifierType
                     """
@@ -133,23 +146,42 @@ val seeThroughStatusBarPatch = patch(
                         "getFeedModifier($MODIFIER_INTERFACE$WINDOW_INSETS_INTERFACE)Ljava/lang/Object;"
                 )
 
-                addInstruction(
-                    sideLayoutIndex + 1,
-                    "invoke-static/range { v$sideLayoutRegister .. v$sideLayoutRegister }, " +
-                        "$EXTENSION_CLASS->setSideLayout(Z)V"
-                )
+                // Phone or tablet layout. Must be set before all other hooks run.
+                if (is_2026_41_0_or_greater) {
+                    val sideLayoutIndex = it.instructionMatches[sideRailMatch + 1].index
+                    val sideLayoutRegister = getInstruction<OneRegisterInstruction>(sideLayoutIndex).registerA
+
+                    addInstruction(
+                        sideLayoutIndex + 1,
+                        "invoke-static { v$sideLayoutRegister }, " +
+                            "$EXTENSION_CLASS->setSideLayout(Z)V"
+                    )
+                } else {
+                    // The app checks the side rail only after the feed, so also check it before the feed.
+                    val sideRailMethod = it.instructionMatches[sideRailMatch].methodReference
+                    val composerRegister = statusBarsMatch.instruction.registersUsed[0]
+
+                    addInstructions(
+                        statusBarsMatch.index,
+                        """
+                            invoke-static { v$composerRegister }, $sideRailMethod
+                            move-result t0
+                            invoke-static { t0 }, $EXTENSION_CLASS->setSideLayout(Z)V
+                        """
+                    )
+                }
             }
         }
 
-        HomeTopBarHeightFingerprint.let {
-            it.method.apply {
-                val index = it.instructionMatches[1].index
+        HomeTopBarHeightFingerprint.method.apply {
+            // Before 2026.43.0 the height without the feed tabs has its own return.
+            findInstructionIndicesReversedOrThrow(Opcode.RETURN).forEach { index ->
                 val register = getInstruction<OneRegisterInstruction>(index).registerA
 
                 addInstructionsAtControlFlowLabel(
                     index,
                     """
-                        invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->getTopBarHeight(F)F
+                        invoke-static { v$register }, $EXTENSION_CLASS->getTopBarHeight(F)F
                         move-result v$register
                     """
                 )

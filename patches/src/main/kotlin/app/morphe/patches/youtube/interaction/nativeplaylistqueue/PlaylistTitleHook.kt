@@ -47,14 +47,14 @@ internal fun installPlaylistTitle() {
     val receiver = (titleStore.instruction as TwoRegisterInstruction).registerB
     titleMatch.method.addInstruction(
         titleStore.index + 1,
-        "invoke-static/range {v$receiver .. v$receiver}, $EXTENSION_CLASS->onPlaylistTitleBound($PLAYLIST_TITLE_INTERFACE)V"
+        "invoke-static { v$receiver }, $EXTENSION_CLASS->onPlaylistTitleBound($PLAYLIST_TITLE_INTERFACE)V"
     )
 
     binding.method.cloneParameters().apply {
         findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
             addInstructionsAtControlFlowLabel(
                 index,
-                "invoke-static/range {p0 .. p0}, $EXTENSION_CLASS->onPlaylistTitleBound($PLAYLIST_TITLE_INTERFACE)V"
+                "invoke-static { p0 }, $EXTENSION_CLASS->onPlaylistTitleBound($PLAYLIST_TITLE_INTERFACE)V"
             )
         }
     }

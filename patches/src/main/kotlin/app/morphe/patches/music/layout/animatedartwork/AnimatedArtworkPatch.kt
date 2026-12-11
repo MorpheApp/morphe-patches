@@ -69,6 +69,8 @@ val animatedArtworkPatch = patch(
                     ),
                     ListPreference("morphe_music_animated_artwork_priority"),
                     SwitchPreference("morphe_music_glass_action_buttons", summary = true),
+                    SwitchPreference("morphe_music_fullscreen_animated_player", summary = true),
+                    SwitchPreference("morphe_music_fullscreen_hide_status_bar", summary = true),
                     screenInfoPreferenceCategory(
                         key = "morphe_music_animated_artwork_about_category",
                         preferences = setOf(
@@ -90,7 +92,7 @@ val animatedArtworkPatch = patch(
 
                 addInstruction(
                     index + 1,
-                    "invoke-static/range { v$register .. v$register }, " +
+                    "invoke-static { v$register }, " +
                             "$EXTENSION_CLASS->setPlayerThumbnail(Landroid/widget/ImageView;)V"
                 )
             }

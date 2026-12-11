@@ -224,9 +224,12 @@ public final class FixMediaSessionStopPatch {
                 }
             }
 
+            // A transition is prepared again at every pause, also if it was prepared at an earlier pause
+            // and the app has not gone to the background since (another activity of the app was opened,
+            // or the main activity resumed without stopping): the app can have stopped the service since then.
+            boolean prepared = false;
             for (BackgroundPlayback playback : playbacks) {
-                if (playback.patch_isPlaying() && playback.patch_isIdle()
-                        && !preparedWhilePaused.contains(playback)) {
+                if (playback.patch_isPlaying() && playback.patch_isIdle()) {
                     // The app decides if the video can play in the background.
                     // Binds the service and shows the media notification, as when the video starts playing.
                     playback.patch_prepare();
@@ -238,11 +241,14 @@ public final class FixMediaSessionStopPatch {
                     } finally {
                         movingToForegroundWhilePaused = false;
                     }
-                    preparedWhilePaused.add(playback);
+                    if (!preparedWhilePaused.contains(playback)) {
+                        preparedWhilePaused.add(playback);
+                    }
+                    prepared = true;
                 }
             }
 
-            if (!preparedWhilePaused.isEmpty()) {
+            if (prepared) {
                 Logger.printDebug(() -> "Background playback prepared while the main activity pauses");
             }
         } catch (Exception ex) {

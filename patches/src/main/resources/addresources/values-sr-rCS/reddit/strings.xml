@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Sakrij</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Auto-skrolovanje feed-a</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Feed-ovi prikazuju dugme za reprodukciju koje polako skroluje feed. Dodir feed-a zaustavlja skrolovanje</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Feed-ovi prikazuju dugme za reprodukciju koje polako skroluje feed. Uz opciju Sakrij navigacione tastere, telefoni prikazuju dugme u navigacionoj traci. Dodirivanjem feed-a pauzira se skrolovanje</string>
   <string name="morphe_feed_auto_scroll_summary_off">Feed-ovi ne prikazuju dugme za reprodukciju</string>
   <string name="morphe_feed_auto_scroll_speed_title">Brzina auto-skrolovanja</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Sporo</string>
@@ -61,11 +61,29 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Brzo</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Veoma brzo</string>
   <string name="morphe_feed_auto_scroll_start">Pokreni auto-skrolovanje</string>
-  <string name="morphe_feed_auto_scroll_stop">Zaustavi auto-skrolovanje</string>
+  <string name="morphe_feed_auto_scroll_pause">Pauziraj auto-skrolovanje</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Snap skrolovanje feed-a</string>
   <string name="morphe_snap_feed_scroll_summary_on">Svaki brzi povlak koji klizi do vrha sledeće ili prethodne objave. Spori prevuci skroluju kao obično</string>
   <string name="morphe_snap_feed_scroll_summary_off">Brzi povlaci slobodno skroluju feed</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Zaobljene kartice objava</string>
+  <string name="morphe_feed_cards_summary_on">Objave u feed-u se prikazuju kao zaobljene kartice sa razmakom oko njih</string>
+  <string name="morphe_feed_cards_summary_off">Objave u feed-u se prikazuju kao ravna lista sa razdvajnim linijama</string>
+  <string name="morphe_feed_cards_ai_hint">Pretvori objave u feed-u u zasebne zaobljene kartice umesto ravne liste sa razdvajnim linijama</string>
+  <string name="morphe_feed_cards_corner_title">Zaobljenost uglova</string>
+  <string name="morphe_feed_cards_corner_summary">Koliko su uglovi kartice zaobljeni. 0 daje kvadratne kartice</string>
+  <string name="morphe_feed_cards_spacing_title">Razmak između kartica</string>
+  <string name="morphe_feed_cards_spacing_summary">Razmak oko svake kartice</string>
+  <string name="morphe_feed_cards_stacked_title">Slagane kartice</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Na početnim fidovima, predstojeće objave se nagomilaju iznad donje trake kao špil kartica sa blagim senkama</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Predstojeće objave se skroluju kao obična lista</string>
+  <string name="morphe_feed_cards_stack_count_title">Kartice u špilu</string>
+  <string name="morphe_feed_cards_stack_count_summary">Koliko se predstojećih objava nagomila iznad donje trake</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Zatamnjenje špila</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Koliko kartice u špilu blede u pozadinu. 0 ih isključuje</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Stack blur akumulacija</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Koliko kartica u steku je zamućeno. 0 isključuje ovu opciju</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatari visokog kvaliteta</string>
   <string name="morphe_high_quality_avatars_summary">Prikazuje korisničke avatare u punoj rezoluciji</string>
@@ -94,6 +112,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Odgovori (glavni komentari ostaju otvoreni)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Odgovori na odgovore (direktni odgovori ostaju otvoreni)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Sakrij avatare korisnika u komentarima</string>
+  <string name="morphe_hide_comment_avatars_summary">Sakriva avatar pored imena autora komentara</string>
   <string name="morphe_hide_comment_community_badges_title">Sakrij bedževe zajednice u komentarima</string>
   <string name="morphe_hide_comment_community_badges_summary">Sakriva bedž dostignuća zajednice pored imena autora komentara</string>
   <string name="morphe_hide_comment_user_flairs_title">Sakrij korisničke flajrove u komentarima</string>
@@ -254,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Regularni izraz</string>
   <string name="morphe_keyword_filters_empty">Nema filtera ključnih reči</string>
   <string name="morphe_keyword_filters_invalid">Nevalidan regularni izraz: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Filteri za subreddit-ove</string>
+  <string name="morphe_subreddit_filters_summary">Sakrij objave u feed-u iz subreddit-ova čije ime odgovara regularnom izrazu. Prilikom pretrage se ne pravi razlika između velikih i malih slova. Objave se ne skrivaju unutar samog subreddit-a</string>
+  <string name="morphe_subreddit_filters_hint">Regularni izraz</string>
+  <string name="morphe_subreddit_filters_empty">Nema filtera za subreddit-ove</string>
+  <string name="morphe_subreddit_filters_invalid">Nevalidan regularni izraz: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Maksimalna visina medijskog sadržaja u feedu</string>
   <string name="morphe_feed_media_max_height_summary">Maksimalna visina slika, video zapisa i galerija u feedu, kao umnožak njihove širine. Viši medijski sadržaj se iseca. 1,33 je Redditova podrazumevana vrednost</string>
@@ -294,6 +320,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Dugme za profil u gornjoj traci</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Stavka Vi je uklonjena iz trake za navigaciju. Dodirnite ikonu profila u gornjoj traci da biste je otvorili</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Uklanja stavku Vi iz trake za navigaciju i prikazuje je kao ikonu u gornjoj traci</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Skroluj</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Auto-skrolovanje feed-a (pokreni/pauziraj)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Čet</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Ćaskanje (prečica)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Ili nalepite link do prilagođenog feed-a</string>
@@ -682,7 +710,7 @@ Da biste koristili stariju verziju, morate &lt;b&gt;deinstalirati&lt;/b&gt; Redd
   <string name="morphe_filters_saved">Osvežite feed da biste primenili izmene</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">npr. učinite donju traku providnom, zaustavite automatsko puštanje videa</string>
-  <string name="morphe_settings_assistant_offtopic_note">Pronađim samo podešavanja za prilagođavanje i modifikovanje %1$s aplikacije. Probajte nešto kao \"sakrij promovisane objave\" ili \"učini traku providnom\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Pronađem samo podešavanja za prilagođavanje i modifikovanje aplikacije %s. Probaj nešto poput \"sakrij promovisane objave\" ili \"učini traku providnom\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Otvara editor: prevucite dugmad da biste promenili redosled, dodirnite \"Ukloni\" da sakrijete jedno, koristite \"Dodaj\" da vratite Pretragu, Ćaskanje, Kreiranje ili Inbox, ili dodajte prečicu za zajednicu. Ponovo pokrenite Reddit nakon čuvanja.</string>
   <string name="morphe_finer_text_size_ai_hint">Otvara Redditov klizač za veličinu teksta sa preciznijim koracima od 85% do 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Tamni režim</string>

@@ -19,6 +19,7 @@ import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
+import app.morphe.patches.reddit.misc.version.is_2026_50_0_or_greater
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -120,10 +121,19 @@ internal object SideNavRailContentFingerprint : Fingerprint(
 
 /**
  * A color of the theme, used as the background of a modifier.
+ * 2026.50.0+ reads the palette of the theme with a getter instead of a field.
  */
 private val themeBackgroundFilters = listOf(
     checkCast("L"),
-    opcode(Opcode.IGET_OBJECT, location = MatchAfterImmediately()),
+    anyInstruction(
+        opcode(Opcode.IGET_OBJECT),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            parameters = listOf(),
+            returnType = "L"
+        ),
+        location = MatchAfterImmediately()
+    ),
     methodCall(
         opcode = Opcode.INVOKE_VIRTUAL,
         parameters = listOf(),
@@ -386,7 +396,10 @@ internal object HomeTopBarFingerprint : Fingerprint(
     )
 )
 
-private val homeTabBarParameters = listOf(
+/**
+ * Parameters of the home feed tab row. 2026.50.0+ has another boolean parameter.
+ */
+private fun homeTabBarParameters() = listOf(
     "L",
     "L",
     "Lkotlin/jvm/functions/Function1;",
@@ -394,10 +407,8 @@ private val homeTabBarParameters = listOf(
     "Z",
     "Lcom/reddit/listing/model/sort/SortType;",
     "Lkotlin/jvm/functions/Function2;",
-    "F",
-    "L",
-    "I"
-)
+    "F"
+) + if (is_2026_50_0_or_greater) listOf("Z", "L", "I") else listOf("L", "I")
 
 /**
  * Home feed tab row (For You, Following, Popular), 2026.45.0+
@@ -405,7 +416,7 @@ private val homeTabBarParameters = listOf(
 internal object HomeTabBarFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
     returnType = "V",
-    parameters = homeTabBarParameters,
+    parameters = { homeTabBarParameters() },
     filters = listOf(
         string("home_tab_bar"),
         methodCall(
@@ -433,33 +444,35 @@ internal object HomeTabBarFingerprint : Fingerprint(
 
 /**
  * Wrapper around the home tab bar with its modifier and top padding, 2026.45.0+
+ * 2026.50.0+ has another boolean parameter.
  */
 internal object HomeTabBarWrapperFingerprint : Fingerprint(
     classFingerprint = HomeTabBarFingerprint,
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
     returnType = "V",
-    parameters = listOf(
-        "L",
-        "L",
-        "Lkotlin/jvm/functions/Function1;",
-        "L",
-        "Z",
-        "Lcom/reddit/listing/model/sort/SortType;",
-        "Lkotlin/jvm/functions/Function2;",
-        "F",
-        "L",
-        "I"
-    )
+    parameters = {
+        listOf(
+            "L",
+            "L",
+            "Lkotlin/jvm/functions/Function1;",
+            "L",
+            "Z",
+            "Lcom/reddit/listing/model/sort/SortType;",
+            "Lkotlin/jvm/functions/Function2;",
+            "F"
+        ) + if (is_2026_50_0_or_greater) listOf("Z", "L", "I") else listOf("L", "I")
+    }
 )
 
 /**
  * Height of the home feed tab row header, 2026.45.0+
+ * 2026.50.0+ has another boolean parameter.
  */
 internal object HomeTabBarHeightFingerprint : Fingerprint(
     classFingerprint = HomeTabBarFingerprint,
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
     returnType = "F",
-    parameters = listOf("Z", "L")
+    parameters = { if (is_2026_50_0_or_greater) listOf("Z", "Z", "L") else listOf("Z", "L") }
 )
 
 /**
@@ -583,18 +596,11 @@ internal object HomeTabBarOwnHeightFingerprint : Fingerprint(
     classFingerprint = HomeTabBarFingerprint,
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
     returnType = "V",
-    parameters = homeTabBarParameters,
+    parameters = { homeTabBarParameters() },
     filters = listOf(
         methodCall(reference = { HomeTabBarHeightFingerprint.originalMethod }),
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately())
     )
-)
-
-internal object NewRoundedCornerShapeFingerprint : Fingerprint(
-    definingClass = "Lapp/morphe/extension/reddit/patches/GlassNavigationBarTopTabs;",
-    name = "newRoundedCornerShape",
-    returnType = "Ljava/lang/Object;",
-    parameters = listOf("F")
 )
 
 /**
@@ -768,23 +774,6 @@ internal object RowMeasurePolicyConstructorFingerprint : Fingerprint(
     classFingerprint = RowMeasurePolicyToStringFingerprint,
     name = "<init>",
     parameters = listOf("L", "L")
-)
-
-private object VerticalAlignmentToStringFingerprint : Fingerprint(
-    name = "toString",
-    returnType = "Ljava/lang/String;",
-    filters = listOf(
-        string("Vertical(bias=", comparison = StringComparisonType.STARTS_WITH)
-    )
-)
-
-/**
- * Compose BiasAlignment.Vertical(bias).
- */
-internal object VerticalAlignmentConstructorFingerprint : Fingerprint(
-    classFingerprint = VerticalAlignmentToStringFingerprint,
-    name = "<init>",
-    parameters = listOf("F")
 )
 
 internal object IsLabelBesideIconSupportedFingerprint : Fingerprint(

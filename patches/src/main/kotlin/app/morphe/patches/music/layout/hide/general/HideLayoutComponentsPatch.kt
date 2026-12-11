@@ -182,7 +182,7 @@ val hideLayoutComponentsPatch = patch(
         )
 
         repeatFingerprints.forEach { fingerprint ->
-            fingerprint.matchAllOrNull()?.forEach { match ->
+            fingerprint.matchAll().forEach { match ->
                 match.method.injectHideViewCall(
                     match.instructionMatches.last().index,
                     LAYOUT_COMPONENTS_FILTER,
@@ -199,7 +199,7 @@ val hideLayoutComponentsPatch = patch(
         )
 
         shuffleFingerprints.forEach { fingerprint ->
-            fingerprint.matchAllOrNull()?.forEach { match ->
+            fingerprint.matchAll().forEach { match ->
                 match.method.injectHideViewCall(
                     match.instructionMatches.last().index,
                     LAYOUT_COMPONENTS_FILTER,

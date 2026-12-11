@@ -56,7 +56,7 @@ val flairFiltersPatch = patch(
         FeedElementProcessorFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range { p2 .. p2 }, $EXTENSION_CLASS->filterFeedElements(Ljava/util/List;)Ljava/util/List;
+                invoke-static { p2 }, $EXTENSION_CLASS->filterFeedElements(Ljava/util/List;)Ljava/util/List;
                 move-result-object p2
             """
         )
@@ -85,7 +85,7 @@ val flairFiltersPatch = patch(
             findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { returnIndex ->
                 addInstruction(
                     returnIndex,
-                    "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->setLinkFlair(Lcom/reddit/domain/model/Link;)V"
+                    "invoke-static { p0 }, $EXTENSION_CLASS->setLinkFlair(Lcom/reddit/domain/model/Link;)V"
                 )
             }
         }

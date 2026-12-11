@@ -42,7 +42,7 @@ internal fun hidePostHeaderElements() {
     // From the last change to the first, so the indexes stay valid.
     PostHeaderFingerprint.let {
         val hideCardIcon =
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->hideCardIcon(Ljava/lang/Object;)Z"
+            "invoke-static { p0 }, $EXTENSION_CLASS->hideCardIcon(Ljava/lang/Object;)Z"
         it.hideIconCall(it.instructionMatches[3].index, hideCardIcon)
         it.hideIconCall(it.instructionMatches[1].index, hideCardIcon)
     }
@@ -60,7 +60,7 @@ internal fun hidePostHeaderElements() {
         CreditBarHeaderEnabledFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->disableCreditBarHeader(Z)Z
+                invoke-static { p1 }, $EXTENSION_CLASS->disableCreditBarHeader(Z)Z
                 move-result p1
             """
         )
@@ -100,7 +100,7 @@ private fun hideModRoleIndicators(toStringFingerprint: Fingerprint) {
         it.method.addInstructionsAtControlFlowLabel(
             badgesMatch.index,
             """
-                invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->getModRoleIndicators(Ljava/util/List;)Ljava/util/List;
+                invoke-static { v$register }, $EXTENSION_CLASS->getModRoleIndicators(Ljava/util/List;)Ljava/util/List;
                 move-result-object v$register
             """
         )
@@ -145,13 +145,11 @@ private fun hideCompactWebsiteSeparator() {
             addInstructionsAtControlFlowLabel(
                 websiteIndex,
                 """
-                    move-object/from16 t0, p0
-                    iget-object t0, t0, $labelField
+                    iget-object t0, p0, $labelField
                     iget-object t0, t0, $labelTextField
                     invoke-static { t0 }, $EXTENSION_CLASS->hideCompactWebsiteSeparator(Ljava/lang/String;)Z
                     move-result t0
-                    move-object/from16 t1, v$websiteRegister
-                    iput-boolean t0, t1, $hideSeparatorField
+                    iput-boolean t0, v$websiteRegister, $hideSeparatorField
                 """
             )
         }
@@ -165,8 +163,7 @@ private fun hideCompactWebsiteSeparator() {
             addInstructionsAtControlFlowLabel(
                 separatorIndex,
                 """
-                    move-object/from16 t0, p1
-                    iget-boolean t0, t0, $hideSeparatorField
+                    iget-boolean t0, p1, $hideSeparatorField
                     if-nez t0, :hide_separator
                 """,
                 ExternalLabel("hide_separator", getInstruction(separatorIndex + 1))
@@ -204,7 +201,7 @@ private fun hideCardUsername() {
             addInstructionsAtControlFlowLabel(
                 index,
                 """
-                    invoke-static/range { v$textRegister .. v$textRegister }, $EXTENSION_CLASS->getUsernameLabel(Ljava/lang/String;)Ljava/lang/String;
+                    invoke-static { v$textRegister }, $EXTENSION_CLASS->getUsernameLabel(Ljava/lang/String;)Ljava/lang/String;
                     move-result-object v$textRegister
                 """
             )
@@ -237,8 +234,7 @@ private fun hideCardUsername() {
                 if-eqz t1, :show_header
                 return-void
                 :show_header
-                move-object/from16 t1, p4
-                invoke-static { t0, t1 }, $EXTENSION_CLASS->getPostAge(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
+                invoke-static { t0, p4 }, $EXTENSION_CLASS->getPostAge(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/String;
                 move-result-object t1
                 move-object/16 p4, t1
             """
@@ -257,8 +253,7 @@ private fun hideCompactHeaderRow() {
             addInstructions(
                 0,
                 """
-                    move-object/from16 t0, p0
-                    iget-object t0, t0, $labelTextField
+                    iget-object t0, p0, $labelTextField
                     invoke-static { t0 }, $EXTENSION_CLASS->hideCompactPostHeader(Ljava/lang/String;)Z
                     move-result t0
                     if-eqz t0, :show_header
@@ -286,7 +281,7 @@ private fun hideCompactUsername() {
             addInstructionsAtControlFlowLabel(
                 labelIndex,
                 """
-                    invoke-static/range { v$textRegister .. v$textRegister }, $EXTENSION_CLASS->hideCompactLabel(Ljava/lang/String;)Z
+                    invoke-static { v$textRegister }, $EXTENSION_CLASS->hideCompactLabel(Ljava/lang/String;)Z
                     move-result t0
                     if-eqz t0, :show_label
                     const-string v$textRegister, ""

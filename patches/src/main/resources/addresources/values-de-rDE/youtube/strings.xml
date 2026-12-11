@@ -144,7 +144,6 @@ Damit es auch während der Hintergrundwiedergabe funktioniert, setze die Akkunut
   <string name="morphe_disable_chapter_skip_double_tap_summary">Deaktiviert die Zwei-Finger-Doppeltipp-Geste zum Überspringen von Kapiteln, die versehentlich mit einem Finger ausgelöst werden kann</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Videos, Podcasts oder Songs mit externen Download-Apps herunterladen</string>
   <string name="morphe_download_force_4k_summary">Bietet 1440p- und 4K-Downloads an, selbst wenn YouTube entscheidet, dass dieses Gerät sie nicht abspielen kann</string>
   <string name="morphe_download_audio_language_title">Bevorzugte Download-Audiosprache</string>
   <string name="morphe_download_audio_language_summary">Videos ohne Audiospur in dieser Sprache speichern die Standardspur</string>
@@ -152,6 +151,13 @@ Damit es auch während der Hintergrundwiedergabe funktioniert, setze die Akkunut
   <string name="morphe_download_audio_language_entry_default">Standard-Audiospur</string>
   <string name="morphe_download_quality_about_title">1080p nicht verfügbar</string>
   <string name="morphe_download_quality_about_summary">Wenn In-App-Downloads kein 1080p anbieten, aktiviere \"Geräteabmessungen vortäuschen\" in den erweiterten Einstellungen</string>
+  <string name="morphe_export_video_download_load_failed">Videoformate konnten nicht geladen werden</string>
+  <string name="morphe_export_video_download_in_progress">Video wird bereits heruntergeladen</string>
+  <string name="morphe_export_video_download_started">Video wird heruntergeladen</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Playlists können nicht in Dokumente exportiert werden. Laden Sie stattdessen jedes Video einzeln herunter</string>
+  <string name="morphe_export_video_download_progress">Video wird heruntergeladen: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Download abgebrochen</string>
+  <string name="morphe_export_video_download_failed">Video konnte nicht heruntergeladen werden</string>
   <string name="morphe_export_download_failed">Video konnte nicht exportiert werden</string>
   <string name="morphe_export_download_folder_title">Gespeicherte Videos exportieren</string>
   <string name="morphe_export_download_folder_summary">"Exportiere in der App gespeicherte Videos über das Aufklappmenü für App-Downloads in den Speicher Ihres Geräts. Tippen Sie hier, um den Exportordner zu ändern
@@ -471,6 +477,10 @@ Info: Funktioniert möglicherweise nicht bei Livestreams"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Präzises Suchen deaktivieren</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Deaktiviert den präzisen Suchmodus, der aktiviert wird, wenn du die Suchleiste nach oben ziehst</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Vorschaubilder durchscrollen zur Vorschau</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Halte ein Vorschaubild eines Feed-Videos kurz gedrückt und ziehe es seitlich, um das Video in der Vorschau zu sehen und es zum ausgewählten Zeitpunkt zu öffnen. Wische außerhalb des Vorschaubilds nach oben oder unten, um abzubrechen</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Loslassen zum Abbrechen</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Ziehen zum Suchen aktivieren</string>
   <string name="morphe_slide_to_seek_summary">Halte das Video gedrückt, um durch Gleiten zu spulen, anstatt es mit 2-facher Geschwindigkeit abzuspielen</string>
@@ -500,9 +510,6 @@ Um das zu beheben, aktiviere 'Video-Streams vortäuschen' und ändere den 'Stand
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Am häufigsten wiedergegeben</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Vorschaubild beim Suchen anzeigen</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Zeigt ein Vorschaubild beim Ziehen des Fortschrittsbalkens an</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Flüssigen Seekbar aktivieren</string>
-  <string name="morphe_smooth_seekbar_summary">Der Fortschritt der Seekbar bewegt sich kontinuierlich während die Video abgespielt wird, anstatt einmal pro Sekunde zu springen</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Zonen</string>
   <string name="morphe_swipe_seek_category_title">Suchen</string>
@@ -643,6 +650,13 @@ Um das zu beheben, aktiviere 'Video-Streams vortäuschen' und ändere den 'Stand
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Zeigt Abonnements in der Navigationsleiste an, falls YouTube diese in einen Tab oben auf der Startseite verschiebt</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Schaltfläche „Startseite“ ausblenden</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Schaltfläche „Du“ ausblenden</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Dies blendet die Schaltfläche \"Du\" aus, die verwendet wird, um auf die Einstellungen zuzugreifen.
+
+Um auf die Einstellungen zuzugreifen, aktivieren Sie die Einstellungen-Schaltfläche über:
+• Navigation → Navigationsleiste → Einstellungen-Schaltfläche anzeigen
+• Navigation → Symbolleiste → Einstellungen-Schaltfläche anzeigen"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Diese Einstellung blendet die Navigationsleiste vollständig aus, einschließlich des Tabs \"Du\".
 
 Um auf die Einstellungen zuzugreifen, aktiviere den Einstellungen-Button über Navigation $→$ Toolbar $→$ Einstellungen-Button anzeigen"</string>
@@ -757,8 +771,8 @@ Um auf die Einstellungen zuzugreifen, aktiviere den Einstellungen-Button über N
   <string name="morphe_community_captions_unknown_author">Unbekannter Übersetzer</string>
   <string name="morphe_community_captions_verified">Verifiziert</string>
   <string name="morphe_community_captions_unverified">Unbestätigt</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Ausgewählt · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Ausgewählt · %s</string>
   <string name="morphe_community_captions_no_video">Aktiviere Community-Untertitel und öffne ein Video im Player.</string>
   <string name="morphe_community_captions_no_tracks">Es sind noch keine NekoCap-Tracks verfügbar. Bitte warte auf die Erkennung und versuche es erneut.</string>
   <string name="morphe_community_captions_off">NekoCap ausschalten</string>
@@ -919,7 +933,7 @@ Ein Transkript muss verfügbar sein. SRT und WebVTT verwenden die verfügbaren Z
   <string name="morphe_copy_transcript_timestamps_summary">Jede Zeile eines kopierten Transkripts beginnt mit ihrem Zeitstempel</string>
   <string name="morphe_copy_transcript_chapters_title">Kapitel einschließen</string>
   <string name="morphe_copy_transcript_chapters_summary">Ein kopiertes Transkript enthält den Titel jedes Kapitels vor den entsprechenden Zeilen</string>
-  <string name="morphe_copy_transcript_chapter_number">Kapitel %1$s</string>
+  <string name="morphe_copy_transcript_chapter_number">Kapitel %s</string>
   <string name="morphe_copy_transcript_language_title">Sprache</string>
   <string name="morphe_copy_transcript_auto_generated">%s (automatisch generiert)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1030,6 +1044,8 @@ Videos werden über ein kurzes Präfix der gehashten Video-ID angefordert, sodas
   <string name="morphe_dearrow_titles_search_title">Suchergebnisse</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Abos-Tab</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Nicht weichgezeichnete Miniaturansichten anzeigen</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">Ersetzt auch die Miniaturansichten, die YouTube als sensible Inhalte weichzeichnet, sodass diese nicht mehr weichgezeichnet sind</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">Schaltfläche „DeArrow“ anzeigen</string>
   <string name="morphe_dearrow_vote_button_summary">Fügt oben im Videoplayer eine Schaltfläche hinzu, um über DeArrow-Titel und -Vorschaubilder abzustimmen oder neue einzureichen</string>
@@ -1093,6 +1109,9 @@ Folgende Änderungen werden vorgenommen:
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Aufrufanzahl auf Thumbnails anzeigen</string>
   <string name="morphe_feed_view_count_summary">Die Aufrufzahl von Feed-Videos wird unten links auf deren Thumbnails anstatt unter dem Titel angezeigt. Bei einigen Videos, wie z. B. in Regalen, wird möglicherweise keine Aufrufzahl angezeigt</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Glas-Vorschaubilder-Badges</string>
+  <string name="morphe_feed_glass_badges_summary">Die Badges auf den Vorschaubildern von Feed-Videos, wie z. B. die Dauer, die Anzahl der Aufrufe, die Anzahl der Likes und die Schaltfläche \"Später ansehen\", werden als mattiertes Glas dargestellt. Erfordert Android 12 oder neuer</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Nichts in der Warteschlange</string>
   <string name="morphe_local_queue_empty_hint">Verwende bei einem beliebigen Video „Als Nächstes in der Warteschlange abspielen“</string>
@@ -1604,6 +1623,7 @@ Um das Menü anzuzeigen, ändere \"Video-Streams vortäuschen\" in einen beliebi
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Doppeltippen zum Liken deaktivieren</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Horizontales Wischen deaktivieren</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Vertikales Wischen deaktivieren</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Beschriftungen der Aktionsschaltflächen ausblenden</string>
   <string name="morphe_hide_shorts_ai_button_title">Schaltfläche „KI“ ausblenden</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Kennzeichnung „automatisch synchronisiert“ ausblenden</string>
@@ -1727,6 +1747,12 @@ Um das Menü anzuzeigen, ändere \"Video-Streams vortäuschen\" in einen beliebi
   <string name="morphe_niconico_comments_display_area_summary">Wie viel des Players, von oben aus, die Kommentare nutzen. Niedrigere Werte halten den unteren Teil des Videos frei</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Bei beendeten Premieren anzeigen</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Chat-Wiederholung von Premieren, die beendet wurden</string>
+  <string name="morphe_niconico_comments_filter_title">Kommentarfilter</string>
+  <string name="morphe_niconico_comments_filter_all">Alle Kommentare</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Nur Emoji</string>
+  <string name="morphe_niconico_comments_filter_text_only">Nur Text</string>
+  <string name="morphe_niconico_comments_font_color_title">Schriftfarbe der Kommentare</string>
+  <string name="morphe_niconico_comments_font_color_summary">Hex-Farbe für reguläre Kommentare festlegen</string>
   <string name="morphe_niconico_comments_font_size_title">Schriftgröße der Kommentare</string>
   <string name="morphe_niconico_comments_font_size_summary">Textgröße der Kommentare (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Überlappende Kommentare ausblenden</string>
@@ -1758,6 +1784,9 @@ Um das Menü anzuzeigen, ändere \"Video-Streams vortäuschen\" in einen beliebi
   <string name="morphe_niconico_comments_timed_comments_summary">Bei Videos ohne Chat werden Top-Kommentare, die eine Zeitangabe wie 1:23 enthalten, zu diesem Zeitpunkt angezeigt</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Zeitgestempelte Kommentare mit Chat-Wiedergabe anzeigen</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Bei Wiedergaben von Live-Streams und Premieren werden zeitgestempelte Kommentare ebenfalls mit dem Chat angezeigt</string>
+  <string name="morphe_niconico_comments_translate_title">Kommentare übersetzen</string>
+  <string name="morphe_niconico_comments_translate_summary">Übersetzt fremdsprachige Kommentare, bevor sie auf dem Bildschirm angezeigt werden</string>
+  <string name="morphe_niconico_comments_translation_title">Übersetzung</string>
   <string name="morphe_niconico_comments_travel_duration_title">Laufzeit</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Wie viele Sekunden die Kommentare benötigen, um den Bildschirm zu überqueren. Niedrigere Werte bewegen sich schneller</string>
   <string name="morphe_niconico_comments_video_types_title">Videotypen</string>
@@ -1912,11 +1941,14 @@ Um das Menü anzuzeigen, ändere \"Video-Streams vortäuschen\" in einen beliebi
   <string name="morphe_change_start_page_entry_music">Musik</string>
   <string name="morphe_change_start_page_entry_news">Nachrichten</string>
   <string name="morphe_change_start_page_entry_notifications">Benachrichtigungen</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Premium-Mitglieder-Hub</string>
+  <string name="morphe_change_start_page_entry_purchases">Käufe</string>
   <string name="morphe_change_start_page_entry_shopping">Shopping</string>
   <string name="morphe_change_start_page_entry_sports">Sport</string>
   <string name="morphe_change_start_page_entry_trending">Trends</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Virtuelle Realität</string>
   <string name="morphe_change_start_page_entry_your_clips">Deine Clips</string>
+  <string name="morphe_change_start_page_entry_your_videos">Deine Videos</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Überdeckung der oberen Leisten durch die Statusleiste beheben</string>
   <string name="morphe_fix_status_bar_layout_summary">Behält das Layout der Statusleiste bei, sodass sie die oberen Leisten nicht überdeckt und über dem Player kein leerer Raum entsteht. Schalte diese Option aus, wenn die App abstürzt oder die oberen Leisten falsch aussehen</string>
@@ -2125,7 +2157,7 @@ Die Liste wird von GitHub heruntergeladen und Videos werden auf deinem Gerät ge
   <string name="morphe_ghost_play_history_limit_title">Limit für lokale Ghost-Historie</string>
   <string name="morphe_ghost_play_history_limit_summary">Maximale Anzahl der auf dem Gerät gespeicherten Videos (älteste Einträge werden automatisch entfernt)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s Videos gespeichert (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Keine Videos gespeichert</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Keine Videos gespeichert</string>
   <string name="morphe_ghost_play_history_limit_100">100 Videos</string>
   <string name="morphe_ghost_play_history_limit_500">500 Videos</string>
   <string name="morphe_ghost_play_history_limit_2000">2.000 Videos</string>

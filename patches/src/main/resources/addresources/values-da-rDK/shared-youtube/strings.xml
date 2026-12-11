@@ -61,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">Standard</string>
   <string name="morphe_download_mode_entry_in_app">Download i app</string>
   <string name="morphe_download_mode_entry_external">Ekstern downloader</string>
+  <string name="morphe_download_mode_entry_export">Eksporter til dokumenter</string>
+  <string name="morphe_export_video_download_quality">Kvalitet</string>
+  <string name="morphe_export_video_download_format">Format</string>
+  <string name="morphe_export_video_download_audio_language">Lydsprog</string>
+  <string name="morphe_export_video_download_audio_only">Kun lyd</string>
+  <string name="morphe_export_video_download_button">Download</string>
   <string name="morphe_external_downloader_name_title">Downloader pakkenavn</string>
   <string name="morphe_external_downloader_name_summary">Pakkenavn på din installerede eksterne downloader-app</string>
   <string name="morphe_external_downloader_other_item_hint">Indtast pakkenavn</string>
@@ -284,6 +290,9 @@ For at logge ind skal du trykke på fortsæt nedenfor"</string>
   <string name="morphe_video_effects_custom_error_message">"Videoer vises uden effekten, indtil koden er rettet. Giv denne fejl til den AI, der skrev koden:
 
 %s"</string>
+  <string name="morphe_video_effects_custom_cut_off_message">"Koden slutter inde i en funktion eller kommentar, så den blev sandsynligvis afskåret, da den blev kopieret eller indsat. Indsat tekst kan blive afskåret ved %s tegn.
+
+Bed AI'en om kortere kode, eller indsæt koden i dele."</string>
   <string name="morphe_video_effects_custom_copy_error">Kopieringsfejl</string>
   <string name="morphe_video_effects_custom_save_anyway">Gem alligevel</string>
   <string name="morphe_video_effects_custom_delete_title">Slet effekt?</string>
@@ -461,8 +470,6 @@ ID'et på den video, du ser, sendes til Return YouTube Dislike's API, og dine li
   <string name="morphe_navigation_screen_title">Navigation</string>
   <string name="morphe_privacy_screen_title">Privatliv &amp; links</string>
   <string name="morphe_morphe_settings_screen_title">Indstillinger &amp; backup</string>
-  <string name="morphe_settings_search_bar_title">Vis søgelinje i indstillinger</string>
-  <string name="morphe_settings_search_bar_summary">Indstillingsskærmen viser en søgelinje med knapperne Sprog og Om i stedet for navnet på indstillingen og en søgeknap</string>
   <string name="morphe_video_quality_category_title">Kvalitet</string>
   <string name="morphe_video_audio_category_title">Lyd</string>
   <string name="morphe_video_picture_category_title">Billede</string>

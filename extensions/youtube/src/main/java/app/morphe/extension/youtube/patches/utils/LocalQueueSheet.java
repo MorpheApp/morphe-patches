@@ -86,7 +86,6 @@ public final class LocalQueueSheet {
     private static final int REVEAL_COLOR = 0xFFD93025;
     private static final long SETTLE_MILLISECONDS = 160;
     private static final long SHIFT_MILLISECONDS = 120;
-    private static final int DIALOG_ANIMATION_DURATION_MILLISECONDS = 300;
     private static final long EQUALIZER_CYCLE_MILLISECONDS = 900;
     /**
      * Rows that load a thumbnail before the list is laid out.
@@ -175,7 +174,7 @@ public final class LocalQueueSheet {
         scrollView.setOnScrollChangeListener((v, x, y, oldX, oldY) -> loadVisibleRows());
         mainLayout.addView(scrollView);
 
-        dialog = SheetBottomDialog.createSlideDialog(context, mainLayout, DIALOG_ANIMATION_DURATION_MILLISECONDS);
+        dialog = SheetBottomDialog.createSlideDialog(context, mainLayout);
         render();
 
         LocalQueuePatch.setListeners(changeListener, metadataListener);

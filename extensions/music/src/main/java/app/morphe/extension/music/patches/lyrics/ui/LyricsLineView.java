@@ -3098,7 +3098,8 @@ final class LyricsLineView extends TextView {
         }
 
         final boolean isRight = this.isRightAligned;
-        final float textSizeSp = Settings.LYRICS_TEXT_SIZE.get();
+        final float scaledDensity = getResources().getDisplayMetrics().scaledDensity;
+        final float textSizeSp = scaledDensity > 0f ? getTextSize() / scaledDensity : 28f;
         final Layout.Alignment mainAlign = LyricsSpanBuilder.resolveAlignment(false, isRight, isCentered);
         final boolean compatibleSubLayout = reusable != null
                 && reusable.widthPx == widthPx

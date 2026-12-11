@@ -28,7 +28,7 @@ import app.morphe.extension.shared.Utils;
  * Text-level helpers shared by the span builder and the views: stripping invisible characters,
  * telling a background vocal from a lead line, and walking past line breaks.
  */
-final class LyricsTextUtils {
+public final class LyricsTextUtils {
 
     private LyricsTextUtils() {
     }
@@ -65,7 +65,7 @@ final class LyricsTextUtils {
     }
 
     /** The text a line is drawn with: a background vocal sits on a line of its own, so it loses its brackets. */
-    static String displayLineText(LyricsLine line) {
+    public static String displayLineText(LyricsLine line) {
         String raw = line.text();
         return isSecondaryLine(line) ? LyricsBracketSplitter.stripAllBrackets(raw).trim() : raw;
     }

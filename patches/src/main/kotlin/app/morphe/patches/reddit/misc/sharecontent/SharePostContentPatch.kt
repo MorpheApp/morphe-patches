@@ -66,7 +66,7 @@ val sharePostContentPatch = patch(
 
             subject.method.addInstruction(
                 checkCast.index + 1,
-                "invoke-static/range { v$linkRegister .. v$linkRegister }, $EXTENSION_CLASS->" +
+                "invoke-static { v$linkRegister }, $EXTENSION_CLASS->" +
                     "setLink(Lcom/reddit/domain/model/Link;)V"
             )
             // Posts are only loaded for post shares. Clear the post of an earlier share

@@ -475,7 +475,7 @@ internal fun installQueueConstructorCapture(
     constructor.findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
         constructor.addInstructions(
             index,
-            "invoke-static/range {p0 .. p0}, $captureMethod",
+            "invoke-static { p0 }, $captureMethod",
         )
     }
 }

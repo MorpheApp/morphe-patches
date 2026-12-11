@@ -19,6 +19,7 @@ import app.morphe.extension.shared.patches.CustomBrandingPatch.BrandingTheme;
 import app.morphe.extension.shared.patches.CustomBrandingPatch.NotificationIconTheme;
 import app.morphe.extension.shared.patches.CustomFontPatch.FontType;
 import app.morphe.extension.shared.patches.DownloadMode;
+import app.morphe.extension.shared.patches.ExportVideoDownloader.Codec;
 import app.morphe.extension.shared.patches.PoTokenProviderPatch.PoTokenProviderAvailability;
 import app.morphe.extension.shared.patches.SkipSilencePatch.MinimumPause;
 import app.morphe.extension.shared.patches.SplashAnimationPatch;
@@ -47,9 +48,6 @@ import app.morphe.extension.shared.theme.ThemeColorPatch.ThemeColorLight;
 public class SharedYouTubeSettings extends BaseSettings {
 
     public static final BooleanSetting SETTINGS_INITIALIZED = new BooleanSetting("morphe_settings_initialized", FALSE, false, false);
-
-    /** The main settings screen shows a search bar with Language and About buttons, instead of the settings name and a search button. */
-    public static final BooleanSetting SETTINGS_SEARCH_BAR = new BooleanSetting("morphe_settings_search_bar", TRUE, true);
 
     // Network proxy
     // There are multiple endpoint calls due to the spoof video streams patch. Place the proxy settings first.
@@ -142,7 +140,7 @@ public class SharedYouTubeSettings extends BaseSettings {
     // YouTube only.
     public static final BooleanSetting EXTERNAL_DOWNLOADER_OVERLAY_BUTTON = new BooleanSetting("morphe_external_downloader_overlay_button", FALSE, true);
     // YouTube Music only.
-    public static final BooleanSetting EXTERNAL_DOWNLOADER_MENU = new BooleanSetting("morphe_external_downloader_menu", FALSE, DOWNLOAD_MODE.availability(DownloadMode.DEFAULT, DownloadMode.IN_APP));
+    public static final BooleanSetting EXTERNAL_DOWNLOADER_MENU = new BooleanSetting("morphe_external_downloader_menu", FALSE, DOWNLOAD_MODE.availability(DownloadMode.DEFAULT, DownloadMode.IN_APP, DownloadMode.EXPORT));
     public static final StringSetting EXTERNAL_DOWNLOADER_PACKAGE_NAME = new StringSetting("morphe_external_downloader_name", "com.deniscerri.ytdl" /* YTDLnis */, new ExternalDownloaderAvailability());
     public static final BooleanSetting DOWNLOAD_FORCE_4K = new BooleanSetting("morphe_download_force_4k", FALSE, DOWNLOAD_MODE.availability(DownloadMode.IN_APP));
     // Language of the audio track in-app downloads save, such as "ru". Empty saves the default track.
@@ -150,7 +148,16 @@ public class SharedYouTubeSettings extends BaseSettings {
     // YouTube only saves videos in the app with these download modes.
     // YouTube Music also saves songs with smart downloads, with any download mode.
     public static final StringSetting EXPORT_DOWNLOAD_FOLDER = new StringSetting("morphe_export_download_folder", "",
-            IS_YOUTUBE_MUSIC ? null : DOWNLOAD_MODE.availability(DownloadMode.DEFAULT, DownloadMode.IN_APP));
+            IS_YOUTUBE_MUSIC ? null : DOWNLOAD_MODE.availability(DownloadMode.DEFAULT, DownloadMode.IN_APP, DownloadMode.EXPORT));
+    // Choices last picked in the dialog of the Export to documents download mode.
+    // A quality of 0 is audio only, which YouTube Music picks at first.
+    public static final IntegerSetting DOWNLOAD_EXPORT_QUALITY = new IntegerSetting("morphe_download_export_quality", IS_YOUTUBE_MUSIC ? 0 : 1080);
+    public static final IntegerSetting DOWNLOAD_EXPORT_FPS = new IntegerSetting("morphe_download_export_fps", 60);
+    public static final BooleanSetting DOWNLOAD_EXPORT_HDR = new BooleanSetting("morphe_download_export_hdr", FALSE);
+    public static final EnumSetting<Codec> DOWNLOAD_EXPORT_VIDEO_CODEC = new EnumSetting<>("morphe_download_export_video_codec", Codec.H264);
+    public static final EnumSetting<Codec> DOWNLOAD_EXPORT_AUDIO_CODEC = new EnumSetting<>("morphe_download_export_audio_codec", Codec.AAC);
+    // Language of the dubbed audio track picked last, such as "es". Empty picks the original track.
+    public static final StringSetting DOWNLOAD_EXPORT_AUDIO_LANGUAGE = new StringSetting("morphe_download_export_audio_language", "");
 
     // Spoof app version
     public static final BooleanSetting SPOOF_APP_VERSION = new BooleanSetting("morphe_spoof_app_version", FALSE, true, "morphe_spoof_app_version_user_dialog_message");

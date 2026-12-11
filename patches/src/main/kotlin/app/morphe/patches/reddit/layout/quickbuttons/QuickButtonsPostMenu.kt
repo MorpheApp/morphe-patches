@@ -11,9 +11,13 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.layout.postbuttons.PostDetailActionBarFingerprint
+import app.morphe.patches.reddit.misc.version.is_2026_43_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_47_0_or_greater
+import com.android.tools.smali.dexlib2.AccessFlags
 
 private const val EXTENSION_FEED_CLICK_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/QuickButtonsPatch$FeedPostClick;"
@@ -47,6 +51,20 @@ internal fun hookFeedPostClick() {
 
     FeedRepostClickFingerprint.classDef.addPatchInterface(
         EXTENSION_FEED_CLICK_INTERFACE,
+        "patch_getLinkId",
+        """
+            iget-object v0, p0, $elementField
+            if-eqz v0, :no_link
+            iget-object v0, v0, $linkIdField
+            return-object v0
+            :no_link
+            const/4 v0, 0x0
+            return-object v0
+        """
+    )
+
+    FeedRepostClickFingerprint.classDef.addPatchInterface(
+        EXTENSION_FEED_CLICK_INTERFACE,
         "patch_openPostMenu",
         """
             iget-object v8, p0, $holderField
@@ -63,7 +81,7 @@ internal fun hookFeedPostClick() {
             sget-object v5, $OVERFLOW_MENU_TRIGGER->MENU_ICON:$OVERFLOW_MENU_TRIGGER
             iget-object v6, v7, $postIdField
             const/4 v7, 0x0
-            invoke-direct/range { v0 .. v7 }, $overflowCtor
+            invoke-direct/range { v0 .. v${overflowCtor.parameterTypes.size} }, $overflowCtor
             invoke-interface { v8, v0 }, $FUNCTION1_TYPE->invoke(Ljava/lang/Object;)Ljava/lang/Object;
             move-result-object v0
             return-object v0
@@ -103,7 +121,7 @@ internal fun hookFeedPostMenu() = ShowActionSheetFingerprint.let {
     it.method.addInstructions(
         0,
         """
-            invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->runFeedMenuAction($EXTENSION_FEED_POST_MENU_INTERFACE)Z
+            invoke-static { p0 }, $EXTENSION_CLASS->runFeedMenuAction($EXTENSION_FEED_POST_MENU_INTERFACE)Z
             move-result t0
             if-eqz t0, :show
             sget-object t0, $unitField
@@ -134,26 +152,48 @@ internal fun hookFeedPostMenuItems() = OverflowItemToStringFingerprint.let {
  * Remembers the clicks of the buttons of post pages, and replaces their events with the chosen action.
  */
 internal fun hookPostDetail() {
+    val postIdField = if (is_2026_47_0_or_greater) hookPostDetailActionState() else null
     PostDetailActionBarFingerprint.let {
         it.clearMatch()
         val actionBarIndex = it.instructionMatches.last().index
         val registers = it.method.getInstruction(actionBarIndex).registersUsed
         val repostRegister = registers[4]
         val shareRegister = registers[5]
+        val registerButtons = if (postIdField != null) {
+            val actionType = ActionBarActionFieldsFingerprint.originalClassDef.type
+            it.classDef.addMethod(
+                name = "patch_registerPostDetailButtons",
+                accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+                parameters = listOf(actionType, actionType, postIdField.definingClass),
+                smali = """
+                    iget-object v0, p2, $postIdField
+                    invoke-static { p0, p1, v0 }, $EXTENSION_CLASS->setPostDetailButtons(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/String;)V
+                    return-void
+                """
+            ).toString()
+        } else {
+            "$EXTENSION_CLASS->setPostDetailButtons(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/String;)V"
+        }
 
         it.method.addInstructionsAtControlFlowLabel(
             actionBarIndex,
-            "invoke-static/range { v$repostRegister .. v$shareRegister }, " +
-                "$EXTENSION_CLASS->setPostDetailButtons(Ljava/lang/Object;Ljava/lang/Object;)V"
+            """
+                move-object/from16 t0, v$repostRegister
+                move-object/from16 t1, v$shareRegister
+                ${if (postIdField != null) "move-object/from16 t2, p0" else "const/16 t2, 0x0"}
+                invoke-static/range { t0 .. t2 }, $registerButtons
+            """
         )
         it.clearMatch()
     }
 
-    PostDetailEventFingerprint.method.apply {
+    val eventFingerprint =
+        if (is_2026_43_0_or_greater) PostDetailEventFingerprint else PostDetailEventLegacyFingerprint
+    eventFingerprint.method.apply {
         addInstructions(
             0,
             """
-                invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->replacePostDetailEvent(${EXTENSION_POST_DETAIL_VIEW_MODEL_INTERFACE}Ljava/lang/Object;)Ljava/lang/Object;
+                invoke-static { p0, p1 }, $EXTENSION_CLASS->replacePostDetailEvent(${EXTENSION_POST_DETAIL_VIEW_MODEL_INTERFACE}Ljava/lang/Object;)Ljava/lang/Object;
                 move-result-object p1
                 check-cast p1, ${parameterTypes[0]}
             """

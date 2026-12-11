@@ -11,7 +11,6 @@ package app.morphe.patches.youtube.layout.font
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.PatchException
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patches.shared.layout.font.EXTENSION_CLASS
 import app.morphe.patches.shared.layout.font.baseCustomFontPatch
 import app.morphe.patches.youtube.misc.extension.hooks.YouTubeApplicationInitFingerprint
@@ -55,20 +54,12 @@ val customFontPatch = baseCustomFontPatch(
                     if (resultRegister in listOf(weightRegister, styleRegister, fontTypeRegister)) {
                         throw PatchException("Font provider result overwrites a parameter register")
                     }
-                    val fontNameRegister = findFreeRegister(
-                        index + 2,
-                        resultRegister,
-                        weightRegister,
-                        styleRegister,
-                        fontTypeRegister
-                    )
-
                     addInstructions(
                         index + 2,
                         """
                             invoke-static { v$fontTypeRegister }, $fontNameMethod
-                            move-result-object v$fontNameRegister
-                            invoke-static { v$resultRegister, v$fontNameRegister, v$weightRegister, v$styleRegister }, $EXTENSION_CLASS->getCustomTypeface(Landroid/graphics/Typeface;Ljava/lang/String;II)Landroid/graphics/Typeface;
+                            move-result-object t0
+                            invoke-static { v$resultRegister, t0, v$weightRegister, v$styleRegister }, $EXTENSION_CLASS->getCustomTypeface(Landroid/graphics/Typeface;Ljava/lang/String;II)Landroid/graphics/Typeface;
                             move-result-object v$resultRegister
                         """
                     )

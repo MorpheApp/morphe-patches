@@ -7,7 +7,6 @@
 
 package app.morphe.extension.music.patches.lyrics.requests;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
@@ -178,7 +177,6 @@ public final class LunaBeatProvider extends ScoredSongProvider {
         return "LunaBeat";
     }
 
-    @NonNull
     @Override
     protected List<ScoredSong> fetchScoredSongs(TrackInfo track) {
         ensureIndexLoaded();

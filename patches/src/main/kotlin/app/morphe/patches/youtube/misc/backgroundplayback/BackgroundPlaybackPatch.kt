@@ -21,10 +21,10 @@ import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import app.morphe.patches.shared.misc.fix.bitmap.fixRecycledBitmapPatch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.fix.bitmap.fixRecycledBitmapPatch
 import app.morphe.patches.youtube.misc.playercontrols.disableNewPlayerControlsFeatureFlag
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_29_or_greater
@@ -169,9 +169,7 @@ val backgroundPlaybackPatch = patch(
             }
 
             val override = "$EXTENSION_CLASS->isAutomaticForegroundPlaybackAllowed(Z)Z"
-            val backgroundedClasses = PlayingWhenBackgroundedFingerprint.matchAll()
-                .map { it.classDef }
-                .distinctBy { it.type }
+            val backgroundedClasses = PlayingWhenBackgroundedFingerprint.matchAllClasses()
 
             if (is_21_30_or_greater) {
                 backgroundedClasses.forEach { classDef ->
@@ -252,7 +250,7 @@ val backgroundPlaybackPatch = patch(
 
                     addInstructions(
                         0,
-                        "invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->" +
+                        "invoke-static { p0, p1 }, $EXTENSION_CLASS->" +
                                 "setPlayerLoadRequest(Ljava/lang/Object;Ljava/lang/Object;)V"
                     )
                 }

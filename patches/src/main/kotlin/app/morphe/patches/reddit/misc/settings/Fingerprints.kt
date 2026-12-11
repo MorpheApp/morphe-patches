@@ -388,3 +388,46 @@ internal object FragmentStartActivityForResultFingerprint : Fingerprint(
         string(" not attached to Activity"),
     )
 )
+
+/**
+ * Settings list composable of the app. Parameter 6 is the list header.
+ *
+ * 2026.46.0+
+ */
+internal object UserSettingsListFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/settings/usersettings/composables/",
+    isStatic = true,
+    returnType = "V",
+    parameters = listOf(
+        "L",
+        "L",
+        "Lkotlin/jvm/functions/Function0;",
+        "L",
+        "Landroidx/compose/foundation/lazy/b;",
+        "Ljava/lang/String;",
+        "Lkotlin/jvm/functions/Function2;",
+        "L",
+        "I",
+        "I"
+    )
+)
+
+/**
+ * Compose AndroidView(factory, modifier, update, composer, changed, defaults).
+ */
+internal object AndroidViewFingerprint : Fingerprint(
+    definingClass = "Landroidx/compose/ui/viewinterop/",
+    isStatic = true,
+    returnType = "V",
+    parameters = listOf(
+        "Lkotlin/jvm/functions/Function1;",
+        "L",
+        "Lkotlin/jvm/functions/Function1;",
+        "L",
+        "I",
+        "I"
+    ),
+    filters = listOf(
+        literal(-1783766393L) // Compose group key.
+    )
+)

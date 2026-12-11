@@ -36,7 +36,7 @@ internal val shortsActionButtonsLayoutPatch = patch {
     execute {
         ShortsFragmentViewCreatedFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->onShortsViewCreated(Landroid/view/View;)V"
+            "invoke-static { p1 }, $EXTENSION_CLASS->onShortsViewCreated(Landroid/view/View;)V"
         )
     }
 }
@@ -102,7 +102,7 @@ val shortsActionButtonsPatch = patch(
 
             ReelWatchFragmentStartPlaybackFingerprint.method.addInstruction(
                 0,
-                "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->" +
+                "invoke-static { p0 }, $EXTENSION_CLASS->" +
                     "setReelWatchFragment($EXTENSION_REEL_WATCH_FRAGMENT_INTERFACE)V"
             )
 

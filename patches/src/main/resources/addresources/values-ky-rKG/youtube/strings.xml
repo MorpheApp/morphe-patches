@@ -144,7 +144,6 @@ Second \"item\" text"</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Бөлүмдөрдү өткөрүп жиберүүчү эки манжа менен эки жолу басуу жестрин өчүрөт, ал бир манжа менен кокустан иштеп кетиши мүмкүн</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Үчүнчү тараптын жүктөө колдонмолору менен видеолорду, подкасттарды же ырларды жүктөп алыңыз</string>
   <string name="morphe_download_force_4k_summary">YouTube бул түзмөктө ойнотуу мүмкүн эмес деп чечсе да, 1440p жана 4K сапатында жүктөө мүмкүнчүлүгүн берет</string>
   <string name="morphe_download_audio_language_title">Аудиону жүктөө үчүн артыкчылыктуу тил</string>
   <string name="morphe_download_audio_language_summary">Бул тилдеги аудио жологу жок видеолор үчүн стандарттуу жолок сакталат</string>
@@ -152,6 +151,13 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_entry_default">Стандарттуу аудио жолок</string>
   <string name="morphe_download_quality_about_title">1080p жеткиликтүү эмес</string>
   <string name="morphe_download_quality_about_summary">Эгер тиркемедеги жүктөөлөр 1080p сапатын сунуштабаса, Жөндөөлөрдүн кеңейтилген бөлүмүнөн \"Түзмөктүн өлчөмдөрүн имитациялоо\" функциясын күйгүзүңүз</string>
+  <string name="morphe_export_video_download_load_failed">Видео форматтарын жүктөө мүмкүн болгон жок</string>
+  <string name="morphe_export_video_download_in_progress">Видео учурда жүктөлүп жатат</string>
+  <string name="morphe_export_video_download_started">Видео жүктөлүүдө</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Плейлисттерди документтерге экспорттоо мүмкүн эмес. Анын ордуна ар бир видеону өзүнчө жүктөп алыңыз</string>
+  <string name="morphe_export_video_download_progress">Видео жүктөлүүдө: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Жүктөө токтотулду</string>
+  <string name="morphe_export_video_download_failed">Видеону жүктөө мүмкүн болгон жок</string>
   <string name="morphe_export_download_failed">Видеону экспорттоого мүмкүн болгон жок</string>
   <string name="morphe_export_download_folder_title">Сакталган видеолорду экспорттоо</string>
   <string name="morphe_export_download_folder_summary">"Тиркемедеги сакталган видеолорду тиркемедеги жүктөөлөр менюсу аркылуу түзмөгүңүздүн эстутумуна экспорттоңуз. Экспорттоо папкасын өзгөртүү үчүн бул жерди басыңыз
@@ -471,6 +477,10 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Так издөө жестин өчүрүү</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Издөө тилкесин жогору тартканда активдешкен так издөө режимин өчүрөт</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Алдын ала көрүү үчүн миниатюраларды жылдырыңыз</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Лентадагы видео миниатюрасын кыскача басып, видеону алдын ала көрүү жана аны тандалган убакытта ачуу үчүн капталга жылдырыңыз. Жокко чыгаруу үчүн миниатюрадан тышкары жогору же төмөн жылдырыңыз</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Жокко чыгаруу үчүн коёруңуз</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Издөө үчүн сыдырууну күйгүзүү</string>
   <string name="morphe_slide_to_seek_summary">2x ылдамдыкта ойнотуунун ордуна, жылдыруу жана издөө үчүн видеону басып кармаңыз</string>
@@ -500,9 +510,6 @@ Second \"item\" text"</string>
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Көп кайталанган</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Издөө тилкесинин миниатюраларын күйгүзүү</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Издөө тилкесин жылдырганда видеонун миниатюрасын көрсөтөт</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Түзseek-барды күйгүзүү</string>
-  <string name="morphe_smooth_seekbar_summary">Видео ойнотулганда, seek-бардын прогресси секунд сайын секирбей, үзгүлтүксүз кыймылдайт</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Зоналар</string>
   <string name="morphe_swipe_seek_category_title">Издөө</string>
@@ -643,6 +650,13 @@ Second \"item\" text"</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Эгер YouTube аны Башкы беттин жогору жагындагы өтмөлөргө көчүрсө, навигациялык панелинде Жазылууларды көрсөтөт</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Башкы бет баскычын жашыруу</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">\"Сиз\" баскычын жашыруу</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Бул Жөндөөлөргө кирүү үчүн колдонулган \"Сиз\" баскычын жашырат.
+
+Жөндөөлөргө кирүү үчүн, төмөнкү жол менен Жөндөөлөр баскычын иштетиңиз:
+• Навигация → Навигациялык панель → Жөндөөлөр баскычын көрсөтүү
+• Навигация → Куралдар панели → Жөндөөлөр баскычын көрсөтүү"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Бул навигациялык панельди, анын ичинде \"Сиз\" кошумчасын толугу менен жашырат.
 
 Жөндөөлөргө кирүү үчүн, Навигация → Куралдар панели → Жөндөөлөр баскычын көрсөтүү аркылуу Жөндөөлөр баскычын активдештириңиз"</string>
@@ -757,8 +771,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unknown_author">Белгисиз котормочу</string>
   <string name="morphe_community_captions_verified">Тастыкталган</string>
   <string name="morphe_community_captions_unverified">Тастыкталбаган</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">Тандалган · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Тандалган · %s</string>
   <string name="morphe_community_captions_no_video">Коомдук субтитрлерди күйгүзүп, видеону плеерде ачыңыз.</string>
   <string name="morphe_community_captions_no_tracks">NekoCap тректери азырынча жеткиликсиз. Издөө бүткөнчө күтө туруңуз жана кайра аракет кылыңыз.</string>
   <string name="morphe_community_captions_off">NekoCap\'ти өчүрүү</string>
@@ -919,7 +933,7 @@ Android жеткиликтүүлүк жөндөөлөрү жана баяпчы�
   <string name="morphe_copy_transcript_timestamps_summary">Көчүрүлгөн транскрипттин ар бир сабы өзүнүн убактысы менен башталат</string>
   <string name="morphe_copy_transcript_chapters_title">Бөлүмдөрдү кошуу</string>
   <string name="morphe_copy_transcript_chapters_summary">Көчүрүлгөн транскриптте ар бир бөлүмдүн саптарынан мурун анын аталышы болот</string>
-  <string name="morphe_copy_transcript_chapter_number">%1$s-бөлүм</string>
+  <string name="morphe_copy_transcript_chapter_number">%s-бөлүм</string>
   <string name="morphe_copy_transcript_language_title">Тил</string>
   <string name="morphe_copy_transcript_auto_generated">%s (автоматтык түрдө түзүлгөн)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1030,6 +1044,8 @@ Android жеткиликтүүлүк жөндөөлөрү жана баяпчы�
   <string name="morphe_dearrow_titles_search_title">Издөө жыйынтыктары</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Жазылуулар</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Булуңдатылбаган кичинекей сүрөттөрдү көрсөтүү</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">Ошондой эле YouTube сезимтал мазмун катары булуңдаткан кичинекей сүрөттөрдү алмаштырат, ошондуктан алар булуңдатылбайт</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">DeArrow баскычын көрсөтүү</string>
   <string name="morphe_dearrow_vote_button_summary">Видео ойноткучтун жогору жагына DeArrow аталыштарына жана miniature сүрөттөрүнө добуш берүү же жаңыларын жөнөтүү үчүн баскычты кошот</string>
@@ -1093,6 +1109,9 @@ Android жеткиликтүүлүк жөндөөлөрү жана баяпчы�
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Миниатюраларда көрүүлөрдүн санын көрсөтүү</string>
   <string name="morphe_feed_view_count_summary">Лентадагы видеолордун көрүүлгөн саны аталышынын астында эмес, миниатюралардын төмөнкү сол бурчунда көрсөтүлөт. Кээ бир видеолордо, мисалы, текчелерде, көрүүлгөн саны көрсөтүлбөшү мүмкүн</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Миниатюралардын айнек белгилери</string>
+  <string name="morphe_feed_glass_badges_summary">Лентадагы видеолордун миниатюраларындагы белгилер, мисалы, узактыгы, көрүүлгөн саны, жактырылган саны жана \"Кийинчерээк көрүү\" баскычы, матирай айнек катары тартылат. Android 12 же андан кийинки версиялары талап кылынат</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Кезекте эч нерсе жок</string>
   <string name="morphe_local_queue_empty_hint">Кезектеги каалаган видео үчүн \'Кезектеги кийинкини ойнотуу\' функциясын колдонуңуз</string>
@@ -1600,6 +1619,7 @@ Android жеткиликтүүлүк жөндөөлөрү жана баяпчы�
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Жактоо үчүн эки жолу басуу функциясын өчүрүү</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Горизонталдуу сыргууну өчүрүү</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Вертикалдуу сыйгалааны өчүрүү</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Аракет баскычтарынын жазууларын жашыруу</string>
   <string name="morphe_hide_shorts_ai_button_title">AI баскычын жашыруу</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">\'Автоматтык түрдө дубляждалган\' белгисин жашыруу</string>
@@ -1723,6 +1743,12 @@ Android жеткиликтүүлүк жөндөөлөрү жана баяпчы�
   <string name="morphe_niconico_comments_display_area_summary">Комментарийлер плеердин жогору жагынан канчалык бөлүгүн ээлейт. Төмөн маанилер видеонун төмөнкү бөлүгүн бош калтырат</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Аяктаган Премьераларда көрсөтүү</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Аяктаган Премьералардын чат кайталоосу</string>
+  <string name="morphe_niconico_comments_filter_title">Комментарлардын фильтри</string>
+  <string name="morphe_niconico_comments_filter_all">Бардык комментарлар</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Эмодзилер гана</string>
+  <string name="morphe_niconico_comments_filter_text_only">Текст гана</string>
+  <string name="morphe_niconico_comments_font_color_title">Комментарлардын шрифтинин түсү</string>
+  <string name="morphe_niconico_comments_font_color_summary">Жөнөкөй комментарлардын hex түсүн белгилеңиз</string>
   <string name="morphe_niconico_comments_font_size_title">Комментарийдин шрифтинин өлчөмү</string>
   <string name="morphe_niconico_comments_font_size_summary">Комментарийлердин тексттин өлчөмү (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Кабатталып кала турган комментарийлерди жашыруу</string>
@@ -1754,6 +1780,9 @@ Android жеткиликтүүлүк жөндөөлөрү жана баяпчы�
   <string name="morphe_niconico_comments_timed_comments_summary">Чат жок видеолордо, 1:23 сыяктуу убактысы көрсөтүлгөн эң популярдуу комментарийлер ошол убакытта көрсөтүлөт</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Убакыттык комментарийлерди чат кайталануусу менен көрсөтүү</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Түз эфирлердин жана Премьералардын кайталанууларында убакыттык комментарийлер чат менен чогуу көрсөтүлөт</string>
+  <string name="morphe_niconico_comments_translate_title">Комментарларды которуу</string>
+  <string name="morphe_niconico_comments_translate_summary">Чет тилдеги комментарийлерди экранга чыгаруудан мурун которат</string>
+  <string name="morphe_niconico_comments_translation_title">Которуу</string>
   <string name="morphe_niconico_comments_travel_duration_title">Кыймалоо убактысы</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Комментарийлер экранды кесип өтүү үчүн канча секунд керектелет. Төмөнкү маанилер тезирээк кыймылдатат</string>
   <string name="morphe_niconico_comments_video_types_title">Видео түрлөрү</string>
@@ -1908,11 +1937,14 @@ Android жеткиликтүүлүк жөндөөлөрү жана баяпчы�
   <string name="morphe_change_start_page_entry_music">Музыка</string>
   <string name="morphe_change_start_page_entry_news">Жаңылыктар</string>
   <string name="morphe_change_start_page_entry_notifications">Билдирүүлөр</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Premium мүчөлөрдүн борбору</string>
+  <string name="morphe_change_start_page_entry_purchases">Сатып алуулар</string>
   <string name="morphe_change_start_page_entry_shopping">Соода</string>
   <string name="morphe_change_start_page_entry_sports">Спорт</string>
   <string name="morphe_change_start_page_entry_trending">Тренддер</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Виртуалдык реалдуулук</string>
   <string name="morphe_change_start_page_entry_your_clips">Сиздин клиптериңиз</string>
+  <string name="morphe_change_start_page_entry_your_videos">Сиздин видеолоруңуз</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Статус барынын жогорку панелдерди жаап алганын оңдоо</string>
   <string name="morphe_fix_status_bar_layout_summary">Статус барынын түзүлүшүн бирдей сактайт, ошондо ал жогорку панелдерди жабабыз жана плеердин үстүндө боштук калбайт. Эгер колдонмо ката берип жабылса же жогорку панелдер туура эмес көрүнсө, бул функцияны өчүрүңүз</string>
@@ -2121,7 +2153,7 @@ AI жөнүндө гана талкуулаган же видеолорунун 
   <string name="morphe_ghost_play_history_limit_title">Жергиликтүү Ghost тарыхынын чектөөсү</string>
   <string name="morphe_ghost_play_history_limit_summary">Түзүлүштө сакталган максималдуу видеолор (эң эски жазуулар автоматтуу түрдө өчүрүлөт)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s видео сакталды (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Сакталган видеолор жок</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Сакталган видеолор жок</string>
   <string name="morphe_ghost_play_history_limit_100">100 видео</string>
   <string name="morphe_ghost_play_history_limit_500">500 видео</string>
   <string name="morphe_ghost_play_history_limit_2000">2,000 видео</string>

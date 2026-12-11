@@ -71,7 +71,7 @@ internal val captionViewportPatch = patch(
         CaptionWindowFontSizeFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->scaleFontSize(Landroid/view/View;F)F
+                invoke-static { p0, p1 }, $EXTENSION_CLASS->scaleFontSize(Landroid/view/View;F)F
                 move-result p1
             """
         )

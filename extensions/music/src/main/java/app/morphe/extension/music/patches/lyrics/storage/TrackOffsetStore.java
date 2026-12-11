@@ -9,7 +9,6 @@ package app.morphe.extension.music.patches.lyrics.storage;
 
 import android.content.SharedPreferences;
 
-import androidx.annotation.NonNull;
 
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 
@@ -51,7 +50,7 @@ public final class TrackOffsetStore {
     }
 
     /** Safe on the main thread: only the first read of the file touches disk. */
-    public static int get(@NonNull TrackInfo track) {
+    public static int get(TrackInfo track) {
         SharedPreferences preferences = TrackLruPrefs.open(PREFERENCES_NAME);
         if (preferences == null) {
             return 0;
@@ -60,7 +59,7 @@ public final class TrackOffsetStore {
     }
 
     /** A 0 drops the entry, so a track dragged back to square stops holding a slot. */
-    public static void put(@NonNull TrackInfo track, int ms) {
+    public static void put(TrackInfo track, int ms) {
         SharedPreferences preferences = TrackLruPrefs.open(PREFERENCES_NAME);
         if (preferences == null) {
             return;
@@ -77,7 +76,7 @@ public final class TrackOffsetStore {
         editor.apply();
     }
 
-    private static String key(@NonNull TrackInfo track) {
+    private static String key(TrackInfo track) {
         return Integer.toHexString(track.cacheKey().hashCode());
     }
 }

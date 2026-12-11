@@ -8,7 +8,6 @@
 
 package app.morphe.extension.music.patches.lyrics.requests;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
@@ -180,7 +179,6 @@ public final class LyricsRequests {
         };
     }
 
-    @NonNull
     public static String resolvedScript(@Nullable String language) {
         final String declared = declaredScript(language);
         if (!declared.isEmpty()) {
@@ -208,7 +206,6 @@ public final class LyricsRequests {
         return "Hans".equals(resolvedScript(translationLanguage()));
     }
 
-    @NonNull
     static String declaredScript(@Nullable String language) {
         if (language == null) {
             return "";
@@ -232,7 +229,6 @@ public final class LyricsRequests {
         return true;
     }
 
-    @NonNull
     static String regionSubtag(@Nullable String language) {
         if (language == null) {
             return "";
@@ -249,7 +245,6 @@ public final class LyricsRequests {
         return "";
     }
 
-    @NonNull
     static String chineseScriptOfRegion(@Nullable String region) {
         if (region == null) {
             return "";
@@ -519,7 +514,7 @@ public final class LyricsRequests {
     /**
      * Normalizes a string for matching: NFKC, lowercase, canonical Chinese spelling, decoration strip,
      * fullwidth punctuation fold and whitespace collapse. Semantic decorations
-     * (years, part numbers, live/acoustic/feat, …) are kept so that distinct
+     * (years, part numbers, live/acoustic/feat, ...) are kept so that distinct
      * versions do not collapse into a false EQUAL.
      */
     public static String normalizeForMatch(@Nullable String raw) {
@@ -655,7 +650,7 @@ public final class LyricsRequests {
 
     /**
      * High-match gate for first display / fallback eligibility.
-     * Channel A: aggregate score ≥ 7; Channel B: exact title with no counter-evidence.
+     * Channel A: aggregate score >= 7; Channel B: exact title with no counter-evidence.
      * Artist mismatch is a hard veto.
      */
     public static boolean isHighMatch(MatchVerdict v) {
@@ -773,8 +768,7 @@ public final class LyricsRequests {
         }
 
         /** Recording titles matching {@code query}, most relevant first, de-duplicated. */
-        @NonNull
-        public static List<String> suggestTitles(@NonNull String query) {
+        public static List<String> suggestTitles(String query) {
             String clause = phrase("recording", query);
             if (clause == null) {
                 return List.of();
@@ -805,8 +799,7 @@ public final class LyricsRequests {
         }
 
         /** Artist names and aliases matching {@code query}, de-duplicated. */
-        @NonNull
-        public static List<String> suggestArtists(@NonNull String query) {
+        public static List<String> suggestArtists(String query) {
             String clause = phrase("artist", query);
             if (clause == null) {
                 return List.of();
@@ -943,7 +936,7 @@ public final class LyricsRequests {
     /**
      * Result of evaluating a candidate's metadata against a prepared track.
      *
-     * @param score    0–11 ranking score (title 0–5 + artist 0–3 + duration 0–2 + album 0–1)
+     * @param score    0-11 ranking score (title 0-5 + artist 0-3 + duration 0-2 + album 0-1)
      * @param title    title evidence
      * @param artist   artist evidence
      * @param duration duration evidence (MISSING when either side unknown)

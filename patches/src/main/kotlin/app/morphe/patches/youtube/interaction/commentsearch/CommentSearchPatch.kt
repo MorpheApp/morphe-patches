@@ -85,7 +85,7 @@ val commentSearchPatch = patch(
             findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
                 addInstructionsAtControlFlowLabel(
                     index,
-                    "invoke-static/range { p0 .. p0 }, $EXTENSION_FILTER->onPanelHeaderSetUp(Landroid/view/View;)V"
+                    "invoke-static { p0 }, $EXTENSION_FILTER->onPanelHeaderSetUp(Landroid/view/View;)V"
                 )
             }
         }

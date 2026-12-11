@@ -10,18 +10,24 @@ package app.morphe.patches.reddit.layout.quickbuttons
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.reddit.layout.postbuttons.ActionBarActionToStringFingerprint
 import app.morphe.patches.reddit.layout.postbuttons.ActionBarButtonFingerprint
 import app.morphe.patches.reddit.layout.postbuttons.PostFooterFingerprint
+import app.morphe.patches.reddit.misc.compose.composePatch
 import app.morphe.patches.reddit.misc.downloads.ShareActionDownloadMediaFingerprint
 import app.morphe.patches.reddit.misc.settings.settingsPatch
-import app.morphe.patches.reddit.misc.version.is_2026_45_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_42_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_44_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_47_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import java.util.logging.Logger
 
@@ -36,6 +42,9 @@ private const val EXTENSION_SHARE_ACTION_HANDLER_INTERFACE =
 private const val EXTENSION_VIEW_MODEL_INTERFACE =
     $$"Lapp/morphe/extension/reddit/patches/QuickButtonsPatch$ShareSheetViewModel;"
 private const val FUNCTION0_TYPE = "Lkotlin/jvm/functions/Function0;"
+
+/** Compose changed bits for the action and icon parameters. */
+private const val ACTION_AND_ICON_CHANGED_FLAGS = 0x7e
 
 /**
  * Drawables of the icons of the buttons. The extension has the same names.
@@ -57,29 +66,31 @@ val quickButtonsPatch = patch(
     name = "Post quick buttons",
     description = "Adds options to choose the two buttons on the right of the bar below posts " +
         "(Repost, Share, Download, Copy link, Copy text, Award, Save, Follow post or Hide), or to hide them. " +
-        "This patch works with Reddit 2026.45.0 and newer."
+        "This patch works with Reddit 2026.40.0 and newer."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
-    dependsOn(settingsPatch, versionCheckPatch)
+    dependsOn(settingsPatch, versionCheckPatch, composePatch)
 
     execute {
-        if (!is_2026_45_0_or_greater) {
+        if (!is_2026_40_0_or_greater) {
             return@execute Logger.getLogger(this::class.java.name).warning(
-                "'Post quick buttons' does not work with Reddit 2026.44.0 and earlier"
+                "'Post quick buttons' does not work with Reddit 2026.39.0 and earlier"
             )
         }
 
         addActionBarActionInterface()
         hookActionBar()
         hookActionBarIcons()
+        if (!is_2026_44_0_or_greater) hookShareSheetSelection()
         hookShareSheetLinkLoader()
-        hookShareSheetDownload()
+        if (is_2026_42_0_or_greater) hookShareSheetDownload() else hookShareSheetDownloadLegacy()
         hookShareSheetViewModel()
         hookFeedPostClick()
         hookFeedPostMenu()
         hookFeedPostMenuItems()
         hookPostDetail()
+        if (is_2026_47_0_or_greater) hookPostActionState()
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
     }
@@ -93,6 +104,7 @@ private fun addActionBarActionInterface() = ActionBarActionFieldsFingerprint.let
 
     it.classDef.apply {
         addPatchInterface(EXTENSION_ACTION_INTERFACE, "patch_getOnClick", onClick)
+        addPatchInterface(EXTENSION_ACTION_INTERFACE, "patch_getContentDescription", contentDescription)
 
         // No label, enabled, and no defaults.
         addPatchInterface(
@@ -143,9 +155,9 @@ private fun hookActionBar() {
     PostFooterFingerprint.instructionMatches.last().getMethodCalled().addInstructions(
         0,
         """
-            invoke-static/range { p4 .. p5 }, $EXTENSION_CLASS->getFirstButton(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+            invoke-static { p4, p5 }, $EXTENSION_CLASS->getFirstButton(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
             move-result-object t0
-            invoke-static/range { p4 .. p5 }, $EXTENSION_CLASS->getSecondButton(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+            invoke-static { p4, p5 }, $EXTENSION_CLASS->getSecondButton(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
             move-result-object p5
             check-cast p5, $actionType
             check-cast t0, $actionType
@@ -155,11 +167,12 @@ private fun hookActionBar() {
 }
 
 /**
- * Replaces the icons of the replaced buttons, in the outlined or filled style of the other buttons.
+ * Replaces the icons of the replaced buttons with the drawable variant selected by the extension.
  * The style is read without a composable call, as this runs before the button starts its restart group.
  */
 private fun hookActionBarIcons() = ActionBarButtonFingerprint.let {
     // Parameters: action, icon, appearance, modifier, ..., composer, flags.
+    val actionType = it.method.parameterTypes[0].toString()
     val iconType = it.method.parameterTypes[1].toString()
     val composerType = it.method.parameterTypes[7].toString()
 
@@ -171,16 +184,16 @@ private fun hookActionBarIcons() = ActionBarButtonFingerprint.let {
         val filled = iconFingerprint("${name}_fill", iconType).instructionMatches.last().fieldReference
 
         """
-            const-string v2, "$name"
-            invoke-virtual { v2, p1 }, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-            move-result v2
-            if-eqz v2, :next_$index
-            if-eq v0, v1, :filled_$index
-            sget-object p0, $outlined
-            return-object p0
+            const-string v1, "$name"
+            invoke-virtual { v1, p2 }, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+            move-result v1
+            if-eqz v1, :next_$index
+            if-nez v0, :filled_$index
+            sget-object p1, $outlined
+            return-object p1
             :filled_$index
-            sget-object p0, $filled
-            return-object p0
+            sget-object p1, $filled
+            return-object p1
             :next_$index
         """
     }
@@ -190,31 +203,57 @@ private fun hookActionBarIcons() = ActionBarButtonFingerprint.let {
         name = "patch_getQuickButtonIcon",
         accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
         returnType = iconType,
-        parameters = listOf(iconType, "Ljava/lang/String;", composerType),
+        parameters = listOf(actionType, iconType, "Ljava/lang/String;", composerType),
         smali = """
-            check-cast p2, ${consumeMethod.definingClass}
+            check-cast p3, ${consumeMethod.definingClass}
             sget-object v0, ${iconStyleMatches[0].fieldReference}
-            invoke-virtual { p2, v0 }, $consumeMethod
+            invoke-virtual { p3, v0 }, $consumeMethod
             move-result-object v0
             sget-object v1, $ICON_STYLE_CLASS->Filled:$ICON_STYLE_CLASS
+            invoke-static { p0, v0, v1 }, $EXTENSION_CLASS->useFilledIcon(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Z
+            move-result v0
             $iconBranches
-            return-object p0
+            return-object p1
         """
     )
 
     it.method.addInstructions(
         0,
         """
-            invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->getIconName(Ljava/lang/Object;)Ljava/lang/String;
-            move-result-object t1
-            if-eqz t1, :keep_icon
-            move-object/from16 t0, p1
-            move-object/from16 t2, p7
-            invoke-static/range { t0 .. t2 }, $getIconMethod
+            invoke-static { p0 }, $EXTENSION_CLASS->getIconName(Ljava/lang/Object;)Ljava/lang/String;
+            move-result-object t2
+            if-eqz t2, :keep_icon
+            invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->updateActionDescription(Ljava/lang/Object;)Ljava/lang/Object;
+            move-result-object t0
+            check-cast t0, $actionType
+            move-object/from16 p0, t0
+            move-object/from16 t1, p1
+            move-object/from16 t3, p7
+            invoke-static/range { t0 .. t3 }, $getIconMethod
             move-result-object t0
             move-object/from16 p1, t0
+            # Recheck the action description and icon after substituting them.
+            move/from16 t0, p8
+            and-int/lit8 t0, t0, ${ACTION_AND_ICON_CHANGED_FLAGS.inv()}
+            move/from16 p8, t0
             :keep_icon
             nop
+        """
+    )
+}
+
+/**
+ * Opens the share sheet that can run the chosen action, if the server flag selects the older one.
+ */
+private fun hookShareSheetSelection() = ShareSheetSelectionFingerprint.let {
+    val flagCheck = it.instructionMatches[1]
+    val register = flagCheck.getInstruction<OneRegisterInstruction>().registerA
+
+    it.method.addInstructionsAtControlFlowLabel(
+        flagCheck.index,
+        """
+            invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->useNewShareSheet(Z)Z
+            move-result v$register
         """
     )
 }
@@ -247,7 +286,7 @@ private fun hookShareSheetLinkLoader() = ShareSheetLoadLinkEndFingerprint.let {
 
     it.method.addInstruction(
         it.instructionMatches.last().index,
-        "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->" +
+        "invoke-static { p0 }, $EXTENSION_CLASS->" +
             "onShareSheetLinkLoaded($EXTENSION_LINK_LOADER_INTERFACE)V"
     )
 }
@@ -271,6 +310,34 @@ private fun hookShareSheetDownload() = ShareActionDownloadMediaFingerprint.let {
                 const/4 v1, 0x0
                 invoke-direct { v0, p0, $nullArguments }, $constructor
                 return-object v0
+            """
+        )
+    }
+}
+
+/**
+ * Before 2026.42.0 the download is launched by the method that handles the share sheet actions,
+ * so the Download action is run. Its path does not use the share trigger or the continuation.
+ */
+private fun hookShareSheetDownloadLegacy() = ShareActionDownloadMediaLegacyFingerprint.let {
+    val handleAction = it.method
+    val downloadAction = ShareDownloadActionFingerprint.instructionMatches.first().fieldReference
+
+    it.classDef.apply {
+        addPatchInterface(
+            EXTENSION_SHARE_ACTION_HANDLER_INTERFACE,
+            "patch_newDownloadMedia",
+            downloadAction
+        )
+
+        addPatchInterface(
+            EXTENSION_SHARE_ACTION_HANDLER_INTERFACE,
+            "patch_launchMediaDownload",
+            """
+                check-cast p1, ${handleAction.parameterTypes[0]}
+                const/4 v0, 0x0
+                invoke-virtual { p0, p1, v0, v0 }, $handleAction
+                return-void
             """
         )
     }
@@ -316,7 +383,7 @@ private fun hookShareSheetViewModel() {
 
         it.method.addInstruction(
             it.instructionMatches.last().index,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->" +
+            "invoke-static { p0 }, $EXTENSION_CLASS->" +
                 "onShareSheetViewModel($EXTENSION_VIEW_MODEL_INTERFACE)V"
         )
     }

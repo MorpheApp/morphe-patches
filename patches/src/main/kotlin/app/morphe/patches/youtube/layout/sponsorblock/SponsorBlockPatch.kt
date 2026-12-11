@@ -259,7 +259,7 @@ val sponsorBlockPatch = patch(
         // so the start of a new segment is found by the seeks to the start.
         SeekFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p1 .. p2 }, $EXTENSION_SPONSORBLOCK_UTILS_CLASS->onVideoSeek(J)V"
+            "invoke-static { p1, p2 }, $EXTENSION_SPONSORBLOCK_UTILS_CLASS->onVideoSeek(J)V"
         )
 
         hookBackgroundPlayVideoId(
@@ -369,7 +369,7 @@ val sponsorBlockPatch = patch(
         // Save and remove the segments of downloaded videos.
         YouTubeOfflineVideoEndpointFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p3 .. p4 }, $EXTENSION_SEGMENT_PLAYBACK_CONTROLLER_CLASS->" +
+            "invoke-static { p3, p4 }, $EXTENSION_SEGMENT_PLAYBACK_CONTROLLER_CLASS->" +
                     "offlineVideoAction(Ljava/lang/String;Ljava/lang/Enum;)V"
         )
 

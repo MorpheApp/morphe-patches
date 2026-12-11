@@ -287,7 +287,7 @@ public class LoopVideoButton {
         try {
             long totalSeconds;
             if (parts.length == 1) {
-                // Bare digits without colon — treat as seconds (e.g. "30" → 30s).
+                // Bare digits without colon - treat as seconds (e.g. "30" -> 30s).
                 totalSeconds = Long.parseLong(parts[0]);
             } else if (parts.length == 2) {
                 totalSeconds = Long.parseLong(parts[0]) * 60 + Long.parseLong(parts[1]);
@@ -308,7 +308,7 @@ public class LoopVideoButton {
         EditText editText = new EditText(context);
         editText.setHint(hint);
         editText.setInputType(InputType.TYPE_CLASS_NUMBER);
-        // Override the DigitsKeyListener that TYPE_CLASS_NUMBER installs — it strips ':',
+        // Override the DigitsKeyListener that TYPE_CLASS_NUMBER installs - it strips ':',
         // which breaks the TextWatcher colon auto-insertion.
         editText.setKeyListener(DigitsKeyListener.getInstance("0123456789:"));
         editText.setTextColor(ThemeUtils.getAppForegroundColor());

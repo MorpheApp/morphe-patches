@@ -61,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">Standard</string>
   <string name="morphe_download_mode_entry_in_app">Nedlasting i appen</string>
   <string name="morphe_download_mode_entry_external">Ekstern nedlaster</string>
+  <string name="morphe_download_mode_entry_export">Eksporter til dokumenter</string>
+  <string name="morphe_export_video_download_quality">Kvalitet</string>
+  <string name="morphe_export_video_download_format">Format</string>
+  <string name="morphe_export_video_download_audio_language">Lydspråk</string>
+  <string name="morphe_export_video_download_audio_only">Kun lyd</string>
+  <string name="morphe_export_video_download_button">Last ned</string>
   <string name="morphe_external_downloader_name_title">Nedlastingspakkenavn</string>
   <string name="morphe_external_downloader_name_summary">Pakkens navn til din installerte eksterne nedlastingsapp</string>
   <string name="morphe_external_downloader_other_item_hint">Angi pakkenavn</string>
@@ -284,6 +290,9 @@ Trykk fortsett nedenfor for å logge på"</string>
   <string name="morphe_video_effects_custom_error_message">"Videoer vises uten effekten til koden er rettet. Gi denne feilmeldingen til AI-en som skrev koden:
 
 %s"</string>
+  <string name="morphe_video_effects_custom_cut_off_message">"Koden slutter inne i en funksjon eller kommentar, så den ble sannsynligvis kuttet av da den ble kopiert eller limt inn. Limt inn tekst kan kuttes av ved %s tegn.
+
+Be AI-en om kortere kode, eller lim inn koden i deler."</string>
   <string name="morphe_video_effects_custom_copy_error">Kopier feilmelding</string>
   <string name="morphe_video_effects_custom_save_anyway">Lagre uansett</string>
   <string name="morphe_video_effects_custom_delete_title">Slett effekt?</string>
@@ -461,8 +470,6 @@ ID-en til videoen du ser, sendes til Return YouTube Dislike API, og liker og mis
   <string name="morphe_navigation_screen_title">Navigasjon</string>
   <string name="morphe_privacy_screen_title">Personvern &amp; lenker</string>
   <string name="morphe_morphe_settings_screen_title">Innstillinger &amp; sikkerhetskopiering</string>
-  <string name="morphe_settings_search_bar_title">Vis søkefelt i innstillinger</string>
-  <string name="morphe_settings_search_bar_summary">Innstillingsskjermen viser et søkefelt med knappene Språk og Om, i stedet for navnet på innstillingene og en søkeknapp</string>
   <string name="morphe_video_quality_category_title">Kvalitet</string>
   <string name="morphe_video_audio_category_title">Lyd</string>
   <string name="morphe_video_picture_category_title">Bilde</string>

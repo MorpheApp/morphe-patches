@@ -18,6 +18,7 @@ import android.graphics.Outline;
 import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
+import android.net.Uri;
 import android.support.v7.widget.RecyclerView;
 import android.util.Base64;
 import android.util.TypedValue;
@@ -244,6 +245,10 @@ public class FeedCardLayoutPatch {
     private static final String PLAYLIST_BROWSE_ID_PREFIX = "VL";
     private static final String MIX_PLAYLIST_ID_PREFIX = "RD";
     /**
+     * Parameter of the playlist id in the url of the mixes.
+     */
+    private static final String MIX_PLAYLIST_URL_PARAMETER = "list";
+    /**
      * Values of the playlists and the mixes of the classic layout.
      */
     private static final int PLAYLIST_BADGE_ICON_TYPE = 4;
@@ -422,9 +427,10 @@ public class FeedCardLayoutPatch {
      */
     private static final char VIDEO_SHELF_ROW_LABEL_MARKER = '\u2061';
     /**
-     * Invisible character before the marker of the cards, in the label of the cards without inline playback.
+     * Invisible character before the marker of the cards, in the label of the cards whose template draws no background
+     * below the thumbnail.
      */
-    private static final char NO_INLINE_PLAYBACK_CARD_LABEL_MARKER = '\u2062';
+    private static final char NO_BACKGROUND_CARD_LABEL_MARKER = '\u2062';
     /**
      * Invisible character before the marker of the Shorts, in the label of the Shorts of the Shorts shelf
      * of the channel home, whose rows fill the width with the list.
@@ -601,6 +607,14 @@ public class FeedCardLayoutPatch {
      * The list item whose spacing is set, until its element is known.
      */
     private static WeakReference<View> dividerItemView = new WeakReference<>(null);
+    /**
+     * If the comment button of a card is opening the comments panel.
+     */
+    private static boolean openingCommentsPanel;
+    /**
+     * The engagement panel controller that shows the comments panel that the comment button of the cards opens.
+     */
+    private static WeakReference<Object> commentsPanelController = new WeakReference<>(null);
     /**
      * Whether the elements are shelves with the card layout, by the bytes of the converted element.
      * The arrays are compared by identity.
@@ -1038,19 +1052,31 @@ public class FeedCardLayoutPatch {
                         }
 
                         // Playlists open their page, and show the number of videos instead of the duration.
+                        // Mixes open their first video, and show the mix badge instead of the duration.
                         InnertubeCommandHolder onTap = InnertubeCommandHolder.parseFrom(data.getOnTap());
-                        final boolean isPlaylist = onTap.getInnertubeCommand().hasBrowseEndpoint();
+                        final boolean isMix = thumbnail.getIsMix();
+                        final boolean isPlaylist = isMix || onTap.getInnertubeCommand().hasBrowseEndpoint();
                         String contentId;
                         String badgeText;
                         String badgeLabel;
                         if (isPlaylist) {
-                            String browseId = onTap.getInnertubeCommand().getBrowseEndpoint().getBrowseId();
-                            if (!browseId.startsWith(PLAYLIST_BROWSE_ID_PREFIX)
-                                    || thumbnail.getVideoCountText().isEmpty()) {
+                            if (isMix) {
+                                // The url of the mixes is the url of the first video in the mix playlist.
+                                contentId = Uri.parse(videoData.getUrl()).getQueryParameter(MIX_PLAYLIST_URL_PARAMETER);
+                                if (contentId == null || !contentId.startsWith(MIX_PLAYLIST_ID_PREFIX)) {
+                                    break toCard;
+                                }
+                            } else {
+                                String browseId = onTap.getInnertubeCommand().getBrowseEndpoint().getBrowseId();
+                                if (!browseId.startsWith(PLAYLIST_BROWSE_ID_PREFIX)) {
+                                    break toCard;
+                                }
+                                contentId = browseId.substring(PLAYLIST_BROWSE_ID_PREFIX.length());
+                            }
+                            badgeText = thumbnail.getVideoCountText();
+                            if (badgeText.isEmpty()) {
                                 break toCard;
                             }
-                            contentId = browseId.substring(PLAYLIST_BROWSE_ID_PREFIX.length());
-                            badgeText = thumbnail.getVideoCountText();
                             badgeLabel = badgeText;
                         } else {
                             Matcher videoId = VIDEO_ID_PATTERN.matcher(
@@ -1261,11 +1287,11 @@ public class FeedCardLayoutPatch {
                                                     .setAddToPlaylistEntityKey(saveEntityKey)));
                         }
 
-                        // The template draws the background below the thumbnail only for the cards with inline
-                        // playback, so the list draws it for the other cards, such as the playlists.
+                        // The template draws the background below the thumbnail only for the videos with inline
+                        // playback, so the list draws it for the other cards, such as the playlists and the mixes.
                         String label = data.getAccessibilityText();
-                        if (data.getInlinePlayback().isEmpty()) {
-                            label += NO_INLINE_PLAYBACK_CARD_LABEL_MARKER;
+                        if (isPlaylist || data.getInlinePlayback().isEmpty()) {
+                            label += NO_BACKGROUND_CARD_LABEL_MARKER;
                         }
 
                         LockupViewModel.Builder lockupViewModel = LockupViewModel.newBuilder()
@@ -2397,23 +2423,29 @@ public class FeedCardLayoutPatch {
     }
 
     /**
+     * @return The first row of Shorts and the rows of Shorts below it.
+     */
+    private static List<View> findShortsRows(RecyclerView list, View firstRow) {
+        List<View> rows = new ArrayList<>();
+        for (View row = firstRow; row != null && isShortsRow(row); row = findItemBelow(list, row)) {
+            rows.add(row);
+        }
+        return rows;
+    }
+
+    /**
      * The Shorts shelf is one card, with the header and the rows of Shorts below it.
      * Only the outer corners of the card are rounded, and the Shorts fill the card.
      *
      * @param above The list item above the first row of Shorts, or null if the item above it is not in the list.
      */
-    private static void drawShortsShelfCard(RecyclerView list, @Nullable View above, @NonNull View firstRow,
+    private static void drawShortsShelfCard(RecyclerView list, @Nullable View above, View firstRow,
                                             @Nullable Canvas canvas) {
         // The Shorts shelf header or another shelf header above the Shorts,
         // or null if the item above the Shorts is not a shelf header.
         View header = above != null && (isShelfHeader(above) || isVideoShelfHeader(above)) ? above : null;
         // The rows of Shorts are the list items below the header, which can be scrolled out of the list.
-        List<View> rows = new ArrayList<>();
-        View item = firstRow;
-        while (item != null && isShortsRow(item)) {
-            rows.add(item);
-            item = findItemBelow(list, item);
-        }
+        List<View> rows = findShortsRows(list, firstRow);
 
         // The card is as wide as the Shorts, and ends at the bottom of the last row of Shorts.
         // The Shorts are laid out in columns centered in the row, and the last row can have fewer Shorts,
@@ -2781,13 +2813,13 @@ public class FeedCardLayoutPatch {
     }
 
     /**
-     * The cards without inline playback, such as the playlists, have no background below the thumbnail.
+     * The playlists and the cards without inline playback have no background below the thumbnail.
      * The label is on the card, or on a view inside it, depending on the server experiments of the account.
      */
     private static boolean isCardWithoutBackground(View card) {
         CharSequence label = findLabelMarker(card, CARD_LABEL_MARKER, 0);
         return label != null && label.length() > 1
-                && label.charAt(label.length() - 2) == NO_INLINE_PLAYBACK_CARD_LABEL_MARKER;
+                && label.charAt(label.length() - 2) == NO_BACKGROUND_CARD_LABEL_MARKER;
     }
 
     /**
@@ -2890,8 +2922,14 @@ public class FeedCardLayoutPatch {
                         ENGAGEMENT_PANEL_SECTION_LIST_RENDERER_FIELD, renderer));
                 output.writeByteArray(SHOW_ENGAGEMENT_PANEL_ENDPOINT_IDENTIFIER_FIELD, identifier);
             });
-            CommandRouterPatch.executeCommand(ProtoNode.encodeMessage(
-                    SHOW_ENGAGEMENT_PANEL_ENDPOINT_FIELD, endpoint), new HashMap<>());
+            // The app gets the controller of the panel while the command runs.
+            openingCommentsPanel = true;
+            try {
+                CommandRouterPatch.executeCommand(ProtoNode.encodeMessage(
+                        SHOW_ENGAGEMENT_PANEL_ENDPOINT_FIELD, endpoint), new HashMap<>());
+            } finally {
+                openingCommentsPanel = false;
+            }
             return true;
         } catch (Exception ex) {
             Logger.printException(() -> "openCommentsPanel failure", ex);
@@ -2918,13 +2956,55 @@ public class FeedCardLayoutPatch {
      * @return If the panel without a surface is shown over the feed, with the comments panel that the cards opened.
      */
     public static boolean showPanelOverFeed(@Nullable String shownPanelId) {
-        if (shownPanelId == null || !(Utils.equalsAny(shownPanelId, COMMENTS_PANEL_IDS)
-                || shownPanelId.startsWith(COMMENT_REPLIES_PANEL_ID_PREFIX))) {
+        if (!isCommentsPanel(shownPanelId)) {
             return false;
         }
 
         Logger.printDebug(() -> "Showing the panel over the feed, above: " + shownPanelId);
         return true;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param controller The engagement panel controller of the surface of a panel that the app shows.
+     */
+    public static void setPanelController(Object controller) {
+        if (openingCommentsPanel) {
+            commentsPanelController = new WeakReference<>(controller);
+        }
+    }
+
+    /**
+     * Injection point.
+     * The comments panel that the cards of the watch page open is shown over the watch page, by the controller
+     * of the panels of the feed, which the back button does not close while the watch page is open.
+     *
+     * @return The engagement panel controller that shows the comments panel of the cards, or null.
+     */
+    @Nullable
+    public static Object getCommentsPanelController() {
+        return ACTION_BUTTONS ? commentsPanelController.get() : null;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param shownPanelId The panel that the controller of the comments panel of the cards shows, if any.
+     * @return If the back button closes the panel, instead of the panel of the watch page or the watch page.
+     */
+    public static boolean closeCommentsPanelOnBack(@Nullable String shownPanelId) {
+        if (!isCommentsPanel(shownPanelId)) {
+            return false;
+        }
+
+        Logger.printDebug(() -> "Closing the panel over the watch page: " + shownPanelId);
+        return true;
+    }
+
+    private static boolean isCommentsPanel(@Nullable String panelId) {
+        return panelId != null && (Utils.equalsAny(panelId, COMMENTS_PANEL_IDS)
+                || panelId.startsWith(COMMENT_REPLIES_PANEL_ID_PREFIX));
     }
 
     /**
@@ -3078,8 +3158,9 @@ public class FeedCardLayoutPatch {
                 label = AttributedText.parseFrom(lockupViewModel.getMetadata()
                         .getLockupMetadataViewModel().getTitle()).getContent();
             }
-            if (lockupViewModel.getInlinePlayback().getInlinePlayback().isEmpty()) {
-                label += NO_INLINE_PLAYBACK_CARD_LABEL_MARKER;
+            if (lockupViewModel.getContentType() == LOCKUP_CONTENT_TYPE_PLAYLIST
+                    || lockupViewModel.getInlinePlayback().getInlinePlayback().isEmpty()) {
+                label += NO_BACKGROUND_CARD_LABEL_MARKER;
             }
             converted = componentType.toBuilder()
                     .setModel(model.toBuilder().setLockupModel(card.toBuilder()

@@ -184,7 +184,7 @@ internal object IntentActionBroadcastReceiverFingerprint : Fingerprint(
         methodCall(smali = GET_ACTION_METHOD_CALL),
         opcode(Opcode.INVOKE_DIRECT),
         // The power manager is read as an Optional. Another receiver of the same action has no Optional.
-        methodCall(definingClass = $$"Lj$/util/Optional;")
+        methodCall(definingClass = "Lj$/util/Optional;")
     )
 )
 
@@ -204,23 +204,8 @@ internal object IntentActionBroadcastReceiverAlternativeFingerprint : Fingerprin
         string(POWER_SAVE_MODE_CHANGED),
         opcode(Opcode.INVOKE_DIRECT),
         // The power manager is read as an Optional. Another receiver of the same action has no Optional.
-        methodCall(definingClass = $$"Lj$/util/Optional;")
+        methodCall(definingClass = "Lj$/util/Optional;")
     )
-)
-
-internal object IntentActionSyntheticFingerprint : Fingerprint(
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    returnType = "V",
-    parameters = listOf("Ljava/lang/Object;"),
-    filters = listOf(
-        opcode(Opcode.CHECK_CAST),
-        opcode(Opcode.NEW_INSTANCE),
-        opcode(Opcode.INVOKE_DIRECT),
-        string(POWER_SAVE_MODE_CHANGED),
-    ),
-    custom = { _, classDef ->
-        AccessFlags.SYNTHETIC.isSet(classDef.accessFlags)
-    }
 )
 
 /**

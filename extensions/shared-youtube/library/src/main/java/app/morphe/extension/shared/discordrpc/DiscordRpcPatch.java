@@ -87,17 +87,32 @@ public final class DiscordRpcPatch {
     }
 
     /**
+     * Removes the shown presence without disconnecting, for example while the current
+     * track is hidden by the app specific patch. A later track change shows the presence again.
+     */
+    public static void clearPresence() {
+        Utils.verifyOnMainThread();
+        DiscordRpcManager current = getManager();
+        if (current != null) {
+            current.clearPresence();
+        }
+    }
+
+    /**
      * Injection point.
      */
     public static void onSetPlaybackState(@Nullable PlaybackState state) {
-        try {
-            DiscordRpcManager current = getManager();
-            if (current != null && state != null) {
-                current.onSetPlaybackState(state);
+        // YouTube also sets the playback state from its player threads.
+        Utils.runOnMainThreadNowOrLater(() -> {
+            try {
+                DiscordRpcManager current = getManager();
+                if (current != null && state != null) {
+                    current.onSetPlaybackState(state);
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "onSetPlaybackState failure", ex);
             }
-        } catch (Exception ex) {
-            Logger.printException(() -> "onSetPlaybackState failure", ex);
-        }
+        });
     }
 
     /**

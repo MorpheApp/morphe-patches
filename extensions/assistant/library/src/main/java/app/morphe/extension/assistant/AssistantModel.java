@@ -40,6 +40,7 @@ import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 import java.util.concurrent.Executor;
+import java.util.concurrent.TimeUnit;
 
 import app.morphe.extension.assistant.AssistantCatalog.SettingEntry;
 import app.morphe.extension.assistant.AssistantKeywords.BuiltInMatch;
@@ -83,6 +84,15 @@ final class AssistantModel {
     };
 
     private static final Handler MAIN_HANDLER = new Handler(Looper.getMainLooper());
+
+    /**
+     * Guards the check-only / blocking generation API used by other extensions. The settings
+     * search path keeps its own (main-thread) lifecycle; this lock only serializes the callers
+     * that generate from a background thread, so two lyric tasks cannot race on the model.
+     */
+    private static final Object BLOCKING_LOCK = new Object();
+    private static final long STATUS_TIMEOUT_MS = 10_000L;
+    private static final long GENERATE_TIMEOUT_MS = 120_000L;
 
     @Nullable
     private static GenerativeModel generativeModel;
@@ -144,6 +154,71 @@ final class AssistantModel {
 
     static boolean isReady() {
         return modelReady && !modelUnavailable && modelFutures != null;
+    }
+
+    /**
+     * Checks Gemini Nano without starting a download or touching the settings-search state.
+     * Only {@link FeatureStatus#AVAILABLE} counts as usable: a model that still has to be
+     * downloaded is not an installed model for the lyrics provider.
+     *
+     * <p>Must be called off the main thread; it blocks while ML Kit reports the status.
+     */
+    static boolean checkAvailable(Context context) {
+        synchronized (BLOCKING_LOCK) {
+            try {
+                ensureModel(context);
+                GenerativeModelFutures futures = modelFutures;
+                if (futures == null) {
+                    return false;
+                }
+                Integer status = futures.checkStatus().get(STATUS_TIMEOUT_MS, TimeUnit.MILLISECONDS);
+                return status != null && status == FeatureStatus.AVAILABLE;
+            } catch (Throwable ex) {
+                // ML Kit throws on phones without AICore.
+                Logger.printDebug(() -> "Gemini Nano availability check failed: " + ex);
+                return false;
+            }
+        }
+    }
+
+    /**
+     * Sends a prompt to Gemini Nano and waits for the text. Does not call {@link #cancelReply()}
+     * and does not touch {@link #pendingReply}, so a settings-search generation is not cancelled.
+     * Must be called off the main thread.
+     *
+     * @return The reply text, or null if the model is unavailable, the request failed, or it
+     *         timed out. A null result lets the caller fall back to the next provider.
+     */
+    @Nullable
+    static String generateBlocking(Context context, String prompt) {
+        synchronized (BLOCKING_LOCK) {
+            ListenableFuture<GenerateContentResponse> future = null;
+            try {
+                ensureModel(context);
+                GenerativeModelFutures futures = modelFutures;
+                if (futures == null) {
+                    return null;
+                }
+                GenerateContentRequest.Builder builder =
+                        GenerateContentRequest.Companion.builder(new TextPart(prompt));
+                builder.setTemperature(STEADY_TEMPERATURE);
+                future = futures.generateContent(builder.build());
+                String text = extractResponseText(
+                        future.get(GENERATE_TIMEOUT_MS, TimeUnit.MILLISECONDS));
+                return text.isEmpty() ? null : text;
+            } catch (Throwable ex) {
+                if (future != null) {
+                    future.cancel(true);
+                }
+                Logger.printException(() -> "Gemini Nano blocking generation failed", ex);
+                return null;
+            }
+        }
+    }
+
+    /** @return The stable model name. */
+    static String modelName() {
+        return "Gemini Nano";
     }
 
     /**

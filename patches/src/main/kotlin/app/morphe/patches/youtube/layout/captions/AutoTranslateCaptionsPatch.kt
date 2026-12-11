@@ -124,7 +124,7 @@ internal val autoTranslateCaptionsPatch = patch(
         AutoTranslateTracksCallFingerprint.matchAllMethodIndicesForEach { index ->
             val register = getInstruction(index).registersUsed[0]
             val getter = if (name == "patch_getAutoTranslateCaptionTracks") adapter else menuAdapter
-            replaceInstruction(index, "invoke-virtual/range { v$register .. v$register }, $getter")
+            replaceInstruction(index, "invoke-virtual { v$register }, $getter")
         }
 
         // Reuse YouTube's localized option factory and preserve its remaining native checks.
@@ -135,7 +135,7 @@ internal val autoTranslateCaptionsPatch = patch(
             method.addInstructions(
                 countMatch.index + 1,
                 """
-                    invoke-virtual/range { p0 .. p0 }, $translationSource
+                    invoke-virtual { p0 }, $translationSource
                     move-result-object t0
                     invoke-static { v$count, v$result, t0 }, $EXTENSION_CLASS->getTranslationCount(ILjava/util/List;$PREFERRED_CAPTION_TRACK_INTERFACE)I
                     move-result v$count

@@ -104,7 +104,7 @@ private fun installClock(clock: ClockAbi) {
         val session = stateCall.instruction.registersUsed[0]
         it.method.addInstructions(
             stateCall.index + 1,
-            "invoke-static/range {v$session .. v$session}, $CLOCK->capture(Landroid/media/session/MediaSession;)V",
+            "invoke-static { v$session }, $CLOCK->capture(Landroid/media/session/MediaSession;)V",
         )
     }
 
@@ -250,7 +250,7 @@ private fun installPlayback(playback: PlaybackAbi) {
                 invoke-static {}, $JAM_UI->enabled()Z
                 move-result v0
                 if-eqz v0, :local
-                invoke-static/range {p0 .. p0}, $PLAYBACK->capture($ROUTER_ACCESS)V
+                invoke-static { p0 }, $PLAYBACK->capture($ROUTER_ACCESS)V
                 invoke-virtual {p1}, ${playback.command.type}->toByteArray()[B
                 move-result-object v0
                 invoke-static {p0, p1, p2, v0}, $PLAYBACK->offer(${ROUTER_ACCESS}Ljava/lang/Object;Ljava/lang/Object;[B)Z
@@ -307,7 +307,7 @@ private fun installCurrentItem(current: CurrentItemAbi) {
 private fun installNowPlaying(now: NowPlayingAbi, item: QueueItemAbi) {
     val presenter = mutableClassDefBy(now.presenter.type)
     val entry = now.presenter.entry.getMutableMethod()
-    entry.addInstructions(0, "invoke-static/range {p0 .. p0}, $PLAYBACK->observe($NOW_ACCESS)V")
+    entry.addInstructions(0, "invoke-static { p0 }, $PLAYBACK->observe($NOW_ACCESS)V")
     presenter.addPatchInterface(
         NOW_ACCESS,
         "patch_jamRefreshNow",
@@ -343,7 +343,7 @@ private fun installNowPlaying(now: NowPlayingAbi, item: QueueItemAbi) {
                 addInstructions(
                     index + 2,
                     """
-                        invoke-static/range {v$register .. v$register}, $PLAYBACK->chooseItem(Ljava/lang/Object;)Ljava/lang/Object;
+                        invoke-static { v$register }, $PLAYBACK->chooseItem(Ljava/lang/Object;)Ljava/lang/Object;
                         move-result-object v$register
                         check-cast v$register, ${item.videoId.definingClass}
                     """
@@ -351,7 +351,7 @@ private fun installNowPlaying(now: NowPlayingAbi, item: QueueItemAbi) {
             }
         bindingMethod.addInstructions(
             0,
-            "invoke-static/range {p0 .. p0}, $PLAYBACK->observe($NOW_ACCESS)V",
+            "invoke-static { p0 }, $PLAYBACK->observe($NOW_ACCESS)V",
         )
         owner.addPatchInterface(
             NOW_ACCESS,

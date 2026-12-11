@@ -49,8 +49,10 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.patches.FeedEngagementCountsPatch;
+import app.morphe.extension.youtube.patches.FeedThumbnailScrubPatch;
 import app.morphe.extension.youtube.patches.FeedVideoActionsPatch;
 import app.morphe.extension.youtube.patches.FeedViewCountPatch;
+import app.morphe.extension.youtube.patches.GlassThumbnailBadgesPatch;
 import app.morphe.extension.youtube.patches.PostImageDownloadPatch;
 import app.morphe.extension.youtube.patches.PostTranslatePatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
@@ -76,13 +78,15 @@ public final class FeedVideoCardsPatch {
 
     private static final boolean ENABLED = FeedEngagementCountsPatch.ENABLED
             || FeedViewCountPatch.ENABLED
+            || FeedThumbnailScrubPatch.ENABLED
             || Settings.FEED_WATCH_LATER_BUTTON.get()
             // FeedVideoActionsPatch is given every card, so its long press also works
             // when its own features are the only ones on.
             || Settings.FEED_LONG_PRESS_MENU.get()
             || FeedVideoActionsPatch.QUEUE_BUTTON_ENABLED
             || PostImageDownloadPatch.ENABLED
-            || PostTranslatePatch.ENABLED;
+            || PostTranslatePatch.ENABLED
+            || GlassThumbnailBadgesPatch.ENABLED;
 
     /**
      * If the video of every card is needed. The posts are found by their own texts, so with only
@@ -93,9 +97,12 @@ public final class FeedVideoCardsPatch {
     private static final boolean VIDEO_CARDS = ENABLED
             && (FeedEngagementCountsPatch.ENABLED
             || FeedViewCountPatch.ENABLED
+            || FeedThumbnailScrubPatch.ENABLED
             || Settings.FEED_WATCH_LATER_BUTTON.get()
             || Settings.FEED_LONG_PRESS_MENU.get()
-            || FeedVideoActionsPatch.QUEUE_BUTTON_ENABLED);
+            || FeedVideoActionsPatch.QUEUE_BUTTON_ENABLED
+            // The glass is not drawn on a card that plays its video in the feed.
+            || GlassThumbnailBadgesPatch.ENABLED);
 
     /**
      * A card must be as wide as a card of a grid of up to three columns, such as the feed in landscape.
@@ -324,6 +331,63 @@ public final class FeedVideoCardsPatch {
         synchronized (liveVideoIds) {
             return liveVideoIds.containsKey(videoId);
         }
+    }
+
+    /**
+     * @return If the host was laid out as a Shorts card. Must be called on the main thread.
+     */
+    public static boolean isShortsCard(ComponentHost host) {
+        return shortsCards.contains(host);
+    }
+
+    /**
+     * @return If the video id belongs to a Short parsed from an element.
+     */
+    public static boolean isShortVideo(@Nullable String videoId) {
+        if (videoId == null) {
+            return false;
+        }
+        awaitElementAnalyses();
+        synchronized (shortsVideoIds) {
+            return shortsVideoIds.containsKey(videoId);
+        }
+    }
+
+    /**
+     * @return The known 11-character video id of a laid-out card, or null if not yet resolved.
+     */
+    @Nullable
+    public static String getKnownCardVideoId(ComponentHost host) {
+        String videoId = cardVideoIds.get(host);
+        return isUnknownVideo(videoId) ? null : videoId;
+    }
+
+    /**
+     * @return The child card containing {@code (rootX, rootY)} inside a multi-column grid row,
+     *         or null if {@code root} is a single card. Must be called on the main thread.
+     */
+    @Nullable
+    public static ComponentHost findInnerCardAt(ComponentHost root, float rootX, float rootY) {
+        List<ComponentHost> cards = innerCards.get(root);
+        if (cards == null || cards.size() < 2) {
+            return null;
+        }
+        Rect bounds = new Rect();
+        final int x = Math.round(rootX);
+        final int y = Math.round(rootY);
+        for (ComponentHost card : cards) {
+            if (card == null || !card.isShown()) {
+                continue;
+            }
+            bounds.set(0, 0, card.getWidth(), card.getHeight());
+            if (card != root) {
+                root.offsetDescendantRectToMyCoords(card, bounds);
+            }
+            if (bounds.contains(x, y)) {
+                return card;
+            }
+        }
+        return null;
     }
 
     /**
@@ -918,7 +982,7 @@ public final class FeedVideoCardsPatch {
                 && BADGE_PATTERN.matcher(text).matches();
     }
 
-    private static boolean isDurationText(String text) {
+    public static boolean isDurationText(String text) {
         final int length = text.length();
         if (length == 0 || length > MAX_DURATION_TEXT_LENGTH) {
             return false;
@@ -1526,6 +1590,7 @@ public final class FeedVideoCardsPatch {
                 if (!root.isAttachedToWindow() || root.getParent() instanceof ComponentHost) {
                     continue;
                 }
+                GlassThumbnailBadgesPatch.onRootLaidOut(root);
                 if (!VIDEO_CARDS) {
                     // Only the post features are on, which do not use the video of the card.
                     PostImageDownloadPatch.onRootLaidOut(root);

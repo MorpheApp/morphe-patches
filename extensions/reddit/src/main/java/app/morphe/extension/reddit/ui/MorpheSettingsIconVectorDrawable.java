@@ -15,7 +15,7 @@
  * ----------------------------------------------------
  * This file programmatically renders the Morphe logo.
  * <p>
- * “Morphe” and associated logos are trademarks and copyrighted
+ * "Morphe" and associated logos are trademarks and copyrighted
  * works owned by Morphe. No rights under trademark law are
  * granted by this license.
  * <p>

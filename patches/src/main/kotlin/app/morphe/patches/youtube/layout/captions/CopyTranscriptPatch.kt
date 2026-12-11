@@ -57,7 +57,7 @@ internal val copyTranscriptPatch = patch(
 
         EngagementPanelHeaderFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onPanelHeaderSetUp(Landroid/view/View;)V"
+            "invoke-static { p0 }, $EXTENSION_CLASS->onPanelHeaderSetUp(Landroid/view/View;)V"
         )
     }
 }

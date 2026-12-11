@@ -69,7 +69,7 @@ val showPostTextInFeedPatch = patch(
             findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { returnIndex ->
                 addInstruction(
                     returnIndex,
-                    "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->rememberText(Lcom/reddit/domain/model/Link;)V"
+                    "invoke-static { p0 }, $EXTENSION_CLASS->rememberText(Lcom/reddit/domain/model/Link;)V"
                 )
             }
         }
@@ -248,7 +248,7 @@ val showPostTextInFeedPatch = patch(
 
             it.method.addInstruction(
                 insertIndex,
-                "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->showPostText(Ljava/lang/Object;)V"
+                "invoke-static { p0 }, $EXTENSION_CLASS->showPostText(Ljava/lang/Object;)V"
             )
         }
 
@@ -276,9 +276,7 @@ val showPostTextInFeedPatch = patch(
             it.method.addInstructions(
                 moveResultMatch.index + 1,
                 """
-                    move-object/from16 t0, p0
-                    move-object/from16 t1, v$modifierRegister
-                    invoke-static { t0, t1 }, $EXTENSION_CLASS->addPostTextTopPadding(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+                    invoke-static { p0, v$modifierRegister }, $EXTENSION_CLASS->addPostTextTopPadding(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
                     move-result-object v$modifierRegister
                     check-cast v$modifierRegister, $modifierType
                 """

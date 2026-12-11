@@ -429,18 +429,15 @@ public final class CaptionAppearanceEditor {
                 options(Field.FONT, "font");
                 options(Field.TEXT_COLOR, "text_color");
                 opacity(Field.TEXT_OPACITY, "text_opacity");
-                overrideNote(editStyle(), Field.FONT, Field.TEXT_COLOR, Field.TEXT_OPACITY);
             }
             case 2 -> {
                 heading(str(PREFIX + "line_group"));
                 options(Field.LINE_COLOR, "line_color", false);
                 opacity(Field.LINE_OPACITY, "opacity");
-                overrideNote(editStyle(), Field.LINE_COLOR, Field.LINE_OPACITY);
                 divider(controls);
                 heading(dual ? str(PREFIX + "shared_window") : str(PREFIX + "window_group"));
                 options(Field.WINDOW_COLOR, "window_color", false);
                 opacity(Field.WINDOW_OPACITY, "opacity");
-                overrideNote(primaryStyle(), Field.WINDOW_COLOR, Field.WINDOW_OPACITY);
             }
             case 3 -> {
                 options(Field.SHADOW, "shadow");
@@ -448,7 +445,6 @@ public final class CaptionAppearanceEditor {
                         && editStyle().get(Field.SHADOW) != CaptionAppearanceStyle.NONE) {
                     options(Field.SHADOW_COLOR, "shadow_color");
                 }
-                overrideNote(editStyle(), Field.SHADOW);
             }
             default -> layoutControls();
         }
@@ -574,17 +570,6 @@ public final class CaptionAppearanceEditor {
         slider(str(PREFIX + key), opacity < 0 ? 10 : opacity, 0, 10, 1,
                 step -> percent(step * 10), step -> apply(field, step, shared), opacity >= 0,
                 opacity < 0 ? str(PREFIX + "default") : null).setTag("slider:" + field.name());
-    }
-
-    private void overrideNote(CaptionAppearanceStyle current, Field... fields) {
-        for (Field field : fields) {
-            if (current.get(field) >= 0 && current.isOverriddenByAndroid(context, field)) {
-                TextView note = secondaryLabel(context, str(PREFIX + "accessibility_override"));
-                note.setPadding(0, Dim.dp4, 0, Dim.dp8);
-                controls.addView(note);
-                return;
-            }
-        }
     }
 
     private void apply(Field field, int option, boolean shared) {

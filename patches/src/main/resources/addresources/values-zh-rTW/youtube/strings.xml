@@ -144,7 +144,6 @@ Second \"item\" text"</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">停用雙指輕點跳過章節的動作，這可能會因為單指操作而意外觸發</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">使用第三方下載應用程式下載影片、播客或歌曲</string>
   <string name="morphe_download_force_4k_summary">即使 YouTube 判定此裝置無法播放，仍提供 1440p 和 4K 下載</string>
   <string name="morphe_download_audio_language_title">偏好的下載音訊語言</string>
   <string name="morphe_download_audio_language_summary">沒有此語言音訊軌的影片將儲存預設軌道</string>
@@ -152,6 +151,13 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_entry_default">預設音訊軌道</string>
   <string name="morphe_download_quality_about_title">1080p 不可用</string>
   <string name="morphe_download_quality_about_summary">如果應用程式內下載不提供 1080p，請在「進階設定」中開啟「偽裝裝置尺寸」</string>
+  <string name="morphe_export_video_download_load_failed">無法載入影片格式</string>
+  <string name="morphe_export_video_download_in_progress">影片已在下載中</string>
+  <string name="morphe_export_video_download_started">正在下載影片</string>
+  <string name="morphe_export_video_download_playlist_unsupported">播放清單無法匯出至文件。請改為下載每部影片</string>
+  <string name="morphe_export_video_download_progress">正在下載影片：%s%%</string>
+  <string name="morphe_export_video_download_canceled">下載已取消</string>
+  <string name="morphe_export_video_download_failed">無法下載影片</string>
   <string name="morphe_export_download_failed">無法匯出影片</string>
   <string name="morphe_export_download_folder_title">匯出已儲存的影片</string>
   <string name="morphe_export_download_folder_summary">"使用應用程式內下載彈出式選單，將應用程式內儲存的影片匯出到裝置儲存空間。點擊此處以更改匯出資料夾
@@ -469,6 +475,10 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">停用精準跳轉手勢</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">停用向上拖曳尋找條時啟動的精確尋找模式</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">快速掃描縮圖以預覽</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">短按 feed 影片縮圖並向兩側拖曳以預覽影片，並在選定時間開啟。在縮圖之外向上或向下輕掃即可取消</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">放開以取消</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">啟用滑動預覽</string>
   <string name="morphe_slide_to_seek_summary">按住影片來滑動影片進度條，而不是以 2 倍速播放。</string>
@@ -498,9 +508,6 @@ Second \"item\" text"</string>
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">最多重播</string>
   <string name="morphe_seekbar_thumbnail_preview_title">啟用跳轉列縮圖預覽</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">在拖動搜尋條時顯示影片縮圖</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">啟用平滑進度條</string>
-  <string name="morphe_smooth_seekbar_summary">影片播放時，進度條會連續移動，而不是每秒跳轉一次</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">區域</string>
   <string name="morphe_swipe_seek_category_title">尋找</string>
@@ -641,6 +648,13 @@ Second \"item\" text"</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">如果 YouTube 將「訂閱」移至首頁頂端的分頁，則在導覽列中顯示訂閱</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">隱藏首頁按鈕</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">隱藏「您」按鈕</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"這將隱藏用於進入「設定」的「您」按鈕。
+
+若要進入設定，請透過以下路徑啟用設定按鈕：
+• 導覽 → 導覽列 → 顯示設定按鈕
+• 導覽 → 工具列 → 顯示設定按鈕"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"這將完全隱藏導覽列，包括「您」分頁。
 
 若要存取設定，請透過「導覽」→「工具列」→「顯示設定按鈕」啟用設定按鈕"</string>
@@ -755,8 +769,8 @@ Second \"item\" text"</string>
   <string name="morphe_community_captions_unknown_author">未知翻譯者</string>
   <string name="morphe_community_captions_verified">已驗證</string>
   <string name="morphe_community_captions_unverified">未驗證</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">已選取 · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">已選取 · %s</string>
   <string name="morphe_community_captions_no_video">啟用社群字幕並在觀看播放器中開啟影片。</string>
   <string name="morphe_community_captions_no_tracks">尚無可用的 NekoCap 軌道。請稍候發現後再試一次。</string>
   <string name="morphe_community_captions_off">關閉 NekoCap</string>
@@ -917,7 +931,7 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <string name="morphe_copy_transcript_timestamps_summary">複製的逐字稿每一行都以其時間開始</string>
   <string name="morphe_copy_transcript_chapters_title">包含章節</string>
   <string name="morphe_copy_transcript_chapters_summary">複製的逐字稿會在每段內容前加上章節標題</string>
-  <string name="morphe_copy_transcript_chapter_number">第 %1$s 章</string>
+  <string name="morphe_copy_transcript_chapter_number">第 %s 章</string>
   <string name="morphe_copy_transcript_language_title">語言</string>
   <string name="morphe_copy_transcript_auto_generated">%s (自動產生)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -1028,6 +1042,8 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <string name="morphe_dearrow_titles_search_title">搜尋結果</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">訂閱分頁</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">顯示未模糊的縮圖</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">同時替換 YouTube 因敏感內容而模糊處理的縮圖，使其不再模糊</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">顯示 DeArrow 按鈕</string>
   <string name="morphe_dearrow_vote_button_summary">在影片播放器頂部新增一個按鈕，用於對 DeArrow 標題和縮圖進行投票或提交新內容</string>
@@ -1091,6 +1107,9 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">在縮圖上顯示觀看次數</string>
   <string name="morphe_feed_view_count_summary">動態影片的觀看次數顯示於縮圖左下角，而非標題下方。部份影片(例如在「媒體列」中的影片)可能不會顯示觀看次數</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">玻璃材質縮圖徽章</string>
+  <string name="morphe_feed_glass_badges_summary">Feed 影片縮圖上的徽章，例如時長、觀看次數、讚數和「稍後觀看」按鈕，將以磨砂玻璃效果呈現。需要 Android 12 或更高版本</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">佇列為空</string>
   <string name="morphe_local_queue_empty_hint">在任何影片上使用「播放佇列中的下一個」</string>
@@ -1602,6 +1621,7 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">停用兩下讚</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">停用水平滑動</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">停用垂直滑動</string>
   <string name="morphe_hide_shorts_action_button_labels_title">隱藏操作按鈕標籤</string>
   <string name="morphe_hide_shorts_ai_button_title">隱藏人工智慧按鈕</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">隱藏「自動配音」標籤</string>
@@ -1725,6 +1745,12 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <string name="morphe_niconico_comments_display_area_summary">註解從播放器頂部開始使用的範圍。較低的值可保持影片底部清晰</string>
   <string name="morphe_niconico_comments_ended_premieres_title">在「已結束的首播」影片中顯示</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">已結束的首播聊天室回放</string>
+  <string name="morphe_niconico_comments_filter_title">留言篩選</string>
+  <string name="morphe_niconico_comments_filter_all">所有留言</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">僅限表情符號</string>
+  <string name="morphe_niconico_comments_filter_text_only">僅限文字</string>
+  <string name="morphe_niconico_comments_font_color_title">留言字體顏色</string>
+  <string name="morphe_niconico_comments_font_color_summary">設定一般留言的十六進位顏色</string>
   <string name="morphe_niconico_comments_font_size_title">評論字體大小</string>
   <string name="morphe_niconico_comments_font_size_summary">評論的文字大小 (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">隱藏會重疊的評論</string>
@@ -1756,6 +1782,9 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <string name="morphe_niconico_comments_timed_comments_summary">在沒有聊天室的影片中，包含時間（例如 1:23）的頂級評論將在該時間點顯示</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">在聊天回放中顯示定時評論</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">在直播和首播的回放中，定時評論也會與聊天內容一同顯示</string>
+  <string name="morphe_niconico_comments_translate_title">翻譯留言</string>
+  <string name="morphe_niconico_comments_translate_summary">在螢幕上顯示外國語言評論之前將其翻譯</string>
+  <string name="morphe_niconico_comments_translation_title">翻譯</string>
   <string name="morphe_niconico_comments_travel_duration_title">移動時長</string>
   <string name="morphe_niconico_comments_travel_duration_summary">評論橫跨螢幕所需秒數。數值越低，移動速度越快</string>
   <string name="morphe_niconico_comments_video_types_title">影片類型</string>
@@ -1910,11 +1939,14 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <string name="morphe_change_start_page_entry_music">音樂</string>
   <string name="morphe_change_start_page_entry_news">新聞</string>
   <string name="morphe_change_start_page_entry_notifications">通知</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Premium 會員中心</string>
+  <string name="morphe_change_start_page_entry_purchases">購買項目</string>
   <string name="morphe_change_start_page_entry_shopping">購物</string>
   <string name="morphe_change_start_page_entry_sports">運動</string>
   <string name="morphe_change_start_page_entry_trending">發燒影片</string>
   <string name="morphe_change_start_page_entry_virtual_reality">虛擬實境</string>
   <string name="morphe_change_start_page_entry_your_clips">你的剪輯</string>
+  <string name="morphe_change_start_page_entry_your_videos">您的影片</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">修復狀態列遮蓋頂部工具列的問題</string>
   <string name="morphe_fix_status_bar_layout_summary">保持狀態列的版面配置一致，使其不會遮蓋頂部工具列，且在播放器上方不會留有空白。如果應用程式發生當機或頂部工具列顯示異常，請停用此選項</string>
@@ -2123,7 +2155,7 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <string name="morphe_ghost_play_history_limit_title">本地 Ghost 歷史記錄上限</string>
   <string name="morphe_ghost_play_history_limit_summary">裝置上保留的最大影片數量（最舊的項目將自動移除）</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · 已儲存 %2$s 部影片 (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · 未儲存任何影片</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · 未儲存任何影片</string>
   <string name="morphe_ghost_play_history_limit_100">100 部影片</string>
   <string name="morphe_ghost_play_history_limit_500">500 部影片</string>
   <string name="morphe_ghost_play_history_limit_2000">2,000 部影片</string>

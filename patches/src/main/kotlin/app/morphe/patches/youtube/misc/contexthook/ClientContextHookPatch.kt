@@ -162,7 +162,7 @@ val clientContextHookPatch = patch(
                         findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
                             addInstructionsAtControlFlowLabel(
                                 index,
-                                "invoke-direct/range { p0 .. p0 }, $definingClass->$helperMethodName()V"
+                                "invoke-direct { p0 }, $definingClass->$helperMethodName()V"
                             )
                         }
                     }
