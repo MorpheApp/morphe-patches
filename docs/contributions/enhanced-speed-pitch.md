@@ -24,8 +24,8 @@ English strings are changed only in values/; Crowdin translations are untouched.
 Base: official Morphe v2.6.0-dev.10, 59b65a078. This branch has no dependency on
 Manual Song Replacement and does not include its mappings, queue transactions or
 UI. The adjacent shared menu schema/helper and ExoPlayer parameter-hook changes
-are required by this feature. 9.49.51 is retained as an additional explicit test
-target alongside the official targets. No issues or PRs have been submitted.
+are required by this feature. Official compatibility metadata is unchanged. The combined validation bundle
+alone adds 9.49.51 as an explicit device-test target. No issues or PRs have been submitted.
 
 Validation results and device/static distinctions are in the compatibility report
 delivered with the contribution bundle. The device-tested recovery point is
