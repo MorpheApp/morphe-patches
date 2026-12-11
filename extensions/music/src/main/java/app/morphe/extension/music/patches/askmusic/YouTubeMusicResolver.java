@@ -55,6 +55,54 @@ public final class YouTubeMusicResolver {
 
     private YouTubeMusicResolver() {}
 
+    /**
+     * Fetches verified facts/summaries from Wikipedia public API (free, no CAPTCHA, no key).
+     */
+    public static String searchWikipediaFacts(String query) {
+        try {
+            String encoded = URLEncoder.encode(query, "UTF-8");
+            String searchJson = fetchText(
+                    "https://en.wikipedia.org/w/api.php?action=query&list=search&srlimit=2&utf8=&format=json&srsearch=" + encoded);
+            if (searchJson.isEmpty()) return "";
+
+            JSONObject qObj = new JSONObject(searchJson).optJSONObject("query");
+            if (qObj == null) return "";
+            JSONArray results = qObj.optJSONArray("search");
+            if (results == null || results.length() == 0) return "";
+
+            StringBuilder sb = new StringBuilder();
+            String topTitle = results.getJSONObject(0).optString("title", "").trim();
+            if (!topTitle.isEmpty()) {
+                String summaryUrl = "https://en.wikipedia.org/api/rest_v1/page/summary/"
+                        + URLEncoder.encode(topTitle.replace(" ", "_"), "UTF-8");
+                String sumJson = fetchText(summaryUrl);
+                if (!sumJson.isEmpty()) {
+                    String extract = new JSONObject(sumJson).optString("extract", "").trim();
+                    if (!extract.isEmpty()) {
+                        if (extract.length() > 450) extract = extract.substring(0, 450) + "...";
+                        sb.append(topTitle).append(": ").append(extract).append("\n");
+                    }
+                }
+            }
+
+            for (int i = 0; i < results.length(); i++) {
+                JSONObject item = results.optJSONObject(i);
+                if (item == null) continue;
+                String title = item.optString("title", "").trim();
+                String snippet = item.optString("snippet", "").replaceAll("<[^>]*>", "").trim();
+                if (!title.isEmpty() && !snippet.isEmpty()) {
+                    sb.append("- ").append(title).append(": ").append(snippet).append("\n");
+                }
+            }
+
+            String out = sb.toString().trim();
+            return out.length() > 750 ? out.substring(0, 750) : out;
+        } catch (Exception ex) {
+            Logger.printDebug(() -> "Wikipedia lookup skipped: " + ex.getMessage());
+            return "";
+        }
+    }
+
     public static List<String> searchITunesCatalog(String query, int maxResults) {
         Set<String> results = new LinkedHashSet<>();
         try {
@@ -137,6 +185,7 @@ public final class YouTubeMusicResolver {
             conn = Requester.openConnection(url);
             conn.setConnectTimeout(5_000);
             conn.setReadTimeout(6_000);
+            conn.setRequestProperty("User-Agent", "MorpheAskMusic/1.0 (Android)");
             if (conn.getResponseCode() < 200 || conn.getResponseCode() >= 300) return "";
             try (BufferedReader br = new BufferedReader(
                     new InputStreamReader(conn.getInputStream(), StandardCharsets.UTF_8))) {
@@ -178,9 +227,7 @@ public final class YouTubeMusicResolver {
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < runs.length(); i++) {
             JSONObject run = runs.optJSONObject(i);
-            if (run != null) {
-                sb.append(run.optString("text", ""));
-            }
+            if (run != null) sb.append(run.optString("text", ""));
         }
         return sb.toString().trim();
     }
@@ -335,9 +382,7 @@ public final class YouTubeMusicResolver {
                 try (InputStream is = conn.getInputStream()) {
                     bmp = BitmapFactory.decodeStream(is);
                 }
-                if (bmp != null) {
-                    THUMB_CACHE.put(videoId, bmp);
-                }
+                if (bmp != null) THUMB_CACHE.put(videoId, bmp);
             } catch (Exception ignored) {
             } finally {
                 if (conn != null) conn.disconnect();
