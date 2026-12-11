@@ -62,13 +62,8 @@ public final class OpenMusicLinksActivity extends Activity {
 
     private void open(@Nullable MusicLinks.Target target, String link) {
         if (target != null) {
-            Intent intent = target.intent();
-            intent.setPackage(getPackageName());
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-            Logger.printDebug(() -> "Opening " + link + " as " + intent);
-            // Only now, as the queue is not opened if the search was cancelled.
-            MusicLinks.addToQueueLater(target);
-            startActivity(intent);
+            Logger.printDebug(() -> "Opening " + link + " as " + target.intent());
+            MusicLinks.open(this, target);
             return;
         }
 
