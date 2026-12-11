@@ -176,7 +176,10 @@ final class OnlyModeState {
                 save(fx, SettingKey.ROMANIZE, false);
                 fx.add(APPLY_MODE);
                 fx.add(UPDATE_DUAL_PILL);
-                return new Transition(Mode.BOTH, fx);
+                // A side with nothing on this track cannot be shown, so the pill waits for the
+                // next track; both flags are still saved for it.
+                final boolean sideSkipped = translateSkipped || romanizeSkipped;
+                return new Transition(sideSkipped ? Mode.NONE : Mode.BOTH, fx);
             }
             case EXIT_DUAL_KEEP, EXIT_DUAL_DROP -> {
                 if (ctx.current() != Mode.BOTH) {

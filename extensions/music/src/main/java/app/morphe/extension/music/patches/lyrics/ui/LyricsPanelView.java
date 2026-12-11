@@ -7789,8 +7789,9 @@ public final class LyricsPanelView extends FrameLayout
                     buttonRow.removeView(pill);
                     translate.setVisibility(VISIBLE);
                     romanize.setVisibility(VISIBLE);
-                    setButtonLabel(translate, null, false);
-                    setButtonLabel(romanize, null, false);
+                    // A side that stays on after the dual mode keeps its lit state.
+                    updateTranslateLabel();
+                    updateRomanizeLabel();
                     LyricsViewSupport.fadeDualButtonIn(translate);
                     LyricsViewSupport.fadeDualButtonIn(romanize);
                 }).start();

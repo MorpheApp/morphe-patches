@@ -214,6 +214,28 @@ public class OnlyModeStateTest {
     }
 
     @Test
+    public void skippedRomanizeInDualFallsBackToTranslate() {
+        OnlyModeState state = new OnlyModeState();
+        OnlyModeState.Transition t = state.dispatch(Event.ROMANIZE_SKIPPED,
+                ctx(Mode.BOTH, true, true, true, false, true, false));
+        assertEquals(Mode.TRANS, t.mode());
+        assertEquals("apply,pill,footer,show:ifRubyDrawn,romaLabel", sig(t.effects()));
+    }
+
+    @Test
+    public void enteringDualAfterASkipSavesBothFlagsWithoutThePill() {
+        OnlyModeState state = new OnlyModeState();
+        state.dispatch(Event.TRANSLATE_SKIPPED, ctx(Mode.NONE, true, false, false, false, false, false));
+        OnlyModeState.Transition t = state.dispatch(Event.ENTER_DUAL,
+                ctx(Mode.NONE, true, false, false, false, false, false));
+        assertEquals(Mode.NONE, t.mode());
+        assertEquals("save:TRANSLATE_ONLY=true,save:TRANSLATE=false,"
+                        + "save:ROMANIZE_ONLY=true,save:ROMANIZE=false,apply,pill",
+                sig(t.effects()));
+        assertEquals(Mode.ROMA, state.resolveOnly(false, true));
+    }
+
+    @Test
     public void skippedSideIsNotJoinedIntoTheDualModeUntilTheTrackChanges() {
         OnlyModeState state = new OnlyModeState();
         state.commit(state.dispatch(Event.ROMANIZE_SKIPPED,
