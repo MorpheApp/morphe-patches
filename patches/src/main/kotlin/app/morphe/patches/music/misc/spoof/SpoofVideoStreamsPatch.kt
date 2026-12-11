@@ -14,6 +14,7 @@ import app.morphe.patches.music.misc.extension.hooks.YouTubeMusicApplicationInit
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.playservice.is_9_24_or_greater
 import app.morphe.patches.music.misc.playservice.versionCheckPatch
+import app.morphe.patches.music.misc.request.mediaRequestPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
@@ -44,7 +45,8 @@ val spoofVideoStreamsPatch = spoofVideoStreamsPatch(
             sharedExtensionPatch,
             settingsPatch,
             versionCheckPatch,
-            userAgentClientSpoofPatch
+            userAgentClientSpoofPatch,
+            mediaRequestPatch
         )
 
         compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)

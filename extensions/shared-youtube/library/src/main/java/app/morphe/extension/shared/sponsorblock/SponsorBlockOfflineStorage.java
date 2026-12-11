@@ -9,9 +9,8 @@ package app.morphe.extension.shared.sponsorblock;
 
 import android.util.AtomicFile;
 
-import androidx.annotation.NonNull;
-
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.File;
@@ -122,17 +121,7 @@ public final class SponsorBlockOfflineStorage {
         AtomicFile file = segmentsFile(videoId);
         FileOutputStream stream = null;
         try {
-            JSONArray array = new JSONArray();
-            for (SponsorSegment segment : segments) {
-                JSONObject object = new JSONObject();
-                object.put(JSON_KEY_CATEGORY, segment.category.keyValue);
-                object.put(JSON_KEY_UUID, segment.UUID);
-                object.put(JSON_KEY_START, segment.start);
-                object.put(JSON_KEY_END, segment.end);
-                object.put(JSON_KEY_LOCKED, segment.isLocked);
-                object.put(JSON_KEY_VOTES, segment.votes);
-                array.put(object);
-            }
+            JSONArray array = createArray(segments);
 
             File directory = file.getBaseFile().getParentFile();
             if (directory != null && !directory.exists() && !directory.mkdirs()) {
@@ -151,12 +140,26 @@ public final class SponsorBlockOfflineStorage {
         }
     }
 
+    private static JSONArray createArray(SponsorSegment[] segments) throws JSONException {
+        JSONArray array = new JSONArray();
+        for (SponsorSegment segment : segments) {
+            JSONObject object = new JSONObject();
+            object.put(JSON_KEY_CATEGORY, segment.category.keyValue);
+            object.put(JSON_KEY_UUID, segment.UUID);
+            object.put(JSON_KEY_START, segment.start);
+            object.put(JSON_KEY_END, segment.end);
+            object.put(JSON_KEY_LOCKED, segment.isLocked);
+            object.put(JSON_KEY_VOTES, segment.votes);
+            array.put(object);
+        }
+        return array;
+    }
+
     /**
      * Must be called off main thread.
      *
      * @return The saved segments, or an empty array if none are saved.
      */
-    @NonNull
     public static SponsorSegment[] loadSegments(String videoId) {
         Utils.verifyOffMainThread();
         if (!hasSavedSegments(videoId)) {

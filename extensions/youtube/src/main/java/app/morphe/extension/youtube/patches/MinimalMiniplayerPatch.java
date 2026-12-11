@@ -2500,7 +2500,7 @@ public final class MinimalMiniplayerPatch {
      * Injection point.
      * Records the encoded video size.
      */
-    public static List<VideoFormat.FormatInterface> setVideoAspectRatio(@NonNull String videoId, @NonNull List<VideoFormat.FormatInterface> adaptiveFormats) {
+    public static List<VideoFormat.FormatInterface> setVideoAspectRatio(String videoId, List<VideoFormat.FormatInterface> adaptiveFormats) {
         if (ShortsPlayerState.isOpen()) {
             Logger.printDebug(() -> "Ignoring shorts video aspect ratio, videoId: " + videoId);
             return adaptiveFormats;

@@ -74,6 +74,25 @@ Second \"item\" text"</string>
     <string name="morphe_snap_feed_scroll_summary_on">Each flick glides to the top of the next or previous post. Slow drags scroll as usual</string>
     <string name="morphe_snap_feed_scroll_summary_off">Flicks scroll the feed freely</string>
 
+    <!-- layout.feedcards.roundedPostCardsPatch -->
+    <string name="morphe_feed_cards_title">Rounded post cards</string>
+    <string name="morphe_feed_cards_summary_on">Feed posts show as rounded cards with space around them</string>
+    <string name="morphe_feed_cards_summary_off">Feed posts show as a flat list with divider lines</string>
+    <string name="morphe_feed_cards_ai_hint">Turn feed posts into separate rounded cards instead of a flat list with divider lines</string>
+    <string name="morphe_feed_cards_corner_title">Corner roundness</string>
+    <string name="morphe_feed_cards_corner_summary">How round the card corners are. 0 gives square cards</string>
+    <string name="morphe_feed_cards_spacing_title">Card spacing</string>
+    <string name="morphe_feed_cards_spacing_summary">Space around each card</string>
+    <string name="morphe_feed_cards_stacked_title">Stacked cards</string>
+    <string name="morphe_feed_cards_stacked_summary_on">On home feeds, upcoming posts pile up above the bottom bar as a deck of cards with soft shadows</string>
+    <string name="morphe_feed_cards_stacked_summary_off">Upcoming posts scroll in as a normal list</string>
+    <string name="morphe_feed_cards_stack_count_title">Cards in the stack</string>
+    <string name="morphe_feed_cards_stack_count_summary">How many upcoming posts pile up above the bottom bar</string>
+    <string name="morphe_feed_cards_stack_dim_amount_title">Stack dimming</string>
+    <string name="morphe_feed_cards_stack_dim_amount_summary">How much cards in the stack fade into the background. 0 turns it off</string>
+    <string name="morphe_feed_cards_stack_blur_amount_title">Stack blur</string>
+    <string name="morphe_feed_cards_stack_blur_amount_summary">How much cards in the stack are blurred. 0 turns it off</string>
+
     <!-- layout.avatars.highQualityAvatarsPatch -->
     <string name="morphe_high_quality_avatars_title">High quality avatars</string>
     <string name="morphe_high_quality_avatars_summary">Shows user avatars in full resolution</string>
@@ -287,6 +306,13 @@ Second \"item\" text"</string>
     <string name="morphe_keyword_filters_hint">Regular expression</string>
     <string name="morphe_keyword_filters_empty">No keyword filters</string>
     <string name="morphe_keyword_filters_invalid">Invalid regular expression: %s</string>
+
+    <!-- layout.subredditfilter.subredditFiltersPatch -->
+    <string name="morphe_subreddit_filters_title">Subreddit filters</string>
+    <string name="morphe_subreddit_filters_summary">Hide feed posts from subreddits with a name that matches a regular expression. Matching ignores case. Posts are not hidden inside the subreddit itself</string>
+    <string name="morphe_subreddit_filters_hint">Regular expression</string>
+    <string name="morphe_subreddit_filters_empty">No subreddit filters</string>
+    <string name="morphe_subreddit_filters_invalid">Invalid regular expression: %s</string>
 
     <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
     <string name="morphe_feed_media_max_height_title">Feed media max height</string>
@@ -770,7 +796,7 @@ To use an older version, you must &lt;b>uninstall&lt;/b> Reddit and then install
 
     <!-- misc.assistant.settingsAssistantPatch -->
     <string name="morphe_settings_assistant_hint">e.g. make the bottom bar see-through, stop videos autoplaying</string>
-    <string name="morphe_settings_assistant_offtopic_note">I only find settings to customize and mod the %1$s app. Try something like \"hide promoted posts\" or \"make the bar see-through\".</string>
+    <string name="morphe_settings_assistant_offtopic_note">I only find settings to customize and mod the %s app. Try something like \"hide promoted posts\" or \"make the bar see-through\".</string>
     <string name="morphe_navigation_bar_tabs_ai_hint">Opens an editor: drag buttons to reorder, tap Remove to hide one, use Add to bring back Search, Chat, Create or Inbox, or add a community shortcut. Restart Reddit after saving.</string>
     <string name="morphe_finer_text_size_ai_hint">Opens Reddit\'s text size slider with finer steps from 85% to 200%.</string>
     <string name="morphe_reddit_builtin_dark_mode_title">Dark mode</string>

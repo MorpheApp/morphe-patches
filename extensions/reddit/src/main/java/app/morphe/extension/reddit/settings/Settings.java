@@ -74,6 +74,10 @@ public class Settings extends BaseSettings {
      * Regular expressions, one per line.
      */
     public static final StringSetting KEYWORD_FILTERS = new StringSetting("morphe_keyword_filters", "");
+    /**
+     * Regular expressions, one per line.
+     */
+    public static final StringSetting SUBREDDIT_FILTERS = new StringSetting("morphe_subreddit_filters", "");
 
     // Layout
     public static final BooleanSetting ALWAYS_SHOW_HIDE = new BooleanSetting("morphe_always_show_hide", FALSE);
@@ -97,6 +101,13 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting FEED_AUTO_SCROLL = new BooleanSetting("morphe_feed_auto_scroll", FALSE, true);
     public static final EnumSetting<ScrollSpeed> FEED_AUTO_SCROLL_SPEED = new EnumSetting<>("morphe_feed_auto_scroll_speed", ScrollSpeed.MEDIUM, parent(FEED_AUTO_SCROLL));
     public static final BooleanSetting SNAP_FEED_SCROLL = new BooleanSetting("morphe_snap_feed_scroll", FALSE);
+    public static final BooleanSetting FEED_CARDS = new BooleanSetting("morphe_feed_cards", FALSE, true);
+    public static final IntegerSetting FEED_CARDS_CORNER = new IntegerSetting("morphe_feed_cards_corner", 16, true, parent(FEED_CARDS));
+    public static final IntegerSetting FEED_CARDS_SPACING = new IntegerSetting("morphe_feed_cards_spacing", 8, true, parent(FEED_CARDS));
+    public static final BooleanSetting FEED_CARDS_STACKED = new BooleanSetting("morphe_feed_cards_stacked", FALSE, true, parent(FEED_CARDS));
+    public static final IntegerSetting FEED_CARDS_STACK_COUNT = new IntegerSetting("morphe_feed_cards_stack_count", 3, true, parentsAll(parent(FEED_CARDS), parent(FEED_CARDS_STACKED)));
+    public static final IntegerSetting FEED_CARDS_STACK_DIM_AMOUNT = new IntegerSetting("morphe_feed_cards_stack_dim_amount", 40, true, parentsAll(parent(FEED_CARDS), parent(FEED_CARDS_STACKED)));
+    public static final IntegerSetting FEED_CARDS_STACK_BLUR_AMOUNT = new IntegerSetting("morphe_feed_cards_stack_blur_amount", 0, true, parentsAll(parent(FEED_CARDS), parent(FEED_CARDS_STACKED)));
     public static final FloatSetting FEED_MEDIA_MAX_HEIGHT = new FloatSetting("morphe_feed_media_max_height", 1.33f);
     public static final BooleanSetting FINER_TEXT_SIZE = new BooleanSetting("morphe_finer_text_size", FALSE, true);
     public static final BooleanSetting FLIP_POST_ACTION_BAR = new BooleanSetting("morphe_flip_post_action_bar", FALSE, true);
@@ -333,6 +344,16 @@ public class Settings extends BaseSettings {
                 60, 100, 5, "%"));
         SeekBarPreference.register(new SeekBarConfig(POST_TEXT_IN_FEED_MAX_LINES,
                 1, 20, 1, ""));
+        SeekBarPreference.register(new SeekBarConfig(FEED_CARDS_CORNER,
+                0, 28, 2, "dp"));
+        SeekBarPreference.register(new SeekBarConfig(FEED_CARDS_SPACING,
+                0, 16, 2, "dp"));
+        SeekBarPreference.register(new SeekBarConfig(FEED_CARDS_STACK_COUNT,
+                1, 5, 1, ""));
+        SeekBarPreference.register(new SeekBarConfig(FEED_CARDS_STACK_DIM_AMOUNT,
+                0, 80, 5, "%"));
+        SeekBarPreference.register(new SeekBarConfig(FEED_CARDS_STACK_BLUR_AMOUNT,
+                0, 8, 1, "dp"));
 
         // region Migration
 

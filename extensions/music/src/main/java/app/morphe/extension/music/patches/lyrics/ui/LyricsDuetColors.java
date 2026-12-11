@@ -20,12 +20,14 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
+import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.StringSetting;
-import app.morphe.extension.music.settings.Settings;
 
 /**
  * Resolves multi-agent / duet lyric colors. Slots are generated from the actual agents in the
@@ -33,7 +35,7 @@ import app.morphe.extension.music.settings.Settings;
  */
 public final class LyricsDuetColors {
 
-    /** One selectable color slot for one detected lyrics agent. */
+    /** One selectable color slot for a detected agent in the lyrics. */
     public record DuetSlot(String key, String agentId) {
         public DuetSlot {
             key = key == null ? "" : key.trim();
@@ -52,6 +54,14 @@ public final class LyricsDuetColors {
             AGENT_V1, AGENT_V2, AGENT_V3, AGENT_V4, AGENT_V1000, AGENT_V2000);
     public static final List<String> COLOR_AGENT_IDS = List.of(
             AGENT_V2, AGENT_V3, AGENT_V4, AGENT_V1000, AGENT_V2000);
+    /**
+     * Colorful text color presets, given in order as the default colors of the agents.
+     * The grey and black presets are left out, as they are hard to tell from the normal lines.
+     */
+    private static final int[] AGENT_PRESET_SLOTS = {3, 4, 5, 6, 7};
+    private static final Pattern NUMBERED_AGENT = Pattern.compile("v(\\d{1,4})");
+    /** Order of the agents that are not numbered, which use the same preset as v1000. */
+    private static final int UNNUMBERED_AGENT_ORDER = 3;
 
     private static final int[] EMPTY_INT_ARRAY = new int[0];
     private static final List<DuetSlot> EMPTY_SLOTS = List.of();
@@ -79,10 +89,6 @@ public final class LyricsDuetColors {
             this.slots = slots;
             this.lineSlotByLine = lineSlotByLine;
             this.lineColors = lineColors;
-        }
-
-        public boolean isDuetTrack() {
-            return duetTrack;
         }
 
         /** {@return dynamic per-agent slots, in first-seen lyric order.} */
@@ -185,10 +191,6 @@ public final class LyricsDuetColors {
     }
 
     /** Hash used by rendering caches; changes when saved global colors change. */
-    public static int paletteSignature() {
-        return Objects.hash(isEnabled(), globalSavedColors());
-    }
-
     public static int paletteSignature(@Nullable Lyrics lyrics) {
         return Objects.hash(isEnabled(), globalSavedColors(lyrics));
     }
@@ -219,10 +221,20 @@ public final class LyricsDuetColors {
         if (AGENT_V1.equals(canonical)) {
             return formatRgbHex(normalLineTextColor());
         }
-        if (AGENT_V1000.equals(canonical) || AGENT_V2000.equals(canonical)) {
-            return formatRgbHex(LyricsShareCardRenderer.textColorPreset(3));
+        int slot = AGENT_PRESET_SLOTS[agentOrder(canonical) % AGENT_PRESET_SLOTS.length];
+        return formatRgbHex(LyricsShareCardRenderer.textColorPreset(slot));
+    }
+
+    private static int agentOrder(String canonical) {
+        int knownIndex = COLOR_AGENT_IDS.indexOf(canonical);
+        if (knownIndex >= 0) {
+            return knownIndex;
         }
-        return formatRgbHex(LyricsShareCardRenderer.textColorPreset(6));
+        // Other numbered agents continue after v2, v3 and v4.
+        Matcher matcher = NUMBERED_AGENT.matcher(canonical);
+        return matcher.matches()
+                ? Math.max(0, Integer.parseInt(matcher.group(1)) - 2)
+                : UNNUMBERED_AGENT_ORDER;
     }
 
     public static int defaultColor(String agentId) {
@@ -242,8 +254,7 @@ public final class LyricsDuetColors {
         if (setting != null) {
             return parseHexOrDefault(setting.get(), defaultColor(canonical));
         }
-        SharedPreferences prefs = agentPreferences();
-        String saved = prefs == null ? null : prefs.getString(AGENT_COLOR_PREFIX + canonical, null);
+        String saved = Setting.preferences.preferences.getString(AGENT_COLOR_PREFIX + canonical, null);
         return parseHexOrDefault(saved, defaultColor(canonical));
     }
 
@@ -258,10 +269,7 @@ public final class LyricsDuetColors {
             setting.save(value);
             return;
         }
-        SharedPreferences prefs = agentPreferences();
-        if (prefs != null) {
-            prefs.edit().putString(AGENT_COLOR_PREFIX + canonical, value).apply();
-        }
+        Setting.preferences.preferences.edit().putString(AGENT_COLOR_PREFIX + canonical, value).apply();
     }
 
     public static void resetAllToDefaults() {
@@ -272,10 +280,7 @@ public final class LyricsDuetColors {
                 setting.resetToDefault();
             }
         }
-        SharedPreferences prefs = agentPreferences();
-        if (prefs == null) {
-            return;
-        }
+        SharedPreferences prefs = Setting.preferences.preferences;
         SharedPreferences.Editor editor = prefs.edit();
         for (String key : new ArrayList<>(prefs.getAll().keySet())) {
             if (key.startsWith(AGENT_COLOR_PREFIX)) {
@@ -305,33 +310,16 @@ public final class LyricsDuetColors {
     }
 
     @Nullable
-    private static SharedPreferences agentPreferences() {
-        try {
-            return Setting.preferences.preferences;
-        } catch (Throwable ignored) {
-            return null;
-        }
-    }
-
-    @Nullable
     private static StringSetting settingFor(@Nullable String agentId) {
         String canonical = canonicalAgentId(agentId);
-        if (AGENT_V2.equals(canonical)) {
-            return Settings.LYRICS_DUET_COLOR_V2;
-        }
-        if (AGENT_V3.equals(canonical)) {
-            return Settings.LYRICS_DUET_COLOR_V3;
-        }
-        if (AGENT_V4.equals(canonical)) {
-            return Settings.LYRICS_DUET_COLOR_V4;
-        }
-        if (AGENT_V1000.equals(canonical)) {
-            return Settings.LYRICS_DUET_COLOR_V1000;
-        }
-        if (AGENT_V2000.equals(canonical)) {
-            return Settings.LYRICS_DUET_COLOR_V2000;
-        }
-        return null;
+        return switch (canonical) {
+            case AGENT_V2 -> Settings.LYRICS_DUET_COLOR_V2;
+            case AGENT_V3 -> Settings.LYRICS_DUET_COLOR_V3;
+            case AGENT_V4 -> Settings.LYRICS_DUET_COLOR_V4;
+            case AGENT_V1000 -> Settings.LYRICS_DUET_COLOR_V1000;
+            case AGENT_V2000 -> Settings.LYRICS_DUET_COLOR_V2000;
+            default -> null;
+        };
     }
 
     private static String canonicalAgentId(@Nullable String agentId) {
@@ -381,7 +369,7 @@ public final class LyricsDuetColors {
 
     /**
      * Returns true when {@code lyrics} represents a genuine multi-agent / duet song rather than
-     * a solo track whose every line happens to carry one agent id.
+     * a solo track where every line happens to carry one agent id.
      */
     public static boolean isDuetSong(@Nullable Lyrics lyrics) {
         if (lyrics == null || lyrics.lines().isEmpty()) {
@@ -421,8 +409,7 @@ public final class LyricsDuetColors {
         if (!isDuetSong(lyrics)) {
             return new Scan(false, EMPTY_SLOTS, EMPTY_INT_ARRAY);
         }
-        // isDuetSong rejects null; keep javac happy without changing semantics.
-        List<LyricsLine> lines = lyrics == null ? List.of() : lyrics.lines();
+        List<LyricsLine> lines = lyrics.lines();
         int count = lines.size();
         int[] parentLeadByLine = new int[count];
         int[] lineSlotByLine = new int[count];
@@ -457,8 +444,7 @@ public final class LyricsDuetColors {
 
         for (int i = 0; i < count; i++) {
             LyricsLine line = lines.get(i);
-            String agentId = normalizeAgentId(line.agentId());
-            String key = agentId;
+            String key = normalizeAgentId(line.agentId());
 
             if (key == null && line.isBG()) {
                 int parentIdx = parentLeadByLine[i];

@@ -13,6 +13,7 @@ import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
 
+import java.util.Arrays;
 import java.util.List;
 
 public class ProcessingProvidersTest {
@@ -28,7 +29,7 @@ public class ProcessingProvidersTest {
                     ProcessingProviders.ICU, ProcessingProviders.OPENAI_COMPATIBLE,
                     ProcessingProviders.GEMINI_NANO);
 
-    // ── parseOrder ──
+    // -- parseOrder --
 
     @Test
     public void parseOrderNullUsesDefaults() {
@@ -98,7 +99,7 @@ public class ProcessingProvidersTest {
         }
     }
 
-    // ── enabledProviders ──
+    // -- enabledProviders --
 
     @Test
     public void enabledProvidersNullExcludesGeminiNano() {
@@ -116,7 +117,7 @@ public class ProcessingProvidersTest {
         assertTrue(enabled.contains("embedded"));
     }
 
-    // ── serializeOrder ──
+    // -- serializeOrder --
 
     @Test
     public void serializeOrderRoundTrip() {
@@ -137,7 +138,7 @@ public class ProcessingProvidersTest {
         assertEquals("", ProcessingProviders.serializeOrder(List.of()));
     }
 
-    // ── withProviderEnabled ──
+    // -- withProviderEnabled --
 
     @Test
     public void withProviderEnabledEnables() {
@@ -163,7 +164,7 @@ public class ProcessingProvidersTest {
         assertEquals(stored, result);
     }
 
-    // ── isAi ──
+    // -- isAi --
 
     @Test
     public void isAiTrueForOpenAiCompatible() {
@@ -184,8 +185,9 @@ public class ProcessingProvidersTest {
     @Test
     public void isOnDeviceOnlyForGeminiNano() {
         assertTrue(ProcessingProviders.isOnDevice(ProcessingProviders.GEMINI_NANO));
-        assertFalse(ProcessingProviders.isOnDevice(ProcessingProviders.OPENAI_COMPATIBLE));
-        assertFalse(ProcessingProviders.isOnDevice(null));
+        for (String provider : Arrays.asList(ProcessingProviders.OPENAI_COMPATIBLE, null)) {
+            assertFalse(ProcessingProviders.isOnDevice(provider));
+        }
     }
 
     @Test
@@ -214,7 +216,7 @@ public class ProcessingProvidersTest {
         assertFalse(nano.enabled());
     }
 
-    // ── constants ──
+    // -- constants --
 
     @Test
     public void defaultTranslationOrder() {

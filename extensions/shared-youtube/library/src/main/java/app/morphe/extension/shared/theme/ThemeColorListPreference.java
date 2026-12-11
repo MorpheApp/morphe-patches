@@ -11,7 +11,6 @@ import android.content.Context;
 import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 
-import androidx.annotation.NonNull;
 
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.preference.IconListPreference;
@@ -39,7 +38,6 @@ public class ThemeColorListPreference extends IconListPreference {
         super(context);
     }
 
-    @NonNull
     @Override
     protected Drawable[] resolveIconDrawables() {
         CharSequence[] values = getEntryValues();

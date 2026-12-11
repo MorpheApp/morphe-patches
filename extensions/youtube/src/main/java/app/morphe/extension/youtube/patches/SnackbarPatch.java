@@ -2,7 +2,7 @@
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches
  *
- * See the included NOTICE file for GPLv3 §7(b) and §7(c) terms that apply to this code.
+ * See the included NOTICE file for GPLv3 Section 7(b) and 7(c) terms that apply to this code.
  */
 
 package app.morphe.extension.youtube.patches;
@@ -197,7 +197,7 @@ public final class SnackbarPatch {
 
         try {
             // Litho mounts the component after the view is added to the window. The view is
-            // forgotten once removed, so the color hook does no work while no snackbar is shown.
+            // forgotten once removed, so the color hook does nothing while no snackbar is shown.
             lithoSnackbarRef = new WeakReference<>(snackbar);
             snackbar.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
                 @Override
@@ -266,12 +266,13 @@ public final class SnackbarPatch {
      * original snackbar, so the whole text of a Litho snackbar gets the color for the custom background.
      */
     public static CharSequence setLithoTextColor(ContextInterface context, CharSequence text) {
-        if (!CUSTOM_THEME || text == null || text.length() == 0) {
+        if (!CUSTOM_THEME || Utils.isEmpty(text)) {
             return text;
         }
 
         try {
-            if (!Utils.contains(context.patch_getPathBuilder(), LITHO_SNACKBAR_PATH)) {
+            StringBuilder pathBuilder = context.patch_getPathBuilder();
+            if (pathBuilder == null || !Utils.contains(pathBuilder, LITHO_SNACKBAR_PATH)) {
                 return text;
             }
 

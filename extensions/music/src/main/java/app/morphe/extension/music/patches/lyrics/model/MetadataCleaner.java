@@ -7,7 +7,6 @@
 
 package app.morphe.extension.music.patches.lyrics.model;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.io.BufferedReader;
@@ -17,6 +16,7 @@ import java.net.HttpURLConnection;
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.util.concurrent.CountDownLatch;
@@ -195,14 +195,14 @@ public final class MetadataCleaner {
             String remainder;
             Matcher bracket = TRAILING_BRACKET.matcher(value);
             if (bracket.find()) {
-                candidate = bracket.group(1).trim();
+                candidate = Objects.requireNonNull(bracket.group(1)).trim();
                 remainder = value.substring(0, bracket.start()).trim();
             } else {
                 Matcher dash = TRAILING_DASH.matcher(value);
                 if (!dash.find()) {
                     return value;
                 }
-                candidate = dash.group(1).trim();
+                candidate = Objects.requireNonNull(dash.group(1)).trim();
                 remainder = value.substring(0, dash.start()).trim();
             }
             if (candidate.isEmpty() || remainder.isEmpty()
@@ -253,7 +253,7 @@ public final class MetadataCleaner {
     /**
      * Like {@link #applyRegex}, but returns the input untouched when the pattern matches nothing.
      * Used on lyrics lines before display: normalizing an untouched line would fold its
-     * fullwidth punctuation ({@code ，！？～（）} …) to ASCII even when the filter never fired.
+     * fullwidth punctuation ({@code ，！？～（）} ...) to ASCII even when the filter never fired.
      */
     public static String applyRegexPreserveOriginal(String input, String regex) {
         if (regex == null || regex.trim().isEmpty()) {
@@ -390,7 +390,6 @@ public final class MetadataCleaner {
         return parts.toArray(new String[0]);
     }
 
-    @NonNull
     private static String download(String urlStr) throws Exception {
         HttpURLConnection conn = (HttpURLConnection) new URL(urlStr).openConnection();
         conn.setConnectTimeout(CONNECT_TIMEOUT_MS);

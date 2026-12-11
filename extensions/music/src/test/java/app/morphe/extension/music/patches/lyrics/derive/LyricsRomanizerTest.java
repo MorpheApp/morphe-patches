@@ -40,7 +40,7 @@ public class LyricsRomanizerTest {
         return new LyricsLine(startMs, endMs, text, List.of());
     }
 
-    // ── isPurelyLatinScript ──
+    // -- isPurelyLatinScript --
 
     @Test
     public void nullAndEmptyArePurelyLatin() {
@@ -65,7 +65,7 @@ public class LyricsRomanizerTest {
         assertFalse(LyricsRomanizer.isPurelyLatinScript("Hello 世界"));
     }
 
-    // ── wordReading ──
+    // -- wordReading --
 
     @Test
     public void latinRomajiIsReturned() {
@@ -109,7 +109,7 @@ public class LyricsRomanizerTest {
         assertEquals("", LyricsRomanizer.wordReading(word, false));
     }
 
-    // ── getEmbeddedRomanization ──
+    // -- getEmbeddedRomanization --
 
     @Test
     public void legacyRomanizationReturnsLines() {
@@ -163,7 +163,7 @@ public class LyricsRomanizerTest {
         assertNull(LyricsRomanizer.getEmbeddedRomanization(lyrics));
     }
 
-    // ── isProviderRomajiDegraded ──
+    // -- isProviderRomajiDegraded --
 
     @Test
     public void validReadingIsNotDegraded() {

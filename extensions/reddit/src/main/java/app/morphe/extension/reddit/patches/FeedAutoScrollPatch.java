@@ -16,6 +16,7 @@ import android.view.ViewConfiguration;
 
 import androidx.annotation.Nullable;
 
+import app.morphe.extension.reddit.patches.FeedHookPatch.ScrollableState;
 import app.morphe.extension.reddit.patches.FeedHookPatch.VisibilityFlow;
 import app.morphe.extension.reddit.settings.RedditActivityHook;
 import app.morphe.extension.reddit.settings.Settings;
@@ -35,13 +36,6 @@ public final class FeedAutoScrollPatch {
         ScrollSpeed(int dpPerSecond) {
             this.dpPerSecond = dpPerSecond;
         }
-    }
-
-    /**
-     * Compose ScrollableState of a list or grid feed. Interface added during patching.
-     */
-    public interface ScrollableState {
-        float patch_dispatchRawDelta(float delta);
     }
 
     /**

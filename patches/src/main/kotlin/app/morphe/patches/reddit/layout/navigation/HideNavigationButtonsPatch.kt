@@ -215,7 +215,18 @@ val hideNavigationButtonsPatch = patch(
 
         // region Profile button in the top bar
 
-        if (is_2026_46_0_or_greater) {
+        if (!is_2026_46_0_or_greater) {
+            // The profile button is not added and the icon is never used,
+            // but the class must implement every method of the interface.
+            mutableClassDefBy(tabModelType).addPatchInterface(
+                EXTENSION_NAVIGATION_TAB_INTERFACE,
+                "patch_getIcon",
+                """
+                    const/4 v0, 0x0
+                    return-object v0
+                """
+            )
+        } else {
             mutableClassDefBy(tabModelType).addPatchInterface(
                 EXTENSION_NAVIGATION_TAB_INTERFACE,
                 "patch_getIcon",

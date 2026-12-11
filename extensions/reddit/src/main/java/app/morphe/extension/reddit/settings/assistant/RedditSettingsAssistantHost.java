@@ -30,6 +30,7 @@ import app.morphe.extension.assistant.SettingsAssistant;
 import app.morphe.extension.assistant.SettingsAssistantHost;
 import app.morphe.extension.reddit.settings.RedditActivityHook;
 import app.morphe.extension.reddit.settings.preference.RedditSettingsStyle;
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
@@ -47,6 +48,7 @@ public final class RedditSettingsAssistantHost implements SettingsAssistantHost 
     /**
      * Injection point.
      */
+    @SuppressWarnings("unused")
     public static void onMainActivityCreated(Activity activity) {
         // Reddit does not restart after the first launch, so the download can start right away.
         SettingsAssistant.onMainActivityCreated(activity, false);
@@ -66,6 +68,20 @@ public final class RedditSettingsAssistantHost implements SettingsAssistantHost 
 
     public static void closeAssistant() {
         SettingsAssistant.closeModel();
+    }
+
+    /**
+     * @return If AI search is on, so the search bar of the Reddit settings shows the AI badge.
+     */
+    public static boolean isAiSearchOn() {
+        return SettingsAssistant.isEnabled();
+    }
+
+    /**
+     * @return If the user closed the AI search guide, so the search bars do not animate.
+     */
+    public static boolean isGuideDismissed() {
+        return SettingsAssistant.isGuideDismissed();
     }
 
     @Nullable
@@ -165,7 +181,8 @@ public final class RedditSettingsAssistantHost implements SettingsAssistantHost 
             Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(target));
             intent.setPackage(activity.getPackageName());
             activity.startActivity(intent);
-        } catch (Exception ignored) {
+        } catch (Exception ex) {
+            Logger.printDebug(() -> "openBuiltIn failure", ex);
         }
     }
 }

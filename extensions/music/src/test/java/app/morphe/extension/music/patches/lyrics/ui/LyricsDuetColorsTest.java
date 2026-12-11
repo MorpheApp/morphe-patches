@@ -148,17 +148,26 @@ public class LyricsDuetColorsTest {
     }
 
     @Test
-    public void defaultsUseGlobalTextColorPresets() {
-        assertEquals(LyricsDuetColors.formatRgbHex(LyricsShareCardRenderer.textColorPreset(6)),
+    public void orderedAgentDefaultsUseDistinctGlobalTextColorPresets() {
+        assertEquals(LyricsDuetColors.formatRgbHex(LyricsShareCardRenderer.textColorPreset(3)),
                 LyricsDuetColors.defaultHex("v2"));
-        assertEquals(LyricsDuetColors.formatRgbHex(LyricsShareCardRenderer.textColorPreset(6)),
+        assertEquals(LyricsDuetColors.formatRgbHex(LyricsShareCardRenderer.textColorPreset(4)),
                 LyricsDuetColors.defaultHex("v3"));
-        assertEquals(LyricsDuetColors.formatRgbHex(LyricsShareCardRenderer.textColorPreset(6)),
+        assertEquals(LyricsDuetColors.formatRgbHex(LyricsShareCardRenderer.textColorPreset(5)),
                 LyricsDuetColors.defaultHex("v4"));
-        assertEquals(LyricsDuetColors.formatRgbHex(LyricsShareCardRenderer.textColorPreset(3)),
+        assertEquals(LyricsDuetColors.formatRgbHex(LyricsShareCardRenderer.textColorPreset(6)),
                 LyricsDuetColors.defaultHex("v1000"));
-        assertEquals(LyricsDuetColors.formatRgbHex(LyricsShareCardRenderer.textColorPreset(3)),
+        assertEquals(LyricsDuetColors.formatRgbHex(LyricsShareCardRenderer.textColorPreset(7)),
                 LyricsDuetColors.defaultHex("v2000"));
+        assertEquals(LyricsDuetColors.formatRgbHex(LyricsShareCardRenderer.textColorPreset(6)),
+                LyricsDuetColors.defaultHex("v5"));
+    }
+
+    @Test
+    public void persistentSettingsMatchOrderedDefaults() {
+        for (String agentId : LyricsDuetColors.COLOR_AGENT_IDS) {
+            assertEquals(LyricsDuetColors.defaultColor(agentId), LyricsDuetColors.savedColor(agentId));
+        }
     }
 
     @Test

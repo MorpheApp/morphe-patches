@@ -24,6 +24,8 @@ import android.preference.PreferenceFragment;
 import android.view.View;
 import android.widget.Toolbar;
 
+import androidx.annotation.Nullable;
+
 import app.morphe.extension.music.settings.assistant.MusicSettingsAssistantHost;
 import app.morphe.extension.music.settings.preference.MusicPreferenceFragment;
 import app.morphe.extension.music.settings.search.MusicSearchViewController;
@@ -100,10 +102,17 @@ public class MusicActivityHook extends BaseActivityHook {
      * Opens the Morphe settings.
      */
     public static void openSettings(Context context) {
+        openSettings(context, null);
+    }
+
+    public static void openSettings(Context context, @Nullable String preferenceKey) {
         try {
             Intent intent = new Intent(Intent.ACTION_MAIN);
             intent.setData(Uri.parse(MORPHE_SETTINGS_INTENT));
             intent.setClassName(context, GOOGLE_API_ACTIVITY_CLASS);
+            if (preferenceKey != null) {
+                MusicPreferenceFragment.requestPreferenceNavigation(preferenceKey);
+            }
             context.startActivity(intent);
         } catch (Exception ex) {
             Logger.printException(() -> "Failed to open Morphe settings", ex);

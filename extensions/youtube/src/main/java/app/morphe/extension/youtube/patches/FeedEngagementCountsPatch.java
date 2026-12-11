@@ -31,6 +31,7 @@ import com.facebook.litho.ComponentHost;
 
 import java.lang.ref.WeakReference;
 import java.text.NumberFormat;
+import java.util.Arrays;
 import java.util.Map;
 import java.util.WeakHashMap;
 
@@ -332,6 +333,7 @@ public final class FeedEngagementCountsPatch {
         private final Path backgroundPath = new Path();
         private final float[] radii = new float[8];
         private final RectF rect = new RectF();
+        private final GlassThumbnailBadgesPatch.Glass glass = new GlassThumbnailBadgesPatch.Glass();
         private final float density;
         private final WeakReference<View> hostRef;
         /** Where the thumbnail and its duration are, or null to find them on the card. */
@@ -1007,7 +1009,7 @@ public final class FeedEngagementCountsPatch {
         @Override
         public void draw(@NonNull Canvas canvas) {
             final boolean loading = isLoading();
-            if (!confirmed || (!hasContent() && !loading)) {
+            if (!confirmed || (!hasContent() && !loading) || GlassThumbnailBadgesPatch.isDrawingCopy()) {
                 return;
             }
             if (row) {
@@ -1020,7 +1022,8 @@ public final class FeedEngagementCountsPatch {
             countPaint.setAlpha(alpha);
             ratioPaint.setAlpha(alpha);
             rect.set(bounds);
-            canvas.drawRoundRect(rect, radius, radius, backgroundPaint);
+            Arrays.fill(radii, radius);
+            drawBackground(canvas);
 
             if (compact) {
                 // A single row: the like icon, the like count and the like ratio, with the like bar at the bottom.
@@ -1137,13 +1140,26 @@ public final class FeedEngagementCountsPatch {
         }
 
         /**
+         * Draws the background, {@link #rect} with the corners of {@link #radii}, as glass or dark.
+         * Shown with the loading spinner, so it does not fade in.
+         */
+        private void drawBackground(Canvas canvas) {
+            View host = hostRef.get();
+            if (host == null || !glass.draw(canvas, host, rect, radii, 0, 0, 255)) {
+                backgroundPath.reset();
+                backgroundPath.addRoundRect(rect, radii, Path.Direction.CW);
+                canvas.drawPath(backgroundPath, backgroundPaint);
+            }
+        }
+
+        /**
          * Draws the row next to the view count: a divider, the like icon and the like count,
          * and a vertical like bar with the like ratio.
          */
         private void drawRow(Canvas canvas, boolean loading) {
             Rect bounds = getBounds();
-            // A pill, as the view count badge, which this row continues on the joined side.
-            final float radius = bounds.height() / 2f;
+            // Rounded as the view count badge, which this row continues on the joined side.
+            final float radius = GlassThumbnailBadgesPatch.getCornerRadius(bounds.height());
             final float leftRadius = joined && !joinedAtRight ? 0 : radius;
             final float rightRadius = joined && joinedAtRight ? 0 : radius;
             radii[0] = radii[1] = leftRadius;
@@ -1151,9 +1167,7 @@ public final class FeedEngagementCountsPatch {
             radii[4] = radii[5] = rightRadius;
             radii[6] = radii[7] = leftRadius;
             rect.set(bounds);
-            backgroundPath.reset();
-            backgroundPath.addRoundRect(rect, radii, Path.Direction.CW);
-            canvas.drawPath(backgroundPath, backgroundPaint);
+            drawBackground(canvas);
 
             final float textSize = rowPaint.getTextSize();
             final float centerY = bounds.exactCenterY();

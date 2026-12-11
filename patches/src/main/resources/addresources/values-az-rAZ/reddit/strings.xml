@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Lenti snap sürüşdürmə</string>
   <string name="morphe_snap_feed_scroll_summary_on">Hər bir sürətli hərəkət növbəti və ya əvvəlki postun yuxarı hissəsinə keçid edir. Yavaş sürüşdürmə isə həmişəki kimi işləyir</string>
   <string name="morphe_snap_feed_scroll_summary_off">Sürətli hərəkətlər lenti sərbəst sürüşdürür</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Yumrulayılmış post kartları</string>
+  <string name="morphe_feed_cards_summary_on">Lent postları ətrafında boşluq olan yumrulayılmış kartlar kimi görünür</string>
+  <string name="morphe_feed_cards_summary_off">Lent postları ayırıcı xətləri olan düz siyahı kimi görünür</string>
+  <string name="morphe_feed_cards_ai_hint">Lent postlarını ayırıcı xətləri olan düz siyahı əvəzinə ayrı-ayrı yumrulayılmış kartlara çevirin</string>
+  <string name="morphe_feed_cards_corner_title">Künclərin yumruluğu</string>
+  <string name="morphe_feed_cards_corner_summary">Kart künclərinin nə dərəcədə yumru olduğu. 0 kvadrat kartlar yaradır</string>
+  <string name="morphe_feed_cards_spacing_title">Kartların arası məsafə</string>
+  <string name="morphe_feed_cards_spacing_summary">Hər bir kartın ətrafındakı məsafə</string>
+  <string name="morphe_feed_cards_stacked_title">Üst-üstə yığılmış kartlar</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Ana lentlərdə növbəti paylaşımlar alt panelin üzərində yumşaq kölgəli kartlar dəstəsi kimi yığılır</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Növbəti paylaşımlar normal siyahı kimi sürüşdürülür</string>
+  <string name="morphe_feed_cards_stack_count_title">Dəstədəki kartlar</string>
+  <string name="morphe_feed_cards_stack_count_summary">Alt panelin üzərində neçə növbəti paylaşımın yığılacağı</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Dəstənin bulanıqlaşdırılması</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Yığınındakı neçə kartın arxa plana qarşı solğunlaşacağı. 0 bunu söndürür</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Yığın bulanıqlığı</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Yığınındakı neçə kartın bulanıq olacağı. 0 bunu söndürür</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Yüksək keyfiyyətli avatarlar</string>
   <string name="morphe_high_quality_avatars_summary">İstifadəçi avatarlarını tam ayırdetmədə göstərir</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Müntəzəm ifadə</string>
   <string name="morphe_keyword_filters_empty">Açar söz filtrləri yoxdur</string>
   <string name="morphe_keyword_filters_invalid">Yanlış müntəzəm ifadə: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit filtrləri</string>
+  <string name="morphe_subreddit_filters_summary">Adı müəyyən bir tənzimlənən ifadəyə uyğun gələn subreddit-lərdən gələn xəbər axını postlarını gizlədin. Uyğunluq böyük-kiçik hərflərə qarşı həssas deyil. Postlar subreddit-in öz daxilində gizlədilmir</string>
+  <string name="morphe_subreddit_filters_hint">Müntəzəm ifadə</string>
+  <string name="morphe_subreddit_filters_empty">Subreddit filtrləri yoxdur</string>
+  <string name="morphe_subreddit_filters_invalid">Yanlış müntəzəm ifadə: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Lent mediasının maksimum hündürlüyü</string>
   <string name="morphe_feed_media_max_height_summary">Lentdəki şəkil, video və qalereyaların maksimum hündürlüyünü onların eninin misilləri ilə təyin edir. Daha hündür media kəsilir. 1.33 Reddit-in ilkin seçimidir</string>
@@ -686,7 +710,7 @@ Köhnə versiyanı istifadə etmək üçün Reddit-i &lt;b&gt;silməlisiz&lt;/b&
   <string name="morphe_filters_saved">Dəyişiklikləri tətbiq etmək üçün axını yenilə</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">məsələn, alt paneli şəffaf edin, videoların avtomatik oxutulmasını dayandırın</string>
-  <string name="morphe_settings_assistant_offtopic_note">Mən yalnız %1$s tətbiqini fərdiləşdirmək və modifikasiya etmək üçün parametrlər tapıram. \"reklam postlarını gizlə\" və ya \"paneli şəffaf et\" kimi bir şeylər sınayın.</string>
+  <string name="morphe_settings_assistant_offtopic_note">Mən yalnız %s tətbiqini fərdiləşdirmək və modifikasiya etmək üçün parametrlər tapıram. \"reklam postlarını gizlə\" və ya \"paneli şəffaf et\" kimi bir şeyləri yoxlayın.</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Redaktoru açır: düymələrin sırasını dəyişmək üçün onları sürüşdürün, birini gizlətmək üçün Sil düyməsinə toxunun, Axtarış, Çat, Yarat və ya Gələnlər qutusunu geri qaytarmaq üçün Əlavə et düyməsindən istifadə edin və ya icma qısayolu əlavə edin. Yadda saxladıqdan sonra Reddit-i yenidən başladın.</string>
   <string name="morphe_finer_text_size_ai_hint">Reddit-in mətn ölçüsü sürgüsünü 85%-dən 200%-ə qədər daha dəqiq addımlarla açır.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Tünd rejim</string>

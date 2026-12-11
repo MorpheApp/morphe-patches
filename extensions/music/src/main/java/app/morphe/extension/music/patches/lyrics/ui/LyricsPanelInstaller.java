@@ -12,6 +12,7 @@ package app.morphe.extension.music.patches.lyrics.ui;
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.content.res.Configuration;
 import android.graphics.Rect;
 import android.os.SystemClock;
 import android.view.View;
@@ -1040,6 +1041,28 @@ public final class LyricsPanelInstaller {
         }
         ViewGroup itemsHost = PlayerActionBar.findItemsHost(actionBar);
         return itemsHost != null && itemsHost.getChildCount() > 0;
+    }
+
+    public static boolean isLandscape(Context context) {
+        return context.getResources().getConfiguration().orientation == Configuration.ORIENTATION_LANDSCAPE;
+    }
+
+    public static boolean openFullscreenLyrics() {
+        try {
+            LyricsPanelView panel = panelReference.get();
+            if (panel == null) return false;
+            if (panel.isFullscreen()) return true;
+            if (panel.getParent() == null) {
+                if (!openLyricsTab()) return false;
+                panel.post(panel::openFullscreen);
+                return true;
+            }
+            panel.openFullscreen();
+            return true;
+        } catch (Exception ex) {
+            Logger.printException(() -> "openFullscreenLyrics failure", ex);
+            return false;
+        }
     }
 
     /**

@@ -13,6 +13,8 @@ import app.morphe.patcher.util.addPatchInterface
 import app.morphe.util.findFieldFromToString
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.util.MethodUtil
 
 private const val PRIVACY = "${SERIES_TRACKER_EXTENSION_PREFIX}RecordingPrivacy;"
 private const val SOURCE = $$"$${SERIES_TRACKER_EXTENSION_PREFIX}RecordingPrivacy$Source;"
@@ -26,31 +28,25 @@ internal fun resolveNativeAccountContract(): NativeAccountContract {
     val identity = AccountIdentityFingerprint.originalClassDef
     val diagnostic = AccountIdentityFingerprint.originalMethod
 
+    // Framework interfaces, such as Parcelable, are not in the app.
+    fun declares(interfaceType: String, method: MethodReference) =
+        classDefByOrNull(interfaceType)?.methods?.any { MethodUtil.methodSignaturesMatch(it, method) } == true
+
     fun getters(field: FieldReference): List<Method> =
         IdentityFieldGetterFingerprint(field)
             .matchAll(identity)
             .map { it.originalMethod }
-            .filter { method ->
-                identity.interfaces.any { type ->
-                    classDefByOrNull(type)?.let {
-                        IdentityInterfaceMethodFingerprint(method).matchOrNull(it)
-                    } != null
-                }
-            }
+            .filter { method -> identity.interfaces.any { type -> declares(type, method) } }
     val idGetter = getters(diagnostic.findFieldFromToString("AccountIdentity{getId="))
         .single()
-    val signedOut = SignedOutIdentityFingerprint.originalClassDef
     // Two accessors read the same field on a signed-in identity. On a pseudonymous identity,
     // one means unauthenticated (true) and the actual incognito accessor is false.
+    val signedOutFalseGetters = SignedOutIncognitoFingerprint
+        .matchAll(SignedOutIdentityFingerprint.originalClassDef)
+        .map { it.originalMethod.name }
     val incognitoGetter = getters(diagnostic.findFieldFromToString(", isIncognito="))
-        .single { candidate ->
-            SignedOutIncognitoFingerprint(candidate).matchOrNull(signedOut) != null
-        }
-    val contract = identity.interfaces.single { type ->
-        classDefByOrNull(type)?.let {
-            IdentityInterfaceMethodFingerprint(idGetter).matchOrNull(it)
-        } != null
-    }
+        .single { candidate -> candidate.name in signedOutFalseGetters }
+    val contract = identity.interfaces.single { type -> declares(type, idGetter) }
     return NativeAccountContract(contract, idGetter.signature(), incognitoGetter.signature())
 }
 

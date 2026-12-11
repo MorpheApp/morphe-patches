@@ -591,6 +591,14 @@ public final class FlyoutUtils {
             getAsciiBytes("youtube.com/watch?v=")
     );
     /**
+     * Thumbnail urls of a video. Some thumbnails are webp images, such as the
+     * thumbnails of videos saved from the recommended downloads.
+     */
+    private static final List<byte[]> THUMBNAIL_VIDEO_ID_PREFIXES_BYTES = List.of(
+            getAsciiBytes(".ytimg.com/vi/"),
+            getAsciiBytes(".ytimg.com/vi_webp/")
+    );
+    /**
      * The icon names of the Save to playlist item, by preference.
      * The item uses the icon of a playlist or of a bookmark, depending on the app version.
      */
@@ -801,10 +809,14 @@ public final class FlyoutUtils {
             return "";
         }
 
-        byte[] prefix = VIDEO_ID_PREFIXES_BYTES.get(0);
-        final int index = byteIndexOf(buffer, prefix);
-        final int videoIdStart = index + prefix.length;
-        if (index < 0 || videoIdStart + VideoInformation.VIDEO_ID_LENGTH > buffer.length) {
+        int videoIdStart = -1;
+        for (byte[] prefix : THUMBNAIL_VIDEO_ID_PREFIXES_BYTES) {
+            final int index = byteIndexOf(buffer, prefix);
+            if (index >= 0 && (videoIdStart < 0 || index + prefix.length < videoIdStart)) {
+                videoIdStart = index + prefix.length;
+            }
+        }
+        if (videoIdStart < 0 || videoIdStart + VideoInformation.VIDEO_ID_LENGTH > buffer.length) {
             return "";
         }
         return new String(buffer, videoIdStart, VideoInformation.VIDEO_ID_LENGTH, StandardCharsets.US_ASCII);

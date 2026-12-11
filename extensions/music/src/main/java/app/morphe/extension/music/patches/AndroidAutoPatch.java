@@ -34,7 +34,6 @@ import android.support.v4.media.MediaDescriptionCompat;
 import android.util.Base64;
 
 import androidx.annotation.GuardedBy;
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.google.common.util.concurrent.ListenableFuture;
@@ -341,7 +340,6 @@ public final class AndroidAutoPatch {
                     Uri.parse(artworkUri()), extras, null), MediaBrowserCompat.MediaItem.FLAG_BROWSABLE);
         }
 
-        @NonNull
         private Bundle createExtras() {
             Bundle extras = new Bundle();
             boolean uploads = this == UPLOADED_ALBUMS || this == UPLOADED_SONGS || this == UPLOADED_ARTISTS;

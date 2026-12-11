@@ -146,13 +146,13 @@ internal fun installPlaylistNotification(
     installNavigationBridges(navigatorType, service.originalMethod, canNavigate)
     installPlaylistPagingNavigation(navigatorType, wrapperType, enumType, service.originalMethod)
 
-    // Earlier versions expose the service directly. Newer watch navigators can
-    // wrap it while forwarding navigation and capability checks unchanged.
-    // Discover it through its exact native request delegation. It is required
-    // on 21.42; older versions can expose the service without a wrapper.
-    val delegates = playlistServiceDelegateFingerprint(service.originalMethod).matchAllOrNull().orEmpty()
-    check(delegates.size <= 1 && (!is_21_42_or_greater || delegates.size == 1)) {
-        "Native playlist queue: missing or ambiguous playback service delegate"
+    // Earlier versions expose the service directly. Since 21.42 the watch navigator
+    // wraps it while forwarding navigation and capability checks unchanged.
+    // Discover it through its exact native request delegation.
+    val delegates = if (is_21_42_or_greater) {
+        listOf(playlistServiceDelegateFingerprint(service.originalMethod).match())
+    } else {
+        emptyList()
     }
     delegates.forEach { match ->
         val delegate = match.instructionMatches.first().fieldReference

@@ -10,6 +10,7 @@ package app.morphe.patches.reddit.layout.statusbar
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.anyInstruction
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
@@ -28,11 +29,18 @@ internal object HomeScaffoldFingerprint : Fingerprint(
             returnType = "Z"
         ),
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
-        // App bar text height.
-        methodCall(
-            opcode = Opcode.INVOKE_STATIC,
-            parameters = listOf("Z", "L"),
-            returnType = "F",
+        // App bar text height. 2026.50.0+ has another boolean parameter.
+        anyInstruction(
+            methodCall(
+                opcode = Opcode.INVOKE_STATIC,
+                parameters = listOf("Z", "L"),
+                returnType = "F"
+            ),
+            methodCall(
+                opcode = Opcode.INVOKE_STATIC,
+                parameters = listOf("Z", "Z", "L"),
+                returnType = "F"
+            ),
             location = MatchAfterWithin(5)
         ),
 
@@ -79,7 +87,15 @@ internal object HomeTopBarHeightFingerprint : Fingerprint(
     returnType = "F",
     parameters = listOf(),
     filters = listOf(
-        literal(52f),
+        anyInstruction(
+            literal(52f),
+            // 2026.50.0+ calculates the height in another method.
+            methodCall(
+                opcode = Opcode.INVOKE_STATIC,
+                parameters = listOf("F", "Z", "F", "F"),
+                returnType = "F"
+            )
+        ),
         opcode(Opcode.RETURN, location = MatchAfterWithin(10))
     )
 )

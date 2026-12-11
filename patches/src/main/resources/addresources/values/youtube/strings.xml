@@ -165,7 +165,6 @@ To keep it working during background playback, set the battery usage of YouTube 
     <string name="morphe_double_tap_length_240s" translatable="false">240</string>
 
     <!-- interaction.downloads.downloadsPatch -->
-    <string name="morphe_external_downloader_screen_summary">Download videos, podcasts, or songs with third-party downloading apps</string>
     <string name="morphe_download_force_4k_summary">Offers 1440p and 4K downloads even if YouTube decides this device cannot play them</string>
     <string name="morphe_download_audio_language_title">Preferred download audio language</string>
     <string name="morphe_download_audio_language_summary">Videos without an audio track in this language save the default track</string>
@@ -173,6 +172,13 @@ To keep it working during background playback, set the battery usage of YouTube 
     <string name="morphe_download_audio_language_entry_default">Default audio track</string>
     <string name="morphe_download_quality_about_title">1080p not available</string>
     <string name="morphe_download_quality_about_summary">If in-app downloads do not offer 1080p, turn on \'Spoof device dimensions\' in Advanced settings</string>
+    <string name="morphe_export_video_download_load_failed">Could not load the video formats</string>
+    <string name="morphe_export_video_download_in_progress">Video is already downloading</string>
+    <string name="morphe_export_video_download_started">Downloading video</string>
+    <string name="morphe_export_video_download_playlist_unsupported">Playlists can\'t be exported to documents. Download each video instead</string>
+    <string name="morphe_export_video_download_progress">Downloading video: %s%%</string>
+    <string name="morphe_export_video_download_canceled">Download canceled</string>
+    <string name="morphe_export_video_download_failed">Could not download the video</string>
     <string name="morphe_export_download_failed">Could not export the video</string>
     <string name="morphe_export_download_folder_title">Export saved videos</string>
     <string name="morphe_export_download_folder_summary">"Export in-app saved videos to your device storage using the in-app downloads flyout menu. Tap here to change the export folder
@@ -516,6 +522,11 @@ Info: May not work on live streams"</string>
     <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
     <string name="morphe_disable_precise_seeking_gesture_title">Disable precise seeking gesture</string>
     <string name="morphe_disable_precise_seeking_gesture_summary">Disables the precise seeking mode that activates when pulling up the seekbar</string>
+
+    <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+    <string name="morphe_feed_thumbnail_scrub_title">Scrub thumbnails to preview</string>
+    <string name="morphe_feed_thumbnail_scrub_summary">Hold briefly on a feed video thumbnail and drag sideways to preview the video and open it at the selected time. Slide up or down outside the thumbnail to cancel</string>
+    <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Release to cancel</string>
 
     <!-- interaction.seekbar.enableSlideToSeekPatch -->
     <string name="morphe_slide_to_seek_title">Enable slide to seek</string>
@@ -1109,6 +1120,8 @@ Videos are requested by a short prefix of the hashed video ID, so the server can
     <string name="morphe_dearrow_titles_search_title">Search results</string>
     <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
     <string name="morphe_dearrow_titles_subscription_title">Subscriptions tab</string>
+    <string name="morphe_dearrow_unblur_thumbnails_title">Show unblurred thumbnails</string>
+    <string name="morphe_dearrow_unblur_thumbnails_summary">Also replaces the thumbnails that YouTube blurs as sensitive content, so they are not blurred</string>
     <string name="morphe_dearrow_vote_title">DeArrow</string>
     <string name="morphe_dearrow_vote_button_title">Show DeArrow button</string>
     <string name="morphe_dearrow_vote_button_summary">Adds a button to the top of the video player to vote on DeArrow titles and thumbnails, or submit new ones</string>
@@ -1176,6 +1189,10 @@ Changes include:
     <!-- layout.feedviews.feedViewCountPatch -->
     <string name="morphe_feed_view_count_title">Show view count on thumbnails</string>
     <string name="morphe_feed_view_count_summary">The view count of feed videos is shown at the bottom left of their thumbnails instead of below the title. Some videos, such as in shelves, may not show a view count</string>
+
+    <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+    <string name="morphe_feed_glass_badges_title">Glass thumbnail badges</string>
+    <string name="morphe_feed_glass_badges_summary">The badges on the thumbnails of feed videos, such as the duration, the view count, the like count and the Watch later button, are drawn as frosted glass. Requires Android 12 or later</string>
 
     <!-- layout.flyout.addToQueuePatch -->
     <string name="morphe_local_queue_empty">Nothing queued</string>
@@ -2070,11 +2087,14 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_change_start_page_entry_music">Music</string>
     <string name="morphe_change_start_page_entry_news">News</string>
     <string name="morphe_change_start_page_entry_notifications">Notifications</string>
+    <string name="morphe_change_start_page_entry_premium_member_hub">Premium member hub</string>
+    <string name="morphe_change_start_page_entry_purchases">Purchases</string>
     <string name="morphe_change_start_page_entry_shopping">Shopping</string>
     <string name="morphe_change_start_page_entry_sports">Sports</string>
     <string name="morphe_change_start_page_entry_trending">Trending</string>
     <string name="morphe_change_start_page_entry_virtual_reality">Virtual Reality</string>
     <string name="morphe_change_start_page_entry_your_clips">Your clips</string>
+    <string name="morphe_change_start_page_entry_your_videos">Your videos</string>
 
     <!-- layout.statusbar.hideStatusBarPatch -->
     <string name="morphe_fix_status_bar_layout_title">Fix status bar covering the top bars</string>

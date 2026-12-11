@@ -40,11 +40,13 @@ internal val fixPagePaddingPatch = patch(
 
     execute {
         if (is_21_07_or_greater) {
-            listOf(
-                IncognitoSearchPaddingFeatureFlagFingerprint,
-                KeyboardHidesNavigationBarFeatureFlagFingerprint
-            ).forEach { fingerprint ->
-                fingerprint.matchAllMethodIndicesForEach(requireMatches = false) { index ->
+            buildList {
+                // The incognito search flag is gone in 21.46.
+                if (!is_21_46_or_greater)
+                    add(IncognitoSearchPaddingFeatureFlagFingerprint)
+                add(KeyboardHidesNavigationBarFeatureFlagFingerprint)
+            }.forEach { fingerprint ->
+                fingerprint.matchAllMethodIndicesForEach { index ->
                     insertLiteralOverride(index, false)
                 }
             }

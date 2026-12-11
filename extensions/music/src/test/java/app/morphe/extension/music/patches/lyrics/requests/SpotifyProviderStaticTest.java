@@ -18,7 +18,7 @@ import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 /** Unit tests for the static helpers of {@link SpotifyProvider}: parseStartTimeMs and decimalStringFromInts. */
 public class SpotifyProviderStaticTest {
 
-    // ── parseStartTimeMs ──
+    // -- parseStartTimeMs --
 
     @Test
     public void parseStartTimeMsValid() throws JSONException {
@@ -33,7 +33,7 @@ public class SpotifyProviderStaticTest {
     }
 
     @Test
-    public void parseStartTimeMsEmptyObjectReturnsNoTime() throws JSONException {
+    public void parseStartTimeMsEmptyObjectReturnsNoTime() {
         JSONObject obj = new JSONObject();
         assertEquals(LyricsLine.NO_TIME, SpotifyProvider.parseStartTimeMs(obj));
     }
@@ -56,7 +56,7 @@ public class SpotifyProviderStaticTest {
         assertEquals(LyricsLine.NO_TIME, SpotifyProvider.parseStartTimeMs(obj));
     }
 
-    // ── decimalStringFromInts ──
+    // -- decimalStringFromInts --
 
     @Test
     public void decimalStringFromIntsConcatenates() {

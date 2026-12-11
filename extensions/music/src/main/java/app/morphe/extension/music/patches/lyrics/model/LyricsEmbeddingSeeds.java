@@ -19,6 +19,7 @@ import app.morphe.extension.assistant.LyricsEmbeddingBridge.Category;
 import app.morphe.extension.assistant.LyricsEmbeddingBridge.Seed;
 import app.morphe.extension.music.patches.lyrics.derive.WordCloudStopwords;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.shared.Utils;
 
 /**
  * Turns the five user-editable lyric-filter dialogs into embedding seeds; nothing is hard-coded.
@@ -85,7 +86,7 @@ public final class LyricsEmbeddingSeeds {
         boolean builtIn = defaultValue != null && defaultValue.equals(raw);
         List<String> values = new ArrayList<>(splitList(resolved, category == Category.CREDIT));
         if (values.size() > MAX_SEEDS_PER_CATEGORY) {
-            values = sample(values, MAX_SEEDS_PER_CATEGORY);
+            values = sample(values);
         }
         int index = 0;
         for (String value : values) {
@@ -94,11 +95,11 @@ public final class LyricsEmbeddingSeeds {
     }
 
     /** Evenly samples a long list so every language in a default list is represented. */
-    private static List<String> sample(List<String> values, int max) {
-        List<String> out = new ArrayList<>(max);
+    private static List<String> sample(List<String> values) {
+        List<String> out = new ArrayList<>(MAX_SEEDS_PER_CATEGORY);
         int size = values.size();
-        for (int i = 0; i < max; i++) {
-            out.add(values.get((int) ((long) i * size / max)));
+        for (int i = 0; i < MAX_SEEDS_PER_CATEGORY; i++) {
+            out.add(values.get((int) ((long) i * size / MAX_SEEDS_PER_CATEGORY)));
         }
         return out;
     }
@@ -163,7 +164,7 @@ public final class LyricsEmbeddingSeeds {
                     }
                     continue;
                 }
-                // Any other escaped character is a literal, e.g. \. or \(.
+                // Any other escaped character is a literal, e.g. \. or \+.
                 run.append(next);
                 i++;
                 continue;
@@ -259,7 +260,7 @@ public final class LyricsEmbeddingSeeds {
     }
 
     private static void flush(StringBuilder run, List<String> out) {
-        if (run.length() == 0) {
+        if (Utils.isEmpty(run)) {
             return;
         }
         String value = run.toString().trim();
@@ -293,12 +294,7 @@ public final class LyricsEmbeddingSeeds {
     }
 
     private static boolean isCjk(int codePoint) {
-        Character.UnicodeScript script;
-        try {
-            script = Character.UnicodeScript.of(codePoint);
-        } catch (IllegalArgumentException ex) {
-            return false;
-        }
+        Character.UnicodeScript script = Character.UnicodeScript.of(codePoint);
         return script == Character.UnicodeScript.HAN
                 || script == Character.UnicodeScript.HIRAGANA
                 || script == Character.UnicodeScript.KATAKANA

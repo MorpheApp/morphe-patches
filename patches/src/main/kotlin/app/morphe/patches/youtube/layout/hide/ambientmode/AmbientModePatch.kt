@@ -270,9 +270,6 @@ val ambientModePatch = patch(
         val intentActionFingerprints = mutableListOf<Fingerprint>(
             IntentActionBroadcastReceiverFingerprint
         )
-        if (!is_21_43_or_greater) {
-            intentActionFingerprints += IntentActionSyntheticFingerprint
-        }
         if (is_21_02_or_greater) {
             intentActionFingerprints += IntentActionBroadcastReceiverAlternativeFingerprint
         }
@@ -286,10 +283,9 @@ val ambientModePatch = patch(
                     // This fingerprint is used multiple times.
                     PowerSaveModeSyntheticFingerprint.clearMatch()
 
-                    // Match may be null, as it may have already been replaced by another fingerprint.
-                    PowerSaveModeSyntheticFingerprint.matchOrNull(
-                                        mutableClassDefBy(reference.definingClass)
-                                    )?.method?.hook()
+                    PowerSaveModeSyntheticFingerprint.match(
+                        mutableClassDefBy(reference.definingClass)
+                    ).method.hook()
 
                     // 21.43+ inlines the lambda into the receiver.
                     if (is_21_43_or_greater) hook()

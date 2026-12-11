@@ -14,7 +14,6 @@ import android.app.Dialog;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
-import android.graphics.Color;
 import android.net.Uri;
 import android.os.Environment;
 import android.preference.Preference;
@@ -510,10 +509,7 @@ public final class DownloadLocationPreference extends Preference {
      * Uses the style of the OK button for the selected chip.
      */
     private static void setChipSelected(TextView chip, boolean selected) {
-        chip.setBackground(CustomDialog.createRoundedBackground(20, selected
-                ? ThemeUtils.getOkButtonBackgroundColor()
-                : ThemeUtils.getCancelOrNeutralButtonBackgroundColor()));
-        chip.setTextColor(Utils.isDarkModeEnabled() == selected ? Color.BLACK : Color.WHITE);
+        CustomDialog.setButtonColors(chip, selected);
     }
 
     private static void setEnabledRecursive(View view, boolean enabled) {

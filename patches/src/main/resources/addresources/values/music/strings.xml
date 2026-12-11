@@ -140,7 +140,6 @@ Second \"item\" text"</string>
     <string name="morphe_music_auto_song_version_summary">Replaces official music videos in the queue with the matching song. Requires the app setting \'Don\'t play music videos\' to be on. Tracks without an exact match are left unchanged</string>
 
     <!-- interaction.downloads.downloadsPatch -->
-    <string name="morphe_external_downloader_screen_summary">Download music videos, podcasts, or songs with third-party downloading apps</string>
     <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
     <string name="morphe_external_downloader_menu_title">Use external downloader for Download menu</string>
     <string name="morphe_external_downloader_menu_summary">The Download option of menus opens your external downloader instead</string>
@@ -156,6 +155,13 @@ Export folder: %s"</string>
     <string name="morphe_export_download_notification_channel">Download exports</string>
     <string name="morphe_export_download_saved">Download exported to %s</string>
     <string name="morphe_export_download_failed">Could not export the download</string>
+    <string name="morphe_export_video_download_load_failed">Could not load the download formats</string>
+    <string name="morphe_export_video_download_in_progress">Already downloading</string>
+    <string name="morphe_export_video_download_started">Downloading</string>
+    <string name="morphe_export_video_download_progress">Downloading: %s%%</string>
+    <string name="morphe_export_video_download_canceled">Download canceled</string>
+    <string name="morphe_export_video_download_failed">Could not download</string>
+    <string name="morphe_export_video_download_playlist_unsupported">Albums and playlists can\'t be exported to documents. Download each song instead</string>
     <string name="morphe_export_download_all_flyout_title">Export all to device</string>
     <string name="morphe_export_download_all_started">Exporting all downloads</string>
     <string name="morphe_export_download_all_title">All downloads</string>
@@ -432,8 +438,15 @@ Pausing crossfade to watch a music video can leave some videos black. Pausing cr
 
     <!-- layout.startpage.changeStartPagePatch -->
     <string name="morphe_change_start_page_entry_charts">Charts</string>
+    <string name="morphe_change_start_page_entry_device_files">Device files</string>
+    <string name="morphe_change_start_page_entry_downloads">Downloads</string>
     <string name="morphe_change_start_page_entry_episodes_for_later">Episodes for later</string>
     <string name="morphe_change_start_page_entry_liked_music">Liked music</string>
+    <string name="morphe_change_start_page_entry_moods_and_genres">Moods and genres</string>
+    <string name="morphe_change_start_page_entry_new_releases">New releases</string>
+    <string name="morphe_change_start_page_entry_new_releases_albums">New releases (albums)</string>
+    <string name="morphe_change_start_page_entry_new_releases_videos">New releases (videos)</string>
+    <string name="morphe_change_start_page_entry_uploads">Uploads</string>
 
     <!-- layout.orientation.forcePortraitOrientationPatch -->
     <string name="morphe_music_force_portrait_orientation_title">Force portrait orientation</string>
@@ -674,7 +687,11 @@ The database is licensed under the ODC Open Database License (ODbL). Entries fro
     <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
     <string name="morphe_music_glass_action_buttons_title">Glass action buttons</string>
     <string name="morphe_music_glass_action_buttons_summary">Shows the action buttons of the player, such as like and share, with a glass style, so they stay readable over animated artwork</string>
-    <string name="morphe_music_animated_artwork_about_summary">&lt;b>Spotify Canvas&lt;/b>&lt;br>Shows the looping Canvas video as the player background. Uses your Spotify token, the same as Spotify lyrics.&lt;br>&lt;br>&lt;b>Apple Music artwork&lt;/b>&lt;br>Shows the animated album artwork over the player artwork.&lt;br>&lt;br>&lt;b>Yandex Music video shots&lt;/b>&lt;br>Shows the looping video shot as the player background. No account is needed, but Yandex Music is not available in all countries.&lt;br>&lt;br>&lt;b>Preferred artwork&lt;/b>&lt;br>If more than one is enabled, the preferred artwork is used when the song has it. Animated artwork is not shown while the player shows a video.&lt;br>&lt;br>&lt;b>Glass action buttons&lt;/b>&lt;br>Draws the action buttons of the player, such as like and share, as glass capsules. Works with or without animated artwork.&lt;br>&lt;br>&lt;b>Disclaimer&lt;/b>&lt;br>Spotify Canvas uses an unofficial Spotify API with your Spotify account. Use it with caution.</string>
+    <string name="morphe_music_fullscreen_animated_player_title">Full-screen player</string>
+    <string name="morphe_music_fullscreen_animated_player_summary">Shows all animated artwork as the player background, and hides the player controls after 5 seconds or when the artwork is tapped</string>
+    <string name="morphe_music_fullscreen_hide_status_bar_title">Hide status bar in full-screen player</string>
+    <string name="morphe_music_fullscreen_hide_status_bar_summary">Hides the status bar while the player controls are hidden</string>
+    <string name="morphe_music_animated_artwork_about_summary">&lt;b>Spotify Canvas&lt;/b>&lt;br>Shows the looping Canvas video as the player background. Uses your Spotify token, the same as Spotify lyrics.&lt;br>&lt;br>&lt;b>Apple Music artwork&lt;/b>&lt;br>Shows the animated album artwork over the player artwork.&lt;br>&lt;br>&lt;b>Yandex Music video shots&lt;/b>&lt;br>Shows the looping video shot as the player background. No account is needed, but Yandex Music is not available in all countries.&lt;br>&lt;br>&lt;b>Preferred artwork&lt;/b>&lt;br>If more than one is enabled, the preferred artwork is used when the song has it. Animated artwork is not shown while the player shows a video.&lt;br>&lt;br>&lt;b>Full-screen player&lt;/b>&lt;br>Shows the animated artwork of all sources as the player background. The player controls are hidden after 5 seconds, or when the artwork is tapped, and a bar shows the song, the live lyrics and the progress. Tap to show the controls again, or tap the lyrics to open them.&lt;br>&lt;br>&lt;b>Glass action buttons&lt;/b>&lt;br>Draws the action buttons of the player, such as like and share, as glass capsules. Works with or without animated artwork.&lt;br>&lt;br>&lt;b>Disclaimer&lt;/b>&lt;br>Spotify Canvas uses an unofficial Spotify API with your Spotify account. Use it with caution.</string>
     <!-- layout.lyrics.lyricsPatch -->
     <string name="morphe_music_lyrics_device_unavailable">Lyrics are not available for this device file.</string>
     <string name="morphe_music_lyrics_enabled_title">Use third-party lyrics</string>
@@ -939,7 +956,7 @@ Required cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
     <string name="morphe_music_lyrics_share_story_loading">Building story…</string>
     <string name="morphe_music_lyrics_share_story_failed">Could not build the story</string>
     <string name="morphe_music_lyrics_story_source_lyrics">Lyrics imagery</string>
-    <string name="morphe_music_lyrics_share_source_line">Generated from %1$s</string>
+    <string name="morphe_music_lyrics_share_source_line">Generated from %s</string>
     <string name="morphe_music_lyrics_share_source_ai_line">Generated by AI</string>
     <string name="morphe_music_lyrics_share_custom_color">Custom color</string>
     <string name="morphe_music_lyrics_share_text_color">Lyrics text color</string>
@@ -1003,11 +1020,13 @@ Required cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
     <string name="morphe_music_lyrics_dynamic_background_animated_title">Animate dynamic background</string>
     <string name="morphe_music_lyrics_dynamic_background_animated_summary">Move the background while playing, and pulse it with the music if YouTube Music has the microphone permission. Turn off for a still background that uses less battery</string>
     <string name="morphe_music_lyrics_panel_bg_title">Lyrics background</string>
-    <string name="morphe_music_lyrics_panel_bg_summary">Configure default background, dynamic background, album cover, solid color, or photo</string>
+    <string name="morphe_music_lyrics_panel_bg_summary">Configure default background, dynamic background, album cover, solid color, photo, or animated artwork</string>
     <string name="morphe_music_lyrics_panel_bg_style_label">Background style</string>
     <string name="morphe_music_lyrics_panel_bg_default">Default (App background)</string>
     <string name="morphe_music_lyrics_panel_bg_dynamic">Dynamic</string>
+    <string name="morphe_music_lyrics_panel_bg_animated_artwork">Animated artwork</string>
     <string name="morphe_music_lyrics_panel_bg_default_hint">Uses YouTube Music\'s plain default background without dynamic background or custom overlays</string>
+    <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Plays the animated artwork of the song, if Animated artwork is turned on and the song has one. Otherwise uses the dynamic background</string>
     <string name="morphe_music_lyrics_panel_bg_cover_hint">Uses the active track album art with a dark readability overlay behind the lyrics</string>
     <string name="morphe_music_lyrics_panel_bg_color_label">Background color</string>
     <string name="morphe_music_lyrics_panel_bg_photo_label">Custom photo</string>
@@ -1037,6 +1056,7 @@ Required cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
     <string name="morphe_music_lyrics_text_color_preset_7">Black</string>
     <string name="morphe_music_lyrics_duet_palette">Edit duet colors</string>
     <string name="morphe_music_lyrics_duet_colors_title">Duet vocal colors</string>
+    <string name="morphe_music_lyrics_duet_colors_hint">Tap an agent to switch preset colors. Long-press to set a custom color</string>
     <string name="morphe_music_lyrics_preview_line_active">Current lyric line</string>
     <string name="morphe_music_lyrics_preview_line_translation">Translated or secondary line</string>
     <string name="morphe_music_lyrics_preview_line_next">Upcoming lyric line</string>
@@ -1185,7 +1205,7 @@ Lyrics come from third-party services that are not affiliated with, sponsored, o
     <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Placeholders: {task}, {language}, {title}, {artist}, {count}, {lines}. Unknown ones are left as typed</string>
     <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Settings saved, but the AI endpoint is not usable yet</string>
     <string name="morphe_music_lyrics_ai_config_toast_saved">Settings saved</string>
-    <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Saved to the %1$s slot</string>
+    <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Saved to the %s slot</string>
     <string name="morphe_music_lyrics_ai_config_toast_reset">Settings reset to default</string>
     <string name="morphe_music_lyrics_ai_config_status_invalid_url">Base URL must start with http:// or https://</string>
     <string name="morphe_music_lyrics_ai_config_status_invalid">Settings incomplete or rejected by the provider</string>

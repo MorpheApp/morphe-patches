@@ -798,7 +798,9 @@ public final class CaptionsFetcher {
             byte[] hash = md.digest(input.getBytes(StandardCharsets.UTF_8));
             StringBuilder hex = new StringBuilder(hash.length * 2);
             for (byte b : hash) {
-                hex.append(String.format("%02x", b));
+                // Must not use the locale of the device, whose digits are not ASCII for some
+                // languages, and the hash would then be rejected.
+                hex.append(String.format(Locale.US, "%02x", b));
             }
             return "SAPISIDHASH " + timestamp + "_" + hex;
         } catch (Exception ex) {

@@ -53,7 +53,7 @@ public class SectionDetectorTest {
         }
     }
 
-    // ── needsDetection ──
+    // -- needsDetection --
 
     @Test
     public void needsDetectionFalseForNull() {
@@ -97,7 +97,7 @@ public class SectionDetectorTest {
         assertTrue(SectionDetector.needsDetection(lyrics));
     }
 
-    // ── applySections ──
+    // -- applySections --
 
     @Test
     public void applySectionsNullReturnsNull() {

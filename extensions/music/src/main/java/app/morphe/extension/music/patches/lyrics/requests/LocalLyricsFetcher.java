@@ -67,7 +67,8 @@ public final class LocalLyricsFetcher {
 
         try {
             return readEmbeddedLyrics(mediaUri);
-        } catch (Throwable ignored) {
+        } catch (Throwable ex) {
+            Logger.printDebug(() -> "fetch failure: " + ex);
             return null;
         }
     }
@@ -88,7 +89,7 @@ public final class LocalLyricsFetcher {
             data = readBytes(context, mediaUri,
                     Math.min(totalRead, MAX_TAG_BYTES));
         } else {
-            // Not ID3v2 — read default limit for FLAC/OGG/M4A tail detection.
+            // Not ID3v2 - read default limit for FLAC/OGG/M4A tail detection.
             data = readBytes(context, mediaUri, MAX_TAG_BYTES);
         }
 
@@ -215,7 +216,7 @@ public final class LocalLyricsFetcher {
         }
 
         String candidateArtist = LyricsRequests.normalizeForMatch(storedArtist);
-        if (candidateArtist.isEmpty()) {
+        if (storedArtist == null || candidateArtist.isEmpty()) {
             return false;
         }
         if (candidateArtist.equals(LyricsRequests.normalizeForMatch(rawArtist))) {

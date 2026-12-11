@@ -120,11 +120,13 @@ public class ColorPickerPreference extends EditTextPreference implements Setting
      * @return #RRGGBB or #AARRGGBB hex color string
      */
     public static String getColorString(@ColorInt int color, boolean includeAlpha) {
+        // Must not be the locale of the device, which formats the digits of some languages with
+        // non ASCII characters, and Color.parseColor() would then reject the saved color.
         if (includeAlpha) {
-            return String.format("#%08X", color);
+            return String.format(Locale.US, "#%08X", color);
         }
         color = color & 0x00FFFFFF; // Mask to strip alpha.
-        return String.format("#%06X", color);
+        return String.format(Locale.US, "#%06X", color);
     }
 
     /**

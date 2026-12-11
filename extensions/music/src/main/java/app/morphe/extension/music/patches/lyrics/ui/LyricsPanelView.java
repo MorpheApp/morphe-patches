@@ -65,6 +65,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
@@ -82,6 +83,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import java.util.function.IntConsumer;
 
+import app.morphe.extension.music.patches.animatedartwork.AnimatedArtworkPatch;
 import app.morphe.extension.music.patches.lyrics.LyricsAvailability;
 import app.morphe.extension.music.patches.lyrics.LyricsManager;
 import app.morphe.extension.music.patches.lyrics.LyricsMatch;
@@ -194,9 +196,31 @@ public final class LyricsPanelView extends FrameLayout
     private final Runnable updateTranslateLabelRunnable = this::updateTranslateLabel;
     private final Runnable updateRomanizeLabelRunnable = this::updateRomanizeLabel;
 
+    /**
+     * Plays the animated artwork of the song, if that background style is set.
+     */
+    private final FrameLayout artworkBackgroundView;
+    /**
+     * Empty view that the animated artwork view is added above.
+     */
+    private final ImageView artworkAnchorView;
     private final DynamicBackgroundView dynamicBackgroundView;
     @Nullable
     private Bitmap lastBackgroundArtwork;
+    @Nullable
+    private View artworkVideoView;
+    @Nullable
+    private File artworkVideoFile;
+    /**
+     * Artwork file that could not be played. The background is used instead until the file changes.
+     */
+    @Nullable
+    private File artworkFailedFile;
+    private final AnimatedArtworkPatch.ArtworkFileListener artworkFileListener = file -> {
+        if (LyricsBackgroundStyle.isAnimatedArtwork(isFullscreen())) {
+            applyBackground();
+        }
+    };
 
     void setDynamicBackgroundVisibility(int visibility) {
         dynamicBackgroundView.setVisibility(visibility);
@@ -206,6 +230,49 @@ public final class LyricsPanelView extends FrameLayout
         dynamicBackgroundView.setFullscreenSurface(fullscreen);
     }
 
+    /**
+     * Shows or hides the animated artwork to match the background style and the song.
+     *
+     * @return If the animated artwork is shown.
+     */
+    boolean syncAnimatedArtworkBackground() {
+        File file = AnimatedArtworkPatch.currentArtworkFile();
+        if (!Objects.equals(file, artworkFailedFile)) {
+            artworkFailedFile = null;
+        }
+        if (file == null || artworkFailedFile != null
+                || !LyricsBackgroundStyle.isAnimatedArtwork(isFullscreen())) {
+            hideAnimatedArtworkBackground();
+            return false;
+        }
+
+        if (artworkVideoView == null || !file.equals(artworkVideoFile)) {
+            hideAnimatedArtworkBackground();
+            View videoView = AnimatedArtworkPatch.attachAnimatedArtwork(
+                    artworkAnchorView, this::onAnimatedArtworkPlaybackError);
+            if (videoView == null) return false;
+            artworkVideoView = videoView;
+            artworkVideoFile = file;
+        }
+        artworkBackgroundView.setVisibility(VISIBLE);
+        return true;
+    }
+
+    private void onAnimatedArtworkPlaybackError() {
+        artworkFailedFile = artworkVideoFile;
+        applyBackground();
+    }
+
+    private void hideAnimatedArtworkBackground() {
+        artworkBackgroundView.setVisibility(GONE);
+        View videoView = artworkVideoView;
+        if (videoView != null) {
+            artworkVideoView = null;
+            artworkVideoFile = null;
+            AnimatedArtworkPatch.detachAnimatedArtwork(videoView);
+        }
+    }
+
     void applyBackground() {
         Bitmap artwork = LyricsManager.getInstance().getCurrentArtworkBitmap();
         lastBackgroundArtwork = artwork;
@@ -213,10 +280,13 @@ public final class LyricsPanelView extends FrameLayout
             fullscreenController.applyFullscreenBackground();
             return;
         }
+        boolean artworkShown = syncAnimatedArtworkBackground();
         setDynamicBackgroundFullscreen(false);
         Bitmap photo = LyricsBackgroundStyle.getCachedSurfacePhoto(getContext(), false);
-        boolean showBlurMesh = LyricsBackgroundStyle.usesSurfaceBlurMeshFallback(false, artwork, photo);
-        if (showBlurMesh) {
+        if (artworkShown) {
+            setBackground(null);
+            dynamicBackgroundView.setVisibility(GONE);
+        } else if (LyricsBackgroundStyle.usesSurfaceBlurMeshFallback(false, artwork, photo)) {
             setBackground(null);
             dynamicBackgroundView.setVisibility(
                     LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(false, photo) ? VISIBLE : GONE);
@@ -554,6 +624,9 @@ public final class LyricsPanelView extends FrameLayout
             } catch (Exception ex) {
                 Logger.printDebug(() -> "Could not update lyrics panel view", ex);
             }
+            // The panel stays attached after it is closed, so stop while the app is in the
+            // background. onWindowVisibilityChanged starts the ticker again.
+            if (getWindowVisibility() != VISIBLE) return;
             long interval = computeTickInterval();
             if (lyrics == null || lyrics.isEmpty()) {
                 interval = Math.max(interval, IDLE_TICK_INTERVAL_MS);
@@ -564,6 +637,20 @@ public final class LyricsPanelView extends FrameLayout
 
     public LyricsPanelView(Context context) {
         super(context);
+
+        artworkBackgroundView = new FrameLayout(context);
+        artworkBackgroundView.setVisibility(GONE);
+        artworkAnchorView = new ImageView(context);
+        artworkBackgroundView.addView(artworkAnchorView, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        // Keeps the lyrics readable over the video, which is added below it.
+        View artworkScrim = new View(context);
+        artworkScrim.setBackground(new GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM, LyricsBackgroundStyle.FULLSCREEN_SCRIM_COLORS));
+        artworkBackgroundView.addView(artworkScrim, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
+        addView(artworkBackgroundView, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
+        AnimatedArtworkPatch.addArtworkFileListener(artworkFileListener);
 
         dynamicBackgroundView = new DynamicBackgroundView(context);
         dynamicBackgroundView.setVisibility(Settings.LYRICS_DYNAMIC_BACKGROUND.get() ? VISIBLE : GONE);
@@ -1385,6 +1472,15 @@ public final class LyricsPanelView extends FrameLayout
     }
 
     @Override
+    protected void onWindowVisibilityChanged(int visibility) {
+        super.onWindowVisibilityChanged(visibility);
+        handler.removeCallbacks(ticker);
+        if (visibility == VISIBLE && isAttachedToWindow()) {
+            handler.post(ticker);
+        }
+    }
+
+    @Override
     public void onConfigurationChanged(Configuration newConfig) {
         super.onConfigurationChanged(newConfig);
         fullscreenController.onConfigurationChanged();
@@ -1603,7 +1699,7 @@ public final class LyricsPanelView extends FrameLayout
         applyOffsetUi();
     }
 
-    private static boolean sameLinesExceptSongPart(@NonNull Lyrics a, @NonNull Lyrics b) {
+    private static boolean sameLinesExceptSongPart(Lyrics a, Lyrics b) {
         return sameLineStructure(a, b, true);
     }
 
@@ -1628,7 +1724,7 @@ public final class LyricsPanelView extends FrameLayout
         return true;
     }
 
-    private boolean applySectionLabelsInPlace(@NonNull Lyrics newLyrics) {
+    private boolean applySectionLabelsInPlace(Lyrics newLyrics) {
         List<LyricsLine> newLines = newLyrics.lines();
         if (lineRows.size() != newLines.size() || lineViews.size() != newLines.size()
                 || sectionTags.size() != newLines.size()
@@ -1708,7 +1804,6 @@ public final class LyricsPanelView extends FrameLayout
         return true;
     }
 
-    @NonNull
     private static ViewGroup asRow(View row) {
         return (ViewGroup) row;
     }
@@ -1903,12 +1998,6 @@ public final class LyricsPanelView extends FrameLayout
         updateDuetPaletteButtonVisibility();
         updateDuetPaletteButtonLook(LyricsDuetColors.isEnabled());
         applyLyricColors();
-    }
-
-    @Nullable
-    private TrackInfo currentTrackInfo() {
-        TrackInfo current = LyricsManager.getInstance().getCurrentTrack();
-        return current != null ? current : lastKnownTrack;
     }
 
     private boolean isDuetPaletteVisibleForCurrentLyrics() {
@@ -4118,7 +4207,7 @@ public final class LyricsPanelView extends FrameLayout
                 stashedRomanization = null;
                 setRimeProviderEnabled(RimeDictionaryStore.isActive());
                 if (romanizedLines == null && !perWordRomaji && !onlyModeState.isRomanizeInProgress()) {
-                    // Romaji off → ruby off; re-applied when romaji turns on
+                    // Romaji off -> ruby off; re-applied when romaji turns on
                     if (appliedRubyLanguage != null) {
                         appliedRubyLanguage = null;
                         final Lyrics currentLyrics = lyrics;
@@ -4898,7 +4987,8 @@ public final class LyricsPanelView extends FrameLayout
                 return;
             }
             LyricsSearchDialog.show(getContext(), LyricsManager.getInstance(), this);
-        } catch (Throwable ignored) {
+        } catch (Throwable ex) {
+            Logger.printDebug(() -> "onRefreshLongPressed failure: " + ex);
         }
     }
 
@@ -4984,7 +5074,6 @@ public final class LyricsPanelView extends FrameLayout
         updateTranscribeAffordances();
     }
 
-    @SuppressWarnings("ConstantValue")
     @Override
     public void startTranscription(@Nullable String lyrics) {
         TrackInfo track = LyricsManager.getInstance().getCurrentTrack();
@@ -5492,6 +5581,10 @@ public final class LyricsPanelView extends FrameLayout
 
     public boolean isFullscreen() {
         return fullscreenController != null && fullscreenController.isFullscreen();
+    }
+
+    public void openFullscreen() {
+        if (fullscreenController != null) fullscreenController.openFullscreen();
     }
 
     ScrollView getScrollView() {

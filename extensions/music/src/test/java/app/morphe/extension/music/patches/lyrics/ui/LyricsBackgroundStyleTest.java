@@ -127,6 +127,58 @@ public class LyricsBackgroundStyleTest {
     }
 
     @Test
+    public void animatedArtworkFallsBackToDynamicBlur() {
+        Settings.LYRICS_PANEL_BG_SEPARATE.save(false);
+        LyricsBackgroundStyle.saveSurfaceMode(false, BackgroundMode.ANIMATED_ARTWORK);
+
+        assertTrue(LyricsBackgroundStyle.isAnimatedArtwork(false));
+        assertTrue(LyricsBackgroundStyle.isAnimatedArtwork(true));
+        assertTrue(LyricsBackgroundStyle.usesSurfaceBlurMeshFallback(false, null, null));
+        assertTrue(LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(false, null));
+        assertTrue(LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(true, null));
+        LyricsBackgroundStyle.saveDynamicBlurEnabled(false, false);
+        assertTrue(LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(false, null));
+    }
+
+    @Test
+    public void animatedArtworkSurfaceModeRoundTripsWithoutChangingShareCardMode() {
+        Settings.LYRICS_PANEL_BG_SEPARATE.save(false);
+        LyricsBackgroundStyle.saveMode(BackgroundMode.BLUR_MESH);
+        LyricsBackgroundStyle.saveSurfaceMode(false, BackgroundMode.ANIMATED_ARTWORK);
+
+        assertEquals(BackgroundMode.ANIMATED_ARTWORK, LyricsBackgroundStyle.savedSurfaceMode(false));
+        assertEquals(BackgroundMode.ANIMATED_ARTWORK, LyricsBackgroundStyle.savedSurfaceMode(true));
+        assertEquals(Settings.SHARE_BG_ANIMATED_ARTWORK,
+                Settings.LYRICS_PANEL_BG_MODE.get());
+        assertEquals(BackgroundMode.BLUR_MESH, LyricsBackgroundStyle.savedMode());
+    }
+
+    @Test
+    public void animatedArtworkFullscreenSeparateModeRoundTrips() {
+        Settings.LYRICS_PANEL_BG_SEPARATE.save(true);
+        LyricsBackgroundStyle.saveSurfaceMode(false, BackgroundMode.BLUR_MESH);
+        LyricsBackgroundStyle.saveSurfaceMode(true, BackgroundMode.ANIMATED_ARTWORK);
+
+        assertEquals(BackgroundMode.BLUR_MESH, LyricsBackgroundStyle.savedSurfaceMode(false));
+        assertEquals(BackgroundMode.ANIMATED_ARTWORK, LyricsBackgroundStyle.savedSurfaceMode(true));
+        assertTrue(LyricsBackgroundStyle.isAnimatedArtwork(true));
+        assertFalse(LyricsBackgroundStyle.isAnimatedArtwork(false));
+    }
+
+    @Test
+    public void resetPanelBackgroundClearsAnimatedArtwork() {
+        LyricsBackgroundStyle.saveSurfaceMode(false, BackgroundMode.ANIMATED_ARTWORK);
+        LyricsBackgroundStyle.saveSurfaceMode(true, BackgroundMode.ANIMATED_ARTWORK);
+
+        LyricsBackgroundStyle.resetPanelBackground(null);
+
+        assertEquals(BackgroundMode.BLUR_MESH, LyricsBackgroundStyle.savedSurfaceMode(false));
+        assertEquals(BackgroundMode.BLUR_MESH, LyricsBackgroundStyle.savedSurfaceMode(true));
+        assertFalse(LyricsBackgroundStyle.isAnimatedArtwork(false));
+        assertFalse(LyricsBackgroundStyle.isAnimatedArtwork(true));
+    }
+
+    @Test
     public void panelBackgroundIsIsolatedFromShareCardBackground() {
         Settings.LYRICS_SHARE_BG_MODE.resetToDefault();
         Settings.LYRICS_PANEL_BG_MODE.resetToDefault();

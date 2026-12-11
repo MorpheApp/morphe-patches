@@ -76,6 +76,11 @@ internal val composePatch = patch {
                     return-object v0
                 """
             )
+            addPatchInterface(
+                MODIFIER_INTERFACE,
+                "patch_then",
+                OffsetFingerprint.instructionMatches[1].methodReference
+            )
         }
 
         GetEmptyModifierFingerprint.method.addInstructions(
@@ -95,6 +100,15 @@ internal val composePatch = patch {
                 """
                     new-instance t0, ${weightInit.definingClass}
                     invoke-direct { t0, p0, p1 }, $weightInit
+                    return-object t0
+                """
+            )
+
+            NewRoundedCornerShapeFingerprint.method.addInstructions(
+                0,
+                """
+                    invoke-static { p0 }, ${RoundedCornerShapeFingerprint.originalMethod}
+                    move-result-object t0
                     return-object t0
                 """
             )

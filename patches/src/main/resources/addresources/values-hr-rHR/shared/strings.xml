@@ -39,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Uvoz nije uspio: %s</string>
   <string name="morphe_settings_navigate_up">Idi gore</string>
   <string name="morphe_settings_search_hint">Postavke pretraživanja</string>
+  <string name="morphe_settings_search_bar_hint">%s Traži</string>
   <string name="morphe_settings_search_idle_description">Pretraži Morphe postavke</string>
   <string name="morphe_settings_screen_info_title">O aplikaciji</string>
   <string name="morphe_settings_search_no_results_title">Nema rezultata za \'%s\'</string>
@@ -58,6 +59,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_empty_history_title">Povijest pretraživanja je prazna</string>
   <string name="morphe_settings_search_empty_history_summary">Za spremanje povijesti pretraživanja upišite upit za pretraživanje i pritisnite Enter</string>
   <string name="morphe_settings_search_history_title">Prikaži povijest pretraživanja postavki</string>
+  <string name="morphe_settings_search_bar_title">Prikaži traku za pretraživanje u postavkama</string>
+  <string name="morphe_settings_search_bar_summary">Zaslon s postavkama prikazuje traku za pretraživanje s gumbima Jezik i O aplikaciji, umjesto naziva postavki i gumba za pretraživanje</string>
   <string name="morphe_settings_name_title">Naziv Morphe postavki</string>
   <string name="morphe_settings_name_default_item">Zadano</string>
   <string name="morphe_settings_name_entry_2">Dodatno</string>
@@ -325,9 +328,9 @@ Ako želite iskustvo bez problema, tada &lt;b&gt;deinstalirajte&lt;/b&gt; ovo i 
   <string name="morphe_settings_ai_search_delete_message">Oslobađa %s. Ako ponovno odaberete Gemma Embeddings, ponovno će se preuzeti putem Wi-Fi mreže.</string>
   <string name="morphe_settings_ai_search_delete_confirm">Izbriši</string>
   <string name="morphe_settings_ai_search_delete_keep">Zadrži</string>
-  <string name="morphe_settings_assistant_downloading">Priprema Geminija… %d%%</string>
+  <string name="morphe_settings_assistant_downloading">Priprema Geminija… %s%%</string>
   <string name="morphe_settings_assistant_downloading_starting">Priprema Geminija…</string>
-  <string name="morphe_settings_assistant_looking">Pretraživanje u %1$s…</string>
+  <string name="morphe_settings_assistant_looking">Tražim u %s…</string>
   <string name="morphe_settings_assistant_unavailable">Pametnim odgovorima je potreban telefon s Gemini Nano modelom. Umjesto toga koristi se pretraživanje</string>
   <string name="morphe_settings_assistant_unavailable_download">Ovaj telefon nema Gemini Nano. Preuzmite AI pretraživanje kako biste pronašli postavke prema značenju ili nastavite koristiti pretraživanje po riječima</string>
   <string name="morphe_settings_assistant_model_failed">AI pretraživanje nije moglo započeti na ovom telefonu. Umjesto toga se koristi pretraživanje riječi</string>
@@ -336,17 +339,17 @@ Ako želite iskustvo bez problema, tada &lt;b&gt;deinstalirajte&lt;/b&gt; ovo i 
   <string name="morphe_settings_assistant_model_download_message">AI pretraživanje pronalazi postavke prema onome što mislite, a ne samo prema riječima koje upišete. Preuzima %s jednom i pokreće se na vašem telefonu, tako da ono što upišete nikada ne napušta uređaj.</string>
   <string name="morphe_settings_assistant_model_download_confirm">Preuzmi</string>
   <string name="morphe_settings_assistant_model_cancel">Otkaži preuzimanje</string>
-  <string name="morphe_settings_assistant_model_downloading">Preuzimanje AI pretraživanja… %d%%</string>
+  <string name="morphe_settings_assistant_model_downloading">Preuzimanje AI pretraživanja… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Provjera preuzimanja…</string>
   <string name="morphe_settings_assistant_model_loading">Pokretanje AI pretraživanja…</string>
-  <string name="morphe_settings_assistant_model_indexing">Priprema AI pretraživanja… %d%%</string>
+  <string name="morphe_settings_assistant_model_indexing">Priprema AI pretraživanja… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Preuzimanje nije uspjelo. Provjerite svoju vezu i pokušajte ponovno.</string>
   <string name="morphe_settings_assistant_model_no_space">Nema dovoljno prostora. Za preuzimanje je potrebno %s slobodno.</string>
   <string name="morphe_settings_assistant_no_match">Morphe to još uvijek ne može</string>
   <string name="morphe_settings_assistant_reason_match">Podudara se s „%s”</string>
-  <string name="morphe_settings_assistant_linked_reason">Spomenuo je %1$s iznad</string>
+  <string name="morphe_settings_assistant_linked_reason">Spomenuo je %s gore</string>
   <string name="morphe_settings_assistant_more">Ostale postavke koje bi mogle pomoći</string>
-  <string name="morphe_settings_assistant_builtin_header">U vlastitim postavkama %1$s</string>
-  <string name="morphe_settings_assistant_builtin_help">Dodirnite za otvaranje postavki za %1$s, a zatim slijedite putanju.</string>
+  <string name="morphe_settings_assistant_builtin_header">U vlastitim postavkama %s</string>
+  <string name="morphe_settings_assistant_builtin_help">Dodirnite za otvaranje postavki %s, zatim slijedite putanju.</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, otvori postavke za %2$s</string>
 </resources>

@@ -80,7 +80,7 @@ public final class TTMLParser {
 
     /** IoU minimum overlap threshold for romanization alignment. */
     private static final double MIN_IOU = 0.1;
-    /** Fast-track tolerance: if start times differ by ≤2ms, consider them aligned. */
+    /** Fast-track tolerance: if start times differ by <=2ms, consider them aligned. */
     private static final long FAST_TRACK_MS = 2;
     private static final String AGENT_TYPE_PERSON = "person";
     private static final String AGENT_TYPE_GROUP = "group";
@@ -551,7 +551,7 @@ public final class TTMLParser {
         }
     }
 
-    /** Extracts trailing integer from agent ID (e.g. "v1" → 1, "singer2" → 2). Returns 0 if none. */
+    /** Extracts trailing integer from agent ID (e.g. "v1" -> 1, "singer2" -> 2). Returns 0 if none. */
     private static int extractAgentNumber(String agentId) {
         int end = agentId.length();
         while (end > 0 && Character.isDigit(agentId.charAt(end - 1))) {

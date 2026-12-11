@@ -327,6 +327,10 @@ public final class PlayerLiveLyricsView extends View
 
         setContentDescription(str("morphe_music_lyrics_player_live_title"));
         setOnClickListener(v -> {
+            if (LyricsPanelInstaller.isLandscape(getContext())) {
+                LyricsPanelInstaller.openFullscreenLyrics();
+                return;
+            }
             if (launchAvailable && !LyricsPanelInstaller.openLyricsTab()) {
                 launchFailedForTrack = true;
                 updateLaunchAvailability();
@@ -445,7 +449,8 @@ public final class PlayerLiveLyricsView extends View
         if (!isLiveLyricsEnabled()) {
             return;
         }
-        final boolean available = !launchFailedForTrack && LyricsPanelInstaller.canOpenLyricsTab();
+        final boolean available = LyricsPanelInstaller.isLandscape(getContext())
+                || (!launchFailedForTrack && LyricsPanelInstaller.canOpenLyricsTab());
         if (launchAvailable != available || isClickable() != available) {
             launchAvailable = available;
             setClickable(available);

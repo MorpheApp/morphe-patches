@@ -10,6 +10,7 @@ package app.morphe.patches.reddit.layout.collapsedheaders
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
@@ -25,7 +26,10 @@ internal object TopAppBarStateConstructorFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("Z"),
     filters = listOf(
-        literal(1.0f)
+        literal(1.0f),
+        // Empty range of the header height. Another class with the same constructor
+        // in 2026.50.0+ has no range.
+        fieldAccess(opcode = Opcode.SGET_OBJECT)
     )
 )
 

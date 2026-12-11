@@ -19,7 +19,7 @@ import app.morphe.extension.music.patches.lyrics.model.Word;
 
 public class LyricifyParserTest {
 
-    // ── parseLines ──
+    // -- parseLines --
 
     @Test
     public void parseLinesNullOrEmptyReturnsEmpty() {
@@ -74,7 +74,7 @@ public class LyricifyParserTest {
         assertTrue(lines.isEmpty());
     }
 
-    // ── parseSyllable ──
+    // -- parseSyllable --
 
     @Test
     public void parseSyllableNullOrEmptyReturnsEmpty() {
@@ -111,7 +111,7 @@ public class LyricifyParserTest {
         assertEquals("Hello", lines.get(0).text());
     }
 
-    // ── parseTranslation ──
+    // -- parseTranslation --
 
     @Test
     public void parseTranslationNullOrEmptyReturnsEmpty() {

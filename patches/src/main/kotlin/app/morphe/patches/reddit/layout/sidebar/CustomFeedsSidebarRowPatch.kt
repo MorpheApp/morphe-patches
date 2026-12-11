@@ -106,6 +106,14 @@ val customFeedsSidebarRowPatch = patch(
             addCreateButton()
 
             SectionIncludedFingerprint.method.returnEarly(true)
+        } else {
+            // The section is not added and the sidebar is never rebuilt,
+            // but the class must implement every method of the interface.
+            CustomFeedsFavoritesFingerprint.classDef.addPatchInterface(
+                EXTENSION_PRESENTER_INTERFACE,
+                "patch_rebuildSidebar",
+                "return-void"
+            )
         }
 
         // endregion
