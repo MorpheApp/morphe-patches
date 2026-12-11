@@ -73,7 +73,7 @@ val hideInteractivePostsPatch = patch(
                     findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { returnIndex ->
                         addInstruction(
                             returnIndex,
-                            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->" +
+                            "invoke-static { p0 }, $EXTENSION_CLASS->" +
                                     "setCustomPost($FEED_ELEMENT_INTERFACE)V"
                         )
                     }
@@ -84,7 +84,7 @@ val hideInteractivePostsPatch = patch(
             FeedElementProcessorFingerprint.method.addInstructions(
                 0,
                 """
-                    invoke-static/range { p1 .. p2 }, $EXTENSION_CLASS->filterFeedElements(Ljava/lang/Object;Ljava/util/List;)Ljava/util/List;
+                    invoke-static { p1, p2 }, $EXTENSION_CLASS->filterFeedElements(Ljava/lang/Object;Ljava/util/List;)Ljava/util/List;
                     move-result-object p2
                 """
             )

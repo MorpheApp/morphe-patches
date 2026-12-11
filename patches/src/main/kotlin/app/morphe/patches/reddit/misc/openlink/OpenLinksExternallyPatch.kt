@@ -45,7 +45,7 @@ val openLinksExternallyPatch = patch(
 
         FbpActivityOnCreateFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->" +
+            "invoke-static { p0 }, $EXTENSION_CLASS->" +
                     "setActivity(Landroid/app/Activity;)V"
         )
 
@@ -54,7 +54,7 @@ val openLinksExternallyPatch = patch(
             it.method.apply {
                 addInstruction(
                     0,
-                    "invoke-static/range { p3 .. p3 }, $EXTENSION_CLASS->" +
+                    "invoke-static { p3 }, $EXTENSION_CLASS->" +
                             "openLinksExternally(Ljava/lang/String;)V"
                 )
             }

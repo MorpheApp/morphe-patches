@@ -109,7 +109,7 @@ val androidAutoPatch = patch(
             it.method.addInstructions(
                 result.index + 1,
                 """
-                    invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->getAssistantBrowseUiMode(I)I
+                    invoke-static { v$register }, $EXTENSION_CLASS->getAssistantBrowseUiMode(I)I
                     move-result v$register
                 """
             )
@@ -325,10 +325,10 @@ internal fun hookMusicBrowserServiceDependency(
         insertionIndex,
         """
             iget-object t0, v$generatedComponentRegister, $providerField
-            invoke-interface/range { t0 .. t0 }, $providerGetMethod
+            invoke-interface { t0 }, $providerGetMethod
             move-result-object t0
             check-cast t0, $extensionInterface
-            invoke-static/range { t0 .. t0 }, $setter
+            invoke-static { t0 }, $setter
         """
     )
 }
@@ -624,7 +624,7 @@ private fun patchBrowseRequests() {
     handler.addInstructions(
         0,
         """
-            invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->handleBrowseRequest($BROWSE_REQUEST)Z
+            invoke-static { p1 }, $EXTENSION_CLASS->handleBrowseRequest($BROWSE_REQUEST)Z
             move-result v0
             if-eqz v0, :resume
             return-void
@@ -676,7 +676,7 @@ private fun patchPendingRootFetch(handler: MutableMethod) {
     // YTM overwrites p0 during delivery, so preserve the fetch object for finishRootFetch.
     val delivery = RootLoadedFingerprint.instructionMatches.last().getMethodCalled().cloneParameters()
     delivery.addInstructionsAtControlFlowLabel(delivery.instructions.lastIndex,
-        "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->finishRootFetch(Ljava/lang/Object;)V")
+        "invoke-static { p0 }, $EXTENSION_CLASS->finishRootFetch(Ljava/lang/Object;)V")
 }
 
 private fun addBrowseRequestInterface() {
@@ -808,7 +808,7 @@ private fun addFolderReload(
     reloadMethod.addInstructions(
         0,
         """
-            invoke-static/range { p0 .. p2 }, $rememberSubscriptionMethod
+            invoke-static { p0, p1, p2 }, $rememberSubscriptionMethod
         """
     )
 }
@@ -850,7 +850,7 @@ private fun hookLibraryChangeCompletion() {
 private fun hookBrowseResults(deliverItemsMethod: MutableMethod) {
     // YTM 9.15 lacks the size guard used by later versions; oversized results otherwise leave Auto loading.
     val sizeLimitInstructions = if (is_9_20_or_greater) "" else """
-            invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->limitBrowseItems(Ljava/util/List;)Ljava/util/List;
+            invoke-static { p1 }, $EXTENSION_CLASS->limitBrowseItems(Ljava/util/List;)Ljava/util/List;
             move-result-object p1
         """
 
@@ -863,9 +863,9 @@ private fun hookBrowseResults(deliverItemsMethod: MutableMethod) {
     deliverItemsMethod.addInstructions(
         0,
         """
-            invoke-static/range { p0 .. p1 }, $handleBrowseResultMethod
+            invoke-static { p0, p1 }, $handleBrowseResultMethod
             move-result-object p1
-            invoke-static/range { p0 .. p1 }, $loadHomeMethod
+            invoke-static { p0, p1 }, $loadHomeMethod
             move-result t0
             if-eqz t0, :native_delivery
             return-void

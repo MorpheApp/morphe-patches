@@ -128,7 +128,7 @@ internal fun spoofVideoStreamsPatch(
     execute {
         mainActivityFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_WEBVIEW_CHECK_CLASS->showDialogIfNeeded(Landroid/app/Activity;)V"
+            "invoke-static { p0 }, $EXTENSION_WEBVIEW_CHECK_CLASS->showDialogIfNeeded(Landroid/app/Activity;)V"
         )
 
         mainActivityOnCreateFingerprints.forEach { fingerprint ->
@@ -386,7 +386,7 @@ internal fun spoofVideoStreamsPatch(
             it.method.addInstructions(
                 createRequest.index,
                 """
-                    invoke-static/range { v$urlRegister .. v$urlRegister }, $EXTENSION_CLASS->limitPlainStreamRange(Ljava/lang/String;)Ljava/lang/String;
+                    invoke-static { v$urlRegister }, $EXTENSION_CLASS->limitPlainStreamRange(Ljava/lang/String;)Ljava/lang/String;
                     move-result-object v$urlRegister
                 """
             )
@@ -473,25 +473,25 @@ internal fun spoofVideoStreamsPatch(
                 // and the hook at the start of the method.
                 read.method.addInstruction(
                     read.instructionMatches.last().index + 1,
-                    "invoke-static/range { p0 .. p0 }, $helperMethod"
+                    "invoke-static { p0 }, $helperMethod"
                 )
 
                 val readMatch = read.instructionMatches[readMatchIndex]
                 val bufferRegister = readMatch.instruction.registersUsed[1]
                 read.method.addInstructions(
                     readMatch.index + 1,
-                    "invoke-static/range { v$bufferRegister .. v$bufferRegister }, " +
+                    "invoke-static { v$bufferRegister }, " +
                             "$EXTENSION_CLASS->onStreamResponseRead(Ljava/nio/ByteBuffer;)V"
                 )
                 read.method.addInstructions(
                     readMatch.index,
-                    "invoke-static/range { v$bufferRegister .. v$bufferRegister }, " +
+                    "invoke-static { v$bufferRegister }, " +
                             "$EXTENSION_CLASS->onStreamResponseReadStart(Ljava/nio/ByteBuffer;)V"
                 )
 
                 read.method.addInstruction(
                     0,
-                    "invoke-static/range { p0 .. p0 }, $helperMethod"
+                    "invoke-static { p0 }, $helperMethod"
                 )
             }
         }

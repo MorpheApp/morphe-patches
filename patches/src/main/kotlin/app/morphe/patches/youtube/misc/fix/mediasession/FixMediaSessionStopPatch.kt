@@ -90,7 +90,7 @@ internal val fixMediaSessionStopPatch = patch {
                         // The field read can be a jump target.
                         addInstructionsAtControlFlowLabel(
                             fieldIndex,
-                            "invoke-static/range { v$playerRegister .. v$playerRegister }, " +
+                            "invoke-static { v$playerRegister }, " +
                                 "$EXTENSION_CLASS->$extensionMethod(Ljava/lang/Object;)V"
                         )
                     }
@@ -115,7 +115,7 @@ internal val fixMediaSessionStopPatch = patch {
         val transitionIdleState = backgroundPlaybackConstructorFingerprint(transitionStateField).let {
             it.method.addInstruction(
                 it.instructionMatches.first().index + 1,
-                "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->" +
+                "invoke-static { p0 }, $EXTENSION_CLASS->" +
                         "setBackgroundPlayback($EXTENSION_BACKGROUND_PLAYBACK_INTERFACE)V"
             )
 
@@ -176,7 +176,7 @@ internal val fixMediaSessionStopPatch = patch {
 
         MainActivityOnPauseFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onMainActivityPaused(Landroid/app/Activity;)V"
+            "invoke-static { p0 }, $EXTENSION_CLASS->onMainActivityPaused(Landroid/app/Activity;)V"
         )
 
         MainActivityOnStopFingerprint.method.apply {
@@ -227,7 +227,7 @@ internal val fixMediaSessionStopPatch = patch {
         MediaSessionStopFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->isMediaSessionStopAllowed(Z)Z
+                invoke-static { p1 }, $EXTENSION_CLASS->isMediaSessionStopAllowed(Z)Z
                 move-result v0
                 if-nez v0, :stop
                 return-void

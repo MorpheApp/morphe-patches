@@ -100,7 +100,7 @@ val seeThroughStatusBarPatch = patch(
                 addInstructions(
                     appBarIndex + 1,
                     """
-                        invoke-static/range { v$appBarRegister .. v$appBarRegister }, $EXTENSION_CLASS->getAppBarModifier($MODIFIER_INTERFACE)Ljava/lang/Object;
+                        invoke-static { v$appBarRegister }, $EXTENSION_CLASS->getAppBarModifier($MODIFIER_INTERFACE)Ljava/lang/Object;
                         move-result-object v$appBarRegister
                         check-cast v$appBarRegister, $modifierType
                     """
@@ -109,7 +109,7 @@ val seeThroughStatusBarPatch = patch(
                 addInstructionsAtControlFlowLabel(
                     appBarLayerIndex,
                     """
-                        invoke-static/range { v$appBarLayerRegister .. v$appBarLayerRegister }, $EXTENSION_CLASS->getAppBarLayerModifier($MODIFIER_INTERFACE)Ljava/lang/Object;
+                        invoke-static { v$appBarLayerRegister }, $EXTENSION_CLASS->getAppBarLayerModifier($MODIFIER_INTERFACE)Ljava/lang/Object;
                         move-result-object v$appBarLayerRegister
                         check-cast v$appBarLayerRegister, $modifierType
                     """
@@ -135,7 +135,7 @@ val seeThroughStatusBarPatch = patch(
 
                 addInstruction(
                     sideLayoutIndex + 1,
-                    "invoke-static/range { v$sideLayoutRegister .. v$sideLayoutRegister }, " +
+                    "invoke-static { v$sideLayoutRegister }, " +
                         "$EXTENSION_CLASS->setSideLayout(Z)V"
                 )
             }
@@ -149,7 +149,7 @@ val seeThroughStatusBarPatch = patch(
                 addInstructionsAtControlFlowLabel(
                     index,
                     """
-                        invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->getTopBarHeight(F)F
+                        invoke-static { v$register }, $EXTENSION_CLASS->getTopBarHeight(F)F
                         move-result v$register
                     """
                 )

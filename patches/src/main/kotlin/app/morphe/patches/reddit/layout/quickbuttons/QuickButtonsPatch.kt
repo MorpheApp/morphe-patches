@@ -150,9 +150,9 @@ private fun hookActionBar() {
     PostFooterFingerprint.instructionMatches.last().getMethodCalled().addInstructions(
         0,
         """
-            invoke-static/range { p4 .. p5 }, $EXTENSION_CLASS->getFirstButton(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+            invoke-static { p4, p5 }, $EXTENSION_CLASS->getFirstButton(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
             move-result-object t0
-            invoke-static/range { p4 .. p5 }, $EXTENSION_CLASS->getSecondButton(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+            invoke-static { p4, p5 }, $EXTENSION_CLASS->getSecondButton(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
             move-result-object p5
             check-cast p5, $actionType
             check-cast t0, $actionType
@@ -215,7 +215,7 @@ private fun hookActionBarIcons() = ActionBarButtonFingerprint.let {
     it.method.addInstructions(
         0,
         """
-            invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->getIconName(Ljava/lang/Object;)Ljava/lang/String;
+            invoke-static { p0 }, $EXTENSION_CLASS->getIconName(Ljava/lang/Object;)Ljava/lang/String;
             move-result-object t2
             if-eqz t2, :keep_icon
             move-object/from16 t0, p0
@@ -267,7 +267,7 @@ private fun hookShareSheetLinkLoader() = ShareSheetLoadLinkEndFingerprint.let {
 
     it.method.addInstruction(
         it.instructionMatches.last().index,
-        "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->" +
+        "invoke-static { p0 }, $EXTENSION_CLASS->" +
             "onShareSheetLinkLoaded($EXTENSION_LINK_LOADER_INTERFACE)V"
     )
 }
@@ -336,7 +336,7 @@ private fun hookShareSheetViewModel() {
 
         it.method.addInstruction(
             it.instructionMatches.last().index,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->" +
+            "invoke-static { p0 }, $EXTENSION_CLASS->" +
                 "onShareSheetViewModel($EXTENSION_VIEW_MODEL_INTERFACE)V"
         )
     }

@@ -1267,7 +1267,7 @@ private fun methodFiltersFingerprint(method: Method, vararg filters: Instruction
     definingClass = method.definingClass,
     name = method.name,
     returnType = method.returnType,
-    parameters = method.parameterTypes.map { it.toString() },
+    parameters = method.parameterTypes,
     filters = filters.toList(),
 )
 

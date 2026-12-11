@@ -138,13 +138,13 @@ val settingsPatch = patch(
         // Disable Play Store updates allows downgrading, but older app data can cause app crashes and other problems.
         RedditActivityOnCreateFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p0 }, $APP_DOWNGRADE_EXTENSION_CLASS->showDowngradeNoticeIfNeeded(Landroid/app/Activity;)V"
+            "invoke-static { p0 }, $APP_DOWNGRADE_EXTENSION_CLASS->showDowngradeNoticeIfNeeded(Landroid/app/Activity;)V"
         )
 
         // The Morphe settings open on the activity in front, as the last created activity can be closed.
         RedditActivityOnCreateFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onMainActivityCreated(Landroid/app/Activity;)V"
+            "invoke-static { p0 }, $EXTENSION_CLASS->onMainActivityCreated(Landroid/app/Activity;)V"
         )
 
         // Turn off Google Play in app update prompt.
@@ -281,7 +281,7 @@ val settingsPatch = patch(
             it.method.addInstructions(
                 0,
                 """
-                    invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->isAcknowledgment(Ljava/lang/Enum;)Z
+                    invoke-static { p1 }, $EXTENSION_CLASS->isAcknowledgment(Ljava/lang/Enum;)Z
                     move-result t0
                     if-eqz t0, :ignore
 
@@ -308,7 +308,7 @@ val settingsPatch = patch(
                 addInstructions(
                     insertIndex + 1,
                     """
-                        invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->hook(Landroid/app/Activity;)Z
+                        invoke-static { p0 }, $EXTENSION_CLASS->hook(Landroid/app/Activity;)Z
                         move-result t0
                         if-eqz t0, :ignore
                         return-void
@@ -396,14 +396,14 @@ private fun addComposeSettingRow() {
             addInstructions(
                 callIndex,
                 """
-                    invoke-virtual/range { p0 .. p0 }, $definingClass->patch_getKey()Ljava/lang/String;
+                    invoke-virtual { p0 }, $definingClass->patch_getKey()Ljava/lang/String;
                     move-result-object t0
-                    invoke-static/range { t0 .. t0 }, $EXTENSION_CLASS->isMorpheSettingRow(Ljava/lang/String;)Z
+                    invoke-static { t0 }, $EXTENSION_CLASS->isMorpheSettingRow(Ljava/lang/String;)Z
                     move-result t0
                     if-eqz t0, :original
                     invoke-static { }, $EXTENSION_CLASS->getSettingLabel()Ljava/lang/String;
                     move-result-object v$titleRegister
-                    invoke-static/range { v$onClickRegister .. v$onClickRegister }, $EXTENSION_CLASS->getSettingOnClick(Lkotlin/jvm/functions/Function0;)Lkotlin/jvm/functions/Function0;
+                    invoke-static { v$onClickRegister }, $EXTENSION_CLASS->getSettingOnClick(Lkotlin/jvm/functions/Function0;)Lkotlin/jvm/functions/Function0;
                     move-result-object v$onClickRegister
                     invoke-static { }, $EXTENSION_CLASS->getSettingIconComposable()Lkotlin/jvm/functions/Function2;
                     move-result-object v$iconRegister

@@ -43,7 +43,7 @@ internal fun hookDownloadLocation() {
     LinkConstructorFingerprint.method.apply {
         addInstruction(
             indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID),
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_DOWNLOAD_LOCATION_CLASS->onLinkCreated(Lcom/reddit/domain/model/Link;)V"
+            "invoke-static { p0 }, $EXTENSION_DOWNLOAD_LOCATION_CLASS->onLinkCreated(Lcom/reddit/domain/model/Link;)V"
         )
     }
 
@@ -94,7 +94,7 @@ internal fun hookDownloadLocation() {
         val paramsRegister = it.method.getInstruction<TwoRegisterInstruction>(index).registerA
         it.method.addInstruction(
             index + 1,
-            "invoke-static/range { v$paramsRegister .. v$paramsRegister }, " +
+            "invoke-static { v$paramsRegister }, " +
                     "$EXTENSION_DOWNLOAD_LOCATION_CLASS->onImageSave($EXTENSION_IMAGE_DOWNLOAD_PARAMS_INTERFACE)V"
         )
     }
@@ -114,7 +114,7 @@ internal fun hookDownloadLocation() {
         val uriRegister = requestMatch.instruction.registersUsed[1]
         it.method.addInstruction(
             requestMatch.index,
-            "invoke-static/range { v$uriRegister .. v$uriRegister }, " +
+            "invoke-static { v$uriRegister }, " +
                     "$EXTENSION_DOWNLOAD_LOCATION_CLASS->onVideoDownload(Landroid/net/Uri;)V"
         )
     }

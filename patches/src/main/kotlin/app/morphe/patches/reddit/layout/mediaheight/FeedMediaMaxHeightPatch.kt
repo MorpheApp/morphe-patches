@@ -51,7 +51,7 @@ private fun MutableMethod.replaceIntMaxHeight(): Int {
         val resultRegister = getInstruction<TwoRegisterInstruction>(index + 1).registerA
         replaceInstruction(
             index,
-            "invoke-static/range { v$widthRegister .. v$widthRegister }, $EXTENSION_CLASS->getMaxHeight(I)I"
+            "invoke-static { v$widthRegister }, $EXTENSION_CLASS->getMaxHeight(I)I"
         )
         replaceInstruction(index + 1, "move-result v$resultRegister")
     }

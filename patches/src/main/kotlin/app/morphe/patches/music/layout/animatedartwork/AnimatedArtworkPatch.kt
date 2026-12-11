@@ -92,7 +92,7 @@ val animatedArtworkPatch = patch(
 
                 addInstruction(
                     index + 1,
-                    "invoke-static/range { v$register .. v$register }, " +
+                    "invoke-static { v$register }, " +
                             "$EXTENSION_CLASS->setPlayerThumbnail(Landroid/widget/ImageView;)V"
                 )
             }

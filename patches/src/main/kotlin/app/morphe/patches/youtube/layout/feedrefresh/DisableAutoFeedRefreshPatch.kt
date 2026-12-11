@@ -631,10 +631,10 @@ internal val keepPagesPatch = patch(
                     """
                 )
                 // The first parameter is the descriptor of the page. It is read at the start,
-                // as the method can reuse its register, that can also be above v15.
+                // as the method can reuse its register.
                 addInstructions(
                     0,
-                    "invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->setPaneEntry(Ljava/lang/Object;)V"
+                    "invoke-static { p1 }, $EXTENSION_CLASS->setPaneEntry(Ljava/lang/Object;)V"
                 )
             }
         }

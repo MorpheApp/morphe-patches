@@ -158,7 +158,7 @@ val hideAdsPatch = patch(
             it.method.addInstructions(
                 0,
                 """
-                    invoke-static/range { p1 .. p1 }, $filterTriggersMethod
+                    invoke-static { p1 }, $filterTriggersMethod
                     move-result-object p1
                 """
             )

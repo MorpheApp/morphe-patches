@@ -29,7 +29,7 @@ val immersiveModePatch = patch(
         // The shared extension prepends its context hook during finalization.
         redditApplicationOnCreateHook.fingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->initialize(Landroid/app/Application;)V"
+            "invoke-static { p0 }, $EXTENSION_CLASS->initialize(Landroid/app/Application;)V"
         )
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)

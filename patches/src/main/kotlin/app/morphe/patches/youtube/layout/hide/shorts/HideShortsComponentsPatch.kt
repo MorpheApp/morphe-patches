@@ -489,7 +489,7 @@ val hideShortsComponentsPatch = patch(
             addInstructions(
                 0,
                 """
-                    invoke-static/range { p1 .. p1 }, $filterSequenceResponseMethod
+                    invoke-static { p1 }, $filterSequenceResponseMethod
                     move-result-object p1
                 """
             )

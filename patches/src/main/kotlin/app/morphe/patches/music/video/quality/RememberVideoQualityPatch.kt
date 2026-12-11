@@ -170,7 +170,7 @@ val rememberVideoQualityPatch = patch(
 
                 addInstruction(
                     resolutionMatch.index + 1,
-                    "invoke-static/range { v$resolutionRegister .. v$resolutionRegister }, " +
+                    "invoke-static { v$resolutionRegister }, " +
                             "$EXTENSION_CLASS->userChangedQuality(I)V"
                 )
             }

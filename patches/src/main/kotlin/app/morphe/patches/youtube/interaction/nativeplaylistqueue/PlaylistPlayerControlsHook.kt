@@ -56,7 +56,7 @@ internal fun installPlaylistPlayerControls(
     constructor.findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
         constructor.addInstruction(
             index,
-            "invoke-static/range {p0 .. p0}, $EXTENSION_CLASS->onPlayerControlsCreated($PLAYER_CONTROLS_INTERFACE)V"
+            "invoke-static { p0 }, $EXTENSION_CLASS->onPlayerControlsCreated($PLAYER_CONTROLS_INTERFACE)V"
         )
     }
 
@@ -90,7 +90,7 @@ internal fun installPlaylistPlayerControls(
         press.method.addInstructionsAtControlFlowLabel(
             pressIndex,
             """
-                invoke-static/range {p0 .. p0}, $EXTENSION_CLASS->$callback($PLAYER_CONTROLS_INTERFACE)Z
+                invoke-static { p0 }, $EXTENSION_CLASS->$callback($PLAYER_CONTROLS_INTERFACE)Z
                 move-result t0
                 if-eqz t0, :native_press
                 return-void

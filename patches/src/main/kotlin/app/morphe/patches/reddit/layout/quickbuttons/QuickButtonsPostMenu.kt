@@ -120,7 +120,7 @@ internal fun hookFeedPostMenu() = ShowActionSheetFingerprint.let {
     it.method.addInstructions(
         0,
         """
-            invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->runFeedMenuAction($EXTENSION_FEED_POST_MENU_INTERFACE)Z
+            invoke-static { p0 }, $EXTENSION_CLASS->runFeedMenuAction($EXTENSION_FEED_POST_MENU_INTERFACE)Z
             move-result t0
             if-eqz t0, :show
             sget-object t0, $unitField
@@ -190,7 +190,7 @@ internal fun hookPostDetail() {
         addInstructions(
             0,
             """
-                invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->replacePostDetailEvent(${EXTENSION_POST_DETAIL_VIEW_MODEL_INTERFACE}Ljava/lang/Object;)Ljava/lang/Object;
+                invoke-static { p0, p1 }, $EXTENSION_CLASS->replacePostDetailEvent(${EXTENSION_POST_DETAIL_VIEW_MODEL_INTERFACE}Ljava/lang/Object;)Ljava/lang/Object;
                 move-result-object p1
                 check-cast p1, ${parameterTypes[0]}
             """

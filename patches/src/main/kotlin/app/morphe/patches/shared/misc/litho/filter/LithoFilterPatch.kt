@@ -305,7 +305,7 @@ internal fun sharedLithoFilterPatch(
 
                     constructor.addInstruction(
                         superConstructorIndex + 1,
-                        "invoke-static/range { v$sectionRegister .. v$sectionRegister }, $EXTENSION_CLASS->" +
+                        "invoke-static { v$sectionRegister }, $EXTENSION_CLASS->" +
                                 "addListSection($EXTENSION_LIST_SECTION_INTERFACE)V"
                     )
                 }
@@ -430,7 +430,7 @@ internal fun sharedLithoFilterPatch(
                     // The released sections stop receiving the removed items.
                     ListSectionReleaseFingerprint.method.addInstruction(
                         0,
-                        "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->" +
+                        "invoke-static { p0 }, $EXTENSION_CLASS->" +
                                 "removeListSection($EXTENSION_LIST_SECTION_INTERFACE)V"
                     )
 

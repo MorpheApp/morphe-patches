@@ -75,12 +75,12 @@ val videoPipPatch = patch(
 
         UserLeaveHintFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onUserLeaveHint(Landroid/app/Activity;)V"
+            "invoke-static { p0 }, $EXTENSION_CLASS->onUserLeaveHint(Landroid/app/Activity;)V"
         )
 
         PictureInPictureModeChangedFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p1 }, " +
+            "invoke-static { p0, p1 }, " +
                     "$EXTENSION_CLASS->onPictureInPictureModeChanged(Landroid/app/Activity;Z)V"
         )
 

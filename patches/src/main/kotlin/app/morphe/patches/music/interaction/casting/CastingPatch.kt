@@ -63,7 +63,7 @@ val castingPatch = patch(
         MdxMediaRouteButtonPerformClickFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onCastButtonClick(Landroid/view/View;)Z
+                invoke-static { p0 }, $EXTENSION_CLASS->onCastButtonClick(Landroid/view/View;)Z
                 move-result v0
                 if-eqz v0, :show_cast_dialog
                 return v0
@@ -99,7 +99,7 @@ val castingPatch = patch(
         AudioFocusChangeFingerprint.method.addInstructions(
             0,
             $$"""
-                invoke-static/range { p0 .. p1 }, $$EXTENSION_CLASS->deferAudioFocusChange(Landroid/media/AudioManager$OnAudioFocusChangeListener;I)Z
+                invoke-static { p0, p1 }, $$EXTENSION_CLASS->deferAudioFocusChange(Landroid/media/AudioManager$OnAudioFocusChangeListener;I)Z
                 move-result v0
                 if-eqz v0, :handle
                 return-void

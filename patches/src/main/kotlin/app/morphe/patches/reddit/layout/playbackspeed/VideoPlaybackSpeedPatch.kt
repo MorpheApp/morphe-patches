@@ -46,7 +46,7 @@ val videoPlaybackSpeedPatch = patch(
             it.method.addInstructions(
                 returnMatch.index,
                 """
-                    invoke-static/range { v$returnRegister .. v$returnRegister }, $EXTENSION_CLASS->getVariant(Lcom/reddit/features/VideoPlaybackSpeedVariant;)Lcom/reddit/features/VideoPlaybackSpeedVariant;
+                    invoke-static { v$returnRegister }, $EXTENSION_CLASS->getVariant(Lcom/reddit/features/VideoPlaybackSpeedVariant;)Lcom/reddit/features/VideoPlaybackSpeedVariant;
                     move-result-object v$returnRegister
                 """
             )

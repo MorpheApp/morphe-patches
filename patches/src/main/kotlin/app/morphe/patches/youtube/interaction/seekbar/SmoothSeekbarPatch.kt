@@ -67,7 +67,7 @@ val smoothSeekbarPatch = patch(
         // Seeks of some sources move the played part with a transition.
         SeekFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p3 .. p3 }, $EXTENSION_CLASS->onSeek(Ljava/lang/Enum;)V"
+            "invoke-static { p3 }, $EXTENSION_CLASS->onSeek(Ljava/lang/Enum;)V"
         )
 
         SeekbarCopyPlayedRectFingerprint.let {
@@ -125,7 +125,7 @@ val smoothSeekbarPatch = patch(
                 // After the checks that skip the drawing, so a seekbar that draws nothing schedules no redraw.
                 addInstructionsAtControlFlowLabel(
                     it.instructionMatches.first().index,
-                    "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onSeekbarDraw(Landroid/view/View;)V"
+                    "invoke-static { p0 }, $EXTENSION_CLASS->onSeekbarDraw(Landroid/view/View;)V"
                 )
             }
         }

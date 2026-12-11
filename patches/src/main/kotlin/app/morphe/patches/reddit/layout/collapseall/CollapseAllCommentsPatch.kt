@@ -56,7 +56,7 @@ val collapseAllCommentsPatch = patch(
         // so the comment button of the post page can be told apart from the feed.
         PostActionBarFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p2 .. p2 }, $EXTENSION_CLASS->" +
+            "invoke-static { p2 }, $EXTENSION_CLASS->" +
                     "registerPostCommentsClick(Lkotlin/jvm/functions/Function0;)V"
         )
 
@@ -269,6 +269,6 @@ private fun hookCommentTree() {
     // The tree that last applied an operation is the one of the post that is open.
     applyOperation.addInstruction(
         0,
-        "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->setCommentTree($COMMENT_TREE_INTERFACE)V"
+        "invoke-static { p0 }, $EXTENSION_CLASS->setCommentTree($COMMENT_TREE_INTERFACE)V"
     )
 }

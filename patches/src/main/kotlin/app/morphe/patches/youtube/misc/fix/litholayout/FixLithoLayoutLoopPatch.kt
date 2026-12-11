@@ -63,7 +63,7 @@ val fixLithoLayoutLoopPatch = patch(
         ComponentTreeUpdateStateFingerprint.let {
             it.method.addInstruction(
                 it.instructionMatches.first().index,
-                "invoke-static/range { p2 .. p2 }, $EXTENSION_CLASS->onStateUpdateLoop(Ljava/lang/String;)V"
+                "invoke-static { p2 }, $EXTENSION_CLASS->onStateUpdateLoop(Ljava/lang/String;)V"
             )
         }
 

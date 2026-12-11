@@ -161,7 +161,7 @@ val askFlyoutMenuPatch = patch(
         // The extension keeps it to build the Ask panel of other videos.
         RegisterEngagementPanelFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->onEngagementPanelRegistered($MESSAGE_ACCESS_INTERFACE)V"
+            "invoke-static { p1 }, $EXTENSION_CLASS->onEngagementPanelRegistered($MESSAGE_ACCESS_INTERFACE)V"
         )
 
         // When the summarize suggestion is not selected, the welcome request of the Ask panel is replaced
@@ -196,7 +196,7 @@ val askFlyoutMenuPatch = patch(
         ElementsTapHandlerConstructorFingerprint.method.apply {
             addInstruction(
                 indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID),
-                "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onTapHandlerCreated($TAP_HANDLER_ACCESS_INTERFACE)V"
+                "invoke-static { p0 }, $EXTENSION_CLASS->onTapHandlerCreated($TAP_HANDLER_ACCESS_INTERFACE)V"
             )
         }
 
@@ -309,14 +309,14 @@ private fun addSummarizeItemToMenu() {
         if (isPopup) {
             addInstruction(
                 index + 1,
-                "invoke-static/range { v$callerRegister .. v$callerRegister }, " +
+                "invoke-static { v$callerRegister }, " +
                         "$EXTENSION_CLASS->onPopupMenuShown($MENU_ACCESS_INTERFACE)V"
             )
         }
         addInstructions(
             index,
             """
-                invoke-static/range { v$menuRegister .. v$menuRegister }, $EXTENSION_CLASS->addMenuItem($MESSAGE_ACCESS_INTERFACE)Ljava/lang/Object;
+                invoke-static { v$menuRegister }, $EXTENSION_CLASS->addMenuItem($MESSAGE_ACCESS_INTERFACE)Ljava/lang/Object;
                 move-result-object v$menuRegister
                 check-cast v$menuRegister, $menuClass
             """
@@ -391,7 +391,7 @@ private fun addSummarizeItemToMenu() {
             menu.createRowMethod.addInstructions(
                 0,
                 """
-                    invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->onMenuRowCreated($MENU_ACCESS_INTERFACE$MENU_ITEM_ACCESS_INTERFACE)Ljava/lang/Object;
+                    invoke-static { p0, p1 }, $EXTENSION_CLASS->onMenuRowCreated($MENU_ACCESS_INTERFACE$MENU_ITEM_ACCESS_INTERFACE)Ljava/lang/Object;
                     move-result-object p1
                     check-cast p1, $menuItemClass
                 """
@@ -404,7 +404,7 @@ private fun addSummarizeItemToMenu() {
         rowTapMethod.addInstructions(
             0,
             """
-                invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->onMenuRowTapped(Ljava/lang/Object;)Z
+                invoke-static { p1 }, $EXTENSION_CLASS->onMenuRowTapped(Ljava/lang/Object;)Z
                 move-result v0
                 if-eqz v0, :not_summarize_item
                 return-void
@@ -522,7 +522,7 @@ private fun addElementsResourceLoading(protos: Protos) {
         findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
             addInstruction(
                 index,
-                "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onElementsResourceProcessorCreated($ELEMENTS_RESOURCE_PROCESSOR_ACCESS_INTERFACE)V"
+                "invoke-static { p0 }, $EXTENSION_CLASS->onElementsResourceProcessorCreated($ELEMENTS_RESOURCE_PROCESSOR_ACCESS_INTERFACE)V"
             )
         }
     }

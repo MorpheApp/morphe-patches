@@ -42,7 +42,7 @@ val keepMediaViewerInSubredditPatch = patch(
                 """
                     invoke-static/range { v$postsRegister .. v$afterRegister }, $EXTENSION_CLASS->getAfter(Ljava/util/List;Ljava/lang/String;)Ljava/lang/String;
                     move-result-object v$afterRegister
-                    invoke-static/range { v$postsRegister .. v$postsRegister }, $EXTENSION_CLASS->filterPosts(Ljava/util/List;)Ljava/util/List;
+                    invoke-static { v$postsRegister }, $EXTENSION_CLASS->filterPosts(Ljava/util/List;)Ljava/util/List;
                     move-result-object v$postsRegister
                 """
             )

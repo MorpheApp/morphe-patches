@@ -46,7 +46,7 @@ internal val hidePremiumVideoQualityPatch = patch {
                 addInstructions(
                     index,
                     """
-                        invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->hidePremiumVideoQuality([$EXTENSION_VIDEO_QUALITY_INTERFACE)[Ljava/lang/Object;
+                        invoke-static { v$register }, $EXTENSION_CLASS->hidePremiumVideoQuality([$EXTENSION_VIDEO_QUALITY_INTERFACE)[Ljava/lang/Object;
                         move-result-object v$register
                         check-cast v$register, $videoQualityArray
                     """
