@@ -165,10 +165,12 @@ val downloadsPatch = patch(
         setExtensionIsPatchIncluded(EXTENSION_SHORTS_DOWNLOAD_BUTTON)
         setExtensionIsPatchIncluded(EXTENSION_EXPORT_DOWNLOAD_BUTTON)
 
+        // Download the video with the download mode that is set, instead of saving it.
+        // Other actions such as removing are kept, so videos saved in-app can still be removed.
         YouTubeOfflineVideoEndpointFingerprint.method.addInstructions(
             0,
             """
-                invoke-static { p3 }, $EXTENSION_CLASS->inAppDownloadButtonOnClick(Ljava/lang/String;)Z
+                invoke-static { p3, p4 }, $EXTENSION_CLASS->inAppDownloadButtonOnClick(Ljava/lang/String;Ljava/lang/Enum;)Z
                 move-result v0
                 if-eqz v0, :show_native_downloader
                 return-void
