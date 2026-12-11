@@ -56,8 +56,6 @@ public class GoogleAccountTokenProvider {
      * Injection point.
      * <p>
      * Called whenever the access token for YouTube or YouTube Music is updated.
-     * Extension for the inner class of 'com.google.android.gms:play-services-auth'.
-     * See: <a href="https://github.com/jaredrummler/snet-decompiled/blob/b79d4edce3e3bfa92cdfa9c780d803ffa0b4fd08/decompiled/com/google/android/gms/auth/GoogleAuthUtilLight.java#L109-L137">AnonymousClass1</a>.
      */
     public static synchronized void onAccessTokenRequestStart(Account newAccount, String scope, Bundle newOptions, Context context) {
         if (REMOTE_AUTH_ENABLED && newAccount != null && newOptions != null && scope != null && scope.contains(YOUTUBE_SCOPE)) {
