@@ -56,6 +56,7 @@ import app.morphe.extension.music.patches.lyrics.requests.LocalLyricsFetcher;
 import app.morphe.extension.music.patches.lyrics.requests.LunaBeatProvider;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsProvider;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
+import app.morphe.extension.music.patches.lyrics.storage.ImportedLyricsStore;
 import app.morphe.extension.music.patches.lyrics.storage.LyricsCache;
 import app.morphe.extension.music.patches.lyrics.storage.TrackOffsetStore;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsPanelInstaller;
@@ -1459,6 +1460,19 @@ public final class LyricsManager {
         }
     }
 
+    /**
+     * Shows a lyric imported from a file as the version for this track, unless another song
+     * started while the file was read.
+     */
+    public void publishImported(String videoId, Lyrics imported) {
+        Utils.verifyOnMainThread();
+        if (!videoId.equals(preferenceVideoId)) {
+            Logger.printDebug(() -> "Imported lyrics are not shown, the song changed");
+            return;
+        }
+        publishPreferred(imported);
+    }
+
     public boolean hasSearchProviders() {
         return !LyricsProviders.searchableProviders(
                 LyricsProviders.providersInOrder(Settings.LYRICS_SOURCE.get())).isEmpty();
@@ -1589,6 +1603,16 @@ public final class LyricsManager {
         }
         final TrackInfo track = LyricsMatch.withEffectiveDuration(trackParam, segs);
         final boolean suppressed = applyRememberedPreference(id, track);
+
+        // A TTML file the user imported for this song comes before the file tags and providers.
+        // A lyric the user landed on later by refreshing is remembered and still wins.
+        Lyrics imported = ImportedLyricsStore.load(preferenceVideoId);
+        if (imported != null) {
+            publishFromLookup(id, imported);
+            if (!suppressed) {
+                return;
+            }
+        }
 
         // Local files take priority: read embedded LYRICS/LYRIC tags before hitting providers.
         if (Settings.LYRICS_USE_EMBEDDED.get()) {
