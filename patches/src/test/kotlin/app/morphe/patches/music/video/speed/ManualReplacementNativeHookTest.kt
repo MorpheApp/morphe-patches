@@ -26,9 +26,9 @@ import kotlin.test.assertTrue
 
 class ManualReplacementNativeHookTest {
     @Test
-    fun `integrated bundle retains the tested Music target`() {
+    fun `official Music targets remain available`() {
         assertTrue(app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC.targets.any {
-            it.version == "9.49.51"
+            it.version == "9.49.53"
         })
     }
 
