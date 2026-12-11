@@ -16,6 +16,8 @@ import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.music.interaction.downloads.MusicMenuBottomSheetItemsFingerprint
 import app.morphe.patches.music.layout.hide.flyoutmenu.MenuItemIconFingerprint
+import app.morphe.patches.music.misc.playservice.is_9_35_or_greater
+import app.morphe.patches.music.misc.playservice.versionCheckPatch
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
@@ -51,6 +53,7 @@ val playbackSpeedPatch = patch(
         settingsPatch,
         playerMenuItemPatch,
         playbackSpeedIconResourcePatch,
+        versionCheckPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
@@ -80,7 +83,7 @@ val playbackSpeedPatch = patch(
         MusicMenuBottomSheetItemsFingerprint.clearMatch()
         val legacyMenu = MusicMenuBottomSheetItemsFingerprint.match()
         RenderedPlayerMenuFingerprint.clearMatch()
-        val renderedMenu = RenderedPlayerMenuFingerprint.match()
+        val renderedMenu = if (is_9_35_or_greater) RenderedPlayerMenuFingerprint.match() else null
         listOfNotNull(legacyMenu, renderedMenu).distinctBy { it.method }.forEach { match ->
             val iterator = match.instructionMatches.first {
                 it.instruction.getReference<MethodReference>()?.name == "iterator"
