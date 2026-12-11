@@ -1,16 +1,24 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/6183
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
 package app.morphe.extension.music.patches.lyrics.storage;
 
 import android.content.Context;
 import android.net.Uri;
+
 import androidx.annotation.Nullable;
 
-import java.io.BufferedReader;
+import java.io.ByteArrayOutputStream;
 import java.io.File;
-import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 
 import app.morphe.extension.music.patches.lyrics.LyricsDirectories;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
@@ -18,81 +26,101 @@ import app.morphe.extension.music.patches.lyrics.parsers.TTMLParser;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 
+/**
+ * TTML files the user imported, one per video id. The file is kept as it was picked and parsed
+ * again on every load, so parser fixes apply to files imported earlier.
+ */
 public final class ImportedLyricsStore {
 
-    private static final String DIR_IMPORTED = "imported";
     public static final String PROVIDER_NAME = "Local TTML";
 
-    private ImportedLyricsStore() {}
+    private static final String EXTENSION = ".ttml";
 
+    private ImportedLyricsStore() {
+    }
+
+    /**
+     * Reads and parses the file, and keeps it for the video id if it holds lyrics. Replaces a
+     * file imported earlier for the same video id. Blocks on file IO.
+     *
+     * @return The parsed lyrics, or null if the file could not be read or has no lyrics.
+     */
     @Nullable
-    public static Lyrics importFromUri(String videoId, Uri uri) {
+    public static Lyrics importFile(String videoId, Uri uri) {
+        Utils.verifyOffMainThread();
         Context context = Utils.getContext();
-        if (context == null || videoId == null || videoId.isEmpty() || uri == null) {
+        if (context == null || videoId.isEmpty()) {
             return null;
         }
 
-        try (InputStream is = context.getContentResolver().openInputStream(uri)) {
-            if (is == null) return null;
-            String ttmlContent = readStream(is);
-
-            Lyrics parsed = TTMLParser.ttmlToLyrics(ttmlContent, PROVIDER_NAME, null);
-            if (parsed == null || parsed.isEmpty()) {
+        try (InputStream in = context.getContentResolver().openInputStream(uri)) {
+            if (in == null) {
+                Logger.printInfo(() -> "Could not open the TTML file: " + uri);
+                return null;
+            }
+            String ttml = readFully(in);
+            Lyrics parsed = parse(ttml);
+            if (parsed == null) {
+                Logger.printInfo(() -> "The picked file has no TTML lyrics: " + uri);
                 return null;
             }
 
-            File dir = LyricsDirectories.directory(context, DIR_IMPORTED);
-            if (dir != null) {
-                File outFile = new File(dir, videoId + ".ttml");
-                try (FileOutputStream fos = new FileOutputStream(outFile)) {
-                    fos.write(ttmlContent.getBytes(StandardCharsets.UTF_8));
-                }
+            File file = fileFor(videoId);
+            if (file == null) {
+                Logger.printInfo(() -> "The imported lyrics directory is not available");
+                return null;
             }
-
+            try (FileOutputStream out = new FileOutputStream(file)) {
+                out.write(ttml.getBytes(StandardCharsets.UTF_8));
+            }
             return parsed;
         } catch (Exception ex) {
-            Logger.printDebug(() -> "Failed to import TTML file", ex);
+            Logger.printException(() -> "importFile failure", ex);
+            return null;
+        }
+    }
+
+    /**
+     * Blocks on file IO.
+     *
+     * @return The lyrics imported for the video id, or null if there are none.
+     */
+    @Nullable
+    public static Lyrics load(@Nullable String videoId) {
+        if (videoId == null || videoId.isEmpty()) {
+            return null;
+        }
+        File file = fileFor(videoId);
+        if (file == null || !file.isFile()) {
+            return null;
+        }
+        try {
+            return parse(new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8));
+        } catch (Exception ex) {
+            Logger.printException(() -> "load failure", ex);
             return null;
         }
     }
 
     @Nullable
-    public static Lyrics loadImported(String videoId) {
-        if (videoId == null || videoId.isEmpty()) return null;
-        try {
-            File dir = LyricsDirectories.directory(DIR_IMPORTED);
-            if (dir == null) return null;
-
-            File file = new File(dir, videoId + ".ttml");
-            if (!file.exists() || !file.isFile()) return null;
-
-            try (FileInputStream fis = new FileInputStream(file)) {
-                String content = readStream(fis);
-                return TTMLParser.ttmlToLyrics(content, PROVIDER_NAME, null);
-            }
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Failed to load imported TTML", ex);
-            return null;
-        }
+    private static Lyrics parse(String ttml) {
+        Lyrics lyrics = TTMLParser.ttmlToLyrics(ttml, PROVIDER_NAME, null);
+        return lyrics == null || lyrics.isEmpty() ? null : lyrics;
     }
 
-    public static boolean deleteImported(String videoId) {
-        if (videoId == null || videoId.isEmpty()) return false;
-        File dir = LyricsDirectories.directory(DIR_IMPORTED);
-        if (dir == null) return false;
-        File file = new File(dir, videoId + ".ttml");
-        return file.exists() && file.delete();
+    @Nullable
+    private static File fileFor(String videoId) {
+        File directory = LyricsDirectories.directory(LyricsDirectories.IMPORTED);
+        return directory == null ? null : new File(directory, videoId + EXTENSION);
     }
 
-    private static String readStream(InputStream is) throws Exception {
-        StringBuilder sb = new StringBuilder();
-        try (BufferedReader reader = new BufferedReader(
-                new InputStreamReader(is, StandardCharsets.UTF_8))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                sb.append(line).append('\n');
-            }
+    private static String readFully(InputStream in) throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        byte[] buffer = new byte[8192];
+        int read;
+        while ((read = in.read(buffer)) != -1) {
+            out.write(buffer, 0, read);
         }
-        return sb.toString();
+        return out.toString(StandardCharsets.UTF_8.name());
     }
 }

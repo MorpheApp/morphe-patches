@@ -865,23 +865,19 @@ public final class LyricsManager {
      * the queue is seeded from the 2nd item onward (the current best is skipped).
      */
     public void fetchNextCandidate() {
-    Utils.verifyOnMainThread();
+        Utils.verifyOnMainThread();
+        TrackInfo track = currentTrack;
+        if (track == null) {
+            return;
+        }
 
-    TrackInfo track = currentTrack;
-    if (track == null) {
-        return;
-    }
+        final int id = requestId.incrementAndGet();
+        cancelPendingFetches();
 
-    // Refresh should move from the imported TTML to normal provider candidates.
-    ImportedLyricsStore.deleteImported(preferenceVideoId);
+        suppressForRequest = -1;
 
-    final int id = requestId.incrementAndGet();
-    cancelPendingFetches();
-
-    suppressForRequest = -1;
-
-    Lyrics current = currentLyrics;
-    setState(State.LOADING, current);
+        Lyrics current = currentLyrics;
+        setState(State.LOADING, current);
 
         runOnLookupThread(() -> {
             final String sbVideoId = skipSegmentsVideoId();
@@ -1464,6 +1460,19 @@ public final class LyricsManager {
         }
     }
 
+    /**
+     * Shows a lyric imported from a file as the version for this track, unless another song
+     * started while the file was read.
+     */
+    public void publishImported(String videoId, Lyrics imported) {
+        Utils.verifyOnMainThread();
+        if (!videoId.equals(preferenceVideoId)) {
+            Logger.printDebug(() -> "Imported lyrics are not shown, the song changed");
+            return;
+        }
+        publishPreferred(imported);
+    }
+
     public boolean hasSearchProviders() {
         return !LyricsProviders.searchableProviders(
                 LyricsProviders.providersInOrder(Settings.LYRICS_SOURCE.get())).isEmpty();
@@ -1584,29 +1593,27 @@ public final class LyricsManager {
     }
 
     private void runProviderLookup(int id, TrackInfo trackParam) {
-    if (id != requestId.get()) return;
-
-    final String sbVideoId = skipSegmentsVideoId();
-    final List<SkipSegments.Seg> segs = SkipSegments.await(sbVideoId,
-            trackParam.durationSeconds() * 1000L);
-
-    if (id == requestId.get()) {
-        displaySegsVideoId = sbVideoId;
-        displaySegs = segs;
-    }
-
-    final TrackInfo track = LyricsMatch.withEffectiveDuration(trackParam, segs);
-    final boolean suppressed = applyRememberedPreference(id, track);
-
-    // Saved imported TTML has priority over embedded tags and providers.
-    Lyrics imported = ImportedLyricsStore.loadImported(preferenceVideoId);
-    if (imported != null && !imported.isEmpty()) {
-        publishFromLookup(id, imported);
-        if (!suppressed) {
-            return;
+        if (id != requestId.get()) return;
+        final String sbVideoId = skipSegmentsVideoId();
+        final List<SkipSegments.Seg> segs = SkipSegments.await(sbVideoId,
+                trackParam.durationSeconds() * 1000L);
+        if (id == requestId.get()) {
+            displaySegsVideoId = sbVideoId;
+            displaySegs = segs;
         }
-    }
-        
+        final TrackInfo track = LyricsMatch.withEffectiveDuration(trackParam, segs);
+        final boolean suppressed = applyRememberedPreference(id, track);
+
+        // A TTML file the user imported for this song comes before the file tags and providers.
+        // A lyric the user landed on later by refreshing is remembered and still wins.
+        Lyrics imported = ImportedLyricsStore.load(preferenceVideoId);
+        if (imported != null) {
+            publishFromLookup(id, imported);
+            if (!suppressed) {
+                return;
+            }
+        }
+
         // Local files take priority: read embedded LYRICS/LYRIC tags before hitting providers.
         if (Settings.LYRICS_USE_EMBEDDED.get()) {
             Uri embeddedUri = localUriFor(track);
