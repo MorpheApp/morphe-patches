@@ -5,7 +5,7 @@
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
-package app.morphe.extension.youtube.patches.utils;
+package app.morphe.extension.shared.ui;
 
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -25,8 +25,8 @@ import java.util.Map;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.BaseVideoInformation;
 import app.morphe.extension.shared.requests.Requester;
-import app.morphe.extension.youtube.patches.VideoInformation;
 
 /**
  * Loads public video thumbnails. No account credentials are sent.
@@ -57,7 +57,7 @@ public final class ThumbnailLoader {
         Utils.verifyOnMainThread();
         view.setTag(videoId);
         // The id is part of the url.
-        if (!VideoInformation.isVideoId(videoId)) return;
+        if (!BaseVideoInformation.isVideoId(videoId)) return;
 
         Bitmap cached = cache.get(videoId);
         if (cached != null) {
