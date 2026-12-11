@@ -151,7 +151,7 @@ internal fun hookFeedPostMenuItems() = OverflowItemToStringFingerprint.let {
  * Remembers the clicks of the buttons of post pages, and replaces their events with the chosen action.
  */
 internal fun hookPostDetail() {
-    val postIdField = if (is_2026_47_0_or_greater) hookPostDetailSaveState() else null
+    val postIdField = if (is_2026_47_0_or_greater) hookPostDetailActionState() else null
     PostDetailActionBarFingerprint.let {
         it.clearMatch()
         val actionBarIndex = it.instructionMatches.last().index
