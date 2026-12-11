@@ -28,7 +28,11 @@ private object BrowseModelIdentity : Fingerprint(
     name = "toString", returnType = "Ljava/lang/String;", parameters = listOf(),
     strings = listOf("BrowseModel", "navigationCommand", "response")
 )
+private object BrowseFragment : Fingerprint(
+    name = "<clinit>", strings = listOf("com/google/android/apps/youtube/music/browse/BrowseFragment")
+)
 private object PlaylistBrowsePage : Fingerprint(
+    classFingerprint = BrowseFragment,
     name = "onCreate", parameters = listOf("Landroid/os/Bundle;"), returnType = "V",
     strings = listOf("model"),
     filters = listOf(fieldAccess(opcode = Opcode.IPUT_OBJECT, type = { BrowseModelIdentity.originalClassDef.type }))
