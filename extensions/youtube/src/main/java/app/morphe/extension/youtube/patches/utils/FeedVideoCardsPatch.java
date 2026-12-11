@@ -51,6 +51,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.patches.FeedEngagementCountsPatch;
 import app.morphe.extension.youtube.patches.FeedVideoActionsPatch;
 import app.morphe.extension.youtube.patches.FeedViewCountPatch;
+import app.morphe.extension.youtube.patches.GlassThumbnailBadgesPatch;
 import app.morphe.extension.youtube.patches.PostImageDownloadPatch;
 import app.morphe.extension.youtube.patches.PostTranslatePatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
@@ -82,7 +83,8 @@ public final class FeedVideoCardsPatch {
             || Settings.FEED_LONG_PRESS_MENU.get()
             || FeedVideoActionsPatch.QUEUE_BUTTON_ENABLED
             || PostImageDownloadPatch.ENABLED
-            || PostTranslatePatch.ENABLED;
+            || PostTranslatePatch.ENABLED
+            || GlassThumbnailBadgesPatch.ENABLED;
 
     /**
      * If the video of every card is needed. The posts are found by their own texts, so with only
@@ -95,7 +97,9 @@ public final class FeedVideoCardsPatch {
             || FeedViewCountPatch.ENABLED
             || Settings.FEED_WATCH_LATER_BUTTON.get()
             || Settings.FEED_LONG_PRESS_MENU.get()
-            || FeedVideoActionsPatch.QUEUE_BUTTON_ENABLED);
+            || FeedVideoActionsPatch.QUEUE_BUTTON_ENABLED
+            // The glass is not drawn on a card that plays its video in the feed.
+            || GlassThumbnailBadgesPatch.ENABLED);
 
     /**
      * A card must be as wide as a card of a grid of up to three columns, such as the feed in landscape.
@@ -918,7 +922,7 @@ public final class FeedVideoCardsPatch {
                 && BADGE_PATTERN.matcher(text).matches();
     }
 
-    private static boolean isDurationText(String text) {
+    public static boolean isDurationText(String text) {
         final int length = text.length();
         if (length == 0 || length > MAX_DURATION_TEXT_LENGTH) {
             return false;
@@ -1526,6 +1530,7 @@ public final class FeedVideoCardsPatch {
                 if (!root.isAttachedToWindow() || root.getParent() instanceof ComponentHost) {
                     continue;
                 }
+                GlassThumbnailBadgesPatch.onRootLaidOut(root);
                 if (!VIDEO_CARDS) {
                     // Only the post features are on, which do not use the video of the card.
                     PostImageDownloadPatch.onRootLaidOut(root);

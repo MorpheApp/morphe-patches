@@ -1747,6 +1747,7 @@ public final class FeedViewCountPatch {
         private final float[] radii = new float[8];
         private final RectF rect = new RectF();
         private final Rect visibleRect = new Rect();
+        private final GlassThumbnailBadgesPatch.Glass glass = new GlassThumbnailBadgesPatch.Glass();
         private final float density;
         private final float maxTextSize;
         private final WeakReference<View> hostRef;
@@ -1905,7 +1906,7 @@ public final class FeedViewCountPatch {
 
         @Override
         public void draw(@NonNull Canvas canvas) {
-            if (!confirmed) {
+            if (!confirmed || GlassThumbnailBadgesPatch.isDrawingCopy()) {
                 return;
             }
             View host = hostRef.get();
@@ -1914,24 +1915,22 @@ public final class FeedViewCountPatch {
             iconPaint.setAlpha(alpha);
 
             Rect bounds = getBounds();
-            // A pill, as the duration badge.
-            final float radius = bounds.height() / 2f;
+            // A pill as the duration badge, or less round with the glass.
+            final float radius = GlassThumbnailBadgesPatch.getCornerRadius(bounds.height());
+            // The like count badge continues the badge on the joined side.
+            final boolean rtl = joined && host != null && isRtl(host);
+            final float left = joined && rtl ? 0 : radius;
+            final float right = joined && !rtl ? 0 : radius;
+            // Top left, top right, bottom right and bottom left corners.
+            radii[0] = radii[1] = left;
+            radii[2] = radii[3] = right;
+            radii[4] = radii[5] = right;
+            radii[6] = radii[7] = left;
             rect.set(bounds);
-            if (joined) {
-                // The like count badge continues the badge on the joined side.
-                final boolean joinedAtLeft = host != null && isRtl(host);
-                final float left = joinedAtLeft ? 0 : radius;
-                final float right = joinedAtLeft ? radius : 0;
-                // Top left, top right, bottom right and bottom left corners.
-                radii[0] = radii[1] = left;
-                radii[2] = radii[3] = right;
-                radii[4] = radii[5] = right;
-                radii[6] = radii[7] = left;
+            if (host == null || !glass.draw(canvas, host, rect, radii, 0, 0, alpha)) {
                 backgroundPath.reset();
                 backgroundPath.addRoundRect(rect, radii, Path.Direction.CW);
                 canvas.drawPath(backgroundPath, backgroundPaint);
-            } else {
-                canvas.drawRoundRect(rect, radius, radius, backgroundPaint);
             }
 
             final float centerY = bounds.exactCenterY();

@@ -1185,6 +1185,10 @@ Changes include:
     <string name="morphe_feed_view_count_title">Show view count on thumbnails</string>
     <string name="morphe_feed_view_count_summary">The view count of feed videos is shown at the bottom left of their thumbnails instead of below the title. Some videos, such as in shelves, may not show a view count</string>
 
+    <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+    <string name="morphe_feed_glass_badges_title">Glass thumbnail badges</string>
+    <string name="morphe_feed_glass_badges_summary">The badges on the thumbnails of feed videos, such as the duration, the view count, the like count and the Watch later button, are drawn as frosted glass. Requires Android 12 or later</string>
+
     <!-- layout.flyout.addToQueuePatch -->
     <string name="morphe_local_queue_empty">Nothing queued</string>
     <string name="morphe_local_queue_empty_hint">Use Play next in queue on any video</string>
