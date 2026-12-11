@@ -18,6 +18,7 @@ import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.findInstructionIndicesReversedOrThrow
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.registersUsed
+import app.morphe.patches.music.interaction.downloads.MusicMenuBottomSheetItemsFingerprint
 import app.morphe.patches.music.misc.androidauto.GridRendererItemsFingerprint
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
@@ -93,7 +94,9 @@ val playlistTagsPatch = patch(
 
         // region Flyout menu: add a 'Tags' row to the menu of a playlist.
 
-        val menuField = MenuBottomSheetItemsFingerprint.instructionMatches.first().fieldReference
+        // The shared fingerprint also resolves after another patch has inserted menu rows.
+        MusicMenuBottomSheetItemsFingerprint.clearMatch()
+        val menuField = MusicMenuBottomSheetItemsFingerprint.instructionMatches.first().fieldReference
 
         MenuBottomSheetOnStartFingerprint.let {
             it.method.apply {

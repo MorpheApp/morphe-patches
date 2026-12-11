@@ -46,15 +46,12 @@ internal fun installAudioVideoSwitchQueue(queue: AudioVideoQueueAbi) {
         queue.storage.currentIndex,
         receiverField = queue.storage.field,
     )
+    val snapshot = installQueueSnapshotBridge(queue.storage)
     manager.addPatchInterface(
-        ACCESS,
-        "patch_atvItems",
-        """
+        ACCESS, "patch_atvItems", """
             iget-object v0, p0, ${queue.storage.field}
             const/4 v1, 0x0
-            ${invokeKind(queue.storage.items)} {v0, v1}, ${queue.storage.items}
-            move-result-object v0
-            invoke-interface {v0}, Ljava/util/List;->toArray()[Ljava/lang/Object;
+            invoke-virtual { v0, v1 }, $snapshot
             move-result-object v0
             return-object v0
         """

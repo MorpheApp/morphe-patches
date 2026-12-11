@@ -75,9 +75,9 @@ final class AndroidAutoBrowseResponseParser {
     private static final int CARD_SHELF_CONTENT = 1;
     private static final int CARD_SHELF_ITEMS = 3;
     private static final int CARD_SHELF_HEADER = 5;
-    private static final int ROW_SHELF = 405_953_475;
+    static final int ROW_SHELF = 405_953_475;
     private static final int ROW_SHELF_HEADER = 5;
-    private static final int ROW_SHELF_ITEMS = 6;
+    static final int ROW_SHELF_ITEMS = 6;
     private static final int SHELF_HEADER_TITLE = 1;
     private static final int SHELF_HEADER_TAP = 5;
 

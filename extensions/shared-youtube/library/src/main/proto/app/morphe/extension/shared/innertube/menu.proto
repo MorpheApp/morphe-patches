@@ -44,6 +44,7 @@ message MenuNavigationItemRenderer {
     optional int32 morpheVideoQualityResolution = 536870906;
     // Not a field of the app. Marks the Smart downloads pin item added by Morphe, with the video it pins.
     optional string morpheSmartDownloadsPinVideoId = 536870905;
+    optional string morpheReplacementToken = 536870880;
 }
 
 message MenuText {

@@ -7,6 +7,7 @@
 
 package app.morphe.patches.music.interaction.jam
 
+import app.morphe.patches.music.misc.audiovideoswitch.installQueueSnapshotBridge
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addMethod
@@ -86,14 +87,13 @@ private fun installQueueAccess(queue: JamQueueAbi) {
 }
 
 private fun installQueueSnapshots(manager: MutableClass, queue: JamQueueAbi) {
+    val snapshot = installQueueSnapshotBridge(queue.storage)
     manager.addPatchInterface(
         ACCESS,
         "patch_jamLaneItems",
         """
             iget-object v0, p0, ${queue.storage.field}
-            ${invokeKind(queue.storage.items)} {v0, p1}, ${queue.storage.items}
-            move-result-object v0
-            invoke-interface {v0}, Ljava/util/List;->toArray()[Ljava/lang/Object;
+            invoke-virtual {v0, p1}, $snapshot
             move-result-object v0
             return-object v0
         """
