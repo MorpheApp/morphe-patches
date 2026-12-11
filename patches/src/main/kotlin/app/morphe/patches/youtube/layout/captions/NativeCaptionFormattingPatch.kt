@@ -32,6 +32,7 @@ import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_46_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
+import app.morphe.util.findInstructionIndicesReversed
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.indexOfFirstInstructionReversedOrThrow
 import app.morphe.util.insertLiteralOverride
@@ -108,6 +109,7 @@ internal val nativeCaptionFormattingPatch = patch {
 
 /** Strict installation: unresolved native contracts propagate as patch failures. */
 internal fun installNativeCaptionFormatting() {
+    hookIndependentCaptionDefaults()
     val settingsField = CaptionCueToStringFingerprint.instructionMatches[4].fieldReference
     val cueType = settingsField.definingClass
 
@@ -174,12 +176,16 @@ internal fun installNativeCaptionFormatting() {
     hookPublisherPen()
 
     // Rows rebind during measurement using the current presentation and native edge type.
-    val edgeTypeField = CaptionRowEdgeTypeFingerprint.instructionMatches.first().fieldReference
+    val edgeRead = CaptionRowEdgeTypeFingerprint.instructionMatches.first()
+    val edgeRegister = edgeRead.getInstruction<TwoRegisterInstruction>().registerA
+    CaptionRowEdgeTypeFingerprint.method.addInstructions(edgeRead.index + 1, """
+        invoke-static { p0, v$edgeRegister }, $EXTENSION_CLASS->resolveNativeRowEdge(Landroid/view/View;I)I
+        move-result v$edgeRegister
+    """)
     CaptionRowSetTextFingerprint.method.addInstructions(
         0,
         """
-            iget v0, p0, $edgeTypeField
-            invoke-static { p0, p1, v0 }, $EXTENSION_CLASS->prepareRowText(Landroid/view/View;Ljava/lang/CharSequence;I)Ljava/lang/CharSequence;
+            invoke-static { p0, p1 }, $EXTENSION_CLASS->prepareRowText(Landroid/view/View;Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
             move-result-object p1
         """
     )
@@ -252,7 +258,7 @@ internal fun installNativeCaptionFormatting() {
             """
                 iget v0, p0, $alternateUserColorField
                 iget-object v1, p0, $alternateCueField
-                invoke-static { p0, v0, v1 }, $EXTENSION_CLASS->resolveAlternateLineBackground(Landroid/view/View;ILjava/lang/Object;)I
+                invoke-static { v0, v1 }, $EXTENSION_CLASS->resolveAlternateLineBackground(ILjava/lang/Object;)I
                 move-result v0
                 return v0
             """
@@ -316,6 +322,84 @@ internal fun installNativeCaptionFormatting() {
     hookAlternatePublisherPlacement(cueType, settingsField)
 
     setExtensionIsPatchIncluded(EXTENSION_APPEARANCE_STYLE_CLASS)
+}
+
+private const val CAPTION_BASE_STYLE_CLASS = "Lapp/morphe/extension/youtube/patches/captions/CaptionBaseStyle;"
+private const val PLATFORM_CAPTION_STYLE = "Landroid/view/accessibility/CaptioningManager\$CaptionStyle;"
+
+/**
+ * Replaces every read of the Android caption preferences with fixed app defaults, so the Morphe
+ * appearance settings are the only user styling. Covers the initial style and style-change callbacks.
+ */
+private fun hookIndependentCaptionDefaults() {
+    val styleFields = setOf("foregroundColor", "backgroundColor", "windowColor", "edgeType", "edgeColor")
+    val adapters = Fingerprint(
+        name = "<init>",
+        filters = listOf(fieldAccess(smali = "$PLATFORM_CAPTION_STYLE->foregroundColor:I")),
+    ).matchAll().filter { match ->
+        match.method.parameterTypes.any { it.toString() == PLATFORM_CAPTION_STYLE }
+    }
+    check(adapters.isNotEmpty()) { "Native caption style adapter not found" }
+
+    adapters.forEach { match ->
+        match.method.apply {
+            styleFields.forEach { field ->
+                findInstructionIndicesReversedOrThrow(
+                    fieldAccess(definingClass = PLATFORM_CAPTION_STYLE, name = field, opcode = Opcode.IGET)
+                ).forEach { index ->
+                    val register = getInstruction<TwoRegisterInstruction>(index).registerA
+                    replaceInstruction(index, "invoke-static {}, $CAPTION_BASE_STYLE_CLASS->$field()I")
+                    addInstruction(index + 1, "move-result v$register")
+                }
+            }
+            replaceCalls(
+                "$PLATFORM_CAPTION_STYLE->hasBackgroundColor()Z",
+                "hasBackgroundColor()Z",
+            )
+        }
+    }
+
+    replaceNativeCaptionCalls(
+        "$PLATFORM_CAPTION_STYLE->getTypeface()Landroid/graphics/Typeface;",
+        "typeface()Landroid/graphics/Typeface;",
+    )
+    replaceNativeCaptionCalls(
+        "Landroid/view/accessibility/CaptioningManager;->getFontScale()F",
+        "fontScale()F",
+    )
+
+    // A system font-scale change must not bring back the Android scale.
+    Fingerprint(
+        name = "onFontScaleChanged",
+        parameters = listOf("F"),
+        superclass = "Landroid/view/accessibility/CaptioningManager\$CaptioningChangeListener;",
+    ).matchAll().forEach { match ->
+        match.method.addInstructions(
+            0,
+            """
+                invoke-static {}, $CAPTION_BASE_STYLE_CLASS->fontScale()F
+                move-result p1
+            """
+        )
+    }
+}
+
+/** Replaces every call to [platformCall] in app code with the [CAPTION_BASE_STYLE_CLASS] default. */
+private fun replaceNativeCaptionCalls(platformCall: String, baseMethod: String) {
+    val callers = Fingerprint(filters = listOf(methodCall(smali = platformCall))).matchAll()
+        .filterNot { it.classDef.type.startsWith("Lapp/morphe/") }
+    check(callers.isNotEmpty()) { "No native caller of $platformCall" }
+    callers.forEach { it.method.replaceCalls(platformCall, baseMethod) }
+}
+
+/**
+ * Replaces every call to [platformCall] in this method, since a method can read the same preference
+ * more than once. The default takes no arguments and returns the same type as the platform call.
+ */
+private fun MutableMethod.replaceCalls(platformCall: String, baseMethod: String) {
+    findInstructionIndicesReversed(methodCall(smali = platformCall)).forEach { index ->
+        replaceInstruction(index, "invoke-static {}, $CAPTION_BASE_STYLE_CLASS->$baseMethod")
+    }
 }
 
 private fun hookWindowRowPlacementComparison(settingsField: FieldReference) {

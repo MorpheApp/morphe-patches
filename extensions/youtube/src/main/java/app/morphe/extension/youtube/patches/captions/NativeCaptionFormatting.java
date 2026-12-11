@@ -8,11 +8,6 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
-import static app.morphe.extension.youtube.patches.captions.CaptionAppearanceStyle.declaredCaptionStyle;
-import static app.morphe.extension.youtube.patches.captions.CaptionAppearanceStyle.hasUserBackgroundPreference;
-import static app.morphe.extension.youtube.patches.captions.CaptionAppearanceStyle.hasUserEdgePreference;
-import static app.morphe.extension.youtube.patches.captions.CaptionAppearanceStyle.hasUserFontPreference;
-
 import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -39,7 +34,6 @@ import android.text.style.UnderlineSpan;
 import android.text.style.UpdateAppearance;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.accessibility.CaptioningManager;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -200,11 +194,10 @@ public final class NativeCaptionFormatting {
         return opacity == null ? userColor : (userColor & 0xFFFFFF) | (opacity << 24);
     }
 
-    public static int resolveAlternateLineBackground(View view, int userColor, @Nullable Object cue) {
+    public static int resolveAlternateLineBackground(int userColor, @Nullable Object cue) {
         int nativeColor = resolveLineBackground(userColor, cue);
         CaptionAppearanceStyle appearance = CaptionAppearanceStyle.forCue(cue);
         if (!appearance.overridesColor(Field.LINE_COLOR, Field.LINE_OPACITY)) return nativeColor;
-        if (hasUserBackgroundPreference(view.getContext(), true)) return userColor;
         // The shared row draw hook paints per-run backgrounds for this cue.
         return hasSegmentBackgrounds(cue) ? Color.TRANSPARENT : appearance.lineColor(nativeColor);
     }
@@ -638,13 +631,12 @@ public final class NativeCaptionFormatting {
         boolean styled = hasSegmentBackgrounds(text);
         boolean segmented = styled || hasSegmentBackgrounds(window.patch_getStyledCue());
         CaptionAppearanceStyle appearance = CaptionAppearanceStyle.forCue(window.patch_getStyledCue());
-        boolean override = appearance.overridesColor(Field.LINE_COLOR, Field.LINE_OPACITY)
-                && !hasUserBackgroundPreference(row.getContext(), true);
+        boolean override = appearance.overridesColor(Field.LINE_COLOR, Field.LINE_OPACITY);
         if (!segmented && (!override || window instanceof AlternateWindow)) return paint.getAlpha();
 
         int userColor = window.patch_getUserLineColor();
         int original = paint.getColor();
-        if (!styled || hasUserBackgroundPreference(row.getContext(), true)) {
+        if (!styled) {
             int base = segmented ? userColor : original;
             drawRowBackground(canvas, rowPath, paint, override ? appearance.lineColor(base) : base);
         } else {
@@ -995,20 +987,28 @@ public final class NativeCaptionFormatting {
         }
     }
 
-    public static CharSequence prepareRowText(View row, CharSequence text, int userEdge) {
+    /** The native edge pass must not draw a second outline over an explicit Morphe edge. */
+    public static int resolveNativeRowEdge(View row, int nativeEdge) {
         Object cue = row.getParent() instanceof Window window ? window.patch_getStyledCue() : null;
-        CaptionAppearanceStyle appearance = PublisherCaptionPolicy.protectsText(text)
-                ? CaptionAppearanceStyle.DEFAULT : CaptionAppearanceStyle.forCue(cue,
-                    BilingualCaptionAppearance.independent() ? StableCaptionBlocks.frameOf(text) : null);
+        return resolveNativeRowEdge(nativeEdge, CaptionAppearanceStyle.forCue(cue), PublisherCaptionPolicy.protects(cue));
+    }
+
+    static int resolveNativeRowEdge(int nativeEdge, CaptionAppearanceStyle appearance, boolean publisher) {
+        return appearance.hasShadowOverride() || publisher ? 0 : nativeEdge;
+    }
+
+    public static CharSequence prepareRowText(View row, CharSequence text) {
+        Object cue = row.getParent() instanceof Window window ? window.patch_getStyledCue() : null;
+        boolean protectedPublisher = PublisherCaptionPolicy.protectsText(text) || PublisherCaptionPolicy.protects(cue);
+        CaptionAppearanceStyle appearance = CaptionAppearanceStyle.forCue(cue,
+                BilingualCaptionAppearance.independent() ? StableCaptionBlocks.frameOf(text) : null, protectedPublisher);
         boolean overridesFont = appearance.hasFontOverride();
-        appearance = appearance.accessible(row.getContext());
-        if (appearance.hasOutline() && (userEdge != 0
-                || (text instanceof Spanned spans && !CaptionAppearanceStyle.canDrawOutline(spans)))) {
+        if (appearance.hasOutline() && text instanceof Spanned spans && !CaptionAppearanceStyle.canDrawOutline(spans)) {
             appearance = appearance.with(Field.SHADOW, -1);
         }
         if (text instanceof Spanned styled
                 && styled.nextSpanTransition(-1, text.length(), AuthorFont.class) < text.length()
-                && (overridesFont || hasUserFontPreference(row.getContext()))) {
+                && overridesFont) {
             // Explicit sans-serif is indistinguishable from the default native Typeface.
             // Remove only publisher font spans, before Ruby/directional layout consumes them.
             SpannableString adjusted = new SpannableString(text);
@@ -1022,38 +1022,24 @@ public final class NativeCaptionFormatting {
                     ? styled.getSpans(0, text.length(), RichOutline.class) : null;
             boolean hasRichOutlines = richOutlines != null;
             LegacyEffect[] effects = styled.getSpans(0, text.length(), LegacyEffect.class);
-            boolean hasAuthorEdge = styled.nextSpanTransition(-1, text.length(), AuthorEdge.class) < text.length();
             boolean hasSoftShadow = styled.nextSpanTransition(-1, text.length(), RichSoftShadow.class) < text.length();
-            boolean systemEdge = (hasRichOutlines || effects.length != 0 || hasAuthorEdge || hasSoftShadow)
-                    && (userEdge != 0 || hasUserEdgePreference(row.getContext()));
-            CaptioningManager.CaptionStyle system = null;
-            if (hasRichOutlines
-                    || styled.nextSpanTransition(-1, text.length(), ForegroundColorSpan.class) < text.length()) {
-                system = declaredCaptionStyle(row.getContext(), "accessibility_captioning_foreground_color");
-                if (system != null && system.hasForegroundColor()) {
-                    text = CaptionForegroundStyle.apply(text, system.foregroundColor);
-                }
-            }
             boolean overrideEdge = appearance.get(Field.SHADOW) >= 0;
             if (hasRichOutlines) {
-                text = applyRichOutlines((Spanned) text, richOutlines, appearance,
-                        system != null && system.hasForegroundColor() ? system.foregroundColor : null,
-                        overrideEdge || systemEdge);
+                text = applyRichOutlines((Spanned) text, richOutlines, appearance, overrideEdge);
             }
-            if (overrideEdge || systemEdge || (effects.length != 0 && appearance.changesText())) {
+            if (overrideEdge || (effects.length != 0 && appearance.changesText())) {
                 SpannableString adjusted = new SpannableString(text);
                 for (LegacyEffect effect : effects) {
-                    if (overrideEdge || systemEdge || effect instanceof LegacyOutline || effect instanceof DeferredLegacyOutline) adjusted.removeSpan(effect);
+                    if (overrideEdge || effect instanceof LegacyOutline || effect instanceof DeferredLegacyOutline) adjusted.removeSpan(effect);
                 }
-                if (overrideEdge || systemEdge) {
+                if (overrideEdge) {
                     for (AuthorEdge edge : adjusted.getSpans(0, text.length(), AuthorEdge.class)) {
                         adjusted.removeSpan(edge);
                     }
                 }
                 text = adjusted;
             }
-            if (hasSoftShadow) text = suppressRichSoftShadows((Spanned) text,
-                    overrideEdge || (systemEdge && userEdge == 0));
+            if (hasSoftShadow) text = suppressRichSoftShadows((Spanned) text, overrideEdge);
         }
         text = appearance.applyText(NativeCaptionRuby.layoutText(preserveMonospacePadding(text), appearance));
         return NativeCaptionDirection.withViewportLimit(row, text);
@@ -1072,13 +1058,12 @@ public final class NativeCaptionFormatting {
     }
 
     private static CharSequence applyRichOutlines(Spanned text, RichOutline[] outlines,
-                                                   CaptionAppearanceStyle appearance, @Nullable Integer android,
-                                                   boolean removeEdge) {
+                                                   CaptionAppearanceStyle appearance, boolean removeEdge) {
         SpannableString result = null;
         for (RichOutline outline : outlines) {
             Integer original = outline.patch_getOutlineForeground();
             int edge = outline.patch_getOutlineColor();
-            Integer foreground = resolveOutlineForeground(original, android, appearance);
+            Integer foreground = resolveOutlineForeground(original, appearance);
             int edgeColor = foreground != null && Color.alpha(foreground) == 0 ? 0 : edge;
             if (!removeEdge && Objects.equals(original, foreground) && edgeColor == edge) continue;
             CharacterStyle replacement = removeEdge
@@ -1094,12 +1079,9 @@ public final class NativeCaptionFormatting {
     }
 
     @Nullable
-    static Integer resolveOutlineForeground(@Nullable Integer authored, @Nullable Integer android,
-                                            CaptionAppearanceStyle appearance) {
-        if (authored == null) return null;
-        if (android != null) return CaptionForegroundStyle.resolve(authored, android);
-        if (Color.alpha(authored) == 0) return authored;
-        return appearance.color(authored, Field.TEXT_COLOR, Field.TEXT_OPACITY);
+    static Integer resolveOutlineForeground(@Nullable Integer authored, CaptionAppearanceStyle appearance) {
+        if (authored == null || (authored >>> 24) == 0) return authored;
+        return appearance.foregroundColor(authored);
     }
 
     static SpannableString markedText(CharSequence text, Object... markers) {
@@ -1124,12 +1106,9 @@ public final class NativeCaptionFormatting {
         window.patch_setUserWindowColor(userColor);
         WindowStyle style = windowStyle(style(window.patch_getStyledCue()));
         CaptionAppearanceStyle appearance = CaptionAppearanceStyle.forCue(window.patch_getStyledCue());
-        boolean override = appearance.overridesColor(Field.WINDOW_COLOR, Field.WINDOW_OPACITY)
-                && !hasUserBackgroundPreference(view.getContext(), false);
+        boolean override = appearance.overridesColor(Field.WINDOW_COLOR, Field.WINDOW_OPACITY);
         if (!override && (style == null || !style.paintsWindow())) return false;
-        boolean userFill = style != null && (style.fillColor != null || style.fillOpacity != null)
-                && hasUserBackgroundPreference(view.getContext(), false);
-        int fill = style == null ? userColor : resolveWindowFill(style, userColor, userFill);
+        int fill = style == null ? userColor : resolveWindowFill(style, userColor);
         if (override) fill = appearance.windowColor(fill);
         int border = style != null && style.border == 1 ? 0xFF000000 | (style.borderColor == null ? 0xFFFFFF : style.borderColor) : 0;
         if (!override && Color.alpha(fill) == 0 && border == 0 && userColor == 0) return false;
@@ -1143,9 +1122,9 @@ public final class NativeCaptionFormatting {
         return true;
     }
 
-    static int resolveWindowFill(WindowStyle style, int userColor, boolean userFill) {
-        if (userFill) return userColor;
-        int rgb = style.fillColor == null ? userColor & 0xFFFFFF : style.fillColor;
+    static int resolveWindowFill(WindowStyle style, int userColor) {
+        // An opacity-only publisher window must not reveal the RGB of a transparent user window.
+        int rgb = style.fillColor == null ? CaptionAppearanceStyle.visibleRgb(userColor) : style.fillColor;
         int alpha = style.fillOpacity != null ? style.fillOpacity
                 : style.fillColor == null ? userColor >>> 24 : 255;
         return rgb | (alpha << 24);
