@@ -65,7 +65,7 @@ import app.morphe.extension.youtube.shared.PlayerType;
  * <p>
  * Feed pages (home, subscriptions) take the color of the thumbnails near the top of the screen,
  * and follow them when the page is scrolled. Channel pages take it from the banner and avatar.
- * The search pages and the 'You' tab glow with the colors of the feed.
+ * The search pages, the 'You' tab and the notifications glow with the colors of the feed.
  * YouTube's own glow of a page, such as the one of the 'You' tab with the color of the avatar,
  * is hidden, so all pages glow alike.
  * The glow is the background of the whole page with all its tabs, and the page colored
@@ -78,7 +78,7 @@ public final class PageAmbientColors {
 
     private enum Page {
         NONE, FEED, CHANNEL,
-        /** The search pages and the 'You' tab, which glow with the colors of the feed. */
+        /** The search pages, the 'You' tab and the notifications, which glow with the colors of the feed. */
         FEED_COLORED
     }
 
@@ -88,8 +88,10 @@ public final class PageAmbientColors {
     private static final String[] FEED_BROWSE_IDS = {
             "FEwhat_to_watch", "FEsubscriptions", "FEtrending", "FEexplore"
     };
-    /** The 'You' tab. */
-    private static final String LIBRARY_BROWSE_ID = "FElibrary";
+    /** The 'You' tab, the notifications tab and the notifications opened from the top bar. */
+    private static final String[] FEED_COLORED_BROWSE_IDS = {
+            "FElibrary", "FEactivity", "FEnotifications_inbox"
+    };
     private static final int CHANNEL_ID_LENGTH = 24;
 
     /** Images load after the page, so the first color is taken again a few times. */
@@ -493,7 +495,9 @@ public final class PageAmbientColors {
             if (id.equals(browseId)) return Page.FEED;
         }
         if (browseId.length() == CHANNEL_ID_LENGTH && browseId.startsWith("UC")) return Page.CHANNEL;
-        if (browseId.equals(LIBRARY_BROWSE_ID)) return Page.FEED_COLORED;
+        for (String id : FEED_COLORED_BROWSE_IDS) {
+            if (id.equals(browseId)) return Page.FEED_COLORED;
+        }
         return Page.NONE;
     }
 
