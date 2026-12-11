@@ -858,6 +858,10 @@ public final class AskMusicStudioDialog {
         addUserBubble(userMessage, previewBmp);
         chatHistory.add(new GeminiPlaylistClient.ChatTurn("user", userMessage, imageBase64));
         persistedTurns.add(new AskMusicMemoryManager.SavedTurn("user", userMessage, "", null, null, null));
+        executeChatTurn(apiKey);
+    }
+
+    private void executeChatTurn(String apiKey) {
         showTypingIndicator();
         isBusy = true;
 
@@ -900,11 +904,22 @@ public final class AskMusicStudioDialog {
                 mainHandler.post(() -> {
                     if (!dialog.isShowing()) return;
                     removeTypingIndicator();
-                    addErrorBubble(ex.getMessage() == null ? "Failed to reach AI provider." : ex.getMessage());
+                    addErrorBubble(cleanErrorMessage(ex.getMessage()), apiKey);
                     isBusy = false;
                 });
             }
         });
+    }
+
+    private static String cleanErrorMessage(@Nullable String raw) {
+        if (raw == null || raw.trim().isEmpty()) return "Could not reach AI provider.";
+        if (raw.contains("(503)") || raw.contains("UNAVAILABLE")) {
+            return "Provider servers are currently busy (503). Tap Retry in a moment.";
+        }
+        if (raw.contains("(429)") || raw.contains("RESOURCE_EXHAUSTED")) {
+            return "Rate limit reached (429). Wait a few seconds and tap Retry.";
+        }
+        return raw.length() > 160 ? raw.substring(0, 160) + "..." : raw;
     }
 
     private void addUserBubble(String text, @Nullable Bitmap previewBmp) {
@@ -1108,17 +1123,41 @@ public final class AskMusicStudioDialog {
         typingLabel = null;
     }
 
-    private void addErrorBubble(String error) {
+    private void addErrorBubble(String error, String apiKey) {
+        LinearLayout card = new LinearLayout(context);
+        card.setOrientation(LinearLayout.HORIZONTAL);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setPadding(dp(14), dp(11), dp(12), dp(11));
+        card.setBackground(roundedBg("#1B121D", 14, "#9D174D"));
+
         TextView tv = new TextView(context);
-        tv.setText("Error: " + error);
-        tv.setTextColor(Color.parseColor("#FCA5A5"));
-        tv.setTextSize(13);
-        tv.setPadding(dp(12), dp(10), dp(12), dp(10));
-        tv.setBackground(roundedBg("#2A1215", 12, "#7F1D1D"));
+        tv.setText(error);
+        tv.setTextColor(Color.parseColor("#FECDD3"));
+        tv.setTextSize(12.5f);
+        card.addView(tv, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        TextView retryBtn = new TextView(context);
+        retryBtn.setText("Retry");
+        retryBtn.setTextColor(Color.WHITE);
+        retryBtn.setTextSize(12);
+        retryBtn.setTypeface(Typeface.DEFAULT_BOLD);
+        retryBtn.setPadding(dp(14), dp(7), dp(14), dp(7));
+        retryBtn.setBackground(roundedBg("#7C3AED", 14, "#EC4899"));
+        retryBtn.setOnClickListener(v -> {
+            if (isBusy) return;
+            hapticTap(v);
+            chatContainer.removeView(card);
+            executeChatTurn(apiKey);
+        });
+        LinearLayout.LayoutParams rbLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        rbLp.leftMargin = dp(10);
+        card.addView(retryBtn, rbLp);
+
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.bottomMargin = dp(12);
-        chatContainer.addView(tv, lp);
+        chatContainer.addView(card, lp);
         scrollToBottom();
     }
 
