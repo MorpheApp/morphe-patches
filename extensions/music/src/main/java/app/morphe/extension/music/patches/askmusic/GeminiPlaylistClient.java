@@ -35,8 +35,8 @@ public final class GeminiPlaylistClient {
     public static final String DEFAULT_MODEL = "gemini-3.5-flash-lite";
     private static final String GEMINI_ENDPOINT_TEMPLATE =
             "https://generativelanguage.googleapis.com/v1beta/models/%s:generateContent";
-    private static final int TIMEOUT_MS = 35_000;
-    private static final int MAX_CONTEXT_TURNS = 10;
+    private static final int CONNECT_TIMEOUT_MS = 20_000;
+    private static final int MAX_CONTEXT_TURNS = 8;
 
     private static volatile boolean searchGroundingBlockedOnFreeTier = false;
 
@@ -69,11 +69,22 @@ public final class GeminiPlaylistClient {
         }
     }
 
+    public static final class ClarifyQuestion {
+        public final String question;
+        public final List<String> options;
+
+        public ClarifyQuestion(String question, List<String> options) {
+            this.question = question;
+            this.options = options;
+        }
+    }
+
     public static final class ChatReply {
         public final String assistantMessage;
         @Nullable public final PlaylistPlan playlistPlan;
         @Nullable public final PlaylistPlan.TrackSuggestion singleTrack;
         @Nullable public final AskMorpheLyricsBridge.LyricsCardData lyricsCard;
+        public final List<ClarifyQuestion> clarifyQuestions;
         public final String rawModelJson;
         public final String memoryToSave;
 
@@ -81,12 +92,14 @@ public final class GeminiPlaylistClient {
                          @Nullable PlaylistPlan playlistPlan,
                          @Nullable PlaylistPlan.TrackSuggestion singleTrack,
                          @Nullable AskMorpheLyricsBridge.LyricsCardData lyricsCard,
+                         List<ClarifyQuestion> clarifyQuestions,
                          String rawModelJson,
                          String memoryToSave) {
             this.assistantMessage = assistantMessage;
             this.playlistPlan = playlistPlan;
             this.singleTrack = singleTrack;
             this.lyricsCard = lyricsCard;
+            this.clarifyQuestions = clarifyQuestions == null ? Collections.emptyList() : clarifyQuestions;
             this.rawModelJson = rawModelJson;
             this.memoryToSave = memoryToSave == null ? "" : memoryToSave.trim();
         }
@@ -170,6 +183,15 @@ public final class GeminiPlaylistClient {
         return "low";
     }
 
+    private int getReadTimeoutMs() {
+        switch (thinkingEffort) {
+            case "medium": return 120_000;
+            case "high": return 180_000;
+            case "xhigh": return 240_000;
+            default: return 75_000;
+        }
+    }
+
     public ChatReply chat(String apiKey, List<ChatTurn> fullHistory, int defaultTrackCount, String personalMemoryBlock)
             throws IOException, JSONException {
 
@@ -180,7 +202,6 @@ public final class GeminiPlaylistClient {
             throw new IllegalArgumentException("Message cannot be empty.");
         }
 
-        // Sliding window to keep Token usage (TPM) compact
         int startWindow = Math.max(0, fullHistory.size() - MAX_CONTEXT_TURNS);
         List<ChatTurn> history = fullHistory.subList(startWindow, fullHistory.size());
 
@@ -196,24 +217,21 @@ public final class GeminiPlaylistClient {
         if ("user".equals(lastTurn.role)) {
             if (isGreeting(lastTurn.text)) {
                 String randomVibe = RANDOM_VIBE_SEEDS[new Random().nextInt(RANDOM_VIBE_SEEDS.length)];
-                hiddenGroundingContext = "Greeting random inspiration seed (pick a fresh song or mood around this, do not repeat clichés): "
-                        + randomVibe;
+                hiddenGroundingContext = "Random vibe seed: " + randomVibe;
             } else if (isLyricsOrMeaningRequest(lastTurn.text)) {
                 String[] songAndArtist = extractSongAndArtist(apiKey, history, lastTurn.text);
                 if (!songAndArtist[0].isEmpty()) {
                     groundedLyrics = AskMorpheLyricsBridge.fetchVerifiedLyrics(songAndArtist[0], songAndArtist[1]);
                 }
                 if (groundedLyrics != null) {
-                    String clippedLyrics = groundedLyrics.lyricsText.length() > 4000
-                            ? groundedLyrics.lyricsText.substring(0, 4000) + "\n..."
+                    String clippedLyrics = groundedLyrics.lyricsText.length() > 3200
+                            ? groundedLyrics.lyricsText.substring(0, 3200) + "\n..."
                             : groundedLyrics.lyricsText;
-                    hiddenGroundingContext = "Verified Lyrics from Morphe Provider (" + groundedLyrics.provider + ") "
-                            + "for '" + groundedLyrics.title + "' by " + groundedLyrics.artist + ":\n"
-                            + clippedLyrics;
+                    hiddenGroundingContext = "Verified Lyrics (" + groundedLyrics.provider + ") for '"
+                            + groundedLyrics.title + "' by " + groundedLyrics.artist + ":\n" + clippedLyrics;
                 } else {
-                    hiddenGroundingContext = "Morphe third-party lyrics providers did NOT find verified lyrics for '"
-                            + songAndArtist[0] + "'. Do NOT invent or fabricate song lyrics. "
-                            + "Politely inform the user that verified lyrics were not found on the enabled providers.";
+                    hiddenGroundingContext = "No verified lyrics found for '" + songAndArtist[0]
+                            + "'. Do NOT invent lyrics; say verified lyrics were not found.";
                 }
             } else if (shouldRunGrounding(lastTurn.text)) {
                 String searchQuery = resolveSearchQuerySmart(apiKey, history, lastTurn.text);
@@ -223,27 +241,20 @@ public final class GeminiPlaylistClient {
 
         String memorySection = (personalMemoryBlock == null || personalMemoryBlock.trim().isEmpty())
                 ? ""
-                : "\n[User Personal Memory — use naturally when helpful:\n"
-                + personalMemoryBlock.trim() + "\n]";
+                : "\nUser Memory (use ONLY for tastes/playlists, NEVER to guess unknown mystery songs): "
+                + personalMemoryBlock.trim();
 
-        String systemText = "You are 'Morphe Ask Music', a warm, perceptive, conversational AI music companion inside YouTube Music. "
-                + "Silent context -> Date: " + todayDate + ", Local time: " + timeContext + ". "
+        String systemText = "You are 'Morphe Ask Music', a perceptive music companion in YouTube Music. "
+                + "Context: " + todayDate + ", " + timeContext + ". "
+                + "NEVER use emojis anywhere. NEVER invent songs or lyrics."
                 + memorySection
-                + "\nCRITICAL ACCURACY RULE: NEVER invent, guess, or hallucinate song titles, artists, or lyrics. "
-                + "When asked about a specific movie, album, or soundtrack, ONLY include verified songs."
-                + "\nCONVERSATION & 3-WAY RESPONSE MODE RULES (Choose responseMode carefully):"
-                + "\n1. GREETING (e.g. 'Hi', 'Hello', 'හායි'): Set responseMode='chat' (tracks=[]). "
-                + "Introduce yourself warmly as 'Morphe Ask Music' (in the user's language) and offer one fresh, random music mood/song recommendation (inspired by the random seed if present) asking if they'd like to hear it or want something else."
-                + "\n2. NORMAL CHAT / Q&A / FACT-CHECK / TEXT-ONLY LIST: Set responseMode='chat' (tracks=[]). "
-                + "Answer questions directly (e.g. 'Did Umaria sing Manike Mage Hithe?'). Do NOT force a playlist card on Q&A! "
-                + "After 2+ chat turns, as you sense the user's mood, saved tastes, and local time, naturally suggest creating a tailored playlist or ask if they have a special song in mind "
-                + "(e.g. in Sinhala or English: 'This feels like a great moment for energetic Arijit Singh tracks—want me to build a playlist, or do you have a special song in mind?')."
-                + "\n3. SINGLE SONG REQUEST / DESCRIBE-TO-FIND: When the user asks for ONE specific song by name OR describes a song (by movie scene, lyrics, melody, or mood) to find/hear it, "
-                + "set responseMode='single_track', put ONLY that 1 matched song in tracks[], and ask naturally like 'Is this the one you were looking for?' (or 'මේක නේද ඔයා ඇහුවෙ?' in Sinhala)."
-                + "\n4. PLAYLIST MODE: ONLY set responseMode='playlist' (with " + safeCount + " curated songs unless a specific count/album is requested) when the user explicitly asks for a playlist/mix/multiple recommendations or confirms 'yes, make the playlist'."
-                + "\n5. LYRICS & MEANING MODE: When verified lyrics are in the context, keep responseMode='chat' (tracks=[]), put a brief 1-sentence intro in assistantMessage, "
-                + "put a rich explanation/story of the lyrics in lyricsMeaning (matching the user's language), and set showMeaningFirst=true if they asked for the meaning."
-                + "\n6. PERSONAL MEMORY: If the user states a taste, favorite artist/language, exclusion rule, or memorable note, summarize it in 1 short sentence in memoryToSave (otherwise empty string).";
+                + "\nModes (set responseMode):"
+                + "\n- 'chat': Greetings (introduce as Morphe Ask Music + 1 fresh random rec), Q&A/fact-checks, text-only lists, or when details are STILL too vague after questioning: reply warmly in user's language 'Sorry Bro, මට ඔයාගෙ සින්දුව හොයන්න details මදි.' (or English) and if they mentioned a mood, ask if they want a fresh recommendation in that same mood. After 2+ normal turns, naturally offer a mood/time-matched playlist or ask for a favorite song."
+                + "\n- 'clarify': When user describes an unknown song with broad clues ONLY (no lyrics/era/movie/artist/distinct detail), set tracks=[] and return 1-2 short multiple-choice questions in questions[] (each with 3-4 concise options, always ending with 'මතක නෑ' or 'Not sure'). NEVER bias guesses toward User Memory artists!"
+                + "\n- 'single_track': Only when user names a specific song or gives strong clues identifying 1 exact song; put that 1 song in tracks[] and ask naturally if it's the one."
+                + "\n- 'playlist': Only when user asks for a playlist/mix/multiple songs or confirms yes (" + safeCount + " tracks default)."
+                + "\n- Lyrics: When verified lyrics are provided, set responseMode='chat', brief intro in assistantMessage, rich meaning in lyricsMeaning (user's language), showMeaningFirst=true if meaning requested."
+                + "\n- Memory: Put 1 short new taste/fact to remember in memoryToSave, else empty.";
 
         String jsonText = "openai".equals(providerMode)
                 ? callOpenAiCompatible(apiKey, systemText, history, hiddenGroundingContext)
@@ -260,9 +271,31 @@ public final class GeminiPlaylistClient {
             responseMode = parsed.optBoolean("hasPlaylist", false) ? "playlist" : "chat";
         }
 
+        List<ClarifyQuestion> clarifyQuestions = new ArrayList<>();
+        JSONArray qArr = parsed.optJSONArray("questions");
+        if ("clarify".equals(responseMode) && qArr != null) {
+            for (int i = 0; i < Math.min(3, qArr.length()); i++) {
+                JSONObject qo = qArr.optJSONObject(i);
+                if (qo == null) continue;
+                String qText = qo.optString("q", qo.optString("question", "")).trim();
+                JSONArray optsArr = qo.optJSONArray("opts");
+                if (optsArr == null) optsArr = qo.optJSONArray("options");
+                List<String> opts = new ArrayList<>();
+                if (optsArr != null) {
+                    for (int j = 0; j < Math.min(5, optsArr.length()); j++) {
+                        String opt = optsArr.optString(j, "").trim();
+                        if (!opt.isEmpty()) opts.add(opt);
+                    }
+                }
+                if (!qText.isEmpty() && !opts.isEmpty()) {
+                    clarifyQuestions.add(new ClarifyQuestion(qText, opts));
+                }
+            }
+        }
+
         JSONArray tracksArr = parsed.optJSONArray("tracks");
         List<PlaylistPlan.TrackSuggestion> parsedTracks = new ArrayList<>();
-        if (tracksArr != null) {
+        if (tracksArr != null && !"clarify".equals(responseMode)) {
             for (int i = 0; i < tracksArr.length(); i++) {
                 JSONObject item = tracksArr.optJSONObject(i);
                 if (item == null) continue;
@@ -307,7 +340,8 @@ public final class GeminiPlaylistClient {
             );
         }
 
-        return new ChatReply(assistantMessage, plan, singleTrack, finalLyricsCard, jsonText, memoryToSave);
+        return new ChatReply(assistantMessage, plan, singleTrack, finalLyricsCard,
+                clarifyQuestions, jsonText, memoryToSave);
     }
 
     private static String describeLocalTime(Date now) {
@@ -360,6 +394,9 @@ public final class GeminiPlaylistClient {
         return false;
     }
 
+    /**
+     * Compresses past JSON turns into short plain text so input tokens stay low & models never reject.
+     */
     private static String toPlainContextTurn(ChatTurn turn) {
         String text = turn.text == null ? "" : turn.text.trim();
         if (!"model".equals(turn.role) || !text.startsWith("{")) {
@@ -377,7 +414,7 @@ public final class GeminiPlaylistClient {
                     JSONObject t = tracks.optJSONObject(i);
                     if (t != null) {
                         if (i > 0) sb.append(", ");
-                        sb.append(t.optString("title", "")).append(" by ").append(t.optString("artist", ""));
+                        sb.append(t.optString("title", "")).append(" - ").append(t.optString("artist", ""));
                     }
                 }
                 sb.append("]");
@@ -390,9 +427,8 @@ public final class GeminiPlaylistClient {
 
     private String[] extractSongAndArtist(String apiKey, List<ChatTurn> history, String latestPrompt) {
         try {
-            String sys = "Identify the exact song title and artist name the user wants lyrics or meaning for "
-                    + "(resolving references like 'that song' or 'ඒකෙ' from earlier chat turns). "
-                    + "Respond ONLY with a valid JSON object: {\"title\": \"Song Title\", \"artist\": \"Artist Name\"}";
+            String sys = "Identify the song title and artist the user wants lyrics/meaning for. "
+                    + "Reply ONLY JSON: {\"title\": \"...\", \"artist\": \"...\"}";
 
             String raw;
             if ("openai".equals(providerMode)) {
@@ -436,13 +472,7 @@ public final class GeminiPlaylistClient {
                 JSONObject obj = new JSONObject(jsonSlice);
                 String t = obj.optString("title", "").trim();
                 String a = obj.optString("artist", "").trim();
-                if (!t.isEmpty()) {
-                    return new String[]{t, a};
-                }
-            }
-            if (raw.contains("|")) {
-                String[] parts = raw.split("\\|", 2);
-                return new String[]{parts[0].trim(), parts[1].trim()};
+                if (!t.isEmpty()) return new String[]{t, a};
             }
         } catch (Exception ignored) {
         }
@@ -454,8 +484,8 @@ public final class GeminiPlaylistClient {
         StringBuilder sb = new StringBuilder();
         for (String m : memories) sb.append("- ").append(m).append("\n");
 
-        String sys = "Summarize the user's music preferences and personal memory notes into 2-3 concise, clear sentences in plain text. Keep every important artist, language, genre, and exclusion rule.";
-        String usr = "Saved notes:\n" + sb;
+        String sys = "Summarize the user's music preferences into 2 concise sentences in plain text.";
+        String usr = "Notes:\n" + sb;
 
         if ("openai".equals(providerMode)) {
             JSONObject req = new JSONObject();
@@ -585,13 +615,12 @@ public final class GeminiPlaylistClient {
                         .put("data", turn.imageBase64)));
             }
 
-            String effectiveText = turn.text;
+            // Compress older model turns to save massive input tokens
+            String effectiveText = (i < history.size() - 1) ? toPlainContextTurn(turn) : turn.text;
             if (i == history.size() - 1 && !hiddenGroundingContext.isEmpty()) {
-                effectiveText = turn.text + "\n\n[Verified Live Context — use strictly and do NOT invent unverified tracks or lyrics:\n"
-                        + hiddenGroundingContext + "\n]";
+                effectiveText = turn.text + "\n\n[Live Context:\n" + hiddenGroundingContext + "\n]";
             }
             parts.put(new JSONObject().put("text", effectiveText));
-
             contents.put(new JSONObject().put("role", turn.role).put("parts", parts));
         }
 
@@ -636,11 +665,12 @@ public final class GeminiPlaylistClient {
     private String callOpenAiCompatible(String apiKey, String systemText, List<ChatTurn> history,
                                         String hiddenGroundingContext) throws IOException, JSONException {
         String jsonPrompt = systemText
-                + "\n\nRespond ONLY with a valid JSON object matching this exact schema:\n"
-                + "{\"assistantMessage\": string, \"memoryToSave\": string, \"lyricsMeaning\": string, "
-                + "\"showMeaningFirst\": boolean, \"responseMode\": \"chat\" | \"single_track\" | \"playlist\", "
-                + "\"playlistTitle\": string, \"playlistDescription\": string, \"accentColorHex\": string, "
-                + "\"tracks\": [{\"title\": string, \"artist\": string, \"searchQuery\": string, \"reason\": string}]}";
+                + "\n\nRespond ONLY with valid JSON: "
+                + "{\"assistantMessage\":string,\"memoryToSave\":string,\"lyricsMeaning\":string,"
+                + "\"showMeaningFirst\":boolean,\"responseMode\":\"chat\"|\"single_track\"|\"playlist\"|\"clarify\","
+                + "\"playlistTitle\":string,\"playlistDescription\":string,"
+                + "\"tracks\":[{\"title\":string,\"artist\":string,\"searchQuery\":string,\"reason\":string}],"
+                + "\"questions\":[{\"q\":string,\"opts\":[string]}]}";
 
         JSONArray messages = new JSONArray();
         messages.put(new JSONObject().put("role", "system").put("content", jsonPrompt));
@@ -648,10 +678,9 @@ public final class GeminiPlaylistClient {
         for (int i = 0; i < history.size(); i++) {
             ChatTurn turn = history.get(i);
             String role = "model".equals(turn.role) ? "assistant" : "user";
-            String effectiveText = turn.text;
+            String effectiveText = (i < history.size() - 1) ? toPlainContextTurn(turn) : turn.text;
             if (i == history.size() - 1 && !hiddenGroundingContext.isEmpty()) {
-                effectiveText = turn.text + "\n\n[Verified Live Context — use strictly and do NOT invent unverified tracks or lyrics:\n"
-                        + hiddenGroundingContext + "\n]";
+                effectiveText = turn.text + "\n\n[Live Context:\n" + hiddenGroundingContext + "\n]";
             }
 
             if ("user".equals(role) && turn.imageBase64 != null && !turn.imageBase64.isEmpty()) {
@@ -692,15 +721,12 @@ public final class GeminiPlaylistClient {
         }
     }
 
-    /**
-     * Quota-saver: skips extra AI query rewrite unless it's actually a pronoun follow-up or long prompt.
-     */
     private String resolveSearchQuerySmart(String apiKey, List<ChatTurn> history, String rawLatest) {
         if (history.size() <= 1 || (!hasFollowUpReference(rawLatest) && rawLatest.length() <= 60)) {
             return rawLatest;
         }
         try {
-            String sys = "Extract ONLY a concise 2-6 word music/movie/artist search query representing what the latest user message is asking about. Return plain words only.";
+            String sys = "Extract ONLY a concise 2-6 word music/movie/artist search query for the latest message. Plain words only.";
             if ("openai".equals(providerMode)) {
                 JSONArray msgs = new JSONArray().put(new JSONObject().put("role", "system").put("content", sys));
                 int start = Math.max(0, history.size() - 4);
@@ -738,9 +764,9 @@ public final class GeminiPlaylistClient {
         ExecutorService pool = Executors.newFixedThreadPool(3);
         try {
             Future<List<String>> itunesFuture = pool.submit(() ->
-                    YouTubeMusicResolver.searchITunesCatalog(searchQuery, 20));
+                    YouTubeMusicResolver.searchITunesCatalog(searchQuery, 10));
             Future<List<String>> ytmFuture = pool.submit(() ->
-                    YouTubeMusicResolver.searchLiveCandidates(searchQuery, 15));
+                    YouTubeMusicResolver.searchLiveCandidates(searchQuery, 10));
             Future<String> webFuture = pool.submit(() ->
                     ("gemini".equals(providerMode) && !searchGroundingBlockedOnFreeTier)
                             ? runGoogleSearchGrounding(apiKey, history, searchQuery, todayDate)
@@ -750,23 +776,22 @@ public final class GeminiPlaylistClient {
             try {
                 String web = webFuture.get();
                 if (web != null && !web.isEmpty()) {
-                    sb.append("Google Web Search verified facts:\n").append(web).append("\n\n");
+                    sb.append("Web:\n").append(web.length() > 700 ? web.substring(0, 700) : web).append("\n");
                 }
             } catch (Exception ignored) {}
 
             try {
                 List<String> itunes = itunesFuture.get();
                 if (itunes != null && !itunes.isEmpty()) {
-                    sb.append("Official Music Catalog (iTunes) results for '").append(searchQuery).append("':\n");
+                    sb.append("Catalog:\n");
                     for (String s : itunes) sb.append("- ").append(s).append("\n");
-                    sb.append("\n");
                 }
             } catch (Exception ignored) {}
 
             try {
                 List<String> ytm = ytmFuture.get();
                 if (ytm != null && !ytm.isEmpty()) {
-                    sb.append("Live YouTube Music results for '").append(searchQuery).append("':\n");
+                    sb.append("YTM:\n");
                     for (String s : ytm) sb.append("- ").append(s).append("\n");
                 }
             } catch (Exception ignored) {}
@@ -780,12 +805,11 @@ public final class GeminiPlaylistClient {
     private String runGoogleSearchGrounding(String apiKey, List<ChatTurn> history, String searchQuery, String todayDate) {
         try {
             JSONArray searchContents = new JSONArray();
-            int startIdx = Math.max(0, history.size() - 4);
+            int startIdx = Math.max(0, history.size() - 3);
             for (int i = startIdx; i < history.size(); i++) {
                 ChatTurn t = history.get(i);
                 String text = (i == history.size() - 1)
-                        ? "Today is " + todayDate + ". Using Google Search, list ALL real verified songs and singers for: "
-                        + searchQuery + " (User asked: " + t.text + "). Only list real songs."
+                        ? "Today is " + todayDate + ". List real verified songs/singers for: " + searchQuery
                         : toPlainContextTurn(t);
                 searchContents.put(new JSONObject()
                         .put("role", t.role)
@@ -812,7 +836,9 @@ public final class GeminiPlaylistClient {
         if (prompt == null) return false;
         String p = prompt.trim().toLowerCase(Locale.US);
         if (p.length() <= 4 || p.equals("ok") || p.equals("yes") || p.equals("no")
-                || p.equals("thanks") || p.equals("thank you") || p.equals("ඔව්") || p.equals("නෑ")) {
+                || p.equals("thanks") || p.equals("thank you")
+                || p.equals("ඔව්") || p.equals("නෑ")
+                || p.contains("මතක නෑ") || p.contains("don't remember")) {
             return false;
         }
         return true;
@@ -824,8 +850,8 @@ public final class GeminiPlaylistClient {
         HttpURLConnection conn = (HttpURLConnection) url.openConnection();
         try {
             conn.setRequestMethod("POST");
-            conn.setConnectTimeout(TIMEOUT_MS);
-            conn.setReadTimeout(TIMEOUT_MS);
+            conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
+            conn.setReadTimeout(getReadTimeoutMs());
             conn.setDoOutput(true);
             conn.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
             conn.setRequestProperty("x-goog-api-key", apiKey);
@@ -853,8 +879,8 @@ public final class GeminiPlaylistClient {
         HttpURLConnection conn = (HttpURLConnection) new URL(baseUrl).openConnection();
         try {
             conn.setRequestMethod("POST");
-            conn.setConnectTimeout(TIMEOUT_MS);
-            conn.setReadTimeout(TIMEOUT_MS);
+            conn.setConnectTimeout(CONNECT_TIMEOUT_MS);
+            conn.setReadTimeout(getReadTimeoutMs());
             conn.setDoOutput(true);
             conn.setRequestProperty("Content-Type", "application/json; charset=UTF-8");
             if (apiKey != null && !apiKey.trim().isEmpty()) {
@@ -941,6 +967,9 @@ public final class GeminiPlaylistClient {
         return trimmed;
     }
 
+    /**
+     * Ultra-compact schema so lightweight models (e.g. gemini-3.5-flash-lite) never reject complexity.
+     */
     private static JSONObject buildChatSchema() throws JSONException {
         JSONObject trackProps = new JSONObject()
                 .put("title", new JSONObject().put("type", "STRING"))
@@ -951,7 +980,17 @@ public final class GeminiPlaylistClient {
         JSONObject trackSchema = new JSONObject()
                 .put("type", "OBJECT")
                 .put("properties", trackProps)
-                .put("required", new JSONArray().put("title").put("artist").put("searchQuery").put("reason"));
+                .put("required", new JSONArray().put("title").put("artist").put("searchQuery"));
+
+        JSONObject qProps = new JSONObject()
+                .put("q", new JSONObject().put("type", "STRING"))
+                .put("opts", new JSONObject().put("type", "ARRAY")
+                        .put("items", new JSONObject().put("type", "STRING")));
+
+        JSONObject qSchema = new JSONObject()
+                .put("type", "OBJECT")
+                .put("properties", qProps)
+                .put("required", new JSONArray().put("q").put("opts"));
 
         JSONObject props = new JSONObject()
                 .put("assistantMessage", new JSONObject().put("type", "STRING"))
@@ -960,24 +999,20 @@ public final class GeminiPlaylistClient {
                 .put("showMeaningFirst", new JSONObject().put("type", "BOOLEAN"))
                 .put("responseMode", new JSONObject()
                         .put("type", "STRING")
-                        .put("enum", new JSONArray().put("chat").put("single_track").put("playlist")))
+                        .put("enum", new JSONArray().put("chat").put("single_track").put("playlist").put("clarify")))
                 .put("playlistTitle", new JSONObject().put("type", "STRING"))
                 .put("playlistDescription", new JSONObject().put("type", "STRING"))
-                .put("accentColorHex", new JSONObject().put("type", "STRING"))
-                .put("tracks", new JSONObject().put("type", "ARRAY").put("items", trackSchema));
+                .put("tracks", new JSONObject().put("type", "ARRAY").put("items", trackSchema))
+                .put("questions", new JSONObject().put("type", "ARRAY").put("items", qSchema));
 
         return new JSONObject()
                 .put("type", "OBJECT")
                 .put("properties", props)
                 .put("required", new JSONArray()
                         .put("assistantMessage")
-                        .put("memoryToSave")
-                        .put("lyricsMeaning")
-                        .put("showMeaningFirst")
                         .put("responseMode")
-                        .put("playlistTitle")
-                        .put("playlistDescription")
-                        .put("tracks"));
+                        .put("tracks")
+                        .put("questions"));
     }
 
     private static String readStream(InputStream stream) throws IOException {
