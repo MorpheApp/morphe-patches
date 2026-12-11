@@ -16,25 +16,31 @@ package app.morphe.patches.shared.misc.gms
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.InstructionLocation.MatchFirst
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import app.morphe.patches.shared.AccountIdentityToStringFingerprint
-import app.morphe.patches.shared.GET_ACCOUNT_NAME_STRING
+import app.morphe.patches.shared.GET_DATA_SYNC_ID_STRING
 import app.morphe.util.findFieldFromToString
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
-internal object AccountIdentityConstructorFingerprint : Fingerprint(
+internal object DataSyncIdFingerprint : Fingerprint(
     classFingerprint = AccountIdentityToStringFingerprint,
-    name = "<init>",
+    returnType = "Ljava/lang/String;",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    parameters = listOf(),
     filters = listOf(
-        opcode(Opcode.IF_EQZ),
         fieldAccess(
-            opcode = Opcode.IPUT_OBJECT,
-            reference = { AccountIdentityToStringFingerprint.method.findFieldFromToString(GET_ACCOUNT_NAME_STRING) },
-            location = MatchAfterWithin(3)
+            opcode = Opcode.IGET_OBJECT,
+            location = MatchFirst(),
+            reference = { AccountIdentityToStringFingerprint.method.findFieldFromToString(GET_DATA_SYNC_ID_STRING) }
+        ),
+        opcode(
+            opcode = Opcode.RETURN_OBJECT,
+            location = MatchAfterImmediately()
         )
     )
 )

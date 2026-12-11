@@ -32,6 +32,7 @@ internal object PrimeMethodFingerprint : Fingerprint(
 //
 
 internal const val GET_ACCOUNT_NAME_STRING = ", getAccountName="
+internal const val GET_DATA_SYNC_ID_STRING = ", getDataSyncId="
 internal const val GET_PAGE_ID_STRING = ", getPageId="
 internal const val IS_INCOGNITO_STRING = ", isIncognito="
 
@@ -43,7 +44,8 @@ internal object AccountIdentityToStringFingerprint : Fingerprint(
     strings = listOf(
         GET_ACCOUNT_NAME_STRING,
         GET_PAGE_ID_STRING,
-        IS_INCOGNITO_STRING
+        IS_INCOGNITO_STRING,
+        GET_DATA_SYNC_ID_STRING
     )
 )
 

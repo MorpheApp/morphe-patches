@@ -28,12 +28,15 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.replaceStrings
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.string
+import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.returnEarly
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.all.misc.clone.cloneAppPatch
 import app.morphe.patches.all.misc.clone.setOrGetFallbackPackageName
 import app.morphe.patches.all.misc.gms.gmsCorePackageQueriesPatch
+import app.morphe.patches.shared.AccountIdentityToStringFingerprint
+import app.morphe.patches.shared.GET_ACCOUNT_NAME_STRING
 import app.morphe.patches.shared.misc.gms.Constants.ACTIONS
 import app.morphe.patches.shared.misc.gms.Constants.AUTHORITIES
 import app.morphe.patches.shared.misc.gms.Constants.PERMISSIONS
@@ -41,7 +44,9 @@ import app.morphe.patches.shared.misc.settings.preference.BasePreferenceScreen
 import app.morphe.patches.shared.misc.settings.preference.IntentPreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.util.findFieldFromToString
 import app.morphe.util.indexOfFirstStringInstructionOrThrow
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21c
 import com.android.tools.smali.dexlib2.builder.instruction.BuilderInstruction21t
@@ -253,15 +258,21 @@ fun gmsCoreSupportPatch(
         }
 
         // Remote auth support.
-        AccountIdentityConstructorFingerprint.let {
-            it.method.apply {
-                val match = it.instructionMatches.last()
-                val index = match.index
-                val register = match.instruction.registersUsed[0]
-
-                addInstruction(
-                    index,
-                    "invoke-static { v$register }, $EXTENSION_REMOTE_AUTH_CLASS->setAccountName(Ljava/lang/String;)V"
+        DataSyncIdFingerprint.let {
+            it.classDef.apply {
+                val helperMethod = addMethod(
+                    name = "patch_setAccountName",
+                    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.FINAL),
+                    parameters = listOf(),
+                    smali = """
+                        iget-object v0, p0, ${AccountIdentityToStringFingerprint.method.findFieldFromToString(GET_ACCOUNT_NAME_STRING)}
+                        invoke-static { v0 }, $EXTENSION_REMOTE_AUTH_CLASS->setAccountName(Ljava/lang/String;)V
+                        return-void
+                    """
+                )
+                it.method.addInstruction(
+                    0,
+                    "invoke-direct { p0 }, $helperMethod"
                 )
             }
         }
