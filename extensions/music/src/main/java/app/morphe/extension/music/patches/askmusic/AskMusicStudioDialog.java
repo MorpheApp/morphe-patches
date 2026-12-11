@@ -5,9 +5,16 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.ColorFilter;
 import android.graphics.Insets;
+import android.graphics.Paint;
+import android.graphics.PixelFormat;
+import android.graphics.Rect;
+import android.graphics.RectF;
 import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.os.Handler;
@@ -85,6 +92,15 @@ public final class AskMusicStudioDialog {
     @Nullable private Bitmap pendingImageBitmap;
     @Nullable private String pendingImageBase64;
 
+    // Voice Command Input fields
+    @Nullable private AskMusicVoiceController voiceController;
+    private LinearLayout voiceListeningBar;
+    private TextView voiceStatusLabel;
+    private View voicePulseDot;
+    private ImageView micBtn;
+    private boolean isVoiceListening = false;
+    private boolean pendingVoiceAutoPlay = false;
+
     private final AskMusicPanelDialogs.Host panelHost = new AskMusicPanelDialogs.Host() {
         @Override
         public void onModelOrThinkingChanged() {
@@ -108,6 +124,7 @@ public final class AskMusicStudioDialog {
     private final AskMusicCardViews.Actions cardActions = new AskMusicCardViews.Actions() {
         @Override
         public void onSendMessage(String text) {
+            pendingVoiceAutoPlay = false;
             sendMessage(text, null, null);
         }
 
@@ -221,6 +238,10 @@ public final class AskMusicStudioDialog {
         dialog.setContentView(outerRoot);
         dialog.setOnDismissListener(d -> {
             stopTypingTicker();
+            if (voiceController != null) {
+                voiceController.destroy();
+                voiceController = null;
+            }
             if (auraBg != null) auraBg.stop();
             if (inputGlowBg != null) inputGlowBg.stop();
             executor.shutdownNow();
@@ -621,6 +642,40 @@ public final class AskMusicStudioDialog {
         pibLp.bottomMargin = dp(8);
         wrapper.addView(pendingImageBar, pibLp);
 
+        // Voice Listening Bar (above input pill)
+        voiceListeningBar = new LinearLayout(context);
+        voiceListeningBar.setOrientation(LinearLayout.HORIZONTAL);
+        voiceListeningBar.setGravity(Gravity.CENTER_VERTICAL);
+        voiceListeningBar.setPadding(dp(12), dp(8), dp(12), dp(8));
+        voiceListeningBar.setBackground(roundedBg("#261538", 14, "#EC4899"));
+        voiceListeningBar.setVisibility(View.GONE);
+
+        voicePulseDot = new View(context);
+        voicePulseDot.setBackground(roundedBg("#EC4899", 6, null));
+        voiceListeningBar.addView(voicePulseDot, new LinearLayout.LayoutParams(dp(10), dp(10)));
+
+        voiceStatusLabel = new TextView(context);
+        voiceStatusLabel.setText("Listening... Speak your command");
+        voiceStatusLabel.setTextColor(Color.parseColor("#F5D0FE"));
+        voiceStatusLabel.setTextSize(12);
+        LinearLayout.LayoutParams vsLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        vsLp.leftMargin = dp(10);
+        voiceListeningBar.addView(voiceStatusLabel, vsLp);
+
+        TextView cancelVoiceBtn = new TextView(context);
+        cancelVoiceBtn.setText("Stop");
+        cancelVoiceBtn.setTextColor(Color.parseColor("#FCA5A5"));
+        cancelVoiceBtn.setTextSize(12);
+        cancelVoiceBtn.setTypeface(Typeface.DEFAULT_BOLD);
+        cancelVoiceBtn.setPadding(dp(8), dp(2), dp(4), dp(2));
+        cancelVoiceBtn.setOnClickListener(v -> stopVoiceListening());
+        voiceListeningBar.addView(cancelVoiceBtn);
+
+        LinearLayout.LayoutParams vlbLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        vlbLp.bottomMargin = dp(8);
+        wrapper.addView(voiceListeningBar, vlbLp);
+
         LinearLayout pill = new LinearLayout(context);
         pill.setOrientation(LinearLayout.HORIZONTAL);
         pill.setGravity(Gravity.CENTER_VERTICAL);
@@ -655,6 +710,8 @@ public final class AskMusicStudioDialog {
         inputBox.setOnClickListener(v -> scrollToBottom());
         inputBox.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_SEND) {
+                if (isVoiceListening) stopVoiceListening();
+                pendingVoiceAutoPlay = false;
                 triggerSend();
                 return true;
             }
@@ -668,6 +725,18 @@ public final class AskMusicStudioDialog {
             @Override public void afterTextChanged(Editable s) {}
         });
         pill.addView(inputBox, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+        // Voice Command Mic Button
+        micBtn = new ImageView(context);
+        micBtn.setImageDrawable(createMicDrawable(false));
+        micBtn.setPadding(dp(7), dp(7), dp(7), dp(7));
+        micBtn.setOnClickListener(v -> {
+            hapticTap(v);
+            toggleVoiceInput();
+        });
+        LinearLayout.LayoutParams micLp = new LinearLayout.LayoutParams(dp(36), dp(36));
+        micLp.rightMargin = dp(4);
+        pill.addView(micBtn, micLp);
 
         sendBtn = new TextView(context);
         sendBtn.setText("↑");
@@ -683,6 +752,8 @@ public final class AskMusicStudioDialog {
         sendBtn.setAlpha(0.38f);
         sendBtn.setOnClickListener(v -> {
             hapticTap(v);
+            if (isVoiceListening) stopVoiceListening();
+            pendingVoiceAutoPlay = false;
             triggerSend();
         });
         pill.addView(sendBtn, new LinearLayout.LayoutParams(dp(38), dp(38)));
@@ -696,7 +767,11 @@ public final class AskMusicStudioDialog {
         boolean hasImage = pendingImageBase64 != null;
         boolean ready = !inputBox.getText().toString().trim().isEmpty() || hasImage;
         sendBtn.setAlpha(ready ? 1.0f : 0.38f);
-        inputBox.setHint(hasImage ? "Ask Morphe about this image..." : "Ask Morphe");
+        if (isVoiceListening) {
+            inputBox.setHint("Listening...");
+        } else {
+            inputBox.setHint(hasImage ? "Ask Morphe about this image..." : "Ask Morphe");
+        }
     }
 
     private void pickImage() {
@@ -768,6 +843,7 @@ public final class AskMusicStudioDialog {
             chip.setBackground(roundedBg("#181523", 16, "#4C1D95"));
             chip.setOnClickListener(v -> {
                 hapticTap(v);
+                pendingVoiceAutoPlay = false;
                 sendMessage(s, null, null);
             });
             LinearLayout.LayoutParams cLp = new LinearLayout.LayoutParams(
@@ -795,6 +871,7 @@ public final class AskMusicStudioDialog {
 
     private void startNewChat() {
         if (isBusy) return;
+        stopVoiceListening();
         chatHistory.clear();
         persistedTurns.clear();
         currentSessionId = memoryManager.createNewSessionId();
@@ -831,7 +908,10 @@ public final class AskMusicStudioDialog {
         String text = inputBox.getText().toString().trim();
         Bitmap bmp = pendingImageBitmap;
         String b64 = pendingImageBase64;
-        if (text.isEmpty() && b64 == null) return;
+        if (text.isEmpty() && b64 == null) {
+            pendingVoiceAutoPlay = false;
+            return;
+        }
         if (text.isEmpty()) text = "Analyze this image and create a matching YouTube Music playlist.";
         inputBox.setText("");
         clearPendingImage();
@@ -841,6 +921,7 @@ public final class AskMusicStudioDialog {
     private void sendMessage(String userMessage, @Nullable Bitmap previewBmp, @Nullable String imageBase64) {
         String apiKey = GeminiPlaylistClient.getActiveApiKeyStatic();
         if (apiKey.isEmpty() && !GeminiPlaylistClient.isOpenAiMode()) {
+            pendingVoiceAutoPlay = false;
             Toast.makeText(context, "Please set your API key first (Menu -> API Key)", Toast.LENGTH_LONG).show();
             AskMusicPanelDialogs.showQuickApiKeyDialog(context, panelHost);
             return;
@@ -862,6 +943,9 @@ public final class AskMusicStudioDialog {
     }
 
     private void executeChatTurn(String apiKey) {
+        final boolean autoPlayFromVoice = pendingVoiceAutoPlay;
+        pendingVoiceAutoPlay = false;
+
         showTypingIndicator();
         isBusy = true;
 
@@ -898,6 +982,14 @@ public final class AskMusicStudioDialog {
                     removeTypingIndicator();
                     addGeminiReply(reply);
                     isBusy = false;
+
+                    if (autoPlayFromVoice) {
+                        if (reply.singleTrack != null) {
+                            cardActions.onPlaySingleTrack(reply.singleTrack);
+                        } else if (reply.playlistPlan != null) {
+                            cardActions.onPlayPlaylist(reply.playlistPlan);
+                        }
+                    }
                 });
             } catch (Exception ex) {
                 Logger.printException(() -> "Ask Music chat error", ex);
@@ -1187,5 +1279,142 @@ public final class AskMusicStudioDialog {
 
     private int dp(int value) {
         return Math.round(value * context.getResources().getDisplayMetrics().density);
+    }
+
+    // =========================================================================
+    // Voice Command Helpers
+    // =========================================================================
+
+    private void toggleVoiceInput() {
+        if (isBusy) return;
+        if (isVoiceListening) {
+            stopVoiceListening();
+            return;
+        }
+
+        VoicePermissionFragment.ensureRecordAudioPermission(context, granted -> {
+            if (dialog == null || !dialog.isShowing()) return;
+            if (granted) {
+                startVoiceListening();
+            } else {
+                Toast.makeText(context, "Microphone permission is required for voice commands", Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void startVoiceListening() {
+        if (voiceController == null) {
+            voiceController = new AskMusicVoiceController(context);
+        }
+        if (!voiceController.isAvailable()) {
+            Toast.makeText(context, "Voice recognition service unavailable on this device", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        isVoiceListening = true;
+        voiceListeningBar.setVisibility(View.VISIBLE);
+        voiceStatusLabel.setText("Listening... Speak now");
+        micBtn.setImageDrawable(createMicDrawable(true));
+        updateSendButtonState();
+
+        voiceController.start(new AskMusicVoiceController.Listener() {
+            @Override
+            public void onReady() {
+                if (dialog == null || !dialog.isShowing()) return;
+                voiceStatusLabel.setText("Listening... Speak your music command");
+            }
+
+            @Override
+            public void onRmsChanged(float rmsdB) {
+                if (dialog == null || !dialog.isShowing() || !isVoiceListening) return;
+                float scale = 1.0f + Math.max(0f, Math.min(0.65f, (rmsdB + 2f) / 14f));
+                voicePulseDot.setScaleX(scale);
+                voicePulseDot.setScaleY(scale);
+                micBtn.setScaleX(0.95f + (scale - 1f) * 0.35f);
+                micBtn.setScaleY(0.95f + (scale - 1f) * 0.35f);
+            }
+
+            @Override
+            public void onPartialResult(String partialText) {
+                if (dialog == null || !dialog.isShowing() || !isVoiceListening) return;
+                inputBox.setText(partialText);
+                inputBox.setSelection(partialText.length());
+            }
+
+            @Override
+            public void onFinalResult(String finalText) {
+                if (dialog == null || !dialog.isShowing()) return;
+                resetVoiceUiState();
+                pendingVoiceAutoPlay = true;
+                inputBox.setText(finalText);
+                inputBox.setSelection(finalText.length());
+                triggerSend();
+            }
+
+            @Override
+            public void onError(String message) {
+                if (dialog == null || !dialog.isShowing()) return;
+                resetVoiceUiState();
+                Toast.makeText(context, message, Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    private void stopVoiceListening() {
+        if (voiceController != null) {
+            voiceController.stop();
+        }
+        resetVoiceUiState();
+    }
+
+    private void resetVoiceUiState() {
+        isVoiceListening = false;
+        if (voiceListeningBar != null) voiceListeningBar.setVisibility(View.GONE);
+        if (voicePulseDot != null) {
+            voicePulseDot.setScaleX(1f);
+            voicePulseDot.setScaleY(1f);
+        }
+        if (micBtn != null) {
+            micBtn.setScaleX(1f);
+            micBtn.setScaleY(1f);
+            micBtn.setImageDrawable(createMicDrawable(false));
+        }
+        updateSendButtonState();
+    }
+
+    private Drawable createMicDrawable(boolean active) {
+        return new Drawable() {
+            private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+
+            @Override
+            public void draw(Canvas canvas) {
+                Rect b = getBounds();
+                float w = b.width();
+                float h = b.height();
+                float cx = w / 2f;
+                int color = active ? Color.parseColor("#EC4899") : Color.parseColor("#C4B5FD");
+
+                paint.setColor(color);
+                paint.setStrokeWidth(dp(2));
+                paint.setStrokeCap(Paint.Cap.ROUND);
+
+                float capW = w * 0.28f;
+                float capTop = h * 0.16f;
+                float capBottom = h * 0.56f;
+                paint.setStyle(active ? Paint.Style.FILL : Paint.Style.STROKE);
+                canvas.drawRoundRect(cx - capW / 2f, capTop, cx + capW / 2f, capBottom, capW / 2f, capW / 2f, paint);
+
+                paint.setStyle(Paint.Style.STROKE);
+                float arcR = w * 0.26f;
+                RectF arcRect = new RectF(cx - arcR, h * 0.32f, cx + arcR, h * 0.68f);
+                canvas.drawArc(arcRect, 0, 180, false, paint);
+                canvas.drawLine(cx, h * 0.68f, cx, h * 0.84f, paint);
+                canvas.drawLine(cx - w * 0.14f, h * 0.84f, cx + w * 0.14f, h * 0.84f, paint);
+            }
+
+            @Override public void setAlpha(int alpha) { paint.setAlpha(alpha); }
+            @Override public void setColorFilter(@Nullable ColorFilter cf) { paint.setColorFilter(cf); }
+            @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
+        };
     }
 }
