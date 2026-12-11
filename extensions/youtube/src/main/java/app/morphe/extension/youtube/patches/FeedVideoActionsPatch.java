@@ -202,6 +202,7 @@ public final class FeedVideoActionsPatch {
     @Nullable
     private static ThumbnailButtonContainer.ThumbnailButton gestureButton;
     private static float downX, downY;
+    private static float lastX, lastY;
     private static float downRawX, downRawY;
     /** Position of the video on the screen when touched, to notice that the feed has moved. */
     private static final int[] downLocation = new int[2];
@@ -1233,10 +1234,13 @@ public final class FeedVideoActionsPatch {
                 }
                 case GESTURE_PENDING -> {
                     if (gestureEnded) {
+                        final boolean wasArmed = scrubState == SCRUB_ARMED;
                         resetGesture();
-                        return false;
+                        return wasArmed;
                     }
                     if (action == MotionEvent.ACTION_MOVE) {
+                        lastX = event.getX();
+                        lastY = event.getY();
                         if (longPressPending && hasMoved(host, event)) {
                             longPressPending = false;
                             handler.removeCallbacks(longPressRunnable);
@@ -1276,8 +1280,12 @@ public final class FeedVideoActionsPatch {
                         if (!longPressPending && scrubState == SCRUB_NONE) {
                             resetGesture();
                         }
+                        if (scrubState == SCRUB_ARMED) {
+                            FeedThumbnailScrubPatch.updateArmedPreview(event.getX(), event.getY());
+                            return true;
+                        }
                     }
-                    return false;
+                    return scrubState == SCRUB_ARMED;
                 }
                 case GESTURE_SCRUBBING -> {
                     if (action == MotionEvent.ACTION_MOVE) {
@@ -1339,9 +1347,11 @@ public final class FeedVideoActionsPatch {
             }
         }
 
-        final boolean trackLongPress = LONG_PRESS_MENU && card != null && card.getMenuButton() != null;
         final boolean trackScrub = FeedThumbnailScrubPatch.ENABLED
                 && FeedThumbnailScrubPatch.prepareTouchDown(host, touchX, touchY, rawX);
+        // Holding on a scrubbable thumbnail arms thumbnail scrub instead of the 3-dot video menu;
+        // holding on the title or details below the thumbnail still opens the menu.
+        final boolean trackLongPress = !trackScrub && LONG_PRESS_MENU && card != null && card.getMenuButton() != null;
         if (!trackLongPress && !trackScrub) {
             return false;
         }
@@ -1349,6 +1359,8 @@ public final class FeedVideoActionsPatch {
         gestureHostRef = new WeakReference<>(host);
         downX = touchX;
         downY = touchY;
+        lastX = touchX;
+        lastY = touchY;
         downRawX = rawX;
         downRawY = rawY;
         host.getLocationOnScreen(downLocation);
@@ -1426,6 +1438,8 @@ public final class FeedVideoActionsPatch {
                 return;
             }
             scrubState = SCRUB_ARMED;
+            cancelChildrenTouch(host);
+            FeedThumbnailScrubPatch.showArmedPreview(lastX, lastY);
         } catch (Exception ex) {
             Logger.printException(() -> "onScrubArmTimeout failure", ex);
             resetGesture();
