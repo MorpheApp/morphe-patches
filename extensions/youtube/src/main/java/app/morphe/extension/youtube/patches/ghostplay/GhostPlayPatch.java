@@ -34,6 +34,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.zip.GZIPInputStream;
+import java.util.zip.GZIPOutputStream;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
@@ -85,6 +86,7 @@ import app.morphe.extension.youtube.patches.LoadVideoPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
+import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.patches.utils.requests.MarkWatchedRequest;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.NavigationBar;
@@ -118,13 +120,20 @@ public final class GhostPlayPatch {
     private static final String HEADER_PAGE_ID = "x-goog-pageid";
     private static final String HEADER_COOKIE = "cookie";
     private static final String HEADER_VISITOR_ID = "x-goog-visitor-id";
+    private static final String HEADER_CONTENT_LENGTH = "content-length";
 
     // Continuation token type of the comments section.
     private static final int COMMENTS_CONTINUATION_TYPE = 6;
 
-    // Protobuf wire constants for reading videoId from InnerTube request bodies.
+    // Protobuf fields and wire constants of InnerTube request bodies.
+    private static final int CONTEXT_FIELD = 1;
+    private static final int CONTEXT_CLIENT_FIELD = 1;
+    private static final int CLIENT_AUTH_REQUIRED_FLAG_FIELD = 107;
+    private static final int CONTEXT_USER_FIELD = 3;
+    private static final int USER_ON_BEHALF_OF_USER_FIELD = 3;
     private static final int VIDEO_ID_FIELD = 2;
     private static final int PLAYER_REQUEST_FIELD = 2;
+    private static final int WATCH_NEXT_REQUEST_FIELD = 3;
     private static final int WIRE_TYPE_VARINT = 0;
     private static final int WIRE_TYPE_64BIT = 1;
     private static final int WIRE_TYPE_LENGTH_DELIMITED = 2;
@@ -682,7 +691,20 @@ public final class GhostPlayPatch {
                 }
                 filtered.add(h);
             }
-            return modified ? request.patch_withBodyAndHeaders(request.patch_getBody(), filtered) : request;
+            if (!modified) {
+                return request;
+            }
+            byte[] body = request.patch_getBody();
+            if (body != null) {
+                byte[] anonymizedBody = removeAccountFromBody(url, body);
+                if (anonymizedBody != body) {
+                    // The length of the new body is different.
+                    filtered.removeIf(h -> h instanceof MediaHttpHeader mh
+                            && HEADER_CONTENT_LENGTH.equalsIgnoreCase(mh.patch_getName()));
+                    body = anonymizedBody;
+                }
+            }
+            return request.patch_withBodyAndHeaders(body, filtered);
         } catch (Exception ex) {
             Logger.printException(() -> "GhostPlayPatch.onMediaRequest failure", ex);
             return request;
@@ -738,6 +760,29 @@ public final class GhostPlayPatch {
         } catch (Exception ex) {
             Logger.printException(() -> "overrideRequestHeaders failure", ex);
             return headers;
+        }
+    }
+
+    /**
+     * Injection point (BuildRequestPatch hookBuildRequest with hookBody=true, first=true).
+     * <p>
+     * Runs after {@link #overrideRequestHeaders}. A request sent without the account must not have
+     * the account in its body either, otherwise watch pages and Shorts fail to load.
+     */
+    @Nullable
+    public static byte[] overrideRequestBody(
+            @Nullable String url,
+            @Nullable Map<String, String> headers,
+            @Nullable byte[] body
+    ) {
+        if (!(headers instanceof AnonymizedHeaders) || url == null || body == null) {
+            return body;
+        }
+        try {
+            return removeAccountFromBody(url, body);
+        } catch (Exception ex) {
+            Logger.printException(() -> "overrideRequestBody failure", ex);
+            return body;
         }
     }
 
@@ -1344,10 +1389,17 @@ public final class GhostPlayPatch {
     }
 
     /**
+     * Headers with the account removed by this patch, so {@link #overrideRequestBody}
+     * does not change requests that were never signed in or that another patch changed.
+     */
+    private static final class AnonymizedHeaders extends HashMap<String, String> {
+    }
+
+    /**
      * Returns a shallow copy of headers with account-identifying headers removed.
      */
     static Map<String, String> stripAuthHeaders(Map<String, String> original) {
-        Map<String, String> sanitized = new HashMap<>(original.size());
+        Map<String, String> sanitized = new AnonymizedHeaders();
         for (Map.Entry<String, String> entry : original.entrySet()) {
             String key = entry.getKey();
             if (key == null || isAuthOrVisitorHeader(key)) {
@@ -1380,10 +1432,7 @@ public final class GhostPlayPatch {
     }
 
     private static byte[] decompressIfGzip(byte[] body) throws IOException {
-        return body.length > 1
-                && (body[0] & 0xFF) == GZIP_MAGIC_FIRST
-                && (body[1] & 0xFF) == GZIP_MAGIC_SECOND
-                ? decompressGzip(body) : body;
+        return isGzip(body) ? decompressGzip(body) : body;
     }
 
     /**
@@ -1464,6 +1513,76 @@ public final class GhostPlayPatch {
             }
         }
         return null;
+    }
+
+    /**
+     * Removes the account fields of the context of an InnerTube request body, which can be GZIP compressed.
+     * A request without the account headers that still has them fails with HTTP 401 or 403.
+     *
+     * @return The new body, or the same array if the body has none of the fields.
+     */
+    private static byte[] removeAccountFromBody(String url, byte[] body) {
+        String path = extractPath(url);
+        if (path == null || !path.startsWith(INNERTUBE_PATH)) {
+            return body;
+        }
+        try {
+            boolean isGzip = isGzip(body);
+            List<ProtoNode> request = ProtoNode.parse(isGzip ? decompressGzip(body) : body);
+            if (request == null) {
+                return body;
+            }
+
+            removeAccountFromContext(request);
+            // These requests also hold a player request, and get_watch a watch next request,
+            // each with its own context.
+            boolean isGetWatch = path.contains("get_watch");
+            if (isGetWatch || path.contains("reel/reel_item_watch")) {
+                removeAccountFromContext(ProtoNode.message(request, PLAYER_REQUEST_FIELD));
+            }
+            if (isGetWatch) {
+                removeAccountFromContext(ProtoNode.message(request, WATCH_NEXT_REQUEST_FIELD));
+            }
+
+            if (!ProtoNode.isModified(request)) {
+                return body;
+            }
+            Logger.printDebug(() -> "Removed the account from the request body: " + path);
+            byte[] message = ProtoNode.write(request);
+            return isGzip ? compressGzip(message) : message;
+        } catch (IOException ex) {
+            Logger.printException(() -> "removeAccountFromBody failure", ex);
+            return body;
+        }
+    }
+
+    private static void removeAccountFromContext(List<ProtoNode> request) {
+        removeField(ProtoNode.message(request, CONTEXT_FIELD, CONTEXT_CLIENT_FIELD),
+                CLIENT_AUTH_REQUIRED_FLAG_FIELD);
+        // The id of the Brand Account in use.
+        removeField(ProtoNode.message(request, CONTEXT_FIELD, CONTEXT_USER_FIELD),
+                USER_ON_BEHALF_OF_USER_FIELD);
+    }
+
+    private static void removeField(List<ProtoNode> message, int fieldNumber) {
+        ProtoNode field = ProtoNode.field(message, fieldNumber);
+        if (field != null) {
+            field.remove();
+        }
+    }
+
+    private static boolean isGzip(byte[] data) {
+        return data.length > 1
+                && (data[0] & 0xFF) == GZIP_MAGIC_FIRST
+                && (data[1] & 0xFF) == GZIP_MAGIC_SECOND;
+    }
+
+    private static byte[] compressGzip(byte[] data) throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream(data.length);
+        try (GZIPOutputStream gzip = new GZIPOutputStream(out)) {
+            gzip.write(data);
+        }
+        return out.toByteArray();
     }
 
     private static byte[] decompressGzip(byte[] data) throws IOException {

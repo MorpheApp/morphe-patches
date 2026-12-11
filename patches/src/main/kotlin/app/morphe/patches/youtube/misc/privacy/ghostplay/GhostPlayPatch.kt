@@ -260,6 +260,14 @@ val ghostPlayPatch = patch(
             )
         }
 
+        // Removes the account from the body of requests sent without it. Both hooks are added
+        // first, so this one is added before the headers hook to run after it.
+        hookBuildRequest(
+            "$EXTENSION_CLASS->overrideRequestBody",
+            hookBody = true,
+            first = true
+        )
+
         // Before the other hooks, so they also use the headers without the account.
         hookBuildRequest(
             "$EXTENSION_CLASS->overrideRequestHeaders",
