@@ -277,6 +277,23 @@ public final class PostSidePanelPatch {
     }
 
     /**
+     * @return View of a post panel or bottom sheet that is still shown, or null if none is.
+     */
+    @Nullable
+    private static View getShownPostPanelView() {
+        WeakReference<View> profileRef = profilePanelView;
+        View profileView = profileRef == null ? null : profileRef.get();
+        synchronized (panelViews) {
+            for (View view : panelViews.keySet()) {
+                if (view != profileView && view.isAttachedToWindow()) {
+                    return view;
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
      * Injection point.
      *
      * @return If the comment editor is shown in a panel or a bottom sheet, because a post or
@@ -306,17 +323,27 @@ public final class PostSidePanelPatch {
      * Injection point.
      *
      * @return If the screen is pushed as the main screen. False while the profile panel is shown,
-     *         so the screen opens on top of it.
+     *         so the screen opens on top of it. A post panel or bottom sheet is closed first,
+     *         otherwise the screen opens behind it.
      */
+    @SuppressWarnings("deprecation")
     public static boolean pushAsMainScreen(boolean main) {
         if (!main) return false;
         try {
-            WeakReference<View> panelViewRef = profilePanelView;
-            if (panelViewRef == null) {
-                return true;
+            WeakReference<View> profileRef = profilePanelView;
+            View profileView = profileRef == null ? null : profileRef.get();
+            if (profileView != null && profileView.isAttachedToWindow()) {
+                return false;
             }
-            View panelView = panelViewRef.get();
-            return panelView == null || !panelView.isAttachedToWindow();
+
+            View postPanelView = getShownPostPanelView();
+            if (postPanelView != null) {
+                Activity activity = RedditActivityHook.unwrapActivity(postPanelView.getContext());
+                if (activity != null) {
+                    activity.onBackPressed();
+                }
+            }
+            return true;
         } catch (Exception ex) {
             Logger.printException(() -> "pushAsMainScreen failure", ex);
             return true;
