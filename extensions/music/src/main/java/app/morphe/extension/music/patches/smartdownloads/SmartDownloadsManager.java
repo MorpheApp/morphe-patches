@@ -96,7 +96,6 @@ public final class SmartDownloadsManager {
      */
     @Nullable
     private MediaMetadata nextSongMetadata;
-    private String nextSongMetadataVideoId = "";
     private long nextSongMetadataUptimeMs;
 
     private volatile String activeVideoId = "";
@@ -175,7 +174,6 @@ public final class SmartDownloadsManager {
         // media id the only sign is a new title or artist for the same video id.
         if (videoId.equals(metadataVideoId) && isOtherSong(metadata)) {
             nextSongMetadata = metadata;
-            nextSongMetadataVideoId = videoId;
             nextSongMetadataUptimeMs = SystemClock.uptimeMillis();
             return;
         }
@@ -196,20 +194,20 @@ public final class SmartDownloadsManager {
     }
 
     /**
-     * Applies the held metadata to the next video id if it came in time,
-     * else to the video it came with, as it was then an update of that song.
+     * Applies the held metadata to the next video id if it came in time. Late metadata is dropped,
+     * as it can't be told apart from metadata of another song.
      */
-    private void applyNextSongMetadata(@Nullable String newVideoId) {
+    private void applyNextSongMetadata(String newVideoId) {
         MediaMetadata nextSong = nextSongMetadata;
         if (nextSong == null) return;
         nextSongMetadata = null;
 
         final long waitedMs = SystemClock.uptimeMillis() - nextSongMetadataUptimeMs;
-        final boolean nextSongStarted = newVideoId != null && VideoInformation.isVideoId(newVideoId)
-                && waitedMs <= NEXT_SONG_METADATA_MAX_AGE_MS;
-        String videoId = nextSongStarted ? newVideoId : nextSongMetadataVideoId;
-        Logger.printDebug(() -> "Held metadata applied to: " + videoId + " after: " + waitedMs + "ms");
-        applyMetadata(nextSong, videoId);
+        if (waitedMs > NEXT_SONG_METADATA_MAX_AGE_MS || !VideoInformation.isVideoId(newVideoId)) {
+            Logger.printDebug(() -> "Held metadata dropped after: " + waitedMs + "ms");
+            return;
+        }
+        applyMetadata(nextSong, newVideoId);
     }
 
     private void applyMetadata(MediaMetadata metadata, String videoId) {
@@ -301,9 +299,6 @@ public final class SmartDownloadsManager {
 
         if (!videoId.equals(activeVideoId)) {
             onNewVideoId(videoId);
-        } else if (nextSongMetadata != null
-                && SystemClock.uptimeMillis() - nextSongMetadataUptimeMs > NEXT_SONG_METADATA_MAX_AGE_MS) {
-            applyNextSongMetadata(null);
         }
 
         final long lengthMs = VideoInformation.getVideoLength();
