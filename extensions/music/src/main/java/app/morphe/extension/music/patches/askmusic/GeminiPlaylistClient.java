@@ -21,9 +21,11 @@ import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
 import java.util.Iterator;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Random;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
@@ -249,7 +251,7 @@ public final class GeminiPlaylistClient {
                 }
             } else if (shouldRunGrounding(lastTurn.text)) {
                 String searchQuery = resolveSearchQuerySmart(apiKey, history, lastTurn.text);
-                hiddenGroundingContext = gatherMultiEngineGrounding(apiKey, history, searchQuery, todayDate);
+                hiddenGroundingContext = gatherMultiEngineGrounding(apiKey, history, searchQuery, lastTurn.text, todayDate);
             }
         }
 
@@ -265,7 +267,7 @@ public final class GeminiPlaylistClient {
                 + "\nModes (set responseMode):"
                 + "\n- 'chat': Greetings (introduce as Morphe Ask Music + 1 fresh random rec), Q&A/fact-checks, text-only lists, or when details are STILL too vague after questioning: reply warmly in user's language 'Sorry Bro, මට ඔයාගෙ සින්දුව හොයන්න details මදි.' (or English) and if they mentioned a mood, ask if they want a fresh recommendation in that same mood. After 2+ normal turns, naturally offer a mood/time-matched playlist or ask for a favorite song."
                 + "\n- 'clarify': When user describes an unknown song with broad clues ONLY (no lyrics/era/movie/artist/distinct detail), set tracks=[] and return 1-2 short multiple-choice questions in questions[] (each with 3-4 concise options, always ending with 'මතක නෑ' or 'Not sure'). NEVER bias guesses toward User Memory artists!"
-                + "\n- 'single_track': Only when user names a specific song or gives strong clues/lyrics identifying 1 exact song from context/knowledge; put that 1 song in tracks[] and ask naturally if it's the one."
+                + "\n- 'single_track': Only when user names a specific song or gives strong clues/lyrics/theme-song request identifying 1 exact song from context/knowledge (if [Live Context] contains a matching song or official music video/theme song even with minor spelling/transliteration typos in the user query, use that exact verified title & artist); put that 1 song in tracks[] and ask naturally if it's the one."
                 + "\n- 'playlist': Only when user asks for a playlist/mix/multiple songs or confirms yes (" + safeCount + " tracks default)."
                 + "\n- Lyrics: When verified lyrics are provided, set responseMode='chat', brief intro in assistantMessage, rich meaning in lyricsMeaning (user's language), showMeaningFirst=true if meaning requested."
                 + "\n- Memory: Put 1 short new taste/fact to remember in memoryToSave, else empty.";
@@ -365,7 +367,6 @@ public final class GeminiPlaylistClient {
         } catch (HttpStatusException ex) {
             if (ex.statusCode == 503 || ex.statusCode == 502 || ex.statusCode == 504 || ex.statusCode == 429) {
                 sleepQuietly(1800);
-                // On 503 during high/xhigh thinking, fall back to low thinking on retry for stability
                 String retryEffort = (ex.statusCode == 503 && ("high".equals(thinkingEffort) || "xhigh".equals(thinkingEffort)))
                         ? "low" : thinkingEffort;
                 return callGeminiNative(apiKey, systemText, history, hiddenGroundingContext, retryEffort);
@@ -455,6 +456,47 @@ public final class GeminiPlaylistClient {
             if (p.contains(r)) return true;
         }
         return false;
+    }
+
+    private static boolean containsNonAscii(String text) {
+        if (text == null) return false;
+        for (int i = 0; i < text.length(); i++) {
+            if (text.charAt(i) > 127) return true;
+        }
+        return false;
+    }
+
+    private static boolean needsSmartQueryExtraction(List<ChatTurn> history, String rawLatest) {
+        if (history.size() > 1 || hasFollowUpReference(rawLatest) || rawLatest.length() > 40) {
+            return true;
+        }
+        if (containsNonAscii(rawLatest)) {
+            return true;
+        }
+        String p = rawLatest.toLowerCase(Locale.US);
+        return p.contains("theme") || p.contains("teledrama") || p.contains("drama")
+                || p.contains("movie") || p.contains("soundtrack") || p.contains("ost")
+                || p.contains("want") || p.contains("need") || p.contains("find")
+                || p.contains("play ") || p.contains("give me") || p.contains("who sang");
+    }
+
+    private static String stripConversationalFillers(String raw) {
+        if (raw == null) return "";
+        String cleaned = raw
+                .replace("ටෙලිනාට්‍යයේ", "")
+                .replace("ටෙලිනාට්‍ය", "")
+                .replace("තේමා ගීතය", "theme song")
+                .replace("ගීතය", "")
+                .replace("සින්දුව", "")
+                .replace("සිංදුව", "")
+                .replace("ඕනි", "")
+                .replace("ඕනේ", "")
+                .replace("දෙන්න", "")
+                .replace("හොයලා", "")
+                .replace("මට", "")
+                .trim()
+                .replaceAll("\\s+", " ");
+        return cleaned.isEmpty() ? raw.trim() : cleaned;
     }
 
     private static String toPlainContextTurn(ChatTurn turn) {
@@ -786,11 +828,13 @@ public final class GeminiPlaylistClient {
     }
 
     private String resolveSearchQuerySmart(String apiKey, List<ChatTurn> history, String rawLatest) {
-        if (history.size() <= 1 || (!hasFollowUpReference(rawLatest) && rawLatest.length() <= 60)) {
+        if (!needsSmartQueryExtraction(history, rawLatest)) {
             return rawLatest;
         }
         try {
-            String sys = "Extract ONLY a concise 2-6 word music/movie/artist search query for the latest message. Plain words only.";
+            String sys = "Extract ONLY a concise 2-6 word English/Romanized music/drama/movie search query for the latest user request. "
+                    + "Transliterate non-English song/teledrama/movie names into common Romanized YouTube spelling (fixing minor spelling typos, e.g., Dikwijaya -> Digvijaya), "
+                    + "and remove filler words like 'want', 'need', 'ඕනි', 'දෙන්න'. Plain search words only.";
             if ("openai".equals(providerMode)) {
                 JSONArray msgs = new JSONArray().put(new JSONObject().put("role", "system").put("content", sys));
                 int start = Math.max(0, history.size() - 4);
@@ -821,7 +865,7 @@ public final class GeminiPlaylistClient {
             }
         } catch (Exception ignored) {
         }
-        return rawLatest;
+        return stripConversationalFillers(rawLatest);
     }
 
     private String gatherLyricSnippetMatches(String prompt) {
@@ -862,15 +906,22 @@ public final class GeminiPlaylistClient {
     }
 
     /**
-     * Multi-engine parallel grounding across 7 free & public sources within a tight 4.5s deadline.
+     * Multi-engine parallel grounding across free & public sources within a tight 4.5s deadline.
      */
-    private String gatherMultiEngineGrounding(String apiKey, List<ChatTurn> history, String searchQuery, String todayDate) {
-        ExecutorService pool = Executors.newFixedThreadPool(7);
+    private String gatherMultiEngineGrounding(String apiKey, List<ChatTurn> history,
+                                              String searchQuery, String rawLatest, String todayDate) {
+        String cleanRaw = stripConversationalFillers(rawLatest);
+        boolean hasBackupQuery = !cleanRaw.isEmpty() && !cleanRaw.equalsIgnoreCase(searchQuery);
+
+        ExecutorService pool = Executors.newFixedThreadPool(hasBackupQuery ? 8 : 7);
         try {
             Future<String> ddgF = pool.submit(() -> searchDuckDuckGo(searchQuery));
             Future<String> wikiF = pool.submit(() -> YouTubeMusicResolver.searchWikipediaFacts(searchQuery));
             Future<List<String>> itunesF = pool.submit(() -> YouTubeMusicResolver.searchITunesCatalog(searchQuery, 6));
             Future<List<String>> ytmF = pool.submit(() -> YouTubeMusicResolver.searchLiveCandidates(searchQuery, 6));
+            Future<List<String>> ytmBackupF = hasBackupQuery
+                    ? pool.submit(() -> YouTubeMusicResolver.searchLiveCandidates(cleanRaw, 4))
+                    : null;
             Future<List<String>> deezerF = pool.submit(() -> searchDeezerCatalog(searchQuery, 5));
             Future<List<String>> mbF = pool.submit(() -> searchMusicBrainz(searchQuery, 5));
             Future<String> webF = pool.submit(() ->
@@ -887,7 +938,17 @@ public final class GeminiPlaylistClient {
             appendListResult(sb, "iTunes", safeGet(itunesF, deadline));
             appendListResult(sb, "Deezer", safeGet(deezerF, deadline));
             appendListResult(sb, "MusicBrainz", safeGet(mbF, deadline));
-            appendListResult(sb, "YTM", safeGet(ytmF, deadline));
+
+            Set<String> mergedYtm = new LinkedHashSet<>();
+            List<String> ytmMain = safeGet(ytmF, deadline);
+            if (ytmMain != null) mergedYtm.addAll(ytmMain);
+            if (ytmBackupF != null) {
+                List<String> ytmAlt = safeGet(ytmBackupF, deadline);
+                if (ytmAlt != null) mergedYtm.addAll(ytmAlt);
+            }
+            if (!mergedYtm.isEmpty()) {
+                appendListResult(sb, "YTM", new ArrayList<>(mergedYtm));
+            }
 
             String out = sb.toString().trim();
             return out.length() > 1600 ? out.substring(0, 1600) : out;
@@ -1039,13 +1100,20 @@ public final class GeminiPlaylistClient {
             String searchResp = executeGeminiPost(apiKey, searchReq.toString());
             return extractAllGeminiText(new JSONObject(searchResp)).trim();
         } catch (HttpStatusException ex) {
-            if (ex.statusCode == 400 || ex.statusCode == 403) {
+            if (ex.statusCode == 400 || ex.statusCode == 403
+                    || (ex.statusCode == 429 && isGroundingBillingOrFreeTierError(ex.getMessage()))) {
                 searchGroundingBlockedOnFreeTier = true;
             }
             return "";
         } catch (Exception ignored) {
             return "";
         }
+    }
+
+    private static boolean isGroundingBillingOrFreeTierError(@Nullable String msg) {
+        if (msg == null) return false;
+        String m = msg.toLowerCase(Locale.US);
+        return m.contains("grounding") || m.contains("search") || m.contains("billing") || m.contains("free_tier");
     }
 
     private static boolean shouldRunGrounding(String prompt) {
