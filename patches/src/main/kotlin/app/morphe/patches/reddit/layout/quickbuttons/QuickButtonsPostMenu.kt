@@ -15,6 +15,7 @@ import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.layout.postbuttons.PostDetailActionBarFingerprint
+import app.morphe.patches.reddit.misc.version.is_2026_43_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_47_0_or_greater
 import com.android.tools.smali.dexlib2.AccessFlags
 
@@ -80,7 +81,7 @@ internal fun hookFeedPostClick() {
             sget-object v5, $OVERFLOW_MENU_TRIGGER->MENU_ICON:$OVERFLOW_MENU_TRIGGER
             iget-object v6, v7, $postIdField
             const/4 v7, 0x0
-            invoke-direct/range { v0 .. v7 }, $overflowCtor
+            invoke-direct/range { v0 .. v${overflowCtor.parameterTypes.size} }, $overflowCtor
             invoke-interface { v8, v0 }, $FUNCTION1_TYPE->invoke(Ljava/lang/Object;)Ljava/lang/Object;
             move-result-object v0
             return-object v0
@@ -186,7 +187,9 @@ internal fun hookPostDetail() {
         it.clearMatch()
     }
 
-    PostDetailEventFingerprint.method.apply {
+    val eventFingerprint =
+        if (is_2026_43_0_or_greater) PostDetailEventFingerprint else PostDetailEventLegacyFingerprint
+    eventFingerprint.method.apply {
         addInstructions(
             0,
             """

@@ -21,11 +21,26 @@ import app.morphe.patcher.string
 import app.morphe.patches.reddit.layout.postbuttons.ActionBarActionToStringFingerprint
 import app.morphe.patches.reddit.misc.downloads.ShareActionDownloadMediaFingerprint
 import app.morphe.patches.reddit.misc.downloads.ShareSheetLoadLinkFingerprint
+import app.morphe.patches.reddit.misc.version.is_2026_42_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_43_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_46_0_or_greater
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
-private val shareActionHandlerType get() = ShareActionDownloadMediaFingerprint.originalClassDef.type
+private val shareActionHandlerType
+    get() = if (is_2026_42_0_or_greater) {
+        ShareActionDownloadMediaFingerprint.originalClassDef.type
+    } else {
+        ShareActionDownloadMediaLegacyFingerprint.originalClassDef.type
+    }
+
+private val downloadActionType: String
+    get() {
+        val instanceOf = ShareActionDownloadMediaLegacyFingerprint.instructionMatches.first().instruction
+        return ((instanceOf as ReferenceInstruction).reference as TypeReference).type
+    }
 
 /**
  * Constructor of the state of an action bar button, which sets its content description, label,
@@ -100,6 +115,58 @@ internal object ShareSheetEventHandlerConstructorFingerprint : Fingerprint(
     name = "<init>",
     filters = listOf(
         fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = { shareActionHandlerType })
+    )
+)
+
+/**
+ * Handles a share sheet action before 2026.42.0, where the share action handler has no method
+ * that launches a download. The first match checks if the action is Download.
+ */
+internal object ShareActionDownloadMediaLegacyFingerprint : Fingerprint(
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("L", $$"Lcom/reddit/sharing/SharingNavigator$ShareTrigger;", "L"),
+    filters = listOf(
+        opcode(Opcode.INSTANCE_OF),
+        newInstance(
+            $$"Lcom/reddit/sharing/actions/handler/ActionsScreenShareActionHandler$downloadMedia$1;",
+            location = MatchAfterWithin(5)
+        )
+    )
+)
+
+/**
+ * Static initializer of the Download action of the share sheet, which sets its instance.
+ */
+internal object ShareDownloadActionFingerprint : Fingerprint(
+    definingClass = { downloadActionType },
+    name = "<clinit>",
+    filters = listOf(
+        fieldAccess(opcode = Opcode.SPUT_OBJECT, definingClass = "this", type = { downloadActionType })
+    )
+)
+
+/**
+ * Opens the share sheet before 2026.44.0, where a server flag selects between the share sheet
+ * and an older one. The second match checks the flag.
+ */
+internal object ShareSheetSelectionFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(
+        "Landroid/content/Context;",
+        "Lcom/reddit/sharing/custom/ShareableData;",
+        "L",
+        $$"Lcom/reddit/sharing/SharingNavigator$ShareTrigger;",
+        "L",
+        "Ljava/lang/Integer;",
+        "Z",
+        "Ljava/lang/Boolean;"
+    ),
+    filters = listOf(
+        // The caller can set the flag.
+        methodCall(smali = "Ljava/lang/Boolean;->booleanValue()Z"),
+        opcode(Opcode.IF_EQZ, location = MatchAfterWithin(15)),
+        methodCall(returnType = "Lcom/reddit/sharing/actions/ActionSheet;"),
+        methodCall(returnType = "Lcom/reddit/sharing/custom/ShareBottomSheet;")
     )
 )
 
@@ -249,18 +316,23 @@ internal object FeedRepostClickElementFieldFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Parameters: link id, unique id, promoted, menu type, trigger, post id, and a flag since 2026.43.0.
+ */
 internal object OverflowMenuOpenedConstructorFingerprint : Fingerprint(
     definingClass = "Lcom/reddit/feeds/ui/events/OnOverflowMenuOpened;",
     name = "<init>",
-    parameters = listOf(
-        "Ljava/lang/String;",
-        "Ljava/lang/String;",
-        "Z",
-        "Lcom/reddit/feeds/ui/OverflowMenuType;",
-        "Lcom/reddit/feeds/ui/OverflowMenuTrigger;",
-        "L",
-        "Z"
-    )
+    parameters = {
+        val parameters = listOf(
+            "Ljava/lang/String;",
+            "Ljava/lang/String;",
+            "Z",
+            "Lcom/reddit/feeds/ui/OverflowMenuType;",
+            "Lcom/reddit/feeds/ui/OverflowMenuTrigger;",
+            "L"
+        )
+        if (is_2026_43_0_or_greater) parameters + "Z" else parameters
+    }
 )
 
 internal object FeedPostIdFieldFingerprint : Fingerprint(
@@ -326,6 +398,19 @@ internal object PostDetailEventFingerprint : Fingerprint(
     parameters = listOf("L"),
     filters = listOf(
         newInstance($$"Lcom/reddit/postdetail/refactor/RedditPostDetailViewModel$onPostDetailEvent$1;")
+    )
+)
+
+/**
+ * Handles the events of the post page before 2026.43.0. It is a coroutine, and resuming it
+ * passes no event.
+ */
+internal object PostDetailEventLegacyFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/postdetail/refactor/RedditPostDetailViewModel;",
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("L", "L"),
+    filters = listOf(
+        newInstance($$"Lcom/reddit/postdetail/refactor/RedditPostDetailViewModel$handleEvent$1;")
     )
 )
 

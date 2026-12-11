@@ -117,6 +117,9 @@ public final class QuickButtonsPatch {
      * Added during patching to the share sheet action handler.
      */
     public interface ShareActionHandler {
+        /**
+         * @return The download to pass to {@link #patch_launchMediaDownload(Object)}.
+         */
         Object patch_newDownloadMedia();
 
         void patch_launchMediaDownload(Object block);
@@ -205,13 +208,19 @@ public final class QuickButtonsPatch {
             clickTime = SystemClock.elapsedRealtime();
         }
 
+        synchronized boolean isPending() {
+            return button != null && !isExpired();
+        }
+
         @Nullable
         synchronized QuickButton take() {
             QuickButton taken = button;
             button = null;
-            return SystemClock.elapsedRealtime() - clickTime > TIMEOUT_MILLISECONDS
-                    ? null
-                    : taken;
+            return isExpired() ? null : taken;
+        }
+
+        private boolean isExpired() {
+            return SystemClock.elapsedRealtime() - clickTime > TIMEOUT_MILLISECONDS;
         }
     }
 
@@ -480,6 +489,15 @@ public final class QuickButtonsPatch {
 
     private static String normalizePostId(String postId) {
         return postId.startsWith(POST_ID_PREFIX) ? postId.substring(POST_ID_PREFIX.length()) : postId;
+    }
+
+    /**
+     * Injection point. Called when the app picks the share sheet to open, if it has an older one.
+     *
+     * @return If the newer share sheet is to be opened, as only it can run the chosen action.
+     */
+    public static boolean useNewShareSheet(boolean original) {
+        return original || pendingShareSheetAction.isPending();
     }
 
     /**
