@@ -23,6 +23,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.DrawableWrapper;
 import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.NinePatchDrawable;
 import android.graphics.drawable.ShapeDrawable;
@@ -678,7 +679,16 @@ public final class GlassMenusPatch {
          */
         private void setBackgroundLayers() {
             List<Drawable> drawables = new ArrayList<>(3);
-            if (blur != null) drawables.add(blur);
+            if (blur != null) {
+                // The blur draws a render node, which only a canvas with hardware acceleration can draw, so it is
+                // left out of a picture of the menu drawn without it, such as the snapshot of a closing menu.
+                drawables.add(new DrawableWrapper(blur) {
+                    @Override
+                    public void draw(@NonNull Canvas canvas) {
+                        if (canvas.isHardwareAccelerated()) super.draw(canvas);
+                    }
+                });
+            }
             drawables.add(appBackdrop);
             drawables.add(tint);
             layers = new LayerDrawable(drawables.toArray(new Drawable[0]));
