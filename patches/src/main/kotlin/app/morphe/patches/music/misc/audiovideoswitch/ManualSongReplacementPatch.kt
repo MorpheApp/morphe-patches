@@ -25,7 +25,6 @@ import com.android.tools.smali.dexlib2.AccessFlags
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.util.findFreeRegister
 
 // Resolve the native renderer class from its registered protobuf extension.
 private object PlaylistShelfExtension : Fingerprint(
@@ -102,10 +101,9 @@ val manualSongReplacementPatch = patch(
         val replacement = "Lapp/morphe/extension/music/patches/PlaylistReplacement;"
         MenuItemClickFingerprint.let { fp ->
             val field = fp.instructionMatches.first().fieldReference
-            val register = fp.method.findFreeRegister(0)
             fp.method.addInstructions(0, """
-                iget-object v$register, p0, $field
-                invoke-static { v$register }, $replacement->menuClick(Ljava/lang/Object;)V
+                iget-object t0, p0, $field
+                invoke-static { t0 }, $replacement->menuClick(Ljava/lang/Object;)V
             """)
         }
     }
