@@ -61,11 +61,13 @@ import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.PlayerType;
 
 /**
- * Spreads a glow of the main color of the images of a page from its top, as the 'You' tab does
- * with the color of the avatar.
+ * Spreads a glow of the main color of the images of a page from its top.
  * <p>
  * Feed pages (home, subscriptions) take the color of the thumbnails near the top of the screen,
  * and follow them when the page is scrolled. Channel pages take it from the banner and avatar.
+ * The search pages and the 'You' tab glow with the colors of the feed.
+ * YouTube's own glow of a page, such as the one of the 'You' tab with the color of the avatar,
+ * is hidden, so all pages glow alike.
  * The glow is the background of the whole page with all its tabs, and the page colored
  * backgrounds in it, such as the bar of the tabs, are made transparent.
  */
@@ -75,7 +77,9 @@ public final class PageAmbientColors {
     }
 
     private enum Page {
-        NONE, FEED, CHANNEL
+        NONE, FEED, CHANNEL,
+        /** The search pages and the 'You' tab, which glow with the colors of the feed. */
+        FEED_COLORED
     }
 
     /** The setting needs an app restart, so it is read once. */
@@ -84,6 +88,8 @@ public final class PageAmbientColors {
     private static final String[] FEED_BROWSE_IDS = {
             "FEwhat_to_watch", "FEsubscriptions", "FEtrending", "FEexplore"
     };
+    /** The 'You' tab. */
+    private static final String LIBRARY_BROWSE_ID = "FElibrary";
     private static final int CHANNEL_ID_LENGTH = 24;
 
     /** Images load after the page, so the first color is taken again a few times. */
@@ -408,6 +414,10 @@ public final class PageAmbientColors {
     private static boolean hasSeedColors;
     private static int seedPrimary, seedAccent;
 
+    /** The colors of the feed shown last, which the search pages glow with. */
+    private static boolean hasFeedColors;
+    private static int feedPrimary, feedAccent;
+
     private static final Map<Drawable, Boolean> ringsRemoved = new WeakHashMap<>();
 
     /**
@@ -449,8 +459,8 @@ public final class PageAmbientColors {
     }
 
     /**
-     * A tab of the navigation bar that is not a feed was selected, and its page is not given yet.
-     * The page left stops glowing at once, as the 'You' tab shows a glow of its own.
+     * A tab of the navigation bar without a lit page was selected, and its page is not given yet.
+     * The page left stops glowing at once.
      */
     private static volatile boolean navigatingAway;
 
@@ -458,7 +468,8 @@ public final class PageAmbientColors {
         if (ENABLED) {
             NavigationBar.addOnNavigationButtonChangedListener(button -> Utils.runOnMainThread(() -> {
                 final boolean away = button != NavigationBar.NavigationButton.HOME
-                        && button != NavigationBar.NavigationButton.SUBSCRIPTIONS;
+                        && button != NavigationBar.NavigationButton.SUBSCRIPTIONS
+                        && button != NavigationBar.NavigationButton.LIBRARY;
                 if (away == navigatingAway) return;
                 navigatingAway = away;
                 for (PageLight light : lights.values()) {
@@ -475,20 +486,8 @@ public final class PageAmbientColors {
             if (id.equals(browseId)) return Page.FEED;
         }
         if (browseId.length() == CHANNEL_ID_LENGTH && browseId.startsWith("UC")) return Page.CHANNEL;
+        if (browseId.equals(LIBRARY_BROWSE_ID)) return Page.FEED_COLORED;
         return Page.NONE;
-    }
-
-    /**
-     * The page of the last browse id, set at once, as the app reads its flags of the top bar
-     * while it shows the page.
-     */
-    private static volatile Page shownPage = Page.NONE;
-
-    /**
-     * @return If the page shown glows. Other pages, such as the 'You' tab, keep the top bar of the theme.
-     */
-    public static boolean isShownPageLit() {
-        return ENABLED && !navigatingAway && shownPage != Page.NONE;
     }
 
     /**
@@ -496,9 +495,19 @@ public final class PageAmbientColors {
      */
     public static void setBrowsePage(NavigationBar.BrowsePage fragment, @Nullable String browseId) {
         if (!ENABLED) return;
+        showPage(fragment, pageOf(browseId));
+    }
+
+    /**
+     * Injection point. Called when the search results are shown, which are not a browse page.
+     */
+    public static void setSearchResultsPage(NavigationBar.SearchResultsPage fragment) {
+        if (!ENABLED) return;
+        showPage(fragment, Page.FEED_COLORED);
+    }
+
+    private static void showPage(Object fragment, Page page) {
         try {
-            Page page = pageOf(browseId);
-            shownPage = page;
             Utils.runOnMainThread(() -> {
                 Object previous = currentFragmentRef.get();
                 currentFragmentRef = new WeakReference<>(fragment);
@@ -527,40 +536,40 @@ public final class PageAmbientColors {
                 invalidateToolbarSoon();
             });
         } catch (Exception ex) {
-            Logger.printException(() -> "setBrowsePage failure", ex);
+            Logger.printException(() -> "showPage failure", ex);
         }
-    }
-
-    /**
-     * Injection point. Called when the search results are shown, which are not a browse page.
-     */
-    public static void clearBrowseId() {
-        if (!ENABLED) return;
-        shownPage = Page.NONE;
-        Utils.runOnMainThread(() -> {
-            // The page under the search results no longer glows, and its glow does not show there.
-            currentFragmentRef = new WeakReference<>(null);
-            handoverFragmentRef = new WeakReference<>(null);
-            handler.removeCallbacks(checkHandoverRunnable);
-            updateStatusBar(false);
-            for (PageLight light : lights.values()) {
-                light.onCurrentChanged();
-            }
-            invalidateToolbar();
-            invalidateToolbarSoon();
-        });
     }
 
     /**
      * Injection point. The view a browse fragment created.
      */
     public static void onBrowseViewCreated(NavigationBar.BrowsePage fragment, @Nullable View view) {
+        onViewCreated(fragment, view);
+    }
+
+    /**
+     * Injection point. The view the search results created.
+     */
+    public static void onSearchResultsViewCreated(NavigationBar.SearchResultsPage fragment, @Nullable View view) {
+        onViewCreated(fragment, view);
+    }
+
+    /**
+     * Injection point. The view the search page created, which is made again every time it is opened.
+     */
+    public static void onSearchViewCreated(Object fragment, @Nullable View view) {
+        if (!ENABLED || view == null) return;
+        fragmentViews.put(fragment, new WeakReference<>(view));
+        showPage(fragment, Page.FEED_COLORED);
+    }
+
+    private static void onViewCreated(Object fragment, @Nullable View view) {
         if (!ENABLED || view == null) return;
         try {
             fragmentViews.put(fragment, new WeakReference<>(view));
             Utils.runOnMainThread(() -> apply(fragment));
         } catch (Exception ex) {
-            Logger.printException(() -> "onBrowseViewCreated failure", ex);
+            Logger.printException(() -> "onViewCreated failure", ex);
         }
     }
 
@@ -1132,6 +1141,12 @@ public final class PageAmbientColors {
                 listen(true);
                 if (isCurrent()) clearPageBackgrounds();
                 handler.postDelayed(clearRunnable, CLEAR_DELAY_MS);
+                if (page == Page.FEED_COLORED) {
+                    // These pages have few images of their own, and glow with the colors of the feed.
+                    if (hasFeedColors) setColors(feedPrimary, feedAccent);
+                    invalidateSelf();
+                    return;
+                }
                 final long now = SystemClock.uptimeMillis();
                 for (long delay : page == Page.CHANNEL ? CHANNEL_SAMPLES_MS : FIRST_SAMPLES_MS) {
                     handler.postAtTime(this::sample, firstSamplesToken, now + delay);
@@ -1950,6 +1965,11 @@ public final class PageAmbientColors {
                 hasSeedColors = true;
                 seedPrimary = primary;
                 seedAccent = accent;
+                if (page == Page.FEED) {
+                    hasFeedColors = true;
+                    feedPrimary = primary;
+                    feedAccent = accent;
+                }
                 View root = rootRef.get();
                 if (root != null) updateLithoDrawables(root);
             }
