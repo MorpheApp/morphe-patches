@@ -262,35 +262,29 @@ public final class PostSidePanelPatch {
     }
 
     /**
-     * @return Presentation of a panel or bottom sheet that is still shown, or full screen if none is.
-     */
-    private static Presentation getShownPanelPresentation() {
-        synchronized (panelViews) {
-            // The views of closed screens can remain until they are garbage collected.
-            for (Map.Entry<View, Presentation> entry : panelViews.entrySet()) {
-                if (entry.getKey().isAttachedToWindow()) {
-                    return entry.getValue();
-                }
-            }
-        }
-        return Presentation.FULL_SCREEN;
-    }
-
-    /**
-     * @return View of a post panel or bottom sheet that is still shown, or null if none is.
+     * @return View of a panel or bottom sheet that is still shown, or null if none is.
      */
     @Nullable
-    private static View getShownPostPanelView() {
-        WeakReference<View> profileRef = profilePanelView;
-        View profileView = profileRef == null ? null : profileRef.get();
+    private static View getShownPanelView() {
         synchronized (panelViews) {
+            // The views of closed screens can remain until they are garbage collected.
             for (View view : panelViews.keySet()) {
-                if (view != profileView && view.isAttachedToWindow()) {
+                if (view.isAttachedToWindow()) {
                     return view;
                 }
             }
         }
         return null;
+    }
+
+    /**
+     * @return Presentation of a panel or bottom sheet that is still shown, or full screen if none is.
+     */
+    private static Presentation getShownPanelPresentation() {
+        synchronized (panelViews) {
+            View view = getShownPanelView();
+            return view == null ? Presentation.FULL_SCREEN : panelViews.get(view);
+        }
     }
 
     /**
@@ -321,32 +315,36 @@ public final class PostSidePanelPatch {
 
     /**
      * Injection point.
+     * <p>
+     * A screen pushed as the main screen opens behind a panel or bottom sheet,
+     * so a post panel or bottom sheet is closed first.
      *
      * @return If the screen is pushed as the main screen. False while the profile panel is shown,
-     *         so the screen opens on top of it. A post panel or bottom sheet is closed first,
-     *         otherwise the screen opens behind it.
+     *         so the screen opens on top of it.
      */
-    @SuppressWarnings("deprecation")
     public static boolean pushAsMainScreen(boolean main) {
         if (!main) return false;
         try {
-            WeakReference<View> profileRef = profilePanelView;
-            View profileView = profileRef == null ? null : profileRef.get();
+            View profileView = profilePanelView == null ? null : profilePanelView.get();
             if (profileView != null && profileView.isAttachedToWindow()) {
                 return false;
             }
 
-            View postPanelView = getShownPostPanelView();
-            if (postPanelView != null) {
-                Activity activity = RedditActivityHook.unwrapActivity(postPanelView.getContext());
-                if (activity != null) {
-                    activity.onBackPressed();
-                }
+            View postView = getShownPanelView();
+            if (postView != null) {
+                closeTopScreen(postView.getContext());
             }
-            return true;
         } catch (Exception ex) {
             Logger.printException(() -> "pushAsMainScreen failure", ex);
-            return true;
+        }
+        return true;
+    }
+
+    @SuppressWarnings("deprecation")
+    static void closeTopScreen(Context context) {
+        Activity activity = RedditActivityHook.unwrapActivity(context);
+        if (activity != null) {
+            activity.onBackPressed();
         }
     }
 
