@@ -57,18 +57,18 @@ val roundedPostCardsPatch = patch(
 
         // region Cards.
 
-        FeedPostUnitFingerprint.let {
-            it.method.apply {
-                val backgroundMatch = it.instructionMatches[1]
+        FeedPostUnitFingerprint.matchAll().forEach { match ->
+            match.method.apply {
+                val backgroundMatch = match.instructionMatches[1]
                 val backgroundRegisters = backgroundMatch.instruction.registersUsed
                 val colorRegister = backgroundRegisters[1]
                 val shapeRegister = backgroundRegisters[3]
                 val backgroundCall = backgroundMatch.methodReference
 
-                val cardIndex = it.instructionMatches[2].index
+                val cardIndex = match.instructionMatches[2].index
                 val cardRegister = getInstruction<OneRegisterInstruction>(cardIndex).registerA
 
-                val outerMatch = it.instructionMatches[3]
+                val outerMatch = match.instructionMatches[3]
                 val outerRegister = outerMatch.instruction.registersUsed.last()
 
                 // Insert from the last index to the first, so the indexes stay valid.

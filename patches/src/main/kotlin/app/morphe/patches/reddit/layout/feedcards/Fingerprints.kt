@@ -27,21 +27,11 @@ internal const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/RoundedPostCardsPatch;"
 
 /**
- * Post unit composable. The filters after "_unit" match backwards, so they find the last calls before it.
+ * Matches every post unit composable (Reddit has several layouts).
+ * The filters after "_unit" match backwards, so they find the last calls before it.
  */
 internal object FeedPostUnitFingerprint : Fingerprint(
     returnType = "V",
-    parameters = listOf(
-        "L",
-        "L",
-        "L",
-        "Lkotlin/jvm/functions/Function0;",
-        "L",
-        "L",
-        "L",
-        "L",
-        "I"
-    ),
     filters = listOf(
         string("_unit"),
         // Modifier.background(color, shape)
