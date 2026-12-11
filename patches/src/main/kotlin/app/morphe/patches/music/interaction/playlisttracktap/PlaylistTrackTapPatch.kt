@@ -140,6 +140,25 @@ val playlistTrackTapPatch = patch(
 
             addPatchInterface(
                 EXTENSION_COMMAND_INTERFACE,
+                "patch_createReplacementTrackCommand",
+                """
+                    sget-object v0, $watchEndpointDefaultInstanceField
+                    invoke-static { v0, p1 }, $messageClass->parseFrom($messageClass[B)$messageClass
+                    move-result-object v0
+                    sget-object v1, $commandDefaultInstanceField
+                    invoke-virtual { v1 }, $messageClass->createBuilder()$messageBuilderClass
+                    move-result-object v1
+                    check-cast v1, $extendableBuilderClass
+                    sget-object v2, $watchEndpointExtensionField
+                    invoke-virtual { v1, v2, v0 }, $setExtensionMethod
+                    invoke-virtual { v1 }, $build
+                    move-result-object v0
+                    return-object v0
+                """
+            )
+
+            addPatchInterface(
+                EXTENSION_COMMAND_INTERFACE,
                 "patch_createQueueAddCommand",
                 createQueueAddCommandSmali("p1") + """
                     return-object v0

@@ -101,10 +101,11 @@ public final class SongMenuFilter extends Filter {
     }
 
     /**
+     * Reads only the supplied menu/header bytes; never consults the last menu or player ID.
      * @return The video ID of the like button, or null if the header has no like button.
      */
     @Nullable
-    private static String findLikeButtonVideoId(byte[] buffer) {
+    public static String findLikeButtonVideoId(byte[] buffer) {
         FilterGroupResult result = LIKE_BUTTON.check(buffer);
         if (!result.isFiltered()) return null;
 

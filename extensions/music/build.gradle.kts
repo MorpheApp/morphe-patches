@@ -16,6 +16,7 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.json)
     testImplementation(libs.kxml2)
+    testRuntimeOnly(project(":extensions:youtube:stub"))
 
     providedByOtherExtensions(libs.morphe.extensions.library)
     providedByOtherExtensions(libs.protobuf.javalite)

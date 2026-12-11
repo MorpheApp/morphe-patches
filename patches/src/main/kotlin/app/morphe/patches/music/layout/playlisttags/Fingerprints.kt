@@ -153,20 +153,6 @@ internal object MenuBottomSheetLayoutFingerprint : Fingerprint(
     )
 )
 
-/**
- * Adds the items of the menu renderer, which is kept in an Object field, to the bottom sheet list.
- */
-internal object MenuBottomSheetItemsFingerprint : Fingerprint(
-    classFingerprint = MenuBottomSheetLayoutFingerprint,
-    returnType = "L",
-    parameters = listOf(),
-    filters = listOf(
-        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Ljava/lang/Object;"),
-        opcode(Opcode.CHECK_CAST, location = MatchAfterImmediately()),
-        methodCall("Ljava/util/List;->iterator()Ljava/util/Iterator;", location = MatchAfterWithin(5))
-    )
-)
-
 internal object MenuBottomSheetOnStartFingerprint : Fingerprint(
     classFingerprint = MenuBottomSheetLayoutFingerprint,
     name = "onStart",
