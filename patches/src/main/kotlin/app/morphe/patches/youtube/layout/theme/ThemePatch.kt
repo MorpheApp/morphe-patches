@@ -704,7 +704,10 @@ val themePatch = baseThemePatch(
         // A transparent top bar and tabs bar of a channel page show the previous page through them
         // while the channel page slides in over it. They keep the background of the theme instead.
         // The transparent top bar itself is kept, as the gradient at the top of the 'You' tab goes on below it.
+        // With Interface ambient colors (Ambient mode patch) a glowing feed or channel page keeps them
+        // transparent, so the glow goes on below them.
         if (is_21_35_or_greater) {
+            val transparentTopBar = "$EXTENSION_CLASS->useTransparentTopBar(Z)Z"
             // The header of a page, such as the one of a channel, gets the background of the theme
             // only while the page transition flag is off.
             val headerFlagFingerprints = buildList {
@@ -714,14 +717,14 @@ val themePatch = baseThemePatch(
             }
             headerFlagFingerprints.forEach { fingerprint ->
                 fingerprint.matchAllMethodIndicesForEach { index ->
-                    insertLiteralOverride(index, false)
+                    insertLiteralOverride(index, transparentTopBar)
                 }
             }
 
             // The tabs bar of a page is left without a background while the transparent top bar is on.
             if (is_21_39_or_greater) {
                 TabsBarTransparentTopBarFeatureFlagFingerprint.let {
-                    it.method.insertLiteralOverride(it.instructionMatches.last().index, false)
+                    it.method.insertLiteralOverride(it.instructionMatches.last().index, transparentTopBar)
                 }
             }
         }

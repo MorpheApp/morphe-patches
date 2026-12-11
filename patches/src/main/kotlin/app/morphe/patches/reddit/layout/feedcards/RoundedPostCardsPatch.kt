@@ -22,6 +22,8 @@ import app.morphe.patches.reddit.misc.compose.composePatch
 import app.morphe.patches.reddit.misc.compose.modifierType
 import app.morphe.patches.reddit.misc.feed.feedHookPatch
 import app.morphe.patches.reddit.misc.settings.settingsPatch
+import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_44_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_45_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
@@ -41,17 +43,17 @@ private const val GRAPHICS_LAYER_SCOPE_INTERFACE =
 val roundedPostCardsPatch = patch(
     name = "Rounded post cards",
     description = "Adds an option to show feed posts as rounded cards with space between them, " +
-        "optionally stacked as a deck on home feeds. This patch works with Reddit 2026.45.0 and newer."
+        "optionally stacked as a deck on home feeds. This patch works with Reddit 2026.40.0 and newer."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
     dependsOn(settingsPatch, versionCheckPatch, composePatch, feedHookPatch)
 
     execute {
-        // composePatch adds Modifier.patch_clip and newRoundedCornerShape only with 2026.45.0 and newer.
-        if (!is_2026_45_0_or_greater) {
+        // composePatch adds Modifier.patch_clip and newRoundedCornerShape only with 2026.40.0 and newer.
+        if (!is_2026_40_0_or_greater) {
             return@execute Logger.getLogger(this::class.java.name).warning(
-                "'Rounded post cards' does not work with Reddit 2026.44.0 and earlier"
+                "'Rounded post cards' does not work with Reddit 2026.39.0 and earlier"
             )
         }
 
@@ -137,6 +139,11 @@ val roundedPostCardsPatch = patch(
         // region Compose access for the stacked cards.
 
         val alignmentConstructor = VerticalAlignmentConstructorFingerprint.originalMethod
+        val onGloballyPositionedMethod = if (is_2026_44_0_or_greater) {
+            OnGloballyPositionedFingerprint
+        } else {
+            LegacyOnGloballyPositionedFingerprint
+        }.instructionMatches[1].methodReference
 
         mutableClassDefBy(modifierType).apply {
             addPatchInterface(
@@ -152,7 +159,7 @@ val roundedPostCardsPatch = patch(
                 CARD_MODIFIER_INTERFACE,
                 "patch_onGloballyPositioned",
                 """
-                    invoke-static { p0, p1 }, ${OnGloballyPositionedFingerprint.instructionMatches[1].methodReference}
+                    invoke-static { p0, p1 }, $onGloballyPositionedMethod
                     move-result-object v0
                     return-object v0
                 """
@@ -174,17 +181,27 @@ val roundedPostCardsPatch = patch(
                 """
             )
             // then(pointerInteropFilter(onTouchEvent, requestDisallowInterceptTouchEvent = null))
+            // Before 2026.45.0 the method has a receiver and does the then() itself.
             addPatchInterface(
                 CARD_MODIFIER_INTERFACE,
                 "patch_pointerInteropFilter",
-                """
-                    const/4 v0, 0x0
-                    invoke-static { p1, v0 }, ${PointerInteropFilterFingerprint.originalMethod}
-                    move-result-object v0
-                    invoke-interface { p0, v0 }, ${OffsetFingerprint.instructionMatches[1].methodReference}
-                    move-result-object v0
-                    return-object v0
-                """
+                if (is_2026_45_0_or_greater) {
+                    """
+                        const/4 v0, 0x0
+                        invoke-static { p1, v0 }, ${PointerInteropFilterFingerprint.originalMethod}
+                        move-result-object v0
+                        invoke-interface { p0, v0 }, ${OffsetFingerprint.instructionMatches[1].methodReference}
+                        move-result-object v0
+                        return-object v0
+                    """
+                } else {
+                    """
+                        const/4 v0, 0x0
+                        invoke-static { p0, v0, p1 }, ${LegacyPointerInteropFilterFingerprint.originalMethod}
+                        move-result-object v0
+                        return-object v0
+                    """
+                }
             )
         }
 
