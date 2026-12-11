@@ -11,6 +11,7 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.graphics.Bitmap;
 import android.media.MediaMetadata;
+import android.os.SystemClock;
 
 import androidx.annotation.Nullable;
 
@@ -90,11 +91,13 @@ public final class SmartDownloadsManager {
     @Nullable
     private Bitmap metadataArt;
     /**
-     * Metadata that came before the video id of its song, held for the next video id.
+     * Metadata of another song that came before its video id, held for the next video id.
+     * Used only on the main thread.
      */
     @Nullable
-    private volatile MediaMetadata nextSongMetadata;
-    private volatile long nextSongMetadataMs;
+    private MediaMetadata nextSongMetadata;
+    private String nextSongMetadataVideoId = "";
+    private long nextSongMetadataUptimeMs;
 
     private volatile String activeVideoId = "";
     private long accumulatedPlayMs;
@@ -169,17 +172,44 @@ public final class SmartDownloadsManager {
         if (!VideoInformation.isVideoId(videoId)) return;
 
         // On a skip the app publishes the next song before the video id changes. Without a
-        // media id the only sign is a new title for the same video id.
-        String title = metadata.getString(MediaMetadata.METADATA_KEY_TITLE);
-        if (videoId.equals(metadataVideoId) && !metadataTitle.isEmpty()
-                && title != null && !title.isBlank() && !title.trim().equals(metadataTitle)) {
+        // media id the only sign is a new title or artist for the same video id.
+        if (videoId.equals(metadataVideoId) && isOtherSong(metadata)) {
             nextSongMetadata = metadata;
-            nextSongMetadataMs = System.currentTimeMillis();
+            nextSongMetadataVideoId = videoId;
+            nextSongMetadataUptimeMs = SystemClock.uptimeMillis();
             return;
         }
 
         nextSongMetadata = null;
         applyMetadata(metadata, videoId);
+    }
+
+    private boolean isOtherSong(MediaMetadata metadata) {
+        if (metadataTitle.isEmpty()) return false;
+
+        String title = metadata.getString(MediaMetadata.METADATA_KEY_TITLE);
+        if (title != null && !title.isBlank() && !title.trim().equals(metadataTitle)) return true;
+
+        String artist = metadata.getString(MediaMetadata.METADATA_KEY_ARTIST);
+        return artist != null && !artist.isBlank() && !metadataArtist.isEmpty()
+                && !artist.trim().equals(metadataArtist);
+    }
+
+    /**
+     * Applies the held metadata to the next video id if it came in time,
+     * else to the video it came with, as it was then an update of that song.
+     */
+    private void applyNextSongMetadata(@Nullable String newVideoId) {
+        MediaMetadata nextSong = nextSongMetadata;
+        if (nextSong == null) return;
+        nextSongMetadata = null;
+
+        final long waitedMs = SystemClock.uptimeMillis() - nextSongMetadataUptimeMs;
+        final boolean nextSongStarted = newVideoId != null && VideoInformation.isVideoId(newVideoId)
+                && waitedMs <= NEXT_SONG_METADATA_MAX_AGE_MS;
+        String videoId = nextSongStarted ? newVideoId : nextSongMetadataVideoId;
+        Logger.printDebug(() -> "Held metadata applied to: " + videoId + " after: " + waitedMs + "ms");
+        applyMetadata(nextSong, videoId);
     }
 
     private void applyMetadata(MediaMetadata metadata, String videoId) {
@@ -247,12 +277,7 @@ public final class SmartDownloadsManager {
     }
 
     private void onNewVideoId(String videoId) {
-        MediaMetadata nextSong = nextSongMetadata;
-        nextSongMetadata = null;
-        if (nextSong != null && VideoInformation.isVideoId(videoId)
-                && System.currentTimeMillis() - nextSongMetadataMs <= NEXT_SONG_METADATA_MAX_AGE_MS) {
-            Utils.runOnMainThreadNowOrLater(() -> applyMetadata(nextSong, videoId));
-        }
+        Utils.runOnMainThreadNowOrLater(() -> applyNextSongMetadata(videoId));
 
         activeVideoId = videoId;
         accumulatedPlayMs = 0;
@@ -276,6 +301,9 @@ public final class SmartDownloadsManager {
 
         if (!videoId.equals(activeVideoId)) {
             onNewVideoId(videoId);
+        } else if (nextSongMetadata != null
+                && SystemClock.uptimeMillis() - nextSongMetadataUptimeMs > NEXT_SONG_METADATA_MAX_AGE_MS) {
+            applyNextSongMetadata(null);
         }
 
         final long lengthMs = VideoInformation.getVideoLength();
