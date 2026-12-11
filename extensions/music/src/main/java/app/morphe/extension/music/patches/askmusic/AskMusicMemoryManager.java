@@ -45,19 +45,28 @@ public final class AskMusicMemoryManager {
         public final String modelRawJson;
         @Nullable public final PlaylistPlan plan;
         @Nullable public final AskMorpheLyricsBridge.LyricsCardData lyricsCard;
+        @Nullable public final PlaylistPlan.TrackSuggestion singleTrack;
 
         public SavedTurn(String role, String displayText, String modelRawJson, @Nullable PlaylistPlan plan) {
-            this(role, displayText, modelRawJson, plan, null);
+            this(role, displayText, modelRawJson, plan, null, null);
         }
 
         public SavedTurn(String role, String displayText, String modelRawJson,
                          @Nullable PlaylistPlan plan,
                          @Nullable AskMorpheLyricsBridge.LyricsCardData lyricsCard) {
+            this(role, displayText, modelRawJson, plan, lyricsCard, null);
+        }
+
+        public SavedTurn(String role, String displayText, String modelRawJson,
+                         @Nullable PlaylistPlan plan,
+                         @Nullable AskMorpheLyricsBridge.LyricsCardData lyricsCard,
+                         @Nullable PlaylistPlan.TrackSuggestion singleTrack) {
             this.role = role;
             this.displayText = displayText;
             this.modelRawJson = modelRawJson;
             this.plan = plan;
             this.lyricsCard = lyricsCard;
+            this.singleTrack = singleTrack;
         }
     }
 
@@ -158,6 +167,9 @@ public final class AskMusicMemoryManager {
                 if (t.lyricsCard != null) {
                     to.put("lyricsCard", serializeLyricsCard(t.lyricsCard));
                 }
+                if (t.singleTrack != null) {
+                    to.put("singleTrack", serializeTrack(t.singleTrack));
+                }
                 turnsArr.put(to);
             }
             sessionObj.put("turns", turnsArr);
@@ -191,12 +203,15 @@ public final class AskMusicMemoryManager {
                         PlaylistPlan plan = to.has("plan") ? deserializePlan(to.optJSONObject("plan")) : null;
                         AskMorpheLyricsBridge.LyricsCardData lc = to.has("lyricsCard")
                                 ? deserializeLyricsCard(to.optJSONObject("lyricsCard")) : null;
+                        PlaylistPlan.TrackSuggestion st = to.has("singleTrack")
+                                ? deserializeTrack(to.optJSONObject("singleTrack")) : null;
                         turns.add(new SavedTurn(
                                 to.optString("role", "user"),
                                 to.optString("displayText", ""),
                                 to.optString("modelRawJson", ""),
                                 plan,
-                                lc
+                                lc,
+                                st
                         ));
                     }
                 }
@@ -237,6 +252,31 @@ public final class AskMusicMemoryManager {
         }
     }
 
+    private static JSONObject serializeTrack(PlaylistPlan.TrackSuggestion t) throws Exception {
+        return new JSONObject()
+                .put("title", t.getTitle())
+                .put("artist", t.getArtist())
+                .put("searchQuery", t.getSearchQuery())
+                .put("reason", t.getReason())
+                .put("videoId", t.getResolvedVideoId() == null ? "" : t.getResolvedVideoId());
+    }
+
+    @Nullable
+    private static PlaylistPlan.TrackSuggestion deserializeTrack(@Nullable JSONObject tj) {
+        if (tj == null) return null;
+        String title = tj.optString("title", "").trim();
+        if (title.isEmpty()) return null;
+        PlaylistPlan.TrackSuggestion ts = new PlaylistPlan.TrackSuggestion(
+                title,
+                tj.optString("artist", ""),
+                tj.optString("searchQuery", title),
+                tj.optString("reason", "")
+        );
+        String vid = tj.optString("videoId", "");
+        if (!vid.isEmpty()) ts.setResolvedVideoId(vid);
+        return ts;
+    }
+
     private static JSONObject serializePlan(PlaylistPlan plan) throws Exception {
         JSONObject obj = new JSONObject();
         obj.put("title", plan.getTitle());
@@ -244,11 +284,7 @@ public final class AskMusicMemoryManager {
         obj.put("accentColorHex", plan.getAccentColorHex());
         JSONArray arr = new JSONArray();
         for (PlaylistPlan.TrackSuggestion t : plan.getTracks()) {
-            arr.put(new JSONObject()
-                    .put("title", t.getTitle())
-                    .put("artist", t.getArtist())
-                    .put("searchQuery", t.getSearchQuery())
-                    .put("videoId", t.getResolvedVideoId() == null ? "" : t.getResolvedVideoId()));
+            arr.put(serializeTrack(t));
         }
         obj.put("tracks", arr);
         return obj;
@@ -262,19 +298,10 @@ public final class AskMusicMemoryManager {
             if (arr == null || arr.length() == 0) return null;
             List<PlaylistPlan.TrackSuggestion> tracks = new ArrayList<>();
             for (int i = 0; i < arr.length(); i++) {
-                JSONObject tj = arr.optJSONObject(i);
-                if (tj == null) continue;
-                PlaylistPlan.TrackSuggestion ts = new PlaylistPlan.TrackSuggestion(
-                        tj.optString("title"),
-                        tj.optString("artist"),
-                        tj.optString("searchQuery"),
-                        ""
-                );
-                String vid = tj.optString("videoId", "");
-                if (!vid.isEmpty()) ts.setResolvedVideoId(vid);
-                tracks.add(ts);
+                PlaylistPlan.TrackSuggestion ts = deserializeTrack(arr.optJSONObject(i));
+                if (ts != null) tracks.add(ts);
             }
-            return new PlaylistPlan(
+            return tracks.isEmpty() ? null : new PlaylistPlan(
                     obj.optString("title", "Ask Music Mix"),
                     obj.optString("description", ""),
                     obj.optString("accentColorHex", "#A855F7"),
