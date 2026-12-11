@@ -1,5 +1,6 @@
 package app.morphe.patches.music.misc.audiovideoswitch
 
+import app.morphe.patches.music.misc.playservice.is_9_44_or_greater
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
@@ -51,7 +52,6 @@ private object NativePlaylistMenuOpen : Fingerprint(
     returnType = "V",
     parameters = listOf("L", "Landroid/view/View;", "Ljava/lang/Object;", "L"),
     strings = listOf("com.google.android.libraries.youtube.innertube.endpoint.tag"),
-    filters = listOf(methodCall(parameters = listOf("L"), returnType = "Z"))
 )
 
 private object PlaylistDetailFragment : Fingerprint(
@@ -84,7 +84,8 @@ internal fun hookPlaylistMenuContext(shelfType: String) {
         clazz.methods.single { it.name == "onDestroyView" }.addInstructions(0,
             "invoke-static/range { p0 .. p0 }, $CONTEXT->detachPage($PAGE)V")
     }
-    NativePlaylistMenuOpen.let { fp ->
+    // Earlier targets open row menus through CommandResolver only.
+    if (is_9_44_or_greater) NativePlaylistMenuOpen.let { fp ->
         val menu = fp.method.parameterTypes.first().toString()
         val helper = fp.classDef.addMethod(name = "patch_nativePlaylistMenu",
             parameters = listOf(menu, "Landroid/view/View;", "Ljava/lang/Object;"), returnType = menu,
