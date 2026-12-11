@@ -1643,7 +1643,9 @@ public final class FeedVideoCardsPatch {
                         // A row that enters from the top of the list shows the texts below its title first,
                         // such as the channel and the upload time, which other videos show too, so it's known
                         // by its description until its title is shown. Checked again until then.
-                        if (videoId == null && root.getLocalVisibleRect(visibleRect) && visibleRect.top > 0) {
+                        // The rows of a playlist of songs share the channel, and their short titles are
+                        // not enough to know them, so they are known by their description too.
+                        if (videoId == null) {
                             videoId = findVideoIdByDescription(root, true);
                         }
                         cards.add(sideThumbnail);
