@@ -483,19 +483,9 @@ public final class GeminiPlaylistClient {
     private static String stripConversationalFillers(String raw) {
         if (raw == null) return "";
         String cleaned = raw
-                .replace("ටෙලිනාට්‍යයේ", "")
-                .replace("ටෙලිනාට්‍ය", "")
-                .replace("තේමා ගීතය", "theme song")
-                .replace("ගීතය", "")
-                .replace("සින්දුව", "")
-                .replace("සිංදුව", "")
-                .replace("ඕනි", "")
-                .replace("ඕනේ", "")
-                .replace("දෙන්න", "")
-                .replace("හොයලා", "")
-                .replace("මට", "")
-                .trim()
-                .replaceAll("\\s+", " ");
+                .replaceAll("[?!.,\"'()]+", " ")
+                .replaceAll("\\s+", " ")
+                .trim();
         return cleaned.isEmpty() ? raw.trim() : cleaned;
     }
 
@@ -832,9 +822,10 @@ public final class GeminiPlaylistClient {
             return rawLatest;
         }
         try {
-            String sys = "Extract ONLY a concise 2-6 word English/Romanized music/drama/movie search query for the latest user request. "
-                    + "Transliterate non-English song/teledrama/movie names into common Romanized YouTube spelling (fixing minor spelling typos, e.g., Dikwijaya -> Digvijaya), "
-                    + "and remove filler words like 'want', 'need', 'ඕනි', 'දෙන්න'. Plain search words only.";
+            String sys = "Extract ONLY a concise 2-6 word music/media search query for the latest user request. "
+                    + "If the input uses a non-Latin script or conversational phrasing, transliterate/translate key titles "
+                    + "into standard YouTube search keywords, fix minor spelling typos, and remove filler words. "
+                    + "Plain search words only.";
             if ("openai".equals(providerMode)) {
                 JSONArray msgs = new JSONArray().put(new JSONObject().put("role", "system").put("content", sys));
                 int start = Math.max(0, history.size() - 4);
