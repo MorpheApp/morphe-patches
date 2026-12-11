@@ -37,8 +37,6 @@ private const val EXTENSION_CLASS =
 private const val QUEUE_ACCESS =
     $$"Lapp/morphe/extension/music/patches/AlbumShufflePatch$QueueAccess;"
 
-private const val EXECUTOR = "Ljava/util/concurrent/Executor;"
-
 @Suppress("unused")
 val albumShufflePatch = patch(
     name = "Shuffle only unplayed album tracks",
@@ -68,7 +66,7 @@ val albumShufflePatch = patch(
             QueueRemovalFingerprint.match(),
             DisplayedQueueMoveFingerprint.instructionMatches[1].methodReference,
         )
-        val executor = manager.fields.singleOrNull { it.type == EXECUTOR }
+        val executor = manager.fields.singleOrNull { it.type == "Ljava/util/concurrent/Executor;" }
             ?: error("Missing or ambiguous queue executor")
 
         manager.addPatchInterface(QUEUE_ACCESS, "patch_albumShuffleExecutor", executor)

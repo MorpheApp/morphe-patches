@@ -406,8 +406,11 @@ private fun installNativeQueueListAdapter(storage: QueueStorageAbi) {
     val nativeList = mutableClassDefBy(NATIVE_LIST)
     listOf(
         storage.laneMove to "invoke-virtual {p0, p1, p2}, $NATIVE_LIST->move(II)V",
-        storage.attachListener to "invoke-virtual {p0, p1}, $NATIVE_LIST->addListener(Ljava/lang/Object;)V",
-        storage.detachListener to "invoke-virtual {p0, p1}, $NATIVE_LIST->removeListener(Ljava/lang/Object;)V",
+        // JamMirror refreshes the outer displayed list after replacing these items or applying
+        // an optimistic edit. That list notifies its own listeners, so this backing list keeps
+        // no listeners and does not notify a second time for the same update.
+        storage.attachListener to "",
+        storage.detachListener to "",
     ).forEach { (native, call) ->
         nativeList.addPatchInterface(
             storage.laneType,
