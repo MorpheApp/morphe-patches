@@ -757,7 +757,7 @@ internal fun queueBindingRefreshFingerprint(binderTypes: Set<String>, adapterTyp
 internal fun queueBindingLookupFingerprint(entry: MethodReference, lookup: MethodReference) = Fingerprint(
     definingClass = entry.definingClass,
     name = entry.name,
-    parameters = entry.parameterTypes.map { it.toString() },
+    parameters = entry.parameterTypes,
     returnType = entry.returnType,
     filters = listOf(methodCall(reference = lookup))
 )

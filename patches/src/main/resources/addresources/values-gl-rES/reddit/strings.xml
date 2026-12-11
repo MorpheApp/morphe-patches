@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Deslizamento Snap do feed</string>
   <string name="morphe_snap_feed_scroll_summary_on">Cada movemento desliza ata a parte superior da seguinte publicación ou da anterior. Os arrastres lentos deslizan como de costume</string>
   <string name="morphe_snap_feed_scroll_summary_off">Os movementos deslizan o feed libremente</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Tarxetas de publicacións arredondeadas</string>
+  <string name="morphe_feed_cards_summary_on">As publicacións do feed amósanse como tarxetas arredondeadas con espazo ao seu redor</string>
+  <string name="morphe_feed_cards_summary_off">As publicacións do feed amósanse como unha lista plana con liñas divisoras</string>
+  <string name="morphe_feed_cards_ai_hint">Convierte as publicacións do feed en tarxetas arredondeadas separadas en lugar dunha lista plana con liñas divisoras</string>
+  <string name="morphe_feed_cards_corner_title">Arredondeo das esquinas</string>
+  <string name="morphe_feed_cards_corner_summary">O grao de arredondeo das esquinas da tarxeta. O 0 crea tarxetas cadradas</string>
+  <string name="morphe_feed_cards_spacing_title">Espaciado de tarxetas</string>
+  <string name="morphe_feed_cards_spacing_summary">Espazo arredor de cada tarxeta</string>
+  <string name="morphe_feed_cards_stacked_title">Tarxetas apiladas</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Nos feeds de inicio, as publicacións seguintes apílanse sobre a barra inferior como un mazo de tarxetas con sombras suaves</string>
+  <string name="morphe_feed_cards_stacked_summary_off">As publicacións seguintes desprázanse como unha lista normal</string>
+  <string name="morphe_feed_cards_stack_count_title">Tarxetas na pila</string>
+  <string name="morphe_feed_cards_stack_count_summary">Cuántas publicacións seguintes se apilan sobre a barra inferior</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Escurecemento da pila</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">O canto que as tarxetas da pila se desvanecen no fondo. O 0 desactívaa</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Desfoque de pila</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Cantidade de tarxetas na pila que están desfocadas. 0 desactivaa función</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatares de alta calidade</string>
   <string name="morphe_high_quality_avatars_summary">Mostra os avatares dos usuarios en resolución completa</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Expresión regular</string>
   <string name="morphe_keyword_filters_empty">Non hai filtros de palabras clave</string>
   <string name="morphe_keyword_filters_invalid">Expresión regular inválida: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Filtros de Subreddit</string>
+  <string name="morphe_subreddit_filters_summary">Oculta publicacións do feed de subreddits cun nome que coincida cunha expresión regular. A coincidencia ignora as maiúsculas. As publicacións non se ocultan dentro do propio subreddit</string>
+  <string name="morphe_subreddit_filters_hint">Expresión regular</string>
+  <string name="morphe_subreddit_filters_empty">Non hai filtros de subreddit</string>
+  <string name="morphe_subreddit_filters_invalid">Expresión regular non válida: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Altura máxima do multimedia do feed</string>
   <string name="morphe_feed_media_max_height_summary">Altura máxima de imaxes, vídeos e galerías no feed, como un múltiplo da súa largura. O multimedia máis alto recórtase. 1.33 é o valor predefinido de Reddit</string>

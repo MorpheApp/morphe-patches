@@ -112,4 +112,47 @@ public class CaptionAppearanceStyleTest {
         assertEquals(8, BilingualCaptionAppearance.gapPixels(-1, 2f, 8));
         assertEquals(64, BilingualCaptionAppearance.gapPixels(99, 2f, 8));
     }
+
+    @Test public void explicitMorpheFieldsWinOverInheritedValues() {
+        var primary = CaptionAppearanceStyle.DEFAULT.with(TEXT_COLOR, 3).with(LINE_COLOR, 5)
+                .with(WINDOW_OPACITY, 5).with(FONT, 2).with(SHADOW, CaptionAppearanceStyle.NONE);
+        assertEquals(0x8000FFFF, primary.foregroundColor(0x80FFFF00));
+        assertEquals(0x99FF0000, primary.lineColor(0x990000FF));
+        assertEquals(0x80001122, primary.windowColor(0x22001122));
+        assertTrue(primary.hasShadowOverride());
+        assertEquals(2, primary.get(FONT));
+        var secondary = BilingualCaptionAppearance.secondaryStyle(primary,
+                CaptionAppearanceStyle.DEFAULT.with(TEXT_OPACITY, 10).with(LINE_OPACITY, 0), 100, 100);
+        assertEquals(0xFFFFFF00, secondary.foregroundColor(0x80FFFF00));
+        assertEquals(0x000000FF, secondary.lineColor(0x990000FF));
+        assertEquals(0x80001122, secondary.windowColor(0x22001122));
+        assertFalse(secondary.hasShadowOverride());
+        assertEquals(0x80FFFF00, CaptionAppearanceStyle.DEFAULT.foregroundColor(0x80FFFF00));
+    }
+
+    @Test public void protectedPublisherRowsBypassEveryAppearanceField() {
+        var publisher = CaptionAppearanceStyle.forCue(null, null, true);
+        assertSame(CaptionAppearanceStyle.DEFAULT, publisher);
+        for (var field : CaptionAppearanceStyle.Field.values()) assertEquals(-1, publisher.get(field));
+        assertFalse(publisher.changesText());
+        assertFalse(publisher.hasFontOverride());
+        assertFalse(publisher.hasShadowOverride());
+        assertFalse(publisher.overridesColor(LINE_COLOR, LINE_OPACITY));
+        assertFalse(publisher.overridesColor(WINDOW_COLOR, WINDOW_OPACITY));
+        for (int authored : new int[]{0x00010203, 0x80FFFF00, 0xFE00FF00, 0xFF00FFFF}) {
+            assertEquals(authored, publisher.foregroundColor(authored));
+            assertEquals(authored, publisher.lineColor(authored));
+            assertEquals(authored, publisher.windowColor(authored));
+        }
+    }
+
+    @Test public void nativeEdgeOnlyRunsWhenNoHigherPriorityEdgeExists() {
+        var base = CaptionAppearanceStyle.DEFAULT;
+        assertEquals(1, NativeCaptionFormatting.resolveNativeRowEdge(1, base, false));
+        assertEquals(0, NativeCaptionFormatting.resolveNativeRowEdge(1, base, true));
+        for (int type = 0; type <= CaptionAppearanceStyle.NONE; type++) {
+            assertEquals(0, NativeCaptionFormatting.resolveNativeRowEdge(1, base.with(SHADOW, type), false));
+        }
+        assertEquals(1, NativeCaptionFormatting.resolveNativeRowEdge(1, base.with(TEXT_COLOR, 4), false));
+    }
 }

@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Snap-skrolling á straumnum</string>
   <string name="morphe_snap_feed_scroll_summary_on">Hvert bragð rennur upp í toppinn á næsta eða fyrra færslunni. Hægur dragg skrollar eins og venjulega</string>
   <string name="morphe_snap_feed_scroll_summary_off">Brögð skrolla á straumnum frjálslega</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Afrúgaðar póstkort</string>
+  <string name="morphe_feed_cards_summary_on">Póstum í feed-inu er sýnt sem afrúguðum kortum með rými í kringum þau</string>
+  <string name="morphe_feed_cards_summary_off">Póstum í feed-inu er sýnt sem flatum lista með skiljulínum</string>
+  <string name="morphe_feed_cards_ai_hint">Breyttu póstum í feed-inu í sérstök afrúguð kort í stað þess að sýna þá sem flatan lista með skiljulínum</string>
+  <string name="morphe_feed_cards_corner_title">Afrúgun hornanna</string>
+  <string name="morphe_feed_cards_corner_summary">Hvoru leyti horn kortanna séu afrúguð. 0 gefur ferkanta kort</string>
+  <string name="morphe_feed_cards_spacing_title">Fjarstæða karta</string>
+  <string name="morphe_feed_cards_spacing_summary">Rúm í kringum hvert kort</string>
+  <string name="morphe_feed_cards_stacked_title">Stafað kort</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Á heima-feedum safnast komandi færslur saman yfir neðra slánum sem kortstapi með mjúkum skuggum</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Komandi færslur skrolla inn sem venjulegur listi</string>
+  <string name="morphe_feed_cards_stack_count_title">Kort í stapnum</string>
+  <string name="morphe_feed_cards_stack_count_summary">Hvaðförn komandi færslur safnast saman yfir neðra slánum</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Dökkun stapla</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Hversu mikið kortin í staplanum dofna út í bakgrunni. 0 slökkvir á þessu</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Súfslóð</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Hversu mikið kortin í súfunni eru slóðuð. 0 slökkvir á þessu</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Hágæða myndavatör</string>
   <string name="morphe_high_quality_avatars_summary">Sýnir myndavatör notenda í fullri upplausn</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Regluleg myndsetning</string>
   <string name="morphe_keyword_filters_empty">Engar síur fyrir leitarorð</string>
   <string name="morphe_keyword_filters_invalid">Ógild regluleg myndsetning: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Sía fyrir subreddit</string>
+  <string name="morphe_subreddit_filters_summary">Fela færslum í feed-inu frá subredditum með heiti sem samsvarar reglulegri útsetningu. Samsvörun tekur ekki tillit til stóru stafra. Færslur eru ekki feldar innan sjálfs subreddits</string>
+  <string name="morphe_subreddit_filters_hint">Regluleg útsetning</string>
+  <string name="morphe_subreddit_filters_empty">Engar síur fyrir subreddit</string>
+  <string name="morphe_subreddit_filters_invalid">Ógild regluleg útsetning: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Hámarkshæð straummiðla</string>
   <string name="morphe_feed_media_max_height_summary">Hámarkshæð mynda, myndbanda og gallería í straumnum, sem margfeldi af breidd þeirra. Hærri miðlar eru klipptir. 1,33 er sjálfgefið hjá Reddit</string>

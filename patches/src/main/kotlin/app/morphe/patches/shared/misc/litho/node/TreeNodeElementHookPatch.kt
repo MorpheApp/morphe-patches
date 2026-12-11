@@ -57,8 +57,7 @@ internal fun createTreeNodeElementHookPatch(
             addInstructionsAtControlFlowLabel(
                 insertIndex,
                 """
-                    move-object/from16 t0, p2
-                    invoke-static { t0, v$listRegister }, $EXTENSION_CLASS->onTreeNodeResultLoaded(${EXTENSION_CONTEXT_INTERFACE}Ljava/util/List;)V
+                    invoke-static { p2, v$listRegister }, $EXTENSION_CLASS->onTreeNodeResultLoaded(${EXTENSION_CONTEXT_INTERFACE}Ljava/util/List;)V
                 """
             )
         }

@@ -169,9 +169,7 @@ val backgroundPlaybackPatch = patch(
             }
 
             val override = "$EXTENSION_CLASS->isAutomaticForegroundPlaybackAllowed(Z)Z"
-            val backgroundedClasses = PlayingWhenBackgroundedFingerprint.matchAll()
-                .map { it.classDef }
-                .distinctBy { it.type }
+            val backgroundedClasses = PlayingWhenBackgroundedFingerprint.matchAllClasses()
 
             if (is_21_30_or_greater) {
                 backgroundedClasses.forEach { classDef ->
@@ -252,7 +250,7 @@ val backgroundPlaybackPatch = patch(
 
                     addInstructions(
                         0,
-                        "invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->" +
+                        "invoke-static { p0, p1 }, $EXTENSION_CLASS->" +
                                 "setPlayerLoadRequest(Ljava/lang/Object;Ljava/lang/Object;)V"
                     )
                 }

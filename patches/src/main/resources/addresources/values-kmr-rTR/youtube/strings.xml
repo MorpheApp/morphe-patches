@@ -144,7 +144,6 @@ Ji bo ku di wextê lêdana li piştperde de jî bixebite, bikaranîna bataryayê
   <string name="morphe_disable_chapter_skip_double_tap_summary">Tevgera du tiliyan a ku beşan derbas dike asteng dike, ku dibe ku bi şaşî bi yek tiliyê çalak bibe</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Vîdyo, podcast an stran bi sepanên daxistinê yên sêyemîn dakêşe.</string>
   <string name="morphe_download_force_4k_summary">Daxistinên 1440p û 4K pêşkêş dike, her çend YouTube biryar bide ku ev ampir nikare wan lê bide</string>
   <string name="morphe_download_audio_language_title">Zimanê dengê daxistina pêşîn</string>
   <string name="morphe_download_audio_language_summary">Vîdyoyên bêyî şuta dengê bi vî zimanî şuta pêşîn diparêzin</string>
@@ -152,6 +151,13 @@ Ji bo ku di wextê lêdana li piştperde de jî bixebite, bikaranîna bataryayê
   <string name="morphe_download_audio_language_entry_default">Şuta dengê pêşîn</string>
   <string name="morphe_download_quality_about_title">1080p bernîv e</string>
   <string name="morphe_download_quality_about_summary">Heger daxezandinên di hundurê sepanê de 1080p pêşkêş nakin, di mîhengên pêşkeftî de \'Rêkxistina qebareya ampirî\' veke</string>
+  <string name="morphe_export_video_download_load_failed">Formatên vîdyoyê nehatin barkirin</string>
+  <string name="morphe_export_video_download_in_progress">Vîdyo jixwe tê daxistin</string>
+  <string name="morphe_export_video_download_started">Vîdyo tê daxistin</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Lîstên vîdyoyan naçên wekî belgeyên daxistin. Li şûma wê, her vîdyoyek bi serê xwe daxistine</string>
+  <string name="morphe_export_video_download_progress">Vîdyo tê daxistin: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Daxistin hat betalkirin</string>
+  <string name="morphe_export_video_download_failed">Vîdyo nehat daxistin</string>
   <string name="morphe_export_download_failed">Nexweş bû eksportkirina vîdyoyê</string>
   <string name="morphe_export_download_folder_title">Vîdyoyên savekirî eksport bike</string>
   <string name="morphe_export_download_folder_summary">"Vîdyoyên hatine savekirin di nav appê de bi karanîna menuya flyout a downloadên nav appê bo storageya amûrê eksport bike. Li vir bitikîne da ku foldera eksportê biguhêrî
@@ -471,6 +477,10 @@ Agahî: Dibe ku li ser weşanên zindî nexebite"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Tiliyê rovnêr a lêkirinê qut bikin</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Moda lêgerîna rast ku dema barê lêgerînê radikişe çalak dibe asteng dike</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Ji bo pêşnaviyê thumbnailan bikişîne</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Demekê li thumbnailê vîdyoyeke feedê bigire û ber bi aliyê wan ve bikişîne da ku pêşnaviyê bikişîne û wê di wextê hatî hilbijartin de veke. Ji bo betalkirinê, li derveyî thumbnailê ber bi jor an jî xwarê bikişîne</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Berde da ku were betalkirin</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Lêgerîna bi xişandinê çalak bike</string>
   <string name="morphe_slide_to_seek_summary">Vîdyoyê bigire û bihêle da ku li şûna lîstina bi xêza 2x, tu bikaribî bi xişandinê bigerî</string>
@@ -1034,6 +1044,8 @@ Vîdyo bi pêşgirekî kurt a ID-ya vîdyoya hashed tê xwestin, ji ber vê yek�
   <string name="morphe_dearrow_titles_search_title">Encamên lêgerînê</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Tabê Abonebûnan</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Thumbnailên ne-têj nîşan bide</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">Her wiha thumbnailên ku YouTube wekî naveroka hesas têj dike diguherîne, da ku ew ne-têj bin</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">Bişkoja DeArrow nîşan bide</string>
   <string name="morphe_dearrow_vote_button_summary">Bişkojekê li serê lîstera vîdyoyê zêde dike da ku li ser naveh û thumbnailên DeArrow vote bike, an yên nû bişîne</string>
@@ -1097,6 +1109,9 @@ Guherînên ku tê de hene:
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Hejmara dîtinan li ser thumbnailan nîşan bide</string>
   <string name="morphe_feed_view_count_summary">Hejmara temaşeyan a vîdyoyên feedê li binê çepê ya thumbnailan tê nîşandan, ne li binê sernavê. Hin vîdyo, wek yên di refan de, dibe ku hejmara temaşeyan nîşan nedin</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Nîşanên thumbnail-ên şûşeyî</string>
+  <string name="morphe_feed_glass_badges_summary">Nîşanên li ser thumbnail-ên vîdyoyên feed-ê, wekî dirêjî, hejmara dîtinan, hejmara beğandinan û bişka Paşê Binêre, wek şûşeya sarîhatî têne kişandin. Android 12 an nûwer girastir pêwîst e</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Tiştek di rêzê de tune ye</string>
   <string name="morphe_local_queue_empty_hint">Li ser her vîdyoyekî \'Play next in queue\' bikar bîne</string>
@@ -1926,11 +1941,14 @@ Ji bo nîşandana menûya 'Audio Track', 'Spoof video streams' biguherîne her c
   <string name="morphe_change_start_page_entry_music">Mûzîk</string>
   <string name="morphe_change_start_page_entry_news">Nûçeyan</string>
   <string name="morphe_change_start_page_entry_notifications">Ragihandin</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Navenda endaman ên Premium</string>
+  <string name="morphe_change_start_page_entry_purchases">Kirîn</string>
   <string name="morphe_change_start_page_entry_shopping">Kêrdegirî</string>
   <string name="morphe_change_start_page_entry_sports">Spor</string>
   <string name="morphe_change_start_page_entry_trending">Trend</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Realîteya Virtual</string>
   <string name="morphe_change_start_page_entry_your_clips">Klîpên te</string>
+  <string name="morphe_change_start_page_entry_your_videos">Vîdyoyên we</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Status barê ku barên jorîn digire çareser bike</string>
   <string name="morphe_fix_status_bar_layout_summary">Layouta status barê li hev digire, da ku barên jorîn negire û li ser lîstikvanê valahiyek çênekin. Heke app têk bice an barên jorîn şaş xuya bikin, vê bigûhêre</string>

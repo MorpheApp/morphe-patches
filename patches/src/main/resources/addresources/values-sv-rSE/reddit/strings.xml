@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Snap-scrollning av flödet</string>
   <string name="morphe_snap_feed_scroll_summary_on">Varje svep glider till toppen av nästa eller föregående inlägg. Långsamma dragningar scrollar som vanligt</string>
   <string name="morphe_snap_feed_scroll_summary_off">Svep scrollar flödet fritt</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Avrundade inläggskort</string>
+  <string name="morphe_feed_cards_summary_on">Inlägg i flödet visas som avrundade kort med utrymme runt dem</string>
+  <string name="morphe_feed_cards_summary_off">Inlägg i flödet visas som en platt lista med avgränsningslinjer</string>
+  <string name="morphe_feed_cards_ai_hint">Förvandla inlägg i flödet till separata avrundade kort istället för en platt lista med avgränsningslinjer</string>
+  <string name="morphe_feed_cards_corner_title">Hörnens avrundning</string>
+  <string name="morphe_feed_cards_corner_summary">Hur avrundade kortens hörn är. 0 ger fyrkantiga kort</string>
+  <string name="morphe_feed_cards_spacing_title">Kortavstånd</string>
+  <string name="morphe_feed_cards_spacing_summary">Utrymme runt varje kort</string>
+  <string name="morphe_feed_cards_stacked_title">Staplade kort</string>
+  <string name="morphe_feed_cards_stacked_summary_on">I hemflöden staplas kommande inlägg ovanför den nedre raden som en kortlek med mjuka skuggor</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Kommande inlägg rullas in som en vanlig lista</string>
+  <string name="morphe_feed_cards_stack_count_title">Kort i stapeln</string>
+  <string name="morphe_feed_cards_stack_count_summary">Hur många kommande inlägg som staplas ovanför den nedre raden</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Stapeldimning</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Hur mycket korten i stapeln tonas ut i bakgrunden. 0 stänger av funktionen</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Stack-oskärpa</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Hur många kort i stacken som är suddiga. 0 stänger av det</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Högkvalitativa avatarer</string>
   <string name="morphe_high_quality_avatars_summary">Visar användaravatarer i full upplösning</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Reguljärt uttryck</string>
   <string name="morphe_keyword_filters_empty">Inga nyckelordsfilter</string>
   <string name="morphe_keyword_filters_invalid">Ogiltigt reguljärt uttryck: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit-filter</string>
+  <string name="morphe_subreddit_filters_summary">Dölj inlägg i flödet från subreddits med ett namn som matchar ett reguljärt uttryck. Matchning ignorerar skiftläge. Inlägg döljs inte inuti själva subredditen</string>
+  <string name="morphe_subreddit_filters_hint">Reguljärt uttryck</string>
+  <string name="morphe_subreddit_filters_empty">Inga subreddit-filter</string>
+  <string name="morphe_subreddit_filters_invalid">Ogiltigt reguljärt uttryck: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Maxhöjd för media i flödet</string>
   <string name="morphe_feed_media_max_height_summary">Maxhöjd för bilder, videor och gallerier i flödet, som en multipel av deras bredd. Högre media beskärs. 1.33 är Reddits standard</string>

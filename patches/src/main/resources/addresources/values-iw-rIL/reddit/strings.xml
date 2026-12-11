@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">גלילה מהירה של הפיד</string>
   <string name="morphe_snap_feed_scroll_summary_on">כל החלקה גולשת לראש הפוסט הבא או הקודם. גרירות איטיות גוללות כרגיל</string>
   <string name="morphe_snap_feed_scroll_summary_off">החלקות גוללות את הפיד בחופשיות</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">כרטיסי פוסטים מעוגלים</string>
+  <string name="morphe_feed_cards_summary_on">פוסטים בפיד מוצגים ככרטיסים מעוגלים עם מרווח סביבם</string>
+  <string name="morphe_feed_cards_summary_off">פוסטים בפיד מוצגים כרשימה שטוחה עם קווי מפרידים</string>
+  <string name="morphe_feed_cards_ai_hint">הפוך פוסטים בפיד לכרטיסים מעוגלים נפרדים במקום רשימה שטוחה עם קווי מפרידים</string>
+  <string name="morphe_feed_cards_corner_title">עיגול פינות</string>
+  <string name="morphe_feed_cards_corner_summary">מידת העיגול של פינות הכרטיס. 0 יוצר כרטיסים מרובעים</string>
+  <string name="morphe_feed_cards_spacing_title">מרווח בין כרטיסים</string>
+  <string name="morphe_feed_cards_spacing_summary">מרווח מסביב לכל כרטיס</string>
+  <string name="morphe_feed_cards_stacked_title">כרטיסים מוערמים</string>
+  <string name="morphe_feed_cards_stacked_summary_on">בפידי הבית, פוסטים קרובים נערמים מעל הסרגל התחתון כחפיסת כרטיסים עם צללים רכים</string>
+  <string name="morphe_feed_cards_stacked_summary_off">פוסטים קרובים נגללים כרשימה רגילה</string>
+  <string name="morphe_feed_cards_stack_count_title">כרטיסים בערימה</string>
+  <string name="morphe_feed_cards_stack_count_summary">כמה פוסטים קרובים נערמים מעל הסרגל התחתון</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">החשכה של הערימה</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">באיזו מידה כרטיסים בערימה דוהים אל הרקע. 0 מבטל זאת</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">טשטוש ערימה</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">כמה כרטיסים בערימה יהיו מטושטשים. 0 מבטל את הטשטוש</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">אוואטרים באיכות גבוהה</string>
   <string name="morphe_high_quality_avatars_summary">מציג אוואטרים של משתמשים ברזולוציה מלאה</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">ביטוי רגולרי</string>
   <string name="morphe_keyword_filters_empty">אין מסנני מילות מפתח</string>
   <string name="morphe_keyword_filters_invalid">ביטוי רגולרי לא תקין: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">מסנני Subreddit</string>
+  <string name="morphe_subreddit_filters_summary">הסתר פוסטים מהפיד של subreddits ששמם תואם לביטוי רגולרי. ההתאמה אינה רגישה לאותיות גדולות/קטנות. פוסטים לא יוסתרו בתוך ה-subreddit עצמו</string>
+  <string name="morphe_subreddit_filters_hint">ביטוי רגולרי</string>
+  <string name="morphe_subreddit_filters_empty">אין מסנני subreddit</string>
+  <string name="morphe_subreddit_filters_invalid">ביטוי רגולרי לא תקין: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">גובה מרבי למדיה בפיד</string>
   <string name="morphe_feed_media_max_height_summary">הגובה המרבי של תמונות, סרטונים וגלריות בפיד, ככפולה של רוחבם. מדיה גבוהה יותר נחתכת. 1.33 הוא ברירת המחדל של Reddit</string>

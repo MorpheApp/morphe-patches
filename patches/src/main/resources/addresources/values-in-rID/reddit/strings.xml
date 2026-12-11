@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Pengguliran feed snap</string>
   <string name="morphe_snap_feed_scroll_summary_on">Setiap sentakan meluncur ke bagian atas postingan berikutnya atau sebelumnya. Tarikan lambat menggulir seperti biasa</string>
   <string name="morphe_snap_feed_scroll_summary_off">Sentakan menggulir feed dengan bebas</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Kartu postingan membulat</string>
+  <string name="morphe_feed_cards_summary_on">Postingan feed tampil sebagai kartu membulat dengan ruang di sekitarnya</string>
+  <string name="morphe_feed_cards_summary_off">Postingan feed tampil sebagai daftar datar dengan garis pemisah</string>
+  <string name="morphe_feed_cards_ai_hint">Ubah postingan feed menjadi kartu membulat terpisah, bukan daftar datar dengan garis pemisah</string>
+  <string name="morphe_feed_cards_corner_title">Kebulatan sudut</string>
+  <string name="morphe_feed_cards_corner_summary">Seberapa bulat sudut kartu. 0 menghasilkan kartu persegi</string>
+  <string name="morphe_feed_cards_spacing_title">Jarak antar kartu</string>
+  <string name="morphe_feed_cards_spacing_summary">Spasi di sekitar setiap kartu</string>
+  <string name="morphe_feed_cards_stacked_title">Kartu bertumpuk</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Pada feed beranda, postingan mendatang menumpuk di atas bilah bawah sebagai dek kartu dengan bayangan lembut</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Postingan mendatang digulir sebagai daftar biasa</string>
+  <string name="morphe_feed_cards_stack_count_title">Kartu dalam tumpukan</string>
+  <string name="morphe_feed_cards_stack_count_summary">Berapa banyak postingan mendatang yang menumpuk di atas bilah bawah</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Peredupan tumpukan</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Seberapa banyak kartu dalam tumpukan memudar ke latar belakang. 0 untuk menonaktifkannya</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Blur tumpukan</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Seberapa banyak kartu dalam tumpukan yang diburamkan. 0 untuk menonaktifkannya</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatar berkualitas tinggi</string>
   <string name="morphe_high_quality_avatars_summary">Menampilkan avatar pengguna dalam resolusi penuh</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Ekspresi reguler</string>
   <string name="morphe_keyword_filters_empty">Tidak ada filter kata kunci</string>
   <string name="morphe_keyword_filters_invalid">Ekspresi reguler tidak valid: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Filter subreddit</string>
+  <string name="morphe_subreddit_filters_summary">Sembunyikan postingan feed dari subreddit dengan nama yang cocok dengan ekspresi reguler. Pencocokan mengabaikan huruf besar/kecil. Postingan tidak disembunyikan di dalam subreddit itu sendiri</string>
+  <string name="morphe_subreddit_filters_hint">Ekspresi reguler</string>
+  <string name="morphe_subreddit_filters_empty">Tidak ada filter subreddit</string>
+  <string name="morphe_subreddit_filters_invalid">Ekspresi reguler tidak valid: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Tinggi maksimum media feed</string>
   <string name="morphe_feed_media_max_height_summary">Tinggi maksimum gambar, video, dan galeri di feed, sebagai kelipatan dari lebarnya. Media yang lebih tinggi akan dipotong. 1.33 adalah default Reddit</string>

@@ -165,10 +165,12 @@ val downloadsPatch = patch(
         setExtensionIsPatchIncluded(EXTENSION_SHORTS_DOWNLOAD_BUTTON)
         setExtensionIsPatchIncluded(EXTENSION_EXPORT_DOWNLOAD_BUTTON)
 
+        // Download the video with the download mode that is set, instead of saving it.
+        // Other actions such as removing are kept, so videos saved in-app can still be removed.
         YouTubeOfflineVideoEndpointFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range { p3 .. p3 }, $EXTENSION_CLASS->inAppDownloadButtonOnClick(Ljava/lang/String;)Z
+                invoke-static { p3, p4 }, $EXTENSION_CLASS->inAppDownloadButtonOnClick(Ljava/lang/String;Ljava/lang/Enum;)Z
                 move-result v0
                 if-eqz v0, :show_native_downloader
                 return-void
@@ -181,10 +183,7 @@ val downloadsPatch = patch(
         YouTubeOfflinePlaylistEndpointFingerprint.method.addInstructions(
             0,
             """
-                # The parameter registers can be higher than 15.
-                move-object/from16 v0, p3
-                move-object/from16 v1, p4
-                invoke-static { v0, v1 }, $EXTENSION_CLASS->offlinePlaylistEndpointOnClick(Ljava/lang/String;Ljava/lang/Enum;)Z
+                invoke-static { p3, p4 }, $EXTENSION_CLASS->offlinePlaylistEndpointOnClick(Ljava/lang/String;Ljava/lang/Enum;)Z
                 move-result v0
                 if-eqz v0, :show_native_downloader
                 return-void
@@ -205,8 +204,7 @@ val downloadsPatch = patch(
             addInstructions(
                 0,
                 """
-                    # The parameter register can be higher than 15.
-                    invoke-static/range { p1 .. p1 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->replaceDownloadActionCommand(Lcom/google/protobuf/MessageLite;)[B
+                    invoke-static { p1 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->replaceDownloadActionCommand(Lcom/google/protobuf/MessageLite;)[B
                     move-result-object v0
                     if-eqz v0, :keep_command
 
@@ -231,8 +229,7 @@ val downloadsPatch = patch(
             addInstructions(
                 0,
                 """
-                    # The parameter register can be higher than 15.
-                    invoke-static/range { p2 .. p2 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->unlockOfflineability(Ljava/lang/Object;)[B
+                    invoke-static { p2 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->unlockOfflineability(Ljava/lang/Object;)[B
                     move-result-object v0
                     if-eqz v0, :keep_offlineability
 
@@ -257,11 +254,8 @@ val downloadsPatch = patch(
             it.method.addInstructions(
                 0,
                 """
-                    # The parameter registers can be higher than 15.
-                    move-object/from16 v0, p0
-                    iget-object v0, v0, $commandField
-                    move-object/from16 v1, p1
-                    invoke-static { v0, v1 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->replaceOfflineUpsell(Lcom/google/protobuf/MessageLite;Ljava/lang/Object;)[B
+                    iget-object v0, p0, $commandField
+                    invoke-static { v0, p1 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->replaceOfflineUpsell(Lcom/google/protobuf/MessageLite;Ljava/lang/Object;)[B
                     move-result-object v0
                     if-eqz v0, :keep_upsell_response
 
@@ -337,7 +331,7 @@ val downloadsPatch = patch(
                     addInstructions(
                         moveResultIndex + 1,
                         """
-                            invoke-static/range { v$playerResponseModelRegister .. v$playerResponseModelRegister }, $helperMethod
+                            invoke-static { v$playerResponseModelRegister }, $helperMethod
                             move-result-object v$playerResponseModelRegister
                         """
                     )
@@ -356,7 +350,7 @@ val downloadsPatch = patch(
                 addInstructions(
                     0,
                     """
-                        invoke-static/range { p4 .. p4 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->replaceDisabledOfflineState(Lcom/google/protobuf/MessageLite;)[B
+                        invoke-static { p4 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->replaceDisabledOfflineState(Lcom/google/protobuf/MessageLite;)[B
                         move-result-object t0
                         if-eqz t0, :keep_offline_state
 
@@ -519,18 +513,18 @@ val downloadsPatch = patch(
                     """
                         move-object/from16 p3, v$videoStreamRegister
                         move/from16 p4, p1
-                        invoke-static/range { p3 .. p5 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->selectDownloadVideoStream(${EXTENSION_FORMAT_STREAM_INTERFACE}I${EXTENSION_STREAMING_DATA_INTERFACE})${EXTENSION_FORMAT_STREAM_INTERFACE}
+                        invoke-static { p3, p4, p5 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->selectDownloadVideoStream(${EXTENSION_FORMAT_STREAM_INTERFACE}I${EXTENSION_STREAMING_DATA_INTERFACE})${EXTENSION_FORMAT_STREAM_INTERFACE}
                         move-result-object v$videoStreamRegister
                         check-cast v$videoStreamRegister, $streamType
 
                         move-object/from16 p3, v$audioStreamRegister
                         move-object/from16 p4, v$videoStreamRegister
-                        invoke-static/range { p3 .. p5 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->selectDownloadAudioStream(${EXTENSION_FORMAT_STREAM_INTERFACE}${EXTENSION_FORMAT_STREAM_INTERFACE}${EXTENSION_STREAMING_DATA_INTERFACE})${EXTENSION_FORMAT_STREAM_INTERFACE}
+                        invoke-static { p3, p4, p5 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->selectDownloadAudioStream(${EXTENSION_FORMAT_STREAM_INTERFACE}${EXTENSION_FORMAT_STREAM_INTERFACE}${EXTENSION_STREAMING_DATA_INTERFACE})${EXTENSION_FORMAT_STREAM_INTERFACE}
                         move-result-object v$audioStreamRegister
                         check-cast v$audioStreamRegister, $streamType
 
                         move-object/from16 p3, v$audioStreamRegister
-                        invoke-static/range { p3 .. p3 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->markDownloadWatched(${EXTENSION_FORMAT_STREAM_INTERFACE})V
+                        invoke-static { p3 }, $EXTENSION_IN_APP_DOWNLOADS_CLASS->markDownloadWatched(${EXTENSION_FORMAT_STREAM_INTERFACE})V
                     """
                 )
             }

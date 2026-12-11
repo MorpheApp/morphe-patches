@@ -85,7 +85,7 @@ internal fun hookCommentVideoDownloads() {
 
         it.method.addInstruction(
             instanceOfIndex,
-            "invoke-static/range { v$pageRegister .. v$pageRegister }, $EXTENSION_VIDEO_DOWNLOADS_CLASS->setMenuPage(Ljava/lang/Object;)V"
+            "invoke-static { v$pageRegister }, $EXTENSION_VIDEO_DOWNLOADS_CLASS->setMenuPage(Ljava/lang/Object;)V"
         )
     }
 
@@ -95,7 +95,7 @@ internal fun hookCommentVideoDownloads() {
 
         it.method.addInstruction(
             buildMatch.index,
-            "invoke-static/range { v$listRegister .. v$listRegister }, $EXTENSION_VIDEO_DOWNLOADS_CLASS->addMenuItems(Ljava/util/List;)V"
+            "invoke-static { v$listRegister }, $EXTENSION_VIDEO_DOWNLOADS_CLASS->addMenuItems(Ljava/util/List;)V"
         )
     }
 
@@ -107,7 +107,7 @@ internal fun hookCommentVideoDownloads() {
             addInstructions(
                 eventTypeIndex,
                 """
-                    invoke-static/range { v$eventRegister .. v$eventRegister }, $EXTENSION_VIDEO_DOWNLOADS_CLASS->handleEvent(Ljava/lang/Object;)Z
+                    invoke-static { v$eventRegister }, $EXTENSION_VIDEO_DOWNLOADS_CLASS->handleEvent(Ljava/lang/Object;)Z
                     move-result t0
                     if-nez t0, :handled
                 """,

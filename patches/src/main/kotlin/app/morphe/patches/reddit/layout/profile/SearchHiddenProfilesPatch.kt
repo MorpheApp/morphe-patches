@@ -48,8 +48,7 @@ val searchHiddenProfilesPatch = patch(
                 addInstructions(
                     openSearchIndex,
                     """
-                        move-object/from16 t0, p0
-                        iget-object t0, t0, $modelField
+                        iget-object t0, p0, $modelField
                         invoke-static { t0 }, $EXTENSION_CLASS->openProfileSearch($PROFILE_MODEL_INTERFACE)Z
                         move-result t0
                         if-nez t0, :skip_profile_search

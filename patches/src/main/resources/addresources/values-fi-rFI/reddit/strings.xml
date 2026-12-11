@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Syötteen snap-vieritys</string>
   <string name="morphe_snap_feed_scroll_summary_on">Jokainen pyyhkäisy liukuu seuraavan tai edellisen julkaisun yläreunaan. Hitaat vedot vierittävät normaalisti</string>
   <string name="morphe_snap_feed_scroll_summary_off">Pyyhkäisyt vierittävät syötettä vapaasti</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Pyöristetyt postikortit</string>
+  <string name="morphe_feed_cards_summary_on">Syötteen postaukset näkyvät pyöristettyinä kortteina, joiden ympärillä on tyhjää tilaa</string>
+  <string name="morphe_feed_cards_summary_off">Syötteen postaukset näkyvät tasaisena listana erotinviivoilla</string>
+  <string name="morphe_feed_cards_ai_hint">Muuta syötteen postaukset erillisiksi pyöristetyiksi korteiksi tasaisen erotinviivallisen listan sijasta</string>
+  <string name="morphe_feed_cards_corner_title">Kulmien pyöristys</string>
+  <string name="morphe_feed_cards_corner_summary">Korttien kulmien pyöristyksen aste. Arvo 0 antaa neliönmuotoiset kortit</string>
+  <string name="morphe_feed_cards_spacing_title">Korttien välistys</string>
+  <string name="morphe_feed_cards_spacing_summary">Tilaa kunkin kortin ympärillä</string>
+  <string name="morphe_feed_cards_stacked_title">Pinotut kortit</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Koti-syötteissä tulevat julkaisut kertyvät alapalkin yläpuolelle korttipinoksi, jossa on pehmeät varjot</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Tulevat julkaisut vieritään normaalina luettelona</string>
+  <string name="morphe_feed_cards_stack_count_title">Korttien määrä pinossa</string>
+  <string name="morphe_feed_cards_stack_count_summary">Kuinka monta tulevaa julkaisua kertykseeen alapalkin yläpuolelle</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Pinon himmennys</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Kuinka paljon pinon kortit häipyvät taustaan. 0 kytkee ominaisuuden pois päältä</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Pinon sumennus</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Kuinka paljon pinon kortteja sumennetaan. 0 kytkee tämän pois päältä</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Korkealaatuiset avatarit</string>
   <string name="morphe_high_quality_avatars_summary">Näyttää käyttäjien avatarit täydellä resoluutiolla</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Säännöllinenilmaus</string>
   <string name="morphe_keyword_filters_empty">Ei avainsanasuodattimia</string>
   <string name="morphe_keyword_filters_invalid">Virheellinen säännöllinenilmaus: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit-suodattimet</string>
+  <string name="morphe_subreddit_filters_summary">Piilota syötteen julkaisut niistä subredditeistä, joiden nimi vastaa säännöllistä ohjelmaa. Vastaus ei huomioi kirjainkoon eroja. Julkaisuja ei piiloteta itse subredditin sisältä</string>
+  <string name="morphe_subreddit_filters_hint">Säännöllinen ohjelma</string>
+  <string name="morphe_subreddit_filters_empty">Ei subreddit-suodattimia</string>
+  <string name="morphe_subreddit_filters_invalid">Virheellinen säännöllinen ohjelma: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Syötteen median enimmäiskorkeus</string>
   <string name="morphe_feed_media_max_height_summary">Kuvien, videoiden ja gallerioiden enimmäiskorkeus syötteessä on niiden leveyden kerrannainen. Tätä korkeampi media rajataan. 1.33 on Redditin oletusarvo</string>

@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">Altijd de songversie afspelen</string>
   <string name="morphe_music_auto_song_version_summary">Vervangt officiële muziekvideo\'s in de wachtrij door het bijbehorende nummer. Vereist dat de app-instelling \'Muziekvideo\'s niet afspelen\' is ingeschakeld. Nummers zonder exacte match blijven ongewijzigd</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Download muziekvideo\'s, podcasts of nummers met apps van derden</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Externe downloader gebruiken voor menu \'Downloads\'</string>
   <string name="morphe_external_downloader_menu_summary">De optie Download in menu\'s opent je externe downloader</string>
@@ -144,6 +143,13 @@ Exportmap: %s"</string>
   <string name="morphe_export_download_notification_channel">Export downloads</string>
   <string name="morphe_export_download_saved">Download geëxporteerd naar %s</string>
   <string name="morphe_export_download_failed">De download kon niet worden geëxporteerd</string>
+  <string name="morphe_export_video_download_load_failed">Kon de downloadformaten niet laden</string>
+  <string name="morphe_export_video_download_in_progress">Bezig met downloaden</string>
+  <string name="morphe_export_video_download_started">Downloaden</string>
+  <string name="morphe_export_video_download_progress">Downloaden: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Download geannuleerd</string>
+  <string name="morphe_export_video_download_failed">Kon niet downloaden</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Albums en afspeellijsten kunnen niet naar documenten worden geëxporteerd. Download in plaats daarvan elk nummer afzonderlijk</string>
   <string name="morphe_export_download_all_flyout_title">Alles exporteren naar apparaat</string>
   <string name="morphe_export_download_all_started">Alle downloads exporteren</string>
   <string name="morphe_export_download_all_title">Alle downloads</string>
@@ -390,8 +396,15 @@ Crossfade pauzeren om een muziekvideo te bekijken kan sommige video's zwart acht
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">Verberg \'Bekijk credits\' menu</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">Grafieken</string>
+  <string name="morphe_change_start_page_entry_device_files">Apparaatbestanden</string>
+  <string name="morphe_change_start_page_entry_downloads">Downloads</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Afspelen later</string>
   <string name="morphe_change_start_page_entry_liked_music">Gelikte muziek</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Stemmingen en genres</string>
+  <string name="morphe_change_start_page_entry_new_releases">Nieuwe releases</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Nieuwe releases (albums)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">Nieuwe releases (video\'s)</string>
+  <string name="morphe_change_start_page_entry_uploads">Uploads</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Forceer portretstand</string>
   <string name="morphe_music_force_portrait_orientation_summary">Houdt de app in portretstand wanneer het apparaat wordt gedraaid</string>
@@ -614,7 +627,11 @@ De database is gelicentieerd onder de ODC Open Database License (ODbL). Vermeldi
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Glazen actieknoppen</string>
   <string name="morphe_music_glass_action_buttons_summary">Toont de actieknoppen van de speler, zoals vind-ik-leuk en delen, in een glazen stijl, zodat ze leesbaar blijven over geanimeerde artwork</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Toont de herhalende Canvas-video als achtergrond van de speler. Gebruikt je Spotify-token, net als bij de Spotify-songteksten.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;Toont de geanimeerde albumartwork over de artwork van de speler.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music videoshots&lt;/b&gt;&lt;br&gt;Toont de herhalende videoshot als achtergrond van de speler. Er is geen account nodig, maar Yandex Music is niet in alle landen beschikbaar.&lt;br&gt;&lt;br&gt;&lt;b&gt;Voorkeursartwork&lt;/b&gt;&lt;br&gt;Als er meer dan één is ingeschakeld, wordt de voorkeursartwork gebruikt wanneer het nummer deze heeft. Geanimeerde artwork wordt niet getoond terwijl de speler een video afspeelt.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glazen actieknoppen&lt;/b&gt;&lt;br&gt;Tekent de actieknoppen van de speler, zoals vind-ik-leuk en delen, als glazen capsules. Werkt met of zonder geanimeerde artwork.&lt;br&gt;&lt;br&gt;&lt;b&gt;Disclaimer&lt;/b&gt;&lt;br&gt;Spotify Canvas gebruikt een onofficiële Spotify-API met je Spotify-account. Gebruik dit met voorzichtigheid.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">Volledig scherm speler</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Toont alle geanimeerde artwork als achtergrond van de speler en verbergt de bedieningselementen na 5 seconden of wanneer er op de artwork wordt getikt</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">Statusbalk verbergen in volledig scherm speler</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">Verbergt de statusbalk terwijl de bedieningselementen van de speler verborgen zijn</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Toont de herhalende Canvas-video als achtergrond van de speler. Maakt gebruik van je Spotify-token, hetzelfde als voor Spotify-songteksten.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;Toont de geanimeerde albumhoes over de artwork van de speler.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;Toont het herhalende videobeeld als achtergrond van de speler. Er is geen account nodig, maar Yandex Music is niet in alle landen beschikbaar.&lt;br&gt;&lt;br&gt;&lt;b&gt;Voorkeursartwork&lt;/b&gt;&lt;br&gt;Als er meer dan één is ingeschakeld, wordt de voorkeursartwork gebruikt wanneer het nummer deze heeft. Geanimeerde artwork wordt niet getoond terwijl de speler een video afspeelt.&lt;br&gt;&lt;br&gt;&lt;b&gt;Volledig scherm speler&lt;/b&gt;&lt;br&gt;Toont de geanimeerde artwork van alle bronnen als achtergrond van de speler. De bedieningselementen van de speler worden na 5 seconden verborgen, of wanneer op de artwork wordt getikt, en een balk toont het nummer, de live songteksten en de voortgang. Tik om de bedieningselementen opnieuw te tonen, of tik op de songteksten om deze te openen.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glazen actieknoppen&lt;/b&gt;&lt;br&gt;Tekent de actieknoppen van de speler, zoals leuken en delen, als glazen capsules. Werkt met of zonder geanimeerde artwork.&lt;br&gt;&lt;br&gt;&lt;b&gt;Disclaimer&lt;/b&gt;&lt;br&gt;Spotify Canvas maakt gebruik van een onofficiële Spotify API met je Spotify-account. Gebruik dit met voorzichtigheid.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Songteksten zijn niet beschikbaar voor dit apparaatbestand.</string>
   <string name="morphe_music_lyrics_enabled_title">Gebruik songteksten van derden</string>
@@ -935,11 +952,13 @@ Vereiste cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Dynamische achtergrond animeren</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Beweeg de achtergrond tijdens het afspelen, en laat deze pulseren op de muziek als YouTube Music toestemming heeft voor de microfoon. Schakel dit uit voor een stilstaande achtergrond die minder batterij verbruikt</string>
   <string name="morphe_music_lyrics_panel_bg_title">Achtergrond songteksten</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">Configureer standaardachtergrond, dynamische achtergrond, albumhoes, effen kleur of foto</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Configure standaardachtergrond, dynamische achtergrond, albumhoes, effen kleur, foto of geanimeerd artwork</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">Achtergrondstijl</string>
   <string name="morphe_music_lyrics_panel_bg_default">Standaard (App-achtergrond)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">Dynamisch</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Geanimeerd artwork</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">Maakt gebruik van de eenvoudige standaardachtergrond van YouTube Music zonder dynamische achtergrond of aangepaste overlays</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Speelt het geanimeerde artwork van het nummer af als geanimeerd artwork is ingeschakeld en het nummer dit heeft. Anders wordt de dynamische achtergrond gebruikt</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Maakt gebruik van de albumhoes van het actieve nummer met een donkere overlay voor de leesbaarheid achter de songteksten</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Achtergrondkleur</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Aangepaste foto</string>
@@ -969,6 +988,7 @@ Vereiste cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_text_color_preset_7">Zwart</string>
   <string name="morphe_music_lyrics_duet_palette">Duetkleuren bewerken</string>
   <string name="morphe_music_lyrics_duet_colors_title">Kleuren duetzang</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Tik op een agent om van vooraf ingestelde kleuren te wisselen. Houd lang ingedrukt om een aangepaste kleur in te stellen</string>
   <string name="morphe_music_lyrics_preview_line_active">Huidige tekstregel</string>
   <string name="morphe_music_lyrics_preview_line_translation">Vertaalde of secundaire regel</string>
   <string name="morphe_music_lyrics_preview_line_next">Volgende tekstregel</string>

@@ -144,7 +144,6 @@ Second \"item\" text"</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">გამორთავს ორი თითით ორჯერ დაჭერის ჟესტს, რომელიც თავებს გადახტომას იწვევს და შესაძლოა შემთხვევით ერთი თითითაც გააქტიურდეს</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">ჩამოტვირთეთ ვიდეოები, პოდკასტები ან სიმღერები მესამე მხარის ჩამოტვირთვის აპლიკაციების მეშვეობით</string>
   <string name="morphe_download_force_4k_summary">გთავაზობთ 1440p და 4K გადმოწერას იმ შემთხვევაშიც კი, თუ YouTube ჩათვლის, რომ ამ მოწყობილობას მათი რეპროდუცირება არ შეუძლია</string>
   <string name="morphe_download_audio_language_title">აუდიოს გადმოწერის სასურველი ენა</string>
   <string name="morphe_download_audio_language_summary">ვიდეოები, რომლებსაც არ აქვთ აუდიო トრეკი ამ ენაზე, შეინახავს სტანდარტულ ტრეკს</string>
@@ -152,6 +151,13 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_entry_default">სტანდარტული აუდიო ტრეკი</string>
   <string name="morphe_download_quality_about_title">1080p недоступელია</string>
   <string name="morphe_download_quality_about_summary">თუ აპლიკაციაში ჩამოტვირთვა არ გთავაზობთ 1080p-ს, ჩართეთ \'მოწყობილობის ზომების იმიტაცია\' გაფართოებულ პარამეტრებში</string>
+  <string name="morphe_export_video_download_load_failed">ვიდეო ფორმატების ჩატვირთვის ვერ მოხერხდა</string>
+  <string name="morphe_export_video_download_in_progress">ვიდეო უკვე იტვირთება</string>
+  <string name="morphe_export_video_download_started">ვიდეოს ჩამოტვირთვა</string>
+  <string name="morphe_export_video_download_playlist_unsupported">ფლეილისტების ექსპორტი დოკუმენტებში შეუძლებელია. ამის ნაცვლად ჩამოტვირთეთ თითოეული ვიდეო</string>
+  <string name="morphe_export_video_download_progress">ვიდეოს ჩამოტვირთვა: %s%%</string>
+  <string name="morphe_export_video_download_canceled">ჩამოტვირთვა გაუქმებულია</string>
+  <string name="morphe_export_video_download_failed">ვიდეოს ჩამოტვირთვა ვერ მოხერხდა</string>
   <string name="morphe_export_download_failed">ვიდეოს ექსპორტირება ვერ მოხერხდა</string>
   <string name="morphe_export_download_folder_title">შენახული ვიდეოების ექსპორტი</string>
   <string name="morphe_export_download_folder_summary">"გადაიტანეთ აპლიკაციაში შენახული ვიდეოები თქვენი მოწყობილობის მეხსიერებაში ჩამოტვირთვის მენიუს გამოყენებით. ექსპორტის საქაღალდის შესაცვლელად შეეხეთ აქ
@@ -471,6 +477,10 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">ზუსტი გადახვევის ჟესტის გამორთვა</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">გამორთავს ზუსტი ძებნის რეჟიმს, რომელიც აქტიურდება სლაიდერის ზემოთ გაწევისას</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">გადაიწევეთ მინიატიურებზე წინასწარი ნახვისთვის</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">მოკლედ დააჭირეთ ფიდის ვიდეოს მინიატიურას და გადაიწევთ გვერდზე, რათა ნახოთ ვიდეოს წინასწარი ნახვა და გახსნათ იგი არჩეულ დროს. გასაუქმებლად გადაიწევთ ზემოთ ან ქვემოთ მინიატიურის გარეთ</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">გაუშვეთ გასაუქმებლად</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">ჩართეთ გადართვისთვის სლაიდირება</string>
   <string name="morphe_slide_to_seek_summary">დააჭირეთ და გეჭიროთ ვიდეოს, რათა გამოიყენოთ სლაიდერი და გადახვევა 2x სიჩქარით დაკვრის ნაცვლად</string>
@@ -1034,6 +1044,8 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_dearrow_titles_search_title">ძებნის შედეგები</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">გამოწერების ჩანართი</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">გააჩინეთ გაუფერულებული მინიატურები</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">ასევე ანაცვლებს იმ მინიატურებს, რომლებსაც YouTube ფერადებს როგორც სენსიტიურ კონტენტს, რათა ისინი აღარ იყოს გაფერილებული</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">აჩვენეთ DeArrow ღილაკი</string>
   <string name="morphe_dearrow_vote_button_summary">ამატებს ღილაკს ვიდეოპლეერის ზედა ნაწილში DeArrow-ის სათაურებსა და მინიატურებზე დასაგłosხმელად ან ახალების გასაგზავნად</string>
@@ -1097,6 +1109,9 @@ Android-ის ხელმისაწვდომობის პარამ�
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">ნახვების რაოდენობის ჩვენება მინიატურებზე</string>
   <string name="morphe_feed_view_count_summary">ფიდის ვიდეოების ნახვების რაოდენობა ჩანს მათი მინიატურების ქვედა მარცხენა კუთხეში და არა სათაურის ქვემოთ. ზოგიერთ ვიდეოს, მაგალითად თაროებში, შესაძლოა არ ჰქონდეს ნახვების რაოდენობა</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">მინაბამბის პატარა სურათების ნიშნები</string>
+  <string name="morphe_feed_glass_badges_summary">ფიდის ვიდეოების პატარა სურათებზე არსებული ნიშნები, როგორიცაა ხანგრძლივობა, ნახვების რაოდენობა, მოწონებების რაოდენობა და ღილაკი \"უფრო გვიან ნახვა\", გამოსახულია როგორც მქრქალი მინა. საჭიროებს Android 12-ს ან უფრო ახალ ვერსიას</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">რიგში არაფერია</string>
   <string name="morphe_local_queue_empty_hint">გამოიყენეთ \'Play next in queue\' ნებისმიერ ვიდეოზე</string>
@@ -1926,11 +1941,14 @@ Android-ის ხელმისაწვდომობის პარამ�
   <string name="morphe_change_start_page_entry_music">მუსიკა</string>
   <string name="morphe_change_start_page_entry_news">სიახლეები</string>
   <string name="morphe_change_start_page_entry_notifications">შეტყობინებები</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Premium წევრების ჰაბი</string>
+  <string name="morphe_change_start_page_entry_purchases">გადახდები</string>
   <string name="morphe_change_start_page_entry_shopping">შოპინგი</string>
   <string name="morphe_change_start_page_entry_sports">სპორტი</string>
   <string name="morphe_change_start_page_entry_trending">პოპულარული</string>
   <string name="morphe_change_start_page_entry_virtual_reality">ვირტუალური რეალობა</string>
   <string name="morphe_change_start_page_entry_your_clips">თქვენი კლიპები</string>
+  <string name="morphe_change_start_page_entry_your_videos">თქვენი ვიდეოები</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">სტატუსის პანელის გამოსწორება, რომელიც ფარავს ზედა პანელებს</string>
   <string name="morphe_fix_status_bar_layout_summary">ინარჩუნებს სტატუსის პანელის განლაგების თანმიმდევრულობას, რათა მან არ დაფაროს ზედა პანელები და არ დატოვოს ცარიელი სივრცე პლეერის ზემოთ. გამორთეთ ეს ფუნქცია, თუ აპლიკაცია ავარიულად იხურება ან ზედა პანელები არასწორად გამოიყურება</string>

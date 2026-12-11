@@ -163,7 +163,7 @@ internal val rememberPlaybackSpeedPatch = patch {
          */
         InitializePlaybackSpeedValuesFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->setDefaultPlaybackSpeed($EXTENSION_PLAYBACK_SPEED_MENU_INTERFACE)V"
+            "invoke-static { p0 }, $EXTENSION_CLASS->setDefaultPlaybackSpeed($EXTENSION_PLAYBACK_SPEED_MENU_INTERFACE)V"
         )
     }
 }

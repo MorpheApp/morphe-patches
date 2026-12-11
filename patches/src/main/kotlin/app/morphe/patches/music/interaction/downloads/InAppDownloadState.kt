@@ -73,7 +73,7 @@ internal fun hookInAppDownloadState() {
     MusicOfflineVideoEndpointConstructorFingerprint.let {
         it.method.addInstruction(
             it.instructionMatches.first().index,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->setEndpointResolver($ENDPOINT_RESOLVER)V"
+            "invoke-static { p0 }, $EXTENSION_CLASS->setEndpointResolver($ENDPOINT_RESOLVER)V"
         )
     }
 
@@ -83,7 +83,7 @@ internal fun hookInAppDownloadState() {
         MusicTrackStoreConstructorFingerprint.match(trackStoreClass).let { constructor ->
             constructor.method.addInstruction(
                 constructor.instructionMatches.first().index,
-                "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->setTrackStore($TRACK_STORE)V"
+                "invoke-static { p0 }, $EXTENSION_CLASS->setTrackStore($TRACK_STORE)V"
             )
         }
 
@@ -111,7 +111,7 @@ internal fun hookInAppDownloadState() {
         it.method.cloneParameters().addInstructionsAtControlFlowLabel(
             toastIndex + it.method.numberOfParameterRegistersLogical,
             """
-                invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onAlreadySaved($ALREADY_SAVED_CALLBACK)Z
+                invoke-static { p0 }, $EXTENSION_CLASS->onAlreadySaved($ALREADY_SAVED_CALLBACK)Z
                 move-result t0
                 if-eqz t0, :show_toast
                 return-void
@@ -130,7 +130,7 @@ internal fun hookInAppDownloadState() {
 
         it.method.addInstruction(
             setText.index + 1,
-            "invoke-static/range { v$textViewRegister .. v$textViewRegister }, " +
+            "invoke-static { v$textViewRegister }, " +
                 "$EXTENSION_CLASS->onNativeMenuLabelBound(Landroid/widget/TextView;)V"
         )
 
@@ -150,7 +150,7 @@ internal fun hookInAppDownloadState() {
         addInstructionsAtControlFlowLabel(
             setTextIndex,
             """
-                invoke-static/range { v$textRegister .. v$textRegister }, $EXTENSION_CLASS->onLithoMenuLabelBound(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+                invoke-static { v$textRegister }, $EXTENSION_CLASS->onLithoMenuLabelBound(Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
                 move-result-object v$textRegister
             """
         )
@@ -174,12 +174,10 @@ private fun hookLithoDownloadIcon() {
             addInstructions(
                 insertIndex,
                 """
-                    move-object/from16 t0, p1
-                    iget-object t0, t0, $androidContextField
+                    iget-object t0, p1, $androidContextField
                     invoke-static { t0, v$source }, $sourceResourceId
                     move-result t1
-                    move-object/from16 t0, p2
-                    invoke-static { t0, v$source, t1 }, $EXTENSION_CLASS->markLithoMenuIcon($OBJECT${OBJECT}I)V
+                    invoke-static { p2, v$source, t1 }, $EXTENSION_CLASS->markLithoMenuIcon($OBJECT${OBJECT}I)V
                 """
             )
         }

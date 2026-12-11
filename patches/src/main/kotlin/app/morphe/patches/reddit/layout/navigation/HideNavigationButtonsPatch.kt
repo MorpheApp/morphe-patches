@@ -397,7 +397,7 @@ val hideNavigationButtonsPatch = patch(
                         move-object/from16 v2, p0
                         check-cast v2, ${buttonParameters[1]}
                         const/4 v3, 0x0
-                        invoke-static/range { p1 .. p1 }, $EXTENSION_PROFILE_BUTTON_CLASS->getIcon(Ljava/lang/Object;)Ljava/lang/Object;
+                        invoke-static { p1 }, $EXTENSION_PROFILE_BUTTON_CLASS->getIcon(Ljava/lang/Object;)Ljava/lang/Object;
                         move-result-object v4
                         check-cast v4, ${buttonParameters[3]}
                         const/4 v5, 0x0
@@ -433,9 +433,7 @@ val hideNavigationButtonsPatch = patch(
                     addInstructions(
                         insertIndex,
                         """
-                            move-object/from16 t0, v$modifierRegister
-                            move-object/from16 t1, v$composerRegister
-                            invoke-static { t0, t1 }, $drawProfileButtonMethod
+                            invoke-static { v$modifierRegister, v$composerRegister }, $drawProfileButtonMethod
                         """
                     )
                 }
@@ -455,7 +453,7 @@ val hideNavigationButtonsPatch = patch(
                     parameters = clickableMethod.parameterTypes.map { type -> type.toString() },
                     returnType = clickableMethod.returnType,
                     smali = """
-                        invoke-static/range { p6 .. p6 }, $EXTENSION_PROFILE_BUTTON_CLASS->getLongClick(Lkotlin/jvm/functions/Function0;)Lkotlin/jvm/functions/Function0;
+                        invoke-static { p6 }, $EXTENSION_PROFILE_BUTTON_CLASS->getLongClick(Lkotlin/jvm/functions/Function0;)Lkotlin/jvm/functions/Function0;
                         move-result-object v7
                         if-eqz v7, :clickable
                         move-object/from16 v0, p0
@@ -671,20 +669,20 @@ val hideNavigationButtonsPatch = patch(
             // Select the shortcut buttons while their page is shown.
             ScreenAttachFingerprint.method.addInstruction(
                 0,
-                "invoke-static/range { p0 .. p1 }, " +
+                "invoke-static { p0, p1 }, " +
                         "$EXTENSION_SHORTCUT_HIGHLIGHT_CLASS->onScreenAttached(Ljava/lang/Object;Landroid/view/View;)V"
             )
 
             ScreenDetachFingerprint.method.addInstruction(
                 0,
-                "invoke-static/range { p0 .. p0 }, " +
+                "invoke-static { p0 }, " +
                         "$EXTENSION_SHORTCUT_HIGHLIGHT_CLASS->onScreenDetached(Ljava/lang/Object;)V"
             )
 
             BottomNavButtonWrapperFingerprint.method.addInstructions(
                 0,
                 """
-                    invoke-static/range { p2 .. p3 }, $EXTENSION_SHORTCUT_HIGHLIGHT_CLASS->isTabSelected(Ljava/lang/String;Z)Z
+                    invoke-static { p2, p3 }, $EXTENSION_SHORTCUT_HIGHLIGHT_CLASS->isTabSelected(Ljava/lang/String;Z)Z
                     move-result p3
                 """
             )
@@ -730,11 +728,11 @@ val hideNavigationButtonsPatch = patch(
                         invoke-direct/range { v0 .. v4 }, $iconType-><init>(JIZ)V
                         invoke-static { }, $EXTENSION_SUBREDDIT_CREATE_BUTTON_CLASS->getLabel()Ljava/lang/String;
                         move-result-object v1
-                        invoke-static/range { p0 .. p0 }, $EXTENSION_SUBREDDIT_CREATE_BUTTON_CLASS->getDescription(Ljava/lang/Object;)Ljava/lang/String;
+                        invoke-static { p0 }, $EXTENSION_SUBREDDIT_CREATE_BUTTON_CLASS->getDescription(Ljava/lang/Object;)Ljava/lang/String;
                         move-result-object v2
                         move-object v3, v2
                         move/from16 v4, p2
-                        invoke-static/range { p0 .. p0 }, $EXTENSION_SUBREDDIT_CREATE_BUTTON_CLASS->getClick(Ljava/lang/Object;)Lkotlin/jvm/functions/Function0;
+                        invoke-static { p0 }, $EXTENSION_SUBREDDIT_CREATE_BUTTON_CLASS->getClick(Ljava/lang/Object;)Lkotlin/jvm/functions/Function0;
                         move-result-object v5
                         sget-object v6, $modifierCompanionField
                         const/4 v7, 0x0
@@ -754,10 +752,7 @@ val hideNavigationButtonsPatch = patch(
                     addInstructions(
                         insertIndex,
                         """
-                            move-object/from16 t0, p0
-                            move-object/from16 t1, v$composerRegister
-                            move/from16 t2, v$expandedRegister
-                            invoke-static { t0, t1, t2 }, $drawCreateButtonMethod
+                            invoke-static { p0, v$composerRegister, v$expandedRegister }, $drawCreateButtonMethod
                         """
                     )
                 }

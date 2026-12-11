@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Snap скроловање фида</string>
   <string name="morphe_snap_feed_scroll_summary_on">Сваки брзи покрет клиза до врха следеће или претходне објаве. Спори покрети скролују као и обично</string>
   <string name="morphe_snap_feed_scroll_summary_off">Брзи покрети слободно скролују фид</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Зао rounded постови</string>
+  <string name="morphe_feed_cards_summary_on">Постови у фиду се приказују као зао rounded картице са размаком око њих</string>
+  <string name="morphe_feed_cards_summary_off">Постови у фиду се приказују као равна листа са линијама раздвајача</string>
+  <string name="morphe_feed_cards_ai_hint">Претвори постове у фиду у засебне зао rounded картице уместо у равну листу са линијама раздвајача</string>
+  <string name="morphe_feed_cards_corner_title">Заоroundedљеност иваца</string>
+  <string name="morphe_feed_cards_corner_summary">Колико су ивице картице заобљење. 0 даје квадратне картице</string>
+  <string name="morphe_feed_cards_spacing_title">Размак између картица</string>
+  <string name="morphe_feed_cards_spacing_summary">Растојање око сваке картице</string>
+  <string name="morphe_feed_cards_stacked_title">Слојевите картице</string>
+  <string name="morphe_feed_cards_stacked_summary_on">На почетним фидовима, предстојеће објаве се сливају изнад доње траке као шпил картица са благим сенкама</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Предстојеће објаве се скролују као обична листа</string>
+  <string name="morphe_feed_cards_stack_count_title">Картице у слоју</string>
+  <string name="morphe_feed_cards_stack_count_summary">Колико предстојећих објава се слива изнад доње траке</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Затамњење слоја</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Колико картице у слоју бледе у позадину. 0 их искључује</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Замућење стога</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Колико картица у стогу је замућено. 0 га искључује</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Аватари високог квалитета</string>
   <string name="morphe_high_quality_avatars_summary">Приказује аватаре корисника у пуној резолуцији</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Регуларни израз</string>
   <string name="morphe_keyword_filters_empty">Нема филтера кључних речи</string>
   <string name="morphe_keyword_filters_invalid">Неважећи регуларни израз: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Филтери за subreddit-ове</string>
+  <string name="morphe_subreddit_filters_summary">Сакриј објаве у фиду са subreddit-ова чије име одговара регуларном изразу. При упоређивању се не прави разлика између великих и малих слова. Објаве нису сакривене унутар самог subreddit-а</string>
+  <string name="morphe_subreddit_filters_hint">Регуларни израз</string>
+  <string name="morphe_subreddit_filters_empty">Нема филтера за subreddit-ове</string>
+  <string name="morphe_subreddit_filters_invalid">Неважећи регуларни израз: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Максимална висина медија у фиду</string>
   <string name="morphe_feed_media_max_height_summary">Максимална висина слика, видео записа и галерија у фиду, као умножак њихове ширине. Виши садржај се исеца. 1,33 је Редитова подразумевана вредност</string>

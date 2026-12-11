@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Скролање на фидо со snap</string>
   <string name="morphe_snap_feed_scroll_summary_on">Секое брзо поместување се лизга до врвот на следната или претходната објава. Бавното влечење скрола како вообичаено</string>
   <string name="morphe_snap_feed_scroll_summary_off">Брзото поместување го скрола фидото слободно</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Заоблени картички за објави</string>
+  <string name="morphe_feed_cards_summary_on">Објавите во фидот се прикажуваат како заоблени картички со празен простор околу нив</string>
+  <string name="morphe_feed_cards_summary_off">Објавите во фидот се прикажуваат како рамна листа со разделителни линии</string>
+  <string name="morphe_feed_cards_ai_hint">Претворете ги објавите во фидот во посебни заоблени картички наместо во рамна листа со разделителни линии</string>
+  <string name="morphe_feed_cards_corner_title">Заобленост на аглите</string>
+  <string name="morphe_feed_cards_corner_summary">Колку се заоблени аглите на картичката. 0 дава квадратни картички</string>
+  <string name="morphe_feed_cards_spacing_title">Растојание помеѓу картичките</string>
+  <string name="morphe_feed_cards_spacing_summary">Простор околу секоја картичка</string>
+  <string name="morphe_feed_cards_stacked_title">Наслоени картички</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Во почетните фидови, претстојните објави се трупаат над долната лента како шпил картички со бледи сенки</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Претстојните објави се скролаат како нормална листа</string>
+  <string name="morphe_feed_cards_stack_count_title">Картички во слојот</string>
+  <string name="morphe_feed_cards_stack_count_summary">Колку претстојни објави се трупаат над долната лента</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Затемнување на слојот</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Колку картичките во слојот се blending во позадината. 0 го исклучува ова</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Заматување на стопката</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Колку картички во стопката се заматени. 0 го исклучува заматувањето</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Аватари со висок квалитет</string>
   <string name="morphe_high_quality_avatars_summary">Прикажува кориснички аватари во полна резолуција</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Регуларен израз</string>
   <string name="morphe_keyword_filters_empty">Нема филтри за клучни зборови</string>
   <string name="morphe_keyword_filters_invalid">Невалиден регуларен израз: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Филтри за Subreddit</string>
+  <string name="morphe_subreddit_filters_summary">Крие објави од фидото од subreddits со име што одговара на регуларен израз. При совпаѓањето не се прави разлика помеѓу големи и мали букви. Објавите не се кријат во самиот subreddit</string>
+  <string name="morphe_subreddit_filters_hint">Регуларен израз</string>
+  <string name="morphe_subreddit_filters_empty">Нема филтри за subreddit</string>
+  <string name="morphe_subreddit_filters_invalid">Невалиден регуларен израз: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Максимална висина на медиумите во фидот</string>
   <string name="morphe_feed_media_max_height_summary">Максимална висина на сликите, видеата и галериите во фидот, како множител на нивната ширина. Повисоките медиуми се кратат. 1.33 е стандардната вредност на Reddit</string>

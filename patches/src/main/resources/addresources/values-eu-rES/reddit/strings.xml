@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Feed-aren snap-scrollatzea</string>
   <string name="morphe_snap_feed_scroll_summary_on">Ezustaldikada bakoitzak hurrengo edo aurreko postuaren goialdera glide egiten du. Arrastrakazio motelak ohiko moduan scrollatzea dute</string>
   <string name="morphe_snap_feed_scroll_summary_off">Ezustaldikadek feed-a askean scrollatzen dute</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Postalkak birrendutuak</string>
+  <string name="morphe_feed_cards_summary_on">Feed-eko postak birrendututako txartel gisa agertzen dira, haren inguruan espazioa utziz</string>
+  <string name="morphe_feed_cards_summary_off">Feed-eko postak zerrenda lepidu gisa agertzen dira, banatzaile-lerrekin</string>
+  <string name="morphe_feed_cards_ai_hint">Feed-eko postak banatzaile-lerreko zerrenda lepidu baten ordez, birrendututako txartel banatuetan bihurtu</string>
+  <string name="morphe_feed_cards_corner_title">Izkinen birrendutzea</string>
+  <string name="morphe_feed_cards_corner_summary">Txartelaren izkinen zenbat birrendutu bearko diren. 0-k txartel karratuak ematen ditu</string>
+  <string name="morphe_feed_cards_spacing_title">Kartenen arteko espazioa</string>
+  <string name="morphe_feed_cards_spacing_summary">Espazioa karta bakoitzaren inguruan</string>
+  <string name="morphe_feed_cards_stacked_title">Karta pileatuak</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Etxe-feedetan, datozenerako postak beheri barraren gainean pileatzen dira karta-pile batez, itzal leunekin</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Datozenerako postak zerrenda normal batean scroll egiten dira</string>
+  <string name="morphe_feed_cards_stack_count_title">Pilean dauden kartak</string>
+  <string name="morphe_feed_cards_stack_count_summary">Zenbat datozenerako post pileatzen diren beheri barraren gainean</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Pilearen iluntzea</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Pilean dauden kartak zein guztiz fundildu egiten diren atzealderean. 0-ak desaktibatzen du</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Pilu blurratzea</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Piluko txartel zenbat blurratzen diren. 0-k desaktibatzen du</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Kalitate handiko avatarrak</string>
   <string name="morphe_high_quality_avatars_summary">Erabiltzaileen avatarrak ebazpen osoan erakusten ditu</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Erregular izenburua</string>
   <string name="morphe_keyword_filters_empty">Ez da gako-hitz iragazkiik</string>
   <string name="morphe_keyword_filters_invalid">Erregular izenburu okerra: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit- filtroak</string>
+  <string name="morphe_subreddit_filters_summary">Ezagutarri erreguioen erregularrizko espresio batekin cocok izaten den izeneko subreddit-etako feed-eko postak. Cocok izatea kasu ezdu dakar. Postak ez dira subreddit-aren barruan ezkutatzen</string>
+  <string name="morphe_subreddit_filters_hint">Erreguio erregularra</string>
+  <string name="morphe_subreddit_filters_empty">Ez da subreddit-iruroik</string>
+  <string name="morphe_subreddit_filters_invalid">Erreguio erregularra baligabea da: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Feed-eko multimedia gehienezko altuera</string>
   <string name="morphe_feed_media_max_height_summary">Feed-eko irudi, bideo eta galerien gehienezko altuera, zabaleraren multiplo gisa. Multimedia altuagoak moztuko dira. 1,33 da Reddit-en lehenetsia</string>

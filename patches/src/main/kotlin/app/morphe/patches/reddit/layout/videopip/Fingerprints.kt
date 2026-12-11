@@ -64,6 +64,21 @@ internal object FullBleedUpdateActiveFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Before 2026.45.0 the combined conditions are calculated by the callers,
+ * and this method plays or pauses the player with the result.
+ */
+internal object LegacyFullBleedSetActiveFingerprint : Fingerprint(
+    definingClass = FULL_BLEED_VIEW_MODEL_CLASS,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("Z"),
+    filters = listOf(
+        methodCall(definingClass = "Ljava/lang/Boolean;", name = "booleanValue"),
+        fieldAccess(opcode = Opcode.IPUT_BOOLEAN, definingClass = "this")
+    )
+)
+
 internal object FullBleedCurrentPageFingerprint : Fingerprint(
     definingClass = FULL_BLEED_VIEW_MODEL_CLASS,
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
@@ -121,6 +136,41 @@ internal object ChromeStateNsfwFingerprint : Fingerprint(
             definingClass = "this",
             type = "Z",
             location = MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * Before 2026.45.0 the chrome state has no NSFW flag. The video page holds the analytics model
+ * of the post instead, whose flag is set from the post.
+ */
+internal object LegacyVideoPagePostToStringFingerprint : Fingerprint(
+    definingClass = { VideoPageToStringFingerprint.originalClassDef.type },
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
+    filters = listOf(
+        string(", postAnalyticsModelPost="),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            location = MatchAfterWithin(5)
+        )
+    )
+)
+
+internal object LegacyPostNsfwToStringFingerprint : Fingerprint(
+    definingClass = { LegacyVideoPagePostToStringFingerprint.instructionMatches.last().fieldReference.type },
+    name = "toString",
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
+    filters = listOf(
+        string(", nsfw="),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Ljava/lang/Boolean;",
+            location = MatchAfterWithin(5)
         )
     )
 )

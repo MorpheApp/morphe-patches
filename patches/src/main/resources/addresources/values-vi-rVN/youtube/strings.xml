@@ -144,7 +144,6 @@ Nếu video không hiển thị, hãy bật \"Chia sẻ hoạt động được 
   <string name="morphe_disable_chapter_skip_double_tap_summary">Tắt cử chỉ chạm bằng hai ngón để chuyển chương, tránh vô tình kích hoạt bằng một ngón</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Tải video, podcast hoặc nhạc bằng ứng dụng tải xuống của bên thứ ba</string>
   <string name="morphe_download_force_4k_summary">Cung cấp tùy chọn tải xuống 1440p và 4K ngay cả khi YouTube quyết định thiết bị này không thể phát được</string>
   <string name="morphe_download_audio_language_title">Ngôn ngữ âm thanh tải xuống ưu tiên</string>
   <string name="morphe_download_audio_language_summary">Các video không có bản âm thanh bằng ngôn ngữ này sẽ lưu bản âm thanh mặc định</string>
@@ -152,6 +151,13 @@ Nếu video không hiển thị, hãy bật \"Chia sẻ hoạt động được 
   <string name="morphe_download_audio_language_entry_default">Bản âm thanh mặc định</string>
   <string name="morphe_download_quality_about_title">Không có sẵn 1080p</string>
   <string name="morphe_download_quality_about_summary">Nếu tùy chọn tải xuống trong ứng dụng không có 1080p, hãy bật \'Giả lập kích thước thiết bị\' trong Cài đặt nâng cao</string>
+  <string name="morphe_export_video_download_load_failed">Không thể tải các định dạng video</string>
+  <string name="morphe_export_video_download_in_progress">Video đang được tải xuống</string>
+  <string name="morphe_export_video_download_started">Đang tải video</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Danh sách phát không thể xuất ra tài liệu. Thay vào đó, hãy tải xuống từng video</string>
+  <string name="morphe_export_video_download_progress">Đang tải video: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Đã hủy tải xuống</string>
+  <string name="morphe_export_video_download_failed">Không thể tải video</string>
   <string name="morphe_export_download_failed">Không thể xuất video</string>
   <string name="morphe_export_download_folder_title">Xuất các video đã lưu</string>
   <string name="morphe_export_download_folder_summary">"Xuất các video đã lưu trong ứng dụng sang bộ nhớ thiết bị của bạn bằng menu flyout tải xuống trong ứng dụng. Nhấn vào đây để thay đổi thư mục xuất
@@ -471,6 +477,10 @@ Lưu ý: Có thể không hoạt động với video phát trực tiếp"</strin
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Tắt cử chỉ tua chính xác</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Tắt chế độ tua chính xác được bật khi vuốt thanh tiến trình lên</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Vuốt hình thu nhỏ để xem trước</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Nhấn giữ ngắn hình thu nhỏ của video trong nguồn cấp dữ liệu và kéo sang ngang để xem trước video, sau đó mở video tại thời điểm đã chọn. Vuốt lên hoặc xuống bên ngoài hình thu nhỏ để hủy</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Thả để hủy</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Bật vuốt để tua</string>
   <string name="morphe_slide_to_seek_summary">Nhấn và giữ video để trượt và tua thay vì phát ở tốc độ 2x</string>
@@ -1034,6 +1044,8 @@ Video được yêu cầu bằng một tiền tố ngắn của ID video đã b�
   <string name="morphe_dearrow_titles_search_title">Kết quả tìm kiếm</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Thẻ Kênh đăng ký</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Hiển thị hình thu nhỏ không bị làm mờ</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">Đồng thời thay thế các hình thu nhỏ mà YouTube làm mờ do nội dung nhạy cảm, để chúng không bị làm mờ</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">Hiện nút DeArrow</string>
   <string name="morphe_dearrow_vote_button_summary">Thêm một nút vào phía trên trình phát video để bình chọn cho tiêu đề và hình thu nhỏ của DeArrow, hoặc gửi những mục mới</string>
@@ -1097,6 +1109,9 @@ Các thay đổi bao gồm:
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Hiển thị số lượt xem trên ảnh thu nhỏ</string>
   <string name="morphe_feed_view_count_summary">Số lượt xem của video nguồn được hiển thị ở góc dưới bên trái ảnh thu nhỏ thay vì bên dưới tiêu đề. Một số video, chẳng hạn như trong ngăn xếp, có thể không hiển thị số lượt xem</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Huy hiệu hình thu nhỏ dạng kính</string>
+  <string name="morphe_feed_glass_badges_summary">Các huy hiệu trên hình thu nhỏ của video trong nguồn cấp dữ liệu, chẳng hạn như thời lượng, số lượt xem, số lượt thích và nút Xem sau, được hiển thị dưới dạng kính mờ. Yêu cầu Android 12 trở lên</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Không có gì trong hàng đợi</string>
   <string name="morphe_local_queue_empty_hint">Sử dụng Phát tiếp theo trong hàng đợi trên bất kỳ video nào</string>
@@ -1926,11 +1941,14 @@ Hạn chế:
   <string name="morphe_change_start_page_entry_music">Âm nhạc</string>
   <string name="morphe_change_start_page_entry_news">Tin tức</string>
   <string name="morphe_change_start_page_entry_notifications">Thông báo</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Trung tâm thành viên Premium</string>
+  <string name="morphe_change_start_page_entry_purchases">Các lượt mua</string>
   <string name="morphe_change_start_page_entry_shopping">Mua sắm</string>
   <string name="morphe_change_start_page_entry_sports">Thể thao</string>
   <string name="morphe_change_start_page_entry_trending">Xu hướng</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Thực tế ảo</string>
   <string name="morphe_change_start_page_entry_your_clips">Clip của bạn</string>
+  <string name="morphe_change_start_page_entry_your_videos">Video của bạn</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Sửa thanh trạng thái che các thanh trên cùng</string>
   <string name="morphe_fix_status_bar_layout_summary">Giữ bố cục thanh trạng thái nhất quán, để thanh này không che các thanh trên cùng và không để khoảng trống phía trên trình phát. Tắt tùy chọn này nếu ứng dụng bị lỗi hoặc các thanh trên cùng hiển thị sai</string>

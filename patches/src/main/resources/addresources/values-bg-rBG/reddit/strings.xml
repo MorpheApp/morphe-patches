@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Прилепване при скрол на фийда</string>
   <string name="morphe_snap_feed_scroll_summary_on">Всяко бързо плъзгане премества до върха на следващия или предишния пост. Бавното плъзгане скролва като обикновено</string>
   <string name="morphe_snap_feed_scroll_summary_off">Бързото плъзгане скролва фийда свободно</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Закръглени карти на публикациите</string>
+  <string name="morphe_feed_cards_summary_on">Публикациите във фийда се показват като закръглени карти с пространство около тях</string>
+  <string name="morphe_feed_cards_summary_off">Публикациите във фийда се показват като плосък списък с разделителни линии</string>
+  <string name="morphe_feed_cards_ai_hint">Превърнете публикациите във фийда в отделни закръглени карти вместо в плосък списък с разделителни линии</string>
+  <string name="morphe_feed_cards_corner_title">Закръгляне на ъглите</string>
+  <string name="morphe_feed_cards_corner_summary">Колко закръглени са ъглите на картата. 0 прави картите квадратни</string>
+  <string name="morphe_feed_cards_spacing_title">Разстояние между картите</string>
+  <string name="morphe_feed_cards_spacing_summary">Пространство около всяка карта</string>
+  <string name="morphe_feed_cards_stacked_title">Натрупани карти</string>
+  <string name="morphe_feed_cards_stacked_summary_on">В началните фийдове предстоящите публикации се натрупват над долната лента като тесте карти с меки сенки</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Предстоящите публикации се скролват като обикновен списък</string>
+  <string name="morphe_feed_cards_stack_count_title">Карти в тестето</string>
+  <string name="morphe_feed_cards_stack_count_summary">Колко предстоящи публикации да се натрупват над долната лента</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Затъмняване на тестето</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Доколко картите в тестето да избледняват в фона. 0 ги изключва</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Размазване на стека</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Колко карти в стека са размазани. 0 го изключва</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Аватари с високо качество</string>
   <string name="morphe_high_quality_avatars_summary">Показва потребителските аватари в пълна резолюция</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Регулярен израз</string>
   <string name="morphe_keyword_filters_empty">Няма филтри за ключови думи</string>
   <string name="morphe_keyword_filters_invalid">Невалиден регулярен израз: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Филтри за subreddit-ове</string>
+  <string name="morphe_subreddit_filters_summary">Скрийте публикации от фийда на subreddit-ове с име, което съответства на регулярен израз. Съответствието не разграничава главни и малки букви. Публикациите не се крият в самия subreddit</string>
+  <string name="morphe_subreddit_filters_hint">Регулярен израз</string>
+  <string name="morphe_subreddit_filters_empty">Няма филтри за subreddit-ове</string>
+  <string name="morphe_subreddit_filters_invalid">Невалиден регулярен израз: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Максимална височина на медиите в потока</string>
   <string name="morphe_feed_media_max_height_summary">Максимална височина на изображенията, видеоклиповете и галериите в потока, като кратно на тяхната ширина. По-високите медийни елементи се изрязват. 1,33 е стойността по подразбиране в Reddit</string>

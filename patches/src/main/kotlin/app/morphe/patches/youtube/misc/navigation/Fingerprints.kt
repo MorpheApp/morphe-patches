@@ -216,6 +216,22 @@ internal object SearchResultsFragmentOnCreateViewFingerprint : Fingerprint(
 )
 
 /**
+ * The search page, where the query is typed and the suggestions are shown.
+ */
+internal object SearchFragmentOnCreateViewFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Landroid/view/View;",
+    parameters = listOf(
+        "Landroid/view/LayoutInflater;",
+        "Landroid/view/ViewGroup;",
+        "Landroid/os/Bundle;"
+    ),
+    filters = listOf(
+        string("search-lens-button")
+    )
+)
+
+/**
  * Controller of the tabs of a page with tabs, such as the tabs at the top of Home or the tabs of a channel.
  */
 internal object TabListControllerFingerprint : Fingerprint(

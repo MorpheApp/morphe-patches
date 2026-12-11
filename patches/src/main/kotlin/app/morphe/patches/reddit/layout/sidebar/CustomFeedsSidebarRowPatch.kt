@@ -236,8 +236,7 @@ private fun hookItemClick() {
         it.method.addInstructions(
             itemMatch.index + 1,
             """
-                move-object/from16 t0, p0
-                invoke-static { t0, v$itemRegister }, $EXTENSION_CLASS->onItemClick(${EXTENSION_PRESENTER_INTERFACE}Ljava/lang/Object;)Z
+                invoke-static { p0, v$itemRegister }, $EXTENSION_CLASS->onItemClick(${EXTENSION_PRESENTER_INTERFACE}Ljava/lang/Object;)Z
                 move-result t0
                 if-eqz t0, :ignore
                 return-void
@@ -345,8 +344,7 @@ private fun addCreateButton() {
             """
                 const t0, $CREATE_BUTTON_GROUP_KEY
                 invoke-virtual { v$composerRegister, t0 }, $startGroup
-                move-object/from16 t1, p0
-                invoke-static { t1, v$composerRegister }, $EXTENSION_CLASS->drawCreateButton(Ljava/lang/String;Ljava/lang/Object;)V
+                invoke-static { p0, v$composerRegister }, $EXTENSION_CLASS->drawCreateButton(Ljava/lang/String;Ljava/lang/Object;)V
                 const/4 t0, 0x0
                 invoke-virtual { v$composerRegister, t0 }, $endGroup
             """

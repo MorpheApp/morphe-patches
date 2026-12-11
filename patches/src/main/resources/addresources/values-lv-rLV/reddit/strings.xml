@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Sīruma plūmes ritēšana</string>
   <string name="morphe_snap_feed_scroll_summary_on">Katrs ātrs glīdienu kustinājums pārvieto ekrānu uz nākamā vai iepriekšējā ieraksta augšdaļas. Lēna velšana ritē szokārtīgi</string>
   <string name="morphe_snap_feed_scroll_summary_off">Ātri glīdieni ritē plūmi brīvi</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Noestūres pastītes</string>
+  <string name="morphe_feed_cards_summary_on">Sīles ieraksti rādās kā noestūres kartītes ar viļņu atstarpēm ap tām</string>
+  <string name="morphe_feed_cards_summary_off">Sīles ieraksti rādās kā vienmērīgs saraksts ar šķiršanas līnijām</string>
+  <string name="morphe_feed_cards_ai_hint">Pārveidojiet sīles ierakstus par atsevišķām noestūres kartītēm vienmērīga saraksta ar šķiršanas līnijām vietā</string>
+  <string name="morphe_feed_cards_corner_title">Stūru noestūre</string>
+  <string name="morphe_feed_cards_corner_summary">Cik noestūres kartītes stūri ir. 0 nodrošina kvadrātveida kartītes</string>
+  <string name="morphe_feed_cards_spacing_title">Kartīšu atstātumškvērums</string>
+  <string name="morphe_feed_cards_spacing_summary">Atstātumškvērums ap katru karti</string>
+  <string name="morphe_feed_cards_stacked_title">Sakraujamas kartītes</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Sākuma plūsmās gaidāmie ieraksti sakraujas virs apakšējās joslas kā kartīšu kaudze ar mīkstām ēnojumiem</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Gaidāmie ieraksti skrolē kā parasts saraksts</string>
+  <string name="morphe_feed_cards_stack_count_title">Kartīšu skaits sakraujumā</string>
+  <string name="morphe_feed_cards_stack_count_summary">Cik daudz gaidāmo ierakstu sakraujas virs apakšējās joslas</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Sakraujuma aptumšināšana</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Cik stipri kartītes sakraujumā izblēnē fonā. 0 izslēdz šo funkciju</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Kaudējuma izplūme</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Cik stipri ir izplūmētas kartes kaudējumā. 0 izslēdz šo funkciju</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Augstas kvalitātes avatari</string>
   <string name="morphe_high_quality_avatars_summary">Rāda lietotāju avatarus pilnā izšķirtspējā</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Regulārā izpreceqkšīšana</string>
   <string name="morphe_keyword_filters_empty">Nav atslēgvārda filtru</string>
   <string name="morphe_keyword_filters_invalid">Negaidīta regulārā izpreceqkšīšana: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subredditu filtri</string>
+  <string name="morphe_subreddit_filters_summary">Slēpt plūsmas ierakstus no subredditiem, whose nosaukums atbilst regulārai izaireksei. Atbilstība ignorē reģistru. Ierakstumi netiek slēpti pašā subredditā</string>
+  <string name="morphe_subreddit_filters_hint">Regulāra izairekse</string>
+  <string name="morphe_subreddit_filters_empty">Nav subredditu filtru</string>
+  <string name="morphe_subreddit_filters_invalid">Nepareiza regulārā izairekse: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Plūsmas mediju maksimālais augstums</string>
   <string name="morphe_feed_media_max_height_summary">Attēlu, video un galeriju maksimālais augstums plūsmā kā platuma attiecība. Augstāki mediji tiek apgriezti. 1,33 ir Reddit noklusējums</string>

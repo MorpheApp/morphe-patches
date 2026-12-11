@@ -37,7 +37,7 @@ val finerTextSizePatch = patch(
             it.method.addInstructions(
                 index,
                 """
-                    invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->getTextSizeSteps(Ljava/util/List;)Ljava/util/List;
+                    invoke-static { v$register }, $EXTENSION_CLASS->getTextSizeSteps(Ljava/util/List;)Ljava/util/List;
                     move-result-object v$register
                 """
             )

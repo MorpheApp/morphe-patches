@@ -114,9 +114,7 @@ internal val feedHookPatch = patch {
                 addInstructions(
                     index + 1,
                     """
-                        move-object/from16 t0, p1
-                        move-object/from16 t1, v$stateRegister
-                        invoke-static { t0, t1 }, $EXTENSION_CLASS->onGridFeed(${FEED_CONTEXT_INTERFACE}Ljava/lang/Object;)V
+                        invoke-static { p1, v$stateRegister }, $EXTENSION_CLASS->onGridFeed(${FEED_CONTEXT_INTERFACE}Ljava/lang/Object;)V
                     """
                 )
             }

@@ -630,7 +630,7 @@ val navigationBarPatch = patch(
             addInstructions(
                 reserveRoomIndex,
                 """
-                    invoke-static/range { v$heightRegister .. v$heightRegister }, $EXTENSION_CLASS->getShortsPlayerBottomRoom(I)I
+                    invoke-static { v$heightRegister }, $EXTENSION_CLASS->getShortsPlayerBottomRoom(I)I
                     move-result v$heightRegister
                 """
             )
@@ -806,7 +806,7 @@ val navigationBarPatch = patch(
 
                 addInstruction(
                     pivotBarRendererConstructorIndex + 1,
-                    "invoke-static/range { v$messageLiteRegister .. v$messageLiteRegister }, " +
+                    "invoke-static { v$messageLiteRegister }, " +
                             "$EXTENSION_CLASS->$extensionMethod(Lcom/google/protobuf/MessageLite;)V"
                 )
             }
@@ -886,8 +886,7 @@ val navigationBarPatch = patch(
             addInstructions(
                 0,
                 """
-                    # The parameter register can be higher than 15.
-                    invoke-static/range { p0 .. p0 }, $EXTENSION_SUBSCRIPTIONS_CLASS->convertIconOnlyPivotBarItem(Lcom/google/protobuf/MessageLite;)[B
+                    invoke-static { p0 }, $EXTENSION_SUBSCRIPTIONS_CLASS->convertIconOnlyPivotBarItem(Lcom/google/protobuf/MessageLite;)[B
                     move-result-object v0
                     if-eqz v0, :not_icon_only
 
@@ -1127,7 +1126,7 @@ val navigationBarPatch = patch(
 
             ToolbarMenuCreateFingerprint.method.addInstruction(
                 0,
-                "invoke-static/range { p3 .. p3 }, $EXTENSION_CLASS->addToolbarCompanionButton(Landroid/util/SparseArray;)V"
+                "invoke-static { p3 }, $EXTENSION_CLASS->addToolbarCompanionButton(Landroid/util/SparseArray;)V"
             )
         }
 
@@ -1137,7 +1136,7 @@ val navigationBarPatch = patch(
             it.method.addInstructions(
                 0,
                 """
-                    invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->getToolbarCastButtonVisibility(Landroid/view/View;I)I
+                    invoke-static { p0, p1 }, $EXTENSION_CLASS->getToolbarCastButtonVisibility(Landroid/view/View;I)I
                     move-result p1
                 """
             )

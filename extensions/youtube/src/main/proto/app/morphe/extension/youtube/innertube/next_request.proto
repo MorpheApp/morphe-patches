@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package app.morphe.extension.youtube.innertube;
+
+option optimize_for = LITE_RUNTIME;
+option java_package = "app.morphe.extension.youtube.innertube";
+
+message NextRequest {
+    string continuation = 8;
+}
+
+// The decoded continuation of a NextRequest.
+message ContinuationToken {
+    int32 type = 3;
+}

@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">피드 스냅 스크롤</string>
   <string name="morphe_snap_feed_scroll_summary_on">빠르게 쓸어 넘기면 다음 또는 이전 게시물의 상단으로 부드럽게 이동합니다. 천천히 드래그하면 평소처럼 스크롤됩니다</string>
   <string name="morphe_snap_feed_scroll_summary_off">빠르게 쓸어 넘겨 피드를 자유롭게 스크롤합니다</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">둥근 포스트 카드</string>
+  <string name="morphe_feed_cards_summary_on">피드 포스트가 주변에 공간이 있는 둥근 카드 형태로 표시됩니다</string>
+  <string name="morphe_feed_cards_summary_off">피드 포스트가 구분선이 있는 평면 목록으로 표시됩니다</string>
+  <string name="morphe_feed_cards_ai_hint">구분선이 있는 평면 목록 대신 피드 포스트를 개별적인 둥근 카드로 변경합니다</string>
+  <string name="morphe_feed_cards_corner_title">모서리 곡률</string>
+  <string name="morphe_feed_cards_corner_summary">카드 모서리가 얼마나 둥근지를 설정합니다. 0으로 설정하면 정사각형 카드가 됩니다</string>
+  <string name="morphe_feed_cards_spacing_title">카드 간격</string>
+  <string name="morphe_feed_cards_spacing_summary">각 카드 주변의 간격</string>
+  <string name="morphe_feed_cards_stacked_title">카드 쌓기</string>
+  <string name="morphe_feed_cards_stacked_summary_on">홈 피드에서 다음 게시물들이 하단 바 위에 부드러운 그림자가 있는 카드 덱 형태로 쌓입니다</string>
+  <string name="morphe_feed_cards_stacked_summary_off">다음 게시물들이 일반 목록으로 스크롤됩니다</string>
+  <string name="morphe_feed_cards_stack_count_title">스택 내 카드 수</string>
+  <string name="morphe_feed_cards_stack_count_summary">하단 바 위에 쌓일 다음 게시물의 수</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">스택 어둡게 하기</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">스택의 카드가 배경으로 얼마나 사라지는지 설정합니다. 0으로 설정하면 비활성화됩니다</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">스택 블러</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">스택 내 카드의 블러 처리 정도를 설정합니다. 0으로 설정하면 기능이 꺼집니다</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">고화질 아바타</string>
   <string name="morphe_high_quality_avatars_summary">사용자 아바타를 전체 해상도로 표시합니다</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">정규 표현식</string>
   <string name="morphe_keyword_filters_empty">키워드 필터 없음</string>
   <string name="morphe_keyword_filters_invalid">잘못된 정규 표현식: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">서브레딧 필터</string>
+  <string name="morphe_subreddit_filters_summary">정규 표현식과 일치하는 이름을 가진 서브레딧의 피드 게시물을 숨깁니다. 일치 여부를 확인할 때 대소문자는 구분하지 않습니다. 서브레딧 내부에서는 게시물이 숨겨지지 않습니다</string>
+  <string name="morphe_subreddit_filters_hint">정규 표현식</string>
+  <string name="morphe_subreddit_filters_empty">서브레딧 필터 없음</string>
+  <string name="morphe_subreddit_filters_invalid">잘못된 정규 표현식: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">피드 미디어 최대 높이</string>
   <string name="morphe_feed_media_max_height_summary">피드에 표시되는 이미지, 동영상 및 갤러리의 최대 높이를 너비의 배수로 설정할 수 있습니다. 설정한 높이보다 긴 미디어는 잘려서 표시됩니다. Reddit 기본값은 1.33입니다</string>

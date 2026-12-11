@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">Luôn phát phiên bản bài hát</string>
   <string name="morphe_music_auto_song_version_summary">Thay thế các video âm nhạc chính thức trong hàng đợi bằng bài hát tương ứng. Yêu cầu cài đặt ứng dụng \'Không phát video âm nhạc\' phải được bật. Các bài hát không có bản khớp chính xác sẽ được giữ nguyên</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Tải xuống video nhạc, podcast hoặc bài hát bằng các ứng dụng tải xuống của bên thứ ba</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Sử dụng trình tải xuống bên ngoài cho menu Tải xuống</string>
   <string name="morphe_external_downloader_menu_summary">Tùy chọn Tải xuống trong các menu sẽ mở trình tải xuống bên ngoài của bạn thay thế</string>
@@ -144,6 +143,13 @@ Xuất: %s"</string>
   <string name="morphe_export_download_notification_channel">Xuất tải xuống</string>
   <string name="morphe_export_download_saved">Nội dung tải xuống đã được xuất đến %s</string>
   <string name="morphe_export_download_failed">Không thể xuất nội dung tải xuống</string>
+  <string name="morphe_export_video_download_load_failed">Không thể tải các định dạng tải về</string>
+  <string name="morphe_export_video_download_in_progress">Đang tải về rồi</string>
+  <string name="morphe_export_video_download_started">Đang tải về</string>
+  <string name="morphe_export_video_download_progress">Đang tải xuống: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Đã hủy tải xuống</string>
+  <string name="morphe_export_video_download_failed">Không thể tải xuống</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Album và danh sách phát không thể xuất ra tài liệu. Thay vào đó, hãy tải xuống từng bài hát</string>
   <string name="morphe_export_download_all_flyout_title">Xuất tất cả ra thiết bị</string>
   <string name="morphe_export_download_all_started">Đang xuất tất cả các bản tải xuống</string>
   <string name="morphe_export_download_all_title">Tất cả tải xuống</string>
@@ -390,8 +396,15 @@ Tạm dừng crossfade để xem video ca nhạc có thể khiến một số vi
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">Ẩn menu \"Xem thông tin ghi công của bài hát\"</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">Bảng xếp hạng</string>
+  <string name="morphe_change_start_page_entry_device_files">Tệp thiết bị</string>
+  <string name="morphe_change_start_page_entry_downloads">Tải xuống</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Tập podcast để thưởng thức sau</string>
   <string name="morphe_change_start_page_entry_liked_music">Nhạc đã thích</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Tâm trạng và thể loại</string>
+  <string name="morphe_change_start_page_entry_new_releases">Phát hành mới</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Phát hành mới (album)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">Phát hành mới (video)</string>
+  <string name="morphe_change_start_page_entry_uploads">Tải lên</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Luôn giữ hướng dọc</string>
   <string name="morphe_music_force_portrait_orientation_summary">Giữ ứng dụng ở hướng dọc khi thiết bị được xoay</string>
@@ -614,7 +627,11 @@ Cơ sở dữ liệu được cấp phép theo Giấy phép Cơ sở Dữ liệu
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Nút hành động kiểu kính</string>
   <string name="morphe_music_glass_action_buttons_summary">Hiển thị các nút hành động của trình phát, chẳng hạn như thích và chia sẻ, với phong cách kính để chúng luôn dễ đọc trên ảnh bìa động</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Hiển thị video Canvas lặp lại làm nền trình phát. Sử dụng mã thông báo Spotify của bạn, tương tự như lời bài hát Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ảnh bìa Apple Music&lt;/b&gt;&lt;br&gt;Hiển thị ảnh bìa album động trên ảnh bìa trình phát.&lt;br&gt;&lt;br&gt;&lt;b&gt;Video shot của Yandex Music&lt;/b&gt;&lt;br&gt;Hiển thị video shot lặp lại làm nền trình phát. Không cần tài khoản, nhưng Yandex Music không có sẵn ở tất cả các quốc gia.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ảnh bìa ưu tiên&lt;/b&gt;&lt;br&gt;Nếu bật nhiều hơn một tùy chọn, ảnh bìa ưu tiên sẽ được sử dụng khi bài hát có sẵn. Ảnh bìa động sẽ không hiển thị khi trình phát đang phát video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Nút hành động kiểu kính&lt;/b&gt;&lt;br&gt;Vẽ các nút hành động của trình phát, chẳng hạn như thích và chia sẻ, dưới dạng các viên thuốc bằng kính. Hoạt động có hoặc không có ảnh bìa động.&lt;br&gt;&lt;br&gt;&lt;b&gt;Tuyên bố miễn trừ trách nhiệm&lt;/b&gt;&lt;br&gt;Spotify Canvas sử dụng API Spotify không chính thức với tài khoản Spotify của bạn. Hãy thận trọng khi sử dụng.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">Trình phát toàn màn hình</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Hiển thị tất cả tác phẩm nghệ thuật động làm nền trình phát, và ẩn các điều khiển trình phát sau 5 giây hoặc khi chạm vào tác phẩm nghệ thuật</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">Ẩn thanh trạng thái trong trình phát toàn màn hình</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">Ẩn thanh trạng thái khi các điều khiển trình phát bị ẩn</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Hiển thị video Canvas lặp lại làm nền trình phát. Sử dụng token Spotify của bạn, tương tự như lời bài hát Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ảnh bìa Apple Music&lt;/b&gt;&lt;br&gt;Hiển thị ảnh bìa album động đè lên ảnh bìa của trình phát.&lt;br&gt;&lt;br&gt;&lt;b&gt;Video ngắn Yandex Music&lt;/b&gt;&lt;br&gt;Hiển thị video ngắn lặp lại làm nền trình phát. Không cần tài khoản, nhưng Yandex Music không có sẵn ở tất cả các quốc gia.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ảnh bìa ưu tiên&lt;/b&gt;&lt;br&gt;Nếu bật nhiều hơn một tùy chọn, ảnh bìa ưu tiên sẽ được sử dụng khi bài hát có sẵn. Ảnh bìa động sẽ không hiển thị khi trình phát đang phát video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Trình phát toàn màn hình&lt;/b&gt;&lt;br&gt;Hiển thị ảnh bìa động từ tất cả các nguồn làm nền trình phát. Các nút điều khiển trình phát sẽ ẩn sau 5 giây, hoặc khi chạm vào ảnh bìa, và một thanh hiển thị bài hát, lời bài hát trực tiếp và tiến trình. Chạm để hiển thị lại các nút điều khiển, hoặc chạm vào lời bài hát để mở chúng.&lt;br&gt;&lt;br&gt;&lt;b&gt;Nút hành động dạng kính&lt;/b&gt;&lt;br&gt;Vẽ các nút hành động của trình phát, chẳng hạn như thích và chia sẻ, dưới dạng các viên nang bằng kính. Hoạt động có hoặc không có ảnh bìa động.&lt;br&gt;&lt;br&gt;&lt;b&gt;Miễn trừ trách nhiệm&lt;/b&gt;&lt;br&gt;Spotify Canvas sử dụng API Spotify không chính thức với tài khoản Spotify của bạn. Hãy thận trọng khi sử dụng.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Lời bài hát không khả dụng cho tệp thiết bị này.</string>
   <string name="morphe_music_lyrics_enabled_title">Dùng lời nhạc từ bên thứ ba</string>
@@ -935,11 +952,13 @@ Cookie bắt buộc: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Hoạt ảnh nền động</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Di chuyển nền khi đang phát, và nhấp nháy theo nhạc nếu YouTube Music có quyền truy cập micrô. Tắt để sử dụng nền tĩnh giúp tiết kiệm pin hơn</string>
   <string name="morphe_music_lyrics_panel_bg_title">Nền lời bài hát</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">Cấu hình nền mặc định, nền động, ảnh bìa album, màu đơn sắc hoặc ảnh</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Cấu hình nền mặc định, nền động, bìa album, màu đơn sắc, ảnh hoặc tác phẩm nghệ thuật động</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">Kiểu nền</string>
   <string name="morphe_music_lyrics_panel_bg_default">Mặc định (Nền ứng dụng)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">Động</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Tác phẩm nghệ thuật động</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">Sử dụng nền mặc định đơn giản của YouTube Music mà không có nền động hoặc lớp phủ tùy chỉnh</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Phát tác phẩm nghệ thuật động của bài hát, nếu Tác phẩm nghệ thuật động được bật và bài hát có tác phẩm này. Nếu không, sẽ sử dụng nền động</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Sử dụng ảnh bìa album của bản nhạc đang phát với một lớp phủ tối để dễ đọc lời bài hát hơn</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Màu nền</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Ảnh tùy chỉnh</string>
@@ -969,6 +988,7 @@ Cookie bắt buộc: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_text_color_preset_7">Đen</string>
   <string name="morphe_music_lyrics_duet_palette">Chỉnh sửa màu song ca</string>
   <string name="morphe_music_lyrics_duet_colors_title">Màu giọng hát song ca</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Nhấn vào một tác nhân để chuyển đổi màu cài đặt sẵn. Nhấn giữ để thiết lập màu tùy chỉnh</string>
   <string name="morphe_music_lyrics_preview_line_active">Dòng lời bài hát hiện tại</string>
   <string name="morphe_music_lyrics_preview_line_translation">Dòng dịch hoặc dòng phụ</string>
   <string name="morphe_music_lyrics_preview_line_next">Dòng lời bài hát tiếp theo</string>

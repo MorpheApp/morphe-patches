@@ -144,7 +144,6 @@ Para manter o funcionamento durante a reprodução em segundo plano, defina o us
   <string name="morphe_disable_chapter_skip_double_tap_summary">Desativa o toque duplo com dois dedos para pular capítulos</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Faça o download de vídeos, podcasts ou músicas com apps de terceiros</string>
   <string name="morphe_download_force_4k_summary">Oferece downloads em 1440p e 4K mesmo que o YouTube decida que este dispositivo não possa reproduzi-los</string>
   <string name="morphe_download_audio_language_title">Idioma de áudio de download preferido</string>
   <string name="morphe_download_audio_language_summary">Vídeos sem uma faixa de áudio neste idioma salvam a faixa padrão</string>
@@ -152,6 +151,13 @@ Para manter o funcionamento durante a reprodução em segundo plano, defina o us
   <string name="morphe_download_audio_language_entry_default">Faixa de áudio padrão</string>
   <string name="morphe_download_quality_about_title">1080p não disponível</string>
   <string name="morphe_download_quality_about_summary">Se os downloads no app não oferecerem 1080p, ative \"Simular dimensões do dispositivo\" nas configurações Avançadas</string>
+  <string name="morphe_export_video_download_load_failed">Não foi possível carregar os formatos de vídeo</string>
+  <string name="morphe_export_video_download_in_progress">O vídeo já está sendo baixado</string>
+  <string name="morphe_export_video_download_started">Baixando vídeo</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Playlists não podem ser exportadas para documentos. Baixe cada vídeo individualmente</string>
+  <string name="morphe_export_video_download_progress">Baixando vídeo: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Download cancelado</string>
+  <string name="morphe_export_video_download_failed">Não foi possível baixar o vídeo</string>
   <string name="morphe_export_download_failed">Não foi possível exportar o vídeo</string>
   <string name="morphe_export_download_folder_title">Exportar vídeos salvos</string>
   <string name="morphe_export_download_folder_summary">"Exporte vídeos salvos no aplicativo para o armazenamento do seu dispositivo usando o menu flutuante de downloads do aplicativo. Toque aqui para alterar a pasta de exportação
@@ -471,6 +477,10 @@ Nota: pode não funcionar em transmissões ao vivo"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Desativar gesto de busca precisa</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Desabilita o modo de busca precisa que é ativado ao puxar a barra de busca</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Deslize as miniaturas para visualizar</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Mantenha pressionada brevemente a miniatura de um vídeo do feed e arraste para os lados para visualizar o vídeo e abri-lo no momento selecionado. Deslize para cima ou para baixo fora da miniatura para cancelar</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Solte para cancelar</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Ativar gesto na barra de progresso</string>
   <string name="morphe_slide_to_seek_summary">Mantenha pressionado o vídeo para deslizar e buscar em vez de reproduzir na velocidade 2x</string>
@@ -1037,6 +1047,8 @@ Os vídeos são solicitados por um prefixo curto do ID do vídeo com hash, entã
   <string name="morphe_dearrow_titles_search_title">Resultado da busca</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Guia Inscrições</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Mostrar miniaturas sem desfoque</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">Também substitui as miniaturas que o YouTube desfoca como conteúdo sensível, para que não fiquem desfocadas</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">Mostrar botão DeArrow</string>
   <string name="morphe_dearrow_vote_button_summary">Adiciona um botão ao topo do player de vídeo para votar em títulos e miniaturas do DeArrow, ou enviar novos</string>
@@ -1100,6 +1112,9 @@ Changes include:
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Mostrar contagem de visualizações nas miniaturas</string>
   <string name="morphe_feed_view_count_summary">A contagem de visualizações dos vídeos do feed é exibida no canto inferior esquerdo das miniaturas em vez de abaixo do título. Alguns vídeos, como os nas prateleiras, podem não exibir uma contagem de visualizações</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Badges de miniatura em vidro</string>
+  <string name="morphe_feed_glass_badges_summary">Os badges nas miniaturas dos vídeos do feed, como a duração, a contagem de visualizações, a contagem de curtidas e o botão Assistir mais tarde, são desenhados como vidro fosco. Requer Android 12 ou posterior</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Nada na fila</string>
   <string name="morphe_local_queue_empty_hint">Use a opção \'Reproduzir a seguir na fila\' em qualquer vídeo</string>
@@ -1928,11 +1943,14 @@ Para mostrar o menu 'Faixa de áudio', altere 'Simular streams de vídeo' para q
   <string name="morphe_change_start_page_entry_music">Música</string>
   <string name="morphe_change_start_page_entry_news">Notícias</string>
   <string name="morphe_change_start_page_entry_notifications">Notificações</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Central do membro Premium</string>
+  <string name="morphe_change_start_page_entry_purchases">Compras</string>
   <string name="morphe_change_start_page_entry_shopping">Shopping</string>
   <string name="morphe_change_start_page_entry_sports">Esportes</string>
   <string name="morphe_change_start_page_entry_trending">Em alta</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Realidade virtual</string>
   <string name="morphe_change_start_page_entry_your_clips">Seus clipes</string>
+  <string name="morphe_change_start_page_entry_your_videos">Seus vídeos</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Corrige a barra de status cobrindo as barras superiores</string>
   <string name="morphe_fix_status_bar_layout_summary">Mantém o layout da barra de status consistente, para que não cubra as barras superiores e não deixe espaço vazio acima do player. Desative esta opção se o aplicativo travar ou se as barras superiores parecerem incorretas</string>

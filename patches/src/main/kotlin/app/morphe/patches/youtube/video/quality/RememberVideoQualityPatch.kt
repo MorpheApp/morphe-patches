@@ -266,7 +266,7 @@ val rememberVideoQualityPatch = patch {
                     addInstructionsAtControlFlowLabel(
                         index,
                         """
-                            invoke-static/range { v$register .. v$register }, $overrideClientAbrStateMethod
+                            invoke-static { v$register }, $overrideClientAbrStateMethod
                             move-result-object v$register
                         """
                     )
@@ -337,7 +337,7 @@ val rememberVideoQualityPatch = patch {
                 addInstructions(
                     insertIndex,
                     """
-                        invoke-static/range { p3 .. p3 }, $EXTENSION_CLASS->getLastSelectedVideoQuality(Ljava/lang/String;)I
+                        invoke-static { p3 }, $EXTENSION_CLASS->getLastSelectedVideoQuality(Ljava/lang/String;)I
                         move-result t0
                         if-ltz t0, :original
                         move-object/from16 t1, v$lastSelectedRegister
@@ -511,7 +511,7 @@ val rememberVideoQualityPatch = patch {
                 addInstructions(
                     constructorIndex + 1,
                     """
-                        invoke-static/range { v$qualityRegister .. v$qualityRegister }, $EXTENSION_CLASS->userChangedQuality($EXTENSION_VIDEO_QUALITY_INTERFACE)$EXTENSION_VIDEO_QUALITY_INTERFACE
+                        invoke-static { v$qualityRegister }, $EXTENSION_CLASS->userChangedQuality($EXTENSION_VIDEO_QUALITY_INTERFACE)$EXTENSION_VIDEO_QUALITY_INTERFACE
                         move-result-object v$qualityRegister
                         check-cast v$qualityRegister, $qualityType
                     """
@@ -533,7 +533,7 @@ val rememberVideoQualityPatch = patch {
 
             addInstruction(
                 videoFormatIndex + 1,
-                "invoke-static/range { v$videoFormatRegister .. v$videoFormatRegister }, " +
+                "invoke-static { v$videoFormatRegister }, " +
                         "$EXTENSION_CLASS->setCurrentVideoFormat($EXTENSION_FORMAT_STREAM_INTERFACE)V"
             )
         }
@@ -729,9 +729,7 @@ val rememberVideoQualityPatch = patch {
                             invoke-static { }, $EXTENSION_CLASS->shouldClearPlayedVideoSegment()Z
                             move-result t0
                             if-eqz t0, :keep_buffer
-                            # p0 is above v15 in 21.50+, which iget-object cannot use.
-                            move-object/from16 t0, p0
-                            iget-object t0, t0, $bufferManagerField
+                            iget-object t0, p0, $bufferManagerField
                             sget-object t1, $videoTrackTypeField
                             invoke-virtual { t0, t1 }, $getMediaSegmentHolderMethod
                             move-result-object t0

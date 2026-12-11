@@ -189,7 +189,7 @@ internal fun installPlaylistPages() {
     }
     service.methods.single { AccessFlags.CONSTRUCTOR.isSet(it.accessFlags) }.apply {
         findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
-            addInstructionsAtControlFlowLabel(index, "invoke-static/range {p0 .. p0}, $PAGES->attach($SOURCE)V")
+            addInstructionsAtControlFlowLabel(index, "invoke-static { p0 }, $PAGES->attach($SOURCE)V")
         }
     }
 }

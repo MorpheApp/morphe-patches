@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Snap-scrollen van de feed</string>
   <string name="morphe_snap_feed_scroll_summary_on">Elke swipe glijdt naar de bovenkant van het volgende of vorige bericht. Langzame sleepbewegingen scrollen zoals gewoonlijk</string>
   <string name="morphe_snap_feed_scroll_summary_off">Swipes scrollen vrij door de feed</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Afgeronde postkaarten</string>
+  <string name="morphe_feed_cards_summary_on">Feed-posts worden weergegeven als afgeronde kaarten met ruimte eromheen</string>
+  <string name="morphe_feed_cards_summary_off">Feed-posts worden weergegeven als een platte lijst met scheidingslijnen</string>
+  <string name="morphe_feed_cards_ai_hint">Maak van feed-posts afzonderlijke afgeronde kaarten in plaats van een platte lijst met scheidingslijnen</string>
+  <string name="morphe_feed_cards_corner_title">Ronding van hoeken</string>
+  <string name="morphe_feed_cards_corner_summary">Hoe afgerond de hoeken van de kaart zijn. 0 zorgt voor vierkante kaarten</string>
+  <string name="morphe_feed_cards_spacing_title">Kaartafstand</string>
+  <string name="morphe_feed_cards_spacing_summary">Ruimte rond elke kaart</string>
+  <string name="morphe_feed_cards_stacked_title">Gestapelde kaarten</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Op home-feeds stapelen toekomstige berichten zich boven de onderste balk op als een stapel kaarten met zachte schaduwen</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Toekomstige berichten scrollen in als een normale lijst</string>
+  <string name="morphe_feed_cards_stack_count_title">Kaarten in de stapel</string>
+  <string name="morphe_feed_cards_stack_count_summary">Hoeveel toekomstige berichten zich boven de onderste balk opstapelen</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Stapel dimmen</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">In hoeverre kaarten in de stapel in de achtergrond vervagen. 0 schakelt dit uit</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Stack blur</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Hoeveel kaarten in de stapel vervaagd zijn. 0 schakelt het uit</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Hoogwaardige avatars</string>
   <string name="morphe_high_quality_avatars_summary">Toont gebruikersavatars in volledige resolutie</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Reguliere expressie</string>
   <string name="morphe_keyword_filters_empty">Geen trefwoordfilters</string>
   <string name="morphe_keyword_filters_invalid">Ongeldige reguliere expressie: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit-filters</string>
+  <string name="morphe_subreddit_filters_summary">Verberg feed-berichten van subreddits met een naam die overeenkomt met een reguliere expressie. Bij het zoeken wordt geen onderscheid gemaakt tussen hoofdletters en kleine letters. Berichten worden niet verborgen binnen de subreddit zelf</string>
+  <string name="morphe_subreddit_filters_hint">Reguliere expressie</string>
+  <string name="morphe_subreddit_filters_empty">Geen subreddit-filters</string>
+  <string name="morphe_subreddit_filters_invalid">Ongeldige reguliere expressie: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Maximale hoogte van feedmedia</string>
   <string name="morphe_feed_media_max_height_summary">Maximale hoogte van afbeeldingen, video\'s en galerijen in de feed, als een veelvoud van hun breedte. Hogere media worden bijgesneden. 1,33 is de standaard van Reddit</string>

@@ -144,7 +144,6 @@ Fonda ijro etilayotgan vaqtda ishlashini ta'minlash uchun YouTube'ning batareya 
   <string name="morphe_disable_chapter_skip_double_tap_summary">Boblarni o\'tkazib yuboradigan ikki barmoqli ikki marta bosish harakatini o\'chirish, bu bir barmoq bilan tasodifan ishga tushirilishi mumkin</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Uchinchi tomon ilovalari yordamida videolar, podkastlar yoki qo\'shiqlarni yuklab oling</string>
   <string name="morphe_download_force_4k_summary">Hatto YouTube ushbu qurilmada ijro eta olmasligini aniqlasa ham, 1440p va 4K yuklab olish imkoniyatini taqdim etadi</string>
   <string name="morphe_download_audio_language_title">Audio yuklab olish uchun afzal ko\'rilgan til</string>
   <string name="morphe_download_audio_language_summary">Ushbu tilda audio trek mavjud bo\'lmagan videolar uchun standart trek saqlanadi</string>
@@ -152,6 +151,13 @@ Fonda ijro etilayotgan vaqtda ishlashini ta'minlash uchun YouTube'ning batareya 
   <string name="morphe_download_audio_language_entry_default">Standart audio trek</string>
   <string name="morphe_download_quality_about_title">1080p mavjud emas</string>
   <string name="morphe_download_quality_about_summary">Agar ilova ichidagi yuklab olishlarda 1080p taklif etilmasa, Kengaytirilgan sozlamalarda \"Qurilma o\'lchamlarini soxtalashtirish\" funksiyasini yoqing</string>
+  <string name="morphe_export_video_download_load_failed">Video formatlarini yuklab olib bo\'lmadi</string>
+  <string name="morphe_export_video_download_in_progress">Video allaqachon yuklanmoqda</string>
+  <string name="morphe_export_video_download_started">Video yuklanmoqda</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Pleylistlarni hujjatlarga eksport qilib bo\'lmaydi. Buning o\'rniga har bir videoni alohida yuklab oling</string>
+  <string name="morphe_export_video_download_progress">Video yuklanmoqda: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Yuklab olish bekor qilindi</string>
+  <string name="morphe_export_video_download_failed">Videoni yuklab olib bo\'lmadi</string>
   <string name="morphe_export_download_failed">Videoni eksport qilib bo\'lmadi</string>
   <string name="morphe_export_download_folder_title">Saqlangan videolarni eksport qilish</string>
   <string name="morphe_export_download_folder_summary">"Ilova ichida saqlangan videolarni yuklab olishlar menyusi yordamida qurilmangiz xotirasiga eksport qiling. Eksport papkasini o'zgartirish uchun bu erni bosing
@@ -471,6 +477,10 @@ Ma'lumot: Jonli efirlarda ishlamasligi mumkin"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Aniq qidirish harakatini o\'chirish</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Progress barni tortib olganda faollashtiradigan aniq izlash rejimini o\'chirish</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Ko\'rib chiqish uchun miniatyuralarni suring</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Lenta videosining miniaturasini qisqa muddat bosib turing va videoni ko\'rib chiqish hamda uni tanlangan vaqtda ochish uchun yon tomonga suring. Bekor qilish uchun miniaturadan tashqari yuqoriga yoki pastga suring</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Bekor qilish uchun qo\'yib yuboring</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Sekish harakatini yoqish</string>
   <string name="morphe_slide_to_seek_summary">2x tezlikda ijro etish o\'rniga, surish va qidirish uchun videoni bosib turing</string>
@@ -1034,6 +1044,8 @@ Videolar xeshlangan video ID'sining qisqa prefiksi orqali so'raladi, shuning uch
   <string name="morphe_dearrow_titles_search_title">Qidiruv natijalari</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Obunalar vkladkasi</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Xiralashmagan kichik rasmlarni ko\'rsatish</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">Shuningdek, YouTube tomonidan nozik kontent sifatida xiralashtirilgan kichik rasmlarni almashtiradi, shunda ular xiralashmaydi</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">DeArrow tugmasini ko\'rsatish</string>
   <string name="morphe_dearrow_vote_button_summary">Video pleyerning yuqori qismiga DeArrow sarlavhalari va muqovalariga ovoz berish yoki yangilarini yuborish uchun tugma qo\'shadi</string>
@@ -1097,6 +1109,9 @@ O'zgarishlar quyidagilarni o'z ichiga oladi:
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Miniatyuralarda ko\'rilganlar sonini ko\'rsatish</string>
   <string name="morphe_feed_view_count_summary">Lenta videolarining ko\'rilganlar soni sarlavha ostida emas, balki miniatyuralarning pastki chap qismida ko\'rsatiladi. Ba\'zi videolar, masalan, javonlardagilar, ko\'rilganlar sonini ko\'rsatmasligi mumkin</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Miniatura belgilarining shaffofligi</string>
+  <string name="morphe_feed_glass_badges_summary">Lenta videolarining miniaturalaridagi davomiylik, ko\'rishlar soni, yoqtirishlar soni va \"Keyinroq ko\'rish\" tugmasi kabi belgilar xira shisha ko\'rinishida chiziladi. Android 12 yoki undan yuqori versiya talab qilinadi</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Navbatda hech narsa yo\'q</string>
   <string name="morphe_local_queue_empty_hint">Istalgan videoda \'Navbatda keyingisini ijro etish\' funksiyasidan foydalaning</string>
@@ -1926,11 +1941,14 @@ Cheklovlar:
   <string name="morphe_change_start_page_entry_music">Musiqa</string>
   <string name="morphe_change_start_page_entry_news">Yangiliklar</string>
   <string name="morphe_change_start_page_entry_notifications">Bildirishnomalar</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Premium a\'zolar markazi</string>
+  <string name="morphe_change_start_page_entry_purchases">Xaridlar</string>
   <string name="morphe_change_start_page_entry_shopping">Do\'kon</string>
   <string name="morphe_change_start_page_entry_sports">Sport</string>
   <string name="morphe_change_start_page_entry_trending">Trendlar</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Virtual haqiqat</string>
   <string name="morphe_change_start_page_entry_your_clips">O\'z kliplaringiz</string>
+  <string name="morphe_change_start_page_entry_your_videos">Videolaringiz</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Holat paneli yuqori panellarni yopishini tuzatish</string>
   <string name="morphe_fix_status_bar_layout_summary">Holat panelining maketini izchil saqlaydi, shunda u yuqori panellarni yopmaydi va pleyer tepasida bo\'sh joy qoldirmaydi. Agar ilova ishdan chiqsa yoki yuqori panellar noto\'g\'ri ko\'rinsa, buni o\'chiring</string>

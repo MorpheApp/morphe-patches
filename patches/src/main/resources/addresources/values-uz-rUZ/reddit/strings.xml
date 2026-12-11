@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Lentani feedni aylantirish</string>
   <string name="morphe_snap_feed_scroll_summary_on">Har bir tezkor harakat keyingi yoki oldingi postning yuqori qismiga silliq o\'tadi. Sekin surish odatdagidek ishlaydi</string>
   <string name="morphe_snap_feed_scroll_summary_off">Tezkor harakatlar lentani erkin aylantiradi</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Yoyilma shaklidagi post kartalari</string>
+  <string name="morphe_feed_cards_summary_on">Lenta postlari atrofida bo\"shliq bo\"lgan yoyilma kartalar ko\"rinishida ko\"rsatiladi</string>
+  <string name="morphe_feed_cards_summary_off">Lenta postlari ajratuvchi chiziqlari bo\"lgan oddiy ro\"yxat ko\"rinishida ko\"rsatiladi</string>
+  <string name="morphe_feed_cards_ai_hint">Lenta postlarini ajratuvchi chiziqlari bo\"lgan oddiy ro\"yxat o\"rniga alohida yoyilma kartalarga aylantiring</string>
+  <string name="morphe_feed_cards_corner_title">Burchaklarning yumaloqligi</string>
+  <string name="morphe_feed_cards_corner_summary">Karta burchaklarining qanchalik yumaloq ekanligi. 0 qiymati kvadrat kartalarni hosil qiladi</string>
+  <string name="morphe_feed_cards_spacing_title">Kartalar orasidagi masofa</string>
+  <string name="morphe_feed_cards_spacing_summary">Har bir karta atrofidagi bo\"shliq</string>
+  <string name="morphe_feed_cards_stacked_title">Taxlangan kartalar</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Asosiy lentalarda kelgusi postlar pastki panel ustida yumshoq soyali kartalar to\'plami kabi to\'planadi</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Kelgusi postlar oddiy ro\'yxat ko\'rinishida yonadi</string>
+  <string name="morphe_feed_cards_stack_count_title">To\'plamdagi kartalar</string>
+  <string name="morphe_feed_cards_stack_count_summary">Pastki panel ustida nechta kelgusi post to\'planishi</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">To\'plamni xiralashtirish</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">To\'plamdagi kartalar fonda qanchalik xiralashishi. 0 qiymati uni o\'chiradi</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Stack xiraligi</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Stekdagi qancha kartalar xiralashgan bo\'lishi. 0 uni o\'chiradi</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Yuqori sifatli avatarlar</string>
   <string name="morphe_high_quality_avatars_summary">Foydalanuvchi avatarlarini to\'liq ruxsatda ko\'rsatadi</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Muntazam ifoda</string>
   <string name="morphe_keyword_filters_empty">Kalit so\"z filtrlari yo\"q</string>
   <string name="morphe_keyword_filters_invalid">Noto\"g\"ri muntazam ifoda: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit filtrlari</string>
+  <string name="morphe_subreddit_filters_summary">Nomi muntazam ifodaga mos keladigan subredditlarning feed postlarini yashiring. Moslik katta-kichik harflarga bog\'liq emas. Postlar subredditning o\'zida yashirilmaydi</string>
+  <string name="morphe_subreddit_filters_hint">Muntazam ifoda</string>
+  <string name="morphe_subreddit_filters_empty">Subreddit filtrlari mavjud emas</string>
+  <string name="morphe_subreddit_filters_invalid">Noto\'g\'ri muntazam ifoda: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Lenta media fayllarining maksimal balandligi</string>
   <string name="morphe_feed_media_max_height_summary">Lentadagi rasm, video va galereyalarning kengligiga nisbatan maksimal balandligi. Balandroq media fayllar qirqib tashlanadi. 1.33 - Reddit’ning standart qiymati</string>

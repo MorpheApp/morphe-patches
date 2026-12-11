@@ -144,7 +144,6 @@ A háttérben történő lejátszás közbeni működéshez állítsd a YouTube 
   <string name="morphe_disable_chapter_skip_double_tap_summary">Letiltja a kétujjas dupla koppintásos fejezetugrást, amely véletlenül egy ujjal is aktiválódhat</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Töltsön le videókat, podcastokat vagy dalokat harmadik féles alkalmazásokkal</string>
   <string name="morphe_download_force_4k_summary">Lehetővé teszi a 1440p és 4K felbontású letöltéseket, még akkor is, ha a YouTube úgy dönti, hogy ez az eszköz nem képes lejátszani őket</string>
   <string name="morphe_download_audio_language_title">Preferált letöltési audio nyelv</string>
   <string name="morphe_download_audio_language_summary">A videók esetében, amelyek nem rendelkeznek ezzel a nyelvű audiosávval, az alapértelmezett sáv zostanie mentve</string>
@@ -152,6 +151,13 @@ A háttérben történő lejátszás közbeni működéshez állítsd a YouTube 
   <string name="morphe_download_audio_language_entry_default">Alapértelmezett audiosáv</string>
   <string name="morphe_download_quality_about_title">A 1080p nem érhető el</string>
   <string name="morphe_download_quality_about_summary">Ha az alkalmazáson belüli letöltések nem kínálnak 1080p felbontást, kapcsolja be a \"Készülék méreteinek szimulálása\" opciót a Haladó beállításokban</string>
+  <string name="morphe_export_video_download_load_failed">Nem sikerült betölteni a videóformátumokat</string>
+  <string name="morphe_export_video_download_in_progress">A videó letöltése már folyamatban van</string>
+  <string name="morphe_export_video_download_started">Videó letöltése</string>
+  <string name="morphe_export_video_download_playlist_unsupported">A lejátszási listák nem exportálhatók dokumentumokba. Ehelyett töltse le minden videót külön</string>
+  <string name="morphe_export_video_download_progress">Videó letöltése: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Letöltés törölve</string>
+  <string name="morphe_export_video_download_failed">Nem sikerült letölteni a videót</string>
   <string name="morphe_export_download_failed">Nem sikerült exportálni a videót</string>
   <string name="morphe_export_download_folder_title">Mentett videók exportálása</string>
   <string name="morphe_export_download_folder_summary">"Exportálja az alkalmazáson belül mentett videókat a készülék tárolójába a letöltések legördülő menüjével. Koppintson ide az export mappa módosításához
@@ -471,6 +477,10 @@ Figyelem: Lehet, hogy az élő közvetítéseknél nem működik"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Pontos keresési kézmozdulat letiltása</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Letiltja a pontos pozíciókeresési módot, amely a lejátszósáv felhúzásakor aktiválódik</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Húzza a béhésitez képeket az előnézeti megtekintéshez</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Nyomja rövid ideig egy feed videó béhésitez képét, majd húzza oldalra a videó előnézeti megtekintéséhez és a kiválasztott időpontban történő megnyitásához. A művelet törléséhez húzzon felfelé vagy lefelé a béhésitez képen kívül</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Engedje el a törléshez</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Csúsztatás engedélyezése a kereséshez</string>
   <string name="morphe_slide_to_seek_summary">Nyomja hosszan a videót a csúsztatás és keresés érdekében a 2x-es sebességű lejátszás helyett</string>
@@ -1034,6 +1044,8 @@ A videókat a hash-elt videóazonosító rövid előtagjával kérik le, így a 
   <string name="morphe_dearrow_titles_search_title">Keresési eredmények</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Feliratkozások fül</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Elblurítatlan bércserepek megjelenítése</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">Kicseréli továbbá azokat a bércserepeket is, amelyeket a YouTube érzékeny tartalomként blurít, így azok nem lesznek blurítva</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">DeArrow gomb megjelenítése</string>
   <string name="morphe_dearrow_vote_button_summary">Gombot ad hozzá a videolejátszó tetejéhez a DeArrow címekre és borítóképekre való szavazáshoz, vagy új proposals benyújtásához</string>
@@ -1097,6 +1109,9 @@ A változások ezeket tartalmazzák:
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Megtekintésszám megjelenítése a bélyegképeken</string>
   <string name="morphe_feed_view_count_summary">A hírfolyam videóinak megtekintésszáma a bélyegkép bal alsó sarkában jelenik meg, nem a cím alatt. Egyes videók, például a polcokon lévők, nem mutathatnak megtekintésszámot</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Üvegbeburkolt bélyképi jelzések</string>
+  <string name="morphe_feed_glass_badges_summary">A feed videók bélyképein található jelzések, például a hossz, a megtekintések száma, a lájkok száma és a Később megnézem gomb, mattüvegként jelennek meg. Android 12 vagy újabb verziót igényel</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Nincs semmi a sorban</string>
   <string name="morphe_local_queue_empty_hint">Bármelyik videón használd a „Lejátszás a sorban következőként” lehetőséget</string>
@@ -1926,11 +1941,14 @@ Az 'Audio Track' menü megjelenítéséhez állítsa a 'Videóstream-ek megtéve
   <string name="morphe_change_start_page_entry_music">Zene</string>
   <string name="morphe_change_start_page_entry_news">Hírek</string>
   <string name="morphe_change_start_page_entry_notifications">Értesítések</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Premium tagasok központja</string>
+  <string name="morphe_change_start_page_entry_purchases">Vásárlások</string>
   <string name="morphe_change_start_page_entry_shopping">Bevásárlás</string>
   <string name="morphe_change_start_page_entry_sports">Sportok</string>
   <string name="morphe_change_start_page_entry_trending">Felkapott</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Virtuális valóság</string>
   <string name="morphe_change_start_page_entry_your_clips">A saját klipjeid</string>
+  <string name="morphe_change_start_page_entry_your_videos">A videóid</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Állítsa be, hogy az állapotsáv ne takarja ki a felső sávokat</string>
   <string name="morphe_fix_status_bar_layout_summary">Az állapotsáv elrendezése konzisztens marad, így nem takarja le a felső sávokat, és nincs üres hely a lejátszó felett. Kapcsolja ki ezt, ha az alkalmazás összeomlik vagy a felső sávok rossz megjelenésűek</string>

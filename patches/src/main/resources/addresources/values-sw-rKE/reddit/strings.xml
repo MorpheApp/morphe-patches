@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Kusogeza feed kwa snap</string>
   <string name="morphe_snap_feed_scroll_summary_on">Kila mtelezo unateleza hadi juu ya chapisho linalofuata au lililopita. Kuburuta polepole husogeza kama kawaida</string>
   <string name="morphe_snap_feed_scroll_summary_off">Mitelezo husogeza feed kwa uhuru</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Kadi za machapisho zilizoviringishwa</string>
+  <string name="morphe_feed_cards_summary_on">Machapisho ya feed yanaonekana kama kadi zilizoviringishwa zenye nafasi kuzunguka</string>
+  <string name="morphe_feed_cards_summary_off">Machapisho ya feed yanaonekana kama orodha bapa yenye mistari ya utenganishaji</string>
+  <string name="morphe_feed_cards_ai_hint">Badili machapisho ya feed kuwa kadi tofauti zilizoviringishwa badala ya orodha bapa yenye mistari ya utenganishaji</string>
+  <string name="morphe_feed_cards_corner_title">Uviringishaji wa pembe</string>
+  <string name="morphe_feed_cards_corner_summary">Kiwango cha uviringishaji wa pembe za kadi. 0 hutoa kadi za mraba</string>
+  <string name="morphe_feed_cards_spacing_title">Nafasi ya kadi</string>
+  <string name="morphe_feed_cards_spacing_summary">Nafasi inayozunguka kila kadi</string>
+  <string name="morphe_feed_cards_stacked_title">Kadi zilizopangwa</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Kwenye feed za nyumbani, machapisho yanayokuja yanajikusanya juu ya baa ya chini kama rundo la kadi zenye vivuli laini</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Machapisho yanayokuja yanashuka kama orodha ya kawaida</string>
+  <string name="morphe_feed_cards_stack_count_title">Kadi kwenye rundo</string>
+  <string name="morphe_feed_cards_stack_count_summary">Ni machapisho mangapi yanayokuja yanajikusanya juu ya baa ya chini</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Kufifisha rundo</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Kiasi gani kadi kwenye rundo zinafifia kuelekea nyuma. 0 inazima kipengele hiki</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Ukungu wa rundo</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Kiasi cha kadi katika rundo zilizofifishwa. 0 huizima</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatari za ubora wa juu</string>
   <string name="morphe_high_quality_avatars_summary">Inaonyesha avatari za watumiaji katika azimio kamili</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Usemi wa kawaida</string>
   <string name="morphe_keyword_filters_empty">Hakuna vichujio vya maneno muhimu</string>
   <string name="morphe_keyword_filters_invalid">Usemi wa kawaida usio sahihi: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Vichujio vya subreddit</string>
+  <string name="morphe_subreddit_filters_summary">Ficha machapisho ya feed kutoka kwa subreddit zenye jina linalolingana na usemi wa kawaida. Linganisho hili halizingatii herufi kubwa au ndogo. Machapisho hayafichwi ndani ya subreddit yenyewe</string>
+  <string name="morphe_subreddit_filters_hint">Usemi wa kawaida</string>
+  <string name="morphe_subreddit_filters_empty">Hakuna vichujio vya subreddit</string>
+  <string name="morphe_subreddit_filters_invalid">Usemi wa kawaida usio sahihi: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Kimo cha juu cha media ya feed</string>
   <string name="morphe_feed_media_max_height_summary">Kimo cha juu zaidi cha picha, video na matunzio katika feed, kama kizidisho cha upana wake. Media ndefu zaidi hukatwa. 1.33 ni chaguo-msingi la Reddit</string>

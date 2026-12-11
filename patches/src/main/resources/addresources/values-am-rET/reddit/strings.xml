@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">የፊድ ስናፕ ስክሮሊንግ</string>
   <string name="morphe_snap_feed_scroll_summary_on">እያንዳንዱ ፈጣን እንቅስቃሴ ወደ ቀጣዩ ወይም የቀደመው ፖስት አናት ላይ ያንሸራተታል። ዝግተኛ ስርሳቶች እንደተለመደው ይሰቅስቃሉ</string>
   <string name="morphe_snap_feed_scroll_summary_off">ፈጣን እንቅስቃሴዎች ፊዱን በነጻነት ያስቀስቅሉታል</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">ክብ የፖስት ካርዶች</string>
+  <string name="morphe_feed_cards_summary_on">የፊድ ፖስቶች በዙሪያቸው ክፍተት ባላቸው ክብ ካርዶች መልክ ይታያሉ</string>
+  <string name="morphe_feed_cards_summary_off">የፊድ ፖስቶች በመከፋፈያ መስመሮች ከተከፋፈለ ጠፍጣፋ ዝርዝር መልክ ይታያሉ</string>
+  <string name="morphe_feed_cards_ai_hint">የፊድ ፖስቶችን በመከፋፈያ መስመሮች ከተከፋፈለ ጠፍጣፋ ዝርዝር ይልቅ ወደ ተለያዩ ክብ ካርዶች ይቀይሩ</string>
+  <string name="morphe_feed_cards_corner_title">የጥግ ክብነት</string>
+  <string name="morphe_feed_cards_corner_summary">የካርዱ ጥርሶች ምን ያህል ክብ እንደሚሆኑ ይወስናል። 0 ካርዶቹን አራት ማዕዘን ያደርጋቸዋል</string>
+  <string name="morphe_feed_cards_spacing_title">የካርድ ክፍተት</string>
+  <string name="morphe_feed_cards_spacing_summary">በእያንዳንዱ ካርድ ዙሪያ ያለ ክፍተት</string>
+  <string name="morphe_feed_cards_stacked_title">የተደራረቡ ካርዶች</string>
+  <string name="morphe_feed_cards_stacked_summary_on">በመነሻ ፊድ ላይ፣ የሚመጡ ፖስቶች ከታችኛው ባር በላይ እንደ ካርዶች ስብስብ በለስላሳ ጥላዎች ተደራርበው ይታያሉ</string>
+  <string name="morphe_feed_cards_stacked_summary_off">የሚመጡ ፖስቶች እንደ ተለመደው ዝርዝር ተንሸራተተው ይመጣሉ</string>
+  <string name="morphe_feed_cards_stack_count_title">በደራረቡ ውስጥ ያሉ ካርዶች</string>
+  <string name="morphe_feed_cards_stack_count_summary">ስንት የሚመጡ ፖስቶች ከታችኛው ባር በላይ እንደሚደራረቡ ይወስናል</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">የደራረብ ብርሃን መቀነስ</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">በደራረቡ ውስጥ ያሉ ካርዶች ወደ ጀርባው ምንظر ምን ያህል እንደሚጠፉ ይወስናል። 0 ሲሆን ያጠፋዋል</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">የደራርብ ብዥታ</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">በደራርቡ ውስጥ ስንት ካርዶች ብዥ እንዲሆኑ እንደሚደረግ ይወስናል። 0 ሲሆን ያጠፋዋል</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">ከፍተኛ ጥራት ያላቸው አቫታሮች</string>
   <string name="morphe_high_quality_avatars_summary">የተጠቃሚ አቫታሮችን በሙሉ ጥራት ያሳያል</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">መደበኛ አገላለጽ</string>
   <string name="morphe_keyword_filters_empty">ምንም የቁልፍ ቃላት ማጣሪያዎች የሉም</string>
   <string name="morphe_keyword_filters_invalid">ልክ ያልሆነ መደበኛ አገላለጽ: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">የSubreddit ማጣሪያዎች</string>
+  <string name="morphe_subreddit_filters_summary">ከመደበኛ ገለጻ ጋር የሚዛመድ ስም ካላቸው subreddits የፊድ ጽሁፎችን ደብቅ። ዝምድናው የፊደላትን ትልቅ እና ትንሽነት ግምት ውስጥ አያስገባም። ጽሁፎች በራሱ subreddit ውስጥ አይደበቁም</string>
+  <string name="morphe_subreddit_filters_hint">መደበኛ ገለጻ</string>
+  <string name="morphe_subreddit_filters_empty">ምንም የsubreddit ማጣሪያዎች የሉም</string>
+  <string name="morphe_subreddit_filters_invalid">የተሳሳተ መደበኛ ገለጻ: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">የፊድ ሚዲያ ከፍተኛ ቁመት</string>
   <string name="morphe_feed_media_max_height_summary">በፊድ ውስጥ ያሉ የምስሎች፣ የቪዲዮዎች እና የጋለሪዎች ከፍተኛ ቁመት፣ ከስፋታቸው ጋር ሲነጻጸር። ረጅም ሚዲያዎች ይቆረጣሉ። 1.33 የReddit መደበኛ ቁመት ነው</string>

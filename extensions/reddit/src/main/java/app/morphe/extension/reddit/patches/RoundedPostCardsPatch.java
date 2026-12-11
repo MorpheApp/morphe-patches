@@ -270,7 +270,7 @@ public final class RoundedPostCardsPatch {
     /**
      * Injection point.
      *
-     * @param modifier Modifier the feed gives the post unit.
+     * @param modifier Modifier of the post unit, before its background is added.
      */
     public static Object getOuterModifier(Object modifier) {
         if (!ENABLED) {

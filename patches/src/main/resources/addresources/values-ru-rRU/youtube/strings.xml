@@ -144,7 +144,6 @@ Second \"item\" text"</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Отключает жест двойного нажатия двумя пальцами для пропуска эпизодов, который можно случайно сделать одним пальцем</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Скачивайте видео, подкасты или песни с помощью сторонних приложений для скачивания</string>
   <string name="morphe_download_force_4k_summary">Предлагает загрузку в 1440p и 4K, даже если YouTube считает, что это устройство не может их воспроизвести</string>
   <string name="morphe_download_audio_language_title">Предпочитаемый язык аудио для загрузки</string>
   <string name="morphe_download_audio_language_summary">Для видео без аудиодорожки на этом языке будет сохранена дорожка по умолчанию</string>
@@ -152,6 +151,13 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_entry_default">Аудиодорожка по умолчанию</string>
   <string name="morphe_download_quality_about_title">1080p недоступно</string>
   <string name="morphe_download_quality_about_summary">Если загрузки в приложении не предлагают 1080p, включите \"Подмену размеров устройства\" в расширенных настройках</string>
+  <string name="morphe_export_video_download_load_failed">Не удалось загрузить форматы видео</string>
+  <string name="morphe_export_video_download_in_progress">Видео уже загружается</string>
+  <string name="morphe_export_video_download_started">Загрузка видео</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Плейлисты нельзя экспортировать в документы. Вместо этого загрузите каждое видео отдельно</string>
+  <string name="morphe_export_video_download_progress">Загрузка видео: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Загрузка отменена</string>
+  <string name="morphe_export_video_download_failed">Не удалось скачать видео</string>
   <string name="morphe_export_download_failed">Не удалось экспортировать видео</string>
   <string name="morphe_export_download_folder_title">Экспорт сохраненных видео</string>
   <string name="morphe_export_download_folder_summary">"Экспортируйте сохраненные в приложении видео в хранилище вашего устройства с помощью выпадающего меню загрузок. Нажмите здесь, чтобы изменить папку экспорта
@@ -386,6 +392,7 @@ Second \"item\" text"</string>
   <string name="morphe_playlist_cleanup_confirm">Удалить %1$s из %2$s видео из %3$s? Это действие нельзя отменить.</string>
   <string name="morphe_playlist_cleanup_progress">Удалено %1$s из %2$s видео</string>
   <string name="morphe_playlist_cleanup_stop">Остановить</string>
+  <string name="morphe_playlist_cleanup_done">Удалены %s видео. Обновите плейлист, чтобы увидеть изменения.</string>
   <string name="morphe_playlist_cleanup_loading">Загрузка плейлиста…</string>
   <string name="morphe_playlist_cleanup_load_failed">Не удалось загрузить весь плейлист</string>
   <string name="morphe_playlist_cleanup_empty">В этом плейлисте нет видео</string>
@@ -470,6 +477,10 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Отключить жест точной перемотки</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Отключает режим точной перемотки, который включается, когда вы тянете полосу прогресса вверх</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Пролистывайте миниатюры для предпросмотра</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Кратковременно удерживайте миниатюру видео в ленте и перетаскивайте её в сторону, чтобы просмотреть видео и открыть его на выбранном моменте. Чтобы отменить, смахните вверх или вниз за пределами миниатюры</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Отпустите, чтобы отменить</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Включить перемотку смахиванием</string>
   <string name="morphe_slide_to_seek_summary">Нажмите и удерживайте видео, чтобы перематывать смахиванием вместо воспроизведения на скорости 2x</string>
@@ -1033,6 +1044,8 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_titles_search_title">Результаты поиска</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Вкладка \"Подписки\"</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Показывать четкие миниатюры</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">Также заменяет миниатюры, которые YouTube размывает как чувствительный контент, чтобы они не были размыты</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">Показывать кнопку DeArrow</string>
   <string name="morphe_dearrow_vote_button_summary">Добавляет в верхнюю часть видеопроигрывателя кнопку для голосования за названия и миниатюры DeArrow или отправки новых</string>
@@ -1096,6 +1109,9 @@ Second \"item\" text"</string>
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Показывать количество просмотров на миниатюрах</string>
   <string name="morphe_feed_view_count_summary">Количество просмотров видео в ленте показывается в левом нижнем углу миниатюры, а не под названием. У некоторых видео, например в разделах, оно может не отображаться</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Стеклянные значки миниатюр</string>
+  <string name="morphe_feed_glass_badges_summary">Значки на миниатюрах видео в ленте, такие как длительность, количество просмотров, количество лайков и кнопка «Смотреть позже», отображаются в виде матового стекла. Требуется Android 12 или новее</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">В очереди ничего нет</string>
   <string name="morphe_local_queue_empty_hint">Выберите \"Воспроизвести следующим в очереди\" на любом видео</string>
@@ -1925,11 +1941,14 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_music">Музыка</string>
   <string name="morphe_change_start_page_entry_news">Новости</string>
   <string name="morphe_change_start_page_entry_notifications">Уведомления</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Центр участников Premium</string>
+  <string name="morphe_change_start_page_entry_purchases">Покупки</string>
   <string name="morphe_change_start_page_entry_shopping">Покупки</string>
   <string name="morphe_change_start_page_entry_sports">Спорт</string>
   <string name="morphe_change_start_page_entry_trending">В тренде</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Виртуальная реальность</string>
   <string name="morphe_change_start_page_entry_your_clips">Ваши клипы</string>
+  <string name="morphe_change_start_page_entry_your_videos">Ваши видео</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Исправить перекрытие верхних панелей строкой состояния</string>
   <string name="morphe_fix_status_bar_layout_summary">Сохраняет неизменным расположение строки состояния, чтобы она не закрывала верхние панели и не оставляла пустого пространства над проигрывателем. Отключите, если приложение вылетает или верхние панели выглядят неправильно.</string>

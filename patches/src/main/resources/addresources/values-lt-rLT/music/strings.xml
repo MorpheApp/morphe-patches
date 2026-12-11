@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">Visada groti dainos versiją</string>
   <string name="morphe_music_auto_song_version_summary">Pakeičia oficialius muzikos vaizdo įrašus eilėje atitinkama daina. Reikia, kad programos nustatymas „Negroti muzikos vaizdo įrašų“ būtų įjungtas. Takeliai be tikslaus sutapimo lieka nepakitinti</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Atsisiųskite muzikos vaizdo įrašus, tinklalaides ar dainas trečiųjų šalių atsisiuntimo programėlėmis</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Naudoti išorinę atsisiuntimo programą meniu „Atsisiųsti“</string>
   <string name="morphe_external_downloader_menu_summary">Meniu parinktis „Atsisiųsti“ atveria jūsų išorinę atsisiuntimo programą vietoje</string>
@@ -144,6 +143,13 @@ Eksportavimo aplankas: %s"</string>
   <string name="morphe_export_download_notification_channel">Atsisiuntimų eksportavimas</string>
   <string name="morphe_export_download_saved">Atsisiuntimas eksportuotas į %s</string>
   <string name="morphe_export_download_failed">Nepavyko eksportuoti atsisiuntimo</string>
+  <string name="morphe_export_video_download_load_failed">Nepavyko įkrauti atsisiuntimo formatų</string>
+  <string name="morphe_export_video_download_in_progress">Jau siunčiamas</string>
+  <string name="morphe_export_video_download_started">Siunčiamas</string>
+  <string name="morphe_export_video_download_progress">Atsiunčiamas: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Atsisiuntimas nutrauktas</string>
+  <string name="morphe_export_video_download_failed">Nepavyko atsisiųsti</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Albumų ir grosčių sąrašų galima eksportuoti į dokumentus. Vietoj to atsisiųskite kiekvieną dainą atskirai</string>
   <string name="morphe_export_download_all_flyout_title">Eksportuoti viską į įrenginį</string>
   <string name="morphe_export_download_all_started">Eksportuojami visi atsisiuntimai</string>
   <string name="morphe_export_download_all_title">Visi atsisiuntimai</string>
@@ -390,8 +396,15 @@ Pristabdžius crossfade norint žiūrėti muzikinį vaizdo įrašą, kai kurie v
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">Slėpti meniu „Peržiūrėti dainos autorių informaciją“</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">Diagramos</string>
+  <string name="morphe_change_start_page_entry_device_files">Įrenginio failai</string>
+  <string name="morphe_change_start_page_entry_downloads">Atsisiųstimai</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Episodes vėlasniam laikui</string>
   <string name="morphe_change_start_page_entry_liked_music">Patikusi muzika</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Nuotaikos ir žanrai</string>
+  <string name="morphe_change_start_page_entry_new_releases">Naujienos</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Nauji leidimai (albumai)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">Nauji leidimai (vaizdo įrašai)</string>
+  <string name="morphe_change_start_page_entry_uploads">Įkelti failai</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Priverstinė portretinė orientacija</string>
   <string name="morphe_music_force_portrait_orientation_summary">Laiko programėlę portretine orientacija, kai įrenginys pasukamas</string>
@@ -614,7 +627,11 @@ Duomenų bazė licencijuota pagal ODC Open Database License (ODbL). Įrašai iš
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Stiklinių veiksmų mygtukai</string>
   <string name="morphe_music_glass_action_buttons_summary">Rodo grotuvo veiksmų mygtukus, pavyzdžiui, „patinka“ ir „dalintis“, stiklo stiliumi, kad jie išliktų įskaitomi ant animuoto viršelio</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Rodo ciklišką „Canvas“ vaizdo įrašą kaip grotuvo foną. Naudojamas jūsų „Spotify“ žyklas, tas pats, kuris naudojamas „Spotify“ dainų tekstams.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music viršelis&lt;/b&gt;&lt;br&gt;Rodo animuotą albumo viršelį virš grotuvo viršelio.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music vaizdo fragmentai&lt;/b&gt;&lt;br&gt;Rodo ciklišką vaizdo fragmentą kaip grotuvo foną. Sąsaisyta paskyros nereikia, tačiau „Yandex Music“ paslauga yra prieinama ne visose šalyse.&lt;br&gt;&lt;br&gt;&lt;b&gt;Kirtomas viršelis&lt;/b&gt;&lt;br&gt;Jei įjungta daugiau nei viena parinktis, kirtomas viršelis naudojamas tada, kai daina jį turi. Animuotas viršelis nerodomas, kai grotuve rodomas vaizdo įrašas.&lt;br&gt;&lt;br&gt;&lt;b&gt;Stikliniai veiksmų mygtukai&lt;/b&gt;&lt;br&gt;Grotuvo veiksmų mygtukai, pavyzdžiui, „patinka“ ir „dalintis“, vaizduojami kaip stiklinės kapsulės. Veikia su animuotu viršeliu arba be jo.&lt;br&gt;&lt;br&gt;&lt;b&gt;Atsakomybės apribojimas&lt;/b&gt;&lt;br&gt;„Spotify Canvas“ naudoja neoficialų „Spotify“ API su jūsų „Spotify“ paskyra. Naudokite atsargiai.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">Pilno ekrano grotuvas</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Rodo visus animuotus dirbinis kaip grotuvo foną ir paslepia grotuvo valdymą po 5 sekundžių arba paliesus dirbinį</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">Paslepti būsenos juostą pilno ekrano grotuve</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">Paslepia būsenos juostą, kol yra paslepta grotuvo valdymo skiltis</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Rodo cikliškai besikartojantį Canvas vaizdo įrašą kaip grotuvo foną. Naudojamas jūsų \"Spotify\" žymenelis, tas pats, kuris naudojamas \"Spotify\" dainų tekstams.&lt;br&gt;&lt;br&gt;&lt;b&gt;\"Apple Music\" albumo viršelis&lt;/b&gt;&lt;br&gt;Rodo animuotą albumo viršelį virš grotuvo viršelio.&lt;br&gt;&lt;br&gt;&lt;b&gt;\"Yandex Music\" vaizdo fragmentai&lt;/b&gt;&lt;br&gt;Rodo cikliškai besikartojantį vaizdo fragmentą kaip grotuvo foną. Sąskaitos nereikia, tačiau \"Yandex Music\" paslauga yra pas Augalų nevisose šalyse.&lt;br&gt;&lt;br&gt;&lt;b&gt;Užteklinis viršelis&lt;/b&gt;&lt;br&gt;Jei įjungta daugiau nei viena parinktis, esant dainai, turintiems, naudojamas užteklinis viršelis. Animuotas viršelis nerodomas, kai grotuve rodomas vaizdo įrašas.&lt;br&gt;&lt;br&gt;&lt;b&gt;Pilno ekrano grotuvas&lt;/b&gt;&lt;br&gt;Rodo visų šaltinių animuotus viršelius kaip grotuvo foną. Grotuvo valdymo elementai paslepia po 5 sekundžių arba paliesus viršelį, o juostoje rodoma daina, tiesioginiai teksty ir progresas. Palieskite, kad vėl parodytumėte valdymo elementus, arba palieskite tekstus, kad juos atidarytumėte.&lt;br&gt;&lt;br&gt;&lt;b&gt;Stikliniai veiksmų mygtukai&lt;/b&gt;&lt;br&gt;Rodo grotuvo veiksmų mygtukus, pavyzdžiui, \"patinka\" ir „dalintis“, kaip stiklinius kapsules. Veikia su animuotais viršeliais arba be jų.&lt;br&gt;&lt;br&gt;&lt;b&gt;Atsakymybės apribojimas&lt;/b&gt;&lt;br&gt;\"Spotify Canvas\" naudoja neoficialų \"Spotify\" API su jūsų \"Spotify\" paskyra. Naudokite atsargiai.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Šiam įrenginio failui dainos žodžiai nepriejengimi.</string>
   <string name="morphe_music_lyrics_enabled_title">Naudoti trečiųjų šalių dainų tekstus</string>
@@ -935,11 +952,13 @@ Reikalingi slapukai: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Animuoti dinaminį foną</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Judinti foną grojimo metu ir pulsuoti kartu su muzika, jei „YouTube Music“ turi mikrofono leidimą. Išjunkite, kad fonas būtų statiškas ir taupytų akumuliatorių</string>
   <string name="morphe_music_lyrics_panel_bg_title">Dainų žodžių fono</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">Konfigūruokite standartinį foną, dinaminį foną, albumo viršelį, vientisą spalvą arba nuotrauką</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Konfigūruokite standartinį foną, dinaminį foną, albumo viršelį, vienaspalvę spalvą, nuotrauką arba animuotą dirbinį</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">Fono stilius</string>
   <string name="morphe_music_lyrics_panel_bg_default">Pagalbutinis (Programėlės fonas)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">Dinaminis</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Animuotas dirbinys</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">Naudojamas paprastas standartinis „YouTube Music“ fonas be dinaminio fono ar specialių sluoksnių</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Groja animuota dainos iliustracija, jei animuotos iliustracijos yra įjungtos ir daina ją turi. Kitaip naudojamas dinaminis fonas</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Naudojamas aktyvaus taknio albumo viršelis su tamsiu skaitymumo sluoksniu už žodžių</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Fono spalva</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Individuali nuotrauka</string>
@@ -969,6 +988,7 @@ Reikalingi slapukai: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_text_color_preset_7">Juoda</string>
   <string name="morphe_music_lyrics_duet_palette">Redaguoti dueto spalvas</string>
   <string name="morphe_music_lyrics_duet_colors_title">Dueto vokalo spalvos</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Bakstelėkite agentą, kad pakeistumėte preset spalvas. Paspauskite ilgiau, kad nustatytumėte savo spalvą</string>
   <string name="morphe_music_lyrics_preview_line_active">Dabartinė dainos eilutė</string>
   <string name="morphe_music_lyrics_preview_line_translation">Išversta arba papildoma eilutė</string>
   <string name="morphe_music_lyrics_preview_line_next">Sekanti dainos eilutė</string>

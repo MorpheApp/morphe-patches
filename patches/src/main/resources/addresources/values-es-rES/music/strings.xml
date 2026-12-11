@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">Reproducir siempre la versión de la canción</string>
   <string name="morphe_music_auto_song_version_summary">Sustituye los vídeos musicales oficiales en la cola por la canción correspondiente. Requiere que el ajuste de la aplicación \"No reproducir vídeos musicales\" esté activado. Las pistas sin una coincidencia exacta permanecen sin cambios</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Descarga vídeos musicales, podcasts o canciones con aplicaciones de descarga de terceros</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Usa el descargador externo para el menú Descargar</string>
   <string name="morphe_external_downloader_menu_summary">La opción Descargar de los menús abre tu descargador externo en su lugar</string>
@@ -144,6 +143,13 @@ Carpeta de exportación: %s"</string>
   <string name="morphe_export_download_notification_channel">Exportación de descarga</string>
   <string name="morphe_export_download_saved">Descarga exportada a %s</string>
   <string name="morphe_export_download_failed">No se ha podido exportar la descarga</string>
+  <string name="morphe_export_video_download_load_failed">No se pudieron cargar los formatos de descarga</string>
+  <string name="morphe_export_video_download_in_progress">Ya se está descargando</string>
+  <string name="morphe_export_video_download_started">Descargando</string>
+  <string name="morphe_export_video_download_progress">Descargando: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Descarga cancelada</string>
+  <string name="morphe_export_video_download_failed">No se pudo descargar</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Los álbumes y las listas de reproducción no se pueden exportar a documentos. Descargue cada canción individualmente</string>
   <string name="morphe_export_download_all_flyout_title">Exportar todo al dispositivo</string>
   <string name="morphe_export_download_all_started">Exportando todas las descargas</string>
   <string name="morphe_export_download_all_title">Todas las descargas</string>
@@ -390,8 +396,15 @@ Pausar el fundido para ver un vídeo musical puede dejar algunos vídeos en negr
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">Ocultar menú \'Ver créditos de la canción\'</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">Listas de éxitos</string>
+  <string name="morphe_change_start_page_entry_device_files">Archivos del dispositivo</string>
+  <string name="morphe_change_start_page_entry_downloads">Descargas</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Episodios para más tarde</string>
   <string name="morphe_change_start_page_entry_liked_music">Música que me gusta</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Estados de ánimo y géneros</string>
+  <string name="morphe_change_start_page_entry_new_releases">Nuevas versiones</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Nuevos lanzamientos (álbumes)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">Nuevos lanzamientos (videos)</string>
+  <string name="morphe_change_start_page_entry_uploads">Cargas</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Forzar orientación vertical</string>
   <string name="morphe_music_force_portrait_orientation_summary">Mantiene la aplicación en orientación vertical cuando se gira el dispositivo</string>
@@ -614,7 +627,11 @@ La base de datos está bajo licencia ODC Open Database License (ODbL). Las entra
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Botones de acción de cristal</string>
   <string name="morphe_music_glass_action_buttons_summary">Muestra los botones de acción del reproductor, como me gusta y compartir, con un estilo de cristal, para que sigan siendo legibles sobre el arte animado</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Muestra el vídeo Canvas en bucle como fondo del reproductor. Utiliza tu token de Spotify, el mismo que para las letras de Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Arte de Apple Music&lt;/b&gt;&lt;br&gt;Muestra el arte del álbum animado sobre el arte del reproductor.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vídeos cortos de Yandex Music&lt;/b&gt;&lt;br&gt;Muestra el vídeo corto en bucle como fondo del reproductor. No se necesita cuenta, pero Yandex Music no está disponible en todos los países.&lt;br&gt;&lt;br&gt;&lt;b&gt;Arte preferido&lt;/b&gt;&lt;br&gt;Si hay más de uno habilitado, se utiliza el arte preferido cuando la canción lo tiene. El arte animado no se muestra mientras el reproductor muestra un vídeo.&lt;br&gt;&lt;br&gt;&lt;b&gt;Botones de acción de cristal&lt;/b&gt;&lt;br&gt;Dibuja los botones de acción del reproductor, como me gusta y compartir, como cápsulas de cristal. Funciona con o sin arte animado.&lt;br&gt;&lt;br&gt;&lt;b&gt;Descargo de responsabilidad&lt;/b&gt;&lt;br&gt;Spotify Canvas utiliza una API de Spotify no oficial con tu cuenta de Spotify. Úsalo con precaución.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">Reproductor a pantalla completa</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Muestra todo el arte animado como fondo del reproductor y oculta los controles del reproductor después de 5 segundos o al tocar el arte</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">Ocultar barra de estado en el reproductor a pantalla completa</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">Oculta la barra de estado mientras los controles del reproductor están ocultos</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Muestra el video Canvas en bucle como fondo del reproductor. Utiliza tu token de Spotify, el mismo que para las letras de Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Arte de Apple Music&lt;/b&gt;&lt;br&gt;Muestra el arte del álbum animado sobre el arte del reproductor.&lt;br&gt;&lt;br&gt;&lt;b&gt;Video shots de Yandex Music&lt;/b&gt;&lt;br&gt;Muestra el video shot en bucle como fondo del reproductor. No se necesita cuenta, pero Yandex Music no está disponible en todos los países.&lt;br&gt;&lt;br&gt;&lt;b&gt;Arte preferido&lt;/b&gt;&lt;br&gt;Si hay más de uno habilitado, se utiliza el arte preferido cuando la canción lo tenga. El arte animado no se muestra mientras el reproductor muestra un video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Reproductor a pantalla completa&lt;/b&gt;&lt;br&gt;Muestra el arte animado de todas las fuentes como fondo del reproductor. Los controles del reproductor se ocultan después de 5 segundos, o cuando se toca el arte, y una barra muestra la canción, las letras en vivo y el progreso. Toca para mostrar los controles nuevamente, o toca las letras para abrirlas.&lt;br&gt;&lt;br&gt;&lt;b&gt;Botones de acción de cristal&lt;/b&gt;&lt;br&gt;Dibuja los botones de acción del reproductor, como me gusta y compartir, como cápsulas de cristal. Funciona con o sin arte animado.&lt;br&gt;&lt;br&gt;&lt;b&gt;Descargo de responsabilidad&lt;/b&gt;&lt;br&gt;Spotify Canvas utiliza una API de Spotify no oficial con tu cuenta de Spotify. Úsalo con precaución.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Las letras no están disponibles para este archivo del dispositivo.</string>
   <string name="morphe_music_lyrics_enabled_title">Usar letras de terceros</string>
@@ -935,11 +952,13 @@ Cookies requeridas: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Animar fondo dinámico</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Mueve el fondo durante la reproducción y haz que pulse con la música si YouTube Music tiene el permiso del micrófono. Desactívalo para tener un fondo estático que consuma menos batería</string>
   <string name="morphe_music_lyrics_panel_bg_title">Fondo de letras</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">Configura el fondo predeterminado, fondo dinámico, portada del álbum, color sólido o foto</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Configura el fondo predeterminado, fondo dinámico, portada del álbum, color sólido, foto o arte animado</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">Estilo de fondo</string>
   <string name="morphe_music_lyrics_panel_bg_default">Predeterminado (fondo de la aplicación)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">Dinámico</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Arte animado</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">Usa el fondo predeterminado sencillo de YouTube Music sin fondo dinámico ni capas personalizadas</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Reproduce el arte animado de la canción si el arte animado está activado y la canción tiene uno. De lo contrario, usa el fondo dinámico</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Usa el arte del álbum de la pista activa con una capa oscura de legibilidad detrás de la letra</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Color de fondo</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Foto personalizada</string>
@@ -969,6 +988,7 @@ Cookies requeridas: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_text_color_preset_7">Negro</string>
   <string name="morphe_music_lyrics_duet_palette">Editar colores de dúo</string>
   <string name="morphe_music_lyrics_duet_colors_title">Colores de voces en dúo</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Toca un agente para cambiar los colores preestablecidos. Mantén presionado para establecer un color personalizado</string>
   <string name="morphe_music_lyrics_preview_line_active">Línea de letra actual</string>
   <string name="morphe_music_lyrics_preview_line_translation">Línea traducida o secundaria</string>
   <string name="morphe_music_lyrics_preview_line_next">Próxima línea de letra</string>

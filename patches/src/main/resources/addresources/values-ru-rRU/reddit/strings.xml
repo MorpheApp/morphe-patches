@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Прилипание ленты</string>
   <string name="morphe_snap_feed_scroll_summary_on">Каждое быстрое движение плавно переносит к началу следующего или предыдущего поста. Медленная прокрутка работает как обычно</string>
   <string name="morphe_snap_feed_scroll_summary_off">Быстрые движения прокручивают ленту свободно</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Закругленные карточки постов</string>
+  <string name="morphe_feed_cards_summary_on">Посты в ленте отображаются в виде закругленных карточек с отступами вокруг них</string>
+  <string name="morphe_feed_cards_summary_off">Посты в ленте отображаются в виде плоского списка с разделительными линиями</string>
+  <string name="morphe_feed_cards_ai_hint">Превратить посты в ленте в отдельные закругленные карточки вместо плоского списка с разделительными линиями</string>
+  <string name="morphe_feed_cards_corner_title">Радиус скругления углов</string>
+  <string name="morphe_feed_cards_corner_summary">Степень закругления углов карточек. 0 означает квадратные карточки</string>
+  <string name="morphe_feed_cards_spacing_title">Отступы карточек</string>
+  <string name="morphe_feed_cards_spacing_summary">Пространство вокруг каждой карточки</string>
+  <string name="morphe_feed_cards_stacked_title">Стопка карточек</string>
+  <string name="morphe_feed_cards_stacked_summary_on">В лентах на главной странице предстоящие публикации скапливаются над нижней панелью в виде колоды карточек с мягкими тенями</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Предстоящие публикации прокручиваются как обычный список</string>
+  <string name="morphe_feed_cards_stack_count_title">Карточки в стопке</string>
+  <string name="morphe_feed_cards_stack_count_summary">Сколько предстоящих публикаций скапливаются над нижней панелью</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Затемнение стопки</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Насколько сильно карточки в стопке сливаются с фоном. 0 отключает эту функцию</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Размытие стопки</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Насколько сильно размыты карточки в стопке. 0 отключает этот эффект</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Высокое качество аватаров</string>
   <string name="morphe_high_quality_avatars_summary">Отображать аватары пользователей в полном разрешении</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Регулярное выражение</string>
   <string name="morphe_keyword_filters_empty">Нет фильтров по ключевым словам</string>
   <string name="morphe_keyword_filters_invalid">Некорректное регулярное выражение: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Фильтры сабреддитов</string>
+  <string name="morphe_subreddit_filters_summary">Скрывать посты в ленте из сабреддитов, чье название соответствует регулярному выражению. Регистр при сопоставлении игнорируется. Посты не скрываются внутри самого сабреддита</string>
+  <string name="morphe_subreddit_filters_hint">Регулярное выражение</string>
+  <string name="morphe_subreddit_filters_empty">Нет фильтров сабреддитов</string>
+  <string name="morphe_subreddit_filters_invalid">Некорректное регулярное выражение: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Максимальная высота медиа в ленте</string>
   <string name="morphe_feed_media_max_height_summary">Максимальная высота изображений, видео и галерей в ленте как кратное их ширине. Более высокие медиа обрезаются. 1.33 - значение по умолчанию в Reddit</string>

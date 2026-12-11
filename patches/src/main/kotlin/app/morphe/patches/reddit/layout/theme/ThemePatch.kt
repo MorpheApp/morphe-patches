@@ -63,7 +63,7 @@ val themePatch = patch(
             val register = method.getInstruction<OneRegisterInstruction>(index).registerA
             method.addInstruction(
                 index + 1,
-                "invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->$descriptor"
+                "invoke-static { v$register }, $EXTENSION_CLASS->$descriptor"
             )
         }
 
@@ -76,7 +76,7 @@ val themePatch = patch(
             method.addInstructions(
                 index + 1,
                 """
-                    invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->$methodName(I)I
+                    invoke-static { v$register }, $EXTENSION_CLASS->$methodName(I)I
                     move-result v$register
                 """
             )
@@ -106,17 +106,17 @@ val themePatch = patch(
             NeutralPaletteConstructorFingerprint(match.originalClassDef.type).method.addInstructions(
                 0,
                 """
-                    invoke-static/range { p1 .. p4 }, $EXTENSION_CLASS->getCanvasColor(JJ)J
+                    invoke-static { p1, p2, p3, p4 }, $EXTENSION_CLASS->getCanvasColor(JJ)J
                     move-result-wide p3
-                    invoke-static/range { p1 .. p2 }, $EXTENSION_CLASS->getBackgroundColor(J)J
+                    invoke-static { p1, p2 }, $EXTENSION_CLASS->getBackgroundColor(J)J
                     move-result-wide p1
-                    invoke-static/range { p9 .. p10 }, $EXTENSION_CLASS->getStrongContainerBackgroundColor(J)J
+                    invoke-static { p9, p10 }, $EXTENSION_CLASS->getStrongContainerBackgroundColor(J)J
                     move-result-wide p9
-                    invoke-static/range { p21 .. p22 }, $EXTENSION_CLASS->getHoveredBackgroundColor(J)J
+                    invoke-static { p21, p22 }, $EXTENSION_CLASS->getHoveredBackgroundColor(J)J
                     move-result-wide p21
-                    invoke-static/range { p27 .. p28 }, $EXTENSION_CLASS->getStrongBackgroundColor(J)J
+                    invoke-static { p27, p28 }, $EXTENSION_CLASS->getStrongBackgroundColor(J)J
                     move-result-wide p27
-                    invoke-static/range { p31 .. p32 }, $EXTENSION_CLASS->getWeakBackgroundColor(J)J
+                    invoke-static { p31, p32 }, $EXTENSION_CLASS->getWeakBackgroundColor(J)J
                     move-result-wide p31
                 """
             )
@@ -126,11 +126,11 @@ val themePatch = patch(
             SecondaryPaletteConstructorFingerprint(match.originalClassDef.type).method.addInstructions(
                 0,
                 """
-                    invoke-static/range { p1 .. p2 }, $EXTENSION_CLASS->getSecondaryBackgroundColor(J)J
+                    invoke-static { p1, p2 }, $EXTENSION_CLASS->getSecondaryBackgroundColor(J)J
                     move-result-wide p1
-                    invoke-static/range { p3 .. p4 }, $EXTENSION_CLASS->getSecondaryBackgroundColor(J)J
+                    invoke-static { p3, p4 }, $EXTENSION_CLASS->getSecondaryBackgroundColor(J)J
                     move-result-wide p3
-                    invoke-static/range { p5 .. p6 }, $EXTENSION_CLASS->getSecondaryBackgroundColor(J)J
+                    invoke-static { p5, p6 }, $EXTENSION_CLASS->getSecondaryBackgroundColor(J)J
                     move-result-wide p5
                 """
             )
@@ -139,7 +139,7 @@ val themePatch = patch(
         ProfileHeaderColorsConstructorFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range { p15 .. p16 }, $EXTENSION_CLASS->getProfileBannerBackgroundColor(J)J
+                invoke-static { p15, p16 }, $EXTENSION_CLASS->getProfileBannerBackgroundColor(J)J
                 move-result-wide p15
             """
         )
@@ -169,7 +169,7 @@ val themePatch = patch(
                     val register = getInstruction<OneRegisterInstruction>(resultIndex).registerA
                     addInstruction(
                         resultIndex + 1,
-                        "invoke-static/range { v$register .. v$register }, " +
+                        "invoke-static { v$register }, " +
                                 "$EXTENSION_CLASS->setLegacyBackground(Landroid/view/View;)V"
                     )
                 }
@@ -185,7 +185,7 @@ val themePatch = patch(
 
         SheetBackgroundFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p1 .. p1 }, " +
+            "invoke-static { p1 }, " +
                     "$EXTENSION_CLASS->setSheetBackground(Landroid/graphics/drawable/Drawable;)V"
         )
 
@@ -198,7 +198,7 @@ val themePatch = patch(
             val contextRegister = setThemeMatch.instruction.registersUsed[0]
             it.method.addInstruction(
                 setThemeMatch.index + 1,
-                "invoke-static/range { v$contextRegister .. v$contextRegister }, " +
+                "invoke-static { v$contextRegister }, " +
                         "$EXTENSION_CLASS->setLegacyThemeColors(Landroid/content/Context;)V"
             )
         }
@@ -287,7 +287,7 @@ val themePatch = patch(
                     """
                         invoke-static/range { v$tintRegister .. v${tintRegister + 1} }, $EXTENSION_CLASS->getMenuIconTint(J)J
                         move-result-wide v$tintRegister
-                        invoke-static/range { v$defaultsRegister .. v$defaultsRegister }, $EXTENSION_CLASS->getMenuIconDefaults(I)I
+                        invoke-static { v$defaultsRegister }, $EXTENSION_CLASS->getMenuIconDefaults(I)I
                         move-result v$defaultsRegister
                     """
                 )

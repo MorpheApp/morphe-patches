@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Preskokové scrolling prúdu</string>
   <string name="morphe_snap_feed_scroll_summary_on">Každý rýchly pohyb presunie obsah na začiatok nasledujúceho alebo predchádzajúceho príspevku. Pomalé potiahnutie posúva obsah ako obvykle</string>
   <string name="morphe_snap_feed_scroll_summary_off">Rýchle pohyby posúvajú prúd voľne</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Zaoblené karty príspevkov</string>
+  <string name="morphe_feed_cards_summary_on">Príspevky vo feede sa zobrazujú ako zaoblené karty s medzerami okolo nich</string>
+  <string name="morphe_feed_cards_summary_off">Príspevky vo feede sa zobrazujú ako plochý zoznam s deliacimi čiarami</string>
+  <string name="morphe_feed_cards_ai_hint">Premeňte príspevky vo feede na samostatné zaoblené karty namiesto plochého zoznamu s deliacimi čiarami</string>
+  <string name="morphe_feed_cards_corner_title">Zaoblenie rohov</string>
+  <string name="morphe_feed_cards_corner_summary">Ako sú zaoblené rohy karty. 0 znamená hranaté karty</string>
+  <string name="morphe_feed_cards_spacing_title">Medzery medzi kartami</string>
+  <string name="morphe_feed_cards_spacing_summary">Priestor okolo každej karty</string>
+  <string name="morphe_feed_cards_stacked_title">Vrstvené karty</string>
+  <string name="morphe_feed_cards_stacked_summary_on">V domovských feedoch sa nad spodným panelom hromadia nadchádzajúce príspevky ako balík kariet s jemnými tieňmi</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Nadchádzajúce príspevky sa posúvajú ako bežný zoznam</string>
+  <string name="morphe_feed_cards_stack_count_title">Karty v balíku</string>
+  <string name="morphe_feed_cards_stack_count_summary">Koľko nadchádzajúcich príspevkov sa hromadí nad spodným panelom</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Ztmavenie balíka</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Do akéj miery karty v balíku splývajú s pozadím. Hodnota 0 funkciu vypne</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Rozostrenie zásobníka</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Koľko kariet v zásobníku je rozostrených. 0 túto funkciu vypne</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatary vo vysokej kvalite</string>
   <string name="morphe_high_quality_avatars_summary">Zobrazuje avatary používateľov v plnom rozlíšení</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Regulárny výraz</string>
   <string name="morphe_keyword_filters_empty">Žiadne filtre kľúčových slov</string>
   <string name="morphe_keyword_filters_invalid">Neplatný regulárny výraz: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Filtre subredditov</string>
+  <string name="morphe_subreddit_filters_summary">Skryte príspevky z feedu z subredditov, ktorých názov zodpovedá regulárnemu výrazu. Pri zodpovedaní sa nezohľadňuje veľkosť písmen. Príspevky nie sú skryté priamo v danom subreddite</string>
+  <string name="morphe_subreddit_filters_hint">Regulárny výraz</string>
+  <string name="morphe_subreddit_filters_empty">Žiadne filtre subredditov</string>
+  <string name="morphe_subreddit_filters_invalid">Neplatný regulárny výraz: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Maximálna výška médií v informačnom kanáli</string>
   <string name="morphe_feed_media_max_height_summary">Maximálna výška obrázkov, videí a galérií v informačnom kanáli ako násobok ich šírky. Vyššie médiá sa orezávajú. Predvolená hodnota Redditu je 1,33.</string>

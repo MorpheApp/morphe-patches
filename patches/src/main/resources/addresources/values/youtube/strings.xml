@@ -526,6 +526,8 @@ Info: May not work on live streams"</string>
     <!-- interaction.seekbar.feedThumbnailScrubPatch -->
     <string name="morphe_feed_thumbnail_scrub_title">Scrub thumbnails to preview</string>
     <string name="morphe_feed_thumbnail_scrub_summary">Hold briefly on a feed video thumbnail and drag sideways to preview the video and open it at the selected time. Slide up or down outside the thumbnail to cancel</string>
+    <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Scrubbing opens video</string>
+    <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Open the video at the selected time when releasing a thumbnail scrub. Turn off to preview only</string>
     <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Release to cancel</string>
 
     <!-- interaction.seekbar.enableSlideToSeekPatch -->
@@ -933,7 +935,6 @@ Discovery sends the video ID, not YouTube cookies or account credentials. Captio
     <string name="morphe_caption_appearance_shared_layout">Shared layout</string>
     <string name="morphe_caption_appearance_bottom">Bottom</string>
     <string name="morphe_caption_appearance_top">Top</string>
-    <string name="morphe_caption_appearance_accessibility_override">Overridden by Android caption settings.</string>
     <string name="morphe_caption_appearance_auto_save">Changes save automatically</string>
     <string name="morphe_caption_appearance_reset_primary">Reset primary style</string>
     <string name="morphe_caption_appearance_reset_secondary">Reset secondary style</string>

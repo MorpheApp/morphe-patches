@@ -18,7 +18,6 @@ import android.graphics.Paint;
 import android.graphics.Shader;
 import android.text.TextPaint;
 import android.util.TypedValue;
-import android.view.accessibility.CaptioningManager;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 
@@ -38,12 +37,10 @@ public final class CaptionAppearancePreview extends FrameLayout {
     private final LinearLayout captions;
     private final DualCaptionOverlay.Part primary;
     private final DualCaptionOverlay.Part secondary;
-    private final CaptioningManager.CaptionStyle style;
     private final Paint backdrop = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint widthOutline = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final float density;
     private final boolean dark = Utils.isDarkModeEnabled();
-    private final float fontScale;
     private final int windowPadding;
     private final int rowPadding;
     private final TextPaint paint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
@@ -69,16 +66,13 @@ public final class CaptionAppearancePreview extends FrameLayout {
         setWillNotDraw(false);
         density = getResources().getDisplayMetrics().density;
         widthOutline.setStyle(Paint.Style.STROKE);
-        CaptioningManager manager = (CaptioningManager) context.getSystemService(Context.CAPTIONING_SERVICE);
-        style = manager.getUserStyle();
-        fontScale = manager.getFontScale();
         int windowPaddingId = ResourceUtils.getIdentifier(context, ResourceType.DIMEN, "subtitles_overlay_padding");
         windowPadding = windowPaddingId == 0 ? 0 : getResources().getDimensionPixelSize(windowPaddingId);
         int rowPaddingId = ResourceUtils.getIdentifier(context, ResourceType.DIMEN, "subtitle_window_padding");
         rowPadding = rowPaddingId == 0 ? 0 : (int) getResources().getDimension(rowPaddingId);
         captions = new LinearLayout(context);
         captions.setOrientation(LinearLayout.VERTICAL);
-        captions.setBackgroundColor(style.hasWindowColor() ? style.windowColor : Color.TRANSPARENT);
+        captions.setBackgroundColor(CaptionBaseStyle.windowColor());
         primary = new DualCaptionOverlay.Part(context, true);
         secondary = new DualCaptionOverlay.Part(context, false);
         captions.addView(primary, new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
@@ -126,24 +120,19 @@ public final class CaptionAppearancePreview extends FrameLayout {
                 windowWidth - windowPadding * 2, DualCaptionOverlay.PART_PADDING * 2));
         float minimumTextSize = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 13,
                 getResources().getDisplayMetrics());
-        float nativeTextSize = Math.max(minimumTextSize, Math.min(totalWidth, frameHeight) / 16f) * fontScale;
+        float nativeTextSize = Math.max(minimumTextSize, Math.min(totalWidth, frameHeight) / 16f) * CaptionBaseStyle.fontScale();
         float textSize = CaptionViewportPolicy.scaleFontSize(nativeTextSize, size);
         if (dirty || panelWidth != lastWidth || textSize != paint.getTextSize()) {
             dirty = false;
             lastWidth = panelWidth;
             paint.setTextSize(textSize);
-            paint.setTypeface(style.getTypeface());
-            Context context = getContext();
-            CaptionAppearanceStyle resolved = appearance.accessible(context);
-            int background = resolved.overlayLineColor(context,
-                    style.hasBackgroundColor() ? style.backgroundColor : Color.BLACK);
-            captions.setBackgroundColor(resolved.overlayWindowColor(context,
-                    style.hasWindowColor() ? style.windowColor : Color.TRANSPARENT));
+            paint.setTypeface(CaptionBaseStyle.typeface());
+            int background = appearance.lineColor(CaptionBaseStyle.backgroundColor());
+            captions.setBackgroundColor(appearance.windowColor(CaptionBaseStyle.windowColor()));
             primary.useBalancedWrapping(automaticWidth || dual || Settings.STABLE_CAPTION_BLOCKS.get());
-            primary.configure(first, paint, style, resolved, background, true, false);
-            CaptionAppearanceStyle secondStyle = secondaryAppearance.accessible(context);
-            secondary.configure(second, paint, style, secondStyle, secondStyle.overlayLineColor(context,
-                    style.hasBackgroundColor() ? style.backgroundColor : Color.BLACK), true, false);
+            primary.configure(first, paint, appearance, background, true, false);
+            secondary.configure(second, paint, secondaryAppearance,
+                    secondaryAppearance.lineColor(CaptionBaseStyle.backgroundColor()), true, false);
             secondary.setVisibility(dual ? VISIBLE : GONE);
             int autoGap = Math.max(Dim.dp4, Math.round(textSize * DualCaptionOverlay.LANGUAGE_MARGIN_TEXT_SIZE));
             DualCaptionOverlay.arrange(captions, primary, secondary, dual && primaryBelow, dual

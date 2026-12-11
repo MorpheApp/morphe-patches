@@ -144,7 +144,6 @@ Second \"item\" text"</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Бүлгийг алгасах хоёр хуруугаар хоёр удаа товших үйлдлийг идэвхгүй болгоно. Энэ нь нэг хуруугаар товхдоход санамсаргүйгээр ажиллаж магадгүй юм</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Гуравдагч талын татаж авах аппликейшн ашиглан видео, подкаст эсвэл дуу татаж авах</string>
   <string name="morphe_download_force_4k_summary">YouTube энэхүү төхөөрөмж дээр тоглуулах боломжгүй гэж үзсэн ч 1440p болон 4K чанараар татаж авах боломжийг олгоно</string>
   <string name="morphe_download_audio_language_title">Татаж авах аудионы тохиромжтой хэл</string>
   <string name="morphe_download_audio_language_summary">Энэ хэл дээрх аудио трекгүй видеонуудыг үндсэн трекээр хадгална</string>
@@ -152,6 +151,13 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_entry_default">Үндсэн аудио трек</string>
   <string name="morphe_download_quality_about_title">1080p боломжгүй</string>
   <string name="morphe_download_quality_about_summary">Хэрэв апп доторх татаж авах сонголтод 1080p байхгүй бол \"Advanced settings\" хэсгээс \"Spoof device dimensions\"-ийг идэвхжүүлнэ үү</string>
+  <string name="morphe_export_video_download_load_failed">Видео форматыг ачаалах боломжгүй боллоо</string>
+  <string name="morphe_export_video_download_in_progress">Видео аль хэдийн татаж байна</string>
+  <string name="morphe_export_video_download_started">Видео татаж байна</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Жагсаалтыг баримт бичиг болгон экспортлох боломжгүй. Үүний оронд видео бүрийг тусад нь татаж аваарай</string>
+  <string name="morphe_export_video_download_progress">Видео татаж байна: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Татаж авалтыг цуцаллаа</string>
+  <string name="morphe_export_video_download_failed">Видеог татаж авж чадсангүй</string>
   <string name="morphe_export_download_failed">Видеог гаргаж чадсангүй</string>
   <string name="morphe_export_download_folder_title">Хадгалсан видеог экспортлох</string>
   <string name="morphe_export_download_folder_summary">"Апп-ны татаж авах цэс ашиглан хадгалсан видеонуудыг төхөөрөмжийн санах ой руу экспортлоно. Экспортын хавтсыг өөрчлөхийн тулд энд дарна уу
@@ -471,6 +477,10 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Нарийвчилсан хайх жест-ийг идэвхгүй болгох</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Хайлтын горимыг дээш татах үед идэвхждэг нарийвчилсан хайлтын горимыг идэвхгүй болгоно</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Урьдчилан үзэхийн тулд miniature зураг дээр гүйлгээрэй</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Фийдийн видео miniature зураг дээр богино хугацаанд дараад, хажуу тийш чирж видеог урьдчилан үзэж, сонгосон цаг дээр нь нээнэ. Цуцлахын тулд miniature-ээс гадуур дээшээ эсвэл доошоо гүйлгээрэй</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Цуцлахын тулд тавиарай</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Гүйлгэж хайхыг идэвхтэй болгох</string>
   <string name="morphe_slide_to_seek_summary">2x хурдтай тоглуулахын оронд видеог удаан дарж гүйлгэж хайх</string>
@@ -1034,6 +1044,8 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_dearrow_titles_search_title">Хайлтын үр дүн</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Бүртгэлтэй хуудас</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Бууралгаагүй эсрэг зурагнуудыг харуулах</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">YouTube-ээс мэдрэмтгий агуулга гэж бууралгуулсан эсрэг зурагнуудыг мөн сольж, бууралгаагүйгээр харуулна</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">DeArrow товчийг харуулах</string>
   <string name="morphe_dearrow_vote_button_summary">DeArrow-ийн гарчиг болон miniature зурагт санал өгөх эсвэл шинээр илгээх товчийг видео тоглуулагчийн дээд хэсэгт нэмнэ</string>
@@ -1097,6 +1109,9 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Thumbnail дээр үзэлтийн тоог харуулах</string>
   <string name="morphe_feed_view_count_summary">Фийдийн видеонуудын үзэлтийн тоог гарчиг доор биш, харин thumbnail-ийн зүүн доод хэсэгт харуулна. Зарим видеонууд, жишээ нь талбайн видеонуудад үзэлтийн тоо харагдахгүй байж болно</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Шилэн жижиг зурагт тэмдгүүд</string>
+  <string name="morphe_feed_glass_badges_summary">Фүүдийн видеонуудын жижиг зураг дээрх үргэлжлэх хугацаа, хандалтын тоо, лайкны тоо болон \"Дараа үзэх\" товчлуур зэрэг тэмдгүүдийг бүрсийгээр зурна. Android 12 эсвэл түүнээс хойшхи хувилбар шаардлагатай</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Дарааллалд юу ч байхгүй байна</string>
   <string name="morphe_local_queue_empty_hint">Дурын видео дээр \'Дарааллын дараа тоглуулах\'-ыг ашиглана уу</string>
@@ -1926,11 +1941,14 @@ Discovery нь YouTube-ийн cookie эсвэл бүртгэлийн мэдээ�
   <string name="morphe_change_start_page_entry_music">Хөгжим</string>
   <string name="morphe_change_start_page_entry_news">Мэдээ</string>
   <string name="morphe_change_start_page_entry_notifications">Мэдэгдэл</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Premium гишүүний төв</string>
+  <string name="morphe_change_start_page_entry_purchases">Худалдан авалтууд</string>
   <string name="morphe_change_start_page_entry_shopping">Дэлгүүр</string>
   <string name="morphe_change_start_page_entry_sports">Спорт</string>
   <string name="morphe_change_start_page_entry_trending">Трэнд</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Виртуал бодит байдал</string>
   <string name="morphe_change_start_page_entry_your_clips">Таны клипүүд</string>
+  <string name="morphe_change_start_page_entry_your_videos">Таны видеонууд</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Статус баар дээд хэсгийг халхлахыг засах</string>
   <string name="morphe_fix_status_bar_layout_summary">Статус баарыг тогтмол байлгаж, дээд хэсгийг халхлахгүй, тоглуулагчийн дээр хоосон зай үлдээхгүй болгоно. Хэрэв апп гацах эсвэл дээд хэсэг буруу харагдах бол үүнийг унтраагаарай</string>

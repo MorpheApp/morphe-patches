@@ -144,7 +144,6 @@ Second \"item\" text"</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">अध्याय वगळण्यासाठी दोन-बोटांच्या डबल-टॅप जेस्चर अक्षम करा, जे एका बोटाने चुकून ट्रिगर होऊ शकते</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">तृतीय-पक्ष डाउनलोडिंग ॲप्स वापरून व्हिडिओ, पॉडकास्ट किंवा गाणी डाउनलोड करा</string>
   <string name="morphe_download_force_4k_summary">YouTube ला वाटत असले तरीही या डिव्हाइसवर 1440p आणि 4K डाउनलोड उपलब्ध करून देते की हे डिव्हाइस ते प्ले करू शकत नाही</string>
   <string name="morphe_download_audio_language_title">पसंतीची डाउनलोड ऑडिओ भाषा</string>
   <string name="morphe_download_audio_language_summary">ज्या व्हिडिओमध्ये या भाषेतील ऑडिओ ट्रॅक नाही, ते व्हिडिओ डीफॉल्ट ट्रॅक सेव्ह करतील</string>
@@ -152,6 +151,13 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_entry_default">डीफॉल्ट ऑडिओ ट्रॅक</string>
   <string name="morphe_download_quality_about_title">1080p उपलब्ध नाही</string>
   <string name="morphe_download_quality_about_summary">जर इन-ॲप डाउनलोड्स 1080p देत नसतील, तर प्रगत सेटिंग्जमध्ये \'Spoof device dimensions\' चालू करा</string>
+  <string name="morphe_export_video_download_load_failed">व्हिडिओ फॉरमॅट्स लोड होऊ शकले नाहीत</string>
+  <string name="morphe_export_video_download_in_progress">व्हिडिओ आधीच डाउनलोड होत आहे</string>
+  <string name="morphe_export_video_download_started">व्हिडिओ डाउनलोड होत आहे</string>
+  <string name="morphe_export_video_download_playlist_unsupported">प्लेलिस्ट डॉक्युमेंट्समध्ये एक्सपोर्ट करता येणार नाहीत. त्याऐवजी प्रत्येक व्हिडिओ डाउनलोड करा</string>
+  <string name="morphe_export_video_download_progress">व्हिडिओ डाउनलोड होत आहे: %s%%</string>
+  <string name="morphe_export_video_download_canceled">डाउनलोड रद्द केले</string>
+  <string name="morphe_export_video_download_failed">व्हिडिओ डाउनलोड होऊ शकला नाही</string>
   <string name="morphe_export_download_failed">व्हिडिओ एक्सपोर्ट करता आला नाही</string>
   <string name="morphe_export_download_folder_title">सेव्ह केलेले व्हिडिओ एक्सपोर्ट करा</string>
   <string name="morphe_export_download_folder_summary">"इन-अॅप डाउनलोड्स फ्लाईआउट मेनू वापरून इन-अॅप सेव्ह केलेले व्हिडिओ तुमच्या डिव्हाइस स्टोरेजमध्ये एक्सपोर्ट करा. एक्सपोर्ट फोल्डर बदलण्यासाठी येथे टॅप करा
@@ -471,6 +477,10 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">अचूक शोध हावभाव अक्षम करा</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">सीकबार (seekbar) वर खेचल्यावर सक्रिय होणारा अचूक शोध मोड अक्षम करा</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">पूर्वावलोकनासाठी थंबनेल स्क्रब करा</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">फीड व्हिडिओ थंबनेलवर थोडा वेळ दाबून धरा आणि व्हिडिओचा पूर्वावलोकन करण्यासाठी आणि निवडलेल्या वेळेला तो उघडण्यासाठी बाजूला ड्रॅग करा. रद्द करण्यासाठी थंबनेलच्या बाहेर वर किंवा खाली स्लाइड करा</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">रद्द करण्यासाठी सोडा</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">स्लाइड टू सीक सक्षम करा</string>
   <string name="morphe_slide_to_seek_summary">2x स्पीडने प्ले करण्याऐवजी, स्लाइड करून सीक करण्यासाठी व्हिडिओ दाबून धरा</string>
@@ -1034,6 +1044,8 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_dearrow_titles_search_title">शोध परिणाम</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">सबस्क्रिप्शन्स टॅब</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">अनब्लर केलेले थंबनेल्स दाखवा</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">YouTube ज्या थंबनेल्सना संवेदनशील मजकूर म्हणून ब्लर करते त्यांना देखील रिप्लेस करते, जेणेकरून ते ब्लर होणार नाहीत</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">DeArrow बटण दाखवा</string>
   <string name="morphe_dearrow_vote_button_summary">DeArrow शीर्षके आणि थंबनॅल्सवर मतदान करण्यासाठी किंवा नवीन सबमिट करण्यासाठी व्हिडिओ प्लेयरच्या वरच्या बाजूला एक बटण जोडते</string>
@@ -1097,6 +1109,9 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">थंबनेलवर व्ह्यू काउंट दाखवा</string>
   <string name="morphe_feed_view_count_summary">फीड व्हिडिओंचा व्ह्यू काउंट शीर्षकाखाली ऐवजी त्यांच्या थंबनेलच्या खालच्या डाव्या बाजूला दिसतो. काही व्हिडिओ, जसे की शेल्व्हमधील, कदाचित व्ह्यू काउंट दाखवणार नाहीत</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">ग्लास थंबनेल बॅजेस</string>
+  <string name="morphe_feed_glass_badges_summary">फीड व्हिडिओंच्या थंबनेलवरील बॅजेस, जसे की कालावधी, व्ह्यू काउंट, लाईक काउंट आणि \'नंतर पहा\' बटण, फ्रॉस्टेड ग्लासप्रमाणे दिसतात. यासाठी अँड्रॉइड १२ किंवा त्यानंतरची आवृत्ती आवश्यक आहे</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">रांगेत काहीही नाही</string>
   <string name="morphe_local_queue_empty_hint">कोणत्याही व्हिडिओसाठी रांगेत पुढील प्ले करा वापरा</string>
@@ -1926,11 +1941,14 @@ Discovery व्हिडिओ ID पाठवते, YouTube कुकीज �
   <string name="morphe_change_start_page_entry_music">संगीत</string>
   <string name="morphe_change_start_page_entry_news">बातम्या</string>
   <string name="morphe_change_start_page_entry_notifications">सूचना</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Premium सदस्य हब</string>
+  <string name="morphe_change_start_page_entry_purchases">खरेदी</string>
   <string name="morphe_change_start_page_entry_shopping">शॉपिंग</string>
   <string name="morphe_change_start_page_entry_sports">खेळ</string>
   <string name="morphe_change_start_page_entry_trending">ट्रेंडिंग</string>
   <string name="morphe_change_start_page_entry_virtual_reality">व्हर्च्युअल रिॲलिटी</string>
   <string name="morphe_change_start_page_entry_your_clips">तुमचे क्लिप्स</string>
+  <string name="morphe_change_start_page_entry_your_videos">तुमचे व्हिडिओ</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">स्टेटस बार टॉप बार्सना झाकणे ठीक करा</string>
   <string name="morphe_fix_status_bar_layout_summary">स्टेटस बारची लेआउट सुसंगत ठेवते, जेणेकरून तो टॉप बार्सना झाकणार नाही आणि प्लेयरच्या वर रिकामी जागा राहणार नाही. जर ॲप क्रॅश झाले किंवा टॉप बार्स चुकीचे दिसत असतील तर हे बंद करा</string>

@@ -156,7 +156,7 @@ val smartDownloadsPatch = patch(
 
             resolveMethod.addInstruction(
                 0,
-                "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->setCommandResolver($COMMAND_RESOLVER)V"
+                "invoke-static { p0 }, $EXTENSION_CLASS->setCommandResolver($COMMAND_RESOLVER)V"
             )
         }
 
@@ -168,7 +168,7 @@ val smartDownloadsPatch = patch(
         MusicRemoveOfflineTrackConstructorFingerprint.let {
             it.method.addInstruction(
                 it.instructionMatches.first().index,
-                "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->setTrackRemover($TRACK_REMOVER)V"
+                "invoke-static { p0 }, $EXTENSION_CLASS->setTrackRemover($TRACK_REMOVER)V"
             )
         }
 

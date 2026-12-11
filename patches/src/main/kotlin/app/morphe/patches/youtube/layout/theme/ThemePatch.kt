@@ -57,10 +57,10 @@ import app.morphe.patches.youtube.misc.playservice.is_21_06_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_08_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_35_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_39_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_41_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_44_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_45_or_greater
-import app.morphe.patches.youtube.misc.playservice.is_21_46_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -430,14 +430,14 @@ val themePatch = baseThemePatch(
                 addInstructions(
                     0,
                     """
-                        invoke-static/range { p4 .. p4 }, $EXTENSION_CLASS->getGradientColors([I)[I
+                        invoke-static { p4 }, $EXTENSION_CLASS->getGradientColors([I)[I
                         move-result-object p4
                     """
                 )
 
                 addInstruction(
                     indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID),
-                    "invoke-static/range { p0 .. p4 }, $EXTENSION_CLASS->setGradientColors(" +
+                    "invoke-static { p0, p1, p2, p3, p4 }, $EXTENSION_CLASS->setGradientColors(" +
                             "Ljava/lang/Object;FLandroid/graphics/PointF;Landroid/graphics/PointF;[I)V"
                 )
             }
@@ -559,9 +559,7 @@ val themePatch = baseThemePatch(
         if (!usePatchedThemeColor) {
             MainActivityOnCreateFingerprint.method.addInstruction(
                 0,
-                // The register of 'this' is above v15 in this method,
-                // so the range format is needed.
-                "invoke-static/range { p0 .. p0 }, $THEME_COLOR_EXTENSION_CLASS" +
+                "invoke-static { p0 }, $THEME_COLOR_EXTENSION_CLASS" +
                         "->setSplashScreenTheme(Landroid/app/Activity;)V"
             )
         }
@@ -607,12 +605,10 @@ val themePatch = baseThemePatch(
             filter.matchAllMethodIndicesForEach { index ->
                 val colorRegister = getInstruction(index).registersUsed[colorPosition]
 
-                // The color can be in a parameter register above v15,
-                // so the range format is used.
                 addInstructions(
                     index,
                     """
-                        invoke-static/range { v$colorRegister .. v$colorRegister }, $THEME_COLOR_EXTENSION_CLASS->getForegroundColor(I)I
+                        invoke-static { v$colorRegister }, $THEME_COLOR_EXTENSION_CLASS->getForegroundColor(I)I
                         move-result v$colorRegister
                     """
                 )
@@ -645,7 +641,7 @@ val themePatch = baseThemePatch(
 
             addInstruction(
                 index,
-                "invoke-static/range { v$colorsRegister .. v$colorsRegister }, " +
+                "invoke-static { v$colorsRegister }, " +
                         "$THEME_COLOR_EXTENSION_CLASS->replaceForegroundColors([I)V"
             )
         }
@@ -671,7 +667,7 @@ val themePatch = baseThemePatch(
             addInstructions(
                 index,
                 """
-                    invoke-static/range { v$colorRegister .. v$colorRegister }, $THEME_COLOR_EXTENSION_CLASS->getForegroundLottieColor(I)I
+                    invoke-static { v$colorRegister }, $THEME_COLOR_EXTENSION_CLASS->getForegroundLottieColor(I)I
                     move-result v$colorRegister
                 """
             )
@@ -708,8 +704,8 @@ val themePatch = baseThemePatch(
         // A transparent top bar and tabs bar of a channel page show the previous page through them
         // while the channel page slides in over it. They keep the background of the theme instead.
         // The transparent top bar itself is kept, as the gradient at the top of the 'You' tab goes on below it.
-        // With Interface ambient colors (Ambient mode patch) a glowing page keeps them transparent,
-        // so the glow goes on below them.
+        // With Interface ambient colors (Ambient mode patch) a glowing feed or channel page keeps them
+        // transparent, so the glow goes on below them.
         if (is_21_35_or_greater) {
             val transparentTopBar = "$EXTENSION_CLASS->useTransparentTopBar(Z)Z"
             // The header of a page, such as the one of a channel, gets the background of the theme
@@ -726,7 +722,7 @@ val themePatch = baseThemePatch(
             }
 
             // The tabs bar of a page is left without a background while the transparent top bar is on.
-            if (is_21_46_or_greater) {
+            if (is_21_39_or_greater) {
                 TabsBarTransparentTopBarFeatureFlagFingerprint.let {
                     it.method.insertLiteralOverride(it.instructionMatches.last().index, transparentTopBar)
                 }

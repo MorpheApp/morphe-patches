@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">Mängi alati laulu versiooni</string>
   <string name="morphe_music_auto_song_version_summary">Asendab ametlikud muusikavideod kolejuhis vastava lauluga. Nõuab rakenduse seadet \"Ära esita muusikavideoid\" olema sisse lülitatud. Täpselt ühise vastuse puudumisel jäävad raidad muutmata</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Laadi kolmandate osapoolte allalaadimisrakenduste abil alla muusikavideoid, taskuhäälingusaateid või laule</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Kasuta allalaadimismenüü jaoks välist allalaadimisprogrammi</string>
   <string name="morphe_external_downloader_menu_summary">Menüüde valik Laadi alla avab selle asemel sinu välise allalaadimisprogrammi</string>
@@ -144,6 +143,13 @@ Ekspordikaust: %s"</string>
   <string name="morphe_export_download_notification_channel">Allalaadimiste eksport</string>
   <string name="morphe_export_download_saved">Allalaaditud fail eksporditi asukohta %s</string>
   <string name="morphe_export_download_failed">Allalaadimise eksportimine ebaõnnestus</string>
+  <string name="morphe_export_video_download_load_failed">Allalaadimise vorminguid ei õnnestunud laadida</string>
+  <string name="morphe_export_video_download_in_progress">Allalaadimine on juba käigus</string>
+  <string name="morphe_export_video_download_started">Allalaadimine</string>
+  <string name="morphe_export_video_download_progress">Allalaadimine: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Allalaadimine katkestatud</string>
+  <string name="morphe_export_video_download_failed">Allalaadimine ebaõnnestus</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Albumeid ja playliste ei saa eksportida dokumentideks. Laadige selle asemel alla iga lugu eraldi</string>
   <string name="morphe_export_download_all_flyout_title">Ekspordi kõik seadmesse</string>
   <string name="morphe_export_download_all_started">Eksporditakse kõiki allalaadimisi</string>
   <string name="morphe_export_download_all_title">Kõik allalaadimised</string>
@@ -390,8 +396,15 @@ Kui peatad sujuva ülemineku muusikavideo vaatamiseks, võib video jääda musta
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">Peida menüü \"Vaata laulu autoreid\"</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">Edetabelid</string>
+  <string name="morphe_change_start_page_entry_device_files">Seadme failid</string>
+  <string name="morphe_change_start_page_entry_downloads">Allalaadimised</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Episoodid hilisemaks</string>
   <string name="morphe_change_start_page_entry_liked_music">Lemmikmuusika</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Moodid ja žanrid</string>
+  <string name="morphe_change_start_page_entry_new_releases">Uued väljalaskmised</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Uued väljalaskmised (albumid)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">Uued väljalaskmised (videod)</string>
+  <string name="morphe_change_start_page_entry_uploads">Üleslaadimised</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Kasuta ainult vertikaalset paigutust</string>
   <string name="morphe_music_force_portrait_orientation_summary">Hoiab rakenduse seadme pööramisel püstpaigutuses</string>
@@ -614,7 +627,11 @@ Andmebaas on litsentseeritud ODC Open Database License (ODbL) järgi. xoundbyte'
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Klaasist toimingunupud</string>
   <string name="morphe_music_glass_action_buttons_summary">Kuvab pleieri toimingunuppe, näiteks meeldimist ja jagamist, klaasistiilis, et need püsiksid animeeritud kujunduse peal loetavad</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Kuvab korduvate Canvasi videoid pleier taustal. Kasutab teie Spotify tokenit, samamoodi kui Spotify laulusõnad.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music albumikunst&lt;/b&gt;&lt;br&gt;Kuvab animeeritud albumikunsti pleier albumikunsti kohal.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music videolõigud&lt;/b&gt;&lt;br&gt;Kuvab korduvat videolõiku pleier taustal. Konto ei ole vajalik, kuid Yandex Music ei ole kõigis riikides saadaval.&lt;br&gt;&lt;br&gt;&lt;b&gt;Eelistatud albumikunst&lt;/b&gt;&lt;br&gt;Kui on lubatud rohkem kui üks, kasutatakse eelistatud albumikunsti, kui laulul on see olemas. Animeeritud albumikunsti ei kuvata, kui pleier kuvab videot.&lt;br&gt;&lt;br&gt;&lt;b&gt;Klaasjased toimingunupud&lt;/b&gt;&lt;br&gt;Joonistab pleier toimingunupud, näiteks meeldivaks märkimise ja jagamise, klaasjasete kapslitena. Toimib nii animeeritud albumikunstiga kui ka ilma selleta.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vastutuse välistamine&lt;/b&gt;&lt;br&gt;Spotify Canvas kasutab teie Spotify kontoga mitteofitsiaalset Spotify API-d. Kasutage seda ettevaatlikult.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">Täisekrani pleier</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Kuvatab kogu animeeritud albumikunsti pleieri taustana ning peidab pleieri juhtimispaneeli 5 sekundi pärast või albumikunsti puudutamisel</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">Peida olekuriba täisekranis</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">Peidab olekuriba, kui pleieri juhtimispaneel on peidetud</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Kuvatb looping Canvas-video playeri taustaks. Kasutab teie Spotify tokent, samamoodi kui Spotify laulutekstid.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Musici albumikunst&lt;/b&gt;&lt;br&gt;Kuvab animeeritud albumikunsti playeri albumikunsti kohal.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Musici videolõigud&lt;/b&gt;&lt;br&gt;Kuvab looping videolõiku playeri taustaks. Konto ei ole vaja, kuid Yandex Music ei ole kõigis riikides saadaval.&lt;br&gt;&lt;br&gt;&lt;b&gt;Eelistatud albumikunst&lt;/b&gt;&lt;br&gt;Kui on aktiveeritud rohkem kui üks, kasutatakse eelistatud albumikunsti siis, kui laulul on see saadaval. Animeeritud albumikunsti ei kuvata, kui playeri ekraanil on video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Täisekraani player&lt;/b&gt;&lt;br&gt;Kuvab kõigi allikate animeeritud albumikunsti playeri taustaks. Playeri juhtimispaneel peidetakse 5 sekundi pärast või albumikunsti puudutamisel ning riba kuvab laulu, live-laulutekste ja edendust. Puudutage, et juhtimispaneel uuesti kuvada, või puudutage laulutekste, et need avada.&lt;br&gt;&lt;br&gt;&lt;b&gt;Klaasjasel toimingunupud&lt;/b&gt;&lt;br&gt;Joonistab playeri toimingunupud, nagu meeldiv ja jaga, klaaskapslite näol. Toimib nii animeeritud albumikunstiga kui ka ilma selleta.&lt;br&gt;&lt;br&gt;&lt;b&gt;Vastutuse piiramine&lt;/b&gt;&lt;br&gt;Spotify Canvas kasutab teie Spotify kontoga mittametlikku Spotify API-d. Kasutage seda ettevaatavalt.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Laulusõnad ei ole selle seadme faili jaoks saadaval.</string>
   <string name="morphe_music_lyrics_enabled_title">Kasuta kolmandate osapoolte laulusõnu</string>
@@ -936,11 +953,13 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Animeeri dünaamiline taust</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Liiguta tausta esitamise ajal ja pane see muusikaga koos pulseerima, eeldusel, et YouTube Musicul on luba mikrofonile ligi pääseda. Lülita see välja, kui soovid staatilist tausta, mis tarbib vähem akut</string>
   <string name="morphe_music_lyrics_panel_bg_title">Laulusõnade taust</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">Konfigureerige vaikimisi tausta, dünaamilist tausta, albumikaane, ühtlast värvi või foto</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Konfigureerige vaikimisi tausta, dünaamilist tausta, albumikaane, ühtlast värvi, fotot või animeeritud kunstiteost</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">Tausta stiil</string>
   <string name="morphe_music_lyrics_panel_bg_default">Vaikimisi (rakenduse taust)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">Dünamiline</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Animeeritud kunstiteos</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">Kasutab YouTube Musici lihtsat vaikimisi tausttaust ilma dünaamilise tausta või kohandatud vihmeteta</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Esitab laulu animeeritud albumikuni, kui animeeritud albumikunst on sisse lülitatud ja laulul on selline. Vastand aed kasutatakse dünaamilist tausta</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Kasutab aktiivse loo albumikuningut koos tumeda loetavuse vihmega lüürika taga</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Taustavärv</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Kohandatud foto</string>
@@ -970,6 +989,7 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_text_color_preset_7">Must</string>
   <string name="morphe_music_lyrics_duet_palette">Muuda dueti värve</string>
   <string name="morphe_music_lyrics_duet_colors_title">Dueti vokaali värvid</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Puudutage agenti, et vahetada eelse팅itud värve. Pikaajaline vajutus määrab kohandatud värvi</string>
   <string name="morphe_music_lyrics_preview_line_active">Käesolev lüürika liin</string>
   <string name="morphe_music_lyrics_preview_line_translation">Tõlgitud või sekundaarne liin</string>
   <string name="morphe_music_lyrics_preview_line_next">Järgmine lüürika liin</string>

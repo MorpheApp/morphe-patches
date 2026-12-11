@@ -59,7 +59,7 @@ val volumeKeyNavigationPatch = patch(
         AppCompatActivityDispatchKeyEventFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->dispatchKeyEvent(Landroid/app/Activity;Landroid/view/KeyEvent;)Z
+                invoke-static { p0, p1 }, $EXTENSION_CLASS->dispatchKeyEvent(Landroid/app/Activity;Landroid/view/KeyEvent;)Z
                 move-result v0
                 if-eqz v0, :dispatch
                 return v0
@@ -91,7 +91,7 @@ val volumeKeyNavigationPatch = patch(
             ScrollRequesterConstructorFingerprint.let { constructor ->
                 constructor.method.addInstruction(
                     constructor.instructionMatches.first().index,
-                    "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onScrollRequesterCreated($SCROLL_REQUESTER_INTERFACE)V"
+                    "invoke-static { p0 }, $EXTENSION_CLASS->onScrollRequesterCreated($SCROLL_REQUESTER_INTERFACE)V"
                 )
             }
 
@@ -115,7 +115,7 @@ val volumeKeyNavigationPatch = patch(
                 addInstructions(
                     positionMatch.index,
                     """
-                        invoke-static/range { v$positionRegister .. v$positionRegister }, $EXTENSION_CLASS->getPosition(I)I
+                        invoke-static { v$positionRegister }, $EXTENSION_CLASS->getPosition(I)I
                         move-result v$positionRegister
                     """
                 )
@@ -139,7 +139,7 @@ val volumeKeyNavigationPatch = patch(
 
             it.method.addInstruction(
                 it.instructionMatches.first().index,
-                "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onPagerScreenCreated($PAGER_SCREEN_INTERFACE)V"
+                "invoke-static { p0 }, $EXTENSION_CLASS->onPagerScreenCreated($PAGER_SCREEN_INTERFACE)V"
             )
         }
 
@@ -163,7 +163,7 @@ val volumeKeyNavigationPatch = patch(
 
             it.method.addInstruction(
                 it.instructionMatches[2].index,
-                "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onCommentListCreated($COMMENT_LIST_INTERFACE)V"
+                "invoke-static { p0 }, $EXTENSION_CLASS->onCommentListCreated($COMMENT_LIST_INTERFACE)V"
             )
         }
 
@@ -228,7 +228,7 @@ val volumeKeyNavigationPatch = patch(
 
             it.method.addInstruction(
                 0,
-                "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onFeedListState($FEED_LIST_STATE_HOLDER_INTERFACE)V"
+                "invoke-static { p0 }, $EXTENSION_CLASS->onFeedListState($FEED_LIST_STATE_HOLDER_INTERFACE)V"
             )
         }
 

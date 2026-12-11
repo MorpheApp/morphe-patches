@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">სიმღერის ვერსიის მუდმივი დაკვრა</string>
   <string name="morphe_music_auto_song_version_summary">ნაცვლებს ოფიციალურ მუსიკალურ ვიდეოებს რიგში შესაბამისი სიმღერით. საჭიროებს აპლიკაციის პარამეტრის „ნუ ჩართავ მუსიკალურ ვიდეოებს“ ჩართვას. ტრეკები, რომლებსაც ზუსტი შესაბამისობა არ გააჩნიათ, უცვლელად რჩება</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">ჩამოტვირთეთ მუსიკალური ვიდეოები, პოდკასტები ან სიმღერები მესამე მხარის ჩამტვირთავი აპლიკაციების მეშვეობით</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">გამოიყენეთ გარე ჩამტვირთავი Download მენიუსთვის</string>
   <string name="morphe_external_downloader_menu_summary">მენიუს Download ოფცია ამის ნაცვლად ხსნის თქვენს გარე ჩამტვირთავს</string>
@@ -144,6 +143,13 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_notification_channel">ექსპორტების ჩამოტვირთვა</string>
   <string name="morphe_export_download_saved">ჩამოტვირთვა ექსპორტირებულია %s-ში</string>
   <string name="morphe_export_download_failed">ჩამოტვირთვების ექსპორტირება ვერ მოხერხდა</string>
+  <string name="morphe_export_video_download_load_failed">ჩამოტვირთვის ფორმატების ჩატვირთვა ვერ მოხერხდა</string>
+  <string name="morphe_export_video_download_in_progress">უკვე იტვირთება</string>
+  <string name="morphe_export_video_download_started">იტვირთება</string>
+  <string name="morphe_export_video_download_progress">ჩამოტვირთვა: %s%%</string>
+  <string name="morphe_export_video_download_canceled">ჩამოტვირთვა გაუქმდა</string>
+  <string name="morphe_export_video_download_failed">ჩამოტვირთვა ვერ მოხერხდა</string>
+  <string name="morphe_export_video_download_playlist_unsupported">ალბომებისა და ფლეილისტების ექსპორტი დოკუმენტებში შეუძლებელია. ამის ნაცვლად ჩამოტვირთეთ თითოეული სიმღერა</string>
   <string name="morphe_export_download_all_flyout_title">ყველას ექსპორტირება მოწყობილობაში</string>
   <string name="morphe_export_download_all_started">ყველა ჩამოტვირთვების ექსპორტირება</string>
   <string name="morphe_export_download_all_title">ყველა ჩამოტვირთვა</string>
@@ -390,8 +396,15 @@ crossfade-ის შეჩერებამ მუსიკალური ვ�
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">დამალეთ მენიუ \"ნახეთ სიმღერის ავტორები\"</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">ჩარტები</string>
+  <string name="morphe_change_start_page_entry_device_files">მოწყობილობის ფაილები</string>
+  <string name="morphe_change_start_page_entry_downloads">ჩამოტვირთვები</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">ეპიზოდები მოგვიანებითთვის</string>
   <string name="morphe_change_start_page_entry_liked_music">მოწონებული მუსიკა</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">განწყობები და ჟანრები</string>
+  <string name="morphe_change_start_page_entry_new_releases">ახალი რელიზები</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">ახალი რელიზები (ალბომები)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">ახალი რელიზები (ვიდეოები)</string>
+  <string name="morphe_change_start_page_entry_uploads">ატვირთვები</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">პორტრეტული ორიენტაციის იძულება</string>
   <string name="morphe_music_force_portrait_orientation_summary">ინახავს აპლიკაციას პორტრეტულ ორიენტაციაში მოწყობილობის დატრიალებისას</string>
@@ -614,7 +627,11 @@ crossfade-ის შეჩერებამ მუსიკალური ვ�
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">შუშისებრი მოქმედების ღილაკები</string>
   <string name="morphe_music_glass_action_buttons_summary">აჩვენებს პლეერის მოქმედების ღილაკებს, როგორიცაა მოწონება და გაზიარება, შუშის სტილით, რათა ისინი წაკითხვადი დარჩეს ანიმირებულ გრაფიკაზე</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;აჩვენებს ციკლურ Canvas ვიდეოს პლეერის ფონად. იყენებს თქვენს Spotify ტოკენს, ისევე როგორც Spotify-ის ტექსტები.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music-ის გრაფიკა&lt;/b&gt;&lt;br&gt;აჩვენებს ანიმირებულ ალბომის გრაფიკას პლეერის გრაფიკის ზემოთ.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music-ის ვიდეო კადრები&lt;/b&gt;&lt;br&gt;აჩვენებს ციკლურ ვიდეო კადრს პლეერის ფონად. ანგარიში არ არის საჭირო, თუმცა Yandex Music ხელმისაწვდომი არ არის ყველა ქვეყანაში.&lt;br&gt;&lt;br&gt;&lt;b&gt;გირჩეული გრაფიკა&lt;/b&gt;&lt;br&gt;თუ ჩართულია ერთზე მეტი, გამოიყენება გირჩეული გრაფიკა, როდესაც სიმღერას ის გააჩნია. ანიმირებული გრაფიკა არ ჩანს, როდესაც პლეერი აჩვენებს ვიდეოს.&lt;br&gt;&lt;br&gt;&lt;b&gt;შუშისებრი მოქმედების ღილაკები&lt;/b&gt;&lt;br&gt;ხატავს პლეერის მოქმედების ღილაკებს, როგორიცაა მოწონება და გაზიარება, როგორც შუშის კაფსულები. მუშაობს ანიმირებული გრაფიკის არსებობის შემთხვევაშიც და მის გარეშეც.&lt;br&gt;&lt;br&gt;&lt;b&gt;გაფრთხილება&lt;/b&gt;&lt;br&gt;Spotify Canvas იყენებს არაოფიციალურ Spotify API-ს თქვენი Spotify ანგარიშით. გამოიყენეთ სიფრთხილით.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">სრულეკრანიანი ప్ლეიერი</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">აჩვენებს ყველა ანიმირებულ გრაფიკას ప్ლეიერის ფონად და მალავს პლეიერის მართვის პანელს 5 წამის შემდეგ ან გრაფიკაზე დაჭერისას</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">სტატუსის პანელის დამალვა სრულეკრანიან პლეიერში</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">მალავს სტატუსის პანელს, სანამ პლეიერის მართვის პანელი დამალულია</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;აჩვენებს ციკლურ Canvas ვიდეოს ప్ლეიერის ფონად. იყენებს თქვენს Spotify ტოკენს, ისევე როგორც Spotify-ის ტექსტები.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;აჩვენებს ალბომის ანიმირებულ გلافს ప్ლეიერის გلافის ზემოთ.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;აჩვენებს ციკლურ ვიდეო კადრს ప్ლეიერის ფონად. ანგარიში არ არის საჭირო, თუმცა Yandex Music ყველა ქვეყანაში ხელმისაწვდომი არ არის.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferable artwork&lt;/b&gt;&lt;br&gt;თუ ჩართულია ერთზე მეტი, გამოიყენება სასურველი გلافი, როდესაც სიმღერას იგი გააჩნია. ანიმირებული გلافი არ ჩანს, როდესაც ప్ლეიერი აჩვენებს ვიდეოს.&lt;br&gt;&lt;br&gt;&lt;b&gt;სრულეკრანიანი ప్ლეიერი&lt;/b&gt;&lt;br&gt;აჩვენებს ყველა წყაროს ანიმირებულ გلافს ప్ლეიერის ფონად. ప్ლეიერის მართვის ღილაკები იმალება 5 წამის შემდეგ, ან გلافზე დაჭერისას, ხოლო პანელი აჩვენებს სიმღერას, ცოცხალ ტექსტებსა და პროგრესს. დააჭირეთ ღილაკების ხელახლა გამოსაჩენად, ან დააჭირეთ ტექსტებს მათ გასახსნელად.&lt;br&gt;&lt;br&gt;&lt;b&gt;შუშის ეფექტის ღილაკები&lt;/b&gt;&lt;br&gt;ხატავს ప్ლეიერის მოქმედების ღილაკებს, როგორიცაა მოწონება და გაზიარება, როგორც შუშის კაფსულები. მუშაობს ანიმირებული გلافის გარეშეც და მის გარეშეც.&lt;br&gt;&lt;br&gt;&lt;b&gt;გაფრთხილება&lt;/b&gt;&lt;br&gt;Spotify Canvas იყენებს არაოფიციალურ Spotify API-ს თქვენი Spotify ანგარიშით. გამოიყენეთ სიფრთხილით.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">ტექსტი ამ მოწყობილობის ფაილისთვის недоступებელია.</string>
   <string name="morphe_music_lyrics_enabled_title">მესამე მხარის ტექსტების გამოყენება</string>
@@ -935,11 +952,13 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_lyrics_dynamic_background_animated_title">დინამიკური ფონის ანიმაცია</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">აამოძრავეთ ფონი დაკვრისას და მუსიკის შესაბამისად აციმციმეთ, თუ YouTube Music-ს აქვს მიკროფონის უფლება. გამორთეთ სტატიკური ფონისთვის, რომელიც ნაკლებ ბატარეას მოიხმარს</string>
   <string name="morphe_music_lyrics_panel_bg_title">ტექსტის ფონი</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">გააკონფიგურირეთ ფონად სტანდარტული ფონი, დინამიკური ფონი, ალბომის გلافი, ერთგვაროვანი ფერი ან ფოტო</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">გამართეთ ნაგულისხმევი ფონი, დინამიკური ფონი, ალბომის გარეკანი, ერთგვაროვანი ფერი, ფოტო ან ანიმირებული რესურსი</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">ფონის სტილი</string>
   <string name="morphe_music_lyrics_panel_bg_default">ნაგულისხმევი (აპლიკაციის ფონი)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">დინამიკური</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">ანიმირებული რესურსი</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">იყენებს YouTube Music-ის ჩვეულებრივ ნაგულისხმევ ფონს დინამიკური ფონის ან პერსონალური ფენების გარეშე</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">უკრავს სიმღერის ანიმირებულ გრაფიკას, თუ ანიმირებული გრაფიკა ჩართულია და სიმღერას ის გააჩნია. წინააღმდეგ შემთხვევაში გამოიყენება დინამიკური ფონი</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">იყენებს აქტიური ტრეკის ალბომის გلافს, ტექსტის უკან განთავსებული მუქი ფენით უკეთესი წაკითხვადობისთვის</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">ფონის ფერი</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">საკუთარი ფოტო</string>
@@ -969,6 +988,7 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_lyrics_text_color_preset_7">შავი</string>
   <string name="morphe_music_lyrics_duet_palette">დუეტის ფერების რედაქტირება</string>
   <string name="morphe_music_lyrics_duet_colors_title">დუეტის ვოკალის ფერები</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">შეეხეთ აგენტს წინასწარგანსაზღვრული ფერების შესაცვლელად. გრძლად დააჭირეთ სასურველი ფერის დასაყენებლად</string>
   <string name="morphe_music_lyrics_preview_line_active">ტექსტის მიმდინარე ხაზი</string>
   <string name="morphe_music_lyrics_preview_line_translation">თარგმნილი ან მეორადი ხაზი</string>
   <string name="morphe_music_lyrics_preview_line_next">ტექსტის მომდევნო ხაზი</string>

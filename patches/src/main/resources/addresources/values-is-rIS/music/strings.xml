@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">Spila alltaf útgáfu lagsins</string>
   <string name="morphe_music_auto_song_version_summary">Kemur í stað opinberra tónlistmyndbanda í raðgreiningu með viðeigandi laguðu útgáfu. Krefst þess að stillingin „Ekki spila tónlistmyndbönd“ sé virk í forritinu. Lög án nákvæmrar samsvarandi útgáfur verða óbreytt</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Sæktu niður tónlistarmyndbönd, hlaðvörp eða lög með niðurhalsforritum frá þriðja aðila</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Nota utanaðkomandi niðurhalara fyrir niðurhalsvalmynd</string>
   <string name="morphe_external_downloader_menu_summary">Niðurhalsvalkostur í valmyndum opnar utanaðkomandi niðurhalara í staðinn</string>
@@ -144,6 +143,13 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_notification_channel">Útflutningur niðurhals</string>
   <string name="morphe_export_download_saved">Niðurhaldið var flutt út í %s</string>
   <string name="morphe_export_download_failed">Tókst ekki að flytja niðurhaldið út</string>
+  <string name="morphe_export_video_download_load_failed">Tókst ekki að hlaða niðurhalssniðum</string>
+  <string name="morphe_export_video_download_in_progress">Hlaðið nú þegar niður</string>
+  <string name="morphe_export_video_download_started">Hlaðið niður</string>
+  <string name="morphe_export_video_download_progress">Sæki: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Söfnun hætt</string>
+  <string name="morphe_export_video_download_failed">Tókst ekki að sækja</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Albúm og spilunarlistar geta ekki verið útflutt í skjöl. Sæktu hverja lög fyrir sig</string>
   <string name="morphe_export_download_all_flyout_title">Flytja allt í tæki</string>
   <string name="morphe_export_download_all_started">Villa að flytja öll niðurhald</string>
   <string name="morphe_export_download_all_title">Öll niðurhöl</string>
@@ -390,8 +396,15 @@ Að gera hlé á crossfade til að horfa á tónlistarmyndband getur skilið sum
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">Fela \'Skoða lagahöfunda\' valmynd</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">Vinsældalistar</string>
+  <string name="morphe_change_start_page_entry_device_files">Skrár tækisins</string>
+  <string name="morphe_change_start_page_entry_downloads">Niðurhal</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Þættir síðar</string>
   <string name="morphe_change_start_page_entry_liked_music">Líkuð lög</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Stemningar og tónlistartegundir</string>
+  <string name="morphe_change_start_page_entry_new_releases">Nýjungar</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Nýjungar (album)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">Nýjungar (myndskeið)</string>
+  <string name="morphe_change_start_page_entry_uploads">Hlaðnir skrár</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Þvinga lóðrétta stefnu</string>
   <string name="morphe_music_force_portrait_orientation_summary">Heldur forritinu í lóðréttri stefnu þegar tækinu er snúið</string>
@@ -614,7 +627,11 @@ Gagnagrunnurinn er gefinn út undir ODC Open Database License (ODbL). Færslur f
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Gler-aðgerðahnappar</string>
   <string name="morphe_music_glass_action_buttons_summary">Sýnir aðgerðahnappa spilarans, eins og „líka“ og „deila“, í glerstíl svo þeir séu læsilegir yfir hreyfðum myndum</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Sýnir lykkjuvídeó Canvas sem bakgrunn spilarans. Notað er Spotify-token þitt, eins og við Spotify-texta.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music-myndir&lt;/b&gt;&lt;br&gt;Sýnir hreyfðar albúmmyndir yfir myndum spilarans.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music-vídeó&lt;/b&gt;&lt;br&gt;Sýnir lykkjuvídeó sem bakgrunn spilarans. Enginn aðgangur er nauðsynlegur, en Yandex Music er ekki í boði í öllum löndum.&lt;br&gt;&lt;br&gt;&lt;b&gt;Fjarlestrarmyndir&lt;/b&gt;&lt;br&gt;Ef meira en ein er virk, er fjarlestrarmyndin notuð þegar lagið hefur hana. Hreyfðar myndir eru ekki sýndar á meðan spilarinn sýnir vídeó.&lt;br&gt;&lt;br&gt;&lt;b&gt;Gler-aðgerðahnappar&lt;/b&gt;&lt;br&gt;Teiknar aðgerðahnappa spilarans, eins og „líka“ og „deila“, sem glerskápulur. Virkar með eða án hreyfðra mynda.&lt;br&gt;&lt;br&gt;&lt;b&gt;Fyrirvari&lt;/b&gt;&lt;br&gt;Spotify Canvas notar óformlegt Spotify API með Spotify-aðgangi þínum. Notaðu það með varúð.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">Spilari í fullskjá</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Sýnir öll hreyfimynduverk sem bakgrunn spilarans og felur stjórnumerki spilarans eftir 5 sekúndur eða þegar smellt er á verkið</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">Fela stöðustöng í fullskjáspilara</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">Felur stöðustöngina á meðan stjórnumerki spilarans eru falin</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Sýnir lykkjuvídíó Canvas sem bakgrunn spilara. Notar Spotify-tóken þitt, eins og Spotify-textar.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music listverk&lt;/b&gt;&lt;br&gt;Sýnir hreyfð albúmlistverk yfir listverk spilarans.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music vídíómyndir&lt;/b&gt;&lt;br&gt;Sýnir lykkjuvídíómynd sem bakgrunn spilara. Enginn aðgangur er nauðsynlegur, en Yandex Music er ekki í boði í öllum löndum.&lt;br&gt;&lt;br&gt;&lt;b&gt;Fjarlestuð listverk&lt;/b&gt;&lt;br&gt;Ef meira en einu er virkt, er fjarlestuð listverk notuð þegar lagið hefur það. Hreyfð listverk eru ekki sýnd á meðan spilarinn sýnir vídíó.&lt;br&gt;&lt;br&gt;&lt;b&gt;Fullskjáspilari&lt;/b&gt;&lt;br&gt;Sýnir hreyfð listverk frá öllum uppsprettum sem bakgrunn spilara. Stjórnahlutar spilarans hverfa eftir 5 sekúndur, eða þegar listverkinu er snert, og slasa sýnir lagið, beina texta og frammigöngu. Snertu til að sýna stjórnahlutina aftur, eða snertu textann til að opna hann.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glerhnappar fyrir aðgerðir&lt;/b&gt;&lt;br&gt;Teiknar aðgerðahnappa spilarans, eins og „líka“ og „deila“, sem glerkapsla. Virkar með eða án hreyfðra listverka.&lt;br&gt;&lt;br&gt;&lt;b&gt;Fyrirvari&lt;/b&gt;&lt;br&gt;Spotify Canvas notar óformlegan Spotify API með Spotify-aðgangi þínum. Notaðu það með varúð.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Lög eru ekki aðgengileg fyrir þessa tækjatáknskrár.</string>
   <string name="morphe_music_lyrics_enabled_title">Nota texta frá þriðja aðila</string>
@@ -935,11 +952,13 @@ Nauðsynlegar vafrakökur: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Láta bakgrunninn hreyfast</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Hreyfa bakgrunninn við spilun og láta hann púlsa með tónlistinni ef YouTube Music hefur leyfi fyrir hljóðnema. Slökktu á þessu fyrir kyrrstæðan bakgrunn sem notar minna rafhlöðu</string>
   <string name="morphe_music_lyrics_panel_bg_title">Bakgrunnur texta</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">Still sjálfgefan bakgrunn,niðurslátturbakgrunn, albúmmynd, einlitan lit eða mynd</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Stilltu sjálfgefan bakgrunn, hreyfanlegan bakgrunn, albúmmynd, einlitan lit, mynd eða hreyfandi listverk</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">Bakgrunnsstíll</string>
   <string name="morphe_music_lyrics_panel_bg_default">Sjálfgefið (Bakgrunnur appsins)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">Dýnamískur</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Hreyfandi listverk</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">Notað er einfaldur sjálfgefið bakgrunnur YouTube Music án dýnamísks bakgrunns eða sérsniðinna yfirlaga</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Spilar hreyfimyndalist Verkefnisins ef hreyfimyndalist er virk og lagið hefur slíka. Annars er notaðurnaamikið bakgrunnur</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Notað er albúmsmynd virks lags með dökkum yfirlaga fyrir betri lægðarsýn á lögum</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Bakgrunnslitur</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Sérsniðin mynd</string>
@@ -969,6 +988,7 @@ Nauðsynlegar vafrakökur: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_text_color_preset_7">Svartur</string>
   <string name="morphe_music_lyrics_duet_palette">Breyta litum duetta</string>
   <string name="morphe_music_lyrics_duet_colors_title">Litur radda í dg. söng</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Tappaðu á umboðsmann til að skipta um forstillta liti. Ýttu og haltu niðri til að stilla sérsniðinn lit</string>
   <string name="morphe_music_lyrics_preview_line_active">Núverandi textalína</string>
   <string name="morphe_music_lyrics_preview_line_translation">Þýdd eða secondary lína</string>
   <string name="morphe_music_lyrics_preview_line_next">Næsta textalína</string>

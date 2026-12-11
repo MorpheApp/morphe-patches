@@ -22,6 +22,8 @@ import app.morphe.patches.reddit.misc.compose.composePatch
 import app.morphe.patches.reddit.misc.compose.modifierType
 import app.morphe.patches.reddit.misc.feed.feedHookPatch
 import app.morphe.patches.reddit.misc.settings.settingsPatch
+import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_44_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_45_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
@@ -41,35 +43,33 @@ private const val GRAPHICS_LAYER_SCOPE_INTERFACE =
 val roundedPostCardsPatch = patch(
     name = "Rounded post cards",
     description = "Adds an option to show feed posts as rounded cards with space between them, " +
-        "optionally stacked as a deck on home feeds. This patch works with Reddit 2026.45.0 and newer."
+        "optionally stacked as a deck on home feeds. This patch works with Reddit 2026.40.0 and newer."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
     dependsOn(settingsPatch, versionCheckPatch, composePatch, feedHookPatch)
 
     execute {
-        // composePatch adds Modifier.patch_clip and newRoundedCornerShape only with 2026.45.0 and newer.
-        if (!is_2026_45_0_or_greater) {
+        // composePatch adds Modifier.patch_clip and newRoundedCornerShape only with 2026.40.0 and newer.
+        if (!is_2026_40_0_or_greater) {
             return@execute Logger.getLogger(this::class.java.name).warning(
-                "'Rounded post cards' does not work with Reddit 2026.44.0 and earlier"
+                "'Rounded post cards' does not work with Reddit 2026.39.0 and earlier"
             )
         }
 
         // region Cards.
 
-        FeedPostUnitFingerprint.let {
-            it.method.apply {
-                val backgroundMatch = it.instructionMatches[1]
+        PostUnitFingerprint.matchAll().forEach { match ->
+            match.method.apply {
+                val backgroundMatch = match.instructionMatches[1]
                 val backgroundRegisters = backgroundMatch.instruction.registersUsed
+                val modifierRegister = backgroundRegisters[0]
                 val colorRegister = backgroundRegisters[1]
                 val shapeRegister = backgroundRegisters[3]
                 val backgroundCall = backgroundMatch.methodReference
 
-                val cardIndex = it.instructionMatches[2].index
+                val cardIndex = match.instructionMatches[2].index
                 val cardRegister = getInstruction<OneRegisterInstruction>(cardIndex).registerA
-
-                val outerMatch = it.instructionMatches[3]
-                val outerRegister = outerMatch.instruction.registersUsed.last()
 
                 // Insert from the last index to the first, so the indexes stay valid.
                 addInstructions(
@@ -84,20 +84,14 @@ val roundedPostCardsPatch = patch(
                 addInstructionsAtControlFlowLabel(
                     backgroundMatch.index,
                     """
+                        invoke-static/range { v$modifierRegister .. v$modifierRegister }, $EXTENSION_CLASS->getOuterModifier(Ljava/lang/Object;)Ljava/lang/Object;
+                        move-result-object v$modifierRegister
+                        check-cast v$modifierRegister, ${backgroundCall.parameterTypes[0]}
                         invoke-static/range { v$shapeRegister .. v$shapeRegister }, $EXTENSION_CLASS->getCardShape(Ljava/lang/Object;)Ljava/lang/Object;
                         move-result-object v$shapeRegister
                         check-cast v$shapeRegister, ${backgroundCall.parameterTypes[2]}
                         invoke-static/range { v$colorRegister .. v${colorRegister + 1} }, $EXTENSION_CLASS->getCardColor(J)J
                         move-result-wide v$colorRegister
-                    """
-                )
-
-                addInstructionsAtControlFlowLabel(
-                    outerMatch.index,
-                    """
-                        invoke-static/range { v$outerRegister .. v$outerRegister }, $EXTENSION_CLASS->getOuterModifier(Ljava/lang/Object;)Ljava/lang/Object;
-                        move-result-object v$outerRegister
-                        check-cast v$outerRegister, ${outerMatch.methodReference.parameterTypes[1]}
                     """
                 )
             }
@@ -145,6 +139,11 @@ val roundedPostCardsPatch = patch(
         // region Compose access for the stacked cards.
 
         val alignmentConstructor = VerticalAlignmentConstructorFingerprint.originalMethod
+        val onGloballyPositionedMethod = if (is_2026_44_0_or_greater) {
+            OnGloballyPositionedFingerprint
+        } else {
+            LegacyOnGloballyPositionedFingerprint
+        }.instructionMatches[1].methodReference
 
         mutableClassDefBy(modifierType).apply {
             addPatchInterface(
@@ -160,7 +159,7 @@ val roundedPostCardsPatch = patch(
                 CARD_MODIFIER_INTERFACE,
                 "patch_onGloballyPositioned",
                 """
-                    invoke-static { p0, p1 }, ${OnGloballyPositionedFingerprint.instructionMatches[1].methodReference}
+                    invoke-static { p0, p1 }, $onGloballyPositionedMethod
                     move-result-object v0
                     return-object v0
                 """
@@ -182,17 +181,27 @@ val roundedPostCardsPatch = patch(
                 """
             )
             // then(pointerInteropFilter(onTouchEvent, requestDisallowInterceptTouchEvent = null))
+            // Before 2026.45.0 the method has a receiver and does the then() itself.
             addPatchInterface(
                 CARD_MODIFIER_INTERFACE,
                 "patch_pointerInteropFilter",
-                """
-                    const/4 v0, 0x0
-                    invoke-static { p1, v0 }, ${PointerInteropFilterFingerprint.originalMethod}
-                    move-result-object v0
-                    invoke-interface { p0, v0 }, ${OffsetFingerprint.instructionMatches[1].methodReference}
-                    move-result-object v0
-                    return-object v0
-                """
+                if (is_2026_45_0_or_greater) {
+                    """
+                        const/4 v0, 0x0
+                        invoke-static { p1, v0 }, ${PointerInteropFilterFingerprint.originalMethod}
+                        move-result-object v0
+                        invoke-interface { p0, v0 }, ${OffsetFingerprint.instructionMatches[1].methodReference}
+                        move-result-object v0
+                        return-object v0
+                    """
+                } else {
+                    """
+                        const/4 v0, 0x0
+                        invoke-static { p0, v0, p1 }, ${LegacyPointerInteropFilterFingerprint.originalMethod}
+                        move-result-object v0
+                        return-object v0
+                    """
+                }
             )
         }
 

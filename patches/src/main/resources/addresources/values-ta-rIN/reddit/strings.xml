@@ -52,6 +52,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">ஸ்னாப் ஃபீட் ஸ்க்ரோலிங்</string>
   <string name="morphe_snap_feed_scroll_summary_on">ஒவ்வொரு ஃபிளிக்கும் அடுத்த அல்லது முந்தைய பதிவின் உச்சிக்கு நகரும். மெதுவான இழுப்புகள் வழக்கம் போல ஸ்க்ரோல் செய்யும்</string>
   <string name="morphe_snap_feed_scroll_summary_off">ஃபிளிக்குகள் ஃபீடை சுதந்திரமாக ஸ்க்ரோல் செய்யும்</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">வட்ட வடிவ போஸ்ட் கார்டுகள்</string>
+  <string name="morphe_feed_cards_summary_on">ஃபீட் பதிவுகள் அவற்றைச் சுற்றி இடைவெளியுடன் கூடிய வட்ட வடிவ கார்டுகளாகக் காட்டப்படும்</string>
+  <string name="morphe_feed_cards_summary_off">ஃபீட் பதிவுகள் பிரிக்கும் கோடுகளுடன் கூடிய தட்டையான பட்டியலாகக் காட்டப்படும்</string>
+  <string name="morphe_feed_cards_ai_hint">பிரிக்கும் கோடுகளுடன் கூடிய தட்டையான பட்டியலுக்குப் பதிலாக, ஃபீட் பதிவுகளைத் தனித்தனி வட்ட வடிவ கார்டுகளாக மாற்றவும்</string>
+  <string name="morphe_feed_cards_corner_title">மூலைகளின் வட்ட வடிவ அளவு</string>
+  <string name="morphe_feed_cards_corner_summary">கார்டு மூலைகள் எவ்வளவு வட்டமாக இருக்க வேண்டும் என்பது. 0 என்பது சதுர வடிவ கார்டுகளைக் கொடுக்கும்</string>
+  <string name="morphe_feed_cards_spacing_title">கார்டு இடைவெளி</string>
+  <string name="morphe_feed_cards_spacing_summary">ஒவ்வொரு கார்டையும் சுற்றியுள்ள இடைவெளி</string>
+  <string name="morphe_feed_cards_stacked_title">அடுக்கப்பட்ட கார்டுகள்</string>
+  <string name="morphe_feed_cards_stacked_summary_on">ஹோம் ஃபீட்களில், வரவிருக்கும் பதிவுகள் மென்மையான நிழல்களைக் கொண்ட கார்டுகளின் தொகுப்பாகக் கீழ் பட்டியில் மேலே குவியும்</string>
+  <string name="morphe_feed_cards_stacked_summary_off">வரவிருக்கும் பதிவுகள் ஒரு சாதாரணப் பட்டியலாக நகரும்</string>
+  <string name="morphe_feed_cards_stack_count_title">அடுக்கில் உள்ள கார்டுகள்</string>
+  <string name="morphe_feed_cards_stack_count_summary">கீழ் பட்டியில் மேலே எத்தனை வரவிருக்கும் பதிவுகள் குவிய வேண்டும்</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">அடுக்கின் மங்கல் அளவு</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">அடுக்கில் உள்ள கார்டுகள் பின்னணியில் எவ்வளவு மங்கலாகத் தெரிய வேண்டும். 0 என்பது அதை முடக்கும்</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">ஸ்டேக் பிளர்</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">ஸ்டேக்கில் உள்ள எத்தனை கார்டுகள் பிளர் செய்யப்பட வேண்டும். 0 என்பதைத் தேர்வு செய்தால் அது செயலிழக்கும்</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">உயர்தர அவதார்கள்</string>
   <string name="morphe_high_quality_avatars_summary">பயனர் அவதார்கள் முழுத் தெளிவுத்திறனில் காட்டப்படும்</string>
@@ -235,6 +253,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">வழக்கமான வெளிப்பாடு</string>
   <string name="morphe_keyword_filters_empty">முக்கிய வார்த்தை வடிகட்டிகள் ஏதுமில்லை</string>
   <string name="morphe_keyword_filters_invalid">தவறான வழக்கமான வெளிப்பாடு: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit வடிகட்டிகள்</string>
+  <string name="morphe_subreddit_filters_summary">வடிவக் கோவைக்கு பொருந்தும் பெயரைக் கொண்ட subreddits-களின் feed பதிவுகளை மறைக்கவும். பொருந்தும் போது எழுத்துக்களின் வகை கணக்கில் கொள்ளப்படாது. Subreddit-க்கு உள்ளே பதிவுகள் மறைக்கப்படாது</string>
+  <string name="morphe_subreddit_filters_hint">வடிவக் கோவை</string>
+  <string name="morphe_subreddit_filters_empty">Subreddit வடிகட்டிகள் ஏதுமில்லை</string>
+  <string name="morphe_subreddit_filters_invalid">தவறான வடிவக் கோவை: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <!-- layout.mediaviewer.hideMediaViewerComponentsPatch -->
   <!-- layout.mediaviewer.keepMediaViewerInSubredditPatch -->

@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">همیشه پخش نسخه آهنگ</string>
   <string name="morphe_music_auto_song_version_summary">ویدیوهای رسمی موسیقی در صف را با آهنگ متناظر جایگزین می‌کند. این قابلیت نیازمند فعال بودن تنظیمات اپلیکیشن «پخش نکردن ویدیوهای موسیقی» است. آهنگ‌هایی که تطابق دقیق ندارند، بدون تغییر باقی می‌مانند</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">دانلود موزیک‌ویدئوها، پادکست‌ها یا آهنگ‌ها با برنامه‌های دانلودکنندهٔ شخص ثالث</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">استفاده از دانلودر خارجی برای منوی دانلود</string>
   <string name="morphe_external_downloader_menu_summary">گزینه دانلود در منوها، دانلودر خارجی شما را باز می‌کند</string>
@@ -144,6 +143,13 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_notification_channel">خروجی‌های دانلود</string>
   <string name="morphe_export_download_saved">دانلود در %s ذخیره شد</string>
   <string name="morphe_export_download_failed">خروجی گرفتن از دانلود امکان‌پذیر نبود</string>
+  <string name="morphe_export_video_download_load_failed">بارگذاری فرمت‌های دانلود با خطا مواجه شد</string>
+  <string name="morphe_export_video_download_in_progress">در حال دانلود است</string>
+  <string name="morphe_export_video_download_started">در حال دانلود</string>
+  <string name="morphe_export_video_download_progress">در حال دانلود: %s%%</string>
+  <string name="morphe_export_video_download_canceled">دانلود لغو شد</string>
+  <string name="morphe_export_video_download_failed">دانلود نشد</string>
+  <string name="morphe_export_video_download_playlist_unsupported">آلبوم‌ها و لیست‌های پخش را نمی‌توان به بخش اسناد صادر کرد. در عوض هر آهنگ را به طور جداگانه دانلود کنید</string>
   <string name="morphe_export_download_all_flyout_title">صادر کردن همه به دستگاه</string>
   <string name="morphe_export_download_all_started">در حال صادر کردن همه دانلودها</string>
   <string name="morphe_export_download_all_title">همه دانلودها</string>
@@ -390,8 +396,15 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">پنهان‌کردن منوی «مشاهدهٔ عوامل آهنگ»</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">جدول‌ها</string>
+  <string name="morphe_change_start_page_entry_device_files">فایل‌های دستگاه</string>
+  <string name="morphe_change_start_page_entry_downloads">دانلودها</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">قسمت‌ها برای بعد</string>
   <string name="morphe_change_start_page_entry_liked_music">موسیقی پسندیده</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">حس‌ها و ژانرها</string>
+  <string name="morphe_change_start_page_entry_new_releases">انتشارات جدید</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">انتشارات جدید (آلبوم‌ها)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">انتشارات جدید (ویدئوها)</string>
+  <string name="morphe_change_start_page_entry_uploads">آپلودها</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">اجبار جهت عمودی</string>
   <string name="morphe_music_force_portrait_orientation_summary">پنهان‌کردن متن ترانه‌های پخش‌نشده</string>
@@ -614,7 +627,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">دکمه‌های عملیاتی شیشه‌ای</string>
   <string name="morphe_music_glass_action_buttons_summary">دکمه‌های عملیاتی پخش‌کننده، مانند لایک و اشتراک‌گذاری را با استایل شیشه‌ای نمایش می‌دهد تا روی آثار هنری متحرک خوانا باقی بمانند</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;ویدیوهای تکرارشونده Canvas را به عنوان پس‌زمینه پخش‌کننده نمایش می‌دهد. از توکن Spotify شما استفاده می‌کند، مشابه متن آهنگ‌های Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;کاور متحرک آلبوم را روی کاور پخش‌کننده نمایش می‌دهد.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;ویدیوهای کوتاه تکرارشونده را به عنوان پس‌زمینه پخش‌کننده نمایش می‌دهد. نیازی به حساب کاربری نیست، اما Yandex Music در همه کشورها در دسترس نیست.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferred artwork&lt;/b&gt;&lt;br&gt;اگر بیش از یک مورد فعال باشد، در صورت وجود، از کاور ترجیحی استفاده می‌شود. هنگام نمایش ویدیو در پخش‌کننده، کاور متحرک نمایش داده نمی‌شود.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glass action buttons&lt;/b&gt;&lt;br&gt;دکمه‌های عملیاتی پخش‌کننده، مانند لایک و اشتراک‌گذاری را به صورت کپسول‌های شیشه‌ای رسم می‌کند. با کاور متحرک یا بدون آن کار می‌کند.&lt;br&gt;&lt;br&gt;&lt;b&gt;Disclaimer&lt;/b&gt;&lt;br&gt;Spotify Canvas از یک API غیررسمی Spotify با حساب کاربری شما استفاده می‌کند. با احتیاط از آن استفاده کنید.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">پخش‌کننده تمام‌صفحه</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">تمام آثار هنری متحرک را به عنوان پس‌زمینه پخش‌کننده نمایش می‌دهد و کنترل‌های پخش‌کننده را پس از ۵ ثانیه یا با ضربه زدن روی اثر هنری مخفی می‌کند</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">مخفی کردن نوار وضعیت در پخش‌کننده تمام‌صفحه</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">هنگامی که کنترل‌های پخش‌کننده مخفی هستند، نوار وضعیت را مخفی می‌کند</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;ویدیوی تکرارشونده Canvas را به عنوان پس‌زمینه پخش‌کننده نمایش می‌دهد. از توکن Spotify شما، مشابه متن ترانه‌های Spotify، استفاده می‌کند.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;کاور متحرک آلبوم را روی کاور پخش‌کننده نمایش می‌دهد.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;نماهای ویدیویی تکرارشونده را به عنوان پس‌زمینه پخش‌کننده نمایش می‌دهد. به حساب کاربری نیاز نیست، اما Yandex Music در همه کشورها در دسترس نیست.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferred artwork&lt;/b&gt;&lt;br&gt;اگر بیش از یک مورد فعال باشد، در صورت وجود برای آهنگ، از کاور ترجیحی استفاده می‌شود. در حالی که پخش‌کننده در حال نمایش ویدیو است، کاور متحرک نمایش داده نمی‌شود.&lt;br&gt;&lt;br&gt;&lt;b&gt;Full-screen player&lt;/b&gt;&lt;br&gt;کاور متحرک تمام منابع را به عنوان پس‌زمینه پخش‌کننده نمایش می‌دهد. کنترل‌های پخش‌کننده پس از ۵ ثانیه یا با ضربه روی کاور پنهان می‌شوند و نوار نمایش آهنگ، متن ترانه زنده و پیشرفت نمایش داده می‌شود. برای نمایش مجدد کنترل‌ها ضربه بزنید، یا برای باز کردن متن ترانه‌ها روی آن‌ها ضربه بزنید.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glass action buttons&lt;/b&gt;&lt;br&gt;دکمه‌های عملیاتی پخش‌کننده، مانند لایک و اشتراک‌گذاری را به صورت کپسول‌های شیشه‌ای رسم می‌کند. با کاور متحرک یا بدون آن کار می‌کند.&lt;br&gt;&lt;br&gt;&lt;b&gt;سلب مسئولیت&lt;/b&gt;&lt;br&gt;Spotify Canvas از یک API غیررسمی Spotify با حساب کاربری شما استفاده می‌کند. با احتیاط از آن استفاده کنید.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">متن ترانه برای این فایل دستگاه در دسترس نیست.</string>
   <string name="morphe_music_lyrics_enabled_title">استفاده از متن آهنگ شخص ثالث</string>
@@ -935,11 +952,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">متحرک کردن پس‌زمینه پویا</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">در هنگام پخش، پس‌زمینه را حرکت دهید و اگر YouTube Music اجازه دسترسی به میکروفون را داشته باشد، آن را با موسیقی به حالت ضربانی درآورید. برای داشتن یک پس‌زمینه ثابت که باتری کمتری مصرف می‌کند، این گزینه را خاموش کنید</string>
   <string name="morphe_music_lyrics_panel_bg_title">پس‌زمینه متن ترانه</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">پیکربندی پس‌زمینه پیش‌فرض، پس‌زمینه پویا، کاور آلبوم، رنگ تک‌رنگ یا عکس</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">پیکربندی پس‌زمینه پیش‌فرض، پس‌زمینه پویا، کاور آلبوم، رنگ ثابت، عکس یا اثر هنری متحرک</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">استایل پس‌زمینه</string>
   <string name="morphe_music_lyrics_panel_bg_default">پیش‌فرض (پس‌زمینه برنامه)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">دینامیک</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">اثر هنری متحرک</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">از پس‌زمینه پیش‌فرض ساده YouTube Music بدون پس‌زمینه دینامیک یا لایه‌های سفارشی استفاده می‌کند</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">اگر اثر هنری متحرک فعال باشد و آهنگ دارای آن باشد، اثر هنری متحرک آهنگ را پخش می‌کند. در غیر این صورت از پس‌زمینه پویا استفاده می‌کند</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">از کاور آلبوم قطعه فعال با یک لایه تیره برای خوانایی بهتر در پشت متن ترانه استفاده می‌کند</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">رنگ پس‌زمینه</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">عکس سفارشی</string>
@@ -969,6 +988,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_text_color_preset_7">مشکی</string>
   <string name="morphe_music_lyrics_duet_palette">ویرایش رنگ‌های دوئت</string>
   <string name="morphe_music_lyrics_duet_colors_title">رنگ‌های صدای دوئت</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">برای تغییر رنگ‌های پیش‌فرض روی یک عامل ضرب کنید. برای تنظیم رنگ سفارشی، فشار طولانی دهید</string>
   <string name="morphe_music_lyrics_preview_line_active">خط فعلی متن ترانه</string>
   <string name="morphe_music_lyrics_preview_line_translation">خط ترجمه‌شده یا ثانویه</string>
   <string name="morphe_music_lyrics_preview_line_next">خط بعدی متن ترانه</string>

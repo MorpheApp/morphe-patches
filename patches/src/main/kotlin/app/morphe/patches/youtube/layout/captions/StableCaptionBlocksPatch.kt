@@ -428,7 +428,7 @@ internal val stableCaptionBlocksPatch = patch(
             findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
                 addInstruction(
                     index,
-                    "invoke-static/range { p0 .. p0 }, $EXTENSION_OVERLAY_CLASS->afterLayout(Landroid/view/View;)V"
+                    "invoke-static { p0 }, $EXTENSION_OVERLAY_CLASS->afterLayout(Landroid/view/View;)V"
                 )
             }
         }
@@ -481,7 +481,7 @@ internal val stableCaptionBlocksPatch = patch(
             findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
                 addInstructionsAtControlFlowLabel(
                     index,
-                    "invoke-static/range { p0 .. p0 }, $EXTENSION_OVERLAY_CLASS->afterViewportLayout(Landroid/view/View;)V"
+                    "invoke-static { p0 }, $EXTENSION_OVERLAY_CLASS->afterViewportLayout(Landroid/view/View;)V"
                 )
             }
         }
@@ -518,7 +518,7 @@ internal val stableCaptionBlocksPatch = patch(
                     addInstructions(
                         indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID),
                         """
-                            invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->takeState(Ljava/lang/Object;)$EXTENSION_STATE_CLASS
+                            invoke-static { p0 }, $EXTENSION_CLASS->takeState(Ljava/lang/Object;)$EXTENSION_STATE_CLASS
                             move-result-object v0
                             iput-object v0, p0, $stateField
                         """
@@ -560,11 +560,9 @@ internal val stableCaptionBlocksPatch = patch(
                 sampler.addInstructions(
                     0,
                     """
-                        # Method uses many registers, and p0 is not a 4-bit register.
-                        move-object/from16 v0, p0
-                        iget-object v0, v0, $stateField
+                        iget-object v0, p0, $stateField
                         if-eqz v0, :original
-                        invoke-static/range { p0 .. p2 }, $EXTENSION_CLASS->present(${EXTENSION_TIMELINE_INTERFACE}J)Ljava/util/List;
+                        invoke-static { p0, p1, p2 }, $EXTENSION_CLASS->present(${EXTENSION_TIMELINE_INTERFACE}J)Ljava/util/List;
                         move-result-object v0
                         return-object v0
                         :original
@@ -610,7 +608,7 @@ private fun hookDarkTextCaptionPair(sampler: MutableMethod) {
     getCaptionTimelineWindowConstructorFingerprint(windowType, historyType).method.apply {
         addInstructionsAtControlFlowLabel(
             indexOfFirstInstructionReversedOrThrow(Opcode.RETURN_VOID),
-            "invoke-static/range { p1 .. p2 }, $EXTENSION_DARK_PAIR_CLASS->bind(I$EXTENSION_DARK_PAIR_HISTORY_INTERFACE)V"
+            "invoke-static { p1, p2 }, $EXTENSION_DARK_PAIR_CLASS->bind(I$EXTENSION_DARK_PAIR_HISTORY_INTERFACE)V"
         )
     }
 
@@ -661,20 +659,20 @@ private fun installPublisherPlacement(nativePlacement: MethodReference, basePres
     }
     check(nativePosition.p0Register > 0) { "Native caption placement has no scratch register" }
     nativePosition.addInstructions(0, """
-        invoke-static/range { p2 .. p2 }, $EXTENSION_POSITION_CLASS->useWebPublisherPlacement(Ljava/lang/Object;)Z
+        invoke-static { p2 }, $EXTENSION_POSITION_CLASS->useWebPublisherPlacement(Ljava/lang/Object;)Z
         move-result v0
         if-eqz v0, :original
-        invoke-virtual/range { p0 .. p0 }, Landroid/view/View;->getWidth()I
+        invoke-virtual { p0 }, Landroid/view/View;->getWidth()I
         move-result p3
-        invoke-static/range { p3 .. p3 }, $EXTENSION_VIEWPORT_POLICY->publisherWebSafeSize(I)I
+        invoke-static { p3 }, $EXTENSION_VIEWPORT_POLICY->publisherWebSafeSize(I)I
         move-result p5
-        invoke-static/range { p3 .. p3 }, $EXTENSION_VIEWPORT_POLICY->publisherWebInset(I)I
+        invoke-static { p3 }, $EXTENSION_VIEWPORT_POLICY->publisherWebInset(I)I
         move-result p3
-        invoke-virtual/range { p0 .. p0 }, Landroid/view/View;->getHeight()I
+        invoke-virtual { p0 }, Landroid/view/View;->getHeight()I
         move-result p4
-        invoke-static/range { p4 .. p4 }, $EXTENSION_VIEWPORT_POLICY->publisherWebSafeSize(I)I
+        invoke-static { p4 }, $EXTENSION_VIEWPORT_POLICY->publisherWebSafeSize(I)I
         move-result p6
-        invoke-static/range { p4 .. p4 }, $EXTENSION_VIEWPORT_POLICY->publisherWebInset(I)I
+        invoke-static { p4 }, $EXTENSION_VIEWPORT_POLICY->publisherWebInset(I)I
         move-result p4
         :original
         nop
@@ -759,9 +757,8 @@ private fun installPublisherPlacement(nativePlacement: MethodReference, basePres
     }
 
     val watchClasses = Fingerprint(filters = listOf(literal(WATCH_CAPTION_RELOCATION_FLAG)))
-        .matchAll().map { it.classDef.type }.distinct()
-    val overrides = watchClasses.mapNotNull { type ->
-        val owner = mutableClassDefBy(type)
+        .matchAllClasses()
+    val overrides = watchClasses.mapNotNull { owner ->
         val override = owner.methods.singleOrNull {
             it.name == nativePlacement.name &&
                 it.parameterTypes.map(CharSequence::toString) == nativePlacement.parameterTypes.map(CharSequence::toString) &&
@@ -775,7 +772,7 @@ private fun installPublisherPlacement(nativePlacement: MethodReference, basePres
     }
     val watchOverride = overrides.singleOrNull()
     watchOverride?.addInstructions(0, """
-        invoke-static/range { p2 .. p2 }, $EXTENSION_POSITION_CLASS->preservePublisherAnchor(Ljava/lang/Object;)Z
+        invoke-static { p2 }, $EXTENSION_POSITION_CLASS->preservePublisherAnchor(Ljava/lang/Object;)Z
         move-result v0
         if-eqz v0, :original
         invoke-super/range { p0 .. p6 }, $nativePlacement
@@ -790,10 +787,10 @@ private fun installPublisherPlacement(nativePlacement: MethodReference, basePres
             it.name == basePresenter.name && it.parameterTypes == basePresenter.parameterTypes
                     && it.returnType == "V" && it.p0Register > 0
         }?.addInstructions(0, """
-            invoke-static/range { p1 .. p1 }, $EXTENSION_POSITION_CLASS->preserveSinglePublisherPlacement(Ljava/util/List;)Z
+            invoke-static { p1 }, $EXTENSION_POSITION_CLASS->preserveSinglePublisherPlacement(Ljava/util/List;)Z
             move-result v0
             if-eqz v0, :original
-            invoke-super/range { p0 .. p1 }, $basePresenter
+            invoke-super { p0, p1 }, $basePresenter
             return-void
             :original
             nop

@@ -144,7 +144,6 @@ Chcete-li zajistit fungování během přehrávání na pozadí, nastavte využi
   <string name="morphe_disable_chapter_skip_double_tap_summary">Zakáže dvojité klepnutí dvěma prsty, které přeskočí kapitoly, což může být neúmyslně spuštěno jedním prstem</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Stahujte videa, podcasty nebo písně pomocí aplikací pro stahování třetích stran</string>
   <string name="morphe_download_force_4k_summary">Nabízí stahování ve 1440p a 4K, i když YouTube rozhodne, že toto zařízení je nepodporuje</string>
   <string name="morphe_download_audio_language_title">Preferovaný jazyk pro stahování audia</string>
   <string name="morphe_download_audio_language_summary">Videa bez audio stopy v tomto jazyce uloží stopu výchozí</string>
@@ -152,6 +151,13 @@ Chcete-li zajistit fungování během přehrávání na pozadí, nastavte využi
   <string name="morphe_download_audio_language_entry_default">Výchozí audio stopa</string>
   <string name="morphe_download_quality_about_title">1080p není k dispozici</string>
   <string name="morphe_download_quality_about_summary">Pokud stahování v aplikaci nenabízí 1080p, zapněte \"Simulovat rozměry zařízení\" v Pokročilém nastavení</string>
+  <string name="morphe_export_video_download_load_failed">Nepodařilo se načíst formáty videa</string>
+  <string name="morphe_export_video_download_in_progress">Video se již stahuje</string>
+  <string name="morphe_export_video_download_started">Stahování videa</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Seznamy přehrávání nelze exportovat do dokumentů. Místo toho stahujte jednotlivá videa</string>
+  <string name="morphe_export_video_download_progress">Stahování videa: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Stahování zrušeno</string>
+  <string name="morphe_export_video_download_failed">Video se nepodařilo stáhnout</string>
   <string name="morphe_export_download_failed">Nepodařilo se exportovat video</string>
   <string name="morphe_export_download_folder_title">Exportovat uložená videa</string>
   <string name="morphe_export_download_folder_summary">"Exportujte v aplikaci uložená videa do úložiště zařízení pomocí vysouvacího menu stažení v aplikaci. Klepněte sem pro změnu exportní složky
@@ -470,6 +476,10 @@ Upozornění: Možná nebude fungovat u živých přenosů"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Zakázat přesné gesto pro vyhledávání</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Zakáže režim přesného vyhledávání, který se aktivuje při vytáhnutí ukazatele hledání</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Posouváním náhledů je lze náhledovat</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Krátce podržte náhled videa ve feedu a přetáhněte jej do strany, abyste si video náhledovali a otevřeli jej v vybraném čase. Pro zrušení sjeďte nahoru nebo dolů mimo náhled</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Pusťte pro zrušení</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Povolit posun pro hledání</string>
   <string name="morphe_slide_to_seek_summary">Stisknutím a podržením videa jej můžete posouvat a přeskakovat místo přehrávání rychlostí 2x</string>
@@ -1033,6 +1043,8 @@ Videa jsou vyžádána krátkou předponou hashovaného ID videa, takže server 
   <string name="morphe_dearrow_titles_search_title">Výsledky hledání</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Karta Odběry</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Zobrazit nezaostřené náhledy</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">Nahradí také náhledy, které YouTube rozostřuje jako citlivý obsah, aby nebyly zaostřené</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">Zobrazit tlačítko DeArrow</string>
   <string name="morphe_dearrow_vote_button_summary">Přidá do horní části přehrávače videa tlačítko pro hlasování o názvech a náhledech DeArrow nebo pro odeslání nových</string>
@@ -1096,6 +1108,9 @@ Změny zahrnují:
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Zobrazit počet zhlédnutí u náhledů</string>
   <string name="morphe_feed_view_count_summary">Počet zhlédnutí videí v kanálu se zobrazuje vlevo dole na jejich náhledech místo pod názvem. U některých videí, jako jsou například v policích, se počet zhlédnutí nemusí zobrazovat</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Skleněné odznaky náhledů</string>
+  <string name="morphe_feed_glass_badges_summary">Odznaky na náhledech videí ve feedu, jako je délka, počet zhlédnutí, počet laiků a tlačítko Později, jsou zobrazeny jako mléčné sklo. Vyžaduje Android 12 nebo novější</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Ve frontě nic není</string>
   <string name="morphe_local_queue_empty_hint">U libovolného videa použijte možnost Přehrát jako další ve frontě</string>
@@ -1925,11 +1940,14 @@ Chcete-li zobrazit nabídku „Audio Track“, změňte možnost „Spoof video 
   <string name="morphe_change_start_page_entry_music">Hudba</string>
   <string name="morphe_change_start_page_entry_news">Zprávy</string>
   <string name="morphe_change_start_page_entry_notifications">Oznámení</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Centrum pro Premium členy</string>
+  <string name="morphe_change_start_page_entry_purchases">Nákupy</string>
   <string name="morphe_change_start_page_entry_shopping">Nakupování</string>
   <string name="morphe_change_start_page_entry_sports">Sport</string>
   <string name="morphe_change_start_page_entry_trending">Trendy</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Virtuální realita</string>
   <string name="morphe_change_start_page_entry_your_clips">Vaše klipy</string>
+  <string name="morphe_change_start_page_entry_your_videos">Vaše videa</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Oprava stavového řádku zakrývajícího horní lišty</string>
   <string name="morphe_fix_status_bar_layout_summary">Udržuje konzistentní rozvržení stavového řádku, takže nezakrývá horní lišty a nezanechává prázdný prostor nad přehrávačem. Toto vypněte, pokud aplikace havaruje nebo pokud horní lišty vypadají špatně</string>

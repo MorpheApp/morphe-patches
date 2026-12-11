@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">Spara alltid låtversionen</string>
   <string name="morphe_music_auto_song_version_summary">Ersätter officiella musikvideor i kön med motsvarande låt. Kräver att appinställningen \'Spela inte musikvideor\' är aktiverad. Spår utan en exakt matchning förblir oförändrade</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Ladda ner musikvideor, poddar eller låtar med tredjeparts nedladdningsappar</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Använd extern nedladdare för menyn Nedladdningar</string>
   <string name="morphe_external_downloader_menu_summary">Alternativet Nedladdning i menyer öppnar din externa nedladdare istället</string>
@@ -144,6 +143,13 @@ Exportmapp: %s"</string>
   <string name="morphe_export_download_notification_channel">Export av nedladdningar</string>
   <string name="morphe_export_download_saved">Nedladdning exporterad till %s</string>
   <string name="morphe_export_download_failed">Kunde inte exportera nedladdningen</string>
+  <string name="morphe_export_video_download_load_failed">Kunde inte ladda nedladdningsformaten</string>
+  <string name="morphe_export_video_download_in_progress">Laddar redan ned</string>
+  <string name="morphe_export_video_download_started">Laddar ned</string>
+  <string name="morphe_export_video_download_progress">Laddar ned: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Nedladdning avbruten</string>
+  <string name="morphe_export_video_download_failed">Kunde inte ladda ned</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Album och spellistor kan inte exporteras till dokument. Ladda ned varje låt istället</string>
   <string name="morphe_export_download_all_flyout_title">Exportera alla till enhet</string>
   <string name="morphe_export_download_all_started">Exporterar alla nedladdningar</string>
   <string name="morphe_export_download_all_title">Alla nedladdningar</string>
@@ -390,8 +396,15 @@ Att pausa crossfade för att titta på en musikvideo kan lämna vissa videor sva
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">Dölj menyn \'Visa låtmedverkande\'</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">Topplistor</string>
+  <string name="morphe_change_start_page_entry_device_files">Enhetsfiler</string>
+  <string name="morphe_change_start_page_entry_downloads">Hämtade filer</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Avsnitt som sparats till senare</string>
   <string name="morphe_change_start_page_entry_liked_music">Musik jag gillar</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Stämningar och genrer</string>
+  <string name="morphe_change_start_page_entry_new_releases">Nya versioner</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Nya släpp (album)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">Nya släpp (videor)</string>
+  <string name="morphe_change_start_page_entry_uploads">Uppladdningar</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Tvinga stående orientering</string>
   <string name="morphe_music_force_portrait_orientation_summary">Håller appen i stående orientering när enheten roteras</string>
@@ -614,7 +627,11 @@ Databasen är licensierad under ODC Open Database License (ODbL). Poster från S
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Glasartade åtgärdsknappar</string>
   <string name="morphe_music_glass_action_buttons_summary">Visar spelarens åtgärdsknappar, som gilla och dela, med en glasstil så att de förblir läsbara över animerade bilder</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Visar den loopande Canvas-videon som spelarens bakgrund. Använder din Spotify-token, på samma sätt som Spotify-texter.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music-omslag&lt;/b&gt;&lt;br&gt;Visar det animerade albumomslaget över spelarens omslagsbild.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music-videoklipp&lt;/b&gt;&lt;br&gt;Visar det loopande videoklippet som spelarens bakgrund. Inget konto krävs, men Yandex Music är inte tillgängligt i alla länder.&lt;br&gt;&lt;br&gt;&lt;b&gt;Föredraget omslag&lt;/b&gt;&lt;br&gt;Om mer än ett är aktiverat används det föredragna omslaget när låten har det. Animerade omslag visas inte medan spelaren visar en video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glasartade åtgärdsknappar&lt;/b&gt;&lt;br&gt;Ritar spelarens åtgärdsknappar, som gilla och dela, som glaskapslar. Fungerar med eller utan animerade omslag.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ansvarsfriskrivning&lt;/b&gt;&lt;br&gt;Spotify Canvas använder ett inofficiellt Spotify-API med ditt Spotify-konto. Använd med försiktighet.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">Helskärmsspelare</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Visar all animerad grafik som bakgrund i spelaren, och döljer spelarkontrollerna efter 5 sekunder eller när grafiken trycks på</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">Dölj statusfältet i helskärmsspelaren</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">Döljer statusfältet medan spelarkontrollerna är dolda</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Visar den loopande Canvas-videon som spelarens bakgrund. Använder din Spotify-token, på samma sätt som Spotify-lyrics.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music-omslag&lt;/b&gt;&lt;br&gt;Visar det animerade albumomslaget över spelarens omslag.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music videoklipp&lt;/b&gt;&lt;br&gt;Visar det loopande videoklippet som spelarens bakgrund. Inget konto krävs, men Yandex Music är inte tillgängligt i alla länder.&lt;br&gt;&lt;br&gt;&lt;b&gt;Föredraget omslag&lt;/b&gt;&lt;br&gt;Om fler än ett är aktiverat används det föredragna omslaget när låten har det. Animerade omslag visas inte medan spelaren visar en video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Helskärmsspelare&lt;/b&gt;&lt;br&gt;Visar det animerade omslaget från alla källor som spelarens bakgrund. Spelarkontrollerna döljs efter 5 sekunder, eller när omslaget trycks på, och en stapel visar låten, live-lyrics och framsteg. Tryck för att visa kontrollerna igen, eller tryck på lyriken för att öppna den.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glass-aktionsknappar&lt;/b&gt;&lt;br&gt;Ritar spelarens aktionsknappar, som gilla och dela, som glaskapslar. Fungerar med eller utan animerade omslag.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ansvarsfriskrivning&lt;/b&gt;&lt;br&gt;Spotify Canvas använder ett inofficiellt Spotify-API med ditt Spotify-konto. Använd med försiktighet.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Texten är inte tillgänglig för den här enhetsfilen.</string>
   <string name="morphe_music_lyrics_enabled_title">Använd tredjeparts sångtexter</string>
@@ -930,11 +947,13 @@ Obligatoriska cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Animera dynamisk bakgrund</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Flytta bakgrunden under uppspelning, och låt den pulsera med musiken om YouTube Music har mikrofontillstånd. Stäng av för en stillastående bakgrund som drar mindre batteri</string>
   <string name="morphe_music_lyrics_panel_bg_title">Bakgrund för sångtext</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">Konfigurera standardbakgrund, dynamisk bakgrund, albumomslag, enfärgad eller foto</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Konfigurera standardbakgrund, dynamisk bakgrund, albumomslag, enfärgad färg, foto eller animerat konstverk</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">Bakgrundsstil</string>
   <string name="morphe_music_lyrics_panel_bg_default">Standard (Appbakgrund)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">Dynamisk</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Animerat konstverk</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">Använder YouTube Musics enkla standardbakgrund utan dynamisk bakgrund eller anpassade överlägg</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Spelar upp låtens animerade artwork om animerad artwork är aktiverad och låten har en sådan. Annars används den dynamiska bakgrunden</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Använder det aktiva spårets albumomslag med ett mörkt överlägg för läsbarhet bakom texten</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Bakgrundsfärg</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Eget foto</string>
@@ -964,6 +983,7 @@ Obligatoriska cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_text_color_preset_7">Svart</string>
   <string name="morphe_music_lyrics_duet_palette">Redigera färger för duett</string>
   <string name="morphe_music_lyrics_duet_colors_title">Vokalfärger för duett</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Tryck på en agent för att byta förinställda färger. Håll ned för att ställa in en anpassad färg</string>
   <string name="morphe_music_lyrics_preview_line_active">Aktuell textrad</string>
   <string name="morphe_music_lyrics_preview_line_translation">Översatt eller sekundär rad</string>
   <string name="morphe_music_lyrics_preview_line_next">Kommande textrad</string>

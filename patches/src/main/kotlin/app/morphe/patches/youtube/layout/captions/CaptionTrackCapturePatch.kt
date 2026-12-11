@@ -150,15 +150,14 @@ internal val captionTrackCapturePatch = patch(
         }
 
         handlerSelect.method.addInstructions(load.index, """
-            move-object/from16 t0, p0
-            invoke-static { t0, v$request }, $EXTENSION_CLASS->onNativeRequest(Ljava/lang/Object;Ljava/lang/Object;)V
+            invoke-static { p0, v$request }, $EXTENSION_CLASS->onNativeRequest(Ljava/lang/Object;Ljava/lang/Object;)V
         """)
 
         handlerSelect.method.addInstructions(
             0,
             """
-                invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->onSelectedTrack(Ljava/lang/Object;Ljava/lang/Object;)V
-                invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->fetchUploadedTracks(Ljava/lang/Object;Ljava/lang/Object;)V
+                invoke-static { p0, p1 }, $EXTENSION_CLASS->onSelectedTrack(Ljava/lang/Object;Ljava/lang/Object;)V
+                invoke-static { p0, p1 }, $EXTENSION_CLASS->fetchUploadedTracks(Ljava/lang/Object;Ljava/lang/Object;)V
             """
         )
 
@@ -172,11 +171,11 @@ internal val captionTrackCapturePatch = patch(
             addInstructions(
                 0,
                 """
-                    invoke-static/range { p0 .. p2 }, $EXTENSION_CLASS->onNativeResult(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
-                    invoke-static/range { p0 .. p2 }, $EXTENSION_CLASS->mergeUploadedTracks(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+                    invoke-static { p0, p1, p2 }, $EXTENSION_CLASS->onNativeResult(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+                    invoke-static { p0, p1, p2 }, $EXTENSION_CLASS->mergeUploadedTracks(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
                     move-result-object p2
-                    invoke-virtual/range { p0 .. p2 }, $applyResult
-                    invoke-static/range { p0 .. p2 }, $EXTENSION_CLASS->onNativeResultReady(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
+                    invoke-virtual { p0, p1, p2 }, $applyResult
+                    invoke-static { p0, p1, p2 }, $EXTENSION_CLASS->onNativeResultReady(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V
                     return-void
                 """
             )

@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">Әрқашан ән нұсқасын ойнату</string>
   <string name="morphe_music_auto_song_version_summary">Кезектегі ресми музыкалық клиптерді сәйкес келетін әнмен алмастырады. Қосымшадағы \"Музыкалық клиптерді ойнатпау\" баптауы қосулы болуы керек. Дәл сәйкестігі жоқ тректер өзгеріссіз қалады</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Музыкалық бейнеклиптерді, подкасттарды немесе әндерді үшінші тараптың жүктеу қосымшалары арқылы жүктеңіз</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Жүктеу мәзірі үшін сыртқы жүктегішті пайдалану</string>
   <string name="morphe_external_downloader_menu_summary">Мәзірдің Жүктеу опциясы оның орнына сыртқы жүктегішіңізді ашады</string>
@@ -144,6 +143,13 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_notification_channel">Жүктеулерді экспорттау</string>
   <string name="morphe_export_download_saved">Жүктеме %s жеріне экспортталды</string>
   <string name="morphe_export_download_failed">Жүктемені экспорттау мүмкін болмады</string>
+  <string name="morphe_export_video_download_load_failed">Жүктеу форматтарын жүктеу мүмкін болмады</string>
+  <string name="morphe_export_video_download_in_progress">Қазір жүктелуде</string>
+  <string name="morphe_export_video_download_started">Жүктелуде</string>
+  <string name="morphe_export_video_download_progress">Жүктелуде: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Жүктеу тоқтатылды</string>
+  <string name="morphe_export_video_download_failed">Жүктеу мүмкін болмады</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Альбомдар мен плейлисттерді құжаттарға экспорттау мүмкін емес. Оның орнына әр әнді жеке жүктеңіз</string>
   <string name="morphe_export_download_all_flyout_title">Барлығын құрылғыға экспорттау</string>
   <string name="morphe_export_download_all_started">Барлық жүктемелер экспортталуда</string>
   <string name="morphe_export_download_all_title">Барлық жүктеулер</string>
@@ -390,8 +396,15 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">\"Ән авторларын қарау\" мәзірін жасыру</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">Кестелер</string>
+  <string name="morphe_change_start_page_entry_device_files">Құрылғы файлдары</string>
+  <string name="morphe_change_start_page_entry_downloads">Жүктеулер</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Кейінірек тыңдау үшін эпизодтар</string>
   <string name="morphe_change_start_page_entry_liked_music">Ұнаған музыка</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Көйкеңсін мен жанрлар</string>
+  <string name="morphe_change_start_page_entry_new_releases">Жаңа шығармалар</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Жаңа шығармалар (альбомдар)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">Жаңа шығармалар (видеолар)</string>
+  <string name="morphe_change_start_page_entry_uploads">Жүктелгендер</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Портрет бағытын мәжбүрлеу</string>
   <string name="morphe_music_force_portrait_orientation_summary">Құрылғы бұрылған кезде қолданбаны портрет бағытында сақтайды</string>
@@ -614,7 +627,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Шиша әрекет батырмалары</string>
   <string name="morphe_music_glass_action_buttons_summary">Плеердің «ұнатылды» және «бөлісу» сияқты әрекет батырмаларын шиша стилінде көрсетеді, сонда олар анимацияланған суреттердің үстінде оқыла береді</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Циклдік Canvas видеосын плеер фоны ретінде көрсетеді. Spotify мәтіндері сияқты сіздің Spotify токеніңізді қолданады.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music суреті&lt;/b&gt;&lt;br&gt;Плеер суретінің үстінде анимацияланған альбом суретін көрсетеді.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music видео кадрлары&lt;/b&gt;&lt;br&gt;Циклдік видео кадрды плеер фоны ретінде көрсетеді. Аккаунт қажет емес, бірақ Yandex Music барлық елдерде қолжетімді емес.&lt;br&gt;&lt;br&gt;&lt;b&gt;Басым сурет&lt;/b&gt;&lt;br&gt;Егер бірнешеуі қосулы болса, әнде болған жағдайда басым сурет қолданылады. Плеер видеоны көрсетіп тұрғанда анимацияланған сурет көрсетілмейді.&lt;br&gt;&lt;br&gt;&lt;b&gt;Шиша әрекет батырмалары&lt;/b&gt;&lt;br&gt;Плеердің «ұнатылды» және «бөлісу» сияқты әрекет батырмаларын шиша капсулалары ретінде салады. Анимацияланған суреттермен немесе онсыз жұмыс істейді.&lt;br&gt;&lt;br&gt;&lt;b&gt;Жауапкершіліктен бас тарту&lt;/b&gt;&lt;br&gt;Spotify Canvas сіздің Spotify аккаунтыңызбен бересми Spotify API-ін қолданады. Оны абайлап қолданыңыз.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">Толық экранды плеер</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Барлық анимациялық суреттерді плеер фоны ретінде көрсетеді және плеер басқару элементтерін 5 секундтан кейін немесе суретті басқанда жасырады</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">Толық экранды плеерде мәзір жолағын жасыру</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">Плеер басқару элементтері жасырылғанда мәзір жолағын жасырады</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Плеер фоны ретінде циклдік Canvas бейнесін көрсетеді. Spotify мәтіндері сияқты, сіздің Spotify токеніңізді қолданады.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music мұқабасы&lt;/b&gt;&lt;br&gt;Плеер мұқабасының үстінде анимацияланған альбом мұқабасын көрсетеді.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music бейне кадрлары&lt;/b&gt;&lt;br&gt;Плеер фоны ретінде циклдік бейне кадрын көрсетеді. Аккаунт қажет емес, бірақ Yandex Music барлық елдерде қолжетімді емес.&lt;br&gt;&lt;br&gt;&lt;b&gt;Басым мұқаба&lt;/b&gt;&lt;br&gt;Біреуден көп нұсқа қосылған болса, әнде ол болған жағдайда басым мұқаба қолданылады. Плеер бейне көрсетіп тұрғанда анимацияланған мұқаба көрсетілмейді.&lt;br&gt;&lt;br&gt;&lt;b&gt;Толық экранды плеер&lt;/b&gt;&lt;br&gt;Барлық дереккөздердің анимацияланған мұқабасын плеер фоны ретінде көрсетеді. Плеер басқару элементтері 5 секундтан кейін немесе мұқабаны басқанда жасырылады, ал жолақта ән, тікелей эфирдегі мәтіндер және прогресс көрсетіледі. Басқару элементтерін қайта көрсету үшін бір рет басыңыз немесе мәтіндерді ашу үшін мәтінді басыңыз.&lt;br&gt;&lt;br&gt;&lt;b&gt;Шыны әрекет батырмалары&lt;/b&gt;&lt;br&gt;Плеердің «ұнатылған» және «бөлісу» сияқты әрекет батырмаларын шыны капсулалары ретінде салады. Анимацияланған мұқабамен немесе онсыз жұмыс істейді.&lt;br&gt;&lt;br&gt;&lt;b&gt;Жауапкершіліктен бас тарту&lt;/b&gt;&lt;br&gt;Spotify Canvas сіздің Spotify аккаунтыңызбен бересми Spotify API қолданады. Оны абайлап қолданыңыз.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Бұл құрылғы файлы үшін мәтіндер қолжетімді емес.</string>
   <string name="morphe_music_lyrics_enabled_title">Үшінші тарап мәтіндерін қолдану</string>
@@ -935,11 +952,13 @@ Spotify аккаунтын осылай қолдану Spotify пайдалан�
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Динамикалық фонды анимациялау</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Ойнату кезінде фонды қозғалту және егер YouTube Music-те микрофонға рұқсат болса, оны музыкамен бірге пульсациялау. Батареяны аз жұмсау үшін статикалық фонды қолдану үшін өшіріңіз</string>
   <string name="morphe_music_lyrics_panel_bg_title">Мәтін фондары</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">Әдепкі фонды, динамикалық фонды, альбом мұқабасын, бір түсті немесе фотосуретті баптаңыз</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Әдепкі фонды, динамикалық фонды, альбом мұқабасын, бірыңғай түсті, фотосуретті немесе анимациялық шығарманы баптаңыз</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">Фон стилі</string>
   <string name="morphe_music_lyrics_panel_bg_default">Әдепті (Қосымша фоны)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">Динамикалық</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Анимациялық шығарма</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">Динамикалық фонсыз немесе жеке қабаттарсыз YouTube Music-тің қарапайым әдепті фонын қолданады</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Егер анимациялық мұқаба қосулы болса және әнде ол болса, әннің анимациялық мұқабасын ойнатады. Әйтпесе, динамикалық фон қолданылады</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Мәтіндердің артында оқылымды жақсартатын қою қабатпен бірге белсенді тректің альбом мұқабасын қолданады</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Фон түсі</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Жеке фото</string>
@@ -969,6 +988,7 @@ Spotify аккаунтын осылай қолдану Spotify пайдалан�
   <string name="morphe_music_lyrics_text_color_preset_7">Қара</string>
   <string name="morphe_music_lyrics_duet_palette">Дуэт түстерін өңдеу</string>
   <string name="morphe_music_lyrics_duet_colors_title">Дуэт вокал түстері</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Пресет түстерін ауыстыру үшін агентті түртіңіз. Жеке түсті орнату үшін ұзақ басып тұрыңыз</string>
   <string name="morphe_music_lyrics_preview_line_active">Ағымдағы мәтін жолы</string>
   <string name="morphe_music_lyrics_preview_line_translation">Аударылған немесе қосымша жол</string>
   <string name="morphe_music_lyrics_preview_line_next">Келесі мәтін жолы</string>

@@ -939,7 +939,7 @@ public final class MusicGlassNavigationBar {
                         final int[] layout = GlassNavigationBarLayout.getButtonsLayout(layoutWidth,
                                 buttons.views.size(), buttons.contentWidth, buttons.minWidth,
                                 mergedEnabled ? 100 : widthPercent, buttonSpacing, MARGIN_HORIZONTAL,
-                                mergedEnabled || fullWidth);
+                                fullWidth);
                         final int shown = layout[0];
                         if (GlassNavigationBarLayout.fitButtons(buttons.views, shown, selected, hiddenButtons)) {
                             layoutChanged = true;
@@ -953,9 +953,11 @@ public final class MusicGlassNavigationBar {
                         // The buttons share the width between the padding of their parent, so the capsule
                         // is as wide as the buttons, and the indicator of the first and the last button
                         // has the same room from the ends of the capsule as from its top and bottom.
-                        final int horizontalPadding = mergedEnabled
+                        final int minHorizontalPadding = mergedEnabled
                                 ? (pivotBar.getWidth() - layoutWidth) / 2 + MARGIN_HORIZONTAL
-                                : Math.max(MARGIN_HORIZONTAL, (pivotBar.getWidth() - shown * layout[1]) / 2);
+                                : MARGIN_HORIZONTAL;
+                        final int horizontalPadding = Math.max(minHorizontalPadding,
+                                (pivotBar.getWidth() - shown * layout[1]) / 2);
                         if (tabs.getPaddingLeft() != horizontalPadding || tabs.getPaddingRight() != horizontalPadding) {
                             if (appTabsPadding[0] < 0 || tabs.getPaddingLeft() != horizontalPadding) {
                                 appTabsPadding[0] = tabs.getPaddingLeft();
@@ -988,8 +990,11 @@ public final class MusicGlassNavigationBar {
                         final int roomBelowBar = getRoomBelow(pivotBar);
                         final int paddingBottom = Math.max(0, neededRoom - roomBelowButtons - roomBelowBar);
 
-                        final int capsuleLeft = tabs.getLeft() + horizontalPadding;
-                        final int capsuleRight = tabs.getRight() - horizontalPadding;
+                        // In merged mode, keep the capsule width aligned with the miniplayer card even when
+                        // the buttons inside are spaced closer together.
+                        final int capsuleHorizontalPadding = mergedEnabled ? minHorizontalPadding : horizontalPadding;
+                        final int capsuleLeft = tabs.getLeft() + capsuleHorizontalPadding;
+                        final int capsuleRight = tabs.getRight() - capsuleHorizontalPadding;
                         capsuleHost.set(capsuleLeft, capsuleTop, capsuleRight, capsuleBottom);
                         mergedNavCapsuleInBar.set(capsuleLeft, capsuleTop, capsuleRight, capsuleBottom);
 

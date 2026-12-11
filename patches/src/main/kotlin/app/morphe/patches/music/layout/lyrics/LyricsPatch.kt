@@ -443,7 +443,7 @@ val lyricsPatch = patch(
                     val builderRegister = getInstruction(index).registersUsed.first()
                     addInstruction(
                         index + 1,
-                        "invoke-static/range { v$builderRegister .. v$builderRegister }, " +
+                        "invoke-static { v$builderRegister }, " +
                             "$DEVICE_LYRICS_TAB_CLASS->addTab(Ljava/lang/Object;)V"
                     )
                 }

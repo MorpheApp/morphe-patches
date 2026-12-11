@@ -128,7 +128,7 @@ val downloadsPatch = patch(
             addInstructions(
                 0,
                 """
-                    invoke-static/range { p1 .. p2 }, $EXTENSION_CLASS->replaceDownloadCommand(Lcom/google/protobuf/MessageLite;Ljava/util/Map;)[B
+                    invoke-static { p1, p2 }, $EXTENSION_CLASS->replaceDownloadCommand(Lcom/google/protobuf/MessageLite;Ljava/util/Map;)[B
                     move-result-object v0
                     if-eqz v0, :keep_command
                     array-length v1, v0
@@ -188,7 +188,7 @@ val downloadsPatch = patch(
             fingerprint.method.addInstructionsAtControlFlowLabel(
                 saveCall.index,
                 """
-                    invoke-static/range { v$offlineabilityRegister .. v$offlineabilityRegister }, $unlockMethod
+                    invoke-static { v$offlineabilityRegister }, $unlockMethod
                     move-result-object v$offlineabilityRegister
                 """
             )
@@ -282,7 +282,7 @@ val downloadsPatch = patch(
                     addInstructions(
                         moveResultIndex + 1,
                         """
-                            invoke-static/range { v$playerResponseModelRegister .. v$playerResponseModelRegister }, $helperMethod
+                            invoke-static { v$playerResponseModelRegister }, $helperMethod
                             move-result-object v$playerResponseModelRegister
                         """
                     )
@@ -298,7 +298,7 @@ val downloadsPatch = patch(
                 addInstructions(
                     0,
                     """
-                        invoke-static/range { p4 .. p4 }, $EXTENSION_CLASS->replaceDisabledOfflineState(Lcom/google/protobuf/MessageLite;)[B
+                        invoke-static { p4 }, $EXTENSION_CLASS->replaceDisabledOfflineState(Lcom/google/protobuf/MessageLite;)[B
                         move-result-object t0
                         if-eqz t0, :keep_offline_state
 
@@ -330,7 +330,7 @@ val downloadsPatch = patch(
             it.method.addInstructionsAtControlFlowLabel(
                 sizeMatch.index,
                 """
-                    invoke-static/range { v$listRegister .. v$listRegister }, $EXTENSION_CLASS->getDownloadQualityFormatTypes(Ljava/util/List;)Ljava/util/List;
+                    invoke-static { v$listRegister }, $EXTENSION_CLASS->getDownloadQualityFormatTypes(Ljava/util/List;)Ljava/util/List;
                     move-result-object v$listRegister
                 """
             )
@@ -360,13 +360,13 @@ val downloadsPatch = patch(
                         move-object/from16 p6, p1
                         move/from16 p5, p3
                         move-object/from16 p4, v$videoStreamRegister
-                        invoke-static/range { p4 .. p7 }, $EXTENSION_CLASS->selectDownloadVideoStream(${EXTENSION_FORMAT_STREAM_INTERFACE}I${EXTENSION_STREAMING_DATA_INTERFACE}Z)${EXTENSION_FORMAT_STREAM_INTERFACE}
+                        invoke-static { p4, p5, p6, p7 }, $EXTENSION_CLASS->selectDownloadVideoStream(${EXTENSION_FORMAT_STREAM_INTERFACE}I${EXTENSION_STREAMING_DATA_INTERFACE}Z)${EXTENSION_FORMAT_STREAM_INTERFACE}
                         move-result-object v$videoStreamRegister
                         check-cast v$videoStreamRegister, $streamType
 
                         move-object/from16 p4, v$audioStreamRegister
                         move-object/from16 p5, v$videoStreamRegister
-                        invoke-static/range { p4 .. p6 }, $EXTENSION_CLASS->selectDownloadAudioStream(${EXTENSION_FORMAT_STREAM_INTERFACE}${EXTENSION_FORMAT_STREAM_INTERFACE}${EXTENSION_STREAMING_DATA_INTERFACE})${EXTENSION_FORMAT_STREAM_INTERFACE}
+                        invoke-static { p4, p5, p6 }, $EXTENSION_CLASS->selectDownloadAudioStream(${EXTENSION_FORMAT_STREAM_INTERFACE}${EXTENSION_FORMAT_STREAM_INTERFACE}${EXTENSION_STREAMING_DATA_INTERFACE})${EXTENSION_FORMAT_STREAM_INTERFACE}
                         move-result-object v$audioStreamRegister
                         check-cast v$audioStreamRegister, $streamType
                     """

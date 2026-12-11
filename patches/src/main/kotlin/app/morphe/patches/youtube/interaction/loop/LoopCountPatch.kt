@@ -103,7 +103,7 @@ val loopCountPatch = patch(
         // and skip the rest of the player status change, so the loop stops once the video played enough times.
         PlayerStatusFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->onPlayerStatus(Ljava/lang/Enum;)V"
+            "invoke-static { p1 }, $EXTENSION_CLASS->onPlayerStatus(Ljava/lang/Enum;)V"
         )
 
         // The repeat mode of the app, which is 2 if the app loops the current video.
@@ -118,7 +118,7 @@ val loopCountPatch = patch(
 
         // After the navigation hook, as the hook can replace the navigation methods.
         // Each navigator gives itself to the extension before the navigation hook of this patch runs.
-        val setNavigatorInstruction = "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->" +
+        val setNavigatorInstruction = "invoke-static { p0 }, $EXTENSION_CLASS->" +
                 "setNavigator($EXTENSION_NAVIGATOR_INTERFACE)V"
         val navigatorTypes = mutableSetOf<String>()
         NavigationMethodFingerprint.matchAll().forEach { match ->

@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Snap skrolovanje feeda</string>
   <string name="morphe_snap_feed_scroll_summary_on">Svaki brzi pomak klizi do vrha sljedeće ili prethodne objave. Spori pomaci skroluju kao obično</string>
   <string name="morphe_snap_feed_scroll_summary_off">Brzi pomaci slobodno skroluju feed</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Zaobljene kartice objava</string>
+  <string name="morphe_feed_cards_summary_on">Objave u feedu prikazuju se kao zaobljene kartice sa prostorom oko njih</string>
+  <string name="morphe_feed_cards_summary_off">Objave u feedu prikazuju se kao ravna lista sa razdvajajućim linijama</string>
+  <string name="morphe_feed_cards_ai_hint">Pretvorite objave u feedu u zasebne zaobljene kartice umjesto u ravnu listu sa razdvajajućim linijama</string>
+  <string name="morphe_feed_cards_corner_title">Zaobljenost uglova</string>
+  <string name="morphe_feed_cards_corner_summary">Koliko su uglovi kartice zaobljeni. 0 daje kvadratne kartice</string>
+  <string name="morphe_feed_cards_spacing_title">Razmak između kartica</string>
+  <string name="morphe_feed_cards_spacing_summary">Razmak oko svake kartice</string>
+  <string name="morphe_feed_cards_stacked_title">Slagane kartice</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Na početnim feedovima, nadolazeće objave se gomilaju iznad donje trake kao špil kartica sa blagim sjenkama</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Nadolazeće objave se skrolaju kao obična lista</string>
+  <string name="morphe_feed_cards_stack_count_title">Kartice u špilu</string>
+  <string name="morphe_feed_cards_stack_count_summary">Koliko se nadolazećih objava gomila iznad donje trake</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Zatamnjenje špila</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Koliko kartice u špilu blijede u pozadinu. 0 ih isključuje</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Zamagljenje slagača</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Koliko kartica u slagaču je zamagljeno. 0 isključuje ovu opciju</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatari visokog kvaliteta</string>
   <string name="morphe_high_quality_avatars_summary">Prikazuje korisničke avatare u punoj rezoluciji</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Regularni izraz</string>
   <string name="morphe_keyword_filters_empty">Nema filtera ključnih riječi</string>
   <string name="morphe_keyword_filters_invalid">Neispravan regularni izraz: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Filteri za subredditove</string>
+  <string name="morphe_subreddit_filters_summary">Sakrij objave iz feeda sa subredditova čije ime odgovara regularnom izrazu. Podudaranje ignoriše velika i mala slova. Objave nisu skrivene unutar samog subreddita</string>
+  <string name="morphe_subreddit_filters_hint">Regularni izraz</string>
+  <string name="morphe_subreddit_filters_empty">Nema filtera za subredditove</string>
+  <string name="morphe_subreddit_filters_invalid">Nevalidan regularni izraz: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Maksimalna visina medija u feed-u</string>
   <string name="morphe_feed_media_max_height_summary">Maksimalna visina slika, videa i galerija u feed-u, kao množilac njihove širine. Viši mediji će biti isječeni. 1.33 je Redditov standard</string>

@@ -144,7 +144,6 @@ Second \"item\" text"</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">يعطّل إيماءة النقر المزدوج بإصبعين التي تتخطى الفصول، والتي قد يتم تشغيلها عن طريق الخطأ بإصبع واحد</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">تنزيل الفيديوهات، البودكاست، أو الأغاني باستخدام تطبيقات تنزيل خارجية</string>
   <string name="morphe_download_force_4k_summary">يتيح تنزيلات بدقة 1440p و4K حتى لو قرر YouTube أن هذا الجهاز لا يمكنه تشغيلها</string>
   <string name="morphe_download_audio_language_title">لغة الصوت المفضلة للتنزيل</string>
   <string name="morphe_download_audio_language_summary">يتم حفظ المقطع الافتراضي للفيديوهات التي لا تحتوي على مقطع صوتي بهذه اللغة</string>
@@ -152,6 +151,13 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_entry_default">مقطع الصوت الافتراضي</string>
   <string name="morphe_download_quality_about_title">دقّة 1080p غير متوفرة</string>
   <string name="morphe_download_quality_about_summary">إذا كانت التنزيلات داخل التطبيق لا توفر دقّة 1080p، فقم بتفعيل \'تمويه أبعاد الجهاز\' في الإعدادات المتقدمة</string>
+  <string name="morphe_export_video_download_load_failed">تعذر تحميل تنسيقات الفيديو</string>
+  <string name="morphe_export_video_download_in_progress">الفيديو قيد التنزيل بالفعل</string>
+  <string name="morphe_export_video_download_started">جارٍ تنزيل الفيديو</string>
+  <string name="morphe_export_video_download_playlist_unsupported">لا يمكن تصدير قوائم التشغيل إلى المستندات. قم بتنزيل كل فيديو على حدة بدلًا من ذلك</string>
+  <string name="morphe_export_video_download_progress">جارٍ تنزيل الفيديو: %s%%</string>
+  <string name="morphe_export_video_download_canceled">تم إلغاء التنزيل</string>
+  <string name="morphe_export_video_download_failed">تعذر تنزيل الفيديو</string>
   <string name="morphe_export_download_failed">تعذر تصدير الفيديو</string>
   <string name="morphe_export_download_folder_title">تصدير الفيديوهات المحفوظة</string>
   <string name="morphe_export_download_folder_summary">"قم بتصدير الفيديوهات المحفوظة داخل التطبيق إلى وحدة تخزين جهازك باستخدام التنزيلات داخل التطبيق بالقائمة المنبثقة. انقر هنا لتغيير مجلد التصدير
@@ -472,6 +478,10 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">تعطيل التحكّم بدقة بالتمرير</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">يعطّل وضع التنقل بدقّة الذي يتم تنشيطه عند سحب شريط التقدم لأعلى</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">مرر عبر الصور المصغرة للمعاينة</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">اضغط لفترة وجيزة على الصورة المصغرة لفيديو في الخلاصة واسحب جانبياً لمعاينة الفيديو وفتحه في الوقت المحدد. اسحب لأعلى أو لأسفل خارج الصورة المصغرة للإلغاء</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">اترك للإلغاء</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">تفعيل التمرير للتقديم أو الترجيع</string>
   <string name="morphe_slide_to_seek_summary">الضغط مع الاستمرار على الفيديو للتمرير للتنقل بدلًا من التشغيل بسرعة 2x</string>
@@ -1035,6 +1045,8 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_titles_search_title">نتائج البحث</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">علامة تبويب الاشتراكات</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">إظهار الصور المصغرة غير المموهة</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">يقوم أيضًا باستبدال الصور المصغرة التي يقوم YouTube بتمويهها كمحتوى حساس، بحيث لا تكون مموهة</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">عرض زر DeArrow</string>
   <string name="morphe_dearrow_vote_button_summary">يضيف زرًا إلى أعلى مشغل الفيديو للتصويت على عناوين وصور DeArrow المصغرة، أو لإرسال عناوين وصور جديدة</string>
@@ -1098,6 +1110,9 @@ Second \"item\" text"</string>
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">عرض عدد المشاهدات على الصور المصغرة</string>
   <string name="morphe_feed_view_count_summary">يتم عرض عدد مشاهدات فيديوهات الخلاصة في أسفل يسار الصورة المصغرة بدلًا من أسفل العنوان. بعض الفيديوهات، مثل تلك الموجودة في الرفوف، قد لا تعرض عدد المشاهدات</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">شارات الصور المصغرة الزجاجية</string>
+  <string name="morphe_feed_glass_badges_summary">يتم رسم الشارات الموجودة على الصور المصغرة لفيديوهات الموجز، مثل المدة وعدد المشاهدات وعدد تسجيلات الإعجاب وزر \"المشاهدة لاحقًا\"، كزجاج متجمد. يتطلب نظام Android 12 أو إصدارًا أحدث</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">لا يوجد شيء في قائمة المحتوى التالي</string>
   <string name="morphe_local_queue_empty_hint">استخدام خيار تشغيل الفيديو التالي في قائمة المحتوى التالي على أي فيديو</string>
@@ -1927,11 +1942,14 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_music">الموسيقى</string>
   <string name="morphe_change_start_page_entry_news">الأخبار</string>
   <string name="morphe_change_start_page_entry_notifications">الإشعارات</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">مركز أعضاء Premium</string>
+  <string name="morphe_change_start_page_entry_purchases">المشتريات</string>
   <string name="morphe_change_start_page_entry_shopping">التسوّق</string>
   <string name="morphe_change_start_page_entry_sports">رياضة</string>
   <string name="morphe_change_start_page_entry_trending">المحتوى الرائج</string>
   <string name="morphe_change_start_page_entry_virtual_reality">الواقع الافتراضي</string>
   <string name="morphe_change_start_page_entry_your_clips">فيديوهاتك</string>
+  <string name="morphe_change_start_page_entry_your_videos">فيديوهاتك</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">إصلاح شريط الحالة بحيث لا يغطي الشريط العلوي</string>
   <string name="morphe_fix_status_bar_layout_summary">يحافظ على تخطيط شريط الحالة بشكل متسق، بحيث لا يغطي الأشرطة العلوية ولا يترك مساحة فارغة فوق المشغل. قم بإيقاف تشغيل هذا إذا تعطل التطبيق أو ظهرت الأشرطة العلوية بشكل خاطئ</string>

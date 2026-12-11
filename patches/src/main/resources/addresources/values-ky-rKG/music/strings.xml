@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">Ар дайым ырдын версиясын ойнотуу</string>
   <string name="morphe_music_auto_song_version_summary">Кезектеги расмий музыкалык клиптерди тиешелүү ыр менен алмаштырат. Тиркеменин «Музыкалык клиптерди ойнотпоо» жөндөөсү күйгүзүлгөн болушу керек. Такык дал келбеген тректер өзгөрүлбөй калат</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Үчүнчү тараптын жүктөө колдонмолору менен музыкалык клиптерди, подкасттарды же ырларды жүктөп алуу</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">«Жүктөө» менюсу үчүн тышкы жүктөөчү колдонмосун колдонуу</string>
   <string name="morphe_external_downloader_menu_summary">Менюлардын «Жүктөө» опциясы анын ордуна сиздин тышкы жүктөөчү колдонмоңузду ачат</string>
@@ -144,6 +143,13 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_notification_channel">Жүктөөлөрдү экспорттоо</string>
   <string name="morphe_export_download_saved">Жүктөлгөн файл %s папкасына экспорттолду</string>
   <string name="morphe_export_download_failed">Жүктөлгөн файлды экспорттоого мүмкүн болгон жок</string>
+  <string name="morphe_export_video_download_load_failed">Жүктөө форматтарын жүктөө мүмкүн болгон жок</string>
+  <string name="morphe_export_video_download_in_progress">Жүктөө жүрүп жатат</string>
+  <string name="morphe_export_video_download_started">Жүктөлүүдө</string>
+  <string name="morphe_export_video_download_progress">Жүктөлүүдө: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Жүктөө токтотулду</string>
+  <string name="morphe_export_video_download_failed">Жүктөө мүмкүн болгон жок</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Альбомдорду жана плейлисттерди документтерге экспорттоого болбойт. Анын ордуна ар бир ырды өз-өзүнчө жүктөп алыңыз</string>
   <string name="morphe_export_download_all_flyout_title">Баарын түзүлүшкө экспорттоо</string>
   <string name="morphe_export_download_all_started">Бардык жүктөлгөн файлдар экспорттолуп жатат</string>
   <string name="morphe_export_download_all_title">Бардык жүктөөлөр</string>
@@ -390,8 +396,15 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">\'Ырдын авторлорун көрүү\' менюсун жашыруу</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">Чарты</string>
+  <string name="morphe_change_start_page_entry_device_files">Түзмөктүн файлдары</string>
+  <string name="morphe_change_start_page_entry_downloads">Жүктөрүүлөр</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Кийинчерээк угуу үчүн эпизоддор</string>
   <string name="morphe_change_start_page_entry_liked_music">Жактырылган музыка</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Маанайлар жана жанрлар</string>
+  <string name="morphe_change_start_page_entry_new_releases">Жаңы чыгуулар</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Жаңы чыгуулар (альбомдор)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">Жаңы чыгуулар (видеолор)</string>
+  <string name="morphe_change_start_page_entry_uploads">Жүктөөлөр</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Портрет багытын мажбурлоо</string>
   <string name="morphe_music_force_portrait_orientation_summary">Түзүлүш айландырылганда колдонмону портрет багытында кармайт</string>
@@ -614,7 +627,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">Айнек сыяктуу аракет баскычтары</string>
   <string name="morphe_music_glass_action_buttons_summary">Плеердин жактыруу жана бөлүшүү сыяктуу аракет баскычтарын айнек стилинде көрсөтөт, ошентип алар анимацияланган сүрөттөрдүн үстүндө окулуучу бойдон калат</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Плеердин фону катары кайталанган Canvas видеосун көрсөтөт. Spotify лирикасы сыяктуу эле, сиздин Spotify токениңизди колдонот.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;Плеердин сүрөтүнүн үстүнө анимацияланган альбом сүрөтүн көрсөтөт.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;Плеердин фону катары кайталанган видеосүрөттү көрсөтөт. Аккаунт талап кылынбайт, бирок Yandex Music бардык өлкөлөрдө жеткиликтүү эмес.&lt;br&gt;&lt;br&gt;&lt;b&gt;Артыкчылыктуу сүрөт&lt;/b&gt;&lt;br&gt;Эгер бирден көптөрү күйгүзүлгөн болсо, ырда ал болгон учурда артыкчылыктуу сүрөт колдонулат. Плеер видеону көрсөтүп жаткан учурда анимацияланган сүрөт көрсөтүлбөйт.&lt;br&gt;&lt;br&gt;&lt;b&gt;Айнек сыяктуу аракет баскычтары&lt;/b&gt;&lt;br&gt;Плеердин жактыруу жана бөлүшүү сыяктуу аракет баскычтарын айнек капсулалары катары тартат. Анимацияланган сүрөттөр менен же аларсыз иштейт.&lt;br&gt;&lt;br&gt;&lt;b&gt;Жоопкерчиликten баш тартуу&lt;/b&gt;&lt;br&gt;Spotify Canvas сиздин Spotify аккаунтуңуз менен расмий эмес Spotify API\'ни колдонот. Абайлап колдонуңуз.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">Толук экрандуу плеер</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Плеердин фону катары бардык анимацияланган сүрөттөрдү көрсөтөт жана 5 секунддан кийин же сүрөттү басканда плеердин башкаруу элементтерин жашырат</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">Толук экрандуу плеерде статусային тиректи жашыруу</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">Плеердин башкаруу элементтери жашырылган учурда статусային тиректи жашырат</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Плеердин фону катары кайталануучу Canvas видеосун көрсөтөт. Spotify тексти сыяктуу эле, сиздин Spotify токениңизди колдонот.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;Плеердин сүрөтүнүн үстүнөн альбомдун анимацияланган сүрөтүн көрсөтөт.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;Плеердин фону катары кайталануучу видео үзүндүсүн көрсөтөт. Аккаунт талап кылынбайт, бирок Yandex Music бардык өлкөлөрдө жеткиликтүү эмес.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferred artwork&lt;/b&gt;&lt;br&gt;Эгер бирден көптөрү күйгүзүлгөн болсо, ырда ал болгон учурда артыкчылыктуу сүрөт колдонулат. Плеер видео көрсөтүп жаткан учурда анимацияланган сүрөт көрсөтүлбөйт.&lt;br&gt;&lt;br&gt;&lt;b&gt;Full-screen player&lt;/b&gt;&lt;br&gt;Бардык булактардын анимацияланган сүрөттөрүн плеердин фону катары көрсөтөт. Плеердин башкаруу элементтери 5 секунддан кийин же сүрөттү басканда жашырылат, ал эми панельде ыр, түз эфирдеги текст жана прогресс көрсөтүлөт. Башкаруу элементтерин кайра көрсөтүү үчүн басыңыз же текстти ачуу үчүн текстти басыңыз.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glass action buttons&lt;/b&gt;&lt;br&gt;Плеердин «жактыруу» жана «бөлүшүү» сыяктуу аракет баскычтарын айнек капсулалар катары тартат. Анимацияланган сүрөт менен же онду да иштейт.&lt;br&gt;&lt;br&gt;&lt;b&gt;Disclaimer&lt;/b&gt;&lt;br&gt;Spotify Canvas сиздин Spotify аккаунтуңуз менен расмий эмес Spotify API\'ни колдонот. Абайлап колдонуңуз.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Бул түзмөктүн файлы үчүн ырдын сөздөрү жеткиликсиз.</string>
   <string name="morphe_music_lyrics_enabled_title">Үчүнчү тараптын тексттерин колдонуу</string>
@@ -935,11 +952,13 @@ Spotify аккаунтун ушундай жол менен колдонуу Spo
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Динамикалык фонду анимациялоо</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Ойнотулуп жатканда фонду кыймылдатыңыз, эгер YouTube Music микрофонго уруксат алган болсо, аны музыка менен пульсациялаңыз. Батареяны аз сарптоо үчүн тынч фонду колдонуп, аны өчүрүңүз</string>
   <string name="morphe_music_lyrics_panel_bg_title">Лириканын фону</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">Стандарттык фонду, динамикалык фонду, альбомдун мукабасын, бир түстү же сүрөттү жөндөңүз</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Негизги фонду, динамикалык фонду, альбомдун мукабасын, бир түстү, сүрөттү же анимацияланган чыгарманы жөндөңүз</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">Фондун стили</string>
   <string name="morphe_music_lyrics_panel_bg_default">Жөнөкөй (Тиркеменин фону)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">Динамикалык</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Анимацияланган чыгарма</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">Динамикалык фон же ыңгайлаштырылган катмарларсыз YouTube Music\'тин жөнөкөй стандарттык фонун колдонот</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Эгерде анимацияланган artwork күйгүзүлгөн болсо жана ырда ал болсо, ырдын анимацияланган artworkсүн ойнотот. Болбосо, динамикалык фонду колдонот</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Лириканын артына караңгы окууга ыңгайлаштыруучу катмар менен активдүү тректин альбомдун сүрөтүн колдонот</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Фондун түсү</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Ыңгайлаштырылган сүрөт</string>
@@ -969,6 +988,7 @@ Spotify аккаунтун ушундай жол менен колдонуу Spo
   <string name="morphe_music_lyrics_text_color_preset_7">Кара</string>
   <string name="morphe_music_lyrics_duet_palette">Дуэт түстөрүн түзөтүү</string>
   <string name="morphe_music_lyrics_duet_colors_title">Дуэт вокал түстөрү</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Пресет түстөрүн алмаштыруу үчүн агентти басыңыз. Өзүңүзгө ыңгайлуу түстү коюу үчүн узак басыңыз</string>
   <string name="morphe_music_lyrics_preview_line_active">Учурдагы ыр сабы</string>
   <string name="morphe_music_lyrics_preview_line_translation">Котормо же экинчи сап</string>
   <string name="morphe_music_lyrics_preview_line_next">Кийинки ыр сабы</string>

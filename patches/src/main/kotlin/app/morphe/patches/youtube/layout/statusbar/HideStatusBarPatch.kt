@@ -9,7 +9,6 @@ package app.morphe.patches.youtube.layout.statusbar
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
@@ -101,7 +100,7 @@ val hideStatusBarPatch = patch(
 
         YouTubeActivityOnCreateFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->initialize(Landroid/app/Activity;)V",
+            "invoke-static { p0 }, $EXTENSION_CLASS->initialize(Landroid/app/Activity;)V",
         )
 
         // The status bar background view keeps the height of the hidden status bar
@@ -128,7 +127,7 @@ val hideStatusBarPatch = patch(
                 addInstructions(
                     index + 1,
                     """
-                        invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->getPlayerStableInsets(Landroid/graphics/Rect;)Landroid/graphics/Rect;
+                        invoke-static { v$register }, $EXTENSION_CLASS->getPlayerStableInsets(Landroid/graphics/Rect;)Landroid/graphics/Rect;
                         move-result-object v$register
                     """
                 )
@@ -148,7 +147,7 @@ val hideStatusBarPatch = patch(
                 val subjectRegister = findFreeRegister(index + 1, ownerRegister)
                 val valueRegister = findFreeRegister(index + 1, ownerRegister, subjectRegister)
 
-                addInstructionsWithLabels(
+                addInstructions(
                     index + 1,
                     """
                         invoke-static { }, $EXTENSION_CLASS->notifySystemUiChanged()Z

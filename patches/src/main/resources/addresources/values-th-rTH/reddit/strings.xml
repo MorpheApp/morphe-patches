@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">การเลื่อนฟีดแบบ Snap</string>
   <string name="morphe_snap_feed_scroll_summary_on">การปัดแต่ละครั้งจะเลื่อนไปยังด้านบนของโพสต์ถัดไปหรือก่อนหน้า การลากช้าๆ จะเลื่อนตามปกติ</string>
   <string name="morphe_snap_feed_scroll_summary_off">การปัดจะเลื่อนฟีดได้อย่างอิสระ</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">โพสต์แบบการ์ดขอบมน</string>
+  <string name="morphe_feed_cards_summary_on">โพสต์ในฟีดจะแสดงเป็นการ์ดขอบมนพร้อมมีพื้นที่ว่างรอบๆ</string>
+  <string name="morphe_feed_cards_summary_off">โพสต์ในฟีดจะแสดงเป็นรายการแบบเรียบพร้อมเส้นคั่น</string>
+  <string name="morphe_feed_cards_ai_hint">เปลี่ยนโพสต์ในฟีดให้เป็นการ์ดขอบมนแยกจากกัน แทนที่จะเป็นรายการแบบเรียบพร้อมเส้นคั่น</string>
+  <string name="morphe_feed_cards_corner_title">ความมนของมุม</string>
+  <string name="morphe_feed_cards_corner_summary">ระดับความมนของมุมการ์ด โดย 0 จะเป็นการ์ดรูปทรงสี่เหลี่ยม</string>
+  <string name="morphe_feed_cards_spacing_title">ระยะห่างของการ์ด</string>
+  <string name="morphe_feed_cards_spacing_summary">ระยะห่างรอบแต่ละการ์ด</string>
+  <string name="morphe_feed_cards_stacked_title">การ์ดแบบซ้อน</string>
+  <string name="morphe_feed_cards_stacked_summary_on">ในฟีดหน้าแรก โพสต์ที่กำลังจะมาถึงจะกองทับกันอยู่เหนือแถบด้านล่างเป็นชุดการ์ดพร้อมเงาฟุ้ง</string>
+  <string name="morphe_feed_cards_stacked_summary_off">โพสต์ที่กำลังจะมาถึงจะเลื่อนเข้ามาเป็นรายการปกติ</string>
+  <string name="morphe_feed_cards_stack_count_title">จำนวนการ์ดในชุดซ้อน</string>
+  <string name="morphe_feed_cards_stack_count_summary">จำนวนโพสต์ที่กำลังจะมาถึงที่จะกองทับกันอยู่เหนือแถบด้านล่าง</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">การลดแสงของชุดซ้อน</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">ระดับที่การ์ดในชุดซ้อนจะจางลงไปในพื้นหลัง กำหนดเป็น 0 เพื่อปิดการใช้งาน</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">เบลอแบบ Stack</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">จำนวนการ์ดใน Stack ที่จะถูกทำให้เบลอ หากตั้งค่าเป็น 0 จะเป็นการปิดการใช้งาน</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">อวตารคุณภาพสูง</string>
   <string name="morphe_high_quality_avatars_summary">แสดงอวตารของผู้ใช้ด้วยความละเอียดเต็ม</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">นิพจน์ปกติ</string>
   <string name="morphe_keyword_filters_empty">ไม่มีตัวกรองคำสำคัญ</string>
   <string name="morphe_keyword_filters_invalid">นิพจน์เรกูลาร์ไม่ถูกต้อง: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">ตัวกรอง Subreddit</string>
+  <string name="morphe_subreddit_filters_summary">ซ่อนโพสต์ในฟีดจาก subreddit ที่มีชื่อตรงกับ regular expression โดยไม่คำนึงถึงตัวพิมพ์เล็กหรือตัวพิมพ์ใหญ่ ทั้งนี้โพสต์จะไม่ถูกซ่อนเมื่ออยู่ใน subreddit นั้นๆ</string>
+  <string name="morphe_subreddit_filters_hint">นิพจน์ปกติ</string>
+  <string name="morphe_subreddit_filters_empty">ไม่มีตัวกรอง subreddit</string>
+  <string name="morphe_subreddit_filters_invalid">Regular expression ไม่ถูกต้อง: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">ความสูงสูงสุดของสื่อในฟีด</string>
   <string name="morphe_feed_media_max_height_summary">ความสูงสูงสุดของรูปภาพ วิดีโอ และแกลเลอรีในฟีด โดยคิดเป็นเท่าของความกว้าง สื่อที่สูงเกินไปจะถูกครอบตัด 1.33 คือค่าเริ่มต้นของ Reddit</string>

@@ -10,6 +10,7 @@ package app.morphe.patches.reddit.layout.quickbuttons
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.reddit.layout.postbuttons.ActionBarActionToStringFingerprint
@@ -18,12 +19,15 @@ import app.morphe.patches.reddit.layout.postbuttons.PostFooterFingerprint
 import app.morphe.patches.reddit.misc.compose.composePatch
 import app.morphe.patches.reddit.misc.downloads.ShareActionDownloadMediaFingerprint
 import app.morphe.patches.reddit.misc.settings.settingsPatch
-import app.morphe.patches.reddit.misc.version.is_2026_45_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_42_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_44_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_47_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import java.util.logging.Logger
 
@@ -62,30 +66,31 @@ val quickButtonsPatch = patch(
     name = "Post quick buttons",
     description = "Adds options to choose the two buttons on the right of the bar below posts " +
         "(Repost, Share, Download, Copy link, Copy text, Award, Save, Follow post or Hide), or to hide them. " +
-        "This patch works with Reddit 2026.45.0 and newer."
+        "This patch works with Reddit 2026.40.0 and newer."
 ) {
     compatibleWith(COMPATIBILITY_REDDIT)
 
     dependsOn(settingsPatch, versionCheckPatch, composePatch)
 
     execute {
-        if (!is_2026_45_0_or_greater) {
+        if (!is_2026_40_0_or_greater) {
             return@execute Logger.getLogger(this::class.java.name).warning(
-                "'Post quick buttons' does not work with Reddit 2026.44.0 and earlier"
+                "'Post quick buttons' does not work with Reddit 2026.39.0 and earlier"
             )
         }
 
         addActionBarActionInterface()
         hookActionBar()
         hookActionBarIcons()
+        if (!is_2026_44_0_or_greater) hookShareSheetSelection()
         hookShareSheetLinkLoader()
-        hookShareSheetDownload()
+        if (is_2026_42_0_or_greater) hookShareSheetDownload() else hookShareSheetDownloadLegacy()
         hookShareSheetViewModel()
         hookFeedPostClick()
         hookFeedPostMenu()
         hookFeedPostMenuItems()
         hookPostDetail()
-        if (is_2026_47_0_or_greater) hookSavedPostState()
+        if (is_2026_47_0_or_greater) hookPostActionState()
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
     }
@@ -150,9 +155,9 @@ private fun hookActionBar() {
     PostFooterFingerprint.instructionMatches.last().getMethodCalled().addInstructions(
         0,
         """
-            invoke-static/range { p4 .. p5 }, $EXTENSION_CLASS->getFirstButton(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+            invoke-static { p4, p5 }, $EXTENSION_CLASS->getFirstButton(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
             move-result-object t0
-            invoke-static/range { p4 .. p5 }, $EXTENSION_CLASS->getSecondButton(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+            invoke-static { p4, p5 }, $EXTENSION_CLASS->getSecondButton(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
             move-result-object p5
             check-cast p5, $actionType
             check-cast t0, $actionType
@@ -205,7 +210,7 @@ private fun hookActionBarIcons() = ActionBarButtonFingerprint.let {
             invoke-virtual { p3, v0 }, $consumeMethod
             move-result-object v0
             sget-object v1, $ICON_STYLE_CLASS->Filled:$ICON_STYLE_CLASS
-            invoke-static { p0, p2, v0, v1 }, $EXTENSION_CLASS->useFilledIcon(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)Z
+            invoke-static { p0, v0, v1 }, $EXTENSION_CLASS->useFilledIcon(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Z
             move-result v0
             $iconBranches
             return-object p1
@@ -215,12 +220,10 @@ private fun hookActionBarIcons() = ActionBarButtonFingerprint.let {
     it.method.addInstructions(
         0,
         """
-            invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->getIconName(Ljava/lang/Object;)Ljava/lang/String;
+            invoke-static { p0 }, $EXTENSION_CLASS->getIconName(Ljava/lang/Object;)Ljava/lang/String;
             move-result-object t2
             if-eqz t2, :keep_icon
-            move-object/from16 t0, p0
-            move-object/from16 t1, t2
-            invoke-static/range { t0 .. t1 }, $EXTENSION_CLASS->updateSaveDescription(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+            invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->updateActionDescription(Ljava/lang/Object;)Ljava/lang/Object;
             move-result-object t0
             check-cast t0, $actionType
             move-object/from16 p0, t0
@@ -235,6 +238,22 @@ private fun hookActionBarIcons() = ActionBarButtonFingerprint.let {
             move/from16 p8, t0
             :keep_icon
             nop
+        """
+    )
+}
+
+/**
+ * Opens the share sheet that can run the chosen action, if the server flag selects the older one.
+ */
+private fun hookShareSheetSelection() = ShareSheetSelectionFingerprint.let {
+    val flagCheck = it.instructionMatches[1]
+    val register = flagCheck.getInstruction<OneRegisterInstruction>().registerA
+
+    it.method.addInstructionsAtControlFlowLabel(
+        flagCheck.index,
+        """
+            invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->useNewShareSheet(Z)Z
+            move-result v$register
         """
     )
 }
@@ -267,7 +286,7 @@ private fun hookShareSheetLinkLoader() = ShareSheetLoadLinkEndFingerprint.let {
 
     it.method.addInstruction(
         it.instructionMatches.last().index,
-        "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->" +
+        "invoke-static { p0 }, $EXTENSION_CLASS->" +
             "onShareSheetLinkLoaded($EXTENSION_LINK_LOADER_INTERFACE)V"
     )
 }
@@ -291,6 +310,34 @@ private fun hookShareSheetDownload() = ShareActionDownloadMediaFingerprint.let {
                 const/4 v1, 0x0
                 invoke-direct { v0, p0, $nullArguments }, $constructor
                 return-object v0
+            """
+        )
+    }
+}
+
+/**
+ * Before 2026.42.0 the download is launched by the method that handles the share sheet actions,
+ * so the Download action is run. Its path does not use the share trigger or the continuation.
+ */
+private fun hookShareSheetDownloadLegacy() = ShareActionDownloadMediaLegacyFingerprint.let {
+    val handleAction = it.method
+    val downloadAction = ShareDownloadActionFingerprint.instructionMatches.first().fieldReference
+
+    it.classDef.apply {
+        addPatchInterface(
+            EXTENSION_SHARE_ACTION_HANDLER_INTERFACE,
+            "patch_newDownloadMedia",
+            downloadAction
+        )
+
+        addPatchInterface(
+            EXTENSION_SHARE_ACTION_HANDLER_INTERFACE,
+            "patch_launchMediaDownload",
+            """
+                check-cast p1, ${handleAction.parameterTypes[0]}
+                const/4 v0, 0x0
+                invoke-virtual { p0, p1, v0, v0 }, $handleAction
+                return-void
             """
         )
     }
@@ -336,7 +383,7 @@ private fun hookShareSheetViewModel() {
 
         it.method.addInstruction(
             it.instructionMatches.last().index,
-            "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->" +
+            "invoke-static { p0 }, $EXTENSION_CLASS->" +
                 "onShareSheetViewModel($EXTENSION_VIEW_MODEL_INTERFACE)V"
         )
     }

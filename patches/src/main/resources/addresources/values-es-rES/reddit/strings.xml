@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">Desplazamiento rápido del feed</string>
   <string name="morphe_snap_feed_scroll_summary_on">Cada deslizamiento rápido se desliza hasta la parte superior de la siguiente o anterior publicación. Los arrastres lentos se desplazan como de costumbre</string>
   <string name="morphe_snap_feed_scroll_summary_off">Los deslizamientos rápidos desplazan el feed libremente</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Tarjetas de publicaciones redondeadas</string>
+  <string name="morphe_feed_cards_summary_on">Las publicaciones del feed se muestran como tarjetas redondeadas con espacio alrededor</string>
+  <string name="morphe_feed_cards_summary_off">Las publicaciones del feed se muestran como una lista plana con líneas divisorias</string>
+  <string name="morphe_feed_cards_ai_hint">Convierte las publicaciones del feed en tarjetas redondeadas independientes en lugar de una lista plana con líneas divisorias</string>
+  <string name="morphe_feed_cards_corner_title">Redondeo de esquinas</string>
+  <string name="morphe_feed_cards_corner_summary">Qué tan redondeadas están las esquinas de la tarjeta. 0 genera tarjetas cuadradas</string>
+  <string name="morphe_feed_cards_spacing_title">Espaciado de tarjetas</string>
+  <string name="morphe_feed_cards_spacing_summary">Espacio alrededor de cada tarjeta</string>
+  <string name="morphe_feed_cards_stacked_title">Tarjetas apiladas</string>
+  <string name="morphe_feed_cards_stacked_summary_on">En los feeds de inicio, las próximas publicaciones se apilan sobre la barra inferior como un mazo de tarjetas con sombras suaves</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Las próximas publicaciones se desplazan como una lista normal</string>
+  <string name="morphe_feed_cards_stack_count_title">Tarjetas en la pila</string>
+  <string name="morphe_feed_cards_stack_count_summary">Cuántas publicaciones próximas se apilan sobre la barra inferior</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Atenuación de la pila</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Cuánto se desvanecen las tarjetas de la pila en el fondo. 0 lo desactiva</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Desenfoque de pila</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Cuántas tarjetas de la pila están desenfocadas. 0 lo desactiva</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatares de alta calidad</string>
   <string name="morphe_high_quality_avatars_summary">Muestra los avatares de los usuarios en resolución completa</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Expresión regular</string>
   <string name="morphe_keyword_filters_empty">No hay filtros de palabras clave</string>
   <string name="morphe_keyword_filters_invalid">Expresión regular no válida: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Filtros de subreddit</string>
+  <string name="morphe_subreddit_filters_summary">Oculta las publicaciones del feed de subreddits con un nombre que coincida con una expresión regular. La coincidencia ignora mayúsculas y minúsculas. Las publicaciones no se ocultan dentro del propio subreddit</string>
+  <string name="morphe_subreddit_filters_hint">Expresión regular</string>
+  <string name="morphe_subreddit_filters_empty">No hay filtros de subreddit</string>
+  <string name="morphe_subreddit_filters_invalid">Expresión regular no válida: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Altura máxima de medios del feed</string>
   <string name="morphe_feed_media_max_height_summary">Altura máxima de las imágenes, los vídeos y las galerías en el feed, como múltiplo de su anchura. Los medios más altos se recortarán. 1,33 es el valor predeterminado de Reddit</string>

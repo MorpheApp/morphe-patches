@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">フィードのスナップスクロール</string>
   <string name="morphe_snap_feed_scroll_summary_on">フリックするたびに、次の投稿または前の投稿の先頭までスムーズに移動します。ゆっくりドラッグすると、通常通りにスクロールします</string>
   <string name="morphe_snap_feed_scroll_summary_off">フリックでフィードを自由にスクロールします</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">角丸ポストカード</string>
+  <string name="morphe_feed_cards_summary_on">フィードの投稿が、周囲にスペースのある角丸カードとして表示されます</string>
+  <string name="morphe_feed_cards_summary_off">フィードの投稿が、区切り線のあるフラットなリストとして表示されます</string>
+  <string name="morphe_feed_cards_ai_hint">フィードの投稿を、区切り線のあるフラットなリストではなく、個別の角丸カードに変更します</string>
+  <string name="morphe_feed_cards_corner_title">コーナーの丸み</string>
+  <string name="morphe_feed_cards_corner_summary">カードのコーナーの丸み具合です。0に設定すると正方形のカードになります</string>
+  <string name="morphe_feed_cards_spacing_title">カードの間隔</string>
+  <string name="morphe_feed_cards_spacing_summary">各カードの周囲の間隔</string>
+  <string name="morphe_feed_cards_stacked_title">カードを重ねる</string>
+  <string name="morphe_feed_cards_stacked_summary_on">ホームフィードで、今後の投稿がソフトシャドウ付きのカードデッキのようにボトムバーの上に積み上がります</string>
+  <string name="morphe_feed_cards_stacked_summary_off">今後の投稿は通常のリストとしてスクロールされます</string>
+  <string name="morphe_feed_cards_stack_count_title">スタック内のカード数</string>
+  <string name="morphe_feed_cards_stack_count_summary">ボトムバーの上にいくつまで今後の投稿を積み上げるか</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">スタックの調光</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">スタック内のカードがどの程度背景に溶け込むか。0でオフになります</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">スタックのぼかし</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">スタック内のカードをどの程度ぼかすかを設定します。0にするとオフになります</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">高品質なアバター</string>
   <string name="morphe_high_quality_avatars_summary">ユーザーのアバターをフル解像度で表示します</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">正規表現</string>
   <string name="morphe_keyword_filters_empty">キーワード フィルタはありません</string>
   <string name="morphe_keyword_filters_invalid">無効な正規表現です: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit フィルタ</string>
+  <string name="morphe_subreddit_filters_summary">正規表現に一致する名前の Subreddit からのフィード投稿を非表示にします。一致判定は大文字と小文字を区別しません。Subreddit 内では投稿は非表示になりません</string>
+  <string name="morphe_subreddit_filters_hint">正規表現</string>
+  <string name="morphe_subreddit_filters_empty">Subreddit フィルタはありません</string>
+  <string name="morphe_subreddit_filters_invalid">無効な正規表現です: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">フィードメディアの最大高さ</string>
   <string name="morphe_feed_media_max_height_summary">フィード内の画像、動画、ギャラリーの最大の高さを、幅に対する倍数で指定します。これより高いメディアは切り抜かれます。1.33はRedditのデフォルトです</string>

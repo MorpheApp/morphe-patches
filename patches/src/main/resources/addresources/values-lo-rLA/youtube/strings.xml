@@ -144,7 +144,6 @@ Second \"item\" text"</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">ປິດການນຳໃຊ້ທ່າທາງການແຕະສອງຄັ້ງດ້ວຍສອງນິ້ວເພື່ອຂ້າມບົດ, ເຊິ່ງອາດຈະຖືກກະຕຸ້ນໂດຍບັງເອີນດ້ວຍນິ້ວດຽວ</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">ດາວໂຫຼດວິດີໂອ, ພອດແຄສ ຫຼື ເພງ ດ້ວຍແອັບດາວໂຫຼດຂອງບຸກຄົນທີສາມ</string>
   <string name="morphe_download_force_4k_summary">ສະເໜີການດາວໂຫຼດແບບ 1440p ແລະ 4K ເຖິງແມ່ນວ່າ YouTube ຈະຕັດສິນວ່າອຸປະກອນນີ້ບໍ່ສາມາດຫຼິ້ນໄດ້ກໍຕາມ</string>
   <string name="morphe_download_audio_language_title">ພາສາສຽງທີ່ມັກສຳລັບການດາວໂຫຼດ</string>
   <string name="morphe_download_audio_language_summary">ວິດີໂອທີ່ບໍ່ມີແທຣັກສຽງໃນພາສານີ້ ຈະບັນທຶກແທຣັກເລີ່ມຕົ້ນ</string>
@@ -152,6 +151,13 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_entry_default">ແທຣັກສຽງເລີ່ມຕົ້ນ</string>
   <string name="morphe_download_quality_about_title">ບໍ່ມີ 1080p</string>
   <string name="morphe_download_quality_about_summary">ຖ້າການດາວໂຫຼດໃນແອັບບໍ່ມີ 1080p, ໃຫ້ເປີດ \'ປອມແປງຂະໜາດອຸປະກອນ\' ໃນການຕັ້ງຄ່າຂັ້ນສູງ</string>
+  <string name="morphe_export_video_download_load_failed">ບໍ່ສາມາດໂຫລດຮູບແບບວິດີໂອໄດ້</string>
+  <string name="morphe_export_video_download_in_progress">ວິດີໂອກຳລັງຖືກດາວໂຫລດຢູ່</string>
+  <string name="morphe_export_video_download_started">ກຳລັງດາວໂຫລດວິດີໂອ</string>
+  <string name="morphe_export_video_download_playlist_unsupported">ບໍ່ສາມາດສົ່ງອອກລາຍການວິດີໂອໄປຍັງເອກະສານໄດ້. ກະລຸນາດາວໂຫລດແຕ່ລະວິດີໂອແທນ</string>
+  <string name="morphe_export_video_download_progress">ກຳລັງດາວໂຫລດວິດີໂອ: %s%%</string>
+  <string name="morphe_export_video_download_canceled">ຍົກເລີກການດາວໂຫລດແລ້ວ</string>
+  <string name="morphe_export_video_download_failed">ບໍ່ສາມາດດາວໂຫລດວິດີໂອໄດ້</string>
   <string name="morphe_export_download_failed">ບໍ່ສາມາດສົ່ງອອກວິດີໂອໄດ້</string>
   <string name="morphe_export_download_folder_title">ສົ່ງອອກວິດີໂອທີ່ບັນທຶກໄວ້</string>
   <string name="morphe_export_download_folder_summary">"ສົ່ງອອກວິດີໂອທີ່ບັນທຶກໄວ້ໃນແອັບໄປຍັງບ່ອນເກັບຂໍ້ມູນຂອງອຸປະກອນຂອງທ່ານ ໂດຍໃຊ້ເມນູ flyout ຂອງການດາວໂຫຼດໃນແອັບ. ແຕະທີ່ນີ້ເພື່ອປ່ຽນໂຟນເດີສົ່ງອອກ
@@ -470,6 +476,10 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">ປິດການນຳໃຊ້ທ່າທາງການຊອກຫາແບບລະອຽດ</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">ປິດໂໝດການຊອກຫາທີ່ຊັດເຈນ ເຊິ່ງຈະຖືກເປີດໃຊ້ເມື່ອດຶງແຖບຊອກຫາຂຶ້ນ</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">ເລື່ອນເບິ່ງຮູບຕົວຢ່າງເພື່ອເບິ່ງລ່ວງໜ້າ</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">ກົດຄ້າງໄວ້ບຶດໜຶ່ງຢູ່ຮູບຕົວຢ່າງຂອງວິດີໂອໃນ feed ແລະ ລາກໄປທາງຂ້າງເພື່ອເບິ່ງວິດີໂອລ່ວງໜ້າ ແລະ ເປີດໃນເວລາທີ່ເລືອກ. ເລື່ອນຂຶ້ນ ຫຼື ລົງ ຢູ່ນອກຮູບຕົວຢ່າງເພື່ອຍົກເລີກ</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">ປ່ອຍເພື່ອຍົກເລີກ</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">ເປີດໃຊ້ງານການເລື່ອນເພື່ອຊອກຫາ</string>
   <string name="morphe_slide_to_seek_summary">ກົດຄ້າງທີ່ວິດີໂອ ເພື່ອເລື່ອນ ແລະ ຊອກຫາຈຸດທີ່ຕ້ອງການ ແທນທີ່ຈະຫຼິ້ນດ້ວຍຄວາມໄວ 2 ເທົ່າ</string>
@@ -1033,6 +1043,8 @@ Second \"item\" text"</string>
   <string name="morphe_dearrow_titles_search_title">ຜົນການຄົ້ນຫາ</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">ແທັບການຕິດຕາມ</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">ສະແດງຮູບຕົວຢ່າງທີ່ບໍ່ເບີ</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">ຍັງປ່ຽນຮູບຕົວຢ່າງທີ່ YouTube ເບີໄວ້ເປັນເນື້ອຫາທີ່ອ່ອນໄຫວ ເພື່ອບໍ່ໃຫ້ພວກມັນຖືກເບີ</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">ສະແດງປຸ່ມ DeArrow</string>
   <string name="morphe_dearrow_vote_button_summary">ເພີ່ມປຸ່ມໄວ້ທາງເທິງຂອງເຄື່ອງຫຼິ້ນວິດີໂອ ເພື່ອລົງຄະແນນສຽງໃຫ້ກັບຫົວຂໍ້ ແລະ ຮູບຕົວຢ່າງຂອງ DeArrow, ຫຼື ສົ່ງອັນໃໝ່</string>
@@ -1096,6 +1108,9 @@ Second \"item\" text"</string>
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">ສະແດງຈໍານວນການເບິ່ງໃນຮູບຕົວຢ່າງ</string>
   <string name="morphe_feed_view_count_summary">ຈໍານວນການເບິ່ງຂອງວິດີໂອໃນ feed ຈະຖືກສະແດງຢູ່ມຸມລຸ່ມຊ້າຍຂອງຮູບຕົວຢ່າງ ແທນທີ່ຈະຢູ່ກ້ອງຊື່ເລື່ອງ. ບາງວິດີໂອ, ເຊັ່ນໃນ shelves, ອາດຈະບໍ່ສະແດງຈໍານວນການເບິ່ງ</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">ປ້າຍສັນຍະລັກຮູບຕົວຢ່າງແບບແກ້ວ</string>
+  <string name="morphe_feed_glass_badges_summary">ປ້າຍສັນຍະລັກໃນຮູບຕົວຢ່າງຂອງວິດີໂອໃນ feed ເຊັ່ນ: ໄລຍະເວລາ, ຈຳນວນການເບິ່ງ, ຈຳນວນການຖືກໃຈ ແລະ ປຸ່ມເບິ່ງພາຍຫຼັງ ຈະຖືກສະແດງເປັນແບບແກ້ວຝ້າ. ຮຽກຮ້ອງໃຫ້ໃຊ້ Android 12 ຂຶ້ນໄປ</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">ບໍ່ມີຫຍັງໃນຄິວ</string>
   <string name="morphe_local_queue_empty_hint">ໃຊ້ \'ຫຼິ້ນຕໍ່ໄປໃນຄິວ\' ໃນວິດີໂອໃດກໍໄດ້</string>
@@ -1925,11 +1940,14 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_music">ເພງ</string>
   <string name="morphe_change_start_page_entry_news">ຂ່າວ</string>
   <string name="morphe_change_start_page_entry_notifications">ການແຈ້ງເຕືອນ</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">ສູນສະມາຊິກ Premium</string>
+  <string name="morphe_change_start_page_entry_purchases">ລາຍການຊື້</string>
   <string name="morphe_change_start_page_entry_shopping">ຊື້ເຄື່ອງ</string>
   <string name="morphe_change_start_page_entry_sports">ກິລາ</string>
   <string name="morphe_change_start_page_entry_trending">ທີ່ກຳລັງຮິດ</string>
   <string name="morphe_change_start_page_entry_virtual_reality">ຄວາມເປັນຈິງສະເໝືອນ</string>
   <string name="morphe_change_start_page_entry_your_clips">ຄລິບຂອງທ່ານ</string>
+  <string name="morphe_change_start_page_entry_your_videos">ວິດີໂອຂອງທ່ານ</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">ແກ້ໄຂແຖບສະຖານະທີ່ປິດບັງແຖບດ້ານເທິງ</string>
   <string name="morphe_fix_status_bar_layout_summary">ຮັກສາຮູບແບບຂອງແຖບສະຖານະໃຫ້ຄົງທີ່ ເພື່ອບໍ່ໃຫ້ມັນປິດບັງແຖບດ້ານເທິງ ແລະ ບໍ່ໃຫ້ມີຊ່ອງວ່າງເປົ່າຢູ່ເໜືອເຄື່ອງຫຼິ້ນ. ປິດຟັງຊັນນີ້ ຫາກແອັບມີບັນຫາ ຫຼື ແຖບດ້ານເທິງສະແດງຜົນຜິດພາດ</string>

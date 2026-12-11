@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">常に曲バージョンを再生する</string>
   <string name="morphe_music_auto_song_version_summary">キュー内の公式ミュージックビデオを、一致する楽曲に置き換えます。アプリ設定の「ミュージックビデオを再生しない」がオンである必要があります。完全な一致がないトラックは変更されません</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">サードパーティ製のダウンロード アプリで、ミュージック ビデオ、ポッドキャスト、楽曲をダウンロードします</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">「ダウンロード」メニューで外部ダウンローダーを使用する</string>
   <string name="morphe_external_downloader_menu_summary">メニューの[ダウンロード]オプションは、代わりに外部ダウンローダーを開きます</string>
@@ -144,6 +143,13 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_notification_channel">ダウンロードのエクスポート</string>
   <string name="morphe_export_download_saved">ダウンロードを %s にエクスポートしました</string>
   <string name="morphe_export_download_failed">ダウンロードをエクスポートできませんでした</string>
+  <string name="morphe_export_video_download_load_failed">ダウンロード形式を読み込めませんでした</string>
+  <string name="morphe_export_video_download_in_progress">すでにダウンロード中です</string>
+  <string name="morphe_export_video_download_started">ダウンロード中</string>
+  <string name="morphe_export_video_download_progress">ダウンロード中: %s%%</string>
+  <string name="morphe_export_video_download_canceled">ダウンロードがキャンセルされました</string>
+  <string name="morphe_export_video_download_failed">ダウンロードできませんでした</string>
+  <string name="morphe_export_video_download_playlist_unsupported">アルバムやプレイリストをドキュメントにエクスポートすることはできません。代わりに各曲を個別にダウンロードしてください</string>
   <string name="morphe_export_download_all_flyout_title">すべてデバイスに書き出す</string>
   <string name="morphe_export_download_all_started">すべてのダウンロードを書き出し中</string>
   <string name="morphe_export_download_all_title">すべてのダウンロード</string>
@@ -390,8 +396,15 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">「曲のクレジットを表示」を非表示</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">チャート</string>
+  <string name="morphe_change_start_page_entry_device_files">デバイスファイル</string>
+  <string name="morphe_change_start_page_entry_downloads">ダウンロード一覧</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">後で視聴するエピソード</string>
   <string name="morphe_change_start_page_entry_liked_music">高く評価した音楽</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">ムードとジャンル</string>
+  <string name="morphe_change_start_page_entry_new_releases">件の新規リリース</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">新リリース (アルバム)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">新リリース (ビデオ)</string>
+  <string name="morphe_change_start_page_entry_uploads">アップロード</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">縦向きを強制</string>
   <string name="morphe_music_force_portrait_orientation_summary">端末を回転させても、アプリを縦向きのままにします</string>
@@ -614,7 +627,11 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
   <string name="morphe_music_glass_action_buttons_title">グラス形式のアクションボタン</string>
   <string name="morphe_music_glass_action_buttons_summary">「いいね」や「共有」などのプレイヤーのアクションボタンをグラススタイルで表示し、アニメーション付きのアートワーク上でも読みやすくします</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;ループ再生されるCanvasビデオをプレイヤーの背景として表示します。Spotifyの歌詞と同様に、Spotifyトークンを使用します。&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music アートワーク&lt;/b&gt;&lt;br&gt;プレイヤーのアートワークの上にアニメーション付きのアルバムアートワークを表示します。&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music ビデオショット&lt;/b&gt;&lt;br&gt;ループ再生されるビデオショットをプレイヤーの背景として表示します。アカウントは不要ですが、Yandex Musicはすべての国で利用できるわけではありません。&lt;br&gt;&lt;br&gt;&lt;b&gt;優先アートワーク&lt;/b&gt;&lt;br&gt;複数が有効な場合、曲に設定されていれば優先アートワークが使用されます。プレイヤーがビデオを表示している間は、アニメーション付きアートワークは表示されません。&lt;br&gt;&lt;br&gt;&lt;b&gt;グラス形式のアクションボタン&lt;/b&gt;&lt;br&gt;「いいね」や「共有」などのプレイヤーのアクションボタンをグラスカプセルとして描画します。アニメーション付きアートワークの有無にかかわらず動作します。&lt;br&gt;&lt;br&gt;&lt;b&gt;免責事項&lt;/b&gt;&lt;br&gt;Spotify Canvasは、お客様のSpotifyアカウントを使用して非公式のSpotify APIを利用します。ご注意してご利用ください。</string>
+  <string name="morphe_music_fullscreen_animated_player_title">フルスクリーンプレーヤー</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">すべてのアニメーション付きアートワークをプレーヤーの背景として表示し、5秒後またはアートワークをタップしたときにプレーヤーのコントロールを非表示にします</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">フルスクリーンプレーヤーでステータスバーを非表示にする</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">プレーヤーのコントロールが非表示の間、ステータスバーを非表示にします</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;ループするCanvasビデオをプレイヤーの背景として表示します。Spotifyの歌詞と同様に、Spotifyトークンを使用します。&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music アートワーク&lt;/b&gt;&lt;br&gt;プレイヤーのアートワークの上に、アニメーション付きのアルバムアートワークを表示します。&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music ビデオショット&lt;/b&gt;&lt;br&gt;ループするビデオショットをプレイヤーの背景として表示します。アカウントは不要ですが、Yandex Musicはすべての国で利用できるわけではありません。&lt;br&gt;&lt;br&gt;&lt;b&gt;優先アートワーク&lt;/b&gt;&lt;br&gt;複数が有効な場合、曲にそれが設定されていれば優先アートワークが使用されます。プレイヤーがビデオを表示している間は、アニメーション付きアートワークは表示されません。&lt;br&gt;&lt;br&gt;&lt;b&gt;フルスクリーンプレイヤー&lt;/b&gt;&lt;br&gt;すべてのソースのアニメーション付きアートワークをプレイヤーの背景として表示します。プレイヤーのコントロールは5秒後、またはアートワークをタップした後に非表示になり、曲名、ライブ歌詞、進行状況を示すバーが表示されます。タップしてコントロールを再表示するか、歌詞をタップして歌詞を開いてください。&lt;br&gt;&lt;br&gt;&lt;b&gt;ガラスのアクションボタン&lt;/b&gt;&lt;br&gt;「いいね」や「共有」などのプレイヤーのアクションボタンをガラスのカプセルとして描画します。アニメーション付きアートワークの有無に関わらず動作します。&lt;br&gt;&lt;br&gt;&lt;b&gt;免責事項&lt;/b&gt;&lt;br&gt;Spotify Canvasは、お客様のSpotifyアカウントを使用して非公式のSpotify APIを利用します。ご注意の上でご利用ください。</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">このデバイスファイルでは歌詞を利用できません。</string>
   <string name="morphe_music_lyrics_enabled_title">外部サービスの歌詞を使用</string>
@@ -935,11 +952,13 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_dynamic_background_animated_title">ダイナミック背景をアニメーション化</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">再生中に背景を移動させ、YouTube Musicにマイク権限がある場合は音楽に合わせてパルスさせます。バッテリー消費を抑えたい場合は、オフにして静止画背景にします</string>
   <string name="morphe_music_lyrics_panel_bg_title">歌詞の背景</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">デフォルトの背景、ダイナミック背景、アルバムカバー、単色、または写真を設定します</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">デフォルトの背景、ダイナミック背景、アルバムカバー、単色、写真、またはアニメーション artwork を設定します</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">背景スタイル</string>
   <string name="morphe_music_lyrics_panel_bg_default">デフォルト (アプリの背景)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">ダイナミック</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">アニメーション artwork</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">ダイナミック背景やカスタムオーバーレイなしで、YouTube Musicのシンプルなデフォルト背景を使用します</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">「アニメーションアートワーク」がオンになっており、曲にアートワークがある場合は、そのアニメーションアートワークを再生します。そうでない場合は、ダイナミック背景を使用します</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">歌詞の背後に暗い可読性オーバーレイを配置し、アクティブなトラックのアルバムアートを使用します</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">背景色</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">カスタム写真</string>
@@ -969,6 +988,7 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_text_color_preset_7">ブラック</string>
   <string name="morphe_music_lyrics_duet_palette">デュエット色の編集</string>
   <string name="morphe_music_lyrics_duet_colors_title">デュエットボーカルの色</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">エージェントをタップしてプリセット色を切り替えます。長押しするとカスタム色を設定できます</string>
   <string name="morphe_music_lyrics_preview_line_active">現在の歌詞行</string>
   <string name="morphe_music_lyrics_preview_line_translation">翻訳またはセカンダリライン</string>
   <string name="morphe_music_lyrics_preview_line_next">次の歌詞行</string>

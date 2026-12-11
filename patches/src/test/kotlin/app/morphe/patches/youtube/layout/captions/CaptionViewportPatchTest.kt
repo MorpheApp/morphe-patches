@@ -73,6 +73,32 @@ class CaptionViewportPatchTest {
                     assertEquals(alternateBodies.first(), alternateBodies.last())
                     assertEquals(1, alternateCalls.count { it.name == "prepareMultiRow" })
                     assertEquals(1, alternateCalls.count { it.name == "restoreMultiRowAfterMismatch" })
+                    // The initial style and Android's live style-change callback both enter this adapter.
+                    val baseStyle = "${extension}CaptionBaseStyle;"
+                    val baseAdapters = Fingerprint(filters = listOf(methodCall(
+                        name = "foregroundColor", definingClass = baseStyle,
+                    ))).matchAllOrNull().orEmpty().filterNot { it.classDef.type.startsWith(extension) }
+                    assertTrue(baseAdapters.isNotEmpty(), "Native style adapter must use Morphe defaults")
+                    for (adapter in baseAdapters) {
+                        assertEquals("<init>", adapter.method.name)
+                        val references = adapter.method.implementation!!.instructions.mapNotNull {
+                            (it as? ReferenceInstruction)?.reference
+                        }
+                        val defaults = references.filterIsInstance<MethodReference>()
+                            .filter { it.definingClass == baseStyle }.map { it.name }.toSet()
+                        assertTrue(defaults.containsAll(setOf("foregroundColor", "backgroundColor", "windowColor",
+                            "edgeColor", "edgeType")))
+                        assertTrue(references.none {
+                            it.toString().startsWith("Landroid/view/accessibility/CaptioningManager\$CaptionStyle;->")
+                        }, "The native style adapter must not read Android appearance fields")
+                    }
+                    for (name in listOf("typeface", "fontScale")) {
+                        val readers = Fingerprint(filters = listOf(methodCall(name = name, definingClass = baseStyle)))
+                            .matchAllOrNull().orEmpty().filterNot { it.classDef.type.startsWith(extension) }
+                        assertTrue(readers.isNotEmpty(), "Missing independent caption default: $name")
+                        if (name == "fontScale") assertTrue(readers.any { it.method.name == "onFontScaleChanged" },
+                            "System font-scale changes must not restore Android appearance")
+                    }
                     val widthHooks = Fingerprint(filters = listOf(methodCall(
                         name = "desiredWidth", definingClass = "${extension}NativeCaptionDirection;",
                     ))).matchAllOrNull().orEmpty().filterNot { it.classDef.type.startsWith(extension) }

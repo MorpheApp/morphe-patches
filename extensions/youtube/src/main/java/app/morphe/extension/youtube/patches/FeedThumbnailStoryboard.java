@@ -264,12 +264,13 @@ final class FeedThumbnailStoryboard {
         return MoveDecision.DISARM_PASS_THROUGH;
     }
 
-    static float computeScrubFraction(float x, float trackLeft, float trackRight, boolean rtl) {
+    static float computeScrubFraction(float x, float trackLeft, float trackRight) {
         final float span = trackRight - trackLeft;
         if (span <= 0f) {
             return 0f;
         }
-        final float raw = rtl ? (trackRight - x) / span : (x - trackLeft) / span;
+        // Video seekbars always run left to right even in RTL interfaces.
+        final float raw = (x - trackLeft) / span;
         return Math.max(0f, Math.min(1f, raw));
     }
 

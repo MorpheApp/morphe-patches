@@ -66,6 +66,24 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_title">التمرير السريع في الخلاصة</string>
   <string name="morphe_snap_feed_scroll_summary_on">تؤدي كل نقرة سريعة إلى الانتقال إلى أعلى المنشور التالي أو السابق. أما السحب البطيء فيقوم بالتمرير كالمعتاد</string>
   <string name="morphe_snap_feed_scroll_summary_off">تؤدي النقرات السريعة إلى تمرير الخلاصة بحرية</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">بطاقات منشورات مستديرة</string>
+  <string name="morphe_feed_cards_summary_on">تظهر منشورات الخلاصات كبطاقات مستديرة مع وجود مساحات حولها</string>
+  <string name="morphe_feed_cards_summary_off">تظهر منشورات الخلاصات كقائمة مسطحة مع خطوط فاصلة</string>
+  <string name="morphe_feed_cards_ai_hint">تحويل منشورات الخلاصات إلى بطاقات مستديرة منفصلة بدلاً من قائمة مسطحة مع خطوط فاصلة</string>
+  <string name="morphe_feed_cards_corner_title">تقوس زاوية الأركان</string>
+  <string name="morphe_feed_cards_corner_summary">مدى استدارة زوايا البطاقة. القيمة 0 تعطي بطاقات مربعة</string>
+  <string name="morphe_feed_cards_spacing_title">تباعد البطاقات</string>
+  <string name="morphe_feed_cards_spacing_summary">المساحة حول كل بطاقة</string>
+  <string name="morphe_feed_cards_stacked_title">بطاقات مكدسة</string>
+  <string name="morphe_feed_cards_stacked_summary_on">في خلاصة الصفحة الرئيسية، تتراكم المنشورات القادمة فوق الشريط السفلي كمجموعة من البطاقات ذات ظلال ناعمة</string>
+  <string name="morphe_feed_cards_stacked_summary_off">تظهر المنشورات القادمة بالتمرير كقائمة عادية</string>
+  <string name="morphe_feed_cards_stack_count_title">البطاقات في المكدس</string>
+  <string name="morphe_feed_cards_stack_count_summary">عدد المنشورات القادمة التي تتراكم فوق الشريط السفلي</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">تعتيم المكدس</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">مدى تلاشي البطاقات في المكدس في الخلفية. القيمة 0 تؤدي إلى إيقاف هذه الميزة</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">تغبيش المكدس</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">مدى تغبيش البطاقات في المكدس. القيمة 0 تقوم بإيقاف هذه الميزة</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">صور رمزية عالية الجودة</string>
   <string name="morphe_high_quality_avatars_summary">عرض الصور الرمزية للمستخدمين بدقة كاملة</string>
@@ -256,6 +274,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">تعبير نمطي</string>
   <string name="morphe_keyword_filters_empty">لا توجد عوامل تصفية للكلمات المفتاحية</string>
   <string name="morphe_keyword_filters_invalid">تعبير نمطي غير صالح: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">فلاتر Subreddit</string>
+  <string name="morphe_subreddit_filters_summary">إخفاء منشورات الخلاصات من subreddits التي يتطابق اسمها مع تعبير نمطي. يتم تجاهل حالة الأحرف عند المطابقة. لا يتم إخفاء المنشورات داخل subreddit نفسه</string>
+  <string name="morphe_subreddit_filters_hint">التعبير النمطي</string>
+  <string name="morphe_subreddit_filters_empty">لا توجد فلاتر Subreddit</string>
+  <string name="morphe_subreddit_filters_invalid">تعبير نمطي غير صالح: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">أقصى ارتفاع لوسائط الخلاصة</string>
   <string name="morphe_feed_media_max_height_summary">الحد الأقصى لارتفاع الصور والفيديوهات والمعارض في الخلاصة، كمضاعف لعرضها. يتم اقتصاص الوسائط الأطول. 1.33 هو الإعداد الافتراضي في Reddit</string>
