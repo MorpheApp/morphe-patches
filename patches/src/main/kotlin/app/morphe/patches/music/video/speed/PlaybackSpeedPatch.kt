@@ -11,6 +11,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.music.interaction.downloads.MusicMenuBottomSheetItemsFingerprint
@@ -90,7 +91,7 @@ val playbackSpeedPatch = patch(
                 else -> error("Unexpected player menu iterator: $call")
             }
             val method = match.method
-            val firstParameter = method.implementation!!.registerCount - method.parameterTypes.size - 1
+            val firstParameter = method.p0Register
             val register = if (listRegister >= firstParameter) "p${listRegister - firstParameter}" else "v$listRegister"
             method.addInstructionsAtControlFlowLabel(
                 iterator.index,
