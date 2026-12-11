@@ -62,6 +62,8 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActi
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarOverflow;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarViewModel;
+import app.morphe.extension.youtube.innertube.NextRequestOuterClass.ContinuationToken;
+import app.morphe.extension.youtube.innertube.NextRequestOuterClass.NextRequest;
 import app.morphe.extension.youtube.patches.LoadVideoPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
@@ -100,12 +102,12 @@ public final class GhostPlayPatch {
     private static final String HEADER_COOKIE = "cookie";
     private static final String HEADER_VISITOR_ID = "x-goog-visitor-id";
 
-    // Protobuf wire constants for reading InnerTube request bodies and continuation tokens.
+    // Continuation token type of the comments section.
+    private static final int COMMENTS_CONTINUATION_TYPE = 6;
+
+    // Protobuf wire constants for reading videoId from InnerTube request bodies.
     private static final int VIDEO_ID_FIELD = 2;
     private static final int PLAYER_REQUEST_FIELD = 2;
-    private static final int NEXT_REQUEST_CONTINUATION_FIELD = 8;
-    private static final int CONTINUATION_TYPE_FIELD = 3;
-    private static final long COMMENTS_CONTINUATION_TYPE = 6L;
     private static final int WIRE_TYPE_VARINT = 0;
     private static final int WIRE_TYPE_64BIT = 1;
     private static final int WIRE_TYPE_LENGTH_DELIMITED = 2;
@@ -764,11 +766,9 @@ public final class GhostPlayPatch {
             return headers;
         }
 
-        // Comments panel loads, sorting, pagination, and replies use /next with a comments
-        // continuation token (type 6). Keep the account headers so commenting, replying, and
-        // liking comments work while playback and watch-page requests stay anonymous.
-        if (isNext && isCommentsContinuationRequest(body)) {
-            Logger.printDebug(() -> "Keeping account headers for comments continuation in Ghost mode");
+        // Comments loaded without the account cannot be written, replied to, or liked.
+        if (isNext && isCommentsRequest(body)) {
+            Logger.printDebug(() -> "Comments with the account in Ghost mode");
             return headers;
         }
 
@@ -1052,64 +1052,24 @@ public final class GhostPlayPatch {
     }
 
     /**
-     * Returns whether a /youtubei/v1/next request body carries a comments continuation token
-     * (comments panel open, pagination, sort reload, or reply thread).
+     * @return If a /next request body loads comments: the panel, more pages, sorting, or replies.
      */
-    static boolean isCommentsContinuationRequest(@Nullable byte[] body) {
+    static boolean isCommentsRequest(@Nullable byte[] body) {
         if (body == null || body.length == 0) {
             return false;
         }
         try {
-            byte[] message = decompressIfGzip(body);
-            byte[] tokenBytes = readLengthDelimitedField(message, NEXT_REQUEST_CONTINUATION_FIELD);
-            if (tokenBytes == null || tokenBytes.length == 0) {
+            String continuation = NextRequest.parseFrom(decompressIfGzip(body)).getContinuation();
+            if (continuation.isEmpty()) {
                 return false;
             }
-            return isCommentsContinuationToken(new String(tokenBytes, StandardCharsets.UTF_8));
-        } catch (IOException ex) {
-            Logger.printException(() -> "isCommentsContinuationRequest failure", ex);
+            // The padding of the token is URL encoded, and the decoder does not need it.
+            byte[] token = Base64.getUrlDecoder().decode(continuation.replace("%3D", ""));
+            return ContinuationToken.parseFrom(token).getType() == COMMENTS_CONTINUATION_TYPE;
+        } catch (IOException | IllegalArgumentException ex) {
+            Logger.printException(() -> "isCommentsRequest failure", ex);
             return false;
         }
-    }
-
-    /**
-     * Checks whether a WatchNext continuation token targets the comments section (field 3 == 6).
-     */
-    static boolean isCommentsContinuationToken(@Nullable String token) {
-        if (token == null || token.isEmpty()) {
-            return false;
-        }
-        String decodedPercent = decodePercentEscapes(token);
-        String urlSafe = decodedPercent.replace('+', '-').replace('/', '_');
-        byte[] tokenProto;
-        try {
-            tokenProto = Base64.getUrlDecoder().decode(urlSafe);
-        } catch (IllegalArgumentException ex) {
-            return false;
-        }
-        return readVarintField(tokenProto, CONTINUATION_TYPE_FIELD) == COMMENTS_CONTINUATION_TYPE;
-    }
-
-    private static String decodePercentEscapes(String value) {
-        if (value.indexOf('%') < 0) {
-            return value;
-        }
-        int len = value.length();
-        StringBuilder out = new StringBuilder(len);
-        for (int i = 0; i < len; i++) {
-            char c = value.charAt(i);
-            if (c == '%' && i + 2 < len) {
-                int hi = Character.digit(value.charAt(i + 1), 16);
-                int lo = Character.digit(value.charAt(i + 2), 16);
-                if (hi >= 0 && lo >= 0) {
-                    out.append((char) ((hi << 4) | lo));
-                    i += 2;
-                    continue;
-                }
-            }
-            out.append(c);
-        }
-        return out.toString();
     }
 
     private static byte[] decompressIfGzip(byte[] body) throws IOException {
@@ -1141,85 +1101,6 @@ public final class GhostPlayPatch {
             Logger.printException(() -> "readVideoIdFromBody failure", ex);
             return null;
         }
-    }
-
-    /**
-     * Reads a top-level varint field from a protobuf message, or returns -1 if absent or malformed.
-     */
-    private static long readVarintField(byte[] data, int targetFieldNumber) {
-        int pos = 0;
-        int len = data.length;
-        while (pos < len) {
-            long tag = 0;
-            int shift = 0;
-            boolean tagComplete = false;
-            while (pos < len) {
-                int b = data[pos++] & 0xFF;
-                tag |= (long) (b & 0x7F) << shift;
-                if ((b & 0x80) == 0) {
-                    tagComplete = true;
-                    break;
-                }
-                shift += 7;
-                if (shift > 63) return -1L;
-            }
-            if (!tagComplete) return -1L;
-            int fieldNumber = (int) (tag >>> 3);
-            int wireType = (int) (tag & 0x07);
-            if (fieldNumber <= 0) return -1L;
-
-            switch (wireType) {
-                case WIRE_TYPE_VARINT: {
-                    long value = 0;
-                    int vShift = 0;
-                    boolean valueComplete = false;
-                    while (pos < len) {
-                        int b = data[pos++] & 0xFF;
-                        value |= (long) (b & 0x7F) << vShift;
-                        if ((b & 0x80) == 0) {
-                            valueComplete = true;
-                            break;
-                        }
-                        vShift += 7;
-                        if (vShift > 63) return -1L;
-                    }
-                    if (!valueComplete) return -1L;
-                    if (fieldNumber == targetFieldNumber) {
-                        return value;
-                    }
-                    break;
-                }
-                case WIRE_TYPE_64BIT:
-                    if (pos > len - 8) return -1L;
-                    pos += 8;
-                    break;
-                case WIRE_TYPE_LENGTH_DELIMITED: {
-                    int size = 0;
-                    int sShift = 0;
-                    boolean sizeComplete = false;
-                    while (pos < len) {
-                        int b = data[pos++] & 0xFF;
-                        size |= (b & 0x7F) << sShift;
-                        if ((b & 0x80) == 0) {
-                            sizeComplete = true;
-                            break;
-                        }
-                        sShift += 7;
-                        if (sShift > 35) return -1L;
-                    }
-                    if (!sizeComplete || size < 0 || size > len - pos) return -1L;
-                    pos += size;
-                    break;
-                }
-                case WIRE_TYPE_32BIT:
-                    if (pos > len - 4) return -1L;
-                    pos += 4;
-                    break;
-                default:
-                    return -1L;
-            }
-        }
-        return -1L;
     }
 
     @Nullable

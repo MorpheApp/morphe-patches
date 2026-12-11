@@ -68,6 +68,10 @@ public class GhostPlayLogicTest {
         return percentEncodePadding ? encoded.replace("=", "%3D") : encoded;
     }
 
+    private static byte[] continuationBody(String token) throws Exception {
+        return lengthDelimitedField(8, token.getBytes(StandardCharsets.UTF_8));
+    }
+
     private static byte[] gzip(byte[] raw) throws Exception {
         ByteArrayOutputStream out = new ByteArrayOutputStream();
         try (GZIPOutputStream gz = new GZIPOutputStream(out)) {
@@ -212,14 +216,14 @@ public class GhostPlayLogicTest {
 
         // Related videos pagination /next (continuation type 0) stays anonymized.
         String relatedToken = watchNextContinuationToken("dQw4w9WgXcQ", 0, true);
-        byte[] relatedBody = lengthDelimitedField(8, relatedToken.getBytes(StandardCharsets.UTF_8));
+        byte[] relatedBody = continuationBody(relatedToken);
         Map<String, String> relatedResult = GhostPlayPatch.processRequestHeaders(
                 nextUrl, original, relatedBody, true, false, false, true, false);
         assertFalse(relatedResult.containsKey("Authorization"));
 
         // Watch-next reload /next (continuation type 1) stays anonymized.
         String reloadToken = watchNextContinuationToken("dQw4w9WgXcQ", 1, true);
-        byte[] reloadBody = lengthDelimitedField(8, reloadToken.getBytes(StandardCharsets.UTF_8));
+        byte[] reloadBody = continuationBody(reloadToken);
         Map<String, String> reloadResult = GhostPlayPatch.processRequestHeaders(
                 nextUrl, original, reloadBody, true, false, false, true, false);
         assertFalse(reloadResult.containsKey("Authorization"));
@@ -227,7 +231,7 @@ public class GhostPlayLogicTest {
         // Comments panel / pagination / sort / replies /next (continuation type 6) keeps auth headers,
         // both in session Ghost mode and during a pending per-video Ghost launch (raw and GZIP).
         String commentsTokenPercent = watchNextContinuationToken("dQw4w9WgXcQ", 6, true);
-        byte[] commentsBody = lengthDelimitedField(8, commentsTokenPercent.getBytes(StandardCharsets.UTF_8));
+        byte[] commentsBody = continuationBody(commentsTokenPercent);
         Map<String, String> commentsSessionResult = GhostPlayPatch.processRequestHeaders(
                 nextUrl, original, commentsBody, true, false, false, true, false);
         assertSame(original, commentsSessionResult);
@@ -237,14 +241,15 @@ public class GhostPlayLogicTest {
                 nextUrl, original, gzippedCommentsBody, false, false, false, false, true);
         assertSame(original, commentsPendingResult);
 
-        // Standard padding and unpadded URL-safe Base64 tokens are recognized too.
+        // Padded and unpadded tokens are recognized too.
         String commentsTokenPadded = watchNextContinuationToken("dQw4w9WgXcQ", 6, false);
-        assertTrue(GhostPlayPatch.isCommentsContinuationToken(commentsTokenPadded));
-        assertTrue(GhostPlayPatch.isCommentsContinuationToken(commentsTokenPadded.replace("=", "")));
-        assertFalse(GhostPlayPatch.isCommentsContinuationToken(relatedToken));
-        assertFalse(GhostPlayPatch.isCommentsContinuationToken("not-valid-base64!!!"));
-        assertFalse(GhostPlayPatch.isCommentsContinuationToken(""));
-        assertFalse(GhostPlayPatch.isCommentsContinuationToken(null));
+        assertTrue(GhostPlayPatch.isCommentsRequest(continuationBody(commentsTokenPadded)));
+        assertTrue(GhostPlayPatch.isCommentsRequest(continuationBody(commentsTokenPadded.replace("=", ""))));
+        assertFalse(GhostPlayPatch.isCommentsRequest(relatedBody));
+        assertFalse(GhostPlayPatch.isCommentsRequest(watchNextBody));
+        assertFalse(GhostPlayPatch.isCommentsRequest(continuationBody("not-valid-base64!!!")));
+        assertFalse(GhostPlayPatch.isCommentsRequest(new byte[0]));
+        assertFalse(GhostPlayPatch.isCommentsRequest(null));
 
         // Comment submission endpoints are never stripped.
         Map<String, String> createCommentResult = GhostPlayPatch.processRequestHeaders(
