@@ -182,6 +182,9 @@ public final class PageAmbientColors {
     private static final int PARENT_CONTAINER_ID = ResourceUtils.getIdentifier(ResourceType.ID, "parent_container");
     /** The floating filter chips bar over the tablet Subscriptions video list. */
     private static final int FILTER_CONTAINER_ID = ResourceUtils.getIdentifier(ResourceType.ID, "filter_container");
+    /** YouTube's own background behind a browse page, such as a channel's tinted background. */
+    private static final int PANE_FRAGMENT_BACKGROUND_CONTAINER_ID = ResourceUtils.getIdentifier(
+            ResourceType.ID, "pane_fragment_background_container");
     private static WeakReference<View> inlinePlayerContainerRef = new WeakReference<>(null);
 
     private static boolean hasId(View view, int id) {
@@ -198,6 +201,8 @@ public final class PageAmbientColors {
 
     /** Toolbars filled with the page color and the glow. */
     private static final Map<View, Boolean> opaqueViews = new WeakHashMap<>();
+    /** Browse background containers hidden while their page glows, restored when it stops. */
+    private static final Map<View, Boolean> hiddenPaneBackgrounds = new WeakHashMap<>();
 
     private static final Map<View, Boolean> scrimsChecked = new WeakHashMap<>();
 
@@ -635,6 +640,9 @@ public final class PageAmbientColors {
         for (View view : aroundViews.keySet()) {
             if (view != null) view.invalidate();
         }
+        for (PageLight light : lights.values()) {
+            light.invalidateStatusBarCover();
+        }
         invalidateThumbnailBlurs();
         View toolbar = NavigationBar.getToolbarLayout();
         if (toolbar == null) return;
@@ -1040,6 +1048,17 @@ public final class PageAmbientColors {
         /** Bounds of the inline preview player clipped out on the last draw, in root coordinates. */
         private final Rect drawnInlinePlayerClip = new Rect();
         private final Rect inlinePlayerClip = new Rect();
+        /** YouTube's own browse background container inside this page, if inflated. */
+        private WeakReference<View> paneBackgroundRef = new WeakReference<>(null);
+        /** The channel's pinned top toolbar, whose top marks the bottom of the status bar area. */
+        private WeakReference<View> topToolbarRef = new WeakReference<>(null);
+        /**
+         * Covers the status bar strip inside an edge-to-edge channel page above its pinned toolbar,
+         * so scrolled header content does not show behind the transparent status bar.
+         */
+        @Nullable
+        private StatusBarCover statusBarCover;
+        private boolean statusBarCoverAttached;
 
         PageLight(View root) {
             rootRef = new WeakReference<>(root);
@@ -1088,6 +1107,7 @@ public final class PageAmbientColors {
                 scrollSamplePending = false;
             }
             invalidateSelf();
+            invalidateStatusBarCover();
             root.invalidate();
         }
 
@@ -1098,8 +1118,10 @@ public final class PageAmbientColors {
             // The banner of a channel shown before is not where the banner of this one is.
             bannerTop = -1;
             avatarTop = -1;
+            topToolbarRef = new WeakReference<>(null);
             View root = rootRef.get();
             if (root == null) return;
+            if (page != Page.CHANNEL) removeStatusBarCover(root);
             if (root.getBackground() != this) {
                 root.setBackground(this);
             }
@@ -1170,6 +1192,12 @@ public final class PageAmbientColors {
                 if (root == null || !isLit() || !isCurrent() || !root.isShown()) return;
                 updateStatusBar(true);
                 rewrapAroundViews(root);
+                View paneBackground = paneBackgroundRef.get();
+                if (paneBackground != null && paneBackground.getVisibility() == View.VISIBLE
+                        && isInside(paneBackground, root)) {
+                    hidePaneBackground(paneBackground);
+                }
+                updateStatusBarCover(root);
                 // When the app starts, the toolbar can be made after the page.
                 View toolbar = NavigationBar.getToolbarLayout();
                 if (toolbar != null && !(toolbar.getBackground() instanceof Overlay)) invalidateToolbar();
@@ -1244,6 +1272,7 @@ public final class PageAmbientColors {
                 if (root == null || !isLit() || !root.isShown()) return;
                 checkThumbnailBlurs(root);
                 clearPageBackgrounds(root, root, root.getWidth() / 2, ThemeUtils.getAppBackgroundColor(), 0);
+                updateStatusBarCover(root);
                 if (isCurrent()) glowAroundPage(root);
             } catch (Exception ex) {
                 Logger.printException(() -> "clearPageBackgrounds failure", ex);
@@ -1252,6 +1281,10 @@ public final class PageAmbientColors {
 
         private void clearPageBackgrounds(View view, View root, int minWidth, int pageColor, int depth) {
             if (depth > MAX_PAGE_DEPTH) return;
+            if (view != root && hasId(view, PANE_FRAGMENT_BACKGROUND_CONTAINER_ID)) {
+                hidePaneBackground(view);
+                return;
+            }
             final boolean overlay = isOverlay(view);
             if (view != root && overlay) {
                 // Also while hidden, as it is shown when the page starts to scroll.
@@ -1262,8 +1295,9 @@ public final class PageAmbientColors {
                 minWidth = Math.min(minWidth, view.getWidth() / 2);
             }
             if (view instanceof ViewGroup && depth <= MAX_SCRIM_DEPTH) hideStatusBarScrims(view);
-            if (view != root && ((page == Page.CHANNEL && isTopToolbar(view, root, minWidth))
-                    || (hasId(view, FILTER_CONTAINER_ID) && view.getWidth() >= minWidth))) {
+            final boolean channelToolbar = view != root && page == Page.CHANNEL && isTopToolbar(view, root, minWidth);
+            if (channelToolbar || (view != root && hasId(view, FILTER_CONTAINER_ID) && view.getWidth() >= minWidth)) {
+                if (channelToolbar) topToolbarRef = new WeakReference<>(view);
                 makeOpaqueToolbar(view);
             } else if (view != root && !overlay) {
                 if (isIndicator(view)) {
@@ -1366,9 +1400,76 @@ public final class PageAmbientColors {
             return null;
         }
 
+        private void hidePaneBackground(View view) {
+            paneBackgroundRef = new WeakReference<>(view);
+            if (view.getVisibility() == View.VISIBLE) {
+                view.setVisibility(View.INVISIBLE);
+                hiddenPaneBackgrounds.put(view, Boolean.TRUE);
+            }
+        }
+
+        private void restorePaneBackgrounds(View root) {
+            paneBackgroundRef = new WeakReference<>(null);
+            for (View view : new ArrayList<>(hiddenPaneBackgrounds.keySet())) {
+                if (view != null && isInside(view, root)) {
+                    hiddenPaneBackgrounds.remove(view);
+                    if (view.getVisibility() == View.INVISIBLE) {
+                        view.setVisibility(View.VISIBLE);
+                    }
+                }
+            }
+        }
+
+        private void updateStatusBarCover(View root) {
+            int coverHeight = 0;
+            if (page == Page.CHANNEL && isLit()) {
+                View toolbar = topToolbarRef.get();
+                if (toolbar != null && toolbar.isShown() && isInside(toolbar, root)) {
+                    root.getLocationInWindow(location);
+                    final int rootTop = location[1];
+                    toolbar.getLocationInWindow(location);
+                    final int toolbarTop = location[1];
+                    if (toolbarTop > rootTop && toolbarTop < root.getRootView().getHeight() / 4) {
+                        coverHeight = toolbarTop - rootTop;
+                    }
+                }
+            }
+            final int width = coverHeight > 0 ? root.getWidth() : 0;
+            if (coverHeight > 0 && width > 0) {
+                if (statusBarCover == null) {
+                    statusBarCover = new StatusBarCover();
+                }
+                if (!statusBarCoverAttached) {
+                    root.getOverlay().add(statusBarCover);
+                    statusBarCoverAttached = true;
+                }
+                Rect bounds = statusBarCover.getBounds();
+                if (bounds.left != 0 || bounds.top != 0 || bounds.right != width || bounds.bottom != coverHeight) {
+                    statusBarCover.setBounds(0, 0, width, coverHeight);
+                }
+            } else {
+                removeStatusBarCover(root);
+            }
+        }
+
+        private void removeStatusBarCover(View root) {
+            if (statusBarCoverAttached && statusBarCover != null) {
+                root.getOverlay().remove(statusBarCover);
+                statusBarCoverAttached = false;
+            }
+        }
+
+        void invalidateStatusBarCover() {
+            if (statusBarCoverAttached && statusBarCover != null) {
+                statusBarCover.invalidateSelf();
+            }
+        }
+
         private void restoreBackgrounds() {
             View root = rootRef.get();
             if (root == null) return;
+            removeStatusBarCover(root);
+            restorePaneBackgrounds(root);
             for (View view : new ArrayList<>(overlayViews.keySet())) {
                 if (view != null && isInside(view, root) && view.getBackground() instanceof Overlay overlay) {
                     view.setBackground(overlay.original());
@@ -1376,6 +1477,37 @@ public final class PageAmbientColors {
                 }
             }
             restoreLithoDrawables();
+        }
+
+        private final class StatusBarCover extends Drawable {
+            @Override
+            public void draw(@NonNull Canvas canvas) {
+                View root = rootRef.get();
+                if (root == null || page != Page.CHANNEL || !isLit() || !hasColors || isInsideLitPage(root)) return;
+                if (!isCurrent() && !isHandingOver()) return;
+                Rect bounds = getBounds();
+                if (bounds.isEmpty()) return;
+                canvas.save();
+                canvas.clipRect(bounds);
+                canvas.drawColor(ThemeUtils.getAppBackgroundColor() | 0xFF000000);
+                canvas.restore();
+                root.getLocationInWindow(location);
+                drawGlow(canvas, bounds, location[0], location[1], false);
+            }
+
+            @Override
+            public void setAlpha(int alpha) {
+            }
+
+            @Override
+            public void setColorFilter(@Nullable ColorFilter colorFilter) {
+            }
+
+            @Deprecated
+            @Override
+            public int getOpacity() {
+                return PixelFormat.TRANSLUCENT;
+            }
         }
 
         /**
