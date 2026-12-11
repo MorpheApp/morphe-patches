@@ -551,8 +551,10 @@ public final class PageAmbientColors {
                 Object previous = currentFragmentRef.get();
                 currentFragmentRef = new WeakReference<>(fragment);
                 // The page left is given its browse id again before the new page, and stays dark.
+                // A lit page left keeps its glow while it is still shown, also below a page that
+                // does not glow, as a playlist opened from the search results slides in over them.
                 Page previousPage = previous == null ? null : fragmentPages.get(previous);
-                final boolean handOver = previous != fragment && !navigatingAway && page != Page.NONE
+                final boolean handOver = previous != fragment && !navigatingAway
                         && previousPage != null && previousPage != Page.NONE;
                 if (previous != fragment) {
                     navigatingAway = false;
@@ -566,8 +568,8 @@ public final class PageAmbientColors {
                         handoverEnd = SystemClock.uptimeMillis() + HANDOVER_MS;
                         handler.postDelayed(checkHandoverRunnable, HANDOVER_CHECK_MS);
                     }
-                    // The page left stops glowing at once, or once it is no longer shown if the new
-                    // page glows too, and does not show over the new one.
+                    // The page left stops glowing at once, or once it is no longer shown,
+                    // and does not show over the new one.
                     for (PageLight light : lights.values()) {
                         light.onCurrentChanged();
                     }
