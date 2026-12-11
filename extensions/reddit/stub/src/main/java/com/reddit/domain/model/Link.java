@@ -84,10 +84,6 @@ public class Link extends ILink {
         throw new UnsupportedOperationException("Stub");
     }
 
-    public boolean getFollowed() {
-        throw new UnsupportedOperationException("Stub");
-    }
-
     public boolean getSpoiler() {
         throw new UnsupportedOperationException("Stub");
     }

@@ -238,8 +238,11 @@ public final class QuickButtonsPatch {
     private static final LruCache<String, MutableState> savedPostStates = newPostActionStates();
     private static final LruCache<String, MutableState> followedPostStates = newPostActionStates();
 
-    /** Follow state for post detail clicks on versions without the Compose state hooks. */
-    private static final Map<String, Boolean> legacyFollowedPosts = new ConcurrentHashMap<>();
+    /**
+     * Followed state of posts toggled on a post page while their state is not tracked,
+     * which is always the case before Reddit 2026.47.0.
+     */
+    private static final Map<String, Boolean> untrackedFollowedPosts = new ConcurrentHashMap<>();
 
     private static LruCache<String, MutableState> newPostActionStates() {
         return new LruCache<>(MAX_TRACKED_POSTS) {
@@ -434,12 +437,8 @@ public final class QuickButtonsPatch {
             Boolean active = getPostActionState(click);
             if (active != null) {
                 ActionBarAction button = (ActionBarAction) action;
-                QuickButton quickButton = click.button();
-                String label = active ? switch (quickButton) {
-                    case SAVE -> "action_unsave";
-                    case FOLLOW -> "action_unsubscribe_from_post";
-                    default -> quickButton.labelName;
-                } : quickButton.labelName;
+                String label = !active ? click.button().labelName
+                        : click.button() == QuickButton.SAVE ? "action_unsave" : "action_unsubscribe_from_post";
                 String description = ResourceUtils.getString(label);
                 if (!description.equals(button.patch_getContentDescription())) {
                     return button.patch_newAction(description, click);
@@ -451,7 +450,10 @@ public final class QuickButtonsPatch {
         return action;
     }
 
-    /** @return The state of the button, or null if tracking is unavailable. */
+    /**
+     * @return If the post of the click is saved or followed, or null if the button
+     *         has no such state or the post is not known.
+     */
     @Nullable
     private static Boolean getPostActionState(@Nullable QuickButtonClick click) {
         if (click == null) {
@@ -463,8 +465,11 @@ public final class QuickButtonsPatch {
             default -> null;
         };
         String postId = states == null ? null : getPostId(click.target());
-        MutableState state = postId == null ? null : states.get(normalizePostId(postId));
-        return state == null ? null : state.patch_getValue() instanceof PostActionState value && value.active();
+        if (postId == null) {
+            return null;
+        }
+        return states.get(normalizePostId(postId)).patch_getValue() instanceof PostActionState state
+                && state.active();
     }
 
     @Nullable
@@ -629,19 +634,28 @@ public final class QuickButtonsPatch {
 
     /** Injection point. Publishes state from a full feed or post detail model. */
     public static void onPostLink(@Nullable Link link) {
-        onPostPreviewLink(link, true);
-    }
-
-    /** Injection point. Publishes the states present in a preview with action info. */
-    public static void onPostPreviewLink(@Nullable Link link, boolean hasSubscriptionState) {
         if (link == null) {
             return;
         }
+
+        try {
+            updateFromLink(link, hasQuickButton(QuickButton.SAVE), hasQuickButton(QuickButton.FOLLOW));
+        } catch (Exception ex) {
+            Logger.printException(() -> "onPostLink failure", ex);
+        }
+    }
+
+    /**
+     * Injection point. Publishes the states of a post preview that has the saved state.
+     *
+     * @param followedStatus Followed status of the preview, or null if it has none.
+     */
+    public static void onPostPreviewLink(Link link, @Nullable Object followedStatus) {
         try {
             updateFromLink(link, hasQuickButton(QuickButton.SAVE),
-                    hasSubscriptionState && hasQuickButton(QuickButton.FOLLOW));
+                    followedStatus != null && hasQuickButton(QuickButton.FOLLOW));
         } catch (Exception ex) {
-            Logger.printException(() -> "Reading quick button state from a post failed", ex);
+            Logger.printException(() -> "onPostPreviewLink failure", ex);
         }
     }
 
@@ -767,14 +781,15 @@ public final class QuickButtonsPatch {
     }
 
     private static Object toggleFollow(Link link) {
-        String id = link.getId();
-        MutableState state = followedPostStates.get(normalizePostId(id));
-        boolean followed;
-        if (state == null) {
-            followed = legacyFollowedPosts.getOrDefault(id, link.getFollowed());
-            legacyFollowedPosts.put(id, !followed);
+        String postId = normalizePostId(link.getId());
+        final boolean followed;
+        if (followedPostStates.get(postId).patch_getValue() instanceof PostActionState state) {
+            followed = state.active();
         } else {
-            followed = state.patch_getValue() instanceof PostActionState value ? value.active() : link.getSubscribed();
+            // The post model may not be updated after a follow or unfollow.
+            Boolean toggled = untrackedFollowedPosts.get(postId);
+            followed = toggled == null ? link.getSubscribed() : toggled;
+            untrackedFollowedPosts.put(postId, !followed);
         }
 
         return followed

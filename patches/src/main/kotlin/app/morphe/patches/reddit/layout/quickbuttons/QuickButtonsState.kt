@@ -75,6 +75,21 @@ private object PostPreviewPostToStringFingerprint : Fingerprint(
     )
 )
 
+/** The followed status in the action states of a GraphQL post preview. */
+private object PostPreviewFollowedStatusFingerprint : Fingerprint(
+    name = "toString",
+    filters = listOf(
+        string("PostPreviewActionHandlerInfoFragment(__typename="),
+        string(", followedForNotificationsStatus="),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Lcom/reddit/type/PostFollowedStatus;",
+            location = MatchAfterWithin(7)
+        )
+    )
+)
+
 /** Builds the feed action bar for a post already represented as a Link. */
 private object LinkFeedActionBarFingerprint : Fingerprint(
     returnType = { feedActionBarType },
@@ -187,7 +202,7 @@ internal fun hookPostActionState() {
         "invoke-static {}, $EXTENSION_CLASS->clearPostActionStates()V"
     )
 
-    hookFeedPreviewSaveState()
+    hookFeedPreviewState()
 
     LinkFeedActionBarFingerprint.method.apply {
         val link = if (AccessFlags.STATIC.isSet(accessFlags)) "p0" else "p1"
@@ -229,14 +244,12 @@ internal fun hookPostActionState() {
     }
 }
 
-private fun hookFeedPreviewSaveState() = GraphQlFeedPostLinkFingerprint.let {
+private fun hookFeedPreviewState() = GraphQlFeedPostLinkFingerprint.let {
     val (_, mapperCall, linkResult) = it.instructionMatches
     val previewType = mapperCall.methodReference.parameterTypes.last().toString()
     val postField = PostPreviewComponentToStringFingerprint.instructionMatches.last().fieldReference
     val actionInfoField = PostPreviewPostToStringFingerprint.instructionMatches.last().fieldReference
-    val followedStatus = mutableClassDefBy(actionInfoField.type).fields.single {
-        it.type == "Lcom/reddit/type/PostFollowedStatus;"
-    }
+    val followedStatusField = PostPreviewFollowedStatusFingerprint.instructionMatches.last().fieldReference
 
     val previewRegister = mapperCall.instruction.registersUsed.last()
     val linkRegister = linkResult.getInstruction<OneRegisterInstruction>().registerA
@@ -253,12 +266,8 @@ private fun hookFeedPreviewSaveState() = GraphQlFeedPostLinkFingerprint.let {
             iget-object v0, p0, $postField
             iget-object v0, v0, $actionInfoField
             if-eqz v0, :done
-            iget-object v0, v0, $followedStatus
-            const/4 v1, 0x0
-            if-eqz v0, :publish
-            const/4 v1, 0x1
-            :publish
-            invoke-static { p1, v1 }, $EXTENSION_CLASS->onPostPreviewLink(${LINK_TYPE}Z)V
+            iget-object v0, v0, $followedStatusField
+            invoke-static { p1, v0 }, $EXTENSION_CLASS->onPostPreviewLink(${LINK_TYPE}Ljava/lang/Object;)V
             :done
             return-void
         """
