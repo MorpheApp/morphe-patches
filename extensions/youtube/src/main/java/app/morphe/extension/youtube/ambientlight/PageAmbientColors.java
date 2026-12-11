@@ -2221,9 +2221,19 @@ public final class PageAmbientColors {
             if (view.getHeight() > view.getWidth() * MAX_BLUR_HEIGHT_FRACTION) return;
             View root = seeThroughPageRef.get();
             if (root == null || !isInside(view, root)) {
-                PageLight light = shownLight();
-                root = light == null ? null : light.rootRef.get();
-                if (root == null || !isInside(view, root)) return;
+                // Also the page left, as the home feed while a channel opened from it slides in,
+                // which keeps its glow until it is no longer shown.
+                boolean glows = false;
+                for (PageLight light : lights.values()) {
+                    root = light.rootRef.get();
+                    if (root != null && light.isLit() && light.hasColors
+                            && (light.isCurrent() || light.isHandingOver())
+                            && isDrawn(root) && isInside(view, root)) {
+                        glows = true;
+                        break;
+                    }
+                }
+                if (!glows) return;
             }
             Rect bounds = getBounds();
             if (kind == BLUR_BEHIND_METADATA) {
