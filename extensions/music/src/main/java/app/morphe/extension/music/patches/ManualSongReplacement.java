@@ -100,6 +100,11 @@ final class ManualSongReplacement {
         return null;
     }
 
+    // Test seam for the exact in-memory insertion receipt identity.
+    static String original(QueueAccess queue, Object row) {
+        return queue.patch_atvPrimaryLane() == lane.get() ? lookup(row) : null;
+    }
+
     static PlaylistTagsProto.Entry replacedEntry(QueueAccess queue, Object row) {
         if (lane.get() == queue.patch_atvPrimaryLane())
             for (var choice : originals) if (choice.row.get() == row) return choice.entry;
