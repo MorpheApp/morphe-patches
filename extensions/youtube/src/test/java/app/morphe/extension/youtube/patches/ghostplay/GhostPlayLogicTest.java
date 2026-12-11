@@ -22,6 +22,7 @@ import org.junit.Test;
 import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -49,6 +50,26 @@ public class GhostPlayLogicTest {
             v >>>= 7;
         }
         out.write(v);
+    }
+
+    private static byte[] varintField(int fieldNumber, int value) {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        writeVarint(out, (fieldNumber << 3));
+        writeVarint(out, value);
+        return out.toByteArray();
+    }
+
+    private static String watchNextContinuationToken(String videoId, int type, boolean percentEncodePadding)
+            throws Exception {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+        out.write(lengthDelimitedField(2, lengthDelimitedField(2, videoId.getBytes(StandardCharsets.UTF_8))));
+        out.write(varintField(3, type));
+        String encoded = Base64.getUrlEncoder().encodeToString(out.toByteArray());
+        return percentEncodePadding ? encoded.replace("=", "%3D") : encoded;
+    }
+
+    private static byte[] continuationBody(String token) throws Exception {
+        return lengthDelimitedField(8, token.getBytes(StandardCharsets.UTF_8));
     }
 
     private static byte[] gzip(byte[] raw) throws Exception {
@@ -180,6 +201,61 @@ public class GhostPlayLogicTest {
         assertFalse(GhostPlayPatch.isSearchRequest("https://youtubei.googleapis.com/youtubei/v1/browse"));
         assertFalse(GhostPlayPatch.isSearchRequest("https://youtubei.googleapis.com/youtubei/v1/music/get_search_suggestions"));
         assertFalse(GhostPlayPatch.isSearchRequest("https://suggestqueries-clients6.youtube.com/complete/search?q=a"));
+    }
+
+    @Test
+    public void keepsAccountHeadersForCommentsContinuationNextOnly() throws Exception {
+        Map<String, String> original = sampleAuthHeaders();
+        String nextUrl = "https://youtubei.googleapis.com/youtubei/v1/next?prettyPrint=false";
+
+        // Initial watch page /next (videoId only, no continuation) stays anonymized.
+        byte[] watchNextBody = lengthDelimitedField(2, "dQw4w9WgXcQ".getBytes(StandardCharsets.UTF_8));
+        Map<String, String> watchResult = GhostPlayPatch.processRequestHeaders(
+                nextUrl, original, watchNextBody, true, false, false, true, false);
+        assertFalse(watchResult.containsKey("Authorization"));
+
+        // Related videos pagination /next (continuation type 0) stays anonymized.
+        String relatedToken = watchNextContinuationToken("dQw4w9WgXcQ", 0, true);
+        byte[] relatedBody = continuationBody(relatedToken);
+        Map<String, String> relatedResult = GhostPlayPatch.processRequestHeaders(
+                nextUrl, original, relatedBody, true, false, false, true, false);
+        assertFalse(relatedResult.containsKey("Authorization"));
+
+        // Watch-next reload /next (continuation type 1) stays anonymized.
+        String reloadToken = watchNextContinuationToken("dQw4w9WgXcQ", 1, true);
+        byte[] reloadBody = continuationBody(reloadToken);
+        Map<String, String> reloadResult = GhostPlayPatch.processRequestHeaders(
+                nextUrl, original, reloadBody, true, false, false, true, false);
+        assertFalse(reloadResult.containsKey("Authorization"));
+
+        // Comments panel / pagination / sort / replies /next (continuation type 6) keeps auth headers,
+        // both in session Ghost mode and during a pending per-video Ghost launch (raw and GZIP).
+        String commentsTokenPercent = watchNextContinuationToken("dQw4w9WgXcQ", 6, true);
+        byte[] commentsBody = continuationBody(commentsTokenPercent);
+        Map<String, String> commentsSessionResult = GhostPlayPatch.processRequestHeaders(
+                nextUrl, original, commentsBody, true, false, false, true, false);
+        assertSame(original, commentsSessionResult);
+
+        byte[] gzippedCommentsBody = gzip(commentsBody);
+        Map<String, String> commentsPendingResult = GhostPlayPatch.processRequestHeaders(
+                nextUrl, original, gzippedCommentsBody, false, false, false, false, true);
+        assertSame(original, commentsPendingResult);
+
+        // Padded and unpadded tokens are recognized too.
+        String commentsTokenPadded = watchNextContinuationToken("dQw4w9WgXcQ", 6, false);
+        assertTrue(GhostPlayPatch.isCommentsRequest(continuationBody(commentsTokenPadded)));
+        assertTrue(GhostPlayPatch.isCommentsRequest(continuationBody(commentsTokenPadded.replace("=", ""))));
+        assertFalse(GhostPlayPatch.isCommentsRequest(relatedBody));
+        assertFalse(GhostPlayPatch.isCommentsRequest(watchNextBody));
+        assertFalse(GhostPlayPatch.isCommentsRequest(continuationBody("not-valid-base64!!!")));
+        assertFalse(GhostPlayPatch.isCommentsRequest(new byte[0]));
+        assertFalse(GhostPlayPatch.isCommentsRequest(null));
+
+        // Comment submission endpoints are never stripped.
+        Map<String, String> createCommentResult = GhostPlayPatch.processRequestHeaders(
+                "https://youtubei.googleapis.com/youtubei/v1/comment/create_comment",
+                original, null, true, false, false, true, true);
+        assertSame(original, createCommentResult);
     }
 
     @Test

@@ -23,6 +23,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -61,6 +62,8 @@ import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActi
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarOverflow;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarViewModel;
+import app.morphe.extension.youtube.innertube.NextRequestOuterClass.ContinuationToken;
+import app.morphe.extension.youtube.innertube.NextRequestOuterClass.NextRequest;
 import app.morphe.extension.youtube.patches.LoadVideoPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
@@ -98,6 +101,9 @@ public final class GhostPlayPatch {
     private static final String HEADER_PAGE_ID = "x-goog-pageid";
     private static final String HEADER_COOKIE = "cookie";
     private static final String HEADER_VISITOR_ID = "x-goog-visitor-id";
+
+    // Continuation token type of the comments section.
+    private static final int COMMENTS_CONTINUATION_TYPE = 6;
 
     // Protobuf wire constants for reading videoId from InnerTube request bodies.
     private static final int VIDEO_ID_FIELD = 2;
@@ -760,6 +766,12 @@ public final class GhostPlayPatch {
             return headers;
         }
 
+        // Comments loaded without the account cannot be written, replied to, or liked.
+        if (isNext && isCommentsRequest(body)) {
+            Logger.printDebug(() -> "Comments with the account in Ghost mode");
+            return headers;
+        }
+
         String videoId = extractQueryParam(url, "id");
         if ((videoId == null || videoId.isEmpty()) && body != null && body.length > 0) {
             videoId = readVideoIdFromBody(body, isReelWatch || isGetWatch);
@@ -1040,15 +1052,40 @@ public final class GhostPlayPatch {
     }
 
     /**
+     * @return If a /next request body loads comments: the panel, more pages, sorting, or replies.
+     */
+    static boolean isCommentsRequest(@Nullable byte[] body) {
+        if (body == null || body.length == 0) {
+            return false;
+        }
+        try {
+            String continuation = NextRequest.parseFrom(decompressIfGzip(body)).getContinuation();
+            if (continuation.isEmpty()) {
+                return false;
+            }
+            // The padding of the token is URL encoded, and the decoder does not need it.
+            byte[] token = Base64.getUrlDecoder().decode(continuation.replace("%3D", ""));
+            return ContinuationToken.parseFrom(token).getType() == COMMENTS_CONTINUATION_TYPE;
+        } catch (IOException | IllegalArgumentException ex) {
+            Logger.printException(() -> "isCommentsRequest failure", ex);
+            return false;
+        }
+    }
+
+    private static byte[] decompressIfGzip(byte[] body) throws IOException {
+        return body.length > 1
+                && (body[0] & 0xFF) == GZIP_MAGIC_FIRST
+                && (body[1] & 0xFF) == GZIP_MAGIC_SECOND
+                ? decompressGzip(body) : body;
+    }
+
+    /**
      * Reads videoId (field 2) from a raw or GZIP-compressed InnerTube protobuf request body.
      */
     @Nullable
     static String readVideoIdFromBody(byte[] body, boolean holdsPlayerRequest) {
         try {
-            byte[] message = body.length > 1
-                    && (body[0] & 0xFF) == GZIP_MAGIC_FIRST
-                    && (body[1] & 0xFF) == GZIP_MAGIC_SECOND
-                    ? decompressGzip(body) : body;
+            byte[] message = decompressIfGzip(body);
             if (holdsPlayerRequest) {
                 message = readLengthDelimitedField(message, PLAYER_REQUEST_FIELD);
                 if (message == null) {
