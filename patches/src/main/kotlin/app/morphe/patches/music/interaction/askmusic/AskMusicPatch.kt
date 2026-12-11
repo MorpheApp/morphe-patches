@@ -1,25 +1,31 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/6285
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
 package app.morphe.patches.music.interaction.askmusic
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.patch.resourceXml
-import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
+import app.morphe.patches.music.misc.toolbar.addToolbarButton
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
+import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import app.morphe.patches.shared.misc.settings.preference.TextPreference
 
-private const val EXTENSION_TOOLBAR_CLASS =
-    "Lapp/morphe/extension/music/patches/askmusic/AskMusicToolbar;"
+private const val EXTENSION_CLASS = "Lapp/morphe/extension/music/patches/askmusic/AskMusicPatch;"
 
+@Suppress("unused")
 val askMusicPatch = patch(
     name = "Ask Music Studio",
-    description = "Adds a custom AI playlist studio powered by your own Gemini API key, "
-            + "with mood curves, track locking/swapping, local M3U saving, and YouTube Data API sync."
+    description = "Adds a button to the toolbar that opens a chat with an AI of your choice, " +
+            "which finds songs, makes playlists and explains lyrics."
 ) {
     dependsOn(
         sharedExtensionPatch,
@@ -37,58 +43,28 @@ val askMusicPatch = patch(
                     SwitchPreference("morphe_music_ask_music_enabled", summary = true),
                     NonInteractivePreference(
                         key = "morphe_music_ask_music_open_studio",
-                        titleKey = "morphe_music_ask_music_open_studio_title",
-                        summaryKey = "morphe_music_ask_music_open_studio_summary",
                         tag = "app.morphe.extension.music.settings.preference.AskMusicStudioPreference",
                         selectable = true
                     ),
                     NonInteractivePreference(
-                        key = "morphe_music_ask_music_configure_apis",
-                        titleKey = "morphe_music_ask_music_configure_apis_title",
-                        summaryKey = "morphe_music_ask_music_configure_apis_summary",
-                        tag = "app.morphe.extension.music.settings.preference.AskMusicConfigPreference",
+                        key = "morphe_music_ask_music_ai_endpoint",
+                        tag = "app.morphe.extension.music.settings.preference.AskMusicAiPreference",
                         selectable = true
                     ),
                     NonInteractivePreference(
-                        key = "morphe_music_ask_music_default_track_count",
-                        titleKey = "morphe_music_ask_music_default_track_count_title",
-                        summaryKey = "morphe_music_ask_music_default_track_count_summary",
+                        key = "morphe_music_ask_music_track_count",
                         tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference"
-                    )
+                    ),
+                    TextPreference("morphe_music_ask_music_youtube_token"),
+                    ListPreference("morphe_music_ask_music_youtube_privacy")
                 )
             )
         )
 
-        // Add the Ask Music Studio toolbar button to res/menu/main_menu.xml
-        resourceXml("res/menu/main_menu.xml").use { menu ->
-            val avatarItem = menu.elementByAttribute("android:id", "@id/action_avatar")
-            val showAsActionAttribute = avatarItem.attributeNames.single { it.endsWith(":showAsAction") }
-
-            avatarItem.parent!!.insertChild(avatarItem.index, "item") {
-                setAttribute("android:id", "@+id/morphe_ask_music_menu_item")
-                setAttribute("android:title", "@string/morphe_music_ask_music_screen_title")
-                setAttribute("android:orderInCategory", avatarItem.attribute("android:orderInCategory")!!)
-                setAttribute("android:visible", "false")
-                setAttribute(showAsActionAttribute, "always")
-            }
-        }
-
-        AskMusicOnCreateOptionsMenuFingerprint.let {
-            it.method.apply {
-                val menuRegister = it.instructionMatches[1].getInstruction<FiveRegisterInstruction>().registerE
-
-                addInstructionsAtControlFlowLabel(
-                    it.instructionMatches.last().index,
-                    "invoke-static { v$menuRegister }, $EXTENSION_TOOLBAR_CLASS->showToolbarButton(Landroid/view/Menu;)V"
-                )
-            }
-        }
-
-        AskMusicToolbarServerButtonsFingerprint.let {
-            it.method.addInstruction(
-                it.instructionMatches.last().index + 1,
-                "invoke-static { p1 }, $EXTENSION_TOOLBAR_CLASS->showToolbarButton(Landroid/view/Menu;)V"
-            )
-        }
+        addToolbarButton(
+            "morphe_ask_music_menu_item",
+            "morphe_music_ask_music_screen_title",
+            "$EXTENSION_CLASS->showToolbarButton(Landroid/view/Menu;)V"
+        )
     }
 }
