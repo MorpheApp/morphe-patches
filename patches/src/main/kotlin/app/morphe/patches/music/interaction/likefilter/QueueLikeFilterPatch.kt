@@ -20,7 +20,7 @@ import app.morphe.patches.music.interaction.jam.QueueStorageAbi
 import app.morphe.patches.music.interaction.jam.QueueVideoIdFingerprint
 import app.morphe.patches.music.interaction.jam.installNativeAccessor
 import app.morphe.patches.music.interaction.jam.installQueueConstructorCapture
-import app.morphe.patches.music.interaction.jam.invokeKind
+import app.morphe.patches.music.interaction.jam.invokeOpcode
 import app.morphe.patches.music.interaction.jam.resolveQueueManagerConstructor
 import app.morphe.patches.music.interaction.jam.resolveStorage
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
@@ -136,7 +136,7 @@ private fun installLaneAccess(manager: MutableClass, storage: QueueStorageAbi) {
         "patch_likeFilterLaneItems",
         """
             iget-object v0, p0, ${storage.field}
-            ${invokeKind(storage.items)} { v0, p1 }, ${storage.items}
+            ${storage.items.invokeOpcode} { v0, p1 }, ${storage.items}
             move-result-object v0
             return-object v0
         """
@@ -146,7 +146,7 @@ private fun installLaneAccess(manager: MutableClass, storage: QueueStorageAbi) {
         "patch_likeFilterLane",
         """
             iget-object v0, p0, ${storage.field}
-            ${invokeKind(storage.lane)} { v0, p1 }, ${storage.lane}
+            ${storage.lane.invokeOpcode} { v0, p1 }, ${storage.lane}
             move-result-object v0
             return-object v0
         """
@@ -157,7 +157,7 @@ private fun installLaneAccess(manager: MutableClass, storage: QueueStorageAbi) {
         """
             check-cast p1, ${storage.laneType}
             check-cast p2, ${storage.listenerType}
-            ${invokeKind(storage.attachListener)} { p1, p2 }, ${storage.attachListener}
+            ${storage.attachListener.invokeOpcode} { p1, p2 }, ${storage.attachListener}
             return-void
         """
     )
