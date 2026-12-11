@@ -3863,18 +3863,6 @@ public final class LyricsPanelView extends FrameLayout
      * already been cleared, costing the row the surviving side was holding.
      */
     private void fallBackFromDualMode(boolean romanizeFailed) {
-        // A track switch resets the mode but not the four setting flags.
-        final boolean dualClaimed = onlyModeState.mode() == OnlyModeState.Mode.BOTH
-                || Settings.LYRICS_TRANSLATE_ONLY.get() && Settings.LYRICS_ROMANIZE_ONLY.get();
-        if (!dualClaimed) {
-            // Only this one was ever claimed, so it clears the way it always did.
-            if (romanizeFailed) {
-                clearRomanizeOnlyState();
-            } else {
-                clearTranslateOnlyState();
-            }
-            return;
-        }
         applyModeEvent(OnlyModeState.Event.DUAL_FAILED, romanizeFailed);
         // A survivor still fetching puts its loading text back.
         if (onlyModeState.isTranslateInProgress()) {
