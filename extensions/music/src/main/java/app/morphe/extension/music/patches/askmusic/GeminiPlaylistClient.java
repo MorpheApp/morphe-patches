@@ -13,6 +13,7 @@ import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -26,9 +27,11 @@ import java.util.Random;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.settings.preference.AskMusicConfigPreference;
+import app.morphe.extension.shared.requests.Requester;
 
 public final class GeminiPlaylistClient {
 
@@ -52,6 +55,15 @@ public final class GeminiPlaylistClient {
             "iconic movie soundtrack masterpiece",
             "trending global viral hit"
     };
+
+    private static final class HttpStatusException extends IOException {
+        final int statusCode;
+
+        HttpStatusException(int statusCode, String message) {
+            super(message);
+            this.statusCode = statusCode;
+        }
+    }
 
     public static final class ChatTurn {
         public final String role;
@@ -218,6 +230,8 @@ public final class GeminiPlaylistClient {
             if (isGreeting(lastTurn.text)) {
                 String randomVibe = RANDOM_VIBE_SEEDS[new Random().nextInt(RANDOM_VIBE_SEEDS.length)];
                 hiddenGroundingContext = "Random vibe seed: " + randomVibe;
+            } else if (isIdentifySongFromLyrics(lastTurn.text)) {
+                hiddenGroundingContext = gatherLyricSnippetMatches(lastTurn.text);
             } else if (isLyricsOrMeaningRequest(lastTurn.text)) {
                 String[] songAndArtist = extractSongAndArtist(apiKey, history, lastTurn.text);
                 if (!songAndArtist[0].isEmpty()) {
@@ -235,7 +249,7 @@ public final class GeminiPlaylistClient {
                 }
             } else if (shouldRunGrounding(lastTurn.text)) {
                 String searchQuery = resolveSearchQuerySmart(apiKey, history, lastTurn.text);
-                hiddenGroundingContext = gatherParallelGrounding(apiKey, history, searchQuery, todayDate);
+                hiddenGroundingContext = gatherMultiEngineGrounding(apiKey, history, searchQuery, todayDate);
             }
         }
 
@@ -246,19 +260,19 @@ public final class GeminiPlaylistClient {
 
         String systemText = "You are 'Morphe Ask Music', a perceptive music companion in YouTube Music. "
                 + "Context: " + todayDate + ", " + timeContext + ". "
-                + "NEVER use emojis anywhere. NEVER invent songs or lyrics."
+                + "NEVER use emojis anywhere. NEVER invent songs, movies, or lyrics."
                 + memorySection
                 + "\nModes (set responseMode):"
                 + "\n- 'chat': Greetings (introduce as Morphe Ask Music + 1 fresh random rec), Q&A/fact-checks, text-only lists, or when details are STILL too vague after questioning: reply warmly in user's language 'Sorry Bro, මට ඔයාගෙ සින්දුව හොයන්න details මදි.' (or English) and if they mentioned a mood, ask if they want a fresh recommendation in that same mood. After 2+ normal turns, naturally offer a mood/time-matched playlist or ask for a favorite song."
                 + "\n- 'clarify': When user describes an unknown song with broad clues ONLY (no lyrics/era/movie/artist/distinct detail), set tracks=[] and return 1-2 short multiple-choice questions in questions[] (each with 3-4 concise options, always ending with 'මතක නෑ' or 'Not sure'). NEVER bias guesses toward User Memory artists!"
-                + "\n- 'single_track': Only when user names a specific song or gives strong clues identifying 1 exact song; put that 1 song in tracks[] and ask naturally if it's the one."
+                + "\n- 'single_track': Only when user names a specific song or gives strong clues/lyrics identifying 1 exact song from context/knowledge; put that 1 song in tracks[] and ask naturally if it's the one."
                 + "\n- 'playlist': Only when user asks for a playlist/mix/multiple songs or confirms yes (" + safeCount + " tracks default)."
                 + "\n- Lyrics: When verified lyrics are provided, set responseMode='chat', brief intro in assistantMessage, rich meaning in lyricsMeaning (user's language), showMeaningFirst=true if meaning requested."
                 + "\n- Memory: Put 1 short new taste/fact to remember in memoryToSave, else empty.";
 
         String jsonText = "openai".equals(providerMode)
-                ? callOpenAiCompatible(apiKey, systemText, history, hiddenGroundingContext)
-                : callGeminiNative(apiKey, systemText, history, hiddenGroundingContext);
+                ? callOpenAiWithRetry(apiKey, systemText, history, hiddenGroundingContext)
+                : callGeminiWithRetry(apiKey, systemText, history, hiddenGroundingContext);
 
         JSONObject parsed = new JSONObject(extractJsonObject(jsonText));
         String assistantMessage = parsed.optString("assistantMessage", "Here is what I found.");
@@ -344,6 +358,45 @@ public final class GeminiPlaylistClient {
                 clarifyQuestions, jsonText, memoryToSave);
     }
 
+    private String callGeminiWithRetry(String apiKey, String systemText, List<ChatTurn> history,
+                                       String hiddenGroundingContext) throws IOException, JSONException {
+        try {
+            return callGeminiNative(apiKey, systemText, history, hiddenGroundingContext, thinkingEffort);
+        } catch (HttpStatusException ex) {
+            if (ex.statusCode == 503 || ex.statusCode == 502 || ex.statusCode == 504 || ex.statusCode == 429) {
+                sleepQuietly(1800);
+                // On 503 during high/xhigh thinking, fall back to low thinking on retry for stability
+                String retryEffort = (ex.statusCode == 503 && ("high".equals(thinkingEffort) || "xhigh".equals(thinkingEffort)))
+                        ? "low" : thinkingEffort;
+                return callGeminiNative(apiKey, systemText, history, hiddenGroundingContext, retryEffort);
+            }
+            throw ex;
+        }
+    }
+
+    private String callOpenAiWithRetry(String apiKey, String systemText, List<ChatTurn> history,
+                                       String hiddenGroundingContext) throws IOException, JSONException {
+        try {
+            return callOpenAiCompatible(apiKey, systemText, history, hiddenGroundingContext, thinkingEffort);
+        } catch (HttpStatusException ex) {
+            if (ex.statusCode == 503 || ex.statusCode == 502 || ex.statusCode == 504 || ex.statusCode == 429) {
+                sleepQuietly(1800);
+                String retryEffort = (ex.statusCode == 503 && ("high".equals(thinkingEffort) || "xhigh".equals(thinkingEffort)))
+                        ? "low" : thinkingEffort;
+                return callOpenAiCompatible(apiKey, systemText, history, hiddenGroundingContext, retryEffort);
+            }
+            throw ex;
+        }
+    }
+
+    private static void sleepQuietly(long ms) {
+        try {
+            Thread.sleep(ms);
+        } catch (InterruptedException ignored) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
     private static String describeLocalTime(Date now) {
         Calendar cal = Calendar.getInstance();
         cal.setTime(now);
@@ -365,12 +418,22 @@ public final class GeminiPlaylistClient {
                 || p.equals("හායි") || p.equals("හලෝ") || p.equals("ආයුබෝවන්");
     }
 
+    private static boolean isIdentifySongFromLyrics(String prompt) {
+        if (prompt == null) return false;
+        String p = prompt.toLowerCase(Locale.US);
+        boolean mentionsQuestion = p.contains("which song") || p.contains("what song")
+                || p.contains("find the song") || p.contains("මොන සින්දුව")
+                || p.contains("මොකක්ද") || p.contains("කුමක්ද")
+                || p.contains("තියෙන සින්දුව") || p.contains("song name");
+        boolean mentionsLyricsOrLines = p.contains("lyric") || p.contains("පද")
+                || p.contains("වචන") || p.contains("line") || p.contains("\n");
+        return mentionsQuestion && mentionsLyricsOrLines;
+    }
+
     private static boolean isLyricsOrMeaningRequest(String prompt) {
         if (prompt == null) return false;
         String p = prompt.toLowerCase(Locale.US);
-        if (p.contains("playlist") && !p.contains("lyric")) {
-            return false;
-        }
+        if (p.contains("playlist") && !p.contains("lyric")) return false;
         String[] triggers = {
                 "lyric", "lyrics", "meaning", "explain", "interpret", "story of",
                 "story behind", "what does", "translate", "words of",
@@ -394,9 +457,6 @@ public final class GeminiPlaylistClient {
         return false;
     }
 
-    /**
-     * Compresses past JSON turns into short plain text so input tokens stay low & models never reject.
-     */
     private static String toPlainContextTurn(ChatTurn turn) {
         String text = turn.text == null ? "" : turn.text.trim();
         if (!"model".equals(turn.role) || !text.startsWith("{")) {
@@ -573,6 +633,9 @@ public final class GeminiPlaylistClient {
                         JSONArray methods = item.optJSONArray("supportedGenerationMethods");
                         if (!containsString(methods, "generateContent")) continue;
                         String name = item.optString("name", "").trim();
+                        if (name.startsWith("models/")) {
+                            name = name.substring("models/".length());
+                        }
                         if (name.isEmpty()) continue;
                         if (isNoiseModel(name)) others.add(name);
                         else recommended.add(name);
@@ -604,7 +667,8 @@ public final class GeminiPlaylistClient {
     }
 
     private String callGeminiNative(String apiKey, String systemText, List<ChatTurn> history,
-                                    String hiddenGroundingContext) throws IOException, JSONException {
+                                    String hiddenGroundingContext, String effortToUse)
+            throws IOException, JSONException {
         JSONArray contents = new JSONArray();
         for (int i = 0; i < history.size(); i++) {
             ChatTurn turn = history.get(i);
@@ -615,7 +679,6 @@ public final class GeminiPlaylistClient {
                         .put("data", turn.imageBase64)));
             }
 
-            // Compress older model turns to save massive input tokens
             String effectiveText = (i < history.size() - 1) ? toPlainContextTurn(turn) : turn.text;
             if (i == history.size() - 1 && !hiddenGroundingContext.isEmpty()) {
                 effectiveText = turn.text + "\n\n[Live Context:\n" + hiddenGroundingContext + "\n]";
@@ -628,7 +691,7 @@ public final class GeminiPlaylistClient {
                 .put("responseMimeType", "application/json")
                 .put("responseSchema", buildChatSchema());
 
-        applyGeminiThinkingConfig(genConfig);
+        applyGeminiThinkingConfig(genConfig, effortToUse);
 
         JSONObject root = new JSONObject();
         root.put("systemInstruction", new JSONObject().put("parts",
@@ -640,13 +703,13 @@ public final class GeminiPlaylistClient {
         return extractAllGeminiText(new JSONObject(body));
     }
 
-    private void applyGeminiThinkingConfig(JSONObject genConfig) throws JSONException {
+    private void applyGeminiThinkingConfig(JSONObject genConfig, String effort) throws JSONException {
         if (!supportsThinking(modelId)) return;
         String m = modelId.toLowerCase(Locale.US);
 
         if (m.contains("gemini-2.5")) {
             int budget;
-            switch (thinkingEffort) {
+            switch (effort) {
                 case "medium": budget = 8192; break;
                 case "high": budget = 16384; break;
                 case "xhigh": budget = 24576; break;
@@ -654,7 +717,7 @@ public final class GeminiPlaylistClient {
             }
             genConfig.put("thinkingConfig", new JSONObject().put("thinkingBudget", budget));
         } else {
-            String level = thinkingEffort;
+            String level = effort;
             if ("xhigh".equals(level) && !supportsExtraHigh(modelId)) {
                 level = "high";
             }
@@ -663,7 +726,8 @@ public final class GeminiPlaylistClient {
     }
 
     private String callOpenAiCompatible(String apiKey, String systemText, List<ChatTurn> history,
-                                        String hiddenGroundingContext) throws IOException, JSONException {
+                                        String hiddenGroundingContext, String effortToUse)
+            throws IOException, JSONException {
         String jsonPrompt = systemText
                 + "\n\nRespond ONLY with valid JSON: "
                 + "{\"assistantMessage\":string,\"memoryToSave\":string,\"lyricsMeaning\":string,"
@@ -700,8 +764,8 @@ public final class GeminiPlaylistClient {
         root.put("response_format", new JSONObject().put("type", "json_object"));
 
         if (supportsThinking(modelId)) {
-            String effort = ("xhigh".equals(thinkingEffort) && !supportsExtraHigh(modelId))
-                    ? "high" : thinkingEffort;
+            String effort = ("xhigh".equals(effortToUse) && !supportsExtraHigh(modelId))
+                    ? "high" : effortToUse;
             root.put("reasoning_effort", effort);
         }
 
@@ -710,8 +774,8 @@ public final class GeminiPlaylistClient {
         try {
             String body = executeOpenAiPost(apiKey, root.toString());
             return extractOpenAiText(new JSONObject(body));
-        } catch (IOException ex) {
-            if (root.has("response_format") || root.has("reasoning_effort")) {
+        } catch (HttpStatusException ex) {
+            if (ex.statusCode == 400 && (root.has("response_format") || root.has("reasoning_effort"))) {
                 root.remove("response_format");
                 root.remove("reasoning_effort");
                 String body = executeOpenAiPost(apiKey, root.toString());
@@ -760,46 +824,198 @@ public final class GeminiPlaylistClient {
         return rawLatest;
     }
 
-    private String gatherParallelGrounding(String apiKey, List<ChatTurn> history, String searchQuery, String todayDate) {
+    private String gatherLyricSnippetMatches(String prompt) {
+        String cleanSnippet = prompt.replace("\n", " ").trim();
+        if (cleanSnippet.length() > 140) cleanSnippet = cleanSnippet.substring(0, 140);
+
         ExecutorService pool = Executors.newFixedThreadPool(3);
         try {
-            Future<List<String>> itunesFuture = pool.submit(() ->
-                    YouTubeMusicResolver.searchITunesCatalog(searchQuery, 10));
-            Future<List<String>> ytmFuture = pool.submit(() ->
-                    YouTubeMusicResolver.searchLiveCandidates(searchQuery, 10));
-            Future<String> webFuture = pool.submit(() ->
-                    ("gemini".equals(providerMode) && !searchGroundingBlockedOnFreeTier)
-                            ? runGoogleSearchGrounding(apiKey, history, searchQuery, todayDate)
-                            : "");
+            final String q = cleanSnippet;
+            Future<List<String>> lrclibF = pool.submit(() -> AskMorpheLyricsBridge.searchByLyricSnippet(q, 5));
+            Future<List<String>> ytmF = pool.submit(() -> YouTubeMusicResolver.searchLiveCandidates(q, 5));
+            Future<String> wikiF = pool.submit(() -> YouTubeMusicResolver.searchWikipediaFacts(q));
 
             StringBuilder sb = new StringBuilder();
             try {
-                String web = webFuture.get();
-                if (web != null && !web.isEmpty()) {
-                    sb.append("Web:\n").append(web.length() > 700 ? web.substring(0, 700) : web).append("\n");
+                List<String> lrc = lrclibF.get(4500, TimeUnit.MILLISECONDS);
+                if (!lrc.isEmpty()) {
+                    sb.append("LRCLIB Lyric Matches:\n");
+                    for (String s : lrc) sb.append("- ").append(s).append("\n");
                 }
             } catch (Exception ignored) {}
-
             try {
-                List<String> itunes = itunesFuture.get();
-                if (itunes != null && !itunes.isEmpty()) {
-                    sb.append("Catalog:\n");
-                    for (String s : itunes) sb.append("- ").append(s).append("\n");
-                }
-            } catch (Exception ignored) {}
-
-            try {
-                List<String> ytm = ytmFuture.get();
-                if (ytm != null && !ytm.isEmpty()) {
-                    sb.append("YTM:\n");
+                List<String> ytm = ytmF.get(4500, TimeUnit.MILLISECONDS);
+                if (!ytm.isEmpty()) {
+                    sb.append("YouTube Music Matches:\n");
                     for (String s : ytm) sb.append("- ").append(s).append("\n");
                 }
+            } catch (Exception ignored) {}
+            try {
+                String wk = wikiF.get(4500, TimeUnit.MILLISECONDS);
+                if (!wk.isEmpty()) sb.append("Wiki:\n").append(wk).append("\n");
             } catch (Exception ignored) {}
 
             return sb.toString().trim();
         } finally {
             pool.shutdownNow();
         }
+    }
+
+    /**
+     * Multi-engine parallel grounding across 7 free & public sources within a tight 4.5s deadline.
+     */
+    private String gatherMultiEngineGrounding(String apiKey, List<ChatTurn> history, String searchQuery, String todayDate) {
+        ExecutorService pool = Executors.newFixedThreadPool(7);
+        try {
+            Future<String> ddgF = pool.submit(() -> searchDuckDuckGo(searchQuery));
+            Future<String> wikiF = pool.submit(() -> YouTubeMusicResolver.searchWikipediaFacts(searchQuery));
+            Future<List<String>> itunesF = pool.submit(() -> YouTubeMusicResolver.searchITunesCatalog(searchQuery, 6));
+            Future<List<String>> ytmF = pool.submit(() -> YouTubeMusicResolver.searchLiveCandidates(searchQuery, 6));
+            Future<List<String>> deezerF = pool.submit(() -> searchDeezerCatalog(searchQuery, 5));
+            Future<List<String>> mbF = pool.submit(() -> searchMusicBrainz(searchQuery, 5));
+            Future<String> webF = pool.submit(() ->
+                    ("gemini".equals(providerMode) && !searchGroundingBlockedOnFreeTier)
+                            ? runGoogleSearchGrounding(apiKey, history, searchQuery, todayDate)
+                            : "");
+
+            long deadline = System.currentTimeMillis() + 4_500L;
+            StringBuilder sb = new StringBuilder();
+
+            appendTextResult(sb, "Web", safeGet(webF, deadline), 450);
+            appendTextResult(sb, "Wiki", safeGet(wikiF, deadline), 400);
+            appendTextResult(sb, "DDG", safeGet(ddgF, deadline), 250);
+            appendListResult(sb, "iTunes", safeGet(itunesF, deadline));
+            appendListResult(sb, "Deezer", safeGet(deezerF, deadline));
+            appendListResult(sb, "MusicBrainz", safeGet(mbF, deadline));
+            appendListResult(sb, "YTM", safeGet(ytmF, deadline));
+
+            String out = sb.toString().trim();
+            return out.length() > 1600 ? out.substring(0, 1600) : out;
+        } finally {
+            pool.shutdownNow();
+        }
+    }
+
+    @Nullable
+    private static <T> T safeGet(Future<T> future, long deadlineMs) {
+        try {
+            long rem = Math.max(80L, deadlineMs - System.currentTimeMillis());
+            return future.get(rem, TimeUnit.MILLISECONDS);
+        } catch (Exception ignored) {
+            return null;
+        }
+    }
+
+    private static void appendTextResult(StringBuilder sb, String tag, @Nullable String val, int maxLen) {
+        if (val == null || val.isEmpty()) return;
+        String clean = val.length() > maxLen ? val.substring(0, maxLen) : val;
+        sb.append(tag).append(": ").append(clean).append("\n");
+    }
+
+    private static void appendListResult(StringBuilder sb, String tag, @Nullable List<String> items) {
+        if (items == null || items.isEmpty()) return;
+        sb.append(tag).append(": ");
+        for (int i = 0; i < items.size(); i++) {
+            if (i > 0) sb.append(" | ");
+            sb.append(items.get(i));
+        }
+        sb.append("\n");
+    }
+
+    private static String searchDuckDuckGo(String query) {
+        HttpURLConnection conn = null;
+        try {
+            String url = "https://api.duckduckgo.com/?q=" + URLEncoder.encode(query, "UTF-8")
+                    + "&format=json&no_html=1&skip_disambig=1";
+            conn = Requester.openConnection(url);
+            conn.setConnectTimeout(4_000);
+            conn.setReadTimeout(4_000);
+            conn.setRequestProperty("User-Agent", "MorpheAskMusic/1.0");
+            if (conn.getResponseCode() < 200 || conn.getResponseCode() >= 300) return "";
+
+            JSONObject root = new JSONObject(readStream(conn.getInputStream()));
+            StringBuilder sb = new StringBuilder();
+            String abs = root.optString("AbstractText", "").trim();
+            if (!abs.isEmpty()) sb.append(abs).append(" ");
+            JSONArray rel = root.optJSONArray("RelatedTopics");
+            if (rel != null) {
+                for (int i = 0; i < Math.min(3, rel.length()); i++) {
+                    JSONObject item = rel.optJSONObject(i);
+                    if (item != null) {
+                        String t = item.optString("Text", "").trim();
+                        if (!t.isEmpty()) sb.append(t).append("; ");
+                    }
+                }
+            }
+            return sb.toString().trim();
+        } catch (Exception ignored) {
+            return "";
+        } finally {
+            if (conn != null) conn.disconnect();
+        }
+    }
+
+    private static List<String> searchDeezerCatalog(String query, int limit) {
+        List<String> out = new ArrayList<>();
+        HttpURLConnection conn = null;
+        try {
+            String url = "https://api.deezer.com/search?q=" + URLEncoder.encode(query, "UTF-8") + "&limit=" + limit;
+            conn = Requester.openConnection(url);
+            conn.setConnectTimeout(4_000);
+            conn.setReadTimeout(4_000);
+            conn.setRequestProperty("User-Agent", "MorpheAskMusic/1.0");
+            if (conn.getResponseCode() < 200 || conn.getResponseCode() >= 300) return out;
+
+            JSONArray data = new JSONObject(readStream(conn.getInputStream())).optJSONArray("data");
+            if (data != null) {
+                for (int i = 0; i < data.length(); i++) {
+                    JSONObject item = data.optJSONObject(i);
+                    if (item == null) continue;
+                    String title = item.optString("title", "").trim();
+                    JSONObject artistObj = item.optJSONObject("artist");
+                    String artist = artistObj == null ? "" : artistObj.optString("name", "").trim();
+                    if (!title.isEmpty()) out.add(title + " - " + artist);
+                }
+            }
+        } catch (Exception ignored) {
+        } finally {
+            if (conn != null) conn.disconnect();
+        }
+        return out;
+    }
+
+    private static List<String> searchMusicBrainz(String query, int limit) {
+        List<String> out = new ArrayList<>();
+        HttpURLConnection conn = null;
+        try {
+            String url = "https://musicbrainz.org/ws/2/recording?query="
+                    + URLEncoder.encode(query, "UTF-8") + "&fmt=json&limit=" + limit;
+            conn = Requester.openConnection(url);
+            conn.setConnectTimeout(4_000);
+            conn.setReadTimeout(4_000);
+            conn.setRequestProperty("User-Agent", "MorpheAskMusic/1.0 (https://github.com/MorpheApp)");
+            if (conn.getResponseCode() < 200 || conn.getResponseCode() >= 300) return out;
+
+            JSONArray recs = new JSONObject(readStream(conn.getInputStream())).optJSONArray("recordings");
+            if (recs != null) {
+                for (int i = 0; i < recs.length(); i++) {
+                    JSONObject r = recs.optJSONObject(i);
+                    if (r == null) continue;
+                    String title = r.optString("title", "").trim();
+                    String artist = "";
+                    JSONArray ac = r.optJSONArray("artist-credit");
+                    if (ac != null && ac.length() > 0) {
+                        JSONObject first = ac.optJSONObject(0);
+                        if (first != null) artist = first.optString("name", "").trim();
+                    }
+                    if (!title.isEmpty()) out.add(title + (artist.isEmpty() ? "" : " - " + artist));
+                }
+            }
+        } catch (Exception ignored) {
+        } finally {
+            if (conn != null) conn.disconnect();
+        }
+        return out;
     }
 
     private String runGoogleSearchGrounding(String apiKey, List<ChatTurn> history, String searchQuery, String todayDate) {
@@ -822,8 +1038,8 @@ public final class GeminiPlaylistClient {
 
             String searchResp = executeGeminiPost(apiKey, searchReq.toString());
             return extractAllGeminiText(new JSONObject(searchResp)).trim();
-        } catch (IOException ex) {
-            if (ex.getMessage() != null && (ex.getMessage().contains("(400)") || ex.getMessage().contains("(403)"))) {
+        } catch (HttpStatusException ex) {
+            if (ex.statusCode == 400 || ex.statusCode == 403) {
                 searchGroundingBlockedOnFreeTier = true;
             }
             return "";
@@ -864,7 +1080,7 @@ public final class GeminiPlaylistClient {
             InputStream stream = (status >= 200 && status < 300) ? conn.getInputStream() : conn.getErrorStream();
             String body = readStream(stream);
             if (status < 200 || status >= 300) {
-                throw new IOException("Gemini API error (" + status + "): " + body);
+                throw new HttpStatusException(status, "Gemini API error (" + status + "): " + body);
             }
             return body;
         } finally {
@@ -896,7 +1112,7 @@ public final class GeminiPlaylistClient {
             InputStream stream = (status >= 200 && status < 300) ? conn.getInputStream() : conn.getErrorStream();
             String body = readStream(stream);
             if (status < 200 || status >= 300) {
-                throw new IOException("API error (" + status + "): " + body);
+                throw new HttpStatusException(status, "API error (" + status + "): " + body);
             }
             return body;
         } finally {
@@ -941,9 +1157,7 @@ public final class GeminiPlaylistClient {
         StringBuilder sb = new StringBuilder();
         for (int i = 0; i < parts.length(); i++) {
             JSONObject part = parts.optJSONObject(i);
-            if (part != null && part.has("text")) {
-                sb.append(part.getString("text"));
-            }
+            if (part != null && part.has("text")) sb.append(part.getString("text"));
         }
         return sb.toString();
     }
@@ -961,15 +1175,10 @@ public final class GeminiPlaylistClient {
         String trimmed = raw.trim();
         int start = trimmed.indexOf('{');
         int end = trimmed.lastIndexOf('}');
-        if (start >= 0 && end > start) {
-            return trimmed.substring(start, end + 1);
-        }
+        if (start >= 0 && end > start) return trimmed.substring(start, end + 1);
         return trimmed;
     }
 
-    /**
-     * Ultra-compact schema so lightweight models (e.g. gemini-3.5-flash-lite) never reject complexity.
-     */
     private static JSONObject buildChatSchema() throws JSONException {
         JSONObject trackProps = new JSONObject()
                 .put("title", new JSONObject().put("type", "STRING"))
@@ -1020,9 +1229,7 @@ public final class GeminiPlaylistClient {
         StringBuilder sb = new StringBuilder();
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(stream, StandardCharsets.UTF_8))) {
             String line;
-            while ((line = reader.readLine()) != null) {
-                sb.append(line);
-            }
+            while ((line = reader.readLine()) != null) sb.append(line);
         }
         return sb.toString();
     }
