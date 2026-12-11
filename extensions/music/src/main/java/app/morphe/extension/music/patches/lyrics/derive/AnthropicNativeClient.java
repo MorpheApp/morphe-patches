@@ -52,18 +52,32 @@ public final class AnthropicNativeClient {
                                  @Nullable String model,
                                  @Nullable String effort,
                                  String userPrompt) {
+        return request(baseUrl, apiToken, model, effort, userPrompt, null);
+    }
+
+    /**
+     * @param imageJpegBase64 A JPEG image sent with the prompt, or null for none.
+     * @return assistant text, or null on transport/HTTP/parse/empty response.
+     */
+    @Nullable
+    public static String request(@Nullable String baseUrl,
+                                 @Nullable String apiToken,
+                                 @Nullable String model,
+                                 @Nullable String effort,
+                                 String userPrompt,
+                                 @Nullable String imageJpegBase64) {
         if (apiToken == null || apiToken.trim().isEmpty() || model == null || model.trim().isEmpty()) {
             return null;
         }
         String cleanModel = model.trim();
 
         AnthropicResponse first = executeMessages(
-                baseUrl, apiToken.trim(), cleanModel, userPrompt, effort, true, READ_TIMEOUT_MS);
+                baseUrl, apiToken.trim(), cleanModel, userPrompt, imageJpegBase64, effort, true, READ_TIMEOUT_MS);
         AnthropicResponse result = first;
         if (shouldRetryWithoutThinking(first.code, first.errorBody)) {
             Logger.printDebug(() -> "Retrying Anthropic native request without thinking");
             result = executeMessages(
-                    baseUrl, apiToken.trim(), cleanModel, userPrompt, effort, false, READ_TIMEOUT_MS);
+                    baseUrl, apiToken.trim(), cleanModel, userPrompt, imageJpegBase64, effort, false, READ_TIMEOUT_MS);
         }
 
         final AnthropicResponse outcome = result;
@@ -90,10 +104,10 @@ public final class AnthropicNativeClient {
             return "Invalid or missing API key or model";
         }
         AnthropicResponse first = executeMessages(
-                baseUrl, apiToken.trim(), model.trim(), "hi", effort, true, 20_000);
+                baseUrl, apiToken.trim(), model.trim(), "hi", null, effort, true, 20_000);
         AnthropicResponse result = first;
         if (shouldRetryWithoutThinking(first.code, first.errorBody)) {
-            result = executeMessages(baseUrl, apiToken.trim(), model.trim(), "hi", effort, false, 20_000);
+            result = executeMessages(baseUrl, apiToken.trim(), model.trim(), "hi", null, effort, false, 20_000);
         }
         if (result.code == 200) {
             try {
@@ -155,12 +169,13 @@ public final class AnthropicNativeClient {
                                                      String apiToken,
                                                      String cleanModel,
                                                      String prompt,
+                                                     @Nullable String imageJpegBase64,
                                                      @Nullable String effort,
                                                      boolean includeThinking,
                                                      int readTimeoutMs) {
         HttpURLConnection conn = null;
         try {
-            JSONObject body = buildRequestBody(cleanModel, prompt, effort, includeThinking);
+            JSONObject body = buildRequestBody(cleanModel, prompt, imageJpegBase64, effort, includeThinking);
             byte[] payload = body.toString().getBytes(StandardCharsets.UTF_8);
 
             conn = (HttpURLConnection) new URL(messagesUrl(baseUrl)).openConnection();
@@ -195,6 +210,7 @@ public final class AnthropicNativeClient {
 
     private static JSONObject buildRequestBody(String cleanModel,
                                                String userPrompt,
+                                               @Nullable String imageJpegBase64,
                                                @Nullable String effort,
                                                boolean includeThinking) throws JSONException {
         JSONObject thinking = includeThinking ? thinkingFor(effort) : null;
@@ -207,10 +223,21 @@ public final class AnthropicNativeClient {
         JSONObject body = new JSONObject();
         body.put("model", cleanModel);
         body.put("max_tokens", maxTokens);
+        Object content = userPrompt;
+        if (imageJpegBase64 != null) {
+            content = new JSONArray()
+                    .put(new JSONObject()
+                            .put("type", "image")
+                            .put("source", new JSONObject()
+                                    .put("type", "base64")
+                                    .put("media_type", "image/jpeg")
+                                    .put("data", imageJpegBase64)))
+                    .put(new JSONObject().put("type", "text").put("text", userPrompt));
+        }
         body.put("messages", new JSONArray()
                 .put(new JSONObject()
                         .put("role", "user")
-                        .put("content", userPrompt)));
+                        .put("content", content)));
 
         if (thinking != null) {
             body.put("thinking", thinking);

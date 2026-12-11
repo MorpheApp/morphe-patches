@@ -30,7 +30,8 @@ public final class LyricsAiEndpointConfig {
         TRANSLATION("translation"),
         ROMANIZATION("romanization"),
         SECTION("section"),
-        SHARE("share");
+        SHARE("share"),
+        ASK_MUSIC("ask_music");
 
         public final String key;
 
