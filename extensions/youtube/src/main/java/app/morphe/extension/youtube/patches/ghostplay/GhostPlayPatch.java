@@ -32,7 +32,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
-import java.util.function.UnaryOperator;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.GZIPOutputStream;
 
@@ -67,6 +66,7 @@ import app.morphe.extension.youtube.patches.LoadVideoPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
+import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.patches.utils.requests.MarkWatchedRequest;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.NavigationBar;
@@ -100,8 +100,9 @@ public final class GhostPlayPatch {
     private static final String HEADER_PAGE_ID = "x-goog-pageid";
     private static final String HEADER_COOKIE = "cookie";
     private static final String HEADER_VISITOR_ID = "x-goog-visitor-id";
+    private static final String HEADER_CONTENT_LENGTH = "content-length";
 
-    // Protobuf wire constants for reading and sanitizing InnerTube request bodies.
+    // Protobuf fields and wire constants of InnerTube request bodies.
     private static final int CONTEXT_FIELD = 1;
     private static final int CONTEXT_CLIENT_FIELD = 1;
     private static final int CLIENT_AUTH_REQUIRED_FLAG_FIELD = 107;
@@ -644,20 +645,20 @@ public final class GhostPlayPatch {
                 }
                 filtered.add(h);
             }
+            if (!modified) {
+                return request;
+            }
             byte[] body = request.patch_getBody();
-            byte[] sanitizedBody = body;
-            if (modified && body != null && body.length > 0 && url.contains(INNERTUBE_PATH)) {
-                boolean isGetWatch = url.contains("get_watch");
-                boolean isReelWatch = url.contains("reel/reel_item_watch");
-                sanitizedBody = stripAccountContextFromBody(body, isGetWatch || isReelWatch, isGetWatch);
-                if (sanitizedBody != body) {
+            if (body != null) {
+                byte[] anonymizedBody = removeAccountFromBody(url, body);
+                if (anonymizedBody != body) {
+                    // The length of the new body is different.
                     filtered.removeIf(h -> h instanceof MediaHttpHeader mh
-                            && "content-length".equalsIgnoreCase(mh.patch_getName()));
+                            && HEADER_CONTENT_LENGTH.equalsIgnoreCase(mh.patch_getName()));
+                    body = anonymizedBody;
                 }
             }
-            return (modified || sanitizedBody != body)
-                    ? request.patch_withBodyAndHeaders(sanitizedBody, filtered)
-                    : request;
+            return request.patch_withBodyAndHeaders(body, filtered);
         } catch (Exception ex) {
             Logger.printException(() -> "GhostPlayPatch.onMediaRequest failure", ex);
             return request;
@@ -718,10 +719,9 @@ public final class GhostPlayPatch {
 
     /**
      * Injection point (BuildRequestPatch hookBuildRequest with hookBody=true, first=true).
-     * Runs right after {@link #overrideRequestHeaders}: when account headers were stripped,
-     * removes account-only context fields ({@code context.client} field 107 and
-     * {@code context.user.onBehalfOfUser}) so watch pages and Shorts do not fail with
-     * HTTP 403 or HTTP 401.
+     * <p>
+     * Runs after {@link #overrideRequestHeaders}. A request sent without the account must not have
+     * the account in its body either, otherwise watch pages and Shorts fail to load.
      */
     @Nullable
     public static byte[] overrideRequestBody(
@@ -729,35 +729,15 @@ public final class GhostPlayPatch {
             @Nullable Map<String, String> headers,
             @Nullable byte[] body
     ) {
-        if (!isEnabled() || url == null || body == null || body.length == 0) {
+        if (!(headers instanceof AnonymizedHeaders) || url == null || body == null) {
             return body;
         }
         try {
-            return processRequestBody(url, headers, body);
+            return removeAccountFromBody(url, body);
         } catch (Exception ex) {
             Logger.printException(() -> "overrideRequestBody failure", ex);
             return body;
         }
-    }
-
-    /**
-     * Strips account-only protobuf context fields from anonymized InnerTube request bodies.
-     */
-    static byte[] processRequestBody(
-            String url,
-            @Nullable Map<String, String> headers,
-            byte[] body
-    ) {
-        if (headers != null && hasAuthorizationHeader(headers)) {
-            return body;
-        }
-        String path = extractPath(url);
-        if (path == null || !path.startsWith(INNERTUBE_PATH)) {
-            return body;
-        }
-        boolean isGetWatch = path.contains("get_watch");
-        boolean isReelWatch = path.contains("reel/reel_item_watch");
-        return stripAccountContextFromBody(body, isGetWatch || isReelWatch, isGetWatch);
     }
 
     /**
@@ -1090,10 +1070,17 @@ public final class GhostPlayPatch {
     }
 
     /**
+     * Headers with the account removed by this patch, so {@link #overrideRequestBody}
+     * does not change requests that were never signed in or that another patch changed.
+     */
+    private static final class AnonymizedHeaders extends HashMap<String, String> {
+    }
+
+    /**
      * Returns a shallow copy of headers with account-identifying headers removed.
      */
     static Map<String, String> stripAuthHeaders(Map<String, String> original) {
-        Map<String, String> sanitized = new HashMap<>(original.size());
+        Map<String, String> sanitized = new AnonymizedHeaders();
         for (Map.Entry<String, String> entry : original.entrySet()) {
             String key = entry.getKey();
             if (key == null || isAuthOrVisitorHeader(key)) {
@@ -1110,10 +1097,7 @@ public final class GhostPlayPatch {
     @Nullable
     static String readVideoIdFromBody(byte[] body, boolean holdsPlayerRequest) {
         try {
-            byte[] message = body.length > 1
-                    && (body[0] & 0xFF) == GZIP_MAGIC_FIRST
-                    && (body[1] & 0xFF) == GZIP_MAGIC_SECOND
-                    ? decompressGzip(body) : body;
+            byte[] message = isGzip(body) ? decompressGzip(body) : body;
             if (holdsPlayerRequest) {
                 message = readLengthDelimitedField(message, PLAYER_REQUEST_FIELD);
                 if (message == null) {
@@ -1188,223 +1172,65 @@ public final class GhostPlayPatch {
     }
 
     /**
-     * Removes account-only context fields ({@code context.client} field 107 and
-     * {@code context.user.onBehalfOfUser}) from a raw or GZIP-compressed InnerTube request body.
-     * Returns the original {@code body} reference unchanged if neither field is present.
+     * Removes the account fields of the context of an InnerTube request body, which can be GZIP compressed.
+     * A request without the account headers that still has them fails with HTTP 401 or 403.
+     *
+     * @return The new body, or the same array if the body has none of the fields.
      */
-    static byte[] stripAccountContextFromBody(byte[] body, boolean checkPlayerRequest, boolean checkWatchNextRequest) {
+    private static byte[] removeAccountFromBody(String url, byte[] body) {
+        String path = extractPath(url);
+        if (path == null || !path.startsWith(INNERTUBE_PATH)) {
+            return body;
+        }
         try {
-            boolean isGzip = body.length > 1
-                    && (body[0] & 0xFF) == GZIP_MAGIC_FIRST
-                    && (body[1] & 0xFF) == GZIP_MAGIC_SECOND;
-            byte[] message = isGzip ? decompressGzip(body) : body;
-            byte[] stripped = stripAccountContextFromMessage(message, checkPlayerRequest, checkWatchNextRequest);
-            if (stripped == message) {
+            boolean isGzip = isGzip(body);
+            List<ProtoNode> request = ProtoNode.parse(isGzip ? decompressGzip(body) : body);
+            if (request == null) {
                 return body;
             }
-            Logger.printDebug(() -> "Stripped account-only context fields from anonymized request body");
-            return isGzip ? compressGzip(stripped) : stripped;
+
+            removeAccountFromContext(request);
+            // These requests also hold a player request, and get_watch a watch next request,
+            // each with its own context.
+            boolean isGetWatch = path.contains("get_watch");
+            if (isGetWatch || path.contains("reel/reel_item_watch")) {
+                removeAccountFromContext(ProtoNode.message(request, PLAYER_REQUEST_FIELD));
+            }
+            if (isGetWatch) {
+                removeAccountFromContext(ProtoNode.message(request, WATCH_NEXT_REQUEST_FIELD));
+            }
+
+            if (!ProtoNode.isModified(request)) {
+                return body;
+            }
+            Logger.printDebug(() -> "Removed the account from the request body: " + path);
+            byte[] message = ProtoNode.write(request);
+            return isGzip ? compressGzip(message) : message;
         } catch (IOException ex) {
-            Logger.printException(() -> "stripAccountContextFromBody failure", ex);
+            Logger.printException(() -> "removeAccountFromBody failure", ex);
             return body;
         }
     }
 
-    private static byte[] stripAccountContextFromMessage(
-            byte[] message,
-            boolean checkPlayerRequest,
-            boolean checkWatchNextRequest
-    ) {
-        byte[] updated = transformLengthDelimitedField(message, CONTEXT_FIELD, context -> {
-            byte[] clientSanitized = transformLengthDelimitedField(context, CONTEXT_CLIENT_FIELD, client ->
-                    removeField(client, CLIENT_AUTH_REQUIRED_FLAG_FIELD));
-            return transformLengthDelimitedField(clientSanitized, CONTEXT_USER_FIELD, user ->
-                    removeField(user, USER_ON_BEHALF_OF_USER_FIELD));
-        });
-        if (checkPlayerRequest) {
-            updated = transformLengthDelimitedField(updated, PLAYER_REQUEST_FIELD, nested ->
-                    stripAccountContextFromMessage(nested, false, false));
-        }
-        if (checkWatchNextRequest) {
-            updated = transformLengthDelimitedField(updated, WATCH_NEXT_REQUEST_FIELD, nested ->
-                    stripAccountContextFromMessage(nested, false, false));
-        }
-        return updated;
+    private static void removeAccountFromContext(List<ProtoNode> request) {
+        removeField(ProtoNode.message(request, CONTEXT_FIELD, CONTEXT_CLIENT_FIELD),
+                CLIENT_AUTH_REQUIRED_FLAG_FIELD);
+        // The id of the Brand Account in use.
+        removeField(ProtoNode.message(request, CONTEXT_FIELD, CONTEXT_USER_FIELD),
+                USER_ON_BEHALF_OF_USER_FIELD);
     }
 
-    private static byte[] removeField(byte[] data, int targetFieldNumber) {
-        int pos = 0;
-        int len = data.length;
-        ByteArrayOutputStream out = null;
-        int copiedUpTo = 0;
-
-        while (pos < len) {
-            int fieldStart = pos;
-            long tag = 0;
-            int shift = 0;
-            boolean tagComplete = false;
-            while (pos < len) {
-                int b = data[pos++] & 0xFF;
-                tag |= (long) (b & 0x7F) << shift;
-                if ((b & 0x80) == 0) {
-                    tagComplete = true;
-                    break;
-                }
-                shift += 7;
-                if (shift > 63) return data;
-            }
-            if (!tagComplete) return data;
-            int fieldNumber = (int) (tag >>> 3);
-            int wireType = (int) (tag & 0x07);
-            if (fieldNumber <= 0) return data;
-
-            int nextPos = skipFieldPayload(data, pos, len, wireType);
-            if (nextPos < 0) return data;
-            pos = nextPos;
-
-            if (fieldNumber == targetFieldNumber) {
-                if (out == null) {
-                    out = new ByteArrayOutputStream(len);
-                }
-                if (fieldStart > copiedUpTo) {
-                    out.write(data, copiedUpTo, fieldStart - copiedUpTo);
-                }
-                copiedUpTo = pos;
-            }
-        }
-
-        if (out == null) {
-            return data;
-        }
-        if (len > copiedUpTo) {
-            out.write(data, copiedUpTo, len - copiedUpTo);
-        }
-        return out.toByteArray();
-    }
-
-    private static byte[] transformLengthDelimitedField(
-            byte[] data,
-            int targetFieldNumber,
-            UnaryOperator<byte[]> transform
-    ) {
-        int pos = 0;
-        int len = data.length;
-        ByteArrayOutputStream out = null;
-        int copiedUpTo = 0;
-
-        while (pos < len) {
-            int fieldStart = pos;
-            long tag = 0;
-            int shift = 0;
-            boolean tagComplete = false;
-            while (pos < len) {
-                int b = data[pos++] & 0xFF;
-                tag |= (long) (b & 0x7F) << shift;
-                if ((b & 0x80) == 0) {
-                    tagComplete = true;
-                    break;
-                }
-                shift += 7;
-                if (shift > 63) return data;
-            }
-            if (!tagComplete) return data;
-            int fieldNumber = (int) (tag >>> 3);
-            int wireType = (int) (tag & 0x07);
-            if (fieldNumber <= 0) return data;
-
-            if (wireType == WIRE_TYPE_LENGTH_DELIMITED && fieldNumber == targetFieldNumber) {
-                int size = 0;
-                int sShift = 0;
-                boolean sizeComplete = false;
-                while (pos < len) {
-                    int b = data[pos++] & 0xFF;
-                    size |= (b & 0x7F) << sShift;
-                    if ((b & 0x80) == 0) {
-                        sizeComplete = true;
-                        break;
-                    }
-                    sShift += 7;
-                    if (sShift > 35) return data;
-                }
-                if (!sizeComplete || size < 0 || size > len - pos) return data;
-                byte[] payload = new byte[size];
-                System.arraycopy(data, pos, payload, 0, size);
-                int fieldEnd = pos + size;
-                byte[] replaced = transform.apply(payload);
-                if (replaced != payload) {
-                    if (out == null) {
-                        out = new ByteArrayOutputStream(len);
-                    }
-                    if (fieldStart > copiedUpTo) {
-                        out.write(data, copiedUpTo, fieldStart - copiedUpTo);
-                    }
-                    writeVarint(out, tag);
-                    writeVarint(out, replaced.length);
-                    out.write(replaced, 0, replaced.length);
-                    copiedUpTo = fieldEnd;
-                }
-                pos = fieldEnd;
-            } else {
-                int nextPos = skipFieldPayload(data, pos, len, wireType);
-                if (nextPos < 0) return data;
-                pos = nextPos;
-            }
-        }
-
-        if (out == null) {
-            return data;
-        }
-        if (len > copiedUpTo) {
-            out.write(data, copiedUpTo, len - copiedUpTo);
-        }
-        return out.toByteArray();
-    }
-
-    private static int skipFieldPayload(byte[] data, int pos, int len, int wireType) {
-        switch (wireType) {
-            case WIRE_TYPE_VARINT: {
-                int shift = 0;
-                while (pos < len) {
-                    int b = data[pos++] & 0xFF;
-                    if ((b & 0x80) == 0) return pos;
-                    shift += 7;
-                    if (shift > 63) return -1;
-                }
-                return -1;
-            }
-            case WIRE_TYPE_64BIT:
-                return pos <= len - 8 ? pos + 8 : -1;
-            case WIRE_TYPE_LENGTH_DELIMITED: {
-                int size = 0;
-                int shift = 0;
-                boolean complete = false;
-                while (pos < len) {
-                    int b = data[pos++] & 0xFF;
-                    size |= (b & 0x7F) << shift;
-                    if ((b & 0x80) == 0) {
-                        complete = true;
-                        break;
-                    }
-                    shift += 7;
-                    if (shift > 35) return -1;
-                }
-                if (!complete || size < 0 || size > len - pos) return -1;
-                return pos + size;
-            }
-            case WIRE_TYPE_32BIT:
-                return pos <= len - 4 ? pos + 4 : -1;
-            default:
-                return -1;
+    private static void removeField(List<ProtoNode> message, int fieldNumber) {
+        ProtoNode field = ProtoNode.field(message, fieldNumber);
+        if (field != null) {
+            field.remove();
         }
     }
 
-    private static void writeVarint(ByteArrayOutputStream out, long value) {
-        long v = value;
-        while ((v & ~0x7FL) != 0L) {
-            out.write((int) ((v & 0x7FL) | 0x80L));
-            v >>>= 7;
-        }
-        out.write((int) v);
+    private static boolean isGzip(byte[] data) {
+        return data.length > 1
+                && (data[0] & 0xFF) == GZIP_MAGIC_FIRST
+                && (data[1] & 0xFF) == GZIP_MAGIC_SECOND;
     }
 
     private static byte[] compressGzip(byte[] data) throws IOException {

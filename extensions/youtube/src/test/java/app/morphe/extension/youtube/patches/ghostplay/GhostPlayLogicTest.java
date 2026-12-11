@@ -7,6 +7,7 @@
 
 package app.morphe.extension.youtube.patches.ghostplay;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotSame;
@@ -217,20 +218,23 @@ public class GhostPlayLogicTest {
         Map<String, String> stripped = GhostPlayPatch.stripAuthHeaders(authed);
 
         // Authenticated requests keep the original body untouched.
-        assertSame(bodyWithAccountFields, GhostPlayPatch.processRequestBody(nextUrl, authed, bodyWithAccountFields));
+        assertSame(bodyWithAccountFields, GhostPlayPatch.overrideRequestBody(nextUrl, authed, bodyWithAccountFields));
+
+        // So do requests that never had the account, such as when signed out.
+        assertSame(bodyWithAccountFields,
+                GhostPlayPatch.overrideRequestBody(nextUrl, new LinkedHashMap<>(), bodyWithAccountFields));
 
         // Bodies without account-only fields keep the exact same array reference.
-        assertSame(bodyPlain, GhostPlayPatch.processRequestBody(nextUrl, stripped, bodyPlain));
+        assertSame(bodyPlain, GhostPlayPatch.overrideRequestBody(nextUrl, stripped, bodyPlain));
 
         // Anonymized request with only context.client.107 strips it to match the plain body.
-        byte[] sanitizedClientFlagOnly = GhostPlayPatch.processRequestBody(nextUrl, stripped, bodyWithClientFlagOnly);
+        byte[] sanitizedClientFlagOnly = GhostPlayPatch.overrideRequestBody(nextUrl, stripped, bodyWithClientFlagOnly);
         assertNotSame(bodyWithClientFlagOnly, sanitizedClientFlagOnly);
-        assertEquals(bodyPlain.length, sanitizedClientFlagOnly.length);
-        assertEquals("dQw4w9WgXcQ", GhostPlayPatch.readVideoIdFromBody(sanitizedClientFlagOnly, false));
+        assertArrayEquals(bodyPlain, sanitizedClientFlagOnly);
 
         // Anonymized request with both context.client.107 and context.user.onBehalfOfUser strips both
         // while preserving videoId and other fields.
-        byte[] sanitized = GhostPlayPatch.processRequestBody(nextUrl, stripped, bodyWithAccountFields);
+        byte[] sanitized = GhostPlayPatch.overrideRequestBody(nextUrl, stripped, bodyWithAccountFields);
         assertNotSame(bodyWithAccountFields, sanitized);
         assertEquals("dQw4w9WgXcQ", GhostPlayPatch.readVideoIdFromBody(sanitized, false));
         String sanitizedAscii = new String(sanitized, StandardCharsets.ISO_8859_1);
@@ -240,7 +244,7 @@ public class GhostPlayLogicTest {
 
         // GZIP-compressed body is decompressed, stripped, and re-compressed.
         byte[] gzipped = gzip(bodyWithAccountFields);
-        byte[] sanitizedGzip = GhostPlayPatch.processRequestBody(nextUrl, stripped, gzipped);
+        byte[] sanitizedGzip = GhostPlayPatch.overrideRequestBody(nextUrl, stripped, gzipped);
         assertNotSame(gzipped, sanitizedGzip);
         assertEquals(0x1F, sanitizedGzip[0] & 0xFF);
         assertEquals(0x8B, sanitizedGzip[1] & 0xFF);
@@ -257,7 +261,7 @@ public class GhostPlayLogicTest {
                 lengthDelimitedField(2, bodyWithAccountFields),
                 lengthDelimitedField(3, bodyWithAccountFields)
         );
-        byte[] sanitizedGetWatch = GhostPlayPatch.processRequestBody(
+        byte[] sanitizedGetWatch = GhostPlayPatch.overrideRequestBody(
                 "https://youtubei.googleapis.com/youtubei/v1/get_watch", stripped, getWatchBody);
         assertNotSame(getWatchBody, sanitizedGetWatch);
         assertEquals("dQw4w9WgXcQ", GhostPlayPatch.readVideoIdFromBody(sanitizedGetWatch, true));
