@@ -608,6 +608,14 @@ public class FeedCardLayoutPatch {
      */
     private static WeakReference<View> dividerItemView = new WeakReference<>(null);
     /**
+     * If the comment button of a card is opening the comments panel.
+     */
+    private static boolean openingCommentsPanel;
+    /**
+     * The engagement panel controller that shows the comments panel that the comment button of the cards opens.
+     */
+    private static WeakReference<Object> commentsPanelController = new WeakReference<>(null);
+    /**
      * Whether the elements are shelves with the card layout, by the bytes of the converted element.
      * The arrays are compared by identity.
      */
@@ -2914,8 +2922,14 @@ public class FeedCardLayoutPatch {
                         ENGAGEMENT_PANEL_SECTION_LIST_RENDERER_FIELD, renderer));
                 output.writeByteArray(SHOW_ENGAGEMENT_PANEL_ENDPOINT_IDENTIFIER_FIELD, identifier);
             });
-            CommandRouterPatch.executeCommand(ProtoNode.encodeMessage(
-                    SHOW_ENGAGEMENT_PANEL_ENDPOINT_FIELD, endpoint), new HashMap<>());
+            // The app gets the controller of the panel while the command runs.
+            openingCommentsPanel = true;
+            try {
+                CommandRouterPatch.executeCommand(ProtoNode.encodeMessage(
+                        SHOW_ENGAGEMENT_PANEL_ENDPOINT_FIELD, endpoint), new HashMap<>());
+            } finally {
+                openingCommentsPanel = false;
+            }
             return true;
         } catch (Exception ex) {
             Logger.printException(() -> "openCommentsPanel failure", ex);
@@ -2942,13 +2956,55 @@ public class FeedCardLayoutPatch {
      * @return If the panel without a surface is shown over the feed, with the comments panel that the cards opened.
      */
     public static boolean showPanelOverFeed(@Nullable String shownPanelId) {
-        if (shownPanelId == null || !(Utils.equalsAny(shownPanelId, COMMENTS_PANEL_IDS)
-                || shownPanelId.startsWith(COMMENT_REPLIES_PANEL_ID_PREFIX))) {
+        if (!isCommentsPanel(shownPanelId)) {
             return false;
         }
 
         Logger.printDebug(() -> "Showing the panel over the feed, above: " + shownPanelId);
         return true;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param controller The engagement panel controller of the surface of a panel that the app shows.
+     */
+    public static void setPanelController(Object controller) {
+        if (openingCommentsPanel) {
+            commentsPanelController = new WeakReference<>(controller);
+        }
+    }
+
+    /**
+     * Injection point.
+     * The comments panel that the cards of the watch page open is shown over the watch page, by the controller
+     * of the panels of the feed, which the back button does not close while the watch page is open.
+     *
+     * @return The engagement panel controller that shows the comments panel of the cards, or null.
+     */
+    @Nullable
+    public static Object getCommentsPanelController() {
+        return ACTION_BUTTONS ? commentsPanelController.get() : null;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param shownPanelId The panel that the controller of the comments panel of the cards shows, if any.
+     * @return If the back button closes the panel, instead of the panel of the watch page or the watch page.
+     */
+    public static boolean closeCommentsPanelOnBack(@Nullable String shownPanelId) {
+        if (!isCommentsPanel(shownPanelId)) {
+            return false;
+        }
+
+        Logger.printDebug(() -> "Closing the panel over the watch page: " + shownPanelId);
+        return true;
+    }
+
+    private static boolean isCommentsPanel(@Nullable String panelId) {
+        return panelId != null && (Utils.equalsAny(panelId, COMMENTS_PANEL_IDS)
+                || panelId.startsWith(COMMENT_REPLIES_PANEL_ID_PREFIX));
     }
 
     /**

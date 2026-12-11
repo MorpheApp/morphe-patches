@@ -92,6 +92,37 @@ internal object EngagementPanelControllerOfSurfaceFingerprint : Fingerprint(
 )
 
 /**
+ * Closes the panel that the watch page shows, such as when the back button is pressed while the watch page is open.
+ *
+ * @return If the watch page showed a panel.
+ */
+internal object WatchPanelCloseFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "Z",
+    parameters = listOf("L", "Z"),
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            type = { EngagementPanelControllerFingerprint.originalClassDef.type }
+        ),
+        opcode(Opcode.IF_EQZ, MatchAfterImmediately()),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            definingClass = { EngagementPanelControllerFingerprint.originalClassDef.type },
+            parameters = listOf(),
+            returnType = "Z",
+            location = MatchAfterImmediately()
+        ),
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            definingClass = { EngagementPanelControllerFingerprint.originalClassDef.type },
+            parameters = listOf("Z"),
+            returnType = "V"
+        )
+    )
+)
+
+/**
  * ID of the panel that the engagement panel controller shows, or null.
  */
 internal object EngagementPanelControllerShownPanelIdFingerprint : Fingerprint(

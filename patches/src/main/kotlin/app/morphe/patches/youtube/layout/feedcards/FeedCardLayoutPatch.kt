@@ -10,11 +10,14 @@ package app.morphe.patches.youtube.layout.feedcards
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patches.shared.layout.theme.lithoColorHookPatch
 import app.morphe.patches.shared.layout.theme.lithoDrawableColorHook
@@ -35,8 +38,12 @@ import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.shared.hookVideoIntentInterceptor
 import app.morphe.patches.youtube.shared.openVideoIntentPatch
+import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.setExtensionIsPatchIncluded
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/youtube/patches/FeedCardLayoutPatch;"
@@ -207,6 +214,50 @@ val feedCardLayoutPatch = patch(
                     nop
                 """
             )
+
+            // The controller of the comments panel that the cards open.
+            it.method.apply {
+                findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { returnIndex ->
+                    val controllerRegister = getInstruction<OneRegisterInstruction>(returnIndex).registerA
+
+                    addInstructionsAtControlFlowLabel(
+                        returnIndex,
+                        "invoke-static { v$controllerRegister }, " +
+                                "$EXTENSION_CLASS->setPanelController(Ljava/lang/Object;)V"
+                    )
+                }
+            }
+
+            // The comments panel that the cards of the watch page open is shown over the watch page,
+            // so the back button closes it before the panels of the watch page.
+            WatchPanelCloseFingerprint.let { close ->
+                close.method.apply {
+                    val controllerIndex = close.instructionMatches.first().index
+                    val controllerRegister =
+                        getInstruction<TwoRegisterInstruction>(controllerIndex).registerA
+                    val commentsControllerRegister = findFreeRegister(controllerIndex + 1, controllerRegister)
+                    val panelIdRegister =
+                        findFreeRegister(controllerIndex + 1, controllerRegister, commentsControllerRegister)
+
+                    addInstructionsWithLabels(
+                        controllerIndex + 1,
+                        """
+                            invoke-static { }, $EXTENSION_CLASS->getCommentsPanelController()Ljava/lang/Object;
+                            move-result-object v$commentsControllerRegister
+                            if-eqz v$commentsControllerRegister, :watch_panel
+                            check-cast v$commentsControllerRegister, $controllerClass
+                            invoke-virtual { v$commentsControllerRegister }, $getShownPanelId
+                            move-result-object v$panelIdRegister
+                            invoke-static { v$panelIdRegister }, $EXTENSION_CLASS->closeCommentsPanelOnBack(Ljava/lang/String;)Z
+                            move-result v$panelIdRegister
+                            if-eqz v$panelIdRegister, :watch_panel
+                            move-object v$controllerRegister, v$commentsControllerRegister
+                            :watch_panel
+                            nop
+                        """
+                    )
+                }
+            }
         }
     }
 }
