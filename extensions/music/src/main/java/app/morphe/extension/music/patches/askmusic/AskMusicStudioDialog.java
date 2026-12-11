@@ -40,6 +40,7 @@ import androidx.annotation.Nullable;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
@@ -1200,7 +1201,7 @@ public final class AskMusicStudioDialog {
                 String raw = st.modelRawJson.isEmpty() ? st.displayText : st.modelRawJson;
                 chatHistory.add(new GeminiPlaylistClient.ChatTurn("model", raw));
                 addGeminiReply(new GeminiPlaylistClient.ChatReply(
-                        st.displayText, st.plan, st.lyricsCard, raw, ""));
+                        st.displayText, st.plan, st.singleTrack, st.lyricsCard, raw, ""));
             }
         }
         scrollToBottom();
@@ -1240,7 +1241,7 @@ public final class AskMusicStudioDialog {
 
         addUserBubble(userMessage, previewBmp);
         chatHistory.add(new GeminiPlaylistClient.ChatTurn("user", userMessage, imageBase64));
-        persistedTurns.add(new AskMusicMemoryManager.SavedTurn("user", userMessage, "", null, null));
+        persistedTurns.add(new AskMusicMemoryManager.SavedTurn("user", userMessage, "", null, null, null));
         showTypingIndicator();
         isBusy = true;
 
@@ -1259,13 +1260,17 @@ public final class AskMusicStudioDialog {
                     memoryManager.addMemory(reply.memoryToSave);
                 }
 
-                if (reply.playlistPlan != null) {
+                if (reply.singleTrack != null) {
+                    updateTypingText("Finding track on YouTube Music...");
+                    YouTubeMusicResolver.resolveAllTracks(Collections.singletonList(reply.singleTrack));
+                } else if (reply.playlistPlan != null) {
                     updateTypingText("Matching songs on YouTube Music...");
                     YouTubeMusicResolver.resolveAllTracks(reply.playlistPlan.getTracks());
                 }
 
                 persistedTurns.add(new AskMusicMemoryManager.SavedTurn(
-                        "model", reply.assistantMessage, reply.rawModelJson, reply.playlistPlan, reply.lyricsCard));
+                        "model", reply.assistantMessage, reply.rawModelJson,
+                        reply.playlistPlan, reply.lyricsCard, reply.singleTrack));
                 memoryManager.saveSession(currentSessionId, currentSessionTitle, persistedTurns);
 
                 mainHandler.post(() -> {
@@ -1353,10 +1358,155 @@ public final class AskMusicStudioDialog {
             chatContainer.addView(buildLyricsCard(reply.lyricsCard));
         }
 
-        if (reply.playlistPlan != null) {
+        if (reply.singleTrack != null) {
+            chatContainer.addView(buildSingleTrackCard(reply.singleTrack));
+        } else if (reply.playlistPlan != null) {
             chatContainer.addView(buildYouTubeMusicCard(reply.playlistPlan));
         }
         scrollToBottom();
+    }
+
+    private View buildSingleTrackCard(PlaylistPlan.TrackSuggestion track) {
+        LinearLayout card = new LinearLayout(context);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setBackground(roundedBg("#161221", 18, "#4C1D95"));
+        int pad = dp(14);
+        card.setPadding(pad, pad, pad, pad);
+
+        LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        cardLp.bottomMargin = dp(16);
+        card.setLayoutParams(cardLp);
+
+        LinearLayout tagRow = new LinearLayout(context);
+        tagRow.setOrientation(LinearLayout.HORIZONTAL);
+        tagRow.setGravity(Gravity.CENTER_VERTICAL);
+
+        View dot = new View(context);
+        dot.setBackground(roundedBg("#EC4899", 5, null));
+        tagRow.addView(dot, new LinearLayout.LayoutParams(dp(9), dp(9)));
+
+        TextView tagLabel = new TextView(context);
+        tagLabel.setText("Single Track");
+        tagLabel.setTextColor(Color.parseColor("#D8B4FE"));
+        tagLabel.setTextSize(12);
+        tagLabel.setTypeface(Typeface.DEFAULT_BOLD);
+        LinearLayout.LayoutParams tlLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        tlLp.leftMargin = dp(8);
+        tagRow.addView(tagLabel, tlLp);
+        card.addView(tagRow);
+
+        LinearLayout infoRow = new LinearLayout(context);
+        infoRow.setOrientation(LinearLayout.HORIZONTAL);
+        infoRow.setGravity(Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams irLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        irLp.topMargin = dp(10);
+
+        ImageView cover = new ImageView(context);
+        cover.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        cover.setBackground(roundedBg("#271F3A", 12, null));
+        cover.setClipToOutline(true);
+        YouTubeMusicResolver.loadThumbnail(track.getResolvedVideoId(), bmp -> {
+            if (bmp != null) cover.setImageBitmap(bmp);
+        });
+        infoRow.addView(cover, new LinearLayout.LayoutParams(dp(64), dp(64)));
+
+        LinearLayout meta = new LinearLayout(context);
+        meta.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams mLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+        mLp.leftMargin = dp(12);
+
+        TextView titleTv = new TextView(context);
+        titleTv.setText(track.getTitle());
+        titleTv.setTextColor(Color.WHITE);
+        titleTv.setTextSize(16);
+        titleTv.setTypeface(Typeface.DEFAULT_BOLD);
+        titleTv.setMaxLines(2);
+        titleTv.setEllipsize(TextUtils.TruncateAt.END);
+        meta.addView(titleTv);
+
+        if (!track.getArtist().isEmpty()) {
+            TextView artistTv = new TextView(context);
+            artistTv.setText(track.getArtist());
+            artistTv.setTextColor(Color.parseColor("#C4B5FD"));
+            artistTv.setTextSize(13);
+            artistTv.setMaxLines(1);
+            artistTv.setEllipsize(TextUtils.TruncateAt.END);
+            meta.addView(artistTv);
+        }
+
+        if (!track.getReason().isEmpty()) {
+            TextView reasonTv = new TextView(context);
+            reasonTv.setText(track.getReason());
+            reasonTv.setTextColor(Color.parseColor("#A193B8"));
+            reasonTv.setTextSize(11);
+            reasonTv.setMaxLines(2);
+            reasonTv.setEllipsize(TextUtils.TruncateAt.END);
+            LinearLayout.LayoutParams rLp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+            rLp.topMargin = dp(3);
+            meta.addView(reasonTv, rLp);
+        }
+
+        infoRow.addView(meta, mLp);
+        card.addView(infoRow, irLp);
+
+        LinearLayout actions = new LinearLayout(context);
+        actions.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams aLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        aLp.topMargin = dp(12);
+
+        Button playBtn = new Button(context);
+        playBtn.setText("▶ Play");
+        playBtn.setAllCaps(false);
+        playBtn.setTextSize(12);
+        playBtn.setTextColor(Color.WHITE);
+        GradientDrawable pg = new GradientDrawable(
+                GradientDrawable.Orientation.LEFT_RIGHT,
+                new int[]{Color.parseColor("#9333EA"), Color.parseColor("#EC4899")});
+        pg.setCornerRadius(dp(16));
+        playBtn.setBackground(pg);
+        playBtn.setOnClickListener(v -> {
+            hapticTap(v);
+            Toast.makeText(context, "Playing " + track.getTitle(), Toast.LENGTH_SHORT).show();
+            executor.execute(() -> YouTubeMusicResolver.playSingleTrackInApp(context, track));
+        });
+
+        Button lyricsBtn = new Button(context);
+        lyricsBtn.setText("Lyrics");
+        lyricsBtn.setAllCaps(false);
+        lyricsBtn.setTextSize(12);
+        lyricsBtn.setTextColor(Color.WHITE);
+        lyricsBtn.setBackground(roundedBg("#261D38", 16, "#6D28D9"));
+        lyricsBtn.setOnClickListener(v -> {
+            hapticTap(v);
+            if (!isBusy) {
+                sendMessage("Show lyrics and meaning of '" + track.getTitle() + "' by " + track.getArtist(), null, null);
+            }
+        });
+
+        Button mixBtn = new Button(context);
+        mixBtn.setText("✦ Similar Mix");
+        mixBtn.setAllCaps(false);
+        mixBtn.setTextSize(12);
+        mixBtn.setTextColor(Color.WHITE);
+        mixBtn.setBackground(roundedBg("#261D38", 16, "#6D28D9"));
+        mixBtn.setOnClickListener(v -> {
+            hapticTap(v);
+            if (!isBusy) {
+                sendMessage("Create a playable playlist inspired by '" + track.getTitle() + "' by " + track.getArtist(), null, null);
+            }
+        });
+
+        actions.addView(playBtn, weightLp(1f, 0, 5));
+        actions.addView(lyricsBtn, weightLp(0.95f, 2, 5));
+        actions.addView(mixBtn, weightLp(1.25f, 2, 0));
+        card.addView(actions, aLp);
+
+        return card;
     }
 
     private View buildLyricsCard(AskMorpheLyricsBridge.LyricsCardData data) {
@@ -1371,7 +1521,6 @@ public final class AskMusicStudioDialog {
         cardLp.bottomMargin = dp(16);
         card.setLayoutParams(cardLp);
 
-        // Source header row
         LinearLayout srcRow = new LinearLayout(context);
         srcRow.setOrientation(LinearLayout.HORIZONTAL);
         srcRow.setGravity(Gravity.CENTER_VERTICAL);
@@ -1391,7 +1540,6 @@ public final class AskMusicStudioDialog {
         srcRow.addView(srcLabel, slLp);
         card.addView(srcRow);
 
-        // Song cover + title row
         LinearLayout headerRow = new LinearLayout(context);
         headerRow.setOrientation(LinearLayout.HORIZONTAL);
         headerRow.setGravity(Gravity.CENTER_VERTICAL);
@@ -1432,7 +1580,6 @@ public final class AskMusicStudioDialog {
         headerRow.addView(meta, mLp);
         card.addView(headerRow, hrLp);
 
-        // Toggle tabs: Meaning | Lyrics
         boolean hasMeaning = data.meaningText != null && !data.meaningText.isEmpty();
         final boolean[] showingMeaning = {data.showMeaningFirst && hasMeaning};
 
@@ -1450,7 +1597,6 @@ public final class AskMusicStudioDialog {
         }
         card.addView(tabRow, trLp);
 
-        // Expandable text container
         TextView bodyTv = new TextView(context);
         bodyTv.setTextColor(Color.parseColor("#F5F3FF"));
         bodyTv.setTextSize(13.5f);
@@ -1506,7 +1652,6 @@ public final class AskMusicStudioDialog {
         });
         refreshCardBody.run();
 
-        // Card Actions: Play | Copy | Similar Vibe
         LinearLayout actions = new LinearLayout(context);
         actions.setOrientation(LinearLayout.HORIZONTAL);
         LinearLayout.LayoutParams aLp = new LinearLayout.LayoutParams(
