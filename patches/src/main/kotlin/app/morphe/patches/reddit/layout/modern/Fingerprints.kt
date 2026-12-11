@@ -15,6 +15,7 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.newInstance
 import app.morphe.patcher.opcode
+import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -273,4 +274,57 @@ internal object PagerSwipeEnabledFingerprint : Fingerprint(
     name = "isPagerSwipeEnabled",
     returnType = "Z",
     parameters = listOf()
+)
+
+private const val HOME_PAGER_COMPOSE_PACKAGE = "Lcom/reddit/feedslegacy/switcher/impl/homepager/compose/"
+private const val HOME_PAGER_SCREEN_CLASS = "${HOME_PAGER_COMPOSE_PACKAGE}HomePagerScreen;"
+private const val FEED_SELECTION_SOURCE =
+    $$"Lcom/reddit/feedslegacy/switcher/impl/homepager/HomePagerScreenContract$FeedSelectionSource;"
+
+internal object HomeTabBarContentFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = HOME_PAGER_SCREEN_TAB_UI_MODEL_CLASS),
+        string("home_tab_bar")
+    )
+)
+
+internal object HomeTabListConversionFingerprint : Fingerprint(
+    definingClass = HOME_PAGER_SCREEN_CLASS,
+    returnType = "V",
+    filters = listOf(
+        methodCall(definingClass = HOME_PAGER_SCREEN_CLASS, parameters = emptyList(), returnType = "Ljava/util/List;"),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("Ljava/lang/Iterable;"),
+            returnType = { HomeTabBarContentFingerprint.originalMethod.parameterTypes.first().toString() },
+            location = MatchAfterWithin(3)
+        ),
+        methodCall(definingClass = FOR_YOU_FOLLOWING_VARIANT_CLASS, name = "isCenterFillLayoutEnabled")
+    )
+)
+
+internal object HomeTabModelConstructorFingerprint : Fingerprint(
+    definingClass = HOME_PAGER_SCREEN_TAB_UI_MODEL_CLASS,
+    name = "<init>",
+    filters = listOf(fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = HOME_PAGER_SCREEN_TAB_CLASS))
+)
+
+internal object HomeTabClickFingerprint : Fingerprint(
+    definingClass = HOME_PAGER_COMPOSE_PACKAGE,
+    name = "invoke",
+    parameters = listOf("Ljava/lang/Object;"),
+    returnType = "Ljava/lang/Object;",
+    filters = listOf(
+        methodCall(definingClass = "Ljava/lang/Integer;", name = "intValue"),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = HOME_PAGER_SCREEN_CLASS),
+        fieldAccess(opcode = Opcode.SGET_OBJECT, definingClass = FEED_SELECTION_SOURCE, name = "FEED_PILLS")
+    )
+)
+
+internal object OpenSavedProfileFingerprint : Fingerprint(
+    definingClass = SAVED_HOME_TAB_EXTENSION_CLASS,
+    name = "openSavedProfile",
+    parameters = listOf("Landroid/app/Activity;", "Ljava/lang/String;"),
+    returnType = "V"
 )
