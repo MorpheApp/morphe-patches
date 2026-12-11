@@ -9,7 +9,6 @@ package app.morphe.patches.youtube.layout.statusbar
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.patch
@@ -148,7 +147,7 @@ val hideStatusBarPatch = patch(
                 val subjectRegister = findFreeRegister(index + 1, ownerRegister)
                 val valueRegister = findFreeRegister(index + 1, ownerRegister, subjectRegister)
 
-                addInstructionsWithLabels(
+                addInstructions(
                     index + 1,
                     """
                         invoke-static { }, $EXTENSION_CLASS->notifySystemUiChanged()Z
