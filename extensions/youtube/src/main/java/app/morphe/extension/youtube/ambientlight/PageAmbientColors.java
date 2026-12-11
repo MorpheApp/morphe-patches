@@ -483,7 +483,8 @@ public final class PageAmbientColors {
                 final boolean feed = button == NavigationBar.NavigationButton.HOME
                         || button == NavigationBar.NavigationButton.SUBSCRIPTIONS;
                 feedTabLeft = !feed;
-                final boolean away = !feed && button != NavigationBar.NavigationButton.LIBRARY;
+                final boolean away = !feed && button != NavigationBar.NavigationButton.LIBRARY
+                        && button != NavigationBar.NavigationButton.NOTIFICATIONS;
                 if (away == navigatingAway) return;
                 navigatingAway = away;
                 for (PageLight light : lights.values()) {
