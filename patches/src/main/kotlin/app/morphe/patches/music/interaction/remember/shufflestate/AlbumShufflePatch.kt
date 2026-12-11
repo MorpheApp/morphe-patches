@@ -16,7 +16,7 @@ import app.morphe.patches.music.interaction.jam.QueueRemovalFingerprint
 import app.morphe.patches.music.interaction.jam.QueueVideoIdFingerprint
 import app.morphe.patches.music.interaction.jam.installNativeAccessor
 import app.morphe.patches.music.interaction.jam.installQueueConstructorCapture
-import app.morphe.patches.music.interaction.jam.invokeKind
+import app.morphe.patches.music.interaction.jam.invokeOpcode
 import app.morphe.patches.music.interaction.jam.resolveMutation
 import app.morphe.patches.music.interaction.jam.resolveQueueManagerConstructor
 import app.morphe.patches.music.interaction.jam.resolveStorage
@@ -84,7 +84,7 @@ val albumShufflePatch = patch(
             """
                 iget-object v0, p0, ${storage.field}
                 const/4 v1, 0x0
-                ${invokeKind(storage.items)} { v0, v1 }, ${storage.items}
+                ${storage.items.invokeOpcode} { v0, v1 }, ${storage.items}
                 move-result-object v0
                 return-object v0
             """
@@ -94,7 +94,7 @@ val albumShufflePatch = patch(
             "patch_albumShuffleIsLocal",
             """
                 iget-object v0, p0, ${storage.field}
-                ${invokeKind(storage.mode)} { v0 }, ${storage.mode}
+                ${storage.mode.invokeOpcode} { v0 }, ${storage.mode}
                 move-result-object v0
                 sget-object v1, ${storage.localMode}
                 if-ne v0, v1, :remote
@@ -111,9 +111,9 @@ val albumShufflePatch = patch(
             """
                 iget-object v0, p0, ${storage.field}
                 const/4 v1, 0x0
-                ${invokeKind(storage.lane)} { v0, v1 }, ${storage.lane}
+                ${storage.lane.invokeOpcode} { v0, v1 }, ${storage.lane}
                 move-result-object v0
-                ${invokeKind(storage.laneMove)} { v0, p1, p2 }, ${storage.laneMove}
+                ${storage.laneMove.invokeOpcode} { v0, p1, p2 }, ${storage.laneMove}
                 return-void
             """
         )
@@ -126,10 +126,10 @@ val albumShufflePatch = patch(
                 check-cast p1, $itemType
                 check-cast p2, $itemType
                 iget-object v0, p0, ${mutation.provider}
-                ${invokeKind(mutation.providerMethod)} { v0 }, ${mutation.providerMethod}
+                ${mutation.providerMethod.invokeOpcode} { v0 }, ${mutation.providerMethod}
                 move-result-object v0
                 check-cast v0, ${mutation.notifierType}
-                ${invokeKind(mutation.move)} { v0, p1, p2 }, ${mutation.move}
+                ${mutation.move.invokeOpcode} { v0, p1, p2 }, ${mutation.move}
                 return-void
             """
         )
