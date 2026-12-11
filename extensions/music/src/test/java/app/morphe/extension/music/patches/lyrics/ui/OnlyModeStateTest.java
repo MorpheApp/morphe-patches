@@ -196,6 +196,54 @@ public class OnlyModeStateTest {
     }
 
     @Test
+    public void skippedSideKeepsItsSavedFlag() {
+        OnlyModeState state = new OnlyModeState();
+        OnlyModeState.Transition t = state.dispatch(Event.TRANSLATE_SKIPPED,
+                ctx(Mode.NONE, true, false, false, false, false, false));
+        assertEquals(Mode.NONE, t.mode());
+        assertEquals("pill,footer,transLabel", sig(t.effects()));
+    }
+
+    @Test
+    public void skippedSideInDualFallsBackToTheOtherSideForThisTrack() {
+        OnlyModeState state = new OnlyModeState();
+        OnlyModeState.Transition t = state.dispatch(Event.TRANSLATE_SKIPPED,
+                ctx(Mode.BOTH, true, true, false, true, true, false));
+        assertEquals(Mode.ROMA, t.mode());
+        assertEquals("apply,pill,footer,show:ifRubyDrawn,transLabel", sig(t.effects()));
+    }
+
+    @Test
+    public void skippedSideIsNotJoinedIntoTheDualModeUntilTheTrackChanges() {
+        OnlyModeState state = new OnlyModeState();
+        state.commit(state.dispatch(Event.ROMANIZE_SKIPPED,
+                ctx(Mode.NONE, true, true, false, false, false, false)));
+        assertEquals(Mode.TRANS, state.resolveOnly(true, true));
+        assertEquals(Mode.BOTH, state.resolveOnly(false, true));
+
+        state.commit(state.dispatch(Event.TRACK_CHANGED, ctx(Mode.TRANS)));
+        assertEquals(Mode.BOTH, state.resolveOnly(true, true));
+    }
+
+    @Test
+    public void newRequestForgetsTheSkip() {
+        OnlyModeState state = new OnlyModeState();
+        state.dispatch(Event.TRANSLATE_SKIPPED, ctx(Mode.NONE, true, true, false, false, false, false));
+        assertEquals(Mode.ROMA, state.resolveOnly(false, true));
+        state.beginTranslate();
+        assertEquals(Mode.BOTH, state.resolveOnly(false, true));
+    }
+
+    @Test
+    public void clearingTheShownSideDoesNotLandOnASkippedSide() {
+        OnlyModeState state = new OnlyModeState();
+        state.dispatch(Event.TRANSLATE_SKIPPED, ctx(Mode.NONE, true, true, false, false, false, false));
+        OnlyModeState.Transition t = state.dispatch(Event.CLEAR_ROMANIZE,
+                ctx(Mode.ROMA, true, true, false, true, false, false));
+        assertEquals(Mode.NONE, t.mode());
+    }
+
+    @Test
     public void resolveHelpersKeepTheFourWayDecisionsInOnePlace() {
         OnlyModeState state = new OnlyModeState();
         assertEquals(Mode.TRANS, state.resolveNarrow(true, true));

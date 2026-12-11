@@ -3726,6 +3726,10 @@ public final class LyricsPanelView extends FrameLayout
                         translatedAiModel = model;
                     }
                     if (translatedLines == null) {
+                        if (skipped && asOnly) {
+                            applyModeEvent(OnlyModeState.Event.TRANSLATE_SKIPPED);
+                            return;
+                        }
                         // Nothing to translate is not a failure.
                         if (!skipped) {
                             toastTranslateFailed(failureReason);
@@ -4496,7 +4500,9 @@ public final class LyricsPanelView extends FrameLayout
         if (translateView != null) {
             final boolean on = onlyModeState.mode() == OnlyModeState.Mode.TRANS || onlyModeState.mode() == OnlyModeState.Mode.BOTH
                     || (onlyModeState.mode() == OnlyModeState.Mode.NONE && translatedLines != null)
-                    || (onlyModeState.mode() == OnlyModeState.Mode.ROMA && Settings.LYRICS_TRANSLATE.get());
+                    || (onlyModeState.mode() == OnlyModeState.Mode.ROMA && Settings.LYRICS_TRANSLATE.get())
+                    // Still on for the next track when this one had nothing to translate.
+                    || Settings.LYRICS_TRANSLATE_ONLY.get();
             setButtonLabel(translateView, null, on);
         }
     }
@@ -4749,6 +4755,11 @@ public final class LyricsPanelView extends FrameLayout
                     romanizedLocalDictionary = romaOk ? localDictionary : null;
                     perWordRomaji = perWord;
                     if (!romaOk && !perWord) {
+                        // Romanization set to None reports a skip too, but that one ends the mode.
+                        if (skipped && asOnly && !LyricsRequests.isRomanizationOff()) {
+                            applyModeEvent(OnlyModeState.Event.ROMANIZE_SKIPPED);
+                            return;
+                        }
                         // Nothing to romanize is not a failure.
                         if (!skipped) {
                             toastError(str("morphe_music_lyrics_romanize_failed"));
@@ -4869,7 +4880,9 @@ public final class LyricsPanelView extends FrameLayout
         if (romanizeView != null) {
             final boolean on = onlyModeState.mode() == OnlyModeState.Mode.ROMA || onlyModeState.mode() == OnlyModeState.Mode.BOTH
                     || (onlyModeState.mode() == OnlyModeState.Mode.NONE && (romanizedLines != null || perWordRomaji))
-                    || (onlyModeState.mode() == OnlyModeState.Mode.TRANS && Settings.LYRICS_ROMANIZE.get());
+                    || (onlyModeState.mode() == OnlyModeState.Mode.TRANS && Settings.LYRICS_ROMANIZE.get())
+                    // Still on for the next track when this one had nothing to romanize.
+                    || Settings.LYRICS_ROMANIZE_ONLY.get();
             setButtonLabel(romanizeView, null, on);
         }
     }
