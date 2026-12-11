@@ -18,6 +18,7 @@ import android.util.Patterns;
 import androidx.annotation.Nullable;
 
 import java.io.IOException;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import app.morphe.extension.shared.Logger;
@@ -38,6 +39,22 @@ public final class GoogleAccountTokenProvider {
      */
     private static final String KEY_OVERRIDE_PACKAGE = "overridePackage";
     private static final String KEY_OVERRIDE_CERTIFICATE = "overrideCertificate";
+
+    /**
+     * MicroG-RE renews a token when less than this is left,
+     * so a token it gives out is valid for at least this long.
+     */
+    private static final long MICROG_RENEW_BEFORE_EXPIRY_MILLIS = TimeUnit.MINUTES.toMillis(5);
+
+    /**
+     * Lifetime of a newly issued token.
+     */
+    private static final long TOKEN_LIFETIME_MILLIS = TimeUnit.HOURS.toMillis(1);
+
+    /**
+     * Time left unused at the end of the life of a cached token, for the request that uses it.
+     */
+    private static final long EXPIRY_MARGIN_MILLIS = TimeUnit.MINUTES.toMillis(1);
 
     /**
      * Email of the last active account that is not incognito.
@@ -69,31 +86,78 @@ public final class GoogleAccountTokenProvider {
         }
     }
 
-    static Bundle createOptions(String packageName, String certificate) {
-        Bundle options = new Bundle();
-        options.putString(KEY_OVERRIDE_PACKAGE, packageName);
-        options.putByteArray(KEY_OVERRIDE_CERTIFICATE, Base64.decode(certificate, Base64.DEFAULT));
-        return options;
+    /**
+     * Token of one app, cached so that MicroG-RE is not asked for it with each video.
+     */
+    static final class AppToken {
+        private final Bundle options;
+
+        /**
+         * Account of {@link #token}, or null if no token was given out yet.
+         */
+        @Nullable
+        private String accountName;
+
+        @Nullable
+        private String token;
+
+        private long expiresAt;
+
+        AppToken(String packageName, String certificate) {
+            options = new Bundle();
+            options.putString(KEY_OVERRIDE_PACKAGE, packageName);
+            options.putByteArray(KEY_OVERRIDE_CERTIFICATE, Base64.decode(certificate, Base64.DEFAULT));
+        }
+
+        /**
+         * If the cached token has expired, gets a token from MicroG-RE.
+         * If the user has not allowed the token yet, shows the MicroG-RE consent dialog once per app start.
+         * Must be called off the main thread.
+         *
+         * @return The authorization header value, or null if no account is signed in,
+         *         the user has not allowed the token, or the request failed.
+         */
+        @Nullable
+        synchronized String getAuthorization() {
+            Utils.verifyOffMainThread();
+
+            String currentAccountName = activeAccountName;
+            if (currentAccountName == null) {
+                Logger.printDebug(() -> "No signed in account");
+                return null;
+            }
+
+            final long now = System.currentTimeMillis();
+            final boolean sameAccount = currentAccountName.equals(accountName);
+            if (sameAccount && now < expiresAt) {
+                return "Bearer " + token;
+            }
+
+            String newToken = requestToken(currentAccountName, options);
+            if (newToken == null) {
+                return null;
+            }
+
+            // MicroG-RE gives out a stored token until it is about to expire, so its age is not known.
+            // A token that differs from the last one of the account was just issued.
+            final boolean newlyIssued = sameAccount && !newToken.equals(token);
+            final long validMillis = (newlyIssued ? TOKEN_LIFETIME_MILLIS : MICROG_RENEW_BEFORE_EXPIRY_MILLIS)
+                    - EXPIRY_MARGIN_MILLIS;
+            accountName = currentAccountName;
+            token = newToken;
+            expiresAt = now + validMillis;
+            Logger.printDebug(() -> "Access token cached for " + TimeUnit.MILLISECONDS.toMinutes(validMillis)
+                    + " minutes: " + maskEmail(currentAccountName));
+
+            return "Bearer " + newToken;
+        }
     }
 
     /**
-     * Gets a token from MicroG-RE, which caches it and renews it before it expires.
-     * If the user has not allowed the token yet, shows the MicroG-RE consent dialog once per app start.
-     * Must be called off the main thread.
-     *
-     * @return The authorization header value, or null if no account is signed in,
-     *         the user has not allowed the token, or the request failed.
+     * @return The token, or null if the user has not allowed the token or the request failed.
      */
     @Nullable
-    static String getAuthorization(Bundle options) {
-        Utils.verifyOffMainThread();
-
-        String accountName = activeAccountName;
-        if (accountName == null) {
-            Logger.printDebug(() -> "No signed in account");
-            return null;
-        }
-
+    private static String requestToken(String accountName, Bundle options) {
         try {
             // Without an activity, AccountManager returns the consent dialog intent instead of starting it.
             Bundle result = AccountManager.get(Utils.getContext()).getAuthToken(
@@ -102,7 +166,7 @@ public final class GoogleAccountTokenProvider {
             ).getResult();
             String token = result.getString(AccountManager.KEY_AUTHTOKEN);
             if (token != null && !token.isEmpty()) {
-                return "Bearer " + token;
+                return token;
             }
 
             Intent consentIntent = result.getParcelable(AccountManager.KEY_INTENT);
@@ -115,7 +179,7 @@ public final class GoogleAccountTokenProvider {
             // Network is not available.
             Logger.printInfo(() -> "Could not get access token", ex);
         } catch (Exception ex) {
-            Logger.printException(() -> "getAuthorization failure", ex);
+            Logger.printException(() -> "requestToken failure", ex);
         }
         return null;
     }
