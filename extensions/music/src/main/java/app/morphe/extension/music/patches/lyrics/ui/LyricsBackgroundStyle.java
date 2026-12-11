@@ -7,7 +7,9 @@
 
 package app.morphe.extension.music.patches.lyrics.ui;
 
+import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
@@ -41,6 +43,7 @@ import app.morphe.extension.music.patches.lyrics.LyricsManager;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsShareCardRenderer.BackgroundMode;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsShareCardRenderer.CardPalette;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.music.shared.ActivityResultFragment;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BooleanSetting;
@@ -827,5 +830,39 @@ public final class LyricsBackgroundStyle {
         public int getOpacity() {
             return PixelFormat.OPAQUE;
         }
+    }
+
+    public interface PhotoPickCallback {
+        void onComplete(@Nullable Bitmap bitmap, boolean failed);
+    }
+
+    /**
+     * Lets the user pick a photo of the gallery, and decodes it with
+     * {@link #decodeSampledImage}.
+     *
+     * @param chooserTitle    Title of the app chooser.
+     * @param onDecodeStarted Runs on the main thread when a photo was picked and decoding starts.
+     */
+    public static void pickImage(Context context, String chooserTitle,
+                                                Runnable onDecodeStarted, PhotoPickCallback callback) {
+        Intent intent = new Intent(Intent.ACTION_GET_CONTENT)
+                .setType("image/*")
+                .addCategory(Intent.CATEGORY_OPENABLE);
+        Context appContext = context.getApplicationContext();
+        boolean started = ActivityResultFragment.start(context, Intent.createChooser(intent, chooserTitle),
+                (resultCode, data) -> {
+                    Uri uri = data == null ? null : data.getData();
+                    if (resultCode != Activity.RESULT_OK || uri == null) {
+                        // Canceled, which is not a failure.
+                        callback.onComplete(null, false);
+                        return;
+                    }
+                    onDecodeStarted.run();
+                    Utils.runOnBackgroundThread(() -> {
+                        Bitmap decoded = decodeSampledImage(appContext, uri);
+                        Utils.runOnMainThread(() -> callback.onComplete(decoded, decoded == null));
+                    });
+                });
+        if (!started) callback.onComplete(null, true);
     }
 }

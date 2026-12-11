@@ -76,7 +76,6 @@ import app.morphe.extension.music.patches.lyrics.ui.LyricsShareCardRenderer.Card
 import app.morphe.extension.music.patches.lyrics.ui.LyricsShareCardRenderer.ShareLineEntry;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsShareCardRenderer.ShareRenderOptions;
 import app.morphe.extension.music.settings.Settings;
-import app.morphe.extension.music.shared.ActivityResultFragment;
 import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
@@ -1232,7 +1231,7 @@ final class LyricsShareDialog {
 
     private void openPhotoPicker() {
         if (busy || dismissed) return;
-        launchGalleryImagePicker(
+        LyricsBackgroundStyle.pickImage(
                 context,
                 str("morphe_music_lyrics_share_bg_photo"),
                 () -> {
@@ -1752,40 +1751,6 @@ final class LyricsShareDialog {
         } catch (WindowManager.BadTokenException ex) {
             Logger.printException(() -> "Failed to show custom color picker dialog", ex);
         }
-    }
-
-    public interface PhotoPickCallback {
-        void onComplete(@Nullable Bitmap bitmap, boolean failed);
-    }
-
-    /**
-     * Lets the user pick a photo of the gallery, and decodes it with
-     * {@link LyricsBackgroundStyle#decodeSampledImage}.
-     *
-     * @param chooserTitle    Title of the app chooser.
-     * @param onDecodeStarted Runs on the main thread when a photo was picked and decoding starts.
-     */
-    public static void launchGalleryImagePicker(Context context, String chooserTitle,
-                                                Runnable onDecodeStarted, PhotoPickCallback callback) {
-        Intent intent = new Intent(Intent.ACTION_GET_CONTENT)
-                .setType("image/*")
-                .addCategory(Intent.CATEGORY_OPENABLE);
-        Context appContext = context.getApplicationContext();
-        boolean started = ActivityResultFragment.start(context, Intent.createChooser(intent, chooserTitle),
-                (resultCode, data) -> {
-                    Uri uri = data == null ? null : data.getData();
-                    if (resultCode != Activity.RESULT_OK || uri == null) {
-                        // Canceled, which is not a failure.
-                        callback.onComplete(null, false);
-                        return;
-                    }
-                    onDecodeStarted.run();
-                    Utils.runOnBackgroundThread(() -> {
-                        Bitmap decoded = LyricsBackgroundStyle.decodeSampledImage(appContext, uri);
-                        Utils.runOnMainThread(() -> callback.onComplete(decoded, decoded == null));
-                    });
-                });
-        if (!started) callback.onComplete(null, true);
     }
 
     private static TextView createSegmentTab(Context context, String label) {
