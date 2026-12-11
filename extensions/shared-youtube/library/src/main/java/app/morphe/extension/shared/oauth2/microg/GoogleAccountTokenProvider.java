@@ -10,6 +10,7 @@ package app.morphe.extension.shared.oauth2.microg;
 import android.accounts.Account;
 import android.accounts.AccountManager;
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Base64;
@@ -28,7 +29,6 @@ import app.morphe.extension.shared.patches.GmsCoreSupportPatch;
 /**
  * Gets access tokens of other Google apps from MicroG-RE, for the account that is signed in to this app.
  */
-@SuppressWarnings("unused")
 public final class GoogleAccountTokenProvider {
     private static final String ACCOUNT_TYPE = GmsCoreSupportPatch.getGmsCoreVendorGroupId();
     private static final String OAUTH2_SCOPE = "oauth2:https://www.googleapis.com/auth/youtube";
@@ -57,10 +57,15 @@ public final class GoogleAccountTokenProvider {
     private static final long EXPIRY_MARGIN_MILLIS = TimeUnit.MINUTES.toMillis(1);
 
     /**
-     * Email of the last active account that is not incognito.
+     * Preferences of the app, where it saves the account that is signed in.
      */
-    @Nullable
-    private static volatile String activeAccountName;
+    private static final String APP_PREFERENCES_NAME = "youtube";
+
+    /**
+     * Email of the signed in account, or 'INCOGNITO_ACCOUNT_NAME' in incognito mode.
+     * Removed when the user signs out.
+     */
+    private static final String APP_PREFERENCES_ACCOUNT_NAME_KEY = "user_account";
 
     /**
      * If the MicroG-RE consent dialog was shown since the app started.
@@ -71,19 +76,18 @@ public final class GoogleAccountTokenProvider {
     }
 
     /**
-     * Injection point.
-     * <p>
-     * Called when the app creates the identity of the active account,
-     * on a cold start and when the account is switched.
-     *
-     * @param accountName Email of the account, or 'INCOGNITO_ACCOUNT_NAME' in incognito mode.
+     * @return Email of the account that is signed in to this app,
+     *         or null if no account is signed in or the app is in incognito mode.
      */
-    public static void setAccountName(String accountName) {
+    @Nullable
+    private static String getSignedInAccountName() {
+        String accountName = Utils.getContext()
+                .getSharedPreferences(APP_PREFERENCES_NAME, Context.MODE_PRIVATE)
+                .getString(APP_PREFERENCES_ACCOUNT_NAME_KEY, null);
         // The incognito account name is not an email and is not a MicroG-RE account.
-        if (Patterns.EMAIL_ADDRESS.matcher(accountName).matches() && !accountName.equals(activeAccountName)) {
-            activeAccountName = accountName;
-            Logger.printDebug(() -> "Account name updated: " + maskEmail(accountName));
-        }
+        return accountName != null && Patterns.EMAIL_ADDRESS.matcher(accountName).matches()
+                ? accountName
+                : null;
     }
 
     /**
@@ -121,9 +125,9 @@ public final class GoogleAccountTokenProvider {
         synchronized String getAuthorization() {
             Utils.verifyOffMainThread();
 
-            String currentAccountName = activeAccountName;
+            String currentAccountName = getSignedInAccountName();
             if (currentAccountName == null) {
-                Logger.printDebug(() -> "No signed in account");
+                Logger.printDebug(() -> "No signed in account, or incognito mode");
                 return null;
             }
 
