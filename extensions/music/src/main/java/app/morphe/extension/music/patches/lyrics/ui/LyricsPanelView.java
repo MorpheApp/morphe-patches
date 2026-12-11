@@ -554,6 +554,9 @@ public final class LyricsPanelView extends FrameLayout
             } catch (Exception ex) {
                 Logger.printDebug(() -> "Could not update lyrics panel view", ex);
             }
+            // The panel stays attached after it is closed, so stop while the app is in the
+            // background. onWindowVisibilityChanged starts the ticker again.
+            if (getWindowVisibility() != VISIBLE) return;
             long interval = computeTickInterval();
             if (lyrics == null || lyrics.isEmpty()) {
                 interval = Math.max(interval, IDLE_TICK_INTERVAL_MS);
@@ -1381,6 +1384,15 @@ public final class LyricsPanelView extends FrameLayout
             handler.post(ticker);
         } catch (Exception ex) {
             Logger.printException(() -> "onAttachedToWindow failure", ex);
+        }
+    }
+
+    @Override
+    protected void onWindowVisibilityChanged(int visibility) {
+        super.onWindowVisibilityChanged(visibility);
+        handler.removeCallbacks(ticker);
+        if (visibility == VISIBLE && isAttachedToWindow()) {
+            handler.post(ticker);
         }
     }
 
