@@ -247,13 +247,6 @@ public class GhostPlayLogicTest {
         assertFalse(GhostPlayPatch.isSearchRequest("https://suggestqueries-clients6.youtube.com/complete/search?q=a"));
     }
 
-    private static byte[] varintField(int fieldNumber, int value) {
-        ByteArrayOutputStream out = new ByteArrayOutputStream();
-        writeVarint(out, (fieldNumber << 3));
-        writeVarint(out, value);
-        return out.toByteArray();
-    }
-
     @Test
     public void stripsAccountOnlyContextFieldsFromAnonymizedBodiesOnly() throws Exception {
         byte[] clientPlain = lengthDelimitedField(1, "ANDROID".getBytes(StandardCharsets.UTF_8));
