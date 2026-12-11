@@ -17,7 +17,10 @@ translations. Detailed implementation notes are in manual-song-replacement.md.
 
 ## Validation
 
-See the delivered compatibility report and CLI/JVM logs for exact targets,
+2,776 standalone Music JVM tests and two targeted native APK tests pass.
+All five official targets pass --validate, APK rebuilding and scoped native
+register checks. The combined 9.49.51 SDK run applies 69 patches and validates
+11 DEX files plus APK/signature. See the compatibility report and logs for exact
 patch counts, --validate results, skipped tests and SDK/DEX checks. No successful
 zero-patch run counts as validation. The supplied recovery baseline 5a013edd2
 was device-tested by the user; these revised contribution commits have not been

@@ -42,3 +42,25 @@ are included. English source strings are in values/ only. The accompanying
 compatibility report distinguishes JVM/static validation from Android runtime.
 The device-tested recovery point is 5a013edd2; this revised branch needs device
 validation, especially process death, rapid Next, reorder/shuffle and A/V transfer.
+
+## Validation results
+
+2,776 standalone Music JVM tests pass. The final two targeted native APK
+tests pass. All five official targets (9.15.51, 9.35.54, 9.44.56, 9.47.53,
+9.49.53) pass --validate, APK rebuild/signing and scoped register/access analysis.
+The extra 9.49.51 standalone diagnostic uses force because upstream metadata does
+not advertise it; the combined test bundle includes it explicitly without force.
+
+The full combined regression run passes 3,730 JVM tests and 85 of 94 patch cases
+with 9 expected platform/APK skips. Six final native APK tests cover standalone
+and combined hooks. The combined 9.49.51 APK applies 69 patches and passes SDK
+checks for 11 DEX plus APK/signature and the menu register regression. These
+results are JVM/build/static checks, not Android runtime compatibility claims.
+See the accompanying compatibility report for patch profiles and limitations.
+
+The diff independently applies cleanly to current upstream dev c8a03a5bf. Builds
+remain pinned to dev.10/Patcher 2.8.2; the Patcher 2.9 migration has not been built
+or runtime-tested here. No upstream issue or PR has been submitted.
+
+Direct native row-menu opening is required from 9.44 onward; older targets use
+CommandResolver. The BrowseFragment identity disambiguates the page-model hook.
