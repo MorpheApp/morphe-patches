@@ -290,9 +290,18 @@ Pausing crossfade to watch a music video can leave some videos black. Pausing cr
     <string name="morphe_music_casting_connection_failed">Could not connect to %s</string>
 
     <!-- video.speed.playbackSpeedPatch -->
-    <string name="morphe_music_playback_speed_title">Playback speed</string>
-    <string name="morphe_music_playback_speed_summary">Speed used for all tracks. At 100% the app speed is used, such as the podcast playback speed</string>
-    <string name="morphe_music_playback_speed_change_pitch_title">Change pitch with speed</string>
+    <string name="morphe_music_playback_speed_enabled_title">Enable playback speed and audio pitch</string>
+    <string name="morphe_music_playback_speed_enabled_summary">Allow custom playback speed and audio pitch. Requires an app restart</string>
+    <string name="morphe_music_playback_speed_factor_title">Playback speed</string>
+    <string name="morphe_music_playback_speed_change_pitch_title">Link speed and pitch</string>
+    <string name="morphe_music_playback_pitch_factor_title">Audio pitch</string>
+    <string name="morphe_music_playback_speed_sheet_title">Playback speed &amp; audio pitch</string>
+    <string name="morphe_music_playback_speed_apply">Apply</string>
+    <string name="morphe_music_playback_factor_error">Enter a factor from 0.25x to 3.00x</string>
+    <string name="morphe_music_playback_factor_default">At 1.00x YouTube Music controls the playback parameter</string>
+
+    <string name="morphe_music_playback_step_down">Decrease %s by 0.01×</string>
+    <string name="morphe_music_playback_step_up">Increase %s by 0.01×</string>
 
     <!-- video.effects.videoEffectsPatch -->
     <string name="morphe_music_video_effect_menu_summary">Adds Video effect to the player menu while a video plays</string>
@@ -1513,4 +1522,5 @@ Storage
     <string name="morphe_music_builtin_history_title">Watch and search history</string>
     <string name="morphe_music_builtin_history_path">Settings > Privacy &amp; data > Pause watch history / Pause search history</string>
     <string name="morphe_music_builtin_history_does">Pauses your watch or search history.</string>
+
 </resources>
