@@ -209,6 +209,11 @@ public final class PageAmbientColors {
 
     /** Toolbars filled with the page color and the glow. */
     private static final Map<View, Boolean> opaqueViews = new WeakHashMap<>();
+    /**
+     * The backgrounds of the promos of pages with nothing to show, which the server fills with
+     * the page color of the app's own dark or light theme, not the color of the patched theme.
+     */
+    private static final Map<View, Boolean> promoBackgrounds = new WeakHashMap<>();
     /** Browse background containers hidden while their page glows, restored when it stops. */
     private static final Map<View, Boolean> hiddenPaneBackgrounds = new WeakHashMap<>();
 
@@ -588,6 +593,19 @@ public final class PageAmbientColors {
      */
     public static void onSearchResultsViewCreated(NavigationBar.SearchResultsPage fragment, @Nullable View view) {
         onViewCreated(fragment, view);
+    }
+
+    /**
+     * Injection point. The container of the promo of a page with nothing to show, such as the
+     * subscriptions with no channel, after its background color is set.
+     */
+    public static void setPromoBackground(View view) {
+        if (!ENABLED) return;
+        try {
+            promoBackgrounds.put(view, Boolean.TRUE);
+        } catch (Exception ex) {
+            Logger.printException(() -> "setPromoBackground failure", ex);
+        }
     }
 
     /**
@@ -1351,7 +1369,8 @@ public final class PageAmbientColors {
             }
             if (view instanceof ViewGroup && depth <= MAX_SCRIM_DEPTH) hideStatusBarScrims(view);
             final boolean channelToolbar = view != root && page == Page.CHANNEL && isTopToolbar(view, root, minWidth);
-            if (channelToolbar || (view != root && hasId(view, FILTER_CONTAINER_ID) && view.getWidth() >= minWidth)) {
+            if (channelToolbar || (view != root && hasId(view, FILTER_CONTAINER_ID) && view.getWidth() >= minWidth)
+                    || promoBackgrounds.containsKey(view)) {
                 if (channelToolbar) topToolbarRef = new WeakReference<>(view);
                 makeOpaqueToolbar(view);
             } else if (view != root && !overlay) {

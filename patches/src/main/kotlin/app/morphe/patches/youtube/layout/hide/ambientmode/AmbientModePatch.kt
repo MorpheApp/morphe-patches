@@ -260,6 +260,18 @@ val ambientModePatch = patch(
         addSearchViewHook(
             "$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->onSearchViewCreated(Ljava/lang/Object;Landroid/view/View;)V"
         )
+        BackgroundPromoBindFingerprint.let {
+            it.method.apply {
+                val index = it.instructionMatches.last().index
+                val register = getInstruction<FiveRegisterInstruction>(index).registerC
+
+                addInstruction(
+                    index + 1,
+                    "invoke-static { v$register }, $EXTENSION_PAGE_AMBIENT_COLORS_CLASS->" +
+                            "setPromoBackground(Landroid/view/View;)V"
+                )
+            }
+        }
 
         //
         // Bypass ambient mode restrictions.
