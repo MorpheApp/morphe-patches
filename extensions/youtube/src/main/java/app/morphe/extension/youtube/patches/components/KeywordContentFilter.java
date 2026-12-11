@@ -571,7 +571,9 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
      */
     public static byte[] onElementLoaded(byte[] bytes) {
         try {
-            if (Settings.HIDE_KEYWORD_CONTENT_SEARCH.get()
+            if ((Settings.HIDE_KEYWORD_CONTENT_HOME.get()
+                    || Settings.HIDE_KEYWORD_CONTENT_SEARCH.get()
+                    || Settings.HIDE_KEYWORD_CONTENT_SUBSCRIPTIONS.get())
                     && FeedVideoCardsPatch.getElementText(bytes).contains(CHANNEL_CARD_TEMPLATE)) {
                 CompactChannelData channel = Element.parseFrom(bytes).getType().getComponentType().getModel()
                         .getCompactChannelModel().getData();
@@ -794,8 +796,15 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
     private static boolean matchesChannel(StringTrieSearch search, InnertubeCommandHolder endpoint,
                                           KeywordMatch match) {
         InnertubeCommand command = endpoint.getInnertubeCommand();
-        if (matchesHandle(search, command.getBrowseEndpoint().getCanonicalBaseUrl(), match)) {
+        final String canonicalBaseUrl = command.getBrowseEndpoint().getCanonicalBaseUrl();
+        if (matchesHandle(search, canonicalBaseUrl, match)) {
             return true;
+        }
+        // Remember the handle by channel id, so cards of this channel that have no
+        // canonicalBaseUrl (see matchesChannelId) can still match @handle keywords.
+        final String channelId = command.getBrowseEndpoint().getBrowseId();
+        if (!canonicalBaseUrl.isEmpty() && !channelId.isEmpty()) {
+            channels.putIfAbsent(channelId, new Channel("", canonicalBaseUrl));
         }
 
         for (PanelContent content : command.getShowSheetCommand().getPanelLoadingStrategy()
