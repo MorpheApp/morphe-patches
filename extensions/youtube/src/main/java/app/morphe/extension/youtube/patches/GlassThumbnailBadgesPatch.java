@@ -214,6 +214,21 @@ public final class GlassThumbnailBadgesPatch {
     }
 
     /**
+     * @return If the view is inside the ancestor and shown up to it. Only up to the ancestor, which is being drawn:
+     *         a page that slides out, as the home feed while a channel opened from it slides in, is hidden but
+     *         still drawn.
+     */
+    private static boolean isShownIn(View view, View ancestor) {
+        for (View current = view; current != ancestor;
+             current = current.getParent() instanceof View parent ? parent : null) {
+            if (current == null || current.getVisibility() != View.VISIBLE) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
      * Sets the rect to the view, relative to an ancestor, or to itself.
      */
     private static void getRectIn(View ancestor, View view, Rect rect) {
@@ -590,8 +605,10 @@ public final class GlassThumbnailBadgesPatch {
         }
 
         private boolean isSource(View owner, ImageView image, RectF badge) {
-            if (!image.isShown() || image.getAlpha() <= 0 || image.getDrawable() == null
-                    || !isInside(image, owner)) {
+            if (image.getAlpha() <= 0 || image.getDrawable() == null) {
+                return false;
+            }
+            if (!isShownIn(image, owner)) {
                 return false;
             }
             getRectIn(owner, image, candidateRect);
@@ -1066,7 +1083,7 @@ public final class GlassThumbnailBadgesPatch {
          */
         private boolean isShown(ComponentHost root, DurationBadge shown) {
             ComponentHost host = shown.host;
-            if (!host.isShown() || !isInside(host, root) || findDurationText(host) == null) {
+            if (!isShownIn(host, root) || findDurationText(host) == null) {
                 return false;
             }
             if (shown.drawables != null) {
@@ -1077,7 +1094,7 @@ public final class GlassThumbnailBadgesPatch {
                 }
             }
             for (View icon : shown.icons) {
-                if (!icon.isShown() || icon.getParent() != host) {
+                if (icon.getParent() != host || !isShownIn(icon, host)) {
                     return false;
                 }
             }
