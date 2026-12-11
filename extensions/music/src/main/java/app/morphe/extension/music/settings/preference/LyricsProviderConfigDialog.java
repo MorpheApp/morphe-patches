@@ -437,6 +437,7 @@ final class LyricsProviderConfigDialog {
             case ROMANIZATION -> str("morphe_music_lyrics_romanization_provider_title");
             case SECTION -> str("morphe_music_lyrics_use_ai_section_title");
             case SHARE -> str("morphe_music_lyrics_share_use_ai_title");
+            case ASK_MUSIC -> str("morphe_music_ask_music_screen_title");
         };
     }
 

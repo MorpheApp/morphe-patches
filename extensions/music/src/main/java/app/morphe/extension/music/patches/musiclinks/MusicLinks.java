@@ -48,7 +48,7 @@ import app.morphe.extension.shared.requests.Requester;
  * are then searched on YouTube Music, and the top result is the match. The songs of a playlist
  * are each searched as a song, and play as the queue.
  */
-final class MusicLinks {
+public final class MusicLinks {
 
     /** Any link of a supported service, to find one in shared text. */
     private static final Pattern ANY_LINK = Pattern.compile(
@@ -401,7 +401,7 @@ final class MusicLinks {
      *         such as for a connection it finds unusual (a VPN) that it redirects to a captcha page.
      */
     @Nullable
-    private static String createTemporaryPlaylist(List<String> ids) throws Exception {
+    public static String createTemporaryPlaylist(List<String> ids) throws Exception {
         String url = TEMPORARY_PLAYLIST_URL + String.join(",", ids);
         String location = retryOnce(() -> {
             HttpURLConnection connection = openConnection(url);
@@ -415,6 +415,14 @@ final class MusicLinks {
         String playlistId = Uri.parse(location).getQueryParameter("list");
         if (playlistId == null) Logger.printInfo(() -> "No temporary playlist, redirected to: " + location);
         return playlistId;
+    }
+
+    /**
+     * @return Video ID of the top song result, or null if there is none.
+     */
+    @Nullable
+    public static String searchSong(String query) {
+        return search(query, ItemType.TRACK);
     }
 
     /**

@@ -1237,6 +1237,7 @@ final class LyricsShareDialog {
         if (busy || dismissed) return;
         launchGalleryImagePicker(
                 context,
+                str("morphe_music_lyrics_share_bg_photo"),
                 () -> {
                     if (dismissed) return;
                     loadingLabel.setText(str("morphe_music_lyrics_share_loading_photo"));
@@ -1756,13 +1757,20 @@ final class LyricsShareDialog {
         }
     }
 
-    interface PhotoPickCallback {
+    public interface PhotoPickCallback {
         void onComplete(@Nullable Bitmap bitmap, boolean failed);
     }
 
+    /**
+     * Lets the user pick a photo of the gallery, and decodes it with
+     * {@link LyricsBackgroundStyle#decodeSampledImage}.
+     *
+     * @param chooserTitle    Title of the app chooser.
+     * @param onDecodeStarted Runs on the main thread when a photo was picked and decoding starts.
+     */
     @SuppressWarnings("deprecation")
-    private static void launchGalleryImagePicker(
-            Context context, Runnable onDecodeStarted, PhotoPickCallback callback) {
+    public static void launchGalleryImagePicker(Context context, String chooserTitle,
+                                                Runnable onDecodeStarted, PhotoPickCallback callback) {
         Activity activity = unwrapActivity(context);
         if (activity == null || activity.isFinishing()) {
             callback.onComplete(null, true);
@@ -1774,7 +1782,7 @@ final class LyricsShareDialog {
             fm = activity.getFragmentManager();
             Fragment existing = fm.findFragmentByTag(PICKER_FRAGMENT_TAG);
             picker = new PhotoPickerFragment();
-            picker.setCallback(onDecodeStarted, callback, context.getApplicationContext());
+            picker.setCallback(chooserTitle, onDecodeStarted, callback, context.getApplicationContext());
             if (existing != null) {
                 fm.beginTransaction().remove(existing).add(picker, PICKER_FRAGMENT_TAG).commitAllowingStateLoss();
             } else {
@@ -1809,6 +1817,7 @@ final class LyricsShareDialog {
     @SuppressWarnings("deprecation")
     public static class PhotoPickerFragment extends Fragment {
         private static final int REQ_CODE = 0xC492;
+        private String chooserTitle = "";
         @Nullable
         private Runnable onDecodeStarted;
         @Nullable
@@ -1817,9 +1826,11 @@ final class LyricsShareDialog {
         private Context appContext;
 
         void setCallback(
+                String chooserTitle,
                 Runnable onDecodeStarted,
                 PhotoPickCallback callback,
                 Context appContext) {
+            this.chooserTitle = chooserTitle;
             this.onDecodeStarted = onDecodeStarted;
             this.callback = callback;
             this.appContext = appContext;
@@ -1829,7 +1840,7 @@ final class LyricsShareDialog {
             Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
             intent.setType("image/*");
             intent.addCategory(Intent.CATEGORY_OPENABLE);
-            startActivityForResult(Intent.createChooser(intent, str("morphe_music_lyrics_share_bg_photo")), REQ_CODE);
+            startActivityForResult(Intent.createChooser(intent, chooserTitle), REQ_CODE);
         }
 
         @Override
