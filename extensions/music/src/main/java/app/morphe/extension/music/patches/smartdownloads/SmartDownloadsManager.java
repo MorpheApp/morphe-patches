@@ -62,6 +62,10 @@ public final class SmartDownloadsManager {
      */
     private static final long STALE_TRACK_DAYS = 90;
     private static final int THUMBNAIL_SIZE_PX = 120;
+    /**
+     * How long metadata of the next song can wait for its video id.
+     */
+    private static final long NEXT_SONG_METADATA_MAX_AGE_MS = 2000;
 
     private static final String SERVICE_LIKE = "like/like";
     private static final String SERVICE_REMOVE_LIKE = "like/removelike";
@@ -85,6 +89,12 @@ public final class SmartDownloadsManager {
     private volatile Bitmap metadataThumbnail;
     @Nullable
     private Bitmap metadataArt;
+    /**
+     * Metadata that came before the video id of its song, held for the next video id.
+     */
+    @Nullable
+    private volatile MediaMetadata nextSongMetadata;
+    private volatile long nextSongMetadataMs;
 
     private volatile String activeVideoId = "";
     private long accumulatedPlayMs;
@@ -149,11 +159,30 @@ public final class SmartDownloadsManager {
      */
     void onMetadataUpdated(MediaMetadata metadata) {
         String mediaId = metadata.getString(MediaMetadata.METADATA_KEY_MEDIA_ID);
-        String videoId = mediaId != null && VideoInformation.isVideoId(mediaId)
-                ? mediaId
-                : VideoInformation.getVideoId();
+        if (mediaId != null && VideoInformation.isVideoId(mediaId)) {
+            nextSongMetadata = null;
+            applyMetadata(metadata, mediaId);
+            return;
+        }
+
+        String videoId = VideoInformation.getVideoId();
         if (!VideoInformation.isVideoId(videoId)) return;
 
+        // On a skip the app publishes the next song before the video id changes. Without a
+        // media id the only sign is a new title for the same video id.
+        String title = metadata.getString(MediaMetadata.METADATA_KEY_TITLE);
+        if (videoId.equals(metadataVideoId) && !metadataTitle.isEmpty()
+                && title != null && !title.isBlank() && !title.trim().equals(metadataTitle)) {
+            nextSongMetadata = metadata;
+            nextSongMetadataMs = System.currentTimeMillis();
+            return;
+        }
+
+        nextSongMetadata = null;
+        applyMetadata(metadata, videoId);
+    }
+
+    private void applyMetadata(MediaMetadata metadata, String videoId) {
         if (!videoId.equals(metadataVideoId)) {
             metadataVideoId = videoId;
             metadataTitle = "";
@@ -218,6 +247,13 @@ public final class SmartDownloadsManager {
     }
 
     private void onNewVideoId(String videoId) {
+        MediaMetadata nextSong = nextSongMetadata;
+        nextSongMetadata = null;
+        if (nextSong != null && VideoInformation.isVideoId(videoId)
+                && System.currentTimeMillis() - nextSongMetadataMs <= NEXT_SONG_METADATA_MAX_AGE_MS) {
+            Utils.runOnMainThreadNowOrLater(() -> applyMetadata(nextSong, videoId));
+        }
+
         activeVideoId = videoId;
         accumulatedPlayMs = 0;
         lastTickWallMs = System.currentTimeMillis();
