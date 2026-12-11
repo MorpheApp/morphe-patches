@@ -80,7 +80,7 @@ public class Link extends ILink {
         throw new UnsupportedOperationException("Stub");
     }
 
-    public boolean getFollowed() {
+    public boolean getSubscribed() {
         throw new UnsupportedOperationException("Stub");
     }
 

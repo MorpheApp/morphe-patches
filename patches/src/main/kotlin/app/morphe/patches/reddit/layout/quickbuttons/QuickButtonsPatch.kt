@@ -90,7 +90,7 @@ val quickButtonsPatch = patch(
         hookFeedPostMenu()
         hookFeedPostMenuItems()
         hookPostDetail()
-        if (is_2026_47_0_or_greater) hookSavedPostState()
+        if (is_2026_47_0_or_greater) hookPostActionState()
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
     }
@@ -210,7 +210,7 @@ private fun hookActionBarIcons() = ActionBarButtonFingerprint.let {
             invoke-virtual { p3, v0 }, $consumeMethod
             move-result-object v0
             sget-object v1, $ICON_STYLE_CLASS->Filled:$ICON_STYLE_CLASS
-            invoke-static { p0, p2, v0, v1 }, $EXTENSION_CLASS->useFilledIcon(Ljava/lang/Object;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)Z
+            invoke-static { p0, v0, v1 }, $EXTENSION_CLASS->useFilledIcon(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Z
             move-result v0
             $iconBranches
             return-object p1
@@ -223,9 +223,7 @@ private fun hookActionBarIcons() = ActionBarButtonFingerprint.let {
             invoke-static { p0 }, $EXTENSION_CLASS->getIconName(Ljava/lang/Object;)Ljava/lang/String;
             move-result-object t2
             if-eqz t2, :keep_icon
-            move-object/from16 t0, p0
-            move-object/from16 t1, t2
-            invoke-static/range { t0 .. t1 }, $EXTENSION_CLASS->updateSaveDescription(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+            invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->updateActionDescription(Ljava/lang/Object;)Ljava/lang/Object;
             move-result-object t0
             check-cast t0, $actionType
             move-object/from16 p0, t0
