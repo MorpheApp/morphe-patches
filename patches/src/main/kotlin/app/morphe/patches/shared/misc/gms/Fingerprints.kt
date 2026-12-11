@@ -20,8 +20,22 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
+import app.morphe.patches.shared.AccountIdentityToStringFingerprint
+import app.morphe.patches.shared.GET_ACCOUNT_NAME_STRING
+import app.morphe.util.findFieldFromToString
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+
+internal object AccountIdentityConstructorFingerprint : Fingerprint(
+    classFingerprint = AccountIdentityToStringFingerprint,
+    name = "<init>",
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            reference = { AccountIdentityToStringFingerprint.method.findFieldFromToString(GET_ACCOUNT_NAME_STRING) }
+        )
+    )
+)
 
 /**
  * androidx RegisteredMediaRouteProviderWatcher.scan(), at the null check of
@@ -91,6 +105,10 @@ internal object GnpRegistrationTargetSuspendFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Inner class of Play Services Auth library (com.google.android.gms:play-services-auth).
+ * See: https://github.com/jaredrummler/snet-decompiled/blob/b79d4edce3e3bfa92cdfa9c780d803ffa0b4fd08/decompiled/com/google/android/gms/auth/GoogleAuthUtilLight.java#L109-L137.
+ */
 private object GoogleAuthUtilTokenBinderFingerprint : Fingerprint(
     parameters = listOf("Landroid/os/IBinder;"),
     strings = listOf("tokenDetails")

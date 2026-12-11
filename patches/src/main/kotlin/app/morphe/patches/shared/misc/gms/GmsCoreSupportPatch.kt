@@ -259,6 +259,19 @@ fun gmsCoreSupportPatch(
                     "onAccessTokenRequestStart(Landroid/accounts/Account;Ljava/lang/String;Landroid/os/Bundle;Landroid/content/Context;)V"
         )
 
+        AccountIdentityConstructorFingerprint.let {
+            it.method.apply {
+                val match = it.instructionMatches.first()
+                val index = match.index
+                val register = match.instruction.registersUsed[0]
+
+                addInstruction(
+                    index,
+                    "invoke-static { v$register }, $EXTENSION_REMOTE_AUTH_CLASS->setAccountName(Ljava/lang/String;)V"
+                )
+            }
+        }
+
         executeBlock()
     }
 

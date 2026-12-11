@@ -31,6 +31,22 @@ internal object PrimeMethodFingerprint : Fingerprint(
 // YouTube / YT Music fingerprints
 //
 
+internal const val GET_ACCOUNT_NAME_STRING = ", getAccountName="
+internal const val GET_PAGE_ID_STRING = ", getPageId="
+internal const val IS_INCOGNITO_STRING = ", isIncognito="
+
+internal object AccountIdentityToStringFingerprint : Fingerprint(
+    name = "toString",
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(),
+    strings = listOf(
+        GET_ACCOUNT_NAME_STRING,
+        GET_PAGE_ID_STRING,
+        IS_INCOGNITO_STRING
+    )
+)
+
 internal object GoogleApiActivityOnCreateFingerprint : Fingerprint(
     definingClass = "Lcom/google/android/gms/common/api/GoogleApiActivity;",
     name = "onCreate",

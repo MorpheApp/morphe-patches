@@ -14,23 +14,12 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
+import app.morphe.patches.shared.AccountIdentityToStringFingerprint
+import app.morphe.patches.shared.GET_PAGE_ID_STRING
+import app.morphe.patches.shared.IS_INCOGNITO_STRING
 import app.morphe.util.findFieldFromToString
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-
-internal const val GET_PAGE_ID_STRING = ", getPageId="
-internal const val IS_INCOGNITO_STRING = ", isIncognito="
-
-internal object AccountIdentityToStringFingerprint : Fingerprint(
-    name = "toString",
-    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
-    returnType = "Ljava/lang/String;",
-    parameters = listOf(),
-    strings = listOf(
-        GET_PAGE_ID_STRING,
-        IS_INCOGNITO_STRING
-    )
-)
 
 internal object IncognitoStatusFingerprint : Fingerprint(
     classFingerprint = AccountIdentityToStringFingerprint,
