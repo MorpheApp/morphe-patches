@@ -10,13 +10,13 @@ package app.morphe.patches.reddit.layout.bottombar
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 /**
  * Color of a selected and of an unselected navigation button, chosen with the selected state.
@@ -106,57 +106,84 @@ internal object TopTabContentColorFingerprint : Fingerprint(
 )
 
 /**
- * TextStyle for the navigation bar button labels.
+ * Text style of the navigation bar button labels, which is a copy of a design system style.
+ * The copy method has one parameter more in newer app versions.
  */
-internal class NavLabelStyleFingerprint(definingClass: String) : Fingerprint(
-    definingClass = definingClass,
+internal object NavigationLabelStyleFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/widget/bottomnav/",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
     returnType = "L",
     parameters = listOf("L"),
     filters = listOf(
+        // Default parameters mask.
         literal(0xff7fff),
-        methodCall(
-            opcode = Opcode.INVOKE_STATIC_RANGE,
-            returnType = "L",
-            parameters = listOf(
-                "L", "J", "J", "L", "L", "J", "L", "L", "I", "I", "J", "L", "L", "I", "I"
-            )
-        )
+        // TextStyle.copy(): style, color, font size, ..., default parameters mask.
+        methodCall(opcode = Opcode.INVOKE_STATIC_RANGE, returnType = "L")
     )
 )
 
 /**
- * Measures a navigation bar label to check whether all labels fit.
+ * Measures every navigation bar label, and hides all labels if one does not fit.
  */
-internal class NavLabelFitCheckFingerprint(styleMethod: MethodReference) : Fingerprint(
+internal object NavigationLabelFitCheckFingerprint : Fingerprint(
     name = "invoke",
     returnType = "Ljava/lang/Object;",
     parameters = listOf("Ljava/lang/Object;", "Ljava/lang/Object;"),
     filters = listOf(
-        methodCall(reference = styleMethod),
-        methodCall(
-            opcode = Opcode.INVOKE_STATIC_RANGE,
-            returnType = "L",
-            parameters = listOf(
-                "L",
-                "Ljava/lang/String;",
-                "L",
-                "I",
-                "I",
-                "J",
-                "Landroidx/compose/ui/unit/LayoutDirection;",
-                "L",
-                "I"
-            ),
-            location = MatchAfterWithin(15)
-        ),
-        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        methodCall(reference = { NavigationLabelStyleFingerprint.method }),
+        // TextLayoutResult.hasVisualOverflow(), after measuring the label.
         methodCall(
             opcode = Opcode.INVOKE_VIRTUAL,
             parameters = listOf(),
             returnType = "Z",
-            location = MatchAfterImmediately()
+            location = MatchAfterWithin(20)
         ),
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately())
+    )
+)
+
+/**
+ * Design system text composable: text, modifier, color, font size, font style, font weight,
+ * font family, letter spacing, text decoration, text align, line height, overflow, soft wrap,
+ * max lines, min lines, on text layout, style, composer, changed flags and default parameters mask.
+ */
+internal val TEXT_COMPOSABLE_CALL = methodCall(
+    opcode = Opcode.INVOKE_STATIC_RANGE,
+    returnType = "V",
+    parameters = listOf(
+        "Ljava/lang/String;",
+        "L",
+        "J",
+        "J",
+        "L",
+        "L",
+        "L",
+        "J",
+        "L",
+        "I",
+        "J",
+        "I",
+        "Z",
+        "I",
+        "I",
+        "L",
+        "L",
+        "L",
+        "I",
+        "I",
+        "I"
+    )
+)
+
+/**
+ * Constants of the bottom navigation bar before 2026.24.0, starting with the 50dp height of the row of buttons.
+ */
+internal object BottomNavRowHeightLegacyFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/widget/bottomnav/",
+    name = "<clinit>",
+    filters = listOf(
+        literal(50),
+        opcode(Opcode.INT_TO_FLOAT, location = MatchAfterImmediately()),
+        fieldAccess(opcode = Opcode.SPUT, type = "F", location = MatchAfterImmediately())
     )
 )
