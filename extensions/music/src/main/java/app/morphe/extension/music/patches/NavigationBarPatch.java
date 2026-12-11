@@ -19,7 +19,6 @@ import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.GestureDetector;
 import android.view.HapticFeedbackConstants;
-import android.view.LayoutInflater;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.MotionEvent;
@@ -39,6 +38,7 @@ import java.util.List;
 
 import app.morphe.extension.music.settings.MusicActivityHook;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.music.shared.ToolbarButton;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
@@ -254,11 +254,6 @@ public class NavigationBarPatch {
     private static final int OFFLINE_SETTINGS_MENU_ITEM_ID = ResourceUtils.getIdIdentifier("offline_settings_menu_item");
 
     /**
-     * Order of the menu items of the toolbar, the same as the order of the buttons of the app.
-     */
-    private static final int TOOLBAR_MENU_ITEM_ORDER = 2;
-
-    /**
      * Gear icon of the app, in the style of the other toolbar icons, such as bold icons.
      */
     @Nullable
@@ -279,38 +274,21 @@ public class NavigationBarPatch {
                 toolbarSettingsIcon = icon.getConstantState();
             }
 
-            MenuItem item = menu.findItem(SETTINGS_MENU_ITEM_ID);
-            if (item == null) {
-                item = menu.add(Menu.NONE, SETTINGS_MENU_ITEM_ID, TOOLBAR_MENU_ITEM_ORDER, str(SETTINGS_LABEL_STRING_NAME));
-                item.setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM);
-            }
-
-            // A view of its own, as menu items have no long press.
-            if (item.getActionView() == null) {
-                Activity activity = Utils.getActivity();
-                if (activity == null) return;
-                item.setActionView(createToolbarSettingsButton(activity));
-            }
-            item.setVisible(true);
+            ToolbarButton.show(menu, SETTINGS_MENU_ITEM_ID, str(SETTINGS_LABEL_STRING_NAME),
+                    NavigationBarPatch::createToolbarSettingsButton);
         } catch (Exception ex) {
             Logger.printException(() -> "showToolbarSettingsButton failure", ex);
         }
     }
 
-    /**
-     * @return The Settings button of the toolbar, made from the layout of the search button so it looks the same.
-     */
     private static View createToolbarSettingsButton(Activity activity) {
-        ImageView button = (ImageView) LayoutInflater.from(activity)
-                .inflate(ResourceUtils.getLayoutIdentifier("search_button"), null);
-        button.setId(SETTINGS_MENU_ITEM_ID);
+        ImageView button = ToolbarButton.create(activity, SETTINGS_MENU_ITEM_ID, str(SETTINGS_LABEL_STRING_NAME));
         Drawable.ConstantState icon = toolbarSettingsIcon;
         if (icon != null) {
             button.setImageDrawable(icon.newDrawable(activity.getResources()));
         } else {
             button.setImageResource(ResourceUtils.getDrawableIdentifier("yt_outline_gear_white_24"));
         }
-        button.setContentDescription(str(SETTINGS_LABEL_STRING_NAME));
         button.setOnClickListener(v -> openSettings(v.getContext(), TOOLBAR_SETTINGS_BUTTON_TAP_OPENS_MORPHE));
         button.setOnLongClickListener(v -> {
             openSettings(v.getContext(), !TOOLBAR_SETTINGS_BUTTON_TAP_OPENS_MORPHE);
