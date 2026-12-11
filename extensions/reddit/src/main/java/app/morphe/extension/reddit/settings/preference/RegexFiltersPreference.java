@@ -27,28 +27,35 @@ import androidx.annotation.Nullable;
 import java.util.List;
 import java.util.regex.PatternSyntaxException;
 
-import app.morphe.extension.reddit.patches.KeywordFiltersPatch;
-import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.reddit.utils.RegexFilters;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 
 /**
- * Lists the keyword filters. Each filter is added, edited or removed in its own dialog.
+ * Lists regular-expression filter rules stored in a {@link StringSetting}.
+ * Each filter is added, edited or removed in its own dialog.
+ * <p>
+ * String resources are looked up by setting key, as {@code <key>_title},
+ * {@code <key>_summary}, {@code <key>_hint}, {@code <key>_empty} and {@code <key>_invalid}.
  */
 @SuppressWarnings("deprecation")
-public final class KeywordFiltersPreference extends Preference {
+public final class RegexFiltersPreference extends Preference {
     /**
-     * Index of a new keyword filter.
+     * Index of a new filter.
      */
     private static final int NEW_RULE = -1;
 
-    public KeywordFiltersPreference(Context context) {
-        super(context);
+    private final StringSetting setting;
 
-        setTitle(str("morphe_keyword_filters_title"));
-        setSummary(str("morphe_keyword_filters_summary"));
+    public RegexFiltersPreference(Context context, StringSetting setting) {
+        super(context);
+        this.setting = setting;
+
+        setTitle(str(setting.key + "_title"));
+        setSummary(str(setting.key + "_summary"));
         setOnPreferenceClickListener(preference -> {
             showRulesDialog();
             return true;
@@ -57,11 +64,11 @@ public final class KeywordFiltersPreference extends Preference {
 
     private void showRulesDialog() {
         Context context = getContext();
-        List<String> rules = KeywordFiltersPatch.getRules(Settings.KEYWORD_FILTERS.get());
+        List<String> rules = RegexFilters.getRules(setting.get());
 
         CustomDialog customDialog = new CustomDialog.Builder(context)
-                .setTitle(str("morphe_keyword_filters_title"))
-                .setMessage(rules.isEmpty() ? str("morphe_keyword_filters_empty") : null)
+                .setTitle(str(setting.key + "_title"))
+                .setMessage(rules.isEmpty() ? str(setting.key + "_empty") : null)
                 .setOkButton(str("morphe_settings_add"), () -> showRuleDialog(rules, NEW_RULE, ""))
                 .setNeutralButton(str("morphe_settings_close"), () -> {})
                 .build();
@@ -100,7 +107,7 @@ public final class KeywordFiltersPreference extends Preference {
     }
 
     /**
-     * @param index Index of the edited keyword filter, or {@link #NEW_RULE}.
+     * @param index Index of the edited filter, or {@link #NEW_RULE}.
      * @param text  Text to show in the editor.
      */
     private void showRuleDialog(List<String> rules, int index, String text) {
@@ -108,12 +115,12 @@ public final class KeywordFiltersPreference extends Preference {
         EditText editText = CustomDialog.createEditText(context);
         editText.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         editText.setSingleLine(true);
-        editText.setHint(str("morphe_keyword_filters_hint"));
+        editText.setHint(str(setting.key + "_hint"));
         editText.setText(text);
         editText.setSelection(text.length());
 
         new CustomDialog.Builder(context)
-                .setTitle(str("morphe_keyword_filters_title"))
+                .setTitle(str(setting.key + "_title"))
                 .setEditText(editText)
                 .setOkButton(str("morphe_settings_save"), () -> {
                     String rule = editText.getText().toString().trim();
@@ -123,9 +130,9 @@ public final class KeywordFiltersPreference extends Preference {
                     }
 
                     try {
-                        KeywordFiltersPatch.compile(rule);
+                        RegexFilters.compile(rule);
                     } catch (PatternSyntaxException ex) {
-                        Utils.showToastLong(str("morphe_keyword_filters_invalid", ex.getDescription()));
+                        Utils.showToastLong(str(setting.key + "_invalid", ex.getDescription()));
                         showRuleDialog(rules, index, rule);
                         return;
                     }
@@ -146,7 +153,7 @@ public final class KeywordFiltersPreference extends Preference {
     }
 
     private void saveRules(List<String> rules) {
-        Settings.KEYWORD_FILTERS.save(String.join("\n", rules));
+        setting.save(String.join("\n", rules));
         Utils.showToastShort(str("morphe_filters_saved"));
         showRulesDialog();
     }

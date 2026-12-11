@@ -74,6 +74,10 @@ public class Settings extends BaseSettings {
      * Regular expressions, one per line.
      */
     public static final StringSetting KEYWORD_FILTERS = new StringSetting("morphe_keyword_filters", "");
+    /**
+     * Regular expressions, one per line.
+     */
+    public static final StringSetting SUBREDDIT_FILTERS = new StringSetting("morphe_subreddit_filters", "");
 
     // Layout
     public static final BooleanSetting ALWAYS_SHOW_HIDE = new BooleanSetting("morphe_always_show_hide", FALSE);

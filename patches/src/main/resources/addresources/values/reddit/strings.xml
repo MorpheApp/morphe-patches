@@ -307,6 +307,13 @@ Second \"item\" text"</string>
     <string name="morphe_keyword_filters_empty">No keyword filters</string>
     <string name="morphe_keyword_filters_invalid">Invalid regular expression: %s</string>
 
+    <!-- layout.subredditfilter.subredditFiltersPatch -->
+    <string name="morphe_subreddit_filters_title">Subreddit filters</string>
+    <string name="morphe_subreddit_filters_summary">Hide feed posts from subreddits with a name that matches a regular expression. Matching ignores case. Posts are not hidden inside the subreddit itself</string>
+    <string name="morphe_subreddit_filters_hint">Regular expression</string>
+    <string name="morphe_subreddit_filters_empty">No subreddit filters</string>
+    <string name="morphe_subreddit_filters_invalid">Invalid regular expression: %s</string>
+
     <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
     <string name="morphe_feed_media_max_height_title">Feed media max height</string>
     <string name="morphe_feed_media_max_height_summary">Maximum height of images, videos and galleries in the feed, as a multiple of their width. Taller media is cropped. 1.33 is Reddit\'s default</string>
