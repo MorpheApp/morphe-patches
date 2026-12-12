@@ -173,9 +173,14 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
     private static final Map<String, Channel> channels = Collections.synchronizedMap(
             Utils.createSizeRestrictedMap(MAX_CHANNELS, true));
 
-    /** Shared static reference so the UI can query without holding a filter instance. */
-    private static final BufferHideStatsTracker sharedTracker =
-            new BufferHideStatsTracker(Settings.KEYWORD_HIDES_24H);
+    /**
+     * Shared static reference so the UI can query without holding a filter instance.
+     * Created lazily so loading this class does not initialize the settings classes.
+     */
+    private static final class SharedTrackerHolder {
+        static final BufferHideStatsTracker INSTANCE =
+                new BufferHideStatsTracker(Settings.KEYWORD_HIDES_24H);
+    }
 
     /**
      * Keywords that matched the comments that are hidden, by comment id. The replies of a comment
@@ -870,7 +875,7 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
         // to avoid double-counting the same card as it re-enters the viewport.
         if (videoId == null) return;
 
-        if (sharedTracker.recordHide(videoId, source, System.currentTimeMillis())) {
+        if (SharedTrackerHolder.INSTANCE.recordHide(videoId, source, System.currentTimeMillis())) {
             LongSetting counter = allTimeCounterFor(source);
             if (counter != null) counter.save(counter.get() + 1);
         }
@@ -907,16 +912,16 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
 
     /** Returns the total 24h hide count across all sources. */
     public static int hidesInLast24Hours() {
-        return sharedTracker.totalSize(System.currentTimeMillis());
+        return SharedTrackerHolder.INSTANCE.totalSize(System.currentTimeMillis());
     }
 
     /** Returns the 24h hide count for a given source. */
     public static int hidesInLast24Hours(Source source) {
-        return sharedTracker.sourceSize(source, System.currentTimeMillis());
+        return SharedTrackerHolder.INSTANCE.sourceSize(source, System.currentTimeMillis());
     }
 
     /** Clears the 24h tracker. Called from the reset dialogs. */
     public static void resetHidesTracker() {
-        sharedTracker.reset();
+        SharedTrackerHolder.INSTANCE.reset();
     }
 }
