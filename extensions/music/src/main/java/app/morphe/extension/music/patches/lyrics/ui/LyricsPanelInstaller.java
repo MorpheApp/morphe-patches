@@ -249,7 +249,9 @@ public final class LyricsPanelInstaller {
             if (panelView == null) {
                 return;
             }
-            if (LyricsDuetColors.isSettingKey(key)) {
+            if (Settings.LYRICS_LEGACY_ONLY_FALLBACK.key.equals(key)) {
+                panelView.onLegacyOnlyFallbackChanged();
+            } else if (LyricsDuetColors.isSettingKey(key)) {
                 panelView.applyDuetColorSettings();
             } else if (Settings.LYRICS_SHOW_COPY_BUTTON.key.equals(key)
                     || Settings.LYRICS_SHOW_TRANSLATE_BUTTON.key.equals(key)

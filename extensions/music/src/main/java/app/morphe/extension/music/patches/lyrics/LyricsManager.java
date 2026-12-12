@@ -36,6 +36,8 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Consumer;
+import java.util.function.Predicate;
 
 import app.morphe.extension.assistant.LyricsEmbeddingBridge;
 import app.morphe.extension.music.patches.lyrics.derive.SectionDetector;
@@ -1282,6 +1284,14 @@ public final class LyricsManager {
      * {@link #shownFingerprints} keeps refresh from landing on it again.
      */
     public void publishPreferred(@Nullable Lyrics injected) {
+        publishPreferred(injected, null);
+    }
+
+    /**
+     * Same as {@link #publishPreferred(Lyrics)}, but drops candidates matching {@code drop}
+     * instead of pushing them back into the queue.
+     */
+    private void publishPreferred(@Nullable Lyrics injected, @Nullable Predicate<Lyrics> drop) {
         Utils.verifyOnMainThread();
         if (injected == null || injected == Lyrics.NOT_FOUND || injected.isEmpty()) {
             return;
@@ -1325,7 +1335,8 @@ public final class LyricsManager {
         setState(State.LOADED, display);
 
         for (Lyrics candidate : pushedBack) {
-            if (candidate == null || candidate.isEmpty() || candidate == Lyrics.NOT_FOUND) {
+            if (candidate == null || candidate.isEmpty() || candidate == Lyrics.NOT_FOUND
+                    || drop != null && drop.test(candidate)) {
                 continue;
             }
             final String fp = LyricsMatch.fingerprint(candidate);
@@ -1463,14 +1474,67 @@ public final class LyricsManager {
     /**
      * Shows a lyric imported from a file as the version for this track, unless another song
      * started while the file was read.
+     *
+     * @return true when the lyric was accepted for the current track.
      */
-    public void publishImported(String videoId, Lyrics imported) {
+    public boolean publishImported(@Nullable String videoId, @Nullable Lyrics imported) {
         Utils.verifyOnMainThread();
-        if (!videoId.equals(preferenceVideoId)) {
-            Logger.printDebug(() -> "Imported lyrics are not shown, the song changed");
+        final TrackInfo track = currentTrack;
+        if (videoId == null || !videoId.equals(preferenceVideoId) || track == null
+                || imported == null || !LyricsMatch.isValidLyrics(imported, track)) {
+            Logger.printDebug(() -> "Imported lyrics are not shown, the song changed or the file is empty");
+            return false;
+        }
+        publishPreferred(imported, LyricsManager::isImportedLyrics);
+        return true;
+    }
+
+    static boolean isImportedLyrics(@Nullable Lyrics lyrics) {
+        return lyrics != null && ImportedLyricsStore.PROVIDER_NAME.equals(lyrics.providerName());
+    }
+
+    /**
+     * Removes the imported slot of a video id and reloads the track, so embedded tags and
+     * providers answer again.
+     */
+    public void clearImported(@Nullable String videoId, Consumer<Boolean> onComplete) {
+        Utils.verifyOnMainThread();
+        if (videoId == null || !videoId.equals(preferenceVideoId)) {
+            onComplete.accept(false);
             return;
         }
-        publishPreferred(imported);
+        final TrackInfo track = currentTrack;
+        if (track == null) {
+            onComplete.accept(false);
+            return;
+        }
+        final int id = requestId.incrementAndGet();
+        cancelPendingFetches();
+        setState(State.LOADING, null);
+        runOnLookupThread(() -> {
+            boolean cleared = false;
+            try {
+                cleared = ImportedLyricsStore.delete(videoId);
+                LyricsPreference preference = LyricsCache.getPreference(videoId, track);
+                if (preference != null && isImportedLyrics(preference.preferred())) {
+                    LyricsCache.deletePreference(videoId, track);
+                    cleared = true;
+                }
+            } finally {
+                final boolean result = cleared;
+                Utils.runOnMainThread(() -> {
+                    if (id != requestId.get() || !videoId.equals(preferenceVideoId)
+                            || !Objects.equals(track, currentTrack)) {
+                        onComplete.accept(false);
+                        return;
+                    }
+                    if (result) {
+                        load(track, false);
+                    }
+                    onComplete.accept(result);
+                });
+            }
+        });
     }
 
     public boolean hasSearchProviders() {
@@ -1602,17 +1666,16 @@ public final class LyricsManager {
             displaySegs = segs;
         }
         final TrackInfo track = LyricsMatch.withEffectiveDuration(trackParam, segs);
-        final boolean suppressed = applyRememberedPreference(id, track);
 
-        // A TTML file the user imported for this song comes before the file tags and providers.
-        // A lyric the user landed on later by refreshing is remembered and still wins.
+        // One imported slot per song takes priority over embedded tags, providers and the
+        // remembered provider choice until the user clears it.
         Lyrics imported = ImportedLyricsStore.load(preferenceVideoId);
         if (imported != null) {
             publishFromLookup(id, imported);
-            if (!suppressed) {
-                return;
-            }
+            return;
         }
+
+        final boolean suppressed = applyRememberedPreference(id, track);
 
         // Local files take priority: read embedded LYRICS/LYRIC tags before hitting providers.
         if (Settings.LYRICS_USE_EMBEDDED.get()) {

@@ -168,14 +168,29 @@ final class LyricsSearchDialog {
 
             importButton.setText(str("morphe_music_lyrics_import_ttml"));
             importButton.setOnClickListener(view -> TTMLFilePicker.pick(
-                    uri -> importTtml(manager, importVideoId, uri, dialogRef)));
+                    uri -> importTtml(manager, track, importVideoId, uri, dialogRef)));
+            importButton.setOnLongClickListener(view -> {
+                manager.clearImported(importVideoId, cleared -> {
+                    if (!cleared) {
+                        Utils.showToastShort(str("morphe_music_lyrics_import_ttml_clear_failed"));
+                        return;
+                    }
+                    Utils.showToastShort(str("morphe_music_lyrics_import_ttml_cleared"));
+                    SlideDialog dialog = dialogRef[0];
+                    if (dialog != null) {
+                        dialog.dismissImmediately();
+                    }
+                });
+                return true;
+            });
         }
 
         // Sits with the terms rather than in the button row, which this dialog leaves empty: it
         // reuses the same two fields rather than searching on its own. Read at open time, so the
         // button follows the key on disk rather than whatever was there when the class loaded.
         // Transcribe needs a video id to align against.
-        if (QuickLRCClient.isConfigured() && !VideoInformation.getVideoId().isEmpty()) {
+        if (canSearch && QuickLRCClient.isConfigured()
+                && !VideoInformation.getVideoId().isEmpty()) {
             TextView transcribeButton = new TextView(context);
             callbacks.styleButton(transcribeButton);
             LinearLayout.LayoutParams transcribeParams = new LinearLayout.LayoutParams(
@@ -217,7 +232,7 @@ final class LyricsSearchDialog {
         }
 
         // Lets the user detect sections when automatic detection missed them or was off when the track loaded.
-        if (SectionDetector.isEnabled()
+        if (canSearch && SectionDetector.isEnabled()
                 && SectionDetector.needsDetection(callbacks.getCurrentLyrics())) {
             TextView sectionButton = new TextView(context);
             callbacks.styleButton(sectionButton);
@@ -279,8 +294,8 @@ final class LyricsSearchDialog {
                 ResourceUtils.getSystemStringByLocale("ok",
                         BaseSettings.MORPHE_LANGUAGE.get().getLocale()),
                 () -> {
-                    if (!canSearch) {
-                        callbacks.toastError(str("morphe_music_lyrics_search_no_providers"));
+                    if (!manager.hasSearchProviders()) {
+                        Utils.showToastShort(str("morphe_music_lyrics_search_no_providers"));
                         return;
                     }
                     String title = titleInput.getText().toString().trim();
@@ -342,19 +357,22 @@ final class LyricsSearchDialog {
      * Parses and saves the picked file off the main thread. The file is kept for the song the
      * dialog was opened on, and only shown if that song is still the one playing.
      */
-    private static void importTtml(LyricsManager manager, String videoId, @Nullable Uri uri,
-                                   SlideDialog[] dialogRef) {
+    private static void importTtml(LyricsManager manager, TrackInfo track, String videoId,
+                                   @Nullable Uri uri, SlideDialog[] dialogRef) {
         if (uri == null) {
             return;
         }
         Utils.runOnBackgroundThread(() -> {
-            Lyrics imported = ImportedLyricsStore.importFile(videoId, uri);
+            Lyrics imported = ImportedLyricsStore.importFile(videoId, uri, track);
             Utils.runOnMainThread(() -> {
                 if (imported == null) {
                     Utils.showToastShort(str("morphe_music_lyrics_import_ttml_invalid"));
                     return;
                 }
-                manager.publishImported(videoId, imported);
+                if (!manager.publishImported(videoId, imported)) {
+                    Utils.showToastShort(str("morphe_music_lyrics_import_ttml_stale"));
+                    return;
+                }
                 Utils.showToastShort(str("morphe_music_lyrics_import_ttml_success"));
                 SlideDialog dialog = dialogRef[0];
                 if (dialog != null) {

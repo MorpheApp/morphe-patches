@@ -3714,6 +3714,7 @@ public final class LyricsPanelView extends FrameLayout
         cancelNormalTranslate();
         onlyModeState.beginTranslate();
         final int requestId = onlyModeState.nextTranslateRequestId();
+        final boolean legacyFallback = legacyOnlyFallback();
         setButtonLabel(translateView, str("morphe_translating"), true);
 
         LyricsTranslator.translate(track, current, current.providerName(),
@@ -3739,7 +3740,11 @@ public final class LyricsPanelView extends FrameLayout
                     }
                     if (translatedLines == null) {
                         if (skipped && asOnly) {
-                            applyModeEvent(OnlyModeState.Event.TRANSLATE_SKIPPED);
+                            if (legacyFallback) {
+                                fallBackFromDualMode(false, true);
+                            } else {
+                                applyModeEvent(OnlyModeState.Event.TRANSLATE_SKIPPED);
+                            }
                             return;
                         }
                         // Nothing to translate is not a failure.
@@ -3875,6 +3880,23 @@ public final class LyricsPanelView extends FrameLayout
      * already been cleared, costing the row the surviving side was holding.
      */
     private void fallBackFromDualMode(boolean romanizeFailed) {
+        fallBackFromDualMode(romanizeFailed, legacyOnlyFallback());
+    }
+
+    private void fallBackFromDualMode(boolean romanizeFailed, boolean legacy) {
+        if (legacy) {
+            // Before the skipped-side fix, a single claimed side was cleared on a skip/failure.
+            final boolean dualClaimed = onlyModeState.mode() == OnlyModeState.Mode.BOTH
+                    || Settings.LYRICS_TRANSLATE_ONLY.get() && Settings.LYRICS_ROMANIZE_ONLY.get();
+            if (!dualClaimed) {
+                if (romanizeFailed) {
+                    clearRomanizeOnlyState();
+                } else {
+                    clearTranslateOnlyState();
+                }
+                return;
+            }
+        }
         applyModeEvent(OnlyModeState.Event.DUAL_FAILED, romanizeFailed);
         // A survivor still fetching puts its loading text back.
         if (onlyModeState.isTranslateInProgress()) {
@@ -3883,6 +3905,17 @@ public final class LyricsPanelView extends FrameLayout
         if (onlyModeState.isRomanizeInProgress()) {
             setButtonLabel(romanizeView, str("morphe_music_lyrics_romanizing"), true);
         }
+    }
+
+    private static boolean legacyOnlyFallback() {
+        return Settings.LYRICS_LEGACY_ONLY_FALLBACK.get();
+    }
+
+    void onLegacyOnlyFallbackChanged() {
+        onlyModeState.clearSkipped();
+        updateTranslateLabel();
+        updateRomanizeLabel();
+        updateDualPill();
     }
 
     /**
@@ -4502,7 +4535,7 @@ public final class LyricsPanelView extends FrameLayout
                     || (onlyModeState.mode() == OnlyModeState.Mode.NONE && translatedLines != null)
                     || (onlyModeState.mode() == OnlyModeState.Mode.ROMA && Settings.LYRICS_TRANSLATE.get())
                     // Still on for the next track when this one had nothing to translate.
-                    || Settings.LYRICS_TRANSLATE_ONLY.get();
+                    || !legacyOnlyFallback() && Settings.LYRICS_TRANSLATE_ONLY.get();
             setButtonLabel(translateView, null, on);
         }
     }
@@ -4728,6 +4761,7 @@ public final class LyricsPanelView extends FrameLayout
         cancelNormalRomanize();
         onlyModeState.beginRomanize();
         final int requestId = onlyModeState.nextRomanizeRequestId();
+        final boolean legacyFallback = legacyOnlyFallback();
         setButtonLabel(romanizeView, str("morphe_music_lyrics_romanizing"), true);
 
         LyricsRomanizer.romanize(track, current, current.providerName(),
@@ -4757,7 +4791,11 @@ public final class LyricsPanelView extends FrameLayout
                     if (!romaOk && !perWord) {
                         // Romanization set to None reports a skip too, but that one ends the mode.
                         if (skipped && asOnly && !LyricsRequests.isRomanizationOff()) {
-                            applyModeEvent(OnlyModeState.Event.ROMANIZE_SKIPPED);
+                            if (legacyFallback) {
+                                fallBackFromDualMode(true, true);
+                            } else {
+                                applyModeEvent(OnlyModeState.Event.ROMANIZE_SKIPPED);
+                            }
                             return;
                         }
                         // Nothing to romanize is not a failure.
@@ -4882,7 +4920,7 @@ public final class LyricsPanelView extends FrameLayout
                     || (onlyModeState.mode() == OnlyModeState.Mode.NONE && (romanizedLines != null || perWordRomaji))
                     || (onlyModeState.mode() == OnlyModeState.Mode.TRANS && Settings.LYRICS_ROMANIZE.get())
                     // Still on for the next track when this one had nothing to romanize.
-                    || Settings.LYRICS_ROMANIZE_ONLY.get();
+                    || !legacyOnlyFallback() && Settings.LYRICS_ROMANIZE_ONLY.get();
             setButtonLabel(romanizeView, null, on);
         }
     }
@@ -7789,9 +7827,15 @@ public final class LyricsPanelView extends FrameLayout
                     buttonRow.removeView(pill);
                     translate.setVisibility(VISIBLE);
                     romanize.setVisibility(VISIBLE);
-                    // A side that stays on after the dual mode keeps its lit state.
-                    updateTranslateLabel();
-                    updateRomanizeLabel();
+                    // A side that stays on after the dual mode keeps its lit state, unless the
+                    // legacy fallback has already cleared the flag for this track.
+                    if (legacyOnlyFallback()) {
+                        setButtonLabel(translate, null, false);
+                        setButtonLabel(romanize, null, false);
+                    } else {
+                        updateTranslateLabel();
+                        updateRomanizeLabel();
+                    }
                     LyricsViewSupport.fadeDualButtonIn(translate);
                     LyricsViewSupport.fadeDualButtonIn(romanize);
                 }).start();

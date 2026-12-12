@@ -184,6 +184,24 @@ public final class LyricsCache {
         }
     }
 
+    /** Removes the saved preference and its sidecars for both the video and track keys. */
+    public static void deletePreference(@Nullable String videoId, TrackInfo track) {
+        File videoFile = preferenceFile(videoId, track);
+        File trackFile = preferenceFile(null, track);
+        discardEmbedded(preferenceKey(videoId, track));
+        final boolean separate = trackFile != null && !trackFile.equals(videoFile);
+        if (separate) {
+            discardEmbedded(preferenceKey(null, track));
+        }
+        if (videoFile != null) {
+            Utils.deleteQuietly(videoFile);
+        }
+        if (separate && trackFile != null) {
+            Utils.deleteQuietly(trackFile);
+        }
+        noteCacheWrite();
+    }
+
     /**
      * The lyric the user landed on for this track, the order the remaining candidates were
      * left in, and the custom search terms that produced them. Read on a background thread.

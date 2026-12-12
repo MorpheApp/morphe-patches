@@ -117,6 +117,12 @@ final class OnlyModeState {
         romanizeInProgress = false;
     }
 
+    /** Drops the per-track skip marks, for example when the compatibility switch changes. */
+    void clearSkipped() {
+        translateSkipped = false;
+        romanizeSkipped = false;
+    }
+
     int nextTranslateRequestId() {
         return ++translateRequestId;
     }
