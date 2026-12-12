@@ -16,6 +16,14 @@ import org.junit.Test;
 public class GeminiNativeClientTest {
 
     @Test
+    public void generateContentUrlUsesV1betaModelsModelGenerateContent() {
+        assertEquals("https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent",
+                GeminiNativeClient.generateContentUrl(
+                        "https://generativelanguage.googleapis.com/v1beta",
+                        GeminiNativeClient.normalizeModel("models/gemini-flash-latest")));
+    }
+
+    @Test
     public void normalizeModelStripsModelsPrefix() {
         assertEquals("gemini-2.5-flash", GeminiNativeClient.normalizeModel(" models/gemini-2.5-flash "));
         assertEquals("gemini-2.5-flash", GeminiNativeClient.normalizeModel("gemini-2.5-flash"));

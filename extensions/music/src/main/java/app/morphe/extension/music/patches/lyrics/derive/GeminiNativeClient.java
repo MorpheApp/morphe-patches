@@ -351,7 +351,7 @@ public final class GeminiNativeClient {
         return false;
     }
 
-    private static String generateContentUrl(@Nullable String baseUrl, String cleanModel) {
+    static String generateContentUrl(@Nullable String baseUrl, String cleanModel) {
         String base = trimBase(baseUrl == null || baseUrl.trim().isEmpty() ? DEFAULT_BASE_URL : baseUrl);
         if (base.endsWith(":generateContent")) {
             return base;

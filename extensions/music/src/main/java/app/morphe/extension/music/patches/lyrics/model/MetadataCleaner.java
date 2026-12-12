@@ -213,8 +213,9 @@ public final class MetadataCleaner {
             float minOverlap = Float.isNaN(minOverlapRaw) ? 0f
                     : Math.max(0f, Math.min(1f, minOverlapRaw));
             List<String> decorationSeeds = LyricsEmbeddingBridge.seeds(Category.TITLE_DECORATION);
-            float overlap = LyricsFilter.lexicalOverlap(candidate, decorationSeeds);
-            if (decorationSeeds.isEmpty() || overlap < minOverlap) {
+            LyricsFilter.OverlapMatch match = LyricsFilter.lexicalOverlapMatch(candidate, decorationSeeds);
+            float overlap = match.overlap();
+            if (decorationSeeds.isEmpty() || overlap < minOverlap || match.matchStart() < 0) {
                 return value;
             }
             float threshold = LyricsFilterDefaults.LYRICS_EMBEDDING_DECORATION_THRESHOLD.get();

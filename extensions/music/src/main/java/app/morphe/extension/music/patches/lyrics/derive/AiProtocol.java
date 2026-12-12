@@ -23,14 +23,14 @@ public enum AiProtocol {
             true),
     GEMINI(
             "gemini",
-            "Gemini native",
+            "Gemini",
             "https://generativelanguage.googleapis.com/v1beta",
             "gemini-flash-latest",
             false,
             false),
     ANTHROPIC(
             "anthropic",
-            "Anthropic Claude native",
+            "Anthropic Claude",
             "https://api.anthropic.com/v1",
             "claude-sonnet-4-5",
             false,
