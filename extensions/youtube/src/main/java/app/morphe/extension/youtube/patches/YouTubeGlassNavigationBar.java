@@ -499,8 +499,11 @@ public final class YouTubeGlassNavigationBar {
     @Nullable
     private static View getSelectedTabView() {
         NavigationButton button = selectedButton;
-        if (button == null) return null;
+        return button == null ? null : getTabView(button);
+    }
 
+    @Nullable
+    private static View getTabView(NavigationButton button) {
         WeakReference<View> reference;
         synchronized (tabViews) {
             reference = tabViews.get(button);
@@ -649,14 +652,19 @@ public final class YouTubeGlassNavigationBar {
                                     MARGIN_HORIZONTAL);
                             final int shown = layout[0];
 
+                            // The Settings button is the only way to the Morphe settings when the You button is hidden,
+                            // so it is shown even if the other buttons do not all fit.
+                            final int effectiveShown = shown + (Settings.HIDE_YOU_BUTTON.get()
+                                    && buttons.views.indexOf(getTabView(NavigationButton.SETTINGS)) >= shown ? 1 : 0);
+
                             // The buttons that do not fit are hidden from the end, but never the selected one.
-                            if (GlassNavigationBarLayout.fitButtons(buttons.views, shown,
+                            if (GlassNavigationBarLayout.fitButtons(buttons.views, effectiveShown,
                                     getSelectedTabView(), hiddenButtons)) {
                                 layoutChanged = true;
                             }
-                            if (buttons.views.size() > shown && !logged[1]) {
+                            if (buttons.views.size() > effectiveShown && !logged[1]) {
                                 logged[1] = true;
-                                Logger.printDebug(() -> "Glass navigation bar buttons shown: " + shown
+                                Logger.printDebug(() -> "Glass navigation bar buttons shown: " + effectiveShown
                                         + " of " + buttons.views.size());
                             }
 
@@ -676,7 +684,7 @@ public final class YouTubeGlassNavigationBar {
                             }
 
                             final int horizontalPadding = Math.max(MARGIN_HORIZONTAL,
-                                    (pivotBar.getWidth() - shown * layout[1]) / 2);
+                                    (pivotBar.getWidth() - effectiveShown * layout[1]) / 2);
                             if (pivotBar.getPaddingLeft() != horizontalPadding || pivotBar.getPaddingRight() != horizontalPadding
                                     || pivotBar.getPaddingTop() != paddingTop) {
                                 if (pivotBar.getPaddingLeft() != horizontalPadding) appPadding[0] = pivotBar.getPaddingLeft();
