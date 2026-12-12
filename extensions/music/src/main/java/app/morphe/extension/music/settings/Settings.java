@@ -639,6 +639,12 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting SMART_DOWNLOADS_LIKE_BOOST = new BooleanSetting("morphe_music_smart_downloads_like_boost", TRUE, parent(SMART_DOWNLOADS));
     public static final BooleanSetting SMART_DOWNLOADS_BATTERY_GUARD = new BooleanSetting("morphe_music_smart_downloads_battery_guard", TRUE, parent(SMART_DOWNLOADS));
 
+    // Ask Music
+    public static final BooleanSetting ASK_MUSIC_ENABLED = new BooleanSetting("morphe_music_ask_music_enabled", TRUE, true);
+    public static final IntegerSetting ASK_MUSIC_TRACK_COUNT = new IntegerSetting("morphe_music_ask_music_track_count", 15, parent(ASK_MUSIC_ENABLED));
+    public static final StringSetting ASK_MUSIC_YOUTUBE_TOKEN = new StringSetting("morphe_music_ask_music_youtube_token", "", parent(ASK_MUSIC_ENABLED));
+    public static final StringSetting ASK_MUSIC_YOUTUBE_PRIVACY = new StringSetting("morphe_music_ask_music_youtube_privacy", "private", parent(ASK_MUSIC_ENABLED));
+
     // Video
     public static final BooleanSetting VIDEO_EFFECT_MENU = new BooleanSetting("morphe_music_video_effect_menu", TRUE);
     public static final BooleanSetting MODERN_VIDEO_QUALITY_MENU = new BooleanSetting("morphe_music_modern_video_quality_menu", TRUE);
@@ -751,6 +757,8 @@ public class Settings extends SharedYouTubeSettings {
                 5, 100, 5, "%"));
         SeekBarPreference.register(new SeekBarConfig(PLAYBACK_SPEED,
                 25, 300, 5, "%"));
+        SeekBarPreference.register(new SeekBarConfig(ASK_MUSIC_TRACK_COUNT,
+                5, 30, 1, ""));
 
         // Must run before any code reads a SegmentCategory setting.
         MusicSponsorBlockConfig.install();

@@ -51,6 +51,20 @@ public final class GeminiNativeClient {
                                  @Nullable String model,
                                  @Nullable String effort,
                                  String userPrompt) {
+        return request(baseUrl, apiToken, model, effort, userPrompt, null);
+    }
+
+    /**
+     * @param imageJpegBase64 A JPEG image sent with the prompt, or null for none.
+     * @return assistant text, or null on transport/HTTP/parse/empty response.
+     */
+    @Nullable
+    public static String request(@Nullable String baseUrl,
+                                 @Nullable String apiToken,
+                                 @Nullable String model,
+                                 @Nullable String effort,
+                                 String userPrompt,
+                                 @Nullable String imageJpegBase64) {
         String cleanModel = normalizeModel(model);
         if (apiToken == null || apiToken.trim().isEmpty() || cleanModel.isEmpty()) {
             return null;
@@ -58,12 +72,12 @@ public final class GeminiNativeClient {
         String cleanEffort = sanitizeEffort(effort, cleanModel);
 
         GeminiResponse first = executeGenerate(
-                baseUrl, apiToken.trim(), cleanModel, userPrompt, cleanEffort, true);
+                baseUrl, apiToken.trim(), cleanModel, userPrompt, imageJpegBase64, cleanEffort, true);
         GeminiResponse result = first;
         if (shouldRetryWithoutThinking(first.code, first.errorBody)) {
             Logger.printDebug(() -> "Retrying Gemini native request without thinkingConfig");
             result = executeGenerate(
-                    baseUrl, apiToken.trim(), cleanModel, userPrompt, cleanEffort, false);
+                    baseUrl, apiToken.trim(), cleanModel, userPrompt, imageJpegBase64, cleanEffort, false);
         }
 
         final GeminiResponse outcome = result;
@@ -92,11 +106,11 @@ public final class GeminiNativeClient {
         String cleanModel = normalizeModel(model);
         String cleanEffort = sanitizeEffort(effort, cleanModel);
         GeminiResponse first = executeGenerate(
-                baseUrl, apiToken.trim(), cleanModel, "hi", cleanEffort, true, 20_000);
+                baseUrl, apiToken.trim(), cleanModel, "hi", null, cleanEffort, true, 20_000);
         GeminiResponse result = first;
         if (shouldRetryWithoutThinking(first.code, first.errorBody)) {
             result = executeGenerate(
-                    baseUrl, apiToken.trim(), cleanModel, "hi", cleanEffort, false, 20_000);
+                    baseUrl, apiToken.trim(), cleanModel, "hi", null, cleanEffort, false, 20_000);
         }
         if (result.code == 200) {
             try {
@@ -199,21 +213,24 @@ public final class GeminiNativeClient {
                                                   String apiToken,
                                                   String cleanModel,
                                                   String prompt,
+                                                  @Nullable String imageJpegBase64,
                                                   String effort,
                                                   boolean includeThinking) {
-        return executeGenerate(baseUrl, apiToken, cleanModel, prompt, effort, includeThinking, READ_TIMEOUT_MS);
+        return executeGenerate(baseUrl, apiToken, cleanModel, prompt, imageJpegBase64, effort,
+                includeThinking, READ_TIMEOUT_MS);
     }
 
     private static GeminiResponse executeGenerate(@Nullable String baseUrl,
                                                   String apiToken,
                                                   String cleanModel,
                                                   String prompt,
+                                                  @Nullable String imageJpegBase64,
                                                   String effort,
                                                   boolean includeThinking,
                                                   int readTimeoutMs) {
         HttpURLConnection conn = null;
         try {
-            JSONObject body = buildRequestBody(cleanModel, prompt, effort, includeThinking);
+            JSONObject body = buildRequestBody(cleanModel, prompt, imageJpegBase64, effort, includeThinking);
             byte[] payload = body.toString().getBytes(StandardCharsets.UTF_8);
 
             conn = (HttpURLConnection) new URL(generateContentUrl(baseUrl, cleanModel)).openConnection();
@@ -247,14 +264,22 @@ public final class GeminiNativeClient {
 
     private static JSONObject buildRequestBody(String cleanModel,
                                                String userPrompt,
+                                               @Nullable String imageJpegBase64,
                                                String effort,
                                                boolean includeThinking) throws JSONException {
+        JSONArray parts = new JSONArray();
+        if (imageJpegBase64 != null) {
+            parts.put(new JSONObject().put("inline_data", new JSONObject()
+                    .put("mime_type", "image/jpeg")
+                    .put("data", imageJpegBase64)));
+        }
+        parts.put(new JSONObject().put("text", userPrompt));
+
         JSONObject body = new JSONObject();
         body.put("contents", new JSONArray()
                 .put(new JSONObject()
                         .put("role", "user")
-                        .put("parts", new JSONArray()
-                                .put(new JSONObject().put("text", userPrompt)))));
+                        .put("parts", parts)));
 
         if (includeThinking) {
             JSONObject thinkingConfig = buildThinkingConfig(cleanModel, effort);

@@ -11,12 +11,9 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
 import android.app.Dialog;
-import android.app.Fragment;
-import android.app.FragmentManager;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
-import android.content.ContextWrapper;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
@@ -98,7 +95,6 @@ final class LyricsShareDialog {
     private static final int PREVIEW_WIDTH_PX = 900;
     /** The card shows at most five hashtags; the full weighted list still feeds the word cloud. */
     static final int MAX_CARD_KEYWORDS = 5;
-    private static final String PICKER_FRAGMENT_TAG = "MorpheSharePhotoPickerFragment";
     private static final int SEGMENT_TRACK_COLOR = 0xFF222229;
     private static final String ICON_ROMAJI = "morphe_yt_romanize";
     private static final String ICON_TRANSLATE = "yt_outline_experimental_translate_vd_theme_24";
@@ -1235,8 +1231,9 @@ final class LyricsShareDialog {
 
     private void openPhotoPicker() {
         if (busy || dismissed) return;
-        launchGalleryImagePicker(
+        LyricsBackgroundStyle.pickImage(
                 context,
+                str("morphe_music_lyrics_share_bg_photo"),
                 () -> {
                     if (dismissed) return;
                     loadingLabel.setText(str("morphe_music_lyrics_share_loading_photo"));
@@ -1753,117 +1750,6 @@ final class LyricsShareDialog {
             colorDialog.show();
         } catch (WindowManager.BadTokenException ex) {
             Logger.printException(() -> "Failed to show custom color picker dialog", ex);
-        }
-    }
-
-    interface PhotoPickCallback {
-        void onComplete(@Nullable Bitmap bitmap, boolean failed);
-    }
-
-    @SuppressWarnings("deprecation")
-    private static void launchGalleryImagePicker(
-            Context context, Runnable onDecodeStarted, PhotoPickCallback callback) {
-        Activity activity = unwrapActivity(context);
-        if (activity == null || activity.isFinishing()) {
-            callback.onComplete(null, true);
-            return;
-        }
-        FragmentManager fm = null;
-        PhotoPickerFragment picker = null;
-        try {
-            fm = activity.getFragmentManager();
-            Fragment existing = fm.findFragmentByTag(PICKER_FRAGMENT_TAG);
-            picker = new PhotoPickerFragment();
-            picker.setCallback(onDecodeStarted, callback, context.getApplicationContext());
-            if (existing != null) {
-                fm.beginTransaction().remove(existing).add(picker, PICKER_FRAGMENT_TAG).commitAllowingStateLoss();
-            } else {
-                fm.beginTransaction().add(picker, PICKER_FRAGMENT_TAG).commitAllowingStateLoss();
-            }
-            fm.executePendingTransactions();
-            picker.launch();
-        } catch (Throwable ex) {
-            if (fm != null && picker != null && picker.isAdded()) {
-                try {
-                    fm.beginTransaction().remove(picker).commitAllowingStateLoss();
-                } catch (Throwable removeEx) {
-                    Logger.printDebug(() -> "Could not remove the gallery picker: " + removeEx);
-                }
-            }
-            Logger.printException(() -> "Failed to start gallery photo picker", ex);
-            callback.onComplete(null, true);
-        }
-    }
-
-    @Nullable
-    private static Activity unwrapActivity(@Nullable Context context) {
-        while (context instanceof ContextWrapper cw) {
-            if (context instanceof Activity act) {
-                return act;
-            }
-            context = cw.getBaseContext();
-        }
-        return null;
-    }
-
-    @SuppressWarnings("deprecation")
-    public static class PhotoPickerFragment extends Fragment {
-        private static final int REQ_CODE = 0xC492;
-        @Nullable
-        private Runnable onDecodeStarted;
-        @Nullable
-        private PhotoPickCallback callback;
-        @Nullable
-        private Context appContext;
-
-        void setCallback(
-                Runnable onDecodeStarted,
-                PhotoPickCallback callback,
-                Context appContext) {
-            this.onDecodeStarted = onDecodeStarted;
-            this.callback = callback;
-            this.appContext = appContext;
-        }
-
-        void launch() {
-            Intent intent = new Intent(Intent.ACTION_GET_CONTENT);
-            intent.setType("image/*");
-            intent.addCategory(Intent.CATEGORY_OPENABLE);
-            startActivityForResult(Intent.createChooser(intent, str("morphe_music_lyrics_share_bg_photo")), REQ_CODE);
-        }
-
-        @Override
-        public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
-            super.onActivityResult(requestCode, resultCode, data);
-            Runnable started = this.onDecodeStarted;
-            PhotoPickCallback cb = this.callback;
-            Context ctx = this.appContext;
-            this.onDecodeStarted = null;
-            this.callback = null;
-            this.appContext = null;
-            try {
-                if (getActivity() != null && isAdded()) {
-                    getFragmentManager().beginTransaction().remove(this).commitAllowingStateLoss();
-                }
-            } catch (Throwable ex) {
-                Logger.printDebug(() -> "onActivityResult failure: " + ex);
-            }
-            if (requestCode != REQ_CODE || cb == null || ctx == null) {
-                return;
-            }
-            if (resultCode != Activity.RESULT_OK || data == null || data.getData() == null) {
-                // User canceled gallery chooser cleanly without failure toast.
-                cb.onComplete(null, false);
-                return;
-            }
-            if (started != null) {
-                started.run();
-            }
-            Uri uri = data.getData();
-            Utils.runOnBackgroundThread(() -> {
-                Bitmap decoded = LyricsBackgroundStyle.decodeSampledImage(ctx, uri);
-                Utils.runOnMainThread(() -> cb.onComplete(decoded, decoded == null));
-            });
         }
     }
 

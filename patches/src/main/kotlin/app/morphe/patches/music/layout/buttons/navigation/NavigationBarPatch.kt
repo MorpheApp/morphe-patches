@@ -28,6 +28,7 @@ import app.morphe.patches.music.misc.playservice.is_9_39_or_greater
 import app.morphe.patches.music.misc.playservice.versionCheckPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
+import app.morphe.patches.music.misc.toolbar.addToolbarButton
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.music.shared.MUSIC_PLAYBACK_CONTROLS_TIME_BAR_CLASS_TYPE
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
@@ -306,43 +307,12 @@ val navigationBarPatch = patch(
             )
         )
 
-        // Region for the Settings button in the top bar.
-        // The button is a hidden menu item before the account button, which the extension shows.
-        resourceXml("res/menu/main_menu.xml").use { menu ->
-            val avatarItem = menu.elementByAttribute("android:id", "@id/action_avatar")
-            // The namespace prefix of the app attributes depends on the resource decoder.
-            val showAsActionAttribute = avatarItem.attributeNames.single { it.endsWith(":showAsAction") }
-
-            avatarItem.parent!!.insertChild(avatarItem.index, "item") {
-                setAttribute("android:id", "@+id/morphe_settings_menu_item")
-                setAttribute("android:title", "@string/settings")
-                setAttribute("android:orderInCategory", avatarItem.attribute("android:orderInCategory")!!)
-                setAttribute("android:visible", "false")
-                setAttribute(showAsActionAttribute, "always")
-            }
-        }
-
-        MusicActivityOnCreateOptionsMenuFingerprint.let {
-            it.method.apply {
-                val menuRegister = it.instructionMatches[1].getInstruction<FiveRegisterInstruction>().registerE
-
-                // After the app sets the icons of the menu items, so the extension can use the icon
-                // of the offline settings item. Some app versions set the icons only with a flag,
-                // and the branch around them jumps to this index.
-                addInstructionsAtControlFlowLabel(
-                    it.instructionMatches.last().index,
-                    "invoke-static { v$menuRegister }, $EXTENSION_CLASS->showToolbarSettingsButton(Landroid/view/Menu;)V"
-                )
-            }
-        }
-
-        // Pages with buttons from the server can remove all the buttons of the menu before adding theirs.
-        ToolbarServerButtonsFingerprint.let {
-            it.method.addInstruction(
-                it.instructionMatches.last().index + 1,
-                "invoke-static { p1 }, $EXTENSION_CLASS->showToolbarSettingsButton(Landroid/view/Menu;)V"
-            )
-        }
+        // Settings button in the top bar.
+        addToolbarButton(
+            "morphe_settings_menu_item",
+            "settings",
+            "$EXTENSION_CLASS->showToolbarSettingsButton(Landroid/view/Menu;)V"
+        )
 
         // Region for hide history button in the top bar.
         HistoryMenuItemFingerprint.let {

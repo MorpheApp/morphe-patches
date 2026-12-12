@@ -16,6 +16,7 @@ import static app.morphe.extension.music.shared.WebRequests.requestWebRemix;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.SearchManager;
+import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.provider.MediaStore;
@@ -48,7 +49,7 @@ import app.morphe.extension.shared.requests.Requester;
  * are then searched on YouTube Music, and the top result is the match. The songs of a playlist
  * are each searched as a song, and play as the queue.
  */
-final class MusicLinks {
+public final class MusicLinks {
 
     /** Any link of a supported service, to find one in shared text. */
     private static final Pattern ANY_LINK = Pattern.compile(
@@ -415,6 +416,40 @@ final class MusicLinks {
         String playlistId = Uri.parse(location).getQueryParameter("list");
         if (playlistId == null) Logger.printInfo(() -> "No temporary playlist, redirected to: " + location);
         return playlistId;
+    }
+
+    /**
+     * @return Video ID of the top song result, or null if there is none.
+     */
+    @Nullable
+    public static String searchSong(String query) {
+        return search(query, ItemType.TRACK);
+    }
+
+    /**
+     * Searches songs and plays them in this order as the queue of YouTube Music.
+     * Called on a background thread.
+     *
+     * @param queries Searches of the songs, such as the title and the artist.
+     * @return False if none of the first songs is found.
+     */
+    public static boolean playSongs(Context context, List<String> queries) throws Exception {
+        Target target = findSongs(new Item(ItemType.PLAYLIST, queries));
+        if (target == null) return false;
+        Utils.runOnMainThread(() -> open(context, target));
+        return true;
+    }
+
+    /**
+     * Opens a target in YouTube Music. Called on the main thread.
+     */
+    static void open(Context context, Target target) {
+        Intent intent = target.intent();
+        intent.setPackage(context.getPackageName());
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        // Only now, as the queue is not opened if the search was cancelled.
+        addToQueueLater(target);
+        context.startActivity(intent);
     }
 
     /**

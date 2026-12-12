@@ -60,7 +60,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.misc.MediaTime;
 import app.morphe.extension.shared.ui.ChoiceGroup;
-import app.morphe.extension.youtube.patches.utils.ThumbnailLoader;
+import app.morphe.extension.shared.ui.ThumbnailLoader;
 
 /** Activity-scoped native UI. Catalog pages contain at most 100 views. */
 final class LibraryDialog {
