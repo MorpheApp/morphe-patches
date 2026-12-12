@@ -866,6 +866,11 @@ public final class MinimalMiniplayerPatch {
                 currentBounds.set(barBounds);
                 if (minimized) {
                     barShapeApplied = true;
+                } else {
+                    // Also asked while the window is measured for a rotation, before the layout
+                    // that holds the player has its new size, which places the bar for the old
+                    // window. It is placed again once the layout has it.
+                    Utils.runOnMainThread(MinimalMiniplayerPatch::reapplyBarBounds);
                 }
                 return barBounds;
             }
