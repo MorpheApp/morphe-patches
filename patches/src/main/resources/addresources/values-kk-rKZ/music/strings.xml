@@ -244,6 +244,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_remember_repeat_state_title">Қайталау күйін есте сақтау</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Араластыру күйін есте сақтау</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Тек ойналмаған альбом тректерін араластыру</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Альбом кезінде араластыруды қосу ағымдағы трекке дейін ойнатылған тректерді сақтайды және тек қалғандарын араластырады</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Дыбыс өшірілгенде кідірту</string>
   <string name="morphe_music_pause_when_muted_summary">Жүйе дыбысы өшірілгенде ойнатуды кідіртеді және дыбыс көтерілгенде қайта бастайды</string>
@@ -917,6 +920,9 @@ Spotify аккаунтын осылай қолдану Spotify пайдалан�
   <string name="morphe_music_lyrics_search_empty">Ән атауы мен орындаушыны енгізіңіз</string>
   <string name="morphe_music_lyrics_search_google">Google арқылы іздеу</string>
   <string name="morphe_music_lyrics_search_no_providers">Қосылған провайдерлердің ешқайсысы басқа әндерді іздей алмайды</string>
+  <string name="morphe_music_lyrics_import_ttml">TTML файлын импорттау</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Файлдан мәтіндер импортталды</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Файлда TTML мәтіндері жоқ</string>
   <string name="morphe_music_lyrics_saved">Сақталды</string>
   <string name="morphe_music_lyrics_written_by">Жазған: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Синхрондалған сөздерді немесе буындарды ерекшелеу</string>

@@ -480,6 +480,8 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">Пролистывайте миниатюры для предпросмотра</string>
   <string name="morphe_feed_thumbnail_scrub_summary">Кратковременно удерживайте миниатюру видео в ленте и перетаскивайте её в сторону, чтобы просмотреть видео и открыть его на выбранном моменте. Чтобы отменить, смахните вверх или вниз за пределами миниатюры</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Перемотка открывает видео</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Открывать видео на выбранном моменте при отпускании пальца во время перемотки миниатюры. Выключите, чтобы только просматривать содержимое</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Отпустите, чтобы отменить</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Включить перемотку смахиванием</string>
@@ -862,7 +864,6 @@ Second \"item\" text"</string>
   <string name="morphe_caption_appearance_shared_layout">Общий макет</string>
   <string name="morphe_caption_appearance_bottom">Снизу</string>
   <string name="morphe_caption_appearance_top">Сверху</string>
-  <string name="morphe_caption_appearance_accessibility_override">Переопределено настройками субтитров Android.</string>
   <string name="morphe_caption_appearance_auto_save">Изменения сохраняются автоматически</string>
   <string name="morphe_caption_appearance_reset_primary">Сбросить основной стиль</string>
   <string name="morphe_caption_appearance_reset_secondary">Сбросить дополнительный стиль</string>

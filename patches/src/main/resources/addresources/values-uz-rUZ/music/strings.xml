@@ -244,6 +244,9 @@ Musiqa videosini tomosha qilish uchun krossfeydni to'xtatish ba'zi videolarni qo
   <string name="morphe_music_remember_repeat_state_title">Takrorlash rejimini eslab qolish</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Tasodifiy rejimini eslab qolish</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Faqat ijro etilmagan albom treklarini aralashtirish</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Albom davomida aralashtirishni yoqish joriy trekdan oldin ijro etilgan treklarni saqlab qoladi va faqat qolganlarini aralashtiradi</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Ovoz o\'chirilganda to\'xtatish</string>
   <string name="morphe_music_pause_when_muted_summary">Tizim ovozi o\'chirilganda ijroni to\'xtatadi va ovoz ko\'tarilganda uni davom ettiradi</string>
@@ -917,6 +920,9 @@ Talab qilinadigan cookie-lar: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Sec
   <string name="morphe_music_lyrics_search_empty">Qo\'shiq nomi va ijrochini kiriting</string>
   <string name="morphe_music_lyrics_search_google">Google orqali qidirish</string>
   <string name="morphe_music_lyrics_search_no_providers">Yoqilgan provayderlarning hech biri boshqa qo\'shiqlarni qidira olmaydi</string>
+  <string name="morphe_music_lyrics_import_ttml">TTML faylni import qilish</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Fayldan matnlar import qilindi</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Faylda TTML matnlari mavjud emas</string>
   <string name="morphe_music_lyrics_saved">Saqlandi</string>
   <string name="morphe_music_lyrics_written_by">Yozuvchi: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">So\'zlarni yoki bo\'g\'inlarni belgilash</string>

@@ -244,6 +244,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_remember_repeat_state_title">पुनरावृत्ती स्थिती लक्षात ठेवा</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">शफल स्थिती लक्षात ठेवा</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">केवळ न वाजवलेली अल्बम गाणी शफल करा</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">अल्बम सुरू असताना शफल सुरू केल्यास, सध्याच्या गाण्यापूर्वी वाजलेली गाणी तशीच राहतात आणि फक्त उर्वरित गाणी शफल केली जातात</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">म्यूट असताना थांबवा</string>
   <string name="morphe_music_pause_when_muted_summary">जेव्हा सिस्टम व्हॉल्यूम म्यूट असतो तेव्हा प्लेबॅक थांबवते आणि व्हॉल्यूम वाढवल्यावर ते पुन्हा सुरू करते</string>
@@ -915,6 +918,9 @@ Spotify खाते या पद्धतीने वापरणे Spotify 
   <string name="morphe_music_lyrics_search_empty">गाण्याचे शीर्षक आणि कलाकार प्रविष्ट करा</string>
   <string name="morphe_music_lyrics_search_google">Google सह शोधा</string>
   <string name="morphe_music_lyrics_search_no_providers">सक्षम केलेल्यापैकी कोणताही प्रदाता इतर गाणी शोधू शकत नाही</string>
+  <string name="morphe_music_lyrics_import_ttml">TTML फाईल इम्पोर्ट करा</string>
+  <string name="morphe_music_lyrics_import_ttml_success">फाईल मधून लिरिक्स इम्पोर्ट केले</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">फाईलमध्ये TTML लिरिक्स नाहीत</string>
   <string name="morphe_music_lyrics_saved">जतन केले</string>
   <string name="morphe_music_lyrics_written_by">लेखक: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">सिंक केलेले शब्द किंवा शब्दांश हायलाइट करा</string>

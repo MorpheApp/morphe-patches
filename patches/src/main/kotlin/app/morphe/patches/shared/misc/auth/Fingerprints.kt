@@ -1,6 +1,9 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/2688
+ * https://github.com/MorpheApp/morphe-patches/pull/1648
+ * https://github.com/MorpheApp/morphe-patches/pull/1691
+ * https://github.com/MorpheApp/morphe-patches/pull/6189
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  */

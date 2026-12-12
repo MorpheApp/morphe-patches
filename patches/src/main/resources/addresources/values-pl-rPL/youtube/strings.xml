@@ -478,8 +478,10 @@ Uwaga: Może nie działać na transmisjach na żywo"</string>
   <string name="morphe_disable_precise_seeking_gesture_title">Wyłącz gest precyzyjnego przewijania</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Wyłącza tryb precyzyjnego przewijania, który aktywuje się po pociągnięciu paska postępu w górę</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
-  <string name="morphe_feed_thumbnail_scrub_title">Przesuń kciukiem po miniaturach, aby wyświetlić podgląd</string>
-  <string name="morphe_feed_thumbnail_scrub_summary">Przytrzymaj chwilę miniaturę filmu w kanale i przeciągnij ją w bok, aby wyświetlić podgląd filmu i otworzyć go w wybranym momencie. Przesuń palcem w górę lub w dół poza miniaturą, aby anulować</string>
+  <string name="morphe_feed_thumbnail_scrub_title">Przewijaj miniaturki, aby zobaczyć podgląd</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Przytrzymaj krótko miniaturkę filmu w karcie i przeciągnij w bok, aby zobaczyć podgląd filmu i otworzyć go w wybranym momencie. Przesuń w górę lub w dół poza miniaturką, aby anulować</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Przewijanie otwiera wideo</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Otwórz wideo w wybranym momencie po zwolnieniu miniatury podczas przewijania. Wyłącz, aby korzystać tylko z podglądu</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Puść, aby anulować</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Włącz przewijanie przesunięciem palca</string>
@@ -862,7 +864,6 @@ Efekty karaoke i animacje podążają za czasem dostarczonym z napisami. Nieobs�
   <string name="morphe_caption_appearance_shared_layout">Wspólny układ</string>
   <string name="morphe_caption_appearance_bottom">Dół</string>
   <string name="morphe_caption_appearance_top">Góra</string>
-  <string name="morphe_caption_appearance_accessibility_override">Nadpisane przez ustawienia napisów Androida</string>
   <string name="morphe_caption_appearance_auto_save">Zmiany zapisują się automatycznie</string>
   <string name="morphe_caption_appearance_reset_primary">Zresetuj styl podstawowy</string>
   <string name="morphe_caption_appearance_reset_secondary">Zresetuj styl dodatkowy</string>
@@ -1110,8 +1111,8 @@ Zmiany obejmują:
   <string name="morphe_feed_view_count_title">Pokaż liczbę wyświetleń na miniaturkach</string>
   <string name="morphe_feed_view_count_summary">Liczba wyświetleń filmów na liście jest wyświetlana w lewym dolnym rogu miniaturki zamiast pod tytułem. Niektóre filmy, np. w sekcjach, mogą nie wyświetlać liczby wyświetleń</string>
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
-  <string name="morphe_feed_glass_badges_title">Szklane odznaki miniatur</string>
-  <string name="morphe_feed_glass_badges_summary">Odznaki na miniaturach filmów w kanale, takie jak czas trwania, liczba wyświetleń, liczba polubień i przycisk „Obejrzyj później”, są wyświetlane jako matowe szkło. Wymaga systemu Android 12 lub nowszego</string>
+  <string name="morphe_feed_glass_badges_title">Szklane plakietki na miniaturkach</string>
+  <string name="morphe_feed_glass_badges_summary">Plakietki na miniaturkach filmów w kartach, takie jak czas trwania, liczba wyświetleń, liczba polubień i przycisk \"Do obejrzenia\", są wyświetlane jako matowe szkło. Wymaga Androida 12 lub nowszego</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Kolejka jest pusta</string>
   <string name="morphe_local_queue_empty_hint">Użyj opcji \"Odtwórz jako następny w kolejce\" na dowolnym filmie</string>

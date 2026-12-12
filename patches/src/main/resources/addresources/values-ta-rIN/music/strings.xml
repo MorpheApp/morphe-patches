@@ -89,6 +89,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">ஆடியோவை कास्ट செய்தல் அல்லது மிர்ரரிங் செய்தல் (Chromecast, ஸ்கிரீன் அல்லது ஆடியோ மிர்ரரிங்)</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">விளையாடப்படாத ஆல்பம் பாடல்களை மட்டும் ஷஃபிள் செய்</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">ஒரு ஆல்பத்தின் போது ஷஃபிளை ஆன் செய்வது, தற்போதைய பாடலுக்கு முன் ஏற்கனவே விளையாடிய பாடல்களை அப்படியே வைத்துக்கொண்டு, மற்றவற்றை மட்டும் ஷஃபிள் செய்யும்</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">முடக்கப்படும்போது நிறுத்து</string>
   <string name="morphe_music_pause_when_muted_summary">சிஸ்டம் வால்யூம் முடக்கப்படும்போது ஒலியீர்ப்பை நிறுத்தும் மற்றும் வால்யூம் உயர்த்தப்படும்போது மீண்டும் தொடங்கும்</string>
@@ -570,6 +573,9 @@ Spotify கணக்கை இந்த வழியில் பயன்பட
   <string name="morphe_music_lyrics_local_romanization_dict_thai">உள்ளூர் பிரித்தெடுத்தலுக்கான தாய் வார்த்தைகள் + RTGS (PyThaiNLP words_th, ~1 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">வாசிக்கப்படுகிறது %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_search_google">Google மூலம் தேடுங்கள்</string>
+  <string name="morphe_music_lyrics_import_ttml">TTML கோப்பை இறக்குமதி செய்க</string>
+  <string name="morphe_music_lyrics_import_ttml_success">கோப்பிலிருந்து பாடல் வரிகள் இறக்குமதி செய்யப்பட்டன</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">இந்தக் கோப்பில் TTML பாடல் வரிகள் இல்லை</string>
   <string name="morphe_music_lyrics_written_by">எழுதியவர்: %s</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">வார்த்தை சிறப்பம்ச நடை</string>
   <string name="morphe_music_lyrics_word_anim_style_label">ஹைலைட் ஸ்டைல்</string>

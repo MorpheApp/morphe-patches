@@ -480,6 +480,8 @@ Info: Funktioniert möglicherweise nicht bei Livestreams"</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">Vorschaubilder durchscrollen zur Vorschau</string>
   <string name="morphe_feed_thumbnail_scrub_summary">Halte ein Vorschaubild eines Feed-Videos kurz gedrückt und ziehe es seitlich, um das Video in der Vorschau zu sehen und es zum ausgewählten Zeitpunkt zu öffnen. Wische außerhalb des Vorschaubilds nach oben oder unten, um abzubrechen</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Vorschau durch Scrollen öffnet Video</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Öffnet das Video zur ausgewählten Zeit, wenn das Vorschaubild beim Scrollen losgelassen wird. Deaktivieren, um nur eine Vorschau anzuzeigen</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Loslassen zum Abbrechen</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Ziehen zum Suchen aktivieren</string>
@@ -862,7 +864,6 @@ Die Suche sendet die Video-ID, nicht YouTube-Cookies oder Kontodaten. Untertitel
   <string name="morphe_caption_appearance_shared_layout">Gemeinsames Layout</string>
   <string name="morphe_caption_appearance_bottom">Unten</string>
   <string name="morphe_caption_appearance_top">Oben</string>
-  <string name="morphe_caption_appearance_accessibility_override">Von Android-Untertitel-Einstellungen überschrieben.</string>
   <string name="morphe_caption_appearance_auto_save">Änderungen werden automatisch gespeichert</string>
   <string name="morphe_caption_appearance_reset_primary">Primären Stil zurücksetzen</string>
   <string name="morphe_caption_appearance_reset_secondary">Sekundären Stil zurücksetzen</string>

@@ -244,6 +244,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_remember_repeat_state_title">リピート再生の状態を保存</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">シャッフル再生の状態を保存</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">未再生のアルバムトラックのみをシャッフル</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">アルバム再生中にシャッフルをオンにすると、現在のトラックより前に再生済みのトラックはそのままに、残りのトラックのみをシャッフルします</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">ミュート時に一時停止</string>
   <string name="morphe_music_pause_when_muted_summary">システムボリュームがミュートになると再生を一時停止し、ボリュームを上げると再開します</string>
@@ -917,6 +920,9 @@ Cookie を貼り付ける手順:
   <string name="morphe_music_lyrics_search_empty">曲名とアーティストを入力してください</string>
   <string name="morphe_music_lyrics_search_google">Google で検索</string>
   <string name="morphe_music_lyrics_search_no_providers">有効なプロバイダーのどれも、他の曲を検索できません</string>
+  <string name="morphe_music_lyrics_import_ttml">TTMLファイルをインポート</string>
+  <string name="morphe_music_lyrics_import_ttml_success">ファイルから歌詞をインポートしました</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">ファイルにTTML形式の歌詞が含まれていません</string>
   <string name="morphe_music_lyrics_saved">保存しました</string>
   <string name="morphe_music_lyrics_written_by">作詞: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">同期中の単語や音節をハイライト表示</string>

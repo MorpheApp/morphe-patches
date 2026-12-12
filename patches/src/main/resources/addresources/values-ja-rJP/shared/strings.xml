@@ -214,6 +214,7 @@ Second \"item\" text"</string>
 探索の途中で挙動が現れなくなったため、複数のフラグが関与しているか、回答のいずれかが間違っていた可能性があります"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">MicroGオプションを設定する</string>
   <string name="microg_settings_ai_hint">Googleアカウントのサインイン、GmsCore、およびバックグラウンドプッシュ通知設定を管理します</string>
   <string name="microg_settings_summary">MicroG の設定メニューを開く</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -248,6 +249,9 @@ MicroG に対するバッテリー最適化を無効にしても、バッテリ�
 • アプリが突然終了する
 • 通知が機能しない
 • バックグラウンド再生が正常に動作しない"</string>
+  <string name="morphe_gms_core_remote_auth_title">Google アプリにログイン</string>
+  <string name="morphe_gms_core_remote_auth_summary">MicroG 経由で他の Google アプリへのログインを許可します</string>
+  <string name="morphe_gms_core_remote_auth_not_available">最新の MicroG-RE への更新が必要です</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">システムの共有メニューを開く</string>
   <string name="morphe_open_system_share_sheet_summary">コンテンツを共有するときにアプリ内の共有メニューではなくシステムの共有メニューを開きます</string>

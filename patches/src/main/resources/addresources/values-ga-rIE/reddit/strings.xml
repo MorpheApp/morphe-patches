@@ -67,23 +67,23 @@ Second \"item\" text"</string>
   <string name="morphe_snap_feed_scroll_summary_on">Sleamhnaíonn gach scuabadh go barr an phoist seo chugainn nó an phoist roimhe sin. Déanann tarraingt mhall scrollú mar is gnách.</string>
   <string name="morphe_snap_feed_scroll_summary_off">Scrollaíonn sé an fotha go saor le gluaiseacht thapa</string>
   <!-- layout.feedcards.roundedPostCardsPatch -->
-  <string name="morphe_feed_cards_title">Postcards cruinn</string>
-  <string name="morphe_feed_cards_summary_on">Taispeànann postanna an fhéid as chairtí cruinne le spás thallas orthu</string>
-  <string name="morphe_feed_cards_summary_off">Taispeànann postanna an fhéid mar liosta flatta le líneanna dividing</string>
-  <string name="morphe_feed_cards_ai_hint">Athraigh postanna an fhéid go chairtí cruinne ar bith in ionad liosta flatta le líneanna dividing</string>
-  <string name="morphe_feed_cards_corner_title">Cruinneas na cúinne</string>
-  <string name="morphe_feed_cards_corner_summary">Cé chomh cruinn a bhíonn cúinneacha na cairte. Tugann 0 cairtí cearta</string>
-  <string name="morphe_feed_cards_spacing_title">Spás idir chártaí patrons</string>
-  <string name="morphe_feed_cards_spacing_summary">Spás thart ar gach cárta</string>
-  <string name="morphe_feed_cards_stacked_title">Cártaí cruaite</string>
-  <string name="morphe_feed_cards_stacked_summary_on">Ar sholáthair baile, bailíonn postálacha upcoming os cionn an bh barra íos, mar dheac cártaí le scáileanna bog</string>
-  <string name="morphe_feed_cards_stacked_summary_off">Scollann postálacha upcoming isteach mar liosta ghnáth</string>
+  <string name="morphe_feed_cards_title">Cártaí poist le coirnéil chruinnithe</string>
+  <string name="morphe_feed_cards_summary_on">Taispeántar postálacha sa bhfotha mar chártaí le coirnéil chruinnithe agus spás timpeall orthu</string>
+  <string name="morphe_feed_cards_summary_off">Taispeántar postálacha sa bhfuaim mar liosta comhréidh le línte deighilte</string>
+  <string name="morphe_feed_cards_ai_hint">Athraigh postálacha sa bhfotha ina gcártaí ar leith le coirnéil chothromaithe, in áit liosta chothrom le línte deighilte</string>
+  <string name="morphe_feed_cards_corner_title">Cruinnú coirnéal</string>
+  <string name="morphe_feed_cards_corner_summary">Cé chomh cruinn is atá coirnéil an chárta. Tugann 0 cártaí cearnacha</string>
+  <string name="morphe_feed_cards_spacing_title">Spásáil cártaí</string>
+  <string name="morphe_feed_cards_spacing_summary">Spás timpeall gach cárta</string>
+  <string name="morphe_feed_cards_stacked_title">Cártaí cruachta</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Ar fhothaí baile, carnann postálacha atá le teacht os cionn an bharra ag bun an scáileáin, ar nós paca cártaí a bhfuil scáthanna boga fúthu.</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Tagann postálacha atá le teacht isteach mar ghnáthliosta</string>
   <string name="morphe_feed_cards_stack_count_title">Cártaí sa chruach</string>
-  <string name="morphe_feed_cards_stack_count_summary">Cé mhéad postálacha upcoming a bhailíonn os cionn an bh barra íos</string>
-  <string name="morphe_feed_cards_stack_dim_amount_title">Maolú na cruaiche</string>
-  <string name="morphe_feed_cards_stack_dim_amount_summary">Cé mhéad cártaí sa chruach a nohlaíonn isteach sa chúlra. Ligann 0 é a mhúchadh</string>
-  <string name="morphe_feed_cards_stack_blur_amount_title">Doiléire cruach</string>
-  <string name="morphe_feed_cards_stack_blur_amount_summary">Cé mhéad cártaí sa chruach a bhfuil doiléire orthu. Ligann 0 é a mhúchadh</string>
+  <string name="morphe_feed_cards_stack_count_summary">Cé mhéad post atá le teacht a charnann os cionn an bharra bun</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Maolú carnach</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Laghdaítear infheictheacht na gcártaí sa chruach de réir a chéile. Má shocraítear ar 0 é, díghníomhachtófar an ghné seo.</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Doiléiriú cruachta</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Cé mhéad cárta sa chruach atá doiléir? Má shocraíonn tú ar 0 é, múchfar an ghné seo.</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Abhatáir ardchaighdeáin</string>
   <string name="morphe_high_quality_avatars_summary">Taispeánann sé abhatár úsáideoirí i réiteach iomlán</string>
@@ -103,6 +103,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Cnaipí ardchodarsnachta</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Taispeánann sé na cnaipí sa bharra nascleanúna nach bhfuil roghnaithe, chomh maith leis na cluaisíní ag an mbarr, i ndath dubh sa mhód éadrom agus i ndath bán sa mhód dorcha, in áit a bheith liath.</string>
+  <!-- layout.bottombar.navigationLabelSizePatch -->
+  <string name="morphe_navigation_label_size_title">Méid an lipéid</string>
+  <string name="morphe_navigation_label_size_summary">Méid téacs ainmneacha na gcnaipe sa bharra nascleanúna. Críochnaíonn ainmneacha nach n-oireann le \"…\"</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
   <string name="morphe_collapse_all_comments_title">Cnaipe chun gach trácht a laghdú</string>
   <string name="morphe_collapse_all_comments_summary">Taispeánann sé cnaipe in aice le líon na dtuairimí ar phostáil, a dhúnann nó a osclaíonn na tuairimí go léir</string>
@@ -275,8 +278,8 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_empty">Gan scagairí eochairfhocal</string>
   <string name="morphe_keyword_filters_invalid">Slonn rialta neamhbhailí: %s</string>
   <!-- layout.subredditfilter.subredditFiltersPatch -->
-  <string name="morphe_subreddit_filters_title">Scagairí Subreddit</string>
-  <string name="morphe_subreddit_filters_summary">Cuir postaí feed i bhfolach ó subreddits a bhfuil ainm acu a mheaitseálann rialáil expression. Seasann an meaitsealadh neamhathraithe maidir le cúis. Ní chuirtear postaí i bhfolach laistigh den subreddit féin</string>
+  <string name="morphe_subreddit_filters_title">Scagairí subreddit</string>
+  <string name="morphe_subreddit_filters_summary">Folaigh postálacha sa fhuilteach ó fho-Reddit a bhfuil ainm acu a mheaitseálann slonn rialta. Ní chuirtear cás na litreach san áireamh agus an meaitseáil á déanamh. Ní bhíonn na postálacha i bhfolach laistigh den fho-Reddit féin.</string>
   <string name="morphe_subreddit_filters_hint">Slonn rialta</string>
   <string name="morphe_subreddit_filters_empty">Gan scagairí subreddit</string>
   <string name="morphe_subreddit_filters_invalid">Slonn rialta neamhbhailí: %s</string>

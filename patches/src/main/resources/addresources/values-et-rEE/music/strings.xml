@@ -244,6 +244,9 @@ Kui peatad sujuva ülemineku muusikavideo vaatamiseks, võib video jääda musta
   <string name="morphe_music_remember_repeat_state_title">Jäta kordamisolek meelde</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Jäta segamisolek meelde</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Segi ainult mängimata albumiradad</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Segamise sisselülitamine albumi kuulamise ajal jätab alles radad, mis on juba aktualiseeritud radast enne, ning segab ainult ülejäänud</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Peata, kui heli on vaigistatud</string>
   <string name="morphe_music_pause_when_muted_summary">Peatab taespelutuse, kui süsteemi heli on vaigistatud, ja jätkab seda, kui heli tõstetakse</string>
@@ -918,6 +921,9 @@ Nõutavad küpsised: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_search_empty">Sisestage laulu pealkiri ja esitaja</string>
   <string name="morphe_music_lyrics_search_google">Otsi Google\'iga</string>
   <string name="morphe_music_lyrics_search_no_providers">Ükski lubatud teenusepakkuja ei saa otsida teisi laule</string>
+  <string name="morphe_music_lyrics_import_ttml">Importi TTML fail</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Laulutekst failist importeeritud</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Failil puuduvad TTML lauluteksided</string>
   <string name="morphe_music_lyrics_saved">Salvestatud</string>
   <string name="morphe_music_lyrics_written_by">Kirjutaja: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Tõsta esile sünkroonitud sõnad või silbid</string>
