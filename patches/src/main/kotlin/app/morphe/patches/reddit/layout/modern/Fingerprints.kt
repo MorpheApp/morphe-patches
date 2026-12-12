@@ -276,11 +276,21 @@ internal object PagerSwipeEnabledFingerprint : Fingerprint(
     parameters = listOf()
 )
 
-private const val HOME_PAGER_COMPOSE_PACKAGE = "Lcom/reddit/feedslegacy/switcher/impl/homepager/compose/"
-private const val HOME_PAGER_SCREEN_CLASS = "${HOME_PAGER_COMPOSE_PACKAGE}HomePagerScreen;"
-private const val FEED_SELECTION_SOURCE =
+private const val HOME_PAGER_COMPOSE_PACKAGE =
+    "Lcom/reddit/feedslegacy/switcher/impl/homepager/compose/"
+
+private const val HOME_PAGER_SCREEN_CLASS =
+    "${HOME_PAGER_COMPOSE_PACKAGE}HomePagerScreen;"
+
+private const val FEED_SELECTION_SOURCE_CLASS =
     $$"Lcom/reddit/feedslegacy/switcher/impl/homepager/HomePagerScreenContract$FeedSelectionSource;"
 
+/**
+ * Tab bar of the home feed tabs. The first parameter is the list of tab models,
+ * and the third parameter is the click handler of the tabs.
+ *
+ * 2026.40.0+
+ */
 internal object HomeTabBarContentFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(
@@ -289,16 +299,21 @@ internal object HomeTabBarContentFingerprint : Fingerprint(
     )
 )
 
+/**
+ * Home pager content that converts the list of tab models to the list type of the tab bar.
+ *
+ * 2026.40.0+
+ */
 internal object HomeTabListConversionFingerprint : Fingerprint(
     definingClass = HOME_PAGER_SCREEN_CLASS,
     returnType = "V",
     filters = listOf(
-        methodCall(definingClass = HOME_PAGER_SCREEN_CLASS, parameters = emptyList(), returnType = "Ljava/util/List;"),
+        methodCall(definingClass = HOME_PAGER_SCREEN_CLASS, parameters = listOf(), returnType = "Ljava/util/List;"),
         methodCall(
             opcode = Opcode.INVOKE_STATIC,
             parameters = listOf("Ljava/lang/Iterable;"),
             returnType = { HomeTabBarContentFingerprint.originalMethod.parameterTypes.first().toString() },
-            location = MatchAfterWithin(3)
+            location = MatchAfterWithin(5)
         ),
         methodCall(definingClass = FOR_YOU_FOLLOWING_VARIANT_CLASS, name = "isCenterFillLayoutEnabled")
     )
@@ -307,24 +322,24 @@ internal object HomeTabListConversionFingerprint : Fingerprint(
 internal object HomeTabModelConstructorFingerprint : Fingerprint(
     definingClass = HOME_PAGER_SCREEN_TAB_UI_MODEL_CLASS,
     name = "<init>",
-    filters = listOf(fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = HOME_PAGER_SCREEN_TAB_CLASS))
-)
-
-internal object HomeTabClickFingerprint : Fingerprint(
-    definingClass = HOME_PAGER_COMPOSE_PACKAGE,
-    name = "invoke",
-    parameters = listOf("Ljava/lang/Object;"),
-    returnType = "Ljava/lang/Object;",
     filters = listOf(
-        methodCall(definingClass = "Ljava/lang/Integer;", name = "intValue"),
-        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = HOME_PAGER_SCREEN_CLASS),
-        fieldAccess(opcode = Opcode.SGET_OBJECT, definingClass = FEED_SELECTION_SOURCE, name = "FEED_PILLS")
+        fieldAccess(opcode = Opcode.IPUT_OBJECT, definingClass = "this", type = HOME_PAGER_SCREEN_TAB_CLASS)
     )
 )
 
-internal object OpenSavedProfileFingerprint : Fingerprint(
-    definingClass = SAVED_HOME_TAB_EXTENSION_CLASS,
-    name = "openSavedProfile",
-    parameters = listOf("Landroid/app/Activity;", "Ljava/lang/String;"),
-    returnType = "V"
+/**
+ * Click handler of the home feed tabs, with the home pager screen as its first field.
+ *
+ * 2026.40.0+
+ */
+internal object HomeTabClickFingerprint : Fingerprint(
+    definingClass = HOME_PAGER_COMPOSE_PACKAGE,
+    name = "invoke",
+    returnType = "Ljava/lang/Object;",
+    parameters = listOf("Ljava/lang/Object;"),
+    filters = listOf(
+        methodCall(definingClass = "Ljava/lang/Integer;", name = "intValue"),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this", type = HOME_PAGER_SCREEN_CLASS),
+        fieldAccess(opcode = Opcode.SGET_OBJECT, definingClass = FEED_SELECTION_SOURCE_CLASS, name = "FEED_PILLS")
+    )
 )
