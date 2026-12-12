@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6323
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -54,6 +54,13 @@ import app.morphe.extension.shared.ResourceUtils;
 @SuppressWarnings("unused")
 public final class AppleMusicPlayerPatch {
 
+    private static final long HANDOFF_FADE_MS = 300;
+
+    /**
+     * Player artwork that is currently replaced.
+     */
+    private static WeakReference<ImageView> replacedArtwork = new WeakReference<>(null);
+
     /**
      * Injection point.
      *
@@ -73,13 +80,6 @@ public final class AppleMusicPlayerPatch {
             Logger.printException(() -> "setPlayerThumbnail failure", ex);
         }
     }
-
-    private static final long HANDOFF_FADE_MS = 300;
-
-    /**
-     * Player artwork that is currently replaced.
-     */
-    private static WeakReference<ImageView> replacedArtwork = new WeakReference<>(null);
 
     /**
      * @return If the player artwork must stay hidden.
@@ -243,7 +243,7 @@ public final class AppleMusicPlayerPatch {
             disableClipping();
             hideViewsBehind(view);
             if (thumbnail.getImageAlpha() != 0) thumbnail.setImageAlpha(0);
-            replacedArtwork = new WeakReference<>(thumbnail);
+            if (replacedArtwork.get() != thumbnail) replacedArtwork = new WeakReference<>(thumbnail);
             active = true;
         }
 
@@ -297,12 +297,19 @@ public final class AppleMusicPlayerPatch {
         }
 
         /**
+         * A player that is closed can be deactivated after a new player replaced its artwork.
+         */
+        private void clearReplacedArtwork() {
+            if (replacedArtwork.get() == thumbnail) replacedArtwork.clear();
+        }
+
+        /**
          * Cross fades to the player background video, which is below this artwork.
          */
         private void handOff() {
             if (!active) return;
             active = false;
-            replacedArtwork.clear();
+            clearReplacedArtwork();
 
             removeVideo();
             restoreViewsBehind();
@@ -409,7 +416,7 @@ public final class AppleMusicPlayerPatch {
                 return;
             }
             active = false;
-            replacedArtwork.clear();
+            clearReplacedArtwork();
 
             removeVideo();
             if (artworkView != null) {

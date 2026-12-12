@@ -258,7 +258,6 @@ public final class AnimatedArtworkPatch {
     /**
      * Plays a square artwork inside a container, which sets its size.
      */
-    @NonNull
     public static View attachSquareArtwork(ImageView thumbnail, ViewGroup container, File file,
                                            int width, int height) {
         AnimatedArtworkView view = AnimatedArtworkView.addInto(thumbnail, container, file, width, height);
@@ -456,7 +455,8 @@ public final class AnimatedArtworkPatch {
      */
     static void onArtworkPlaybackError(AnimatedArtworkView artworkView) {
         AnimatedArtworkView mainView = artworkViewRef.get();
-        if (artworkView != mainView && !artworkView.embedded) return;
+        // An embedded view of a previous artwork is ignored, like a previous main view.
+        if (artworkView != mainView && !(artworkView.embedded && artworkView.playsFile(artworkFile))) return;
 
         artworkView.remove();
         // The embedded view plays the same file, so the main view is replaced as well.
