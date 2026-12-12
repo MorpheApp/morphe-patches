@@ -211,7 +211,11 @@ document.addEventListener('DOMContentLoaded', () => {
     <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' requires a separate sign-in. Tap here to continue</string>
     <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Currently signed in to \'Android VR\'</string>
     <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">To use this feature, change \'Default client\' to \'Android VR\'</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">To use this feature, change \'Default client\' to \'Android VR\'</string>
+    <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Controlled by MicroG-RE
+
+To use the legacy sign-in flow, disable \'Sign in to Google apps\'"</string>
     <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Sign in to \'Android VR\'</string>
     <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Signing in to \'Android VR\' can fix playback issues for some users
 
