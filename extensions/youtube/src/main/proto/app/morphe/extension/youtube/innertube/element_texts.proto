@@ -193,7 +193,7 @@ message ElementRenderer {
 
 message BrowseEndpoint {
     string browseId = 2; // Channel id, such as "UC...".
-    string canonicalBaseUrl = 4; // Handle of the channel, such as "/@handle".
+    string canonicalBaseUrl = 4; // Handle of the channel, such as "/@handle", or "/channel/UC..." for some channels.
 }
 
 message LockupMetadata {
