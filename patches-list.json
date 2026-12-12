@@ -1,6 +1,6 @@
 {
-  "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "2.6.0-dev.10",
+  "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
+  "version": "2.6.0-dev.11",
   "patches": [
     {
       "name": "A-B loop",
@@ -400,7 +400,7 @@
     },
     {
       "name": "Android Auto parked app mode",
-      "description": "Declares YouTube a parked video app, so Android Auto (early access only) and DriveDeck (available now) list it on the car screen by themselves. Android Auto still needs Unknown sources in its developer settings for a patched app.",
+      "description": "Declares YouTube a parked video app, so Android Auto and DriveDeck list it on the car screen by themselves. Android Auto still needs Unknown sources in its developer settings for a patched app.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -468,7 +468,17 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "declareAsGame",
+          "title": "Declare as a game",
+          "description": "Declares YouTube a game instead of a video app. Use this if Android Auto does not list YouTube in your car, because more cars list parked games than parked video apps. YouTube still opens only while parked. Your phone may also treat YouTube as a game, such as in its game booster.",
+          "required": false,
+          "type": "kotlin.Boolean",
+          "default": false,
+          "values": null
+        }
+      ]
     },
     {
       "name": "Android Auto third-party apps",
@@ -11221,7 +11231,7 @@
     },
     {
       "name": "Home feed tabs",
-      "description": "Adds options to show the For You, Following and Popular tabs on the home feed, and to switch them by swiping or only by tapping. This patch works with Reddit 2026.43.0 and newer.",
+      "description": "Adds options to show the For You, Following and Popular tabs on the home feed, and to switch them by swiping or only by tapping. This patch works with Reddit 2026.40.0 and newer.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -12421,6 +12431,70 @@
           "values": null
         }
       ]
+    },
+    {
+      "name": "Navigation label size",
+      "description": "Adds an option to change the text size of the navigation bar button names.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.reddit.frontpage",
+          "name": "Reddit",
+          "description": null,
+          "apkFileType": "APKM",
+          "appIconColor": "#FF4500",
+          "signatures": [
+            "970b91143813b4c9d5f3634f672c9fcaa5621b4efaaedafd6c235cbbb869736f"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2026.50.0",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "2026.49.0",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "2026.48.2",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "2026.40.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "2026.24.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "2026.10.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
     },
     {
       "name": "Network proxy",
@@ -14862,7 +14936,7 @@
     },
     {
       "name": "Post quick buttons",
-      "description": "Adds options to choose the two buttons on the right of the bar below posts (Repost, Share, Download, Copy link, Copy text, Award, Save, Follow post or Hide), or to hide them. This patch works with Reddit 2026.45.0 and newer.",
+      "description": "Adds options to choose the two buttons on the right of the bar below posts (Repost, Share, Download, Copy link, Copy text, Award, Save, Follow post or Hide), or to hide them. This patch works with Reddit 2026.40.0 and newer.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -14990,7 +15064,7 @@
     },
     {
       "name": "Private browsing mode",
-      "description": "Adds an option to choose whether private browsing uses Anonymous Browsing or Incognito. This patch works with Reddit 2026.43.0 to 2026.47.0.",
+      "description": "Adds an option to choose whether private browsing uses Anonymous Browsing or Incognito. This patch works with Reddit 2026.40.0 to 2026.47.0.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -16300,7 +16374,7 @@
     },
     {
       "name": "Rounded post cards",
-      "description": "Adds an option to show feed posts as rounded cards with space between them, optionally stacked as a deck on home feeds. This patch works with Reddit 2026.45.0 and newer.",
+      "description": "Adds an option to show feed posts as rounded cards with space between them, optionally stacked as a deck on home feeds. This patch works with Reddit 2026.40.0 and newer.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -16752,7 +16826,7 @@
     },
     {
       "name": "See-through status bar",
-      "description": "Adds an option to let the home feed scroll up under the status bar, with an optional fade. This patch works with Reddit 2026.43.0 and newer.",
+      "description": "Adds an option to let the home feed scroll up under the status bar, with an optional fade. This patch works with Reddit 2026.40.0 and newer.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -17757,6 +17831,64 @@
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": 28,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Shuffle only unplayed album tracks",
+      "description": "Adds an option to shuffle only the album tracks that have not played yet when shuffle is turned on during an album.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.apps.youtube.music",
+          "name": "YouTube Music",
+          "description": null,
+          "apkFileType": "APK_REQUIRED",
+          "appIconColor": "#FF0000",
+          "signatures": [
+            "6a2f65ec694a6a632acdcb5080912a565f903d4b8d83f0eb8e44fbdf2660d8e1",
+            "a2a1ad7ba7f41dfca4514e2afeb90691719af6d0fdbed4b09bbf0ed897701ceb"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "9.49.53",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": "9.47.53",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": "9.44.56",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "9.35.54",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            },
+            {
+              "version": "9.15.51",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
               "description": null
             }
           ]
@@ -19892,7 +20024,7 @@
     },
     {
       "name": "Video picture-in-picture",
-      "description": "Adds options to continue a playing full screen video in a small window or in the background when you leave the app. This patch works with Reddit 2026.45.0 and newer.",
+      "description": "Adds options to continue a playing full screen video in a small window or in the background when you leave the app. This patch works with Reddit 2026.40.0 and newer.",
       "default": true,
       "category": null,
       "compatiblePackages": [
