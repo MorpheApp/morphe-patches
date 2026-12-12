@@ -459,8 +459,16 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_REPEAT_BUTTON = new BooleanSetting("morphe_music_hide_repeat_button", FALSE, true);
     public static final BooleanSetting HIDE_SHUFFLE_BUTTON = new BooleanSetting("morphe_music_hide_shuffle_button", FALSE, true);
     public static final BooleanSetting NO_AUTOMATIC_MIX = new BooleanSetting("morphe_music_no_automatic_mix", FALSE);
-    public static final IntegerSetting PLAYBACK_SPEED = new IntegerSetting("morphe_music_playback_speed", 100);
-    public static final BooleanSetting PLAYBACK_SPEED_CHANGE_PITCH = new BooleanSetting("morphe_music_playback_speed_change_pitch", FALSE);
+    public static final float MIN_PLAYBACK_FACTOR = 0.25f;
+    public static final float MAX_PLAYBACK_FACTOR = 3.0f;
+    private static final IntegerSetting DEPRECATED_PLAYBACK_SPEED = new IntegerSetting("morphe_music_playback_speed", 100);
+    public static final BooleanSetting PLAYBACK_SPEED_ENABLED = new BooleanSetting("morphe_music_playback_speed_enabled", TRUE, true);
+    // Snapshot before the settings screen can change the restart-required switch.
+    public static final boolean PLAYBACK_SPEED_ACTIVE = PLAYBACK_SPEED_ENABLED.get();
+    public static final FloatSetting PLAYBACK_SPEED = new PlaybackFactorSetting("morphe_music_playback_speed_factor", parent(PLAYBACK_SPEED_ENABLED));
+    public static final BooleanSetting PLAYBACK_SPEED_CHANGE_PITCH = new BooleanSetting("morphe_music_playback_speed_change_pitch", FALSE, parent(PLAYBACK_SPEED_ENABLED));
+    public static final FloatSetting PLAYBACK_PITCH = new PlaybackFactorSetting("morphe_music_playback_pitch_factor",
+            parentsAll(parent(PLAYBACK_SPEED_ENABLED), parentNot(PLAYBACK_SPEED_CHANGE_PITCH)));
     public static final EnumSetting<TapAction> PLAYLIST_TRACK_TAP_ACTION = new EnumSetting<>("morphe_music_playlist_track_tap_action", TapAction.DEFAULT);
     public static final BooleanSetting QUEUE_LIKE_FILTER = new BooleanSetting("morphe_music_queue_like_filter", FALSE);
     public static final IntegerSetting QUEUE_LIKE_FILTER_MINIMUM_LIKES = new IntegerSetting("morphe_music_queue_like_filter_minimum_likes", 1000, parent(QUEUE_LIKE_FILTER));
@@ -688,6 +696,7 @@ public class Settings extends SharedYouTubeSettings {
         migrateLyricsAlignment();
         migrateLyricsCopyButtonMode();
         migrateWordAnimation();
+        migratePlaybackSpeed();
     }
 
     static {
@@ -749,11 +758,42 @@ public class Settings extends SharedYouTubeSettings {
                 -2000, 2000, 100, "ms"));
         SeekBarPreference.register(new SeekBarConfig(ARTWORK_BACKGROUND_BRIGHTNESS,
                 5, 100, 5, "%"));
-        SeekBarPreference.register(new SeekBarConfig(PLAYBACK_SPEED,
-                25, 300, 5, "%"));
 
         // Must run before any code reads a SegmentCategory setting.
         MusicSponsorBlockConfig.install();
+    }
+
+    private static void migratePlaybackSpeed() {
+        if (DEPRECATED_PLAYBACK_SPEED.isSetToDefault()) return;
+
+        if (PLAYBACK_SPEED.isSetToDefault()) {
+            float speed = DEPRECATED_PLAYBACK_SPEED.get() / 100f;
+            PLAYBACK_SPEED.save(Math.max(MIN_PLAYBACK_FACTOR, Math.min(MAX_PLAYBACK_FACTOR, speed)));
+        }
+        DEPRECATED_PLAYBACK_SPEED.resetToDefault();
+    }
+
+    public static float parsePlaybackFactor(String input) {
+        String factor = input.trim().replace(',', '.');
+        if (factor.endsWith("x") || factor.endsWith("X") || factor.endsWith("×")) {
+            factor = factor.substring(0, factor.length() - 1).trim();
+        }
+        float parsed = Float.parseFloat(factor);
+        if (!(parsed >= MIN_PLAYBACK_FACTOR && parsed <= MAX_PLAYBACK_FACTOR)) {
+            throw new IllegalArgumentException("Playback factor outside the supported range");
+        }
+        return parsed;
+    }
+
+    private static final class PlaybackFactorSetting extends FloatSetting {
+        PlaybackFactorSetting(String key, Availability availability) {
+            super(key, 1f, availability);
+        }
+
+        @Override
+        protected void setValueFromString(String input) {
+            value = parsePlaybackFactor(input);
+        }
     }
 
     /**

@@ -537,7 +537,7 @@ val videoInformationPatch = patch(
     }
 }
 
-internal fun addExoPlayerHooks(extensionClass: String) {
+internal fun addExoPlayerHooks(extensionClass: String, usePlayerParameters: Boolean = false) {
     val playbackParametersType = PlaybackParametersToStringFingerprint.classDef.type
 
     // The PlaybackParameters primary constructor with 2 arguments (speed, pitch).
@@ -559,8 +559,23 @@ internal fun addExoPlayerHooks(extensionClass: String) {
 
     // Every speed the app sets passes through here, including when a new track loads.
     // Need to construct new PlaybackParameters instance as it has final fields.
-    setPlaybackParametersMethod.addInstructions(
-        0,
+    val overrideInstructions = if (usePlayerParameters) {
+        """
+            iget v0, p1, $playbackParametersSpeedField
+            iget v1, p1, $playbackParametersPitchField
+            invoke-static { p0, v0, v1 }, $extensionClass->overridePlaybackParameters(${EXTENSION_EXOPLAYER_INTERFACE}FF)[F
+            move-result-object v1
+            if-eqz v1, :native_parameters
+            const/4 v0, 0x0
+            aget v0, v1, v0
+            const/4 p1, 0x1
+            aget v1, v1, p1
+            new-instance p1, $playbackParametersType
+            invoke-direct { p1, v0, v1 }, $playbackParametersConstructorReference
+            :native_parameters
+            nop
+        """
+    } else {
         """
             iget v0, p1, $playbackParametersSpeedField
             iget v1, p1, $playbackParametersPitchField
@@ -571,7 +586,8 @@ internal fun addExoPlayerHooks(extensionClass: String) {
             new-instance p1, $playbackParametersType
             invoke-direct { p1, v0, v1 }, $playbackParametersConstructorReference
         """
-    )
+    }
+    setPlaybackParametersMethod.addInstructions(0, overrideInstructions)
 
     // Capture each ExoPlayerImpl instance at its constructor.
     // More than one instance can be active at the same time, such as when crossfading.

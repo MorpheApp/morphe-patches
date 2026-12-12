@@ -15,12 +15,27 @@ message MenuRenderer {
 message MenuItem {
     optional MenuServiceItemRenderer menuServiceItemRenderer = 66441108;
     optional MenuNavigationItemRenderer menuNavigationItemRenderer = 66441155;
+    optional ToggleMenuServiceItemRenderer toggleMenuServiceItemRenderer = 78861357;
+    optional MenuServiceItemRenderer conditionalServiceItemRenderer = 77258115;
+    optional MenuNavigationItemRenderer conditionalNavigationItemRenderer = 77262503;
+    // The menu binds this serialized Element as a separate Litho row.
+    optional bytes lithoMenuItemRenderer = 153515154;
+    optional MenuActionRowRenderer actionRowRenderer = 253602307;
+    optional MenuStatefulRowRenderer statefulRowRenderer = 230637129;
 }
 
 // Also the items that the app adds to the player menu, such as Quality.
 message MenuServiceItemRenderer {
     optional MenuIcon icon = 2;
     optional MenuCommand serviceEndpoint = 3;
+}
+
+// The player can swap the icon and command of an offline item as its state changes.
+message ToggleMenuServiceItemRenderer {
+    optional MenuIcon defaultIcon = 2;
+    optional MenuCommand defaultServiceEndpoint = 3;
+    optional MenuIcon toggledIcon = 5;
+    optional MenuCommand toggledServiceEndpoint = 6;
 }
 
 message MenuNavigationItemRenderer {
@@ -44,6 +59,8 @@ message MenuNavigationItemRenderer {
     optional int32 morpheVideoQualityResolution = 536870906;
     // Not a field of the app. Marks the Smart downloads pin item added by Morphe, with the video it pins.
     optional string morpheSmartDownloadsPinVideoId = 536870905;
+    // Marks the local playback speed and pitch item.
+    optional bool morphePlaybackSpeed = 536870904;
 }
 
 message MenuText {
@@ -58,11 +75,36 @@ message MenuIcon {
     optional int32 iconType = 1;
 }
 
+// Icon/action fields read by the native row binder, including its stateful variant.
+message MenuActionRowRenderer {
+    optional MenuIcon icon = 2;
+    optional MenuCommand command = 4;
+}
+
+message MenuStatefulRowRenderer {
+    optional MenuIcon toggledIcon = 5;
+    optional MenuIcon defaultIcon = 6;
+    optional MenuCommand command = 13;
+}
+
 message MenuCommand {
     optional MenuOfflineVideoEndpoint offlineVideoEndpoint = 73080600;
     optional MenuOfflinePlaylistEndpoint offlinePlaylistEndpoint = 73082583;
+    optional bytes offlineUpsellEndpoint = 133724106;
+    optional bytes offlineDownloadAction = 382320942;
+    optional MenuElementCommand elementCommand = 204158123;
     // Play next and Add to queue.
     optional MenuQueueAddEndpoint queueAddEndpoint = 163162354;
+}
+
+message MenuElementCommand {
+    optional MenuCommand innertubeCommand = 169495254;
+    optional MenuElementCommandList commandSequence = 170382656;
+    optional MenuElementCommandList commandBatch = 170382688;
+}
+
+message MenuElementCommandList {
+    repeated MenuElementCommand commands = 1;
 }
 
 message MenuOfflineVideoEndpoint {
