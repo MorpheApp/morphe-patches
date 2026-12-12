@@ -16,9 +16,12 @@ import android.content.SharedPreferences;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
+import android.graphics.Typeface;
+import android.graphics.drawable.InsetDrawable;
 import android.os.Bundle;
 import android.preference.Preference;
 import android.util.AttributeSet;
+import android.util.DisplayMetrics;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.HapticFeedbackConstants;
@@ -44,9 +47,11 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BooleanSetting;
+import app.morphe.extension.shared.settings.IntegerSetting;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.StringSetting;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
+import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
@@ -54,6 +59,7 @@ import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.videoplayer.PlayerButton;
 import app.morphe.extension.youtube.videoplayer.PlayerButtonsLayout;
 import app.morphe.extension.youtube.videoplayer.PlayerIcons;
+import app.morphe.extension.youtube.videoplayer.PlayerOverlayButton;
 
 /**
  * Moves the player buttons by dragging them in a small picture of the player.
@@ -156,6 +162,8 @@ public final class PlayerButtonsLayoutPreference extends Preference {
 
     @SuppressLint("ViewConstructor")
     private static final class PlayerView extends FrameLayout {
+        // Not black, so the dark circles of the bottom buttons can be seen.
+        private static final int BACKGROUND_COLOR = 0xFF3D3D3D;
         private static final int BORDER_ALPHA = 0x33;
         private static final int HINT_COLOR = 0xB3FFFFFF;
         private static final int DROP_ROW_COLOR = 0x22FFFFFF;
@@ -163,19 +171,25 @@ public final class PlayerButtonsLayoutPreference extends Preference {
         private static final int SEEKBAR_PLAYED_COLOR = 0xFFFF0033;
         private static final float SEEKBAR_PLAYED_FRACTION = 0.3f;
 
-        private static final float APP_BUTTON_ALPHA = 0.4f;
+        private static final int APP_BUTTON_ICON_ALPHA = 0x66;
         private static final float DRAG_SCALE = 1.3f;
         private static final int ANIMATION_DURATION = 150;
 
         private static final int BUTTON_SIZE = Dim.dp40;
         private static final int ICON_PADDING = Dim.dp(9);
+        private static final int CIRCLE_INSET = Dim.dp4;
         private static final int ROW_MARGIN = Dim.dp4;
+        private static final int PLAYER_FULLSCREEN_BUTTON_WIDTH = Dim.dp(60);
         private static final int SEEKBAR_BOTTOM_MARGIN = Dim.dp8;
+        private static final String TIME_TEXT = "0:00 / 10:35";
+        private static final int TIME_HEIGHT = Dim.dp(22);
+        private static final int TIME_PADDING = Dim.dp8;
 
         private final StringSetting setting = Settings.PLAYER_BUTTONS_LAYOUT;
         private PlayerButtonsLayout layout = PlayerButtonsLayout.parse(setting.get());
         private final Map<PlayerButton, View> buttonViews = new EnumMap<>(PlayerButton.class);
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private final Paint timePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
 
         private final Map<AppButton, View> appButtonViews = new EnumMap<>(AppButton.class);
         private final TextView hintView;
@@ -211,9 +225,14 @@ public final class PlayerButtonsLayoutPreference extends Preference {
             //noinspection WrongConstant
             setLayoutDirection(View.LAYOUT_DIRECTION_LTR);
 
+            // Also the custom font of the Custom font patch, which a paint without a typeface does not use.
+            timePaint.setTypeface(Typeface.DEFAULT);
+            timePaint.setTextSize(Dim.dp(12));
+            timePaint.setColor(Utils.withAlpha(Color.WHITE, APP_BUTTON_ICON_ALPHA));
+
             for (AppButton button : AppButton.values()) {
-                View view = createIconView(button.getIconId());
-                view.setAlpha(APP_BUTTON_ALPHA);
+                ImageView view = createIconView(button.getIconId());
+                view.setImageAlpha(APP_BUTTON_ICON_ALPHA);
                 view.setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
                 appButtonViews.put(button, view);
                 addView(view, new LayoutParams(BUTTON_SIZE, BUTTON_SIZE));
@@ -287,6 +306,7 @@ public final class PlayerButtonsLayoutPreference extends Preference {
             hintView.setText(shown.isEmpty() ? str("morphe_player_buttons_layout_empty") : hint);
             resetButton.setVisibility(setting.isSetToDefault() ? GONE : VISIBLE);
             if (getWidth() != 0) placeButtons(true);
+            invalidate();
         }
 
         private void reset() {
@@ -306,10 +326,10 @@ public final class PlayerButtonsLayoutPreference extends Preference {
             }
         }
 
-        private View createIconView(int iconId) {
+        private ImageView createIconView(int iconId) {
             ImageView view = new ImageView(getContext());
             view.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            view.setPadding(ICON_PADDING, ICON_PADDING, ICON_PADDING, ICON_PADDING);
+            addCircle(view, ICON_PADDING);
             view.setImageResource(iconId);
             view.setColorFilter(Color.WHITE);
             return view;
@@ -325,6 +345,7 @@ public final class PlayerButtonsLayoutPreference extends Preference {
                 text.setTextSize(TypedValue.COMPLEX_UNIT_PX, Dim.dp(13));
                 text.setGravity(Gravity.CENTER);
                 text.setSingleLine(true);
+                addCircle(text, 0);
                 text.setText(switch (button) {
                     case PLAYBACK_SPEED -> "1.0";
                     case VIDEO_QUALITY -> "HD";
@@ -367,32 +388,81 @@ public final class PlayerButtonsLayoutPreference extends Preference {
         }
 
         /**
-         * @return Right edge of the movable buttons of the row.
+         * @return Right edge of the slots of the movable buttons of the row.
          */
-        private float rowEnd(boolean isTop) {
-            int appButtons = 0;
+        private float rowEnd(boolean isTop, int buttonCount) {
             if (isTop) {
+                int appButtons = 0;
                 for (AppButton button : AppButton.TOP_END) {
                     if (button.isShown()) appButtons++;
                 }
-            } else if (AppButton.FULLSCREEN.isShown()) {
-                appButtons++;
+                return getWidth() - ROW_MARGIN - BUTTON_SIZE * appButtons;
             }
-            return getWidth() - ROW_MARGIN - BUTTON_SIZE * appButtons;
+
+            // Without the fullscreen button the first button is in its place.
+            return fullscreenCenterX()
+                    + slotWidth(false, buttonCount) * (AppButton.FULLSCREEN.isShown() ? -0.5f : 0.5f);
         }
 
+        /**
+         * Many buttons are placed closer together but keep their size, the same as in the player.
+         */
         private float slotWidth(boolean isTop, int buttonCount) {
-            final float start = ROW_MARGIN + (isTop && AppButton.COLLAPSE.isShown() ? BUTTON_SIZE : 0);
-            final float available = rowEnd(isTop) - start;
-            return Math.min(BUTTON_SIZE, available / Math.max(1, buttonCount));
+            if (isTop) {
+                final float start = ROW_MARGIN + (AppButton.COLLAPSE.isShown() ? BUTTON_SIZE : 0);
+                return Math.min(BUTTON_SIZE, (rowEnd(true, buttonCount) - start) / Math.max(1, buttonCount));
+            }
+
+            final int extraButtons = AppButton.FULLSCREEN.isShown() ? buttonCount : buttonCount - 1;
+            final float playerSlotWidth = fullscreenWidth()
+                    * PlayerOverlayButton.getButtonWidthPercentage(extraButtons, false);
+            // The player also places too many buttons closer together to keep them on the screen.
+            final float available = fullscreenCenterX() - ROW_MARGIN - BUTTON_SIZE / 2f;
+            return Math.min(playerSlotWidth, available / Math.max(1, extraButtons));
+        }
+
+        /**
+         * @return Width of the fullscreen button, which the player places the bottom buttons by,
+         *         in the scale of this picture. The picture is the player in portrait, where space is tight.
+         */
+        private float fullscreenWidth() {
+            DisplayMetrics metrics = getResources().getDisplayMetrics();
+            return PLAYER_FULLSCREEN_BUTTON_WIDTH * getWidth()
+                    / (float) Math.min(metrics.widthPixels, metrics.heightPixels);
+        }
+
+        private float fullscreenCenterX() {
+            return getWidth() - fullscreenWidth() / 2;
+        }
+
+        private static int getButtonBackgroundColor() {
+            // The player keeps the circles of the bottom buttons if the other backgrounds are hidden,
+            // and only does not change their opacity then.
+            IntegerSetting opacity = Settings.PLAYER_CONTROL_BUTTONS_BACKGROUND_OPACITY;
+            final int percentage = Settings.HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND.get()
+                    ? opacity.defaultValue
+                    : SeekBarPreference.clampToRange(opacity);
+            return Utils.withAlpha(Color.BLACK, percentage * 255 / 100);
+        }
+
+        private static void addCircle(View view, int padding) {
+            view.setBackground(new InsetDrawable(CustomDialog.createCircleBackground(Color.WHITE), CIRCLE_INSET));
+            // The inset of the background replaces the padding of the view.
+            view.setPadding(padding, padding, padding, padding);
+        }
+
+        /**
+         * Only the bottom buttons have a circle behind them, and a button gets or loses it when it is moved.
+         */
+        private static void updateCircle(View view, boolean isTop) {
+            view.getBackground().setTint(isTop ? Color.TRANSPARENT : getButtonBackgroundColor());
         }
 
         private void placeAppButtons(boolean animate) {
-            final float end = getWidth() - ROW_MARGIN - BUTTON_SIZE / 2f;
             placeAppButton(AppButton.COLLAPSE, ROW_MARGIN + BUTTON_SIZE / 2f, true, animate);
-            placeAppButton(AppButton.FULLSCREEN, end, false, animate);
+            placeAppButton(AppButton.FULLSCREEN, fullscreenCenterX(), false, animate);
 
-            float centerX = end;
+            float centerX = getWidth() - ROW_MARGIN - BUTTON_SIZE / 2f;
             for (AppButton button : AppButton.TOP_END) {
                 placeAppButton(button, centerX, true, animate);
                 if (button.isShown()) centerX -= BUTTON_SIZE;
@@ -403,6 +473,7 @@ public final class PlayerButtonsLayoutPreference extends Preference {
             View view = Objects.requireNonNull(appButtonViews.get(button));
             final boolean wasShown = view.getVisibility() == VISIBLE;
             view.setVisibility(button.isShown() ? VISIBLE : GONE);
+            updateCircle(view, isTop);
             placeView(view, centerX, rowCenterY(isTop), 1, animate && wasShown);
         }
 
@@ -412,15 +483,16 @@ public final class PlayerButtonsLayoutPreference extends Preference {
             for (boolean isTop : new boolean[]{true, false}) {
                 List<PlayerButton> buttons = layout.getShownButtons(isTop);
                 final float slotWidth = slotWidth(isTop, buttons.size());
-                final float start = rowEnd(isTop) - slotWidth * buttons.size();
+                final float start = rowEnd(isTop, buttons.size()) - slotWidth * buttons.size();
 
                 for (int i = 0; i < buttons.size(); i++) {
                     PlayerButton button = buttons.get(i);
-                    if (button == dragged) continue;
                     View view = getButtonView(button);
+                    updateCircle(view, isTop);
+                    if (button == dragged) continue;
                     // A button that was just turned on appears in its place, and the others make room for it.
-                    placeView(view, start + slotWidth * (i + 0.5f), rowCenterY(isTop),
-                            slotWidth / BUTTON_SIZE, animate && view.isLaidOut());
+                    placeView(view, start + slotWidth * (i + 0.5f), rowCenterY(isTop), 1,
+                            animate && view.isLaidOut());
                 }
             }
         }
@@ -444,10 +516,10 @@ public final class PlayerButtonsLayoutPreference extends Preference {
         protected void onDraw(@NonNull Canvas canvas) {
             final float radius = Dim.dp12;
             paint.setStyle(Paint.Style.FILL);
-            paint.setColor(Color.BLACK);
+            paint.setColor(BACKGROUND_COLOR);
             canvas.drawRoundRect(0, 0, getWidth(), getHeight(), radius, radius, paint);
 
-            // The settings can have a black background too.
+            // The settings can have a background of a similar color.
             final float borderInset = Dim.dp1 / 2f;
             paint.setStyle(Paint.Style.STROKE);
             paint.setStrokeWidth(Dim.dp1);
@@ -464,6 +536,8 @@ public final class PlayerButtonsLayoutPreference extends Preference {
                         centerY + halfHeight, radius, radius, paint);
             }
 
+            drawTime(canvas);
+
             final float seekbarStart = Dim.dp12;
             final float seekbarEnd = getWidth() - Dim.dp12;
             final float seekbarY = getHeight() - SEEKBAR_BOTTOM_MARGIN;
@@ -473,6 +547,25 @@ public final class PlayerButtonsLayoutPreference extends Preference {
             paint.setColor(SEEKBAR_PLAYED_COLOR);
             canvas.drawLine(seekbarStart, seekbarY,
                     seekbarStart + (seekbarEnd - seekbarStart) * SEEKBAR_PLAYED_FRACTION, seekbarY, paint);
+        }
+
+        /**
+         * The bottom buttons cover the time if there are too many of them, the same as in the player.
+         */
+        private void drawTime(Canvas canvas) {
+            final float left = ROW_MARGIN;
+            final float centerY = rowCenterY(false);
+
+            if (!Settings.HIDE_PLAYER_CONTROL_BUTTONS_BACKGROUND.get()) {
+                final float right = left + timePaint.measureText(TIME_TEXT) + 2 * TIME_PADDING;
+                final float halfHeight = TIME_HEIGHT / 2f;
+                paint.setColor(getButtonBackgroundColor());
+                canvas.drawRoundRect(left, centerY - halfHeight, right, centerY + halfHeight,
+                        halfHeight, halfHeight, paint);
+            }
+
+            final float baseline = centerY - (timePaint.ascent() + timePaint.descent()) / 2;
+            canvas.drawText(TIME_TEXT, left + TIME_PADDING, baseline, timePaint);
         }
 
         @Override
@@ -512,7 +605,6 @@ public final class PlayerButtonsLayoutPreference extends Preference {
                         save(layout.serialize());
                     }
                     refresh();
-                    invalidate();
                 }
                 default -> {
                     return false;
@@ -540,7 +632,7 @@ public final class PlayerButtonsLayoutPreference extends Preference {
         }
 
         /**
-         * @return The button under the finger. Narrow buttons overlap, so it is the nearest one.
+         * @return The button under the finger. Buttons placed close together overlap, so it is the nearest one.
          */
         @Nullable
         private PlayerButton findButton(float x, float y) {
@@ -568,7 +660,7 @@ public final class PlayerButtonsLayoutPreference extends Preference {
 
             final int count = others.size() + 1;
             final float slotWidth = slotWidth(toTop, count);
-            final int slot = (int) Math.floor((x - (rowEnd(toTop) - slotWidth * count)) / slotWidth);
+            final int slot = (int) Math.floor((x - (rowEnd(toTop, count) - slotWidth * count)) / slotWidth);
             final int index = Utils.clamp(slot, 0, others.size());
             if (sameRow && index == oldIndex) return;
 

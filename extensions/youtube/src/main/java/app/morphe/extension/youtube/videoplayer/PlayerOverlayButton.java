@@ -430,16 +430,33 @@ public class PlayerOverlayButton {
     }
 
     /**
-     * Returns the button width percentage based on the number of extra button slots needed,
-     * so buttons don't overlap the video time bar.
+     * @param fullscreenButton Button the extra buttons are placed to the left of.
+     * @return Distance between two bottom buttons, as a fraction of the width of the fullscreen button.
+     *         Small enough to keep all buttons on the screen.
      */
-    private static float getButtonWidthPercentage(int extraButtons, View view) {
+    private static float getButtonWidthPercentage(int extraButtons, View fullscreenButton) {
+        final float percentage = getButtonWidthPercentage(extraButtons,
+                fullscreenButton.getResources().getConfiguration().orientation
+                        == Configuration.ORIENTATION_LANDSCAPE);
+
+        final int width = fullscreenButton.getWidth();
+        // The button is wider than what is visible of it, so the space beside it can leave the screen.
+        final float available = fullscreenButton.getX() + (width - BUTTON_SIZE) / 2f;
+        // Not laid out yet, or too small for any button.
+        if (extraButtons <= 0 || width == 0 || available <= 0) return percentage;
+
+        return Math.min(percentage, available / (extraButtons * width));
+    }
+
+    /**
+     * @return Distance between two bottom buttons, as a fraction of the width of the fullscreen button,
+     *         so they stay clear of the video time if possible.
+     */
+    public static float getButtonWidthPercentage(int extraButtons, boolean landscape) {
         if (extraButtons <= 1) return 1.0f;
 
         // Landscape has far more horizontal room than portrait, so buttons don't need to
         // pack as tightly to stay clear of the time bar even as more of them are added.
-        boolean landscape = view.getResources().getConfiguration().orientation
-                == Configuration.ORIENTATION_LANDSCAPE;
         float minPercentage = landscape ? 0.80f : 0.60f;
 
         // Keep spacing progression to avoid overlapping the time bar.
