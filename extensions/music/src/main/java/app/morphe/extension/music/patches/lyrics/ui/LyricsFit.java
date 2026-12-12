@@ -24,9 +24,8 @@ final class LyricsFit {
     private static final int FIT_MAX_STEPS = 10;
     private static final float FIT_LETTER_SPACING_STEP_EM = 0.005f;
     private static final float FIT_MIN_LETTER_SPACING_EM = -0.05f;
-    private static final float FIT_WIDTH_AXIS_STEP = 1.5f;
-    private static final float FIT_MIN_WIDTH_AXIS = 85f;
-    private static Boolean widthAxisSupport;
+    private static final float FIT_SCALE_X_STEP = 0.015f;
+    private static final float FIT_MIN_SCALE_X = 0.85f;
 
     private static boolean hasOrphanTail(Layout layout, CharSequence text) {
         final int length = text.length();
@@ -75,11 +74,11 @@ final class LyricsFit {
     }
 
     private static Layout buildCandidateLayout(TextView view, int sizePx, int width,
-                                               CharSequence text, float letterSpacingEm, @Nullable String fontVariation) {
+                                               CharSequence text, float letterSpacingEm, float scaleX) {
         final TextPaint paint = new TextPaint(view.getPaint());
         paint.setTextSize(sizePx);
         paint.setLetterSpacing(letterSpacingEm);
-        paint.setFontVariationSettings(fontVariation);
+        paint.setTextScaleX(scaleX);
         final Layout current = view.getLayout();
         final Layout.Alignment alignment = current != null
                 ? current.getAlignment() : Layout.Alignment.ALIGN_NORMAL;
@@ -92,137 +91,81 @@ final class LyricsFit {
     }
 
     public static void invalidateFontCache() {
-        widthAxisSupport = null;
-    }
-
-    private static boolean widthAxisSupported(TextPaint paint) {
-        if (!LyricsFontManager.activeFontSupportsWidthAxis()) {
-            return false;
-        }
-        if (widthAxisSupport == null) {
-            final TextPaint probe = new TextPaint(paint);
-            probe.setTextSize(100f);
-            final String[] sample = {"WAVEWIDTH", "MOMENT", "LONGERSONGTEXT"};
-            float before = 0f;
-            for (String part : sample) {
-                before += probe.measureText(part);
-            }
-            probe.setFontVariationSettings("'wdth' 85");
-            float after = 0f;
-            for (String part : sample) {
-                after += probe.measureText(part);
-            }
-            widthAxisSupport = after < before - 0.5f;
-        }
-        return widthAxisSupport;
     }
 
     @Nullable
     private static CompressionFit findCompression(TextView view, int sizePx, int width,
                                                   CharSequence text) {
-        if (!widthAxisSupported(view.getPaint())) {
-            return null;
-        }
         for (int i = 1; i <= FIT_MAX_STEPS; i++) {
-            final float spacing = Math.max(FIT_MIN_LETTER_SPACING_EM,
-                    -i * FIT_LETTER_SPACING_STEP_EM);
-            final String variation = "'wdth' "
-                    + Math.max(FIT_MIN_WIDTH_AXIS, 100f - i * FIT_WIDTH_AXIS_STEP);
+            final float spacing = letterSpacingForStep(i);
+            final float scaleX = scaleXForStep(i);
             if (!hasOrphanTail(buildCandidateLayout(view, sizePx, width, text, spacing,
-                    variation), text)) {
-                return new CompressionFit(spacing, variation);
+                    scaleX), text)) {
+                return new CompressionFit(spacing, scaleX);
             }
         }
         return null;
+    }
+
+    static float letterSpacingForStep(int step) {
+        return Math.max(FIT_MIN_LETTER_SPACING_EM, -step * FIT_LETTER_SPACING_STEP_EM);
+    }
+
+    static float scaleXForStep(int step) {
+        return Math.max(FIT_MIN_SCALE_X, 1f - step * FIT_SCALE_X_STEP);
     }
 
     static boolean applyOrphanFit(TextView view, int width, CharSequence text,
                                   FittedState state) {
         if (width <= 0) return false;  // never fit on a transient zero/negative width
         final int sizePx = (int) view.getTextSize();
+        final float currentScaleX = view.getPaint().getTextScaleX();
         if (width == state.width && sizePx == state.textSizePx
                 && view.getLetterSpacing() == state.letterSpacingEm
-                && Objects.equals(view.getFontVariationSettings(), state.fontVariation)) {
+                && currentScaleX == state.textScaleX) {
             return false;
         }
         Layout base = view.getLayout();
         if (base == null) {
             return false;
         }
-        final String currentVariation = view.getFontVariationSettings();
-        final String weightVariation = extractWeightVariation(currentVariation);
-        if (view.getLetterSpacing() != 0f || currentVariation != null) {
-            base = buildCandidateLayout(view, sizePx, width, text, 0f, null);
+        if (view.getLetterSpacing() != 0f || currentScaleX != 1f) {
+            base = buildCandidateLayout(view, sizePx, width, text, 0f, 1f);
         }
         float spacing = 0f;
-        String variation = weightVariation;
+        float scaleX = 1f;
         if (hasOrphanTail(base, text)) {
             final CompressionFit fit = findCompression(view, sizePx, width, text);
             if (fit != null) {
-                spacing = fit.letterSpacingEm;
-                variation = combineAxes(weightVariation, fit.fontVariation);
+                spacing = fit.letterSpacingEm();
+                scaleX = fit.scaleX();
             }
         }
-        final boolean changed = view.getLetterSpacing() != spacing
-                || !Objects.equals(view.getFontVariationSettings(), variation);
+        final boolean changed = view.getLetterSpacing() != spacing || currentScaleX != scaleX;
         if (view.getLetterSpacing() != spacing) {
             view.setLetterSpacing(spacing);
         }
-        if (!Objects.equals(view.getFontVariationSettings(), variation)) {
-            if (variation == null || !view.setFontVariationSettings(variation)) {
-                view.setFontVariationSettings(null);
-                variation = null;
-            }
+        if (currentScaleX != scaleX) {
+            view.getPaint().setTextScaleX(scaleX);
+            view.invalidate();
+            view.requestLayout();
         }
         state.width = width;
         state.textSizePx = sizePx;
         state.letterSpacingEm = spacing;
-        state.fontVariation = variation;
+        state.textScaleX = scaleX;
         state.text = text;
         return changed;
     }
 
-    /** Pulls the bold weight set by {@code applyLyricsBoldPaint} out of a variation setting. */
-    @Nullable
-    private static String extractWeightVariation(@Nullable String settings) {
-        if (settings == null) {
-            return null;
-        }
-        final int tag = settings.indexOf("'wght'");
-        if (tag < 0) {
-            return null;
-        }
-        int valueStart = tag + "'wght'".length();
-        while (valueStart < settings.length()
-                && Character.isWhitespace(settings.charAt(valueStart))) {
-            valueStart++;
-        }
-        int valueEnd = valueStart;
-        while (valueEnd < settings.length()
-                && (Character.isDigit(settings.charAt(valueEnd)) || settings.charAt(valueEnd) == '.')) {
-            valueEnd++;
-        }
-        return valueEnd == valueStart ? null : settings.substring(tag, valueEnd);
-    }
-
-    /** Keeps the bold weight when a compression fit sets its own width axis. */
-    @Nullable
-    private static String combineAxes(@Nullable String weight, @Nullable String fit) {
-        if (weight == null) {
-            return fit;
-        }
-        return fit == null ? weight : fit + ", " + weight;
-    }
-
-    private record CompressionFit(float letterSpacingEm, @Nullable String fontVariation) {
+    private record CompressionFit(float letterSpacingEm, float scaleX) {
     }
 
     static final class FittedState {
         int width = -1;
         int textSizePx;
         float letterSpacingEm;
-        @Nullable
-        String fontVariation;
+        float textScaleX = 1f;
         @Nullable
         CharSequence text;
     }

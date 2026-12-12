@@ -245,6 +245,13 @@ public class Settings extends SharedYouTubeSettings {
     }
     public static final BooleanSetting LYRICS_ROMANIZE = new BooleanSetting("morphe_music_lyrics_romanize", FALSE, false, parent(LYRICS_ENABLED));
     public static final BooleanSetting LYRICS_ROMANIZE_ONLY = new BooleanSetting("morphe_music_lyrics_romanize_only", FALSE, false, parent(LYRICS_ENABLED));
+    /**
+     * Hidden compatibility switch. When on, a translate-only or romanize-only request that has
+     * nothing to convert clears its saved flag again, as it did before the skipped-side fix.
+     */
+    public static final BooleanSetting LYRICS_LEGACY_ONLY_FALLBACK = new BooleanSetting(
+            "morphe_music_lyrics_legacy_only_fallback", FALSE, false, false, null,
+            parent(LYRICS_ENABLED));
     public static final BooleanSetting LYRICS_WORD_SYNC = new BooleanSetting("morphe_music_lyrics_word_sync", TRUE, false, parent(LYRICS_ENABLED));
     /** Word-by-word transition style. */
     public static final String WORD_ANIM_SMOOTH = "smooth";

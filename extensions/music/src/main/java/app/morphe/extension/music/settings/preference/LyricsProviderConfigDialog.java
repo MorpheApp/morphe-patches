@@ -156,6 +156,10 @@ final class LyricsProviderConfigDialog {
         final AiProtocol[] protocol = {config.protocol() == null
                 ? AiProtocol.OPENAI_COMPATIBLE : config.protocol()};
         final String[] effort = {config.reasoningEffort()};
+        // A successful Test already probed the endpoint. Remember that result so Save does not
+        // probe a second time and fail on a transient network error after the user saw it work.
+        final Endpoint[] testedEndpoint = {null};
+        final AiProtocol[] testedProtocol = {null};
         LinearLayout content = createContent(context);
 
         // No protocol selector; protocol is hidden state updated by URL + probe detection.
@@ -169,6 +173,7 @@ final class LyricsProviderConfigDialog {
         final View[] extraBodyRow = new View[1];
         final EditText[] extraHeadersBox = new EditText[1];
         final EditText[] extraBodyBox = new EditText[1];
+        final Dialog[] dialogBox = new Dialog[1];
         modelBox[0] = addModelInput(content, config.model(),
                 () -> urlBox[0] == null ? Collections.emptyList()
                         : OpenAIClient.fetchModels(new Endpoint(
@@ -194,11 +199,15 @@ final class LyricsProviderConfigDialog {
                 extraBodyRow, extraBodyBox, 0);
 
         urlBox[0] = addBaseUrlInput(content, config.baseUrl(),
-                () -> protocol[0],
-                preset -> applyPresetModel(preset, modelInput));
+                preset -> {
+                    applyPresetModel(preset, modelInput);
+                    if (preset.protocol() != null) {
+                        applyProtocol(preset.protocol(), protocol, urlBox[0], modelInput,
+                                extraHeadersRow, extraBodyRow, dialogBox[0], false);
+                    }
+                });
         final EditText urlInput = urlBox[0];
 
-        final Dialog[] dialogBox = new Dialog[1];
         final Runnable[] refreshEffortBox = {() -> {}};
 
         // Immediate UI switch when an explicit native OpenAI/Gemini/Claude URL is entered.
@@ -235,10 +244,13 @@ final class LyricsProviderConfigDialog {
                 return;
             }
             // Tests what is typed, then auto-detects protocol and updates UI.
-            testConnection(context, typedEndpoint(
+            final Endpoint tested = typedEndpoint(
                     urlInput, tokenInput, modelInput, extraHeadersInput, extraBodyInput,
-                    effort[0], protocol[0]), result -> {
+                    effort[0], protocol[0]);
+            testConnection(context, tested, result -> {
                 if (result.error() == null) {
+                    testedEndpoint[0] = tested;
+                    testedProtocol[0] = result.protocol();
                     applyProtocol(result.protocol(), protocol, urlInput, modelInput,
                             extraHeadersRow, extraBodyRow, dialogBox[0], false);
                     refreshEffortBox[0].run();
@@ -266,7 +278,7 @@ final class LyricsProviderConfigDialog {
                                 promptField.save();
                                 rubyPromptField.save();
                                 onSaved.run();
-                            }, false);
+                            }, false, testedEndpoint[0], testedProtocol[0]);
                 },
                 () -> {
                     final Endpoint typed = typedEndpoint(
@@ -278,7 +290,7 @@ final class LyricsProviderConfigDialog {
                                 Utils.showToastShort(str("morphe_music_lyrics_ai_config_toast_slot_saved",
                                         featureLabel(feature)));
                                 onSaved.run();
-                            }, true);
+                            }, true, testedEndpoint[0], testedProtocol[0]);
                 },
                 () -> {
                     LyricsAiEndpointConfig.clear(feature);
@@ -324,9 +336,21 @@ final class LyricsProviderConfigDialog {
                                            @Nullable Dialog dialog,
                                            Runnable refreshEffort,
                                            Runnable onSaved,
-                                           boolean saveToSlot) {
+                                           boolean saveToSlot,
+                                           @Nullable Endpoint testedEndpoint,
+                                           @Nullable AiProtocol testedProtocol) {
         Utils.runOnBackgroundThread(() -> {
-            AiProtocolDetector.ValidationResult result = OpenAIClient.validateAndDetect(typed);
+            final AiProtocolDetector.ValidationResult result;
+            if (testedEndpoint != null && testedProtocol != null
+                    && sameEndpointForDetection(typed, testedEndpoint)) {
+                // Test already succeeded on these exact values. Reuse its verdict instead of
+                // probing again, so a transient failure cannot block a save the user just saw work.
+                result = AiProtocolDetector.ValidationResult.success(
+                        testedProtocol, true, AiProtocolDetector.Confidence.HIGH,
+                        "reused successful test");
+            } else {
+                result = OpenAIClient.validateAndDetect(typed);
+            }
             Utils.runOnMainThread(() -> {
                 if (result.error() != null) {
                     showConnectionFailure(context, result.error());
@@ -368,6 +392,20 @@ final class LyricsProviderConfigDialog {
                 extraBodyInput.getText().toString().trim(),
                 effort,
                 protocol == null ? AiProtocol.OPENAI_COMPATIBLE : protocol);
+    }
+
+    /** Whether two endpoints would be probed identically. Extra header/body text is included too,
+     *  so editing anything after a successful Test makes the next Save probe again. */
+    private static boolean sameEndpointForDetection(Endpoint a, Endpoint b) {
+        return a.baseUrl().equals(b.baseUrl())
+                && a.apiToken().equals(b.apiToken())
+                && a.model().equals(b.model())
+                && a.extraHeaders().equals(b.extraHeaders())
+                && a.extraBody().equals(b.extraBody())
+                && (a.reasoningEffort() == null ? b.reasoningEffort() == null
+                        : a.reasoningEffort().equals(b.reasoningEffort()));
+        // Protocol is intentionally ignored: detection may change it, and that new value is
+        // exactly what the successful Test found.
     }
 
     private static void applyProtocol(AiProtocol newProtocol,
@@ -646,7 +684,6 @@ final class LyricsProviderConfigDialog {
 
     /** The endpoint box and its preset button, added at the top of the form. */
     private static EditText addBaseUrlInput(LinearLayout section, String value,
-                                           Supplier<AiProtocol> protocolSupplier,
                                            Consumer<ProcessingProviders.EndpointPreset> onPresetPicked) {
         final Context context = section.getContext();
         EditText input = ThemedInput.create(context);
@@ -655,10 +692,7 @@ final class LyricsProviderConfigDialog {
         Button presets = Glyph.DOWN.create(context);
         presets.setContentDescription(str("morphe_music_lyrics_ai_config_base_url_presets"));
         presets.setOnClickListener(v -> {
-            // Service presets are OpenAI-compatible URLs; native protocols need their own base URL.
-            if (protocolSupplier.get() != AiProtocol.OPENAI_COMPATIBLE) {
-                return;
-            }
+            // Picking a preset fills its URL and model, and applies its protocol.
             final List<ProcessingProviders.EndpointPreset> items =
                     new ArrayList<>(ProcessingProviders.ENDPOINT_PRESETS);
             items.sort(Comparator.comparing(ProcessingProviders.EndpointPreset::label,

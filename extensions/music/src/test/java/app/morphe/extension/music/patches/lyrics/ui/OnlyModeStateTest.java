@@ -257,6 +257,16 @@ public class OnlyModeStateTest {
     }
 
     @Test
+    public void clearingSkipsRestoresTheDualMode() {
+        OnlyModeState state = new OnlyModeState();
+        state.dispatch(Event.TRANSLATE_SKIPPED, ctx(Mode.NONE, true, true, false, false, false, false));
+        assertEquals(Mode.ROMA, state.resolveOnly(false, true));
+        state.clearSkipped();
+        assertEquals(Mode.BOTH, state.resolveOnly(false, true));
+        assertEquals(Mode.BOTH, state.resolveOnly(true, true));
+    }
+
+    @Test
     public void clearingTheShownSideDoesNotLandOnASkippedSide() {
         OnlyModeState state = new OnlyModeState();
         state.dispatch(Event.TRANSLATE_SKIPPED, ctx(Mode.NONE, true, true, false, false, false, false));

@@ -46,6 +46,11 @@ public final class LyricsFilter {
     /** Credit blocks live at the top and bottom; only scan this many lines at each end. */
     private static final int CREDIT_SCAN_LINES = 15;
     private static final Pattern TOKEN_PATTERN = Pattern.compile("[\\p{L}\\p{N}']+");
+
+    record OverlapMatch(float overlap, String seed, int matchStart, int matchEnd,
+                        boolean matchAtStart) {
+    }
+
     @Nullable
     private static volatile String cachedCreditMarkers;
     @Nullable
@@ -187,8 +192,11 @@ public final class LyricsFilter {
         }
         if (!LyricsEmbeddingBridge.hasCategory(Category.LYRIC_JUNK)) {
             LyricsEmbeddingIndex.ensure(Utils.getContext(),
-                    Category.LYRIC_JUNK, Category.PROPER_NOUN);
+                    Category.LYRIC_JUNK, Category.PROPER_NOUN, Category.STOPWORD);
             return lyrics;
+        }
+        if (!LyricsEmbeddingBridge.hasCategory(Category.STOPWORD)) {
+            LyricsEmbeddingIndex.ensure(Utils.getContext(), Category.STOPWORD);
         }
 
         List<LyricsLine> original = lyrics.lines();
@@ -266,18 +274,14 @@ public final class LyricsFilter {
                 int lineIndex = candidates.get(k);
                 String text = original.get(lineIndex).text().trim();
                 float protection = maxProtection(score);
-                float overlap = lexicalOverlap(text, junkSeeds);
+                OverlapMatch match = lexicalOverlapMatch(text, junkSeeds);
                 boolean edgeLine = lineIndex < CREDIT_SCAN_LINES
                         || lineIndex >= size - CREDIT_SCAN_LINES;
                 float requiredOverlap = Math.min(1f,
                         minOverlap + (edgeLine ? 0f : middleBonus));
-                if (Float.isNaN(junk) || junk < effectiveThreshold) {
-                    continue;
-                }
-                if (!Float.isNaN(protection) && junk - protection < margin) {
-                    continue;
-                }
-                if (overlap < requiredOverlap) {
+                String reason = lyricJunkReason(junk, effectiveThreshold, protection, margin,
+                        match.overlap(), requiredOverlap, match.matchStart() >= 0);
+                if (!"ACCEPTED".equals(reason)) {
                     continue;
                 }
                 removals.add(new int[]{lineIndex, Float.floatToIntBits(junk)});
@@ -414,12 +418,37 @@ public final class LyricsFilter {
             float credit = scores.get(k).credit();
             int lineIndex = candidates.get(k);
             String text = lines.get(lineIndex).text().trim();
-            float overlap = lexicalOverlap(text, creditSeeds);
-            if (!Float.isNaN(credit) && credit >= effectiveThreshold
-                    && overlap >= minOverlap) {
+            OverlapMatch match = lexicalOverlapMatch(text, creditSeeds);
+            if (shouldMarkCreditEmbedding(credit, effectiveThreshold,
+                    match.overlap(), minOverlap, match.matchAtStart())) {
                 isCredit[lineIndex] = true;
             }
         }
+    }
+
+    static boolean shouldMarkCreditEmbedding(float credit, float effectiveThreshold,
+                                             float overlap, float minOverlap,
+                                             boolean matchAtStart) {
+        return !Float.isNaN(credit) && credit >= effectiveThreshold
+                && overlap >= minOverlap && matchAtStart;
+    }
+
+    static String lyricJunkReason(float junk, float effectiveThreshold, float protection,
+                                  float margin, float overlap, float requiredOverlap,
+                                  boolean contiguousSeed) {
+        if (Float.isNaN(junk)) {
+            return "SCORE_NAN";
+        }
+        if (junk < effectiveThreshold) {
+            return "SCORE_LOW";
+        }
+        if (!Float.isNaN(protection) && junk - protection < margin) {
+            return "MARGIN";
+        }
+        if (overlap < requiredOverlap) {
+            return "OVERLAP_LOW";
+        }
+        return contiguousSeed ? "ACCEPTED" : "SEED_NOT_CONTIGUOUS";
     }
 
     private static float clamp(float value, float min, float max) {
@@ -460,11 +489,16 @@ public final class LyricsFilter {
     }
 
     public static float lexicalOverlap(String text, List<String> seeds) {
+        return lexicalOverlapMatch(text, seeds).overlap();
+    }
+
+    static OverlapMatch lexicalOverlapMatch(String text, List<String> seeds) {
         Set<String> lineGrams = grams(text);
         if (lineGrams.isEmpty()) {
-            return 0f;
+            return new OverlapMatch(0f, null, -1, -1, false);
         }
         float best = 0f;
+        String bestSeed = null;
         for (String seed : seeds) {
             Set<String> seedGrams = grams(seed);
             if (seedGrams.isEmpty()) {
@@ -479,9 +513,31 @@ public final class LyricsFilter {
             float overlap = (float) common / Math.min(seedGrams.size(), lineGrams.size());
             if (overlap > best) {
                 best = overlap;
+                bestSeed = seed;
             }
         }
-        return best;
+        if (bestSeed == null) {
+            return new OverlapMatch(0f, null, -1, -1, false);
+        }
+        int[] location = normalizedLocation(text, bestSeed);
+        return new OverlapMatch(best, bestSeed, location[0], location[1], location[0] == 0);
+    }
+
+    private static int[] normalizedLocation(String text, String seed) {
+        String normalizedText = alnumLower(text);
+        String normalizedSeed = alnumLower(seed);
+        if (normalizedSeed.isEmpty()) {
+            return new int[]{-1, -1};
+        }
+        int start = normalizedText.indexOf(normalizedSeed);
+        return start < 0 ? new int[]{-1, -1}
+                : new int[]{start, start + normalizedSeed.length()};
+    }
+
+    private static String alnumLower(String value) {
+        int[] points = value.toLowerCase(Locale.ROOT).codePoints()
+                .filter(Character::isLetterOrDigit).toArray();
+        return new String(points, 0, points.length);
     }
 
     private static Set<String> grams(String text) {

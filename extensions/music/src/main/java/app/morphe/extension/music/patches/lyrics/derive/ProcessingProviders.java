@@ -71,7 +71,15 @@ public final class ProcessingProviders {
                     "https://dashscope.aliyuncs.com/compatible-mode/v1"),
             EndpointPreset.of("Z.AI (GLM)", "https://open.bigmodel.cn/api/paas/v4"),
             EndpointPreset.of("Moonshot (Kimi)", "https://api.moonshot.cn/v1"),
-            EndpointPreset.of("Pollinations (free)", "https://text.pollinations.ai/openai"));
+            EndpointPreset.of("Pollinations (free)", "https://text.pollinations.ai/openai"),
+            EndpointPreset.nativeOf("Gemini",
+                    "https://generativelanguage.googleapis.com/v1beta",
+                    AiProtocol.GEMINI.defaultModel,
+                    AiProtocol.GEMINI),
+            EndpointPreset.nativeOf("Anthropic Claude",
+                    "https://api.anthropic.com/v1",
+                    AiProtocol.ANTHROPIC.defaultModel,
+                    AiProtocol.ANTHROPIC));
 
     private ProcessingProviders() {
     }
@@ -232,13 +240,22 @@ public final class ProcessingProviders {
     }
 
     /** A service offered by name; the URL is stored as the client will call it. */
-    public record EndpointPreset(String label, String baseUrl, String model) {
+    public record EndpointPreset(String label, String baseUrl, String model,
+                                 @Nullable AiProtocol protocol) {
         public static EndpointPreset of(String label, String baseUrl) {
-            return new EndpointPreset(label, OpenAIClient.chatUrl(baseUrl), "");
+            return new EndpointPreset(label, OpenAIClient.chatUrl(baseUrl), "",
+                    AiProtocol.OPENAI_COMPATIBLE);
         }
 
         public static EndpointPreset of(String label, String baseUrl, String model) {
-            return new EndpointPreset(label, OpenAIClient.chatUrl(baseUrl), model);
+            return new EndpointPreset(label, OpenAIClient.chatUrl(baseUrl), model,
+                    AiProtocol.OPENAI_COMPATIBLE);
+        }
+
+        /** A native-protocol preset; its URL must NOT be rewritten to OpenAI's /chat/completions. */
+        public static EndpointPreset nativeOf(String label, String baseUrl, String model,
+                                              AiProtocol protocol) {
+            return new EndpointPreset(label, baseUrl, model, protocol);
         }
     }
 

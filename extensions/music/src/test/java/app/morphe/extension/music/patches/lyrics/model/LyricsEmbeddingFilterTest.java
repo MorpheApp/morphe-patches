@@ -163,4 +163,59 @@ public class LyricsEmbeddingFilterTest {
                 LyricsFilter.lexicalOverlap("我會讓", Arrays.asList("未经", "版权所有")), 0f);
         assertTrue(LyricsFilter.lexicalOverlap("我會讓你", Arrays.asList("我會讓")) > 0.5f);
     }
+
+    @Test
+    public void lexicalOverlapDiagnosticReportsMatchAtStart() {
+        LyricsFilter.OverlapMatch match = LyricsFilter.lexicalOverlapMatch(
+                "一个人看风景一个人拉小提琴", Arrays.asList("小提琴"));
+
+        assertEquals(1f, match.overlap(), 0f);
+        assertEquals("小提琴", match.seed());
+        assertEquals(10, match.matchStart());
+        assertEquals(13, match.matchEnd());
+        assertFalse(match.matchAtStart());
+    }
+
+    @Test
+    public void lyricJunkRequiresContiguousSeedMatch() {
+        LyricsFilter.OverlapMatch scattered = LyricsFilter.lexicalOverlapMatch(
+                "所有版权都归你", Arrays.asList("版权所有"));
+        assertEquals(-1, scattered.matchStart());
+        assertEquals("SEED_NOT_CONTIGUOUS", LyricsFilter.lyricJunkReason(
+                0.9f, 0.86f, 0.8f, 0.04f, scattered.overlap(), 0.35f,
+                scattered.matchStart() >= 0));
+
+        LyricsFilter.OverlapMatch contiguous = LyricsFilter.lexicalOverlapMatch(
+                "版权所有 未经许可", Arrays.asList("版权所有"));
+        assertTrue(contiguous.matchStart() >= 0);
+        assertEquals("ACCEPTED", LyricsFilter.lyricJunkReason(
+                0.9f, 0.86f, 0.8f, 0.04f, contiguous.overlap(), 0.35f,
+                contiguous.matchStart() >= 0));
+    }
+
+    @Test
+    public void titleDecorationSeedMustBeContiguous() {
+        LyricsFilter.OverlapMatch scattered = LyricsFilter.lexicalOverlapMatch(
+                "Remix", Arrays.asList("remaster"));
+        assertEquals(-1, scattered.matchStart());
+        assertTrue(scattered.overlap() >= 0.35f);
+    }
+
+    @Test
+    public void creditEmbeddingRequiresLineStartMatch() {
+        LyricsFilter.OverlapMatch insideLyric = LyricsFilter.lexicalOverlapMatch(
+                "一个人看风景一个人拉小提琴", Arrays.asList("小提"));
+        assertFalse(LyricsFilter.shouldMarkCreditEmbedding(
+                0.884268f, 0.853049f, insideLyric.overlap(), 0.35f, insideLyric.matchAtStart()));
+
+        LyricsFilter.OverlapMatch atLineStart = LyricsFilter.lexicalOverlapMatch(
+                "小提琴：测试人员", Arrays.asList("小提琴"));
+        assertTrue(atLineStart.matchAtStart());
+        assertTrue(LyricsFilter.shouldMarkCreditEmbedding(
+                0.884268f, 0.853049f, atLineStart.overlap(), 0.35f, atLineStart.matchAtStart()));
+        assertFalse(LyricsFilter.shouldMarkCreditEmbedding(
+                0.8f, 0.853049f, atLineStart.overlap(), 0.35f, atLineStart.matchAtStart()));
+        assertFalse(LyricsFilter.shouldMarkCreditEmbedding(
+                Float.NaN, 0.853049f, atLineStart.overlap(), 0.35f, atLineStart.matchAtStart()));
+    }
 }

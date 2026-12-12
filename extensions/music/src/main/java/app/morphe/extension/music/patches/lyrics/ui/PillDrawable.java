@@ -22,8 +22,16 @@ final class PillDrawable extends GradientDrawable {
     private static final float PILL_STROKE_ALPHA = 0.28f;
 
     PillDrawable() {
+        this(LyricsColors.lineTextColor());
+    }
+
+    PillDrawable(int baseColor) {
         setShape(GradientDrawable.RECTANGLE);
-        int baseRgb = LyricsColors.lineTextColor() & 0x00FFFFFF;
+        setBaseColor(baseColor);
+    }
+
+    void setBaseColor(int baseColor) {
+        int baseRgb = baseColor & 0x00FFFFFF;
         if (baseRgb == 0) {
             baseRgb = 0x00FFFFFF;
         }

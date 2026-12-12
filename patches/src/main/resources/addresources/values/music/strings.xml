@@ -994,6 +994,9 @@ Required cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
     <string name="morphe_music_lyrics_import_ttml">Import TTML file</string>
     <string name="morphe_music_lyrics_import_ttml_success">Imported lyrics from the file</string>
     <string name="morphe_music_lyrics_import_ttml_invalid">The file has no TTML lyrics</string>
+    <string name="morphe_music_lyrics_import_ttml_cleared">Imported lyrics cleared</string>
+    <string name="morphe_music_lyrics_import_ttml_clear_failed">Could not clear the imported lyrics</string>
+    <string name="morphe_music_lyrics_import_ttml_stale">The song changed while importing the file</string>
     <string name="morphe_music_lyrics_saved">Saved</string>
     <string name="morphe_music_lyrics_written_by">Written by: %s</string>
     <string name="morphe_music_lyrics_word_sync_title">Highlight synced words or syllables</string>
@@ -1064,6 +1067,7 @@ Required cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
     <string name="morphe_music_lyrics_text_color_preset_6">Warm white</string>
     <string name="morphe_music_lyrics_text_color_preset_7">Black</string>
     <string name="morphe_music_lyrics_duet_palette">Edit duet colors</string>
+    <string name="morphe_music_lyrics_duet_palette_flash">Distinguish vocal colors</string>
     <string name="morphe_music_lyrics_duet_colors_title">Duet vocal colors</string>
     <string name="morphe_music_lyrics_duet_colors_hint">Tap an agent to switch preset colors. Long-press to set a custom color</string>
     <string name="morphe_music_lyrics_preview_line_active">Current lyric line</string>
