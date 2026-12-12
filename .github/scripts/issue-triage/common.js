@@ -20,7 +20,8 @@ const VERSION_CLOSE_MARKER = '<!-- morphe-triage:version-close -->';
 // Start of the comment that lists possible duplicates, so delete-rejected-comments.js can remove the label with it.
 const POSSIBLE_DUPLICATE_PREFIX = 'This issue may be a duplicate of';
 
-const MAINTAINER_ASSOCIATIONS = ['OWNER', 'MEMBER', 'COLLABORATOR'];
+// Repository roles of maintainers. Triage is included, as it can close issues and hide comments.
+const MAINTAINER_PERMISSIONS = ['admin', 'maintain', 'write', 'triage'];
 
 // The main text field of each issue form. Every form also has an Acknowledgements section.
 const FORM_DESCRIPTION_HEADINGS = ['Bug description', 'Feature description'];
@@ -62,8 +63,20 @@ function isFromTemplate(body) {
   return checkboxes.length > 0 && checked.length === checkboxes.length;
 }
 
-function isMaintainer(issue) {
-  return MAINTAINER_ASSOCIATIONS.includes(issue.author_association);
+/**
+ * Returns whether the user has a maintainer role in the repository.
+ * The author association of issues is not used, as organization members with a private
+ * membership are not shown as members to the workflow token.
+ */
+async function isMaintainer(github, owner, repo, login) {
+  let permission = 'none';
+  try {
+    const { data } = await github.rest.repos.getCollaboratorPermissionLevel({ owner, repo, username: login });
+    permission = data.role_name || data.permission;
+  } catch (error) {
+    if (error.status !== 404) throw error;
+  }
+  return MAINTAINER_PERMISSIONS.includes(permission);
 }
 
 async function ensureLabel(github, owner, repo, name) {
@@ -90,15 +103,23 @@ async function removeLabelIfPresent(github, owner, repo, issueNumber, name) {
   }
 }
 
+// How long to wait after commenting before deleting an issue.
+const DELETE_DELAY_MS = 2 * 60 * 1000;
+
 /**
- * Comments on an issue and then deletes it, so the author gets the comment by email
+ * Comments on an issue, waits, and then deletes it, so the author gets the comment by email
  * but the issue does not stay in the repository.
  * The comment is posted with the workflow token, and the issue is deleted with
- * ISSUE_ADMIN_TOKEN, which must belong to an account with admin access to the repository.
+ * ISSUE_ADMIN_TOKEN, a Morphe app token with the Administration permission.
  * Without that token, or if deleting fails, the issue is closed instead.
  */
 async function commentAndDelete({ github, getOctokit, core, owner, repo, issue, comment }) {
   await github.rest.issues.createComment({ owner, repo, issue_number: issue.number, body: comment });
+
+  // Notifications are sent some time after the comment is posted, and none are sent
+  // if the issue is already deleted. Wait so the author still gets the comment.
+  core.info(`Waiting ${DELETE_DELAY_MS / 1000} seconds before deleting #${issue.number}`);
+  await new Promise((resolve) => setTimeout(resolve, DELETE_DELAY_MS));
 
   const closeInstead = () =>
     github.rest.issues.update({
@@ -111,7 +132,7 @@ async function commentAndDelete({ github, getOctokit, core, owner, repo, issue, 
 
   const adminToken = process.env.ISSUE_ADMIN_TOKEN;
   if (!adminToken) {
-    core.warning(`ISSUE_ADMIN_TOKEN is not set, closing #${issue.number} instead of deleting it`);
+    core.warning(`No Morphe app token to delete issues, closing #${issue.number} instead of deleting it`);
     await closeInstead();
     return;
   }
@@ -128,7 +149,7 @@ async function commentAndDelete({ github, getOctokit, core, owner, repo, issue, 
     );
   } catch (error) {
     // Fail the run so maintainers are notified that the token needs fixing.
-    core.setFailed(`Could not delete #${issue.number}, closing it instead. Check ISSUE_ADMIN_TOKEN: ${error.message}`);
+    core.setFailed(`Could not delete #${issue.number}, closing it instead. Check the Morphe app token and its Administration permission: ${error.message}`);
     await closeInstead();
     return;
   }
