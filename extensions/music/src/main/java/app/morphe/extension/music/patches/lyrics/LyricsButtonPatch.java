@@ -58,58 +58,66 @@ public final class LyricsButtonPatch {
             "EjtZVE1fV0FUQ0hfUEFHRV9FTkdBR0VNRU5UX1BBTkVMX0JBQ0tHUk9VTkRfQ09MT1JfRU5USVRZX0tFWSD9AygB";
 
     /**
-     * Interface added to the command resolver of the app during patching.
+     * Added to the command resolver of the app during patching.
      */
     public interface CommandResolver {
+        /**
+         * @param command Serialized InnerTube command.
+         */
         void patch_resolveLyricsCommand(byte[] command);
     }
 
     private static final List<WeakReference<CommandResolver>> commandResolvers =
             new CopyOnWriteArrayList<>();
 
+    /**
+     * Command of the Lyrics button, so the lyrics panel can be opened when the button is
+     * scrolled off-screen and its view is not mounted.
+     */
     @Nullable
     private static volatile byte[] lyricsPanelCommand;
+    /** Video id the command was captured for. */
     @Nullable
     private static volatile String lyricsPanelCommandVideoId;
 
     @Nullable
     private static volatile String lyricsButtonTitle;
 
-    static {
-        VideoInformation.addVideoIdListener(id -> clearCapturedCommand());
-    }
-
     private LyricsButtonPatch() {
     }
 
     /**
      * Injection point.
-     * Called when the app resolves a command.
+     * Called with every command resolver the app resolves a command with.
      */
     public static void setCommandResolver(CommandResolver resolver) {
-        if (resolver == null) return;
-        for (WeakReference<CommandResolver> ref : commandResolvers) {
-            CommandResolver existing = ref.get();
-            if (existing == null) {
-                commandResolvers.remove(ref);
-            } else if (existing == resolver) {
-                return;
+        if (!Settings.LYRICS_ENABLED.get()) return;
+        try {
+            for (WeakReference<CommandResolver> ref : commandResolvers) {
+                CommandResolver existing = ref.get();
+                if (existing == null) {
+                    commandResolvers.remove(ref);
+                } else if (existing == resolver) {
+                    return;
+                }
             }
+            commandResolvers.add(new WeakReference<>(resolver));
+        } catch (Exception ex) {
+            Logger.printException(() -> "setCommandResolver failure", ex);
         }
-        commandResolvers.add(new WeakReference<>(resolver));
-    }
-
-    private static void clearCapturedCommand() {
-        lyricsPanelCommand = null;
-        lyricsPanelCommandVideoId = null;
     }
 
     private static void captureLyricsPanelCommand(ActionBarButtonCommand command) {
         lyricsPanelCommand = command.getInnertubeCommand().toByteArray();
         lyricsPanelCommandVideoId = VideoInformation.getVideoId();
-        PlayerLiveLyricsView.refreshLaunchAvailability();
+        if (PlayerLiveLyricsView.isLiveLyricsEnabled()) {
+            PlayerLiveLyricsView.refreshLaunchAvailability();
+        }
     }
 
+    /**
+     * @return Whether the Lyrics button command of the current video can be resolved.
+     */
     public static boolean canOpenLyricsPanel() {
         String commandVideoId = lyricsPanelCommandVideoId;
         if (lyricsPanelCommand == null || commandVideoId == null || commandVideoId.isEmpty()
@@ -122,6 +130,11 @@ public final class LyricsButtonPatch {
         return false;
     }
 
+    /**
+     * Opens the lyrics panel with the command of the Lyrics button.
+     *
+     * @return False if there is no command for the current video.
+     */
     public static boolean openLyricsPanel() {
         if (!canOpenLyricsPanel()) return false;
         final byte[] command = lyricsPanelCommand;
@@ -130,8 +143,11 @@ public final class LyricsButtonPatch {
             // Resolvers without it only log that the command was not resolved.
             for (WeakReference<CommandResolver> ref : commandResolvers) {
                 CommandResolver resolver = ref.get();
-                if (resolver != null) {
+                if (resolver == null) continue;
+                try {
                     resolver.patch_resolveLyricsCommand(command);
+                } catch (Exception ex) {
+                    Logger.printException(() -> "openLyricsPanel failure", ex);
                 }
             }
         });
@@ -153,11 +169,7 @@ public final class LyricsButtonPatch {
     @Nullable
     public static byte[] enableLyricsButton(@Nullable byte[] bytes) {
         try {
-            if (!Settings.LYRICS_ENABLED.get()) {
-                clearCapturedCommand();
-                return bytes;
-            }
-            if (bytes == null
+            if (!Settings.LYRICS_ENABLED.get() || bytes == null
                     || !VIDEO_ACTION_BAR_TEMPLATE.check(bytes).isFiltered()) {
                 return bytes;
             }

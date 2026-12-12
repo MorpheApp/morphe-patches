@@ -32,7 +32,6 @@ import app.morphe.patches.music.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
-import app.morphe.patches.youtube.interaction.downloads.ResolveCommandFingerprint
 import app.morphe.patches.music.video.information.musicVideoInformationPatch
 import app.morphe.patches.shared.misc.assistant.settingsAssistantManifestPatch
 import app.morphe.patches.shared.misc.fix.proto.GET_GENERATED_REGISTRY
@@ -53,6 +52,7 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPrefer
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCategory
+import app.morphe.patches.youtube.interaction.downloads.ResolveCommandFingerprint
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
 import app.morphe.util.findInstructionIndicesReversedOrThrow
@@ -477,7 +477,8 @@ val lyricsPatch = patch(
             }
         }
 
-        // Resolves the captured Lyrics panel command without a mounted Lyrics button.
+        // Opens the lyrics panel with the command of the Lyrics button when the button is
+        // scrolled off-screen and its view is not mounted.
         ResolveCommandFingerprint.let {
             val resolveMethod = it.method
             val commandType = resolveMethod.parameterTypes.first().toString()

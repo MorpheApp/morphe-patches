@@ -331,9 +331,10 @@ public final class PlayerLiveLyricsView extends View
                 LyricsPanelInstaller.openFullscreenLyrics();
                 return;
             }
-            if (launchAvailable && !LyricsPanelInstaller.openLyricsTab()
-                    && LyricsPanelInstaller.canOpenLyricsTab()) {
-                launchFailedForTrack = true;
+            if (launchAvailable && !LyricsPanelInstaller.openLyricsTab()) {
+                // Only give up for this track if there was something to open. Otherwise the
+                // Lyrics button can still show up, such as once the action bar is populated.
+                launchFailedForTrack = LyricsPanelInstaller.canOpenLyricsTab();
                 updateLaunchAvailability();
             }
         });
