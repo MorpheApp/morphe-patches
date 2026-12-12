@@ -35,6 +35,7 @@ import app.morphe.patches.shared.misc.checks.experimentalAppNoticePatch
 import app.morphe.patches.shared.misc.initialization.initializationPatch
 import app.morphe.patches.shared.misc.settings.MORPHE_SETTINGS_INTENT
 import app.morphe.patches.shared.misc.settings.SETTINGS_NAME_PREFERENCE_KEY
+import app.morphe.patches.shared.misc.settings.autoExportPatch
 import app.morphe.patches.shared.misc.settings.customSettingsNameInstructions
 import app.morphe.patches.shared.misc.settings.customSettingsNamePreference
 import app.morphe.patches.shared.misc.settings.overrideThemeColors
@@ -238,6 +239,10 @@ val settingsPatch = patch(
             mainActivityFingerprint = YouTubeActivityOnCreateFingerprint,
             changelogScope = "YouTube"
         ),
+        autoExportPatch(
+            mainActivityFingerprint = YouTubeActivityOnCreateFingerprint,
+            appName = "YouTube"
+        ),
         initializationPatch(
             extensionPatch = sharedExtensionPatch
         )
@@ -278,6 +283,13 @@ val settingsPatch = patch(
                 summaryKey = "morphe_pref_import_export_summary",
                 inputType = InputType.TEXT_MULTI_LINE,
                 tag = "app.morphe.extension.shared.settings.preference.ImportExportPreference"
+            ),
+            NonInteractivePreference(
+                key = "morphe_auto_export",
+                titleKey = "morphe_auto_export_title",
+                summaryKey = null,
+                tag = "app.morphe.extension.shared.settings.autoexport.AutoExportPreference",
+                selectable = true
             ),
             ListPreference(
                 key = "morphe_language",
