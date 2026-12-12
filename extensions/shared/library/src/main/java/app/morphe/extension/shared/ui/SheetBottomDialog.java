@@ -47,6 +47,7 @@ import androidx.annotation.Nullable;
 
 import java.util.function.IntConsumer;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.IntegerSetting;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
@@ -518,6 +519,21 @@ public class SheetBottomDialog {
                 animView.animate().cancel();
             }
             isDismissing = false;
+            dismissIfAttached();
+        }
+
+        /**
+         * Dismisses the dialog only if its window is still attached. The host activity can be
+         * destroyed while the slide animation runs, and dismissing a dialog whose window was
+         * already removed throws IllegalArgumentException.
+         */
+        private void dismissIfAttached() {
+            Window window = getWindow();
+            View decorView = window == null ? null : window.peekDecorView();
+            if (decorView != null && !decorView.isAttachedToWindow()) {
+                Logger.printDebug(() -> "Dialog window is no longer attached, skipping dismiss");
+                return;
+            }
             super.dismiss();
         }
 
@@ -531,7 +547,7 @@ public class SheetBottomDialog {
             isDismissing = true;
 
             if (animView == null) {
-                super.dismiss();
+                dismissIfAttached();
                 isDismissing = false;
                 return;
             }
@@ -542,8 +558,8 @@ public class SheetBottomDialog {
                     .setListener(new AnimatorListenerAdapter() {
                         @Override
                         public void onAnimationEnd(Animator animation) {
-                            SlideDialog.super.dismiss();
                             isDismissing = false;
+                            dismissIfAttached();
                         }
                     })
                     .start();
