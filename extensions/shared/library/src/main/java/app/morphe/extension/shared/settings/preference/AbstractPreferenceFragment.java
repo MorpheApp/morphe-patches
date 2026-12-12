@@ -90,6 +90,7 @@ import app.morphe.extension.shared.patches.SettingsNamePatch;
 import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.SharedSettings;
+import app.morphe.extension.shared.settings.autoexport.AutoExportSettings;
 import app.morphe.extension.shared.settings.preference.about.MorpheAboutPreference;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
@@ -441,7 +442,8 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
                 .build();
 
         Dialog dialog = customDialog.getDialog();
-        dialog.setOnDismissListener(d -> Utils.restartApp(context));
+        // The settings file is written before the app restarts, so the last change is not lost.
+        dialog.setOnDismissListener(d -> AutoExportSettings.flush(() -> Utils.restartApp(context)));
         dialog.show();
     }
 

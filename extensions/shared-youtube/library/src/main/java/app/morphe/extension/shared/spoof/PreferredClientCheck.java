@@ -26,6 +26,7 @@ import app.morphe.extension.shared.settings.EnumSetting;
 import app.morphe.extension.shared.settings.LongSetting;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
+import app.morphe.extension.shared.settings.autoexport.AutoExportSettings;
 import app.morphe.extension.shared.ui.ReminderDialog;
 
 /**
@@ -101,7 +102,8 @@ public final class PreferredClientCheck {
                 str("morphe_spoof_video_streams_client_failing_dialog_switch"),
                 () -> {
                     ((EnumSetting<ClientType>) setting).save(workingClient);
-                    Utils.restartApp(activity);
+                    // The settings file is written before the app restarts, so the last change is not lost.
+                    AutoExportSettings.flush(() -> Utils.restartApp(activity));
                 }
         );
     }
