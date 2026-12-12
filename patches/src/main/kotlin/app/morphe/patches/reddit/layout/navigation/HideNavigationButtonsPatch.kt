@@ -235,10 +235,12 @@ val hideNavigationButtonsPatch = patch(
 
             val clickConstructor = BottomNavTabClickFingerprint.method
             val clickType = clickConstructor.definingClass
-            val profileScreenConstructor = ProfileScreenNavigatorFingerprint.instructionMatches[1].methodReference
-            // Username and destination, then null for the rest (screen referrer, and CUJ intent since 2026.49.0).
-            val profileScreenArguments = (listOf("v1", "v0", "v2") +
-                    List(profileScreenConstructor.parameterTypes.size - 2) { "v3" }).joinToString()
+            val createProfileScreen = createProfileScreenInstructions(
+                screenRegister = "v1",
+                usernameRegister = "v0",
+                destinationRegister = "v2",
+                nullRegister = "v3"
+            )
             val pushScreenMethod = ProfileScreenNavigatorFingerprint.instructionMatches[2].methodReference
 
             BottomNavScreenListBuilderFingerprint.classDef.apply {
@@ -271,11 +273,9 @@ val hideNavigationButtonsPatch = patch(
                         invoke-interface { v0 }, Lcom/reddit/session/Session;->getUsername()Ljava/lang/String;
                         move-result-object v0
                         if-eqz v0, :signed_out
-                        new-instance v1, Lcom/reddit/profile/ui/screens/detail/ProfileDetailsScreen;
                         invoke-static { p1 }, Lcom/reddit/profile/navigation/UserProfileDestination;->valueOf(Ljava/lang/String;)Lcom/reddit/profile/navigation/UserProfileDestination;
                         move-result-object v2
-                        const/4 v3, 0x0
-                        invoke-direct { $profileScreenArguments }, $profileScreenConstructor
+                        $createProfileScreen
                         return-object v1
                         :signed_out
                         const/4 v0, 0x0
