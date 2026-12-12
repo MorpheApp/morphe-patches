@@ -43,6 +43,9 @@ public class SharedSettings extends BaseSettings {
     /** Used by YouTube, YouTube Music and Reddit. */
     public static final BooleanSetting OPEN_SYSTEM_SHARE_SHEET = new BooleanSetting("morphe_open_system_share_sheet", FALSE);
 
+    /** The folder the settings are written to, or an empty string when auto-export is off. Not exported, as the folder is device specific. */
+    public static final StringSetting AUTO_EXPORT_FOLDER = new StringSetting("morphe_auto_export_folder", "", false, false);
+
     // Feature flags manager. Used by YouTube, YouTube Music and Reddit.
     public static final StringSetting DISABLED_FEATURE_FLAGS = new StringSetting("morphe_disabled_feature_flags", "", true, parentNot(DEBUG_LEVEL, DebugLevel.DISABLED));
     public static final StringSetting FORCED_FEATURE_FLAGS = new StringSetting("morphe_forced_feature_flags", "", true, parentNot(DEBUG_LEVEL, DebugLevel.DISABLED));

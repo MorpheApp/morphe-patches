@@ -101,6 +101,22 @@ Export the settings to a file to save all of them, or copy without the largest s
     <!-- %s is a comma separated list of the setting keys that were not copied -->
     <string name="morphe_settings_copy_without_large_success">Settings copied, excluding: %s</string>
 
+    <string name="morphe_auto_export_title">Auto-export settings</string>
+    <string name="morphe_auto_export_summary_off">Off</string>
+    <!-- %s is the name of the settings file -->
+    <string name="morphe_auto_export_summary_location">Saves to %s</string>
+    <string name="morphe_auto_export_change_folder">Change folder</string>
+    <string name="morphe_auto_export_turn_off">Turn off</string>
+    <string name="morphe_auto_export_existing_title">A settings file is already there</string>
+    <!-- %s is the name of the settings file -->
+    <string name="morphe_auto_export_existing_message">Import the settings in %s, or replace the file with the current settings?</string>
+    <!-- %s is the name of the settings file -->
+    <string name="morphe_auto_export_unreadable_message">The file %s cannot be imported. Replace it with the current settings?</string>
+    <string name="morphe_auto_export_import">Import</string>
+    <string name="morphe_auto_export_overwrite">Overwrite</string>
+    <string name="morphe_auto_export_write_failed">Could not save the settings file</string>
+    <string name="morphe_auto_export_import_failed">Could not import the settings file</string>
+
     <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
     <string name="morphe_settings_about_component">Patches</string>
     <string name="morphe_settings_about_version">Version</string>
