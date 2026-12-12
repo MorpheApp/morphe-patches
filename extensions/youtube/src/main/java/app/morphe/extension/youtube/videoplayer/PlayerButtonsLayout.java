@@ -10,6 +10,7 @@ package app.morphe.extension.youtube.videoplayer;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import app.morphe.extension.shared.settings.Setting;
@@ -39,14 +40,27 @@ public final class PlayerButtonsLayout {
      * Layout of the player. The buttons are placed when the player is created,
      * so a change only applies after a restart.
      */
-    static final PlayerButtonsLayout CURRENT = parse(LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS
-            ? ""
-            : Settings.PLAYER_BUTTONS_LAYOUT.get());
+    static final PlayerButtonsLayout CURRENT = load();
 
     private final List<PlayerButton> top = new ArrayList<>();
     private final List<PlayerButton> bottom = new ArrayList<>();
 
     private PlayerButtonsLayout() {
+    }
+
+    /**
+     * @return The saved layout, or the fixed layout of the old style.
+     */
+    public static PlayerButtonsLayout load() {
+        if (!LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS) {
+            return parse(Settings.PLAYER_BUTTONS_LAYOUT.get());
+        }
+
+        PlayerButtonsLayout layout = parse("");
+        // The layout file has the bottom buttons in the opposite order, but the two scale buttons are a pair.
+        Collections.reverse(layout.bottom);
+        layout.move(PlayerButton.FULLSCREEN_VIDEO_ALIGNMENT, false, PlayerButton.COPY_VIDEO_LINK);
+        return layout;
     }
 
     /**
