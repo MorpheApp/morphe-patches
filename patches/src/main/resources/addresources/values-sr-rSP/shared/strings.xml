@@ -214,6 +214,7 @@ Second \"item\" text"</string>
 Понашање је нестало раније у претрази, па је могуће укључено више заставица или је један од одговора био погрешан."</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">Конфигуришите MicroG опције</string>
   <string name="microg_settings_ai_hint">Управљајте пријављивањем на Google налог, GmsCore-ом и подешавањима пуш обавештења у позади</string>
   <string name="microg_settings_summary">Отворите подешавања MicroG-а</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -248,6 +249,9 @@ Second \"item\" text"</string>
 • Сталног затварања апликације
 • Неисправног рада нотификација
 • Неисправног рада музичког плејера у позадини"</string>
+  <string name="morphe_gms_core_remote_auth_title">Пријавите се на Google апликације</string>
+  <string name="morphe_gms_core_remote_auth_summary">Омогућава пријављивање у друге Google апликације путем MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Захтева ажурирање на најновији MicroG-RE</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Отвори системски панел за дељење</string>
   <string name="morphe_open_system_share_sheet_summary">Отвора системни прозор за делење уместо оног унутар апликације при делењу садржаја</string>

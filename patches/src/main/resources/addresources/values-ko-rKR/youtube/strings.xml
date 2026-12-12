@@ -482,6 +482,8 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">미리보기를 위해 썸네일을 스크러빙하세요</string>
   <string name="morphe_feed_thumbnail_scrub_summary">피드 동영상 썸네일을 잠시 누른 상태에서 옆으로 드래그하여 동영상을 미리 보고 선택한 시점에서 열 수 있습니다. 썸네일 밖에서 위나 아래로 밀면 취소됩니다</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">스크러빙 시 동영상 열기</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">썸네일 스크러빙을 멈췄을 때 선택한 시간부터 동영상을 엽니다. 미리보기만 하려면 이 설정을 끄세요</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">떼어서 취소</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">슬라이드하여 탐색 활성화하기</string>
@@ -864,7 +866,6 @@ Android 접근성 설정 및 게시자의 의도적인 배치가 우선 적용�
   <string name="morphe_caption_appearance_shared_layout">레이아웃 공유</string>
   <string name="morphe_caption_appearance_bottom">하단</string>
   <string name="morphe_caption_appearance_top">상단</string>
-  <string name="morphe_caption_appearance_accessibility_override">Android 자막 설정에 의해 재정의되었습니다.</string>
   <string name="morphe_caption_appearance_auto_save">변경사항이 자동으로 저장됩니다</string>
   <string name="morphe_caption_appearance_reset_primary">기본 스타일 초기화</string>
   <string name="morphe_caption_appearance_reset_secondary">보조 스타일 초기화</string>

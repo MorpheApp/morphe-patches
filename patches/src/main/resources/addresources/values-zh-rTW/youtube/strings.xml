@@ -478,6 +478,8 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">快速掃描縮圖以預覽</string>
   <string name="morphe_feed_thumbnail_scrub_summary">短按 feed 影片縮圖並向兩側拖曳以預覽影片，並在選定時間開啟。在縮圖之外向上或向下輕掃即可取消</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">快進時開啟影片</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">在放開縮圖快進時，於所選時間開啟影片。關閉此項僅進行預覽</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">放開以取消</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">啟用滑動預覽</string>
@@ -860,7 +862,6 @@ Android 無障礙設定和發行商刻意設定的位置可能會優先於此設
   <string name="morphe_caption_appearance_shared_layout">共用版面配置</string>
   <string name="morphe_caption_appearance_bottom">底部</string>
   <string name="morphe_caption_appearance_top">頂部</string>
-  <string name="morphe_caption_appearance_accessibility_override">已被 Android 字幕設定覆蓋。</string>
   <string name="morphe_caption_appearance_auto_save">變更將自動儲存</string>
   <string name="morphe_caption_appearance_reset_primary">重設主要樣式</string>
   <string name="morphe_caption_appearance_reset_secondary">重設次要樣式</string>

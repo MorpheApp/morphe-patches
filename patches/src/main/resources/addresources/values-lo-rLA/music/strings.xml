@@ -244,6 +244,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_remember_repeat_state_title">ຈົດຈຳສະຖານະການຫຼິ້ນຊ້ຳ</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">ຈົດຈຳສະຖານະການສຸ່ມ</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">ສຸ່ມສະເພາະເພງໃນອັລບັ້ມທີ່ຍັງບໍ່ທັນໄດ້ເປີດຟັງ</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">ການເປີດການສຸ່ມໃນລະຫວ່າງການຟັງອັລບັ້ມ ຈະຮັກສາເພງທີ່ໄດ້ຫຼິ້ນໄປແລ້ວກ່ອນໜ້ານີ້ ແລະ ຈະສຸ່ມສະເພາະເພງທີ່ເຫຼືອເທົ່ານັ້ນ</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">ຢຸດຊົ່ວຄາວເມື່ອປິດສຽງ</string>
   <string name="morphe_music_pause_when_muted_summary">ຢຸດການຫຼິ້ນເມື່ອລະບົບປິດສຽງ ແລະ ຫຼິ້ນຕໍ່ເມື່ອເພີ່ມລະດັບສຽງ</string>
@@ -899,6 +902,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_search_empty">ປ້ອນຊື່ເພງ ແລະ ສິລະປິນ</string>
   <string name="morphe_music_lyrics_search_google">ຄົ້ນຫາດ້ວຍ Google</string>
   <string name="morphe_music_lyrics_search_no_providers">ບໍ່ມີຜູ້ໃຫ້ບໍລິການທີ່ເປີດໃຊ້ງານໃດສາມາດຄົ້ນຫາເພງອື່ນໄດ້</string>
+  <string name="morphe_music_lyrics_import_ttml">ນຳເຂົ້າໄຟລ໌ TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_success">ນຳເຂົ້າເນື້ອເພງຈາກໄຟລ໌ສຳເລັດແລ້ວ</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">ໄຟລ໌ນີ້ບໍ່ມີເນື້ອເພງ TTML</string>
   <string name="morphe_music_lyrics_saved">ບັນທຶກແລ້ວ</string>
   <string name="morphe_music_lyrics_written_by">ຂຽນໂດຍ: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">ເນັ້ນຄຳສັບ ຫຼື ພະຍາງທີ່ຊິງຄ໌ແລ້ວ</string>

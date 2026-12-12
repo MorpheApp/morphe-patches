@@ -244,6 +244,9 @@ Crossfade pausatzeak musika bideo bat ikusteko zenbait bideo beltz utz ditzake. 
   <string name="morphe_music_remember_repeat_state_title">Gogoratu errepikazio-egoera</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Gogoratu nahasketa-egoera</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Shuffleatu soilik albumeko pista jokatzen ez direnk</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Album batren shuffle aktizatzeak pista egunganean jokatuta dagoenaren aurrekoak mantentzen ditu, eta gainerakoak soilik shuffleatzen ditu</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Gelditu isilduta dagoenean</string>
   <string name="morphe_music_pause_when_muted_summary">Erregengatzea gelditua izango da sistemaren bolumena isilduta dagoenean eta berriz hartuko du bolumena igotzean</string>
@@ -917,6 +920,9 @@ Beharrezko cookie-ak: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_search_empty">Sartu abestuko izenburua eta artista bat</string>
   <string name="morphe_music_lyrics_search_google">Bilatu Google-en</string>
   <string name="morphe_music_lyrics_search_no_providers">Gaitutako hornitzaileetatik bakar batek ere ezin du beste abestirik bilatu</string>
+  <string name="morphe_music_lyrics_import_ttml">Importatu TTML fitxategia</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Letrak importatu dira fitxategitik</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Fitxategak ez ditu TTML letarik</string>
   <string name="morphe_music_lyrics_saved">Gorde da</string>
   <string name="morphe_music_lyrics_written_by">Idatzi zuen: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Markatu sinkronizatutako hitzak edo silabak</string>

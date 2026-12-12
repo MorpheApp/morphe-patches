@@ -480,7 +480,9 @@ Second \"item\" text"</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">يعطّل وضع التنقل بدقّة الذي يتم تنشيطه عند سحب شريط التقدم لأعلى</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">مرر عبر الصور المصغرة للمعاينة</string>
-  <string name="morphe_feed_thumbnail_scrub_summary">اضغط لفترة وجيزة على الصورة المصغرة لفيديو في الخلاصة واسحب جانبياً لمعاينة الفيديو وفتحه في الوقت المحدد. اسحب لأعلى أو لأسفل خارج الصورة المصغرة للإلغاء</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">اضغط لفترة وجيزة على الصورة المصغرة لفيديو في الخلاصة واسحب جانبيًا لمعاينة الفيديو وفتحه في الوقت المحدد. اسحب لأعلى أو لأسفل خارج الصورة المصغرة للإلغاء</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">فتح الفيديو عند التمرير</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">فتح الفيديو عند الوقت المحدد عند ترك التمرير السريع للصورة المصغرة. قم بإيقاف التشغيل للمعاينة فقط</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">اترك للإلغاء</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">تفعيل التمرير للتقديم أو الترجيع</string>
@@ -863,7 +865,6 @@ Second \"item\" text"</string>
   <string name="morphe_caption_appearance_shared_layout">تخطيط مشترك</string>
   <string name="morphe_caption_appearance_bottom">أسفل</string>
   <string name="morphe_caption_appearance_top">أعلى</string>
-  <string name="morphe_caption_appearance_accessibility_override">يتم تجاوزها بواسطة إعدادات ترجمات Android.</string>
   <string name="morphe_caption_appearance_auto_save">يتم حفظ التغييرات تلقائيًا</string>
   <string name="morphe_caption_appearance_reset_primary">إعادة ضبط النمط الأساسي</string>
   <string name="morphe_caption_appearance_reset_secondary">إعادة ضبط النمط الثانوي</string>
@@ -1112,7 +1113,7 @@ Second \"item\" text"</string>
   <string name="morphe_feed_view_count_summary">يتم عرض عدد مشاهدات فيديوهات الخلاصة في أسفل يسار الصورة المصغرة بدلًا من أسفل العنوان. بعض الفيديوهات، مثل تلك الموجودة في الرفوف، قد لا تعرض عدد المشاهدات</string>
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
   <string name="morphe_feed_glass_badges_title">شارات الصور المصغرة الزجاجية</string>
-  <string name="morphe_feed_glass_badges_summary">يتم رسم الشارات الموجودة على الصور المصغرة لفيديوهات الموجز، مثل المدة وعدد المشاهدات وعدد تسجيلات الإعجاب وزر \"المشاهدة لاحقًا\"، كزجاج متجمد. يتطلب نظام Android 12 أو إصدارًا أحدث</string>
+  <string name="morphe_feed_glass_badges_summary">يتم رسم الشارات الموجودة على الصور المصغرة لفيديوهات الخلاصة، مثل المدة، عدد المشاهدات، عدد تسجيلات الإعجاب وزر المشاهدة لاحقًا، كزجاج متجمد. يتطلب نظام Android 12 أو إصدارًا أحدث</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">لا يوجد شيء في قائمة المحتوى التالي</string>
   <string name="morphe_local_queue_empty_hint">استخدام خيار تشغيل الفيديو التالي في قائمة المحتوى التالي على أي فيديو</string>

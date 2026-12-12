@@ -186,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\'은 별도의 로그인이 필요합니다. 계속하려면 여기를 탭하세요</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">현재 \'Android VR\'에 로그인되어 있습니다</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">이 기능을 사용하려면 \'기본 클라이언트\'를 \'Android VR\'로 변경하세요</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">이 기능을 사용하려면 \'기본 클라이언트\'를 \'Android VR\'로 변경하세요</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG-RE에서 제어함
+
+레거시 로그인 플로우를 사용하려면 'Google 앱에 로그인'을 비활성화하세요"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">\'Android VR\'에 로그인하기</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"'Android VR'에 로그인하면 일부 사용자의 재생 문제가 해결될 수 있습니다
 

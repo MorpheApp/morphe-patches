@@ -214,6 +214,7 @@ Izgleda da ponašanje aplikacije nije kontrolisano funkcijskom zastavicom."</str
 Ponašanje je nestalo ranije tokom pretrage, pa možda postoji više zastavica ili je jedan od odgovora bio pogrešan."</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">Konfigurišite MicroG opcije</string>
   <string name="microg_settings_ai_hint">Upravljajte prijavljivanjem na Google nalog, GmsCore i podešavanjima push obaveštenja u pozadini</string>
   <string name="microg_settings_summary">Otvori postavke MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -248,6 +249,9 @@ Ako se optimizacija baterije ne promeni, moguće je da ćete imati:
 • Aplikacija se može nasumično zatvarati
 • Obaveštenja možda neće raditi
 • Reprodukcija u pozadini možda neće raditi"</string>
+  <string name="morphe_gms_core_remote_auth_title">Prijavite se u Google aplikacije</string>
+  <string name="morphe_gms_core_remote_auth_summary">Omogućava prijavljivanje u druge Google aplikacije putem MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Zahteva ažuriranje na najnoviji MicroG-RE</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Otvori sistemski prozor za deljenje</string>
   <string name="morphe_open_system_share_sheet_summary">Otvara sistemski prozor za deljenje umesto onog u aplikaciji prilikom deljenja sadržaja</string>

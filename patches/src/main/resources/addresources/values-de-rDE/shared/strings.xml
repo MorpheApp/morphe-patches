@@ -214,6 +214,7 @@ Das App-Verhalten scheint nicht durch ein Feature-Flag gesteuert zu sein."</stri
 Das Verhalten ist früher in der Suche verschwunden, daher könnte mehr als ein Flag beteiligt sein oder eine der Antworten war falsch."</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">MicroG-Optionen konfigurieren</string>
   <string name="microg_settings_ai_hint">Google-Konto-Anmeldung, GmsCore und Einstellungen für Hintergrund-Push-Benachrichtigungen verwalten</string>
   <string name="microg_settings_summary">Öffne die MicroG-Einstellungen</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -248,6 +249,9 @@ Wird die Akkuoptimierung nicht geändert, kann es zu folgenden Problemen kommen:
 • Die App kann sich unerwartet schließen
 • Benachrichtigungen funktionieren möglicherweise nicht
 • Wiedergabe im Hintergrund funktioniert möglicherweise nicht"</string>
+  <string name="morphe_gms_core_remote_auth_title">Bei Google-Apps anmelden</string>
+  <string name="morphe_gms_core_remote_auth_summary">Ermöglicht die Anmeldung bei anderen Google-Apps über MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Erfordert die Aktualisierung auf das neueste MicroG-RE</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Systemfreigabe öffnen</string>
   <string name="morphe_open_system_share_sheet_summary">Öffnet die systemeigene Freigabeansicht anstelle der In-App-Ansicht, wenn du Inhalte teilst</string>

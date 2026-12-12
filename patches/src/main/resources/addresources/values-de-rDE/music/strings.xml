@@ -244,6 +244,9 @@ Wenn du Crossfade pausierst, um ein Musikvideo anzusehen, kann das dazu führen,
   <string name="morphe_music_remember_repeat_state_title">Zustand der Wiederholung merken</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Zustand der zufälligen Wiedergabe merken</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Nur noch nicht abgespielte Albumtitel mischen</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Wenn die Zufallswiedergabe während eines Albums aktiviert wird, bleiben die Titel, die vor dem aktuellen Titel bereits abgespielt wurden, erhalten, und nur der Rest wird gemischt</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Pause bei Stummschaltung</string>
   <string name="morphe_music_pause_when_muted_summary">Pause die Wiedergabe, wenn die Systemlautstärke stummgeschaltet ist, und setzt sie fort, wenn die Lautstärke erhöht wird</string>
@@ -917,6 +920,9 @@ Erforderliche Cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_search_empty">Songtitel und Interpret eingeben</string>
   <string name="morphe_music_lyrics_search_google">Mit Google suchen</string>
   <string name="morphe_music_lyrics_search_no_providers">Keiner der aktivierten Anbieter kann nach anderen Songs suchen</string>
+  <string name="morphe_music_lyrics_import_ttml">TTML-Datei importieren</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Songtexte aus der Datei importiert</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Die Datei enthält keine TTML-Songtexte</string>
   <string name="morphe_music_lyrics_saved">Gespeichert</string>
   <string name="morphe_music_lyrics_written_by">Geschrieben von: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Hebe synchronisierte Wörter oder Silben hervor.</string>

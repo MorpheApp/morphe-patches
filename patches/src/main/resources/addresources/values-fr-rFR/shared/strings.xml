@@ -215,6 +215,7 @@ Le comportement de l'application ne semble pas être contrôlé par un indicateu
 Le comportement a disparu plus tôt au cours de la recherche, donc plusieurs indicateurs sont peut-être impliqués ou l'une des réponses était erronée"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">Configurer les options de MicroG</string>
   <string name="microg_settings_ai_hint">Gérer la connexion au compte Google, GmsCore et les paramètres de notifications push en arrière-plan</string>
   <string name="microg_settings_summary">Ouvrir les paramètres de MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -249,6 +250,9 @@ Si les optimisations de la batterie ne sont pas modifiées, vous pourriez rencon
 • L'application peut se fermer de manière aléatoire
 • Les notifications peuvent ne pas fonctionner
 • La lecture en arrière-plan peut ne pas fonctionner"</string>
+  <string name="morphe_gms_core_remote_auth_title">Se connecter aux applications Google</string>
+  <string name="morphe_gms_core_remote_auth_summary">Permet de se connecter à d\'autres applications Google via MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Nécessite une mise à jour vers la dernière version de MicroG-RE</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Ouverture du menu \'Partager\' du système</string>
   <string name="morphe_open_system_share_sheet_summary">Ouvre le menu de partage du système au lieu de celui de l\'application lors du partage de contenu</string>

@@ -76,8 +76,18 @@ public class NavigationBarPatch {
     }
 
     //
-    // Settings button
+    // Downloads and Settings buttons
     //
+
+    /**
+     * Browse id of the native Offline Downloads page.
+     */
+    private static final String DOWNLOADS_BUTTON_BROWSE_ID = "FEmusic_offline";
+
+    /**
+     * Name of the string used as the label of the Downloads button.
+     */
+    private static final String DOWNLOADS_LABEL_STRING_NAME = "morphe_change_start_page_entry_downloads";
 
     private static final boolean SHOW_NAVIGATION_BAR_SETTINGS_BUTTON = Settings.SHOW_NAVIGATION_BAR_SETTINGS_BUTTON.get();
 
@@ -100,20 +110,28 @@ public class NavigationBarPatch {
 
     /**
      * Injection point.
-     * Adds the Settings button after the other buttons of the navigation bar.
+     * Adds the Downloads and Settings buttons after the other buttons of the navigation bar.
      *
      * @param buttons Proto messages of the navigation buttons.
      */
-    public static List<Object> addSettingsNavigationButton(List<Object> buttons) {
-        if (!SHOW_NAVIGATION_BAR_SETTINGS_BUTTON) return buttons;
+    public static List<Object> addNavigationButtons(List<Object> buttons) {
+        final boolean showDownloads = Settings.SHOW_NAVIGATION_BAR_DOWNLOADS_BUTTON.get();
+        final boolean showSettings = SHOW_NAVIGATION_BAR_SETTINGS_BUTTON;
+        if (!showDownloads && !showSettings) return buttons;
 
         try {
             List<Object> newButtons = new ArrayList<>(buttons);
-            newButtons.add(createNavigationButton(SETTINGS_BUTTON_BROWSE_ID,
-                    str(SETTINGS_LABEL_STRING_NAME), YTIconType.SETTINGS_VALUE));
+            if (showDownloads) {
+                newButtons.add(createNavigationButton(DOWNLOADS_BUTTON_BROWSE_ID,
+                        str(DOWNLOADS_LABEL_STRING_NAME), YTIconType.OFFLINE_DOWNLOAD_VALUE));
+            }
+            if (showSettings) {
+                newButtons.add(createNavigationButton(SETTINGS_BUTTON_BROWSE_ID,
+                        str(SETTINGS_LABEL_STRING_NAME), YTIconType.SETTINGS_VALUE));
+            }
             return newButtons;
         } catch (Exception ex) {
-            Logger.printException(() -> "addSettingsNavigationButton failure", ex);
+            Logger.printException(() -> "addNavigationButtons failure", ex);
             return buttons;
         }
     }

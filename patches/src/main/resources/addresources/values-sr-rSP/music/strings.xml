@@ -244,6 +244,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_remember_repeat_state_title">Запамти стање понављања</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Запамти стање случајног редоследа</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Насумиранј само непросветиране траке албума</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Укључивање насумиранја током албума задржава траке које су већ пуштене пре тренутне траке, а насумиранј само остале</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Паузирај када је звук искључен</string>
   <string name="morphe_music_pause_when_muted_summary">Паузира репродукцију када је системска јачина звука искључена и наставља је када се јачина звука подигне</string>
@@ -917,6 +920,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_search_empty">Унесите наслов песме и извођача</string>
   <string name="morphe_music_lyrics_search_google">Претражи са Google-ом</string>
   <string name="morphe_music_lyrics_search_no_providers">Ниједан од омогућених провајдера не може да претражује друге песме</string>
+  <string name="morphe_music_lyrics_import_ttml">Увези TTML датотеку</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Текст је успешно увезен из датотеке</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Датотека не садржи TTML текст</string>
   <string name="morphe_music_lyrics_saved">Сачувано</string>
   <string name="morphe_music_lyrics_written_by">Написао: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Истакни синхронизоване речи или слогове.</string>

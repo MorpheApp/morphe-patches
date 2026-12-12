@@ -214,6 +214,7 @@ Wygląda na to, że to zachowanie aplikacji nie jest kontrolowane przez żadną 
 Zachowanie ustąpiło wcześniej podczas wyszukiwania, więc może za nie odpowiadać więcej niż jedna flaga lub jedna z odpowiedzi była błędna"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">Skonfiguruj opcje MicroG</string>
   <string name="microg_settings_ai_hint">Zarządzaj logowaniem do konta Google, GmsCore i ustawieniami powiadomień push w tle</string>
   <string name="microg_settings_summary">Otwórz ustawienia MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -248,6 +249,9 @@ Jeśli ustawienia optymalizacji baterii nie zostaną zmienione, mogą wystąpić
 • Aplikacja może się nieoczekiwanie zamykać
 • Powiadomienia mogą nie działać
 • Odtwarzanie w tle może nie działać"</string>
+  <string name="morphe_gms_core_remote_auth_title">Zaloguj się do aplikacji Google</string>
+  <string name="morphe_gms_core_remote_auth_summary">Umożliwia logowanie do innych aplikacji Google za pośrednictwem MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Wymaga aktualizacji do najnowszej wersji MicroG-RE</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Otwórz systemowe menu udostępniania</string>
   <string name="morphe_open_system_share_sheet_summary">Otwiera systemowe menu udostępniania zamiast tego wbudowanego w aplikacji</string>

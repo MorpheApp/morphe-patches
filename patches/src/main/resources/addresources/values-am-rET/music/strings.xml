@@ -244,6 +244,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_remember_repeat_state_title">የድጋሚ ማጫወቻ ሁኔታን አስታውስ</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">የመቀላቀል ሁኔታን አስታውስ</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">ያልተጫወቱ የአልበም ትራኮችን ብቻ አቀላቅል</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">አንድ አልበም በሚጫወትበት ጊዜ ማቀላቀልን ማብራት ከአሁኑ ትራክ በፊት የተጫወቱትን ትራኮች እንደነበሩ ትተህ ቀሪዎቹን ብቻ ያቀላቅላል</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">ሲጠፋ ያቁም</string>
   <string name="morphe_music_pause_when_muted_summary">የስርዓቱ ድምጽ ሲጠፋ ተጫውቶ የነበረውን ያቆማል፣ ድምጹ ሲጨምር ደግሞ ይቀጥላል</string>
@@ -917,6 +920,9 @@ Rime Wordlist ሊያነባቸው የሚገቡትን ዝርዝሮች ምልክት
   <string name="morphe_music_lyrics_search_empty">የዘፈን ርዕስ እና የዘፋኝ ስም ያስገቡ</string>
   <string name="morphe_music_lyrics_search_google">በ Google ፈልግ</string>
   <string name="morphe_music_lyrics_search_no_providers">ከነቁት አቅራቢዎች አንዳቸውም ሌሎች ዘፈኖችን መፈለግ አይችሉም</string>
+  <string name="morphe_music_lyrics_import_ttml">የTTML ፋይል ያስመጡ</string>
+  <string name="morphe_music_lyrics_import_ttml_success">ግጥሞች ከፋይሉ ውስጥ ተሳብተዋል</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">ፋይሉ ምንም ዓይነት የTTML ግጥሞች የሉትም</string>
   <string name="morphe_music_lyrics_saved">ተቀምጧል</string>
   <string name="morphe_music_lyrics_written_by">በ%s የተጻፈ</string>
   <string name="morphe_music_lyrics_word_sync_title">የተቀናጁ ቃላትን ወይም የድምፅ ክፍሎችን አድምቀው ያሳዩ</string>

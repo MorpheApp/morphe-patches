@@ -244,6 +244,9 @@ Ecranul de blocare sau notificarea pot afișa temporar o stare învechită în t
   <string name="morphe_music_remember_repeat_state_title">Reține starea de repetare</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Reține starea de amestecare</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Amestecă doar pistele de album neascultate</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Activarea amestecării în timpul unui album păstrează pistele care au fost deja redate înainte de piesa curentă și amestecă doar restul</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Pauză când este pe mut</string>
   <string name="morphe_music_pause_when_muted_summary">Pune redarea pe pauză când volumul sistemului este pe mut și o reia când volumul este crescut</string>
@@ -912,6 +915,9 @@ Cookie-uri necesare: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_search_empty">Introduceți un titlu de melodie și un artist</string>
   <string name="morphe_music_lyrics_search_google">Căutare cu Google</string>
   <string name="morphe_music_lyrics_search_no_providers">Niciunul dintre furnizorii activați nu poate căuta alte melodii</string>
+  <string name="morphe_music_lyrics_import_ttml">Importă fișier TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Versurile au fost importate din fișier</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Fișierul nu conține versuri TTML</string>
   <string name="morphe_music_lyrics_saved">Salvat</string>
   <string name="morphe_music_lyrics_written_by">Scris de: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Evidențiați cuvintele sau silabele sincronizate</string>

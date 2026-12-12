@@ -244,6 +244,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_remember_repeat_state_title">পুনরাবৃত্তি অবস্থা মনে রাখুন</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">শাফল অবস্থা মনে রাখুন</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">শুধুমাত্র অ্যালবাম ট্র্যাকগুলোর মধ্যে যা বাজানো হয়নি তা শাফল করুন</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">অ্যালবামের চলাকালীন শাফল চালু করলে বর্তমান ট্র্যাকের আগে যে ট্র্যাকগুলো ইতিমধ্যে বাজানো হয়েছে তা অপরিবর্তিত থাকে এবং শুধুমাত্র বাকি ট্র্যাকগুলো শাফল হয়</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">মিউট থাকলে পজ করুন</string>
   <string name="morphe_music_pause_when_muted_summary">সিস্টেম ভলিউম মিউট থাকলে প্লেব্যাক পজ করে এবং ভলিউম বাড়ালে পুনরায় শুরু করে</string>
@@ -912,6 +915,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_search_empty">একটি গানের শিরোনাম এবং একজন শিল্পীর নাম লিখুন</string>
   <string name="morphe_music_lyrics_search_google">Google-এর মাধ্যমে খুঁজুন</string>
   <string name="morphe_music_lyrics_search_no_providers">সক্রিয় কোনো প্রোভাইডারই অন্য গানের জন্য অনুসন্ধান করতে পারে না</string>
+  <string name="morphe_music_lyrics_import_ttml">TTML ফাইল ইমপোর্ট করুন</string>
+  <string name="morphe_music_lyrics_import_ttml_success">ফাইল থেকে লিরিক্স ইমপোর্ট করা হয়েছে</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">ফাইলটিতে কোনো TTML লিরিক্স নেই</string>
   <string name="morphe_music_lyrics_saved">সংরক্ষিত হয়েছে</string>
   <string name="morphe_music_lyrics_written_by">লিখিত: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">সিঙ্ক্রোনাইজড শব্দ বা সিলেবল হাইলাইট করুন</string>
