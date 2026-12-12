@@ -21,10 +21,12 @@ import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.resource.ResourceType
 import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
 import app.morphe.patches.music.layout.miniplayer.miniplayerColorHookPatch
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.playservice.is_9_38_or_greater
 import app.morphe.patches.music.misc.playservice.is_9_39_or_greater
+import app.morphe.patches.music.misc.playservice.is_9_50_or_greater
 import app.morphe.patches.music.misc.playservice.versionCheckPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
@@ -42,9 +44,11 @@ import app.morphe.util.indexOfFirstLiteralInstructionOrThrow
 import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.builder.MutableMethodImplementation
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
 import com.android.tools.smali.dexlib2.util.MethodUtil
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/music/patches/NavigationBarPatch;"
@@ -187,9 +191,43 @@ val navigationBarPatch = patch(
         // Region for the Downloads and Settings buttons in the navigation bar.
         // The buttons are created with the factory of the buttons shown before the guide response is loaded.
         val navigationButtonFactory = DefaultNavigationButtonsFingerprint.instructionMatches.last().getMethodCalled()
-        // The factory is private, and the extension calls it.
-        navigationButtonFactory.accessFlags = (navigationButtonFactory.accessFlags and
-                AccessFlags.PRIVATE.value.inv()) or AccessFlags.PUBLIC.value
+        val factoryType = navigationButtonFactory.definingClass
+
+        val factoryCall = if (AccessFlags.STATIC.isSet(navigationButtonFactory.accessFlags)) {
+            // The factory is private, and the extension calls it.
+            navigationButtonFactory.accessFlags = (navigationButtonFactory.accessFlags and
+                    AccessFlags.PRIVATE.value.inv()) or AccessFlags.PUBLIC.value
+
+            "invoke-static { p1, p2, p3 }, $navigationButtonFactory"
+        } else {
+            // 9.50+ the factory is a private instance method. It stays private because the app
+            // calls it with invoke-direct, and a public method calls it for the extension.
+            val factoryBridge = ImmutableMethod(
+                factoryType,
+                "patch_createNavigationButton",
+                navigationButtonFactory.parameters,
+                navigationButtonFactory.returnType,
+                AccessFlags.PUBLIC.value or AccessFlags.FINAL.value,
+                null,
+                null,
+                MutableMethodImplementation(4),
+            ).toMutable().apply {
+                addInstructions(
+                    0,
+                    """
+                        invoke-direct { p0, p1, p2, p3 }, $navigationButtonFactory
+                        move-result-object p0
+                        return-object p0
+                    """
+                )
+            }
+            mutableClassDefBy(factoryType).methods.add(factoryBridge)
+
+            """
+                check-cast p0, $factoryType
+                invoke-virtual { p0, p1, p2, p3 }, $factoryBridge
+            """
+        }
 
         val iconType = navigationButtonFactory.parameterTypes[2].toString()
         // The fields of the enum constants are obfuscated, so the icon type is found by its value.
@@ -200,13 +238,13 @@ val navigationBarPatch = patch(
             parameters = listOf("I")
         ).originalMethod
 
-        // The method has only its parameter registers, so the icon type replaces its value in p2.
+        // The method has only its parameter registers, so the icon type replaces its value in p3.
         Fingerprint(definingClass = EXTENSION_CLASS, name = "createNavigationButton").method.addInstructions(
             0,
             """
-                invoke-static { p2 }, $iconTypeLookupMethod
-                move-result-object p2
-                invoke-static { p0, p1, p2 }, $navigationButtonFactory
+                invoke-static { p3 }, $iconTypeLookupMethod
+                move-result-object p3
+                $factoryCall
                 move-result-object p0
                 return-object p0
             """
@@ -216,12 +254,14 @@ val navigationBarPatch = patch(
             it.method.apply {
                 val index = it.instructionMatches[1].index
                 val register = getInstruction<TwoRegisterInstruction>(index).registerA
+                // The object the list is stored in. Since 9.50 it is also the button factory.
+                val factoryRegister = getInstruction<TwoRegisterInstruction>(index).registerB
 
                 // A branch jumps straight to the field put, so the code goes at its label.
                 addInstructionsAtControlFlowLabel(
                     index,
                     """
-                        invoke-static { v$register }, $EXTENSION_CLASS->addNavigationButtons(Ljava/util/List;)Ljava/util/List;
+                        invoke-static { v$factoryRegister, v$register }, $EXTENSION_CLASS->addNavigationButtons(Ljava/lang/Object;Ljava/util/List;)Ljava/util/List;
                         move-result-object v$register
                     """
                 )
@@ -377,11 +417,15 @@ val navigationBarPatch = patch(
         }
 
         // Region for hide cast and search buttons in the top bar.
-        val playerOverlayChip = resourceId(ResourceType.ID, "player_overlay_chip")
         val searchButton = resourceId(ResourceType.LAYOUT, "search_button")
 
-        arrayOf(
-            Triple(PlayerOverlayChipFingerprint, playerOverlayChip, "hideCastButton"),
+        listOfNotNull(
+            // 9.50+ the player overlay chip was removed.
+            if (is_9_50_or_greater) null else Triple(
+                PlayerOverlayChipFingerprint,
+                resourceId(ResourceType.ID, "player_overlay_chip"),
+                "hideCastButton"
+            ),
             Triple(SearchActionViewFingerprint, searchButton, "hideSearchButton")
         ).forEach { (fingerprint, resourceIdLiteral, methodName) ->
             fingerprint.method.apply {

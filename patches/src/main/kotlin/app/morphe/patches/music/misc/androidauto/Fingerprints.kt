@@ -115,7 +115,7 @@ internal object StockSettingsTemplateFingerprint : Fingerprint(
             name = "getString",
             parameters = listOf("I"),
             returnType = "Ljava/lang/String;",
-            location = MatchAfterWithin(3)
+            location = MatchAfterWithin(6)
         ),
         // The settings controller, which reads the settings and creates the toggle listeners.
         fieldAccess(

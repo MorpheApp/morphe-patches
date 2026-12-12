@@ -26,10 +26,7 @@ internal const val MDX_QUEUE_MOVE_SERVER_EDIT_FLAG = 45418016L
 internal object MediaRoute2ProviderRefreshRoutesFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf(),
-    strings = listOf(
-        "androidx.mediarouter.media.KEY_ORIGINAL_ROUTE_ID",
-        "Cannot find the original route Id. route=",
-    ),
+    strings = listOf("androidx.mediarouter.media.KEY_ORIGINAL_ROUTE_ID"),
     filters = listOf(
         fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Landroid/media/MediaRouter2;"),
         methodCall(

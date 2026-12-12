@@ -102,13 +102,14 @@ internal object NavigationButtonsListFingerprint : Fingerprint(
  * Matches the method that makes the navigation buttons shown before the guide response is loaded.
  * The last filter is the call of the factory of the navigation button protos,
  * which takes the browse id, the label and the icon type.
+ * The factory is static before 9.50, and a private instance method since 9.50.
  */
 internal object DefaultNavigationButtonsFingerprint : Fingerprint(
     filters = listOf(
         resourceLiteral(ResourceType.STRING, "pivot_home"),
         string("FEmusic_home"),
         methodCall(
-            opcode = Opcode.INVOKE_STATIC,
+            opcodes = listOf(Opcode.INVOKE_STATIC, Opcode.INVOKE_DIRECT),
             parameters = listOf("Ljava/lang/String;", "Ljava/lang/String;", "L"),
             location = MatchAfterWithin(5)
         )

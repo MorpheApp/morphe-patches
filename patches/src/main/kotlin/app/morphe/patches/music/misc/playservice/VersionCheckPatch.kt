@@ -48,6 +48,8 @@ var is_9_46_or_greater: Boolean by Delegates.notNull()
     private set
 var is_9_49_or_greater: Boolean by Delegates.notNull()
     private set
+var is_9_50_or_greater: Boolean by Delegates.notNull()
+    private set
 
 val versionCheckPatch = patch {
     execute {
@@ -76,5 +78,6 @@ val versionCheckPatch = patch {
         is_9_45_or_greater = isEqualsOrGreaterThan("9.45.00")
         is_9_46_or_greater = isEqualsOrGreaterThan("9.46.00")
         is_9_49_or_greater = isEqualsOrGreaterThan("9.49.00")
+        is_9_50_or_greater = isEqualsOrGreaterThan("9.50.00")
     }
 }
