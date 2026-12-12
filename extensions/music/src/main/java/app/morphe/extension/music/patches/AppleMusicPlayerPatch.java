@@ -22,10 +22,12 @@ import android.graphics.Shader;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.LayerDrawable;
+import android.os.Build;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.view.ViewTreeObserver;
+import android.view.WindowInsets;
 import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
@@ -106,6 +108,12 @@ public final class AppleMusicPlayerPatch {
         private final Map<View, Drawable> hiddenBackgrounds = new IdentityHashMap<>();
         private final Map<View, Drawable> hiddenForegrounds = new IdentityHashMap<>();
 
+        // Reused for each frame.
+        private final int[] pageLocation = new int[2];
+        private final int[] parentLocation = new int[2];
+        private final int[] thumbnailLocation = new int[2];
+        private final int[] viewLocation = new int[2];
+
         @Nullable
         private ArtworkView artworkView;
         @Nullable
@@ -183,16 +191,13 @@ public final class AppleMusicPlayerPatch {
             if (!view.isLaidOut()) return;
 
             ViewGroup page = playerPage;
-            int[] pageLocation = new int[2];
-            int[] parentLocation = new int[2];
-            int[] thumbnailLocation = new int[2];
             page.getLocationInWindow(pageLocation);
             parent.getLocationInWindow(parentLocation);
             thumbnail.getLocationInWindow(thumbnailLocation);
 
             // Also cover the status bar if the page starts just below it.
             int top = pageLocation[1];
-            if (top > 0 && top <= statusBarHeight()) top = 0;
+            if (top > 0 && top <= statusBarHeight(page)) top = 0;
 
             final int width = page.getWidth();
             final float thumbnailBottom = thumbnailLocation[1] + thumbnail.getHeight() - top;
@@ -218,8 +223,9 @@ public final class AppleMusicPlayerPatch {
          */
         private void hideViewsBehind(View artwork) {
             hideBackground(thumbnail);
-            if (thumbnail.getForeground() != null) {
-                hiddenForegrounds.put(thumbnail, thumbnail.getForeground());
+            Drawable foreground = thumbnail.getForeground();
+            if (foreground != null) {
+                hiddenForegrounds.put(thumbnail, foreground);
                 thumbnail.setForeground(null);
             }
 
@@ -253,10 +259,8 @@ public final class AppleMusicPlayerPatch {
          * Larger views, such as the player background, are kept.
          */
         private boolean hasArtworkBounds(View view) {
-            int[] location = new int[2];
-            int[] artworkLocation = new int[2];
-            view.getLocationInWindow(location);
-            thumbnail.getLocationInWindow(artworkLocation);
+            view.getLocationInWindow(viewLocation);
+            thumbnail.getLocationInWindow(thumbnailLocation);
             final int width = thumbnail.getWidth();
             final int height = thumbnail.getHeight();
             final float toleranceX = width * BOUNDS_TOLERANCE;
@@ -264,8 +268,8 @@ public final class AppleMusicPlayerPatch {
 
             return Math.abs(view.getWidth() - width) <= toleranceX
                     && Math.abs(view.getHeight() - height) <= toleranceY
-                    && Math.abs(location[0] - artworkLocation[0]) <= toleranceX
-                    && Math.abs(location[1] - artworkLocation[1]) <= toleranceY;
+                    && Math.abs(viewLocation[0] - thumbnailLocation[0]) <= toleranceX
+                    && Math.abs(viewLocation[1] - thumbnailLocation[1]) <= toleranceY;
         }
 
         private void restoreViewsBehind() {
@@ -377,11 +381,13 @@ public final class AppleMusicPlayerPatch {
             return shownBitmap;
         }
 
-        @SuppressLint({"DiscouragedApi", "InternalInsetResource"})
-        private int statusBarHeight() {
-            android.content.res.Resources resources = thumbnail.getResources();
-            final int id = resources.getIdentifier("status_bar_height", "dimen", "android");
-            return id == 0 ? 0 : resources.getDimensionPixelSize(id);
+        @SuppressWarnings("deprecation")
+        private static int statusBarHeight(View view) {
+            WindowInsets insets = view.getRootWindowInsets();
+            if (insets == null) return 0;
+            return Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+                    ? insets.getInsets(WindowInsets.Type.statusBars()).top
+                    : insets.getSystemWindowInsetTop();
         }
 
         /**
