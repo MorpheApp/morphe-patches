@@ -84,13 +84,13 @@ public final class LyricsDuetPaletteSheet {
         tagHint.setText(str("morphe_music_lyrics_duet_colors_hint"));
         tagHint.setTextColor(LyricsSheetChrome.DIALOG_BUTTON_TEXT_COLOR);
         tagHint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
-        tagHint.setPadding(0, Dim.dp10, 0, Dim.dp4);
+        tagHint.setPadding(0, Dim.dp10, 0, 0);
         contentHost.addView(tagHint, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT));
         sheetRoot.addView(contentHost, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+                LinearLayout.LayoutParams.WRAP_CONTENT));
 
         Button reset = CustomDialog.createAccentButton(
                 context, str("morphe_settings_reset"), () -> {

@@ -195,6 +195,7 @@ public final class LyricsPanelView extends FrameLayout
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable updateTranslateLabelRunnable = this::updateTranslateLabel;
     private final Runnable updateRomanizeLabelRunnable = this::updateRomanizeLabel;
+    private final Runnable duetPaletteLabelResetRunnable = this::updateDuetPaletteLabel;
 
     /**
      * Plays the animated artwork of the song, if that background style is set.
@@ -446,6 +447,7 @@ public final class LyricsPanelView extends FrameLayout
      * Views are {@code null} where the line has no agent label, indexing alongside {@link #lineViews}.
      */
     private final List<TextView> agentTags = new ArrayList<>();
+    private final List<Integer> agentTagColors = new ArrayList<>();
 
     private boolean isDuetSong;
 
@@ -1086,6 +1088,7 @@ public final class LyricsPanelView extends FrameLayout
         }
         if (w != oldw) {
             post(this::relayoutAllLines);
+            post(this::normalizeButtonRowSpacing);
         }
         fullscreenController.onSizeChanged();
     }
@@ -2029,11 +2032,17 @@ public final class LyricsPanelView extends FrameLayout
         }
         Settings.LYRICS_DUET_COLORS_ENABLED.save(!LyricsDuetColors.isEnabled());
         refreshDuetColors();
+        flashButtonLabel(duetPaletteView,
+                str("morphe_music_lyrics_duet_palette_flash"),
+                duetPaletteLabelResetRunnable, 1500);
     }
 
     private void onDuetPaletteLongPressed() {
         if (isDuetPaletteVisibleForCurrentLyrics()) {
             openDuetPaletteSheet();
+            flashButtonLabel(duetPaletteView,
+                    str("morphe_music_lyrics_duet_palette_flash"),
+                    duetPaletteLabelResetRunnable, 1500);
         }
     }
 
@@ -2043,6 +2052,7 @@ public final class LyricsPanelView extends FrameLayout
 
     private void refreshDuetColors() {
         applyDuetColorSettings();
+        refreshAgentTagColors();
         PlayerLiveLyricsView.onSettingsChanged(false);
     }
 
@@ -2586,6 +2596,7 @@ public final class LyricsPanelView extends FrameLayout
                 lineRows.add(currentParentRow);
                 sectionTags.add(null);
                 agentTags.add(null);
+                agentTagColors.add(0);
                 lineUnsungSpans.add(null);
                 lineIsBackground.add(true);
                 return;
@@ -2616,9 +2627,7 @@ public final class LyricsPanelView extends FrameLayout
             final String agentName = agentChanged && agentNames != null
                     ? agentNames.get(agentId) : null;
             TextView agentTag = createSectionTag(context, agentName);
-            if (agentTag != null && duetColor != 0) {
-                agentTag.setTextColor(0xEB000000 | (duetColor & 0x00FFFFFF));
-            }
+            applyAgentTagColor(agentTag, duetColor);
 
             if (sectionTag != null || agentTag != null) {
                 final boolean centeredForLayout = isCenteredForLayout(line.isCentered(),
@@ -2642,6 +2651,7 @@ public final class LyricsPanelView extends FrameLayout
             lineRows.add(lineRow);
             sectionTags.add(sectionTag);
             agentTags.add(agentTag);
+            agentTagColors.add(duetColor);
             lineUnsungSpans.add(null);
             lineIsBackground.add(false);
         }
@@ -5306,6 +5316,12 @@ public final class LyricsPanelView extends FrameLayout
         }
     }
 
+    private void updateDuetPaletteLabel() {
+        if (duetPaletteView != null) {
+            setButtonLabel(duetPaletteView, null, LyricsDuetColors.isEnabled());
+        }
+    }
+
 
     /** Height of the region rendered above the original line, i.e. how far the main lyric sits below the row top. */
     private int mainLineOffset(TextView lineView) {
@@ -5896,6 +5912,7 @@ public final class LyricsPanelView extends FrameLayout
         lineRows.clear();
         sectionTags.clear();
         agentTags.clear();
+        agentTagColors.clear();
         lineWordSpans.clear();
         lineReadingSpans.clear();
         lineOriginalStarts.clear();
@@ -6843,6 +6860,35 @@ public final class LyricsPanelView extends FrameLayout
         return tag;
     }
 
+    private static void applyAgentTagColor(@Nullable TextView tag, int duetColor) {
+        if (tag == null) {
+            return;
+        }
+        if (duetColor != 0) {
+            final int rgb = duetColor & 0x00FFFFFF;
+            tag.setTextColor(0xEB000000 | rgb);
+            if (tag.getBackground() instanceof PillDrawable pill) {
+                pill.setBaseColor(rgb);
+            }
+        } else {
+            tag.setTextColor(0xEB000000 | (LyricsColors.lineTextColor() & 0x00FFFFFF));
+            if (tag.getBackground() instanceof PillDrawable pill) {
+                pill.setBaseColor(LyricsColors.lineTextColor());
+            }
+        }
+    }
+
+    private void refreshAgentTagColors() {
+        Lyrics current = lyrics;
+        final LyricsDuetColors.DuetPlan plan = LyricsDuetColors.activePlanFor(current);
+        for (int i = 0; i < agentTags.size(); i++) {
+            final int color = i < agentTagColors.size() && plan.colorForLine(i) != 0
+                    ? plan.colorForLine(i) : 0;
+            agentTagColors.set(i, color);
+            applyAgentTagColor(agentTags.get(i), color);
+        }
+    }
+
     private FrameLayout.LayoutParams tagRowLayoutParams(int lineIndex, boolean showSection) {
         FrameLayout.LayoutParams params = slotLayoutParams();
         applyTagRowMargins(params, lineIndex, showSection);
@@ -6963,7 +7009,16 @@ public final class LyricsPanelView extends FrameLayout
     }
 
     void normalizeButtonRowSpacing() {
+        // On a narrow/portrait width the gap tightens so all icon pills stay on screen; a label
+        // that would still overflow is caught by the pre-expansion prediction in flashButtonLabel.
         int gap = Dim.dp12;
+        int available = buttonRow.getWidth();
+        if (available <= 0) {
+            available = getWidth();
+        }
+        if (available > 0 && available < Dim.dp(320)) {
+            gap = Dim.dp4;
+        }
         boolean firstShown = true;
         for (int i = 0; i < buttonRow.getChildCount(); i++) {
             View child = buttonRow.getChildAt(i);
@@ -7925,9 +7980,42 @@ public final class LyricsPanelView extends FrameLayout
 
     private void flashButtonLabel(@Nullable TextView button, @Nullable String text,
                                   Runnable reset, long durationMs) {
-        setButtonLabel(button, text, true);
         handler.removeCallbacks(reset);
         handler.postDelayed(reset, durationMs);
+        // Predict before changing the text: if growing this pill would push the row past the
+        // screen on a narrow/portrait layout, keep the icon and let the action's toast speak.
+        if (ToolbarLabelFit.canExpand(button, text, toolbarAvailableWidth(button))) {
+            setButtonLabel(button, text, true);
+        } else {
+            setButtonLabel(button, null, ToolbarLabelFit.activeWithoutLabel(button, duetPaletteView,
+                    LyricsDuetColors.isEnabled()));
+        }
+    }
+
+    /**
+     * Width left for {@code button} to grow into: the row's span minus the room its siblings
+     * currently take. Falls back to the screen on a transient zero pass.
+     */
+    private int toolbarAvailableWidth(@Nullable TextView button) {
+        int total = buttonRow.getWidth();
+        if (total <= 0) {
+            total = getWidth();
+        }
+        if (total <= 0) {
+            total = getResources().getDisplayMetrics().widthPixels;
+        }
+        int siblings = 0;
+        for (int i = 0; i < buttonRow.getChildCount(); i++) {
+            View child = buttonRow.getChildAt(i);
+            if (child == button || child.getVisibility() == GONE) {
+                continue;
+            }
+            siblings += child.getWidth();
+            if (child.getLayoutParams() instanceof ViewGroup.MarginLayoutParams mlp) {
+                siblings += mlp.leftMargin + mlp.rightMargin;
+            }
+        }
+        return Math.max(0, total - siblings);
     }
 
 
