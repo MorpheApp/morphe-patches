@@ -49,6 +49,7 @@ import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.patches.components.StringFilterGroup;
 import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.settings.LongSetting;
+import app.morphe.extension.youtube.innertube.ElementTexts.BrowseEndpoint;
 import app.morphe.extension.youtube.innertube.ElementTexts.CommentData;
 import app.morphe.extension.youtube.innertube.ElementTexts.CompactChannelData;
 import app.morphe.extension.youtube.innertube.ElementTexts.Element;
@@ -100,9 +101,11 @@ import app.morphe.extension.youtube.shared.PlayerType;
  * Keywords that start with @ also match the channel handle of the videos.
  * Collaboration videos match the names and the handles of all their channels.
  * A shelf of the search results is hidden if all its videos and Shorts match, such as the latest videos
- * of a channel. The Shorts of these shelves have only the id of the channel, and the videos of
- * a channel that is live have no handle, so the name and the handle of the channel are found
- * with the channel card that is above the shelf.
+ * of a channel.
+ * Some videos and Shorts have only the id of their channel and no handle, such as the Shorts of these
+ * shelves and of the Home feed, the videos of a channel that is live and the videos of an official
+ * artist channel. The name and the handle of these channels are found with the channel cards of the
+ * search results and with the other videos of the channel that were shown before.
  *
  * The replies of a comment that is hidden are hidden too.
  *
@@ -143,7 +146,13 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
     private static final String CHANNEL_ID_PREFIX = "UC";
     private static final int CHANNEL_ID_LENGTH = 24;
 
-    private static final int MAX_CHANNELS = 100;
+    private static final int MAX_CHANNELS = 500;
+
+    /**
+     * Start of the canonical base url of a channel that is its handle, such as "/@handle".
+     * Other channels use their id, such as "/channel/UC...".
+     */
+    private static final String HANDLE_URL_PREFIX = "/" + HANDLE_PREFIX;
 
     private static final int MAX_HIDDEN_COMMENTS = 200;
 
@@ -158,10 +167,11 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
     private static final String CHANNEL_CARD_TEMPLATE = "compact_channel.e";
 
     /**
-     * Channels of the channel cards of the search results, by channel id. Oldest channels are removed first.
+     * Channels of the channel cards of the search results and handles of the channels of the videos,
+     * by channel id. The channels that were not used for the longest time are removed first.
      */
     private static final Map<String, Channel> channels = Collections.synchronizedMap(
-            Utils.createSizeRestrictedMap(MAX_CHANNELS));
+            Utils.createSizeRestrictedMap(MAX_CHANNELS, true));
 
     /** Shared static reference so the UI can query without holding a filter instance. */
     private static final BufferHideStatsTracker sharedTracker =
@@ -598,9 +608,7 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
         ElementModel model = element.getType().getComponentType().getModel();
         if (model.hasShortsShelfModel()) {
             InnertubeCommandHolder endpoint = model.getShortsShelfModel().getHeader().getEndpoint();
-            // Some shelves do not have the handle.
-            return matchesChannel(search, endpoint, match) || matchesChannelId(search,
-                    endpoint.getInnertubeCommand().getBrowseEndpoint().getBrowseId(), match);
+            return matchesChannel(search, endpoint, match);
         }
 
         List<HorizontalShelfItem> items = model.getHorizontalShelfModel().getData().getItemsList();
@@ -791,20 +799,27 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
     /**
      * @param endpoint Command that opens a channel, or the sheet with the channels of a collaboration video.
      * @return If a keyword that is a handle matches the handle of a channel,
-     *         or a keyword matches the name of a channel of the sheet.
+     *         or a keyword matches the name of a channel of the sheet,
+     *         or a keyword matches a channel that is known by its id (see {@link #matchesChannelId}).
      */
     private static boolean matchesChannel(StringTrieSearch search, InnertubeCommandHolder endpoint,
                                           KeywordMatch match) {
         InnertubeCommand command = endpoint.getInnertubeCommand();
-        final String canonicalBaseUrl = command.getBrowseEndpoint().getCanonicalBaseUrl();
-        if (matchesHandle(search, canonicalBaseUrl, match)) {
-            return true;
+        BrowseEndpoint browseEndpoint = command.getBrowseEndpoint();
+        String channelId = browseEndpoint.getBrowseId();
+        String canonicalBaseUrl = browseEndpoint.getCanonicalBaseUrl();
+        if (canonicalBaseUrl.startsWith(HANDLE_URL_PREFIX)) {
+            if (matchesHandle(search, canonicalBaseUrl, match)) {
+                return true;
+            }
+            // Other videos of the channel can have only the channel id, such as the Shorts of the Home feed.
+            if (!channelId.isEmpty()) {
+                channels.putIfAbsent(channelId, new Channel("", canonicalBaseUrl));
+            }
         }
-        // Remember the handle by channel id, so cards of this channel that have no
-        // canonicalBaseUrl (see matchesChannelId) can still match @handle keywords.
-        final String channelId = command.getBrowseEndpoint().getBrowseId();
-        if (!canonicalBaseUrl.isEmpty() && !channelId.isEmpty()) {
-            channels.putIfAbsent(channelId, new Channel("", canonicalBaseUrl));
+        // The url of some channels is their id and not their handle, such as an official artist channel.
+        if (matchesChannelId(search, channelId, match)) {
+            return true;
         }
 
         for (PanelContent content : command.getShowSheetCommand().getPanelLoadingStrategy()
@@ -820,7 +835,8 @@ public final class KeywordContentFilter extends BufferPhraseFilter {
     }
 
     /**
-     * @return If a keyword matches the name or the handle of a channel of the channel cards.
+     * @return If a keyword matches the name or the handle of a channel of the channel cards,
+     *         or the handle of a channel of the videos that were shown before.
      */
     private static boolean matchesChannelId(StringTrieSearch search, String channelId, KeywordMatch match) {
         Channel channel = channels.get(channelId);
