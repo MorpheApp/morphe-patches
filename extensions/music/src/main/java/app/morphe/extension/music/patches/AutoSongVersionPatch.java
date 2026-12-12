@@ -170,7 +170,7 @@ public final class AutoSongVersionPatch {
      */
     public static void trackPlaylist(String videoId, String playlistId, int playlistIndex) {
         try {
-            PlaylistReplacement.queueChanged();
+            ManualSongReplacementPatch.queueChanged();
             if (!shouldPlaySongVersions()) return;
             prepareQueue();
 
@@ -194,7 +194,7 @@ public final class AutoSongVersionPatch {
 
     /** Replace a music video that just started with the song. */
     private static void autoSwitchToSongVersion(String videoId) {
-        PlaylistReplacement.queueChanged();
+        ManualSongReplacementPatch.queueChanged();
         if (!shouldPlaySongVersions() || !isVideoId(videoId)) return;
 
         Utils.runOnBackgroundThread(() -> {
@@ -235,9 +235,10 @@ public final class AutoSongVersionPatch {
         QueueAccess access = capturedQueue();
         if (access == null) return;
         int index = access.patch_atvCurrentIndex();
-        if (videoId.equals(videoAt(access, index)) && PlaylistReplacement.mapped(access, index)) return;
+        // A replaced track plays the version the user chose.
+        if (videoId.equals(videoAt(access, index)) && ManualSongReplacementPatch.mapped(access, index)) return;
         // The app fetches the next track's streams early, those should never wait.
-        if (videoId.equals(videoAt(access, access.patch_atvCurrentIndex() + 1))) return;
+        if (videoId.equals(videoAt(access, index + 1))) return;
 
         // A tapped track only shows as current after its streams loaded so it can't be replaced
         // here yet. With the answer ready it happens right away.
@@ -272,15 +273,14 @@ public final class AutoSongVersionPatch {
         if (songId.isEmpty()) return false;
 
         synchronized (queueEditLock) {
-            if (!isCurrentTrack(access, videoId, 0) || ManualSongReplacement.protectedAt(access, access.patch_atvCurrentIndex())) return false;
+            if (!isCurrentTrack(access, videoId, 0)
+                    || ManualSongReplacement.protectedAt(access, access.patch_atvCurrentIndex())) return false;
 
             // The song plays next and doesn't need its own lookup.
             songVersions.put(songId, NO_SONG_VERSION);
             rememberSwitch(videoId, songId);
             final boolean switched = switchInQueue(Utils.getContext(), access, videoId, songId);
-            Logger.printDebug(() -> "song version: " + videoId + " -> " + songId + " switched: " + switched
-                    + " selected=" + videoAt(access, access.patch_atvCurrentIndex())
-                    + " player=" + VideoInformation.getVideoId());
+            Logger.printDebug(() -> "song version: " + videoId + " -> " + songId + " switched: " + switched);
             return switched;
         }
     }
@@ -327,7 +327,7 @@ public final class AutoSongVersionPatch {
     public static void onQueueChanged() {
         try {
             notifyQueueChanged();
-            PlaylistReplacement.queueChanged();
+            ManualSongReplacementPatch.queueChanged();
             if (!shouldPlaySongVersions()) return;
 
             QueueAccess access = capturedQueue();
@@ -384,7 +384,7 @@ public final class AutoSongVersionPatch {
         for (int offset = 1; offset <= TRACKS_TO_LOOK_AHEAD; offset++) {
             String videoId = videoAt(access, index + offset);
             if (videoId == null) break;
-            if (!isVideoId(videoId) || PlaylistReplacement.mapped(access, index + offset)) continue;
+            if (!isVideoId(videoId) || ManualSongReplacementPatch.mapped(access, index + offset)) continue;
             try {
                 songVersionOf(videoId);
             } catch (Exception ex) {
@@ -405,8 +405,9 @@ public final class AutoSongVersionPatch {
             } else if (late.songId().equals(videoAt(access, index + 1))) {
                 lateInsert = null;
                 synchronized (queueEditLock) {
-                    if (!ManualSongReplacement.protectedAt(access, index + 1))
+                    if (!ManualSongReplacement.protectedAt(access, index + 1)) {
                         runOnQueueExecutor(executor, () -> removeTrackAt(access, index + 1, late.songId()));
+                    }
                 }
                 return; // Removing it changes the queue, which runs this again.
             }

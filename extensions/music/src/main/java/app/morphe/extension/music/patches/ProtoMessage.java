@@ -62,12 +62,8 @@ public final class ProtoMessage {
     }
 
     long varintField(int fieldNumber) {
-        return varintField(fieldNumber, 0);
-    }
-
-    long varintField(int fieldNumber, long missing) {
         ProtoMessage field = messageField(fieldNumber, WIRE_VARINT);
-        if (field.isEmpty()) return missing;
+        if (field.isEmpty()) return 0;
         try {
             return CodedInputStream.newInstance(data, field.start, field.end - field.start).readRawVarint64();
         } catch (IOException ex) {
