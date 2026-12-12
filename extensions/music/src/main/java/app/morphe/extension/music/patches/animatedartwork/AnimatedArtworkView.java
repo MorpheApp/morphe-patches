@@ -54,6 +54,7 @@ import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 
+import app.morphe.extension.music.patches.AppleMusicPlayerPatch;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsPanelInstaller;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
@@ -165,6 +166,10 @@ final class AnimatedArtworkView extends TextureView
      * If the video is shown over the whole player page instead of over the player artwork.
      */
     private final boolean playerBackground;
+    /**
+     * If this view is inside the artwork view of the Apple Music player.
+     */
+    boolean embedded;
 
     // Player background only.
     /**
@@ -255,6 +260,18 @@ final class AnimatedArtworkView extends TextureView
      */
     static AnimatedArtworkView addPlayerBackground(ImageView thumbnail, File file) {
         return add(thumbnail, file, true);
+    }
+
+    static AnimatedArtworkView addInto(ImageView thumbnail, ViewGroup container, File file,
+                                       int width, int height) {
+        AnimatedArtworkView view = new AnimatedArtworkView(thumbnail, file, false);
+        view.embedded = true;
+        container.addView(view, new ViewGroup.LayoutParams(width, height));
+        return view;
+    }
+
+    boolean isShownAsPlayerBackground() {
+        return playerBackground && rendering && getVisibility() == VISIBLE;
     }
 
     private static AnimatedArtworkView add(ImageView thumbnail, File file, boolean playerBackground) {
@@ -442,6 +459,10 @@ final class AnimatedArtworkView extends TextureView
             int visibility = thumbnail.getVisibility();
             if (playerBackground && visibility == VISIBLE && !updatePlayerPageBounds()) {
                 visibility = INVISIBLE;
+            }
+            // The Apple Music player plays the square artwork in its own view.
+            if (!playerBackground && !embedded && AppleMusicPlayerPatch.hidesArtwork(thumbnail)) {
+                visibility = GONE;
             }
             if (getVisibility() != visibility) {
                 // Updates the playback in onVisibilityChanged().
@@ -852,6 +873,8 @@ final class AnimatedArtworkView extends TextureView
     }
 
     private void setThumbnailImageAlpha(int alpha) {
+        // The Apple Music player keeps the player artwork hidden while it draws its own.
+        if (alpha == IMAGE_ALPHA_OPAQUE && AppleMusicPlayerPatch.hidesArtwork(thumbnail)) return;
         if (thumbnail.getImageAlpha() != alpha) {
             thumbnail.setImageAlpha(alpha);
         }

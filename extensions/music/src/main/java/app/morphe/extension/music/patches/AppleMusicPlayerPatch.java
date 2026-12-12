@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches/pull/6312
+ * https://github.com/MorpheApp/morphe-patches
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -28,11 +28,14 @@ import android.view.ViewGroup;
 import android.view.ViewParent;
 import android.view.ViewTreeObserver;
 import android.view.WindowInsets;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import java.io.File;
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.List;
@@ -69,6 +72,20 @@ public final class AppleMusicPlayerPatch {
         } catch (Exception ex) {
             Logger.printException(() -> "setPlayerThumbnail failure", ex);
         }
+    }
+
+    private static final long HANDOFF_FADE_MS = 300;
+
+    /**
+     * Player artwork that is currently replaced.
+     */
+    private static WeakReference<ImageView> replacedArtwork = new WeakReference<>(null);
+
+    /**
+     * @return If the player artwork must stay hidden.
+     */
+    public static boolean hidesArtwork(ImageView thumbnail) {
+        return replacedArtwork.get() == thumbnail;
     }
 
     /**
@@ -129,6 +146,11 @@ public final class AppleMusicPlayerPatch {
         private Bitmap shownBitmap;
         private boolean active;
         private boolean addPending;
+        private boolean videoPending;
+        @Nullable
+        private View video;
+        @Nullable
+        private File videoFile;
 
         Controller(ImageView thumbnail) {
             this.thumbnail = thumbnail;
@@ -158,13 +180,18 @@ public final class AppleMusicPlayerPatch {
         }
 
         private void update() {
-            // Animated artwork has its own views, and takes priority.
-            if (AnimatedArtworkPatch.currentArtworkFile() != null
-                    // The player hides the artwork while it shows a video.
-                    || !thumbnail.isShown()
+            // The player hides the artwork while it shows a video.
+            if (!thumbnail.isShown()
                     || !findPlayerPage()
                     || !isFullPlayerShown()) {
                 deactivate();
+                return;
+            }
+
+            // Canvas and video shots take over once they are on screen. Until then
+            // this artwork stays, so the player artwork never shows in between.
+            if (AnimatedArtworkPatch.isPlayerBackgroundShown()) {
+                handOff();
                 return;
             }
 
@@ -208,13 +235,84 @@ public final class AppleMusicPlayerPatch {
             final float y = top - parentLocation[1] - view.getTop();
             if (view.getTranslationX() != x) view.setTranslationX(x);
             if (view.getTranslationY() != y) view.setTranslationY(y);
+            view.animate().cancel();
             if (view.getAlpha() != thumbnail.getAlpha()) view.setAlpha(thumbnail.getAlpha());
             view.setArtwork(bitmap, width, height);
+            updateVideo(view, width, height);
 
             disableClipping();
             hideViewsBehind(view);
             if (thumbnail.getImageAlpha() != 0) thumbnail.setImageAlpha(0);
+            replacedArtwork = new WeakReference<>(thumbnail);
             active = true;
+        }
+
+        /**
+         * Plays the animated album artwork of Apple Music in place of the still artwork.
+         * The still artwork shows until the first video frame.
+         */
+        private void updateVideo(ArtworkView container, int width, int height) {
+            File file = AnimatedArtworkPatch.currentSquareArtworkFile();
+            View current = video;
+            if (current != null && (file == null || !file.equals(videoFile)
+                    || current.getParent() != container)) {
+                removeVideo();
+                current = null;
+            }
+            if (current != null) {
+                ViewGroup.LayoutParams params = current.getLayoutParams();
+                if (params.width != width || params.height != height) {
+                    params.width = width;
+                    params.height = height;
+                    current.setLayoutParams(params);
+                }
+                return;
+            }
+            if (file == null || videoPending) return;
+
+            videoPending = true;
+            // Views can't be added while the hierarchy is drawn.
+            thumbnail.post(() -> {
+                videoPending = false;
+                if (!active || video != null
+                        || !file.equals(AnimatedArtworkPatch.currentSquareArtworkFile())) {
+                    return;
+                }
+                videoFile = file;
+                video = AnimatedArtworkPatch.attachSquareArtwork(
+                        thumbnail, container, file, width, height);
+                video.setScaleX(ArtworkView.ZOOM);
+                video.setScaleY(ArtworkView.ZOOM);
+            });
+        }
+
+        private void removeVideo() {
+            View current = video;
+            if (current == null) return;
+            video = null;
+            videoFile = null;
+            // Removal is posted for the same reason as adding.
+            current.setVisibility(View.GONE);
+            thumbnail.post(() -> AnimatedArtworkPatch.detachAnimatedArtwork(current));
+        }
+
+        /**
+         * Cross fades to the player background video, which is below this artwork.
+         */
+        private void handOff() {
+            if (!active) return;
+            active = false;
+            replacedArtwork.clear();
+
+            removeVideo();
+            restoreViewsBehind();
+            // Clipping stays off, as the background video draws outside its parents too.
+            thumbnail.setImageAlpha(0);
+            ArtworkView view = artworkView;
+            if (view != null) {
+                view.animate().alpha(0).setDuration(HANDOFF_FADE_MS)
+                        .withEndAction(() -> view.setVisibility(View.GONE));
+            }
         }
 
         /**
@@ -303,10 +401,21 @@ public final class AppleMusicPlayerPatch {
         }
 
         private void deactivate() {
-            if (!active) return;
+            if (!active) {
+                // Left over after a hand off to a background video that is now gone.
+                if (clipStates != null && !AnimatedArtworkPatch.isPlayerBackgroundShown()) {
+                    restoreClipping();
+                }
+                return;
+            }
             active = false;
+            replacedArtwork.clear();
 
-            if (artworkView != null) artworkView.setVisibility(View.GONE);
+            removeVideo();
+            if (artworkView != null) {
+                artworkView.animate().cancel();
+                artworkView.setVisibility(View.GONE);
+            }
             restoreClipping();
             restoreViewsBehind();
             thumbnail.setImageAlpha(255);
@@ -394,7 +503,15 @@ public final class AppleMusicPlayerPatch {
          * The artwork is drawn outside the bounds of its parents.
          */
         private void disableClipping() {
-            if (clipStates != null) return;
+            if (clipStates != null) {
+                // Another view may have restored the clipping.
+                for (ClipState state : clipStates) {
+                    state.group.setClipChildren(false);
+                    state.group.setClipToPadding(false);
+                    state.group.setClipToOutline(false);
+                }
+                return;
+            }
 
             List<ClipState> states = new ArrayList<>();
             for (ViewParent parent = thumbnail.getParent(); parent instanceof ViewGroup group;
@@ -430,11 +547,11 @@ public final class AppleMusicPlayerPatch {
      * Draws the artwork beyond its own bounds, so the layout of the player is not changed.
      */
     @SuppressLint("ViewConstructor")
-    private static final class ArtworkView extends View {
+    private static final class ArtworkView extends FrameLayout {
         /**
          * Extra zoom, so rounded corners of the source artwork are outside the screen.
          */
-        private static final float ZOOM = 1.02f;
+        static final float ZOOM = 1.02f;
 
         private final Paint bitmapPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
         private final Paint fadePaint = new Paint();
@@ -451,6 +568,9 @@ public final class AppleMusicPlayerPatch {
             super(context);
             fadePaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
             setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
+            setWillNotDraw(false);
+            setClipChildren(false);
+            setClipToPadding(false);
         }
 
         void setArtwork(Bitmap bitmap, int width, int height) {
@@ -481,7 +601,7 @@ public final class AppleMusicPlayerPatch {
         }
 
         @Override
-        protected void onDraw(@NonNull Canvas canvas) {
+        protected void dispatchDraw(@NonNull Canvas canvas) {
             Bitmap bitmap = artwork;
             if (bitmap == null || bitmap.isRecycled()) return;
 
@@ -498,6 +618,8 @@ public final class AppleMusicPlayerPatch {
             // Fading to transparent blends with any background color of the player.
             final int layer = canvas.saveLayer(target, null);
             canvas.drawBitmap(bitmap, source, target, bitmapPaint);
+            // The animated artwork, so it fades out like the still artwork.
+            super.dispatchDraw(canvas);
             canvas.drawRect(target, scrimPaint);
             canvas.drawRect(target, fadePaint);
             canvas.restoreToCount(layer);
