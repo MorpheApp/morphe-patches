@@ -13,6 +13,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.preference.Preference;
+import android.preference.PreferenceManager;
 import android.util.AttributeSet;
 
 import androidx.annotation.Nullable;
@@ -60,8 +61,19 @@ public class AutoExportPreference extends Preference {
     }
 
     private void init() {
-        Setting.preferences.preferences.registerOnSharedPreferenceChangeListener(folderListener);
         updateSummary();
+    }
+
+    @Override
+    protected void onAttachedToHierarchy(PreferenceManager preferenceManager) {
+        super.onAttachedToHierarchy(preferenceManager);
+        Setting.preferences.preferences.registerOnSharedPreferenceChangeListener(folderListener);
+    }
+
+    @Override
+    protected void onPrepareForRemoval() {
+        super.onPrepareForRemoval();
+        Setting.preferences.preferences.unregisterOnSharedPreferenceChangeListener(folderListener);
     }
 
     @Override

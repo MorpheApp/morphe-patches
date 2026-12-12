@@ -18,6 +18,7 @@ import android.os.Looper;
 import androidx.annotation.Nullable;
 
 import java.io.IOException;
+import java.util.concurrent.atomic.AtomicInteger;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -52,11 +53,27 @@ public final class AutoExportSettings {
                 scheduleWrite();
             };
 
+    /**
+     * The number of the last write that was asked for.
+     */
+    private static final AtomicInteger writeNumber = new AtomicInteger();
+
     private static final Runnable writeTask = () -> {
         final String snapshot = createSnapshot();
         if (snapshot == null) return;
-        Utils.runOnBackgroundThread(() -> writeFile(snapshot));
+        final int number = writeNumber.incrementAndGet();
+        Utils.runOnBackgroundThread(() -> writeFile(snapshot, number));
     };
+
+    /**
+     * The number of the write that wrote the file last.
+     */
+    private static int writtenNumber;
+
+    /**
+     * Only one write at a time, so a slow write cannot put older settings back into the file.
+     */
+    private static final Object writeLock = new Object();
 
     private static boolean listenerRegistered;
 
@@ -106,8 +123,9 @@ public final class AutoExportSettings {
             return;
         }
 
+        final int number = writeNumber.incrementAndGet();
         Utils.runOnBackgroundThread(() -> {
-            writeFile(snapshot);
+            writeFile(snapshot, number);
             Utils.runOnMainThread(then);
         });
     }
@@ -264,32 +282,41 @@ public final class AutoExportSettings {
 
     /**
      * Writes the settings file, if the file does not hold the settings already.
+     *
+     * @param snapshot The settings to write.
+     * @param number   The number of this write. A write that is older than the one that wrote the
+     *                 file last is skipped, so a slow write cannot put older settings back.
      */
-    private static void writeFile(String snapshot) {
-        try {
-            final String folder = SharedSettings.AUTO_EXPORT_FOLDER.get();
-            if (folder.isEmpty()) return;
+    private static void writeFile(String snapshot, int number) {
+        synchronized (writeLock) {
+            if (number < writtenNumber) return;
+            writtenNumber = number;
 
-            final Uri file = DocumentTree.findFile(folder, settingsFileName());
-            final String existing = file == null ? null : DocumentTree.readText(file);
+            try {
+                final String folder = SharedSettings.AUTO_EXPORT_FOLDER.get();
+                if (folder.isEmpty()) return;
 
-            if (AutoExportSnapshot.isSameContent(existing, snapshot)) {
+                final Uri file = DocumentTree.findFile(folder, settingsFileName());
+                final String existing = file == null ? null : DocumentTree.readText(file);
+
+                if (AutoExportSnapshot.isSameContent(existing, snapshot)) {
+                    writeFailed = false;
+                    return;
+                }
+
+                if (existing != null) {
+                    // The previous settings are kept, so a change that is regretted can be restored.
+                    DocumentTree.writeText(DocumentTree.findOrCreateFile(folder, backupFileName()), existing);
+                }
+
+                final Uri target = file == null ? DocumentTree.findOrCreateFile(folder, settingsFileName()) : file;
+                DocumentTree.writeText(target, snapshot);
+
                 writeFailed = false;
-                return;
+            } catch (Exception ex) {
+                Logger.printException(() -> "Writing the settings file failure", ex);
+                showWriteFailure();
             }
-
-            if (existing != null) {
-                // The previous settings are kept, so a change that is regretted can be restored.
-                DocumentTree.writeText(DocumentTree.findOrCreateFile(folder, backupFileName()), existing);
-            }
-
-            final Uri target = file == null ? DocumentTree.findOrCreateFile(folder, settingsFileName()) : file;
-            DocumentTree.writeText(target, snapshot);
-
-            writeFailed = false;
-        } catch (Exception ex) {
-            Logger.printException(() -> "Writing the settings file failure", ex);
-            showWriteFailure();
         }
     }
 
