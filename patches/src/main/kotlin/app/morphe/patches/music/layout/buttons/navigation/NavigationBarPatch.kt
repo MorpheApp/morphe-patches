@@ -81,6 +81,7 @@ val navigationBarPatch = patch(
                     SwitchPreference("morphe_music_hide_navigation_bar_explore_button"),
                     SwitchPreference("morphe_music_hide_navigation_bar_library_button"),
                     SwitchPreference("morphe_music_hide_navigation_bar_upgrade_button"),
+                    SwitchPreference("morphe_music_show_navigation_bar_downloads_button"),
                     SwitchPreference("morphe_music_show_navigation_bar_settings_button", titleKey = "morphe_show_settings_button_title"),
                     SwitchPreference("morphe_music_show_navigation_bar_settings_button_type", titleKey = "morphe_show_settings_button_type_title", summary = true),
                     SwitchPreference("morphe_music_hide_navigation_bar", titleKey = "morphe_hide_navigation_bar_title"),
@@ -183,8 +184,8 @@ val navigationBarPatch = patch(
             }
         }
 
-        // Region for the Settings button in the navigation bar.
-        // The button is created with the factory of the buttons shown before the guide response is loaded.
+        // Region for the Downloads and Settings buttons in the navigation bar.
+        // The buttons are created with the factory of the buttons shown before the guide response is loaded.
         val navigationButtonFactory = DefaultNavigationButtonsFingerprint.instructionMatches.last().getMethodCalled()
         // The factory is private, and the extension calls it.
         navigationButtonFactory.accessFlags = (navigationButtonFactory.accessFlags and
@@ -220,7 +221,7 @@ val navigationBarPatch = patch(
                 addInstructionsAtControlFlowLabel(
                     index,
                     """
-                        invoke-static { v$register }, $EXTENSION_CLASS->addSettingsNavigationButton(Ljava/util/List;)Ljava/util/List;
+                        invoke-static { v$register }, $EXTENSION_CLASS->addNavigationButtons(Ljava/util/List;)Ljava/util/List;
                         move-result-object v$register
                     """
                 )
