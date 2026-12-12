@@ -56,6 +56,13 @@ public final class PlaylistRoutes {
             Route.Method.POST, "browse/edit_playlist?fields=status,playlistEditResults"
     ).compile();
 
+    /**
+     * Removes the like of a video, which also removes the video from the liked videos.
+     */
+    public static final Route.CompiledRoute REMOVE_LIKE = new Route(
+            Route.Method.POST, "like/removelike?prettyPrint=false"
+    ).compile();
+
     public static final Route.CompiledRoute GET_PLAYLISTS = new Route(
             Route.Method.POST, "playlist/get_add_to_playlist?prettyPrint=false"
     ).compile();
@@ -252,6 +259,19 @@ public final class PlaylistRoutes {
             return body.toString().getBytes(StandardCharsets.UTF_8);
         } catch (JSONException ex) {
             Logger.printException(() -> "removeVideosBody failed", ex);
+        }
+        return new byte[0];
+    }
+
+    public static byte[] removeLikeBody(String videoId) {
+        try {
+            JSONObject body = getBaseContentJson();
+            JSONObject target = new JSONObject();
+            target.put("videoId", videoId);
+            body.put("target", target);
+            return body.toString().getBytes(StandardCharsets.UTF_8);
+        } catch (JSONException ex) {
+            Logger.printException(() -> "removeLikeBody failed", ex);
         }
         return new byte[0];
     }
