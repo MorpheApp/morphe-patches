@@ -1908,10 +1908,10 @@ public final class FeedVideoCardsPatch {
      * Injection point.
      * Called when a compact video is bound, such as a video of the watch history, which is not drawn by Litho.
      * The like count and the view count are drawn on its thumbnail, the same as on the thumbnails beside the texts
-     * of the Litho lists.
+     * of the Litho lists, and its duration is drawn as glass.
      */
     public static void onCompactVideoBound(TextView titleView, @Nullable String videoId) {
-        if (!FeedEngagementCountsPatch.ENABLED && !FeedViewCountPatch.ENABLED) {
+        if (!FeedEngagementCountsPatch.ENABLED && !FeedViewCountPatch.ENABLED && !GlassThumbnailBadgesPatch.ENABLED) {
             return;
         }
         try {
@@ -1947,6 +1947,7 @@ public final class FeedVideoCardsPatch {
             duration = new Rect(0, 0, durationView.getWidth(), durationView.getHeight());
             ((ViewGroup) thumbnail).offsetDescendantRectToMyCoords(durationView, duration);
         }
+        GlassThumbnailBadgesPatch.onCompactVideoLaidOut(thumbnail, durationView);
         final Rect frame = new Rect(0, 0, thumbnail.getWidth(), thumbnail.getHeight());
         if (duration == null) {
             // The duration is not found, so its position is estimated, and the badge does not overlap it.
