@@ -45,7 +45,6 @@ import java.util.function.Consumer;
 import app.morphe.extension.reddit.patches.DownloadLocationPatch;
 import app.morphe.extension.reddit.patches.DownloadLocationPatch.Option;
 import app.morphe.extension.reddit.settings.Settings;
-import app.morphe.extension.reddit.utils.DocumentTree;
 import app.morphe.extension.reddit.utils.DownloadPathPattern;
 import app.morphe.extension.reddit.utils.RedditAccounts;
 import app.morphe.extension.shared.Logger;
@@ -54,6 +53,7 @@ import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragmen
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.utils.DocumentTree;
 
 /**
  * Lists the download location of all accounts and of each account.
