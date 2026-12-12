@@ -34,6 +34,10 @@ import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.music.video.information.musicVideoInformationPatch
 import app.morphe.patches.shared.misc.assistant.settingsAssistantManifestPatch
+import app.morphe.patches.shared.misc.fix.proto.GET_GENERATED_REGISTRY
+import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
+import app.morphe.patches.shared.misc.fix.proto.parseByteArrayWithRegistryMethodRef
+import app.morphe.patches.shared.misc.fix.proto.protoDefaultInstance
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.mediasession.addSetMetadataHook
 import app.morphe.patches.shared.misc.mediasession.addSetMetadataWithSessionHook
@@ -48,6 +52,7 @@ import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPrefer
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCategory
+import app.morphe.patches.youtube.interaction.downloads.ResolveCommandFingerprint
 import app.morphe.util.ResourceGroup
 import app.morphe.util.copyResources
 import app.morphe.util.findInstructionIndicesReversedOrThrow
@@ -61,6 +66,8 @@ import java.util.logging.Logger
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/music/patches/lyrics/LyricsPatch;"
 private const val LYRICS_BUTTON_CLASS = "Lapp/morphe/extension/music/patches/lyrics/LyricsButtonPatch;"
+private const val LYRICS_COMMAND_RESOLVER =
+    $$"Lapp/morphe/extension/music/patches/lyrics/LyricsButtonPatch$CommandResolver;"
 internal const val PANEL_INSTALLER_CLASS = "Lapp/morphe/extension/music/patches/lyrics/ui/LyricsPanelInstaller;"
 private const val LOCKSCREEN_CLASS = "Lapp/morphe/extension/music/patches/lyrics/session/LockScreenLyrics;"
 private const val MINIPLAYER_LYRICS_CLASS = "Lapp/morphe/extension/music/patches/lyrics/session/MiniplayerLyrics;"
@@ -86,6 +93,7 @@ val lyricsPatch = patch(
         addResourcesPatch,
         lithoFilterPatch,
         elementProtoParserHookPatch,
+        fixProtoLibraryPatch,
         mediaSessionHookPatch,
         musicVideoInformationPatch,
         versionCheckPatch,
@@ -467,6 +475,35 @@ val lyricsPatch = patch(
                 mutableClassDefBy(addTabMethod.definingClass)
                     .addPatchInterface(TABS_BUILDER_INTERFACE, "patch_appendTab", addTabMethod)
             }
+        }
+
+        // Opens the lyrics panel with the command of the Lyrics button when the button is
+        // scrolled off-screen and its view is not mounted.
+        ResolveCommandFingerprint.let {
+            val resolveMethod = it.method
+            val commandType = resolveMethod.parameterTypes.first().toString()
+
+            it.classDef.addPatchInterface(
+                LYRICS_COMMAND_RESOLVER,
+                "patch_resolveLyricsCommand",
+                """
+                    sget-object v0, ${protoDefaultInstance(commandType)}
+                    invoke-static { }, $GET_GENERATED_REGISTRY
+                    move-result-object v1
+                    invoke-static { v0, p1, v1 }, ${parseByteArrayWithRegistryMethodRef.get()!!}
+                    move-result-object v0
+                    check-cast v0, $commandType
+                    new-instance v1, Ljava/util/HashMap;
+                    invoke-direct { v1 }, Ljava/util/HashMap;-><init>()V
+                    invoke-virtual { p0, v0, v1 }, $resolveMethod
+                    return-void
+                """
+            )
+
+            resolveMethod.addInstruction(
+                0,
+                "invoke-static { p0 }, $LYRICS_BUTTON_CLASS->setCommandResolver($LYRICS_COMMAND_RESOLVER)V"
+            )
         }
 
         TabControllerAddTabFingerprint.let {
