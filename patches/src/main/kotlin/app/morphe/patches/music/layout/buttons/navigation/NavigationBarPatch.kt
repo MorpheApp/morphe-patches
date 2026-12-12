@@ -89,6 +89,11 @@ val navigationBarPatch = patch(
                     SwitchPreference("morphe_music_show_navigation_bar_settings_button", titleKey = "morphe_show_settings_button_title"),
                     SwitchPreference("morphe_music_show_navigation_bar_settings_button_type", titleKey = "morphe_show_settings_button_type_title", summary = true),
                     SwitchPreference("morphe_music_hide_navigation_bar", titleKey = "morphe_hide_navigation_bar_title"),
+                    NonInteractivePreference(
+                        key = "morphe_music_navigation_buttons_order",
+                        tag = "app.morphe.extension.music.settings.preference.NavigationButtonsOrderPreference",
+                        selectable = true
+                    ),
                     SwitchPreference("morphe_music_hide_navigation_bar_labels", titleKey = "morphe_hide_navigation_button_labels_title"),
                     SwitchPreference("morphe_music_navigation_bar_glass", titleKey = "morphe_navigation_bar_glass_title", summary = true),
                     // Height, width, button spacing, opacity and rim brightness, with a preview.

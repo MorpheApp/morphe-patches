@@ -32,10 +32,19 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.google.protobuf.CodedInputStream;
 import com.google.protobuf.MessageLite;
+import com.google.protobuf.WireFormat;
 
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.IdentityHashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import app.morphe.extension.music.settings.MusicActivityHook;
 import app.morphe.extension.music.settings.Settings;
@@ -76,8 +85,20 @@ public class NavigationBarPatch {
     }
 
     //
-    // Downloads and Settings buttons
+    // Downloads, Settings, and button ordering
     //
+
+    /**
+     * Browse id and localized label of a navigation button.
+     */
+    public record NavButtonInfo(String id, String label) {}
+
+    private static final int PIVOT_BAR_ITEM_RENDERER_FIELD = 117501096;
+    private static final int BROWSE_ENDPOINT_FIELD = 48687626;
+    private static final int ACCESSIBILITY_DATA_FIELD = 75730170;
+
+    private static final Map<Object, NavButtonInfo> parsedButtonCache =
+            Collections.synchronizedMap(new IdentityHashMap<>());
 
     /**
      * Browse id of the native Offline Downloads page.
@@ -110,7 +131,8 @@ public class NavigationBarPatch {
 
     /**
      * Injection point.
-     * Adds the Downloads and Settings buttons after the other buttons of the navigation bar.
+     * Adds the Downloads and Settings buttons after the other buttons of the navigation bar,
+     * records discovered buttons, and applies the user-defined button order.
      *
      * @param buttonFactory The object that holds the list of navigation buttons. Since 9.50 it
      *                      also creates the navigation button protos.
@@ -119,23 +141,294 @@ public class NavigationBarPatch {
     public static List<Object> addNavigationButtons(Object buttonFactory, List<Object> buttons) {
         final boolean showDownloads = Settings.SHOW_NAVIGATION_BAR_DOWNLOADS_BUTTON.get();
         final boolean showSettings = SHOW_NAVIGATION_BAR_SETTINGS_BUTTON;
-        if (!showDownloads && !showSettings) return buttons;
 
         try {
-            List<Object> newButtons = new ArrayList<>(buttons);
-            if (showDownloads) {
-                newButtons.add(createNavigationButton(buttonFactory, DOWNLOADS_BUTTON_BROWSE_ID,
-                        str(DOWNLOADS_LABEL_STRING_NAME), YTIconType.OFFLINE_DOWNLOAD_VALUE));
+            List<Object> newButtons = buttons;
+            if (showDownloads || showSettings) {
+                newButtons = new ArrayList<>(buttons);
+                if (showDownloads) {
+                    newButtons.add(createNavigationButton(buttonFactory, DOWNLOADS_BUTTON_BROWSE_ID,
+                            str(DOWNLOADS_LABEL_STRING_NAME), YTIconType.OFFLINE_DOWNLOAD_VALUE));
+                }
+                if (showSettings) {
+                    newButtons.add(createNavigationButton(buttonFactory, SETTINGS_BUTTON_BROWSE_ID,
+                            str(SETTINGS_LABEL_STRING_NAME), YTIconType.SETTINGS_VALUE));
+                }
             }
-            if (showSettings) {
-                newButtons.add(createNavigationButton(buttonFactory, SETTINGS_BUTTON_BROWSE_ID,
-                        str(SETTINGS_LABEL_STRING_NAME), YTIconType.SETTINGS_VALUE));
-            }
-            return newButtons;
+
+            discoverNavigationButtons(newButtons);
+            return applyNavigationButtonsOrder(newButtons);
         } catch (Exception ex) {
             Logger.printException(() -> "addNavigationButtons failure", ex);
             return buttons;
         }
+    }
+
+    /**
+     * Extracts the browse identifier and display label from a navigation button proto.
+     */
+    @Nullable
+    private static NavButtonInfo getNavigationButtonInfo(@Nullable Object button) {
+        if (!(button instanceof MessageLite message)) {
+            return null;
+        }
+        NavButtonInfo cached = parsedButtonCache.get(button);
+        if (cached != null) {
+            return cached;
+        }
+        try {
+            NavButtonInfo info = parsePivotBarSupportedRenderers(message.toByteArray());
+            if (info != null) {
+                parsedButtonCache.put(button, info);
+            }
+            return info;
+        } catch (Exception ex) {
+            Logger.printException(() -> "Failed to parse navigation button proto", ex);
+            return null;
+        }
+    }
+
+    @Nullable
+    private static NavButtonInfo parsePivotBarSupportedRenderers(byte[] bytes) throws IOException {
+        CodedInputStream input = CodedInputStream.newInstance(bytes);
+        while (!input.isAtEnd()) {
+            int tag = input.readTag();
+            if (tag == 0) break;
+            int fieldNumber = WireFormat.getTagFieldNumber(tag);
+            int wireType = WireFormat.getTagWireType(tag);
+            if (fieldNumber == PIVOT_BAR_ITEM_RENDERER_FIELD && wireType == WireFormat.WIRETYPE_LENGTH_DELIMITED) {
+                return parsePivotBarItemRenderer(input.readByteArray());
+            } else if (fieldNumber == 1 && wireType == WireFormat.WIRETYPE_LENGTH_DELIMITED) {
+                // Direct PivotBarItemRenderer fallback.
+                return parsePivotBarItemRenderer(bytes);
+            } else {
+                input.skipField(tag);
+            }
+        }
+        return null;
+    }
+
+    @Nullable
+    private static NavButtonInfo parsePivotBarItemRenderer(byte[] bytes) throws IOException {
+        String pivotId = "";
+        String endpointBrowseId = "";
+        String title = "";
+        String accessibilityLabel = "";
+
+        CodedInputStream input = CodedInputStream.newInstance(bytes);
+        while (!input.isAtEnd()) {
+            int tag = input.readTag();
+            if (tag == 0) break;
+            int fieldNumber = WireFormat.getTagFieldNumber(tag);
+            int wireType = WireFormat.getTagWireType(tag);
+
+            if (wireType != WireFormat.WIRETYPE_LENGTH_DELIMITED) {
+                input.skipField(tag);
+                continue;
+            }
+
+            switch (fieldNumber) {
+                case 1 -> pivotId = input.readStringRequireUtf8();
+                case 2 -> endpointBrowseId = parseBrowseEndpointId(input.readByteArray());
+                case 3 -> title = parseFormattedString(input.readByteArray());
+                case 6 -> accessibilityLabel = parseAccessibilityLabel(input.readByteArray());
+                default -> input.skipField(tag);
+            }
+        }
+
+        String id = !pivotId.isEmpty() ? pivotId : endpointBrowseId;
+        if (id.isEmpty()) {
+            return null;
+        }
+        String label = !title.isEmpty() ? title : accessibilityLabel;
+        return new NavButtonInfo(id, label.isEmpty() ? id : label);
+    }
+
+    private static String parseBrowseEndpointId(byte[] bytes) throws IOException {
+        CodedInputStream input = CodedInputStream.newInstance(bytes);
+        while (!input.isAtEnd()) {
+            int tag = input.readTag();
+            if (tag == 0) break;
+            if (WireFormat.getTagFieldNumber(tag) == BROWSE_ENDPOINT_FIELD
+                    && WireFormat.getTagWireType(tag) == WireFormat.WIRETYPE_LENGTH_DELIMITED) {
+                CodedInputStream endpoint = CodedInputStream.newInstance(input.readByteArray());
+                while (!endpoint.isAtEnd()) {
+                    int innerTag = endpoint.readTag();
+                    if (innerTag == 0) break;
+                    if (WireFormat.getTagFieldNumber(innerTag) == 2
+                            && WireFormat.getTagWireType(innerTag) == WireFormat.WIRETYPE_LENGTH_DELIMITED) {
+                        return endpoint.readStringRequireUtf8();
+                    }
+                    endpoint.skipField(innerTag);
+                }
+            } else {
+                input.skipField(tag);
+            }
+        }
+        return "";
+    }
+
+    private static String parseFormattedString(byte[] bytes) throws IOException {
+        StringBuilder runsText = new StringBuilder();
+        String simpleText = "";
+        CodedInputStream input = CodedInputStream.newInstance(bytes);
+        while (!input.isAtEnd()) {
+            int tag = input.readTag();
+            if (tag == 0) break;
+            int fieldNumber = WireFormat.getTagFieldNumber(tag);
+            int wireType = WireFormat.getTagWireType(tag);
+            if (fieldNumber == 1 && wireType == WireFormat.WIRETYPE_LENGTH_DELIMITED) {
+                CodedInputStream run = CodedInputStream.newInstance(input.readByteArray());
+                while (!run.isAtEnd()) {
+                    int runTag = run.readTag();
+                    if (runTag == 0) break;
+                    if (WireFormat.getTagFieldNumber(runTag) == 1
+                            && WireFormat.getTagWireType(runTag) == WireFormat.WIRETYPE_LENGTH_DELIMITED) {
+                        runsText.append(run.readStringRequireUtf8());
+                    } else {
+                        run.skipField(runTag);
+                    }
+                }
+            } else if (fieldNumber == 4 && wireType == WireFormat.WIRETYPE_LENGTH_DELIMITED) {
+                simpleText = input.readStringRequireUtf8();
+            } else {
+                input.skipField(tag);
+            }
+        }
+        return runsText.length() > 0 ? runsText.toString() : simpleText;
+    }
+
+    private static String parseAccessibilityLabel(byte[] bytes) throws IOException {
+        CodedInputStream input = CodedInputStream.newInstance(bytes);
+        while (!input.isAtEnd()) {
+            int tag = input.readTag();
+            if (tag == 0) break;
+            if (WireFormat.getTagFieldNumber(tag) == ACCESSIBILITY_DATA_FIELD
+                    && WireFormat.getTagWireType(tag) == WireFormat.WIRETYPE_LENGTH_DELIMITED) {
+                CodedInputStream data = CodedInputStream.newInstance(input.readByteArray());
+                while (!data.isAtEnd()) {
+                    int dataTag = data.readTag();
+                    if (dataTag == 0) break;
+                    if (WireFormat.getTagFieldNumber(dataTag) == 2
+                            && WireFormat.getTagWireType(dataTag) == WireFormat.WIRETYPE_LENGTH_DELIMITED) {
+                        return data.readStringRequireUtf8();
+                    }
+                    data.skipField(dataTag);
+                }
+            } else {
+                input.skipField(tag);
+            }
+        }
+        return "";
+    }
+
+    /**
+     * Persists discovered navigation button identifiers and localized labels.
+     */
+    private static void discoverNavigationButtons(List<Object> buttons) {
+        Map<String, String> discovered = loadDiscoveredMap();
+        boolean changed = false;
+
+        for (Object button : buttons) {
+            NavButtonInfo info = getNavigationButtonInfo(button);
+            if (info == null || info.id().isEmpty()) {
+                continue;
+            }
+            String existingLabel = discovered.get(info.id());
+            if (!info.label().equals(existingLabel)) {
+                discovered.put(info.id(), info.label());
+                changed = true;
+            }
+        }
+
+        if (changed) {
+            StringBuilder serialized = new StringBuilder();
+            for (Map.Entry<String, String> entry : discovered.entrySet()) {
+                if (serialized.length() > 0) {
+                    serialized.append('\n');
+                }
+                serialized.append(entry.getKey()).append('\t').append(entry.getValue());
+            }
+            Settings.NAVIGATION_BUTTONS_DISCOVERED.save(serialized.toString());
+        }
+    }
+
+    private static Map<String, String> loadDiscoveredMap() {
+        Map<String, String> map = new LinkedHashMap<>();
+        String raw = Settings.NAVIGATION_BUTTONS_DISCOVERED.get();
+        if (raw == null || raw.isEmpty()) {
+            return map;
+        }
+        for (String line : raw.split("\n")) {
+            int tab = line.indexOf('\t');
+            if (tab > 0) {
+                String id = line.substring(0, tab);
+                String label = line.substring(tab + 1);
+                map.put(id, label);
+            }
+        }
+        return map;
+    }
+
+    /**
+     * Returns discovered navigation buttons ordered according to {@link Settings#NAVIGATION_BUTTONS_ORDER}.
+     */
+    public static List<NavButtonInfo> getOrderedNavigationButtons() {
+        Map<String, String> discovered = loadDiscoveredMap();
+        if (discovered.isEmpty()) {
+            // Fallback before the navigation bar has been rendered.
+            discovered.put("FEmusic_home", str("morphe_music_navigation_bar_glass_preview_home"));
+            discovered.put("FEmusic_immersive", str("morphe_music_navigation_bar_glass_preview_samples"));
+            discovered.put("FEmusic_explore", str("morphe_music_navigation_bar_glass_preview_explore"));
+            discovered.put("FEmusic_library_landing", str("morphe_music_navigation_bar_glass_preview_library"));
+        }
+
+        List<NavButtonInfo> result = new ArrayList<>();
+        String orderRaw = Settings.NAVIGATION_BUTTONS_ORDER.get();
+        if (orderRaw != null && !orderRaw.isEmpty()) {
+            for (String id : orderRaw.split(",")) {
+                String label = discovered.remove(id);
+                if (label != null) {
+                    result.add(new NavButtonInfo(id, label));
+                }
+            }
+        }
+        for (Map.Entry<String, String> remaining : discovered.entrySet()) {
+            result.add(new NavButtonInfo(remaining.getKey(), remaining.getValue()));
+        }
+        return result;
+    }
+
+    private static List<Object> applyNavigationButtonsOrder(List<Object> list) {
+        String orderRaw = Settings.NAVIGATION_BUTTONS_ORDER.get();
+        if (orderRaw == null || orderRaw.isEmpty() || list.size() < 2) {
+            return list;
+        }
+
+        List<String> preferredOrder = Arrays.asList(orderRaw.split(","));
+        String[] ids = new String[list.size()];
+        List<Integer> positions = new ArrayList<>();
+
+        for (int i = 0; i < list.size(); i++) {
+            NavButtonInfo info = getNavigationButtonInfo(list.get(i));
+            ids[i] = info != null ? info.id() : null;
+            if (ids[i] != null && preferredOrder.indexOf(ids[i]) >= 0) {
+                positions.add(i);
+            }
+        }
+
+        if (positions.size() < 2) {
+            return list;
+        }
+
+        List<Integer> sortedPositions = new ArrayList<>(positions);
+        sortedPositions.sort(Comparator.comparingInt(i -> preferredOrder.indexOf(ids[i])));
+
+        List<Object> reordered = new ArrayList<>(list);
+        for (int i = 0; i < positions.size(); i++) {
+            reordered.set(positions.get(i), list.get(sortedPositions.get(i)));
+        }
+        return reordered;
     }
 
     /**
