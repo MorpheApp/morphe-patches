@@ -43,6 +43,8 @@ val lithoRelayoutPatch = patch(
         classDefBy(COMPONENT_TEXT_CONTENT)
 
         LithoViewOnMeasureFingerprint.let {
+            // Other patches can add code to the start of this method before this patch.
+            it.clearMatch()
             val (readFlag, clearFlag) = it.instructionMatches.take(2).map { match ->
                 match.fieldReference
             }

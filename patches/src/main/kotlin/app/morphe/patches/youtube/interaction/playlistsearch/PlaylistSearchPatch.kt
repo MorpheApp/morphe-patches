@@ -15,7 +15,6 @@ import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.litho.relayout.LithoViewOnMeasureFingerprint
-import app.morphe.patches.shared.misc.litho.relayout.lithoRelayoutPatch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.layout.flyout.FeedBottomSheetFlyoutFingerprint
 import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
@@ -51,8 +50,6 @@ val playlistSearchPatch = patch(
         browseIdHookPatch,
         // The playlists of the Save to playlist menu are found in its Litho elements.
         lithoFilterPatch,
-        // Changes the same method, and reads its instructions by their index before this patch adds any.
-        lithoRelayoutPatch,
         patch {
             execute {
                 copyResources(

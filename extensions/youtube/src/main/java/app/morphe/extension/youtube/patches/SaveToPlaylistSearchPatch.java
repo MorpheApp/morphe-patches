@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6056
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -10,9 +10,6 @@ package app.morphe.extension.youtube.patches;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Dialog;
-import android.text.Editable;
-import android.text.InputType;
-import android.text.TextWatcher;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
@@ -51,8 +48,6 @@ import app.morphe.extension.youtube.settings.Settings;
 @SuppressWarnings("unused")
 public final class SaveToPlaylistSearchPatch {
 
-    private static final boolean SAVE_TO_PLAYLIST_SEARCH = Settings.SAVE_TO_PLAYLIST_SEARCH.get();
-
     private static final int BOTTOM_SHEET_LIST_ID = ResourceUtils.getIdIdentifier("bottom_sheet_list");
 
     /**
@@ -89,11 +84,12 @@ public final class SaveToPlaylistSearchPatch {
      * Injection point.
      * Called on the main thread when a Litho view is measured. The rows of the list measure
      * themselves with the size of their elements, whatever their layout parameters are.
+     * No rows are hidden while the search is off.
      *
      * @return If the view is a row that is filtered out, and is measured with no height.
      */
     public static boolean isRowHidden(View view) {
-        return SAVE_TO_PLAYLIST_SEARCH && !hiddenRows.isEmpty() && hiddenRows.contains(view);
+        return !hiddenRows.isEmpty() && hiddenRows.contains(view);
     }
 
     /**
@@ -101,7 +97,7 @@ public final class SaveToPlaylistSearchPatch {
      * Called when a bottom sheet dialog is created.
      */
     public static void onBottomSheetCreated(@Nullable Dialog dialog) {
-        if (!SAVE_TO_PLAYLIST_SEARCH || dialog == null) {
+        if (!Settings.SAVE_TO_PLAYLIST_SEARCH.get() || dialog == null) {
             return;
         }
 
@@ -109,6 +105,7 @@ public final class SaveToPlaylistSearchPatch {
         searchFieldRef = new WeakReference<>(null);
         // The names of the playlists are kept, as the rows can be created before the sheet.
         query = "";
+        hiddenRows.clear();
     }
 
     /**
@@ -139,26 +136,12 @@ public final class SaveToPlaylistSearchPatch {
                 return;
             }
 
-            EditText searchField = CustomDialog.createEditText(list.getContext());
-            searchField.setHint(str("morphe_save_to_playlist_search_hint"));
-            searchField.setSingleLine(true);
-            searchField.setInputType(InputType.TYPE_CLASS_TEXT);
+            EditText searchField = CustomDialog.createSearchBar(list.getContext(),
+                    str("morphe_save_to_playlist_search_hint"), text -> {
+                        query = text.trim().toLowerCase(Locale.ROOT);
+                        filterRows(listGroup);
+                    });
             searchField.setImeOptions(EditorInfo.IME_ACTION_SEARCH | EditorInfo.IME_FLAG_NO_EXTRACT_UI);
-            searchField.addTextChangedListener(new TextWatcher() {
-                @Override
-                public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-                }
-
-                @Override
-                public void onTextChanged(CharSequence s, int start, int before, int count) {
-                }
-
-                @Override
-                public void afterTextChanged(Editable s) {
-                    query = s.toString().trim().toLowerCase(Locale.ROOT);
-                    filterRows(listGroup);
-                }
-            });
 
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
