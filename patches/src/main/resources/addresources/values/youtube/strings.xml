@@ -443,6 +443,9 @@ Info: May not work on live streams"</string>
     <string name="morphe_playlist_search_hint">Search playlist</string>
     <string name="morphe_playlist_search_no_results">Nothing found in this playlist</string>
     <string name="morphe_playlist_search_results">Playlist search results</string>
+    <string name="morphe_save_to_playlist_search_title">Search in Save to playlist menu</string>
+    <string name="morphe_save_to_playlist_search_summary">Adds a search field to the Save to playlist menu to find a playlist by its name</string>
+    <string name="morphe_save_to_playlist_search_hint">Search playlists</string>
 
     <!-- interaction.postimages.openPostImagesFullscreenPatch -->
     <string name="morphe_open_post_images_fullscreen_title">Open post images in fullscreen</string>
@@ -1669,6 +1672,20 @@ Limitations:
     <!-- layout.hide.infocards.hideInfoCardsPatch -->
     <string name="morphe_hide_info_cards_title">Hide info cards</string>
     <string name="morphe_hide_info_cards_ai_hint">Remove the popup i-icon banners and suggested links in the corner of the video</string>
+
+    <!-- layout.hide.musicplaylists.hideMusicPlaylistsPatch -->
+    <string name="morphe_hide_music_playlists_title">Hide music playlists</string>
+    <string name="morphe_hide_music_playlists_summary">Hides music playlists from the Save to playlist menu. Music playlists are the playlists you select below or mark with the menu of a playlist page, and the playlists whose name has one of the words below</string>
+    <string name="morphe_music_playlist_words_title">Music playlist words</string>
+    <string name="morphe_music_playlist_words_summary">Playlists whose name contains one of these words or phrases are music playlists. Enter them separated by new lines</string>
+    <string name="morphe_music_playlists_select_title">Select music playlists</string>
+    <string name="morphe_music_playlists_select_summary">Select which of your playlists are music playlists</string>
+    <string name="morphe_music_playlists_select_count">Selected playlists: %s</string>
+    <string name="morphe_music_playlists_failed">Could not load your playlists</string>
+    <string name="morphe_music_playlist_mark">Mark as music playlist</string>
+    <string name="morphe_music_playlist_unmark">Unmark as music playlist</string>
+    <string name="morphe_music_playlist_marked">Marked as a music playlist</string>
+    <string name="morphe_music_playlist_unmarked">No longer marked as a music playlist</string>
 
     <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
     <!-- 'Lock screen' should be translated using the same localized wording YouTube displays for the menu item. -->
