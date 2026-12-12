@@ -244,6 +244,9 @@ Låseskjermen eller varselet kan kort vise en utdatert tilstand midt i en overga
   <string name="morphe_music_remember_repeat_state_title">Husk gjenta-status</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Husk blandings-status</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Shuffle kun ikke avspilte albumspor</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Ved å slå på shuffle under et album, beholdes sporene som allerede ble spilt før gjeldende spor, og kun resten blir shufflet</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Pause når lyden er av</string>
   <string name="morphe_music_pause_when_muted_summary">Pauser avspillingen når systemvolumet er av og gjenopptar den når volumet økes</string>
@@ -917,6 +920,9 @@ Nødvendige informasjonskapsler: SID, HSID, SSID, SAPISID, __Secure-1PAPISID, __
   <string name="morphe_music_lyrics_search_empty">Skriv inn en sangtittel og en artist</string>
   <string name="morphe_music_lyrics_search_google">Søk med Google</string>
   <string name="morphe_music_lyrics_search_no_providers">Ingen av de aktiverte leverandørene kan søke etter andre sanger</string>
+  <string name="morphe_music_lyrics_import_ttml">Importer TTML-fil</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Importerte sangtekster fra filen</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Filen har ingen TTML-sangtekster</string>
   <string name="morphe_music_lyrics_saved">Lagret</string>
   <string name="morphe_music_lyrics_written_by">Skrevet av: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Marker synkroniserte ord eller stavelser</string>

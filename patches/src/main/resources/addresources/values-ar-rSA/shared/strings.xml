@@ -214,6 +214,7 @@ Second \"item\" text"</string>
 اختفى السلوك في خطوة سابقة أثناء البحث، لذا قد يكون هناك أكثر من flag متسبب في ذلك أو أن إحدى الإجابات كانت غير صحيحة"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">تكوين خيارات MicroG</string>
   <string name="microg_settings_ai_hint">إدارة تسجيل الدخول إلى حساب Google، إعدادات GmsCore والإشعارات الفورية في الخلفية</string>
   <string name="microg_settings_summary">فتح إعدادات MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -248,6 +249,9 @@ Second \"item\" text"</string>
 • قد يغلق التطبيق بشكل عشوائي
 • قد لا تعمل الإشعارات
 • قد لا يعمل التشغيل في الخلفية"</string>
+  <string name="morphe_gms_core_remote_auth_title">تسجيل الدخول إلى تطبيقات Google</string>
+  <string name="morphe_gms_core_remote_auth_summary">يسمح بتسجيل الدخول إلى تطبيقات Google الأخرى عبر MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">يتطلب التحديث إلى أحدث إصدار من MicroG-RE</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">فتح قائمة مشاركة النظام</string>
   <string name="morphe_open_system_share_sheet_summary">يفتح قائمة مشاركة الخاصة بالنظام بدلًا من قائمة التطبيق عند مشاركة المحتوى</string>

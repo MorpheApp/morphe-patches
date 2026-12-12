@@ -151,12 +151,12 @@ Chun go leanfaidh sé ag obair agus ábhar á sheinm sa chúlra, socraigh úsái
   <string name="morphe_download_audio_language_entry_default">Rian fuaime réamhshocraithe</string>
   <string name="morphe_download_quality_about_title">Níl 1080p ar fáil</string>
   <string name="morphe_download_quality_about_summary">Mura bhfuil 1080p ar fáil le híoslódálacha laistigh den aip, cuir an rogha \'Aithris a dhéanamh ar thoisí gléis\' ar siúl sna socruithe ardleibhéil</string>
-  <string name="morphe_export_video_download_load_failed">Níorbh fhéidir formáití an fhíseáin a luchtú</string>
-  <string name="morphe_export_video_download_in_progress">Tá an físeán ag íoslódáil cheana féin</string>
+  <string name="morphe_export_video_download_load_failed">Níorbh fhéidir na formáidí físe a luchtú</string>
+  <string name="morphe_export_video_download_in_progress">Tá an físeán á íoslódáil cheana féin</string>
   <string name="morphe_export_video_download_started">Ag íoslódáil físeáin</string>
-  <string name="morphe_export_video_download_playlist_unsupported">Ní féidir liostaí físeán a exporter go doiciméid. Íoslódáil gach físeán in ionad sin</string>
-  <string name="morphe_export_video_download_progress">Ag íoslódáil físeáin: %s%%</string>
-  <string name="morphe_export_video_download_canceled">Cnuasailte an íoslódáil</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Ní féidir seinmliostaí a onnmhairiú chuig doiciméid. Íoslódáil gach físeán ina ionad sin</string>
+  <string name="morphe_export_video_download_progress">Físeán á íoslódáil: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Íoslódáil curtha ar ceal</string>
   <string name="morphe_export_video_download_failed">Níorbh fhéidir an físeán a íoslódáil</string>
   <string name="morphe_export_download_failed">Níorbh fhéidir an físeán a easpórtáil</string>
   <string name="morphe_export_download_folder_title">Easpórtáil físeáin sábháilte</string>
@@ -478,9 +478,11 @@ Eolas: Seans nach n-oibreoidh sé ar shruthanna beo"</string>
   <string name="morphe_disable_precise_seeking_gesture_title">Díchumasaigh gotha ​​cuardaigh beacht</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Díchumasaíonn sé an modh cuardaigh bheacht a ghníomhaítear nuair a tharraingítear an barra cuardaigh suas</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
-  <string name="morphe_feed_thumbnail_scrub_title">Scrub thumbnails chun réamhéiniz</string>
-  <string name="morphe_feed_thumbnail_scrub_summary">Coinnigh ar thumbnail físeáin feed ar feadh tamaill agus tarraing i gcobhtha chun réamhéiniz ar an bhfíseán agus é a oscailt ag an am a roghnaíodh. Slaodigh suas nó síos lasmuigh den thumbnail chun voided</string>
-  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Scaoil chun voided</string>
+  <string name="morphe_feed_thumbnail_scrub_title">Scuab thar na mionsamhla chun réamhamharc a fháil</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Coinnigh do mhéar ar mhionsamhail físe sa fhotha, agus tarraing ar leataobh í chun réamhamharc a fháil ar an bhfíseán agus é a oscailt ag an bpointe ama roghnaithe. Sleamhnaigh suas nó síos taobh amuigh den mhionsamhail chun cealú.</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Oscailíonn scrubbing físeán</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Oscail an físeán ag an am a roghnaíodh nuair a scaoileann tú scrubbing thumbnail. Múch chun breathnú preview amháin</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Saoirsigh chun cealú</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Cumasaigh sleamhnán a lorg</string>
   <string name="morphe_slide_to_seek_summary">Brúigh agus coinnigh an físeán chun é a shleamhnú agus a scimeáil, in áit é a sheinm ag 2x luas.</string>
@@ -862,7 +864,6 @@ Seolann an ghné aimsithe ID an fhíseáin amháin; ní sheoltar fianáin YouTub
   <string name="morphe_caption_appearance_shared_layout">Leagan amach comhroinnte</string>
   <string name="morphe_caption_appearance_bottom">Bun</string>
   <string name="morphe_caption_appearance_top">Barr</string>
-  <string name="morphe_caption_appearance_accessibility_override">Sáraithe ag socruithe fotheideal Android.</string>
   <string name="morphe_caption_appearance_auto_save">Sábháiltear athruithe go huathoibríoch</string>
   <string name="morphe_caption_appearance_reset_primary">Athshocraigh an stíl phríomha</string>
   <string name="morphe_caption_appearance_reset_secondary">Athshocraigh an stíl thánaisteach</string>
@@ -1110,8 +1111,8 @@ I measc na n-athruithe tá:
   <string name="morphe_feed_view_count_title">Taispeáin líon na n-amharc ar mhionsamhlacha</string>
   <string name="morphe_feed_view_count_summary">Taispeántar líon na n-amharc ar fhíseáin sa fhotha ag bun na láimhe clé dá mionsamhla, seachas faoin teideal. I gcás físeáin áirithe, ar nós iad siúd atá i seilfeanna, d’fhéadfadh sé nach dtaispeánfar líon na n-amharc.</string>
   <!-- layout.feedviews.glassThumbnailBadgesPatch -->
-  <string name="morphe_feed_glass_badges_title">Bádais thumbnail gloine</string>
-  <string name="morphe_feed_glass_badges_summary">Tá na bádais ar thumbnailanna físeáin an fheada, mar shampla an duration, líon na seanróla, líon na cosúlta agus an cnaipe \"Féach níos déanaí\", dealtathas gloine seoile. Teastaíonn Android 12 nó níos nua</string>
+  <string name="morphe_feed_glass_badges_title">Suaitheantais ghloine bheaga</string>
+  <string name="morphe_feed_glass_badges_summary">Tá na suaitheantais ar mhionsamhlacha na bhfíseán beatha, amhail an fad, an comhaireamh radharcanna, an comhaireamh is maith liom agus an cnaipe Féach Níos Déanaí, tarraingthe mar ghloine sioctha. Teastaíonn Android 12 nó níos déanaí.</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Níl aon rud sa scuaine</string>
   <string name="morphe_local_queue_empty_hint">Úsáid \'Seinn ina dhiaidh sin sa scuaine\' ar aon fhíseán</string>
@@ -1941,14 +1942,14 @@ Chun an roghchlár ‘Audio Track’ a thaispeáint, athraigh ‘Spoof video str
   <string name="morphe_change_start_page_entry_music">Ceol</string>
   <string name="morphe_change_start_page_entry_news">Nuacht</string>
   <string name="morphe_change_start_page_entry_notifications">Fógraí</string>
-  <string name="morphe_change_start_page_entry_premium_member_hub">Lárionad ball Premium</string>
-  <string name="morphe_change_start_page_entry_purchases">Ceannachas</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Mol do bhaill phréimhe</string>
+  <string name="morphe_change_start_page_entry_purchases">Ceannacháin</string>
   <string name="morphe_change_start_page_entry_shopping">Siopadóireacht</string>
   <string name="morphe_change_start_page_entry_sports">Spóirt</string>
   <string name="morphe_change_start_page_entry_trending">Ag treochtáil</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Réaltacht Fhíorúil</string>
   <string name="morphe_change_start_page_entry_your_clips">Do ghearrthóga</string>
-  <string name="morphe_change_start_page_entry_your_videos">Do físeáin</string>
+  <string name="morphe_change_start_page_entry_your_videos">Do chuid físeán</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Ceartaigh an barra stádais a bhíonn ag clúdach na mbarraí uachtaracha</string>
   <string name="morphe_fix_status_bar_layout_summary">Coinníonn sé leagan amach an bharra stádais comhsheasmhach, ionas nach gclúdaíonn sé na barraí uachtaracha agus nach bhfágann sé spás folamh os cionn an imreora. Múch an rogha seo má thuairteálann an aip nó má bhíonn cuma mhícheart ar na barraí uachtaracha.</string>

@@ -214,6 +214,7 @@ Second \"item\" text"</string>
 在搜索早期行为就消失了，因此可能有多个开关涉及，或者某个答案有误。"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">配置 MicroG 选项</string>
   <string name="microg_settings_ai_hint">管理 Google 账号登录、GmsCore 和后台推送通知设置</string>
   <string name="microg_settings_summary">打开 MicroG 设置</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -248,6 +249,9 @@ Second \"item\" text"</string>
 • 应用可能会随机关闭
 • 通知可能无法正常工作
 • 后台播放可能无法正常工作"</string>
+  <string name="morphe_gms_core_remote_auth_title">登录 Google 应用</string>
+  <string name="morphe_gms_core_remote_auth_summary">允许通过 MicroG 登录其他 Google 应用</string>
+  <string name="morphe_gms_core_remote_auth_not_available">需要更新至最新的 MicroG-RE</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">打开系统分享面板</string>
   <string name="morphe_open_system_share_sheet_summary">分享内容时，使用系统分享面板而非应用内分享面板</string>

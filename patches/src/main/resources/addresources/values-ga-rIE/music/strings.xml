@@ -143,13 +143,13 @@ Fillteán easpórtála: %s"</string>
   <string name="morphe_export_download_notification_channel">Íoslódáil onnmhairí</string>
   <string name="morphe_export_download_saved">Íoslódáil onnmhairithe chuig %s</string>
   <string name="morphe_export_download_failed">Níorbh fhéidir an íoslódáil a onnmhairiú</string>
-  <string name="morphe_export_video_download_load_failed">Níorbh fhéidir na formative íoslódála a luchtú</string>
+  <string name="morphe_export_video_download_load_failed">Níorbh fhéidir na formáidí íoslódála a luchtú</string>
   <string name="morphe_export_video_download_in_progress">Ag íoslódáil cheana féin</string>
   <string name="morphe_export_video_download_started">Ag íoslódáil</string>
   <string name="morphe_export_video_download_progress">Ag íoslódáil: %s%%</string>
-  <string name="morphe_export_video_download_canceled">Stopaíodh an íoslódáil</string>
+  <string name="morphe_export_video_download_canceled">Íoslódáil curtha ar ceal</string>
   <string name="morphe_export_video_download_failed">Níorbh fhéidir íoslódáil</string>
-  <string name="morphe_export_video_download_playlist_unsupported">Ní féidir albaim agus liostaí seinnte a easportáil go do ailire. Íoslaodáil gach amhrán in ionad sin</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Ní féidir albaim agus seinmliostaí a onnmhairiú chuig doiciméid. Íoslódáil gach amhrán ina ionad sin.</string>
   <string name="morphe_export_download_all_flyout_title">Easpórtáil gach rud chuig an bhfeiste</string>
   <string name="morphe_export_download_all_started">Gach íoslódáil á heaspórtáil</string>
   <string name="morphe_export_download_all_title">Gach íoslódáil</string>
@@ -244,6 +244,9 @@ Má chuirtear croschéimniú ar sos chun féachaint ar fhíseán ceoil, d'fhéad
   <string name="morphe_music_remember_repeat_state_title">Cuimhnigh ar an staid athrá</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Cuimhnigh ar an staid mheasctha</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Mearú tracks albaim nach bhfuil seinnte fós amháin</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Nuair a chuirtear mearú ar siúl le linn albaim, coimeádfar na tracks a sheinneas existing roimh an track reatha, agus déanfar mearú ar an baki amháin</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Cuir sos nuair a bhíonn sé balbhaithe</string>
   <string name="morphe_music_pause_when_muted_summary">Cuireann sé an athsheinm ar sos nuair a bhíonn toirt an chórais balbhaithe, agus tosaíonn sé arís í nuair a ardaítear an toirt</string>
@@ -400,9 +403,9 @@ Má chuirtear croschéimniú ar sos chun féachaint ar fhíseán ceoil, d'fhéad
   <string name="morphe_change_start_page_entry_downloads">Íoslódálacha</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Eipeasóidí le haghaidh níos déanaí</string>
   <string name="morphe_change_start_page_entry_liked_music">Ceol ar thaitin leat</string>
-  <string name="morphe_change_start_page_entry_moods_and_genres">Módanna agus cineálacha</string>
-  <string name="morphe_change_start_page_entry_new_releases">Leagan nua</string>
-  <string name="morphe_change_start_page_entry_new_releases_albums">Eisiúintí nua (albaim)</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Giúmaranna agus seánraí</string>
+  <string name="morphe_change_start_page_entry_new_releases">Eisiúintí nua</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Eisiúintí nua (albam)</string>
   <string name="morphe_change_start_page_entry_new_releases_videos">Eisiúintí nua (físeáin)</string>
   <string name="morphe_change_start_page_entry_uploads">Uaslódálacha</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
@@ -627,11 +630,11 @@ Tá an bunachar sonraí ceadúnaithe faoin ODC Open Database License (ODbL). Tá
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Ceol Yandex</string>
   <string name="morphe_music_glass_action_buttons_title">Cnaipí gníomhaíochta gloine</string>
   <string name="morphe_music_glass_action_buttons_summary">Taispeánann sé cnaipí gníomhaíochta an imreora, amhail is maith liom agus roinn, le stíl ghloine, ionas go bhfanfaidh siad inléite thar shaothar ealaíne beoite.</string>
-  <string name="morphe_music_fullscreen_animated_player_title">Imreora lánscáileáin</string>
-  <string name="morphe_music_fullscreen_animated_player_summary">Taispeánann sé gach obair ealaíne animéite mar chúlra don imreora, agus cuireann sé rialuithe an imreora i bhfolach tar éis 5 seconded nó nuair a bhraithear an obair ealaíne</string>
-  <string name="morphe_music_fullscreen_hide_status_bar_title">Cuir an barra staidéis i bhfolach san imreora lánscáileáin</string>
-  <string name="morphe_music_fullscreen_hide_status_bar_summary">Cuireann sé an barra staidéis i bhfolach agus i bhfolach go leor rialuithe an imreora</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Taispeánann an físeán Canvas loopáilte mar chúlra antseallóra. Úsáideann sé token Spotify agat, an solstice le lirics Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ealaín Apple Music&lt;/b&gt;&lt;br&gt;Taispeánann an t-ealainn albaim animateáilte os cionn ealaín an tseallóra.&lt;br&gt;&lt;br&gt;&lt;b&gt;Scannáin físeáin Yandex Music&lt;/b&gt;&lt;br&gt;Taispeánann an scannán físeáin loopáilte mar chúlra antseallóra. Níl cuntas riachtanach, ach níl Yandex Music ar fáil i ngach tír.&lt;br&gt;&lt;br&gt;&lt;b&gt;Ealaín thochaíte&lt;/b&gt;&lt;br&gt;Má tá níos mó ná ceann amháin cumasaithe, úsáidtear an t-ealainn thochaíte nuair a bhíonn sí ag an amhrán. Ní thaispeántar ealaín animateáilte agus an seallóir ag taispeáint físeáin.&lt;br&gt;&lt;br&gt;&lt;b&gt;Seallóir scáileán iomlán&lt;/b&gt;&lt;br&gt;Taispeánann an t-ealainn animateáilte ó gach nasc mar chúlra antseallóra. Cuirtear na rialainnean seallóra i bhfolach tar éis 5 second, nó nuair a bhraithear an t-ealainn, agus taispeánann barra an t-amhrán, na lirics beo agus an dul chun cinn. Tapáil chun na rialainnean a thaispeáint arís, nó tapáil na lirics chun iad a oscailt.&lt;br&gt;&lt;br&gt;&lt;b&gt;Cnaip gníomh gloine&lt;/b&gt;&lt;br&gt;Tarraingíonn sé cnaip gníomh an tseallóra, cosúil le \'is maith liom\' agus \'roinn\', mar chapsúla gloine. Oibríonn sé le nó gan ealaín animateáilte.&lt;br&gt;&lt;br&gt;&lt;b&gt;Séanadh&lt;/b&gt;&lt;br&gt;Úsáideann Spotify Canvas API neamhoifigiúil Spotify le do chuntas Spotify. Úsáid é go cúramach.</string>
+  <string name="morphe_music_fullscreen_animated_player_title">Imreoir lánscáileáin</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Taispeánann sé saothar ealaíne beoite ar fad mar chúlra an imreora, agus folaíonn sé rialuithe an imreora tar éis 5 soicind nó nuair a dhéantar sconna ar an saothar ealaíne.</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">Folaigh an barra stádais sa seinnteoir lánscáileáin</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">Folaíonn sé an barra stádais fad is atá rialuithe an imreora i bhfolach</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Taispeánann sé físeán Canvas, a bhíonn ag lúbadh, mar chúlra don seinnteoir. Úsáideann sé do thócán Spotify, díreach mar a dhéantar le liricí Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;Saothar ealaíne Apple Music&lt;/b&gt;&lt;br&gt;Taispeánann sé saothar ealaíne an albaim, atá beoite, os cionn ghnáth-shaothar ealaíne an tseinnteora.&lt;br&gt;&lt;br&gt;&lt;b&gt;Gearrthóga físe Yandex Music&lt;/b&gt;&lt;br&gt;Taispeánann sé gearrthóg físe, a bhíonn ag lúbadh, mar chúlra don seinnteoir. Ní gá cuntas a bheith agat, ach níl Yandex Music ar fáil i ngach tír.&lt;br&gt;&lt;br&gt;&lt;b&gt;Saothar ealaíne roghnaithe&lt;/b&gt;&lt;br&gt;Má tá níos mó ná ceann amháin cumasaithe, úsáidfear an saothar ealaíne roghnaithe má tá sé ar fáil don amhrán. Ní thaispeántar saothar ealaíne beoite nuair a bhíonn físeán á thaispeáint ag an seinnteoir.&lt;br&gt;&lt;br&gt;&lt;b&gt;Seinnteoir lánscáileáin&lt;/b&gt;&lt;br&gt;Taispeánann sé saothar ealaíne beoite ó gach foinse mar chúlra don seinnteoir. Folaítear rialuithe an tseinnteora tar éis 5 soicind, nó nuair a dhéantar sconna ar an saothar ealaíne; taispeánann barra an t-amhrán, na liricí beo, agus an dul chun cinn. Déan sconna chun na rialuithe a thaispeáint arís, nó déan sconna ar na liricí chun iad a oscailt.&lt;br&gt;&lt;br&gt;&lt;b&gt;Cnaipí gnímh i stíl ghloine&lt;/b&gt;&lt;br&gt;Taispeántar cnaipí gnímh an tseinnteora — mar shampla \'is maith liom\' agus \'roinn\' — mar chapsúil ghloine. Oibríonn sé seo cibé acu an bhfuil saothar ealaíne beoite i láthair nó nach bhfuil.&lt;br&gt;&lt;br&gt;&lt;b&gt;Séanadh&lt;/b&gt;&lt;br&gt;Úsáideann Spotify Canvas API neamhoifigiúil de chuid Spotify i gcomhar le do chuntas Spotify. Bain úsáid as go cúramach.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Níl liricí ar fáil don chomhad gléas seo.</string>
   <string name="morphe_music_lyrics_enabled_title">Úsáid liricí tríú páirtí</string>
@@ -917,6 +920,9 @@ Fianáin riachtanacha: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_search_empty">Cuir isteach teideal amhráin agus ealaíontóir</string>
   <string name="morphe_music_lyrics_search_google">Cuardaigh le Google</string>
   <string name="morphe_music_lyrics_search_no_providers">Ní féidir le haon cheann de na soláthraithe atá cumasaithe cuardach a dhéanamh ar amhráin eile</string>
+  <string name="morphe_music_lyrics_import_ttml">Iompórtáil comhad TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Iompórtáladh lirics ón comhad</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Níl lirics TTML sa comhad</string>
   <string name="morphe_music_lyrics_saved">Sábháilte</string>
   <string name="morphe_music_lyrics_written_by">Scríofa ag: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Aibhsigh focail nó siollaí sioncronaithe</string>
@@ -952,13 +958,13 @@ Fianáin riachtanacha: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Beoigh cúlra dinimiciúil</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Bog an cúlra le linn an tseinm, agus déan é a chuisleáil i gcomhthráth leis an gceol má tá cead rochtana ar an micreafón ag YouTube Music. Múch an ghné seo más mian leat cúlra statach a úsáideann níos lú cumhachta ceallraí.</string>
   <string name="morphe_music_lyrics_panel_bg_title">Cúlra na liricí</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">Cumraigh an cúlra réamhshocraithe, cúlra dinimiciúil, clúdach albaim, dath soladach, grianghraf, nó ealaín animate</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Cumraigh an cúlra réamhshocraithe, cúlra dinimiciúil, clúdach albaim, dath soladach, grianghraf, nó saothar ealaíne beoite</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">Stíl an chúlra</string>
   <string name="morphe_music_lyrics_panel_bg_default">Réamhshocrú (Cúlra an aip)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">Dinimiciúil</string>
   <string name="morphe_music_lyrics_panel_bg_animated_artwork">Saothar ealaíne beoite</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">Úsáidtear cúlra réamhshocraithe simplí YouTube Music, gan chúlra dinimiciúil ná forleaganacha saincheaptha</string>
-  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Seáinn an saothar ealaíne animéite den amhrán, má tá Saothar ealaíne animéite cumasaithe agus má tá ceann ag an amhrán. In aisteach sin, úsáidtear an cúlra dinimiciúil</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Seinneann sé saothar ealaíne beoite an amhráin, má tá an ghné saothair ealaíne beoite casta air agus má tá ceann den sórt sin ag an amhrán. Mura bhfuil, úsáidtear an cúlra dinimiciúil.</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Úsáideann sé ealaín albam an riain ghníomhaigh le forleagan dorcha inléiteachta taobh thiar de na liricí</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Dath an chúlra</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Grianghraf saincheaptha</string>
@@ -988,7 +994,7 @@ Fianáin riachtanacha: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_text_color_preset_7">Dubh</string>
   <string name="morphe_music_lyrics_duet_palette">Cuir dathanna duet in eagar</string>
   <string name="morphe_music_lyrics_duet_colors_title">Dathanna gutha i nduét</string>
-  <string name="morphe_music_lyrics_duet_colors_hint">Tapáil gníomhaire chun dathanna réasúite a athrú. Brúigh go fada chun dath pearsanta a shocrú</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Tapáil gníomhaire chun dathanna réamhshocraithe a athrú. Brúigh fada chun dath saincheaptha a shocrú</string>
   <string name="morphe_music_lyrics_preview_line_active">Líne lirice reatha</string>
   <string name="morphe_music_lyrics_preview_line_translation">Líne aistrithe nó thánaisteach</string>
   <string name="morphe_music_lyrics_preview_line_next">Líne lirice atá le teacht</string>

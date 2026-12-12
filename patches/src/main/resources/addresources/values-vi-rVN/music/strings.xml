@@ -244,6 +244,9 @@ Tạm dừng crossfade để xem video ca nhạc có thể khiến một số vi
   <string name="morphe_music_remember_repeat_state_title">Nhớ trạng thái lặp lại</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Nhớ trạng thái trộn bài</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Chỉ xáo trộn các bài hát trong album chưa phát</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Bật xáo trộn trong một album sẽ giữ nguyên các bài hát đã phát trước bài hiện tại và chỉ xáo trộn những bài còn lại</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Tạm dừng khi tắt tiếng</string>
   <string name="morphe_music_pause_when_muted_summary">Tạm dừng phát nhạc khi âm lượng hệ thống bị tắt tiếng và tiếp tục phát khi tăng âm lượng</string>
@@ -917,6 +920,9 @@ Cookie bắt buộc: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_search_empty">Nhập tên bài hát và nghệ sĩ</string>
   <string name="morphe_music_lyrics_search_google">Tìm kiếm bằng Google</string>
   <string name="morphe_music_lyrics_search_no_providers">Không có nhà cung cấp nào được bật có thể tìm kiếm các bài hát khác</string>
+  <string name="morphe_music_lyrics_import_ttml">Nhập tệp TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Đã nhập lời bài hát từ tệp</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Tệp không có lời bài hát TTML</string>
   <string name="morphe_music_lyrics_saved">Đã lưu</string>
   <string name="morphe_music_lyrics_written_by">Viết bởi: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Đánh dấu các từ hoặc âm tiết đồng bộ</string>

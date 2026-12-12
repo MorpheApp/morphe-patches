@@ -244,6 +244,9 @@ Att pausa crossfade för att titta på en musikvideo kan lämna vissa videor sva
   <string name="morphe_music_remember_repeat_state_title">Kom ihåg repeat-läge</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Kom ihåg shuffle-läge</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Blanda endast ospelade albumspår</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Om blandning aktiveras under ett album behålls de spår som redan spelats före det aktuella spåret, och endast resten blandas</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Pausa när ljudet är avstängt</string>
   <string name="morphe_music_pause_when_muted_summary">Pausar uppspelningen när systemvolymen är avstängd och återupptar den när volymen höjs</string>
@@ -912,6 +915,9 @@ Obligatoriska cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PA
   <string name="morphe_music_lyrics_search_empty">Ange en låttitel och en artist</string>
   <string name="morphe_music_lyrics_search_google">Sök med Google</string>
   <string name="morphe_music_lyrics_search_no_providers">Ingen av de aktiverade leverantörerna kan söka efter andra låtar.</string>
+  <string name="morphe_music_lyrics_import_ttml">Importera TTML-fil</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Texter importerades från filen</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Filen innehåller inga TTML-texter</string>
   <string name="morphe_music_lyrics_saved">Sparad</string>
   <string name="morphe_music_lyrics_written_by">Skriven av: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Markera synkroniserade ord eller stavelser</string>

@@ -218,6 +218,8 @@ The behavior went away earlier in the search, so more than one flag may be invol
 
     <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
     <!-- misc.gms.gmsCoreSupportResourcePatch -->
+    <string name="morphe_gms_core_screen_title" translatable="false">MicroG</string>
+    <string name="morphe_gms_core_screen_summary">Configure MicroG options</string>
     <string name="microg_settings_title" translatable="false">MicroG</string>
     <string name="microg_settings_ai_hint">Manage Google account sign-in, GmsCore and background push notification settings</string>
     <string name="microg_settings_summary">Open the MicroG settings</string>
@@ -254,6 +256,9 @@ If battery optimizations are not changed then you may experience:
 • App may randomly close
 • Notifications may not work
 • Background playback may not work"</string>
+    <string name="morphe_gms_core_remote_auth_title">Sign in to Google apps</string>
+    <string name="morphe_gms_core_remote_auth_summary">Allows signing in to other Google apps via MicroG</string>
+    <string name="morphe_gms_core_remote_auth_not_available">Requires updating to latest MicroG-RE</string>
 
     <!-- misc.sharesheet.openSystemShareSheetPatch -->
     <string name="morphe_open_system_share_sheet_title">Open system share sheet</string>

@@ -244,6 +244,9 @@ Pristabdžius crossfade norint žiūrėti muzikinį vaizdo įrašą, kai kurie v
   <string name="morphe_music_remember_repeat_state_title">Įsiminti kartojimo būseną</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Įsiminti maišymo būseną</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Permaišyti tik neperklausytas albumo takelius</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Įjungus permaišymą albumo metu, takeliai, kurie jau buvo paleisti prieš dabartinį takelį, išlieka, o permaišomi tik likusieji</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Ilgstoti, kai garsas išjungtas</string>
   <string name="morphe_music_pause_when_muted_summary">Ilgsto atkūrimą, kai sistemos garsumas išjungtas, ir vėl jį paleidžia, kai garsumas padidinamas</string>
@@ -917,6 +920,9 @@ Reikalingi slapukai: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_search_empty">Įveskite dainos pavadinimą ir atlikėją</string>
   <string name="morphe_music_lyrics_search_google">Ieškoti per „Google“</string>
   <string name="morphe_music_lyrics_search_no_providers">Nė vienas iš įjungtų tiekėjų negali ieškoti kitų dainų</string>
+  <string name="morphe_music_lyrics_import_ttml">Importuoti TTML failą</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Dainos žodžiai iš failo importuoti</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Faile nėra TTML dainos žodžių</string>
   <string name="morphe_music_lyrics_saved">Išsaugota</string>
   <string name="morphe_music_lyrics_written_by">Parašė: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Paryškinti sinchronizuotus žodžius ar skiemenis</string>

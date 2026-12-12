@@ -244,6 +244,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_remember_repeat_state_title">تذكر حالة التكرار</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">تذكر حالة التشغيل العشوائي</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">تبديل مسارات الألبوم غير الملعوبة فقط</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">عند تفعيل التبديل أثناء تشغيل ألبوم، يتم الاحتفاظ بالمسارات التي تم تشغيلها بالفعل قبل المسار الحالي، ويتم تبديل المسارات المتبقية فقط</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">إيقاف مؤقت عند كتم الصوت</string>
   <string name="morphe_music_pause_when_muted_summary">يوقف التشغيل مؤقتاً عند كتم صوت النظام ويستأنفه عند رفع مستوى الصوت</string>
@@ -917,6 +920,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_search_empty">أدخل عنوان الأغنية واسم الفنان</string>
   <string name="morphe_music_lyrics_search_google">البحث باستخدام Google</string>
   <string name="morphe_music_lyrics_search_no_providers">لا يمكن لأي من المزودين المفعّلين البحث عن أغانٍ أخرى</string>
+  <string name="morphe_music_lyrics_import_ttml">استيراد ملف TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_success">تم استيراد كلمات الأغاني من الملف</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">الملف لا يحتوي على كلمات أغاني بتنسيق TTML</string>
   <string name="morphe_music_lyrics_saved">محفوظة</string>
   <string name="morphe_music_lyrics_written_by">تأليف: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">قم بتمييز الكلمات والمقاطع اللفظية المتزامنة</string>

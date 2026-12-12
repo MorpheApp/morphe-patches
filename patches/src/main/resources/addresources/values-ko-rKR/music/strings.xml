@@ -244,6 +244,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_remember_repeat_state_title">반복 재생 토글 상태 저장하기</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">셔플 재생 토글 상태 저장하기</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">재생하지 않은 앨범 트랙만 셔플</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">앨범 재생 중 셔플을 켜면 현재 트랙 이전에 이미 재생된 트랙은 유지되고 나머지 트랙만 셔플됩니다</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">음소거 시 일시정지</string>
   <string name="morphe_music_pause_when_muted_summary">시스템 볼륨이 음소거되면 재생을 일시정지하고, 볼륨을 높이면 다시 시작합니다</string>
@@ -919,6 +922,9 @@ LOGIN_INFO"</string>
   <string name="morphe_music_lyrics_search_empty">노래 제목과 아티스트를 입력하세요</string>
   <string name="morphe_music_lyrics_search_google">Google로 검색</string>
   <string name="morphe_music_lyrics_search_no_providers">활성화된 제공자 중 다른 노래를 검색할 수 있는 곳이 없습니다</string>
+  <string name="morphe_music_lyrics_import_ttml">TTML 파일 가져오기</string>
+  <string name="morphe_music_lyrics_import_ttml_success">파일에서 가사를 가져왔습니다</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">파일에 TTML 가사가 없습니다</string>
   <string name="morphe_music_lyrics_saved">저장됨</string>
   <string name="morphe_music_lyrics_written_by">작성자: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">동기화된 단어 또는 음절 강조 표시하기</string>

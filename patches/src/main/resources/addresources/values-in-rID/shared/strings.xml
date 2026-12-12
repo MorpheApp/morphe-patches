@@ -214,6 +214,7 @@ Perilaku aplikasi tampaknya tidak dikendalikan oleh feature flag"</string>
 Perilaku tersebut menghilang lebih awal pada saat pencarian, sehingga kemungkinan ada lebih dari satu flag yang terlibat, atau salah satu jawabannya keliru"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">Konfigurasi opsi MicroG</string>
   <string name="microg_settings_ai_hint">Kelola login akun Google, GmsCore, dan pengaturan pemberitahuan push latar belakang</string>
   <string name="microg_settings_summary">Buka setelan MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -248,6 +249,9 @@ Jika optimasi baterai tidak diubah, Anda mungkin mengalami:
 • Aplikasi mungkin secara acak tertutup
 • Notifikasi mungkin tidak berfungsi
 • Pemutaran latar belakang mungkin tidak berfungsi"</string>
+  <string name="morphe_gms_core_remote_auth_title">Masuk ke aplikasi Google</string>
+  <string name="morphe_gms_core_remote_auth_summary">Memungkinkan masuk ke aplikasi Google lainnya melalui MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Memerlukan pembaruan ke MicroG-RE terbaru</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Buka lembar berbagi sistem</string>
   <string name="morphe_open_system_share_sheet_summary">Membuka lembar berbagi sistem alih-alih lembar berbagi dalam aplikasi saat berbagi konten</string>

@@ -214,6 +214,7 @@ Second \"item\" text"</string>
 Поведението изчезна по-рано в търсенето, така че може да са включени повече от един флаг или един от отговорите е бил грешен."</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">Конфигуриране на опциите на MicroG</string>
   <string name="microg_settings_ai_hint">Управлявайте влизането в акаунт на Google, GmsCore и настройките за известия в фонов режим</string>
   <string name="microg_settings_summary">Отвори настройките на MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -248,6 +249,9 @@ Second \"item\" text"</string>
 • Приложението може случайно да се затвори
 • Известията може да не работят
 • Възпроизвеждането във фонов режим може да не работи"</string>
+  <string name="morphe_gms_core_remote_auth_title">Влезте в приложенията на Google</string>
+  <string name="morphe_gms_core_remote_auth_summary">Позволява влизане в други приложения на Google чрез MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Изисква актуализиране до последната версия на MicroG-RE</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Отваряне на системния панел за споделяне</string>
   <string name="morphe_open_system_share_sheet_summary">Отваря системния панел за споделяне вместо вградения при споделяне на съдържание</string>

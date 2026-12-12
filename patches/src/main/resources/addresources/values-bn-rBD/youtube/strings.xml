@@ -480,6 +480,8 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">প্রিভিউ দেখতে থাম্বনেইল স্ক্রাব করুন</string>
   <string name="morphe_feed_thumbnail_scrub_summary">একটি ফিড ভিডিওর থাম্বনেইলের ওপর অল্পক্ষণ চেপে ধরে পাশে ড্র্যাগ করে ভিডিওটি প্রিভিউ করুন এবং নির্বাচিত সময়ে ভিডিওটি ওপেন করুন। বাতিল করতে থাম্বনেইলের বাইরে উপরে বা নিচে স্লাইড করুন</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">স্ক্রাবিং ভিডিও খোলে</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">থাম্বনেইল স্ক্রাবিং ছেড়ে দেওয়ার সময় নির্বাচিত সময়ে ভিডিওটি খুলুন। শুধুমাত্র প্রিভিউ দেখার জন্য এটি বন্ধ করুন</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">বাতিল করতে ছেড়ে দিন</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">ভিডিওর নির্দিষ্ট অংশে যেতে টানুন সক্রিয় করুন</string>
@@ -862,7 +864,6 @@ Discovery শুধুমাত্র ভিডিও আইডি পাঠা�
   <string name="morphe_caption_appearance_shared_layout">শেয়ার করা লেআউট</string>
   <string name="morphe_caption_appearance_bottom">নিচে</string>
   <string name="morphe_caption_appearance_top">উপরে</string>
-  <string name="morphe_caption_appearance_accessibility_override">Android ক্যাপশন সেটিংস দ্বারা ওভাররাইড করা হয়েছে।</string>
   <string name="morphe_caption_appearance_auto_save">পরিবর্তনগুলো স্বয়ংক্রিয়ভাবে সেভ হয়</string>
   <string name="morphe_caption_appearance_reset_primary">প্রাইমারি স্টাইল রিসেট করুন</string>
   <string name="morphe_caption_appearance_reset_secondary">সেকেন্ডারি স্টাইল রিসেট করুন</string>

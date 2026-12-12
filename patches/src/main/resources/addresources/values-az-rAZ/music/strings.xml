@@ -244,6 +244,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_remember_repeat_state_title">Təkrarlanma vəziyyətini xatırla</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Qarışdırma vəziyyətini xatırla</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Yalnız oxunmamış albom treklərini qarışdır</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Albom zamanı qarışdırmanı aktivləşdirmək, hazırkı trekdən əvvəl artıq oxunmuş trekləri saxlayır və yalnız qalanlarını qarışdırır</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Səssiz olduqda fasilə ver</string>
   <string name="morphe_music_pause_when_muted_summary">Sistem səsi səssizləşdirildikdə oynatmanı dayandırır və səs yüksəldildikdə davam etdirir</string>
@@ -917,6 +920,9 @@ Paylaşılabilir açardan (sl_pk_...) istifadə edin. Heç vaxt gizli açarı (s
   <string name="morphe_music_lyrics_search_empty">Mahnı adını və ifaçını daxil et</string>
   <string name="morphe_music_lyrics_search_google">Google ilə axtar</string>
   <string name="morphe_music_lyrics_search_no_providers">Aktivləşdirilmiş təminatçıların heç biri digər mahnıları axtara bilmir</string>
+  <string name="morphe_music_lyrics_import_ttml">TTML faylını idxal et</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Mahnı sözləri fayldan idxal edildi</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Faylda TTML formatında mahnı sözləri yoxdur</string>
   <string name="morphe_music_lyrics_saved">Saxlanıldı</string>
   <string name="morphe_music_lyrics_written_by">Müəllif: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Sinxronlaşdırılmış sözləri və ya hecaları vurğula</string>

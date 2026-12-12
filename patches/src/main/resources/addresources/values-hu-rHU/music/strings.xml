@@ -244,6 +244,9 @@ A crossfade szüneteltetése a zenei videó megtekintéséhez néhány videót f
   <string name="morphe_music_remember_repeat_state_title">Az ismétlési állapot megjegyzése</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">A keverési állapot megjegyzése</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Csak a lejátszatlan albumdalok véletlenszerű lejátszása</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Ha egy albumlejátszás során bekapcsolod a véletlenszerű lejátszást, az aktuális szám előtt már lejátszott dalok megmaradnak, és csak a többi lesz véletlenszerűen rendezve</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Szüneteltetés némításkor</string>
   <string name="morphe_music_pause_when_muted_summary">Szünetelteti a lejátszást, ha a rendszerhangerő némítva van, és újraindítja azt, ha a hangerőt növelik</string>
@@ -912,6 +915,9 @@ Szükséges cookie-k: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_search_empty">Adja meg a dal címét és az előadót</string>
   <string name="morphe_music_lyrics_search_google">Keresés a Google-lel</string>
   <string name="morphe_music_lyrics_search_no_providers">Az engedélyezett szolgáltatók egyike sem tud más számokat keresni</string>
+  <string name="morphe_music_lyrics_import_ttml">TTML fájl importálása</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Szöveg importálása a fájlból sikerült</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">A fájl nem tartalmaz TTML szöveget</string>
   <string name="morphe_music_lyrics_saved">Mentett</string>
   <string name="morphe_music_lyrics_written_by">Szerző: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Szinkronizált szavak vagy szótagok kiemelése</string>

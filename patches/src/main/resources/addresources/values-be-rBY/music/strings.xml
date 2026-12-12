@@ -244,6 +244,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_remember_repeat_state_title">Запамятаць стан паўтору</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Запамятаць стан перамешавання</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Перамешваць толькі непраграныя трэкі альбома</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Уключэнне перамешвання падчас праслухоўвання альбома захаўвае трэкі, якія ўжо гучалі да бягучага, і перамешвае толькі астатнія</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Паўза пры выключанні гуку</string>
   <string name="morphe_music_pause_when_muted_summary">Спыняе відватворэнне, калі сістэмны гук выключаны, і ўзнаўляе яго пры павелічэнні гуку</string>
@@ -917,6 +920,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_search_empty">Увядзіце назву песні і выканаўцу</string>
   <string name="morphe_music_lyrics_search_google">Пошук праз Google</string>
   <string name="morphe_music_lyrics_search_no_providers">Ні адзін з уключаных пастаўшчыкаў не можа шукаць іншыя песні</string>
+  <string name="morphe_music_lyrics_import_ttml">Імпартаваць TTML-файл</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Тэкст песні імпартаваны з файла</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">У файле няма тэксту песні ў фармаце TTML</string>
   <string name="morphe_music_lyrics_saved">Захавана</string>
   <string name="morphe_music_lyrics_written_by">Напісаў: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Выдзяляць сінхранізаваныя словы або склады</string>

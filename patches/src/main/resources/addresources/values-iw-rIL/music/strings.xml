@@ -244,6 +244,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_remember_repeat_state_title">זכור מצב חזרה</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">זכור מצב ערבוב</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">ערבב רק רצועות אלבום שלא הושמעו</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">הפעלה של ערבוב במהלך אלבום תשמור על הרצועות שכבר הושמעו לפני הרצועה הנוכחית, ותערבב רק את השאר</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">השהה כשהשמע מושתק</string>
   <string name="morphe_music_pause_when_muted_summary">משהה את הניגון כאשר עוVOLUME המערכת מושתק ומחדש אותו כאשר עוVOLUME מועלה</string>
@@ -917,6 +920,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_search_empty">הזן שם שיר ואמן</string>
   <string name="morphe_music_lyrics_search_google">חיפוש באמצעות Google</string>
   <string name="morphe_music_lyrics_search_no_providers">אף אחד מהספקים המופעלים אינו יכול לחפש שירים אחרים</string>
+  <string name="morphe_music_lyrics_import_ttml">ייבוא קובץ TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_success">מילות השיר יובאו מהקובץ</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">הקובץ אינו מכיל מילות שיר בפורמט TTML</string>
   <string name="morphe_music_lyrics_saved">נשמר</string>
   <string name="morphe_music_lyrics_written_by">נכתב על ידי: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">הדגש מילים או הברות מסונכרנות</string>

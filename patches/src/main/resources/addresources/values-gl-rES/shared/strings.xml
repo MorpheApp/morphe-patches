@@ -214,6 +214,7 @@ Parece que o comportamento da aplicación non está controlado por un sinalizado
 O comportamento desapareceu anteriormente na busca, polo que poden estar implicadas máis dunha bandeira ou unha das respostas era incorrecta"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">Configura as opcións de MicroG</string>
   <string name="microg_settings_ai_hint">Xerir o inicio de sesión da conta de Google, GmsCore e a configuración de notificacións push en segundo plano</string>
   <string name="microg_settings_summary">Abrir os axustes de MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -248,6 +249,9 @@ Se non se cambian as optimizacións da batería, poderías experimentar:
 • A aplicación pode pecharse aleatoriamente
 • As notificacións poden non funcionar
 • A reprodución en segundo plano pode non funcionar"</string>
+  <string name="morphe_gms_core_remote_auth_title">Iniciar sesión nas aplicacións de Google</string>
+  <string name="morphe_gms_core_remote_auth_summary">Permite iniciar sesión noutras aplicacións de Google a través de MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Require actualizar á última versión de MicroG-RE</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Abrir a folla de compartido do sistema</string>
   <string name="morphe_open_system_share_sheet_summary">Abre a folla de compartido do sistema en vez da da aplicación ao compartir contido</string>
