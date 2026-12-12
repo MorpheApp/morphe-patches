@@ -74,11 +74,11 @@ final class PlaybackSpeedSheet {
 
     private PlaybackSpeedSheet(Activity activity) {
         int textColor = ThemeUtils.getDialogTextColor();
-        LinearLayout sheet = SheetBottomDialog.createMainLayout(activity, null);
+        LinearLayout sheet = SheetBottomDialog.createMainLayout(activity);
         sheet.setPadding(dp(20), 0, dp(20), dp(16));
         sheet.setFocusableInTouchMode(true);
         sheet.addView(SheetBottomDialog.createTitle(activity,
-                str("morphe_music_playback_speed_sheet_title"), ThemeUtils.getDialogTitleColor()));
+                str("morphe_music_playback_speed_sheet_title")));
 
         ScrollView scroll = SheetBottomDialog.createCappedScrollView(activity, 55);
         LinearLayout controls = new LinearLayout(activity);
