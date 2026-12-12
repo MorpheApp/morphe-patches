@@ -59,16 +59,14 @@ public final class HideStatusBarPatch {
      */
     private static final boolean AVOID_CUTOUT = Settings.HIDE_STATUS_BAR_AVOID_CUTOUT.get();
 
-    private static final boolean FIX_STATUS_BAR_LAYOUT = Settings.FIX_STATUS_BAR_LAYOUT.get();
-
     /**
      * If the edge to edge top bar feature flag is turned off for the whole session even if it is
-     * not read yet: with the status bar layout fix, and the status bar hidden or the window laid out
-     * below the status bar at a previous app start. With the status bar hidden only in the tabletop
-     * layout it is also turned off, as the flag can't change while the app runs.
+     * not read yet: with the status bar hidden or the window laid out below the status bar at a
+     * previous app start. With the status bar hidden only in the tabletop layout it is also turned
+     * off, as the flag can't change while the app runs.
      */
-    private static final boolean EDGE_TO_EDGE_TOP_BAR_TURNED_OFF = FIX_STATUS_BAR_LAYOUT
-            && (HIDE_STATUS_BAR || HIDE_STATUS_BAR_TABLETOP || Settings.WINDOW_BELOW_STATUS_BAR.get());
+    private static final boolean EDGE_TO_EDGE_TOP_BAR_TURNED_OFF = HIDE_STATUS_BAR || HIDE_STATUS_BAR_TABLETOP
+            || Settings.WINDOW_BELOW_STATUS_BAR.get();
 
     /**
      * If the window drawn edge to edge ended above the system navigation buttons at a previous app
@@ -171,17 +169,10 @@ public final class HideStatusBarPatch {
 
     /**
      * Value of the edge to edge top bar feature flag used by the whole app, or null if not read yet.
+     * Kept for the whole session, so what depends on it never changes while the app runs.
      */
     @Nullable
     private static volatile Boolean edgeToEdgeTopBar;
-
-    /**
-     * Value of the edge to edge top bar feature flag first handed to the app, with or without
-     * the status bar layout fix, or null if not read yet. Kept for the whole session, so what
-     * depends on it never changes while the app runs.
-     */
-    @Nullable
-    private static volatile Boolean edgeToEdgeTopBarUsed;
 
     /**
      * Largest top system window inset the main window can have: the part of the status bar that is
@@ -205,7 +196,7 @@ public final class HideStatusBarPatch {
      */
     @Nullable
     static Boolean isEdgeToEdgeTopBar() {
-        Boolean edgeToEdge = edgeToEdgeTopBarUsed;
+        Boolean edgeToEdge = edgeToEdgeTopBar;
         if (edgeToEdge == null && isPatchIncluded() && EDGE_TO_EDGE_TOP_BAR_TURNED_OFF) {
             return false;
         }
@@ -237,13 +228,6 @@ public final class HideStatusBarPatch {
      * see {@link #watchWindowPosition(Activity)}.
      */
     public static boolean useEdgeToEdgeTopBar(boolean original) {
-        if (!FIX_STATUS_BAR_LAYOUT) {
-            if (edgeToEdgeTopBarUsed == null) {
-                edgeToEdgeTopBarUsed = original;
-            }
-            return original;
-        }
-
         Boolean value = edgeToEdgeTopBar;
         if (value == null) {
             synchronized (HideStatusBarPatch.class) {
@@ -259,9 +243,6 @@ public final class HideStatusBarPatch {
                 }
             }
         }
-        if (edgeToEdgeTopBarUsed == null) {
-            edgeToEdgeTopBarUsed = value;
-        }
         return value;
     }
 
@@ -275,10 +256,6 @@ public final class HideStatusBarPatch {
      * if the status bar is hidden.
      */
     public static boolean useStatusBarScrollColor(boolean original) {
-        if (!FIX_STATUS_BAR_LAYOUT) {
-            return original;
-        }
-
         Boolean edgeToEdge = edgeToEdgeTopBar;
         if (edgeToEdge == null) {
             edgeToEdge = !EDGE_TO_EDGE_TOP_BAR_TURNED_OFF;
@@ -398,24 +375,22 @@ public final class HideStatusBarPatch {
                 decorView.getLocationOnScreen(location);
                 final int windowTop = location[1];
 
-                if (FIX_STATUS_BAR_LAYOUT) {
-                    // The status bar of the display, also while it is hidden.
-                    final int statusBarBottom = activity.getWindowManager().getMaximumWindowMetrics()
-                            .getWindowInsets().getInsetsIgnoringVisibility(WindowInsets.Type.statusBars()).top;
-                    // Only the full screen window, the system lays out the others itself.
-                    // The caption bar of a desktop window is also part of the top inset.
-                    final int maxInsetTop = windowTop > 0 && !activity.isInMultiWindowMode()
-                            && !activity.isInPictureInPictureMode()
-                            ? Math.max(statusBarBottom - windowTop,
-                            insets.getInsets(WindowInsets.Type.captionBar()).top)
-                            : -1;
-                    if (maxInsetTop != maxWindowInsetTop) {
-                        Logger.printDebug(() -> "Largest window inset top: " + maxInsetTop
-                                + " (window top: " + windowTop + ", status bar bottom: " + statusBarBottom + ")");
-                        maxWindowInsetTop = maxInsetTop;
-                        // The insets were already handed to the views.
-                        decorView.requestApplyInsets();
-                    }
+                // The status bar of the display, also while it is hidden.
+                final int statusBarBottom = activity.getWindowManager().getMaximumWindowMetrics()
+                        .getWindowInsets().getInsetsIgnoringVisibility(WindowInsets.Type.statusBars()).top;
+                // Only the full screen window, the system lays out the others itself.
+                // The caption bar of a desktop window is also part of the top inset.
+                final int maxInsetTop = windowTop > 0 && !activity.isInMultiWindowMode()
+                        && !activity.isInPictureInPictureMode()
+                        ? Math.max(statusBarBottom - windowTop,
+                        insets.getInsets(WindowInsets.Type.captionBar()).top)
+                        : -1;
+                if (maxInsetTop != maxWindowInsetTop) {
+                    Logger.printDebug(() -> "Largest window inset top: " + maxInsetTop
+                            + " (window top: " + windowTop + ", status bar bottom: " + statusBarBottom + ")");
+                    maxWindowInsetTop = maxInsetTop;
+                    // The insets were already handed to the views.
+                    decorView.requestApplyInsets();
                 }
 
                 // The keyboard can resize the window on some devices.
@@ -439,10 +414,10 @@ public final class HideStatusBarPatch {
                 // and above the system navigation buttons, so only a window that was drawn edge to edge
                 // tells that the device keeps it there. Otherwise, the flags would stay off for good
                 // after one app start without them.
-                final boolean edgeToEdge = Boolean.TRUE.equals(edgeToEdgeTopBarUsed);
+                final boolean edgeToEdge = Boolean.TRUE.equals(edgeToEdgeTopBar);
 
                 // With the status bar hidden, the window can be laid out below the display cutout instead.
-                if (FIX_STATUS_BAR_LAYOUT && statusBarVisible) {
+                if (statusBarVisible) {
                     final boolean belowStatusBar = windowTop > 0;
                     if ((!belowStatusBar || edgeToEdge)
                             && belowStatusBar != Settings.WINDOW_BELOW_STATUS_BAR.get()) {
@@ -790,7 +765,7 @@ public final class HideStatusBarPatch {
      * out below the status bar, to not add the room for the cutout twice.
      */
     public static Rect getPlayerStableInsets(Rect insets) {
-        if (FIX_STATUS_BAR_LAYOUT && insets.top != 0 && Boolean.FALSE.equals(edgeToEdgeTopBarUsed)) {
+        if (insets.top != 0 && Boolean.FALSE.equals(edgeToEdgeTopBar)) {
             if (AVOID_CUTOUT && (isWatchingVideo || getHiddenTabletopStatusBar() != null)
                     && !Settings.WINDOW_BELOW_STATUS_BAR.get()) {
                 return insets;
