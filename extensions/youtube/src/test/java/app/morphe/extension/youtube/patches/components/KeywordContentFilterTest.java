@@ -29,8 +29,20 @@ import app.morphe.extension.shared.StringTrieSearch;
  */
 public class KeywordContentFilterTest {
 
-    private static Class<?> keywordMatchClass() throws Exception {
-        return Class.forName(KeywordContentFilter.class.getName() + "$KeywordMatch");
+    private static final Class<?> KEYWORD_MATCH_CLASS;
+    private static final Field SEARCHING_HANDLE_FIELD;
+    private static final Field KEYWORD_FIELD;
+
+    static {
+        try {
+            KEYWORD_MATCH_CLASS = Class.forName(KeywordContentFilter.class.getName() + "$KeywordMatch");
+            SEARCHING_HANDLE_FIELD = KEYWORD_MATCH_CLASS.getDeclaredField("searchingHandle");
+            SEARCHING_HANDLE_FIELD.setAccessible(true);
+            KEYWORD_FIELD = KEYWORD_MATCH_CLASS.getDeclaredField("keyword");
+            KEYWORD_FIELD.setAccessible(true);
+        } catch (ReflectiveOperationException e) {
+            throw new ExceptionInInitializerError(e);
+        }
     }
 
     @SuppressWarnings("unchecked")
@@ -48,14 +60,14 @@ public class KeywordContentFilterTest {
     }
 
     private static Object newKeywordMatch() throws Exception {
-        Constructor<?> constructor = keywordMatchClass().getDeclaredConstructor();
+        Constructor<?> constructor = KEYWORD_MATCH_CLASS.getDeclaredConstructor();
         constructor.setAccessible(true);
         return constructor.newInstance();
     }
 
     private static boolean matchesChannelId(StringTrieSearch search, String channelId) throws Exception {
         Method method = KeywordContentFilter.class.getDeclaredMethod("matchesChannelId",
-                StringTrieSearch.class, String.class, keywordMatchClass());
+                StringTrieSearch.class, String.class, KEYWORD_MATCH_CLASS);
         method.setAccessible(true);
         return (Boolean) method.invoke(null, search, channelId, newKeywordMatch());
     }
@@ -73,14 +85,10 @@ public class KeywordContentFilterTest {
             search.addPattern(phrase.toLowerCase(Locale.ROOT),
                     (textSearched, startIndex, matchLength, callbackParameter) -> {
                         try {
-                            Field searchingHandle = keywordMatchClass().getDeclaredField("searchingHandle");
-                            searchingHandle.setAccessible(true);
-                            if (searchingHandle.getBoolean(callbackParameter) && !matchesHandles) {
+                            if (SEARCHING_HANDLE_FIELD.getBoolean(callbackParameter) && !matchesHandles) {
                                 return false;
                             }
-                            Field keyword = keywordMatchClass().getDeclaredField("keyword");
-                            keyword.setAccessible(true);
-                            keyword.set(callbackParameter, phrase);
+                            KEYWORD_FIELD.set(callbackParameter, phrase);
                             return true;
                         } catch (ReflectiveOperationException e) {
                             throw new AssertionError(e);
