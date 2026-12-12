@@ -47,7 +47,7 @@ public class PlayerOverlayButton {
         boolean isButtonCurrentlyEnabled();
     }
 
-    public static final int BUTTON_WIDTH = (int) ResourceUtils.getDimension(
+    public static final int BUTTON_SIZE = (int) ResourceUtils.getDimension(
             "controls_overlay_action_button_size");
 
     /**
@@ -138,22 +138,18 @@ public class PlayerOverlayButton {
     private static boolean skipFirstExceptionLog = true;
 
     /**
-     * Tracks a single container view whose end margin must be kept clear of overlay buttons.
+     * Tracks the chapter title container, whose end margin must be kept clear of overlay buttons.
      * <p>
      * Call {@link #updateContainerRef} once when a button is first added to locate the view, then call
      * {@link #updateMargin} on every pre-draw pass to keep the margin in sync with the
      * current button count and width.
      */
-    private static class MarginAdjustableContainer {
+    private static class ChapterTitleContainer {
+        private static final String RESOURCE_NAME = "time_bar_chapter_title_container";
         private static final int CHAPTER_TITLE_ID = ResourceUtils.getIdentifier(
                 ResourceType.ID, "time_bar_chapter_title");
-        private final String resourceName;
         private WeakReference<View> containerRef = new WeakReference<>(null);
         private int lastMarginEnd = -1;
-
-        MarginAdjustableContainer(String resourceName) {
-            this.resourceName = resourceName;
-        }
 
         /**
          * Walks up the view hierarchy from {@code sourceButtonViewGroup} to find the
@@ -167,7 +163,7 @@ public class PlayerOverlayButton {
 
             lastMarginEnd = -1;
 
-            final int id = ResourceUtils.getIdentifier(ResourceType.ID, resourceName);
+            final int id = ResourceUtils.getIdentifier(ResourceType.ID, RESOURCE_NAME);
             if (id != 0) {
                 View lateParent = sourceButtonView;
                 while (true) {
@@ -192,7 +188,7 @@ public class PlayerOverlayButton {
 
             // Can happen randomly with newer app targets in background playback
             // and sometimes with miniplayer open.
-            Logger.printDebug(() -> "Debug: Could not find button overlay: " + resourceName);
+            Logger.printDebug(() -> "Debug: Could not find button overlay: " + RESOURCE_NAME);
         }
 
         /**
@@ -391,13 +387,8 @@ public class PlayerOverlayButton {
 
     private static final Boolean HIDE_FULLSCREEN_BUTTON_ENABLED = Settings.HIDE_FULLSCREEN_BUTTON.get();
 
-    /** Top bar: video title container */
-    private static final MarginAdjustableContainer videoHeadingContainer =
-            new MarginAdjustableContainer("player_video_heading");
-
     /** Bottom bar: chapter chip container */
-    private static final MarginAdjustableContainer chapterTitleContainer =
-            new MarginAdjustableContainer("time_bar_chapter_title_container");
+    private static final ChapterTitleContainer chapterTitleContainer = new ChapterTitleContainer();
 
     private static WeakReference<View> ytSourceButtonRef = new WeakReference<>(null);
 
@@ -455,23 +446,6 @@ public class PlayerOverlayButton {
         return Math.max(minPercentage, 1.10f - extraButtons * 0.10f);
     }
 
-    /**
-     * Video-heading end margin is initialized and kept correct even when no lower
-     * overlay buttons (speed, quality, etc.) have been added.
-     */
-    public static void initializeHeadingFromUpperButton(View containerView) {
-        Utils.verifyOnMainThread();
-
-        if (!(containerView.getParent() instanceof ViewGroup containerViewGroup)) return;
-
-        videoHeadingContainer.updateContainerRef(containerViewGroup);
-
-        int totalUpperButtons = LegacyPlayerControlButton.getTotalUpperButtonCount();
-        float spacingPercentage = getButtonWidthPercentage(totalUpperButtons, containerViewGroup);
-
-        videoHeadingContainer.updateMargin(BUTTON_WIDTH, totalUpperButtons, spacingPercentage);
-    }
-
     @Nullable
     private static ViewGroup updateRefsFromSourceButton(View sourceButton) {
         Utils.verifyOnMainThread();
@@ -497,7 +471,7 @@ public class PlayerOverlayButton {
     /**
      * Adds an icon button to the player overlay, positioned to the left of {@code sourceButton}.
      * <p>
-     * On first call, resolves the chapter title and video heading containers so their end margins
+     * On first call, resolves the chapter title container so its end margin
      * can be kept clear of overlay buttons on every subsequent pre-draw pass.
      *
      * @param sourceButton        the existing player button used as a position and style anchor.
@@ -516,7 +490,7 @@ public class PlayerOverlayButton {
     /**
      * Adds an icon button to the player overlay, positioned to the left of {@code sourceButton}.
      * <p>
-     * On first call, resolves the chapter title and video heading containers so their end margins
+     * On first call, resolves the chapter title container so its end margin
      * can be kept clear of overlay buttons on every subsequent pre-draw pass.
      *
      * @param sourceButton        the existing player button used as a position and style anchor.
@@ -590,17 +564,7 @@ public class PlayerOverlayButton {
         button.setImageResource(ResourceUtils.getIdentifierOrThrow(
                 ResourceType.DRAWABLE, drawableName)
         );
-        button.setOnClickListener(view -> {
-            if (onClickListener != null) {
-                onClickListener.onClick(view);
-            }
-            PlayerIcons.animate(button);
-        });
-        button.setOnLongClickListener(onLongClickListener == null ? null : view -> {
-            final boolean consumed = onLongClickListener.onLongClick(view);
-            PlayerIcons.animate(button);
-            return consumed;
-        });
+        PlayerIcons.setClickListeners(button, onClickListener, onLongClickListener);
         sourceButtonViewGroup.addView(button);
 
         buttonControllers.add(new PlayerOverlayButtonController(sourceButton, button, isEnabled, button::setBackground));
@@ -610,7 +574,7 @@ public class PlayerOverlayButton {
     /**
      * Adds a text-only button to the player overlay, positioned to the left of {@code sourceButton}.
      * <p>
-     * On first call, resolves the chapter title and video heading containers so their end margins
+     * On first call, resolves the chapter title container so its end margin
      * can be kept clear of overlay buttons on every subsequent pre-draw pass.
      *
      * @param sourceButton        the existing player button used as a position and style anchor.
@@ -628,7 +592,7 @@ public class PlayerOverlayButton {
     /**
      * Adds a text-only button to the player overlay, positioned to the left of {@code sourceButton}.
      * <p>
-     * On first call, resolves the chapter title and video heading containers so their end margins
+     * On first call, resolves the chapter title container so its end margin
      * can be kept clear of overlay buttons on every subsequent pre-draw pass.
      *
      * @param sourceButton        the existing player button used as a position and style anchor.
@@ -747,7 +711,7 @@ public class PlayerOverlayButton {
                             - (Settings.HIDE_FULLSCREEN_BUTTON.get() ? 1 : 0))
                             + (muteButton != null ? 1 : 0);
 
-                    int buttonWidth = BUTTON_WIDTH;
+                    int buttonWidth = BUTTON_SIZE;
                     if (controlsViewGroup.getWidth() > 0) {
                         buttonWidth = controlsViewGroup.getWidth();
                     }

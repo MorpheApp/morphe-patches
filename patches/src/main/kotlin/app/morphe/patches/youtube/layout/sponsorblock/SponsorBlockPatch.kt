@@ -33,10 +33,9 @@ import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
 import app.morphe.patches.youtube.misc.chapters.TimelineMarkerFingerprint
 import app.morphe.patches.youtube.misc.chapters.chaptersHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
-import app.morphe.patches.youtube.misc.playercontrols.addTopControl
+import app.morphe.patches.youtube.misc.playercontrols.addPlayerTopButton
 import app.morphe.patches.youtube.misc.playercontrols.disableNewPlayerControlsFeatureFlag
-import app.morphe.patches.youtube.misc.playercontrols.initializeTopControl
-import app.morphe.patches.youtube.misc.playercontrols.legacyPlayerControlsPatch
+import app.morphe.patches.youtube.misc.playercontrols.playerTopButtonsPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_36_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
@@ -68,7 +67,6 @@ fun categoryPreference(settingKey: String): BasePreference =
 private val sponsorBlockResourcePatch = patch {
     dependsOn(
         settingsPatch,
-        legacyPlayerControlsPatch,
         addResourcesPatch
     )
 
@@ -207,12 +205,6 @@ private val sponsorBlockResourcePatch = patch {
             "morphe_sb_publish",
             "morphe_sb_voting"
         )
-
-        addTopControl(
-            "sponsorblock",
-            "@+id/morphe_sb_voting_button",
-            "@+id/morphe_sb_create_segment_button"
-        )
     }
 }
 
@@ -240,7 +232,7 @@ val sponsorBlockPatch = patch(
         videoIdPatch,
         videoInformationPatch,
         playerTypeHookPatch,
-        legacyPlayerControlsPatch,
+        playerTopButtonsPatch,
         chaptersHookPatch,
         sponsorBlockResourcePatch,
         versionCheckPatch
@@ -319,8 +311,8 @@ val sponsorBlockPatch = patch(
         }
 
         // Change visibility of the buttons.
-        initializeTopControl(EXTENSION_CREATE_SEGMENT_BUTTON_CONTROLLER_CLASS)
-        initializeTopControl(EXTENSION_VOTING_BUTTON_CONTROLLER_CLASS)
+        addPlayerTopButton(EXTENSION_CREATE_SEGMENT_BUTTON_CONTROLLER_CLASS)
+        addPlayerTopButton(EXTENSION_VOTING_BUTTON_CONTROLLER_CLASS)
 
         // Append the new time to the player layout.
         AppendTimeFingerprint.let {

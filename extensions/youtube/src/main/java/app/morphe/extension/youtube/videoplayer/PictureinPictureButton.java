@@ -24,25 +24,16 @@ public class PictureinPictureButton {
 
     private static final String pipButtonName = str("morphe_pip_button_flyout_name");
 
-    static {
-        if (Settings.PIP_OVERLAY_BUTTON.get() && PictureinPictureButtonPatch.isPipSupported()) {
-            LegacyPlayerControlButton.incrementUpperButtonCount();
-        }
-    }
-
     /**
      * Injection point.
      */
-    public static void initializeLegacyButton(View controlsView) {
+    public static void initializeTopButton(View controlsView) {
         try {
-            new LegacyPlayerControlButton(
+            PlayerTopButtons.add(
                     controlsView,
-                    "morphe_pip_button",
-                    null,
-                    "morphe_pip_button",
-                    () -> (Settings.PIP_OVERLAY_BUTTON.get() && PictureinPictureButtonPatch.isPipSupported())
-                            ? LegacyPlayerControlButton.ButtonVisibility.ENABLED
-                            : LegacyPlayerControlButton.ButtonVisibility.DISABLED,
+                    PlayerTopButtons.Position.PICTURE_IN_PICTURE,
+                    PlayerIcons.id("morphe_pip_button"),
+                    () -> Settings.PIP_OVERLAY_BUTTON.get() && PictureinPictureButtonPatch.isPipSupported(),
                     v -> PictureinPictureButtonPatch.enterPictureInPicture(),
                     null
             );

@@ -21,21 +21,13 @@ import app.morphe.patches.youtube.layout.player.icons.copyPlayerIconStyles
 import app.morphe.patches.youtube.misc.auth.authHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.loadvideo.loadVideoHookPatch
-import app.morphe.patches.youtube.misc.playercontrols.addTopControl
-import app.morphe.patches.youtube.misc.playercontrols.initializeTopControl
-import app.morphe.patches.youtube.misc.playercontrols.legacyPlayerControlsPatch
+import app.morphe.patches.youtube.misc.playercontrols.addPlayerTopButton
+import app.morphe.patches.youtube.misc.playercontrols.playerTopButtonsPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.video.information.videoInformationPatch
 import app.morphe.util.setExtensionIsPatchIncluded
-
-private val saveToWatchLaterButtonResourcePatch = patch {
-    execute {
-        copyPlayerButtonIcons("savetowatchlaterbutton", "morphe_save_to_watch_later_button")
-        copyPlayerIconStyles("savetowatchlaterbutton", "morphe_add_to_queue_button")
-    }
-}
 
 private const val EXTENSION_BUTTON =
     "Lapp/morphe/extension/youtube/videoplayer/SaveToWatchLaterButton;"
@@ -48,29 +40,22 @@ val saveToWatchLaterButtonPatch = patch(
         "and adds a setting to redirect Watch later saves to a playlist of your choice.",
 ) {
     dependsOn(
-        saveToWatchLaterButtonResourcePatch,
         settingsPatch,
-        legacyPlayerControlsPatch,
+        playerTopButtonsPatch,
         playerOverlayButtonsSettingsPatch,
         sharedExtensionPatch,
         videoInformationPatch,
         authHookPatch,
         flyoutPatch,
-        loadVideoHookPatch,
-        patch {
-            finalize {
-                addTopControl(
-                    "savetowatchlaterbutton",
-                    "@+id/morphe_save_to_watch_later_button",
-                    "@+id/morphe_save_to_watch_later_button"
-                )
-            }
-        }
+        loadVideoHookPatch
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
+        copyPlayerButtonIcons("savetowatchlaterbutton", "morphe_save_to_watch_later_button")
+        copyPlayerIconStyles("savetowatchlaterbutton", "morphe_add_to_queue_button")
+
         addPlayerOverlayPreferences(
             noTitleUnsortedPreferenceCategory(
                 SwitchPreference("morphe_save_to_watch_later_button", summary = true),
@@ -89,7 +74,7 @@ val saveToWatchLaterButtonPatch = patch(
             )
         )
 
-        initializeTopControl(EXTENSION_BUTTON)
+        addPlayerTopButton(EXTENSION_BUTTON)
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
 
