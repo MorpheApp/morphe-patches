@@ -16,7 +16,6 @@ import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewParent;
 import android.view.ViewTreeObserver;
 import android.widget.ImageView;
 
@@ -30,6 +29,7 @@ import java.util.List;
 import java.util.Map;
 
 import app.morphe.extension.music.shared.PlayerActionBar;
+import app.morphe.extension.music.shared.PlayerPage;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
@@ -45,7 +45,6 @@ import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
 final class GlassActionButtons implements ViewTreeObserver.OnPreDrawListener,
         View.OnAttachStateChangeListener {
 
-    private static final int PLAYER_PAGE_ID = ResourceUtils.getIdentifier(ResourceType.ID, "player_page");
     private static final int ACTION_BAR_ID = ResourceUtils.getIdentifier(ResourceType.ID, "video_action_bar");
 
     private static final float GLASS_OPACITY_SCALE = 0.65f;
@@ -200,22 +199,11 @@ final class GlassActionButtons implements ViewTreeObserver.OnPreDrawListener,
         if (thumbnail == null) return null;
 
         // Prefer the action bar of the player page, but some layouts have it outside the page.
-        View playerPage = findPlayerPage(thumbnail);
+        View playerPage = PlayerPage.find(thumbnail);
         actionBar = playerPage == null ? null : playerPage.findViewById(ACTION_BAR_ID);
         if (actionBar == null) actionBar = thumbnail.getRootView().findViewById(ACTION_BAR_ID);
         actionBarRef = new WeakReference<>(actionBar);
         return actionBar;
-    }
-
-    @Nullable
-    private static View findPlayerPage(View thumbnail) {
-        View view = thumbnail;
-        while (view.getId() != PLAYER_PAGE_ID) {
-            ViewParent parent = view.getParent();
-            if (!(parent instanceof View parentView)) return null;
-            view = parentView;
-        }
-        return view;
     }
 
     /**

@@ -25,7 +25,6 @@ import android.graphics.drawable.LayerDrawable;
 import android.os.Build;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.ViewParent;
 import android.view.ViewTreeObserver;
 import android.view.WindowInsets;
 import android.widget.FrameLayout;
@@ -36,16 +35,14 @@ import androidx.annotation.Nullable;
 
 import java.io.File;
 import java.lang.ref.WeakReference;
-import java.util.ArrayList;
 import java.util.IdentityHashMap;
-import java.util.List;
 import java.util.Map;
 
 import app.morphe.extension.music.patches.animatedartwork.AnimatedArtworkPatch;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.music.shared.ParentClipping;
+import app.morphe.extension.music.shared.PlayerPage;
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.ResourceType;
-import app.morphe.extension.shared.ResourceUtils;
 
 /**
  * Shows the artwork of a song edge to edge at the top of the player, fading into the player
@@ -94,13 +91,6 @@ public final class AppleMusicPlayerPatch {
     private static final class Controller
             implements View.OnAttachStateChangeListener, ViewTreeObserver.OnPreDrawListener {
 
-        private static final int PLAYER_PAGE_ID =
-                ResourceUtils.getIdentifier(ResourceType.ID, "player_page");
-        private static final int MINI_PLAYER_ID =
-                ResourceUtils.getIdentifier(ResourceType.ID, "mini_player");
-
-        private static final float MINI_PLAYER_SHOWN_ALPHA = 0.85f;
-        private static final float MIN_PLAYER_PAGE_HEIGHT_FRACTION = 0.5f;
         /**
          * Song artwork is square. Video thumbnails are 4:3 or 16:9.
          */
@@ -137,8 +127,6 @@ public final class AppleMusicPlayerPatch {
         private ViewGroup playerPage;
         @Nullable
         private View miniplayer;
-        @Nullable
-        private List<ClipState> clipStates;
 
         @Nullable
         private Drawable shownDrawable;
@@ -240,7 +228,8 @@ public final class AppleMusicPlayerPatch {
             view.setArtwork(bitmap, width, height);
             updateVideo(view, width, height);
 
-            disableClipping();
+            // The artwork is drawn outside the bounds of its parents.
+            ParentClipping.disable(this, thumbnail, null);
             hideViewsBehind(view);
             if (thumbnail.getImageAlpha() != 0) thumbnail.setImageAlpha(0);
             if (replacedArtwork.get() != thumbnail) replacedArtwork = new WeakReference<>(thumbnail);
@@ -313,13 +302,17 @@ public final class AppleMusicPlayerPatch {
 
             removeVideo();
             restoreViewsBehind();
-            // Clipping stays off, as the background video draws outside its parents too.
             thumbnail.setImageAlpha(0);
             ArtworkView view = artworkView;
-            if (view != null) {
-                view.animate().alpha(0).setDuration(HANDOFF_FADE_MS)
-                        .withEndAction(() -> view.setVisibility(View.GONE));
+            if (view == null) {
+                ParentClipping.restore(this);
+                return;
             }
+            // The background video keeps the clipping it needs turned off.
+            view.animate().alpha(0).setDuration(HANDOFF_FADE_MS).withEndAction(() -> {
+                view.setVisibility(View.GONE);
+                ParentClipping.restore(this);
+            });
         }
 
         /**
@@ -408,13 +401,7 @@ public final class AppleMusicPlayerPatch {
         }
 
         private void deactivate() {
-            if (!active) {
-                // Left over after a hand off to a background video that is now gone.
-                if (clipStates != null && !AnimatedArtworkPatch.isPlayerBackgroundShown()) {
-                    restoreClipping();
-                }
-                return;
-            }
+            if (!active) return;
             active = false;
             clearReplacedArtwork();
 
@@ -423,7 +410,7 @@ public final class AppleMusicPlayerPatch {
                 artworkView.animate().cancel();
                 artworkView.setVisibility(View.GONE);
             }
-            restoreClipping();
+            ParentClipping.restore(this);
             restoreViewsBehind();
             thumbnail.setImageAlpha(255);
         }
@@ -431,30 +418,19 @@ public final class AppleMusicPlayerPatch {
         private boolean findPlayerPage() {
             if (playerPage != null && playerPage.isAttachedToWindow()) return true;
 
-            for (ViewParent parent = thumbnail.getParent(); parent instanceof ViewGroup group;
-                 parent = group.getParent()) {
-                if (group.getId() == PLAYER_PAGE_ID) {
-                    playerPage = group;
-                    miniplayer = group.findViewById(MINI_PLAYER_ID);
-                    return true;
-                }
-            }
-            return false;
+            playerPage = PlayerPage.find(thumbnail);
+            if (playerPage == null) return false;
+            miniplayer = PlayerPage.findMiniplayer(playerPage);
+            return true;
         }
 
         /**
          * @return If the full player is shown in portrait.
          */
         private boolean isFullPlayerShown() {
-            View mini = miniplayer;
-            if (mini != null && mini.isShown() && mini.getHeight() > 0
-                    && mini.getAlpha() >= MINI_PLAYER_SHOWN_ALPHA) {
-                return false;
-            }
-
             ViewGroup page = playerPage;
-            return page != null && page.getWidth() > 0 && page.getHeight() > page.getWidth()
-                    && page.getHeight() >= page.getRootView().getHeight() * MIN_PLAYER_PAGE_HEIGHT_FRACTION;
+            return page != null && PlayerPage.isFullPlayerShown(page, miniplayer)
+                    && page.getHeight() > page.getWidth();
         }
 
         /**
@@ -506,48 +482,6 @@ public final class AppleMusicPlayerPatch {
                     : insets.getSystemWindowInsetTop();
         }
 
-        /**
-         * The artwork is drawn outside the bounds of its parents.
-         */
-        private void disableClipping() {
-            if (clipStates != null) {
-                // Another view may have restored the clipping.
-                for (ClipState state : clipStates) {
-                    state.group.setClipChildren(false);
-                    state.group.setClipToPadding(false);
-                    state.group.setClipToOutline(false);
-                }
-                return;
-            }
-
-            List<ClipState> states = new ArrayList<>();
-            for (ViewParent parent = thumbnail.getParent(); parent instanceof ViewGroup group;
-                 parent = group.getParent()) {
-                if (group.getId() == android.R.id.content) break;
-                states.add(new ClipState(group, group.getClipChildren(),
-                        group.getClipToPadding(), group.getClipToOutline()));
-                group.setClipChildren(false);
-                group.setClipToPadding(false);
-                group.setClipToOutline(false);
-            }
-            clipStates = states;
-        }
-
-        private void restoreClipping() {
-            List<ClipState> states = clipStates;
-            if (states == null) return;
-            clipStates = null;
-
-            for (ClipState state : states) {
-                state.group.setClipChildren(state.clipChildren);
-                state.group.setClipToPadding(state.clipToPadding);
-                state.group.setClipToOutline(state.clipToOutline);
-            }
-        }
-    }
-
-    private record ClipState(ViewGroup group, boolean clipChildren, boolean clipToPadding,
-                             boolean clipToOutline) {
     }
 
     /**
