@@ -239,7 +239,6 @@ public final class PlayerButtonsLayoutPreference extends Preference {
             }
 
             hintView = new TextView(context);
-            hintView.setTextColor(HINT_COLOR);
             hintView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13);
             hintView.setGravity(Gravity.CENTER);
 
@@ -303,10 +302,30 @@ public final class PlayerButtonsLayoutPreference extends Preference {
                 }
             }
 
-            hintView.setText(shown.isEmpty() ? str("morphe_player_buttons_layout_empty") : hint);
+            updateHint();
             resetButton.setVisibility(setting.isSetToDefault() ? GONE : VISIBLE);
             if (getWidth() != 0) placeButtons(true);
             invalidate();
+        }
+
+        private void updateHint() {
+            final boolean overlapping = isOverlapping(true) || isOverlapping(false);
+            hintView.setTextColor(overlapping ? Color.WHITE : HINT_COLOR);
+            if (overlapping) {
+                hintView.setText(str("morphe_player_buttons_layout_overlapping"));
+            } else {
+                hintView.setText(buttonViews.isEmpty() ? str("morphe_player_buttons_layout_empty") : hint);
+            }
+        }
+
+        /**
+         * @return If the visible parts of the buttons cover each other, the icons at the top
+         *         and the circles at the bottom.
+         */
+        private boolean isOverlapping(boolean isTop) {
+            if (getWidth() == 0) return false;
+            final int visibleSize = BUTTON_SIZE - 2 * (isTop ? ICON_PADDING : CIRCLE_INSET);
+            return slotWidth(isTop, layout.getShownButtons(isTop).size()) < visibleSize;
         }
 
         private void reset() {
@@ -379,6 +398,8 @@ public final class PlayerButtonsLayoutPreference extends Preference {
             if (!changed) return;
 
             placeButtons(false);
+            // The text cannot change while the views are laid out.
+            post(this::updateHint);
         }
 
         private float rowCenterY(boolean isTop) {
@@ -666,6 +687,7 @@ public final class PlayerButtonsLayoutPreference extends Preference {
 
             layout.move(dragged, toTop, index < others.size() ? others.get(index) : null);
             placeButtons(true);
+            updateHint();
         }
 
         /**
