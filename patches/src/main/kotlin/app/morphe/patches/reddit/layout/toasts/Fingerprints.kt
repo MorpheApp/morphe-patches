@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6300
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -16,16 +16,19 @@ import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.Opcode
 
-private const val TOAST_POSITION = "Lcom/reddit/ui/compose/ds/ToastPosition;"
-internal const val TOAST_WINDOW_PARAMS = $$"Landroid/view/WindowManager$LayoutParams;"
+internal const val WINDOW_LAYOUT_PARAMS = $$"Landroid/view/WindowManager$LayoutParams;"
 
+/**
+ * Measure policy lambda of the Compose toast host. Up to Reddit 2026.10.0 the code
+ * is in its own method, and Kotlin `Unit` is obfuscated.
+ */
 internal object ComposeToastPlacementFingerprint : Fingerprint(
-    name = "invoke",
-    parameters = listOf("Ljava/lang/Object;"),
     returnType = "Ljava/lang/Object;",
+    parameters = listOf("Ljava/lang/Object;"),
     filters = listOf(
-        fieldAccess(opcode = Opcode.IGET_OBJECT, type = TOAST_POSITION),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Lcom/reddit/ui/compose/ds/ToastPosition;"),
         methodCall(smali = "Ljava/lang/System;->nanoTime()J"),
+        // Stores the display start times that the auto dismiss uses.
         methodCall(
             name = "setValue",
             parameters = listOf("Ljava/lang/Object;"),
@@ -34,19 +37,20 @@ internal object ComposeToastPlacementFingerprint : Fingerprint(
         ),
         fieldAccess(
             opcode = Opcode.SGET_OBJECT,
-            definingClass = "Lkotlin/Unit;",
-            location = MatchAfterWithin(55)
+            smali = "Landroidx/compose/ui/unit/LayoutDirection;->Ltr:Landroidx/compose/ui/unit/LayoutDirection;"
         ),
+        // Kotlin Unit.
+        opcode(Opcode.SGET_OBJECT, location = MatchAfterWithin(20)),
         opcode(Opcode.RETURN_OBJECT, location = MatchAfterImmediately())
     )
 )
 
 internal object ToastWindowFingerprint : Fingerprint(
-    parameters = listOf("L", "I"),
     returnType = "V",
+    parameters = listOf("L", "I"),
     filters = listOf(
         string("Toast"),
-        methodCall(definingClass = TOAST_WINDOW_PARAMS, name = "setTitle"),
+        methodCall(definingClass = WINDOW_LAYOUT_PARAMS, name = "setTitle"),
         string("Can't show an already-dismissed toast")
     )
 )
