@@ -33,6 +33,7 @@ import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewOutlineProvider;
+import android.view.ViewParent;
 import android.view.ViewTreeObserver;
 import android.view.Window;
 import android.view.WindowManager;
@@ -731,7 +732,22 @@ public final class GlassMenusPatch {
                 if (fillBounds.isEmpty()) continue;
                 host.getLocationInWindow(hostLocation);
                 fillBounds.offset(hostLocation[0] - viewLocation[0], hostLocation[1] - viewLocation[1]);
-                if (!fillBounds.intersect(0, 0, width, height)) continue;
+
+                // Only the part of the fill that is drawn is the panel. A list clips the fills that scroll out of it,
+                // such as the fill of the list of the qualities, which is taller than the sheet in landscape.
+                boolean drawn = true;
+                ViewParent parent = host.getParent();
+                while (drawn && parent instanceof ViewGroup group && group != view) {
+                    if (group.getClipChildren()) {
+                        group.getLocationInWindow(hostLocation);
+                        final int groupLeft = hostLocation[0] - viewLocation[0];
+                        final int groupTop = hostLocation[1] - viewLocation[1];
+                        drawn = fillBounds.intersect(groupLeft, groupTop,
+                                groupLeft + group.getWidth(), groupTop + group.getHeight());
+                    }
+                    parent = group.getParent();
+                }
+                if (!drawn || !fillBounds.intersect(0, 0, width, height)) continue;
 
                 panel.union(fillBounds);
                 final long area = (long) fillBounds.width() * fillBounds.height();
