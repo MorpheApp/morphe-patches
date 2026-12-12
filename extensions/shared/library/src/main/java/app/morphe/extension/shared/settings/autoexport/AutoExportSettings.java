@@ -126,14 +126,15 @@ public final class AutoExportSettings {
             Utils.runOnBackgroundThread(() -> {
                 try {
                     final Uri file = DocumentTree.findFile(folder, settingsFileName());
-                    String existing = null;
+                    String text = null;
                     if (file != null) {
                         try {
-                            existing = DocumentTree.readText(file);
+                            text = DocumentTree.readText(file);
                         } catch (IOException ex) {
                             Logger.printException(() -> "Reading the settings file failure", ex);
                         }
                     }
+                    final String existing = text;
                     Utils.runOnMainThread(() -> askWhatToDo(activity, folder, file != null, existing));
                 } catch (Exception ex) {
                     Logger.printException(() -> "onFolderPicked failure", ex);
