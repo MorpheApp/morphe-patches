@@ -27,7 +27,7 @@ private const val MEDIA_SESSION_CALLBACK =
 @Suppress("unused")
 val geminiSupportPatch = patch(
     name = "Gemini support",
-    description = "Uses YouTube Music's catalog when Gemini sends a music search to this app.",
+    description = "Uses YouTube Music's catalog and your saved playlists when Gemini sends a music search to this app.",
 ) {
     dependsOn(musicBrowserPatch)
 

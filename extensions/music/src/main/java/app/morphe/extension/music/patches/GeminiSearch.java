@@ -6,6 +6,8 @@
 
 package app.morphe.extension.music.patches;
 
+import static app.morphe.extension.music.patches.MusicBrowserPatch.findLibraryPlaylist;
+
 import android.os.Bundle;
 import android.provider.MediaStore;
 
@@ -103,9 +105,19 @@ record GeminiSearch(String text, @Nullable ResultCategory category, boolean hasE
         return category == null && artist.isEmpty();
     }
 
+    boolean matchesPlaylistAlias(String... names) {
+        // A song and a mix can share a name. If Google asked for a song or named
+        // a specific artist, a matching playlist name alone isn't enough.
+        if (category != ResultCategory.PLAYLISTS && !isTextOnly()) return false;
+        for (String alias : names) {
+            if (matchesText(alias)) return true;
+        }
+        return false;
+    }
+
     /**
      * Completes {@code request} with the selected media ID, or null if no playable result
-     * matches or the choice is ambiguous.
+     * matches or the choice is ambiguous. A Library lookup can finish after this method returns.
      */
     void resolveMediaId(List<SearchResult> results, CompletableFuture<String> request) {
         MatchRank bestRank = MatchRank.NONE;
@@ -129,7 +141,26 @@ record GeminiSearch(String text, @Nullable ResultCategory category, boolean hasE
             bestCategory = result.category();
             catalogMediaId = candidateId;
         }
-        request.complete(catalogMediaId);
+
+        // Google can put "playlist" in the query instead of specifying the type in the extras.
+        // A top public result in either case can share its name with the user's private playlist.
+        final boolean playlistInQuery = bestCategory == ResultCategory.PLAYLISTS
+                && bestRank == MatchRank.EXPLICIT_TYPE;
+        final boolean checkLibrary = category == ResultCategory.PLAYLISTS
+                || (isTextOnly() && (playlistInQuery || bestRank.compareTo(MatchRank.TOP_TITLE) < 0));
+        if (!checkLibrary) {
+            request.complete(catalogMediaId);
+            return;
+        }
+
+        findLibraryPlaylist(this::matchesPlaylistTitle, request, catalogMediaId);
+    }
+
+    private boolean matchesPlaylistTitle(String title) {
+        // In the query "[name] playlist", "playlist" can describe the type of result.
+        // In EXTRA_MEDIA_PLAYLIST, every word belongs to the name.
+        if (hasExplicitName) return matchesText(title);
+        return rankQuery(title, "playlist", MatchRank.TITLE) != MatchRank.NONE;
     }
 
     private MatchRank rankResult(SearchResult result) {

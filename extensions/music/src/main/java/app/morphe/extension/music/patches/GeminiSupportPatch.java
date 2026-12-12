@@ -8,6 +8,7 @@ package app.morphe.extension.music.patches;
 
 import static app.morphe.extension.music.patches.MusicBrowserPatch.BACKGROUND_EXECUTOR;
 import static app.morphe.extension.music.patches.MusicBrowserPatch.REQUEST_TIMEOUT_MS;
+import static app.morphe.extension.music.patches.MusicBrowserPatch.createPlaylistMediaId;
 import static app.morphe.extension.music.patches.MusicBrowserPatch.getPhoneSearchClient;
 import static app.morphe.extension.music.patches.MusicBrowserPatch.mainHandler;
 import static app.morphe.extension.music.patches.MusicBrowserPatch.searchCatalog;
@@ -43,6 +44,9 @@ public final class GeminiSupportPatch {
 
     private static final String GOOGLE_APP_PACKAGE = "com.google.android.googlequicksearchbox";
 
+    // YouTube Music resolves "LM" to the signed-in user's Liked Music playlist.
+    private static final String LIKED_MUSIC_PLAYLIST_ID = "LM";
+
     @Nullable
     private static CompletableFuture<String> pendingSearch;
 
@@ -72,6 +76,14 @@ public final class GeminiSupportPatch {
             GeminiSearch search = GeminiSearch.from(query, extras);
             if (search == null || search.text().isEmpty()) return false;
 
+            // Searching for "liked songs" by title can return a public playlist with that name.
+            if (search.matchesPlaylistAlias("liked songs", "liked music")) {
+                String mediaId = createPlaylistMediaId(LIKED_MUSIC_PLAYLIST_ID);
+                if (mediaId == null) return false;
+                callback.patch_playFromMediaId(mediaId, extras);
+                return true;
+            }
+
             PhoneSearchClient client = getPhoneSearchClient();
             if (client == null) return false;
 
@@ -94,6 +106,7 @@ public final class GeminiSupportPatch {
         var request = new CompletableFuture<String>();
         pendingSearch = request;
 
+        // Give the whole request one timeout so a long Library search can't extend it with each page.
         Runnable timeout = () -> request.cancel(false);
         mainHandler.postDelayed(timeout, REQUEST_TIMEOUT_MS);
         request.whenCompleteAsync((mediaId, error) -> {

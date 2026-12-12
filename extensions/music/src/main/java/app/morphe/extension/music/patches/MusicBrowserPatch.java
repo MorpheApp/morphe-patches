@@ -27,6 +27,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 
 import app.morphe.extension.music.patches.MusicSearchResponseParser.SearchResult;
 import app.morphe.extension.shared.Logger;
@@ -141,6 +142,10 @@ public final class MusicBrowserPatch {
         return phoneSearchClient;
     }
 
+    /**
+     * Android Auto needs a list of results. Gemini needs one media ID and may have to
+     * check the Library first. Let {@code onResults} decide when to complete {@code request}.
+     */
     static void searchCatalog(PhoneSearchClient client, String query, CompletableFuture<?> request,
                               Consumer<List<SearchResult>> onResults) {
         search(client, query, false, null, request, onResults);
@@ -179,6 +184,38 @@ public final class MusicBrowserPatch {
         } catch (Exception ex) {
             request.completeExceptionally(ex);
         }
+    }
+
+    /**
+     * Prefers a saved playlist over a public one with the same title.
+     *
+     * @param fallbackMediaId Catalog result to use if the Library lookup fails or finds no match.
+     */
+    static void findLibraryPlaylist(Predicate<String> matchesTitle, CompletableFuture<String> request,
+                                    @Nullable String fallbackMediaId) {
+        PhoneBrowseClient client = phoneBrowseClient;
+        if (client == null) {
+            request.complete(fallbackMediaId);
+            return;
+        }
+        requestLibraryPage(client, new PlaylistConsumer() {
+            @Override
+            public boolean isDone() {
+                return request.isDone();
+            }
+
+            @Override
+            public void addPlaylist(String playlistId, String title, PhoneBrowseItem item) {
+                if (!matchesTitle.test(title)) return;
+                String mediaId = createPlaylistMediaId(playlistId);
+                if (mediaId != null) request.complete(mediaId);
+            }
+
+            @Override
+            public void finish(String reason) {
+                request.complete(fallbackMediaId);
+            }
+        }, null);
     }
 
     /**
