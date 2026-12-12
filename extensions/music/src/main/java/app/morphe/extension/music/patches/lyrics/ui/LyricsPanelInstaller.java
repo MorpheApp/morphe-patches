@@ -1013,6 +1013,7 @@ public final class LyricsPanelInstaller {
                 return false;
             }
             if (findAndEnableLyricsTabView(activity) != null
+                    || LyricsButtonPatch.canOpenLyricsPanel()
                     || findActionBarLyricsButton(activity) != null) {
                 return true;
             }
@@ -1080,6 +1081,9 @@ public final class LyricsPanelInstaller {
                 tabView.performClick();
                 return true;
             }
+            if (LyricsButtonPatch.openLyricsPanel()) {
+                return true;
+            }
             View actionBarButton = findActionBarLyricsButton(activity);
             if (actionBarButton != null) {
                 actionBarButton.performClick();
@@ -1108,15 +1112,7 @@ public final class LyricsPanelInstaller {
                 return byTitle;
             }
         }
-        final int index = LyricsButtonPatch.getLyricsActionBarIndex();
-        if (index < 0) {
-            return null;
-        }
-        ViewGroup itemsHost = PlayerActionBar.findItemsHost(actionBar);
-        if (itemsHost == null || index >= itemsHost.getChildCount()) {
-            return null;
-        }
-        return PlayerActionBar.findFirstClickable(itemsHost.getChildAt(index));
+        return null;
     }
 
     @Nullable

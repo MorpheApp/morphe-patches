@@ -27,9 +27,14 @@ public final class PlayerActionBar {
     @Nullable
     public static ViewGroup findItemsHost(View view) {
         if (view instanceof ViewGroup group) {
-            if (group.getChildCount() >= 2 && findFirstClickable(group.getChildAt(0)) != null
-                    && findFirstClickable(group.getChildAt(1)) != null) {
-                return group;
+            if (group.getChildCount() >= 2) {
+                int clickableChildren = 0;
+                for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                    if (findFirstClickable(group.getChildAt(i)) != null) {
+                        clickableChildren++;
+                    }
+                }
+                if (clickableChildren >= 2) return group;
             }
             for (int i = 0, count = group.getChildCount(); i < count; i++) {
                 ViewGroup found = findItemsHost(group.getChildAt(i));

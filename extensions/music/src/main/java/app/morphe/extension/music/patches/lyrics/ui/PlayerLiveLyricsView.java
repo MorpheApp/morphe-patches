@@ -331,7 +331,8 @@ public final class PlayerLiveLyricsView extends View
                 LyricsPanelInstaller.openFullscreenLyrics();
                 return;
             }
-            if (launchAvailable && !LyricsPanelInstaller.openLyricsTab()) {
+            if (launchAvailable && !LyricsPanelInstaller.openLyricsTab()
+                    && LyricsPanelInstaller.canOpenLyricsTab()) {
                 launchFailedForTrack = true;
                 updateLaunchAvailability();
             }
