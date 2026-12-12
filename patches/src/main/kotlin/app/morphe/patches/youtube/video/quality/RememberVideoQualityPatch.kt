@@ -20,6 +20,7 @@ import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
+import app.morphe.patcher.util.p0Register
 import app.morphe.patcher.util.smali.ExternalLabel
 import app.morphe.patches.shared.FormatStreamModelToStringFingerprint
 import app.morphe.patches.shared.PlaybackStartParametersConstructorFingerprint
@@ -265,7 +266,7 @@ val rememberVideoQualityPatch = patch {
                     addInstructionsAtControlFlowLabel(
                         index,
                         """
-                            invoke-static/range { v$register .. v$register }, $overrideClientAbrStateMethod
+                            invoke-static { v$register }, $overrideClientAbrStateMethod
                             move-result-object v$register
                         """
                     )
@@ -336,7 +337,7 @@ val rememberVideoQualityPatch = patch {
                 addInstructions(
                     insertIndex,
                     """
-                        invoke-static/range { p3 .. p3 }, $EXTENSION_CLASS->getLastSelectedVideoQuality(Ljava/lang/String;)I
+                        invoke-static { p3 }, $EXTENSION_CLASS->getLastSelectedVideoQuality(Ljava/lang/String;)I
                         move-result t0
                         if-ltz t0, :original
                         move-object/from16 t1, v$lastSelectedRegister
@@ -510,7 +511,7 @@ val rememberVideoQualityPatch = patch {
                 addInstructions(
                     constructorIndex + 1,
                     """
-                        invoke-static/range { v$qualityRegister .. v$qualityRegister }, $EXTENSION_CLASS->userChangedQuality($EXTENSION_VIDEO_QUALITY_INTERFACE)$EXTENSION_VIDEO_QUALITY_INTERFACE
+                        invoke-static { v$qualityRegister }, $EXTENSION_CLASS->userChangedQuality($EXTENSION_VIDEO_QUALITY_INTERFACE)$EXTENSION_VIDEO_QUALITY_INTERFACE
                         move-result-object v$qualityRegister
                         check-cast v$qualityRegister, $qualityType
                     """
@@ -532,7 +533,7 @@ val rememberVideoQualityPatch = patch {
 
             addInstruction(
                 videoFormatIndex + 1,
-                "invoke-static/range { v$videoFormatRegister .. v$videoFormatRegister }, " +
+                "invoke-static { v$videoFormatRegister }, " +
                         "$EXTENSION_CLASS->setCurrentVideoFormat($EXTENSION_FORMAT_STREAM_INTERFACE)V"
             )
         }
@@ -719,6 +720,9 @@ val rememberVideoQualityPatch = patch {
                 val insertIndex = bufferManagerMatch.index
 
                 it.method.apply {
+                    // The playback time parameter. The parameters before it are not wide.
+                    val timeRegister = p0Register + 1 + parameterTypes.indexOfFirst { type -> type.toString() == "J" }
+
                     addInstructionsAtControlFlowLabel(
                         insertIndex,
                         """
@@ -730,7 +734,7 @@ val rememberVideoQualityPatch = patch {
                             invoke-virtual { t0, t1 }, $getMediaSegmentHolderMethod
                             move-result-object t0
                             check-cast t0, ${sampleHolderDiscardBufferMethod.definingClass}
-                            invoke-virtual { t0, p1, p2 }, $sampleHolderDiscardBufferMethod
+                            invoke-virtual { t0, v$timeRegister, v${timeRegister + 1} }, $sampleHolderDiscardBufferMethod
                             move-result t0
                             if-eqz t0, :keep_buffer
                             invoke-static { }, $EXTENSION_CLASS->onPlayedVideoSegmentCleared()V

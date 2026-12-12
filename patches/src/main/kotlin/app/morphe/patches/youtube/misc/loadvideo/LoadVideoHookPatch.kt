@@ -60,7 +60,7 @@ internal val loadVideoHookPatch = patch(
 
                 addInstruction(
                     index,
-                    "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->initialize($EXTENSION_PLAYER_INTERFACE)V"
+                    "invoke-static { p0 }, $EXTENSION_CLASS->initialize($EXTENSION_PLAYER_INTERFACE)V"
                 )
             }
         }
@@ -89,7 +89,7 @@ internal val loadVideoHookPatch = patch(
 
                 addInstruction(
                     index,
-                    "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->" +
+                    "invoke-static { p0 }, $EXTENSION_CLASS->" +
                             "initializeInlinePlayback($EXTENSION_INLINE_PLAYBACK_INTERFACE)V"
                 )
             }

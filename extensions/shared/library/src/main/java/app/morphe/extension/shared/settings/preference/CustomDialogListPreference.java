@@ -134,6 +134,20 @@ public class CustomDialogListPreference extends ListPreference implements Settin
         return createCheckedListItem(context, Dim.dp12, Dim.dp24);
     }
 
+    /**
+     * A row of {@link #createCheckedListItem(Context)} with the text and checkmark in a color,
+     * and the text taking the width left by any view added after it.
+     */
+    public static LinearLayout createCheckedListItem(Context context, @ColorInt int color) {
+        LinearLayout row = createCheckedListItem(context);
+        TextView text = row.findViewById(ID_MORPHE_ITEM_TEXT);
+        text.setTextColor(color);
+        text.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        ImageView check = row.findViewById(ID_MORPHE_CHECK_ICON);
+        check.setColorFilter(color);
+        return row;
+    }
+
     static LinearLayout createCheckedListItem(Context context, int verticalPadding, int checkMarginEnd) {
         LinearLayout row = new LinearLayout(context);
         row.setOrientation(LinearLayout.HORIZONTAL);
@@ -179,6 +193,10 @@ public class CustomDialogListPreference extends ListPreference implements Settin
 
         final CharSequence[] entryValues;
         String selectedValue;
+        /**
+         * If the rows keep a column for the checkmark, which a list of actions has no use for.
+         */
+        private boolean checkColumn = true;
 
         public ListPreferenceArrayAdapter(Context context,
                                           CharSequence[] entries,
@@ -196,7 +214,7 @@ public class CustomDialogListPreference extends ListPreference implements Settin
             SubViewDataContainer holder;
 
             if (view == null) {
-                view = createCheckedListItem(getContext());
+                view = createCheckedListItem(getContext(), ThemeUtils.getDialogTextColor());
                 holder = new SubViewDataContainer();
                 holder.placeholder = view.findViewById(ID_MORPHE_CHECK_ICON_PLACEHOLDER);
                 holder.itemText = view.findViewById(ID_MORPHE_ITEM_TEXT);
@@ -208,14 +226,12 @@ public class CustomDialogListPreference extends ListPreference implements Settin
 
             CharSequence itemText = getItem(position);
             holder.itemText.setText(itemText);
-            holder.itemText.setTextColor(ThemeUtils.getDialogTextColor());
 
             // Show or hide checkmark and placeholder.
             String currentValue = entryValues[position].toString();
             boolean isSelected = currentValue.equals(selectedValue);
             holder.checkIcon.setVisibility(isSelected ? View.VISIBLE : View.GONE);
-            holder.checkIcon.setColorFilter(ThemeUtils.getDialogTextColor());
-            holder.placeholder.setVisibility(isSelected ? View.GONE : View.VISIBLE);
+            holder.placeholder.setVisibility(isSelected || !checkColumn ? View.GONE : View.VISIBLE);
 
             return view;
         }
@@ -343,6 +359,27 @@ public class CustomDialogListPreference extends ListPreference implements Settin
                                           @Nullable String selectedValue, IntConsumer onSelected,
                                           @Nullable CharSequence neutralText,
                                           @Nullable Runnable neutralClick) {
+        return createListDialog(context, title, entries, entryValues, selectedValue, onSelected,
+                neutralText, neutralClick, true);
+    }
+
+    /**
+     * Creates the styled dialog of a list of actions without showing it. Unlike a list of choices,
+     * its rows have no checkmark column, as none of them is ever the current one.
+     *
+     * @param title The title, which can be styled, or null for none.
+     * @param onSelected Receives the index of the action tapped, and the dialog closes.
+     */
+    public static Dialog createActionListDialog(Context context, @Nullable CharSequence title,
+                                                CharSequence[] actions, IntConsumer onSelected) {
+        return createListDialog(context, title, actions, actions, null, onSelected, null, null, false);
+    }
+
+    private static Dialog createListDialog(Context context, @Nullable CharSequence title,
+                                           CharSequence[] entries, CharSequence[] entryValues,
+                                           @Nullable String selectedValue, IntConsumer onSelected,
+                                           @Nullable CharSequence neutralText,
+                                           @Nullable Runnable neutralClick, boolean checkColumn) {
         // Create ListView.
         ListView listView = new ListView(context);
         listView.setId(android.R.id.list);
@@ -356,6 +393,7 @@ public class CustomDialogListPreference extends ListPreference implements Settin
                 entryValues,
                 selectedValue
         );
+        adapter.checkColumn = checkColumn;
         listView.setAdapter(adapter);
 
         // Set checked item.

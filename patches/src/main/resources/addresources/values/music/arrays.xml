@@ -33,26 +33,40 @@
     <string-array name="morphe_change_start_page_entries">
         <item>@string/morphe_change_start_page_entry_default</item>
         <item>@string/morphe_change_start_page_entry_charts</item>
+        <item>@string/morphe_change_start_page_entry_device_files</item>
+        <item>@string/morphe_change_start_page_entry_downloads</item>
         <item>@string/morphe_change_start_page_entry_episodes_for_later</item>
         <item>@string/morphe_change_start_page_entry_explore</item>
         <item>@string/morphe_change_start_page_entry_history</item>
         <item>@string/morphe_change_start_page_entry_library</item>
         <item>@string/morphe_change_start_page_entry_liked_music</item>
+        <item>@string/morphe_change_start_page_entry_moods_and_genres</item>
+        <item>@string/morphe_change_start_page_entry_new_releases</item>
+        <item>@string/morphe_change_start_page_entry_new_releases_albums</item>
+        <item>@string/morphe_change_start_page_entry_new_releases_videos</item>
         <item>@string/morphe_change_start_page_entry_playlists</item>
         <item>@string/morphe_change_start_page_entry_search</item>
         <item>@string/morphe_change_start_page_entry_subscriptions</item>
+        <item>@string/morphe_change_start_page_entry_uploads</item>
     </string-array>
     <string-array name="morphe_change_start_page_entry_values">
         <item>DEFAULT</item>
         <item>CHARTS</item>
+        <item>DEVICE_FILES</item>
+        <item>DOWNLOADS</item>
         <item>EPISODES_FOR_LATER</item>
         <item>EXPLORE</item>
         <item>HISTORY</item>
         <item>LIBRARY</item>
         <item>LIKED_MUSIC</item>
+        <item>MOODS_AND_GENRES</item>
+        <item>NEW_RELEASES</item>
+        <item>NEW_RELEASES_ALBUMS</item>
+        <item>NEW_RELEASES_VIDEOS</item>
         <item>PLAYLISTS</item>
         <item>SEARCH</item>
         <item>SUBSCRIPTIONS</item>
+        <item>UPLOADS</item>
     </string-array>
 
     <!-- interaction.playlisttracktap.playlistTrackTapPatch -->
@@ -319,18 +333,6 @@
         <item>@string/morphe_music_lyrics_player_live_gap_outro_3</item>
         <item>@string/morphe_music_lyrics_player_live_gap_outro_4</item>
     </string-array>
-    <string-array name="morphe_music_lyrics_word_animation_mode_entries">
-        <item>@string/morphe_music_lyrics_word_anim_smooth</item>
-        <item>@string/morphe_music_lyrics_word_anim_sharp</item>
-        <item>@string/morphe_music_lyrics_word_anim_character</item>
-        <item>@string/morphe_music_lyrics_word_anim_karaoke</item>
-    </string-array>
-    <string-array name="morphe_music_lyrics_word_animation_mode_entry_values">
-        <item>smooth</item>
-        <item>sharp</item>
-        <item>character</item>
-        <item>karaoke</item>
-    </string-array>
 
     <!-- The character tables a custom Rime word list may fall back to. A build offering another
          reading adds one row beside its token in the values array; nothing else changes. -->
@@ -385,20 +387,89 @@
         <item>MILLISECONDS_1000</item>
         <item>MILLISECONDS_1500</item>
     </string-array>
-<string-array name="morphe_music_discord_rpc_activity_name_entries">
+<string-array name="morphe_discord_rpc_activity_name_entries">
         <item>YouTube Music</item>
         <item>YouTube Music Morphe</item>
         <item>YT Music</item>
         <item>YT Music Morphe</item>
-        <item>@string/morphe_music_discord_rpc_activity_name_entry_artist</item>
-        <item>@string/morphe_music_discord_rpc_activity_name_entry_song_title</item>
+        <item>@string/morphe_discord_rpc_activity_name_entry_author</item>
+        <item>@string/morphe_discord_rpc_activity_name_entry_title</item>
     </string-array>
-<string-array name="morphe_music_discord_rpc_activity_name_entry_values">
+<string-array name="morphe_discord_rpc_activity_name_entry_values">
         <item>YOUTUBE_MUSIC</item>
         <item>YOUTUBE_MUSIC_MORPHE</item>
         <item>YT_MUSIC</item>
         <item>YT_MUSIC_MORPHE</item>
-        <item>ARTIST</item>
-        <item>SONG_TITLE</item>
+        <item>AUTHOR</item>
+        <item>TITLE</item>
+    </string-array>
+
+    <!-- interaction.downloads.smartDownloadsPatch -->
+    <string-array name="morphe_music_smart_downloads_play_threshold_entries">
+        <item>@string/morphe_music_smart_downloads_play_threshold_entry_3</item>
+        <item>@string/morphe_music_smart_downloads_play_threshold_entry_4</item>
+        <item>@string/morphe_music_smart_downloads_play_threshold_entry_5</item>
+    </string-array>
+    <string-array name="morphe_music_smart_downloads_play_threshold_entry_values">
+        <item>3</item>
+        <item>4</item>
+        <item>5</item>
+    </string-array>
+
+    <string-array name="morphe_music_smart_downloads_storage_mode_entries">
+        <item>@string/morphe_music_smart_downloads_storage_mode_entry_save_storage</item>
+        <item>@string/morphe_music_smart_downloads_storage_mode_entry_balanced</item>
+        <item>@string/morphe_music_smart_downloads_storage_mode_entry_keep_more_songs</item>
+    </string-array>
+    <string-array name="morphe_music_smart_downloads_storage_mode_entry_values">
+        <item>SAVE_STORAGE</item>
+        <item>BALANCED</item>
+        <item>KEEP_MORE_SONGS</item>
+    </string-array>
+
+    <string-array name="morphe_music_smart_downloads_cleanup_mode_entries">
+        <item>@string/morphe_music_smart_downloads_cleanup_mode_entry_automatic</item>
+        <item>@string/morphe_music_smart_downloads_cleanup_mode_entry_manual</item>
+        <item>@string/morphe_music_smart_downloads_cleanup_mode_entry_never</item>
+    </string-array>
+    <string-array name="morphe_music_smart_downloads_cleanup_mode_entry_values">
+        <item>AUTOMATIC</item>
+        <item>MANUAL</item>
+        <item>NEVER</item>
+    </string-array>
+
+    <string-array name="morphe_music_smart_downloads_inactivity_days_entries">
+        <item>@string/morphe_music_smart_downloads_inactivity_days_entry_7</item>
+        <item>@string/morphe_music_smart_downloads_inactivity_days_entry_14</item>
+        <item>@string/morphe_music_smart_downloads_inactivity_days_entry_30</item>
+        <item>@string/morphe_music_smart_downloads_inactivity_days_entry_never</item>
+    </string-array>
+    <string-array name="morphe_music_smart_downloads_inactivity_days_entry_values">
+        <item>7</item>
+        <item>14</item>
+        <item>30</item>
+        <item>0</item>
+    </string-array>
+
+    <string-array name="morphe_music_smart_downloads_reset_days_entries">
+        <item>@string/morphe_music_smart_downloads_reset_days_entry_off</item>
+        <item>@string/morphe_music_smart_downloads_reset_days_entry_30</item>
+        <item>@string/morphe_music_smart_downloads_reset_days_entry_60</item>
+    </string-array>
+    <string-array name="morphe_music_smart_downloads_reset_days_entry_values">
+        <item>0</item>
+        <item>30</item>
+        <item>60</item>
+    </string-array>
+
+    <string-array name="morphe_music_animated_artwork_priority_entries">
+        <item>@string/morphe_music_animated_artwork_priority_entry_spotify_canvas</item>
+        <item>@string/morphe_music_animated_artwork_priority_entry_apple_music</item>
+        <item>@string/morphe_music_animated_artwork_priority_entry_yandex_music</item>
+    </string-array>
+    <string-array name="morphe_music_animated_artwork_priority_entry_values">
+        <item>SPOTIFY_CANVAS</item>
+        <item>APPLE_MUSIC</item>
+        <item>YANDEX_MUSIC</item>
     </string-array>
 </resources>

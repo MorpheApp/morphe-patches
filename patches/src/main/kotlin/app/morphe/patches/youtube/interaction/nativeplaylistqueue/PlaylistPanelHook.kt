@@ -52,7 +52,7 @@ internal fun installPlaybackSessionPlaylistReader() {
     val controller = storedModel.getInstruction<TwoRegisterInstruction>().registerB
     accept.method.addInstruction(
         storedModel.index + 1,
-        "invoke-static/range {v$controller .. v$controller}, $SESSION->attachPlaylist($SESSION_PLAYLIST_READER)V",
+        "invoke-static { v$controller }, $SESSION->attachPlaylist($SESSION_PLAYLIST_READER)V",
     )
 }
 
@@ -234,7 +234,7 @@ internal fun installPlaylistPanel() {
             :identity_ready
             iput-object v0, p0, $activePlaylistField
             iput-object p2, p0, $modelField
-            invoke-virtual/range {p0 .. p0}, ${render.originalMethod}
+            invoke-virtual { p0 }, ${render.originalMethod}
 
             :done
             return-void
@@ -250,13 +250,13 @@ internal fun installPlaylistPanel() {
         val storeIndex = accept.instructionMatches.last().index + numberOfParameterRegistersLogical
         addInstruction(
             storeIndex + 1,
-            "invoke-static/range {p0 .. p0}, $EXTENSION_CLASS->onControllerUpdated($CONTROLLER_INTERFACE)V"
+            "invoke-static { p0 }, $EXTENSION_CLASS->onControllerUpdated($CONTROLLER_INTERFACE)V"
         )
 
         addInstructionsAtControlFlowLabel(
             storeIndex,
             """
-                invoke-static/range {p0 .. p1}, $EXTENSION_CLASS->shouldIgnorePlaylistModel($CONTROLLER_INTERFACE$PLAYLIST_MODEL_INTERFACE)Z
+                invoke-static { p0, p1 }, $EXTENSION_CLASS->shouldIgnorePlaylistModel($CONTROLLER_INTERFACE$PLAYLIST_MODEL_INTERFACE)Z
                 move-result t0
                 if-eqz t0, :accept_model
                 return-void
@@ -277,7 +277,7 @@ internal fun installPlaylistPanel() {
         findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
             addInstructionsAtControlFlowLabel(
                 index,
-                "invoke-static/range {p0 .. p0}, $EXTENSION_CLASS->onPlaybackTransition($CONTROLLER_INTERFACE)V"
+                "invoke-static { p0 }, $EXTENSION_CLASS->onPlaybackTransition($CONTROLLER_INTERFACE)V"
             )
         }
     }

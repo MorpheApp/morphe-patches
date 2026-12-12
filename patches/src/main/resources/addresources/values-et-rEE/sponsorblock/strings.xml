@@ -14,9 +14,14 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Luba SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">Jäta sponsorid, sissejuhatused, lõpud ja muud osad automaatselt vahele</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock on kogukonna poolt koostatud süsteem YouTube\'i videote ärritavate osade möödamineku jaoks</string>
   <string name="morphe_sb_voting_button_title">Kuva hääletamisnupp</string>
   <string name="morphe_sb_voting_button_summary">Lisab nupu segmentidele positiivse või negatiivse hääle andmiseks</string>
@@ -150,6 +155,7 @@ See on juba olemas"</string>
   <string name="morphe_sb_vote_failed_timeout">Segmendi hääletamine ebaõnnestus (API aeg lõppes)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Hääletamine segmendi eest ebaõnnestus (staatus: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Segmendi hääletamine ebaõnnestus: %s</string>
+  <string name="morphe_sb_vote_title">Hääleta segmentide kohta</string>
   <string name="morphe_sb_vote_category">Muuda kategooriat</string>
   <string name="morphe_sb_vote_no_segments">Hääletamiseks ei ole segmente</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

@@ -88,6 +88,16 @@ public class MusicGlassNavigationBarPreference extends GlassNavigationBarSizePre
     }
 
     @Override
+    protected float getCornerRadiusFraction() {
+        return MusicGlassNavigationBar.getCornerRadiusFraction();
+    }
+
+    @Override
+    protected boolean isFullWidth() {
+        return Settings.NAVIGATION_BAR_GLASS_FULL_WIDTH.get();
+    }
+
+    @Override
     protected boolean isIndicatorShown() {
         return !Settings.NAVIGATION_BAR_GLASS_HIDE_INDICATOR.get();
     }
@@ -95,8 +105,8 @@ public class MusicGlassNavigationBarPreference extends GlassNavigationBarSizePre
     @Override
     protected PreviewButtons getButtons() {
         // The icons, the labels and the selected button of the last glass navigation bar.
-        PreviewButtons buttons = PreviewButtons.fromLastBar(
-                MusicGlassNavigationBar.BUTTON_ICONS, MusicGlassNavigationBar.BUTTON_LABEL);
+        PreviewButtons buttons = PreviewButtons.fromLastBar(MusicGlassNavigationBar.BUTTON_ICONS,
+                MusicGlassNavigationBar.BUTTON_LABEL, MusicGlassNavigationBar.getSelectedButton());
         if (!buttons.isEmpty()) return buttons;
 
         // The usual buttons, if no navigation bar with the glass was shown yet.

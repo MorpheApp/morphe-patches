@@ -240,7 +240,7 @@ val splashAnimationPatch = patch {
 
                     addInstruction(
                         index + 1,
-                        "invoke-static/range { v$viewRegister .. v$viewRegister }, " +
+                        "invoke-static { v$viewRegister }, " +
                             "$EXTENSION_CLASS->setRiveSplashScreenBackground(Landroid/view/View;)V"
                     )
                 }

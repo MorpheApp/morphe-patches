@@ -74,7 +74,8 @@ final class RequestBackoff {
                 final long seconds = Long.parseLong(retryAfterHeader.trim());
                 retryAfter = Math.min(seconds * 1000, MAX_PAUSE_MILLISECONDS);
             }
-        } catch (NumberFormatException ignored) {
+        } catch (NumberFormatException ex) {
+            Logger.printDebug(() -> "onTemporaryError failure", ex);
             // The time can also be a date, which is not used.
         }
         final long pause = Math.max(PAUSE_MILLISECONDS, retryAfter);

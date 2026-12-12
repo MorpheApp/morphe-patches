@@ -20,7 +20,7 @@ import app.morphe.extension.shared.requests.Requester;
 
 public final class BlyricsProvider implements LyricsProvider {
 
-    private static final String BASE_URL = "https://lyrics-api.boidu.dev/getLyrics";
+    private static final String BASE_URL = "https://api.betterlyrics.org/getLyrics";
 
     private static String baseUrl() {
         return LyricsEndpoints.base(BASE_URL, Settings.BLYRICS_ENDPOINT.get());

@@ -67,7 +67,7 @@ val disableTrackersPatch = patch(
                 val contextRegister = it.method.getInstruction(index).registersUsed[3]
                 it.method.replaceInstruction(
                     index,
-                    "invoke-static/range { v$contextRegister .. v$contextRegister }, $stopMethod"
+                    "invoke-static { v$contextRegister }, $stopMethod"
                 )
             }
         }

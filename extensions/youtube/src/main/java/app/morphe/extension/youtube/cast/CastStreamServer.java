@@ -9,28 +9,26 @@ package app.morphe.extension.youtube.cast;
 
 import androidx.annotation.Nullable;
 
-import java.io.BufferedReader;
 import java.io.ByteArrayOutputStream;
 import java.io.Closeable;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.io.RandomAccessFile;
 import java.net.HttpURLConnection;
-import java.net.Inet6Address;
 import java.net.InetAddress;
-import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
-import java.util.Locale;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.cast.LocalHttpServer;
 
 /**
  * Serves media to the Cast device over HTTP, with byte ranges and CORS.
@@ -64,10 +62,7 @@ final class CastStreamServer implements Closeable {
      * Captions without cues, for captions that could not be fetched.
      */
     private static final byte[] EMPTY_VTT = "WEBVTT\n\n".getBytes(StandardCharsets.UTF_8);
-    private static final int MAX_HEADER_LINES = 100;
     private static final int UPSTREAM_TIMEOUT_MILLISECONDS = 20_000;
-    private static final int CLIENT_TIMEOUT_MILLISECONDS = 60_000;
-    private static final int BACKLOG = 50;
     private static final int BUFFER_SIZE = 64 * 1024;
     /**
      * Largest range asked from YouTube at once, so a receiver that stops reading costs little.
@@ -82,28 +77,14 @@ final class CastStreamServer implements Closeable {
         return CAPTIONS_PATH_PREFIX + index + ".vtt";
     }
 
-    /**
-     * Random first path segment, so other devices on the network cannot guess the urls.
-     */
-    private final String root = "/" + UUID.randomUUID() + "/";
     private final Map<String, Source> sources = new ConcurrentHashMap<>();
-    private final ServerSocket serverSocket;
-    private final InetAddress localAddress;
-    private final InetAddress client;
+    private final LocalHttpServer server;
 
     /**
      * Serves only on the network of the Cast device, and only to it.
-     *
-     * @param localAddress Address of this device on the network of the Cast device.
-     * @param client       Address of the Cast device.
      */
-    CastStreamServer(InetAddress localAddress, InetAddress client) throws IOException {
-        this.localAddress = localAddress;
-        this.client = client;
-        serverSocket = new ServerSocket(0, BACKLOG, localAddress);
-        Thread thread = new Thread(this::acceptConnections, "Morphe cast server");
-        thread.setDaemon(true);
-        thread.start();
+    CastStreamServer(InetAddress castDevice) throws IOException {
+        server = new LocalHttpServer(castDevice, castDevice, "Morphe cast server", this::serve);
     }
 
     void put(String path, Source source) {
@@ -118,117 +99,56 @@ final class CastStreamServer implements Closeable {
     }
 
     String getUrl(String path) {
-        String host = localAddress.getHostAddress();
-        if (localAddress instanceof Inet6Address) {
-            host = "[" + host + "]";
-        }
-        return "http://" + host + ":" + serverSocket.getLocalPort() + root + path;
+        return server.getUrl(path);
     }
 
-    private void acceptConnections() {
-        while (!serverSocket.isClosed()) {
-            try {
-                Socket socket = serverSocket.accept();
-                if (!client.equals(socket.getInetAddress())) {
-                    Logger.printDebug(() -> "Refusing cast request from " + socket.getInetAddress());
-                    socket.close();
-                    continue;
-                }
-                // A receiver that stops reading does not keep its request thread.
-                socket.setSoTimeout(CLIENT_TIMEOUT_MILLISECONDS);
-                Thread thread = new Thread(() -> serve(socket), "Morphe cast request");
-                thread.setDaemon(true);
-                thread.start();
-            } catch (IOException ex) {
-                if (!serverSocket.isClosed()) {
-                    Logger.printException(() -> "Cast server failure", ex);
-                }
-                return;
-            }
+    private void serve(LocalHttpServer.Request request, Socket socket, OutputStream output) throws IOException {
+        final String method = request.method();
+        if (method.equals("OPTIONS")) {
+            writeHead(output, "204 No Content", null, 0, null);
+            return;
         }
-    }
+        @Nullable Source source = sources.get(request.path());
+        if (source == null) {
+            writeHead(output, LocalHttpServer.STATUS_NOT_FOUND, null, 0, null);
+            return;
+        }
+        final boolean head = method.equals("HEAD");
+        if (!head && !method.equals("GET")) {
+            writeHead(output, "405 Method Not Allowed", null, 0, null);
+            return;
+        }
 
-    private void serve(Socket socket) {
-        try (socket) {
-            BufferedReader reader = new BufferedReader(
-                    new InputStreamReader(socket.getInputStream(), StandardCharsets.US_ASCII));
-            String requestLine = reader.readLine();
-            if (requestLine == null) {
-                return;
-            }
-            String range = null;
-            for (int i = 0; i < MAX_HEADER_LINES; i++) {
-                String line = reader.readLine();
-                if (line == null || line.isEmpty()) {
-                    break;
-                }
-                if (line.toLowerCase(Locale.US).startsWith("range:")) {
-                    range = line.substring(line.indexOf(':') + 1).trim();
-                }
-            }
-
-            String[] request = requestLine.split(" ");
-            OutputStream output = socket.getOutputStream();
-            if (request.length < 2) {
-                return;
-            }
-            final String method = request[0];
-            if (method.equals("OPTIONS")) {
-                writeHead(output, "204 No Content", null, 0, null);
-                return;
-            }
-            @Nullable Source source = request[1].startsWith(root)
-                    ? sources.get(request[1].substring(root.length()))
-                    : null;
-            if (source == null) {
-                writeHead(output, "404 Not Found", null, 0, null);
-                return;
-            }
-            final boolean head = method.equals("HEAD");
-            if (!head && !method.equals("GET")) {
-                writeHead(output, "405 Method Not Allowed", null, 0, null);
-                return;
-            }
-
-            final long length = source.length();
-            @Nullable long[] bounds = parseRange(range, length);
-            String finalRange = range;
-            Logger.printDebug(() -> "Cast request: " + request[1].substring(root.length()) + " " + finalRange);
-            if (bounds == null) {
-                writeHead(output, "200 OK", source.contentType(), length, null);
-                bounds = new long[]{0, length - 1};
-            } else {
-                writeHead(output, "206 Partial Content", source.contentType(), bounds[1] - bounds[0] + 1,
-                        "bytes " + bounds[0] + "-" + bounds[1] + "/" + length);
-            }
-            if (!head && length > 0) {
-                source.write(output, bounds[0], bounds[1] - bounds[0] + 1);
-                output.flush();
-            }
-        } catch (IOException ex) {
-            // The receiver closes connections it no longer needs, such as after seeking.
-            Logger.printDebug(() -> "Cast request ended: " + ex.getMessage());
+        final long length = source.length();
+        @Nullable long[] bounds = parseRange(request.range(), length);
+        Logger.printDebug(() -> "Cast request: " + request.path() + " " + request.range());
+        if (bounds == null) {
+            writeHead(output, LocalHttpServer.STATUS_OK, source.contentType(), length, null);
+            bounds = new long[]{0, length - 1};
+        } else {
+            writeHead(output, "206 Partial Content", source.contentType(), bounds[1] - bounds[0] + 1,
+                    "bytes " + bounds[0] + "-" + bounds[1] + "/" + length);
+        }
+        if (!head && length > 0) {
+            source.write(output, bounds[0], bounds[1] - bounds[0] + 1);
         }
     }
 
     private static void writeHead(OutputStream output, String status, @Nullable String contentType,
                                   long contentLength, @Nullable String contentRange) throws IOException {
-        StringBuilder head = new StringBuilder()
-                .append("HTTP/1.1 ").append(status).append("\r\n")
-                .append("Content-Length: ").append(contentLength).append("\r\n")
-                .append("Accept-Ranges: bytes\r\n")
-                .append("Access-Control-Allow-Origin: *\r\n")
-                .append("Access-Control-Allow-Headers: Range\r\n")
-                .append("Access-Control-Expose-Headers: Content-Range, Content-Length\r\n")
-                .append("Connection: close\r\n");
+        List<String> headers = new ArrayList<>(Arrays.asList(
+                "Content-Length: " + contentLength,
+                "Accept-Ranges: bytes",
+                "Access-Control-Allow-Origin: *",
+                "Access-Control-Allow-Headers: Range",
+                "Access-Control-Expose-Headers: Content-Range, Content-Length"));
         if (contentType != null) {
-            head.append("Content-Type: ").append(contentType).append("\r\n");
+            headers.add("Content-Type: " + contentType);
         }
         if (contentRange != null) {
-            head.append("Content-Range: ").append(contentRange).append("\r\n");
+            headers.add("Content-Range: " + contentRange);
         }
-        head.append("\r\n");
-        output.write(head.toString().getBytes(StandardCharsets.US_ASCII));
+        LocalHttpServer.writeHead(output, status, headers.toArray(new String[0]));
     }
 
     /**
@@ -266,7 +186,7 @@ final class CastStreamServer implements Closeable {
 
     @Override
     public void close() throws IOException {
-        serverSocket.close();
+        server.close();
     }
 
     /**

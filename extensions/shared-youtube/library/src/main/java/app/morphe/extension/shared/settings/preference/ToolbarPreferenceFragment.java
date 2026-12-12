@@ -13,6 +13,7 @@ package app.morphe.extension.shared.settings.preference;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
 import android.graphics.Insets;
@@ -35,8 +36,10 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.BaseAppRefreshRatePatch;
 import app.morphe.extension.shared.patches.CustomFontPatch;
 import app.morphe.extension.shared.settings.BaseActivityHook;
+import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.LanguageDirection;
 
 @SuppressWarnings({"deprecation", "RedundantSuppression"})
 public class ToolbarPreferenceFragment extends AbstractPreferenceFragment {
@@ -89,6 +92,7 @@ public class ToolbarPreferenceFragment extends AbstractPreferenceFragment {
 
                             // Allow package-specific background customization.
                             customizeDialogBackground(rootView);
+                            LanguageDirection.apply(rootView);
 
                             // Fix the system navigation bar color for submenus.
                             setNavigationBarColor(preferenceScreenDialog.getWindow());
@@ -131,12 +135,12 @@ public class ToolbarPreferenceFragment extends AbstractPreferenceFragment {
                             TextView toolbarTextView = Utils.getChildView(toolbar,
                                     true, TextView.class::isInstance);
                             if (toolbarTextView != null) {
-                                toolbarTextView.setTextColor(ThemeUtils.getAppForegroundColor());
-                                toolbarTextView.setTextSize(20);
+                                applyToolbarTitleStyle(toolbarTextView);
                             }
 
                             if (screenInfo != null) {
-                                ToolbarButtons.addToolbarButton(toolbar, "morphe_settings_screen_about",
+                                ToolbarButtons.addToolbarButton(toolbar,
+                                        ToolbarButtons.APP_INFO_ICON, ToolbarButtons.APP_INFO_ICON_BOLD,
                                         str("morphe_settings_screen_info_title"),
                                         () -> screenInfo.showDialog(toolbar.getContext(), childScreen.getTitle().toString()));
                             }
@@ -147,7 +151,14 @@ public class ToolbarPreferenceFragment extends AbstractPreferenceFragment {
                             // Allow package-specific post-toolbar setup.
                             onPostToolbarSetup(toolbar, preferenceScreenDialog);
 
-                            rootView.addView(toolbar, 0);
+                            rootView.addView(BaseSearchViewController.wrapToolbarWithSearchBar(toolbar), 0);
+                            Activity activity = getActivity();
+                            BaseSearchViewController searchController = activity == null
+                                    ? null
+                                    : createSubPageSearchController(activity, toolbar, (PreferenceScreen) childScreen);
+                            if (searchController != null) {
+                                searchController.initializeSearchData();
+                            }
                             return false;
                         }
                 );
@@ -169,6 +180,15 @@ public class ToolbarPreferenceFragment extends AbstractPreferenceFragment {
             }
         }
         return null;
+    }
+
+    /**
+     * Styles the title of a settings toolbar like the title of the app settings toolbar.
+     */
+    public static void applyToolbarTitleStyle(TextView title) {
+        title.setTextColor(ThemeUtils.getAppForegroundColor());
+        title.setTextSize(20);
+        TitledPreferenceCategory.applyAppTitleStyle(title);
     }
 
     /**
@@ -235,4 +255,13 @@ public class ToolbarPreferenceFragment extends AbstractPreferenceFragment {
      * Allows subclasses to perform actions after toolbar setup.
      */
     protected void onPostToolbarSetup(Toolbar toolbar, Dialog preferenceScreenDialog) {}
+
+    /**
+     * @return The search controller of a sub-page, or null if the settings have no search.
+     */
+    @Nullable
+    protected BaseSearchViewController createSubPageSearchController(
+            Activity activity, Toolbar toolbar, PreferenceScreen subPage) {
+        return null;
+    }
 }

@@ -8,7 +8,7 @@
 package app.morphe.patches.youtube.video.series
 
 import app.morphe.patcher.patch.classDefBy
-import app.morphe.patcher.patch.PatchException
+import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.Method
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -40,15 +40,13 @@ internal fun resolveNativeHistory(accountType: String): NativeHistoryContract {
     val clickTracking = NativeBaseRequestDescriptionFingerprint.instructionMatches[1]
         .fieldReference
 
-    // Some versions have both the three and the four parameter dispatch. Hook all of them.
+    // Before 21.30 there is also a three parameter dispatch. Hook all of them.
     val service = NativeBrowseServiceFingerprint.originalClassDef
     val requestBaseType = request.superclass!!
-    val genericDispatches = listOf(
-        NativeGenericDispatchFingerprint(requestBaseType),
-        NativeGenericDispatchWithExtraParameterFingerprint(requestBaseType),
-    ).mapNotNull { it.matchOrNull(service)?.originalMethod }.ifEmpty {
-        throw PatchException("Could not find native History generic dispatch")
-    }
+    val genericDispatches = buildList {
+        if (!is_21_30_or_greater) add(NativeGenericDispatchFingerprint(requestBaseType))
+        add(NativeGenericDispatchWithExtraParameterFingerprint(requestBaseType))
+    }.map { it.match(service).originalMethod }
 
     return NativeHistoryContract(
         service = service,

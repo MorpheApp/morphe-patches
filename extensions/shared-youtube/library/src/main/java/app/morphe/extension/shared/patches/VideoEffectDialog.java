@@ -49,11 +49,10 @@ public final class VideoEffectDialog {
      */
     public static SheetBottomDialog.SlideDialog create(Context context,
                                                        @Nullable @ColorInt Integer backgroundColor,
-                                                       int animationDuration,
                                                        Consumer<SheetBottomDialog.SlideDialog> onVideoNeedsReload) {
         SheetBottomDialog.DraggableLinearLayout mainLayout =
                 SheetBottomDialog.createMainLayout(context, backgroundColor);
-        mainLayout.setPadding(Dim.dp16, 0, Dim.dp16, Dim.dp16);
+        SheetBottomDialog.setContentPadding(mainLayout);
         mainLayout.addView(SheetBottomDialog.createTitle(
                 context, str("morphe_video_effect_title"), ThemeUtils.getAppForegroundColor()));
 
@@ -68,8 +67,7 @@ public final class VideoEffectDialog {
         listView.setAdapter(createAdapter(context));
         mainLayout.addView(listView);
 
-        SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(
-                context, mainLayout, animationDuration);
+        SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, mainLayout);
 
         listView.setOnItemClickListener((parent, view, position, id) -> {
             try {

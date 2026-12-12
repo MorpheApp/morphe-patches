@@ -102,8 +102,7 @@ val addToQueuePatch = patch(
                     val ownerType = parameterTypes.single().toString()
                     val itemField = classDefBy(ownerType).fields.single { it.type == itemType }
                     """
-                        move-object/from16 t0, p0
-                        iget-object t0, t0, $itemField
+                        iget-object t0, p0, $itemField
                         invoke-static {v$runnableRegister, t0}, $EXTENSION_CLASS->replaceButtonRunnable(Ljava/lang/Runnable;Ljava/lang/Object;)Ljava/lang/Runnable;
                         move-result-object v$runnableRegister
                     """

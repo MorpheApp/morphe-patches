@@ -20,6 +20,8 @@ import java.util.List;
 import java.util.concurrent.Future;
 import java.util.function.Consumer;
 
+import app.morphe.extension.youtube.patches.utils.ThumbnailLoader;
+
 /** The player stays in place while public matches are found and explicitly selected. */
 final class PlaylistDiscoverySheet {
     private final Activity activity;

@@ -65,9 +65,7 @@ internal fun addPreferenceScreenHook(
         addInstructionsAtControlFlowLabel(
             insertIndex,
             """
-                # p0 can be above v15 after the parameters are cloned.
-                move-object/from16 t0, p0
-                iget-object t0, t0, $fragmentField
+                iget-object t0, p0, $fragmentField
                 invoke-virtual { t0 }, $getPreferenceScreenMethod
                 move-result-object t0
                 if-eqz t0, :morphe_preference_screen_hook_exit

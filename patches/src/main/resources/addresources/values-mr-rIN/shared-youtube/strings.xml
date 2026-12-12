@@ -17,10 +17,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">स्टार्टअप ॲनिमेशन</string>
+  <string name="morphe_splash_screen_style_ai_hint">ॲप सुरू होताना दिसणारा अ‍ॅनिमेटेड लोगो</string>
   <string name="morphe_splash_screen_style_entry_1">बंद</string>
   <string name="morphe_splash_screen_style_entry_2">रंग</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe कलर</string>
@@ -30,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">सेटअप पूर्ण करण्यासाठी रीस्टार्ट करा</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">ॲपचे नाव</string>
+  <string name="morphe_custom_branding_name_ai_hint">लॉन्चरवरील ॲप आयकॉनच्या खाली दिसणारे नाव</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">गडद थीमची पार्श्वभूमी</string>
   <string name="morphe_theme_color_dark_entry_2">शुद्ध काळा</string>
@@ -55,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">डिफॉल्ट</string>
   <string name="morphe_download_mode_entry_in_app">इन-ॲप डाउनलोड करा</string>
   <string name="morphe_download_mode_entry_external">बाह्य डाउनलोडर</string>
+  <string name="morphe_download_mode_entry_export">दस्तऐवजांमध्ये निर्यात करा</string>
+  <string name="morphe_export_video_download_quality">गुणवत्ता</string>
+  <string name="morphe_export_video_download_format">स्वरूप</string>
+  <string name="morphe_export_video_download_audio_language">ऑडिओ भाषा</string>
+  <string name="morphe_export_video_download_audio_only">फक्त ऑडिओ</string>
+  <string name="morphe_export_video_download_button">डाउनलोड करा</string>
   <string name="morphe_external_downloader_name_title">डाउनलोडर ॲपचे पॅकेज नाव</string>
   <string name="morphe_external_downloader_name_summary">आपल्या इन्स्टॉल केलेल्या बाह्य डाउनलोडर ॲपचे पॅकेज नाव</string>
   <string name="morphe_external_downloader_other_item_hint">पॅकेजचे नाव प्रविष्ट करा</string>
@@ -95,6 +107,7 @@ Second \"item\" text"</string>
 
 सर्वत्र आयकॉन बदलण्यासाठी, पुन्हा पॅच करा आणि 'App icon' पॅच पर्याय बदला"</string>
   <string name="morphe_custom_branding_notification_icon_title">सूचना चिन्ह</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">स्टेटस बार आणि नोटिफिकेशन्समधील लहान आयकॉन</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">ॲप आयकॉन जुळवा</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe प्ले</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -106,6 +119,7 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"अधिकांश वापरकर्त्यांसाठी प्लेबॅक समस्यांचे निराकरण करण्यासाठी सुसंगत व्हिडिओ स्ट्रीमची विनंती केली जाते.
 
 जर तुम्ही YouTube Premium वापरकर्ता असाल, तर ही सेटिंग आवश्यक नसेल."</string>
+  <string name="morphe_spoof_video_streams_ai_hint">असे व्हिडिओ दुरुस्त करते जे प्ले होत नाहीत, लोड किंवा बफरिंग होत राहतात, किंवा प्लेबॅक त्रुटी किंवा \'सामग्री उपलब्ध नाही\' असे दर्शवतात</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">कोणत्याही क्लायंट स्ट्रीम्स मिळवता आल्या नाहीत</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">डिफॉल्ट क्लायंट काम करत नाही</string>
@@ -172,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' साठी स्वतंत्र साइन-इन आवश्यक आहे. पुढे जाण्यासाठी येथे टॅप करा</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">सध्या \'Android VR\' मध्ये साइन इन केले आहे</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">हे फीचर वापरण्यासाठी, \'Default client\' बदलून \'Android VR\' करा</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">हे फीचर वापरण्यासाठी, \'Default client\' बदलून \'Android VR\' करा</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG-RE द्वारे नियंत्रित
+
+लेगसी साइन-इन फ्लो वापरण्यासाठी, 'Sign in to Google apps' अक्षम करा"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">\'Android VR\' मध्ये साइन इन करा</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"'Android VR' मध्ये साइन इन केल्याने काही वापरकर्त्यांच्या प्लेबॅक समस्या दूर होऊ शकतात
 
@@ -233,6 +251,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_notification_media_seekbar_title">सीकबार अक्षम करा</string>
   <string name="morphe_disable_notification_media_seekbar_summary">लॉक स्क्रीन आणि नोटिफिकेशन पॅनेलवर सीकबार ड्रॅग करणे रोखते</string>
   <string name="morphe_seek_notification_media_prev_next_title">Previous &amp; Next बटणांसह सीक करा</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">ट्रॅक्स बदलण्याऐवजी नोटिफिकेशन आणि लॉक स्क्रीन बटणे फॉरवर्ड आणि बॅक स्किप करतील असे करा</string>
   <string name="morphe_seek_notification_media_prev_next_summary">व्हिडिओ बदलण्याऐवजी मीडिया नोटिफिकेशन, लॉक स्क्रीन आणि हेडफोनवरील नियंत्रणे सीक करण्यासाठी बदल करा</string>
   <string name="morphe_seek_notification_media_rewind_length_title">रिवाइंड लांबी</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Previous बटणाद्वारे रिवाइंड करण्यासाठी सेकंद</string>
@@ -255,6 +274,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_force_original_audio_summary">डब केलेल्या आवृत्तीऐवजी व्हिडिओचा मूळ ऑडिओ ट्रॅक नेहमी प्ले करा</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">शांतता वगळा</string>
+  <string name="morphe_skip_silence_ai_hint">ध्वनी नसलेले शांत भाग स्किप करा</string>
   <string name="morphe_skip_silence_summary">व्हिडिओ ऑडिओमधील शांत विरामांना आपोआप वगळते</string>
   <string name="morphe_skip_silence_minimum_pause_title">किमान विरामाची लांबी</string>
   <string name="morphe_skip_silence_minimum_pause_summary">केवळ किमान इतक्या लांबीचे विरामच कमी केले जातात. पुढील व्हिडिओ सुरू झाल्यावर याचा प्रभाव पडेल</string>
@@ -274,9 +294,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"कोड दुरुस्त होईपर्यंत व्हिडिओ इफेक्टशिवाय दिसतील. ही त्रुटी त्या AI ला द्या ज्याने हा कोड लिहिला आहे:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"कोड फंक्शन किंवा कमेंटच्या आत संपतो, त्यामुळे तो कॉपी किंवा पेस्ट करताना कदाचित कापला गेला असावा. पेस्ट केलेले मजकूर %d वर्णांनंतर कापले जाऊ शकतात.
+  <string name="morphe_video_effects_custom_cut_off_message">"कोड फंक्शन किंवा कमेंटच्या आत संपतो, त्यामुळे कॉपी किंवा पेस्ट करताना तो कदाचित कापला गेला असावा. पेस्ट केलेले मजकूर %s कॅरेक्टर्सवर कापला जाऊ शकतो.
 
-AI ला संक्षिप्त कोड विचारण्यासाठी सांगा किंवा कोड भागाभागांत पेस्ट करा."</string>
+AI ला लहान कोडसाठी विचारा किंवा कोड भागाभागांत पेस्ट करा."</string>
   <string name="morphe_video_effects_custom_copy_error">कॉपी एरर</string>
   <string name="morphe_video_effects_custom_save_anyway">तरीही सेव्ह करा</string>
   <string name="morphe_video_effects_custom_delete_title">इफेक्ट डिलीट करायचा आहे?</string>
@@ -312,6 +332,7 @@ AI ला संक्षिप्त कोड विचारण्यास�
   <string name="morphe_replace_links_with_shortener_summary">व्हिडिओसाठी संक्षिप्त \'youtu.be\' URL फॉरमॅट वापरणे अनिवार्य करते</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">व्हिडिओ गुणवत्ता लक्षात ठेवा</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">ॲपद्वारे रिझोल्यूशन बदलण्याऐवजी तुम्ही निवडलेले रिझोल्यूशन कायम ठेवा</string>
   <string name="morphe_remember_video_quality_last_selected_summary">तुमची मॅन्युअल गुणवत्ता निवड भविष्यातील सर्व व्हिडिओंना लागू होईल</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">गुणवत्ता बदल सूचना</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">जेव्हा नवीन डीफॉल्ट गुणवत्ता जतन केली जाते तेव्हा सूचना दाखवते</string>
@@ -366,6 +387,7 @@ PotHelper डाउनलोड करण्यासाठी येथे ट�
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">चालू करा</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">ॲपची आवृत्ती बदलणे</string>
+  <string name="morphe_spoof_app_version_ai_hint">ॲपचा जुना लूक आणि लेआउट परत आणा</string>
   <string name="morphe_spoof_app_version_summary">सर्व्हरला जुन्या ॲप आवृत्ती वापरत आहात असे दर्शवून जुन्या UI वैशिष्ट्यांची पुनर्संचयित करणे</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"ॲपची आवृत्ती जुन्या आवृत्तीप्रमाणे दाखवली जाईल.
 
@@ -452,8 +474,6 @@ PotHelper डाउनलोड करण्यासाठी येथे ट�
   <string name="morphe_navigation_screen_title">नेव्हिगेशन</string>
   <string name="morphe_privacy_screen_title">गोपनीयता &amp; लिंक्स</string>
   <string name="morphe_morphe_settings_screen_title">सेटिंग्ज &amp; बॅकअप</string>
-  <string name="morphe_settings_search_bar_title">सेटिंग्जमध्ये शोध बार दाखवा</string>
-  <string name="morphe_settings_search_bar_summary">सेटिंग्ज स्क्रीनवर सेटिंग्जचे नाव आणि शोध बटणाऐवजी, भाषा आणि बद्दल बटणांसह शोध बार दिसतो</string>
   <string name="morphe_video_quality_category_title">गुणवत्ता</string>
   <string name="morphe_video_audio_category_title">ऑडिओ</string>
   <string name="morphe_video_picture_category_title">चित्र</string>
@@ -476,6 +496,7 @@ PotHelper डाउनलोड करण्यासाठी येथे ट�
   <string name="morphe_change_start_page_entry_search">शोध</string>
   <string name="morphe_change_start_page_entry_subscriptions">सबस्क्रिप्शन्स</string>
   <string name="morphe_change_start_page_title">स्टार्ट पेज</string>
+  <string name="morphe_change_start_page_ai_hint">ॲप कोणत्या टॅब किंवा पेजवर उघडते, जसे की सबस्क्रिप्शन, एक्सप्लोर किंवा लायब्ररी</string>
   <string name="morphe_action_buttons_screen_title">ॲक्शन बटणे</string>
   <string name="morphe_flyout_menu_screen_title">फ्लायआउट मेनू</string>
   <string name="morphe_miniplayer_screen_title">मिनीप्लेअर</string>
@@ -488,6 +509,7 @@ PotHelper डाउनलोड करण्यासाठी येथे ट�
   <string name="morphe_download_force_4k_title">4K डाउनलोड उपलब्धता सक्तीची करा</string>
   <string name="morphe_glass_opacity_title">ग्लास अपॅसिटी</string>
   <string name="morphe_header_logo_title">हेडर लोगो</string>
+  <string name="morphe_header_logo_ai_hint">होम स्क्रीनच्या वरच्या डाव्या कोपऱ्यातील लोगो</string>
   <string name="morphe_hide_action_bar_title">ॲक्शन बार लपवा</string>
   <string name="morphe_hide_cast_button_title">\'कास्ट\' बटण लपवा</string>
   <string name="morphe_hide_comments_button_title">\'कमेंट्स\' बटण लपवा</string>
@@ -534,4 +556,25 @@ PotHelper डाउनलोड करण्यासाठी येथे ट�
   <string name="morphe_videos">व्हिडिओज</string>
   <string name="morphe_vote_downvote">डाऊनव्होट</string>
   <string name="morphe_vote_upvote">अपव्होट</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Discord Rich Presence सक्षम करा</string>
+  <string name="morphe_discord_rpc_account_title">Discord खाते</string>
+  <string name="morphe_discord_rpc_account_login_failed">Discord मध्ये लॉग इन होऊ शकले नाही: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Discord मध्ये लॉग इन होऊ शकले नाही, कोणताही वेब ब्राउझर इंस्टॉल केलेला नाही</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">गरज नाही, या डिव्हाइसवरील Discord ॲप तुमची क्रिया दर्शवते. तरीही लॉग इन करण्यासाठी टॅप करा</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">%s म्हणून लॉग इन केले आहे</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">लॉग इन केलेले नाही. लॉग इन करण्यासाठी टॅप करा</string>
+  <string name="morphe_discord_rpc_account_log_out">लॉग आउट करा</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">लॉग आउट झाले</string>
+  <string name="morphe_discord_rpc_activity_name_title">ॲक्टिव्हिटीचे नाव</string>
+  <string name="morphe_discord_rpc_button_label_title">बटण लेबल</string>
+  <string name="morphe_discord_rpc_details_template_title">पहिली ओळ</string>
+  <string name="morphe_discord_rpc_display_category_title">प्रदर्शन</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">पॉज केल्यावर लपवा</string>
+  <string name="morphe_discord_rpc_show_buttons_title">बटण दाखवा</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">टाइमस्टॅम्प्स दाखवा</string>
+  <string name="morphe_discord_rpc_state_template_title">दुसरी ओळ</string>
+  <string name="morphe_discord_rpc_templates_category_title">मजकूर</string>
 </resources>

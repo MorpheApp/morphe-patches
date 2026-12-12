@@ -13,18 +13,18 @@ val seekbarPatch = patch(
             "hiding the video player seekbar, " +
             "enabling seeking in live streams, " +
             "customizing the seekbar thumb with an image or GIF, " +
-            "moving the seekbar progress continuously, " +
-            "and expanding the live stream DVR duration."
+            "expanding the live stream DVR duration, " +
+            "and scrubbing through feed video thumbnails to open a video at the selected time."
 ) {
     dependsOn(
         customSeekbarThumbPatch,
         disablePreciseSeekingGesturePatch,
+        feedThumbnailScrubPatch,
         enableSlideToSeekPatch,
         enableTapToSeekPatch,
         hideSeekbarPatch,
         liveStreamDVRPatch,
-        seekbarThumbnailPreviewPatch,
-        smoothSeekbarPatch
+        seekbarThumbnailPreviewPatch
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)

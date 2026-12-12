@@ -27,6 +27,7 @@ import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.ShapeDrawable;
 import android.graphics.drawable.shapes.RoundRectShape;
+import android.os.Build;
 import android.text.Editable;
 import android.text.Spanned;
 import android.text.TextUtils;
@@ -37,6 +38,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.view.WindowManager;
 import android.widget.*;
 
 import androidx.annotation.Nullable;
@@ -95,6 +97,8 @@ public final class CustomDialog {
         @Nullable
         private Runnable onOkClick;
         private boolean accentOkButton = true;
+        @Nullable
+        private CharSequence cancelButtonText;
         @Nullable
         private Runnable onCancelClick;
         @Nullable
@@ -209,6 +213,15 @@ public final class CustomDialog {
         }
 
         public Builder setCancelButton(@Nullable Runnable onClick) {
+            return setCancelButton(null, onClick);
+        }
+
+        /**
+         * @param text Button text, or null for the localized "Cancel" text. A dialog with a third
+         *             action, such as Restore beside Backup and Close, takes its place.
+         */
+        public Builder setCancelButton(@Nullable CharSequence text, @Nullable Runnable onClick) {
+            this.cancelButtonText = text;
             this.onCancelClick = onClick;
             return this;
         }
@@ -268,6 +281,7 @@ public final class CustomDialog {
 
         // Create main layout.
         mainLayout = createMainLayout();
+        LanguageDirection.apply(mainLayout);
         addTitle(builder.title);
         for (ContentView item : builder.content) {
             if (item.view() == null) {
@@ -276,8 +290,8 @@ public final class CustomDialog {
                 addContentAt(mainLayout.getChildCount(), item.view(), item.params());
             }
         }
-        buttonContainer = createButtonContainer(builder.okButtonText, builder.onOkClick, builder.onCancelClick,
-                builder.neutralButtonText, builder.onNeutralClick, builder.dismissDialogOnNeutralClick,
+        buttonContainer = createButtonContainer(builder.okButtonText, builder.onOkClick,
+                builder.cancelButtonText, builder.onCancelClick, builder.neutralButtonText, builder.onNeutralClick, builder.dismissDialogOnNeutralClick,
                 builder.accentOkButton);
         mainLayout.addView(buttonContainer);
 
@@ -304,6 +318,26 @@ public final class CustomDialog {
 
     public void dismiss() {
         dialog.dismiss();
+    }
+
+    /**
+     * Shows the dialog as tall as the screen, for content that scrolls on its own, with the
+     * buttons kept above the keyboard.
+     *
+     * @param keyboardHidden If the keyboard stays closed until a text field is tapped.
+     */
+    // A dialog window is not drawn edge to edge, so resizing for the keyboard still applies to it.
+    @SuppressWarnings("deprecation")
+    public void showFullHeight(boolean keyboardHidden) {
+        dialog.show();
+        Window window = dialog.getWindow();
+        if (window == null) return;
+
+        WindowManager.LayoutParams params = window.getAttributes();
+        params.height = WindowManager.LayoutParams.MATCH_PARENT;
+        window.setAttributes(params);
+        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+                | (keyboardHidden ? WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN : 0));
     }
 
     /**
@@ -474,12 +508,14 @@ public final class CustomDialog {
      *
      * @param okButtonText                OK button text, or null to use the default "OK" string.
      * @param onOkClick                   Action for the OK button click.
+     * @param cancelButtonText            Cancel button text, or null to use the default "Cancel" string.
      * @param onCancelClick               Action for the Cancel button click, or null if no Cancel button.
      * @param neutralButtonText           Neutral button text, or null if no Neutral button.
      * @param onNeutralClick              Action for the Neutral button click, or null if no Neutral button.
      * @param dismissDialogOnNeutralClick If the dialog should dismiss on Neutral button click.
      */
     private LinearLayout createButtonContainer(CharSequence okButtonText, Runnable onOkClick,
+                                               @Nullable CharSequence cancelButtonText,
                                                Runnable onCancelClick, @Nullable CharSequence neutralButtonText,
                                                @Nullable Runnable onNeutralClick, boolean dismissDialogOnNeutralClick,
                                                boolean accentOkButton) {
@@ -498,8 +534,8 @@ public final class CustomDialog {
             buttons.add(neutralButton);
         }
         if (onCancelClick != null) {
-            String localizedCancelString = ResourceUtils.getSystemStringByLocale("cancel",
-                    BaseSettings.MORPHE_LANGUAGE.get().getLocale());
+            CharSequence localizedCancelString = cancelButtonText != null ? cancelButtonText
+                    : ResourceUtils.getSystemStringByLocale("cancel", BaseSettings.MORPHE_LANGUAGE.get().getLocale());
             cancelButton = createButton(context, dialog, localizedCancelString,
                     onCancelClick, false, true);
             buttons.add(cancelButton);
@@ -558,14 +594,7 @@ public final class CustomDialog {
         // Clear theme-imposed minimum width so text is never clipped with ellipsis.
         button.setMinWidth(0);
         button.setMinimumWidth(0);
-        // Background color for OK button (inversion) and Cancel/Neutral buttons.
-        button.setBackground(createRoundedBackground(20, isOkButton
-                ? ThemeUtils.getOkButtonBackgroundColor()
-                : ThemeUtils.getCancelOrNeutralButtonBackgroundColor()));
-
-        button.setTextColor(isOkButton
-                ? ThemeUtils.getOkButtonTextColor()
-                : ThemeUtils.getCancelOrNeutralButtonTextColor());
+        setButtonColors(button, isOkButton);
 
         ViewAnimations.applyPressEffect(button);
 
@@ -762,6 +791,35 @@ public final class CustomDialog {
         });
 
         return searchBar;
+    }
+
+    /**
+     * Colors a button or a chip like the OK button, with the inverted accent background,
+     * or like the Cancel and Neutral buttons.
+     */
+    public static void setButtonColors(TextView button, boolean accent) {
+        button.setBackground(createRoundedBackground(20, accent
+                ? ThemeUtils.getOkButtonBackgroundColor()
+                : ThemeUtils.getCancelOrNeutralButtonBackgroundColor()));
+        button.setTextColor(accent
+                ? ThemeUtils.getOkButtonTextColor()
+                : ThemeUtils.getCancelOrNeutralButtonTextColor());
+    }
+
+    /**
+     * Creates the dimmed title of a section of the dialog content, such as above a {@link ChoiceGroup}.
+     */
+    public static TextView createSectionTitle(Context context, CharSequence text) {
+        TextView title = new TextView(context);
+        title.setText(text);
+        title.setTextSize(14);
+        title.setTextColor(ThemeUtils.getDialogTextColor());
+        title.setAlpha(0.7f);
+        title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            title.setAccessibilityHeading(true);
+        }
+        return title;
     }
 
     /**

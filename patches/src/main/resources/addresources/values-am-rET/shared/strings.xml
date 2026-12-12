@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">አስቀምጥ</string>
   <string name="morphe_settings_reset">ዳግም አስጀምር</string>
   <string name="morphe_settings_reset_color">ቀለሙን ዳግም አስጀምር</string>
+  <string name="morphe_settings_move_up">ወደ ላይ አንቀሳቅስ</string>
+  <string name="morphe_settings_move_down">ወደ ታች አንቀሳቅስ</string>
   <string name="morphe_settings_color_invalid">ልክ ያልሆነ ቀለም</string>
   <string name="morphe_settings_restart_title">እንደገና ማስጀመር ያስፈልጋል</string>
   <string name="morphe_settings_restart_dialog_message">ይህ ለውጥ ተፈጻሚ እንዲሆን መተግበሪያውን እንደገና ያስጀምሩ</string>
@@ -33,10 +39,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">ማስገባት አልተሳካም: %s</string>
   <string name="morphe_settings_navigate_up">ወደ ላይ ተመለስ</string>
   <string name="morphe_settings_search_hint">ቅንብሮችን ፈልግ</string>
+  <string name="morphe_settings_search_bar_hint">%s ፈልግ</string>
+  <string name="morphe_settings_search_idle_description">የMorphe ቅንብሮችን ፈልግ</string>
   <string name="morphe_settings_screen_info_title">ስለ እኛ</string>
   <string name="morphe_settings_search_no_results_title">ለ \'%s\' ምንም ውጤት አልተገኘም</string>
   <string name="morphe_settings_search_no_results_summary">ሌላ ቁልፍ ቃል ይሞክሩ</string>
   <string name="morphe_settings_search_recent_searches">የቅርብ ጊዜ ፍለጋዎች</string>
+  <string name="morphe_settings_search_more_results">ተጨማሪ ውጤቶች</string>
   <string name="morphe_settings_search_remove_message">ከፍለጋ ታሪክ ይወገድ?</string>
   <string name="morphe_settings_search_remove">ከፍለጋ ታሪክ ውስጥ አስወግድ</string>
   <string name="morphe_settings_search_clear_history">የፍለጋ ታሪክን አጽዳ</string>
@@ -50,6 +59,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_empty_history_title">የፍለጋ ታሪክ ባዶ ነው</string>
   <string name="morphe_settings_search_empty_history_summary">የፍለጋ ታሪክን ለማስቀመጥ፣ የፍለጋ ቃላትን ይጻፉ እና Enterን ይጫኑ</string>
   <string name="morphe_settings_search_history_title">የቅንብሮች ፍለጋ ታሪክን አሳይ</string>
+  <string name="morphe_settings_search_bar_title">የፍለጋ አሞሌን በቅንብሮች ውስጥ አሳይ</string>
+  <string name="morphe_settings_search_bar_summary">የቅንብሮች ስክሪን ከቅንብሮች ስም እና ከፍለጋ ቁልፍ ይልቅ የቋንቋ እና ስለ እኛ ቁልፎችን የያዘ የፍለጋ አሞላል ያሳያል</string>
   <string name="morphe_settings_name_title">የMorphe ቅንብሮች ስም</string>
   <string name="morphe_settings_name_default_item">መደበኛ</string>
   <string name="morphe_settings_name_entry_2">ተጨማሪዎች</string>
@@ -68,6 +79,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">የMorphe የቅንብር አዶዎችን አሳይ</string>
   <string name="morphe_settings_menu_copy_path">ተቀድቷል: %s</string>
   <string name="morphe_language_title">የMorphe ቋንቋ</string>
+  <string name="morphe_language_ai_hint">መተግበሪያውን ከስልኩ የተለየ ቋንቋ በመጠቀም ይጠቀሙ</string>
   <string name="morphe_language_user_dialog_message">"ለአንዳንድ ቋንቋዎች ትርጉሞች ላይጎድሉ ወይም ያልተሟሉ ሊሆኑ ይችላሉ።
 
 አዳዲስ ቋንቋዎችን ለመተርጎም ወይም ያሉትን ትርጉሞች ለማሻሻል morphe.software/translate ይጎብኙ"</string>
@@ -80,6 +92,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">ወደ ፋይል ላክ</string>
   <string name="morphe_settings_export_file_success">ቅንብሮች በተሳካ ሁኔታ ተልከዋል</string>
   <string name="morphe_settings_export_file_failed">ቅንብሮችን መላክ አልተቻለም</string>
+  <string name="morphe_settings_copy_too_large_title">ቅንብሮች ለመቅዳት በጣም ትልቅ ናቸው</string>
+  <string name="morphe_settings_copy_too_large_message">"የእርስዎ ቅንብሮች ለአንዳንድ የቁልፍ ሰሌዳዎች ለመቅዳት በጣም ትልቅ ናቸው፣ እና የቅንብሮቹ የተወሰነ ክፍል ሊጠፋ ይችላል።
+
+ሁሉንም ለማስቀመጥ ቅንብሮቹን ወደ ፋይል ይላኩ፣ ወይም ትልቁን ቅንብሮች ትቶ ይቅዱ።"</string>
+  <string name="morphe_settings_copy_without_large">ትልቁን ትቶ ቅዳ</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">ቅንብሮች ተቅዳዋል፣ የሚከተሉት ስል በይፋ አልተካተቱም፡ %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">ፓቾች</string>
   <string name="morphe_settings_about_version">ትዕይንት</string>
@@ -100,6 +119,11 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_contributors_period_menu">የጊዜ ገደብ</string>
   <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
   <string name="morphe_settings_about_contributors_count">%s ተጠቃሚዎች</string>
+  <!-- Card that opens when a contributor is tapped, with what they committed in the period picked -->
+  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
+  <string name="morphe_settings_about_contributor_commits_one">+%s ኮሚት</string>
+  <string name="morphe_settings_about_contributor_commits">+%s ኮሚቶች</string>
+  <string name="morphe_settings_about_contributor_profile">የGitHub ፕሮፋይል</string>
   <!-- People who donate to Morphe -->
   <string name="morphe_settings_about_supporters">ደጋፊዎች</string>
   <string name="morphe_settings_about_supporters_summary">በ Open Collective ላይ ደጋፊዎች</string>
@@ -190,6 +214,8 @@ Second \"item\" text"</string>
 ባህሪው በፍለጋው ወቅት ቀድሞ ጠፍቷል፣ ስለዚህ ከአንድ በላይ ምልክቶች ተያይዘው ሊሆን ይችላል ወይም አንዱ መልስ ስህተት ነበር"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">የMicroG አማራጮችን ያዋቅሩ</string>
+  <string name="microg_settings_ai_hint">የGoogle አካውንት መግቢያን፣ GmsCore እና የጀርባ የፑሽ ማሳወቂያ ቅንብሮችን ያስተዳድሩ</string>
   <string name="microg_settings_summary">የ MicroG ቅንብሮችን ይክፈቱ</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG አልተጫነም። ይጫኑት</string>
@@ -223,6 +249,9 @@ Second \"item\" text"</string>
 • መተግበሪያው በዘፈቀደ ሊዘጋ ይችላል
 • ማሳወቂያዎች ላይሰሩ ይችላሉ
 • የጀርባ መልሶ ማጫወት ላይሰራ ይችላል"</string>
+  <string name="morphe_gms_core_remote_auth_title">ወደ Google መተግበሪያዎች ይግቡ</string>
+  <string name="morphe_gms_core_remote_auth_summary">በMicroG በኩል ወደ ሌሎች የGoogle መተግበሪያዎች ለመግባት ያስችላል</string>
+  <string name="morphe_gms_core_remote_auth_not_available">ወደ አዲሱ MicroG-RE ማዘመን ያስፈልጋል</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">የስርዓቱን የမျှራ ሉህ ክፈት</string>
   <string name="morphe_open_system_share_sheet_summary">ይዘቶችን ሲያጋሩ ከመተግበሪያው ውስጠኛ ማጋሪያ ይልቅ በምትኩ የሲስተም ማጋሪያ ገጹን ይከፍታል</string>
@@ -284,4 +313,47 @@ Second \"item\" text"</string>
   <string name="morphe_settings_delete">ሰርዝ</string>
   <string name="morphe_settings_remove">አስወግድ</string>
   <string name="morphe_settings_update">አዘምን</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">የሚፈልጉትን ይግለጹ</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini ለእርስዎ ትክክለኛውን ቅንብሮች ያገኛል</string>
+  <string name="morphe_settings_assistant_summary_search">ቅንብሮችን በመግለጽ ትክክለኛውን ያግኙ</string>
+  <string name="morphe_settings_assistant_summary_local">በስልክዎ ላይ ያለው የAI ፍለጋ የሚፈልጉትን በመረዳት ቅንብሮችን ያገኛል</string>
+  <string name="morphe_settings_assistant_suggestions">የAI ጥቆማዎች</string>
+  <string name="morphe_settings_assistant_best_matches">ምርጥ ተዛማጅነቶች</string>
+  <string name="morphe_settings_ai_search_type_title">የAI ፍለጋ</string>
+  <string name="morphe_settings_ai_search_type_entry_none">AI ያልሆነ ፍለጋ</string>
+  <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
+  <string name="morphe_settings_ai_search_gemini_nano_unavailable">Gemini Nano በዚህ መሣሪያ ላይ አይ поддержиም</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">የሚፈልጉትን በመግለጽ ቅንብሮችን ያግኙ። በឧបករណ៍ው ላይ ያለውን Gemini Nano ይጠቀማል</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">የሚፈልጉትን በመግለጽ ቅንብሮችን ያግኙ። በឧបករណ៍ው ላይ ያለውን Gemma AI ይጠቀማል</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">የAI ፍለጋ በአዳዲስ ስልኮች ላይ ይገኛል</string>
+  <string name="morphe_settings_ai_search_delete_title">የAI ፍለጋ ማውረጃውን ይሰርዙ?</string>
+  <string name="morphe_settings_ai_search_delete_message">%s ነፃ ያደርጋል። እንደገና Gemma Embeddingsን ከመረጡ፣ በWi-Fi በድጋሚ ይወርዳል።</string>
+  <string name="morphe_settings_ai_search_delete_confirm">ሰርዝ</string>
+  <string name="morphe_settings_ai_search_delete_keep">አቆይ</string>
+  <string name="morphe_settings_assistant_downloading">Gemini እየተዘጋጀ ነው… %s%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Gemini ዝግጁ እየሆነ ነው…</string>
+  <string name="morphe_settings_assistant_looking">በ %s ውስጥ በመፈለግ ላይ ነው…</string>
+  <string name="morphe_settings_assistant_unavailable">ብልጥ መልሶች Gemini Nano ያለበት ስልክ ያስፈልጋሉ። በምትኩ ፍለጋን በመጠቀም</string>
+  <string name="morphe_settings_assistant_unavailable_download">ይህ ስልክ Gemini Nano የለውም። በፈለጉት ትርጉም ቅንብሮችን ለማግኘት የAI ፍለጋን ያውርዱ ወይም የቃላት ፍለጋን መጠቀምዎን ይቀጥሉ</string>
+  <string name="morphe_settings_assistant_model_failed">የAI ፍለጋ በዚህ ስልክ ላይ መጀመር አልቻለም። በምትኩ የቃላት ፍለጋን በመጠቀም</string>
+  <string name="morphe_settings_assistant_model_download">የAI ፍለጋን ያውርዱ</string>
+  <string name="morphe_settings_assistant_model_download_title">የAI ፍለጋን ማውረድ ይፈልጋሉ?</string>
+  <string name="morphe_settings_assistant_model_download_message">የAI ፍለጋ ቅንብሮችን የሚያገኘው በሚጽፉት ቃል ብቻ ሳይሆን በፈለጉት ትርጉም ጭምር ነው። %sን አንድ ጊዜ ያወርዳል እንዲሁም በስልክዎ ላይ ይሰራል፣ ስለዚህ የሚጽፉት ነገር በጭራሽ ስልክዎን አይለቀውም።</string>
+  <string name="morphe_settings_assistant_model_download_confirm">አውርድ</string>
+  <string name="morphe_settings_assistant_model_cancel">ማውረዱን ሰርዝ</string>
+  <string name="morphe_settings_assistant_model_downloading">የAI ፍለጋ እየወረደ ነው… %s%%</string>
+  <string name="morphe_settings_assistant_model_verifying">የማውረዱ ሂደት እየተረጋገጠ ነው…</string>
+  <string name="morphe_settings_assistant_model_loading">የAI ፍለጋ እየተጀመረ ነው…</string>
+  <string name="morphe_settings_assistant_model_indexing">የAI ፍለጋ እየተዘጋጀ ነው… %s%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">ማውረድ አልተሳካም። እባክዎ ግንኙነትዎን ያረጋግጡ እና እንደገና ይሞክሩ።</string>
+  <string name="morphe_settings_assistant_model_no_space">በቂ የክምችት ቦታ የለም። ለማውረድ %s ነፃ ቦታ ያስፈልጋል።</string>
+  <string name="morphe_settings_assistant_no_match">Morphe ገና ይህንን ማድረግ አይችልም</string>
+  <string name="morphe_settings_assistant_reason_match">ከ“%s” ጋር ይዛመዳል</string>
+  <string name="morphe_settings_assistant_linked_reason">ከላይ በ%s ተጠቅሷል</string>
+  <string name="morphe_settings_assistant_more">ሊረዱ የሚችሉ ሌሎች ቅንብሮች</string>
+  <string name="morphe_settings_assistant_builtin_header">በ%s የራሱ ቅንጅቶች ውስጥ</string>
+  <string name="morphe_settings_assistant_builtin_help">የ%s ቅንጅቶችን ለመክፈት ይጫኑ፣ ከዚያም መንገዱን ይከተሉ።</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s፣ የ%2$s ቅንብሮችን ክፈት</string>
 </resources>

@@ -36,7 +36,7 @@ internal object RenderNextFeatureFlagFingerprint : Fingerprint(
 
 /**
  * Provides ElementsServices to the section list, if the RenderNext flag is enabled.
- * 21.30+ the flag is inlined here instead of using [RenderNextFeatureFlagFingerprint].
+ * 21.30 - 21.48 the flag is inlined here instead of using [RenderNextFeatureFlagFingerprint].
  */
 internal object RenderNextPresentContextFeatureFlagFingerprint : Fingerprint(
     filters = listOf(
@@ -117,6 +117,7 @@ internal object RenderNextConfigFieldReadFingerprint : Fingerprint(
 /**
  * Checks if a component identifier is in the comma separated list of the flag 45661551
  * ("template" or "parentTemplate:template"). If true, the Litho component is converted to RenderNext.
+ * 20.29 - 21.48.
  */
 internal object RenderNextTemplateCheckFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.STATIC),
@@ -148,5 +149,19 @@ internal object PageFragmentRouteFingerprint : Fingerprint(
             location = MatchAfterWithin(5)
         ),
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately())
+    )
+)
+
+/**
+ * Gets the Elements runtime metadata that is sent with every InnerTube request,
+ * if the client flag 45864244 (enableRuntimeMetadataTracking) is enabled.
+ * 21.46+.
+ */
+internal object ElementsRuntimeMetadataFingerprint : Fingerprint(
+    returnType = $$"Lcom/google/protos/youtube/api/innertube/ElementsRuntimeMetadataOuterClass$ElementsRuntimeMetadata;",
+    parameters = listOf(),
+    filters = listOf(
+        literal(45864244L),
+        string("Failed to read Elements runtime metadata")
     )
 )

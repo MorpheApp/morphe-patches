@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -49,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">숨기기</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">피드 자동 스크롤</string>
-  <string name="morphe_feed_auto_scroll_summary_on">피드에 피드를 천천히 스크롤하는 재생 버튼이 표시됩니다. 피드를 터치하면 스크롤이 중지됩니다</string>
+  <string name="morphe_feed_auto_scroll_summary_on">피드에 피드를 천천히 스크롤하는 재생 버튼이 표시됩니다. \'탐색 버튼 숨기기\'를 설정하면 휴대폰의 탐색 모음에 버튼이 표시됩니다. 피드를 터치하면 스크롤이 일시중지됩니다</string>
   <string name="morphe_feed_auto_scroll_summary_off">피드에 재생 버튼이 표시되지 않습니다</string>
   <string name="morphe_feed_auto_scroll_speed_title">자동 스크롤 속도</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">느리게</string>
@@ -57,13 +61,38 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">빠름</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">매우 빠르게</string>
   <string name="morphe_feed_auto_scroll_start">자동 스크롤 시작</string>
-  <string name="morphe_feed_auto_scroll_stop">자동 스크롤 중지</string>
+  <string name="morphe_feed_auto_scroll_pause">자동 스크롤 일시중지</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">피드 스냅 스크롤</string>
+  <string name="morphe_snap_feed_scroll_summary_on">빠르게 쓸어 넘기면 다음 또는 이전 게시물의 상단으로 부드럽게 이동합니다. 천천히 드래그하면 평소처럼 스크롤됩니다</string>
+  <string name="morphe_snap_feed_scroll_summary_off">빠르게 쓸어 넘겨 피드를 자유롭게 스크롤합니다</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">둥근 포스트 카드</string>
+  <string name="morphe_feed_cards_summary_on">피드 포스트가 주변에 공간이 있는 둥근 카드 형태로 표시됩니다</string>
+  <string name="morphe_feed_cards_summary_off">피드 포스트가 구분선이 있는 평면 목록으로 표시됩니다</string>
+  <string name="morphe_feed_cards_ai_hint">구분선이 있는 평면 목록 대신 피드 포스트를 개별적인 둥근 카드로 변경합니다</string>
+  <string name="morphe_feed_cards_corner_title">모서리 곡률</string>
+  <string name="morphe_feed_cards_corner_summary">카드 모서리가 얼마나 둥근지를 설정합니다. 0으로 설정하면 정사각형 카드가 됩니다</string>
+  <string name="morphe_feed_cards_spacing_title">카드 간격</string>
+  <string name="morphe_feed_cards_spacing_summary">각 카드 주변의 간격</string>
+  <string name="morphe_feed_cards_stacked_title">카드 쌓기</string>
+  <string name="morphe_feed_cards_stacked_summary_on">홈 피드에서 다음 게시물들이 하단 바 위에 부드러운 그림자가 있는 카드 덱 형태로 쌓입니다</string>
+  <string name="morphe_feed_cards_stacked_summary_off">다음 게시물들이 일반 목록으로 스크롤됩니다</string>
+  <string name="morphe_feed_cards_stack_count_title">스택 내 카드 수</string>
+  <string name="morphe_feed_cards_stack_count_summary">하단 바 위에 쌓일 다음 게시물의 수</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">스택 어둡게 하기</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">스택의 카드가 배경으로 얼마나 사라지는지 설정합니다. 0으로 설정하면 비활성화됩니다</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">스택 블러</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">스택 내 카드의 블러 처리 정도를 설정합니다. 0으로 설정하면 기능이 꺼집니다</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">고화질 아바타</string>
   <string name="morphe_high_quality_avatars_summary">사용자 아바타를 전체 해상도로 표시합니다</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">종료 시 뒤로 가기 새로고침 비활성화</string>
   <string name="morphe_disable_refresh_on_back_summary">홈 피드에서 뒤로 가기를 눌러도 더 이상 상단으로 스크롤하거나 다시 로드하지 않습니다. 앱을 종료하려면 뒤로 가기를 두 번 누르세요</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">종료 힌트 숨기기</string>
+  <string name="morphe_hide_exit_hint_summary">홈 피드에서 뒤로 가기를 눌러도 더 이상 \"종료하려면 다시 스와이프하세요\" 힌트가 표시되지 않습니다. 앱을 종료하려면 뒤로 가기를 두 번 누르세요</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">스크롤 중에도 바를 계속 표시</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">스크롤하는 동안 하단 탐색바를 계속 표시합니다</string>
@@ -74,6 +103,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">고대비 버튼</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">탐색 바의 선택되지 않은 버튼과 상단 탭을 회색 대신 라이트 모드에서는 검은색으로, 다크 모드에서는 흰색으로 표시합니다</string>
+  <!-- layout.bottombar.navigationLabelSizePatch -->
+  <string name="morphe_navigation_label_size_title">라벨 크기</string>
+  <string name="morphe_navigation_label_size_summary">내비게이션 바에 있는 버튼 이름의 텍스트 크기입니다. 공간이 부족하여 다 표시되지 않는 이름은 \"...\"로 끝납니다</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
   <string name="morphe_collapse_all_comments_title">모든 댓글 접기 버튼</string>
   <string name="morphe_collapse_all_comments_summary">게시물의 댓글 수 옆에 모든 댓글을 접거나 펼칠 수 있는 버튼을 표시합니다</string>
@@ -83,6 +115,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">답글 (상위 댓글은 유지)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">답글의 답글 (직접적인 답글은 유지)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">댓글에서 사용자 아바타 숨기기</string>
+  <string name="morphe_hide_comment_avatars_summary">댓글 작성자 이름 옆의 아바타를 숨깁니다</string>
   <string name="morphe_hide_comment_community_badges_title">댓글에서 커뮤니티 배지 숨기기</string>
   <string name="morphe_hide_comment_community_badges_summary">댓글 작성자 이름 옆의 커뮤니티 업적 배지를 숨깁니다</string>
   <string name="morphe_hide_comment_user_flairs_title">댓글에서 사용자 플레어 숨기기</string>
@@ -128,6 +162,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">게시물, 이미지 또는 동영상을 열었다가 닫아도 피드가 원래 위치에 그대로 유지됩니다. 열린 게시물이 피드 맨 위로 이동하지 않습니다</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">플레어 필터</string>
+  <string name="morphe_flair_filters_ai_hint">서브레딧에서 특정 주제 태그가 포함된 게시물을 차단하거나 숨기기</string>
   <string name="morphe_flair_filters_summary">커뮤니티의 특정 플레어가 지정된 피드 게시물을 숨깁니다. 일치 여부 확인 시 대소문자는 구분하지 않습니다</string>
   <string name="morphe_flair_filters_hint">커뮤니티::플레어</string>
   <string name="morphe_flair_filters_empty">플레어 필터 없음</string>
@@ -144,6 +179,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">전체 너비 피드 미디어</string>
   <string name="morphe_full_width_feed_media_summary">피드와 게시물 상세 화면에서 이미지와 동영상을 좌우 여백이나 둥근 모서리 없이 화면 너비에 꽉 차게 표시합니다</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">접힌 페이지 헤더</string>
+  <string name="morphe_collapsed_page_headers_summary">커뮤니티, 맞춤 피드 및 프로필이 상단 바로 접힌 헤더 상태로 열립니다. 위로 스크롤하여 헤더를 표시하세요</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">켜짐</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">사용 안함</string>
@@ -159,6 +197,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">자동</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">라이트</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">다크</string>
+  <string name="morphe_glass_navigation_bar_grain_title">그레인</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">프로스티드 아크릴처럼 유리 위에 미세한 입자를 추가하며, 강한 블러 처리 시 발생하는 컬러 밴딩 현상도 숨겨줍니다</string>
   <string name="morphe_glass_navigation_bar_height_title">높이</string>
   <string name="morphe_glass_navigation_bar_height_summary">휴대전화에서 바의 높이</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">아이콘 옆에 레이블 표시</string>
@@ -178,6 +218,16 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_harmony_os">HarmonyOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_my_preset">내 프리셋</string>
+  <string name="morphe_glass_navigation_bar_preset_save">내 프리셋으로 저장</string>
+  <string name="morphe_glass_navigation_bar_preset_remove">내 프리셋 제거</string>
+  <string name="morphe_glass_navigation_bar_preset_saved">내 프리셋으로 저장됨</string>
+  <string name="morphe_glass_navigation_bar_preset_removed">내 프리셋이 제거됨</string>
+  <string name="morphe_glass_navigation_bar_readability_title">가독성</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">밝은 프로스티드 유리 뒤의 페이지는 밝게, 어두운 유리 뒤는 어둡게 처리하여 아이콘과 레이블을 명확하게 유지합니다</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">굴절</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">프로스티드 글래스가 렌즈처럼 가장자리 뒤의 페이지를 굴절시킵니다</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">둥근 끝부분</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">끝부분이 완전히 둥급니다</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">끝부분의 모서리가 둥급니다</string>
@@ -185,9 +235,17 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">검색은 내비게이션 바 옆 또는 태블릿의 사이드 레일 아래에 있는 원형 버튼입니다. 바 안에 넣으려면 \'내비게이션 바 편집\'에서 검색을 추가하세요</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">검색은 홈 상단에 있습니다</string>
   <string name="morphe_glass_navigation_bar_search_button_label">검색</string>
+  <string name="morphe_glass_navigation_bar_search_side_title">검색 버튼 위치</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_right">오른쪽</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_left">왼쪽</string>
+  <string name="morphe_glass_navigation_bar_shine_title">광택</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">유리 가장자리에 빛이 맺히며, 모서리 부분이 더 밝고 상단을 따라 부드러운 광채가 나타납니다</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">레이블 표시</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">버튼에 레이블이 표시됩니다</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">버튼에 아이콘만 표시됨</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">슬라이딩 선택</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">하이라이트가 선택한 버튼으로 슬라이드하며 이동합니다</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">하이라이트가 슬라이드 없이 선택한 버튼으로 이동합니다</string>
   <string name="morphe_glass_navigation_bar_strength_title">대비</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">지우기</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">균형 잡힘</string>
@@ -219,6 +277,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">정규 표현식</string>
   <string name="morphe_keyword_filters_empty">키워드 필터 없음</string>
   <string name="morphe_keyword_filters_invalid">잘못된 정규 표현식: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">서브레딧 필터</string>
+  <string name="morphe_subreddit_filters_summary">정규 표현식과 일치하는 이름을 가진 서브레딧의 피드 게시물을 숨깁니다. 일치 여부를 확인할 때 대소문자는 구분하지 않습니다. 서브레딧 내부에서는 게시물이 숨겨지지 않습니다</string>
+  <string name="morphe_subreddit_filters_hint">정규 표현식</string>
+  <string name="morphe_subreddit_filters_empty">서브레딧 필터 없음</string>
+  <string name="morphe_subreddit_filters_invalid">잘못된 정규 표현식: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">피드 미디어 최대 높이</string>
   <string name="morphe_feed_media_max_height_summary">피드에 표시되는 이미지, 동영상 및 갤러리의 최대 높이를 너비의 배수로 설정할 수 있습니다. 설정한 높이보다 긴 미디어는 잘려서 표시됩니다. Reddit 기본값은 1.33입니다</string>
@@ -242,6 +306,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">미디어 뷰어에서 위로 밀면 다음 게시물 대신 댓글이 열립니다. 다음 게시물을 보려면 옆으로 미세요</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">모던 홈 비활성화하기</string>
+  <string name="morphe_disable_modern_home_ai_hint">\'추천\' 및 \'팔로우\' 탭이 없는 클래식 홈 피드 레이아웃으로 복구</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">팔로잉 탭 숨기기</string>
   <string name="morphe_hide_following_tab_summary">홈 피드의 팔로잉 탭을 숨깁니다</string>
@@ -258,6 +323,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">상단 바의 프로필 버튼</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">내 프로필이 내비게이션 바에서 삭제되었습니다. 상단 바의 프로필 아이콘을 탭하여 열 수 있습니다</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">내비게이션 바에서 내 프로필을 삭제하고 상단 바에 아이콘으로 표시합니다</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">스크롤</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">피드 자동 스크롤 (재생/일시중지)</string>
   <string name="morphe_navigation_bar_shortcut_chat">채팅</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">채팅 (단축키)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">또는 맞춤 피드 링크를 붙여넣으세요</string>
@@ -274,6 +341,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe 설정</string>
   <string name="morphe_navigation_bar_shortcut_popular">인기 항목</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/인기</string>
+  <string name="morphe_navigation_bar_shortcut_saved">저장됨</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">저장된 게시물</string>
   <string name="morphe_navigation_bar_shortcut_settings">설정</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit 설정</string>
   <string name="morphe_navigation_bar_tab_answers">답변</string>
@@ -288,7 +357,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">내비게이션 바 편집</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">드래그하여 순서를 변경하세요. 홈은 삭제할 수 없습니다. 내 프로필을 삭제하면 상단 바에 아이콘으로 표시됩니다. 변경 사항은 Reddit을 재시작한 후 적용됩니다.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">드래그하여 순서를 변경하세요. 홈과 내 프로필은 삭제할 수 없습니다. 변경 사항은 Reddit을 재시작한 후 적용됩니다.</string>
-  <string name="morphe_navigation_bar_tabs_full">바에는 최대 %d개의 버튼을 넣을 수 있습니다. 다른 버튼을 추가하려면 하나를 제거하세요.</string>
+  <string name="morphe_navigation_bar_tabs_full">바에는 최대 %s개의 버튼을 배치할 수 있습니다. 다른 버튼을 추가하려면 하나를 제거하세요.</string>
   <string name="morphe_navigation_bar_tabs_removed">제거됨</string>
   <string name="morphe_subreddit_create_button_title">커뮤니티 내 만들기 버튼</string>
   <string name="morphe_subreddit_create_button_summary">내비게이션 바에서 \'만들기\'가 제거되었을 때 커뮤니티에 게시물 작성 버튼을 표시합니다</string>
@@ -339,6 +408,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">게시물 상세 페이지 스와이프 비활성화</string>
   <string name="morphe_disable_post_detail_swipe_summary">게시물에서 옆으로 스와이프해도 더 이상 다음 또는 이전 게시물이 열리지 않습니다</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">피드에 게시물 텍스트 표시</string>
+  <string name="morphe_show_post_text_in_feed_summary">피드에서 이미지, 갤러리 및 동영상 게시물의 텍스트를 미디어 아래에 표시합니다</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">게시물 텍스트 줄 수</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">미디어 아래에 표시될 게시물 텍스트의 최대 줄 수</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">숨겨진 프로필 검색</string>
   <string name="morphe_search_hidden_profiles_summary">게시물이나 댓글을 숨긴 프로필의 게시물도 프로필 검색에서 찾을 수 있게 합니다</string>
@@ -369,6 +443,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">맞춤 피드를 별도의 행으로 표시</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">맞춤 피드를 커뮤니티에서 분리하여 즐겨찾기 위의 별도 행으로 이동합니다</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">커스텀 피드를 별도 섹션으로 표시</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">커스텀 피드를 커뮤니티에서 분리하여 즐겨찾기 위의 별도 접기 가능한 섹션으로 이동시키며, 각 커스텀 피드별로 한 줄씩 표시합니다. 목록을 채우려면 커스텀 피드를 한 번 열어주세요</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">정보 선반 숨기기</string>
   <string name="morphe_hide_discover_communities_shelf_title">\'커뮤니티 발견\' 선반 숨기기</string>
@@ -383,6 +459,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Morphe 설정 표시하기</string>
   <string name="morphe_settings_in_sidebar_summary">사이드바 상단에 Morphe 설정을 표시합니다</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">게시물 바텀 시트</string>
+  <string name="morphe_post_bottom_sheet_summary">화면 너비가 좁은 경우, 게시물이 피드 위에 시트 형태로 열립니다. 게시물 상단을 아래로 스와이프하거나 피드를 탭하여 닫으세요</string>
   <string name="morphe_post_side_panel_title">게시물 사이드 패널</string>
   <string name="morphe_post_side_panel_summary">와이드 태블릿 화면에서는 게시물이 피드 옆의 패널에서 열립니다</string>
   <string name="morphe_post_side_panel_dim_title">피드 어둡게 하기</string>
@@ -406,6 +484,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">투명 상태 표시줄</string>
   <string name="morphe_see_through_status_bar_summary">홈 피드가 상태 표시줄 아래로 스크롤되며 자연스럽게 사라집니다. 전화기 레이아웃 전용</string>
+  <string name="morphe_see_through_status_bar_fade_title">상태바 페이드</string>
+  <string name="morphe_see_through_status_bar_fade_summary">상태바 아래의 피드 상단을 어둡게 처리하여 시계와 아이콘을 계속 읽을 수 있게 합니다. 상태바를 완전히 투명하게 만들려면 이 설정을 끄세요</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">성인용 게시물 경고 제거 대화상자</string>
   <string name="morphe_remove_mature_post_dialog_summary">18세 이상 게시물을 열 때 성인용 콘텐츠 경고를 자동으로 수락합니다. Reddit 설정에서 성인용 콘텐츠가 활성화되어 있어야 합니다</string>
@@ -462,6 +542,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_title">사용자 정의 강조 색상</string>
   <string name="morphe_theme_accent_color_summary">링크, 하이라이트, 추천 오렌지색 및 채워진 버튼의 색상</string>
   <string name="morphe_theme_dark_title">어두운 테마: 기본 배경</string>
+  <string name="morphe_theme_dark_ai_hint">순수 블랙 AMOLED 또는 Catppuccin을 포함하여 다크 모드 페이지 색상 변경</string>
   <string name="morphe_theme_dark_summary">피드, 게시물 및 댓글 뒤 배경</string>
   <string name="morphe_theme_dark_color_title">사용자 정의 어두운 배경 색상</string>
   <string name="morphe_theme_dark_color_summary">어두운 테마의 배경 색상</string>
@@ -487,6 +568,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_pip_summary_on">전체 화면 비디오가 재생되는 동안 앱을 나가면 작은 창으로 열립니다</string>
   <string name="morphe_video_pip_summary_off">앱을 나가면 전체 화면 비디오가 일시 중지됩니다</string>
   <string name="morphe_video_background_playback_title">백그라운드 재생</string>
+  <string name="morphe_video_background_playback_ai_hint">화면이 꺼져 있거나 앱을 전환한 후에도 비디오 소리가 계속 재생되도록 유지</string>
   <string name="morphe_video_background_playback_summary_on">작은 창이 열리지 않을 때, 재생 중인 전체 화면 비디오는 앱을 나간 후에도 소리가 계속 유지됩니다. 알림에서 일시 중지하세요</string>
   <string name="morphe_video_background_playback_summary_off">앱을 나가면 전체 화면 비디오가 중지됩니다</string>
   <string name="morphe_video_pip_skip_nsfw_title">NSFW 비디오 건너뛰기</string>
@@ -498,6 +580,9 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">일시 정지</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">\'맞춤 동영상\' 선반 숨기기</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">볼륨 키 탐색</string>
+  <string name="morphe_volume_key_navigation_summary">피드에서는 볼륨 낮추기 키로 다음 게시물로 이동하고, 볼륨 높이기 키로 이전 게시물로 이동합니다. 게시물 페이지에서는 키를 사용하여 최상위 댓글 간에 이동하며, 오디오나 비디오 재생 중에는 볼륨을 조절합니다</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">앱 아이콘 선택</string>
   <string name="morphe_app_icon_default">기본값</string>
@@ -508,7 +593,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">접힌 댓글 기억하기</string>
   <string name="morphe_remember_collapsed_comments_summary">댓글을 접어 놓으면 게시물을 다시 열어도 해당 댓글이 접힌 상태로 유지됩니다</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">비디오 다운로드 허용</string>
+  <string name="morphe_allow_video_downloads_summary">일부 서브레딧의 비디오나 댓글 내 비디오와 같이 Reddit에서 다운로드를 제공하지 않는 비디오에 대해서도 다운로드 표시</string>
   <string name="morphe_download_all_dialog_message">현재 보고 있는 항목만 저장할까요, 아니면 갤러리의 모든 항목을 저장할까요?</string>
   <string name="morphe_download_all_all">%s 모두</string>
   <string name="morphe_download_all_done">%s 개의 항목이 저장됨</string>
@@ -516,9 +603,8 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_from_gallery_title">갤러리에서 모두 다운로드</string>
   <string name="morphe_download_all_from_gallery_summary">공유 시트의 갤러리 게시물에서 다운로드를 탭할 때, 현재 보고 있는 항목과 갤러리의 모든 항목 중에서 선택하세요</string>
   <string name="morphe_download_all_partial">%2$s 개의 항목 중 %1$s 개 저장됨</string>
-  <string name="morphe_download_all_started">%s 개의 항목을 다운로드하는 중</string>
+  <string name="morphe_download_all_started">%s 개의 항목을 다운로드 중</string>
   <string name="morphe_download_all_this_one">이 항목만</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">다운로드 위치</string>
   <string name="morphe_download_location_account_anonymous">익명 (로그아웃 또는 시크릿 모드)</string>
   <string name="morphe_download_location_account_current">%s (현재)</string>
@@ -621,4 +707,78 @@ Second \"item\" text"</string>
   <string name="morphe_share_post_content_preparing">공유 준비 중…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">변경 사항을 적용하려면 피드를 새로 고침하세요</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">예: 하단 바를 투명하게 만들기, 비디오 자동 재생 중지</string>
+  <string name="morphe_settings_assistant_offtopic_note">%s 앱을 커스터마이징하고 수정하는 설정만 찾을 수 있습니다. \"홍보 게시물 숨기기\" 또는 \"바 투명하게 만들기\"와 같은 내용을 시도해 보세요.</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">편집기를 엽니다. 버튼을 드래그하여 순서를 변경하고, \'제거\'를 탭하여 숨기거나, \'추가\'를 사용하여 검색, 채팅, 만들기 또는 받은 편지함을 다시 가져오거나 커뮤니티 바로가기를 추가하세요. 저장 후 Reddit을 재시작하세요.</string>
+  <string name="morphe_finer_text_size_ai_hint">85%에서 200%까지 더 세밀한 단계로 Reddit의 텍스트 크기 슬라이더를 엽니다.</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">다크 모드</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">설정 &gt; 다크 모드 &gt; 다크 모드</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Reddit을 라이트 모드와 다크 모드 간에 전환합니다.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">자동 다크 모드</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">설정 &gt; 다크 모드 &gt; 자동 다크 모드</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">휴대전화의 다크 모드 설정을 따르거나 일출 및 일몰 시간에 맞춰 전환합니다.</string>
+  <string name="morphe_reddit_builtin_themes_title">밝은 테마 및 어두운 테마</string>
+  <string name="morphe_reddit_builtin_themes_path">설정 &gt; 다크 모드 &gt; 밝은 테마 / 어두운 테마</string>
+  <string name="morphe_reddit_builtin_themes_does">야간 또는 미드나잇(AMOLED)과 같은 Reddit의 색상 테마를 선택합니다.</string>
+  <string name="morphe_reddit_builtin_default_view_title">기본 보기</string>
+  <string name="morphe_reddit_builtin_default_view_path">설정 &gt; 보기 옵션 &gt; 기본 보기</string>
+  <string name="morphe_reddit_builtin_default_view_does">피드를 큰 카드 또는 콤팩트한 행으로 표시합니다.</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">썸네일</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">설정 &gt; 보기 옵션 &gt; 썸네일</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">게시물 썸네일을 항상 표시, 표시 안 함 또는 커뮤니티 설정을 따릅니다.</string>
+  <string name="morphe_reddit_builtin_show_mature_title">성인용 콘텐츠 표시</string>
+  <string name="morphe_reddit_builtin_show_mature_path">설정 &gt; 보기 옵션 &gt; 성인용 콘텐츠 표시</string>
+  <string name="morphe_reddit_builtin_show_mature_does">성인용(NSFW) 게시물을 표시하거나 숨깁니다. 18세 이상임을 확인해야 합니다.</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">성인용 미디어 흐리게 처리</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">설정 &gt; 보기 옵션 &gt; 탭하여 보기 전까지 성인용 미디어 흐리게 처리</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">성인용 이미지와 동영상을 탭하기 전까지 흐리게 처리합니다.</string>
+  <string name="morphe_reddit_builtin_low_data_title">데이터 절약 모드</string>
+  <string name="morphe_reddit_builtin_low_data_path">설정 &gt; 데이터 사용량 &gt; 데이터 절약 모드</string>
+  <string name="morphe_reddit_builtin_low_data_does">동영상, 이미지 및 애니메이션에 사용되는 데이터 양을 줄입니다.</string>
+  <string name="morphe_reddit_builtin_text_size_title">텍스트 크기 조절</string>
+  <string name="morphe_reddit_builtin_text_size_path">설정 &gt; 접근성 &gt; 텍스트 크기 조절</string>
+  <string name="morphe_reddit_builtin_text_size_does">Reddit의 텍스트 크기를 더 크게 또는 더 작게 설정합니다.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">동영상 미리보기 자동 재생</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">설정 &gt; 접근성 &gt; 미디어 및 애니메이션 &gt; 동영상 미리보기 자동 재생</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">동영상을 항상, Wi-Fi에서만 또는 사용하지 않도록 자동으로 재생합니다.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">애니메이션 이미지 자동 재생</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">설정 &gt; 접근성 &gt; 미디어 및 애니메이션 &gt; 애니메이션 이미지 자동 재생</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">GIF를 자동으로 재생합니다.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">동작 줄이기</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">설정 &gt; 접근성 &gt; 미디어 및 애니메이션 &gt; 동작 줄이기</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">필수적이지 않은 애니메이션과 화면 전환을 줄입니다.</string>
+  <string name="morphe_reddit_builtin_language_title">언어 및 번역</string>
+  <string name="morphe_reddit_builtin_language_path">설정 &gt; 언어 설정 &gt; 언어 및 번역</string>
+  <string name="morphe_reddit_builtin_language_does">앱 언어, 읽기 언어 및 번역 설정을 지정합니다.</string>
+  <string name="morphe_reddit_builtin_open_links_title">링크 열기</string>
+  <string name="morphe_reddit_builtin_open_links_path">설정 &gt; 고급 &gt; 링크 열기</string>
+  <string name="morphe_reddit_builtin_open_links_does">웹 링크를 Reddit 내부 또는 기본 브라우저에서 엽니다.</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">기본 댓글 정렬</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">설정 &gt; 고급 &gt; 기본 댓글 정렬</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">기본적으로 추천순, 최신순, 오래된순 등으로 댓글을 정렬합니다.</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">댓글 점프 버튼</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">설정 &gt; 고급 &gt; 댓글 이동 버튼</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">다음 최상위 댓글로 이동하는 버튼을 표시합니다.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">댓글 키워드 강조 표시</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">설정 &gt; 고급 &gt; 댓글 키워드 강조 표시</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">댓글에서 탭하여 검색할 수 있는 키워드를 강조 표시합니다.</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">저장된 이미지 출처 표기</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">설정 &gt; 고급 &gt; 저장된 이미지 출처 표기</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">저장하거나 공유하는 이미지에 Reddit 출처를 추가합니다.</string>
+  <string name="morphe_reddit_builtin_notifications_title">알림</string>
+  <string name="morphe_reddit_builtin_notifications_path">설정 &gt; 계정 설정 &gt; 알림 관리</string>
+  <string name="morphe_reddit_builtin_notifications_does">어떤 메시지와 활동에 대해 푸시 또는 받은 편지함 알림을 받을지 선택합니다.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">채팅 권한</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">설정 &gt; 계정 설정 &gt; 채팅 권한</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">채팅 및 채팅 요청을 보낼 수 있는 사용자를 제어합니다.</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">뮤트된 커뮤니티</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">설정 &gt; 계정 설정 &gt; 뮤트된 커뮤니티 관리</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">피드에 표시되지 않도록 뮤트한 커뮤니티 목록을 표시합니다.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">차단된 계정</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">설정 &gt; 계정 설정 &gt; 차단된 계정 관리</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">차단한 계정 목록을 확인하고 차단을 해제합니다.</string>
+  <string name="morphe_reddit_builtin_account_title">계정 설정</string>
+  <string name="morphe_reddit_builtin_account_path">설정 &gt; 계정 설정</string>
+  <string name="morphe_reddit_builtin_account_does">이메일, 비밀번호, 연결된 계정 및 위치 정보입니다.</string>
 </resources>

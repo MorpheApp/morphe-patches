@@ -17,10 +17,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">ແອນິເມຊັນຕອນເລີ່ມຕົ້ນ</string>
+  <string name="morphe_splash_screen_style_ai_hint">ໂລໂກ້ເຄື່ອນໄຫວທີ່ສະແດງໃນຂະນະທີ່ແອັບເປີດຂຶ້ນໃນຕອນເລີ່ມຕົ້ນ</string>
   <string name="morphe_splash_screen_style_entry_1">ປິດການໃຊ້ງານ</string>
   <string name="morphe_splash_screen_style_entry_2">ສີ</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe ແບບມີສີ</string>
@@ -30,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">ເລີ່ມແອັບໃໝ່ເພື່ອຕັ້ງຄ່າໃຫ້ສຳເລັດ</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">ຊື່ແອັບ</string>
+  <string name="morphe_custom_branding_name_ai_hint">ຊື່ທີ່ສະແດງຢູ່ກ້ອງໄອຄອນຂອງແອັບໃນໜ້າ Launcher</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">ພື້ນຫຼັງຂອງຮູບແບບມືດ</string>
   <string name="morphe_theme_color_dark_entry_2">ສີດຳລ້ວນ</string>
@@ -55,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">ຄ່າເລີ່ມຕົ້ນ</string>
   <string name="morphe_download_mode_entry_in_app">ດາວໂຫຼດໃນແອັບ</string>
   <string name="morphe_download_mode_entry_external">ຕົວດາວໂຫຼດພາຍນອກ</string>
+  <string name="morphe_download_mode_entry_export">ສົ່ງອອກໄປຍັງເອກະສານ</string>
+  <string name="morphe_export_video_download_quality">ຄຸນນະພາບ</string>
+  <string name="morphe_export_video_download_format">ຮູບແບບ</string>
+  <string name="morphe_export_video_download_audio_language">ພາສາຂອງສຽງ</string>
+  <string name="morphe_export_video_download_audio_only">ສະເພາະສຽງເທົ່ານັ້ນ</string>
+  <string name="morphe_export_video_download_button">ດາວໂຫຼດ</string>
   <string name="morphe_external_downloader_name_title">ຊື່ແພັກເກັດຂອງຕົວດາວໂຫຼດ</string>
   <string name="morphe_external_downloader_name_summary">ຊື່ແພັກເກັດຂອງແອັບຕົວດາວໂຫຼດພາຍນອກທີ່ຕິດຕັ້ງໄວ້</string>
   <string name="morphe_external_downloader_other_item_hint">ປ້ອນຊື່ແພັກເກດ</string>
@@ -95,6 +107,7 @@ Second \"item\" text"</string>
 
 ເພື່ອປ່ຽນໄອຄອນໃນທຸກບ່ອນ, ໃຫ້ patch ອີກຄັ້ງ ແລະ ປ່ຽນຕົວເລືອກ patch 'ໄອຄອນແອັບ'"</string>
   <string name="morphe_custom_branding_notification_icon_title">ໄອຄອນການແຈ້ງເຕືອນ</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">ໄອຄອນຂະໜາດນ້ອຍໃນແຖບສະຖານະ ແລະ ການແຈ້ງເຕືອນ</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">ໃຫ້ຄືກັບໄອຄອນແອັບ</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">ຫຼິ້ນ Morphe</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -106,6 +119,7 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"ແກ້ໄຂບັນຫາການຫຼິ້ນສຳລັບຜູ້ໃຊ້ສ່ວນໃຫຍ່ ໂດຍການຮ້ອງຂໍສະຕຣີມວິດີໂອທີ່ເຂົ້າກັນໄດ້
 
 ຖ້າທ່ານເປັນຜູ້ໃຊ້ YouTube Premium, ການຕັ້ງຄ່ານີ້ອາດຈະບໍ່ຈຳເປັນ"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">ແກ້ໄຂວິດີໂອທີ່ບໍ່ສາມາດຫຼິ້ນໄດ້, ໂຫຼດຕະຫຼອດ ຫຼື ບັບເຟີລິງ, ຫຼື ສະແດງຂໍ້ຜິດພາດໃນການຫຼິ້ນ ຫຼື \'ເນື້ອຫາບໍ່ມີໃຫ້ໃຊ້ງານ\'</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">ບໍ່ສາມາດດຶງຂໍ້ມູນສະຕຣີມຂອງລູກຄ້າໄດ້</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">ຄລາຍເອັນເລີ່ມຕົ້ນບໍ່ເຮັດວຽກ</string>
@@ -172,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' ຮຽກຮ້ອງໃຫ້ມີການລົງຊື່ເຂົ້າໃຊ້ແຍກຕ່າງຫາກ. ແຕະບ່ອນນີ້ເພື່ອດຳເນີນການຕໍ່</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">ປັດຈຸບັນໄດ້ລົງຊື່ເຂົ້າໃຊ້ໃນ \'Android VR\' ແລ້ວ</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">ເພື່ອໃຊ້ຄຸນສົມບັດນີ້, ໃຫ້ປ່ຽນ \'ລູກຄ້າເລີ່ມຕົ້ນ\' ເປັນ \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">ເພື່ອໃຊ້ງານຄຸນສົມບັດນີ້, ໃຫ້ປ່ຽນ \'ລູກຄ້າເລີ່ມຕົ້ນ\' ເປັນ \'Android VR\'</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"ຄວບຄຸມໂດຍ MicroG-RE
+
+ເພື່ອໃຊ້ຂັ້ນຕອນການລົງຊື່ເຂົ້າໃຊ້ແບບເກົ່າ, ໃຫ້ປິດການໃຊ້ງານ 'ລົງຊື່ເຂົ້າໃຊ້ໃນແອັບ Google'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">ລົງຊື່ເຂົ້າໃຊ້ໃນ \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"ການລົງຊື່ເຂົ້າໃຊ້ໃນ 'Android VR' ສາມາດແກ້ໄຂບັນຫາການຫຼິ້ນສຳລັບບາງຜູ້ໃຊ້
 
@@ -233,6 +251,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_notification_media_seekbar_title">ປິດການໃຊ້ງານ seekbar</string>
   <string name="morphe_disable_notification_media_seekbar_summary">ປ້ອງກັນການລາກ seekbar ຢູ່ໜ້າຈໍລັອກ ແລະ ແຜງການແຈ້ງເຕືອນ</string>
   <string name="morphe_seek_notification_media_prev_next_title">ຊອກຫາດ້ວຍປຸ່ມ ກ່ອນໜ້ານີ້ &amp; ຖັດໄປ</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">ເຮັດໃຫ້ປຸ່ມໃນການແຈ້ງເຕືອນ ແລະ ໜ້າຈໍລັອກ ຂ້າມໄປຂ້າງໜ້າ ແລະ ຍ້ອນກັບຫຼັງ ແທນທີ່ຈະປ່ຽນແທຣັກ</string>
   <string name="morphe_seek_notification_media_prev_next_summary">ປ່ຽນການຄວບຄຸມສຳລັບການແຈ້ງເຕືອນສື່, ໜ້າຈໍລັອກ, ແລະ ຫູຟັງ ເພື່ອຊອກຫາແທນການປ່ຽນວິດີໂອ</string>
   <string name="morphe_seek_notification_media_rewind_length_title">ຄວາມຍາວໃນການຍ້ອນກັບ</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">ຈຳນວນວິນາທີທີ່ຈະຍ້ອນກັບດ້ວຍປຸ່ມ ກ່ອນໜ້ານີ້</string>
@@ -255,6 +274,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_force_original_audio_summary">ຫຼິ້ນແທຣັກສຽງດັ້ງເດີມຂອງວິດີໂອສະເໝີ ແທນທີ່ເວີຊັນພາກສຽງ</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">ຂ້າມຄວາມງຽບ</string>
+  <string name="morphe_skip_silence_ai_hint">ຂ້າມສ່ວນທີ່ງຽບທີ່ບໍ່ມີສຽງ</string>
   <string name="morphe_skip_silence_summary">ຂ້າມຊ່ວງເວລາທີ່ງຽບໃນສຽງຂອງວິດີໂອໂດຍອັດຕະໂນມັດ</string>
   <string name="morphe_skip_silence_minimum_pause_title">ຄວາມຍາວຂອງການຢຸດທີ່ຕ່ຳສຸດ</string>
   <string name="morphe_skip_silence_minimum_pause_summary">ມີພຽງແຕ່ການຢຸດພັກທີ່ຍາວຢ່າງໜ້ອຍເທົ່ານີ້ເທົ່ານັ້ນທີ່ຈະຖືກເຮັດໃຫ້ສັ້ນລົງ. ຈະມີຜົນເມື່ອວິດີໂອຖັດໄປເລີ່ມເຮັດວຽກ</string>
@@ -274,7 +294,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"ວິດີໂອຈະຖືກສະແດງໂດຍບໍ່ມີເອັບເຟັກ ຈົນກວ່າໂຄ້ດຈະຖືກແກ້ໄຂ. ສົ່ງຂໍ້ຜິດພາດນີ້ໃຫ້ກັບ AI ທີ່ຂຽນໂຄ້ດ:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"ລະຫັດສິ້ນສຸດພາຍໃນຟັງຊັນ ຫຼື ຄຳອະທິບາຍ, ສະນັ້ນມັນອາດຈະຖືກຕັດອອກໃນຂະນະທີ່ຄັດລອກ ຫຼື ວາງ. ຂໍ້ຄວາມທີ່ວາງອາດຈະຖືກຕັດອອກທີ່ %d ຕົວອັກສອນ.
+  <string name="morphe_video_effects_custom_cut_off_message">"ລະຫັດສິ້ນສຸດພາຍໃນຟັງຊັນ ຫຼື ຄຳອະທິບາຍ, ດັ່ງນັ້ນມັນອາດຈະຖືກຕັດອອກໃນຂະນະທີ່ຄັດລອກ ຫຼື ວາງ. ຂໍ້ຄວາມທີ່ວາງອາດຖືກຕັດອອກທີ່ %s ຕົວອັກສອນ.
 
 ຂໍໃຫ້ AI ຂຽນລະຫັດໃຫ້ສັ້ນລົງ, ຫຼື ວາງລະຫັດເປັນສ່ວນໆ."</string>
   <string name="morphe_video_effects_custom_copy_error">ຂໍ້ຜິດພາດໃນການຄັດລອກ</string>
@@ -312,6 +332,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_replace_links_with_shortener_summary">ບັງຄັບໃຫ້ວິດີໂອໃຊ້ຮູບແບບ URL \'youtu.be\' ທີ່ສັ້ນລົງ</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">ຈື່ຄຸນນະພາບວິດີໂອ</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">ຮັກສາຄວາມລະອຽດທີ່ທ່ານເລືອກ ແທນທີ່ຈະໃຫ້ແອັບປ່ຽນມັນ</string>
   <string name="morphe_remember_video_quality_last_selected_summary">ນຳໃຊ້ການເລືອກຄຸນນະພາບດ້ວຍຕົນເອງຂອງທ່ານໃຫ້ກັບທຸກວິດີໂອໃນອະນາຄົດ</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">ການແຈ້ງເຕືອນການປ່ຽນແປງຄຸນນະພາບ</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">ສະແດງການແຈ້ງເຕືອນເມື່ອມີການບັນທຶກຄຸນນະພາບເລີ່ມຕົ້ນໃໝ່</string>
@@ -366,6 +387,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">ເປີດ</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">ປອມແປງເວີຊັນຂອງແອັບ</string>
+  <string name="morphe_spoof_app_version_ai_hint">ນຳເອົາຮູບລັກສະນະ ແລະ ເຄົ້າໂຄງແບບເກົ່າຂອງແອັບກັບຄືນມາ</string>
   <string name="morphe_spoof_app_version_summary">ຫຼອກເຊີເວີໃຫ້ຄິດວ່າທ່ານກຳລັງໃຊ້ແອັບເວີຊັນເກົ່າ ເພື່ອຟື້ນຟູຄຸນສົມບັດ UI ແບບເກົ່າ</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"ເວີຊັນຂອງແອັບຈະຖືກປອມແປງເປັນເວີຊັນທີ່ເກົ່າກວ່າ.
 
@@ -452,8 +474,6 @@ ID ຂອງວິດີໂອທີ່ທ່ານເບິ່ງຈະຖື�
   <string name="morphe_navigation_screen_title">ການນຳທາງ</string>
   <string name="morphe_privacy_screen_title">ຄວາມເປັນສ່ວນຕົວ &amp; ລິ້ງ</string>
   <string name="morphe_morphe_settings_screen_title">ການຕັ້ງຄ່າ &amp; ການສຳຮອງຂໍ້ມູນ</string>
-  <string name="morphe_settings_search_bar_title">ສະແດງແຖບຄົ້ນຫາໃນການຕັ້ງຄ່າ</string>
-  <string name="morphe_settings_search_bar_summary">ໜ້າການຕັ້ງຄ່າຈະສະແດງແຖບຄົ້ນຫາພ້ອມກັບປຸ່ມ ພາສາ ແລະ ກ່ຽວກັບ, ແທນທີ່ຈະເປັນຊື່ການຕັ້ງຄ່າ ແລະ ປຸ່ມຄົ້ນຫາ</string>
   <string name="morphe_video_quality_category_title">ຄຸນນະພາບ</string>
   <string name="morphe_video_audio_category_title">ສຽງ</string>
   <string name="morphe_video_picture_category_title">ຮູບພາບ</string>
@@ -476,6 +496,7 @@ ID ຂອງວິດີໂອທີ່ທ່ານເບິ່ງຈະຖື�
   <string name="morphe_change_start_page_entry_search">ຄົ້ນຫາ</string>
   <string name="morphe_change_start_page_entry_subscriptions">ການຕິດຕາມ</string>
   <string name="morphe_change_start_page_title">ໜ້າເລີ່ມຕົ້ນ</string>
+  <string name="morphe_change_start_page_ai_hint">ແທັບ ຫຼື ໜ້າໃດທີ່ແອັບຈະເປີດຂຶ້ນມາ, ເຊັ່ນ: ການສະໝັກຮັບຂໍ້ມູນ, ສຳຫຼວດ ຫຼື ຫໍສະໝຸດ</string>
   <string name="morphe_action_buttons_screen_title">ປຸ່ມການເຮັດວຽກ</string>
   <string name="morphe_flyout_menu_screen_title">ເມນູ Flyout</string>
   <string name="morphe_miniplayer_screen_title">ເຄື່ອງຫຼິ້ນຂະໜາດນ້ອຍ</string>
@@ -488,6 +509,7 @@ ID ຂອງວິດີໂອທີ່ທ່ານເບິ່ງຈະຖື�
   <string name="morphe_download_force_4k_title">ບັງຄັບໃຫ້ມີການດາວໂຫຼດ 4K</string>
   <string name="morphe_glass_opacity_title">ຄວາມໂປ່ງໃສຂອງແກ້ວ</string>
   <string name="morphe_header_logo_title">ໂລໂກ້ສ່ວນຫົວ</string>
+  <string name="morphe_header_logo_ai_hint">ໂລໂກ້ທີ່ຢູ່ມຸມຊ້າຍເທິງຂອງໜ້າຈໍຫຼັກ</string>
   <string name="morphe_hide_action_bar_title">ເຊື່ອງແຖບການເຮັດວຽກ</string>
   <string name="morphe_hide_cast_button_title">ເຊື່ອງປຸ່ມ Cast</string>
   <string name="morphe_hide_comments_button_title">ເຊື່ອງປຸ່ມຄຳຄິດເຫັນ</string>
@@ -534,4 +556,25 @@ ID ຂອງວິດີໂອທີ່ທ່ານເບິ່ງຈະຖື�
   <string name="morphe_videos">ວິດີໂອ</string>
   <string name="morphe_vote_downvote">ລົງຄະແນນບໍ່ມັກ</string>
   <string name="morphe_vote_upvote">ລົງຄະແນນມັກ</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">ເປີດໃຊ້ Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_account_title">ບັນຊີ Discord</string>
+  <string name="morphe_discord_rpc_account_login_failed">ບໍ່ສາມາດເຂົ້າສູ່ລະບົບ Discord ໄດ້: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">ບໍ່ສາມາດເຂົ້າສູ່ລະບົບ Discord ໄດ້, ບໍ່ມີເວັບບຣາວເຊີຕິດຕັ້ງໄວ້</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">ບໍ່ຈຳເປັນ, ແອັບ Discord ໃນອຸປະກອນນີ້ສະແດງກິດຈະກຳຂອງທ່ານຢູ່ແລ້ວ. ແຕະເພື່ອເຂົ້າສູ່ລະບົບຢູ່ດີ</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">ເຂົ້າສູ່ລະບົບໃນນາມ %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">ຍັງບໍ່ໄດ້ເຂົ້າສູ່ລະບົບ. ແຕະເພື່ອເຂົ້າສູ່ລະບົບ</string>
+  <string name="morphe_discord_rpc_account_log_out">ອອກຈາກລະບົບ</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">ອອກຈາກລະບົບແລ້ວ</string>
+  <string name="morphe_discord_rpc_activity_name_title">ຊື່ກິດຈະກຳ</string>
+  <string name="morphe_discord_rpc_button_label_title">ປ້າຍຊື່ປຸ່ມ</string>
+  <string name="morphe_discord_rpc_details_template_title">ແຖວທຳອິດ</string>
+  <string name="morphe_discord_rpc_display_category_title">ການສະແດງຜົນ</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">ເຊື່ອງເມື່ອຢຸດຊົ່ວຄາວ</string>
+  <string name="morphe_discord_rpc_show_buttons_title">ສະແດງປຸ່ມ</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">ສະແດງປະທັບເວລາ</string>
+  <string name="morphe_discord_rpc_state_template_title">ແຖວທີສອງ</string>
+  <string name="morphe_discord_rpc_templates_category_title">ຂໍ້ຄວາມ</string>
 </resources>

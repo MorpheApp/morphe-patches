@@ -44,7 +44,7 @@ public final class ChannelWhitelistDialog {
 
             SheetBottomDialog.DraggableLinearLayout mainLayout =
                     SheetBottomDialog.createMainLayout(context, null);
-            mainLayout.setPadding(Dim.dp16, 0, Dim.dp16, Dim.dp16);
+            SheetBottomDialog.setContentPadding(mainLayout);
 
             TextView titleView = createLabel(context, type.getTitle(), 18, 1f, Dim.dp8, Dim.dp16);
             titleView.setTypeface(Typeface.DEFAULT_BOLD);
@@ -58,7 +58,7 @@ public final class ChannelWhitelistDialog {
             buildContent(context, type, dynamicContainer);
 
             SheetBottomDialog.SlideDialog dialog =
-                    SheetBottomDialog.createSlideDialog(context, mainLayout, 300);
+                    SheetBottomDialog.createSlideDialog(context, mainLayout);
             dialog.show();
         } catch (Exception ex) {
             Logger.printException(() -> "show failure", ex);

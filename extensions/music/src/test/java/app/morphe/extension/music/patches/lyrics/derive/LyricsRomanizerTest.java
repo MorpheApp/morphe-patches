@@ -40,7 +40,7 @@ public class LyricsRomanizerTest {
         return new LyricsLine(startMs, endMs, text, List.of());
     }
 
-    // ── isPurelyLatinScript ──
+    // -- isPurelyLatinScript --
 
     @Test
     public void nullAndEmptyArePurelyLatin() {
@@ -65,7 +65,7 @@ public class LyricsRomanizerTest {
         assertFalse(LyricsRomanizer.isPurelyLatinScript("Hello 世界"));
     }
 
-    // ── wordReading ──
+    // -- wordReading --
 
     @Test
     public void latinRomajiIsReturned() {
@@ -109,7 +109,7 @@ public class LyricsRomanizerTest {
         assertEquals("", LyricsRomanizer.wordReading(word, false));
     }
 
-    // ── getEmbeddedRomanization ──
+    // -- getEmbeddedRomanization --
 
     @Test
     public void legacyRomanizationReturnsLines() {
@@ -163,7 +163,7 @@ public class LyricsRomanizerTest {
         assertNull(LyricsRomanizer.getEmbeddedRomanization(lyrics));
     }
 
-    // ── isProviderRomajiDegraded ──
+    // -- isProviderRomajiDegraded --
 
     @Test
     public void validReadingIsNotDegraded() {
@@ -238,6 +238,49 @@ public class LyricsRomanizerTest {
         List<LyricsLine> original = List.of(wordlessLine(0, 1000, "恐ろしい人"));
         List<LyricsLine> embedded = List.of(wordlessLine(0, 1000, "恐 osoroshiihito"));
         assertTrue(LyricsRomanizer.isProviderRomajiDegraded(embedded, original, true, true));
+    }
+
+    @Test
+    public void backgroundChineseDoesNotInheritJapaneseSungReading() {
+        Settings.LYRICS_ROMANIZE_LANGUAGE.save("ja");
+        LyricsLine sung = new LyricsLine(0, 1000, "愛してる", List.of(), null, false, false, null);
+        LyricsLine background = new LyricsLine(1000, 2000, "為你彈奏", List.of(),
+                null, false, true, null);
+        Map<String, List<LyricsLine>> readings = new HashMap<>();
+        readings.put("ja", List.of(
+                new LyricsLine(LyricsLine.NO_TIME, "aishiteru"),
+                new LyricsLine(LyricsLine.NO_TIME, "aishiteru")));
+        Lyrics lyrics = new Lyrics(List.of(sung, background), "TestProvider", true,
+                null, null, readings, null, null, null, null);
+
+        List<LyricsLine> result = LyricsRomanizer.getEmbeddedRomanization(lyrics);
+
+        assertNotNull(result);
+        assertEquals("aishiteru", result.get(0).text());
+        assertEquals("", result.get(1).text());
+    }
+
+    @Test
+    public void backgroundChineseUsesOwnBackgroundReadingWhenMainLanguageDiffers() {
+        Settings.LYRICS_ROMANIZE_LANGUAGE.save("ja");
+        LyricsLine sung = new LyricsLine(0, 1000, "愛してる", List.of(), null, false, false, null);
+        LyricsLine background = new LyricsLine(1000, 2000, "為你彈奏", List.of(),
+                null, false, true, null);
+        Map<String, List<LyricsLine>> readings = new HashMap<>();
+        readings.put("ja", List.of(
+                new LyricsLine(LyricsLine.NO_TIME, "aishiteru"),
+                new LyricsLine(LyricsLine.NO_TIME, "aishiteru")));
+        readings.put("bg:zh", List.of(
+                new LyricsLine(LyricsLine.NO_TIME, ""),
+                new LyricsLine(LyricsLine.NO_TIME, "wei ni tan zou")));
+        Lyrics lyrics = new Lyrics(List.of(sung, background), "TestProvider", true,
+                null, null, readings, null, null, null, null);
+
+        List<LyricsLine> result = LyricsRomanizer.getEmbeddedRomanization(lyrics);
+
+        assertNotNull(result);
+        assertEquals("aishiteru", result.get(0).text());
+        assertEquals("wei ni tan zou", result.get(1).text());
     }
 
     @Test

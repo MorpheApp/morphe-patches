@@ -41,31 +41,40 @@ public final class KeepMediaViewerInSubredditPatch {
     /**
      * Injection point.
      * Requests posts from the subreddit endpoint when the opened post has a subreddit.
+     *
+     * @param listingType Listing type the app requests the posts with.
      */
     @Nullable
-    public static ListingType getListingType(MediaContext context) {
-        ListingType listingType = context.getListingType();
+    public static ListingType getListingType(@Nullable MediaContext context, @Nullable ListingType listingType) {
         if (!Settings.KEEP_MEDIA_VIEWER_IN_SUBREDDIT.get()) {
             return listingType;
         }
 
         try {
-            String id = null;
-            // On a user profile, keep swiping through the posts of the user.
-            if (listingType != null && listingType != ListingType.USER_SUBMITTED
-                    && listingType != ListingType.SUBMITTED_POSTS) {
-                List<String> seedSubredditIds = context.getSeedSubredditIds();
-                if (seedSubredditIds != null && seedSubredditIds.size() == 1) {
-                    id = seedSubredditIds.get(0);
-                }
-            }
-
+            final String id = context == null ? null : getSeedSubredditId(context, listingType);
             subredditId = id;
             return id == null ? listingType : ListingType.SUBREDDIT;
         } catch (Exception ex) {
             Logger.printException(() -> "getListingType failure", ex);
             return listingType;
         }
+    }
+
+    /**
+     * @return Subreddit id of the post opened in the media viewer, or null if posts are not filtered.
+     */
+    @Nullable
+    private static String getSeedSubredditId(MediaContext context, @Nullable ListingType listingType) {
+        // On a user profile, keep swiping through the posts of the user.
+        // The listing type is null after the media viewer loads the seed post of a crosspost.
+        if (listingType == ListingType.USER_SUBMITTED || listingType == ListingType.SUBMITTED_POSTS) {
+            return null;
+        }
+
+        List<String> seedSubredditIds = context.getSeedSubredditIds();
+        return seedSubredditIds != null && seedSubredditIds.size() == 1
+                ? seedSubredditIds.get(0)
+                : null;
     }
 
     /**

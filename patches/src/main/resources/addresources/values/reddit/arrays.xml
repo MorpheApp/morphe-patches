@@ -197,6 +197,7 @@
         <item>@string/morphe_glass_navigation_bar_preset_entry_material</item>
         <item>@string/morphe_glass_navigation_bar_preset_entry_one_ui</item>
         <item>@string/morphe_glass_navigation_bar_preset_entry_color_os</item>
+        <item>@string/morphe_glass_navigation_bar_preset_entry_harmony_os</item>
     </string-array>
     <string-array name="morphe_glass_navigation_bar_preset_entry_values" translatable="false">
         <item>CUSTOM</item>
@@ -205,6 +206,7 @@
         <item>MATERIAL</item>
         <item>ONE_UI</item>
         <item>COLOR_OS</item>
+        <item>HARMONY_OS</item>
     </string-array>
     <string-array name="morphe_glass_navigation_bar_color_entries">
         <item>@string/morphe_glass_navigation_bar_color_entry_auto</item>
@@ -215,6 +217,14 @@
         <item>AUTO</item>
         <item>LIGHT</item>
         <item>DARK</item>
+    </string-array>
+    <string-array name="morphe_glass_navigation_bar_search_side_entries">
+        <item>@string/morphe_glass_navigation_bar_search_side_entry_right</item>
+        <item>@string/morphe_glass_navigation_bar_search_side_entry_left</item>
+    </string-array>
+    <string-array name="morphe_glass_navigation_bar_search_side_entry_values" translatable="false">
+        <item>END</item>
+        <item>START</item>
     </string-array>
     <string-array name="morphe_glass_navigation_bar_style_entries">
         <item>@string/morphe_glass_navigation_bar_style_entry_tinted</item>

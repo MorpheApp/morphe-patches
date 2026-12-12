@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -49,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Жасыру</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Лентаны автоматты жүрізуі</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Ленталарда лентаны баяу жүргізетін ойнату түймесі көрсетіледі. Лентаны түрткенде жүрізу тоқтайды</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Лентада лентаны баяу жылжытатын ойнату түймесі көрсетіледі. \"Навигация түймелерін жасыру\" қосылғанда, телефондарда бұл түйме навигациялық жолақта көрсетіледі. Лентаны түрткенде жылжу тоқтайды</string>
   <string name="morphe_feed_auto_scroll_summary_off">Ленталарда ойнату түймесі көрсетілмейді</string>
   <string name="morphe_feed_auto_scroll_speed_title">Автоматты жүрізу жылдамдығы</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Баяу</string>
@@ -57,13 +61,38 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Жылдам</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Өте жылдам</string>
   <string name="morphe_feed_auto_scroll_start">Автоматты айналдыруды бастау</string>
-  <string name="morphe_feed_auto_scroll_stop">Автоматты айналдыруды тоқтату</string>
+  <string name="morphe_feed_auto_scroll_pause">Автожылжуды тоқтату</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Лентаны snap-скроллинг</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Әрбір жылдам сырғыту келесі немесе алдыңғы жазбаның жоғарғы жағына ауысады. Баяу сырғыту әдеттегідей жұмыс істейді</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Жылдам сырғыту лентаны еркін айналдырады</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Дөңгелектетілген жазба карточкалары</string>
+  <string name="morphe_feed_cards_summary_on">Лента жазбалары айналасында бос орын бар дөңгелектетілген карточкалар ретінде көрсетіледі</string>
+  <string name="morphe_feed_cards_summary_off">Лента жазбалары бөлуші сызықтары бар жазық тізім ретінде көрсетіледі</string>
+  <string name="morphe_feed_cards_ai_hint">Лента жазбаларын бөлуші сызықтары бар жазық тізімнің орнына жеке дөңгелектетілген карточкаларға айналдырыңыз</string>
+  <string name="morphe_feed_cards_corner_title">Бұрыштардың дөңгелектігі</string>
+  <string name="morphe_feed_cards_corner_summary">Карточка бұрыштарының қаншалықты дөңгелек екендігі. 0 мәні төртбұрышты карточкаларды береді</string>
+  <string name="morphe_feed_cards_spacing_title">Карточкалар арасындағы қашықтық</string>
+  <string name="morphe_feed_cards_spacing_summary">Әр карточканың айналасындағы бос орын</string>
+  <string name="morphe_feed_cards_stacked_title">Жиналған карточкалар</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Басты беттегі ленталарда келесі жазбалар төменгі панельдің үстінде жұмсақ көлеңкелері бар карточкалар жинағы ретінде жиналады</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Келесі жазбалар әдеттегі тізім ретінде жылжиды</string>
+  <string name="morphe_feed_cards_stack_count_title">Жинақтағы карточкалар саны</string>
+  <string name="morphe_feed_cards_stack_count_summary">Төменгі панельдің үстінде қанша келесі жазба жиналатыны</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Жинақты күңгіртету</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Жинақтағы карточкалардың фонға қаншалықты сіңіп кететіні. 0 мәні оны өшіреді</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Стек бұлыңғыртылығы</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Стектегі карталардың қаншалықты бұлыңғырт болатыны. 0 мәні оны өшіреді</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Жоғары сапалы аватарлар</string>
   <string name="morphe_high_quality_avatars_summary">Пайдаланушы аватарларын толық разрешениеде көрсетеді</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">Шығу үшін артқа қайту кезінде жаңартуды өшіру</string>
   <string name="morphe_disable_refresh_on_back_summary">Басты лентада артқа қайту кезінде жоғары жылжыту және қайта жүктеу тоқтатылады. Қосымшадан шығу үшін артқа қайту түймесін екі рет басыңыз</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Шығу нұсқауын жасыру</string>
+  <string name="morphe_hide_exit_hint_summary">Басты лентада \"шығу үшін қайта сырғытыңыз\" нұсқауы енді көрсетілмейді. Қолданбадан шығу үшін \"Артқа\" түймесін екі рет басыңыз</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Скроллинг кезінде панельді көрінетін күйде сақтау</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Скроллинг кезінде төменгі навигациялық панельді көрінетін күйде сақтайды</string>
@@ -74,6 +103,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Жоғары контрастты батырмалар</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Навигациялық жолақтың таңдалмаған батырмаларын және жоғарғы қойындыларды сұр түстің орнына, жарық режимде қара, ал қараңғы режимде ақ түспен көрсетеді</string>
+  <!-- layout.bottombar.navigationLabelSizePatch -->
+  <string name="morphe_navigation_label_size_title">Белгі өлшемі</string>
+  <string name="morphe_navigation_label_size_summary">Навигациялық панельдегі батырма атауларының мәтін өлшемі. Сыймайтын атаулар \"…\" белгісімен аяқталады</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
   <string name="morphe_collapse_all_comments_title">Барлық пікірлерді жинау түймесі</string>
   <string name="morphe_collapse_all_comments_summary">Жазбаның пікірлері санының жанында барлық пікірлерді жинайтын немесе жаятын түймені көрсетеді</string>
@@ -83,6 +115,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Жауаптар (негізгі пікірлер ашық қалады)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Жауаптарға жауаптар (тікелей жауаптар ашық қалады)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Пікірлердегі пайдаланушы аватарларын жасыру</string>
+  <string name="morphe_hide_comment_avatars_summary">Пікір авторларының есімдерінің жанындағы аватарларды жасырады</string>
   <string name="morphe_hide_comment_community_badges_title">Пікірлердегі қоғамдық белгілерді жасыру</string>
   <string name="morphe_hide_comment_community_badges_summary">Пікір авторларының есімдерінің жанындағы қоғамдық жетістік белгісін жасырады</string>
   <string name="morphe_hide_comment_user_flairs_title">Пікірлердегі пайдаланушы белгілерін жасыру</string>
@@ -128,6 +162,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">Жазбаны, кескінді немесе бейнені жапқаннан кейін, ашылған жазбаны жоғарыға жылжытудың орнына, лентаны сол позициясында сақтайды</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Флейр сүзгілері</string>
+  <string name="morphe_flair_filters_ai_hint">Subreddit-тегіндегі белгілі бір тақырып тагтері бар жазбаларды бұғаттаңыз немесе дыбысын өшіріңіз</string>
   <string name="morphe_flair_filters_summary">Қауымдастық флейрі бар лента жазбаларын жасыру. Сәйкестік регистрге тәуелсіз</string>
   <string name="morphe_flair_filters_hint">қауымдастық::белгілегіш</string>
   <string name="morphe_flair_filters_empty">Флейр сүзгілері жоқ</string>
@@ -144,6 +179,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Лента медиафайлдарының толық ені</string>
   <string name="morphe_full_width_feed_media_summary">Лентада және жазба мәліметтерінде суреттер мен видеоларды бүйірлік жиексіз және дөңгеленген бұрыштарсыз, толық енімен көрсетеді</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Жігілген бет тақырыптары</string>
+  <string name="morphe_collapsed_page_headers_summary">Қауымдастықтар, жеке ленталар және профильдер тақырып жоғарғы жолаққа жігілген күйінде ашылады. Оны көрсету үшін жоғары жылжытыңыз</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Қосулы</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">Өшірулі</string>
@@ -159,6 +197,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Автоматты</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Ашық</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Қою</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Дәнділік</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Шыны бетіндегі күңгірт акрил сияқты ұсақ дәндер. Сондай-ақ күшті бұлдырату кезіндегі түстердің жолақтарын жасырады</string>
   <string name="morphe_glass_navigation_bar_height_title">Биіктігі</string>
   <string name="morphe_glass_navigation_bar_height_summary">Телефондардағы панельдің биіктігі</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Белгіше жанындағы жазу</string>
@@ -178,6 +218,16 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_harmony_os">HarmonyOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_my_preset">Менің алдын ала орнатылған баптауым</string>
+  <string name="morphe_glass_navigation_bar_preset_save">Менің алдын ала орнатылған баптауым ретінде сақтау</string>
+  <string name="morphe_glass_navigation_bar_preset_remove">Менің алдын ала орнатылған баптауымды жою</string>
+  <string name="morphe_glass_navigation_bar_preset_saved">Менің алдын ала орнатылған баптауым ретінде сақталды</string>
+  <string name="morphe_glass_navigation_bar_preset_removed">Менің алдын ала орнатылған баптауым жойылды</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Оқылымдылығы</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Белгішелер мен жазулар анық көрінуі үшін, ашық күңгірт шыны артындағы бетті жарықтандырады, ал қараңғы шыны артындағы бетті күңгірт етеді</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Сыну</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Матты шыны жиектерінің артындағы бетті линза сияқты бүгейді</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Дөңгелек шеттер</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Шеттері толық дөңгелек</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Шеттері дөңгеленген</string>
@@ -185,9 +235,17 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Іздеу — навигациялық жолақтың жанындағы немесе планшеттердегі бүйірлік панельдің астындағы дөңгелек батырма. Оны жолақтың ішіне қою үшін «Навигациялық жолақты өңдеу» бөлімінде «Іздеуді» қосыңыз</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Іздеу Басты беттің жоғарғы жағында орналасқан</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Іздеу</string>
+  <string name="morphe_glass_navigation_bar_search_side_title">Іздеу түймесінің орналасуы</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_right">Оң жақ</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_left">Сол жақ</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Жалтырақ</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Жарық шынының жиегіне түседі, бұрыштарда жарық әрі жоғарғы жағы бойымен жұмсақ шуақ шашады</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Таңбаларды көрсету</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Түймелер өз таңбаларын көрсетеді</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Түймелер тек белгішелерді көрсетеді</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Сырғымалы таңдау</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Ерекшелеу таңдалған батырмаға сырғып барады</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Ерекшелеу сырғымасыз таңдалған батырмаға ауысады</string>
   <string name="morphe_glass_navigation_bar_strength_title">Контраст</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Тазалау</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Теңгерілген</string>
@@ -219,6 +277,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Тұрақты өрнек</string>
   <string name="morphe_keyword_filters_empty">Кілт сөздер сүзгілері жоқ</string>
   <string name="morphe_keyword_filters_invalid">Жарамсыз тұрақты өрнек: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit сүзгілері</string>
+  <string name="morphe_subreddit_filters_summary">Атауы тұрақты өрнекке сәйкес келетін subreddit-терден лента жазбаларын жасырыңыз. Сәйкестік регистрге қарамай анықталады. Жазбалар subreddit-тің ішінде жасырылмайды</string>
+  <string name="morphe_subreddit_filters_hint">Тұрақты өрнек</string>
+  <string name="morphe_subreddit_filters_empty">Subreddit сүзгілері жоқ</string>
+  <string name="morphe_subreddit_filters_invalid">Жарамсыз тұрақты өрнек: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Лента медиафайлдарының максималды биіктігі</string>
   <string name="morphe_feed_media_max_height_summary">Лентадағы кескіндердің, бейнелердің және галереялардың енінің еселігі ретіндегі максималды биіктігі. Биік медиафайлдар қиылады. 1.33 — Reddit-тің әдепкі мәні</string>
@@ -242,6 +306,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">Медиа қарағышта жоғары сырғыту келесі жазбаның орнына пікірлерді ашады. Келесі жазбаға өту үшін бүйірге сырғытыңыз</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">Заманауи басты бет UI-ін өшіру</string>
+  <string name="morphe_disable_modern_home_ai_hint">\"Сіз үшін\" және \"Жазылымдар\" қойындылары жоқ классикалық Басты бет лентасының іргетасына қайтыңыз</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">«Жазылулар» қойындысын жасыру</string>
   <string name="morphe_hide_following_tab_summary">Басты лентаның \"Жазылулар\" қойындысын жасырады</string>
@@ -258,6 +323,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Жоғарғы жолақтағы профиль түймесі</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">\"Сіз\" бөлімі навигациялық жолақтан жойылды. Оны ашу үшін жоғарғы жолақтағы профиль белгішесін басыңыз</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">\"Сіз\" бөлімін навигациялық жолақтан жояды және оны жоғарғы жолақта белгіше ретінде көрсетеді</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Жылжыту</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Лентаның автожылжуы (ойнату/тоқтату)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Чат</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Чат (ыңғайлы жол)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Немесе жеке таغذі сілтемесін қойыңыз</string>
@@ -274,6 +341,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe баптаулары</string>
   <string name="morphe_navigation_bar_shortcut_popular">Танымал</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Сақталғандар</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Сақталған жазбалар</string>
   <string name="morphe_navigation_bar_shortcut_settings">Баптаулар</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit баптаулары</string>
   <string name="morphe_navigation_bar_tab_answers">Жауаптар</string>
@@ -288,7 +357,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Навигациялық жолақты өңдеу</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Реттеу үшін сүйреңіз. \"Басты бетті\" жою мүмкін емес. \"Сіз\" бөлімін жойсаңыз, ол жоғарғы жолақта белгіше ретінде көрсетіледі. Өзгерістер Reddit-ті қайта іске қосқаннан кейін қолданылады.</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Реттеу үшін сүйреңіз. \"Басты бет\" пен \"Сіз\" бөлімдерін жою мүмкін емес. Өзгерістер Reddit-ті қайта іске қосқаннан кейін қолданылады.</string>
-  <string name="morphe_navigation_bar_tabs_full">Жолақта %d батырмаға дейін сыйып кетеді. Жаңасын қосу үшін біреуін жойыңыз.</string>
+  <string name="morphe_navigation_bar_tabs_full">Жолақта %s батырмаға дейін сыйып кетеді. Басқасын қосу үшін біреуін жойыңыз.</string>
   <string name="morphe_navigation_bar_tabs_removed">Жойылды</string>
   <string name="morphe_subreddit_create_button_title">Қауымдастықтардағы жасау түймесі</string>
   <string name="morphe_subreddit_create_button_summary">Навигациялық панельден «Жасау» жойылғанда, қауымдастықтарда жазба жасау түймесін көрсетеді</string>
@@ -339,6 +408,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Жазба мәліметтерін сырғытуды өшіру</string>
   <string name="morphe_disable_post_detail_swipe_summary">Жазбада бүйірге сырғыту келесі немесе алдыңғы жазбаны ашпайды</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Жарияланым мәтінін лентада көрсету</string>
+  <string name="morphe_show_post_text_in_feed_summary">Ленталардағы сурет, галерея және бейне жарияланымдарының мәтінін медиа файлдың астында көрсетеді</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Жарияланым мәтінінің жолдары</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Медиа файлдың астында көрсетілетін жарияланым мәтінінің ең көп жол саны</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Жасырылған профильдерді іздеу</string>
   <string name="morphe_search_hidden_profiles_summary">Профильді іздеу кезінде жазбалары немесе пікірлері жасырылған профильдердің жазбаларын табуға мүмкіндік береді</string>
@@ -369,6 +443,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Жеке ленталарды жеке жол ретінде көрсету</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Жеке ленталарды «Қауымдастықтар» бөлімінен «Таңдаулылар» бөлімінің үстіндегі жеке жолға көшіреді</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Custom Feed-терді жеке бөлім ретінде көрсету</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Custom Feed-терді Communities бөлімінен Таңдаулылардың жоғарғы жағындағы жеке жиналымалы бөлімге көшіреді, мұнда әрбір жеке feed үшін жеке жол болады. Тізімді толтыру үшін Custom Feed-терді бір рет ашыңыз</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">Туралы сөресін жасыру</string>
   <string name="morphe_hide_discover_communities_shelf_title">\"Қауымдастықтарды зерттеу\" сөресін жасыру</string>
@@ -383,6 +459,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Morphe баптауларын көрсету</string>
   <string name="morphe_settings_in_sidebar_summary">Жанама панельдің жоғарғы жағында Morphe баптауларын көрсетеді</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Жазбаның төменгі парағы</string>
+  <string name="morphe_post_bottom_sheet_summary">Тар экрандарда жазбалар лентаның үстіндегі парақта ашылады. Жабу үшін жазбаның жоғарғы жағын төмен қарай сырғытыңыз немесе лентаны түртіңіз</string>
   <string name="morphe_post_side_panel_title">Жазбаның бүйірлік панелі</string>
   <string name="morphe_post_side_panel_summary">Кең планшет экрандарында жазбалар лентаның жанындағы панельде ашылады</string>
   <string name="morphe_post_side_panel_dim_title">Лентаны күңгіртету</string>
@@ -406,6 +484,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Мөлдір мәртебе жолағы</string>
   <string name="morphe_see_through_status_bar_summary">Басты лента мәртебе жолағының астына қарай жоғары жылжиды және оған сіңіп кетеді. Тек телефон интерфейсі үшін</string>
+  <string name="morphe_see_through_status_bar_fade_title">Мәзір жолағының күңгірттігі</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Сағат пен белгішелер оқылатын болуы үшін мәзір жолағының астындағы лентаның жоғарғы жағын күңгірт етеді. Мәзір жолағын толық мөлдір ету үшін өшіріңіз</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Ересектерге арналған жазбаны жою диалогы</string>
   <string name="morphe_remove_mature_post_dialog_summary">18+ жазбаны ашқанда ересектерге арналған мазмұн туралы ескертуді автоматты түрде қабылдайды. Reddit баптауларында ересектерге арналған мазмұн қосу қажет</string>
@@ -462,6 +542,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_title">Жеке accent түсі</string>
   <string name="morphe_theme_accent_color_summary">Сілтемелердің, ерекшелеулердің, дауыс беру қызғылт сары түсінің және толтырылған батырмалардың түсі</string>
   <string name="morphe_theme_dark_title">Қараңғы тақырып: негізгі фон</string>
+  <string name="morphe_theme_dark_ai_hint">Қара режимнің бет түсін өзгертіңіз, соның ішінде таза қара AMOLED немесе Catppuccin</string>
   <string name="morphe_theme_dark_summary">Ленталардың, жазбалардың және пікірлердің артында</string>
   <string name="morphe_theme_dark_color_title">Теңшелетін қою фон</string>
   <string name="morphe_theme_dark_color_summary">Қою тақырыптың фон түсі</string>
@@ -487,6 +568,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_pip_summary_on">Толық экранды бейне ойнатылып тұрғанда қосымшадан шыққанда, ол кіші терезеде ашылады</string>
   <string name="morphe_video_pip_summary_off">Қосымшадан шыққанда толық экранды бейнелер тоқтатылады</string>
   <string name="morphe_video_background_playback_title">Фонда ойнату</string>
+  <string name="morphe_video_background_playback_ai_hint">Экран өшіп тұрғанда немесе басқа қосымшаларға ауысқанда бейне дыбысының ойнатылуын сақтаңыз</string>
   <string name="morphe_video_background_playback_summary_on">Кіші терезе ашылмағанда, толық экранды бейне ойнатылып жатса, қосымшадан шыққаннан кейін де дыбысы сақталады. Оны хабарламадан тоқтатыңыз</string>
   <string name="morphe_video_background_playback_summary_off">Қосымшадан шыққанда толық экранды бейнелер тоқтайды</string>
   <string name="morphe_video_pip_skip_nsfw_title">NSFW бейнелерін өткізіп жіберу</string>
@@ -498,6 +580,9 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">Кідірту</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">\"Сіз үшін бейнелер\" сөресін жасыру</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Дыбыс пернелерімен навигация</string>
+  <string name="morphe_volume_key_navigation_summary">Та feeds-те дыбысты азайту пернесі келесі жазбаға, ал дыбысты көбейту пернесі алдыңғы жазбаға ауысады. Жазба бетінде пернелер жоғарғы деңгейлі пікірлер арасында ауысады және аудио немесе видео ойнатылып жатқанда дыбыс деңгейін өзгертеді</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">Қолданба белгішесін таңдаңыз</string>
   <string name="morphe_app_icon_default">Әдепкі</string>
@@ -508,7 +593,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Жинақталған пікірлерді есте сақтау</string>
   <string name="morphe_remember_collapsed_comments_summary">Жинақталған пікірлер жазбаны қайта ашқанда жинақталған күйінде қалады</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Бейнелерді жүктеуге рұқсат беру</string>
+  <string name="morphe_allow_video_downloads_summary">Reddit жүктеу мүмкіндігін ұсынбаған бейнелер үшін, мысалы, кейбір сабреддиттердегі және пікірлердегі бейнелер үшін «Жүктеу» батырмасын көрсету</string>
   <string name="morphe_download_all_dialog_message">Тек қарап отырған элементіңізді сақтайсыз ба, әлде галереядағы барлық элементтерді ме?</string>
   <string name="morphe_download_all_all">Барлығы %s</string>
   <string name="morphe_download_all_done">%s элемент сақталды</string>
@@ -518,7 +605,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">%2$s элементтің %1$s бөлігі сақталды</string>
   <string name="morphe_download_all_started">%s элемент жүктелуде</string>
   <string name="morphe_download_all_this_one">Осы біреуі</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Жүктеу орны</string>
   <string name="morphe_download_location_account_anonymous">Анонимді (кіріс жасалмаған немесе инкогнито)</string>
   <string name="morphe_download_location_account_current">%s (ағымдағы)</string>
@@ -625,4 +711,78 @@ Second \"item\" text"</string>
   <string name="morphe_share_post_content_preparing">Бөлісуге дайындалуда...</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Өзгерістерді қолдану үшін лентаны жаңартыңыз</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">мысалы, төменгі панельді мөлдір жасаңыз, бейнелердің автоматты түрде ойнатылуын тоқтатыңыз</string>
+  <string name="morphe_settings_assistant_offtopic_note">Мен тек %s қолданбасын баптау және модификациялау параметрлерін таба аламын. \"жарнамалық жазбаларды жасыру\" немесе \"жолақты мөлдір ету\" сияқты нәрселерді байқап көріңіз.</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Редакторды ашады: реттеу үшін батырмаларды сүйреңіз, жасыру үшін \"Жою\" түймесін басыңыз, \"Іздеу\", \"Чат\", \"Құрастыру\" немесе \"Кіріс жәшігін\" қайтару үшін \"Қосу\" функциясын пайдаланыңыз немесе қауымдастыққа жылдам сілтеме қосыңыз. Сақтағаннан кейін Reddit-ті қайта іске қосыңыз.</string>
+  <string name="morphe_finer_text_size_ai_hint">Reddit-тің мәтін өлшемі слайдерін 85%-дан 200%-ға дейінгі дәлірек қадамдармен ашады.</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">Қою режим</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">Баптаулар &gt; Қою режим &gt; Қою режим</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Reddit-ті ашық және қою режимдері арасында ауыстырады.</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">Автоматты қою режим</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">Баптаулар &gt; Қою режим &gt; Автоматты қою режим</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Телефоныңыздың қою режиміне сәйкес келеді немесе күн шығымы мен батуына байланысты ауысады.</string>
+  <string name="morphe_reddit_builtin_themes_title">Ашық тақырып және Қою тақырып</string>
+  <string name="morphe_reddit_builtin_themes_path">Баптаулар &gt; Қараңғы режим &gt; Ашық тақырып / Қараңғы тақырып</string>
+  <string name="morphe_reddit_builtin_themes_does">Reddit-тің түс тақырыбын, мысалы, Night немесе Midnight (AMOLED) таңдайды.</string>
+  <string name="morphe_reddit_builtin_default_view_title">Әдепкі көрініс</string>
+  <string name="morphe_reddit_builtin_default_view_path">Баптаулар &gt; Көрініс параметрлері &gt; Әдепкі көрініс</string>
+  <string name="morphe_reddit_builtin_default_view_does">Ленталарды үлкен карточкалар немесе ықшам жолдар түрінде көрсетеді.</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">Шағын суреттер</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">Баптаулар &gt; Көрініс параметрлері &gt; Шағын суреттер</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Жазбалардың шағын суреттерін әрқашан көрсету, ешқашан көрсетпеу немесе қауымдастықтың параметрлеріне сүйену.</string>
+  <string name="morphe_reddit_builtin_show_mature_title">Ересектерге арналған контентті көрсету</string>
+  <string name="morphe_reddit_builtin_show_mature_path">Баптаулар &gt; Көрініс параметрлері &gt; Ересектерге арналған контентті көрсету</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Ересектерге арналған (NSFW) жазбаларды көрсетеді немесе жасырады. Сізге 18 жастан асқаныңызды растау қажет.</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">Ересектерге арналған медиафайлдарды бұлдырату</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">Баптаулар &gt; Көрініс параметрлері &gt; Көру үшін түртуіңіз мәліні ересектерге арналған медиафайлдарды бұлдырату</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Ересектерге арналған суреттер мен бейнелерді түрткенге дейін бұлдыратады.</string>
+  <string name="morphe_reddit_builtin_low_data_title">Деректерді аз қолдану режимі</string>
+  <string name="morphe_reddit_builtin_low_data_path">Баптаулар &gt; Деректерді пайдалану &gt; Деректерді аз қолдану режимі</string>
+  <string name="morphe_reddit_builtin_low_data_does">Бейнелер, суреттер және анимациялар үшін деректерді аз қолданады.</string>
+  <string name="morphe_reddit_builtin_text_size_title">Мәтін өлшемін арттыру</string>
+  <string name="morphe_reddit_builtin_text_size_path">Баптаулар &gt; Қолжетімділік &gt; Мәтін өлшемін арттыру</string>
+  <string name="morphe_reddit_builtin_text_size_does">Reddit мәтінін үлкейтуді немесе кішірейтуді қамтамасыз етеді.</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">Бейнеалдын алашақтарын автоматты түрде ойнату</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">Баптаулар &gt; Қолжетімділік &gt; Медиа және анимациялар &gt; Бейнеалдын алашақтарын автоматты түрде ойнату</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Бейнелерді әрдайым, тек Wi-Fi желісінде немесе мүлдем автоматты түрде ойнатады.</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">Анимацияланған кескіндерді автоматты түрде ойнату</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">Баптаулар &gt; Қолжетімділік &gt; Медиа және анимациялар &gt; Анимацияланған кескіндерді автоматты түрде ойнату</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">GIF-терді автоматты түрде ойнатады.</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">Қозғалысты азайту</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">Баптаулар &gt; Қолжетімділік &gt; Медиа және анимациялар &gt; Қозғалысты азайту</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Маңызды емес анимациялар мен экран ауысуларын жояды.</string>
+  <string name="morphe_reddit_builtin_language_title">Тіл және аудармалар</string>
+  <string name="morphe_reddit_builtin_language_path">Баптаулар &gt; Тіл баптаулары &gt; Тіл және аудармалар</string>
+  <string name="morphe_reddit_builtin_language_does">Қосымша тілін, сіз оқитын тілдерді және аудармаларды орнатады.</string>
+  <string name="morphe_reddit_builtin_open_links_title">Сілтемелерді ашу</string>
+  <string name="morphe_reddit_builtin_open_links_path">Баптаулар &gt; Кеңейтілген &gt; Сілтемелерді ашу</string>
+  <string name="morphe_reddit_builtin_open_links_does">Веб-сілтемелерді Reddit ішінде немесе әдепкі браузеріңізде ашады.</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">Пікірлердің әдепкі сұрыпталуы</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">Баптаулар &gt; Кеңейтілген &gt; Пікірлердің әдепкі сұрыпталуы</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Пікірлерді әдепкі бойынша Ең жақсы, Топ, Жаңа, Ескі және т.б. бойынша сұрыптайды.</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">Пікірге секіру батырмасы</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">Баптаулар &gt; Кеңейтілген &gt; Пікірге секіру батырмасы</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Келесі жоғарғы деңгейлі пікірге секіретін батырманы көрсетеді.</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">Пікірдегі кілт сөздерді белгілеу</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">Баптаулар &gt; Кеңейтілген &gt; Пікірдегі кілт сөздерді белгілеу</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Пікірлердегі іздеу үшін басуға болатын кілт сөздерді белгілейді.</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">Сақталған кескінді attribution белгісі</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">Баптаулар &gt; Кеңейтілген &gt; Сақталған кескінді attribution белгісі</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Сіз сақтайтын немесе бөлісетін кескіндерге Reddit attribution белгісін қосады.</string>
+  <string name="morphe_reddit_builtin_notifications_title">Хабарландырулар</string>
+  <string name="morphe_reddit_builtin_notifications_path">Баптаулар &gt; Аккаунт баптаулары &gt; Хабарландыруларды басқару</string>
+  <string name="morphe_reddit_builtin_notifications_does">Қай хабарламалар мен белсенділіктер push немесе кіріс хабарландыруларын жіберетінін таңдайды.</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">Чат рұқсаттары</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">Баптаулар &gt; Аккаунт баптаулары &gt; Чат рұқсаттары</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Сізге кім чаттар мен чат сұраныстарын жібере алатынын басқарады.</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">Бөгеген қауымдастықтар</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">Баптаулар &gt; Аккаунт баптаулары &gt; Бөгеген қауымдастықтарды басқару</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Олар та feeds-те көрінбеуі үшін сіз өшірген қауымдастықтардың тізімі.</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">Блокталған аккаунттар</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">Баптаулар &gt; Аккаунт баптаулары &gt; Блокталған аккаунттарды басқару</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Сіз бұғаттаған аккаунттардың тізімін көрсетеді және бұғаттауды алып тастайды.</string>
+  <string name="morphe_reddit_builtin_account_title">Аккаунт баптаулары</string>
+  <string name="morphe_reddit_builtin_account_path">Баптаулар &gt; Аккаунт баптаулары</string>
+  <string name="morphe_reddit_builtin_account_does">Электрондық пошта, құпия сөз, қосылған аккаунттар және орналасқан жері.</string>
 </resources>

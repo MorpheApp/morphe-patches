@@ -188,6 +188,17 @@
         <item>STABLE</item>
         <item>DEV</item>
     </string-array>
+    <!-- misc.assistant.settingsAssistantPatch -->
+    <string-array name="morphe_settings_ai_search_type_entries">
+        <item>@string/morphe_settings_ai_search_type_entry_none</item>
+        <item>@string/morphe_settings_ai_search_type_entry_gemini_nano</item>
+        <item>@string/morphe_settings_ai_search_type_entry_gemma_embeddings</item>
+    </string-array>
+    <string-array name="morphe_settings_ai_search_type_entry_values" translatable="false">
+        <item>NONE</item>
+        <item>GEMINI_NANO</item>
+        <item>GEMMA_EMBEDDINGS</item>
+    </string-array>
     <!-- misc.debugging.enableDebuggingPatch -->
     <string-array name="morphe_debug_level_entries">
         <item>@string/morphe_debug_level_entry_disabled</item>

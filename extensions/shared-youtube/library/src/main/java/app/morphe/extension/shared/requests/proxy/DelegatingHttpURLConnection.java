@@ -20,6 +20,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
+import app.morphe.extension.shared.Logger;
+
 /**
  * Base class for an {@link HttpURLConnection} that forwards operations to another connection.
  */
@@ -44,7 +46,8 @@ abstract class DelegatingHttpURLConnection extends HttpURLConnection {
         try {
             beforeResponse();
             return true;
-        } catch (IOException ignored) {
+        } catch (IOException ex) {
+            Logger.printDebug(() -> "beforeResponseQuietly failure", ex);
             return false;
         }
     }

@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">שמור</string>
   <string name="morphe_settings_reset">איפוס</string>
   <string name="morphe_settings_reset_color">אפס צבע</string>
+  <string name="morphe_settings_move_up">העברה למעלה</string>
+  <string name="morphe_settings_move_down">הזז למטה</string>
   <string name="morphe_settings_color_invalid">צבע לא תקין</string>
   <string name="morphe_settings_restart_title">נדרשת הפעלה מחדש</string>
   <string name="morphe_settings_restart_dialog_message">יש להפעיל מחדש את היישום כדי שהשינוי ייכנס לתוקף</string>
@@ -33,10 +39,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">ייבוא נכשל: %s</string>
   <string name="morphe_settings_navigate_up">ניווט למעלה</string>
   <string name="morphe_settings_search_hint">חפש בהגדרות</string>
+  <string name="morphe_settings_search_bar_hint">חיפוש %s</string>
+  <string name="morphe_settings_search_idle_description">חיפוש הגדרות Morphe</string>
   <string name="morphe_settings_screen_info_title">אודות</string>
   <string name="morphe_settings_search_no_results_title">לא נמצאו תוצאות עבור \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">נסה מילת מפתח אחרת</string>
   <string name="morphe_settings_search_recent_searches">חיפושים אחרונים</string>
+  <string name="morphe_settings_search_more_results">תוצאות נוספות</string>
   <string name="morphe_settings_search_remove_message">להסיר מהיסטוריית החיפוש?</string>
   <string name="morphe_settings_search_remove">הסר מהיסטוריית החיפוש</string>
   <string name="morphe_settings_search_clear_history">נקה היסטוריית חיפושים</string>
@@ -50,6 +59,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_empty_history_title">היסטוריית החיפוש ריקה</string>
   <string name="morphe_settings_search_empty_history_summary">כדי לשמור היסטוריית חיפוש, הקלד שאילתת חיפוש ולחץ על Enter</string>
   <string name="morphe_settings_search_history_title">הצג הגדרות היסטוריית חיפוש</string>
+  <string name="morphe_settings_search_bar_title">הצג שורת חיפוש בהגדרות</string>
+  <string name="morphe_settings_search_bar_summary">מסך ההגדרות מציג שורת חיפוש עם כפתורי שפה ו\"אודות\", במקום את שם ההגדרות וכפתור חיפוש</string>
   <string name="morphe_settings_name_title">שם ההגדרות של Morphe</string>
   <string name="morphe_settings_name_default_item">ברירת מחדל</string>
   <string name="morphe_settings_name_entry_2">תוספות</string>
@@ -68,6 +79,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">הצג סמלי הגדרות Morphe</string>
   <string name="morphe_settings_menu_copy_path">הועתק: %s</string>
   <string name="morphe_language_title">שפת Morphe</string>
+  <string name="morphe_language_ai_hint">השתמש באפליקציה בשפה שונה מזו של הטלפון</string>
   <string name="morphe_language_user_dialog_message">"תרגומים עבור שפות מסוימות עשויים להיות חסרים או לא מלאים.
 
 כדי לתרגם שפות חדשות או לשפר את התרגומים הקיימים, בקר ב-morphe.software/translate"</string>
@@ -80,6 +92,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">ייצוא לקובץ</string>
   <string name="morphe_settings_export_file_success">ההגדרות יוצאו בהצלחה</string>
   <string name="morphe_settings_export_file_failed">ייצוא ההגדרות נכשל</string>
+  <string name="morphe_settings_copy_too_large_title">ההגדרות גדולות מדי כדי להעתקה</string>
+  <string name="morphe_settings_copy_too_large_message">"ההגדרות שלך גדולות מדי עבור חלק ממקלדות להעתקה, וייתכן שחלק מההגדרות יאבדו.
+
+ייצא את ההגדרות לקובץ כדי לשמור את כולן, או העתק ללא ההגדרות הגדולות ביותר."</string>
+  <string name="morphe_settings_copy_without_large">העתק ללא הגדרות גדולות</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">ההגדרות הועתקו, למעט: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">טלאים</string>
   <string name="morphe_settings_about_version">גרסה</string>
@@ -100,6 +119,11 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_contributors_period_menu">תקופת זמן</string>
   <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
   <string name="morphe_settings_about_contributors_count">%s משתמשים</string>
+  <!-- Card that opens when a contributor is tapped, with what they committed in the period picked -->
+  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
+  <string name="morphe_settings_about_contributor_commits_one">+%s קומיט</string>
+  <string name="morphe_settings_about_contributor_commits">+%s קומיטים</string>
+  <string name="morphe_settings_about_contributor_profile">פרופיל GitHub</string>
   <!-- People who donate to Morphe -->
   <string name="morphe_settings_about_supporters">תומכים</string>
   <string name="morphe_settings_about_supporters_summary">תומכים ב-Open Collective</string>
@@ -190,6 +214,8 @@ Second \"item\" text"</string>
 ההתנהגות נעלמה מוקדם יותר בחיפוש, כך שייתכן שמעורבים יותר מדגל אחד או שאחת מהתשובות הייתה שגויה."</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">הגדר אפשרויות של MicroG</string>
+  <string name="microg_settings_ai_hint">ניהול הגדרות כניסה לחשבון Google, GmsCore והתראות דחיפה ברקע</string>
   <string name="microg_settings_summary">פתח את הגדרות MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG אינו מותקן. התקן אותו</string>
@@ -223,6 +249,9 @@ Second \"item\" text"</string>
 • האפליקציה עלולה להיסגר באופן אקראי
 • התראות עלולות לא לעבוד
 • השמעת מוזיקה ברקע עלולה לא לעבוד"</string>
+  <string name="morphe_gms_core_remote_auth_title">כניסה לאפליקציות Google</string>
+  <string name="morphe_gms_core_remote_auth_summary">מאפשר כניסה לאפליקציות Google אחרות באמצעות MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">דורש עדכון לגרסה האחרונה של MicroG-RE</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">פתח את גיליון השיתוף של המערכת</string>
   <string name="morphe_open_system_share_sheet_summary">פותח את גליון השיתוף של המערכת במקום את גליון השיתוף שבתוך האפליקציה בעת שיתוף תוכן</string>
@@ -284,4 +313,47 @@ Second \"item\" text"</string>
   <string name="morphe_settings_delete">מחק</string>
   <string name="morphe_settings_remove">הסר</string>
   <string name="morphe_settings_update">עדכן</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">תאר מה תרצה</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini מוצא עבורך את ההגדרות המתאימות</string>
+  <string name="morphe_settings_assistant_summary_search">מצא את ההגדרות המתאימות על ידי תיאורן</string>
+  <string name="morphe_settings_assistant_summary_local">חיפוש AI בטלפון שלך מוצא הגדרות לפי הכוונה שלך</string>
+  <string name="morphe_settings_assistant_suggestions">הצעות AI</string>
+  <string name="morphe_settings_assistant_best_matches">ההתאמות הטובות ביותר</string>
+  <string name="morphe_settings_ai_search_type_title">חיפוש AI</string>
+  <string name="morphe_settings_ai_search_type_entry_none">חיפוש ללא AI</string>
+  <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
+  <string name="morphe_settings_ai_search_gemini_nano_unavailable">Gemini Nano אינו נתמך במכשיר זה</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">מצא הגדרות על ידי תיאור של מה שאתה רוצה. משתמש ב-Gemini Nano המובנה במכשיר</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">מצא הגדרות על ידי תיאור של מה שאתה רוצה. משתמש ב-Gemma AI המובנה במכשיר</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">חיפוש AI זמין בטלפונים חדישים יותר</string>
+  <string name="morphe_settings_ai_search_delete_title">למחוק את ההורדה של חיפוש AI?</string>
+  <string name="morphe_settings_ai_search_delete_message">מפנה %s. אם תבחר שוב ב-Gemma Embeddings, הוא יורד שוב דרך Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_confirm">מחק</string>
+  <string name="morphe_settings_ai_search_delete_keep">שמור</string>
+  <string name="morphe_settings_assistant_downloading">מכין את Gemini... %s%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">מכין את Gemini...</string>
+  <string name="morphe_settings_assistant_looking">מחפש ב-%s…</string>
+  <string name="morphe_settings_assistant_unavailable">תשובות חכמות דורשות טלפון עם Gemini Nano. משתמש בחיפוש במקום זאת</string>
+  <string name="morphe_settings_assistant_unavailable_download">בטלפון זה אין Gemini Nano. הורד את חיפוש ה-AI כדי למצוא הגדרות לפי הכוונה שלך, או המשך להשתמש בחיפוש מילים</string>
+  <string name="morphe_settings_assistant_model_failed">לא ניתן היה להפעיל את חיפוש ה-AI בטלפון זה. נעשה שימוש בחיפוש מילים במקום זאת</string>
+  <string name="morphe_settings_assistant_model_download">הורד את חיפוש ה-AI</string>
+  <string name="morphe_settings_assistant_model_download_title">להוריד את חיפוש ה-AI?</string>
+  <string name="morphe_settings_assistant_model_download_message">חיפוש ה-AI מוצא הגדרות לפי הכוונה שלך, ולא רק לפי המילים שהקלדת. הוא מוריד את %s פעם אחת ורץ על המכשיר שלך, כך שמה שאתה מקליד לעולם לא עוזב אותו.</string>
+  <string name="morphe_settings_assistant_model_download_confirm">הורדה</string>
+  <string name="morphe_settings_assistant_model_cancel">ביטול ההורדה</string>
+  <string name="morphe_settings_assistant_model_downloading">מוריד חיפוש AI... %s%%</string>
+  <string name="morphe_settings_assistant_model_verifying">בודק את ההורדה…</string>
+  <string name="morphe_settings_assistant_model_loading">מתחיל חיפוש AI…</string>
+  <string name="morphe_settings_assistant_model_indexing">מכין חיפוש AI... %s%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">ההורדה נכשלה. בדוק את החיבור ונסה שוב.</string>
+  <string name="morphe_settings_assistant_model_no_space">אין מספיק מקום באחסון. ההורדה דורשת %s פנוי.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe עדיין לא יכול לעשות זאת</string>
+  <string name="morphe_settings_assistant_reason_match">תואם ל-“%s”</string>
+  <string name="morphe_settings_assistant_linked_reason">הוזכר על ידי %s למעלה</string>
+  <string name="morphe_settings_assistant_more">הגדרות נוספות שעשויות לעזור</string>
+  <string name="morphe_settings_assistant_builtin_header">בהגדרות של %s</string>
+  <string name="morphe_settings_assistant_builtin_help">הקש כדי לפתוח את ההגדרות של %s, ולאחר מכן עקב אחר הנתיב.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, פתח את הגדרות %2$s</string>
 </resources>

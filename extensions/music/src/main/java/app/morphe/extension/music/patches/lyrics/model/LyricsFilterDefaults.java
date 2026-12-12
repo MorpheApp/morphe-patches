@@ -10,6 +10,8 @@ package app.morphe.extension.music.patches.lyrics.model;
 import static app.morphe.extension.shared.settings.Setting.parent;
 
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.shared.settings.BooleanSetting;
+import app.morphe.extension.shared.settings.FloatSetting;
 import app.morphe.extension.shared.settings.StringSetting;
 
 /**
@@ -134,6 +136,48 @@ public final class LyricsFilterDefaults {
     public static final StringSetting LYRICS_CREDIT_LINE_REGEX =
             new StringSetting("morphe_music_lyrics_credit_line_regex", DEFAULT_LYRICS_CREDIT_LINE_REGEX, false,
                     parent(Settings.LYRICS_ENABLED));
+
+    /**
+     * Optional on-device similarity filter. Hidden from the settings UI: the visible switch is
+     * managed by the patch and the model must already be downloaded before it can be enabled.
+     */
+    public static final BooleanSetting LYRICS_EMBEDDING_FILTER =
+            new BooleanSetting("morphe_music_lyrics_embedding_filter", false, false,
+                    parent(Settings.LYRICS_ENABLED));
+
+    /**
+     * Hidden advanced values, kept as settings so they can be tuned without a rebuild. Cosine
+     * scores run high even for unrelated text, so the junk threshold is deliberately strict:
+     * dropping a real lyric line is worse than leaving a credit line.
+     */
+    public static final FloatSetting LYRICS_EMBEDDING_REMOVE_THRESHOLD =
+            new FloatSetting("morphe_music_lyrics_embedding_remove_threshold", 0.86f, false, false);
+    /** A junk candidate must beat any protection seed by at least this much. */
+    public static final FloatSetting LYRICS_EMBEDDING_MARGIN =
+            new FloatSetting("morphe_music_lyrics_embedding_margin", 0.04f, false, false);
+    /** Safety valve: never remove more than this fraction of a song's lines. */
+    public static final FloatSetting LYRICS_EMBEDDING_MAX_REMOVE_RATIO =
+            new FloatSetting("morphe_music_lyrics_embedding_max_remove_ratio", 0.35f, false, false);
+    /** Credit lines are marked and moved to the bottom, so a slightly lower bar is safe. */
+    public static final FloatSetting LYRICS_EMBEDDING_CREDIT_THRESHOLD =
+            new FloatSetting("morphe_music_lyrics_embedding_credit_threshold", 0.84f, false, false);
+    /** Title decoration only edits the lookup string, so false positives are recoverable. */
+    public static final FloatSetting LYRICS_EMBEDDING_DECORATION_THRESHOLD =
+            new FloatSetting("morphe_music_lyrics_embedding_decoration_threshold", 0.85f, false, false);
+    /** Word-cloud exclusion never deletes lyrics, so its bar can be looser. */
+    public static final FloatSetting LYRICS_EMBEDDING_EXCLUDE_THRESHOLD =
+            new FloatSetting("morphe_music_lyrics_embedding_exclude_threshold", 0.78f, false, false);
+    /** Logs what the semantic filter would remove without changing the lyrics. */
+    public static final BooleanSetting LYRICS_EMBEDDING_DRY_RUN =
+            new BooleanSetting("morphe_music_lyrics_embedding_dry_run", false, false);
+    public static final FloatSetting LYRICS_EMBEDDING_BASELINE_SIGMAS =
+            new FloatSetting("morphe_music_lyrics_embedding_baseline_sigmas", 3f, false, false);
+    public static final FloatSetting LYRICS_EMBEDDING_BASELINE_MIN_SAMPLES =
+            new FloatSetting("morphe_music_lyrics_embedding_baseline_min_samples", 8f, false, false);
+    public static final FloatSetting LYRICS_EMBEDDING_MIN_LEXICAL_OVERLAP =
+            new FloatSetting("morphe_music_lyrics_embedding_min_lexical_overlap", 0.35f, false, false);
+    public static final FloatSetting LYRICS_EMBEDDING_MIDDLE_LEXICAL_BONUS =
+            new FloatSetting("morphe_music_lyrics_embedding_middle_lexical_bonus", 0.15f, false, false);
 
     private LyricsFilterDefaults() {
     }

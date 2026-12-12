@@ -17,10 +17,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">تأثير حركة بدء التشغيل</string>
+  <string name="morphe_splash_screen_style_ai_hint">الشعار المتحرك الذي يظهر عند فتح التطبيق عند الإطلاق</string>
   <string name="morphe_splash_screen_style_entry_1">معطّل</string>
   <string name="morphe_splash_screen_style_entry_2">اللون</string>
   <string name="morphe_splash_screen_style_entry_3">لون Morphe</string>
@@ -30,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">إعادة التشغيل لإنهاء الإعداد</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">اسم التطبيق</string>
+  <string name="morphe_custom_branding_name_ai_hint">الاسم المعروض تحت أيقونة التطبيق على الشاشة الرئيسية</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">خلفية المظهر الداكن</string>
   <string name="morphe_theme_color_dark_entry_2">أسود خالص</string>
@@ -55,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">الافتراضي</string>
   <string name="morphe_download_mode_entry_in_app">التنزيل داخل التطبيق</string>
   <string name="morphe_download_mode_entry_external">أداة التنزيل الخارجي</string>
+  <string name="morphe_download_mode_entry_export">تصدير إلى المستندات</string>
+  <string name="morphe_export_video_download_quality">الجودة</string>
+  <string name="morphe_export_video_download_format">التنسيق</string>
+  <string name="morphe_export_video_download_audio_language">لغة الصوت</string>
+  <string name="morphe_export_video_download_audio_only">صوت فقط</string>
+  <string name="morphe_export_video_download_button">تنزيل</string>
   <string name="morphe_external_downloader_name_title">اسم حزمة أداة التنزيل</string>
   <string name="morphe_external_downloader_name_summary">اسم حزمة تطبيق أداة التنزيل المثبت لديك</string>
   <string name="morphe_external_downloader_other_item_hint">أدخل اسم الحزمة</string>
@@ -95,6 +107,7 @@ Second \"item\" text"</string>
 
 لتغيير الأيقونة في كل الأماكن، قم بالتعديل مرة أخرى وغيّر خيارات تعديل 'أيقونة التطبيق'"</string>
   <string name="morphe_custom_branding_notification_icon_title">رمز الإشعار</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">الأيقونة الصغيرة في شريط الحالة والإشعارات</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">مطابقة أيقونة التطبيق</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe Play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -106,6 +119,7 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"يُصلح مشاكل التشغيل لدى معظم المستخدمين عبر طلب تدفق فيديو متوافق
 
 إذا كنت من مستخدمي YouTube Premium، فقد لا تحتاج إلى هذا الإعداد"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">يصلح الفيديوهات التي لا تعمل، أو تستمر في التحميل أو التوقف المؤقت، أو تظهر بها رسالة خطأ في التشغيل أو \'المحتوى غير متاح\'</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">تعذر جلب أي تدفقات عميل</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">العميل الافتراضي لا يعمل</string>
@@ -129,7 +143,7 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_webview_toast_not_installed">Android System WebView غير مثبت. يرجى تثبيته لإصلاح تشغيل الفيديو</string>
   <!-- 'Spoof video streams' must use the same translation as morphe_spoof_video_streams_title.
          "Sign in to Android VR" must use the same translation as morphe_spoof_video_streams_sign_in_android_vr_about_title -->
-  <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">جرب تمكين: Spoof Video Streams &gt; تسجيل الدخول إلى Android VR</string>
+  <string name="morphe_spoof_video_streams_no_clients_suggest_vr_toast">جرّب تفعيل: Spoof Video Streams &gt; تسجيل الدخول إلى Android VR</string>
   <string name="morphe_spoof_video_streams_client_type_title">العميل الافتراضي</string>
   <string name="morphe_spoof_video_streams_player_js_quack_title">استخدام QuackJS</string>
   <string name="morphe_spoof_video_streams_player_js_quack_summary">استخدام QuackJS بدلًا من yt-dlp-ejs (WebView) لإزالة التشويش</string>
@@ -172,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">يتطلب \'Android VR\' تسجيل دخول منفصل. انقر هنا للمتابعة</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">مسجّل حاليًا في \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">لاستخدام هذه الميزة، غيّر \'العميل الافتراضي\' إلى \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">لاستخدام هذه الميزة، غيّر \'العميل الافتراضي\' إلى \'Android VR\'</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"يتم التحكم به بواسطة MicroG-RE
+
+لاستخدام تدفق تسجيل الدخول القديم، قم بتعطيل \"تسجيل الدخول إلى تطبيقات Google\""</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">تسجيل الدخول إلى \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"تسجيل الدخول إلى 'Android VR' يمكنه إصلاح مشكلات التشغيل لبعض المستخدمين
 
@@ -217,7 +235,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
 • يؤدي تسجيل الخروج أيضًا إلى تسجيل خروج هذا الجهاز من موقع YouTube الإلكتروني"</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_expired">انتهت صلاحية تسجيل الدخول إلى الويب، حاول تسجيل الدخول مرة أخرى</string>
   <string name="morphe_spoof_video_streams_sign_in_mweb_toast_signed_out">تم تسجيل الخروج من موقع YouTube</string>
-  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\'Android System WebView\' غير متاح. يرجى تثبيته أو تمكينه لتسجيل الدخول</string>
+  <string name="morphe_spoof_video_streams_sign_in_mweb_toast_webview_missing">\'Android System WebView\' غير متاح. يرجى تثبيته أو تفعيله لتسجيل الدخول</string>
   <string name="morphe_oauth2_connection_failure_timeout">OAuth2 غير متاح مؤقتًا (انتهت مهلة API)</string>
   <string name="morphe_oauth2_connection_failure_status_400">انتهت صلاحية تسجيل الدخول إلى \'Android VR\'، حاول تسجيل الدخول إلى VR مرة أخرى</string>
   <string name="morphe_oauth2_connection_failure_status">OAuth2 غير متاح مؤقتًا (الحالة %s)</string>
@@ -233,6 +251,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_notification_media_seekbar_title">تعطيل شريط التمرير</string>
   <string name="morphe_disable_notification_media_seekbar_summary">يمنع سحب شريط التقدم على شاشة القفل ولوحة الإشعارات</string>
   <string name="morphe_seek_notification_media_prev_next_title">التمرير باستخدام أزرار السابق &amp; التالي</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">يجعل أزرار الإشعارات وشاشة القفل تتقدم للأمام والخلف بدلًا من تغيير المسارات</string>
   <string name="morphe_seek_notification_media_prev_next_summary">يغير عناصر التحكم لإشعار الوسائط، قفل الشاشة، وسماعات الرأس للتمرير بدلًا من تغيير الفيديوهات</string>
   <string name="morphe_seek_notification_media_rewind_length_title">مدة الترجيع</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">عدد الثواني للترجيع باستخدام زر السابق</string>
@@ -255,6 +274,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_force_original_audio_summary">يقوم دائمًا بتشغيل المقطع الصوتي الأصلي للفيديو بدلًا عن النسخة المدبلجة</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">تخطي الصمت</string>
+  <string name="morphe_skip_silence_ai_hint">يتخطَّى الأجزاء الهادئة التي لا تحتوي على صوت</string>
   <string name="morphe_skip_silence_summary">يتخطى تلقائيًا فترات الصمت في صوت الفيديو</string>
   <string name="morphe_skip_silence_minimum_pause_title">الحد الأدنى لمدة التوقف</string>
   <string name="morphe_skip_silence_minimum_pause_summary">يتم تقصير فترات التوقف التي تبلغ هذه المدة أو أكثر فقط. ويسري هذا عند بدء الفيديو التالي</string>
@@ -274,9 +294,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"تظهر الفيديوهات بدون التأثير حتى يتم إصلاح الكود. قدم هذا الخطأ للذكاء الاصطناعي الذي كتب الكود:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"ينتهي الرمز داخل دالة أو تعليق، لذا فمن المحتمل أنه تم اقتطاعه أثناء النسخ أو اللصق. يمكن أن يتم اقتطاع النص الملصق عند %d حرفًا.
+  <string name="morphe_video_effects_custom_cut_off_message">"ينتهي الرمز داخل دالة أو تعليق، لذا فمن المحتمل أنه قد تم قطعه أثناء النسخ أو اللصق. يمكن أن يتم قطع النص الملصق عند %s حرفًا.
 
-اطلب من الذكاء الاصطناعي رمزًا أقصر، أو قم بلصق الرمز على أجزاء."</string>
+اطلب من الذكاء الاصطناعي تقديم رمز أقصر، أو قم بلصق الرمز على أجزاء."</string>
   <string name="morphe_video_effects_custom_copy_error">خطأ في النسخ</string>
   <string name="morphe_video_effects_custom_save_anyway">حفظ على أي حال</string>
   <string name="morphe_video_effects_custom_delete_title">حذف التأثير؟</string>
@@ -284,7 +304,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- misc.proxy.networkProxyPatch -->
   <string name="morphe_proxy_screen_title">وكيل الشبكة</string>
   <string name="morphe_proxy_screen_summary">توجيه طلبات الشبكة المدعومة من خلال وكيل</string>
-  <string name="morphe_proxy_enabled_title">تمكين الوكيل</string>
+  <string name="morphe_proxy_enabled_title">تفعيل الوكيل</string>
   <string name="morphe_proxy_enabled_summary">يوجّه طلبات الشبكة المدعومة عبر وكيل HTTP أو HTTPS مُكوَّن</string>
   <string name="morphe_proxy_host_title">مضيف الوكيل</string>
   <string name="morphe_proxy_host_summary">اسم المضيف أو عنوان IP لخادم الوكيل</string>
@@ -312,6 +332,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_replace_links_with_shortener_summary">يُلزم استخدام تنسيق رابط \'youtu.be\' المختصر للفيديوهات</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">تذكر جودة الفيديو</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">يحتفظ بالجودة التي اخترتها بدلًا من أن يقوم التطبيق بتغييرها</string>
   <string name="morphe_remember_video_quality_last_selected_summary">يطبق تحديد الجودة اليدوي على كل الفيديوهات المستقبلية</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">إشعارات تغيير الجودة</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">يعرض إشعارًا عند حفظ جودة افتراضية جديدة</string>
@@ -330,7 +351,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- Custom filter -->
   <string name="morphe_custom_filter_screen_title">فلتر مخصص</string>
   <string name="morphe_custom_filter_screen_summary">تكوين فلاتر مخصصة لإخفاء أي مكون</string>
-  <string name="morphe_custom_filter_title">تمكين الفلتر المخصص</string>
+  <string name="morphe_custom_filter_title">تغعيل الفلتر المخصص</string>
   <!-- 'Component path builder strings' is the technical name for identifying the Litho UI layout items to hide. This is an advanced feature and most users will never use this. -->
   <string name="morphe_custom_filter_strings_summary">قائمة بسلاسل بناء مسار المكونات المراد تصفيتها، مفصولة بأسطر جديدة</string>
   <string name="morphe_custom_filter_toast_invalid_syntax">فلتر مخصص غير صالح: %s</string>
@@ -366,6 +387,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">تشغيل</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">إصدار تطبيق وهمي</string>
+  <string name="morphe_spoof_app_version_ai_hint">إعادة مظهر وتخطيط أقدم للتطبيق</string>
   <string name="morphe_spoof_app_version_summary">يجعل الخادم يعتقد أنك تستخدم إصدارًا أقدم من التطبيق لاستعادة ميزات الواجهة القديمة</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"سيتم تغيير إصدار التطبيق إلى إصدار أقدم.
 
@@ -393,8 +415,8 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <!-- layout.glassmenus.glassMenusPatch -->
   <string name="morphe_glass_menus_screen_title">قوائم زجاجية</string>
   <string name="morphe_glass_menus_screen_summary">تظهر القوائم كزجاج متجمد فوق المحتوى المضبّب خلفها</string>
-  <string name="morphe_glass_menus_title">تمكين القوائم الزجاجية</string>
-  <string name="morphe_glass_menus_summary">عرض القوائم والصفحات السفلية كزجاج متجمد، مع تمويه المحتوى الموجود خلفها</string>
+  <string name="morphe_glass_menus_title">تفعيل القوائم الزجاجية</string>
+  <string name="morphe_glass_menus_summary">يعرض القوائم والصفحات السفلية كزجاج متجمد، مع تمويه المحتوى الموجود خلفها</string>
   <string name="morphe_glass_menus_opacity_summary">مدى تغطية القائمة للمحتوى المضبّب (0 شفاف، 100 معتم)</string>
   <string name="morphe_glass_menus_blur_title">الضبابيّة</string>
   <string name="morphe_glass_menus_blur_summary">مدى ضبابيّة المحتوى الموجود خلف القائمة</string>
@@ -410,7 +432,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_ryd_video_likes_hidden_by_video_owner">مخفي بواسطة المالك</string>
   <string name="morphe_ryd_accessibility_dislike_count">ضع علامة لم يعجبني على هذا الفيديو، إلى جانب %s من الأشخاص الآخرين</string>
   <string name="morphe_ryd_accessibility_dislike_percentage">ضع علامة لم يعجني على هذا الفيديو، نسبة الأصوات غير المعجبة هي %s</string>
-  <string name="morphe_ryd_enabled_title">تمكين استعادة عدد مرات لم يعجبني</string>
+  <string name="morphe_ryd_enabled_title">تفعيل استعادة عدد مرات لم يعجبني</string>
   <string name="morphe_ryd_dislike_percentage_title">عرض لم يعجبني كنسبة مئوية</string>
   <string name="morphe_ryd_dislike_percentage_summary">يعرض إحصائية لم يعجبني كنسبة مئوية من الإعجابات بدلًا من رقم</string>
   <string name="morphe_ryd_estimated_like_title">عرض الإعجابات المقدرة</string>
@@ -452,8 +474,6 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_navigation_screen_title">التنقل</string>
   <string name="morphe_privacy_screen_title">الخصوصية &amp; الروابط</string>
   <string name="morphe_morphe_settings_screen_title">الإعدادات &amp; النسخ الاحتياطي</string>
-  <string name="morphe_settings_search_bar_title">عرض شريط البحث في الإعدادات</string>
-  <string name="morphe_settings_search_bar_summary">تعرض شاشة الإعدادات شريط بحث مع زري اللغة ولمحة، بدلًا من اسم الإعدادات وزر البحث</string>
   <string name="morphe_video_quality_category_title">الجودة</string>
   <string name="morphe_video_audio_category_title">الصوت</string>
   <string name="morphe_video_picture_category_title">الصورة</string>
@@ -476,6 +496,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_change_start_page_entry_search">البحث</string>
   <string name="morphe_change_start_page_entry_subscriptions">الاشتراكات</string>
   <string name="morphe_change_start_page_title">صفحة البدء</string>
+  <string name="morphe_change_start_page_ai_hint">أي تبويب أو صفحة يفتح عليها التطبيق، مثل الاشتراكات، استكشاف أو المكتبة</string>
   <string name="morphe_action_buttons_screen_title">أزرار الإجراء</string>
   <string name="morphe_flyout_menu_screen_title">القائمة المنبثقة</string>
   <string name="morphe_miniplayer_screen_title">المشغل المصغر</string>
@@ -488,6 +509,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_download_force_4k_title">فرض توفُّر تنزيل 4K</string>
   <string name="morphe_glass_opacity_title">شفافية الزجاج</string>
   <string name="morphe_header_logo_title">علامة الشعار</string>
+  <string name="morphe_header_logo_ai_hint">الشعار في الزاوية العليا اليمنى من شاشة البداية</string>
   <string name="morphe_hide_action_bar_title">إخفاء شريط الإجراءات</string>
   <string name="morphe_hide_cast_button_title">إخفاء زر البث</string>
   <string name="morphe_hide_comments_button_title">إخفاء زر التعليقات</string>
@@ -513,7 +535,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_navigation_bar_glass_size_buttons_shown">الأزرار المعروضة: %1$s من %2$s</string>
   <string name="morphe_navigation_bar_glass_size_height">الارتفاع</string>
   <string name="morphe_navigation_bar_glass_size_width">أقصى عرض</string>
-  <string name="morphe_navigation_bar_glass_title">تمكين شريط التنقل الزجاجي</string>
+  <string name="morphe_navigation_bar_glass_title">تفعيل شريط التنقل الزجاجي</string>
   <string name="morphe_positive_number_invalid">يجب أن تكون القيمة رقمًا موجبًا</string>
   <string name="morphe_private_user_id_invalid">يجب أن يكون معرف المستخدم الخاص 30 حرفًا على الأقل</string>
   <string name="morphe_private_user_id_title">معرف المستخدم User ID الفريد الخاص بك</string>
@@ -534,4 +556,25 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_videos">الفيديوهات</string>
   <string name="morphe_vote_downvote">اعتراض</string>
   <string name="morphe_vote_upvote">تأييد</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">تفعيل Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_account_title">حساب Discord</string>
+  <string name="morphe_discord_rpc_account_login_failed">تعذر تسجيل الدخول إلى Discord: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">تعذر تسجيل الدخول إلى Discord، لا يوجد متصفح ويب مثبت</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">غير مطلوب، تطبيق Discord على هذا الجهاز يعرض نشاطك. انقر لتسجيل الدخول على أي حال</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">تم تسجيل الدخول باسم %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">لم يتم تسجيل الدخول. انقر لتسجيل الدخول</string>
+  <string name="morphe_discord_rpc_account_log_out">تسجيل الخروج</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">تم تسجيل الخروج</string>
+  <string name="morphe_discord_rpc_activity_name_title">اسم النشاط</string>
+  <string name="morphe_discord_rpc_button_label_title">تسمية الزر</string>
+  <string name="morphe_discord_rpc_details_template_title">السطر الأول</string>
+  <string name="morphe_discord_rpc_display_category_title">العرض</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">إخفاء عند الإيقاف</string>
+  <string name="morphe_discord_rpc_show_buttons_title">إظهار الزر</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">إظهار الطوابع الزمنية</string>
+  <string name="morphe_discord_rpc_state_template_title">السطر الثاني</string>
+  <string name="morphe_discord_rpc_templates_category_title">النص</string>
 </resources>

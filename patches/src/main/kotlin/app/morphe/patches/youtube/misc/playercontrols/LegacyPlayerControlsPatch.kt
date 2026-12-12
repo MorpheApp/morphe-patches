@@ -52,6 +52,7 @@ import app.morphe.patches.youtube.misc.playservice.is_21_36_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_38_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_41_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_47_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -183,7 +184,8 @@ internal fun disableNewPlayerControlsFeatureFlag() {
     if (newPlayerControlsOverride) return
     newPlayerControlsOverride = true
 
-    if (is_20_31_or_greater) {
+    // 21.49+ always uses the player seekbar.
+    if (is_20_31_or_greater && !is_21_49_or_greater) {
         PlayerSeekbarFeatureFlagFingerprint.matchAll().forEach {
             it.method.insertLiteralOverride(
                 it.instructionMatches.first().index,
@@ -356,7 +358,7 @@ val legacyPlayerControlsPatch = patch(
                 // The image parameter can be reused after it's read, so the image is handed at the start.
                 addInstruction(
                     0,
-                    "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->setTintImage(Ljava/lang/Object;)V"
+                    "invoke-static { p0 }, $EXTENSION_CLASS->setTintImage(Ljava/lang/Object;)V"
                 )
             }
 

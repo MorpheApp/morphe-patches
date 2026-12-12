@@ -10,20 +10,25 @@
 
 package app.morphe.extension.youtube.patches;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.DownloadMode;
+import app.morphe.extension.shared.patches.ExportVideoDownloader;
 import app.morphe.extension.shared.settings.preference.ExternalDownloaderPreference;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.shared.PipDismissHelper;
 import app.morphe.extension.youtube.videoplayer.ExternalDownloadButton;
+import app.morphe.extension.youtube.videoplayer.LegacyPlayerControlButton;
 
 @SuppressWarnings("unused")
 public final class DownloadsPatch {
 
     /**
-     * Ordinal of the action of the offline playlist endpoint that saves the playlist.
+     * Ordinal of the action of the offline video and playlist endpoints that saves the video or playlist.
      */
-    private static final int OFFLINE_PLAYLIST_ACTION_ADD_ORDINAL = 1;
+    private static final int OFFLINE_ACTION_ADD_ORDINAL = 1;
 
     @SuppressWarnings("SameReturnValue")
     public static boolean isPatchIncluded() {
@@ -31,15 +36,14 @@ public final class DownloadsPatch {
     }
 
     /**
-     * @return If the downloads patch is included and videos are downloaded in-app
-     *         or with an external downloader, so a Download button can be added.
+     * @return If the downloads patch is included and videos are downloaded in-app,
+     *         with an external downloader or to documents, so a Download button can be added.
      */
     public static boolean canDownloadWithoutAppButton() {
         if (!isPatchIncluded()) {
             return false;
         }
-        DownloadMode mode = Settings.DOWNLOAD_MODE.get();
-        return mode == DownloadMode.IN_APP || mode == DownloadMode.EXTERNAL;
+        return Settings.DOWNLOAD_MODE.get() != DownloadMode.DEFAULT;
     }
 
     /**
@@ -48,18 +52,23 @@ public final class DownloadsPatch {
      * Called from the in-app download hook,
      * for both the player action button (below the video)
      * and the 'Download video' flyout option for feed videos.
+     * Only saving is handled, so videos saved in-app can still be removed, paused or resumed
+     * after the download mode is changed.
      * <p>
      * Appears to always be called from the main thread.
+     *
+     * @param action Action of the offline video endpoint.
      */
-    public static boolean inAppDownloadButtonOnClick(String videoId) {
-        return downloadVideo(videoId);
+    public static boolean inAppDownloadButtonOnClick(String videoId, Enum<?> action) {
+        return action.ordinal() == OFFLINE_ACTION_ADD_ORDINAL && downloadVideo(videoId);
     }
 
     /**
      * @return If videos are downloaded by Morphe instead of the app.
      */
     public static boolean isDownloadModeHandledByMorphe() {
-        return Settings.DOWNLOAD_MODE.get() == DownloadMode.EXTERNAL;
+        DownloadMode mode = Settings.DOWNLOAD_MODE.get();
+        return mode == DownloadMode.EXTERNAL || mode == DownloadMode.EXPORT;
     }
 
     /**
@@ -85,6 +94,12 @@ public final class DownloadsPatch {
                 return false;
             }
 
+            if (Settings.DOWNLOAD_MODE.get() == DownloadMode.EXPORT) {
+                ExportVideoDownloader.download(videoId, LegacyPlayerControlButton.getDialogBackgroundColor(),
+                        PipDismissHelper::dismissOnPip);
+                return true;
+            }
+
             if (ExternalDownloadButton.quickMenuOnTap()) {
                 ExternalDownloadButton.showQuickDownloadMenu(Utils.getActivity(), videoId);
                 return true;
@@ -104,13 +119,21 @@ public final class DownloadsPatch {
      * Called when a playlist is saved or removed,
      * such as with the Download button of a playlist page header.
      * Only saving opens the external downloader, so playlists saved in-app can still be removed.
+     * Playlists can't be downloaded to documents, so saving them in-app is blocked in that mode.
      *
      * @param action Action of the offline playlist endpoint.
      */
     public static boolean offlinePlaylistEndpointOnClick(String playlistId, Enum<?> action) {
         try {
-            if (Settings.DOWNLOAD_MODE.get() != DownloadMode.EXTERNAL
-                    || action.ordinal() != OFFLINE_PLAYLIST_ACTION_ADD_ORDINAL) {
+            DownloadMode mode = Settings.DOWNLOAD_MODE.get();
+            if (action.ordinal() != OFFLINE_ACTION_ADD_ORDINAL) {
+                return false;
+            }
+            if (mode == DownloadMode.EXPORT) {
+                Utils.showToastShort(str("morphe_export_video_download_playlist_unsupported"));
+                return true;
+            }
+            if (mode != DownloadMode.EXTERNAL) {
                 return false;
             }
 

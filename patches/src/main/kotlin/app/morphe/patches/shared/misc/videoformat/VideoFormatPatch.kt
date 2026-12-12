@@ -85,8 +85,7 @@ internal fun videoFormatPatch(
                     insertIndex,
                     """
                         # Get video ID.
-                        move-object/from16 t0, p0
-                        iget-object t0, t0, $videoIdField
+                        iget-object t0, p0, $videoIdField
                         
                         # Override adaptive formats.
                         invoke-static { t0, v$adaptiveFormatsRegister }, $EXTENSION_CLASS->hookAdaptiveFormats(Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
@@ -100,10 +99,13 @@ internal fun videoFormatPatch(
     }
 }
 
-internal fun hookAdaptiveFormat(descriptor: String) = adaptiveFormatMethod.get()!!.addInstructions(
+/**
+ * Adds a callback specified as `Lclass;->method`. The hook supplies the fixed callback prototype.
+ */
+internal fun hookAdaptiveFormat(methodWithoutPrototype: String) = adaptiveFormatMethod.get()!!.addInstructions(
     0,
     """
-        invoke-static { p0, p1 }, $descriptor(Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
+        invoke-static { p0, p1 }, $methodWithoutPrototype(Ljava/lang/String;Ljava/util/List;)Ljava/util/List;
         move-result-object p1
     """
 )

@@ -10,7 +10,6 @@ package app.morphe.extension.music.patches.lyrics;
 import android.media.MediaDescription;
 import android.media.session.MediaSession;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.List;
@@ -40,8 +39,8 @@ final class SessionQueue {
      * id it is a repeat, any other value is only a title to prefetch.
      */
     @Nullable
-    static TrackInfo nextTrackOf(@NonNull String currentVideoId,
-                                 @NonNull String[] videoIdOut) {
+    static TrackInfo nextTrackOf(String currentVideoId,
+                                 String[] videoIdOut) {
         List<MediaSession.QueueItem> items = queueItems();
         if (items.isEmpty()) return null;
 
@@ -61,7 +60,6 @@ final class SessionQueue {
         return trackOf(next, videoIdOut);
     }
 
-    @NonNull
     private static List<MediaSession.QueueItem> queueItems() {
         try {
             MediaSession session = LockScreenLyrics.mediaSession();
@@ -82,7 +80,7 @@ final class SessionQueue {
 
     @Nullable
     private static TrackInfo trackOf(@Nullable MediaSession.QueueItem item,
-                                     @NonNull String[] videoIdOut) {
+                                     String[] videoIdOut) {
         if (item == null) return null;
 
         videoIdOut[0] = mediaIdOf(item);

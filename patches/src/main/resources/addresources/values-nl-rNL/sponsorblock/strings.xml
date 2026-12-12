@@ -14,9 +14,14 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Schakel SponsorBlock in</string>
+  <string name="morphe_sb_enabled_ai_hint">Sla sponsors, intro\'s, outro\'s en andere segmenten automatisch over</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock is een crowdsourced systeem om vervelende delen van YouTube-video\'s over te slaan</string>
   <string name="morphe_sb_voting_button_title">Toon de stemknop</string>
   <string name="morphe_sb_voting_button_summary">Voegt een knop toe om segmenten positief of negatief te beoordelen</string>
@@ -150,6 +155,7 @@ Bestaat al"</string>
   <string name="morphe_sb_vote_failed_timeout">Kan niet voor segment stemmen (API-time-out)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Kan niet voor segment stemmen (status: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Kan niet voor segment stemmen: %s</string>
+  <string name="morphe_sb_vote_title">Stem op segmenten</string>
   <string name="morphe_sb_vote_category">Verander categorie</string>
   <string name="morphe_sb_vote_no_segments">Er zijn geen segmenten om voor te stemmen</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

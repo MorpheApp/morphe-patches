@@ -27,8 +27,6 @@ import android.view.Gravity;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.BaseAdapter;
 import android.widget.Button;
@@ -237,19 +235,8 @@ public abstract class AbstractFeatureFlagsManagerPreference<K extends Comparable
         View contentView = createContentView(context, dialog);
         customDialog.addContent(contentView, contentParams);
 
-        dialog.show();
-
-        Window window = dialog.getWindow();
-        if (window != null) {
-            WindowManager.LayoutParams params = window.getAttributes();
-            params.height = WindowManager.LayoutParams.MATCH_PARENT;
-            window.setAttributes(params);
-
-            // Keep the buttons reachable while the keyboard is open, and do not
-            // open the keyboard until the search box is tapped.
-            window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_HIDDEN
-                    | WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
-        }
+        // Do not open the keyboard until the search box is tapped.
+        customDialog.showFullHeight(true);
     }
 
     /**

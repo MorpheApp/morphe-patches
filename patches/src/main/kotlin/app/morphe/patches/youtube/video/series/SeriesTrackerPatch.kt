@@ -152,7 +152,7 @@ val seriesTrackerPatch = patch(
 
                 addInstruction(
                     index + 1,
-                    "invoke-static/range { v$register .. v$register }, " +
+                    "invoke-static { v$register }, " +
                             "${SERIES_TRACKER_EXTENSION_PREFIX}PlaybackSession;->attach(Landroid/media/session/MediaSession;)V"
                 )
             }

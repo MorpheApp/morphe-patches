@@ -16,6 +16,7 @@ import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.InstructionLocation.MatchBeforeAnywhere
 import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
+import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
@@ -215,6 +216,22 @@ internal object SearchResultsFragmentOnCreateViewFingerprint : Fingerprint(
 )
 
 /**
+ * The search page, where the query is typed and the suggestions are shown.
+ */
+internal object SearchFragmentOnCreateViewFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "Landroid/view/View;",
+    parameters = listOf(
+        "Landroid/view/LayoutInflater;",
+        "Landroid/view/ViewGroup;",
+        "Landroid/os/Bundle;"
+    ),
+    filters = listOf(
+        string("search-lens-button")
+    )
+)
+
+/**
  * Controller of the tabs of a page with tabs, such as the tabs at the top of Home or the tabs of a channel.
  */
 internal object TabListControllerFingerprint : Fingerprint(
@@ -243,6 +260,25 @@ internal object TabListControllerTabSelectedFingerprint : Fingerprint(
             returnType = "V",
             parameters = listOf("Ljava/lang/String;"),
             location = MatchAfterImmediately()
+        )
+    )
+)
+
+/**
+ * Tabs of the browse response (singleColumnBrowseResultsRenderer).
+ * The tab protos are converted to tab items, that are cached in a field of the class.
+ */
+internal object BrowseResponseTabsFingerprint : Fingerprint(
+    interfaces = listOf("Landroid/os/Parcelable;"),
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL, AccessFlags.DECLARED_SYNCHRONIZED),
+    returnType = "L",
+    parameters = listOf(),
+    filters = listOf(
+        literal(58173949L),
+        methodCall(name = "stream"),
+        fieldAccess(
+            opcode = Opcode.IPUT_OBJECT,
+            definingClass = "this"
         )
     )
 )

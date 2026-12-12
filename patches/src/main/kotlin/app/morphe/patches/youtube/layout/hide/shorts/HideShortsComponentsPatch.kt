@@ -1,6 +1,10 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/654
+ * https://github.com/MorpheApp/morphe-patches/pull/1275
+ * https://github.com/MorpheApp/morphe-patches/pull/4696
+ * https://github.com/MorpheApp/morphe-patches/pull/5546
+ * https://github.com/MorpheApp/morphe-patches/pull/6164
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -44,6 +48,7 @@ import app.morphe.patches.youtube.misc.playservice.is_21_02_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_05_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_17_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -90,6 +95,7 @@ private val hideShortsComponentsResourcePatch = patch {
                     if (is_20_51_or_greater) {
                         add(SwitchPreference("morphe_disable_shorts_horizontal_swiping"))
                     }
+                    add(SwitchPreference("morphe_disable_shorts_vertical_swiping"))
                     add(SwitchPreference("morphe_hide_shorts_live_streams", titleKey = "morphe_hide_live_streams_title"))
                     // 20.26 receives no content type, so posts cannot be found.
                     if (is_20_51_or_greater) {
@@ -331,7 +337,11 @@ val hideShortsComponentsPatch = patch(
             )
 
         // Hide the bottom bar container of the Shorts player.
-        ShortsBottomBarContainerFingerprint.let {
+        (if (is_21_49_or_greater) {
+            ShortsBottomBarContainerHeightFingerprint
+        } else {
+            ShortsBottomBarContainerFingerprint
+        }).let {
             it.method.apply {
                 val targetIndex = it.instructionMatches.last().index
                 val heightRegister = getInstruction<OneRegisterInstruction>(targetIndex).registerA
@@ -389,6 +399,58 @@ val hideShortsComponentsPatch = patch(
 
         // endregion
 
+        // region Disable vertical swiping.
+
+        // Only touches see a pager that cannot scroll vertically. Scrolls that the app starts,
+        // such as autoplay going to the next Short, check the layout manager as well and still work.
+        arrayOf(
+            RecyclerViewOnInterceptTouchEventFingerprint,
+            RecyclerViewOnTouchEventFingerprint
+        ).forEach { fingerprint ->
+            fingerprint.method.apply {
+                val recyclerViewRegister = getInstruction<TwoRegisterInstruction>(
+                    fingerprint.instructionMatches[2].index
+                ).registerB
+                val moveResultIndex = fingerprint.instructionMatches[4].index
+                val canScrollVerticallyRegister =
+                    getInstruction<OneRegisterInstruction>(moveResultIndex).registerA
+
+                addInstructions(
+                    moveResultIndex + 1,
+                    """
+                        instance-of t0, v$recyclerViewRegister, $REEL_RECYCLER_VIEW_CLASS
+                        if-eqz t0, :not_shorts_pager
+                        invoke-static { v$canScrollVerticallyRegister }, $EXTENSION_FILTER->allowVerticalSwiping(Z)Z
+                        move-result v$canScrollVerticallyRegister
+                        :not_shorts_pager
+                        nop
+                    """
+                )
+            }
+        }
+
+        SwipeRefreshLayoutCanChildScrollUpFingerprint.let {
+            val childField = it.instructionMatches.first().fieldReference
+
+            it.method.addInstructions(
+                0,
+                """
+                    invoke-static { }, $EXTENSION_FILTER->disablePullToRefresh()Z
+                    move-result v0
+                    if-eqz v0, :pull_to_refresh_allowed
+                    iget-object v0, p0, $childField
+                    instance-of v0, v0, $REEL_RECYCLER_VIEW_CLASS
+                    if-eqz v0, :pull_to_refresh_allowed
+                    const/4 v0, 0x1
+                    return v0
+                    :pull_to_refresh_allowed
+                    nop
+                """
+            )
+        }
+
+        // endregion
+
         // region Filter the Shorts sequence.
 
         // The live streams, posts and surveys are removed from the sequence responses,
@@ -427,7 +489,7 @@ val hideShortsComponentsPatch = patch(
             addInstructions(
                 0,
                 """
-                    invoke-static/range { p1 .. p1 }, $filterSequenceResponseMethod
+                    invoke-static { p1 }, $filterSequenceResponseMethod
                     move-result-object p1
                 """
             )

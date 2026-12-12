@@ -1,3 +1,15 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/23
+ * https://github.com/MorpheApp/morphe-patches/pull/2309
+ * https://github.com/MorpheApp/morphe-patches/pull/6189
+ *
+ * Original hard forked code:
+ * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ */
+
 package app.morphe.extension.shared.settings.preference;
 
 import static app.morphe.extension.shared.StringRef.str;
@@ -23,6 +35,7 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.oauth2.object.AccessTokenData;
 import app.morphe.extension.shared.oauth2.object.ActivationCodeData;
 import app.morphe.extension.shared.oauth2.requests.OAuth2Requester;
+import app.morphe.extension.shared.patches.GmsCoreSupportPatch;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.ui.CustomDialog;
@@ -142,7 +155,9 @@ public abstract class OAuth2Preference extends Preference implements Preference.
     }
 
     protected void updateUI(boolean currentlySignedIn) {
-        final boolean isSettingEnabled = isSettingEnabled();
+        // With 'Sign in to Google apps', MicroG-RE gives out the token instead.
+        final boolean remoteAuthEnabled = GmsCoreSupportPatch.isRemoteAuthEnabled();
+        final boolean isSettingEnabled = !remoteAuthEnabled && isSettingEnabled();
         setEnabled(isSettingEnabled);
 
         String summaryKey;
@@ -150,8 +165,10 @@ public abstract class OAuth2Preference extends Preference implements Preference.
             summaryKey = currentlySignedIn
                     ? "morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in"
                     : "morphe_spoof_video_streams_sign_in_android_vr_about_summary";
+        } else if (remoteAuthEnabled) {
+            summaryKey = "morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote";
         } else {
-            summaryKey = "morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled";
+            summaryKey = "morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic";
         }
         setSummary(str(summaryKey));
     }

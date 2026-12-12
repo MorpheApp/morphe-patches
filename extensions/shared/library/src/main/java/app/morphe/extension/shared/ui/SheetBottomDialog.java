@@ -43,11 +43,11 @@ import android.widget.Scroller;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.function.IntConsumer;
 
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.IntegerSetting;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
@@ -62,18 +62,22 @@ import app.morphe.extension.shared.theme.ThemeUtils;
 public class SheetBottomDialog {
 
     /**
+     * Duration of the slide in and out of every sheet, in milliseconds.
+     */
+    public static final int ANIMATION_DURATION = 250;
+
+    /**
      * Creates a {@link SlideDialog} that slides up from the bottom of the screen with a specified content view.
      * The dialog supports drag-to-dismiss functionality, allowing the user to drag it downward to close it,
      * with proper handling of nested scrolling for scrollable content (e.g., {@link ListView}).
      * It includes side margins, a top spacer for drag interaction, and can be dismissed by touching outside.
      *
-     * @param context           The context used to create the dialog.
-     * @param contentView       The {@link View} to be displayed inside the dialog, such as a {@link LinearLayout}
-     *                          containing a {@link ListView}, buttons, or other UI elements.
-     * @param animationDuration The duration of the slide-in and slide-out animations in milliseconds.
+     * @param context     The context used to create the dialog.
+     * @param contentView The {@link View} to be displayed inside the dialog, such as a {@link LinearLayout}
+     *                    containing a {@link ListView}, buttons, or other UI elements.
      * @return A configured {@link SlideDialog} instance ready to be shown.
      */
-    public static SlideDialog createSlideDialog(@NonNull Context context, @NonNull View contentView, int animationDuration) {
+    public static SlideDialog createSlideDialog(Context context, View contentView) {
         SlideDialog dialog = new SlideDialog(context);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         dialog.setCancelable(true);
@@ -83,7 +87,7 @@ public class SheetBottomDialog {
         wrapperLayout.setOrientation(LinearLayout.VERTICAL);
 
         // Drag container.
-        DraggableLinearLayout dragContainer = new DraggableLinearLayout(context, animationDuration);
+        DraggableLinearLayout dragContainer = new DraggableLinearLayout(context, ANIMATION_DURATION);
         dragContainer.setOrientation(LinearLayout.VERTICAL);
         dragContainer.dialog = dialog;
 
@@ -100,6 +104,7 @@ public class SheetBottomDialog {
         dragContainer.addView(contentView);
 
         wrapperLayout.addView(dragContainer);
+        LanguageDirection.apply(wrapperLayout);
         dialog.setContentView(wrapperLayout);
 
         Window window = dialog.getWindow();
@@ -109,7 +114,7 @@ public class SheetBottomDialog {
         }
 
         dialog.animView = dragContainer;
-        dialog.duration = animationDuration;
+        dialog.duration = ANIMATION_DURATION;
 
         return dialog;
     }
@@ -125,7 +130,7 @@ public class SheetBottomDialog {
      *                        the default dialog background color.
      * @return A configured {@link DraggableLinearLayout} with a handle bar and styled background.
      */
-    public static DraggableLinearLayout createMainLayout(@NonNull Context context, @Nullable Integer backgroundColor) {
+    public static DraggableLinearLayout createMainLayout(Context context, @Nullable Integer backgroundColor) {
         DraggableLinearLayout mainLayout = new DraggableLinearLayout(context);
         mainLayout.setOrientation(LinearLayout.VERTICAL);
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(
@@ -160,6 +165,14 @@ public class SheetBottomDialog {
     }
 
     /**
+     * Pads a layout of {@link #createMainLayout} for content with margins, such as a title and text,
+     * rather than rows that span the whole width.
+     */
+    public static void setContentPadding(View mainLayout) {
+        mainLayout.setPadding(Dim.dp16, 0, Dim.dp16, Dim.dp16);
+    }
+
+    /**
      * Share of the screen height a scrollable dialog content takes up at most.
      */
     public static final int DEFAULT_MAX_HEIGHT_PERCENT = 75;
@@ -167,7 +180,7 @@ public class SheetBottomDialog {
     /**
      * @see #createCappedScrollView(Context, int)
      */
-    public static ScrollView createCappedScrollView(@NonNull Context context) {
+    public static ScrollView createCappedScrollView(Context context) {
         return createCappedScrollView(context, DEFAULT_MAX_HEIGHT_PERCENT);
     }
 
@@ -179,7 +192,7 @@ public class SheetBottomDialog {
      * @param maxHeightPercent Share of the screen height the content may take up. Pass one only
      *                         when this dialog has a reason to differ from the default.
      */
-    public static ScrollView createCappedScrollView(@NonNull Context context, int maxHeightPercent) {
+    public static ScrollView createCappedScrollView(Context context, int maxHeightPercent) {
         ScrollView scrollView = new ScrollView(context) {
             @Override
             protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
@@ -312,7 +325,7 @@ public class SheetBottomDialog {
         /**
          * Constructs a new {@link DraggableLinearLayout} with the specified context.
          */
-        public DraggableLinearLayout(@NonNull Context context) {
+        public DraggableLinearLayout(Context context) {
             this(context, 0);
         }
 
@@ -322,7 +335,7 @@ public class SheetBottomDialog {
          * @param context      The context used to initialize the layout.
          * @param animDuration The duration of the drag animation in milliseconds.
          */
-        public DraggableLinearLayout(@NonNull Context context, int animDuration) {
+        public DraggableLinearLayout(Context context, int animDuration) {
             super(context);
             scroller = new Scroller(context, new DecelerateInterpolator());
             velocityTracker = VelocityTracker.obtain();
@@ -469,7 +482,7 @@ public class SheetBottomDialog {
         /**
          * Constructs a new {@link SlideDialog} with the specified context.
          */
-        public SlideDialog(@NonNull Context context) {
+        public SlideDialog(Context context) {
             super(context);
             screenHeight = context.getResources().getDisplayMetrics().heightPixels;
         }
@@ -506,6 +519,21 @@ public class SheetBottomDialog {
                 animView.animate().cancel();
             }
             isDismissing = false;
+            dismissIfAttached();
+        }
+
+        /**
+         * Dismisses the dialog only if its window is still attached. The host activity can be
+         * destroyed while the slide animation runs, and dismissing a dialog whose window was
+         * already removed throws IllegalArgumentException.
+         */
+        private void dismissIfAttached() {
+            Window window = getWindow();
+            View decorView = window == null ? null : window.peekDecorView();
+            if (decorView != null && !decorView.isAttachedToWindow()) {
+                Logger.printDebug(() -> "Dialog window is no longer attached, skipping dismiss");
+                return;
+            }
             super.dismiss();
         }
 
@@ -519,7 +547,7 @@ public class SheetBottomDialog {
             isDismissing = true;
 
             if (animView == null) {
-                super.dismiss();
+                dismissIfAttached();
                 isDismissing = false;
                 return;
             }
@@ -530,8 +558,8 @@ public class SheetBottomDialog {
                     .setListener(new AnimatorListenerAdapter() {
                         @Override
                         public void onAnimationEnd(Animator animation) {
-                            SlideDialog.super.dismiss();
                             isDismissing = false;
+                            dismissIfAttached();
                         }
                     })
                     .start();

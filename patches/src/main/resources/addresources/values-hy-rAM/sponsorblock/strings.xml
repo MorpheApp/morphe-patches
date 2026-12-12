@@ -14,9 +14,14 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Միացնել SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">Ավտոմատ բաց թողնել հովናվորներին, ներածությունները, եզրակացությունները և այլ հատվածներ</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock-ը համայնքային համակարգ է YouTube տեսանյութերի ձանձրալի հատվածները բաց թողնելու համար</string>
   <string name="morphe_sb_voting_button_title">Ցույց տալ քվեարկության կոճակը</string>
   <string name="morphe_sb_voting_button_summary">Ավելացնում է կոճակ՝ հատվածները դրական կամ բացասական գնահատելու համար</string>
@@ -150,6 +155,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_failed_timeout">Հնարավոր չէ քվեարկել հատվածի համար (API-ի ժամանակը սպառվել է)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Հնարավոր չէ քվեարկել հատվածի համար (կարգավիճակ՝ %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Հնարավոր չէ քվեարկել հատվածի համար՝ %s</string>
+  <string name="morphe_sb_vote_title">Քվեարկել հատվածների համար</string>
   <string name="morphe_sb_vote_category">Փոխել կատեգորիան</string>
   <string name="morphe_sb_vote_no_segments">Չկան հատվածներ քվեարկելու համար</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

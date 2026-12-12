@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.androidauto.androidAutoPatch -->
@@ -28,6 +32,7 @@ Second \"item\" text"</string>
   <!-- app.morphe.patches.music.interaction.jam -->
   <string name="morphe_music_jam_update_host_controls">Ažurirajte hostov Jam patch da biste koristili pauzu i nastavak</string>
   <string name="morphe_music_jam_probe_title">Dijeljenje reda čekanja za Jam</string>
+  <string name="morphe_music_jam_probe_ai_hint">Slušajte zajedno s prijateljima na uređajima u blizini i dijelite jednu reprodukcijsku listu putem Wi-Fi mreže</string>
   <string name="morphe_music_jam_probe_summary">Pokrenite ili se pridružite obližnjoj sesiji Jam i uređujte njezin red čekanja pomoću aplikacije Jam Layer</string>
   <string name="morphe_music_jam_enabled_title">Omogućite dijeljenje reda čekanja za Jam.</string>
   <string name="morphe_music_jam_enabled_summary">Omogućuje integraciju sa značajkom Jam nakon ponovnog pokretanja aplikacije YouTube Music</string>
@@ -123,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">Uvijek reproduciraj verziju pjesme</string>
   <string name="morphe_music_auto_song_version_summary">Zamjenjuje službene glazbene videozapise u redu čekanja odgovarajućom pjesmom. Zahtijeva da postavka aplikacije \"Nemoj reproducirati glazbene videozapise\" bude uključena. Pjesme bez točnog odgovora ostaju nepromijenjene</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Preuzmite glazbene videozapise, podcastove ili pjesme pomoću aplikacija za preuzimanje trećih strana</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Koristi vanjski downloader za izbornik Preuzimanja</string>
   <string name="morphe_external_downloader_menu_summary">Opcija Preuzimanja u izbornicima otvara vaš vanjski downloader umjesto toga</string>
@@ -139,6 +143,13 @@ Mapa za izvoz: %s"</string>
   <string name="morphe_export_download_notification_channel">Izvozi preuzimanja</string>
   <string name="morphe_export_download_saved">Preuzimanje je izvezeno u %s</string>
   <string name="morphe_export_download_failed">Preuzimanje nije moguće izvesti</string>
+  <string name="morphe_export_video_download_load_failed">Nije moguće učitati formate preuzimanja</string>
+  <string name="morphe_export_video_download_in_progress">Preuzimanje je već u tijeku</string>
+  <string name="morphe_export_video_download_started">Preuzimanje</string>
+  <string name="morphe_export_video_download_progress">Preuzimanje: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Preuzimanje otkazano</string>
+  <string name="morphe_export_video_download_failed">Nije uspjelo preuzimanje</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Albumi i liste za reprodukciju ne mogu se izvesti u dokumente. Umjesto toga preuzmite svaku pjesmu pojedinačno</string>
   <string name="morphe_export_download_all_flyout_title">Izvezi sve na uređaj</string>
   <string name="morphe_export_download_all_started">Izvoz svih preuzimanja</string>
   <string name="morphe_export_download_all_title">Sva preuzimanja</string>
@@ -162,14 +173,18 @@ Mapa za izvoz: %s"</string>
   <string name="morphe_music_hide_podcast_episode_download_button_summary">Sakriva gumb za preuzimanje u podcast emisiji</string>
   <string name="morphe_music_hide_explore_shelf_title">Sakrij policu Istraživanje</string>
   <string name="morphe_music_hide_filter_bar_title">Sakrij traku filtra</string>
+  <string name="morphe_music_hide_filter_bar_ai_hint">Uklanja red s čipovima za raspoloženje i aktivnosti na vrhu početnog feeda</string>
   <string name="morphe_music_hide_grid_shelves_title">Sakrij mrežne police</string>
+  <string name="morphe_music_hide_grid_shelves_ai_hint">Uklanja višestupčaste sekcije kartica iz početnog feeda i feeda za pregled</string>
   <string name="morphe_music_hide_new_button_title">Sakrij gumb Novo</string>
   <string name="morphe_music_hide_new_button_summary">Skriva tipku Novo u kartici Knjižnica</string>
   <string name="morphe_music_hide_list_shelves_title">Sakrij popis polica</string>
+  <string name="morphe_music_hide_list_shelves_ai_hint">Uklanja okomite retke pjesama i reprodukcijskih lista iz feedova Početni i Pretraži</string>
   <string name="morphe_music_hide_lyrics_panel_category_title">Ploča s tekstom pjesme</string>
   <string name="morphe_music_hide_new_from_shelf_title">Sakrij policu \'Novo od\'</string>
   <string name="morphe_music_hide_playlist_shelves_title">Sakrij police popisa za reprodukciju</string>
   <string name="morphe_music_hide_speed_dial_shelf_title">Sakrij policu \'Brzi izbor\'</string>
+  <string name="morphe_music_hide_speed_dial_shelf_ai_hint">Uklanja mrežu za brzi odabir omiljenih pjesama i izvođača na vrhu početnog zaslona</string>
   <string name="morphe_music_hide_you_may_also_like_section_title">Sakrij odjeljak \'Možda će vam se svidjeti\'</string>
   <string name="morphe_music_hide_your_downloads_shelf_title">Sakrij policu \"Vaše preuzimanja\"</string>
   <string name="morphe_music_hide_audio_video_toggle_title">Sakrij preklopnik Audio / Video</string>
@@ -225,29 +240,31 @@ Zaključani zaslon ili obavijest mogu nakratko prikazati zastarjelo stanje usred
 Pauziranje crossfadea radi gledanja glazbenog videozapisa može ostaviti neke videozapise crnima. Pauziranje crossfadea prije odabira pjesme to izbjegava"</string>
   <string name="morphe_music_crossfade_about_unsupported_title">Nije podržano</string>
   <string name="morphe_music_crossfade_about_unsupported_summary">Castanje ili zrcaljenje zvuka (Chromecast, zrcaljenje zaslona ili zvuka)</string>
-  <string name="morphe_music_crossfade_about_credit_title">Zasluge</string>
-  <string name="morphe_music_crossfade_about_credit_summary">Crossfade značajku omogućio VazerOG</string>
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <string name="morphe_music_remember_repeat_state_title">Zapamti stanje ponavljanja</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Zapamti stanje miješanja</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Presmiješaj samo nepuštene pjesme s albuma</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Uključivanje presmiješavanja tijekom albuma zadržava pjesme koje su već puštene prije trenutne pjesme i presmiješava samo ostatak</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Zauzmi pauzu kada je zvuk isključen</string>
   <string name="morphe_music_pause_when_muted_summary">Zauzima pauzu u reprodukciji kada je sistemska glasnoća isključena i nastavlja je kada se glasnoća poveća</string>
-  <!-- interaction.sonos.sonosCastPatch -->
-  <string name="morphe_music_sonos_cast_title">Sonos Cast</string>
-  <string name="morphe_music_sonos_cast_summary">Gumb Cast također može streamati na Sonos i druge UPnP zvučnike u vašoj Wi-Fi mreži</string>
-  <string name="morphe_music_sonos_cast_sheet_title">Povežite se s uređajem</string>
-  <string name="morphe_music_sonos_cast_searching">Traženje zvučnika u vašoj Wi-Fi mreži…</string>
-  <string name="morphe_music_sonos_cast_choose_speaker">Odaberite zvučnik u vašoj Wi-Fi mreži</string>
-  <string name="morphe_music_sonos_cast_casting_to">Prijenos na %s</string>
-  <string name="morphe_music_sonos_cast_connected">Povezano</string>
-  <string name="morphe_music_sonos_cast_disconnect">Prekini vezu</string>
-  <string name="morphe_music_sonos_cast_speakers_header">Zvučnici na Wi-Fi mreži</string>
-  <string name="morphe_music_sonos_cast_active">Aktivno</string>
-  <string name="morphe_music_sonos_cast_google_cast">Google Cast</string>
-  <string name="morphe_music_sonos_cast_google_cast_summary">Uređaji Chromecast, Nest i Google TV</string>
-  <string name="morphe_music_sonos_cast_connection_failed">Nije moguće povezati se s %s</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">Castanje</string>
+  <string name="morphe_music_casting_summary">Gumb Cast također može slati sadržaj bez oglasa na Cast uređaje te streamati na Sonos i druge UPnP zvučnike u vašoj Wi-Fi mreži</string>
+  <string name="morphe_music_casting_sheet_title">Povežite se s uređajem</string>
+  <string name="morphe_music_casting_searching">Traženje zvučnika u vašoj Wi-Fi mreži…</string>
+  <string name="morphe_music_casting_choose_speaker">Odaberite zvučnik u vašoj Wi-Fi mreži</string>
+  <string name="morphe_music_casting_to">Slanje na %s</string>
+  <string name="morphe_music_casting_connected">Povezano</string>
+  <string name="morphe_music_casting_disconnect">Prekini vezu</string>
+  <string name="morphe_music_casting_speakers_header">Zvučnici na Wi-Fi mreži</string>
+  <string name="morphe_music_casting_active">Aktivno</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">Uređaji Chromecast, Nest i Google TV</string>
+  <string name="morphe_music_casting_cast_device">Uređaj za prijenos, bez oglasa</string>
+  <string name="morphe_music_casting_connection_failed">Nije moguće spojiti se na %s</string>
   <!-- video.speed.playbackSpeedPatch -->
   <string name="morphe_music_playback_speed_title">Brzina reprodukcije</string>
   <string name="morphe_music_playback_speed_summary">Brzina koja se koristi za sve pjesme. Na 100 % koristi se brzina aplikacije, poput brzine reprodukcije podcasta</string>
@@ -255,9 +272,21 @@ Pauziranje crossfadea radi gledanja glazbenog videozapisa može ostaviti neke vi
   <!-- video.effects.videoEffectsPatch -->
   <string name="morphe_music_video_effect_menu_summary">Dodaje video efekt u izbornik playera tijekom reprodukcije videa</string>
   <string name="morphe_music_video_effect_next_video">Efekt će se prikazivati od sljedećeg videa</string>
+  <!-- video.quality.modernVideoQualityMenuPatch -->
+  <string name="morphe_music_modern_video_quality_menu_title">Moderni izbornik kvalitete</string>
+  <string name="morphe_music_modern_video_quality_menu_summary">Prikazuje kvalitete videa u izborniku istog stila kao i izbornik playera</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Onemogući automatske titlove</string>
   <string name="morphe_music_disable_auto_captions_summary">Titlovi se neće automatski omogućiti pri pokretanju videozapisa, uključujući i titlove koje videozapisi omogućuju po zadanim postavkama</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">Gradijentni efekti</string>
+  <string name="morphe_music_gradient_effects_screen_summary">Onemogući gradijentne pozadine playera, kartice Početak i zaglavlja</string>
+  <string name="morphe_music_disable_player_background_gradient_title">Onemogući gradijent pozadine playera</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">Pozadina playera postaje boja pozadine aplikacije umjesto gradijenta boja omota albuma</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">Onemogući gradijent kartice Početak</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">Obojeni gradijent na vrhu kartice Početak je skriven</string>
+  <string name="morphe_music_disable_header_gradient_title">Onemogući gradijent zaglavlja playliste i albuma</string>
+  <string name="morphe_music_disable_header_gradient_summary">Zamućeni omot i gradijent iza zaglavlja playliste i albuma su skriveni</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">Onemogući prigušivanje zvuka</string>
   <string name="morphe_music_disable_audio_ducking_summary">Glasnoća se ne smanjuje kada druga aplikacija reproducira kratki zvuk, kao što je obavijest</string>
@@ -335,6 +364,7 @@ Pauziranje crossfadea radi gledanja glazbenog videozapisa može ostaviti neke vi
   <!-- flyoutmenu.components.hideFlyoutMenuComponentsPatch -->
   <string name="morphe_music_hide_flyout_menu_components_screen_summary">Odaberite koje se komponente prikazuju u kontekstnim izbornicima player i reda čekanja</string>
   <string name="morphe_music_hide_flyout_menu_3_column_component_title">Sakrij komponentu s 3 stupca</string>
+  <string name="morphe_music_hide_flyout_menu_3_column_component_ai_hint">Uklanja gornji red s tri gumba u izborniku s opcijama pjesme s tri točke</string>
   <string name="morphe_music_hide_flyout_menu_taste_match_title">Sakrij izbornik \'Podudaranje ukusa\'</string>
   <string name="morphe_music_hide_flyout_menu_add_to_listen_later_title">Sakrij izbornik \'Dodaj na popis za slušanje „Poslušaj kasnije\"\'</string>
   <string name="morphe_music_hide_flyout_menu_add_to_queue_title">Sakrij izbornik \'Dodaj u red čekanja\'</string>
@@ -369,8 +399,15 @@ Pauziranje crossfadea radi gledanja glazbenog videozapisa može ostaviti neke vi
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">Sakrij izbornik \'Prikaži zasluge pjesme\'</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">Grafikoni</string>
+  <string name="morphe_change_start_page_entry_device_files">Datoteke uređaja</string>
+  <string name="morphe_change_start_page_entry_downloads">Preuzimanja</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Epizode za kasnije</string>
   <string name="morphe_change_start_page_entry_liked_music">Sviđa mi se glazba</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Raspoloženja i žanrovi</string>
+  <string name="morphe_change_start_page_entry_new_releases">Nova izdanja</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Nova izdanja (albumi)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">Nova izdanja (videozapisi)</string>
+  <string name="morphe_change_start_page_entry_uploads">Preuploadi</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Prisili portretnu orijentaciju</string>
   <string name="morphe_music_force_portrait_orientation_summary">Zadržava aplikaciju u portretnoj orijentaciji kada se uređaj rotira</string>
@@ -393,16 +430,23 @@ Pauziranje crossfadea radi gledanja glazbenog videozapisa može ostaviti neke vi
   <string name="morphe_music_hide_navigation_bar_home_button_title">Sakrij tipku Početna</string>
   <!-- 'Samples' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_samples_button_title">Sakrij tipku Uzoraka</string>
+  <string name="morphe_music_hide_navigation_bar_samples_button_ai_hint">Uklanja karticu s kratkim glazbenim isječcima iz donje trake</string>
   <!-- 'Explore' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_explore_button_title">Sakrij tipku Istraži</string>
   <!-- 'Library' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_library_button_title">Sakrij tipku Knjižnica</string>
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_navigation_bar_upgrade_button_title">Sakrij tipku za nadogradnju</string>
+  <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <string name="morphe_music_show_navigation_bar_downloads_button_title">Prikaži tipku Preuzimanja</string>
   <string name="morphe_music_show_navigation_bar_settings_button_type_summary">Kada je omogućeno, dodir otvara postavke aplikacije Morphe, a dugi pritisak otvara postavke YouTube Musica; onemogućite za zamjenu</string>
   <string name="morphe_music_navigation_bar_glass_summary">Prikazuje navigacijsku traku kao plutajuću, zaobljenu, poluprozirnu kapsulu</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Veličina i stil staklene navigacijske trake</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Prilagodite visinu, širinu, razmak između gumba, prozirnost i svjetlinu ruba staklene navigacijske trake, uz predpregled. Gumbi koji ne stanu u širinu zaslona su skriveni</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">Staklena navigacijska traka pune širine</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">Proširuje staklenu navigacijsku traku do širine postavljene u njezinoj veličini, široku kao miniplayer na 100%, također s nekoliko gumba</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">Okrugla staklena navigacijska traka</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">Dodaje staklenoj navigacijskoj traci zaobljene krajeve, umjesto kutova kao kod staklenog minimenija</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Stakleno zamućenje</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">Koliko je stranica iza staklene navigacijske trake zamućena (Android 12 i noviji). Na 0 stranica se vidi jasno, a prije Androida 12 stranica je prekrivena</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Svijetlo staklo</string>
@@ -414,6 +458,8 @@ Pauziranje crossfadea radi gledanja glazbenog videozapisa može ostaviti neke vi
   <string name="morphe_music_miniplayer_screen_summary">Promijenite stil, gumbe i gestu miniplayera</string>
   <string name="morphe_music_miniplayer_glass_title">Omogući stakleni efekt</string>
   <string name="morphe_music_miniplayer_glass_summary">Prikazuje plutajući miniplayer kao zaobljenu, proljubite staklenu karticu</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_title">Spoji s navigacijskom trakom</string>
+  <string name="morphe_music_miniplayer_glass_merge_navigation_bar_summary">Prikazuje stakleni miniplayer i staklenu navigacijsku traku kao jednu staklenu karticu. Zahtijeva staklenu navigacijsku traku</string>
   <string name="morphe_music_miniplayer_glass_style_title">Stil staklenog miniplayera</string>
   <string name="morphe_music_miniplayer_glass_style_summary">Prilagodite radijus kuta, razmak omotača, svjetlinu ruba i prozirnost staklenog miniplayera, uz predpregled</string>
   <string name="morphe_music_miniplayer_glass_artwork_padding_title">Razmak omotača</string>
@@ -431,17 +477,20 @@ Pauziranje crossfadea radi gledanja glazbenog videozapisa može ostaviti neke vi
   <string name="morphe_music_navigation_bar_glass_preview_library">Knjižnica</string>
   <!-- 'Activity' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_activity_button_title">Sakrij tipku Aktivnost</string>
+  <string name="morphe_music_hide_activity_button_ai_hint">Uklanja ikonu zvonca za obavijesti iz gornje trake</string>
   <!-- 'Ask Music' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <string name="morphe_music_hide_ask_music_button_title">Sakrij tipku \'Pitaj glazbu\'</string>
   <string name="morphe_music_hide_history_button_title">Sakrij tipku za povijest</string>
   <string name="morphe_music_hide_voice_search_button_title">Sakrij tipku \'Glasovna pretraga\'</string>
   <string name="morphe_music_hide_sound_search_button_title">Sakrij tipku za \"Pretraživanje zvukom\"</string>
+  <string name="morphe_music_hide_sound_search_button_ai_hint">Uklanja ikonu valnog oblika za prepoznavanje pjesme iz trake za pretraživanje</string>
   <!-- interaction.scrobbling.scrobblingPatch -->
   <string name="morphe_music_scrobbling_summary_logged_out">Niste prijavljeni. Dodirnite za konfiguraciju</string>
   <string name="morphe_music_scrobbling_log_out">Odjava</string>
   <string name="morphe_music_scrobbling_logged_out_toast">Odjavljeno</string>
   <!-- 'scrobbling' must be kept untranslated -->
   <string name="morphe_music_scrobbling_enabled_title">Omogući scrobbling</string>
+  <string name="morphe_music_scrobbling_enabled_ai_hint">Automatski bilježite pjesme koje reproducirate na Last.fm ili ListenBrainz</string>
   <string name="morphe_music_scrobbling_now_playing_title">Pošalji status \'Trenutačno se reproducira\'</string>
   <string name="morphe_music_scrobbling_min_song_duration_title">Minimalno trajanje pjesme</string>
   <!-- 'scrobbled' must be kept untranslated -->
@@ -469,6 +518,8 @@ Pauziranje crossfadea radi gledanja glazbenog videozapisa može ostaviti neke vi
   <string name="morphe_music_listenbrainz_token_toast_cleared">Token je obrisan</string>
   <string name="morphe_music_listenbrainz_token_toast_saved">Token je spremljen</string>
   <string name="morphe_music_listenbrainz_token_toast_invalid_warning">Upozorenje: Spremljeni token je nevažeći!</string>
+  <string name="morphe_music_listenbrainz_api_url_title">URL poslužitelja</string>
+  <string name="morphe_music_listenbrainz_api_url_summary">Adresa ListenBrainz API-ja. Promijenite ovo kako biste koristili samostalno hostirani poslužitelj kompatibilan s ListenBrainz-om, kao što su Maloja ili Koito. Primjer: https://example.com/apis/listenbrainz</string>
   <string name="morphe_music_lastfm_love_on_like_title">Voli lajkane pjesme</string>
   <string name="morphe_music_lastfm_love_on_like_summary">Automatski označi pjesme s ljubavlju na Last.fm kada ih označite sviđa mi se na YouTube Musicu (i ukloni ljubav kada uklonite sviđa mi se ili označite ne sviđa mi se)</string>
   <string name="morphe_music_lastfm_token_title">Last.fm račun</string>
@@ -496,6 +547,27 @@ Pauziranje crossfadea radi gledanja glazbenog videozapisa može ostaviti neke vi
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling automatski sinkronizira vaše korištenje usluge YouTube Music s vašim profilom na Last.fm ili ListenBrainzu
 
 Kako biste osigurali sinkronizaciju scrobblinga tijekom reprodukcije u pozadini, provjerite da je upotreba baterije aplikacije YouTube Music postavljena na \"Neograničeno\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Prikazuje pjesmu koju slušate u statusu vašeg Discord korisničkog profila</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence prikazuje pjesmu koja se reproducira na vašem Discord profilu
+
+Ako je aplikacija Discord instalirana na ovom uređaju, prikazat će pjesmu na računu na koji je prijavljena. U suprotnom, prijavite se sa svojim Discord računom
+
+Ako se pjesma ne prikazuje, uključite \"Dijeli svoje detektirane aktivnosti s drugima\" u postavkama privatnosti aktivnosti u Discordu
+
+Kako bi funkcija radila tijekom reprodukcije u pozadini, postavite potrošnju baterije za YouTube Music na \"Neograničeno\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Uitvođač</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Naslov pjesme</string>
+  <string name="morphe_discord_rpc_button_label_summary">Tekst gumba koji otvara pjesmu</string>
+  <string name="morphe_discord_rpc_details_template_summary">Zagradnici: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Ukloni pjesmu s vašeg profila dok je reprodukcija pauzirana</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Očisti metapodatke</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Ukloni nepotrebne podatke kao što su \"Official Video\", \"Remastered\" i \"- Topic\"</string>
+  <string name="morphe_discord_rpc_show_album_title">Prikaži naziv albuma</string>
+  <string name="morphe_discord_rpc_show_album_summary">Prikaži naziv albuma uz omot</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Prikaži gumb koji otvara pjesmu u YouTube Musicu</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Prikaži proteklo i preostalo vrijeme pjesme</string>
+  <string name="morphe_discord_rpc_state_template_summary">Zamjenici: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Preskoči pjesme izvođača koje je zajednica prijavila kao AI</string>
@@ -504,6 +576,8 @@ Kako biste osigurali sinkronizaciju scrobblinga tijekom reprodukcije u pozadini,
   <string name="morphe_music_soundproof_skip_ai_artists_title">Preskoči AI izvođače</string>
   <string name="morphe_music_soundproof_skip_ai_artists_summary">Automatski preskače skladbe čiji umjetnik doseže AI prag u nastavku</string>
   <string name="morphe_music_soundproof_toast_on_skip_summary">Prikazuje obavijest kada se skladba automatski preskoči</string>
+  <string name="morphe_music_soundproof_artist_whitelist_title">Bijela lista umjetnika</string>
+  <string name="morphe_music_soundproof_artist_whitelist_summary">Zapisi ovih umjetnika nikada se ne preskaču, čak i kada ih zajednica prijavi kao AI. Unesite imena umjetnika odvojena novim redovima</string>
   <string name="morphe_music_soundproof_threshold_title">Prag detekcije</string>
   <string name="morphe_music_soundproof_minimum_ai_percent_title">Minimalni AI glasovi</string>
   <string name="morphe_music_soundproof_minimum_ai_percent_summary">Umjetnik se smatra AI-jem kada barem ovaj udio njegovih glasova kaže AI</string>
@@ -531,6 +605,7 @@ Kako biste osigurali sinkronizaciju scrobblinga tijekom reprodukcije u pozadini,
   <string name="morphe_music_soundproof_sheet_source">Glasovi zajednice iz SoundProof baze podataka</string>
   <string name="morphe_music_soundproof_sheet_vote_human">Čovjek</string>
   <string name="morphe_music_soundproof_sheet_vote_ai">AI</string>
+  <string name="morphe_music_soundproof_sheet_never_skip_artist">Nikada ne preskači ovog umjetnika</string>
   <string name="morphe_music_soundproof_sheet_voting_locked">Glasanje je zatvoreno: SoundProof moderator je provjerio ovog izvođača</string>
   <string name="morphe_music_soundproof_sheet_live_failed">Nije moguće dohvatiti SoundProof. Glasovi su iz dnevne baze podataka i glasovanje nije dostupno.</string>
   <string name="morphe_music_soundproof_vote_failed_toast">Glasovanje na SoundProof-u nije uspjelo</string>
@@ -538,9 +613,30 @@ Kako biste osigurali sinkronizaciju scrobblinga tijekom reprodukcije u pozadini,
   <string name="morphe_music_soundproof_about_summary">"Podaci o izvođačima dolaze iz SoundProof-Dumps-a (github.com/NuclearBlox/SoundProof-Dumps) i preuzimaju se jednom dnevno. Preskakanje ne šalje nikakve informacije o tome što puštate. Otvaranje SoundProof tablice šalje trenutno ime izvođača SoundProof poslužitelju kako bi se prikazali svježi glasovi i omogućilo glasovanje. Poslužitelj razlikuje glasače prema IP adresi, stoga se vaš glas može prikazati drugačije na drugoj mreži.
 
 Baza podataka je licencirana pod ODC Open Database License (ODbL). Unosi iz Soul Over AI od xoundbytea licencirani su pod CC BY 4.0. Nije povezano niti podržano od strane SoundProof-a ili Soul Over AI."</string>
-  <!-- layout.applemusicartwork.appleMusicArtworkPatch -->
+  <!-- layout.animatedartwork.animatedArtworkPatch -->
+  <string name="morphe_music_animated_artwork_screen_title">Animirani omoti</string>
+  <string name="morphe_music_animated_artwork_screen_summary">Prikaži animirane omote za Spotify, Apple Music i Yandex Music u playeru</string>
+  <string name="morphe_music_spotify_canvas_title">Spotify Canvas</string>
+  <string name="morphe_music_spotify_canvas_summary">Prikazuje Spotify Canvas pjesme kao pozadinu playera, ako pjesma ima Canvas. Zahtijeva Spotify token</string>
+  <string name="morphe_music_animated_artwork_spotify_token_title">Spotify token</string>
+  <string name="morphe_music_animated_artwork_spotify_token_summary">Spotify sp_dc kolačić. Spotify stihovi koriste isti token</string>
+  <string name="morphe_music_animated_artwork_spotify_token_summary_rejected">Spotify više ne prihvaća ovaj token. Dodirnite kako biste zalijepili novi sp_dc kolačić</string>
+  <string name="morphe_music_yandex_music_video_shot_title">Yandex Music video snimke</string>
+  <string name="morphe_music_yandex_music_video_shot_summary">Prikazuje video snimku iz Yandex Musica kao pozadinu playera, ako pjesma ima snimku. Nije dostupno u svim zemljama</string>
+  <string name="morphe_music_artwork_background_brightness_title">Jasnoća pozadinskog videa</string>
   <string name="morphe_music_apple_music_artwork_title">Apple Music animirani omoti</string>
-  <string name="morphe_music_apple_music_artwork_summary">U playeru prikazuje animirani omot albuma s Apple Musica, ako album ima takav. Naslov, izvođač i album svake pjesme šalju se Apple Musicu</string>
+  <string name="morphe_music_apple_music_artwork_summary">Prikazuje animirani omot albuma za Apple Music u playeru, ako album ima takav omot</string>
+  <string name="morphe_music_animated_artwork_priority_title">Preferirani omot</string>
+  <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
+  <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
+  <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
+  <string name="morphe_music_glass_action_buttons_title">Stakleni gumbi za radnje</string>
+  <string name="morphe_music_glass_action_buttons_summary">Prikazuje gumbove za radnje playera, kao što su \"svidi mi se\" i \"podijeli\", u staklenom stilu kako bi ostali čitljivi preko animiranih omota</string>
+  <string name="morphe_music_fullscreen_animated_player_title">Pretraživač u cijelom zaslonu</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Prikazuje sve animirane omote kao pozadinu pretraživača i skriva kontrole pretraživača nakon 5 sekundi ili kada se dodirne omot</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">Sakrij traku stanja u pretraživaču u cijelom zaslonu</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">Sakriva traku stanja dok su kontrole pretraživača skrivene</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Prikazuje ponavljajući Canvas video kao pozadinu playera. Koristi vaš Spotify token, isto kao i Spotify stihovi.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music omot&lt;/b&gt;&lt;br&gt;Prikazuje animirani omot albuma preko omota playera.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video snimci&lt;/b&gt;&lt;br&gt;Prikazuje ponavljajući video snimak kao pozadinu playera. Račun nije potreban, ali Yandex Music nije dostupan u svim zemljama.&lt;br&gt;&lt;br&gt;&lt;b&gt;Preferirani omot&lt;/b&gt;&lt;br&gt;Ako je omogućeno više opcija, koristi se preferirani omot kada pjesma posjeduje isti. Animirani omot se ne prikazuje dok player prikazuje video.&lt;br&gt;&lt;br&gt;&lt;b&gt;Full-screen player&lt;/b&gt;&lt;br&gt;Prikazuje animirani omot svih izvora kao pozadinu playera. Kontrole playera se skrivaju nakon 5 sekundi ili kada se dotakne omot, a traka prikazuje pjesmu, stihove u stvarnom vremenu i napredak. Dotaknite za ponovno prikazivanje kontrola ili dotaknite stihove za njihovo otvaranje.&lt;br&gt;&lt;br&gt;&lt;b&gt;Staklene akcijske gumbe&lt;/b&gt;&lt;br&gt;Crtaj akcijske gumbe playera, kao što su \"svidi mi se\" i \"podijeli\", kao staklene kapsule. Radi s animiranim omotom ili bez njega.&lt;br&gt;&lt;br&gt;&lt;b&gt;Izjava o odricanju odgovornosti&lt;/b&gt;&lt;br&gt;Spotify Canvas koristi ne službeni Spotify API s vašim Spotify računom. Koristite ga s oprezom.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Tekst pjesme nije dostupan za ovu datoteku uređaja.</string>
   <string name="morphe_music_lyrics_enabled_title">Koristi tekst pjesme treće strane</string>
@@ -596,34 +692,37 @@ Prvi stupac je riječ, drugi njezin izgovor; dodatni stupci i redci bez tabulato
   <string name="morphe_music_lyrics_cache_loading_summary">Izračunavanje veličine predmemorije…</string>
   <string name="morphe_music_lyrics_cache_lyrics_category_title">Predmemorija teksta pjesama</string>
   <string name="morphe_music_lyrics_cache_clear_lyrics_title">Očisti predmemoriju teksta pjesama</string>
-  <string name="morphe_music_lyrics_cache_lyrics_summary">%1$s MB (%2$d pjesama)</string>
+  <string name="morphe_music_lyrics_cache_lyrics_summary">%1$s MB (%2$s pjesama)</string>
   <string name="morphe_music_lyrics_cache_translation_category_title">Predmemorija prijevoda</string>
   <string name="morphe_music_lyrics_cache_clear_translation_title">Očisti predmemoriju prijevoda</string>
-  <string name="morphe_music_lyrics_cache_translation_summary">%1$s MB (%2$d prijevoda)</string>
+  <string name="morphe_music_lyrics_cache_translation_summary">%1$s MB (%2$s prijevoda)</string>
   <string name="morphe_music_lyrics_cache_transliteration_category_title">Predmemorija transliteracije</string>
   <string name="morphe_music_lyrics_cache_clear_transliteration_title">Očisti predmemoriju transliteracije</string>
-  <string name="morphe_music_lyrics_cache_transliteration_summary">%1$s MB (%2$d transliteracija)</string>
+  <string name="morphe_music_lyrics_cache_transliteration_summary">%1$s MB (%2$s transliteracija)</string>
   <string name="morphe_music_lyrics_cache_ai_section_category_title">AI predmemorija odjeljka</string>
   <string name="morphe_music_lyrics_cache_clear_ai_section_title">Očisti predmemoriju AI odjeljaka</string>
-  <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$d skupova odjeljaka)</string>
+  <string name="morphe_music_lyrics_cache_ai_section_summary">%1$s MB (%2$s skupova odjeljaka)</string>
   <string name="morphe_music_lyrics_cache_card_ai_category_title">AI predmemorija kartica</string>
   <string name="morphe_music_lyrics_cache_clear_card_ai_title">Očisti AI predmemoriju kartica</string>
-  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$d stavki)</string>
-  <string name="morphe_music_lyrics_cache_confirm_card_ai">Izbrisati %1$s MB (%2$d stavki) predmemoriranih kartica priča i ključnih riječi pohranjenih na ovom uređaju?</string>
+  <string name="morphe_music_lyrics_cache_card_ai_summary">%1$s MB (%2$s stavaka)</string>
+  <string name="morphe_music_lyrics_cache_confirm_card_ai">Izbrisati %1$s MB (%2$s stavaka) predmemoriranih kartica priča i ključnih riječi pohranjenih na ovom uređaju?</string>
   <string name="morphe_music_lyrics_cache_offset_category_title">Privremena predmemorija pomaka</string>
   <string name="morphe_music_lyrics_cache_clear_offset_title">Očisti privremenu predmemoriju pomaka</string>
-  <string name="morphe_music_lyrics_cache_offset_summary">%2$d spremljenih pomaka zapisa</string>
+  <string name="morphe_music_lyrics_cache_offset_summary">%2$s spremljenih pomaka zapisa</string>
   <string name="morphe_music_lyrics_cache_total_category_title">Ukupna potrošnja predmemorije</string>
   <string name="morphe_music_lyrics_cache_clear_all_title">Očisti svu predmemoriju</string>
-  <string name="morphe_music_lyrics_cache_total_summary">%1$s MB (%2$d stavki)</string>
-  <string name="morphe_music_lyrics_cache_confirm_lyrics">Izbrisati %1$s MB (%2$d pjesama) predmemoriranih tekstova pjesama spremljenih na ovom uređaju?</string>
-  <string name="morphe_music_lyrics_cache_confirm_translation">Izbrisati %1$s MB (%2$d prijevoda) predmemoriranih prijevoda spremljenih na ovom uređaju?</string>
-  <string name="morphe_music_lyrics_cache_confirm_transliteration">Izbrisati %1$s MB (%2$d transliteracija) predmemoriranih transliteracija spremljenih na ovom uređaju?</string>
-  <string name="morphe_music_lyrics_cache_confirm_ai_section">Izbrisati %1$s MB (%2$d skupova odjeljaka) predmemoriranih oznaka AI odjeljaka pohranjenih na ovom uređaju?</string>
-  <string name="morphe_music_lyrics_cache_confirm_offset">Izbrisati %2$d spremljenih pomaka zapisa pohranjenih na ovom uređaju?</string>
+  <string name="morphe_music_lyrics_cache_total_summary">%1$s MB (%2$s stavaka)</string>
+  <string name="morphe_music_lyrics_cache_confirm_lyrics">Izbrisati %1$s MB (%2$s pjesama) predmemoriranih tekstova pjesama pohranjenih na ovom uređaju?</string>
+  <string name="morphe_music_lyrics_cache_confirm_translation">Izbrisati %1$s MB (%2$s prijevoda) predmemoriranih prijevoda pohranjenih na ovom uređaju?</string>
+  <string name="morphe_music_lyrics_cache_confirm_transliteration">Izbrisati %1$s MB (%2$s transliteracija) predmemoriranih transliteracija pohranjenih na ovom uređaju?</string>
+  <string name="morphe_music_lyrics_cache_confirm_ai_section">Izbrisati %1$s MB (%2$s skupova odjeljaka) predmemoriranih oznaka AI odjeljaka pohranjenih na ovom uređaju?</string>
+  <string name="morphe_music_lyrics_cache_confirm_offset">Izbrisati %2$s spremljenih pomaka zapisa pohranjenih na ovom uređaju?</string>
   <string name="morphe_music_lyrics_cache_offsets_cleared">Privremeni pomaci su očišćeni</string>
-  <string name="morphe_music_lyrics_cache_confirm_all">Izbrisati %1$s MB (%2$d stavki) svih predmemoriranih podataka o tekstovima pjesama spremljenih na ovom uređaju?</string>
+  <string name="morphe_music_lyrics_cache_confirm_all">Izbrisati %1$s MB (%2$s stavki) svih predmemoriranih podataka o tekstovima pjesama pohranjenih na ovom uređaju?</string>
   <string name="morphe_music_token_dialog_get_token">Pribavi token</string>
+  <string name="morphe_music_token_dialog_log_in">Prijava</string>
+  <string name="morphe_music_cookie_login_continue">Nastavi</string>
+  <string name="morphe_music_cookie_login_no_webview">Android System WebView nije dostupan. Instalirajte ga ili omogućite kako biste se prijavili</string>
   <string name="morphe_music_apple_music_token_title">Apple Music Media-user-token</string>
   <string name="morphe_music_apple_music_token_dialog_instruction">"Zalijepite kolačić „media-user-token” s web-mjesta music.apple.com
 
@@ -635,16 +734,31 @@ Koraci:
   <string name="morphe_music_apple_music_token_toast_cleared">Apple Music: media-user-token izbrisan</string>
   <string name="morphe_music_apple_music_token_toast_invalid">Apple Music: nevažeći media-user-token — molimo provjerite i pokušajte ponovno</string>
   <string name="morphe_music_spotify_token_title">Spotify SpDc</string>
-  <string name="morphe_music_spotify_token_dialog_instruction">"Zalijepite kolačić sp_dc sa Spotifyja.
+  <string name="morphe_music_spotify_token_dialog_instruction">"Dodirnite Prijava kako biste se prijavili na Spotify ili zalijepite sp_dc kolačić sa Spotifyja.
 
-Koraci:
+Koraci za lijepljenje kolačića:
 1. Prijavite se na open.spotify.com
 2. Otvorite DevTools → Aplikacija → Kolačići → open.spotify.com
 3. Kopirajte vrijednost \"sp_dc\""</string>
+  <string name="morphe_music_spotify_login_title">Prijava na Spotify</string>
+  <string name="morphe_music_spotify_login_confirm">"Stranica za prijavu na Spotify otvara se u ovoj aplikaciji, a sp_dc kolačić sprema se nakon što se prijavite.
+
+Korištenje Spotify računa na ovaj način nije odobreno uvjetima korištenja Spotifyja, te Spotify može blokirati ili onemogućiti račun.
+
+Prijavite se pomoću e-pošte i lozinke ili koda za prijavu. Prijava putem Googlea, Facebooka ili Applea ovdje možda neće raditi."</string>
   <string name="morphe_music_spotify_token_toast_saved">Spotify: sp_dc spremljen</string>
   <string name="morphe_music_spotify_token_toast_cleared">Spotify: sp_dc obrisan</string>
+  <string name="morphe_music_spotify_token_toast_rejected">Spotify: sp_dc više ne radi. Zalijepite novi u postavke</string>
   <string name="morphe_music_spotify_token_toast_invalid">Spotify: nevažeći sp_dc — molimo provjerite i pokušajte ponovno</string>
   <string name="morphe_music_apple_token_optional_hint">Apple Music token nije obavezan. Bez njega, Lyrically će se koristiti kao rezerva.</string>
+  <string name="morphe_music_spicylyrics_key_title">Klijentski ključ Spicy Lyrics</string>
+  <string name="morphe_music_spicylyrics_key_dialog_instruction">"Dodajte Morphe iz kataloga aplikacije Spicy Lyrics, zatim zalijepite klijentski ključ koji ste primili.
+
+Koristite javni ključ (sl_pk_...). Nikada ne unosite tajni ključ (sl_sk_...) - tajni ključevi moraju ostati na poslužitelju."</string>
+  <string name="morphe_music_spicylyrics_key_toast_saved">Spicy Lyrics: klijentski ključ spremljen</string>
+  <string name="morphe_music_spicylyrics_key_toast_cleared">Spicy Lyrics: klijentski ključ izbrisan</string>
+  <string name="morphe_music_spicylyrics_key_toast_invalid">Spicy Lyrics: nevažeći klijuč klijenta - koristite javni ključ koji počinje sa sl_pk_</string>
+  <string name="morphe_music_spicylyrics_key_optional_hint">Ključ je opcionalan. Bez njega se koristi RMM Revival kao rezervna opcija</string>
   <string name="morphe_music_deezer_arl_title">Deezer ARL</string>
   <string name="morphe_music_deezer_arl_dialog_instruction">"Zalijepite kolačić arl s Deezerja.
 
@@ -697,7 +811,7 @@ Potrebni kolačići: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_fullscreen_exit">Izađi iz cijelog zaslona</string>
   <string name="morphe_music_lyrics_allow_transliteration_title">Omogući transkripciju</string>
   <string name="morphe_music_lyrics_allow_transliteration_summary">Dopustite nelatinična čitanja iz izvora pjesme; kada je isključeno, zadržite samo latinska slova, naglašena slova i brojeve tonova</string>
-  <string name="morphe_music_lyrics_local_romanization_summary">Čita svaku riječ vremenske pjesme (sinkronizacija riječi uključena); Korejski ne zahtijeva preuzimanje; četrnaest scripta dijeli jedno CLDR preuzimanje; Han znakove čita Rime Wordlist kada njegova tabela riječi pokriva jezik</string>
+  <string name="morphe_music_lyrics_local_romanization_summary">Čita svaku riječ vremenski ograničenog teksta pjesme (sinkronizacija riječi uključena); za korejski nije potrebno preuzimanje; dvadeset tri pisma dijele jedno CLDR preuzimanje; Han znakove čita Rime Wordlist kada njegova tablica riječi pokriva taj jezik</string>
   <string name="morphe_music_lyrics_local_romanization_download_started">Preuzimanje rječnika čitanja…</string>
   <string name="morphe_music_lyrics_local_romanization_dict_ready">Čitanja spremna (%s unosa)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_failed">Preuzimanje nije uspjelo - isključite i ponovno uključite kako biste ponovili pokušaj</string>
@@ -708,6 +822,9 @@ Potrebni kolačići: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_japanese_dict_engine_title">Prioritet &amp; redoslijed rezervne opcije</string>
   <string name="morphe_music_lyrics_japanese_engine_kuromoji_first">Prioritet Kuromojija (SudachiDict kao rezervna opcija)</string>
   <string name="morphe_music_lyrics_japanese_engine_sudachi_first">Prioritet SudachiDict-a (Kuromoji kao rezervna opcija)</string>
+  <string name="morphe_music_lyrics_cldr_style_title">Stil čitanja CLDR</string>
+  <string name="morphe_music_lyrics_cldr_style_bgn_first">BGN/PCGN prioritet (obično čitanje, bez akademskih oznaka)</string>
+  <string name="morphe_music_lyrics_cldr_style_standard_first">CLDR standardni prioritet (akademska transliteracija)</string>
   <string name="morphe_music_lyrics_custom_font_title">Prilagođeni font za tekst pjesama</string>
   <string name="morphe_music_lyrics_custom_font_summary_default">Zadani sistemski font (dodirnite za pri upload .ttf ili .otf datoteke fonta)</string>
   <string name="morphe_music_lyrics_custom_font_summary_active">Aktivni font: %s</string>
@@ -777,7 +894,7 @@ Potrebni kolačići: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_share_story_loading">Izrada priče…</string>
   <string name="morphe_music_lyrics_share_story_failed">Priča nije mogla biti izgrađena</string>
   <string name="morphe_music_lyrics_story_source_lyrics">Vizualizacija teksta pjesme</string>
-  <string name="morphe_music_lyrics_share_source_line">Generirano iz %1$s</string>
+  <string name="morphe_music_lyrics_share_source_line">Generirano iz %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">Generirano putem AI</string>
   <string name="morphe_music_lyrics_share_custom_color">Prilagođena boja</string>
   <string name="morphe_music_lyrics_share_text_color">Boja teksta pjesme</string>
@@ -787,14 +904,15 @@ Potrebni kolačići: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_share_back">Povratak na odabir teksta pjesme</string>
   <string name="morphe_music_lyrics_share_loading_photo">Učitavanje fotografije...</string>
   <string name="morphe_music_lyrics_share_preparing">Izrada kartice...</string>
-  <string name="morphe_music_lyrics_share_color_swatch">Uzorak boje %d</string>
+  <string name="morphe_music_lyrics_share_color_swatch">Uzorak boje %s</string>
   <string name="morphe_music_lyrics_share_unknown_track">Nepoznata pjesma</string>
   <string name="morphe_music_lyrics_local_romanization_dict_unidict">Kineski i kantonijski znakovi (UniDict, ~8 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_chinese">Kineske riječi (pinyin-pro, ~17 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_jieba">Kineska segmentacija riječi (jieba, ~5 MB)</string>
-  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Transliteracija grčkog, slavenske ćirilice (uključujući ruski, ukrajinski, bugarski, srpski, bjeloruski, makedonski), gruzijskog, armenskog, hebrejskog, arapskog, amharskog i sirijskog (CLDR, ~0,5 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_cldr">Grčka, slavenska ćirilica (uklj. ruski, ukrajinski, bugarski, srpski, bjeloruski, makedonski), gruzijski, armenski, hebrejski, arapski, amharski, sirijaki i devet indijskih pisama (devanagari, bengalski, gudžarati, gurmukhi, kannada, malajalam, orija, tamilski, telugu) transliteracija; BGN/PCGN stil čitanja opcionalno (CLDR, ~0,5 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_stopwords_iso">ISO stop-riječi: funkcionalne riječi za 58 jezika, koristi ih oblak riječi (~0,2 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_proper_nouns">Vlastita imena: imena osoba, mjesta i organizacija na više od 400 jezika, koristi ih oblak riječi (~68 MB)</string>
+  <string name="morphe_music_lyrics_local_romanization_dict_thai">Tajske riječi za lokalnu segmentaciju + RTGS (PyThaiNLP words_th, ~1 MB)</string>
   <string name="morphe_music_lyrics_local_romanization_dict_building">Čitanje %1$s: %2$s%%</string>
   <string name="morphe_music_lyrics_show_refresh_button_title">Prikaži gumb za osvježavanje</string>
   <string name="morphe_music_lyrics_show_refresh_button_summary">Dodirnite za prijelaz na sljedećeg kandidata s tekstom pjesme; pritisnite dugo za pretraživanje tekstova pjesama po nazivu pjesme i izvođaču</string>
@@ -804,15 +922,23 @@ Potrebni kolačići: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_search_empty">Unesite naslov pjesme i izvođača</string>
   <string name="morphe_music_lyrics_search_google">Pretražite putem Googlea</string>
   <string name="morphe_music_lyrics_search_no_providers">Nijedan od omogućenih pružatelja ne može pretraživati druge pjesme</string>
+  <string name="morphe_music_lyrics_import_ttml">Uvezi TTML datoteku</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Tekst pjesme je uvezen iz datoteke</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Datoteka ne sadrži TTML tekst pjesme</string>
   <string name="morphe_music_lyrics_saved">Spremljeno</string>
   <string name="morphe_music_lyrics_written_by">Napisao: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Istakni sinkronizirane riječi ili slogove</string>
   <string name="morphe_music_lyrics_word_sync_summary">Dajte prednost tekstovima pjesama riječ po riječ kada su dostupni. Kada tekstovi nose vremenske oznake riječi, istaknite svaku riječ ili slog u ritmu s glazbom.</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">Stil isticanja riječi</string>
+  <string name="morphe_music_lyrics_word_anim_style_label">Stil isticanja</string>
   <string name="morphe_music_lyrics_word_anim_smooth">Glatki prijelaz i sjaj</string>
+  <string name="morphe_music_lyrics_word_anim_smooth_desc">Meki gradijentni prijelaz s suptilnim podizanjem, skaliranjem i sjajem na zadržanim riječima</string>
   <string name="morphe_music_lyrics_word_anim_sharp">Oštar prijelaz</string>
+  <string name="morphe_music_lyrics_word_anim_sharp_desc">Progresivni prijelaz kroz svaku riječ s oštrim rubom i bez sjaja</string>
   <string name="morphe_music_lyrics_word_anim_character">Granice znakova</string>
+  <string name="morphe_music_lyrics_word_anim_character_desc">Osvjetljava svaku riječ ili jedinicu odjednom čim započne njezin vremenski oznaka</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
+  <string name="morphe_music_lyrics_word_anim_karaoke_desc">Ističe samo aktivnu riječ i ponovno prigušuje prethodne riječi</string>
   <string name="morphe_music_lyrics_spring_scroll_title">Koristi elastično pomicanje</string>
   <string name="morphe_music_lyrics_spring_scroll_summary">Pomiče tekst pjesme pomoću fizike opruge i pomiče svaki stih malo nakon onog iznad njega. Isključite kako biste uštedjeli bateriju na sporijim uređajima</string>
   <string name="morphe_music_lyrics_relax_scroll_title">Opušteno pomicanje</string>
@@ -831,10 +957,51 @@ Potrebni kolačići: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_hide_played_summary">Sakrij retke teksta pjesme iznad trenutačno reproduciranog retka.</string>
   <string name="morphe_music_lyrics_hide_unplayed_title">Sakrij nereproducirane tekstove pjesama</string>
   <string name="morphe_music_lyrics_hide_unplayed_summary">Sakrij retke teksta pjesme ispod trenutačno reproduciranog retka.</string>
-  <string name="morphe_music_lyrics_dynamic_background_title">Dinamička pozadina</string>
-  <string name="morphe_music_lyrics_dynamic_background_summary">Prikaži zamućenu pozadinu izrađenu od omota albuma iza teksta pjesme</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Animiraj dinamičku pozadinu</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Pomičite pozadinu tijekom reprodukcije i pulsirajte je uz glazbu ako YouTube Music ima dopuštenje za korištenje mikrofona. Isključite za mirnu pozadinu koja troši manje baterije</string>
+  <string name="morphe_music_lyrics_panel_bg_title">Pozadina teksta pjesme</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Konfigurirajte zadanu pozadinu, dinamičku pozadinu, omot albuma, jednobojnu boju, fotografiju ili animirano umjetničko djelo</string>
+  <string name="morphe_music_lyrics_panel_bg_style_label">Stil pozadine</string>
+  <string name="morphe_music_lyrics_panel_bg_default">Zadano (pozadina aplikacije)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic">Dinamički</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Animirano umjetničko djelo</string>
+  <string name="morphe_music_lyrics_panel_bg_default_hint">Koristi običnu zadanu pozadinu YouTube Musica bez dinamičke pozadine ili prilagođenih slojeva</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Reproducira animirani omot pjesme ako je animirani omot uključen i ako pjesma posjeduje takav. U suprotnom koristi dinamičku pozadinu</string>
+  <string name="morphe_music_lyrics_panel_bg_cover_hint">Koristi omot albuma aktivne skladbe s tamnim slojem za čitljivost iza teksta pjesme</string>
+  <string name="morphe_music_lyrics_panel_bg_color_label">Boja pozadine</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_label">Prilagođena fotografija</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_saved">Spremljena prilagođena fotografija je spremna</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_empty">Nijedna fotografija nije odabrana (vraća se na Zadano)</string>
+  <string name="morphe_music_lyrics_panel_bg_choose_photo">Odaberite fotografiju</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_applied">Prilagođena pozadinska fotografija za tekst pjesme je spremljena</string>
+  <string name="morphe_music_lyrics_appearance_separate_title">Odvojeno za panel i cijeli zaslon</string>
+  <string name="morphe_music_lyrics_bg_separate_summary">Koristite različite stilove pozadine za panel s tekstom pjesme i cijeli zaslon</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Koristite različitu veličinu i boju teksta za okvir s tekstom pjesme i cijeli zaslon</string>
+  <string name="morphe_music_lyrics_surface_panel">Panel</string>
+  <string name="morphe_music_lyrics_surface_fullscreen">Cijeli zaslon</string>
+  <string name="morphe_music_lyrics_surface_pair_summary">Panel: %1$s · Cijeli zaslon: %2$s</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Oboje</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dinamička (animirana)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dinamička (statična)</string>
+  <string name="morphe_music_lyrics_panel_bg_off">Isključeno (zadano za aplikaciju)</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both">Cijeli zaslon &amp; panel</string>
+  <string name="morphe_music_lyrics_text_color_swatch_label">Boja teksta</string>
+  <string name="morphe_music_lyrics_text_color_auto">Boja albuma</string>
+  <string name="morphe_music_lyrics_text_color_preset_1">Ćilibar</string>
+  <string name="morphe_music_lyrics_text_color_preset_2">Koralna</string>
+  <string name="morphe_music_lyrics_text_color_preset_3">Mentol</string>
+  <string name="morphe_music_lyrics_text_color_preset_4">Nebo</string>
+  <string name="morphe_music_lyrics_text_color_preset_5">Lavanda</string>
+  <string name="morphe_music_lyrics_text_color_preset_6">Toplo bijela</string>
+  <string name="morphe_music_lyrics_text_color_preset_7">Crna</string>
+  <string name="morphe_music_lyrics_duet_palette">Uredi boje dueta</string>
+  <string name="morphe_music_lyrics_duet_colors_title">Boje vokala za duete</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Dodirnite agenta za promjenu preset boja. Dugo pritisnite za postavljanje prilagođene boje</string>
+  <string name="morphe_music_lyrics_preview_line_active">Trenutni redak teksta</string>
+  <string name="morphe_music_lyrics_preview_line_translation">Preveden ili sekundarni redak</string>
+  <string name="morphe_music_lyrics_preview_line_next">Sljedeći redak teksta</string>
+  <string name="morphe_music_lyrics_preview_line_background">Pozadinski vokal</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">Pozadina prevedenog ili sekundarnog retka</string>
   <string name="morphe_music_lyrics_mediasession_title">Prikaži tekstove pjesama u MediaSessionu na zaključanom zaslonu.</string>
   <string name="morphe_music_lyrics_mediasession_summary">Prikazuje trenutni redak na zaključanom zaslonu, Android Auto i Bluetoothu</string>
   <string name="morphe_music_lyrics_miniplayer_title">Prikaži tekstove pjesama u miniplayeru.</string>
@@ -878,20 +1045,23 @@ Primjenjuje se na oba limita. Pri 1,75, četiri znaka pune širine računaju se 
   <string name="morphe_music_lyrics_mini_next_offset_ms_title">Vremenski pomak miniplayera i MediaSession-a</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Pomiče trenutak kada se sljedeći redak prikazuje u minimiziranom playeru i MediaSession-u. Koristite negativnu vrijednost ako se redci pojavljuju prekasno, na primjer na zaključanom zaslonu</string>
   <string name="morphe_settings_music_lyrics_metadata_title">Filteri</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">Koristite LiteRT-LM filtar sličnosti</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">Također uklanja retke i dekoracije naslova koji odgovaraju spremljenim filtrima, koristeći preuzeti model ugradnje na uređaju. Vlastita imena i stop-riječi štite samo tekst. Zahtijeva AI model za pretraživanje; ne može se uključiti dok se ne preuzme.</string>
   <string name="morphe_music_lyrics_custom_regex_title">Regex za metapodatke</string>
   <string name="morphe_music_lyrics_custom_regex_summary">Regularni izraz primjenjuje se na naslove, izvođače i albume prije pretraživanja tekstova pjesama i pri ocjenjivanju odgovaraju li dva naslova. Ostavite prazno da biste onemogućili oboje. Zadana vrijednost uklanja uobičajene nepotrebne dijelove poput \"Official Video\", \"Remaster\", \"【插曲】\" i \"- Topic\".</string>
   <string name="morphe_music_lyrics_text_filter_title">Regex za filtriranje tekstova pjesama</string>
   <string name="morphe_music_lyrics_text_filter_summary">Regularni izraz koji se primjenjuje samo na izvorni tekst pjesama (ne na prijevode ili romanizacije). Ostavite prazno za onemogućavanje.</string>
   <string name="morphe_music_lyrics_credit_line_regex_title">Oznake redaka s informacijama</string>
   <string name="morphe_music_lyrics_credit_line_regex_summary">Ako su tekstovi pjesama pogrešno filtrirani na dno, prilagodite ili obrišite ovo. Oznake odvojene zarezom: retci koji sadrže oznaku nakon koje slijedi dvotočka prikazuju se kao podaci o zaslugama na dnu. Ostavite prazno za onemogućavanje.</string>
-  <string name="morphe_music_lyrics_force_capitalize_title">Veliko početno slovo</string>
-  <string name="morphe_music_lyrics_force_capitalize_summary">Piše prvo slovo svakog retka teksta pjesme velikim slovom</string>
+  <string name="morphe_music_lyrics_force_capitalize_title">Normalizacija teksta</string>
+  <string name="morphe_music_lyrics_force_capitalize_summary">Normalizira velika i mala slova u tekstovima pjesama: prvo slovo svakog reda, zamjenicu \"I\" i uobičajene latinske, ćirilice i grčke kratice, dok i.e./e.g./т.д./π.χ. ostavlja malim slovima, a riječi s namjerno miješanom veličinom slova ne dira</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_title">Ukloni završnu interpunkciju</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Uklanja točke, zareze, dvotočke i točku-zarez na kraju retaka teksta pjesme. Upitnici, uskličnici, tri točke, navodnici i zagrade ostaju</string>
   <string name="morphe_music_lyrics_han_form_title">Konverzija kineskog oblika</string>
   <string name="morphe_music_lyrics_han_form_summary">Kada je uključeno, prati vaš ciljni jezik prijevoda kako bi konvertirao stihove između pojednostavljenog i tradicionalnog pisanja</string>
-  <string name="morphe_music_lyrics_text_size_title">Veličina teksta</string>
-  <string name="morphe_music_lyrics_text_size_summary">Veličina teksta stihova</string>
+  <string name="morphe_music_lyrics_text_size_title">Veličina i boja teksta</string>
+  <string name="morphe_music_lyrics_text_size_summary">Veličina i boja teksta pjesme</string>
+  <string name="morphe_music_lyrics_text_size_section_label">Veličina teksta</string>
   <string name="morphe_music_lyrics_offset_ms_title">Globalni vremenski pomak</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Sinkronizirani tekstovi pjesama prate reprodukciju. Ako odstupe, prilagodite vremenski pomak. Pomaknite sinkronizirane tekstove pjesama unaprijed ili unatrag. Koristite pozitivnu vrijednost ako tekstovi pjesama idu ispred pjesme.</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Pomaknite vodoravno za postavljanje privremenog pomaka
@@ -915,12 +1085,14 @@ Dodirnite ispod dvaput za snimanje SponsorBlock segmenta"</string>
   <string name="morphe_music_lyrics_romanization_target_language">"Ciljni jezik romanizacije ili transkripcije:
 %s"</string>
   <string name="morphe_music_lyrics_translate_failed">Prijevod stihova nije uspio</string>
+  <string name="morphe_music_lyrics_translate_failed_reason">Tekst pjesme nije moguće prevesti: %s</string>
   <string name="morphe_music_lyrics_romanize_hide">Romanizacija</string>
   <string name="morphe_romanize_language_DEFAULT">Automatski</string>
   <string name="morphe_music_lyrics_romanizing">Romanizacija…</string>
   <string name="morphe_music_lyrics_romanize_failed">Nije uspjelo romanizirati tekstove pjesama.</string>
   <string name="morphe_music_lyrics_romanize_language_none">Ništa</string>
   <string name="morphe_music_lyrics_ruby_language_title">Ruby cilj</string>
+  <string name="morphe_music_lyrics_ruby_language_ai_hint">Odaberite koji jezik dobiva furigane ili vodiče za izgovor iznad znakova</string>
   <string name="morphe_music_lyrics_romanize_only">Samo romanizirano</string>
   <string name="morphe_music_lyrics_dual_only">Dvostruki način</string>
   <string name="morphe_music_lyrics_copied">Kopirano u međuspremnik</string>
@@ -950,6 +1122,7 @@ Tekstovi pjesama dolaze od usluga trećih strana koje nisu povezane, sponsoriran
   <string name="morphe_music_lyrics_source_advice_summary">Omogućite samo pružatelje koje koristite ili zadržite zadane — stalni zahtjevi mogu preplaviti male web-mjestima s tekstovima zajednice</string>
   <string name="morphe_music_lyrics_hide_info_title">Sakrij redak sa zaslugama</string>
   <string name="morphe_music_lyrics_hide_info_summary">Sakrij redak sa zaslugama prikazan ispod tekstova pjesama.</string>
+  <string name="morphe_music_lyrics_save_not_allowed">Spicy Lyrics ne dopušta izvoz tekstova pjesama u datoteke</string>
   <string name="morphe_music_lyrics_swap_trans_roma_title">Zamijeni prijevod i romanizaciju</string>
   <string name="morphe_music_lyrics_swap_trans_roma_summary">Pomiče prijevod iznad stihova; čitanje i romanizacija ostaju ispod</string>
   <string name="morphe_music_lyrics_alignment_mode_title">Poravnanje teksta pjesme</string>
@@ -972,10 +1145,12 @@ Tekstovi pjesama dolaze od usluga trećih strana koje nisu povezane, sponsoriran
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Placeholders: {task}, {language}, {title}, {artist}, {count}, {lines}. Nepoznati se ostavljaju onako kako su upisani</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Postavke su spremljene, ali AI krajnja točka još nije upotrebljiva</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Postavke su spremljene</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Spremljeno u utorak %s</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Postavke vraćene na zadane vrijednosti</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Osnovni URL mora započinjati s http:// ili https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Postavke nisu dovršene ili odbijene od strane pružatelja</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">Provjera veze…</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Gemini Nano nije instaliran ili nije dostupan na ovom uređaju</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: Povezano! (%2$s)</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">Veza nije uspostavljena: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">Testiraj vezu</string>
@@ -994,8 +1169,11 @@ Tekstovi pjesama dolaze od usluga trećih strana koje nisu povezane, sponsoriran
   <string name="morphe_music_lyrics_ai_config_extra_headers_label">Dodatni zahtjevi zaglavlja (opcionalni JSON)</string>
   <string name="morphe_music_lyrics_ai_config_extra_headers_hint">Stavite nazive i vrijednosti u navodnike, npr. {\"api-key\": \"abc\"}. Nenavedena vrijednost koja sadrži / : ili broj se odbija. Prazna vrijednost uklanja zaglavlje.</string>
   <string name="morphe_music_lyrics_ai_config_extra_body_hint">Stavite nazive i vrijednosti u navodnike, npr. {\"temperature\": 0.3}. Nenavedena vrijednost koja sadrži / ili : se odbija. Model i poruke ovdje nije moguće postaviti.</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_label">Protokol</string>
+  <string name="morphe_music_lyrics_ai_config_protocol_title">Odaberite protokol</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort">Uloženi trud pri zaključivanju</string>
   <string name="morphe_music_lyrics_ai_config_reasoning_effort_default">Zadano</string>
+  <string name="morphe_music_lyrics_ai_config_reasoning_effort_xhigh">Ekstra visoko</string>
   <string name="morphe_music_lyrics_ai_config_deepl_key_label">Ključ za autentifikaciju (Free ili Pro)</string>
   <string name="morphe_music_lyrics_ai_section_failed">AI nije mogao detektirati odjeljke za ovu skladbu</string>
   <string name="morphe_music_lyrics_ai_section_detecting">Detektiranje</string>
@@ -1033,48 +1211,18 @@ Uključivanje crossfadea mijenja ove postavke za vas. Aplikacija se ponovno pokr
   <string name="morphe_music_crossfade_setup_dialog_potoken">Vanjski PoToken pružatelj (PotHelper) ne koristi se dok je \"Spoof video streams\" uključen.</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Postavi crossfade</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Za Crossfade je potreban zakrpa \'Spoof video streams\'. Ponovno zakrpite aplikaciju s uključenom zakrpom.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence prikazuje pjesmu koja se reproducira na vašem Discord profilu
-
-Ako je Discord aplikacija instalirana na ovom uređaju, prikazat će pjesmu na računu na koji je prijavljena. U suprotnom, prijavite se sa svojim Discord računom
-
-Ako se pjesma ne prikazuje, uključite \"Dijeli svoje detektirane aktivnosti s drugima\" u postavkama privatnosti aktivnosti na Discordu
-
-Kako bi funkcija nastavila raditi tijekom reprodukcije u pozadini, postavite potrošnju baterije za YouTube Music na \"Neograničeno\""</string>
-  <string name="morphe_music_discord_rpc_account_title">Discord račun</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">Prijava na Discord nije uspjela: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Prijava na Discord nije uspjela, web preglednik nije instaliran</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Nije potrebno, Discord aplikacija na ovom uređaju prikazuje skladbu. Dodirnite za prijavu u svakom slučaju</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">Prijavljeno kao %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Niste prijavljeni. Dodirnite za prijavu</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">Naziv aktivnosti</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Umjetnik</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Naslov pjesme</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Oznaka gumba</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Tekst gumba koji otvara traku</string>
-  <string name="morphe_music_discord_rpc_details_template_title">Prva linija</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Mjesta za zamjenu: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Prikaz</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Omogući Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Sakrij kada je pauzirano</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Ukloni skladbu s profila dok je reprodukcija pauzirana</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Očisti metapodatke</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Ukloni nepotrebne podatke kao što su \"Official Video\", \"Remastered\" i \"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Prikaži naziv albuma</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Prikaži naziv albuma uz omot</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Prikaži tipku</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Prikaži tipku koja otvara skladbu u YouTube Musicu</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Prikaži vremenske oznake</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Prikaži proteklo i preostalo vrijeme trake</string>
-  <string name="morphe_music_discord_rpc_state_template_title">Druga linija</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Mjesta za zamjenu: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Tekst</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Glatka animacija sinkroniziranih riječi</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Ističe svaku riječ mekim prelaskom, sjajem i blagim podizanjem dok se pjeva. Isključite kako biste uštedjeli bateriju ili za oštrije prikazivanje na sporijim uređajima</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Reproduciraj na YouTube Music</string>
   <string name="morphe_music_open_music_links_searching">Pretraživanje YouTube Musica</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">Mogu se reproducirati samo prvih %1$s od %2$s pjesama iz 재생liste</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">učitano %1$s od %2$s pjesama</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">Playlista učitana: pronađeno %1$s od %2$s pjesama</string>
   <string name="morphe_music_open_music_links_not_found">Nije pronađeno na YouTube Musicu</string>
   <string name="morphe_music_open_music_links_no_link">Nije pronađen link za Spotify, Apple Music ili Deezer</string>
   <string name="morphe_music_background_audio_video_search_title">Pretraživanje u pozadini</string>
@@ -1087,14 +1235,211 @@ Kako bi funkcija nastavila raditi tijekom reprodukcije u pozadini, postavite pot
   <string name="morphe_music_audio_video_switch_queue_failed">Nije bilo moguće promijeniti verzije u trenutnom redu čekanja</string>
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">Pametna kontrola glasnoće</string>
-  <string name="morphe_music_smart_loudness_summary">Dodaje pametnu kontrolu glasnoće u izbornik playera za promjenu ciljne glasnoće. Nema učinka prilikom streaminga na Sonos zvučnik ili kada je normalizacija glasnoće onemogućena</string>
-  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
-  <string name="morphe_music_smart_loudness_target_value">%1$d LKFS</string>
+  <string name="morphe_music_smart_loudness_ai_hint">Normalizira glasnoću zapisa za tihe i glasne pjesme iz izbornika playera</string>
+  <string name="morphe_music_smart_loudness_summary">Dodaje pametnu kontrolu glasnoće u izbornik playera za promjenu ciljne glasnoće. Nema učinka pri prijenosu na zvučnik ili kada je normalizacija glasnoće onemogućena</string>
+  <!-- LKFS is a unit of loudness. %s is a negative number. -->
+  <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">Ciljna glasnoća</string>
   <string name="morphe_music_smart_loudness_max_gain">Maksimalno pojačanje akumulirano</string>
-  <string name="morphe_music_smart_loudness_gain_value">+%1$d dB</string>
-  <string name="morphe_music_smart_loudness_gain_warning">Pojačanje iznad +3 dB može uzrokovati distorziju. Trenutno maksimalno pojačanje je +%1$d dB</string>
+  <string name="morphe_music_smart_loudness_gain_value">+%s dB</string>
+  <string name="morphe_music_smart_loudness_gain_warning">Pojačanje iznad +3 dB može uzrokovati izobličenje. Trenutno maksimalno pojačanje je +%s dB</string>
   <string name="morphe_music_smart_loudness_auto_limit">Automatsko smanjenje distorzije</string>
   <string name="morphe_music_smart_loudness_auto_limit_summary">Ograničava pojačanje na +2 dB. Za veće pojačanje bez ove opcije potrebna je potvrda</string>
-  <string name="morphe_music_smart_loudness_confirm_gain">Pojačati tiše pjesme do +%1$d dB? Glasni dijelovi su komprimirani, a Crossfade ograničava preklapanje pjesama, ali audio zapis i dalje može doživjeti clipping i distorziju.</string>
+  <string name="morphe_music_smart_loudness_confirm_gain">Pojačati tihe pjesme do +%s dB? Glasni dijelovi su komprimirani i Crossfade ograničava preklapanje pjesama, ali audio signal i dalje može doći do clippinga i izobličenja.</string>
+  <string name="morphe_music_smart_loudness_song_boost">Pojačanje glasnoće pjesme</string>
+  <string name="morphe_music_smart_loudness_song_boost_summary">Zahtijeva do dvostruku amplitudu signala (+6 dB). Veći pojačaj može uzrokovati izobličenje, osobito kod glasnih zapisa.</string>
+  <string name="morphe_music_smart_loudness_song_boost_confirm">Pojačati sve pjesme za %s%%? Veći pojačaj može uzrokovati izobličenje i distorziju. Visoka glasnoća može oštetiti vaše slušanje, zvučnike i slušalice.</string>
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <string name="morphe_music_smart_downloads_screen_title">Pametno preuzimanje</string>
+  <string name="morphe_music_smart_downloads_screen_summary">Automatski preuzmite pjesme koje često puštate</string>
+  <string name="morphe_music_smart_downloads_title">Omogući pametno preuzimanje</string>
+  <string name="morphe_music_smart_downloads_summary">Pjesme se preuzimaju nakon što se nekoliko puta pustu, a uklanjaju kada se više ne puštaju. Pjesme koje preuzmete sami nikada se ne uklanjaju</string>
+  <string name="morphe_music_smart_downloads_play_threshold_title">Broj reproduciranja prije preuzimanja</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_3">3 reprodukcije</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_4">4 reprodukcije</string>
+  <string name="morphe_music_smart_downloads_play_threshold_entry_5">5 reprodukcija</string>
+  <string name="morphe_music_smart_downloads_max_songs_title">Maksimalan broj pjesama</string>
+  <string name="morphe_music_smart_downloads_max_songs_summary">Maksimalan broj pjesama koje Smart preuzimanja zadržavaju</string>
+  <string name="morphe_music_smart_downloads_max_storage_title">Maksimalni prostor pohrane</string>
+  <string name="morphe_music_smart_downloads_max_storage_summary">Maksimalni prostor pohrane koji zauzimaju pjesme iz Smart preuzimanja</string>
+  <string name="morphe_music_smart_downloads_storage_mode_title">Način pohrane</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_save_storage">Uštedi prostor pohrane</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_balanced">Uravnoteženo</string>
+  <string name="morphe_music_smart_downloads_storage_mode_entry_keep_more_songs">Zadrži više pjesama</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_title">Čišćenje</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_automatic">Automatski</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_manual">Ručno ukloni neaktivne pjesme</string>
+  <string name="morphe_music_smart_downloads_cleanup_mode_entry_never">Nikada ne uklanjaj pjesme</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_title">Ukloni neaktivne pjesme</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_7">Nakon 7 dana bez reprodukcije</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_14">Nakon 14 dana bez reprodukcije</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_30">Nakon 30 dana bez reprodukcije</string>
+  <string name="morphe_music_smart_downloads_inactivity_days_entry_never">Nikada</string>
+  <string name="morphe_music_smart_downloads_reset_days_title">Periodički kreni ispočetka</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_off">Isključeno</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_30">Svakih 30 dana</string>
+  <string name="morphe_music_smart_downloads_reset_days_entry_60">Svakih 60 dana</string>
+  <string name="morphe_music_smart_downloads_wifi_only_title">Samo Wi-Fi</string>
+  <string name="morphe_music_smart_downloads_wifi_only_summary">Pjesme se preuzimaju samo putem neograničene Wi-Fi mreže</string>
+  <string name="morphe_music_smart_downloads_like_boost_title">Preuzmi označene pjesme</string>
+  <string name="morphe_music_smart_downloads_like_boost_summary">Pjesme se preuzimaju odmah nakon što ih označite</string>
+  <string name="morphe_music_smart_downloads_battery_guard_title">Zauzmi pri niskoj razini baterije</string>
+  <string name="morphe_music_smart_downloads_battery_guard_summary">Pjesme se ne preuzimaju dok je razina baterije ispod 15 % i dok se uređaj ne puni</string>
+  <string name="morphe_music_smart_downloads_status_title">Status</string>
+  <string name="morphe_music_smart_downloads_status_summary">Prikaži pjesme i aktivnosti Pametnog preuzimanja</string>
+  <string name="morphe_music_smart_downloads_cleanup_title">Čišćenje</string>
+  <string name="morphe_music_smart_downloads_cleanup_summary">Ukloni ili zaštiti pjesme ili ukloni sve pjesme koje nisu pričvrsćene ili zaštićene</string>
+  <string name="morphe_music_smart_downloads_status_summary_format">%1$s/%2$s pjesama - %3$s/%4$s MB - %5$s pričvrsćeno</string>
+  <string name="morphe_music_smart_downloads_error_not_ready">YouTube Music nije mogao započeti preuzimanje</string>
+  <string name="morphe_music_smart_downloads_remove_unavailable">Pjesme se još ne mogu ukloniti. Reproducirajte pjesmu ili otvorite preuzimanja, a zatim pokušajte ponovno</string>
+  <string name="morphe_music_smart_downloads_activity_score">Rezultat %s</string>
+  <string name="morphe_music_smart_downloads_activity_verified">Preuzeto</string>
+  <string name="morphe_music_smart_downloads_activity_removed_user">Uklonili ste</string>
+  <string name="morphe_music_smart_downloads_activity_excluded_user">Isključili ste</string>
+  <string name="morphe_music_smart_downloads_activity_reset_title">Ponovljeno ispočetka</string>
+  <string name="morphe_music_smart_downloads_activity_reset_detail">Uklonjene su sve pjesme koje nisu pričvrsćene ili zaštićene</string>
+  <string name="morphe_music_smart_downloads_activity_restored_title">Sigurnosna kopija vraćena</string>
+  <string name="morphe_music_smart_downloads_activity_restored_detail">%1$s pjesama obnovljeno, %2$s u redu za čekanje</string>
+  <string name="morphe_music_smart_downloads_reason_removed_in_app">Uklonjeno iz preuzimanja na YouTube Musicu</string>
+  <string name="morphe_music_smart_downloads_reason_inactive">Nije reproducirano %s dana</string>
+  <string name="morphe_music_smart_downloads_reason_limits">Prekoračen maksimalni broj pjesama ili prostor za pohranu</string>
+  <string name="morphe_music_smart_downloads_reason_manual">Ručno uklonjeno</string>
+  <string name="morphe_music_smart_downloads_toast_queued_like">Preuzimanje označene pjesme</string>
+  <string name="morphe_music_smart_downloads_menu_pin">Zatakaj za pametna preuzimanja</string>
+  <string name="morphe_music_smart_downloads_menu_unpin">Odznači iz pametnih preuzimanja</string>
+  <string name="morphe_music_smart_downloads_toast_pinned">Zataknuto za pametna preuzimanja</string>
+  <string name="morphe_music_smart_downloads_toast_unpinned">Uklonjeno s popisaka pametnih preuzimanja</string>
+  <string name="morphe_music_smart_downloads_dashboard_title">Pametna preuzimanja</string>
+  <string name="morphe_music_smart_downloads_header_summary">%1$s - %2$s u redu za čekanje</string>
+  <string name="morphe_music_smart_downloads_search_hint">Pretražite naslov ili izvođača</string>
+  <string name="morphe_music_smart_downloads_sort_prefix">Sortiraj: %s</string>
+  <string name="morphe_music_smart_downloads_sort_score">Rezultat</string>
+  <string name="morphe_music_smart_downloads_sort_plays">Reprodukcije</string>
+  <string name="morphe_music_smart_downloads_sort_recent">Nedavno</string>
+  <string name="morphe_music_smart_downloads_sort_size">Veličina</string>
+  <string name="morphe_music_smart_downloads_tab_tracks">Pjesme</string>
+  <string name="morphe_music_smart_downloads_tab_overview">Pregled</string>
+  <string name="morphe_music_smart_downloads_tab_activity">Aktivnost</string>
+  <string name="morphe_music_smart_downloads_tab_insights">Uvidi</string>
+  <string name="morphe_music_smart_downloads_btn_backup">Sigurnosna kopija</string>
+  <string name="morphe_music_smart_downloads_btn_restore">Vrati</string>
+  <string name="morphe_music_smart_downloads_btn_close">Zatvori</string>
+  <string name="morphe_music_smart_downloads_backup_saved">Sigurnosna kopija spremljena na %s</string>
+  <string name="morphe_music_smart_downloads_backup_failed">Sigurnosna kopija nije mogla biti spremljena</string>
+  <string name="morphe_music_smart_downloads_restore_ok">%1$s pjesama vraćeno, %2$s u redu čekanja</string>
+  <string name="morphe_music_smart_downloads_restore_none">Nema pronađene sigurnosne kopije</string>
+  <string name="morphe_music_smart_downloads_action_pin">Zakači</string>
+  <string name="morphe_music_smart_downloads_action_unpin">Odkači</string>
+  <string name="morphe_music_smart_downloads_action_protect">Zaštiti</string>
+  <string name="morphe_music_smart_downloads_action_unprotect">Ukloni zaštitu</string>
+  <string name="morphe_music_smart_downloads_action_cache_now">Preuzmi sada</string>
+  <string name="morphe_music_smart_downloads_action_exclude">Isključi i ukloni</string>
+  <string name="morphe_music_smart_downloads_action_delete">Ukloni</string>
+  <string name="morphe_music_smart_downloads_toast_protected">Zaštićeno</string>
+  <string name="morphe_music_smart_downloads_toast_unprotected">Nezaštićeno</string>
+  <string name="morphe_music_smart_downloads_toast_queued_critical">Preuzimanje sljedećeg</string>
+  <string name="morphe_music_smart_downloads_toast_excluded">Izuzeto</string>
+  <string name="morphe_music_smart_downloads_toast_deleted">Uklonjeno</string>
+  <string name="morphe_music_smart_downloads_state_cached">Preuzeto</string>
+  <string name="morphe_music_smart_downloads_state_downloading">Preuzimanje</string>
+  <string name="morphe_music_smart_downloads_state_plays">%1$s/%2$s reprodukcija</string>
+  <string name="morphe_music_smart_downloads_tag_pinned">Zakačeno</string>
+  <string name="morphe_music_smart_downloads_tag_protected">Zaštićeno</string>
+  <string name="morphe_music_smart_downloads_tag_liked">Sviđa mi se</string>
+  <string name="morphe_music_smart_downloads_overview_text">"Pjesme
+- Preuzete: %1$s / %2$s
+- Preuzimanje: %3$s
+- Zakačene: %4$s
+- Zaštićene: %5$s
+- Sviđaju mi se: %6$s
+- U redu čekanja: %7$s
+- Neuspjele: %8$s
+
+Skladište
+- Korišteno (procijenjeno): %9$s MB
+- Maksimalno: %10$s MB (%11$s)
+- Preostalo: %12$s MB
+- Slobodno na uređaju: %13$s MB
+- Čišćenje: %14$s
+- Pjesme za čišćenje: %15$s"</string>
+  <string name="morphe_music_smart_downloads_activity_empty">Još nema aktivnosti</string>
+  <string name="morphe_music_smart_downloads_insights_top">Najviše reproducirano</string>
+  <string name="morphe_music_smart_downloads_insights_approaching">Gotovo dovoljno reproducirano</string>
+  <string name="morphe_music_smart_downloads_insights_none">Ništa</string>
+  <string name="morphe_music_smart_downloads_insights_queue">Red čekanja</string>
+  <string name="morphe_music_smart_downloads_insights_queue_empty">Red čekanja je prazan</string>
+  <string name="morphe_music_smart_downloads_clear_title">Čišćenje</string>
+  <string name="morphe_music_smart_downloads_clear_opt_preview">Prikaži pjesme za brisanje</string>
+  <string name="morphe_music_smart_downloads_clear_opt_select">Ukloni pjesme</string>
+  <string name="morphe_music_smart_downloads_clear_opt_protect">Zaštiti pjesme</string>
+  <string name="morphe_music_smart_downloads_clear_opt_all">Ukloni sve pjesme koje nisu pričvršćene ili zaštićene</string>
+  <string name="morphe_music_smart_downloads_preview_title">Čišćenje</string>
+  <string name="morphe_music_smart_downloads_preview_empty">Nema pjesama za čišćenje</string>
+  <string name="morphe_music_smart_downloads_preview_candidates_title">Pjesme za čišćenje (%s)</string>
+  <string name="morphe_music_smart_downloads_preview_run">Čišćenje</string>
+  <string name="morphe_music_smart_downloads_preview_cleaned">%s pjesma uklonjena</string>
+  <string name="morphe_music_smart_downloads_no_tracks">Pametne preuzimanja još nemaju pjesama</string>
+  <string name="morphe_music_smart_downloads_delete_selected_title">Ukloni pjesme</string>
+  <string name="morphe_music_smart_downloads_delete_selected_btn">Ukloni</string>
+  <string name="morphe_music_smart_downloads_removed_count">%s pjesama uklonjeno</string>
+  <string name="morphe_music_smart_downloads_protect_title">Zaštiti pjesme</string>
+  <string name="morphe_music_smart_downloads_done">Gotovo</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_title">Ukloniti sve pjesme?</string>
+  <string name="morphe_music_smart_downloads_confirm_clear_msg">Zakačene i zaštićene pjesme zadržane su.</string>
+  <string name="morphe_music_smart_downloads_clear_btn">Ukloni</string>
+  <string name="morphe_music_smart_downloads_cleared_toast">Pjesme uklonjene</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">npr. sakrij gumb za nadogradnju, prikaži tekst pjesme, preskoči sponzorirane segmente</string>
+  <string name="morphe_settings_assistant_offtopic_note">Pronađem samo postavke za prilagodbu i modifikaciju aplikacije YouTube Music. Isprobajte nešto poput \"sakrij gumb za nadogradnju\" ili \"prikaži tekst pjesme\".</string>
+  <string name="morphe_music_builtin_restricted_mode_title">Ograničeni način rada</string>
+  <string name="morphe_music_builtin_restricted_mode_path">Postavke &gt; Općenito &gt; Ograničeni način rada</string>
+  <string name="morphe_music_builtin_restricted_mode_does">Skriva pjesme i videozapise koji mogu biti namijenjeni odraslima.</string>
+  <string name="morphe_music_builtin_captions_title">Titlovi</string>
+  <string name="morphe_music_builtin_captions_path">Postavke &gt; Općenito &gt; Titlovi</string>
+  <string name="morphe_music_builtin_captions_does">Postavlja postavke titlova.</string>
+  <string name="morphe_music_builtin_equalizer_title">Ekvalizator</string>
+  <string name="morphe_music_builtin_equalizer_path">Postavke &gt; Reprodukcija &gt; Ekvalizator</string>
+  <string name="morphe_music_builtin_equalizer_does">Prilagođava zvuk, kao što su bas i visoki tonovi.</string>
+  <string name="morphe_music_builtin_autoplay_title">Automatsko reproduciranje</string>
+  <string name="morphe_music_builtin_autoplay_path">Postavke &gt; Reprodukcija &gt; Automatsko reproduciranje</string>
+  <string name="morphe_music_builtin_autoplay_does">Dodaje slične pjesme kada završite s redom za reprodukciju.</string>
+  <string name="morphe_music_builtin_external_devices_title">Omogući vanjskim uređajima pokretanje reprodukcije</string>
+  <string name="morphe_music_builtin_external_devices_path">Postavke &gt; Reprodukcija &gt; Omogući vanjskim uređajima pokretanje reprodukcije</string>
+  <string name="morphe_music_builtin_external_devices_does">Omogućuje automobilskom Bluetoothu ili slušalicama pokretanje glazbe.</string>
+  <string name="morphe_music_builtin_double_tap_seek_title">Dvostruki dodir za pretraživanje</string>
+  <string name="morphe_music_builtin_double_tap_seek_path">Postavke &gt; Reprodukcija &gt; Dvostruki dodir za pretraživanje</string>
+  <string name="morphe_music_builtin_double_tap_seek_does">Određuje koliko sekundi preskače dvostruki dodir.</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_title">Kvaliteta zvuka na mobilnoj mreži</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_path">Postavke &gt; Ušteda podataka &gt; Kvaliteta zvuka na mobilnoj mreži</string>
+  <string name="morphe_music_builtin_audio_quality_mobile_does">Postavlja kvalitetu prijenosa na mobilnim podacima.</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_title">Kvaliteta zvuka na Wi-Fi mreži</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_path">Postavke &gt; Ušteda podataka &gt; Kvaliteta zvuka na Wi-Fi mreži</string>
+  <string name="morphe_music_builtin_audio_quality_wifi_does">Postavlja kvalitetu prijenosa na Wi-Fi mreži.</string>
+  <string name="morphe_music_builtin_limit_mobile_data_title">Ograniči potrošnju mobilnih podataka</string>
+  <string name="morphe_music_builtin_limit_mobile_data_path">Postavke &gt; Ušteda podataka &gt; Ograniči potrošnju mobilnih podataka</string>
+  <string name="morphe_music_builtin_limit_mobile_data_does">Prijenosi HD video samo putem Wi-Fi mreže.</string>
+  <string name="morphe_music_builtin_no_music_videos_title">Nemoj reproducirati glazbene spotove</string>
+  <string name="morphe_music_builtin_no_music_videos_path">Postavke &gt; Ušteda podataka &gt; Nemoj reproducirati glazbene videozapise</string>
+  <string name="morphe_music_builtin_no_music_videos_does">Reproducira samo audio verzije umjesto glazbenih videozapisa.</string>
+  <string name="morphe_music_builtin_no_podcast_videos_title">Nemoj reproducirati videozapise podcasta</string>
+  <string name="morphe_music_builtin_no_podcast_videos_path">Postavke &gt; Preuzimanja i pohrana &gt; Nemoj reproducirati videozapise podcasta</string>
+  <string name="morphe_music_builtin_no_podcast_videos_does">Reproducira epizode podcasta samo kao audio.</string>
+  <string name="morphe_music_builtin_device_files_title">Prikaži datoteke uređaja</string>
+  <string name="morphe_music_builtin_device_files_path">Postavke &gt; Preuzimanja &amp; pohrana &gt; Prikaži datoteke uređaja</string>
+  <string name="morphe_music_builtin_device_files_does">Prikazuje audio datoteke pohranjene na vašem telefonu.</string>
+  <string name="morphe_music_builtin_download_wifi_title">Preuzimaj samo putem Wi-Fi veze</string>
+  <string name="morphe_music_builtin_download_wifi_path">Postavke &gt; Preuzimanja &amp; pohrana &gt; Preuzimaj samo putem Wi-Fi veze</string>
+  <string name="morphe_music_builtin_download_wifi_does">Preuzimanja samo putem Wi-Fi veze.</string>
+  <string name="morphe_music_builtin_download_quality_title">Kvaliteta preuzimanja</string>
+  <string name="morphe_music_builtin_download_quality_path">Postavke &gt; Preuzimanja &amp; pohrana &gt; Kvaliteta zvuka / Kvaliteta videozapisa</string>
+  <string name="morphe_music_builtin_download_quality_does">Postavlja kvalitetu preuzimanja.</string>
+  <string name="morphe_music_builtin_smart_downloads_title">Pametna preuzimanja</string>
+  <string name="morphe_music_builtin_smart_downloads_path">Postavke &gt; Preuzimanja &amp; pohrana &gt; Pametna preuzimanja</string>
+  <string name="morphe_music_builtin_smart_downloads_does">Automatski preuzima nedavno reproducirane pjesme.</string>
+  <string name="morphe_music_builtin_notifications_title">Obavijesti</string>
+  <string name="morphe_music_builtin_notifications_path">Postavke &gt; Obavijesti</string>
+  <string name="morphe_music_builtin_notifications_does">Odabire obavijesti koje vam šalje YouTube Music.</string>
+  <string name="morphe_music_builtin_history_title">Povijest gledanja i pretraživanja</string>
+  <string name="morphe_music_builtin_history_path">Postavke &gt; Privatnost &amp; podaci &gt; Pauziraj povijest gledanja / Pauziraj povijest pretraživanja</string>
+  <string name="morphe_music_builtin_history_does">Pauzira vašu povijest gledanja ili pretraživanja.</string>
 </resources>

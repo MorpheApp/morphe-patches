@@ -10,26 +10,19 @@ package app.morphe.patches.music.interaction.jam
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
-import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
+import app.morphe.patcher.util.registersUsed
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
 import app.morphe.patcher.util.smali.ExternalLabel
-import app.morphe.util.findInstructionIndicesReversedOrThrow
-import app.morphe.util.indexOfFirstInstructionOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.Method
-import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
-import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
-import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
 
 private const val CLOCK = "Lapp/morphe/extension/music/patches/jam/JamClock;"
@@ -73,7 +66,7 @@ private fun installPlaybackIcon(icon: PlaybackIconAbi) {
       invoke-static {p0, p1}, $PLAYER_STATE->model($PLAYER_ICON${OBJECT})${OBJECT}
       move-result-object p1
       check-cast p1, $modelType
-      ${invokeKind(icon.render)} {p0, p1}, $render
+      ${icon.render.invokeOpcode} {p0, p1}, $render
       return-void
       """
     )
@@ -106,23 +99,14 @@ private fun installPlaybackIcon(icon: PlaybackIconAbi) {
 }
 
 private fun installClock(clock: ClockAbi) {
-    val mediaState = clock.mediaState.getMutableMethod()
-    val stateCall =
-        mediaState.indexOfFirstInstructionOrThrow(
-            methodCall(
-                "Landroid/media/session/MediaSession;->setPlaybackState(Landroid/media/session/PlaybackState;)V"
-            )
+    MediaSessionStateFingerprint.let {
+        val stateCall = it.instructionMatches.first()
+        val session = stateCall.instruction.registersUsed[0]
+        it.method.addInstructions(
+            stateCall.index + 1,
+            "invoke-static { v$session }, $CLOCK->capture(Landroid/media/session/MediaSession;)V",
         )
-    val receiver =
-        when (val instruction = mediaState.instructions[stateCall]) {
-            is FiveRegisterInstruction -> instruction.registerC
-            is RegisterRangeInstruction -> instruction.startRegister
-            else -> error("Unsupported Jam MediaSession state invocation")
-        }
-    mediaState.addInstructions(
-        stateCall + 1,
-        "invoke-static/range {v$receiver .. v$receiver}, $CLOCK->capture(Landroid/media/session/MediaSession;)V",
-    )
+    }
 
     val timeBase = mutableClassDefBy(clock.timeBaseType)
     val setModel = clock.setModel.getMutableMethod()
@@ -136,7 +120,7 @@ private fun installClock(clock: ClockAbi) {
             invoke-static {p0, p1}, $CLOCK->model(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
             move-result-object p1
             check-cast p1, ${clock.modelType}
-            ${invokeKind(clock.setModel)} {p0, p1}, $setModel
+            ${clock.setModel.invokeOpcode} {p0, p1}, $setModel
             return-void
         """
     )
@@ -162,7 +146,7 @@ private fun installClock(clock: ClockAbi) {
         "patch_jamRestore",
         """
             check-cast p1, ${clock.modelType}
-            ${invokeKind(clock.setModel)} {p0, p1}, $setModel
+            ${clock.setModel.invokeOpcode} {p0, p1}, $setModel
             invoke-virtual {p0}, Landroid/view/View;->invalidate()V
             return-void
         """
@@ -181,7 +165,7 @@ private fun installClock(clock: ClockAbi) {
             invoke-static {p1, p2}, $CLOCK->offerSeek(J)Z
             move-result v0
             if-nez v0, :done
-            ${invokeKind(clock.seek)} {p0, p1, p2, p3}, $seek
+            ${clock.seek.invokeOpcode} {p0, p1, p2, p3}, $seek
             :done
             return-void
         """
@@ -200,7 +184,7 @@ private fun installPalette(palette: PaletteAbi) {
             invoke-static {p0}, $PALETTE->intercept($PALETTE_SOURCE)Z
             move-result v0
             if-nez v0, :done
-            ${invokeKind(palette.entry)} {p0}, $local
+            ${palette.entry.invokeOpcode} {p0}, $local
             :done
             return-void
         """
@@ -213,7 +197,7 @@ private fun installPalette(palette: PaletteAbi) {
         "patch_jamExtract",
         """
             $loadExtractor
-            ${invokeKind(palette.extract)} {v0, p1}, ${palette.extract}
+            ${palette.extract.invokeOpcode} {v0, p1}, ${palette.extract}
             move-result-object v0
             return-object v0
         """
@@ -224,8 +208,8 @@ private fun installPalette(palette: PaletteAbi) {
         """
             check-cast p1, ${palette.extract.returnType}
             iget-object v0, p0, ${palette.publisher}
-            ${invokeKind(palette.publish)} {v0, p1}, ${palette.publish}
-            ${invokeKind(palette.localPublish)} {p0, p1}, ${palette.localPublish}
+            ${palette.publish.invokeOpcode} {v0, p1}, ${palette.publish}
+            ${palette.localPublish.invokeOpcode} {p0, p1}, ${palette.localPublish}
             return-void
         """
     )
@@ -233,7 +217,7 @@ private fun installPalette(palette: PaletteAbi) {
 
 /** Adds a static field to the extractor class that holds the last constructed instance. */
 private fun addExtractorInstanceField(extractorType: String) =
-    paletteExtractorConstructorFingerprint(extractorType).let {
+    PaletteExtractorConstructorFingerprint.let {
         val instanceField = ImmutableField(
             extractorType,
             "patch_jamInstance",
@@ -263,7 +247,10 @@ private fun installPlayback(playback: PlaybackAbi) {
             accessFlags = AccessFlags.getAccessFlagsForMethod(dispatch.accessFlags).toList(),
             parameters = dispatch.parameters(),
             smali = """
-                invoke-static/range {p0 .. p0}, $PLAYBACK->capture($ROUTER_ACCESS)V
+                invoke-static {}, $JAM_UI->enabled()Z
+                move-result v0
+                if-eqz v0, :local
+                invoke-static { p0 }, $PLAYBACK->capture($ROUTER_ACCESS)V
                 invoke-virtual {p1}, ${playback.command.type}->toByteArray()[B
                 move-result-object v0
                 invoke-static {p0, p1, p2, v0}, $PLAYBACK->offer(${ROUTER_ACCESS}Ljava/lang/Object;Ljava/lang/Object;[B)Z
@@ -271,7 +258,7 @@ private fun installPlayback(playback: PlaybackAbi) {
                 if-eqz v0, :local
                 return-void
                 :local
-                ${invokeKind(router.dispatch)} {p0, p1, p2}, $dispatch
+                ${router.dispatch.invokeOpcode} {p0, p1, p2}, $dispatch
                 return-void
             """
         )
@@ -286,7 +273,7 @@ private fun installPlayback(playback: PlaybackAbi) {
             playback.command.decode("p1", "v0") + """
          invoke-static {}, Ljava/util/Collections;->emptyMap()Ljava/util/Map;
          move-result-object v1
-         ${invokeKind(router.dispatch)} {p0, v0, v1}, $dispatch
+         ${router.dispatch.invokeOpcode} {p0, v0, v1}, $dispatch
          return-void
      """
         )
@@ -310,7 +297,7 @@ private fun installCurrentItem(current: CurrentItemAbi) {
             move-result-object v0
             return-object v0
             :local
-            ${invokeKind(current.accessor)} {p0}, $local
+            ${current.accessor.invokeOpcode} {p0}, $local
             move-result-object v0
             return-object v0
         """
@@ -320,22 +307,22 @@ private fun installCurrentItem(current: CurrentItemAbi) {
 private fun installNowPlaying(now: NowPlayingAbi, item: QueueItemAbi) {
     val presenter = mutableClassDefBy(now.presenter.type)
     val entry = now.presenter.entry.getMutableMethod()
-    entry.addInstructions(0, "invoke-static/range {p0 .. p0}, $PLAYBACK->observe($NOW_ACCESS)V")
+    entry.addInstructions(0, "invoke-static { p0 }, $PLAYBACK->observe($NOW_ACCESS)V")
     presenter.addPatchInterface(
         NOW_ACCESS,
         "patch_jamRefreshNow",
         """
             const/4 v0, 0x0
-            ${invokeKind(now.presenter.entry)} {p0, v0}, $entry
+            ${now.presenter.entry.invokeOpcode} {p0, v0}, $entry
             return-void
         """
     )
     // Intercept the actual player/mini-player writes, including asynchronous
     // native updates. Text selection, caching and restoration live in Java.
-    nowPlayingTextWritesFingerprint(now.presenter.type).matchAllMethodIndicesForEach { index ->
-        val call = instructions[index] as ReferenceInstruction
-        val receiver = call.registerAt(0) ?: error("Missing player text receiver")
-        val text = call.registerAt(1) ?: error("Missing player text argument")
+    NowPlayingTextWritesFingerprint.matchAllMethodIndicesForEach { index ->
+        val call = getInstruction(index)
+        val receiver = call.registersUsed[0]
+        val text = call.registersUsed[1]
         val target = "$JAM_METADATA->setText(Landroid/widget/TextView;Ljava/lang/CharSequence;)V"
         replaceInstruction(
             index,
@@ -349,21 +336,14 @@ private fun installNowPlaying(now: NowPlayingAbi, item: QueueItemAbi) {
     now.queueBindings.forEach { binding ->
         val owner = mutableClassDefBy(binding.type)
         val bindingMethod = binding.entry.getMutableMethod()
-        val instructions = bindingMethod.instructions.toList()
-        bindingMethod
-            .findInstructionIndicesReversedOrThrow(methodCall(reference = binding.itemLookup))
-            .forEach { index ->
-                val result =
-                    instructions.getOrNull(index + 1) as? OneRegisterInstruction
-                        ?: error("Unable to resolve Jam queue item lookup result register")
-                require(instructions.getOrNull(index + 1)?.opcode == Opcode.MOVE_RESULT_OBJECT) {
-                    "Unable to resolve Jam queue item lookup result"
-                }
-                val register = result.registerA
-                bindingMethod.addInstructions(
+        queueBindingLookupFingerprint(binding.entry, binding.itemLookup)
+            .matchAllMethodIndicesForEach { index ->
+                // The looked-up item is read by the move-result that follows the lookup.
+                val register = getInstruction<OneRegisterInstruction>(index + 1).registerA
+                addInstructions(
                     index + 2,
                     """
-                        invoke-static/range {v$register .. v$register}, $PLAYBACK->chooseItem(Ljava/lang/Object;)Ljava/lang/Object;
+                        invoke-static { v$register }, $PLAYBACK->chooseItem(Ljava/lang/Object;)Ljava/lang/Object;
                         move-result-object v$register
                         check-cast v$register, ${item.videoId.definingClass}
                     """
@@ -371,7 +351,7 @@ private fun installNowPlaying(now: NowPlayingAbi, item: QueueItemAbi) {
             }
         bindingMethod.addInstructions(
             0,
-            "invoke-static/range {p0 .. p0}, $PLAYBACK->observe($NOW_ACCESS)V",
+            "invoke-static { p0 }, $PLAYBACK->observe($NOW_ACCESS)V",
         )
         owner.addPatchInterface(
             NOW_ACCESS,
@@ -394,7 +374,7 @@ private fun installArtwork(artwork: ArtworkAbi) {
             iget-object v0, p0, ${artwork.image}
             invoke-static {v0, p1}, $JAM_ARTWORK->choose(Landroid/widget/ImageView;Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;
             move-result-object p1
-            ${invokeKind(artwork.update)} {p0, p1}, $local
+            ${artwork.update.invokeOpcode} {p0, p1}, $local
             return-void
         """
     )
@@ -413,7 +393,7 @@ private fun installQueueRow(row: QueueRowAbi, item: QueueItemAbi) {
         """
             move-object v0, p2
             check-cast v0, ${item.metadataType}
-            ${invokeKind(row.menuAccessor)} {v0}, ${row.menuAccessor}
+            ${row.menuAccessor.invokeOpcode} {v0}, ${row.menuAccessor}
             move-result-object v1
             if-eqz v1, :done
             check-cast p2, $ITEM_ACCESS
@@ -422,7 +402,7 @@ private fun installQueueRow(row: QueueRowAbi, item: QueueItemAbi) {
             iget-object v0, p0, ${row.menuPresenter}
             move-object v2, p1
             iget-object p0, p0, ${row.menuContext}
-            ${invokeKind(row.menuDispatch)} {v0, v1, v2, v3, p0}, ${row.menuDispatch}
+            ${row.menuDispatch.invokeOpcode} {v0, v1, v2, v3, p0}, ${row.menuDispatch}
             :done
             return-void
         """
@@ -435,8 +415,8 @@ private fun installQueueRow(row: QueueRowAbi, item: QueueItemAbi) {
         accessFlags = AccessFlags.getAccessFlagsForMethod(bind.accessFlags).toList(),
         parameters = bind.parameters(),
         smali = """
-            ${invokeKind(row.bind)} {p0, p1, p2, p3}, $bind
-            ${invokeKind(row.rootView)} {p0}, ${row.rootView}
+            ${row.bind.invokeOpcode} {p0, p1, p2, p3}, $bind
+            ${row.rootView.invokeOpcode} {p0}, ${row.rootView}
             move-result-object v0
             invoke-static {v0, p0, p3}, $JAM_MENU->bind(Landroid/view/View;${MENU_ROW}Ljava/lang/Object;)V
             return-void
@@ -455,7 +435,7 @@ private fun installQueueRow(row: QueueRowAbi, item: QueueItemAbi) {
             invoke-static {v0}, $PLAYBACK->queueTap(Ljava/lang/Object;)Z
             move-result v0
             if-nez v0, :done
-            ${invokeKind(row.click)} {p0, p1}, $click
+            ${row.click.invokeOpcode} {p0, p1}, $click
             move-result v0
             :done
             return v0
@@ -478,16 +458,13 @@ private fun installButton(button: ButtonAbi) {
             if-eqz v0, :local
             return-void
             :local
-            ${invokeKind(button.click)} {p0, p1}, $local
+            ${button.click.invokeOpcode} {p0, p1}, $local
             return-void
         """
     )
 }
 
 private fun Method.parameters(): List<String> = parameterTypes.map { it.toString() }
-
-@Suppress("unused")
-private fun MethodReference.parameters(): List<String> = parameterTypes.map { it.toString() }
 
 private fun installAutoplayUi(abi: AutoplayUiAbi) {
     val extension = JAM_MIRROR
@@ -513,7 +490,7 @@ private fun installAutoplayUi(abi: AutoplayUiAbi) {
         name = name,
         accessFlags = AccessFlags.getAccessFlagsForMethod(refresh.accessFlags).toList(),
         smali = """
-            ${invokeKind(abi.refresh)} {p0}, $refresh
+            ${abi.refresh.invokeOpcode} {p0}, $refresh
             invoke-static {p0}, $extension->autoplayUi($contract)V
             return-void
         """
@@ -523,10 +500,10 @@ private fun installAutoplayUi(abi: AutoplayUiAbi) {
         "patch_jamAutoplayLimit",
         """
             iget-object v0, p0, ${abi.limiter}
-            ${invokeKind(abi.setLimit)} {v0, p1}, ${abi.setLimit}
+            ${abi.setLimit.invokeOpcode} {v0, p1}, ${abi.setLimit}
             if-nez p1, :done
             iget-object v0, p0, ${abi.header}
-            ${invokeKind(abi.clearHeader)} {v0}, ${abi.clearHeader}
+            ${abi.clearHeader.invokeOpcode} {v0}, ${abi.clearHeader}
             :done
             return-void
         """
@@ -535,7 +512,7 @@ private fun installAutoplayUi(abi: AutoplayUiAbi) {
         contract,
         "patch_jamRefreshAutoplayUi",
         """
-            ${invokeKind(abi.refresh)} {p0}, ${owner.type}->$name()V
+            ${abi.refresh.invokeOpcode} {p0}, ${owner.type}->$name()V
             return-void
         """
     )

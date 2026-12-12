@@ -14,9 +14,14 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">SponsorBlock bekapcsolása</string>
+  <string name="morphe_sb_enabled_ai_hint">Szponzorok, bevezetők, záradékok és egyéb szegmensek automatikus átugrása</string>
   <string name="morphe_sb_enabled_summary">A SponsorBlock egy közösségi finanszírozású rendszer, amellyel kihagyhatod a YouTube videók idegesítő részeit</string>
   <string name="morphe_sb_voting_button_title">Szavazás gomb megjelenítése</string>
   <string name="morphe_sb_voting_button_summary">Szavazógombok hozzáadása szegmensek értékeléséhez (fel- vagy le)</string>
@@ -150,6 +155,7 @@ Már létezik"</string>
   <string name="morphe_sb_vote_failed_timeout">Nem lehet szavazni a szegmensre (API időtúllépés)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Nem lehet szavazni a szegmensre (állapot: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Nem lehet szavazni a szegmensre: %s</string>
+  <string name="morphe_sb_vote_title">Szavazás a szegmensekre</string>
   <string name="morphe_sb_vote_category">Kategória megváltoztatása</string>
   <string name="morphe_sb_vote_no_segments">Nincsenek szakaszok, amikre szavazni lehet</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

@@ -15,7 +15,6 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patcher.util.findFreeRegister
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
@@ -140,15 +139,11 @@ internal val advancedVideoQualityMenuPatch = patch {
             val layoutInstruction = it.method.getInstruction<FiveRegisterInstruction>(layoutIndex)
             val windowRegister = layoutInstruction.registerC
             val widthRegister = layoutInstruction.registerD
-            val freeRegister = it.method.findFreeRegister(
-                layoutIndex, windowRegister, widthRegister, layoutInstruction.registerE
-            )
-
             it.method.addInstructions(
                 layoutIndex,
                 """
-                    instance-of v$freeRegister, p0, ${QualityListMenuFingerprint.originalClassDef.type}
-                    if-eqz v$freeRegister, :layout
+                    instance-of t0, p0, ${QualityListMenuFingerprint.originalClassDef.type}
+                    if-eqz t0, :layout
                     invoke-static { v$windowRegister, v$widthRegister }, $EXTENSION_CLASS->getQualityListMenuWidth(Landroid/view/Window;I)I
                     move-result v$widthRegister
                     :layout

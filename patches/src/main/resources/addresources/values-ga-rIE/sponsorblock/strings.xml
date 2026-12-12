@@ -14,9 +14,14 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">Cumasaigh SponsorBlock</string>
+  <string name="morphe_sb_enabled_ai_hint">Scipeáil urraitheoirí, réamhráite, iarmhráite agus codanna eile go huathoibríoch</string>
   <string name="morphe_sb_enabled_summary">Is córas sluafhoinsithe é SponsorBlock chun codanna cráite de fhíseáin YouTube a scipeáil</string>
   <string name="morphe_sb_voting_button_title">Taispeáin an cnaipe vótála</string>
   <string name="morphe_sb_voting_button_summary">Cuireann cnaipe leis chun codanna a vótáil suas nó síos</string>
@@ -150,6 +155,7 @@ Tá sé ann cheana féin"</string>
   <string name="morphe_sb_vote_failed_timeout">Ní féidir vótáil don deighleog (API am istigh)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Ní féidir vótáil don mhír (stádas: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Ní féidir vótáil don deighleog: %s</string>
+  <string name="morphe_sb_vote_title">Vótáil ar mhíreanna</string>
   <string name="morphe_sb_vote_category">Athraigh catagóir</string>
   <string name="morphe_sb_vote_no_segments">Níl aon chodanna ann le vótáil orthu</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

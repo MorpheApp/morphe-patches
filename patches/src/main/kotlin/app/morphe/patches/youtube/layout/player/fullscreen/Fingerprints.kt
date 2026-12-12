@@ -29,9 +29,14 @@ internal object OpenVideosFullscreenPortraitFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf("L", "Lj$/util/Optional;"),
     filters = listOf(
-        opcode(Opcode.MOVE_RESULT), // Conditional check to modify.
+        methodCall(
+            opcode = Opcode.INVOKE_VIRTUAL,
+            returnType = "Z",
+            parameters = listOf()
+        ),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()), // Conditional check to modify.
         // Open videos fullscreen portrait feature flag.
-        literal(45666112L, location = MatchAfterWithin(5)), // Cannot be more than 5.
+        literal(45666112L, location = MatchAfterWithin(10)),
         opcode(Opcode.MOVE_RESULT, location = MatchAfterWithin(10)),
     )
 )

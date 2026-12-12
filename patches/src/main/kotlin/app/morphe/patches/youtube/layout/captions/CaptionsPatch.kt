@@ -1,9 +1,28 @@
+/*
+ * Copyright 2026 Morphe.
+ * Adapted from https://github.com/itolkien/morphe-universal-captions
+ * https://github.com/MorpheApp/morphe-patches/pull/5788
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
 package app.morphe.patches.youtube.layout.captions
 
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import app.morphe.patcher.extensions.InstructionExtensions.removeInstructions
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.misc.settings.preference.BasePreference
+import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceCategory
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
+import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
+import app.morphe.patches.shared.misc.settings.preference.screenInfoPreferenceCategory
+import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
+import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.playservice.is_21_15_or_greater
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 
@@ -20,6 +39,8 @@ val captionsPatch = patch(
             "Stable blocks and bilingual captions work with YouTube 21.15 and newer, on Android 10 and newer.",
 ) {
     dependsOn(
+        sharedExtensionPatch,
+        lithoSpannableStringPatch,
         autoCaptionsPatch,
         preferredCaptionLanguagePatch,
         autoTranslateCaptionsPatch,
@@ -30,6 +51,7 @@ val captionsPatch = patch(
         captionWindowMeasurePatch,
         stableCaptionBlocksPatch,
         captionViewportPatch,
+        nativeCaptionFormattingPatch,
         captionsInPipPatch,
         captionsAfterSeekPatch,
         copyTranscriptPatch,
@@ -38,18 +60,38 @@ val captionsPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
+        val assSupported = is_21_15_or_greater && copyNekoCapAssResources()
+        if (is_21_15_or_greater) {
+            hookCommunityCaptionMenu()
+        }
         val remaining = settingsMenuCaptionGroup.associateByTo(mutableMapOf()) { it.key }
         fun take(vararg keys: String) = keys.mapNotNull { remaining.remove(it) }.toSet()
 
-        val languages = take(
-            "morphe_preferred_caption_language",
-            "morphe_secondary_caption_language",
-            "morphe_auto_translate_additional_languages",
+        fun custom(key: String, className: String, summary: Boolean = false) =
+            NonInteractivePreference(
+                key = key,
+                tag = "app.morphe.extension.youtube.settings.preference.captions.$className",
+                selectable = true,
+                summaryKey = if (summary) "${key}_summary" else null,
+            )
+
+        fun category(key: String, entries: Set<BasePreference>, titleKey: String = "${key}_title") = PreferenceCategory(
+            key = key,
+            titleKey = titleKey,
+            sorting = PreferenceScreenPreference.Sorting.UNSORTED,
+            preferences = entries,
         )
+
+        val visibility = take("morphe_auto_captions_style", "morphe_caption_known_audio_languages") +
+                custom("morphe_caption_reset_cc", "CaptionVisibilityResetPreference", summary = true)
+        val languages = setOf(custom("morphe_caption_language_order", "CaptionLanguageOrderPreference")) +
+                take("morphe_secondary_caption_language") +
+                custom("morphe_caption_translation_menu", "CaptionLanguageOrderPreference", summary = true) +
+                if (is_21_15_or_greater) setOf(SwitchPreference("morphe_community_captions", summary = true))
+                else emptySet()
         val presentation = take(
-            "morphe_caption_scale",
+            "morphe_caption_appearance_editor",
             "morphe_stable_caption_blocks",
-            "morphe_auto_captions_style",
             "morphe_captions_in_pip",
         )
         val copyTranscript = take(
@@ -59,28 +101,54 @@ val captionsPatch = patch(
             "morphe_copy_transcript_shorts_flyout",
         )
 
+        val infoSections = linkedSetOf(
+            "visibility", "languages", "bilingual", "stable", "appearance", "publisher",
+        )
+        if (is_21_15_or_greater) {
+            infoSections += "community"
+            if (assSupported) infoSections += "community_ass"
+        }
+        infoSections += "export"
+        infoSections += listOf("playback", "limitations")
+
         PreferenceScreen.CAPTIONS.addPreferences(
-            PreferenceCategory(
-                key = "morphe_captions_languages",
-                sorting = PreferenceScreenPreference.Sorting.UNSORTED,
-                preferences = languages
+            screenInfoPreferenceCategory(
+                key = "morphe_captions_about",
+                preferences = infoSections.mapTo(linkedSetOf()) { section ->
+                    NonInteractivePreference(
+                        "morphe_captions_about_$section",
+                        titleKey = if (section == "community_ass") null else "morphe_captions_about_${section}_title",
+                    )
+                },
             ),
-            PreferenceCategory(
-                key = "morphe_captions_presentation",
-                sorting = PreferenceScreenPreference.Sorting.UNSORTED,
-                preferences = presentation
-            ),
-            PreferenceCategory(
-                key = "morphe_copy_transcript_category",
-                titleKey = "morphe_copy_transcript_title",
-                sorting = PreferenceScreenPreference.Sorting.UNSORTED,
-                preferences = copyTranscript
-            ),
+            category("morphe_caption_visibility_group", visibility),
+            category("morphe_captions_languages", languages, "morphe_caption_languages_group_title"),
+            category("morphe_captions_presentation", presentation, "morphe_caption_appearance_group_title"),
             PreferenceScreenPreference(
                 key = "morphe_captions_advanced",
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
-                preferences = remaining.values.toSet()
+                preferences = remaining.values.toSet() +
+                        category("morphe_copy_transcript_category", copyTranscript, "morphe_copy_transcript_title"),
             ),
         )
     }
+}
+
+/**
+ * Replace [count] instructions at [index] with [smaliInstructions], keeping the control flow label
+ * of the first replaced instruction on the new code.
+ *
+ * Unlike separate edits before and after an instruction, the new code is added in one call,
+ * so a temporary register keeps its value from before the replaced instructions to after them.
+ * The new code must include the replaced instructions, if they should still run.
+ */
+internal fun MutableMethod.replaceInstructionsAtControlFlowLabel(
+    index: Int,
+    count: Int,
+    smaliInstructions: String,
+) {
+    val first = getInstruction(index)
+    addInstructionsAtControlFlowLabel(index, smaliInstructions)
+    // The replaced instructions are now after the new code.
+    removeInstructions(instructions.indexOfFirst { it === first }, count)
 }

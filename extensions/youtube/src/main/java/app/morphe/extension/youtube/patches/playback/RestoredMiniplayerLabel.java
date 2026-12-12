@@ -31,6 +31,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.ViewDirection;
 import app.morphe.extension.youtube.patches.MiniplayerPatch;
 import app.morphe.extension.youtube.shared.PlayerType;
 
@@ -143,7 +144,7 @@ public final class RestoredMiniplayerLabel implements ViewTreeObserver.OnPreDraw
             badgeLabel.invalidateSelf();
         }
         placeLabel(badgeLabel, playerBounds, label.getWidth(), label.getHeight(), margin,
-                direction == View.LAYOUT_DIRECTION_RTL);
+                ViewDirection.isRightToLeft(player));
         if (!added) {
             // The decor overlay stays above video surfaces and has no touch targets.
             decor.getOverlay().add(badgeLabel);

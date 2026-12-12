@@ -43,12 +43,12 @@ public final class AmbientModePatch {
     }
 
     /**
-     * Enhanced Ambient mode turns its light off in fullscreen too, and ignores "Disable Ambient mode".
+     * Applies only to YouTube's built-in Ambient mode; Enhanced Ambient mode has its own placement option.
      */
     public static final class DisableFullscreenAmbientModeAvailability implements Setting.Availability {
         @Override
         public boolean isAvailable() {
-            return Settings.ENHANCED_AMBIENT_MODE.get() || !Settings.DISABLE_AMBIENT_MODE.get();
+            return !Settings.ENHANCED_AMBIENT_MODE.get() && !Settings.DISABLE_AMBIENT_MODE.get();
         }
 
         @Override

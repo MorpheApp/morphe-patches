@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.androidauto.androidAutoPatch -->
@@ -36,11 +40,14 @@ Second \"item\" text"</string>
   <!--- "TV Simply" and "visionOS" must be kept untranslated -->
   <!-- interaction.remember.repeatstate.rememberRepeatStatePatch-->
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
-  <!-- interaction.sonos.sonosCastPatch -->
+  <!-- interaction.casting.castingPatch -->
   <!-- video.speed.playbackSpeedPatch -->
   <!-- video.effects.videoEffectsPatch -->
+  <!-- video.quality.modernVideoQualityMenuPatch -->
   <!-- layout.captions.disableAutoCaptionsPatch -->
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <!-- interaction.likefilter.queueLikeFilterPatch -->
   <!-- interaction.dislikeredirection.disableDislikeRedirectionPatch -->
@@ -75,6 +82,7 @@ Second \"item\" text"</string>
   <!-- 'Explore' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <!-- 'Library' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <!-- 'Upgrade' should be translated using the same localized wording YouTube Music displays for the tab. -->
+  <!-- 'Downloads' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <!-- Labels of the preview, shown before the navigation bar was seen. Use the same localized wording YouTube Music displays for the tabs. -->
   <!-- 'Activity' should be translated using the same localized wording YouTube Music displays for the tab. -->
   <!-- 'Ask Music' should be translated using the same localized wording YouTube Music displays for the tab. -->
@@ -87,6 +95,7 @@ Second \"item\" text"</string>
   <!-- 'scrobble' must be kept untranslated -->
   <!-- 'scrobbling' must be kept untranslated -->
   <!-- 'scrobbling' must be kept untranslated -->
+  <!-- interaction.discordrpc.discordRpcPatch -->
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <!-- %1$s is the artist name, %2$s the share of AI votes. Example: Skipped 10mm (AI, 100%) -->
@@ -97,7 +106,7 @@ Second \"item\" text"</string>
   <!-- Number of votes saying the artist is AI. Example: 41 AI -->
   <!-- 'SoundProof' must be kept untranslated -->
   <!-- 'SoundProof' and 'SoundProof-Dumps' must be kept untranslated -->
-  <!-- layout.applemusicartwork.appleMusicArtworkPatch -->
+  <!-- layout.animatedartwork.animatedArtworkPatch -->
   <!-- layout.lyrics.lyricsPatch -->
   <!-- Shown under the lyrics. The placeholder is a service name such as LRCLIB. -->
   <!-- Tappable label under the lyrics that turns the translation on. -->
@@ -106,6 +115,11 @@ Second \"item\" text"</string>
   <!-- Title of the row added to playlist menus, the filter button, and the Tags header. -->
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
   <!-- video.audio.loudness.smartLoudnessPatch -->
-  <!-- LKFS is a unit of loudness. %1$d is a negative number. -->
+  <!-- LKFS is a unit of loudness. %s is a negative number. -->
+  <!-- interaction.downloads.smartDownloadsPatch -->
+  <!-- misc.assistant.settingsAssistantPatch -->
 </resources>

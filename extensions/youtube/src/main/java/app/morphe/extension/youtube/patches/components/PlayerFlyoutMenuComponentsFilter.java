@@ -119,6 +119,15 @@ public final class PlayerFlyoutMenuComponentsFilter extends Filter {
             "quality_sheet_header",
             "quick_quality_sheet_content"
     );
+    /**
+     * Speed item of the video player menu. The quality item of downloaded videos is disabled
+     * and has no quality sheet, while live streams have no speed item.
+     */
+    private final ByteArrayFilterGroup videoPlayerSettingsSpeedButton = new ByteArrayFilterGroup(
+            null,
+            "playback_rate_selector_menu_sheet",
+            "playback_speed_sheet_content"
+    );
 
 
     public PlayerFlyoutMenuComponentsFilter() {
@@ -292,11 +301,12 @@ public final class PlayerFlyoutMenuComponentsFilter extends Filter {
             }
 
             // Verify that the open flyout menu is the first one and not the 'others'
-            // one, by checking the filtering of its first button (quality menu).
+            // one, by checking the filtering of its quality or speed button.
             // The path already starts with the overflow menu item, while the buffer
             // does not always contain it (20.21 keeps it in a separate buffer).
             boolean videoPlayerFlyout = PlayerType.getCurrent().isMaximizedOrFullscreen()
-                    && videoPlayerSettingsQualityButton.check(buffer).isFiltered();
+                    && (videoPlayerSettingsQualityButton.check(buffer).isFiltered()
+                    || videoPlayerSettingsSpeedButton.check(buffer).isFiltered());
             boolean shortsPlayerFlyout = ShortsPlayerState.isOpen()
                     && shortsPlayerSettingsCaptionsButton.check(buffer).isFiltered();
             if (videoPlayerFlyout || shortsPlayerFlyout) {

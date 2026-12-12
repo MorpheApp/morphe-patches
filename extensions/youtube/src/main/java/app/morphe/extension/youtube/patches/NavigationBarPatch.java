@@ -25,6 +25,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
+import android.support.v7.widget.RecyclerView;
 import android.util.SparseArray;
 import android.view.MenuItem;
 import android.view.MotionEvent;
@@ -39,7 +40,6 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.ChecksSdkIntAtLeast;
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
@@ -116,6 +116,7 @@ public final class NavigationBarPatch {
             put(NavigationBar.NavigationButton.NOTIFICATIONS, Settings.HIDE_NOTIFICATIONS_BUTTON.get());
             put(NavigationBar.NavigationButton.SHORTS, Settings.HIDE_SHORTS_BUTTON.get());
             put(NavigationBar.NavigationButton.SUBSCRIPTIONS, Settings.HIDE_SUBSCRIPTIONS_BUTTON.get());
+            put(NavigationBar.NavigationButton.LIBRARY, Settings.HIDE_YOU_BUTTON.get());
         }
     };
 
@@ -142,6 +143,18 @@ public final class NavigationBarPatch {
         @Override
         public List<Setting<?>> getParentSettings() {
             return List.of(Settings.HIDE_NAVIGATION_BAR, Settings.SWAP_CREATE_WITH_NOTIFICATIONS_BUTTON);
+        }
+    }
+
+    public static final class YouButtonAccountSwitcherAvailability implements Setting.Availability {
+        @Override
+        public boolean isAvailable() {
+            return !Settings.HIDE_NAVIGATION_BAR.get() && !Settings.HIDE_YOU_BUTTON.get();
+        }
+
+        @Override
+        public List<Setting<?>> getParentSettings() {
+            return List.of(Settings.HIDE_NAVIGATION_BAR, Settings.HIDE_YOU_BUTTON);
         }
     }
 
@@ -953,6 +966,82 @@ public final class NavigationBarPatch {
     }
 
     /**
+     * The room for the navigation bar the app gave each pane on the side of a two pane page.
+     */
+    private static final Map<View, Integer> sidePaneRooms = new WeakHashMap<>();
+
+    /**
+     * Injection point.
+     * <p>
+     * On a page with two panes, such as the subscriptions on a tablet, the pane on the side is given
+     * the room for the navigation bar as bottom padding, so its list ends above the bar, and the room
+     * beside the bar is left empty (<a href="https://github.com/MorpheApp/morphe-patches/issues/5911">...</a>).
+     * With the pages laid out behind the navigation bar, the room is given to the list instead,
+     * which draws into its padding, as the feed beside it. The list is created later, and the app
+     * also sets the padding when the room changes, so the room is moved whenever the pane is laid out.
+     *
+     * @return The bottom padding of the pane.
+     */
+    public static int getSidePaneBottomPadding(@Nullable View pane, int room) {
+        if (!translucentNavigationBarBackgroundForced || pane == null) {
+            return room;
+        }
+        try {
+            if (sidePaneRooms.put(pane, room) == null) {
+                // A padding set while the pane is laid out is only used in the next layout, so it is set right after.
+                pane.addOnLayoutChangeListener((view, left, top, right, bottom,
+                                                oldLeft, oldTop, oldRight, oldBottom) -> view.post(() -> {
+                    try {
+                        moveSidePaneRoom(view);
+                    } catch (Exception ex) {
+                        Logger.printException(() -> "moveSidePaneRoom failure", ex);
+                    }
+                }));
+            }
+            moveSidePaneRoom(pane);
+            return 0;
+        } catch (Exception ex) {
+            Logger.printException(() -> "getSidePaneBottomPadding failure", ex);
+            return room;
+        }
+    }
+
+    private static void moveSidePaneRoom(View pane) {
+        // The app also sets the padding of the pane when the room changes.
+        final int padding = pane.getPaddingBottom();
+        if (padding != 0) {
+            sidePaneRooms.put(pane, padding);
+            pane.setPadding(pane.getPaddingLeft(), pane.getPaddingTop(), pane.getPaddingRight(), 0);
+        }
+
+        Integer room = sidePaneRooms.get(pane);
+        RecyclerView list = findSidePaneList(pane);
+        if (room != null && list != null && list.getPaddingBottom() != room) {
+            list.setClipToPadding(false);
+            list.setPadding(list.getPaddingLeft(), list.getPaddingTop(), list.getPaddingRight(), room);
+        }
+    }
+
+    /**
+     * @return The list of a pane on the side of a two pane page.
+     */
+    @Nullable
+    private static RecyclerView findSidePaneList(View view) {
+        if (view instanceof RecyclerView list) {
+            return list;
+        }
+        if (view instanceof ViewGroup group) {
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                RecyclerView list = findSidePaneList(group.getChildAt(i));
+                if (list != null) {
+                    return list;
+                }
+            }
+        }
+        return null;
+    }
+
+    /**
      * The blurred background of the navigation bar draws a copy of the watch layout. Android 12 and 13
      * crash if the player surface is drawn there too, as the two positions of the surface are sent to it
      * from two threads at the same time while the player moves
@@ -1405,7 +1494,8 @@ public final class NavigationBarPatch {
     private static volatile WeakReference<View> settingsTabRef = new WeakReference<>(null);
 
     // 'You' button account switcher
-    private static final boolean YOU_BUTTON_ACCOUNT_SWITCHER = Settings.YOU_BUTTON_ACCOUNT_SWITCHER.get();
+    private static final boolean YOU_BUTTON_ACCOUNT_SWITCHER = Settings.YOU_BUTTON_ACCOUNT_SWITCHER.get()
+            && Settings.YOU_BUTTON_ACCOUNT_SWITCHER.isAvailable();
 
     /**
      * The server rejects the request of versions before 21.35 for the content of the lite account
@@ -1971,6 +2061,8 @@ public final class NavigationBarPatch {
 
     private static final boolean HIDE_TOOLBAR_SEARCH_BUTTON = Settings.HIDE_TOOLBAR_SEARCH_BUTTON.get();
 
+    private static final boolean WIDE_SEARCHBAR_ENABLED = Settings.SEARCHBAR_TYPE.get().isEnabled();
+
     private static final boolean HIDE_TOOLBAR_MICROPHONE_BUTTON = Settings.HIDE_TOOLBAR_MICROPHONE_BUTTON.get();
 
     private static final boolean SHOW_TOOLBAR_SETTINGS_BUTTON = Settings.SHOW_TOOLBAR_SETTINGS_BUTTON.get();
@@ -2231,7 +2323,7 @@ public final class NavigationBarPatch {
     /**
      * Injection point.
      */
-    public static void setSettingsController(@NonNull SettingsController settingsController) {
+    public static void setSettingsController(SettingsController settingsController) {
         if (SHOW_TOOLBAR_SETTINGS_BUTTON || SHOW_SETTINGS_BUTTON) {
             settingsControllerRef = new WeakReference<>(settingsController);
         }
@@ -2378,9 +2470,12 @@ public final class NavigationBarPatch {
                     boolean isNotification = Utils.equalsAny(iconName, NOTIFICATION_BUTTON_ENUMS);
                     boolean isSearch = NavigationBar.NavigationButton.SEARCH.ytEnumNames.contains(iconName);
 
+                    // The wide search bar opens the search with a click on this button, which is hidden
+                    // by its view. Without the button the search is opened with an intent, and then
+                    // the back arrow of the search does nothing.
                     if ((HIDE_TOOLBAR_CREATE_BUTTON && isCreate) ||
                             (HIDE_TOOLBAR_NOTIFICATION_BUTTON && isNotification) ||
-                            (HIDE_TOOLBAR_SEARCH_BUTTON && isSearch)) {
+                            (HIDE_TOOLBAR_SEARCH_BUTTON && isSearch && !WIDE_SEARCHBAR_ENABLED)) {
                         rawButtonList.remove(i);
                     }
                 }

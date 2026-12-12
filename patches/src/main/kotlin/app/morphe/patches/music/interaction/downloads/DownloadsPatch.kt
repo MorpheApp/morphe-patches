@@ -12,6 +12,7 @@ package app.morphe.patches.music.interaction.downloads
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
@@ -22,6 +23,8 @@ import app.morphe.patcher.util.numberOfParameterRegistersLogical
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.litho.filter.lithoFilterPatch
+import app.morphe.patches.music.misc.playservice.is_9_49_or_greater
+import app.morphe.patches.music.misc.playservice.versionCheckPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.misc.spoof.spoofVideoStreamsPatch
@@ -40,8 +43,6 @@ import app.morphe.patches.shared.misc.fix.proto.protoDefaultInstance
 import app.morphe.patches.shared.misc.litho.filter.addLithoFilter
 import app.morphe.patches.shared.misc.litho.relayout.lithoRelayoutPatch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
-import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
-import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.shared.misc.textcomponent.hookSpannableStringResult
@@ -73,21 +74,15 @@ private val downloadsResourcePatch = patch {
     dependsOn(settingsPatch)
 
     execute {
-        PreferenceScreen.GENERAL.addPreferences(
-            PreferenceScreenPreference(
-                key = "morphe_external_downloader_screen",
-                sorting = Sorting.UNSORTED,
-                preferences = setOf(
-                    ListPreference("morphe_download_mode"),
-                    SwitchPreference("morphe_music_sync_in_app_downloads", summary = true),
-                    SwitchPreference("morphe_download_force_4k", summary = true),
-                    exportDownloadFolderPreference(),
-                    SwitchPreference("morphe_external_downloader_menu", summary = true),
-                    TextPreference(
-                        "morphe_external_downloader_name",
-                        tag = "app.morphe.extension.shared.settings.preference.ExternalDownloaderPreference"
-                    )
-                )
+        PreferenceScreen.DOWNLOADS.addPreferences(
+            ListPreference("morphe_download_mode"),
+            SwitchPreference("morphe_music_sync_in_app_downloads", summary = true),
+            SwitchPreference("morphe_download_force_4k", summary = true),
+            exportDownloadFolderPreference(),
+            SwitchPreference("morphe_external_downloader_menu", summary = true),
+            TextPreference(
+                "morphe_external_downloader_name",
+                tag = "app.morphe.extension.shared.settings.preference.ExternalDownloaderPreference"
             )
         )
     }
@@ -110,6 +105,7 @@ val downloadsPatch = patch(
         spoofVideoStreamsPatch,
         musicVideoInformationPatch,
         fixProtoLibraryPatch,
+        versionCheckPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE_MUSIC)
@@ -132,7 +128,7 @@ val downloadsPatch = patch(
             addInstructions(
                 0,
                 """
-                    invoke-static/range { p1 .. p2 }, $EXTENSION_CLASS->replaceDownloadCommand(Lcom/google/protobuf/MessageLite;Ljava/util/Map;)[B
+                    invoke-static { p1, p2 }, $EXTENSION_CLASS->replaceDownloadCommand(Lcom/google/protobuf/MessageLite;Ljava/util/Map;)[B
                     move-result-object v0
                     if-eqz v0, :keep_command
                     array-length v1, v0
@@ -192,7 +188,7 @@ val downloadsPatch = patch(
             fingerprint.method.addInstructionsAtControlFlowLabel(
                 saveCall.index,
                 """
-                    invoke-static/range { v$offlineabilityRegister .. v$offlineabilityRegister }, $unlockMethod
+                    invoke-static { v$offlineabilityRegister }, $unlockMethod
                     move-result-object v$offlineabilityRegister
                 """
             )
@@ -226,7 +222,10 @@ val downloadsPatch = patch(
         }
 
         // Save the track with streams of another client, if the server declines to save the track.
-        MusicOfflinePlayerResponseFingerprint.let {
+        (
+            if (is_9_49_or_greater) MusicOfflinePlayerResponseFingerprint
+            else MusicOfflinePlayerResponseLegacyFingerprint
+        ).let {
             val playerResponseModelType = it.method.returnType
 
             val fromBytesFingerprint = playerResponseModelFromBytesFingerprint(playerResponseModelType)
@@ -269,16 +268,26 @@ val downloadsPatch = patch(
                 """
             )
 
-            val moveResult = it.instructionMatches.last()
-            val playerResponseModelRegister = moveResult.instruction.registersUsed.first()
+            // Hook every call of the player response fetch, 9.49+ calls it twice.
+            val fetchMethod = it.instructionMatches[it.instructionMatches.size - 2]
+                .instruction.getReference<MethodReference>()!!
+            it.method.apply {
+                findInstructionIndicesReversedOrThrow(
+                    methodCall(reference = fetchMethod)
+                ).forEach { index ->
+                    val moveResultIndex = index + 1
+                    val playerResponseModelRegister =
+                        getInstruction<OneRegisterInstruction>(moveResultIndex).registerA
 
-            it.method.addInstructions(
-                moveResult.index + 1,
-                """
-                    invoke-static/range { v$playerResponseModelRegister .. v$playerResponseModelRegister }, $helperMethod
-                    move-result-object v$playerResponseModelRegister
-                """
-            )
+                    addInstructions(
+                        moveResultIndex + 1,
+                        """
+                            invoke-static { v$playerResponseModelRegister }, $helperMethod
+                            move-result-object v$playerResponseModelRegister
+                        """
+                    )
+                }
+            }
         }
 
         // Keep saved tracks playable if the server disables them during background policy refreshes.
@@ -289,7 +298,7 @@ val downloadsPatch = patch(
                 addInstructions(
                     0,
                     """
-                        invoke-static/range { p4 .. p4 }, $EXTENSION_CLASS->replaceDisabledOfflineState(Lcom/google/protobuf/MessageLite;)[B
+                        invoke-static { p4 }, $EXTENSION_CLASS->replaceDisabledOfflineState(Lcom/google/protobuf/MessageLite;)[B
                         move-result-object t0
                         if-eqz t0, :keep_offline_state
 
@@ -321,7 +330,7 @@ val downloadsPatch = patch(
             it.method.addInstructionsAtControlFlowLabel(
                 sizeMatch.index,
                 """
-                    invoke-static/range { v$listRegister .. v$listRegister }, $EXTENSION_CLASS->getDownloadQualityFormatTypes(Ljava/util/List;)Ljava/util/List;
+                    invoke-static { v$listRegister }, $EXTENSION_CLASS->getDownloadQualityFormatTypes(Ljava/util/List;)Ljava/util/List;
                     move-result-object v$listRegister
                 """
             )
@@ -351,13 +360,13 @@ val downloadsPatch = patch(
                         move-object/from16 p6, p1
                         move/from16 p5, p3
                         move-object/from16 p4, v$videoStreamRegister
-                        invoke-static/range { p4 .. p7 }, $EXTENSION_CLASS->selectDownloadVideoStream(${EXTENSION_FORMAT_STREAM_INTERFACE}I${EXTENSION_STREAMING_DATA_INTERFACE}Z)${EXTENSION_FORMAT_STREAM_INTERFACE}
+                        invoke-static { p4, p5, p6, p7 }, $EXTENSION_CLASS->selectDownloadVideoStream(${EXTENSION_FORMAT_STREAM_INTERFACE}I${EXTENSION_STREAMING_DATA_INTERFACE}Z)${EXTENSION_FORMAT_STREAM_INTERFACE}
                         move-result-object v$videoStreamRegister
                         check-cast v$videoStreamRegister, $streamType
 
                         move-object/from16 p4, v$audioStreamRegister
                         move-object/from16 p5, v$videoStreamRegister
-                        invoke-static/range { p4 .. p6 }, $EXTENSION_CLASS->selectDownloadAudioStream(${EXTENSION_FORMAT_STREAM_INTERFACE}${EXTENSION_FORMAT_STREAM_INTERFACE}${EXTENSION_STREAMING_DATA_INTERFACE})${EXTENSION_FORMAT_STREAM_INTERFACE}
+                        invoke-static { p4, p5, p6 }, $EXTENSION_CLASS->selectDownloadAudioStream(${EXTENSION_FORMAT_STREAM_INTERFACE}${EXTENSION_FORMAT_STREAM_INTERFACE}${EXTENSION_STREAMING_DATA_INTERFACE})${EXTENSION_FORMAT_STREAM_INTERFACE}
                         move-result-object v$audioStreamRegister
                         check-cast v$audioStreamRegister, $streamType
                     """
@@ -370,70 +379,83 @@ val downloadsPatch = patch(
         // region Export to device.
 
         // Add the export items to the menus of the songs and videos the app saved.
-        MusicMenuBottomSheetItemsFingerprint.let {
-            val menuField = it.instructionMatches.first().fieldReference
-            val menuItemType = it.instructionMatches[3].instruction.getReference<TypeReference>()!!.type
-            val addItemMethod = it.instructionMatches.last().methodReference
-            val itemsType = addItemMethod.definingClass
-
-            val addExportMenuItemMethod = it.classDef.addMethod(
-                name = "patch_addExportMenuItems",
-                accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
-                parameters = listOf(itemsType, "Ljava/lang/Object;"),
-                smali = """
-                    invoke-static { p1 }, $EXPORT_MENU_ITEM->getExportMenuItems(Ljava/lang/Object;)[[B
-                    move-result-object v0
-                    array-length v1, v0
-                    const/4 v2, 0x0
-                    sget-object v3, ${protoDefaultInstance(menuItemType)}
-                    :next_item
-                    if-ge v2, v1, :no_more_items
-                    aget-object v4, v0, v2
-                    invoke-static { v3, v4 }, ${parseByteArrayMethodRef.get()!!}
-                    move-result-object v4
-                    invoke-virtual { p0, v4 }, $addItemMethod
-                    add-int/lit8 v2, v2, 0x1
-                    goto :next_item
-                    :no_more_items
-                    return-void
-                """
-            )
-
-            // The method overwrites the register of the fragment, which is needed for the menu renderer.
-            it.method.cloneParameters().apply {
-                findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
-                    val itemsRegister = getInstruction<OneRegisterInstruction>(index).registerA
-
-                    // The loop jumps to the return when it ends, so the code goes at its label.
-                    addInstructionsAtControlFlowLabel(
-                        index,
-                        """
-                            iget-object t0, p0, $menuField
-                            invoke-static { v$itemsRegister, t0 }, $addExportMenuItemMethod
-                        """
-                    )
-                }
-            }
-        }
-
-        // The export items have no command, so the app only closes the menu when one is clicked.
-        MenuItemClickFingerprint.let {
-            val menuItemField = it.instructionMatches.first().fieldReference
-
-            it.method.apply {
-                addInstructions(
-                    0,
-                    """
-                        iget-object t0, p0, $menuItemField
-                        invoke-static { t0 }, $EXPORT_MENU_ITEM->onMenuItemClick(Ljava/lang/Object;)V
-                    """
-                )
-            }
-        }
+        addMenuBottomSheetItems(EXPORT_MENU_ITEM, "Export")
 
         // endregion
 
         // The resolver of the offline video endpoint has all its methods added by now.
         hookInAppDownloadState()
+    }
+}
+
+/**
+ * Adds the items of an extension to the menu bottom sheet of songs and videos,
+ * such as the menus of the downloads list.
+ *
+ * The extension class has these injection points:
+ * - `byte[][] get<name>MenuItems(Object)`: the menu item renderers to add for the menu renderer.
+ * - `void onMenuItemClick(Object)`: called with the item renderer of every clicked native menu item.
+ */
+internal fun addMenuBottomSheetItems(extensionClass: String, name: String) {
+    MusicMenuBottomSheetItemsFingerprint.let {
+        // Another extension can have added its items already.
+        it.clearMatch()
+
+        val menuField = it.instructionMatches.first().fieldReference
+        val menuItemType = it.instructionMatches[3].instruction.getReference<TypeReference>()!!.type
+        val addItemMethod = it.instructionMatches.last().methodReference
+        val itemsType = addItemMethod.definingClass
+
+        val addMenuItemsMethod = it.classDef.addMethod(
+            name = "patch_add${name}MenuItems",
+            accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+            parameters = listOf(itemsType, "Ljava/lang/Object;"),
+            smali = """
+                invoke-static { p1 }, $extensionClass->get${name}MenuItems(Ljava/lang/Object;)[[B
+                move-result-object v0
+                array-length v1, v0
+                const/4 v2, 0x0
+                sget-object v3, ${protoDefaultInstance(menuItemType)}
+                :next_item
+                if-ge v2, v1, :no_more_items
+                aget-object v4, v0, v2
+                invoke-static { v3, v4 }, ${parseByteArrayMethodRef.get()!!}
+                move-result-object v4
+                invoke-virtual { p0, v4 }, $addItemMethod
+                add-int/lit8 v2, v2, 0x1
+                goto :next_item
+                :no_more_items
+                return-void
+            """
+        )
+
+        // The method overwrites the register of the fragment, which is needed for the menu renderer.
+        it.method.cloneParameters().apply {
+            findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
+                val itemsRegister = getInstruction<OneRegisterInstruction>(index).registerA
+
+                // The loop jumps to the return when it ends, so the code goes at its label.
+                addInstructionsAtControlFlowLabel(
+                    index,
+                    """
+                        iget-object t0, p0, $menuField
+                        invoke-static { v$itemsRegister, t0 }, $addMenuItemsMethod
+                    """
+                )
+            }
+        }
+    }
+
+    // The items have no command, so the app only closes the menu when one is clicked.
+    MenuItemClickFingerprint.let {
+        val menuItemField = it.instructionMatches.first().fieldReference
+
+        it.method.addInstructions(
+            0,
+            """
+                iget-object t0, p0, $menuItemField
+                invoke-static { t0 }, $extensionClass->onMenuItemClick(Ljava/lang/Object;)V
+            """
+        )
     }
 }

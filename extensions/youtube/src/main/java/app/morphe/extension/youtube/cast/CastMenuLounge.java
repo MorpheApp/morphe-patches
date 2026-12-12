@@ -31,6 +31,8 @@ import java.util.concurrent.TimeUnit;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.cast.CastConnection;
+import app.morphe.extension.shared.cast.CastDeviceFinder;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
@@ -455,7 +457,7 @@ public final class CastMenuLounge {
         Logger.printDebug(() -> "Finding Cast devices");
         seenIds.clear();
         finderStartMillis = System.currentTimeMillis();
-        finder = new CastDeviceFinder(context, CastMenuLounge::addScreen);
+        finder = new CastDeviceFinder(context, false, CastMenuLounge::addScreen);
         finder.start();
     }
 
@@ -469,7 +471,8 @@ public final class CastMenuLounge {
         }
         finder.stop();
         finder = null;
-        if (System.currentTimeMillis() - finderStartMillis < FULL_SCAN_MILLISECONDS || screenManager == null) {
+        final ScreenManagerInterface manager = screenManager;
+        if (System.currentTimeMillis() - finderStartMillis < FULL_SCAN_MILLISECONDS || manager == null) {
             return;
         }
         for (String id : devicesById.keySet()) {
@@ -479,7 +482,7 @@ public final class CastMenuLounge {
                 // The screen is no longer kept once its device is removed.
                 devicesById.remove(id);
                 screensById.remove(id);
-                screenManager.patch_removeScreen(screen);
+                manager.patch_removeScreen(screen);
             }
         }
     }
@@ -487,7 +490,8 @@ public final class CastMenuLounge {
     private static void addScreen(CastDeviceFinder.CastDevice castDevice) {
         try {
             String address = castDevice.host().getHostAddress();
-            if (address == null || screenManager == null) {
+            final ScreenManagerInterface manager = screenManager;
+            if (address == null || manager == null) {
                 return;
             }
             String id = address.replace('.', '-').replace(':', '-');
@@ -497,7 +501,7 @@ public final class CastMenuLounge {
                 return;
             }
             Logger.printDebug(() -> "Adding screen: " + castDevice.name());
-            screensById.put(deviceId, screenManager.patch_addScreen(castDevice.name() + SCREEN_NAME_SUFFIX,
+            screensById.put(deviceId, manager.patch_addScreen(castDevice.name() + SCREEN_NAME_SUFFIX,
                     SCREEN_ID_PREFIX + id, deviceId));
         } catch (Exception ex) {
             Logger.printException(() -> "addScreen failure", ex);

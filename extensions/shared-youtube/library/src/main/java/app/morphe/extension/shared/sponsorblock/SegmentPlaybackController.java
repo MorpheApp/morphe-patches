@@ -25,7 +25,6 @@ import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
@@ -1238,7 +1237,7 @@ public class SegmentPlaybackController {
      * Injection point. Overload without posY - draws centered on the rect captured by
      * {@link #setSeekbarRectangle(Rect)} as a single line.
      */
-    public static void drawSegmentTimeBars(@NonNull Canvas canvas) {
+    public static void drawSegmentTimeBars(Canvas canvas) {
         try {
             SponsorSegment[] segs = segments;
             if (segs == null || segs.length == 0) return;

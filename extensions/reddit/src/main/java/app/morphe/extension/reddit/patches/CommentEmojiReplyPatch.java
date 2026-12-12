@@ -169,7 +169,6 @@ public final class CommentEmojiReplyPatch {
     private static final int BAR_OFFSET_BELOW_TOUCH = Dim.dp(36);
     private static final long BAR_ANIMATION_DURATION_MS = 150;
     private static final float BAR_INITIAL_SCALE = 0.82f;
-    private static final int PICKER_ANIMATION_DURATION_MS = 200;
     private static final int RIPPLE_ALPHA = 38;
     private static final int BORDER_ALPHA = 30;
     private static final int MORE_BUTTON_FILL_ALPHA = 22;
@@ -460,8 +459,7 @@ public final class CommentEmojiReplyPatch {
         scrollView.addView(grid);
         layout.addView(scrollView);
 
-        SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(
-                activity, layout, PICKER_ANIMATION_DURATION_MS);
+        SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(activity, layout);
         dialog.setOnDismissListener(d -> {
             if (emojiPickerRef.get() == dialog) {
                 emojiPickerRef.clear();

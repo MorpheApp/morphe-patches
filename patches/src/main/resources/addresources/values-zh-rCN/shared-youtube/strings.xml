@@ -17,10 +17,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">启动动画</string>
+  <string name="morphe_splash_screen_style_ai_hint">应用启动时显示的动画图标</string>
   <string name="morphe_splash_screen_style_entry_1">已禁用</string>
   <string name="morphe_splash_screen_style_entry_2">颜色</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe 彩色</string>
@@ -30,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">重启以完成设置</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">应用名称</string>
+  <string name="morphe_custom_branding_name_ai_hint">启动器中应用图标下方显示的名称</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">深色主题背景</string>
   <string name="morphe_theme_color_dark_entry_2">纯黑</string>
@@ -55,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">默认</string>
   <string name="morphe_download_mode_entry_in_app">应用内下载</string>
   <string name="morphe_download_mode_entry_external">外部下载器</string>
+  <string name="morphe_download_mode_entry_export">导出到文档</string>
+  <string name="morphe_export_video_download_quality">质量</string>
+  <string name="morphe_export_video_download_format">格式</string>
+  <string name="morphe_export_video_download_audio_language">音频语言</string>
+  <string name="morphe_export_video_download_audio_only">仅音频</string>
+  <string name="morphe_export_video_download_button">下载</string>
   <string name="morphe_external_downloader_name_title">下载器的应用包名</string>
   <string name="morphe_external_downloader_name_summary">您已安装的外部下载器应用的包名</string>
   <string name="morphe_external_downloader_other_item_hint">输入包名</string>
@@ -95,6 +107,7 @@ Second \"item\" text"</string>
 
 要更改所有位置的图标，请重新打补丁并更改“应用图标”补丁选项。"</string>
   <string name="morphe_custom_branding_notification_icon_title">通知图标</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">状态栏和通知中的小图标</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">匹配应用图标</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe 玩乐</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -106,6 +119,7 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"通过请求兼容的视频流来修复大多数用户播放问题。
 
 如果您是YouTube Premium用户，则可能不需要此设置。"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">修复无法播放、持续加载或缓冲，或显示播放错误及“内容不可用”的视频</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">无法获取任何客户端流</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">默认客户端无法使用</string>
@@ -172,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' 需要单独登录。点击此处继续</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">当前已登录 \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">要使用此功能，请将“默认客户端”更改为 \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">要使用此功能，请将“默认客户端”更改为“Android VR”</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"由 MicroG-RE 控制
+
+要使用旧版登录流程，请禁用“登录 Google 应用”"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">登录“Android VR”</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"登录“Android VR”可以解决部分用户的播放问题
 
@@ -233,6 +251,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_notification_media_seekbar_title">禁用进度条</string>
   <string name="morphe_disable_notification_media_seekbar_summary">防止在锁屏和通知面板上拖动进度条</string>
   <string name="morphe_seek_notification_media_prev_next_title">使用上一首 &amp; 下一首按钮搜索</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">使通知和锁屏按钮实现快进和快退，而不是切换曲目</string>
   <string name="morphe_seek_notification_media_prev_next_summary">更改媒体通知、锁屏和耳机的控制以进行搜索而不是切换视频</string>
   <string name="morphe_seek_notification_media_rewind_length_title">倒带长度</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">使用上一首按钮倒带的秒数</string>
@@ -255,6 +274,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_force_original_audio_summary">始终播放视频的原始音频轨道，而不是配音版本</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">跳过静音</string>
+  <string name="morphe_skip_silence_ai_hint">跳过没有声音的静音部分</string>
   <string name="morphe_skip_silence_summary">自动跳过视频音频中的静音停顿</string>
   <string name="morphe_skip_silence_minimum_pause_title">最短暂停时长</string>
   <string name="morphe_skip_silence_minimum_pause_summary">只有至少达到此长度的暂停才会被缩短。在下一个视频开始时生效</string>
@@ -274,7 +294,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"在代码修复前，视频将不显示效果。请将此错误提供给编写该代码的 AI：
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"代码在函数或注释内部结束，因此在复制或粘贴时可能被截断。粘贴的文本可能会在 %d 个字符处被截断。
+  <string name="morphe_video_effects_custom_cut_off_message">"代码在函数或注释内部结束，因此在复制或粘贴时可能被截断了。粘贴的文本可能会在 %s 个字符处被截断。
 
 请要求 AI 提供更短的代码，或分部分粘贴代码。"</string>
   <string name="morphe_video_effects_custom_copy_error">复制错误</string>
@@ -312,6 +332,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_replace_links_with_shortener_summary">强制视频使用简短的“youtu.be”URL 格式</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">记住视频画质</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">保留您选择的分辨率，而不是由应用自动更改</string>
   <string name="morphe_remember_video_quality_last_selected_summary">将您的手动画质选择应用于所有未来的视频</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">画质更改通知</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">保存新的默认画质时显示通知</string>
@@ -366,6 +387,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">打开</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">伪装应用版本</string>
+  <string name="morphe_spoof_app_version_ai_hint">恢复应用较旧的外观和布局</string>
   <string name="morphe_spoof_app_version_summary">欺骗服务器，使其认为您使用的是较旧的应用版本，以恢复遗留的 UI 功能</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"应用版本将被伪装为旧版本。
 
@@ -452,8 +474,6 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_navigation_screen_title">导航</string>
   <string name="morphe_privacy_screen_title">隐私 &amp; 链接</string>
   <string name="morphe_morphe_settings_screen_title">设置 &amp; 备份</string>
-  <string name="morphe_settings_search_bar_title">在设置中显示搜索栏</string>
-  <string name="morphe_settings_search_bar_summary">设置界面将显示带有“语言”和“关于”按钮的搜索栏，而不是设置名称和搜索按钮</string>
   <string name="morphe_video_quality_category_title">画质</string>
   <string name="morphe_video_audio_category_title">音频</string>
   <string name="morphe_video_picture_category_title">图像</string>
@@ -476,6 +496,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_change_start_page_entry_search">搜索</string>
   <string name="morphe_change_start_page_entry_subscriptions">订阅</string>
   <string name="morphe_change_start_page_title">启动页</string>
+  <string name="morphe_change_start_page_ai_hint">应用打开时显示的标签页或页面，例如“订阅”、“探索”或“库”</string>
   <string name="morphe_action_buttons_screen_title">操作按钮</string>
   <string name="morphe_flyout_menu_screen_title">弹出菜单</string>
   <string name="morphe_miniplayer_screen_title">小型播放器</string>
@@ -488,6 +509,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_download_force_4k_title">强制 4K 下载可用性</string>
   <string name="morphe_glass_opacity_title">玻璃不透明度</string>
   <string name="morphe_header_logo_title">标题logo</string>
+  <string name="morphe_header_logo_ai_hint">主屏幕左上角的徽标</string>
   <string name="morphe_hide_action_bar_title">隐藏操作栏</string>
   <string name="morphe_hide_cast_button_title">隐藏投屏按钮</string>
   <string name="morphe_hide_comments_button_title">隐藏评论按钮</string>
@@ -534,4 +556,25 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_videos">视频</string>
   <string name="morphe_vote_downvote">反对票</string>
   <string name="morphe_vote_upvote">赞成票</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord 丰富状态</string>
+  <string name="morphe_discord_rpc_enabled_title">启用 Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_account_title">Discord 账号</string>
+  <string name="morphe_discord_rpc_account_login_failed">无法登录 Discord：%s</string>
+  <string name="morphe_discord_rpc_account_no_browser">无法登录 Discord，未安装网络浏览器</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">不需要，此设备上的 Discord 应用会显示您的活动。点击即可尝试登录</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">已登录为 %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">未登录。点击进行登录</string>
+  <string name="morphe_discord_rpc_account_log_out">登出</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">已登出</string>
+  <string name="morphe_discord_rpc_activity_name_title">活动名称</string>
+  <string name="morphe_discord_rpc_button_label_title">按钮标签</string>
+  <string name="morphe_discord_rpc_details_template_title">第一行</string>
+  <string name="morphe_discord_rpc_display_category_title">显示</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">暂停时隐藏</string>
+  <string name="morphe_discord_rpc_show_buttons_title">显示按钮</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">显示时间戳</string>
+  <string name="morphe_discord_rpc_state_template_title">第二行</string>
+  <string name="morphe_discord_rpc_templates_category_title">文本</string>
 </resources>

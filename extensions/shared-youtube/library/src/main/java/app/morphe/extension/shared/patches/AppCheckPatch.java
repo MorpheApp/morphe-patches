@@ -7,13 +7,16 @@
 
 package app.morphe.extension.shared.patches;
 
+import app.morphe.extension.shared.Logger;
+
 public class AppCheckPatch {
     private static boolean classExists(String className) {
         boolean classExists = false;
         try {
             Class.forName(className);
             classExists = true;
-        } catch (ClassNotFoundException ignored) {
+        } catch (ClassNotFoundException ex) {
+            Logger.printDebug(() -> "classExists failure", ex);
         }
         return classExists;
     }

@@ -19,29 +19,6 @@ import com.android.tools.smali.dexlib2.Opcode
 /** Server flag that replaces the queue move sent to the cast receiver with a server side edit. */
 internal const val MDX_QUEUE_MOVE_SERVER_EDIT_FLAG = 45418016L
 
-private val queryIntentServicesFilter
-    get() = methodCall(
-        definingClass = "Landroid/content/pm/PackageManager;",
-        name = "queryIntentServices"
-    )
-
-/**
- * androidx RegisteredMediaRouteProviderWatcher.scan(), with the MediaRouter2
- * and legacy route provider service queries.
- */
-internal object MediaRouteProviderScanFingerprint : Fingerprint(
-    returnType = "V",
-    parameters = listOf(),
-    filters = listOf(
-        string("android.media.MediaRoute2ProviderService"),
-        queryIntentServicesFilter,
-        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
-        string("android.media.MediaRouteProviderService"),
-        queryIntentServicesFilter,
-        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
-    )
-)
-
 /**
  * androidx MediaRoute2Provider.refreshRoutes(). MediaRouter2.getRoutes() is called through an
  * R8 API outline that takes the router.
@@ -49,10 +26,7 @@ internal object MediaRouteProviderScanFingerprint : Fingerprint(
 internal object MediaRoute2ProviderRefreshRoutesFingerprint : Fingerprint(
     returnType = "V",
     parameters = listOf(),
-    strings = listOf(
-        "androidx.mediarouter.media.KEY_ORIGINAL_ROUTE_ID",
-        "Cannot find the original route Id. route=",
-    ),
+    strings = listOf("androidx.mediarouter.media.KEY_ORIGINAL_ROUTE_ID"),
     filters = listOf(
         fieldAccess(opcode = Opcode.IGET_OBJECT, type = "Landroid/media/MediaRouter2;"),
         methodCall(

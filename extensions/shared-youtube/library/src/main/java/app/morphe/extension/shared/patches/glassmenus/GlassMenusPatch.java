@@ -23,6 +23,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.graphics.drawable.DrawableWrapper;
 import android.graphics.drawable.LayerDrawable;
 import android.graphics.drawable.NinePatchDrawable;
 import android.graphics.drawable.ShapeDrawable;
@@ -32,6 +33,7 @@ import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewOutlineProvider;
+import android.view.ViewParent;
 import android.view.ViewTreeObserver;
 import android.view.Window;
 import android.view.WindowManager;
@@ -678,7 +680,16 @@ public final class GlassMenusPatch {
          */
         private void setBackgroundLayers() {
             List<Drawable> drawables = new ArrayList<>(3);
-            if (blur != null) drawables.add(blur);
+            if (blur != null) {
+                // The blur draws a render node, which only a canvas with hardware acceleration can draw, so it is
+                // left out of a picture of the menu drawn without it, such as the snapshot of a closing menu.
+                drawables.add(new DrawableWrapper(blur) {
+                    @Override
+                    public void draw(@NonNull Canvas canvas) {
+                        if (canvas.isHardwareAccelerated()) super.draw(canvas);
+                    }
+                });
+            }
             drawables.add(appBackdrop);
             drawables.add(tint);
             layers = new LayerDrawable(drawables.toArray(new Drawable[0]));
@@ -721,7 +732,22 @@ public final class GlassMenusPatch {
                 if (fillBounds.isEmpty()) continue;
                 host.getLocationInWindow(hostLocation);
                 fillBounds.offset(hostLocation[0] - viewLocation[0], hostLocation[1] - viewLocation[1]);
-                if (!fillBounds.intersect(0, 0, width, height)) continue;
+
+                // Only the part of the fill that is drawn is the panel. A list clips the fills that scroll out of it,
+                // such as the fill of the list of the qualities, which is taller than the sheet in landscape.
+                boolean drawn = true;
+                ViewParent parent = host.getParent();
+                while (drawn && parent instanceof ViewGroup group && group != view) {
+                    if (group.getClipChildren()) {
+                        group.getLocationInWindow(hostLocation);
+                        final int groupLeft = hostLocation[0] - viewLocation[0];
+                        final int groupTop = hostLocation[1] - viewLocation[1];
+                        drawn = fillBounds.intersect(groupLeft, groupTop,
+                                groupLeft + group.getWidth(), groupTop + group.getHeight());
+                    }
+                    parent = group.getParent();
+                }
+                if (!drawn || !fillBounds.intersect(0, 0, width, height)) continue;
 
                 panel.union(fillBounds);
                 final long area = (long) fillBounds.width() * fillBounds.height();

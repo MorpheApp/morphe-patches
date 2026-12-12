@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Tallenna</string>
   <string name="morphe_settings_reset">Nollaa</string>
   <string name="morphe_settings_reset_color">Nollaa väri</string>
+  <string name="morphe_settings_move_up">Siirrä ylöspäin</string>
+  <string name="morphe_settings_move_down">Siirrä alaspäin</string>
   <string name="morphe_settings_color_invalid">Virheellinen väri</string>
   <string name="morphe_settings_restart_title">Uudelleenkäynnistys vaaditaan</string>
   <string name="morphe_settings_restart_dialog_message">Käynnistä sovellus uudelleen, jotta muutos tulee voimaan</string>
@@ -33,10 +39,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Tuonti epäonnistui: %s</string>
   <string name="morphe_settings_navigate_up">Siirry ylös</string>
   <string name="morphe_settings_search_hint">Hae asetuksista</string>
+  <string name="morphe_settings_search_bar_hint">%s haku</string>
+  <string name="morphe_settings_search_idle_description">Hae Morphen asetuksista</string>
   <string name="morphe_settings_screen_info_title">Tietoja</string>
   <string name="morphe_settings_search_no_results_title">Tuloksia ei löytynyt haulle \"%s\"</string>
   <string name="morphe_settings_search_no_results_summary">Kokeile toista hakusanaa</string>
   <string name="morphe_settings_search_recent_searches">Viimeisimmät haut</string>
+  <string name="morphe_settings_search_more_results">Lisää tuloksia</string>
   <string name="morphe_settings_search_remove_message">Poistetaanko hakuhistoriasta?</string>
   <string name="morphe_settings_search_remove">Poistetaanko hakuhistoriasta</string>
   <string name="morphe_settings_search_clear_history">Tyhjennä hakuhistoria</string>
@@ -50,6 +59,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_empty_history_title">Hakuhistoria on tyhjä</string>
   <string name="morphe_settings_search_empty_history_summary">Tallennaaksesi hakuhistorian, kirjoita hakukysely ja paina Enter-näppäintä</string>
   <string name="morphe_settings_search_history_title">Näytä asetusten hakuhistoria</string>
+  <string name="morphe_settings_search_bar_title">Näytä hakupalkki asetuksissa</string>
+  <string name="morphe_settings_search_bar_summary">Asetusnäytöllä näkyy hakupalkki, jossa on Kieli- ja Tietoja-painikkeet, asetusten nimen ja haku-painikkeen sijaan</string>
   <string name="morphe_settings_name_title">Morphe-asetuksen nimi</string>
   <string name="morphe_settings_name_default_item">Oletus</string>
   <string name="morphe_settings_name_entry_2">Lisäasetukset</string>
@@ -68,6 +79,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Näytä Morphe-asetuskuvakkeet</string>
   <string name="morphe_settings_menu_copy_path">Kopioitu: %s</string>
   <string name="morphe_language_title">Morphen kieli</string>
+  <string name="morphe_language_ai_hint">Käytä sovellusta eri kielellä kuin puhelimessa</string>
   <string name="morphe_language_user_dialog_message">"Joidenkin kielten käännökset saattavat puuttua tai olla puutteellisia.
 
 Kääntääksesi uusia kieliä tai parantaaksesi olemassa olevia käännöksiä, vieraile osoitteessa morphe.software/translate"</string>
@@ -80,6 +92,13 @@ Kääntääksesi uusia kieliä tai parantaaksesi olemassa olevia käännöksiä,
   <string name="morphe_settings_export_file">Vie tiedostoon</string>
   <string name="morphe_settings_export_file_success">Asetukset on viety onnistuneesti</string>
   <string name="morphe_settings_export_file_failed">Asetusten vienti epäonnistui</string>
+  <string name="morphe_settings_copy_too_large_title">Asetukset liian suuret kopioitavaksi</string>
+  <string name="morphe_settings_copy_too_large_message">"Asetuksesi ovat liian suuret jotta jotkin näppäimistöt voisivat kopioida ne, ja osa asetuksista saattaa hävitä.
+
+Vie asetukset tiedostoon tallentaaksesi ne kaikki tai kopioi ilman suurimpia asetuksia."</string>
+  <string name="morphe_settings_copy_without_large">Kopioi ilman suurimpia</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Asetukset kopioitu, pois lukien: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Lisäosat</string>
   <string name="morphe_settings_about_version">Versio</string>
@@ -100,6 +119,11 @@ Kääntääksesi uusia kieliä tai parantaaksesi olemassa olevia käännöksiä,
   <string name="morphe_settings_about_contributors_period_menu">Aikaväli</string>
   <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
   <string name="morphe_settings_about_contributors_count">%s käyttäjää</string>
+  <!-- Card that opens when a contributor is tapped, with what they committed in the period picked -->
+  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
+  <string name="morphe_settings_about_contributor_commits_one">+%s commit</string>
+  <string name="morphe_settings_about_contributor_commits">+%s committia</string>
+  <string name="morphe_settings_about_contributor_profile">GitHub-profiili</string>
   <!-- People who donate to Morphe -->
   <string name="morphe_settings_about_supporters">Tukijat</string>
   <string name="morphe_settings_about_supporters_summary">Tukijat Open Collectivessa</string>
@@ -190,6 +214,8 @@ Sovelluksen toiminta ei näytä riippuvan ominaisuuslipusta"</string>
 Toiminta katosi aiemmin haussa, joten mukana voi olla useampi lippu tai jokin vastaus oli väärin"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">Määritä MicroG-asetukset</string>
+  <string name="microg_settings_ai_hint">Hallitse Googlen tilin kirjautumista, GmsCorea ja taustalla tapahtuvia push-ilmoitusasetuksia</string>
   <string name="microg_settings_summary">Avaa MicroG-asetukset</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG ei ole asennettu. Asenna se</string>
@@ -223,6 +249,9 @@ Jos akun optimointeja ei muuteta, voit kokea:
 • Sovellus saattaa sulkeutua satunnaisesti
 • Ilmoitukset eivät välttämättä toimi
 • Taustalla toistaminen ei välttämättä toimi"</string>
+  <string name="morphe_gms_core_remote_auth_title">Kirjaudu Google-sovelluksiin</string>
+  <string name="morphe_gms_core_remote_auth_summary">Sallii kirjautumisen muihin Google-sovelluksiin MicroG:n kautta</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Vaatii päivityksen uusimpaan MicroG-RE-versioon</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Avaa järjestelmän jakovalikko</string>
   <string name="morphe_open_system_share_sheet_summary">Avaa järjestelmän jakovalikon sovelluksen oman valikon sijasta sisällön jaettaessa</string>
@@ -284,4 +313,47 @@ Jos haluat mahdollisimman toimintavarman kokemuksen, &lt;b&gt;poista&lt;/b&gt; t
   <string name="morphe_settings_delete">Poista</string>
   <string name="morphe_settings_remove">Poista</string>
   <string name="morphe_settings_update">Päivitä</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Kuvaile mitä haluat</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini löytää sinulle oikeat asetukset</string>
+  <string name="morphe_settings_assistant_summary_search">Etsi oikeat asetukset kuvailemalla ne</string>
+  <string name="morphe_settings_assistant_summary_local">Puhelimesi tekoälyhaku löytää asetukset sen perusteella, mitä tarkoitat</string>
+  <string name="morphe_settings_assistant_suggestions">Tekoälyehdotukset</string>
+  <string name="morphe_settings_assistant_best_matches">Parhaat osumat</string>
+  <string name="morphe_settings_ai_search_type_title">Tekoälyhaku</string>
+  <string name="morphe_settings_ai_search_type_entry_none">Haku ilman tekoälyä</string>
+  <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
+  <string name="morphe_settings_ai_search_gemini_nano_unavailable">Gemini Nano ei ole tuettu tällä laitteella</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Etsi asetuksia kuvaamalla, mitä haluat. Käyttää laitteen Gemini Nanoa</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Etsi asetuksia kuvaamalla, mitä haluat. Käyttää laitteen Gemma AI:ta</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">Tekoälyhaku on saatavilla uudemmissa puhelimissa</string>
+  <string name="morphe_settings_ai_search_delete_title">Poistetaanko tekoälyhaun lataus?</string>
+  <string name="morphe_settings_ai_search_delete_message">Vapauttaa %s. Jos valitset Gemma Embeddings uudelleen, se ladataan uudelleen Wi-Fi-yhteyden kautta.</string>
+  <string name="morphe_settings_ai_search_delete_confirm">Poista</string>
+  <string name="morphe_settings_ai_search_delete_keep">Pidä</string>
+  <string name="morphe_settings_assistant_downloading">Geminiä valmistellaan… %s%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Geminiä valmistellaan…</string>
+  <string name="morphe_settings_assistant_looking">Etsitään kohteesta %s…</string>
+  <string name="morphe_settings_assistant_unavailable">Älykkäät vastaukset vaativat Gemini Nanoa tukevan puhelimen. Käytetään haun sijaan</string>
+  <string name="morphe_settings_assistant_unavailable_download">Tässä puhelimessa ei ole Gemini Nanoa. Lataa tekoälyhaku löytääksesi asetukset tarkoituksesi perusteella tai käytä sanahakua</string>
+  <string name="morphe_settings_assistant_model_failed">Tekoälyhakua ei voitu käynnistää tässä puhelimessa. Käytetään sanahakua</string>
+  <string name="morphe_settings_assistant_model_download">Lataa tekoälyhaku</string>
+  <string name="morphe_settings_assistant_model_download_title">Ladataanko tekoälyhaku?</string>
+  <string name="morphe_settings_assistant_model_download_message">Tekoälyhaku löytää asetukset tarkoituksesi perusteella, ei vain kirjoittamiesi sanojen perusteella. Se lataa %s:n kerran ja toimii puhelimessasi, joten kirjoittamasi teksti ei koskaan poistu sieltä.</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Lataa</string>
+  <string name="morphe_settings_assistant_model_cancel">Peruuta lataus</string>
+  <string name="morphe_settings_assistant_model_downloading">Ladataan tekoälyhakua… %s%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Tarkistetaan latausta…</string>
+  <string name="morphe_settings_assistant_model_loading">Käynnistetään tekoälyhakua…</string>
+  <string name="morphe_settings_assistant_model_indexing">Valmistellaan tekoälyhakua… %s%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Lataus epäonnistui. Tarkista yhteys ja yritä uudelleen.</string>
+  <string name="morphe_settings_assistant_model_no_space">Tallennustilaa ei ole riittävästi. Lataus vaatii %s vapaata tilaa.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe ei osaa vielä tehdä sitä</string>
+  <string name="morphe_settings_assistant_reason_match">Vastaa hakua ”%s”</string>
+  <string name="morphe_settings_assistant_linked_reason">%s mainitsi tämän yläpuolella</string>
+  <string name="morphe_settings_assistant_more">Muita asetuksia, jotka voivat auttaa</string>
+  <string name="morphe_settings_assistant_builtin_header">%s:n omissa asetuksissa</string>
+  <string name="morphe_settings_assistant_builtin_help">Napauta avataksesi %s:n asetukset ja seuraa sitten polkua.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, avaa %2$s-asetukset</string>
 </resources>

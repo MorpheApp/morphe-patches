@@ -327,7 +327,8 @@ internal object SeekbarBigBoardsUpdateFingerprint : Fingerprint (
     filters = listOf(
         literal(1),
         opcode(opcode = Opcode.SGET_OBJECT),
-        opcode(opcode = Opcode.IF_EQ, location = MatchAfterImmediately()),
+        // 21.50+ sets a constant before the first check.
+        opcode(opcode = Opcode.IF_EQ, location = MatchAfterWithin(3)),
         opcode(opcode = Opcode.SGET_OBJECT, location = MatchAfterImmediately()),
         opcode(opcode = Opcode.IF_EQ, location = MatchAfterImmediately()),
         opcode(opcode = Opcode.SGET_OBJECT, location = MatchAfterImmediately())
@@ -368,8 +369,26 @@ internal object SeekbarBigBoardsUpdateLegacyFingerprint : Fingerprint (
 /**
  * Where the full screen seek preview handles a scrub start (1), move (2) or end (3, 4).
  * A scrub start shows the preview, then seeks it, and that is the last call of the seek method.
+ * 21.49+
  */
 internal object SeekbarBigBoardsScrubFingerprint : Fingerprint (
+    classFingerprint = SeekbarBigBoardsScaleTypeFingerprint,
+    returnType = "V",
+    parameters = listOf("I", "L", "J"),
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_DIRECT,
+            definingClass = "this",
+            parameters = listOf("L", "J"),
+            returnType = "V"
+        )
+    )
+)
+
+/**
+ * [SeekbarBigBoardsScrubFingerprint] for 21.48 and older.
+ */
+internal object SeekbarBigBoardsScrubLegacyFingerprint : Fingerprint (
     classFingerprint = SeekbarBigBoardsScaleTypeFingerprint,
     returnType = "V",
     parameters = listOf("I", "J"),
@@ -406,8 +425,8 @@ internal object PreciseSeekingRecyclerViewFingerprint : Fingerprint (
 
 /**
  * Where a progress update of the player seekbar copies the played part for drawing.
- * The first instruction match reads the drawing state of the seekbar,
- * and the last one sets the copy of the played part.
+ * The first instruction match reads the drawing state of the seekbar, the second one sets the buffered part
+ * for drawing, which is the one the seekbar keeps, and the last one sets the copy of the played part.
  */
 internal object SeekbarCopyPlayedRectFingerprint : Fingerprint(
     classFingerprint = SeekbarFingerprint,

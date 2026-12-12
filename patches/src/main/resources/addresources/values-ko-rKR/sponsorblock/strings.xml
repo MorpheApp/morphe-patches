@@ -14,9 +14,14 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">SponsorBlock 활성화하기</string>
+  <string name="morphe_sb_enabled_ai_hint">스폰서, 인트로, 아웃트로 및 기타 세그먼트를 자동으로 건너뜁니다</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock은 YouTube 동영상의 성가신 부분을 건너뛰기 위한 크라우드소싱 시스템입니다</string>
   <string name="morphe_sb_voting_button_title">구간 투표 버튼 표시하기</string>
   <string name="morphe_sb_voting_button_summary">구간 투표 버튼을 추가합니다</string>
@@ -150,6 +155,7 @@ Second \"item\" text"</string>
   <string name="morphe_sb_vote_failed_timeout">구간에 투표할 수 없습니다 (응답 시간 초과)</string>
   <string name="morphe_sb_vote_failed_unknown_error">구간에 투표할 수 없습니다 (상태 코드: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">구간에 투표할 수 없습니다: %s</string>
+  <string name="morphe_sb_vote_title">세그먼트 투표</string>
   <string name="morphe_sb_vote_category">카테고리 변경</string>
   <string name="morphe_sb_vote_no_segments">투표할 구간이 없습니다</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

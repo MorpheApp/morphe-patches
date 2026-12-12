@@ -7,12 +7,16 @@
 
 package app.morphe.patches.youtube.layout.animations
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
+import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
+import app.morphe.patches.youtube.interaction.seekbar.smoothSeekbarPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_41_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_20_49_or_greater
@@ -21,6 +25,8 @@ import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
+import app.morphe.util.ResourceGroup
+import app.morphe.util.copyResources
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.AccessFlags
@@ -56,12 +62,16 @@ private fun addForceAnimationsMethod(name: String, type: String, smali: String) 
 val forceAnimationsPatch = patch(
     name = "Force animations",
     description = "Adds an option to always turn on or off the app animations " +
-            "that YouTube can turn off, such as the player transitions.",
+            "that YouTube can turn off, such as the player transitions, " +
+            "to animate the floating menus, " +
+            "and to move the seekbar progress continuously while the video plays.",
 ) {
     dependsOn(
         sharedExtensionPatch,
         settingsPatch,
         versionCheckPatch,
+        // The seekbar progress moves continuously unless the animations are forced off.
+        smoothSeekbarPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
@@ -143,6 +153,43 @@ val forceAnimationsPatch = patch(
                     """
                 )
             }
+        }
+
+        // The floating menus, such as the menu of a feed video on a tablet, are shown without an animation.
+        // The animations are set when the popup window is created, before it is shown the first time.
+        // The window animation is only used to close the menu.
+        copyResources(
+            "animations",
+            ResourceGroup("anim", "morphe_floating_menu_exit.xml")
+        )
+
+        resourceXml("res/values/styles.xml").use { styles ->
+            styles.root.appendChild("style") {
+                setAttribute("name", "morphe_floating_menu_animation")
+                appendChild("item") {
+                    setAttribute("name", "android:windowExitAnimation")
+                    text = "@anim/morphe_floating_menu_exit"
+                }
+            }
+        }
+
+        FloatingMenuPopupWindowShowFingerprint.matchAll(1..2).forEach { match ->
+            // The view the popup is shown on is the button that opens the menu.
+            val showCall = match.instructionMatches[1]
+            val (showPopupRegister, anchorRegister) = showCall.instruction.registersUsed
+            match.method.addInstruction(
+                showCall.index,
+                "invoke-static { v$showPopupRegister, v$anchorRegister }, $EXTENSION_CLASS->" +
+                        "setFloatingMenuAnchor(Landroid/widget/PopupWindow;Landroid/view/View;)V"
+            )
+
+            val constructorCall = match.instructionMatches.first()
+            val popupRegister = constructorCall.instruction.registersUsed[0]
+            match.method.addInstruction(
+                constructorCall.index + 1,
+                "invoke-static { v$popupRegister }, $EXTENSION_CLASS->" +
+                        "setFloatingMenuAnimation(Landroid/widget/PopupWindow;)V"
+            )
         }
 
         // A/B test: the list below the player stops animating its content when it loads.

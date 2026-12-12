@@ -11,6 +11,7 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.os.Build;
 import android.preference.Preference;
 import android.preference.PreferenceGroup;
 import android.preference.PreferenceScreen;
@@ -22,6 +23,7 @@ import app.morphe.extension.reddit.patches.HideCommunityMenuBadgePatch;
 import app.morphe.extension.reddit.patches.HideNavigationButtonsPatch;
 import app.morphe.extension.reddit.patches.HideSidebarComponentsPatch;
 import app.morphe.extension.reddit.patches.HighContrastNavigationButtonsPatch;
+import app.morphe.extension.reddit.patches.NavigationLabelSizePatch;
 import app.morphe.extension.reddit.patches.NavigationProfileButtonPatch;
 import app.morphe.extension.reddit.patches.SettingsInSidebarPatch;
 import app.morphe.extension.reddit.patches.SubredditCreateButtonPatch;
@@ -54,6 +56,7 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                 GlassNavigationBarPatch.isPatchIncluded() ||
                 HideNavigationButtonsPatch.isPatchIncluded() ||
                 HighContrastNavigationButtonsPatch.isPatchIncluded() ||
+                NavigationLabelSizePatch.isPatchIncluded() ||
                 SettingsInSidebarPatch.isPatchIncluded() ||
                 CustomFeedsSidebarRowPatch.isPatchIncluded() ||
                 HideCommunityMenuBadgePatch.isPatchIncluded() ||
@@ -121,6 +124,16 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                     context,
                     Settings.GLASS_NAVIGATION_BAR_BLUR
             ));
+            addIndentedPreference(look, new SeekBarSettingPreference(
+                    context,
+                    Settings.GLASS_NAVIGATION_BAR_READABILITY
+            ));
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                addIndentedPreference(look, new SeekBarSettingPreference(
+                        context,
+                        Settings.GLASS_NAVIGATION_BAR_REFRACTION
+                ));
+            }
             look.addPreference(new CustomDialogListPreference(
                     context,
                     Settings.GLASS_NAVIGATION_BAR_STRENGTH
@@ -128,6 +141,14 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
             look.addPreference(new SeekBarSettingPreference(
                     context,
                     Settings.GLASS_NAVIGATION_BAR_OPACITY
+            ));
+            look.addPreference(new SeekBarSettingPreference(
+                    context,
+                    Settings.GLASS_NAVIGATION_BAR_SHINE
+            ));
+            look.addPreference(new SeekBarSettingPreference(
+                    context,
+                    Settings.GLASS_NAVIGATION_BAR_GRAIN
             ));
             look.addPreference(new BooleanSettingPreference(
                     context,
@@ -145,6 +166,10 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                 look.addPreference(new BooleanSettingPreference(
                         context,
                         Settings.GLASS_NAVIGATION_BAR_LABEL_BESIDE_ICON
+                ));
+                look.addPreference(new BooleanSettingPreference(
+                        context,
+                        Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION
                 ));
             }
         });
@@ -169,6 +194,10 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                 searchAndTabs.addPreference(new BooleanSettingPreference(
                         context,
                         Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON
+                ));
+                searchAndTabs.addPreference(new CustomDialogListPreference(
+                        context,
+                        Settings.GLASS_NAVIGATION_BAR_SEARCH_SIDE
                 ));
                 searchAndTabs.addPreference(new BooleanSettingPreference(
                         context,
@@ -195,6 +224,13 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
             group.addPreference(new BooleanSettingPreference(
                     context,
                     Settings.HIGH_CONTRAST_NAVIGATION_BUTTONS
+            ));
+        }
+
+        if (NavigationLabelSizePatch.isPatchIncluded()) {
+            group.addPreference(new SeekBarSettingPreference(
+                    context,
+                    Settings.NAVIGATION_LABEL_SIZE
             ));
         }
 
@@ -234,10 +270,15 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
         }
 
         if (CustomFeedsSidebarRowPatch.isPatchIncluded()) {
-            group.addPreference(new BooleanSettingPreference(
+            BooleanSettingPreference preference = new BooleanSettingPreference(
                     context,
                     Settings.CUSTOM_FEEDS_SIDEBAR_ROW
-            ));
+            );
+            if (CustomFeedsSidebarRowPatch.isSectionIncluded()) {
+                preference.setTitle(str("morphe_custom_feeds_sidebar_section_title"));
+                preference.setSummary(str("morphe_custom_feeds_sidebar_section_summary"));
+            }
+            group.addPreference(preference);
         }
 
         if (HideCommunityMenuBadgePatch.isPatchIncluded()) {

@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Хадгалах</string>
   <string name="morphe_settings_reset">Сэргээх</string>
   <string name="morphe_settings_reset_color">Өнгийг сэргээх</string>
+  <string name="morphe_settings_move_up">Дээшлүүлэх</string>
+  <string name="morphe_settings_move_down">Доошлуулах</string>
   <string name="morphe_settings_color_invalid">Буруу өнгө</string>
   <string name="morphe_settings_restart_title">Дахин ачаалах шаардлагатай</string>
   <string name="morphe_settings_restart_dialog_message">Энэхүү өөрчлөлтийг хэрэгжүүлэхийн тулд аппликейшныг дахин ачааллана уу</string>
@@ -33,10 +39,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Импортлж чадсангүй: %s</string>
   <string name="morphe_settings_navigate_up">Дээшээ шилжих</string>
   <string name="morphe_settings_search_hint">Тохиргоо хайх</string>
+  <string name="morphe_settings_search_bar_hint">%s хайлт</string>
+  <string name="morphe_settings_search_idle_description">Morphe тохиргооноос хайх</string>
   <string name="morphe_settings_screen_info_title">Тухай</string>
   <string name="morphe_settings_search_no_results_title">\'%s\' гэсэн үр дүн олдсонгүй</string>
   <string name="morphe_settings_search_no_results_summary">Өөр түлхүүр үг туршаад үзнэ үү</string>
   <string name="morphe_settings_search_recent_searches">Сүүлийн хайлтууд</string>
+  <string name="morphe_settings_search_more_results">Илүү олон үр дүн</string>
   <string name="morphe_settings_search_remove_message">Хайлтын түүхээс устгах уу?</string>
   <string name="morphe_settings_search_remove">Хайлтын түүхээс устгах</string>
   <string name="morphe_settings_search_clear_history">Хайлтын түүхийг цэвэрлэх</string>
@@ -50,6 +59,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_empty_history_title">Хайлтын түүх хоосон байна</string>
   <string name="morphe_settings_search_empty_history_summary">Хайлтын түүхийг хадгалахын тулд хайлтын хүсэлтээ бичиж Enter дарна уу</string>
   <string name="morphe_settings_search_history_title">Тохиргооны хайлтын түүхийг харуулах</string>
+  <string name="morphe_settings_search_bar_title">Тохиргооны хайлтын хэсгийг näyttэх</string>
+  <string name="morphe_settings_search_bar_summary">Тохиргооны дэлгэц дээр тохиргооны нэр болон хайлтын товчлуурын оронд Хэл болон Тухай гэсэн товчлууруудтай хайлтын мөр харагдана</string>
   <string name="morphe_settings_name_title">Morphe тохиргооны нэр</string>
   <string name="morphe_settings_name_default_item">Анхны</string>
   <string name="morphe_settings_name_entry_2">Нэмэлт</string>
@@ -68,6 +79,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Morphe тохиргооны дүржлэгүүдийг харуулах</string>
   <string name="morphe_settings_menu_copy_path">Хууллагдлаа: %s</string>
   <string name="morphe_language_title">Morphe хэл</string>
+  <string name="morphe_language_ai_hint">Аппликейшний хэлийг утасны хэлнээс өөрөөр ашиглах</string>
   <string name="morphe_language_user_dialog_message">"Зарим хэлний орчуулга дутуу эсвэл бүрэн бус байж болзошгүй.
 
 Шинэ хэл дээр орчуулах эсвэл байгаа орчуулгаа сайжруулахын тулд morphe.software/translate хаягаар зочилно уу"</string>
@@ -80,6 +92,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_export_file">Файл руу экспортлох</string>
   <string name="morphe_settings_export_file_success">Тохиргоог амжилттай экспортлолоо</string>
   <string name="morphe_settings_export_file_failed">Тохиргоог экспортлох үйлдэл амжилтгүй боллоо</string>
+  <string name="morphe_settings_copy_too_large_title">Тохиргоо хуулахад хэтэрхий том байна</string>
+  <string name="morphe_settings_copy_too_large_message">"Таны тохиргоо зарим гар утсанд хууллахад хэтэрхий том байгаа тул зарим тохиргоо алгаарч магадгүй.
+
+Бүх тохиргоогоо хадгалахын тулд файл руу экспортлох эсвэл хамгийн том тохиргоонуудыг хасаад хуулна уу."</string>
+  <string name="morphe_settings_copy_without_large">Хамгийн том тохиргоогүйгээр хуулах</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Тохиргоог хууллаа, дараах тохиргоог хассан: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Патчууд</string>
   <string name="morphe_settings_about_version">Хувилбар</string>
@@ -100,6 +119,11 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_contributors_period_menu">Хугацаа</string>
   <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
   <string name="morphe_settings_about_contributors_count">%s хэрэглэгч</string>
+  <!-- Card that opens when a contributor is tapped, with what they committed in the period picked -->
+  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
+  <string name="morphe_settings_about_contributor_commits_one">+%s коммит</string>
+  <string name="morphe_settings_about_contributor_commits">+%s коммит</string>
+  <string name="morphe_settings_about_contributor_profile">GitHub профиль</string>
   <!-- People who donate to Morphe -->
   <string name="morphe_settings_about_supporters">Дэмжигчид</string>
   <string name="morphe_settings_about_supporters_summary">Open Collective-ийн дэмжигчид</string>
@@ -190,6 +214,8 @@ Second \"item\" text"</string>
 Хайлтын явцад ажиллагаа нь өмнө нь алга болсон тул нэгээс илүү төг хамааралтай байх эсвэл хариултуудын аль нэг нь буруу байх магадлалтай"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">MicroG-ийн тохиргоог хийх</string>
+  <string name="microg_settings_ai_hint">Google бүртгэлийн нэвтрэлт, GmsCore болон арын төвлөрсөн мэдэгдлийн тохиргоог удирдах</string>
   <string name="microg_settings_summary">MicroG-ийн тохиргоог нээх</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG суулгаагүй байна. Суулгана уу</string>
@@ -223,6 +249,9 @@ MicroG-ийн батерейны оновчлолыг идэвхгүй болг�
 • Аппликейшн гэнэт хаагдах
 • Мэдэгдэл ирэхгүй байх
 • Ард тал дээр тоглуулах үйлдэл ажиллахгүй байх"</string>
+  <string name="morphe_gms_core_remote_auth_title">Google аппликейшн-уудад нэвтрэх</string>
+  <string name="morphe_gms_core_remote_auth_summary">MicroG-ээр дамжуулан бусад Google аппликейшн-уудад нэвтрэх боломжийг олгоно</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Хамгийн сүүлийн MicroG-RE хувилбар руу шинэчлэх шаардлагатай</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Системийн хуваалцах цонхыг нээх</string>
   <string name="morphe_open_system_share_sheet_summary">Агуулгыг хуваалцах үед апп-ны хуваалцах цэсний оронд системийн хуваалцах цэсийг нээнэ</string>
@@ -284,4 +313,47 @@ MicroG-ийн батерейны оновчлолыг идэвхгүй болг�
   <string name="morphe_settings_delete">Устгах</string>
   <string name="morphe_settings_remove">Хасах</string>
   <string name="morphe_settings_update">Шинэчлэх</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Юу хүсэж байгаагаа тодорхойлно уу</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini танд тохирох тохиргоог олно</string>
+  <string name="morphe_settings_assistant_summary_search">Тохиргоог тайлбарлах замаар хайж олох</string>
+  <string name="morphe_settings_assistant_summary_local">Таны утасны AI хайлт нь таны утга санаагаар тохиргоог олно</string>
+  <string name="morphe_settings_assistant_suggestions">AI-ийн зөвлөмж</string>
+  <string name="morphe_settings_assistant_best_matches">Хамгийн оновчтой илэрцүүд</string>
+  <string name="morphe_settings_ai_search_type_title">AI хайлт</string>
+  <string name="morphe_settings_ai_search_type_entry_none">AI-гүй хайлт</string>
+  <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
+  <string name="morphe_settings_ai_search_gemini_nano_unavailable">Энэ төхөөрөмж дээр Gemini Nano дэмжигдээгүй байна</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Хэрэгцээт зүйлээ тодорхойлж тохиргоог хайх. Төхөөрөмж дээрх Gemini Nano-г ашиглана</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Хэрэгцээт зүйлээ тодорхойлж тохиргоог хайх. Төхөөрөмж дээрх Gemma AI-г ашиглана</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">AI хайлт нь сүүлийн үеийн ухаалаг утсан дээр боломжтой</string>
+  <string name="morphe_settings_ai_search_delete_title">AI хайлтын татаж авсан файлыг устгах уу?</string>
+  <string name="morphe_settings_ai_search_delete_message">%s зай чөлөөлнө. Хэрэв та Gemma Embeddings-ийг дахин сонговол Wi-Fi ашиглан дахин татаж авна.</string>
+  <string name="morphe_settings_ai_search_delete_confirm">Устгах</string>
+  <string name="morphe_settings_ai_search_delete_keep">Хэвээр үлдээх</string>
+  <string name="morphe_settings_assistant_downloading">Gemini-г бэлдэж байна… %s%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Gemini-г бэлдэж байна...</string>
+  <string name="morphe_settings_assistant_looking">%s-аас хайж байна…</string>
+  <string name="morphe_settings_assistant_unavailable">Ухаалаг хариултад Gemini Nano бүхий утас шаардлагатай. Үүний оронд хайлтыг ашиглана</string>
+  <string name="morphe_settings_assistant_unavailable_download">Энэ утсанд Gemini Nano байхгүй байна. Таны хэлэхийг ойлгож тохиргоог олохын тулд AI хайлтыг татаж аваарай, эсвэл үгээр хайх функцийг үргэлжлүүлэн ашиглана уу</string>
+  <string name="morphe_settings_assistant_model_failed">Энэ утсан дээр AI хайлтыг эхлүүлж чадсангүй. Үүний оронд үгээр хайх функцийг ашиглаж байна</string>
+  <string name="morphe_settings_assistant_model_download">AI хайлтыг татаж авах</string>
+  <string name="morphe_settings_assistant_model_download_title">AI хайлтыг татаж авах уу?</string>
+  <string name="morphe_settings_assistant_model_download_message">AI хайлт нь зөвхөн таны бичсэн үгээр бус, таны хэлэх гэсэн утгаар тохиргоог олдог. Энэ нь %s-ийг нэг удаа татаж аваад таны утас дээр ажиллах учраас таны бичсэн зүйл утаснаас гарахгүй юм.</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Татаж авах</string>
+  <string name="morphe_settings_assistant_model_cancel">Татаж авахыг цуцлах</string>
+  <string name="morphe_settings_assistant_model_downloading">AI хайлт татаж байна… %s%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Татаж авсныг шалгаж байна…</string>
+  <string name="morphe_settings_assistant_model_loading">AI хайлт эхэлж байна…</string>
+  <string name="morphe_settings_assistant_model_indexing">AI хайлтыг бэлдэж байна… %s%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Татаж авах үйлдэл амжилтгүй боллоо. Интернетийн холболтоо шалгаад дахин оролдоно уу.</string>
+  <string name="morphe_settings_assistant_model_no_space">Хадгалах зай хангалтгүй. Татаж авахын тулд %s чөлөөтэй зай шаардлагатай.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe одоогоор үүнийг хийх боломжгүй</string>
+  <string name="morphe_settings_assistant_reason_match">“%s”-тэй тохирч байна</string>
+  <string name="morphe_settings_assistant_linked_reason">Дээр %s-аас дурдсан</string>
+  <string name="morphe_settings_assistant_more">Тусламж болж магадгүй бусад тохиргоонууд</string>
+  <string name="morphe_settings_assistant_builtin_header">%s-ийн өөрийн тохиргоонд</string>
+  <string name="morphe_settings_assistant_builtin_help">%s-ийн тохиргоог нээхийн тулд товшоод, заасан замаар орно уу.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, %2$s-ийн тохиргоог нээ</string>
 </resources>

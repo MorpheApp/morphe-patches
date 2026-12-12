@@ -16,10 +16,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
     <!-- layout.theme.splashAnimationPatch -->
     <string name="morphe_splash_screen_style_title">Startup animation</string>
+    <string name="morphe_splash_screen_style_ai_hint">The animated logo shown while the app opens at launch</string>
     <string name="morphe_splash_screen_style_entry_1">Disabled</string>
     <string name="morphe_splash_screen_style_entry_2">Color</string>
     <string name="morphe_splash_screen_style_entry_3">Morphe Color</string>
@@ -31,6 +36,7 @@ Second \"item\" text"</string>
 
     <!-- layout.branding.baseCustomBrandingPatch -->
     <string name="morphe_custom_branding_name_title">App name</string>
+    <string name="morphe_custom_branding_name_ai_hint">The name shown under the app icon on the launcher</string>
 
     <!-- layout.theme.baseThemePatch -->
     <string name="morphe_theme_color_dark_title">Dark theme background</string>
@@ -60,6 +66,12 @@ Second \"item\" text"</string>
     <string name="morphe_download_mode_entry_default">Default</string>
     <string name="morphe_download_mode_entry_in_app">Download in-app</string>
     <string name="morphe_download_mode_entry_external">External downloader</string>
+    <string name="morphe_download_mode_entry_export">Export to documents</string>
+    <string name="morphe_export_video_download_quality">Quality</string>
+    <string name="morphe_export_video_download_format">Format</string>
+    <string name="morphe_export_video_download_audio_language">Audio language</string>
+    <string name="morphe_export_video_download_audio_only">Audio only</string>
+    <string name="morphe_export_video_download_button">Download</string>
     <string name="morphe_external_downloader_name_title">Downloader package name</string>
     <string name="morphe_external_downloader_name_summary">Package name of your installed external downloader app</string>
     <string name="morphe_external_downloader_other_item_hint">Enter package name</string>
@@ -102,6 +114,7 @@ This setting will not change the icon in any of these locations:
 
 To change the icon everywhere, patch again and change the \'App icon\' patch option"</string>
     <string name="morphe_custom_branding_notification_icon_title">Notification icon</string>
+    <string name="morphe_custom_branding_notification_icon_ai_hint">The small icon in the status bar and notifications</string>
     <string name="morphe_custom_branding_notification_icon_entry_1">Match app icon</string>
     <string name="morphe_custom_branding_notification_icon_entry_2" translatable="false">Morphe</string>
     <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
@@ -116,6 +129,7 @@ To change the icon everywhere, patch again and change the \'App icon\' patch opt
     <string name="morphe_spoof_video_streams_summary">"Fixes playback issues for most users by requesting a compatible video stream
 
 If you are a YouTube Premium user, this setting may not be required"</string>
+    <string name="morphe_spoof_video_streams_ai_hint">Fixes videos that won\'t play, keep loading or buffering, or show a playback error or \'content isn\'t available\'</string>
     <string name="morphe_spoof_video_streams_no_clients_toast">Could not fetch any client streams</string>
     <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
     <string name="morphe_spoof_video_streams_client_failing_dialog_title">Default client does not work</string>
@@ -197,7 +211,11 @@ document.addEventListener('DOMContentLoaded', () => {
     <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' requires a separate sign-in. Tap here to continue</string>
     <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Currently signed in to \'Android VR\'</string>
     <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">To use this feature, change \'Default client\' to \'Android VR\'</string>
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">To use this feature, change \'Default client\' to \'Android VR\'</string>
+    <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+    <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Controlled by MicroG-RE
+
+To use the legacy sign-in flow, disable \'Sign in to Google apps\'"</string>
     <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Sign in to \'Android VR\'</string>
     <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Signing in to \'Android VR\' can fix playback issues for some users
 
@@ -259,6 +277,7 @@ To sign in, press continue below"</string>
     <string name="morphe_disable_notification_media_seekbar_title">Disable seekbar</string>
     <string name="morphe_disable_notification_media_seekbar_summary">Prevents dragging the seekbar on the lock screen and notification panel</string>
     <string name="morphe_seek_notification_media_prev_next_title">Seek with Previous &amp; Next buttons</string>
+    <string name="morphe_seek_notification_media_prev_next_ai_hint">Make the notification and lock screen buttons skip forward and back instead of changing tracks</string>
     <string name="morphe_seek_notification_media_prev_next_summary">Changes controls for media notification, lock screen, and headphone to seek instead of changing videos</string>
     <string name="morphe_seek_notification_media_rewind_length_title">Rewind length</string>
     <string name="morphe_seek_notification_media_rewind_length_summary">Seconds to rewind with the Previous button</string>
@@ -286,6 +305,7 @@ To sign in, press continue below"</string>
 
     <!-- misc.audio.silence.skipSilencePatch -->
     <string name="morphe_skip_silence_title">Skip silence</string>
+    <string name="morphe_skip_silence_ai_hint">Skip the quiet parts with no sound</string>
     <string name="morphe_skip_silence_summary">Automatically skips silent pauses in video audio</string>
     <string name="morphe_skip_silence_minimum_pause_title">Minimum pause length</string>
     <string name="morphe_skip_silence_minimum_pause_summary">Only pauses at least this long are shortened. Takes effect when the next video starts</string>
@@ -306,7 +326,7 @@ To sign in, press continue below"</string>
     <string name="morphe_video_effects_custom_error_message">"Videos are shown without the effect until the code is fixed. Give this error to the AI that wrote the code:
 
 %s"</string>
-    <string name="morphe_video_effects_custom_cut_off_message">"The code ends inside a function or comment, so it was probably cut off while it was copied or pasted. Pasted text can be cut off at %d characters.
+    <string name="morphe_video_effects_custom_cut_off_message">"The code ends inside a function or comment, so it was probably cut off while it was copied or pasted. Pasted text can be cut off at %s characters.
 
 Ask the AI for shorter code, or paste the code in parts."</string>
     <string name="morphe_video_effects_custom_copy_error">Copy error</string>
@@ -349,6 +369,7 @@ Ask the AI for shorter code, or paste the code in parts."</string>
 
     <!-- video.quality.rememberVideoQualityPatch -->
     <string name="morphe_remember_video_quality_last_selected_title">Remember video quality</string>
+    <string name="morphe_remember_video_quality_last_selected_ai_hint">Keep the resolution you picked instead of the app changing it</string>
     <string name="morphe_remember_video_quality_last_selected_summary">Applies your manual quality selection to all future videos</string>
     <string name="morphe_remember_video_quality_last_selected_toast_title">Quality change notifications</string>
     <string name="morphe_remember_video_quality_last_selected_toast_summary">Shows a notification when a new default quality is saved</string>
@@ -410,6 +431,7 @@ Turn on \'Spoof video streams\' to fix playback"</string>
 
     <!-- misc.spoof.appversion.spoofAppVersionPatch -->
     <string name="morphe_spoof_app_version_title">Spoof app version</string>
+    <string name="morphe_spoof_app_version_ai_hint">Bring back an older look and layout of the app</string>
     <string name="morphe_spoof_app_version_summary">Tricks the server into thinking you are using an older app version to restore legacy UI features</string>
     <string name="morphe_spoof_app_version_user_dialog_message">"App version will be spoofed to an older version.
 
@@ -505,8 +527,6 @@ The ID of the video you watch is sent to the Return YouTube Dislike API, and you
     <string name="morphe_navigation_screen_title">Navigation</string>
     <string name="morphe_privacy_screen_title">Privacy &amp; links</string>
     <string name="morphe_morphe_settings_screen_title">Settings &amp; backup</string>
-    <string name="morphe_settings_search_bar_title">Show search bar in settings</string>
-    <string name="morphe_settings_search_bar_summary">Settings screen shows a search bar with Language and About buttons, instead of the settings name and a search button</string>
     <string name="morphe_video_quality_category_title">Quality</string>
     <string name="morphe_video_audio_category_title">Audio</string>
     <string name="morphe_video_picture_category_title">Picture</string>
@@ -530,6 +550,7 @@ The ID of the video you watch is sent to the Return YouTube Dislike API, and you
     <string name="morphe_change_start_page_entry_search">Search</string>
     <string name="morphe_change_start_page_entry_subscriptions">Subscriptions</string>
     <string name="morphe_change_start_page_title">Start page</string>
+    <string name="morphe_change_start_page_ai_hint">Which tab or page the app opens on, such as Subscriptions, Explore or Library</string>
     <string name="morphe_action_buttons_screen_title">Action buttons</string>
     <string name="morphe_flyout_menu_screen_title">Flyout menu</string>
     <string name="morphe_miniplayer_screen_title">Miniplayer</string>
@@ -542,6 +563,7 @@ The ID of the video you watch is sent to the Return YouTube Dislike API, and you
     <string name="morphe_download_force_4k_title">Force 4K download availability</string>
     <string name="morphe_glass_opacity_title">Glass opacity</string>
     <string name="morphe_header_logo_title">Header logo</string>
+    <string name="morphe_header_logo_ai_hint">The logo in the top left corner of the home screen</string>
     <string name="morphe_hide_action_bar_title">Hide action bar</string>
     <string name="morphe_hide_cast_button_title">Hide Cast button</string>
     <string name="morphe_hide_comments_button_title">Hide Comments button</string>
@@ -588,4 +610,26 @@ The ID of the video you watch is sent to the Return YouTube Dislike API, and you
     <string name="morphe_videos">Videos</string>
     <string name="morphe_vote_downvote">Downvote</string>
     <string name="morphe_vote_upvote">Upvote</string>
+
+    <!-- interaction.discordrpc.discordRpcPatch -->
+    <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+    <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+    <string name="morphe_discord_rpc_enabled_title">Enable Discord Rich Presence</string>
+    <string name="morphe_discord_rpc_account_title">Discord account</string>
+    <string name="morphe_discord_rpc_account_login_failed">Could not log in to Discord: %s</string>
+    <string name="morphe_discord_rpc_account_no_browser">Could not log in to Discord, no web browser is installed</string>
+    <string name="morphe_discord_rpc_account_summary_discord_app">Not needed, the Discord app on this device shows your activity. Tap to log in anyway</string>
+    <string name="morphe_discord_rpc_account_summary_logged_in">Logged in as %s</string>
+    <string name="morphe_discord_rpc_account_summary_logged_out">Not logged in. Tap to log in</string>
+    <string name="morphe_discord_rpc_account_log_out">Log out</string>
+    <string name="morphe_discord_rpc_account_logged_out_toast">Logged out</string>
+    <string name="morphe_discord_rpc_activity_name_title">Activity name</string>
+    <string name="morphe_discord_rpc_button_label_title">Button label</string>
+    <string name="morphe_discord_rpc_details_template_title">First line</string>
+    <string name="morphe_discord_rpc_display_category_title">Display</string>
+    <string name="morphe_discord_rpc_hide_when_paused_title">Hide when paused</string>
+    <string name="morphe_discord_rpc_show_buttons_title">Show button</string>
+    <string name="morphe_discord_rpc_show_timestamps_title">Show timestamps</string>
+    <string name="morphe_discord_rpc_state_template_title">Second line</string>
+    <string name="morphe_discord_rpc_templates_category_title">Text</string>
 </resources>

@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -49,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">লুকুৱাওক</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">ফিড অটো-স্ক্ৰল</string>
-  <string name="morphe_feed_auto_scroll_summary_on">ফিডসমূহত এটা প্লে বুটൺ দেখা যায় যিয়ে লাহে লাহে ফিডখন স্ক্ৰল কৰে। ফিডত স্পৰ্শ কৰিলে স্ক্ৰলিং বন্ধ হয়</string>
+  <string name="morphe_feed_auto_scroll_summary_on">ফীডবোৰত এটা প্লে বুটাম দেখুৱায় যিয়ে লাহে লাহে ফীডটো স্ক্ৰোল কৰে। নেভিগেচন বুটামবোৰ লুকুৱাই ৰখাৰ সৈতে, ফোনবোৰত নেভিগেচন বাৰত বুটামটো দেখুৱায়। ফীডটো স্পৰ্শ কৰিলে স্ক্ৰলিং বন্ধ হয়</string>
   <string name="morphe_feed_auto_scroll_summary_off">ফিডসমূহত কোনো প্লে বুটൺ দেখা নাযায়</string>
   <string name="morphe_feed_auto_scroll_speed_title">অটো-স্ক্ৰলৰ গতি</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">তৰাবোৰ ধীৰ</string>
@@ -57,13 +61,38 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">খৰতকীয়া</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">অতি খৰতকীয়া</string>
   <string name="morphe_feed_auto_scroll_start">অটো-স্ক্ৰল আৰম্ভ কৰক</string>
-  <string name="morphe_feed_auto_scroll_stop">অটো-স্ক্ৰল বন্ধ কৰক</string>
+  <string name="morphe_feed_auto_scroll_pause">অটো-স্ক্ৰোল বন্ধ কৰক</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">চৰ্ত ফিড স্ক্ৰলিং</string>
+  <string name="morphe_snap_feed_scroll_summary_on">প্ৰতিটো ফ্লিকে পৰৱৰ্তী বা পূৰ্বৰ পোষ্টৰ শীৰ্ষলৈ পিছলি যায়। লাহে লাহে টানিলে সদায়ৰ দৰে স্ক্ৰল হয়</string>
+  <string name="morphe_snap_feed_scroll_summary_off">ফ্লিকৰ দ্বাৰা ফিডটো মুক্তভাৱে স্ক্ৰল কৰক</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">গোলাকৃতি পোষ্ট কাৰ্ডসমূহ</string>
+  <string name="morphe_feed_cards_summary_on">ফিড পোষ্টবোৰ ইয়াৰ চাৰিওফালে খালী ঠাই থকা গোলাকৃতি কাৰ্ড হিচাপে দেখা যাব</string>
+  <string name="morphe_feed_cards_summary_off">ফিড পোষ্টবোৰ বিভাজক ৰেখাসমূহৰ সৈতে এটা সমান তালিকা হিচাপে দেখা যাব</string>
+  <string name="morphe_feed_cards_ai_hint">বিভাজক ৰেখাসমূহ থকা এটা সমান তালিকাৰ পৰিৱৰ্তে ফিড পোষ্টবোৰক পৃথক গোলাকৃতি কাৰ্ডলৈ পৰিৱৰ্তন কৰক</string>
+  <string name="morphe_feed_cards_corner_title">কোণৰ গোলাকৃতি</string>
+  <string name="morphe_feed_cards_corner_summary">কাৰ্ডৰ কোণবোৰ কিমান গোলাকৃতি হ\'ব। 0 দিলে বৰ্গাকাৰ কাৰ্ড হ\'ব</string>
+  <string name="morphe_feed_cards_spacing_title">কাৰ্ডৰ খালী ঠাই</string>
+  <string name="morphe_feed_cards_spacing_summary">প্ৰতিটো কাৰ্ডৰ চাৰিওফালৰ খালী ঠাই</string>
+  <string name="morphe_feed_cards_stacked_title">স্তূপীকৃত কাৰ্ডসমূহ</string>
+  <string name="morphe_feed_cards_stacked_summary_on">ঘৰুৱা ফিডবোৰত, আগন্তুক পোষ্টবোৰ তলৰ বাৰটোৰ ওপৰত কোমল ছাঁ থকা কাৰ্ডৰ ডেকৰ দৰে জমা হয়</string>
+  <string name="morphe_feed_cards_stacked_summary_off">আগন্তুক পোষ্টবোৰ এটা স্বাভাৱিক তালিকাৰ দৰে স্ক্ৰল হয়</string>
+  <string name="morphe_feed_cards_stack_count_title">স্তূপত থকা কাৰ্ডসমূহ</string>
+  <string name="morphe_feed_cards_stack_count_summary">তলৰ বাৰটোৰ ওপৰত কিমানটা আগন্তুক পোষ্ট জমা হ\'ব</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">স্তূপৰ ম্লানতা</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">স্তূপৰ কাৰ্ডবোৰ পটভূমিত কিমান পৰিমাণে ম্লান হ\'ব। ০ দিলে ই বন্ধ হৈ যাব</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">ষ্টেক ব্লাৰ</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">ষ্টেকৰ কিমানখন কাৰ্ড ব্লাৰ হ\'ব। ০ দিলে ই বন্ধ হৈ যাব</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">উচ্চ মানৰ এভাটাৰ</string>
   <string name="morphe_high_quality_avatars_summary">পূৰ্ণ ৰিজলিউচনত ব্যৱহাৰকাৰীৰ এভাটাৰবোৰ দেখুৱায়</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">বাহিৰলৈ যাবলৈ পিছলৈ গলে ৰিফ্ৰেচ নিষ্ক্ৰিয় কৰক</string>
   <string name="morphe_disable_refresh_on_back_summary">হোম ফিডত পিছলৈ গ’লে এতিয়া ওপৰলৈ স্ক্ৰল নহয় আৰু ৰিলোড নহয়। এপৰ পৰা বাহিৰলৈ যাবলৈ দুবাৰ পিছলৈ বুটামটো টিপক</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">বাহিৰ হোৱাৰ সংকেতটো লুকুৱাওক</string>
+  <string name="morphe_hide_exit_hint_summary">হোম ফিডত পিছেলৈ গ\'লে এতিয়া \"বাহিৰ হ\'বলৈ পুনৰ সোয়াইপ কৰক\" সংকেতটো দেখুৱাব নালাগে। এপৰ পৰা বাহিৰ হ\'বলৈ দুবাৰ পিছেলৈ বুটামটো টিপক</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">স্ক্ৰলিং কৰাৰ সময়ত বাৰটো দৃশ্যমান ৰাখক</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">স্ক্ৰলিং কৰাৰ সময়ত তলৰ নেভিগেচন বাৰটো দৃশ্যমান কৰি ৰাখে</string>
@@ -74,6 +103,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">উচ্চ-কন্ট্ৰাষ্ট বুটামবোৰ</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">নভিগেশ্যন বাৰৰ নিৰ্বাচিত নোহোৱা বুটামবোৰ আৰু ওপৰৰ টেববোৰক ধূসৰ ৰঙৰ পৰিৱৰ্তে লাইট মোডত ক\'লা আৰু ডাৰ্ক মোডত বগা ৰঙত প্ৰদৰ্শন কৰে</string>
+  <!-- layout.bottombar.navigationLabelSizePatch -->
+  <string name="morphe_navigation_label_size_title">লেবেলৰ আকাৰ</string>
+  <string name="morphe_navigation_label_size_summary">নেভিগেচন বাৰত থকা বুটামৰ নামবোৰৰ পাঠৰ আকাৰ। যিবোৰ নাম পিনে নালাগে সেইবোৰৰ শেষত \"...\" থাকে</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
   <string name="morphe_collapse_all_comments_title">সকলো কমেন্ট সংকুচিত কৰা বুটাম</string>
   <string name="morphe_collapse_all_comments_summary">এটা পোষ্টৰ কমেন্টৰ সংখ্যাৰ কাষত এটা বুটাম দেখুৱায় যিয়ে সকলো কমেন্ট সংকুচিত বা সম্প্ৰসাৰিত কৰে</string>
@@ -83,6 +115,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">উত্তৰসমূহ (শীৰ্ষ কমেন্টসমূহ খোলা থাকে)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">উত্তৰৰ উত্তৰসমূহ (পোনপটীয়া উত্তৰসমূহ খোলা থাকে)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">মন্তব্যত ব্যৱহাৰকাৰীৰ আভাটাৰবোৰ লুকুৱাওক</string>
+  <string name="morphe_hide_comment_avatars_summary">মন্তব্য লেখকৰ নামৰ কাষত থকা আভাটাৰটো লুকুৱায়</string>
   <string name="morphe_hide_comment_community_badges_title">মন্তব্যত কমিউনিটি বেজবোৰ লুকাই ৰাখক</string>
   <string name="morphe_hide_comment_community_badges_summary">মন্তব্যৰ লেখকৰ নামৰ কাষত থকা কমিউনিটিৰ কৃতিত্বৰ বেজটো লুকাই ৰাখে</string>
   <string name="morphe_hide_comment_user_flairs_title">মন্তব্যত ব্যৱহাৰকাৰী ফ্লেয়াৰবোৰ লুকাই ৰাখক</string>
@@ -128,6 +162,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">এটা পোষ্ট, ছবি বা ভিডিঅ\' বন্ধ কৰাৰ পিছত, খোলা পোষ্টটো ওপৰলৈ লৈ যোৱাৰ পৰিৱৰ্তে ফিডটো একেই স্থানত ৰাখে</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">ফ্লেয়াৰ ফিল্টাৰসমূহ</string>
+  <string name="morphe_flair_filters_ai_hint">এটাৰ সহায়ত কোনো subreddit-ত নিৰ্দিষ্ট topic tag থকা post-বোৰ block বা mute কৰক</string>
   <string name="morphe_flair_filters_summary">এটা কমিউনিটিৰ ফ্লেয়াৰ থকা ফিড প’ষ্টসমূহ লুকুৱাই ৰাখক। মিল খোৱা শব্দবোৰৰ ক্ষেত্ৰত কেচ গুৰুত্বপূৰ্ণ নহয়</string>
   <string name="morphe_flair_filters_hint">community::flair</string>
   <string name="morphe_flair_filters_empty">কোনো ফ্লেয়াৰ ফিল্টাৰ নাই</string>
@@ -144,6 +179,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">পূৰ্ণ প্ৰস্থৰ ফিড মিডিয়া</string>
   <string name="morphe_full_width_feed_media_summary">ফিড আৰু পোষ্টৰ সবিশেষত ছবি আৰু ভিডিঅ\'সমূহ কাষৰ ফাঁক আৰু গোলাকৃতি কোণ অবিহনে এৰাৰ পৰা শেহলৈকে দেখুৱায়</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">সংকুচিত পৃষ্ঠা হেডৰ</string>
+  <string name="morphe_collapsed_page_headers_summary">কমিউনিটি, কাস্টম ফিড আৰু প্ৰফাইলসমূহৰ হেডৰটো টপ বাৰত সংকুচিত হৈ খোল খাই থাকে। ইয়াক দেখুৱাবলৈ ওপৰলৈ স্ক্ৰল কৰক</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">অন</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">বন্ধ</string>
@@ -159,6 +197,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">অটো</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">লাইট</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">ডাৰ্ক</string>
+  <string name="morphe_glass_navigation_bar_grain_title">গ্ৰেইন</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">কাঁচৰ ওপৰত মিহি গ্ৰেইন, যেনে ফ্ৰ\'ষ্টেড এক্ৰিলিক। ই তীব্ৰ ব্লৰৰ ক্ষেত্ৰত ৰঙৰ বেণ্ডিংকো লুকুৱাই ৰাখে</string>
   <string name="morphe_glass_navigation_bar_height_title">উচ্চতা</string>
   <string name="morphe_glass_navigation_bar_height_summary">ফোনবোৰত বাৰটোৰ উচ্চতা</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">আইকনৰ কাষত লেবেল</string>
@@ -178,6 +218,16 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">মেটিৰিয়েল ৩</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_harmony_os">HarmonyOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_my_preset">মোৰ প্ৰিছেট</string>
+  <string name="morphe_glass_navigation_bar_preset_save">মোৰ প্ৰিছেট হিচাপে সংৰক্ষণ কৰক</string>
+  <string name="morphe_glass_navigation_bar_preset_remove">মোৰ প্ৰিছেট আঁতৰাওক</string>
+  <string name="morphe_glass_navigation_bar_preset_saved">মোৰ প্ৰিছেট হিচাপে সংৰক্ষণ কৰা হৈছে</string>
+  <string name="morphe_glass_navigation_bar_preset_removed">মোৰ প্ৰিছেট আঁতৰোৱা হৈছে</string>
+  <string name="morphe_glass_navigation_bar_readability_title">পাঠযোগ্যতা</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">হালকা ফ্ৰ\'ষ্টেড গ্লাছৰ পিছৰ পৃষ্ঠাখনক উজ্জ্বল কৰে আৰু গাঢ় গ্লাছৰ পিছৰ পৃষ্ঠাখনক অন্ধকাৰ কৰে, যাতে আইকন আৰু লেবেলবোৰ স্পষ্ট হৈ থাকে</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">প্ৰতিসৰণ</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">ফ্ৰোস্টেড গ্লাছে ইয়াৰ কাষৰ অংশত লেন্সৰ দৰে পিছৰ পৃষ্ঠাখনক বেঁক কৰি দিয়ে</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">গোলাকাৰ শেষৰ অংশ</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">শেষৰ অংশবোৰ সম্পূৰ্ণৰূপে গোলাকাৰ</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">শেষৰ অংশবোৰৰ কোণবোৰ গোলাকাৰ</string>
@@ -185,9 +235,17 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">ছাৰ্চটো নেভিগেচন বাৰৰ কাষত থকা এটা গোলাকাৰ বুটাম, অথবা টেবলেটৰ ক্ষেত্ৰত চাইড ৰেলৰ তলত থাকে। ইয়াক বাৰৰ ভিতৰত ৰাখিবলৈ, Edit navigation bar-ত Search যোগ কৰক</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">সন্ধানটো হোমৰ একেবাৰে ওপৰত আছে</string>
   <string name="morphe_glass_navigation_bar_search_button_label">সন্ধান</string>
+  <string name="morphe_glass_navigation_bar_search_side_title">চৰ্চাৰ বুটামৰ দিশ</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_right">সীন</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_left">বাম</string>
+  <string name="morphe_glass_navigation_bar_shine_title">চিলকনি</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">কাঁচৰ কাষত পোহৰ পৰিছে, কোণবোৰত অধিক উজ্জ্বল, আৰু ওপৰৰ ফালে এটা কোমল আভা আছে</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">লেবেলসমূহ দেখুওৱক</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">বাটনবোৰে তেওঁলোকৰ লেবেলসমূহ দেখুৱায়</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">বাটনবোৰত কেৱল আইকনবোৰ দেখা যাব</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">স্লাইডিং সিলেকচন</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">হাইলাইটটো স্লাইড কৰি নিৰ্বাচিত বুটামলৈ যায়</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">হাইলাইটটো স্লাইড নকৰাকৈ নিৰ্বাচিত বুটামলৈ লৈ যায়</string>
   <string name="morphe_glass_navigation_bar_strength_title">কন্ট্ৰাষ্ট</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">মচি পেলাও</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">সুষম</string>
@@ -219,6 +277,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">ৰিজুলাৰ এক্সপ্ৰেছন</string>
   <string name="morphe_keyword_filters_empty">কোনো কীৱৰ্ড ফিল্টাৰ নাই</string>
   <string name="morphe_keyword_filters_invalid">অবৈধ ৰিজুলাৰ এক্সপ্ৰেছন: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit ফিল্টাৰসমূহ</string>
+  <string name="morphe_subreddit_filters_summary">ৰেগুলৰ এক্সপ্ৰেছনৰ সৈতে মিল থকা নামৰ subreddit সমূহৰ পৰা ফিডৰ পোষ্টসমূহ লুকুৱাই থৈক। মিলৰ ক্ষেত্ৰত কেচ গুৰুত্বপূৰ্ণ নহয়। subreddit ৰ ভিতৰত পোষ্টসমূহ লুকাই নাথাকে</string>
+  <string name="morphe_subreddit_filters_hint">ৰেগুলৰ এক্সপ্ৰেছন</string>
+  <string name="morphe_subreddit_filters_empty">কোনো subreddit ফিল্টাৰ নাই</string>
+  <string name="morphe_subreddit_filters_invalid">অবৈধ ৰেগুলৰ এক্সপ্ৰেছন: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">ফিড মিডিয়াৰ সৰ্বাধিক উচ্চতা</string>
   <string name="morphe_feed_media_max_height_summary">ফিডত ছবি, ভিডিঅ\' আৰু গেলাৰীৰ সৰ্বাধিক উচ্চতা, ইয়াৰ প্ৰস্থৰ গুণক হিচাপে। অধিক ওখ মিডিয়া কাটি দিয়া হয়। ১.৩৩ হৈছে Reddit-ৰ ডিফল্ট</string>
@@ -242,6 +306,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">মিডিয়া ভিউয়াৰত ওপৰলৈ সোয়াইপ কৰিলে পৰৱৰ্তী পোষ্টটোৰ পৰিৱৰ্তে মন্তব্যসমূহ খোল খাব। পৰৱৰ্তী পোষ্টটোৰ বাবে কাষলৈ সোয়াইপ কৰক</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">আধুনিক হোম UI নিষ্ক্ৰিয় কৰক</string>
+  <string name="morphe_disable_modern_home_ai_hint">For You আৰু Following tab নথকা ক্লাসিক Home feed layout-টো পুনৰ সংস্থাপন কৰক</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">Following টেবৰ লুকুওক</string>
   <string name="morphe_hide_following_tab_summary">হোম ফিডৰ Following টেবৰ লুকুৱাই পেলায়</string>
@@ -258,6 +323,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">ওপৰৰ বাৰত প্ৰফাইল বুটাম</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">নেভিগেচন বাৰৰ পৰা You আঁতৰাই দিয়া হৈছে। ইয়াক খুলিবলৈ ওপৰৰ বাৰত থকা প্ৰফাইল আইকনটোত টেপ কৰক</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">নেভিগেচন বাৰৰ পৰা You আঁতৰায় আৰু ইয়াক ওপৰৰ বাৰত এটা আইকন হিচাপে দেখুৱায়</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">স্ক্ৰোল</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">ফীড অটো-স্ক্ৰোল (প্লে/পজ)</string>
   <string name="morphe_navigation_bar_shortcut_chat">চ্যাট</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">চ্যাট (চুটি shortcut)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">অথবা এটা কাস্টম ফিড লিঙ্ক পেষ্ট কৰক</string>
@@ -274,6 +341,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe ছেটিংছ</string>
   <string name="morphe_navigation_bar_shortcut_popular">জনপ্ৰিয়</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">সংৰক্ষিত</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">সংৰক্ষিত প’ষ্টসমূহ</string>
   <string name="morphe_navigation_bar_shortcut_settings">ছেটিংছ</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit ছেটিংছ</string>
   <string name="morphe_navigation_bar_tab_answers">উত্তৰসমূহ</string>
@@ -288,7 +357,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">নেভিগেচন বাৰ সম্পাদনা কৰক</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">পুনৰ বিন্যাস কৰিবলৈ টানি লওক। Home আঁতৰাব নোৱাৰি। You আঁতৰালে ইয়াক ওপৰৰ বাৰত এটা আইকন হিচাপে দেখুৱাব। Reddit পুনৰ আৰম্ভ কৰাৰ পিছত পৰিৱৰ্তনসমূহ প্ৰয়োগ হ’ব।</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">পুনৰ বিন্যাস কৰিবলৈ টানি লওক। Home আৰু You আঁতৰাব নোৱাৰি। Reddit পুনৰ আৰম্ভ কৰাৰ পিছত পৰিৱৰ্তনসমূহ প্ৰয়োগ হ’ব।</string>
-  <string name="morphe_navigation_bar_tabs_full">বাৰটোত %d টা বুটাম থাকিব পাৰে। আন এটা যোগ কৰিবলৈ এটা আঁতৰাওক।</string>
+  <string name="morphe_navigation_bar_tabs_full">বাৰটোত %s খন বুটামত স্থান আছে। আন এটা যোগ কৰিবলৈ এটা আঁতৰ কৰক।</string>
   <string name="morphe_navigation_bar_tabs_removed">আঁতৰোৱা হৈছে</string>
   <string name="morphe_subreddit_create_button_title">কমিউনিটিবোৰত সৃষ্টি কৰক বুটাম</string>
   <string name="morphe_subreddit_create_button_summary">যেতিয়া নেভিগেচন বাৰৰ পৰা \'সৃষ্টি কৰক\' আঁতৰাই দিয়া হয়, তেতিয়া কমিউনিটিসমূহত এটা \'পোষ্ট সৃষ্টি কৰক\' বুটাম দেখুৱায়</string>
@@ -339,6 +408,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">পোষ্টৰ সৰু সৰু বিৱৰণৰ সোয়াইপ নিষ্ক্ৰীয় কৰক</string>
   <string name="morphe_disable_post_detail_swipe_summary">পোষ্টটোত দুয়ো দিশলৈ সোয়াইপ কৰিলে এতিয়া আগৰ বা পিছৰ পোষ্টটো খোল নহয়</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">ফীডত পষ্টৰ টেক্সট দেখুৱাওক</string>
+  <string name="morphe_show_post_text_in_feed_summary">ফীডত মিডিয়াৰ তলত ছবি, গ্যালৰী আৰু ভিডিঅ\' পষ্টৰ টেক্সট দেখুৱায়</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">পষ্ট টেক্সটৰ শাৰী</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">মিডিয়াৰ তলত দেখুওৱা পষ্ট টেক্সটৰ শাৰীৰ সৰ্বাধিক সংখ্যা</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">লুকাই থকা প্ৰফাইলসমূহ সন্ধান কৰক</string>
   <string name="morphe_search_hidden_profiles_summary">প্ৰফাইল সন্ধানৰ জৰিয়তে সেইবোৰ প্ৰফাইলৰ পোষ্টবোৰ বিচাৰি উলিয়াব যিয়ে তেওঁলোকৰ পোষ্ট বা মন্তব্যবোৰ লুকুৱাই ৰাখে</string>
@@ -369,6 +443,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Custom Feeds-ক ইয়াৰ নিজাকৈ এটা row হিচাপে দেখুৱাওক</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Custom Feeds-ক Communities-ৰ পৰা Favorites-ৰ ওপৰত ইয়াৰ নিজাকৈ এটা row-লৈ স্থানান্তৰ কৰে</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Custom Feeds-ক নিজৰ বিভাগ হিচাপে দেখুওক</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Custom Feeds-ক Communities-ৰ পৰা Favorites-ৰ ওপৰত থকা নিজৰ এটা collapsible বিভাগলৈ স্থানান্তৰ কৰে, য\'ত আপোনাৰ প্ৰতিটো custom feed-ৰ বাবে এটা ৰো থাকিব। তালিকাখন পূৰণ কৰিবলৈ এবাৰ Custom Feeds খোলক</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">About শ্বেলফটো লুকুৱাওক</string>
   <string name="morphe_hide_discover_communities_shelf_title">\'Discover communities\' শ্বেল্ফটো লুকুৱাওক</string>
@@ -383,6 +459,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Morphe ছেটিংছ দেখুওৱক</string>
   <string name="morphe_settings_in_sidebar_summary">চাইডবাৰৰ একেবাৰে ওপৰত Morphe ছেটিংছ দেখুৱায়</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">পোষ্ট বটম শ্বিট</string>
+  <string name="morphe_post_bottom_sheet_summary">সৰু স্ক্ৰীনত, পোষ্টবোৰ ফিডৰ ওপৰত এখন শ্বিটত খোল খাই থাকে। ইয়াক বন্ধ কৰিবলৈ পোষ্টৰ ওপৰত তললৈ সোয়াইপ কৰক, অথবা ফিডত টেপ কৰক</string>
   <string name="morphe_post_side_panel_title">পোষ্ট চাইড পেনেল</string>
   <string name="morphe_post_side_panel_summary">বহল টেবলেট স্ক্ৰীনত, ফিডৰ কাষৰ এখন পেনেলত পোষ্টবোৰ খোল খাই থাকে</string>
   <string name="morphe_post_side_panel_dim_title">ফীড ড্যামিং</string>
@@ -406,6 +484,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">চৰ্চ্ছাবোৰ দেখা পোৱা ষ্টেটাছ বাৰ</string>
   <string name="morphe_see_through_status_bar_summary">হোম ফিডটো ষ্টেটাছ বাৰৰ তলত ওপৰলৈ স্ক্ৰোল কৰে আৰু তাৰ সৈতে মিলা গৈ থাকে। কেৱল ফোন লেআউটৰ বাবে</string>
+  <string name="morphe_see_through_status_bar_fade_title">ষ্টেটাছ বাৰ ফেড</string>
+  <string name="morphe_see_through_status_bar_fade_summary">ষ্টেটাছ বাৰৰ তলত ফিডৰ ওপৰৰ অংশটো ছাঁ দিয়া হয় যাতে ঘড়ী আৰু আইকনসমূহ পঢ়িব পৰা হয়। সম্পূৰ্ণৰূপে পৰিষ্কাৰ ষ্টেটাছ বাৰৰ বাবে ইয়াক বন্ধ কৰক</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">পৰিপক্ক পোষ্ট ডায়লগ আঁতৰ কৰক</string>
   <string name="morphe_remove_mature_post_dialog_summary">১৮+ পোষ্ট খোলাৰ সময়ত পৰিপক্ক বিষয়বস্তুৰ সতৰ্কবাণী স্বয়ংক্ৰীয়ভাৱে গ্ৰহণ কৰে। ইয়াৰ বাবে Reddit ছেটিংছত পৰিপক্ক বিষয়বস্তু সক্ৰিয় কৰিব লাগিব</string>
@@ -462,6 +542,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_title">কষ্টম একচেন্ট ৰং</string>
   <string name="morphe_theme_accent_color_summary">লিঙ্ক, হাইলাইট, আপভোট অৰেন্জ আৰু ভৰ্তি বুটামৰ ৰং</string>
   <string name="morphe_theme_dark_title">ডাৰ্ক থিম: মূল পটভূমি</string>
+  <string name="morphe_theme_dark_ai_hint">Dark mode পৃষ্ঠাৰ ৰং সলনি কৰক, ইয়াত pure black AMOLED বা Catppuccin অন্তৰ্ভুক্ত আছে</string>
   <string name="morphe_theme_dark_summary">ফীড, পোষ্ট আৰু মন্তব্যৰ পিছৰ অংশ</string>
   <string name="morphe_theme_dark_color_title">কষ্টম ডাৰ্ক বেকগ্ৰাউণ্ড</string>
   <string name="morphe_theme_dark_color_summary">ডাৰ্ক থিমৰ বেকগ্ৰাউণ্ড ৰং</string>
@@ -487,6 +568,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_pip_summary_on">ফুল স্ক্ৰীন ভিডিঅ’ চলি থকাৰ সময়ত এপটোৰ পৰা বাহিৰলৈ গ\'লে ই এটা সৰু খিৰিকীত খোল খাব</string>
   <string name="morphe_video_pip_summary_off">আপুনি এপটোৰ পৰা বাহিৰলৈ গ\'লে ফুল স্ক্ৰীন ভিডিঅ\'সমূহ বন্ধ হৈ যাব</string>
   <string name="morphe_video_background_playback_title">বেকগ্ৰাউণ্ড প্লেবেকে</string>
+  <string name="morphe_video_background_playback_ai_hint">স্ক্ৰীন অফ থাকোঁতে বা অন্য app-লৈ যোৱাৰ পিছতো ভিডিঅ\'ৰ শব্দ চলি থাকিবলৈ কৰক</string>
   <string name="morphe_video_background_playback_summary_on">যেতিয়া কোনো সৰু খিৰিকী নখুলিব, আপুনি এপটোৰ পৰা বাহিৰলৈ গ\'লেও চলি থকা ফুল স্ক্ৰীন ভিডিঅ\'টোৰ শব্দ থাকি যাব। নোটিফিকেচনৰ পৰা ইয়াক বন্ধ কৰক</string>
   <string name="morphe_video_background_playback_summary_off">আপুনি এপটোৰ পৰা বাহিৰলৈ গ\'লে ফুল স্ক্ৰীন ভিডিঅ\'সমূহ বন্ধ হৈ যাব</string>
   <string name="morphe_video_pip_skip_nsfw_title">NSFW ভিডিঅ\'সমূহ স্কিপ কৰক</string>
@@ -498,6 +580,9 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">পজ কৰক</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">\'আপোনাৰ বাবে ভিডিঅ\'\' শ্বেলফটো লুকুৱাওক</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">ভলিউম কী নেভিগেচন</string>
+  <string name="morphe_volume_key_navigation_summary">ফিডত, ভলিউম ডাউন বোতামটোৱে পৰৱৰ্তী প’ষ্টলৈ আৰু ভলিউম আপ বোতামটোৱে পূৰ্বৰ প’ষ্টলৈ লৈ যায়। এটা প’ষ্টৰ পেজত, এই কীসমূহে ওপৰৰ স্তৰৰ কমেণ্টবোৰৰ মাজত যাতায়াত কৰে, আৰু অডিঅ’ বা ভিডিঅ’ চলি থকাৰ সময়ত ভলিউম সলায়</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">এপ আইকন বাছনি কৰক</string>
   <string name="morphe_app_icon_default">ডিফল্ট</string>
@@ -508,7 +593,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">সংকুচিত কমেন্টবোৰ মনত ৰাখক</string>
   <string name="morphe_remember_collapsed_comments_summary">আপুনি যিবোৰ মন্তব্য সংকুচিত কৰে, সেইবোৰ পোষ্টটো পুনৰ খোলাৰ পিছতো সংকুচিত হৈ থাকে</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">ভিডিঅ\' ডাউনলোডৰ অনুমতি দিয়ক</string>
+  <string name="morphe_allow_video_downloads_summary">যিবোৰ ভিডিঅ\'ৰ বাবে Reddit-এ ডাউনলোডৰ সুবিধা নিদিয়ে, যেনে কিছুমান subreddit-ৰ ভিডিঅ\' আৰু কমেণ্টৰ ভিডিঅ\', সেইবোৰৰ বাবে Download দেখুৱাওক</string>
   <string name="morphe_download_all_dialog_message">আপুনি কেৱল চাই থকা আইটেমটো সংৰক্ষণ কৰিব নে গেলাৰীৰ প্ৰতিটো আইটেম সংৰক্ষণ কৰিব?</string>
   <string name="morphe_download_all_all">সকলো %s</string>
   <string name="morphe_download_all_done">%s টা আইটেম সংৰক্ষণ কৰা হৈছে</string>
@@ -518,7 +605,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">%2$s টা আইটেমৰ ভিতৰত %1$s টা সংৰক্ষণ কৰা হৈছে</string>
   <string name="morphe_download_all_started">%s টা আইটেম ডাউনলোড কৰা হৈছে</string>
   <string name="morphe_download_all_this_one">এইটো এটা</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">ডাউনলোড স্থান</string>
   <string name="morphe_download_location_account_anonymous">অনামিক (লগ আউট কৰা বা ইনকগনিটো)</string>
   <string name="morphe_download_location_account_current">%s (বৰ্তমান)</string>
@@ -625,4 +711,78 @@ Second \"item\" text"</string>
   <string name="morphe_share_post_content_preparing">শ্বেয়াৰ কৰিবলৈ প্ৰস্তুত কৰা হৈছে…</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">পৰিবৰ্তনসমূহ প্ৰয়োগ কৰিবলৈ ফিডটো ৰিফ্ৰেছ কৰক</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">উদাহৰণস্বৰূপে: তলৰ বাৰখন see-through কৰক, ভিডিঅ\'ৰ autoplay বন্ধ কৰক</string>
+  <string name="morphe_settings_assistant_offtopic_note">মই কেৱল %s এপ্লিকেচনটো কাস্টমাইজ আৰু মড কৰিবৰ বাবে সেটিংসবোৰহে বিচাৰি পাওঁ। \"প্ৰম’ট কৰা পোষ্টবোৰ লুকুৱাওক\" বা \"বাৰটো স্বচ্ছ কৰক\"ৰ দৰে কিবা চেষ্টা কৰক।</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">এটা editor খোলা হ\'ব: বাটনবোৰৰ ক্ৰম সলনি কৰিবলৈ drag কৰক, কোনো এটা লুকুৱাবলৈ Remove টেপ কৰক, Search, Chat, Create বা Inbox পুনৰ আনিবলৈ Add ব্যৱহাৰ কৰক, অথবা এটা community shortcut যোগ কৰক। সংৰক্ষণ কৰাৰ পিছত Reddit পুনৰ আৰম্ভ কৰক।</string>
+  <string name="morphe_finer_text_size_ai_hint">Reddit-ৰ টেক্সট আকাৰৰ স্লাইডৰটো ৮৫% ৰ পৰা ২০০% লৈ অধিক সূক্ষ্ম পদক্ষেপৰ সৈতে খোলা কৰে।</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">ডাৰ্ক মোড</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">Settings &gt; Dark mode &gt; Dark mode</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Reddit-ক লাইট আৰু ডাৰ্ক মোডৰ মাজত পৰিৱৰ্তন কৰে।</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">অটো ডাৰ্ক মোড</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">Settings &gt; Dark mode &gt; স্বয়ংক্ৰিয় Dark Mode</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">আপোনাৰ ফোনৰ ডাৰ্ক মোড অনুকৰণ কৰে অথবা সূৰ্যোদয় আৰু সূৰ্যাস্তৰ সময়ত পৰিৱৰ্তন হয়।</string>
+  <string name="morphe_reddit_builtin_themes_title">লাইট থিম আৰু ডাৰ্ক থিম</string>
+  <string name="morphe_reddit_builtin_themes_path">Settings &gt; Dark mode &gt; Light theme / Dark theme</string>
+  <string name="morphe_reddit_builtin_themes_does">Reddit-ৰ কালৰ থিম বাছনি কৰে, যেনে Night বা Midnight (AMOLED)।</string>
+  <string name="morphe_reddit_builtin_default_view_title">ডিফল্ট দৃশ্য</string>
+  <string name="morphe_reddit_builtin_default_view_path">Settings &gt; View options &gt; Default view</string>
+  <string name="morphe_reddit_builtin_default_view_does">ফিডবোৰক ডাঙৰ কাৰ্ড বা কম্পেক্ট ৰ’ৰ হিচাপে দেখুৱায়।</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">থাম্বনেইলসমূহ</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">Settings &gt; View options &gt; Thumbnails</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">পোষ্ট থাম্বনেইলৰ বাবে সদায় দেখুৱায়, কেতিয়াও নেদেখুৱায় বা কমিউনিটিটো অনুসৰণ কৰে।</string>
+  <string name="morphe_reddit_builtin_show_mature_title">পৰিপক্ক বিষয়বস্তু দেখুৱাওক</string>
+  <string name="morphe_reddit_builtin_show_mature_path">ছেটিংছ &gt; দৃশ্য বিকল্পসমূহ &gt; পৰিপক্ক বিষয়বস্তু দেখুৱাওক</string>
+  <string name="morphe_reddit_builtin_show_mature_does">পৰিপক্ক (NSFW) পোষ্টসমূহ দেখুৱায় বা লুকুৱায়। আপুনি আপোনাৰ বয়স ১৮ বছৰৰ ওপৰ বুলি নিশ্চিত কৰিব লাগিব।</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">প্ৰাপ্তবয়স্ক মাধ্যমবোৰ ব্লুৰ কৰক</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">ছেটিংচ &gt; ভিউ অপচন &gt; আপুনি ইয়াৰ ওপৰত টেপ কৰি চোৱালৈকে প্ৰাপ্তবয়স্ক মিডিয়া ব্লৰ কৰি ৰাখক</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">আপুনি টিপ নকৰা পৰ্যন্ত প্ৰাপ্তবয়স্ক ছবি আৰু ভিডিঅ’বোৰ ব্লুৰ কৰি ৰাখে।</string>
+  <string name="morphe_reddit_builtin_low_data_title">কম ডাটা মোড</string>
+  <string name="morphe_reddit_builtin_low_data_path">ছেটিংচ &gt; ডাটা ব্যৱহাৰ &gt; কম ডাটা মোড</string>
+  <string name="morphe_reddit_builtin_low_data_does">ভিডিঅ’ৰ, ছবি আৰু এনিমেশ্যনৰ বাবে কম ডাটা ব্যৱহাৰ কৰে।</string>
+  <string name="morphe_reddit_builtin_text_size_title">পাঠৰ আকাৰ বৃদ্ধি কৰক</string>
+  <string name="morphe_reddit_builtin_text_size_path">ছেটিংচ &gt; এক্সেচিবিলিটি &gt; পাঠৰ আকাৰ বৃদ্ধি কৰক</string>
+  <string name="morphe_reddit_builtin_text_size_does">Reddit-ৰ পাঠবোৰক ডাঙৰ বা সৰু কৰে।</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">অটোপ্লে ভিডিঅ\' প্ৰিভিউচ</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">ছেটিংচ &gt; এক্সেচিবিলিটি &gt; মিডিয়া আৰু এনিমেচন &gt; অটোপ্লে ভিডিঅ\' প্ৰিভিউ</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">ভিডিঅ\'সমূহ সদায়, কেৱল Wi-Fi ত অথবা কেতিয়াও নহয় তেনেকৈ স্বয়ংক্ৰিয়ভাৱে চলে।</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">অটোপ্লে এনিমেটেড ইমেজচ</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">ছেটিংচ &gt; এক্সেচিবিলিটি &gt; মিডিয়া আৰু এনিমেচন &gt; অটোপ্লে এনিমেটেড ইমেজ</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">GIF সমূহ স্বয়ংক্ৰিয়ভাৱে চলে।</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">গতি হ্ৰাস কৰক</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">ছেটিংচ &gt; এক্সেচিবিলিটি &gt; মিডিয়া আৰু এনিমেচন &gt; গতি হ্ৰাস কৰক</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">অপ্রয়োজনীয় এনিমেচন আৰু স্ক্ৰীন ট্ৰানজিশনসমূহ হ্ৰাস কৰে।</string>
+  <string name="morphe_reddit_builtin_language_title">ভাষা আৰু অনুবাদ</string>
+  <string name="morphe_reddit_builtin_language_path">ছেটিংছ &gt; ভাষা ছেটিংছ &gt; ভাষা আৰু অনুবাদ</string>
+  <string name="morphe_reddit_builtin_language_does">এপৰ ভাষা, আপুনি পঢ়া ভাষা আৰু অনুবাদসমূহ নিৰ্ধাৰণ কৰে।</string>
+  <string name="morphe_reddit_builtin_open_links_title">লিংকসমূহ খোলক</string>
+  <string name="morphe_reddit_builtin_open_links_path">ছেটিংছ &gt; এডভান্সড &gt; লিংকসমূহ খোলক</string>
+  <string name="morphe_reddit_builtin_open_links_does">ৱেব লিংকসমূহ Reddit ৰ ভিতৰত বা আপোনাৰ ডিফল্ট ব্ৰাউজাৰত খোলক।</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">ডিফল্ট কমেন্ট ছৰ্ট</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">ছেটিংছ &gt; এডভান্সড &gt; ডিফল্ট কমেন্ট ছৰ্ট</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">ডিফল্টভাৱে কমেন্টসমূহ Best, Top, New, Old আৰু অন্যান্যৰ দ্বাৰা সৰ্ট কৰে।</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">কমেন্ট জাম্প বুটাম</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">ছেটিংচ &gt; এডভান্সড &gt; কমেণ্ট জাম্প বুটൺ</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">পৰৱৰ্তী শীৰ্ষ-স্তৰৰ কমেন্টলৈ যোৱা বুটামটো দেখুৱায়।</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">কমেন্ট কিৱৰ্ড হাইলাইটছ</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">ছেটিংচ &gt; এডভান্সড &gt; কমেণ্ট কিওয়ার্ড হাইলাইট</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">কমেন্টৰ সেইবোৰ কিৱৰ্ড হাইলাইট কৰে যিবোৰত আপুনি ক্লিক কৰি চাৰ্চ কৰিব পাৰে।</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">সংৰক্ষিত ছবিৰ এট্ৰিবিউচন</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">ছেটিংচ &gt; এডভান্সড &gt; সংৰক্ষিত ছবিৰ attribution</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">আপুনি সংৰক্ষণ কৰা বা শ্বেয়াৰ কৰা ছবিবোৰত Reddit এট্ৰিবিউচন যোগ কৰে।</string>
+  <string name="morphe_reddit_builtin_notifications_title">নটিফিকেচনসমূহ</string>
+  <string name="morphe_reddit_builtin_notifications_path">ছেটিংচ &gt; একাউণ্ট ছেটিংচ &gt; জাননীসমূহ পৰিচালনা কৰক</string>
+  <string name="morphe_reddit_builtin_notifications_does">কোন বাৰ্তাবোৰ আৰু কাৰ্যকলাপৰ বাবে আপুনি পুছ বা ইনবক্স নটিফিকেচন পাব সেইটো নিৰ্বাচন কৰক।</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">চ্যাট অনুমতিসমূহ</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">ছেটিংছ &gt; একাউণ্ট ছেটিংছ &gt; চেট অনুমতিসমূহ</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">কোনই আপোনাক চ্যাট আৰু চ্যাট অনুৰোধ পঠাব পাৰে তাৰ নিয়ন্ত্ৰণ কৰক।</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">মিউট কৰা সম্প্ৰদায়সমূহ</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">ছেটিংছ &gt; একাউণ্ট ছেটিংছ &gt; মিউট কৰা কমিউনিটিসমূহ পৰিচালনা কৰক</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">আপুনি মিউট কৰা সম্প্ৰদায়সমূহৰ তালিকা দেখুৱায় যাতে সেইবোৰ আপোনাৰ ফিডত নাথাকে।</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">ব্লক কৰা একাউণ্টসমূহ</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">ছেটিংছ &gt; একাউণ্ট ছেটিংছ &gt; ব্লক কৰা একাউণ্টসমূহ মেনেজ কৰক</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">আপুনি ব্লক কৰা একাউণ্টসমূহৰ তালিকা দেখুৱায় আৰু আনব্লক কৰে।</string>
+  <string name="morphe_reddit_builtin_account_title">একাউণ্ট ছেটিংছ</string>
+  <string name="morphe_reddit_builtin_account_path">ছেটিংছ &gt; একাউণ্ট ছেটিংছ</string>
+  <string name="morphe_reddit_builtin_account_does">ইমেইল, পাছৱৰ্ড, সংযোগ কৰা একাউণ্ট আৰু স্থান।</string>
 </resources>

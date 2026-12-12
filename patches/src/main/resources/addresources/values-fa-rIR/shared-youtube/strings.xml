@@ -17,10 +17,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">انیمیشن راه‌اندازی</string>
+  <string name="morphe_splash_screen_style_ai_hint">لوگوی متحرکی که هنگام باز شدن برنامه در زمان اجرا نمایش داده می‌شود</string>
   <string name="morphe_splash_screen_style_entry_1">غیرفعال</string>
   <string name="morphe_splash_screen_style_entry_2">رنگی</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe رنگی</string>
@@ -30,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">برای پایان راه‌اندازی، مجدداً راه‌اندازی کنید</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">نام برنامه</string>
+  <string name="morphe_custom_branding_name_ai_hint">نامی که زیر آیکون برنامه در لانچر نمایش داده می‌شود</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">پس‌زمینهٔ طرح تاریک</string>
   <string name="morphe_theme_color_dark_entry_2">سیاه خالص</string>
@@ -55,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">پیش‌فرض</string>
   <string name="morphe_download_mode_entry_in_app">دانلود درون‌برنامه‌ای</string>
   <string name="morphe_download_mode_entry_external">دانلودگر خارجی</string>
+  <string name="morphe_download_mode_entry_export">خروجی به اسناد</string>
+  <string name="morphe_export_video_download_quality">کیفیت</string>
+  <string name="morphe_export_video_download_format">فرمت</string>
+  <string name="morphe_export_video_download_audio_language">زبان صوتی</string>
+  <string name="morphe_export_video_download_audio_only">فقط صوتی</string>
+  <string name="morphe_export_video_download_button">دانلود</string>
   <string name="morphe_external_downloader_name_title">نام بستهٔ دانلودکننده</string>
   <string name="morphe_external_downloader_name_summary">نام بستهٔ برنامهٔ دانلودکنندهٔ خارجی نصب‌شدهٔ شما</string>
   <string name="morphe_external_downloader_other_item_hint">نام بسته را وارد کنید</string>
@@ -95,6 +107,7 @@ Second \"item\" text"</string>
 
 برای تغییر نماد در همه‌جا، دوباره پچ کنید و گزینهٔ پچ «نماد برنامه» را تغییر دهید"</string>
   <string name="morphe_custom_branding_notification_icon_title">آیکون اعلان</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">آیکون کوچک در نوار وضعیت و اعلان‌ها</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">همسان با آیکون برنامه</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -106,6 +119,7 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"با درخواست یک جریان ویدئویی سازگار، مشکلات پخش را برای بیشتر کاربران برطرف می‌کند
 
 اگر کاربر YouTube Premium هستید، ممکن است به این تنظیم نیاز نداشته باشید"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">رفع مشکل ویدیوهایی که پخش نمی‌شوند، مدام در حال بارگذاری یا بافر شدن هستند، یا خطای پخش یا \"محتوا در دسترس نیست\" را نشان می‌دهند</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">نتوانست هیچ جریان کلاینتی دریافت کند</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">کلاینت پیش‌فرض کار نمی‌کند</string>
@@ -172,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\"Android VR\" به یک ورود جداگانه نیاز دارد. برای ادامه اینجا را لمس کنید</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">در حال حاضر به \"Android VR\" وارد شده‌اید</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">برای استفاده از این قابلیت، \"کلاینت پیش‌فرض\" را به \"Android VR\" تغییر دهید</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">برای استفاده از این قابلیت، «کلاینت پیش‌فرض» را به \'Android VR\' تغییر دهید</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"توسط MicroG-RE کنترل می‌شود
+
+برای استفاده از جریان ورود قدیمی، «ورود به برنامه‌های گوگل» را غیرفعال کنید"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">ورود به \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"ورود به 'Android VR' می‌تواند مشکلات پخش را برای برخی کاربران برطرف کند
 
@@ -233,6 +251,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_notification_media_seekbar_title">غیرفعال‌کردن نوار جست‌وجو</string>
   <string name="morphe_disable_notification_media_seekbar_summary">از کشیدن نوار جست‌وجو در صفحهٔ قفل و پنل اعلان جلوگیری می‌کند</string>
   <string name="morphe_seek_notification_media_prev_next_title">جستجو با دکمه‌های قبلی و بعدی</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">تنظیم دکمه‌های اعلان و صفحه قفل برای جلو و عقب رفتن به جای تغییر آهنگ‌ها</string>
   <string name="morphe_seek_notification_media_prev_next_summary">تغییر کنترل‌های اعلان رسانه، صفحه قفل و هدفون برای جستجو به جای تغییر ویدیوها</string>
   <string name="morphe_seek_notification_media_rewind_length_title">طول بازگشت</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">ثانیه‌ها برای بازگشت با دکمه قبلی</string>
@@ -255,6 +274,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_force_original_audio_summary">همیشه ترک صوتی اصلی ویدئو را به‌جای نسخهٔ دوبله‌شده پخش می‌کند</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">رد کردن سکوت</string>
+  <string name="morphe_skip_silence_ai_hint">رد کردن بخش‌های ساکت بدون صدا</string>
   <string name="morphe_skip_silence_summary">به‌طور خودکار مکث‌های بی‌صدا در صدای ویدیو را رد می‌کند</string>
   <string name="morphe_skip_silence_minimum_pause_title">حداقل طول مکث</string>
   <string name="morphe_skip_silence_minimum_pause_summary">فقط مکث‌هایی که حداقل این مدت طول بکشند کوتاه‌تر می‌شوند. با شروع ویدیوی بعدی اعمال می‌شود</string>
@@ -274,7 +294,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"تا زمانی که کد اصلاح شود، ویدیوها بدون افکت نمایش داده می‌شوند. این خطا را به هوش مصنوعی که کد را نوشته است بدهید:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"کد در داخل یک تابع یا کامنت به پایان رسیده است، بنابراین احتمالاً هنگام کپی یا چسباندن قطع شده است. متن چسبانده شده می‌تواند در %d کاراکتر قطع شود.
+  <string name="morphe_video_effects_custom_cut_off_message">"کد در داخل یک تابع یا کامنت به پایان می‌رسد، بنابراین احتمالاً هنگام کپی یا چسباندن قطع شده است. متن چسبانده شده می‌تواند در %s کاراکتر قطع شود.
 
 از هوش مصنوعی بخواهید کد کوتاه‌تری ارائه دهد یا کد را در بخش‌های مختلف بچسبانید."</string>
   <string name="morphe_video_effects_custom_copy_error">کپی خطا</string>
@@ -312,6 +332,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_replace_links_with_shortener_summary">ویدئوها را مجبور می‌کند از قالب URL کوتاه‌شدهٔ \'youtu.be\' استفاده کنند</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">به‌خاطر سپردن کیفیت ویدئو</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">حفظ رزولوشنی که انتخاب کرده‌اید به جای تغییر آن توسط برنامه</string>
   <string name="morphe_remember_video_quality_last_selected_summary">انتخاب دستی کیفیت شما را برای همهٔ ویدئوهای آینده اعمال می‌کند</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">اعلان‌های تغییر کیفیت</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">وقتی کیفیت پیش‌فرض جدیدی ذخیره شود، اعلانی نمایش می‌دهد</string>
@@ -366,6 +387,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">فعال کنید</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">جعل نسخهٔ برنامه</string>
+  <string name="morphe_spoof_app_version_ai_hint">بازگرداندن ظاهر و چیدمان قدیمی‌تر برنامه</string>
   <string name="morphe_spoof_app_version_summary">سرور را فریب می‌دهد تا تصور کند از نسخهٔ قدیمی‌تری از برنامه استفاده می‌کنید و قابلیت‌های قدیمی رابط کاربری را بازیابی می‌کند</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"نسخهٔ برنامه به نسخه‌ای قدیمی‌تر جعل می‌شود.
 
@@ -452,8 +474,6 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_navigation_screen_title">پیمایش</string>
   <string name="morphe_privacy_screen_title">حریم خصوصی &amp; لینک‌ها</string>
   <string name="morphe_morphe_settings_screen_title">تنظیمات &amp; پشتیبان‌گیری</string>
-  <string name="morphe_settings_search_bar_title">نمایش نوار جستجو در تنظیمات</string>
-  <string name="morphe_settings_search_bar_summary">صفحه تنظیمات به جای نام تنظیمات و دکمه جستجو، یک نوار جستجو به همراه دکمه‌های زبان و درباره نمایش می‌دهد</string>
   <string name="morphe_video_quality_category_title">کیفیت</string>
   <string name="morphe_video_audio_category_title">صدا</string>
   <string name="morphe_video_picture_category_title">تصویر</string>
@@ -476,6 +496,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_change_start_page_entry_search">جست‌وجو</string>
   <string name="morphe_change_start_page_entry_subscriptions">عضویت‌ها</string>
   <string name="morphe_change_start_page_title">صفحهٔ شروع</string>
+  <string name="morphe_change_start_page_ai_hint">برنامه در کدام زبانه یا صفحه باز شود، مانند اشتراک‌ها، Explore یا کتابخانه</string>
   <string name="morphe_action_buttons_screen_title">دکمه‌های عملیات</string>
   <string name="morphe_flyout_menu_screen_title">منوی بازشو</string>
   <string name="morphe_miniplayer_screen_title">مینی‌پخش‌کننده</string>
@@ -488,6 +509,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_download_force_4k_title">اجبار به در دسترس بودن دانلود 4K</string>
   <string name="morphe_glass_opacity_title">شفافیت شیشه‌ای</string>
   <string name="morphe_header_logo_title">لوگوی سربرگ</string>
+  <string name="morphe_header_logo_ai_hint">لوگو در گوشه بالای سمت چپ صفحه اصلی</string>
   <string name="morphe_hide_action_bar_title">پنهان‌کردن نوار عملیات</string>
   <string name="morphe_hide_cast_button_title">پنهان‌کردن دکمهٔ ارسال</string>
   <string name="morphe_hide_comments_button_title">پنهان‌کردن دکمهٔ دیدگاه‌ها</string>
@@ -534,4 +556,25 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_videos">ویدئوها</string>
   <string name="morphe_vote_downvote">رأی منفی</string>
   <string name="morphe_vote_upvote">رأی مثبت</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">فعال کردن Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_account_title">حساب Discord</string>
+  <string name="morphe_discord_rpc_account_login_failed">خطا در ورود به Discord: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">خطا در ورود به Discord، هیچ مرورگر وب نصب نشده است</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">نیازی نیست، اپلیکیشن Discord در این دستگاه فعالیت شما را نمایش می‌دهد. برای ورود به هر حال ضربه بزنید</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">وارد شده به عنوان %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">وارد نشده‌اید. برای ورود ضربه بزنید</string>
+  <string name="morphe_discord_rpc_account_log_out">خروج</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">خارج شدید</string>
+  <string name="morphe_discord_rpc_activity_name_title">نام فعالیت</string>
+  <string name="morphe_discord_rpc_button_label_title">برچسب دکمه</string>
+  <string name="morphe_discord_rpc_details_template_title">خط اول</string>
+  <string name="morphe_discord_rpc_display_category_title">نمایش</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">پنهان کردن هنگام توقف</string>
+  <string name="morphe_discord_rpc_show_buttons_title">نمایش دکمه</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">نمایش برچسب‌های زمانی</string>
+  <string name="morphe_discord_rpc_state_template_title">خط دوم</string>
+  <string name="morphe_discord_rpc_templates_category_title">متن</string>
 </resources>

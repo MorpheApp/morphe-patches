@@ -8,9 +8,6 @@
 package app.morphe.extension.music.patches.lyrics.ui;
 
 import static app.morphe.extension.shared.StringRef.str;
-import app.morphe.extension.music.patches.lyrics.LyricsAvailability;
-import app.morphe.extension.shared.StringRef;
-
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -51,20 +48,20 @@ import app.morphe.extension.music.patches.lyrics.derive.StoryAiResult;
 import app.morphe.extension.music.patches.lyrics.derive.WeightedWord;
 import app.morphe.extension.music.patches.lyrics.derive.WordCloudBuilder;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
-import app.morphe.extension.music.patches.lyrics.romanizers.ScriptDetector;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.Utils;
 
 /**
- * Renders 1–5 selected lyric lines onto an off-screen PNG card styled with the track's
+ * Renders 1-5 selected lyric lines onto an off-screen PNG card styled with the track's
  * {@link DynamicBackgroundView} blurred artwork mesh or curated solid palette and {@link TrackInfo}
  * metadata.
  */
-final class LyricsShareCardRenderer {
+public final class LyricsShareCardRenderer {
 
     static final int DEFAULT_CARD_SIZE_PX = 1440;
-    /** Slot 0 is the live album colour, -1 is a custom colour, the rest are fixed presets. */
+    /** Slot 0 is the live album color, -1 is a custom color, the rest are fixed presets. */
     static final int[] SOLID_PRESET_COLORS = {
             0xFF282038, 0xFF3E1C26, 0xFF17353B, 0xFF1D3326, 0xFF161618, 0xFFF3F3F5
     };
@@ -75,7 +72,7 @@ final class LyricsShareCardRenderer {
                 ? SOLID_PRESET_COLORS[index] : CardPalette.DEFAULT.backgroundColor();
     }
 
-    /** Text colour presets: 0=default white, 1=auto, -1=custom, so presets start at 2. */
+    /** Text color presets: 0=default white, 1=auto, -1=custom, so presets start at 2. */
     static final int[] TEXT_COLOR_PRESET_COLORS = {
             0xFFFFFFFF, 0xFFFFD54F, 0xFFFF8A80, 0xFF69F0AE,
             0xFF4FC3F7, 0xFFB388FF, 0xFFE8E8EE, 0xFF141416
@@ -98,25 +95,35 @@ final class LyricsShareCardRenderer {
     private static final float LOGO_ROW_HEIGHT = 24f;
     /** Uniform gap between every adjacent visible footer row. */
     private static final float FOOTER_ROW_GAP = 6f;
-    private static final DateTimeFormatter WEEKDAY_FORMAT =
-            DateTimeFormatter.ofPattern("EEE", Locale.ENGLISH);
-    private static final DateTimeFormatter WEEKDAY_FULL_FORMAT =
-            DateTimeFormatter.ofPattern("EEEE", Locale.ENGLISH);
-    private static final DateTimeFormatter DATE_FORMAT =
-            DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.ENGLISH);
 
     private LyricsShareCardRenderer() {
     }
 
     /** Injectable so named-period labels can be tested without Android resources. */
     interface StringResolver {
-        String resolve(String key);
+        String resolve(String key, Locale locale);
     }
 
-    private static volatile StringResolver stringResolver = StringRef::str;
+    private static volatile StringResolver stringResolver = ResourceUtils::getStringByLocale;
 
     static void setStringResolverForTests(@Nullable StringResolver resolver) {
-        stringResolver = resolver == null ? StringRef::str : resolver;
+        stringResolver = resolver == null ? ResourceUtils::getStringByLocale : resolver;
+    }
+
+    /**
+     * Locale the share card footer is drawn in. An explicit translation target wins; only when the
+     * target is left on Automatic (DEFAULT) does it follow the Morphe app language. This keeps
+     * weekday/date/time and the literary time-of-day label consistent with the translated lyrics.
+     */
+    static Locale shareCardLocale() {
+        final String target = Settings.LYRICS_TRANSLATION_LANGUAGE.get();
+        if (!"DEFAULT".equalsIgnoreCase(target) && !"NONE".equalsIgnoreCase(target)) {
+            final Locale explicit = Locale.forLanguageTag(target);
+            if (!explicit.getLanguage().isEmpty()) {
+                return explicit;
+            }
+        }
+        return BaseSettings.MORPHE_LANGUAGE.get().getLocale();
     }
 
 
@@ -161,14 +168,15 @@ final class LyricsShareCardRenderer {
         );
     }
 
-    enum BackgroundMode {
+    public enum BackgroundMode {
         BLUR_MESH,
         ALBUM_COVER,
         SOLID_COLOR,
-        CUSTOM_IMAGE
+        CUSTOM_IMAGE,
+        ANIMATED_ARTWORK
     }
 
-    /** Overall visual layout of the share card. Currently all modes render identically (placeholders). */
+    /** Overall visual layout of the share card. Currently, all modes render identically (placeholders). */
     enum CardMode {
         LYRICS,
         WORD_CLOUD,
@@ -180,10 +188,6 @@ final class LyricsShareCardRenderer {
             BackgroundMode backgroundMode,
             int swatchColor
     ) {
-        CardSwatch(CardPalette palette, boolean useBlurredMesh, int swatchColor) {
-            this(palette, useBlurredMesh ? BackgroundMode.BLUR_MESH : BackgroundMode.SOLID_COLOR, swatchColor);
-        }
-
         boolean useBlurredMesh() {
             return backgroundMode == BackgroundMode.BLUR_MESH;
         }
@@ -198,18 +202,22 @@ final class LyricsShareCardRenderer {
             @Nullable String bgAfterText,
             boolean isRightAligned,
             boolean isRtl,
-            boolean isCentered
+            boolean isCentered,
+            int duetColor
     ) {
         ShareLineEntry(String originalText, @Nullable String romanizationText,
                        @Nullable String translationText, @Nullable String bgBeforeText,
                        @Nullable String bgAfterText, boolean isRightAligned, boolean isRtl) {
             this(originalText, romanizationText, translationText, bgBeforeText, bgAfterText,
-                    isRightAligned, isRtl, false);
+                    isRightAligned, isRtl, false, 0);
         }
 
-        static ShareLineEntry plain(String text) {
-            return new ShareLineEntry(text, null, null, null, null, false,
-                    ScriptDetector.isLineRtl(text), false);
+        ShareLineEntry(String originalText, @Nullable String romanizationText,
+                       @Nullable String translationText, @Nullable String bgBeforeText,
+                       @Nullable String bgAfterText, boolean isRightAligned, boolean isRtl,
+                       boolean isCentered) {
+            this(originalText, romanizationText, translationText, bgBeforeText, bgAfterText,
+                    isRightAligned, isRtl, isCentered, 0);
         }
 
         boolean hasBgVocals() {
@@ -261,7 +269,7 @@ final class LyricsShareCardRenderer {
         return luminance > 0.56;
     }
 
-    /** Recolours only the sampled ink; the white title/lyrics colour stays as the design defines. */
+    /** Recolors only the sampled ink; the white title/lyrics color stays as the design defines. */
     static CardPalette withTextColor(CardPalette src, @Nullable Integer argb) {
         if (argb == null) {
             return src;
@@ -338,38 +346,21 @@ final class LyricsShareCardRenderer {
             int selectedLineCount, int extraLayerCount,
             boolean showBranding, boolean showWeekday, boolean showDate, boolean showKeywords) {
         return computeLayout(selectedLineCount, extraLayerCount,
-                showBranding, showWeekday, showDate, false, showKeywords ? 1 : 0, false);
+                showBranding, showWeekday, showDate, showKeywords ? 1 : 0);
     }
 
     static CardLayout computeLayout(
             int selectedLineCount, int extraLayerCount,
             boolean showBranding, boolean showWeekday, boolean showDate,
-            boolean showKeywords, boolean showWordCloud) {
-        return computeLayout(selectedLineCount, extraLayerCount,
-                showBranding, showWeekday, showDate, false, showKeywords ? 1 : 0, showWordCloud);
-    }
-
-    static CardLayout computeLayout(
-            int selectedLineCount, int extraLayerCount,
-            boolean showBranding, boolean showWeekday, boolean showDate, boolean showTimeOfDay,
-            boolean showKeywords, boolean showWordCloud) {
-        return computeLayout(selectedLineCount, extraLayerCount,
-                showBranding, showWeekday, showDate, showTimeOfDay,
-                showKeywords ? 1 : 0, showWordCloud);
-    }
-
-    static CardLayout computeLayout(
-            int selectedLineCount, int extraLayerCount,
-            boolean showBranding, boolean showWeekday, boolean showDate, boolean showTimeOfDay,
-            int keywordLines, boolean showWordCloud) {
+            int keywordLines) {
         return computeLayout(selectedLineCount, extraLayerCount, showBranding, showWeekday,
-                showDate, showTimeOfDay, keywordLines, showWordCloud, 0);
+                showDate, false, keywordLines, 0);
     }
 
     static CardLayout computeLayout(
             int selectedLineCount, int extraLayerCount,
             boolean showBranding, boolean showWeekday, boolean showDate, boolean showTimeOfDay,
-            int keywordLines, boolean showWordCloud, int sourceLines) {
+            int keywordLines, int sourceLines) {
         boolean hasDateLine = showWeekday || showDate || showTimeOfDay;
         FooterRows rows = footerRows(showBranding, hasDateLine, keywordLines, sourceLines);
         float baseExtra = selectedLineCount >= 5 ? 54f : (selectedLineCount == 4 ? 26f : 0f);
@@ -387,7 +378,7 @@ final class LyricsShareCardRenderer {
                 lyricsWidth, lyricsTop, lyricsHeight, footerTop);
     }
 
-    /** Builds the visible footer rows with exactly one gap between neighbours. */
+    /** Builds the visible footer rows with exactly one gap between neighbors. */
     static FooterRows footerRows(boolean showBranding, boolean hasDateLine,
                                  int keywordLines, int sourceLines) {
         float keywordHeight = Math.max(0, keywordLines) * KEYWORD_BAND_HEIGHT;
@@ -414,23 +405,19 @@ final class LyricsShareCardRenderer {
      */
     static TextFit fitLyricsImageText(
             float maxHeightPx,
-            float textScale,
             DoubleUnaryOperator measureHeightPx) {
-        return fitLyricsImageText(maxHeightPx, textScale, 13f, measureHeightPx);
+        return fitLyricsImageText(maxHeightPx, 13f, measureHeightPx);
     }
 
     static TextFit fitLyricsImageText(
             float maxHeightPx,
-            float textScale,
             float minLogicalSp,
             DoubleUnaryOperator measureHeightPx) {
         if (maxHeightPx <= 0f) {
             return new TextFit(minLogicalSp, 1f);
         }
-        float scale = Math.max(0.5f, Math.min(2f, textScale));
-        float minSize = minLogicalSp * scale;
-        float maxSize = 21.5f * scale;
-        float low = minSize;
+        float maxSize = 21.5f;
+        float low = minLogicalSp;
         float high = maxSize;
         for (int iter = 0; iter < 16; iter++) {
             float mid = (low + high) * 0.5f;
@@ -440,12 +427,12 @@ final class LyricsShareCardRenderer {
                 high = mid;
             }
         }
-        if (low > minSize + 0.01f) {
+        if (low > minLogicalSp + 0.01f) {
             return new TextFit(low, 1f);
         }
-        float minHeight = (float) measureHeightPx.applyAsDouble(minSize);
+        float minHeight = (float) measureHeightPx.applyAsDouble(minLogicalSp);
         float drawScale = minHeight <= maxHeightPx ? 1f : Math.min(1f, maxHeightPx / minHeight);
-        return new TextFit(minSize, drawScale);
+        return new TextFit(minLogicalSp, drawScale);
     }
 
     /** Extracts the live palette from an artwork bitmap for the auto swatch. */
@@ -627,7 +614,7 @@ final class LyricsShareCardRenderer {
                 : sourceLineCount(sourceLine, sourcePaint, logicalWidth, logicalWidth);
         CardLayout layout = computeLayout(entries.size(), extraLayers,
                 options.showBranding(), options.showWeekday(), options.showDate(),
-                options.showTimeOfDay(), keywordLines, wordCloudMode || story != null, sourceLines);
+                options.showTimeOfDay(), keywordLines, sourceLines);
         int cardHeightPx = Math.round(layout.cardHeight() * scale);
 
         Bitmap out = Bitmap.createBitmap(safeWidthPx, cardHeightPx, Bitmap.Config.ARGB_8888);
@@ -753,9 +740,6 @@ final class LyricsShareCardRenderer {
                     fallbackArtist,
                     "");
         }
-        String album = trackInfo != null && trackInfo.album() != null
-                ? trackInfo.album().trim()
-                : "";
 
         float headerX = (layout.padding() + (hasArtwork ? (layout.artworkSize() + 12f) : 0f)) * scale;
         float headerMaxW = Math.max(40f, (layout.cardWidth() - layout.padding()) * scale - headerX);
@@ -803,7 +787,7 @@ final class LyricsShareCardRenderer {
         lyricsPaint.setColor(palette.textColor());
 
         final CardPalette finalPalette = palette;
-        TextFit fit = fitLyricsImageText(lyricsHeightPx, 1.0f, minSp, candidateSp ->
+        TextFit fit = fitLyricsImageText(lyricsHeightPx, minSp, candidateSp ->
                 measureRichEntriesHeight(
                         entries, entryRightAligned, options, finalPalette,
                         lyricsPaint, (float) candidateSp, scale, layoutWidthPx, hasMultiLayer));
@@ -840,9 +824,8 @@ final class LyricsShareCardRenderer {
         canvas.restoreToCount(lyricsSave);
         }
 
-        FooterRows rows = footerRows(options.showBranding(),
-                options.showWeekday() || options.showDate() || options.showTimeOfDay(),
-                keywordLines, sourceLines);
+        final boolean hasDateLine = options.showWeekday() || options.showDate() || options.showTimeOfDay();
+        FooterRows rows = footerRows(options.showBranding(), hasDateLine, keywordLines, sourceLines);
         float footerTopPx = layout.footerTop() * scale;
         if (keywordLines > 0) {
             keywordPaint.setColor(palette.secondaryTextColor());
@@ -864,26 +847,23 @@ final class LyricsShareCardRenderer {
             sourceDrawPaint.setColor(palette.secondaryTextColor());
             sourceDrawPaint.setTextSize(11.5f * scale);
             StaticLayout[] sourceLayouts = buildSourceLayouts(sourceLine, sourceDrawPaint,
-                    lyricsWidthPx, lyricsWidthPx, 1f * scale);
+                    lyricsWidthPx, lyricsWidthPx, scale);
             float sourceTopPx = footerTopPx + rows.sourceTop() * scale;
             for (StaticLayout sourceLayout : sourceLayouts) {
                 int sourceSave = canvas.save();
                 canvas.translate(padPx, sourceTopPx);
                 sourceLayout.draw(canvas);
                 canvas.restoreToCount(sourceSave);
-                sourceTopPx += sourceLayout.getHeight() + 1f * scale;
+                sourceTopPx += sourceLayout.getHeight() + scale;
             }
         }
 
-        boolean footerVisible = options.showBranding()
-                || options.showWeekday() || options.showDate() || options.showTimeOfDay();
-        if (footerVisible) {
+        if (options.showBranding() || hasDateLine) {
             float footerRightX = padPx + lyricsWidthPx;
-            boolean hasDateLine = options.showWeekday() || options.showDate() || options.showTimeOfDay();
             float brandTopPx = footerTopPx + rows.logoTop() * scale;
             float dateTopPx = footerTopPx + rows.dateTop() * scale;
 
-            Locale shareLocale = Locale.forLanguageTag(LyricsAvailability.translationLanguage());
+            Locale shareLocale = shareCardLocale();
             String dateSuffix = buildFooterDateSuffix(LocalDate.now(), LocalTime.now(),
                     options.showWeekday(), options.showDate(), options.showTimeOfDay(),
                     options.timeMode(), shareLocale);
@@ -1001,34 +981,49 @@ final class LyricsShareCardRenderer {
         paint.setLetterSpacing(LyricsViewSupport.lineLetterSpacing(sampleOrig, fontSizeLogicalSp));
 
         int transColor = withAlpha(palette.secondaryTextColor(), 0xD8);
+        boolean lightSolidCard = options.backgroundMode() == BackgroundMode.SOLID_COLOR
+                && isLightColor(palette.backgroundColor());
         for (int i = 0; i < entries.size(); i++) {
             ShareLineEntry e = entries.get(i);
             SpannableStringBuilder sb = new SpannableStringBuilder();
+            boolean useDuetColor = e.duetColor() != 0 && options.textColor() == null;
+            int rawDuet = e.duetColor();
+            if (useDuetColor && lightSolidCard && isLightColor(rawDuet)) {
+                rawDuet = darkenColor(rawDuet, 0.42f);
+            }
+            int entryMainColor = useDuetColor ? rawDuet : palette.textColor();
+            int entrySecondaryColor = useDuetColor ? withAlpha(entryMainColor, 0xCC) : palette.secondaryTextColor();
+            int entryTransColor = useDuetColor ? withAlpha(entryMainColor, 0xD8) : transColor;
 
             if (options.includeBgVocals() && e.bgBeforeText() != null && !e.bgBeforeText().trim().isEmpty()) {
-                appendStyledSubLine(sb, e.bgBeforeText().trim(), 0.80f, palette.secondaryTextColor(), false);
+                appendStyledSubLine(sb, e.bgBeforeText().trim(), 0.80f, entrySecondaryColor);
             }
             if (!e.originalText().isEmpty()) {
-                if (sb.length() > 0) sb.append('\n');
+                if (Utils.isNotEmpty(sb)) sb.append('\n');
+                int mainStart = sb.length();
                 sb.append(e.originalText());
+                if (useDuetColor) {
+                    sb.setSpan(new ForegroundColorSpan(entryMainColor), mainStart, sb.length(),
+                            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                }
             }
             if (options.includeBgVocals() && e.bgAfterText() != null && !e.bgAfterText().trim().isEmpty()) {
-                appendStyledSubLine(sb, e.bgAfterText().trim(), 0.80f, palette.secondaryTextColor(), false);
+                appendStyledSubLine(sb, e.bgAfterText().trim(), 0.80f, entrySecondaryColor);
             }
 
-            String roma = (options.includeRomaji() && e.hasRomanization()) ? e.romanizationText().trim() : null;
-            String trans = (options.includeTranslation() && e.hasTranslation()) ? e.translationText().trim() : null;
+            String roma = options.includeRomaji() ? trimmedOrNull(e.romanizationText()) : null;
+            String trans = options.includeTranslation() ? trimmedOrNull(e.translationText()) : null;
             if (options.swapTransRoma()) {
-                if (trans != null) appendStyledSubLine(sb, trans, 0.75f, transColor, false);
+                if (trans != null) appendStyledSubLine(sb, trans, 0.75f, entryTransColor);
                 if (roma != null)
-                    appendStyledSubLine(sb, roma, 0.73f, palette.secondaryTextColor(), false);
+                    appendStyledSubLine(sb, roma, 0.73f, entrySecondaryColor);
             } else {
                 if (roma != null)
-                    appendStyledSubLine(sb, roma, 0.73f, palette.secondaryTextColor(), false);
-                if (trans != null) appendStyledSubLine(sb, trans, 0.75f, transColor, false);
+                    appendStyledSubLine(sb, roma, 0.73f, entrySecondaryColor);
+                if (trans != null) appendStyledSubLine(sb, trans, 0.75f, entryTransColor);
             }
 
-            if (sb.length() == 0) {
+            if (Utils.isEmpty(sb)) {
                 sb.append(' ');
             }
 
@@ -1057,9 +1052,21 @@ final class LyricsShareCardRenderer {
         return entry.isRtl() ? Layout.Alignment.ALIGN_OPPOSITE : Layout.Alignment.ALIGN_NORMAL;
     }
 
+    /**
+     * @return The trimmed text, or null if it is null or blank.
+     */
+    @Nullable
+    private static String trimmedOrNull(@Nullable String text) {
+        if (text == null) {
+            return null;
+        }
+        String trimmed = text.trim();
+        return trimmed.isEmpty() ? null : trimmed;
+    }
+
     private static void appendStyledSubLine(
-            SpannableStringBuilder sb, String text, float relSize, int color, boolean bold) {
-        if (sb.length() > 0) {
+            SpannableStringBuilder sb, String text, float relSize, int color) {
+        if (Utils.isNotEmpty(sb)) {
             sb.append('\n');
         }
         int start = sb.length();
@@ -1067,9 +1074,7 @@ final class LyricsShareCardRenderer {
         int end = sb.length();
         sb.setSpan(new RelativeSizeSpan(relSize), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         sb.setSpan(new ForegroundColorSpan(color), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        if (!bold) {
-            sb.setSpan(new StyleSpan(Typeface.NORMAL), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        }
+        sb.setSpan(new StyleSpan(Typeface.NORMAL), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
     }
 
     static void drawReadabilityScrim(
@@ -1138,11 +1143,11 @@ final class LyricsShareCardRenderer {
             out.append(datePart);
         }
         if (!weekdayFirst && !weekday.isEmpty()) {
-            if (out.length() > 0) out.append(' ');
+            if (Utils.isNotEmpty(out)) out.append(' ');
             out.append(weekday);
         }
         if (!timePart.isEmpty()) {
-            if (out.length() > 0) out.append(" · ");
+            if (Utils.isNotEmpty(out)) out.append(" · ");
             out.append(timePart);
         }
         return out.toString();
@@ -1188,7 +1193,7 @@ final class LyricsShareCardRenderer {
         if (!supportsLiteraryTime(locale)) {
             return DateTimeFormatter.ofPattern("a", locale).format(time);
         }
-        return stringResolver.resolve(literaryTimeKey(time));
+        return stringResolver.resolve(literaryTimeKey(time), locale);
     }
 
     /** Only locales Morphe ships strings for can use the named-period strings. */
@@ -1318,7 +1323,7 @@ final class LyricsShareCardRenderer {
                                 Math.max(1, (int) Math.ceil(hookWidth)))
                         .setAlignment(Layout.Alignment.ALIGN_NORMAL)
                         .setIncludePad(false)
-                        .setLineSpacing(1f * scale, 1f)
+                        .setLineSpacing(scale, 1f)
                         .build();
                 if (hookLayout.getLineCount() <= 2 || hookSize <= minHookSize) {
                     break;
@@ -1452,7 +1457,7 @@ final class LyricsShareCardRenderer {
     }
 
     /**
-     * Keeps a soft colour clue in guess mode without revealing the cover. Every bitmap is freshly
+     * Keeps a soft color clue in guess mode without revealing the cover. Every bitmap is freshly
      * allocated, never aliased from the source, so recycling cannot corrupt the shared snapshot.
      */
     @Nullable

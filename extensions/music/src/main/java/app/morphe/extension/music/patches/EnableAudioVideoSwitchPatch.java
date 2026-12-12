@@ -10,7 +10,6 @@ package app.morphe.extension.music.patches;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
-import android.app.AlertDialog;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -26,15 +25,16 @@ import android.media.session.MediaSession;
 import android.media.session.PlaybackState;
 import android.os.SystemClock;
 import android.text.Layout;
+import android.view.Gravity;
 import android.view.KeyEvent;
 import android.view.View;
-import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
@@ -72,6 +72,10 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.CustomDialog;
+import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.ViewDirection;
 
 @SuppressWarnings("unused")
 public final class EnableAudioVideoSwitchPatch {
@@ -173,8 +177,10 @@ public final class EnableAudioVideoSwitchPatch {
     private static final int MAX_SEARCH_KEYWORDS_LENGTH = 160;
     private static final String VERSION_DETAILS_SEPARATOR = "  ·  ";
 
-    @Nullable
-    private static AlertDialog versionDialog;
+    /**
+     * Weak, so a dialog that outlives its activity does not keep the activity.
+     */
+    private static WeakReference<CustomDialog> versionDialog = new WeakReference<>(null);
     private static volatile boolean busy;
     private static volatile boolean keepVideo;
     /** The music video the user switched to, so a recreated player keeps showing the video. */
@@ -242,7 +248,7 @@ public final class EnableAudioVideoSwitchPatch {
         if (!Settings.ENABLE_AUDIO_VIDEO_SWITCH.get()) return;
 
         Utils.runOnMainThread(() -> {
-            if (versionDialog != null) versionDialog.dismiss();
+            dismissVersionDialog();
             FoundVideoDot.update();
             observeNativeChoice(id);
         });
@@ -390,6 +396,8 @@ public final class EnableAudioVideoSwitchPatch {
         }
     }
 
+    // Reads as the condition it checks, which the callers negate to bail out.
+    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private static boolean canApplyVersion() {
         if (!crossfadeBlocksSwitch()) return true;
         Utils.showToastShort(str("morphe_music_crossfade_video_mode_disabled_toast"));
@@ -552,42 +560,46 @@ public final class EnableAudioVideoSwitchPatch {
                                      boolean toVideo, WeakReference<AudioVideoModeAccess> mode, Condition current) {
         Activity activity = Utils.getActivity();
         if (activity == null || activity.isFinishing() || !current.ok()) return;
-        if (versionDialog != null) versionDialog.dismiss();
+        dismissVersionDialog();
+
+        EditText query = CustomDialog.createSearchBar(activity,
+                str("morphe_music_audio_video_switch_search_again"), null);
+        CustomDialog dialog = new CustomDialog.Builder(activity)
+                .setTitle(str("morphe_music_audio_video_switch_versions"))
+                .setCancelButton()
+                .setNeutralButton(str("morphe_music_audio_video_switch_search_again"), () -> {
+                    String keywords = query.getText().toString().trim();
+                    if (keywords.isEmpty() || keywords.length() > MAX_SEARCH_KEYWORDS_LENGTH || busy || !current.ok()) {
+                        return;
+                    }
+                    busy = true;
+                    dismissVersionDialog();
+                    Utils.runOnBackgroundThread(() -> {
+                        try {
+                            List<Track> found = searchPicker(source, toVideo, keywords);
+                            Utils.runOnMainThread(() -> showVersions(access, source, found, pictureOnly, toVideo, mode, current));
+                        } finally {
+                            busy = false;
+                        }
+                    });
+                })
+                // An empty or too long search keeps the dialog open to correct it.
+                .keepOpenOnNeutralClick()
+                .build();
+
         LinearLayout rows = new LinearLayout(activity);
         rows.setOrientation(LinearLayout.VERTICAL);
-        int thumbnailSize = Math.round(VERSION_THUMBNAIL_SIZE_DIP * activity.getResources().getDisplayMetrics().density);
-        EditText query = new EditText(activity);
-        query.setSingleLine(true);
-        query.setHint(str("morphe_music_audio_video_switch_search_again"));
-        rows.addView(query);
-        ScrollView scroll = new ScrollView(activity);
-        scroll.addView(rows);
-        AlertDialog dialog = new AlertDialog.Builder(activity)
-                .setTitle(str("morphe_music_audio_video_switch_versions"))
-                .setView(scroll)
-                .setNegativeButton(android.R.string.cancel, null)
-                .setNeutralButton(str("morphe_music_audio_video_switch_search_again"), null).create();
+        rows.addView(query, marginBelow());
         if (pictureOnly) {
-            Button picture = new Button(activity);
-            picture.setText(str("morphe_music_audio_video_switch_current_picture"));
-            picture.setOnClickListener(view -> {
+            rows.addView(CustomDialog.createButton(activity, str("morphe_music_audio_video_switch_current_picture"), () -> {
                 if (!current.ok() || !canApplyVersion()) return;
                 dialog.dismiss();
                 setMode(mode, true);
-            });
-            rows.addView(picture);
+            }), marginBelow());
         }
         List<WeakReference<ImageView>> artwork = new ArrayList<>();
         for (Track track : versions) {
-            LinearLayout row = new LinearLayout(activity);
-            ImageView image = new ImageView(activity);
-            row.addView(image, new LinearLayout.LayoutParams(thumbnailSize, thumbnailSize));
-            image.setImageBitmap(thumbnails.get(track.videoId));
-            artwork.add(new WeakReference<>(image));
-            Button title = new Button(activity);
-            title.setText(versionDetails(track));
-            title.setAllCaps(false);
-            title.setOnClickListener(view -> {
+            rows.addView(versionRow(activity, track, artwork, () -> {
                 if (busy || !current.ok() || !canApplyVersion()) return;
                 dialog.dismiss();
                 busy = true;
@@ -598,48 +610,76 @@ public final class EnableAudioVideoSwitchPatch {
                         busy = false;
                     }
                 });
-            });
-            row.addView(title, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-            rows.addView(row);
+            }));
         }
-        versionDialog = dialog;
-        dialog.setOnDismissListener(ignored -> {
-            if (versionDialog == dialog) versionDialog = null;
+        ScrollView scroll = new ScrollView(activity);
+        scroll.addView(rows);
+        dialog.addContent(scroll, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
+
+        versionDialog = new WeakReference<>(dialog);
+        dialog.getDialog().setOnDismissListener(ignored -> {
+            if (versionDialog.get() == dialog) versionDialog = new WeakReference<>(null);
         });
         dialog.show();
-        dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener(view -> {
-            String keywords = query.getText().toString().trim();
-            if (keywords.isEmpty() || keywords.length() > MAX_SEARCH_KEYWORDS_LENGTH || busy || !current.ok()) return;
-            busy = true;
-            dialog.dismiss();
-            Utils.runOnBackgroundThread(() -> {
-                try {
-                    List<Track> found = searchPicker(source, toVideo, keywords);
-                    Utils.runOnMainThread(() -> showVersions(access, source, found, pictureOnly, toVideo, mode, current));
-                } finally {
-                    busy = false;
-                }
-            });
-        });
-        WeakReference<AlertDialog> dialogRef = new WeakReference<>(dialog);
+        WeakReference<CustomDialog> dialogRef = new WeakReference<>(dialog);
         if (!versions.isEmpty()) Utils.runOnBackgroundThread(() -> loadArtwork(versions, artwork, dialogRef, current));
+    }
+
+    private static void dismissVersionDialog() {
+        CustomDialog dialog = versionDialog.get();
+        if (dialog != null) dialog.dismiss();
+    }
+
+    private static LinearLayout.LayoutParams marginBelow() {
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        params.bottomMargin = Dim.dp8;
+        return params;
+    }
+
+    /**
+     * @return A version with its artwork beside its title, artist and length, which picks it when tapped.
+     */
+    private static View versionRow(Context context, Track track, List<WeakReference<ImageView>> artwork,
+                                   Runnable onClick) {
+        LinearLayout row = new LinearLayout(context);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setMinimumHeight(Dim.dp(56));
+        row.setPadding(0, Dim.dp4, 0, Dim.dp4);
+        final int background = ThemeUtils.getThemeResourceId(context, android.R.attr.selectableItemBackground);
+        if (background != 0) row.setBackgroundResource(background);
+        row.setOnClickListener(view -> onClick.run());
+
+        ImageView image = new ImageView(context);
+        image.setImageBitmap(thumbnails.get(track.videoId));
+        artwork.add(new WeakReference<>(image));
+        row.addView(image, new LinearLayout.LayoutParams(Dim.dp(VERSION_THUMBNAIL_SIZE_DIP),
+                Dim.dp(VERSION_THUMBNAIL_SIZE_DIP)));
+
+        TextView details = new TextView(context);
+        details.setText(versionDetails(track));
+        details.setTextSize(14);
+        details.setTextColor(ThemeUtils.getDialogTextColor());
+        details.setPaddingRelative(Dim.dp12, 0, 0, 0);
+        row.addView(details, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+        return row;
     }
 
     private static String versionDetails(Track track) {
         StringBuilder details = new StringBuilder();
         for (String value : new String[]{track.title, track.artist, track.duration}) {
             if (value.isEmpty()) continue;
-            if (details.length() > 0) details.append(VERSION_DETAILS_SEPARATOR);
+            if (Utils.isNotEmpty(details)) details.append(VERSION_DETAILS_SEPARATOR);
             details.append(value);
         }
         return details.toString();
     }
 
     private static void loadArtwork(List<Track> versions, List<WeakReference<ImageView>> artwork,
-                                    WeakReference<AlertDialog> dialog, Condition current) {
+                                    WeakReference<CustomDialog> dialog, Condition current) {
         for (int i = 0; i < versions.size(); i++) {
-            AlertDialog open = dialog.get();
-            if (open == null || !open.isShowing() || !current.ok()) return;
+            CustomDialog open = dialog.get();
+            if (open == null || !open.getDialog().isShowing() || !current.ok()) return;
             Bitmap bitmap = thumbnail(versions.get(i).videoId);
             var image = artwork.get(i);
             if (bitmap != null) Utils.runOnMainThread(() -> {
@@ -1001,6 +1041,8 @@ public final class EnableAudioVideoSwitchPatch {
         return trustedIds.size() == 1 ? trustedIds.get(0) : null;
     }
 
+    // Reads as the condition it checks, which the callers negate to bail out.
+    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private static boolean canSearchOnNetwork() {
         return !Settings.AUDIO_VIDEO_BACKGROUND_SEARCH_WIFI_ONLY.get()
                 || Utils.getNetworkType() == Utils.NetworkType.OTHER;
@@ -1128,11 +1170,11 @@ public final class EnableAudioVideoSwitchPatch {
         }
 
         @Override
-        public void draw(Canvas canvas) {
+        public void draw(@NonNull Canvas canvas) {
             if (!visible) return;
             RectF bounds = contentBounds();
             float radius = DOT_RADIUS_DIP * view.getResources().getDisplayMetrics().density;
-            float x = view.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL ? bounds.left : bounds.right;
+            float x = ViewDirection.isRightToLeft(view) ? bounds.left : bounds.right;
             canvas.drawCircle(x, bounds.top, radius, paint);
         }
 
@@ -1146,6 +1188,7 @@ public final class EnableAudioVideoSwitchPatch {
             paint.setColorFilter(colorFilter);
         }
 
+        @Deprecated
         @Override
         public int getOpacity() {
             return PixelFormat.TRANSLUCENT;
@@ -1258,6 +1301,8 @@ public final class EnableAudioVideoSwitchPatch {
                 && containsSongTitle(artist, title) && sameVersion(song + " " + artist, title);
     }
 
+    // Reads as the condition it checks, which the callers negate to bail out.
+    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private static boolean isOfficialAudioTitle(String title) {
         return containsSongTitle("official audio", title.replaceAll("[()\\[\\]]", " "));
     }

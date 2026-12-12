@@ -16,11 +16,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
   <string name="morphe_hide_creator_store_shelf_title">Fela hluta með vörum skapara</string>
-  <string name="morphe_hide_end_screen_store_banner_title">Fela vöruborða á lokaskjá</string>
+  <string name="morphe_hide_end_screen_store_banner_title">Fela vöruborð á lokaskjá</string>
   <string name="morphe_hide_general_ads_title">Fela almennar auglýsingar</string>
   <string name="morphe_hide_merchandise_banners_title">Fela vöruborða</string>
   <string name="morphe_hide_paid_promotion_labels_title">Fela merki um kostaða kynningu</string>
@@ -40,6 +44,7 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_unavailable">Ask er ekki tiltækt fyrir reikninginn þinn eða núverandi land</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
   <string name="morphe_autoplay_control_title">Stjórnun á sjálfspuni</string>
+  <string name="morphe_autoplay_control_ai_hint">Stoppa næsta myndband í að byrja sjálfkrafa þegar eitt lýkur</string>
   <string name="morphe_autoplay_control_summary">Bætir við spilarhnappi og reglu fyrir næsta myndband. Spilunslistar og raðir halda áfram, blanda stöðvast eftir ákveðnum fjölda myndbanda, mælt myndband spilar aldrei. Ýttu á hnappinn fyrir næsta ham, ýttu og haltuu inni fyrir listann</string>
   <string name="morphe_autoplay_mix_length">Blanda: %s myndbönd</string>
   <string name="morphe_autoplay_mix_no_limit">Blanda: engin takmörkun</string>
@@ -117,12 +122,28 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Snýr við aðgerðum ýtt og ýtt-og-haldið á hnappinum \'Afrita hlekk á myndskeið\'</string>
   <string name="morphe_share_copy_link_button_success">Hlekkur afritaður á klippiborðið</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">Hlekkur með tímamerki afritaður á klippiborðið</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Sýnir myndskeiðið sem þú ert að horfa á í stöðu notandaprófíls þíns á Discord</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence sýnir myndskeiðið sem spilast er á Discord-prófílnum þínum
+
+Ef Discord-appið er uppsett á þessu tæki sýnir það myndskeiðið á því reikningi sem er skráð inn. Að contrário, skráðu þig inn með Discord-reikninginn þinn
+
+Ef myndskeiðið birtist ekki, sláðu á \"Share your detected activities with others\" í Activity Privacy stillingum Discord
+
+Til að halda þessu virku við spilun í bakgrunni, stilltu rafhlutunotkun YouTube á \"Unrestricted\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Hefna rásar</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Titill myndskeiðs</string>
+  <string name="morphe_discord_rpc_button_label_summary">Texti hnappsins sem opnar myndskeiðið</string>
+  <string name="morphe_discord_rpc_details_template_summary">Staðgötur: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Fjarlæg myndbandið af prófílnum þegar spilunin er stöðvuð</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Sýna hnapp sem opnar myndbandið í YouTube</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Sýna liðinn og eftirstandandi tíma myndbandsins</string>
+  <string name="morphe_discord_rpc_state_template_summary">Plásshaldar: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Slökkva á að sleppa kafla með tvísmelli</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Slökkva á tvísmelli með tveimur fingrum sem sleppir köflum, en það gæti óvart virkjast með einum fingri</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Hlaða niður myndskeiðum, hlaðvörpum eða lögum með niðurhalsforritum frá þriðja aðila.</string>
   <string name="morphe_download_force_4k_summary">Bjóðu upp á 1440p og 4K niðurhal jafnvel þótt YouTube ákveði að þessu tæki sé ekki hægt að spila þau</string>
   <string name="morphe_download_audio_language_title">Valið hljóðmál fyrir niðurherjun</string>
   <string name="morphe_download_audio_language_summary">Myndbandum sem hafa ekki hljóðspor á þessu máli er vistað með sjálfgefnu spori</string>
@@ -130,6 +151,13 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_entry_default">Sjálfgefið hljóðspor</string>
   <string name="morphe_download_quality_about_title">1080p ekki aðgengilegt</string>
   <string name="morphe_download_quality_about_summary">Ef hlaðningar í appinu bjóða ekki 1080p, kveiktu á \"Herma eftir stærð tækis\" í Háaðallum stillingum</string>
+  <string name="morphe_export_video_download_load_failed">Tókst ekki að hlaða myndbands sniðum</string>
+  <string name="morphe_export_video_download_in_progress">Myndband er þegar að sækjast</string>
+  <string name="morphe_export_video_download_started">Sæki myndband</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Ekki er hægt að útflutta spilunalista í skjöl. Sækju hvert myndband fyrir sig</string>
+  <string name="morphe_export_video_download_progress">Sæki myndband: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Sækjunni lýst</string>
+  <string name="morphe_export_video_download_failed">Tókst ekki að sækja myndbandið</string>
   <string name="morphe_export_download_failed">Ekki tókst að flytja út myndbandið</string>
   <string name="morphe_export_download_folder_title">Flytja vistuð myndskeið</string>
   <string name="morphe_export_download_folder_summary">"Flytja út myndbönd sem eru vistuð í forritinu í geymslu tækisins með niðurhalsvalmyndinni. Ýttu hér til að breyta útflutningsmöppu
@@ -253,6 +281,21 @@ Second \"item\" text"</string>
   <string name="morphe_mark_as_watched_flyout_action">Merkja sem skoðað</string>
   <string name="morphe_mark_as_watched_done">Merkt sem skoðað</string>
   <string name="morphe_mark_as_watched_failed">Tókst ekki að merkja sem horfið</string>
+  <!-- interaction.videobookmarks.videoBookmarksPatch -->
+  <string name="morphe_video_bookmarks_button_title">Sýna bókamerkjahnapp</string>
+  <string name="morphe_video_bookmarks_button_summary">Snerta til að merkja núverandi tíma í myndbandinu, snerta og halda til að sýna bókamerki myndbandsins</string>
+  <string name="morphe_video_bookmarks_library_button_title">Sýna hnapp fyrir öll bókamerki</string>
+  <string name="morphe_video_bookmarks_library_button_summary">Snerta til að sýna bókamerki allra myndbanda</string>
+  <string name="morphe_video_bookmarks_library_title">Öll bókamerki</string>
+  <string name="morphe_video_bookmarks_library_summary">Sýna, endurnefna og eyða bókamerkjum allra myndbanda</string>
+  <string name="morphe_video_bookmarks_title">Bókamerki</string>
+  <string name="morphe_video_bookmarks_search_hint">Leita að myndböndum og bókamerkjum</string>
+  <string name="morphe_video_bookmarks_empty">Eng bókamerki enn. Snertu bókamerkjahnappinn í myndbandsspilaranum til að merkja núverandi tíma</string>
+  <string name="morphe_video_bookmarks_no_results">Engar bókamerki fundin</string>
+  <string name="morphe_video_bookmarks_added">Bókamerkt %s</string>
+  <string name="morphe_video_bookmarks_already_added">Þegar bókamerkt við %s</string>
+  <string name="morphe_video_bookmarks_label_hint">Nafn bókamerkis</string>
+  <string name="morphe_video_bookmarks_delete">Eyða</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Hreinsa biðröð</string>
   <string name="morphe_native_playlist_queue_cleared">Biðröð hreinsuð</string>
@@ -266,6 +309,7 @@ Second \"item\" text"</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_title">Virkja Morphe á ferðinni</string>
+  <string name="morphe_on_the_go_ai_hint">Bæta við „On-the-go“ flýtingu í spilarakjörum fyrir hljóðstillingar og sérsniðna stýringu</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_summary">Leikjaspilari \'í flugu\' opnar sérsniðnar stýringar Morphe</string>
   <string name="morphe_on_the_go_audio_mode">Skipta yfir í hljóðtilstillingu</string>
@@ -323,6 +367,37 @@ Athugið: Virkar ekki alltaf í beinum streymum"</string>
   <!-- interaction.playlistpanel.playlistPanelButtonPatch -->
   <string name="morphe_playlist_panel_button_title">Sýna Spilunarlista-hnappinn</string>
   <string name="morphe_playlist_panel_button_summary">Snerta til að opna spilunarlistapanninn. Sýnt aðeins þegar spilunarlisti er í gangi</string>
+  <!-- interaction.playlistcleanup.playlistCleanupPatch -->
+  <string name="morphe_playlist_cleanup_title">Sýna hreinsun spilunalista</string>
+  <string name="morphe_playlist_cleanup_summary">Bætir valmuni við valmyndir spilunalistanna þinna sem fjarlægir mörgum myndblendum úr spilunalista í einu</string>
+  <string name="morphe_playlist_cleanup_menu_item">Hreinsa spilunalista</string>
+  <string name="morphe_playlist_cleanup_open_title">Hreinsa spilunalista</string>
+  <string name="morphe_playlist_cleanup_open_summary">Veldu einn af spilunalistunum þínum, eins og Horfa síðar, og fjarlæg mörgum myndblendum úr honum í einu</string>
+  <string name="morphe_playlist_cleanup_choose">Veldu spilunarlista</string>
+  <string name="morphe_playlist_cleanup_loading_playlists">Hleður spilunarlistum þínum…</string>
+  <string name="morphe_playlist_cleanup_load_playlists_failed">Gat ekki hlaðið spilunarlistum þínum</string>
+  <string name="morphe_playlist_cleanup_not_logged_in">Skráðu þig inn til að hreinsa spilunarlista þína</string>
+  <string name="morphe_playlist_cleanup_not_editable">Aðeins hægt er að hreinsa eigna spilunarlista</string>
+  <string name="morphe_playlist_cleanup_message">%1$s hefur %2$s myndbönd. Fyrst og síðast vísar til röðunar sem sýnd er á spilunarlistasíðunni.</string>
+  <string name="morphe_playlist_cleanup_keep_first">Hald því fyrsta myndbandinu, fjarlægðu önnur</string>
+  <string name="morphe_playlist_cleanup_keep_number">Fjöldi myndbanda til að halda:</string>
+  <string name="morphe_playlist_cleanup_keep_last">Hald því síðasta myndskeiðunum, fjarlægðu önnur</string>
+  <string name="morphe_playlist_cleanup_remove_watched">Fjarlægja horfin myndskeið</string>
+  <string name="morphe_playlist_cleanup_remove_watched_number">Horft á að minnsta kosti þetta hlutfall af myndskeiðinu:</string>
+  <string name="morphe_playlist_cleanup_remove_unavailable">Fjarlægja einkalég og eyðileg myndskeið</string>
+  <string name="morphe_playlist_cleanup_remove_shorts">Fjarlægja Shorts</string>
+  <string name="morphe_playlist_cleanup_remove_all">Fjarlægja öll myndskeið</string>
+  <string name="morphe_playlist_cleanup_preview">Fjarlægir %1$s af %2$s myndböndum</string>
+  <string name="morphe_playlist_cleanup_remove">Fjarlægja</string>
+  <string name="morphe_playlist_cleanup_confirm">Fjarlæg %1$s af %2$s myndböndum úr %3$s? Þetta má ekki taka aftur.</string>
+  <string name="morphe_playlist_cleanup_progress">Fjarlægt %1$s af %2$s myndböndum</string>
+  <string name="morphe_playlist_cleanup_stop">Stöðva</string>
+  <string name="morphe_playlist_cleanup_done">Fjarlægt %s myndböndum. Endurnýrtu spilunarlistann til að sjá breytingarnar</string>
+  <string name="morphe_playlist_cleanup_loading">Hleður spilunarlista…</string>
+  <string name="morphe_playlist_cleanup_load_failed">Gat ekki hlaðið öllum spilunarlistanum</string>
+  <string name="morphe_playlist_cleanup_empty">Þessi spilunarlisti hefur engin myndbönd</string>
+  <string name="morphe_playlist_cleanup_nothing">Engin myndbönd samsvara</string>
+  <string name="morphe_playlist_cleanup_running">Hreinsun spilunalista er þegar í gangi</string>
   <!-- interaction.playlistsearch.playlistSearchPatch -->
   <string name="morphe_playlist_search_title">Leita í spilunarlista</string>
   <string name="morphe_playlist_search_summary">Bætir við öðrum leitarhnappi á spilunarlistasíðum til að leita aðeins í þeim spilunarlista</string>
@@ -402,6 +477,12 @@ Athugið: Virkar ekki alltaf í beinum streymum"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Slökkva á nákvæmri leitarbendingu</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Slökkva á nákvæmri leitarham sem virkjast þegar leitarstikan er dregin upp</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Slekkur á myndþumblum til að skoða fyrirfram</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Haldu stutt á myndþumblu myndbands í feed-inu og dragið til hliðar til að skoða myndbandið fyrirfram og opna það á valnum tíma. Dragið upp eða niður utan við myndþumluna til að afturkalla</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Sleifning opnar myndband</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Opna myndbandið á valnum tíma þegar sleifningu á thumbnail er sleppt. Slökkva til að sýna fyrirbragð aðeins</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Sleppið til að afturkalla</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Virkja að renna til að spóla</string>
   <string name="morphe_slide_to_seek_summary">Haltu inni á myndbandinu og renndu til að leita, í stað þess að spila á 2x hraða</string>
@@ -415,6 +496,7 @@ Athugið: Virkar ekki alltaf í beinum streymum"</string>
   <string name="morphe_hide_seekbar_thumbnail_summary">Felur framvinduslá áhorfs á smámyndum myndskeiða sem þú hefur þegar horft á</string>
   <!-- interaction.seekbar.liveStreamDVRPatch -->
   <string name="morphe_live_stream_dvr_title">Virkja DVR fyrir bein streymi</string>
+  <string name="morphe_live_stream_dvr_ai_hint">Spóla til baka í beinum útsendingum jafnvel þegar DVR er afsett</string>
   <string name="morphe_live_stream_dvr_summary">Leyfir að spóla í öllum beinum streymum, jafnvel þeim sem venjulega takmarka það</string>
   <!-- interaction.seekbar.seekbarThumbnailPreviewPatch -->
   <string name="morphe_expand_live_stream_dvr_duration_title">Auka lengd DVR fyrir bein streymi</string>
@@ -430,9 +512,6 @@ Til að laga þetta skaltu kveikja á 'Falsa myndstrauma' og breyta 'Sjálfgefin
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Mest endurspilað</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Virkja smámyndir á leitarstiku</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Sýnir smámynd myndskeiðs meðan dregið er á leitarstiku</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Virkja hnauðslétta spólustöng</string>
-  <string name="morphe_smooth_seekbar_summary">Framför spólustönginnar hreyfist stöðugt á meðan myndbandið spilar, í stað þess að stökkva einu sinni á sekúnd</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Svæði</string>
   <string name="morphe_swipe_seek_category_title">Leit</string>
@@ -569,12 +648,17 @@ Til að laga þetta skaltu kveikja á 'Falsa myndstrauma' og breyta 'Sjálfgefin
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <string name="morphe_disable_auto_hide_navigation_bar_title">Slökkva á sjálfvirkri felu leiðsögustiku</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">Heldur leiðsöguslánni sýnilegri meðan skrunað er</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_title">Slökkva á flakkhnöppum án merkimiða</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_summary">Sýnir flakkhnappana með merkimiðum ef YouTube sendir þá án merkimiða</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Slökkva á flakkflipum í tækjastiku</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Sýnir áskriftir í leiðsögustikunni, ef YouTube færir þær í flipa efst á forsíðu</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Fela Heim-hnappinn</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Fela Ég-hnappinn</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Þetta felur fyrir hnappinn \"Þú\", sem er notaður til að aðganga Stillingar.
+
+Til að aðganga Stillingar, virkjaðu Stillingahnappinn í gegnum:
+• Siglingar $\rightarrow$ Siglingsslasa $\rightarrow$ Sýna stillingahnapp
+• Siglingar $\rightarrow$ Verkfærastsika $\rightarrow$ Sýna stillingahnapp"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Þetta felur leiðsögustikuna alveg, þar á meðal flipann \"Þú\".
 
 Til að opna stillingar skaltu virkja stillingahnappinn undir Leiðsaga → Tækjastika → Sýna stillingahnapp"</string>
@@ -635,12 +719,28 @@ Til að opna stillingar skaltu virkja stillingahnappinn undir Leiðsaga → Tæk
   <string name="morphe_player_control_buttons_background_opacity_title">Ógagnsæi bakgrunns stjórnhnappa</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">Stilltu ógagnsæi bakgrunnsins á bak við stjórnhnappa spilarans og tímastikuna (0 er ósýnilegt, 100 er ógegnsætt)</string>
   <!-- layout.captions.autoCaptionsPatch -->
-  <string name="morphe_auto_captions_style_title">Sýnileiki sjálfvirkra texta</string>
+  <string name="morphe_auto_captions_style_title">Sjálfvirk textatextar</string>
   <string name="morphe_auto_captions_style_entry_default">Sjálfgefið</string>
   <string name="morphe_auto_captions_style_entry_1">Alltaf sýna</string>
   <string name="morphe_auto_captions_style_entry_2">Sýna aldrei</string>
   <string name="morphe_auto_captions_style_entry_3">Sýna þegar hljóð er á</string>
   <string name="morphe_auto_captions_style_entry_4">Sýna þegar slökkt er á hljóði</string>
+  <string name="morphe_caption_known_audio_languages_title">Þekkt tungumál</string>
+  <string name="morphe_caption_known_audio_languages_summary">Fela sjálfvirka texta fyrir tungumál sem þú skilur.</string>
+  <string name="morphe_auto_captions_style_summary">Val á ham styrkir hann á myndbönd og Shorts. Hvert geymir síðar breytingar á texta sérstaklega.</string>
+  <string name="morphe_caption_shorts_mode_migrated">Shorts nota nú þennan ham þar til þú velur textastillingar.</string>
+  <string name="morphe_shorts_auto_captions_style_title">Sýnileiki sjálfvirkra texta í Shorts</string>
+  <string name="morphe_shorts_auto_captions_style_entry_inherit">Sama og á venjulegum myndböndum</string>
+  <string name="morphe_caption_known_languages_empty">Engar þekktar tungumál valdar</string>
+  <string name="morphe_caption_reset_cc_title">Endurstilla handvalda textatexta</string>
+  <string name="morphe_caption_reset_cc_summary">Gleymir vistuðum valum um sýnileika og snýr aftur til núverandi sýnileikastillu</string>
+  <string name="morphe_caption_reset_watch_cc">Gleymir vali fyrir myndbönd</string>
+  <string name="morphe_caption_reset_shorts_cc">Gleymir vali fyrir Shorts</string>
+  <string name="morphe_caption_visibility_reset_hint">Með því að breyta stillu er eytt vistuðum handvaldum textatextum fyrir myndbönd og Shorts.</string>
+  <string name="morphe_caption_known_picker_hint">Fela sjálfvirka textatexta þegar hljóðið er á tungumáli sem þú velur hér.</string>
+  <string name="morphe_caption_reset_cc_empty">Engin handvalin textatexta vistuð</string>
+  <string name="morphe_caption_reset_watch_done">Myndbanda er notaður núverandi sýnileikastiðill fyrir texta</string>
+  <string name="morphe_caption_reset_shorts_done">Shorts nota núverandi sýnileikastiðill fyrir texta</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">Viðbótarmál fyrir sjálfvirka þýðingu</string>
   <string name="morphe_auto_translate_additional_languages_summary">Bætir fleiri tungumálum við valmynd sjálfvirkrar þýðingar</string>
@@ -662,12 +762,169 @@ Til að opna stillingar skaltu virkja stillingahnappinn undir Leiðsaga → Tæk
   <string name="morphe_captions_advanced_summary">Vafrakökur og valkostir fyrir afrit</string>
   <string name="morphe_captions_languages_title">Mál og þýðing</string>
   <string name="morphe_captions_presentation_title">Útlit og hegðun</string>
+  <string name="morphe_caption_visibility_group_title">Sýnileiki</string>
+  <string name="morphe_caption_languages_group_title">Tungumál</string>
+  <string name="morphe_caption_visibility_explanation">Gildir fyrir myndbönd og Shorts. Handvaldar CC-stillingar eru muntaðar sérstaklega og hafa forgang þar til þú breytir þessum stillingu.</string>
+  <string name="morphe_community_captions_title">Virkja texta frá samfélaginu</string>
+  <string name="morphe_community_captions_summary">Sendu núverandi auðkenni YouTube-myndbandsins til NekoCap til að finna opinbera texta. Efni textanna er sætt aðeins þegar þú velur spor.</string>
+  <string name="morphe_community_captions_provider">NekoCap</string>
+  <string name="morphe_community_captions_track">"%1$s · %2$s
+%3$s · %4$s líka"</string>
+  <string name="morphe_community_captions_unknown_author">Óþekktur þýðandi</string>
+  <string name="morphe_community_captions_verified">Staðfest</string>
+  <string name="morphe_community_captions_unverified">Óstaðfest</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Valið · %s</string>
+  <string name="morphe_community_captions_no_video">Virkja samfélagsundirtexta og opna myndband í spilara.</string>
+  <string name="morphe_community_captions_no_tracks">Engar NekoCap brautir eru í boði enn þá. Bifaðu eftir uppgötvun og reyndu aftur.</string>
+  <string name="morphe_community_captions_off">Slökkva á NekoCap</string>
+  <string name="morphe_community_captions_loading">Hleður samfélagsundirtexta…</string>
+  <string name="morphe_community_captions_raw_format">Þessi NekoCap-sporna notar ekki studað snið fyrir textaskrá. Núverandi textar verða haldin.</string>
+  <string name="morphe_community_captions_error">Get ekki hlaðið textum frá samfélaginu. Núverandi textar verða haldin.</string>
+  <string name="morphe_community_captions_ready">Samfélagstextar settir fyrir þetta myndband</string>
+  <string name="morphe_captions_about_visibility_title">Sýnileiki sjálfvirkra texta</string>
+  <string name="morphe_captions_about_visibility_summary">"Veldu hvort textar fylgi YouTube, birtist alltaf, séu slökkuð eða birtist aðeins þegar hljóð er hljóðlát eða með hljóð.
+
+Handvirk valið þitt fyrir texta hefur forgang og er munað sérstaklega fyrir Watch og Shorts. Notaðu „Endurstilla handvirk valið fyrir texta“ til að hreinsa annað af vistuðum valum án þess að breyta sjálfvirka hamnum. Ef valið er annan ham eru bæði vistuðu valin hreinsuð."</string>
+  <string name="morphe_captions_about_languages_title">Tungumálskostir</string>
+  <string name="morphe_captions_about_languages_summary">"Raðaðu föktullum tungumálum eftir forgangi. Fyrsti valmögulegur kosturinn er notaður. Tungumál apps fylgir núverandi tungumáli apps; upprunalegt tungumál myndbands fylgir myndbandinu frekar en fastu tungumáli.
+
+Kunnug tungumál fela sjálfkrafa enklta texta þegar staðfest er að núverandi hljóðtungumál sé slíkt sem þú skiljir. Þetta felur í sér studuð dubbað hljóð.
+
+Notaðu valmynd Sjálfvirka þýðingu til að raða uppáhaldum og velja hvort nýleg tungumál eða önnur tungumál skuli birtast. Vistaðu breytingum á tungumálum áður en þú ferð."</string>
+  <string name="morphe_captions_about_bilingual_title">Tveggja tungumála textar</string>
+  <string name="morphe_captions_about_bilingual_summary">"Veldu aukartungumál og kveiktu síðan á tveggja tungumála textum í textavalmynd myndbandsins. Bæði skrefin eru nauðsynleg til að sýna tvö tungumál.
+
+Upphafið spor eða þýðing frá YouTube er notuð þar sem hún er í boði. Upphafin spor halda tísetningu og stílum sínum. Utanvert þýðingaraðila getur einnig veitt annað tungumálið; þetta sendir texta textanna til valsins þjónustu.
+
+Staðu skilaboð láta þig vita þegar annað tungumálið er í undirbúningi eða ekki í boði."</string>
+  <string name="morphe_captions_about_stable_title">Stöðugir textablokkir</string>
+  <string name="morphe_captions_about_stable_summary">"Virkja stöðugra textablokkir til að lesa studda sjálfvirka texta í heillum blokkum í stað þess að breyta fragmentum oft. Blokkir fylgja upprunalegri tísetningu texta, einnig eftir leitinni.
+
+Þar sem tísetning leyfir, passa blokkir innan tveggja línna án þess að fjarlægja texta eða minnka valinn letstærð. Upphafnir textar halda upprunalegu útliti sínu."</string>
+  <string name="morphe_captions_about_appearance_title">Útlit og uppsetning</string>
+  <string name="morphe_captions_about_appearance_summary">"Opnaðu „Sérsýsla texta“ eða „Stærð og stíll“ í valmynd spilunarins. Breytingar vistast sjálfkrafa. Einfaldir og tvítyngisprófílar eru óháðir. Í tvítyngisstillingum getur þú notað sameiginlegan stíl eða sérsýsluðu aðal- og aðstoðartexta hvort fyrir sig; fjarlægð og raðröð haldast sameiginleg.
+
+Stilltu stærð, letur, liti, gagnsæi, jaðar texta og bakgrunn. Sjálfvirkt breiddval velur lesanlega breidd fyrir studda Stable-blokkir; handvirkt breiddval setur hámark. Sjálfvirk staðsetning heldur staðsetningu spilunarins. Handvirk staðsetning færir venjulegan texta innan öruggs svæðis spilunarins, þar á meðal svarta ramma í fullskjáham. Ef slökkt er á sjálfvirkri stýringu endurtekur síðasta handvirka gildið.
+
+Aðgengisstillingar Android og skipan útgefanda gætu tekið forgang. Endurstilling leyfir þér að velja viðeigandi umfang fyrir prófílinn þinn."</string>
+  <string name="morphe_captions_about_publisher_title">Uppsetning útgefanda</string>
+  <string name="morphe_captions_about_publisher_summary">"Studdir upphlaðnir textar halda letursýni, hlutfallslegri stærð texta, litum, gagnsæi, bakgrunni, jaðar texta og staðsetningu, þar á meðal munmiðlar innan línu. Ruby-lesningar, lóðréttur texti, snúin stafa og þéttur texti varðveast fyrir studdar samsetningar.
+
+Breytingar á karaoke og hreyfingum fylgja tímasetningu sem fylgir textanum. Óstuddar samsetningar nota upprunalega rendering spilunarins eða lesanlega alternates."</string>
+  <string name="morphe_captions_about_playback_title">Spilunarstillingar</string>
+  <string name="morphe_captions_about_playback_summary">"Undirbætur fylgja spilara þegar þú leitar eða skiptir yfir í fullskjá. Stuðningur við lágmarkaspilara fer eftir útgáfu YouTube. Virkja undirbætur í mynd-í-mynd fyrir studda PiP-spilun.
+
+Samþráttur spilari gæti sýnt aðeins aðaltungumálið ef báð tungumál passa ekki."</string>
+  <string name="morphe_captions_about_limitations_title">Takmarkanir</string>
+  <string name="morphe_captions_about_limitations_summary">"Aðgengi undirbæta og þýðinga fer eftir myndbandinu og þeirri þjónustu sem valin er. Getur tekið tíma áður en annað tungumálið birtist eða það gæti ekki verið aðgengilegt.
+
+Stöðugra blokkir gætu farað fram á tvo línur eða snúið aftur til upprunalegra undirbæta spilarans þegar tímasetning, pláss eða getu rekisins kemur í veg fyrir örugga hópgerð.
+
+Sumir overlapping laga, brúnarásir, gluggarammar og háþróuð leturgerð eru að hluta studdir. Upphæfar eiginleikar fer einnig eftir útgáfu YouTube og spilunartillagi."</string>
+  <string name="morphe_captions_about_community_title">Undirbætur samfélagsins</string>
+  <string name="morphe_captions_about_community_summary">"Virkja samfélagsbeiskyrslur til að finna opinberar brautir á NekoCap með núverandi myndbands-ID. Þegar brautir finnast birtist NekoCap í beiskýrslumatórnum myndbandsins. Athugaðu tungumálið og þýðandann, veldu svo braut til að hlaða niður og spila hana.
+
+Samfélagsbeiskyrslur spilast í takt við myndbandið jafnvel þegar YouTube CC er slökkt eða engin beiskýrslubraut frá YouTube er í boði. Notaðu Slökkt eða Slökkva á NekoCap til að stöðva þær.
+
+Leit sendir myndbands-ID, ekki YouTube cookies eða aðgangsupplýsingar. Efni beiskýrslna er hlaðið niður aðeins eftir að þú velur braut. Þessi tilraunningaeiginleiki er ætlaður fyrir Watch spilara og fer eftir því hvort NekoCap sé aðgengilegt."</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_scale_title">Stærð texta</string>
   <string name="morphe_caption_scale_summary">Gildir fyrir texta á einu máli og tvíliðu-texta</string>
+  <string name="morphe_caption_appearance_group_title">Útlit og hegðun</string>
+  <string name="morphe_caption_appearance_editor_title">Sérsniða undirbæti</string>
+  <string name="morphe_caption_width_title">Breidd</string>
+  <string name="morphe_caption_size_slider_title">Stærð</string>
+  <string name="morphe_caption_position_slider_title">Staða</string>
+  <string name="morphe_caption_position_automatic">YouTube (sjálfvirkt)</string>
+  <string name="morphe_caption_appearance_style">Stíll</string>
+  <string name="morphe_caption_appearance_style_summary">Takanlegir Android-undirtextastílar hafa forgang. Litur og gagnsæi geta verið erfta sérstaklega.</string>
+  <string name="morphe_caption_appearance_back">Til baka</string>
+  <string name="morphe_caption_appearance_layout">Útlit</string>
+  <string name="morphe_caption_appearance_background">Bakgrunnur</string>
+  <string name="morphe_caption_appearance_edge">Jaðar</string>
+  <string name="morphe_caption_appearance_profile_single">Eitt mál</string>
+  <string name="morphe_caption_appearance_profile_bilingual">Tveggja tungumála</string>
+  <string name="morphe_caption_appearance_primary">Aðal</string>
+  <string name="morphe_caption_appearance_secondary"> Afrif</string>
+  <string name="morphe_caption_appearance_independent">Vista hverju máli sérstaklega</string>
+  <string name="morphe_caption_appearance_match_primary">Sama og aðalundirtextar</string>
+  <string name="morphe_caption_appearance_automatic_width">Sjálfvirk breidd</string>
+  <string name="morphe_caption_appearance_automatic_position">Sjálfvirk staðsetning</string>
+  <string name="morphe_caption_appearance_gap">Bilbilu milli tungumála (dp)</string>
+  <string name="morphe_caption_appearance_primary_below">Aðaltexti neðst</string>
+  <string name="morphe_caption_appearance_primary_above">Aðaltexti efst</string>
+  <string name="morphe_caption_appearance_none">Enginn</string>
+  <string name="morphe_caption_appearance_accessibility">Stillingar Android á textatexta gætu yfirstýrt valunum þínum hér.</string>
+  <string name="morphe_caption_menu_appearance_title">Stærð og stíll</string>
+  <string name="morphe_caption_menu_appearance_summary">Stilltu stærð, liti og stíl textatexta</string>
+  <string name="morphe_caption_appearance_editor_summary">Stilltu stærð, liti og tvítyngslastíla</string>
+  <string name="morphe_caption_appearance_default_opacity">Nota sjálfgefan gjennómsæi</string>
+  <string name="morphe_caption_appearance_opacity">Ógegnsæni</string>
+  <string name="morphe_caption_appearance_shared_layout">Sameiginleg uppsetning</string>
+  <string name="morphe_caption_appearance_bottom">Neðst</string>
+  <string name="morphe_caption_appearance_top">Efst</string>
+  <string name="morphe_caption_appearance_auto_save">Breytingar vistast sjálfkrafa</string>
+  <string name="morphe_caption_appearance_reset_primary">Endurstillu aðalstíl</string>
+  <string name="morphe_caption_appearance_reset_secondary">Endurstillu aukastíl</string>
+  <string name="morphe_caption_appearance_reset_bilingual">Endurstillu tvítyngslýsingu</string>
+  <string name="morphe_caption_appearance_reset_single">Endurstillu eina lýsingu</string>
+  <string name="morphe_caption_appearance_reset_primary_detail">Endurstilltu aðaltexta, stærð, bakgrunn línu og varslaðarstillingar. Sameiginlegar stillingar og aukautsjón helst óbreyttar.</string>
+  <string name="morphe_caption_appearance_reset_secondary_detail">Endurstilltu aukatexta, stærð, bakgrunn línu og varslaðarstillingar. Sameiginlegar stillingar og aðalutsjón helst óbreyttar.</string>
+  <string name="morphe_caption_appearance_reset_profile_detail">Endurstilltu allar stillingar fyrir þessa lýsingu í upphafstillingar.</string>
+  <string name="morphe_caption_appearance_shared_window">Bakgrunnur glugga (deilt)</string>
+  <string name="morphe_caption_appearance_matches_primary">Samsvarar aðal (%s)</string>
+  <string name="morphe_caption_appearance_matches_primary_style">Samsvarar aðalstíl</string>
+  <string name="morphe_caption_appearance_edge_default_detail">Byrjun (nota upprunalega brún)</string>
+  <string name="morphe_caption_appearance_font">Letursýsla</string>
+  <string name="morphe_caption_appearance_text_color">Textalitur</string>
+  <string name="morphe_caption_appearance_text_opacity">Gegnsæi texta</string>
+  <string name="morphe_caption_appearance_line_color">Bakgrunnslitur línu</string>
+  <string name="morphe_caption_appearance_line_opacity">Ógagnsæi bakgrunns línu</string>
+  <string name="morphe_caption_appearance_window_color">Bakgrunnslitur glugga</string>
+  <string name="morphe_caption_appearance_window_opacity">Ógagnsæi bakgrunns glugga</string>
+  <string name="morphe_caption_appearance_shadow">Jaðaráhrif</string>
+  <string name="morphe_caption_appearance_shadow_color">Jaðalitur</string>
+  <string name="morphe_caption_appearance_outline">Útrás</string>
+  <string name="morphe_caption_appearance_text_group">Texti</string>
+  <string name="morphe_caption_appearance_line_group">Bakgrunnur línu</string>
+  <string name="morphe_caption_appearance_window_group">Bakgrunnur glugga</string>
+  <string name="morphe_caption_appearance_edge_group">Textajaðar</string>
+  <string name="morphe_caption_appearance_inherit">Erfa</string>
+  <string name="morphe_caption_appearance_default">Sjálfgefið</string>
+  <string name="morphe_caption_appearance_color_auto">Sjálfvirkt</string>
+  <string name="morphe_caption_appearance_sans_serif">Án skrifstofum</string>
+  <string name="morphe_caption_appearance_serif">Með skrifstofum</string>
+  <string name="morphe_caption_appearance_monospace">Einbreidd</string>
+  <string name="morphe_caption_appearance_condensed">Þétt</string>
+  <string name="morphe_caption_appearance_custom_font_remove_hint">Ýttu lestu til að fjarlægja letursýni</string>
+  <string name="morphe_caption_appearance_custom_font_remove_title">Fjarlægja %s?</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">Fjarlægja þetta letursýni úr öllum bildtextaprófílum? Prófílar sem nota það munu nota sjálfgefið letursýni.</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">Tókst ekki að fjarlæga letrið.</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">Tókst ekki að hlaða letrið. Veldu gildt TTF- eða OTF-skrá.</string>
+  <string name="morphe_caption_appearance_hard_shadow">Harður skuggi</string>
+  <string name="morphe_caption_appearance_soft_shadow">Mjúkur skuggi</string>
+  <string name="morphe_caption_appearance_white">Hvítt</string>
+  <string name="morphe_caption_appearance_black">Svart</string>
+  <string name="morphe_caption_appearance_yellow">Gult</string>
+  <string name="morphe_caption_appearance_cyan">Blágrænt</string>
+  <string name="morphe_caption_appearance_green">Grænt</string>
+  <string name="morphe_caption_appearance_red">Rauður</string>
+  <string name="morphe_caption_appearance_blue">Blár</string>
+  <string name="morphe_caption_appearance_single">Einfaldar textar</string>
+  <string name="morphe_caption_preview_primary">Vatnið er kyrrt í morgun.</string>
+  <string name="morphe_caption_preview_secondary">Vatnið er rólegt í morgun.</string>
+  <string name="morphe_caption_vertical_offset_title">Lóðrétt hraðsetning texta</string>
+  <string name="morphe_caption_vertical_offset_summary">Jákvæð gildi hækka textana í venjulegum spilara. Endurstillingu endurtekur upprunalega staðsetninguna</string>
   <!-- layout.captions.copyTranscriptPatch -->
-  <string name="morphe_captions_in_pip_title">Sýna texta í mynd-í-mynd</string>
+  <string name="morphe_captions_in_pip_title">Textar í mynd-í-mynd</string>
+  <string name="morphe_captions_about_export_title">Útgangur texta</string>
+  <string name="morphe_captions_about_export_summary">"Virkja \"Afrita texta\" undir \"Hærra stillingar\" og opna svo textapappír myndbandsins. \"Afrita\" setur textann á skúfann; \"Úthaga\" vista TXT, SRT eða WebVTT með skjalveljara Android.
+
+Texti verður að vera tiltæk. SRT og WebVTT nota tiltæka tíðstempla; úthaguð skjalið endurspegla ekki alla sjónræna áhrif útgáfufólksins."</string>
   <string name="morphe_copy_transcript_title">Afrita texta</string>
+  <string name="morphe_copy_transcript_ai_hint">Afrita allan texta þess sem talað er í myndbandinu</string>
+  <string name="morphe_copy_transcript_summary">Býr til hnapp í franskriftarhlutanum sem efldir franskriftina á þeim tungumáli sem hlutanum er opnað í. Ýttu lengi á hnappinn til að breyta valkostum og tungumáli einnar afritunar</string>
   <string name="morphe_copy_transcript_copied">Texti afritaður á klippiborðið</string>
   <string name="morphe_copy_transcript_empty">Enginn texti tiltækur</string>
   <string name="morphe_copy_transcript_error">Gat ekki afritað texta</string>
@@ -677,18 +934,58 @@ Til að opna stillingar skaltu virkja stillingahnappinn undir Leiðsaga → Tæk
   <string name="morphe_copy_transcript_timestamps_summary">Hver lína í afrituðum texta byrjar á tímasetningu</string>
   <string name="morphe_copy_transcript_chapters_title">Koma með kafla</string>
   <string name="morphe_copy_transcript_chapters_summary">Afritað textakopy hefur titil hvers kafla fyrir línurnar</string>
+  <string name="morphe_copy_transcript_chapter_number">Kapp %s</string>
+  <string name="morphe_copy_transcript_language_title">Tungumál</string>
+  <string name="morphe_copy_transcript_auto_generated">%s (sjálfvirkt búið til)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Valið skjátextamál</string>
-  <string name="morphe_preferred_caption_language_summary">Velur sjálfkrafa tungumál fyrir texta í hverju myndbandi</string>
+  <string name="morphe_preferred_caption_language_summary">Velur viðeigandi rás þegar textar eru virkir. Getur notað sjálfvirka þýðingu ef viðeigandi rás er ekki tiltæk</string>
   <string name="morphe_preferred_caption_language_entry_off">Slökkt</string>
+  <string name="morphe_caption_original_language">Upprunalegt tungumál myndbandsins</string>
+  <string name="morphe_caption_video_language">Tungumál myndbandsins</string>
+  <string name="morphe_caption_fallback_language_1_title">Tungumál með annars vegna forgangi</string>
+  <string name="morphe_caption_fallback_language_2_title">Tungumál með þriðja forgang</string>
+  <string name="morphe_caption_fallback_language_summary">Fyrir texta á einu tungumáli er reynt að finna viðeigandi rásir í forgangsröð áður en sjálfvirk þýðing er notuð</string>
+  <string name="morphe_caption_favorite_language_1_title">Fyrsta valið í skjátextamáli</string>
+  <string name="morphe_caption_favorite_language_2_title">Annað valið í skjátextamáli</string>
+  <string name="morphe_caption_favorite_language_3_title">Þriðja valið í skjátextamáli</string>
+  <string name="morphe_caption_favorite_language_summary">Flytur tiltækt tungumál efst í valmynd sjálfvirks þýðingar</string>
+  <string name="morphe_caption_show_recent_languages_title">Sýna nýlega valin skjátextamál</string>
+  <string name="morphe_caption_show_recent_languages_summary">Sýnir allt að fimm handvalin mál eftir uppáhaldsmálin í valmynd sjálfvirks þýðingar</string>
+  <string name="morphe_caption_language_order_title">Valin mál</string>
+  <string name="morphe_caption_language_order_ai_hint">Undirtextar birtast á röngum tungumáli</string>
+  <string name="morphe_caption_language_order_empty">YouTube velur tungumálið</string>
+  <string name="morphe_caption_favorites_title">Uppáhaldstungumál</string>
+  <string name="morphe_caption_favorites_empty">Engin uppáhaldstungumál</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_caption_translation_menu_title">Valmynd sjálfvirks þýðingar</string>
+  <string name="morphe_caption_translation_menu_summary">Uppáhald, nýleg tungumál og önnur tungumál</string>
+  <string name="morphe_caption_translation_menu_recent">Sýna nýleg tungumál</string>
+  <string name="morphe_caption_translation_menu_additional">Sýna fleiri tungumál</string>
+  <string name="morphe_caption_language_search">Leita tungumála</string>
+  <string name="morphe_caption_language_app">Tungumál forrits</string>
+  <string name="morphe_caption_language_selected">Valin tungumál</string>
+  <string name="morphe_caption_language_no_matches">Engin viðeigandi tungumál</string>
+  <string name="morphe_caption_language_priority_hint">Fyrsta tiltæka tungumálið þitt er notað.</string>
+  <string name="morphe_caption_language_available">Tiltæk tungumál</string>
+  <string name="morphe_caption_language_limit">Að því hámark %s tungumálum. Fjarlægðu eitt til að bæta við öðru.</string>
+  <string name="morphe_caption_menu_favorites_summary">Uppáhalds: %s</string>
+  <string name="morphe_caption_menu_recent_enabled">Nýleg tungumál virkt</string>
+  <string name="morphe_caption_menu_additional_enabled">Fleiri tungumál virkt</string>
+  <string name="morphe_caption_menu_default">Sjálfgefin YouTube-valmynd</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">Sumar þýðingar á texta eru ekki aðgengilegar. Sýni texta sem eru aðgengilegir.</string>
   <string name="morphe_caption_blocks_too_large">Bæði textamálin passa ekki inn í þennan spilara. Sýni aðalmálið.</string>
   <string name="morphe_dual_captions_enabled_title">Tvíliðu-texti</string>
-  <string name="morphe_secondary_caption_language_title">Aukmál fyrir texta</string>
-  <string name="morphe_secondary_caption_language_summary">Sýnir annað mál með textanum og bætir tvíliðu-hnappi í valmynd textans</string>
+  <string name="morphe_secondary_caption_language_title">Aukamál</string>
+  <string name="morphe_secondary_caption_language_summary">Eftir að hafa valið tungumál, kveiktu á tvítyngslumtexta í textavalmynd spilara. Upphlaðnar brautir halda tísetningu og stílum sínum. Ef utanaðkomandi þjónusta þýðir textana, sendir appið textann til þeirrar þjónustu.</string>
   <string name="morphe_stable_caption_blocks_title">Stöðugir textablokkir</string>
-  <string name="morphe_stable_caption_blocks_summary">Sýnir sjálfvirkan texta á einu máli í stöðugum, leslegum blokkum. Tvíliðu-texti notar alltaf blokkir. Sum orð gætu birst áður en þau eru sögð</string>
+  <string name="morphe_stable_caption_blocks_ai_hint">Hópast sjálfvirkt búin undirtextar í fullar setningar í stað þess að blikka orð fyrir orði</string>
+  <string name="morphe_stable_caption_blocks_summary">Sýna sjálfvirka texta sem heila blokkum</string>
+  <string name="morphe_caption_secondary_status_preparing">Búið til öðrum textum…</string>
+  <string name="morphe_caption_secondary_status_unavailable">Öðrum textum er ekki aðgengilegir</string>
+  <string name="morphe_caption_secondary_status_retry">Önnur þýðing á textatexta er tímabundið ekki aðgengileg</string>
+  <string name="morphe_caption_secondary_menu_hint">Kveiktu á tvítyngdum textatextum í valmynd spilara.</string>
   <!-- layout.captions.transcriptPatch -->
   <string name="morphe_fix_transcript_title">Lagfæra afrit</string>
   <string name="morphe_fix_transcript_summary">Lagar villu í forskilyrðisathugun sem getur komið í veg fyrir að afrit hleðst</string>
@@ -726,6 +1023,7 @@ Myndskeið eru beðin um með stuttu forskeyti af dulkóðuðu myndskeiðsauðke
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow &amp; Upprunalegar smámyndir</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; Stillmyndir</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">Stillmyndir</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">Skipta clickbait þumbnails út fyrir sönnu myndramma úr myndbandinu</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">Kyrrmyndir úr myndskeiðum</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">Kyrrmyndir eru teknar úr upphafi, miðju og lokum hvers myndskeiðs. Þessar myndir eru innbyggðar í YouTube og engin utanaðkomandi API er notuð</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">Taka ramma úr myndskeiði frá</string>
@@ -733,18 +1031,22 @@ Myndskeið eru beðin um með stuttu forskeyti af dulkóðuðu myndskeiðsauðke
   <string name="morphe_dearrow_thumbnail_stills_time_entry_2">Miðjan</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_3">Lok</string>
   <string name="morphe_dearrow_thumbnails_title">DeArrow-smámyndir</string>
+  <string name="morphe_dearrow_thumbnails_ai_hint">Skipta clickbait myndbandsthumbnails út fyrir val samfélagsins eða kyrrlíni út úr myndbandinu</string>
   <!-- "DeArrow" must be kept untranslated. -->
   <string name="morphe_dearrow_titles_title">DeArrow-titlar</string>
+  <string name="morphe_dearrow_titles_ai_hint">Skiptu clickbait-titla myndbanda út fyrir nákvæmari útgáfur fránotenda</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">Heimaflipi</string>
   <string name="morphe_dearrow_titles_icon_title">Sýna DeArrow-táknið</string>
-  <string name="morphe_dearrow_titles_icon_summary">Sýnir DeArrow tákninu á titlum myndbanda með titla eða þumblínustelu sem safnað er með almenningi. Ýttu á táknið til að sýna upprunalegan titla og þumblínu</string>
+  <string name="morphe_dearrow_titles_icon_summary">Sýnir DeArrow tákn á titlum myndbanda með titli eða thumbnail sem safnað er frá fjöldanum, eða thumbnail sem er tekið úr myndbandinu. Ýttu á táknið til að sýna upprunalegan titil og thumbnail</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Þú-flipi</string>
   <string name="morphe_dearrow_titles_player_title">Spilunarlistar &amp; tillögur spilara</string>
   <string name="morphe_dearrow_titles_search_title">Leitarniðurstöður</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Áskriftaflipi</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Sýna óskýrðar smástærðir</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">Skiptir einnig um þær smástærðir sem YouTube óskýrir sem viðkvætt efni, svo þær séu ekki óskýrðar</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">Sýna DeArrow-hnappinn</string>
   <string name="morphe_dearrow_vote_button_summary">Bætir hnappi efst í myndspilaranum til að greiða fyrir atkvæðagjöf um DeArrow-titla og þumblísteinar, eða senda inn nýja</string>
@@ -808,6 +1110,9 @@ Breytingar fela í sér:
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Sýna fjölda áhorfa á smámyndum</string>
   <string name="morphe_feed_view_count_summary">Fjöldi áhorfa á myndskeiðum í straumi er sýndur neðst til vinstri á smámyndum þeirra í stað undir titlinum. Sum myndskeið, eins og í hillum, sýna ef til vill ekki fjölda áhorfa</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Glermerki á smástærðum</string>
+  <string name="morphe_feed_glass_badges_summary">Merkin á smástærðum myndbanda í feed-inu, eins og lengd, fjöldi skoðana, fjöldi líka og hnappurinn \"Horfa síðar\", eru sýnd sem frostað gler. Krefst Android 12 eða nýrra</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Ekkert í biðröð</string>
   <string name="morphe_local_queue_empty_hint">Notaðu Spila næst í biðröð á hvaða myndskeiði sem er</string>
@@ -833,6 +1138,7 @@ Breytingar fela í sér:
   <string name="morphe_queue_type_entry_4">Morphe biðröð á biðlarahlið</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Útlit tækis</string>
+  <string name="morphe_change_form_factor_ai_hint">Gerið appið að líta út eins og spjaldtölvu-, sjónvarps- eða bílutakmörkun</string>
   <string name="morphe_change_form_factor_entry_1">Sjálfgefið</string>
   <string name="morphe_change_form_factor_entry_2">Sími</string>
   <string name="morphe_change_form_factor_entry_4">Bíll</string>
@@ -854,37 +1160,45 @@ Bílaútlit
 • Shorts opnast í venjulega spilaranum
 • Gömul aðgerðastika myndskeiðs sem er ekki samanfellanleg er sýnd"</string>
   <string name="morphe_change_form_factor_car_display_title">Bílastilling á bílaskjám</string>
-  <string name="morphe_change_form_factor_car_display_summary_on">Bílastilling er notuð þegar YouTube er sýnd á bílaskjá, til dæmis með Android Auto eða DriveDeck</string>
-  <string name="morphe_change_form_factor_car_display_summary_off">Bílastilling er ekki notuð á bílaskjám</string>
   <string name="morphe_change_form_factor_car_display_any_title">Nota á öllum uttanhliðarskjám</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_on">Hvert og einn skjár aðrúgnum skjá síma er talinn bílaskjár, þar á meðal sjónvarp eða vöktunarskjár</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_off">"Bílaskjár eru greindir með Android Auto, skjánumnefnum og notendaviðmóti bíla. Í Android 15 og nýrri er skjáspegling með DriveDeck, Gearslip, graphene-auto eða MyCar einnig talin bílaskjár"</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_title">Sjálfvirk fellingu stýrislána á skjáum bíla</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_on">Stýrislána fellur sjálfkrafa á skjáum bíla ef hún er ekki notuð í nokkrum tíma. Renndu upp frá neðra brúnni til að sýna hana</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_off">Stýrislána er alltaf sýnd á skjáum bíla</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_title">Töf á sjálfvirkri fellingu</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">Hversu lengi vendingarslássinn sýnist eftir að hann hafi komið fram eða verið snertur</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
   <string name="morphe_ambient_mode_screen_title">Umhverfisstilling</string>
+  <string name="morphe_ambient_mode_screen_ai_hint">Stillingar fyrir lituðum gljáa kringum myndbandspilara og hegðun bjartleika</string>
   <string name="morphe_ambient_mode_screen_summary">Stjórnaðu sýnileika Umhverfisstillingar og takmörkunum á orkunotkun</string>
   <string name="morphe_bypass_ambient_mode_restrictions_title">Sniðganga takmarkanir Umhverfisstillingar</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">Leyfir Umhverfisstillingu að vera virka í orkusparnaðarham</string>
   <string name="morphe_disable_ambient_mode_title">Slökkva á umhverfisstillingu</string>
+  <string name="morphe_disable_ambient_mode_ai_hint">Gljái myndbandslita kringum spilarann í dökkum ham</string>
   <string name="morphe_disable_fullscreen_ambient_mode_title">Slökkva á umhverfisstillingu í fullskjá</string>
   <string name="morphe_enhanced_ambient_mode_title">Uppbætt Ambient-stilling</string>
   <string name="morphe_enhanced_ambient_mode_summary">Lýsir upp allri horfunsíðunni og svörtum ramma með litum myndbandsins í stað Ambient-stillingar</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_title">Rafsparnaður</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_1">Slökkt</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_2">Jafnvægi</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_3">Hámarkaður</string>
   <string name="morphe_enhanced_ambient_mode_blur_title">Óskýrleiki ljóss</string>
   <string name="morphe_enhanced_ambient_mode_blur_summary">Hversu mikið ljósið við hliðina á myndbandinu er óskýrt. Með 0 varðveitir það lögun myndbandsins</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_title">Tíma dökknunar</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">Hversu lengi ljósið helst dimmt eftir að skrollingu lýkur. Ef valið er 0 þá dökkvar aðrar skrollingar ljósið og það snýr aftur strax eftir að skrollingu lýkur</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">Dökkva við skrollingu</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">Dökkvar ljósið þegar blaðrað er eða snert við</string>
+  <string name="morphe_enhanced_ambient_mode_placement_title">Sýna ljós í</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_1">Horfðarsíða og fullskjár</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_2">Aðeins horfðarsíða</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_3">Aðeins fullskjár</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_title">Halda texta læsilegum</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_summary">Dimmar ljósið á björtum myndböndum svo textinn á síðunni haldi sér læsilegum</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">Sléttun ljóss</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Hversu lengi ljósið tekur að fylgja myndbandinu. Með 0 fylgir það myndbandinu náið</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Styrkur ljóssins</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">Hversu sterkt ljósið er á horlofansíðunni og svörtum stöngum</string>
+  <string name="morphe_interface_ambient_colors_title">Umhverfislitar viðmótsins</string>
+  <string name="morphe_interface_ambient_colors_summary">Litar efsta hluta heimasíðu og rásarsíðu með mildum glóa frá formyndum, banneri eða prófílmynd</string>
+  <string name="morphe_shorts_ambient_mode_title">Umhverfisstilling Shorts</string>
+  <string name="morphe_shorts_ambient_mode_summary">Fyllir myrka svæðinstáðandi Shorts með mildum glóa í litum myndbandsins</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Fela sjálfspilandi forsýningu</string>
   <string name="morphe_hide_autoplay_preview_summary">Felur forskoðun næsta myndskeiðs í fullskjá áður en sjálfvirk spilun hefst</string>
@@ -913,16 +1227,20 @@ Stillingar → Spilun (eða Sjálfvirk spilun) → Sjálfvirk spilun næsta mynd
   <string name="morphe_hide_ask_gemini_button_summary">Felur hnappinn „Spyrja Gemini“ neðst í spjaldinu „Spyrja um þetta myndskeið“</string>
   <string name="morphe_hide_auto_generated_chapters_title">Fela sjálfvirkt búin kafla</string>
   <string name="morphe_hide_channel_bar_title">Fela rásarstiku</string>
+  <string name="morphe_hide_channel_bar_ai_hint">Fjarlægið myndríki, nafn og áskrifningsstika efndir myndbandspilarans</string>
   <string name="morphe_hide_channel_buttons_title">Fela hnappa rása</string>
   <string name="morphe_hide_channel_buttons_summary">Felur hnappa eins og Gerast áskrifandi, Skoða rás, Samfélag og YouTube Music úr rásakynningum í leitarniðurstöðum</string>
   <string name="morphe_hide_channel_watermark_title">Fela rásarvatnsmerkið</string>
   <string name="morphe_hide_chapters_button_title">Fela Kafla hnappinn</string>
   <string name="morphe_hide_community_posts_title">Fela samfélagsfærslur</string>
+  <string name="morphe_hide_community_posts_screen_summary">Veldu hvar á að fela færslur samfélagsins</string>
   <string name="morphe_hide_compact_banner_title">Fela þétta borða</string>
   <string name="morphe_hide_compact_banner_summary">Felur þétta borða og bil á milli sumra viðmótshluta</string>
   <string name="morphe_hide_crowdfunding_box_title">Fela fjáröflunarkassa</string>
   <string name="morphe_hide_emergency_box_title">Fela neyðarkassa</string>
+  <string name="morphe_hide_emergency_box_ai_hint">Fjarlægið upplýsingar um hjálparsíma við vanda og neyðaraðstoð yfir leit eða myndböndum</string>
   <string name="morphe_hide_expandable_card_title">Útvíkkanleg spjöld undir myndböndum</string>
+  <string name="morphe_hide_expandable_card_ai_hint">Fjarlægið eða collapseið efnis-, vöru- og upplýsingarkort neðan við spilarann</string>
   <string name="morphe_hide_expandable_card_entry_1">Sýna allt</string>
   <string name="morphe_hide_expandable_card_entry_2">Fela aðeins samantektarspjald</string>
   <string name="morphe_hide_expandable_card_entry_3">Fela allt</string>
@@ -941,6 +1259,7 @@ Stillingar → Spilun (eða Sjálfvirk spilun) → Sjálfvirk spilun næsta mynd
   <string name="morphe_hide_image_shelf_summary">Felur myndaraðir í leitarniðurstöðum</string>
   <string name="morphe_hide_in_this_video_button_title">Fela hnappinn \'Í þessu myndbandi\'</string>
   <string name="morphe_hide_info_panels_title">Fela upplýsingaspjöld</string>
+  <string name="morphe_hide_info_panels_ai_hint">Fjarlægið staðfestingar, Wikipedia og samhengisglugga sem birtast undir myndböndum</string>
   <string name="morphe_hide_info_panels_summary">Felur upplýsingaspjöld með samhengi, til dæmis læknisupplýsingar</string>
   <!-- 'Invite others to message' should be translated using the same localized wording YouTube displays
           for the card in the Messages section at the top of the Notifications tab. -->
@@ -950,6 +1269,10 @@ Stillingar → Spilun (eða Sjálfvirk spilun) → Sjálfvirk spilun næsta mynd
           This button usually appears in the Home feed for refreshing the feed. -->
   <string name="morphe_hide_latest_videos_button_title">Fela hnappinn „Nýjustu myndbönd“</string>
   <string name="morphe_hide_latest_videos_button_summary">Felur bláa borðann „Nýjustu myndbönd“ sem birtist efst í heimastreymi</string>
+  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
+          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
+  <string name="morphe_hide_live_chat_replay_button_title">Fela hnappinn \'Endursending lifandi spjalls\'</string>
+  <string name="morphe_hide_live_chat_replay_button_summary">Felur hnappinn fyrir endurspilun spjallsins í fullskjá</string>
   <string name="morphe_hide_live_streams_title">Fela beint streymi</string>
   <string name="morphe_hide_live_streams_summary">Felur myndbönd sem eru í beinni núna á forsíðu og í leitarniðurstöðum</string>
   <string name="morphe_hide_medical_panels_title">Fela lækningaspjöld</string>
@@ -978,6 +1301,7 @@ Stillingar → Spilun (eða Sjálfvirk spilun) → Sjálfvirk spilun næsta mynd
   <string name="morphe_hide_show_more_button_title">Fela \'Sýna meira\' hnappinn</string>
   <string name="morphe_hide_show_more_button_summary">Felur hnappinn sem stækkar myndskeiðin í leitarniðurstöðum</string>
   <string name="morphe_hide_subscribed_channels_bar_title">Fela stiku með áskriftarrásum</string>
+  <string name="morphe_hide_subscribed_channels_bar_ai_hint">Fjarlægið réttstæðu röð myndríka rásanna efst í áskrifningum</string>
   <string name="morphe_hide_subscribed_channels_bar_names_title">Fela nöfn áskriftarrása</string>
   <string name="morphe_hide_subscribed_channels_bar_names_summary">Felur nöfn rása í stiku áskriftarrása</string>
   <string name="morphe_hide_subscribers_community_guidelines_title">Fela reglur um áskrift</string>
@@ -1006,6 +1330,15 @@ Stillingar → Spilun (eða Sjálfvirk spilun) → Sjálfvirk spilun næsta mynd
   <string name="morphe_hide_view_count_summary">"Takmarkanir:
 • Shorts-hillur geta enn sýnt fjölda áhorfa
 • Virkar ekki með bílaútliti"</string>
+  <!-- 'View channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears under the account name at the top of the 'You' tab. -->
+  <string name="morphe_hide_view_channel_button_title">Fela hnappinn \'Skoða rás\'</string>
+  <!-- 'Visit channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_channel_button_title">Fela hnappinn \'Hætta við rás\'</string>
+  <!-- 'Visit Community' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_community_button_title">Fela hnappinn \'Hætta við samfélag\'</string>
   <string name="morphe_hide_web_search_results_title">Fela niðurstöður vefleitar</string>
   <string name="morphe_hide_web_search_results_summary">Felur hlutann \'Niðurstöður af vefnum\' í leitarniðurstöðum</string>
   <string name="morphe_hide_you_may_like_section_title">Fela hlutann „Þér gæti líkað“</string>
@@ -1074,6 +1407,7 @@ Stillingar → Spilun (eða Sjálfvirk spilun) → Sjálfvirk spilun næsta mynd
   <string name="morphe_hide_news_menu_title">Fela valmynd Frétta</string>
   <string name="morphe_hide_playables_menu_title">Fela valmynd Spilanlegs efnis</string>
   <string name="morphe_hide_podcasts_menu_title">Fela valmynd Hlaðvarpa</string>
+  <string name="morphe_hide_posts_menu_title">Fela valmynd færslna</string>
   <string name="morphe_hide_privacy_tos_footer_title">Fela lagalega og persónuverndarfótnótu</string>
   <string name="morphe_hide_shopping_menu_title">Fela valmynd Verslunar</string>
   <string name="morphe_hide_sports_menu_title">Fela valmynd Íþrótta</string>
@@ -1103,6 +1437,7 @@ Stillingar → Spilun (eða Sjálfvirk spilun) → Sjálfvirk spilun næsta mynd
   <string name="morphe_hide_featured_videos_section_title">Fela hlutann Sérvalin myndskeið</string>
   <string name="morphe_hide_hashtag_section_title">Fela hlutann Myllumerki</string>
   <string name="morphe_hide_how_this_was_made_section_title">Fela hlutann \'Hvernig þetta var búið til\'</string>
+  <string name="morphe_hide_how_this_was_made_section_ai_hint">Fjarlæg upplýsingar um breytt eða gervigreint efni úr lýsingunni</string>
   <string name="morphe_hide_hype_points_title">Fela Hype stig</string>
   <string name="morphe_hide_info_cards_section_title">Fela hlutann Upplýsingaspjöld</string>
   <string name="morphe_hide_key_concepts_section_title">Fela hlutann \'Lykilhugtök\'</string>
@@ -1115,6 +1450,7 @@ Stillingar → Spilun (eða Sjálfvirk spilun) → Sjálfvirk spilun næsta mynd
   <string name="morphe_hide_filter_bar_screen_summary">Veldu hvar á að fela sleðandi síustikuna</string>
   <string name="morphe_hide_filter_bar_in_comments_title">Fela í athugasemdum</string>
   <string name="morphe_hide_filter_bar_in_feed_title">Fela í straumum</string>
+  <string name="morphe_hide_filter_bar_in_feed_ai_hint">Röð efnisflaga efst á Heima, eins og Allt, Tónlist og Leikir</string>
   <string name="morphe_hide_filter_bar_in_related_videos_title">Fela í tengdum myndskeiðum</string>
   <string name="morphe_hide_keyword_content_screen_title">Sía fyrir leitarorð</string>
   <string name="morphe_hide_keyword_content_screen_summary">Veldu ákveðin orð eða setningar til að fela myndskeið í straumum og leit</string>
@@ -1148,6 +1484,29 @@ Lykilorð geta verið hvaða texti sem er sem birtist í titlum myndbanda. @Nota
   <string name="morphe_hide_stats_hidden_24h_reset_title">Endurstilla teljara síðasta sólarhrings?</string>
   <string name="morphe_hide_stats_hidden_all_title">Myndskeið falin, samtals</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Endurstilla heildarteljara?</string>
+  <string name="morphe_unwatched_videos_screen_title">Óhorfin myndskeið</string>
+  <string name="morphe_unwatched_videos_screen_summary">Sía horfin myndskeið og veldu hvar eigi að sýna skiptival toolbar-ins</string>
+  <string name="morphe_hide_watched_videos_title">Fela horfin myndskeið</string>
+  <string name="morphe_hide_watched_videos_summary">Fela myndskeið þar sem framgangur horfðs er náð í valda prósentuna</string>
+  <string name="morphe_watched_video_percentage_title">Hlutfall horfðs</string>
+  <string name="morphe_watched_video_percentage_ai_hint">Hversu mikið af myndbandinu þú hefur horft á, sýnt sem slasa á thumbnail</string>
+  <string name="morphe_watched_video_percentage_summary">Lágmarksframgangur í myndbandi til þess að það teljist skoðuðu</string>
+  <string name="morphe_unwatched_videos_button_title">Sýna skiptiknappa í verkfærisstangni</string>
+  <string name="morphe_unwatched_videos_button_summary">Skipta á milli allra myndbanda og óskoðaðra myndbanda úr verkfærisstangni</string>
+  <string name="morphe_unwatched_videos_screens_title">Sýna skiptiknappann og síaðu</string>
+  <string name="morphe_unwatched_videos_home_title">Heima</string>
+  <string name="morphe_unwatched_videos_subscriptions_title">Áskriftir</string>
+  <string name="morphe_unwatched_videos_search_title">Leitarosni</string>
+  <string name="morphe_unwatched_videos_channels_title">Síðum rásanna</string>
+  <string name="morphe_unwatched_videos_about_category_title">Um óskoðuð myndbönd</string>
+  <string name="morphe_unwatched_videos_about_summary">"Myndbönd eru falin af frammistöðulínu þumblýsingar þeirra
+Myndbönd án frammistöðulínu eru alltaf sýnileg. Shorts, spilunarlistar og blandið eru aldrei falið
+Valdir skjáir eru síaðir og sýna hnapp tólgeislasins
+Hnappur tólgeislasins endursýnir síðuna. Eftir að hafa breytt síunni hér, endursýndu eða opnað síðuna aftur til að sía hana aftur"</string>
+  <string name="morphe_unwatched_videos_show_all">Sýna öll myndbönd</string>
+  <string name="morphe_unwatched_videos_chip">Óhorfin</string>
+  <string name="morphe_unwatched_videos_show_unwatched">Sýna óhorfin myndbönd</string>
+  <string name="morphe_unwatched_videos_refresh">Endursýndu eða opnaðu þessa síðu aftur til að beita myndbandssíunni</string>
   <string name="morphe_hide_videos_by_duration_screen_title">Tímastillingarsía</string>
   <string name="morphe_hide_videos_by_duration_screen_summary">Fela myndskeið í gáttum og leit sem eru of stutt eða of löng</string>
   <string name="morphe_hide_videos_by_duration_about_summary">"Heima / Áskriftir / Leitarstathi eru síaðir til að fela myndskeið eftir tímeigin
@@ -1156,6 +1515,7 @@ Takmarkanir:
 • Beinar útvarðanir, Shorts, spilunarlistar og blandaðar listar eru ekki faldar
 • Myndskeið með óþekktan tímeigin eru ekki faldin"</string>
   <string name="morphe_hide_videos_by_duration_home_title">Fela myndskeið á forsíðu eftir tímasetningu</string>
+  <string name="morphe_hide_videos_by_duration_home_ai_hint">Fela stutt eða mjög löng myndbönd úr feed-inu</string>
   <string name="morphe_hide_videos_by_duration_maximum_title">Hámarkstímeigin (mínútur)</string>
   <string name="morphe_hide_videos_by_duration_maximum_summary">Myndskeið lengri en þetta eru falin. 0 = enginn hámarkstími</string>
   <string name="morphe_hide_videos_by_duration_minimum_title">Lágmarkstímeigin (mínútur)</string>
@@ -1187,16 +1547,16 @@ Takmarkanir:
   <string name="morphe_hide_live_chat_donators_bar_title">Fela stiku yfir styrktaraðila</string>
   <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Fela gjafahreyfingu og spjöld</string>
   <string name="morphe_hide_live_chat_gift_button_title">Fela gjafahnappinn</string>
-  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
-          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
-  <string name="morphe_hide_live_chat_replay_button_title">Fela hnappinn \'Endursending lifandi spjalls\'</string>
-  <string name="morphe_hide_live_chat_replay_button_summary">Felur hnappinn fyrir endurspilun spjallsins í fullskjá</string>
   <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Fela hnapp til að skruna niður</string>
   <string name="morphe_hide_live_chat_timed_reactions_title">Fela tímasettar viðbrögð</string>
   <string name="morphe_hide_live_chat_timed_reactions_summary">Felur hnappinn sem gerir notendum kleift að bregðast við með emojium í beinu spjalli</string>
   <string name="morphe_hide_live_chat_tooltips_title">Fela tólumál</string>
   <string name="morphe_hide_live_chat_tooltips_summary">Felur sprettiglugga sem birtast nálægt spjallstikunni, eins og tilkynningu um spjall eingöngu fyrir áskrifendur</string>
   <string name="morphe_hide_live_chat_top_fans_button_title">Fela hnappinn \'Bestu aðhyarlar\'</string>
+  <!-- 'All messages' and 'Top messages' should be translated using the same localized wording YouTube displays
+          for the live chat filter options in the menu at the top of the live chat. -->
+  <string name="morphe_show_live_chat_all_messages_title">Sýna \"öll skilaboð\"</string>
+  <string name="morphe_show_live_chat_all_messages_summary">Beinspjall opnast með \"öll skilaboð\" í stað \"top skilaboð\"</string>
   <string name="morphe_post_buttons_screen_summary">Veldu uppsetningu hnappa neðan við færslur samfélagsins og hvaða hnappa skal fela</string>
   <string name="morphe_hide_post_comments_preview_title">Fela forskoðun athugasemda</string>
   <string name="morphe_hide_post_comments_preview_summary">Felur forskoðun athugasemda undir færslum</string>
@@ -1207,6 +1567,7 @@ Takmarkanir:
   <string name="morphe_post_buttons_layout_entry_2">Þvinguð</string>
   <!-- layout.hide.infocards.hideInfoCardsPatch -->
   <string name="morphe_hide_info_cards_title">Fela upplýsingaspjöld</string>
+  <string name="morphe_hide_info_cards_ai_hint">Fjarlæg uppsprettuglugga með i-táknum og tilmæltum tengslum í horninu á myndbandinu</string>
   <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
   <!-- 'Lock screen' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_player_flyout_lock_screen_title">Fela valmyndina \'Læsa skjá\'</string>
@@ -1249,6 +1610,7 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_hide_player_flyout_watch_in_vr_title">Fela valmyndina \'Horfa í VR\'</string>
   <!-- layout.hide.player.popup.disablePlayerPopupPanelsPatch -->
   <string name="morphe_disable_player_popup_panels_title">Slökkva á sprettigluggum spilara</string>
+  <string name="morphe_disable_player_popup_panels_ai_hint">Kemur í veg fyrir að lýsing, athugasemdir eða kaflar opnist sjálfkrafa þegar myndband hefst</string>
   <string name="morphe_disable_player_popup_panels_summary">Kemur í veg fyrir að spilunarlista- og beinu spjallspjöld opnist sjálfkrafa</string>
   <!-- layout.hide.relatedvideooverlay.hideRelatedVideoOverlayPatch -->
   <string name="morphe_hide_player_related_videos_overlay_title">Fela yfirlagið \'Fleiri myndskeið\'</string>
@@ -1257,16 +1619,19 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_hide_player_related_videos_title">Fela tengd myndskeið</string>
   <!-- layout.hide.rollingnumber.disableRollingNumberAnimationPatch -->
   <string name="morphe_disable_rolling_number_animations_title">Slökkva á hreyfimyndum talna</string>
+  <string name="morphe_disable_rolling_number_animations_ai_hint">Snúningur á teljara þegar fjöldi líka eða skoðana breytist</string>
   <string name="morphe_disable_rolling_number_animations_summary">Stöðvar talningarhreyfinguna á like- og skoðunartölum</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">Slökkva á tvísmelli til að líka við</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Slökkva á láréttri sveiflu</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Óvirkja lóðrétta sveiflu</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Fela merki aðgerðahnappa</string>
   <string name="morphe_hide_shorts_ai_button_title">Fela AI-hnapp</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Fela merkið „Sjálfvirk talsetning“</string>
   <string name="morphe_hide_shorts_category_title">Fela Shorts</string>
   <string name="morphe_hide_shorts_effect_button_title">Fela áhrifahnappinn</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Fela merki fyrir hlekk á myndskeið</string>
+  <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Fjarlæg tengda hnappinn fyrir fulllengda myndbandið ofan yfir Shorts-titilinn</string>
   <string name="morphe_hide_shorts_gesture_hints_title">Fela bendingaábendingar</string>
   <string name="morphe_hide_shorts_green_screen_button_title">Fela hnappinn „Grænn skjár“</string>
   <string name="morphe_hide_shorts_hashtag_button_title">Fela myllumerkjahnappinn</string>
@@ -1357,6 +1722,7 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_miniplayer_swipe_up_expand_title">Stækka með strjúki upp</string>
   <string name="morphe_miniplayer_swipe_up_expand_summary">Að strjúka lágmarksspilaranum upp stækkar spilarann, í stað þess að færa lágmarksspilarann efst á skjáinn</string>
   <string name="morphe_miniplayer_type_title">Gerð smáspilara</string>
+  <string name="morphe_miniplayer_type_ai_hint">Lítill svifandi myndbandaflutningur sem birtist þegar þú yfirgefir myndband eða skrollar í burt</string>
   <string name="morphe_miniplayer_type_entry_0">Óvirkt</string>
   <string name="morphe_miniplayer_type_entry_1">Sjálfgefið</string>
   <string name="morphe_miniplayer_type_entry_2">Lágmarks</string>
@@ -1375,12 +1741,19 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_override_youtube_music_buttons_summary">Opnar uppáhalds tónlistarforritið þitt í stað innbyggða YouTube Music forritsins</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">Niconico-athugasemdir</string>
+  <string name="morphe_niconico_comments_screen_ai_hint">Sýna danmaku eða skrollandi spjall skilaboð í „bullet-stíl“ sem fljúga yfir myndbandið</string>
   <string name="morphe_niconico_comments_screen_summary">Sýna beint spjall og endurspilun spjalls sem athugasemdir sem renna yfir myndskeiðið</string>
   <string name="morphe_niconico_comments_summary">Sýnir yfirlagshnapp í myndskeiðsspilaranum. Ýttu til að sýna eða fela athugasemdir, ýttu og haltu fyrir flýtistillingar</string>
   <string name="morphe_niconico_comments_display_area_title">Sýningarsvæði</string>
   <string name="morphe_niconico_comments_display_area_summary">Hversu stór hluti spilarans, ofan frá, athugasemdirnar nota. Lægri gildi halda neðri hluta myndbandsins skýrum</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Sýna í liðnum frumsýningum</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">Endurspilun spjalls fyrir liðnar frumsýningar</string>
+  <string name="morphe_niconico_comments_filter_title">Sía fyrir athugasemdir</string>
+  <string name="morphe_niconico_comments_filter_all">Allar athugasemdir</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Eingöngu tákn</string>
+  <string name="morphe_niconico_comments_filter_text_only">Eingöngu texti</string>
+  <string name="morphe_niconico_comments_font_color_title">Litur leturs í athugasemdum</string>
+  <string name="morphe_niconico_comments_font_color_summary">Stilltu hex-lit fyrir venjulegar athugasemdir</string>
   <string name="morphe_niconico_comments_font_size_title">Leturstærð athugasemda</string>
   <string name="morphe_niconico_comments_font_size_summary">Textastærð athugasemda (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Fela athugasemdir sem myndu skera hverja öðru</string>
@@ -1412,6 +1785,9 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_niconico_comments_timed_comments_summary">Á myndböndum án spjalls eru efstu athugasemdir sem innihalda tíma, eins og 1:23, sýndar á þeim tímapunkti</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Sýna tímaskráða athugasemdir með endspilun spjalls</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Á endurspilunum af beinum útsendingum og frumsýningum eru tímaskráðar athugasemdir einnig sýndar með spjallinu</string>
+  <string name="morphe_niconico_comments_translate_title">Þýða athugasemdir</string>
+  <string name="morphe_niconico_comments_translate_summary">Þýðir athugasemdir á erlendum tungumálum áður en þær eru sýndar á skjá</string>
+  <string name="morphe_niconico_comments_translation_title">Þýðing</string>
   <string name="morphe_niconico_comments_travel_duration_title">Ferðatími</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Hversu margar sekúndur athugasemdir taka að fara yfir skjáinn. Lægri gildi hreyfast hraðar</string>
   <string name="morphe_niconico_comments_video_types_title">Vídegerðir</string>
@@ -1424,6 +1800,7 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_restore_original_titles_loading">Hleður titli…</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Spilun í straumum</string>
+  <string name="morphe_playback_in_feeds_ai_hint">Myndbönd í feed-inu byrja að spila sjálfkrafa þegar þú skrollar</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Alltaf kveikt</string>
   <string name="morphe_playback_in_feeds_entry_wifi_only">Aðeins Wi-Fi</string>
   <string name="morphe_playback_in_feeds_entry_off">Slökkt</string>
@@ -1436,6 +1813,7 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_disable_fullscreen_gestures_title">Bendingar í fullskjá</string>
   <string name="morphe_disable_fullscreen_gestures_summary">Bendingar spilara í fullskjá</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_title">Slökkva á bendingu upp til að draga úr fullskjá í andlitsmynd</string>
+  <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">Að strika upp í fullskjáham þýðir að listi yfir öðrum myndböndum opnast</string>
   <string name="morphe_disable_fullscreen_sliding_down_gesture_title">Slökkva á bendingu niður í andlitsmynd</string>
   <string name="morphe_disable_fullscreen_zoom_gesture_title">Slökkva á klípibendingu til að stækka</string>
   <string name="morphe_restore_pinch_to_zoom_title">Endurheimta klípibendingu til að stækka</string>
@@ -1456,6 +1834,7 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_fullscreen_video_alignment_button_title">Sýna hnapp fyrir stillingu myndbands</string>
   <string name="morphe_fullscreen_video_alignment_button_summary">Ýttu til að skipta á efri, miðju og neðri stillingu í fullskjáham</string>
   <string name="morphe_fullscreen_video_scale_title">Stærð myndbands í fullskjá</string>
+  <string name="morphe_fullscreen_video_scale_ai_hint">Aðstæðu zooma eða skera út til að fjarlægja svarta ramma og fylla allan skjáinn</string>
   <string name="morphe_fullscreen_video_scale_entry_default">Sjálfgefið</string>
   <string name="morphe_fullscreen_video_scale_entry_stretch">Teygja (fylla skjá)</string>
   <string name="morphe_fullscreen_video_scale_entry_zoom">Aðdráttur (klippa til að fylla)</string>
@@ -1465,6 +1844,7 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_fullscreen_video_scale_button_fullscreen_only_summary">Fela stærðarhnapp myndbandsins í andlitsmynd spilara</string>
   <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
   <string name="morphe_open_videos_fullscreen_title">Opna myndskeið í fullskjá</string>
+  <string name="morphe_open_videos_fullscreen_ai_hint">Byrja öll myndbönd í fullskjá landslagsham</string>
   <string name="morphe_open_videos_fullscreen_entry_1">Óvirkt</string>
   <string name="morphe_open_videos_fullscreen_entry_3">Landslag</string>
   <!-- layout.player.icons.playerIconStylePatch -->
@@ -1526,6 +1906,7 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_shorts_icon_style_title">Stíll Shorts-táknsins</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Virkja skrollun í leyndarmóðu</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Horfðu á Shorts án þess að bæta þau í horfunsöguna þína</string>
   <string name="morphe_enable_shorts_incognito_scrolling_summary">Sýnir mælaðar Shorts í leyndarmóðu án þess að nota horfna sögu þína</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">Slökkva á endurupptöku við ræsingu</string>
@@ -1536,6 +1917,7 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_shorts_player_type_shorts">Shorts spilari</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
+  <string name="morphe_snackbar_screen_ai_hint">Sérsniðið eða fjarlægðu litlar tilkynningar sem birtast neðst á skjánum</string>
   <string name="morphe_snackbar_screen_summary">Fela snackbar-tilkynningar eða breyta litum og lögun þeirra</string>
   <string name="morphe_custom_snackbar_color_dark_title">Bakgrunnslitur í dökku þema</string>
   <string name="morphe_custom_snackbar_color_dark_summary">Bakgrunnslitur snackbar í dökku þema. Textinn er svartur eða hvítur, eftir því hvort er læsilegra</string>
@@ -1547,6 +1929,7 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_custom_snackbar_theme_title">Sérsniðin snackbar-tilkynning</string>
   <string name="morphe_custom_snackbar_theme_summary">Snackbar notar litina og horngeislann hér að neðan í stað lita gagnstæðs þema</string>
   <string name="morphe_hide_snackbar_title">Fela skyndiskilaboð</string>
+  <string name="morphe_hide_snackbar_ai_hint">Lítla skilaboðaslínan sem birtist neðst, eins og \"Vistað í horfa síðar\"</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_all_subscriptions">Allar áskriftir</string>
   <string name="morphe_change_start_page_entry_browse">Vafra um rásir</string>
@@ -1559,15 +1942,19 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_change_start_page_entry_music">Tónlist</string>
   <string name="morphe_change_start_page_entry_news">Fréttir</string>
   <string name="morphe_change_start_page_entry_notifications">Tilkynningar</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Miðstöð Premium-meðlima</string>
+  <string name="morphe_change_start_page_entry_purchases">Kaupir</string>
   <string name="morphe_change_start_page_entry_shopping">Verslun</string>
   <string name="morphe_change_start_page_entry_sports">Íþróttir</string>
   <string name="morphe_change_start_page_entry_trending">Vinsælt</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Sýndarveruleiki</string>
   <string name="morphe_change_start_page_entry_your_clips">Klippurnar þínar</string>
+  <string name="morphe_change_start_page_entry_your_videos">Vídeón þín</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Laga stöðustiku sem þekur efstu stikurnar</string>
   <string name="morphe_fix_status_bar_layout_summary">Heldur útliti stöðustikunnar samræmdu, svo hún þeki ekki efstu stikurnar og skilji ekki eftir tómt svæði fyrir ofan spilarann. Slökktu á þessu ef forritið hrynur eða efstu stikurnar líta rangt út</string>
   <string name="morphe_hide_status_bar_title">Fela stöðustikuna</string>
+  <string name="morphe_hide_status_bar_ai_hint">Fela kerfisstanguna efst þar sem klukkan, rafhlaðan og tilkynningar eru</string>
   <string name="morphe_hide_status_bar_summary">Felur stöðustiku kerfisins. Strjúktu niður frá efri brúninni til að sýna hana í smá stund</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Hald spilara undir skurði skjásins</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Flytur myndspilara í lóðréttri stillingu undir skurð skjásins þegar stöðustikuna er falin, sem skilur eftir tómum stöku efst. Slökkvið á þessu til að leyfa myndbandinu að fylla skjáinn á bak við skurðinn</string>
@@ -1577,6 +1964,7 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_gradient_loading_screen_title">Virkja stigvaxandi lit á ræsiskjá</string>
   <string name="morphe_gradient_loading_screen_summary">Sýnir stigulsbakgrunn á hleðsluskjánum í stað einlits litar</string>
   <string name="morphe_seekbar_custom_color_title">Virkja sérsniðinn lit á leitarstiku</string>
+  <string name="morphe_seekbar_custom_color_ai_hint">Litur frammistöðustangunnar fyrir myndbandið, sem er rauð að eðli sínu</string>
   <string name="morphe_seekbar_custom_color_invalid">Ógilt litagildi leitarstikunnar</string>
   <string name="morphe_seekbar_custom_color_accent_title">Áherslulitur leitarstikunnar</string>
   <string name="morphe_seekbar_custom_color_accent_summary">Stilltu aukalitinn á framvindustiku myndskeiðsins</string>
@@ -1611,6 +1999,7 @@ Til að sýna valmyndina 'Hljóðrás', breyttu 'Falsa myndstrauma' í hvaða bi
   <string name="morphe_searchbar_type_entry_extra_wide">Mjög breið</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">Sía fyrir AI-rásir</string>
+  <string name="morphe_hide_aislist_screen_ai_hint">Banna slop og gervirödd eða sjónræn upptök með AiSList gagnagrunninum</string>
   <string name="morphe_hide_aislist_screen_summary">Fela myndskeið frá rásum sem AiSList-samfélagið hefur merkt sem AI-efni</string>
   <string name="morphe_aislist_submit_title">Tilkynna gervigreindarrás</string>
   <string name="morphe_aislist_submit_dialog_message">"Senda %s til AiSList, með þetta myndband sem sönnunargagn?
@@ -1663,7 +2052,16 @@ Listinn er sóttur af GitHub og myndskeið eru síuð í tækinu þínu"</string
   <string name="morphe_auto_pause_on_screen_lock_always">Alltaf hlé þegar læst er</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Hlé nema þráðlaust hljóð sé tengt</string>
   <string name="morphe_remove_background_playback_restrictions_title">Fjarlægja takmarkanir á spilun í bakgrunni</string>
+  <string name="morphe_remove_background_playback_restrictions_ai_hint">Haldtu hljóðinu áfram meðan skjárinn er slökkuð, síminn læstur eða eftir að hafa skipt yfir í annað forrit</string>
   <string name="morphe_shorts_disable_background_playback_title">Slökkva á spilun í bakgrunni</string>
+  <!-- misc.dailylimit.dailyVideoLimitPatch -->
+  <string name="morphe_daily_video_limit_screen_title">Dagleg markmál fyrir myndbönd</string>
+  <string name="morphe_daily_video_limit_screen_summary">Fela Heima- og Áskriftasýnishliðina eftir að ákveðnum fjölda myndbanda hefur verið horfið á á einum degi</string>
+  <string name="morphe_daily_video_limit_enabled_title">Virkja daglegt markmál fyrir myndbönd</string>
+  <string name="morphe_daily_video_limit_enabled_summary">Heima- og Áskriftasýnishliðin eru fæld þegar daglegum mörkum er náð. Myndbönd sem spila aðeins í sýnishliðinni eru ekki taldin</string>
+  <string name="morphe_daily_video_limit_max_title">Hámark myndbanda á dag</string>
+  <string name="morphe_daily_video_limit_max_summary">Hámarkstala einstakra myndbanda til að horfa á á hverjum degi áður en uppgangar eru faldar. Endurstillist sjálfkrafa uppi á miðnætti</string>
+  <string name="morphe_daily_video_limit_reached_message">Dagleg markmið fyrir myndbönd náð (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">Vista tilkynningum</string>
   <string name="morphe_debug_save_push_notifications_summary">Vistar móttáknar push-tilkynningar í skrá í gögnum appsins. Skráin getur innihaldið einkalegar upplýsingar, svo sem texta tilkynninga og nöfn rása</string>
@@ -1699,9 +2097,14 @@ Listinn er sóttur af GitHub og myndskeið eru síuð í tækinu þínu"</string
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Endurheimta gamlan stíl spilarahnappa</string>
   <string name="morphe_restore_old_player_buttons_summary">Skilar djörfum stjórntækjum spilarans í eldra, grennra útlit</string>
+  <!-- misc.privacy.disablePostHistoryPatch -->
+  <string name="morphe_disable_post_history_title">Slökkva á færsluferil</string>
+  <string name="morphe_disable_post_history_summary">Samfélagsfærslur sem þú opnar eða skrollaðu framhjá bætast ekki við YouTube-sögu þína</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">Ghost-stilling</string>
+  <string name="morphe_ghost_play_screen_ai_hint">Einkaleg skoðun í dulnaðarham sem heldur skoðuninni út úr sögulegu yfirliti og tillögum í feed-inu</string>
   <string name="morphe_ghost_play_screen_summary">Horfa á myndböndum án þess að hafa áhrif á horfna sögu eða tilmælingar</string>
+  <string name="morphe_ghost_play_already_saved_to_history_toast">Nú þegar vistað í horfnasögu YouTube</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Ónafngefa spilunarbeiðnir</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">Fjarlægir upplýsingum um reikning úr Ghost-spilun og beiðnum um atburði til að tryggja betri einangrun. Efni með aldurs fyrirvara, aðgangur eingöngu fyrir meðlimi og Premium eiginleikar eru ekki aðgengilegir þegar þetta er virkt</string>
   <string name="morphe_ghost_play_auto_search_title">Sjálfvirkt Ghost-hamur fyrir myndbönd úr leit</string>
@@ -1722,15 +2125,16 @@ Listinn er sóttur af GitHub og myndskeið eru síuð í tækinu þínu"</string
   <string name="morphe_ghost_play_channels_loading_details">Hleður nýleg myndskeið…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">Engar nýlegar myndbönd fundin (snertu til að reyna aftur)</string>
   <string name="morphe_ghost_play_channels_recent_videos">Nýleg myndskeið</string>
-  <string name="morphe_ghost_play_channels_search_count">%d rásir fundust — ýttu á Bæta við til að virkja sjálfvirkan ghost</string>
+  <string name="morphe_ghost_play_channels_search_count">%s rásum fundnum — smelltu við Bæta til að virkja sjálfvirka ghost-stillingu</string>
   <string name="morphe_ghost_play_channels_search_error">Leitin misstókst. Athugaðu tenginguna og reyndu aftur.</string>
   <string name="morphe_ghost_play_channels_search_guide">Sláðu inn nafn rásar, @notandanafn eða YouTube tengil og ýttu á Leita</string>
   <string name="morphe_ghost_play_channels_search_hint">Nafn rásar, @notandanafn eða URL…</string>
   <string name="morphe_ghost_play_channels_search_no_results">Engar rásir fundust fyrir þessa leit</string>
   <string name="morphe_ghost_play_channels_searching">Leita að YouTube rásum…</string>
-  <string name="morphe_ghost_play_channels_tab_saved">Býrt við (%d)</string>
+  <string name="morphe_ghost_play_channels_tab_saved">Bætt við (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">Leita og bæta við</string>
   <string name="morphe_ghost_play_enabled_title">Virkja Ghost-ham</string>
+  <string name="morphe_ghost_play_enabled_ai_hint">Skoðun í dulnaðarham: horfðu án þess að vista í sögulegt yfirlit</string>
   <string name="morphe_ghost_play_enabled_summary">Leyfir horningu á valnum myndböndum, Shorts, leitum, rásum eða öllum karlum án þess að hafa áhrif á áhorfsferil eða mælingar</string>
   <string name="morphe_ghost_play_external_links_title">Myndbönd opnuð úr öðrum forritum</string>
   <string name="morphe_ghost_play_external_links_entry_normal">Opna eðlilega</string>
@@ -1753,37 +2157,51 @@ Listinn er sóttur af GitHub og myndskeið eru síuð í tækinu þínu"</string
   <string name="morphe_ghost_play_history_item_removed_toast">Fjarlægt úr staðbundinni Ghost-sögu</string>
   <string name="morphe_ghost_play_history_limit_title">Markmörk fyrir staðbundna Ghost-sögu</string>
   <string name="morphe_ghost_play_history_limit_summary">Hátækni myndbanda geymdra á tækinu (eldsta efni fjarlægð sjálfkrafa)</string>
-  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$d myndbönd vistuð (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Engin myndbönd vistuð</string>
+  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s myndböndum vistaðum (%3$s)</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Engar myndbönd vistuð</string>
   <string name="morphe_ghost_play_history_limit_100">100 myndbönd</string>
   <string name="morphe_ghost_play_history_limit_500">500 myndbönd</string>
   <string name="morphe_ghost_play_history_limit_2000">2.000 myndbönd</string>
   <string name="morphe_ghost_play_history_limit_unlimited">Ótakmarkað</string>
   <string name="morphe_ghost_play_history_no_match">Engin viðeigandi myndbönd í staðbundinni Ghost-sögu</string>
+  <string name="morphe_ghost_play_history_save_cd">Vista í horfnasögu YouTube</string>
+  <string name="morphe_ghost_play_history_saved_cd">Vistað í horfnasögu YouTube</string>
   <string name="morphe_ghost_play_history_search_hint">Sía eftir titli myndbands eða rás…</string>
-  <string name="morphe_ghost_play_history_subtitle_size">%d myndbönd (%s) · smelltu til að halda áfram í Ghost-ham, haltu inni til að fjarlægja</string>
+  <string name="morphe_ghost_play_history_subtitle_size">%s myndböndum (%s) · smelltu til að halda áfram í Ghost-stöðu, haltu niður til að fjarlægja</string>
   <string name="morphe_ghost_play_local_history_title">Geyma staðbundna Ghost-sögu</string>
   <string name="morphe_ghost_play_local_history_summary">Mannar Ghost-hamra myndbönd og endurtilspilunarstöður á þessu tæki einu (sendast aldrei til YouTube)</string>
   <string name="morphe_ghost_play_manage_channels_title">Sjálfvirkt Ghost-hamur fyrir rásir</string>
   <string name="morphe_ghost_play_manage_channels_summary">Leita, bæta við, skoða og stýra rásum sem spila alltaf í Ghost-hammi</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">%d rásir stilltar — smelltu til að leita, skoða eða fjarlægja</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">%s rásum stilltum — smelltu til að leita, skoða eða fjarlægja</string>
   <string name="morphe_ghost_play_mode_active_title">Ghost-hamur virkur</string>
   <string name="morphe_ghost_play_mode_active_summary">Þegar þetta er PÁÐ spilar hvert myndband sem þú opnar eðlilega úr feedum, tengdum myndböndum eða leit í Ghost-hamnum án þess að nota valmyndina með þremur punktum, og leitir eru ekki vistaðar í leitsögu</string>
   <string name="morphe_ghost_play_persist_mode_title">Muna Ghost-hammynd við endurræsingu</string>
   <string name="morphe_ghost_play_persist_mode_summary">heldur Ghost-hammynni virkum jafnvel eftir að lokað er og opnað er á YouTube aftur</string>
+  <string name="morphe_ghost_play_player_button_action_title">Aðgerð spilarahnapps</string>
+  <string name="morphe_ghost_play_player_button_action_entry_toggle">Snuðga Ghost-ham</string>
+  <string name="morphe_ghost_play_player_button_action_entry_save">Vista í áhorfssögu</string>
   <string name="morphe_ghost_play_player_button_title">Sýna hnappinn Ghost-hamur</string>
-  <string name="morphe_ghost_play_player_button_summary">Sýnir skiptihnapp fyrir Ghost-ham fyrir myndspilara (efnið er efst við langstýringu fyrir hraðstýringar)</string>
-  <string name="morphe_ghost_play_quick_channel_count">%d rásir stilltar</string>
-  <string name="morphe_ghost_play_quick_channel_manage_btn">Listi (%d)</string>
+  <string name="morphe_ghost_play_player_button_summary">Sýnir hnapp fyrir Ghost-ham í myndspilaranum (long-press fyrir stuttstýringar)</string>
+  <string name="morphe_ghost_play_quick_channel_count">%s rásum stilltum</string>
+  <string name="morphe_ghost_play_quick_channel_manage_btn">Listi (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Sjálfvirkt-ghost SLÖKKAÐ fyrir þennan rás</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Sjálfvirkt-ghost ON fyrir þennan rás</string>
+  <string name="morphe_ghost_play_quick_history_sub">%s myndbönd · halda áfram eða vista í YouTube</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s myndbönd · smelltu til að halda áfram í Ghost-ham</string>
   <string name="morphe_ghost_play_quick_power_hint">Snertu til að skipta yfir í Ghost-ham</string>
+  <string name="morphe_ghost_play_quick_save_btn">Vista</string>
+  <string name="morphe_ghost_play_quick_save_history_title">Vista í áhorfssögu</string>
+  <string name="morphe_ghost_play_quick_saved_btn">Vistað ✓</string>
+  <string name="morphe_ghost_play_quick_saved_history_title">Vistað í áhorfssögu</string>
+  <string name="morphe_ghost_play_quick_saving_btn"> að vista…</string>
   <string name="morphe_ghost_play_quick_timer_title">Tímað Ghost-hamur</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Hreinsa tímasetningu (halda ON)</string>
   <string name="morphe_ghost_play_quick_timer_change">Breyta tíma</string>
-  <string name="morphe_ghost_play_quick_timer_running">Tímsetning virk · %d mín eftir</string>
+  <string name="morphe_ghost_play_quick_timer_running">Tímavinna virk · %s mín eftir</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">Sniðast sjálfkrafa aftur í venjulegan ham þegar lokið</string>
   <string name="morphe_ghost_play_quick_timer_sub">Ýttu til að velja tíma</string>
+  <string name="morphe_ghost_play_save_to_history_failed_toast">Gat ekki vistað í áhorfssögu YouTube</string>
+  <string name="morphe_ghost_play_saved_to_history_toast">Vistað í áhorfssögu YouTube</string>
   <string name="morphe_ghost_play_session_off_toast">Ósýnilegur ham af — aftur í eðlilega spilun</string>
   <string name="morphe_ghost_play_session_on_toast">Ósýnilegur ham á — myndbönd munu ekki hafa áhrif á sögu eða tilmælingar</string>
   <string name="morphe_ghost_play_state_off">Slökkt</string>
@@ -1791,16 +2209,16 @@ Listinn er sóttur af GitHub og myndskeið eru síuð í tækinu þínu"</string
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Tímaskot hreinsað — Ósýnilegur ham heldur áfram að vera á</string>
   <string name="morphe_ghost_play_timer_custom_hint">Sérsniðnar mínútur (1–720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">Sláðu inn tíma á milli 1 og 720 mínútna</string>
-  <string name="morphe_ghost_play_timer_set_toast">Ósýnilegur ham virkur í %d mínútum</string>
+  <string name="morphe_ghost_play_timer_set_toast">Ghost-hamur virkur í %s mínútum</string>
   <string name="morphe_ghost_play_toolbar_button_title">Sýna skiptisrofa fyrir Ghost-hammynd í efri slá</string>
   <string name="morphe_ghost_play_toolbar_button_summary">Setur fækkaðan skiptisrofa fyrir Ghost-hammynd við hlið táknanna í efri slánni (smella til að skipta, halda niðri fyrir fljótlega stýringu)</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%dm</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
   <string name="morphe_ghost_play_video_active_toast">Ghost-hamur virkur — horfunsaga og tilmælingar eru verndaðar</string>
   <string name="morphe_ghost_play_video_off_toast">Ghost-hamur slökkuð fyrir þetta myndband</string>
   <string name="morphe_ghost_play_view_history_title">Opna staðlega Ghost-sögu</string>
   <string name="morphe_ghost_play_view_history_summary">Skoða, leita, halda áfram í Ghost-hamnum eða hreinsa sögu tækisins</string>
   <string name="morphe_ghost_play_view_history_summary_empty">Engin myndbönd upptökuð enn (geymd aðeins á þessu tæki)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">%1$d myndbönd geymd á tækinu (%2$s) — smella til að skoða eða halda áfram</string>
+  <string name="morphe_ghost_play_view_history_summary_count">%1$s myndbönd geymd á tækinu (%2$s) — ýttu til að skoða eða halda áfram</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Sýna skilaboð í YouTube-snackbar</string>
   <string name="morphe_native_snackbar_summary">Skilaboð frá Morphe, eins og staðfesting á hnappi spilara, birtast í YouTube-snackbar í stað sprettiglugga</string>
@@ -1829,6 +2247,7 @@ Listinn er sóttur af GitHub og myndskeið eru síuð í tækinu þínu"</string
   <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Endurheimta rásarnafn undir myndspilara</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Falsa stærð tækis</string>
+  <string name="morphe_spoof_device_dimensions_ai_hint">Hérðu töluna fyrir skjástærð svo YouTube bjóði upp á 1440p eða 4K upplausn</string>
   <string name="morphe_spoof_device_dimensions_summary">Með þessu er hægt að opna hærri myndgæði</string>
   <string name="morphe_spoof_device_dimensions_user_dialog_message">Virkun þessa getur valdið hikandi myndspilun, verri endingu rafhlöðu og óþekktum hliðarverkunum</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
@@ -1879,12 +2298,14 @@ Spilun myndskeiða með AV1 gæti hikað eða sleppt römmum"</string>
   <string name="morphe_channel_whitelist_channel_removed">Rás fjarlægð af hvítlista</string>
   <!-- video.buffer.playbackBufferPatch -->
   <string name="morphe_playback_buffer_size_title">Stærð biðminnis spilunar</string>
+  <string name="morphe_playback_buffer_size_ai_hint">Stýrðu því hversu mikið af myndbandinu er forhlaðið til að draga úr biðtíma eða spara farsíma complacency</string>
   <string name="morphe_playback_buffer_size_entry_default">Sjálfgefið</string>
   <string name="morphe_playback_buffer_size_entry_low">Lágt</string>
   <string name="morphe_playback_buffer_size_entry_medium">Miðlungs</string>
   <string name="morphe_playback_buffer_size_entry_maximum">Hámark</string>
   <!-- video.codecs.disableVideoCodecsPatch -->
   <string name="morphe_disable_hdr_video_title">Slökkva á HDR myndskeiðum</string>
+  <string name="morphe_disable_hdr_video_ai_hint">HDR myndbönd lita svo björt, bleikt eða litirnir virðast rangir</string>
   <string name="morphe_force_hdr_video_title">Þvinga HDR-myndskeið</string>
   <string name="morphe_force_hdr_video_summary">Lætur forritið telja þetta tæki HDR-hæft</string>
   <string name="morphe_force_hdr_video_user_dialog_message">"Notaðu þetta ef HDR-afkóðun virkar en YouTube býður ekki upp á HDR, eins og sum HyperOS tæki sem fela HLG.
@@ -1894,6 +2315,7 @@ Takmarkanir:
 • Spilun getur mistekist ef afkóðarinn ræður ekki við HDR
 • HDR er enn háð spoof-biðlaranum fyrir myndstrauma"</string>
   <string name="morphe_video_codec_title">Myndskeiðskóðek</string>
+  <string name="morphe_video_codec_ai_hint">Veldu léttara myndbandasnið til að spara rafhlöðu og draga úr hita</string>
   <string name="morphe_video_codec_entry_default">Sjálfgefið</string>
   <string name="morphe_video_codec_user_dialog_message">"VP9
 • Getur bætt rafhlöðuendingu og lagað hik í spilun
@@ -1926,6 +2348,7 @@ AVC (H.264)
   <string name="morphe_advanced_video_quality_menu_summary">Sleppir valmynd gæðavals og opnar Advanced gæðavalmyndina beint</string>
   <!-- video.quality.hidePremiumVideoQualityPatch -->
   <string name="morphe_hide_premium_video_quality_title">Fela Premium gæðavalmyndir</string>
+  <string name="morphe_hide_premium_video_quality_ai_hint">Fjarlæg 1080p Enhanced bitgáttaratengsl sem krafast greidds áskriftar</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_shorts_quality_last_selected_title">Muna gæði Shorts</string>
   <string name="morphe_remember_shorts_quality_last_selected_summary">Beitir handvöldu gæðavali á öll næstu Shorts</string>
@@ -2097,6 +2520,7 @@ Sjálfvirk skráning stöðvast í huliðsham, þegar auðkenni reiknings er ekk
   <string name="morphe_custom_playback_speeds_parse_exception">Ógildur sérsniðinn spilunarhraði</string>
   <string name="morphe_custom_speed_menu_title">Sérsniðin hraðavalmynd</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">Virkja stjórn á tónhæð hljóðs</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">Raddirnar hljóma háttónaðar eða eins og agurndýr þegar hraðinn eykst</string>
   <string name="morphe_playback_audio_time_stretching_title">Tímateygja hljóðs</string>
   <string name="morphe_playback_audio_time_stretching_summary">Leyfir að stilla hraða og tónhæð óháð hvoru öðru, getur valdið hljóðgöllum</string>
   <string name="morphe_restore_old_speed_menu_title">Endurheimta gamla hraðavalmynd</string>
@@ -2137,6 +2561,7 @@ Sjálfvirk skráning stöðvast í huliðsham, þegar auðkenni reiknings er ekk
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Bætir atriðinu Spilunarhraði í valmynd Shorts-spilarans</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">Raddsetning þýðinga</string>
+  <string name="morphe_vot_screen_ai_hint">Þýðið erlend myndbönd með því að lesa þýddar undirtexta hátt með TTS</string>
   <string name="morphe_vot_screen_summary">Lesa upp texta myndskeiðsins með texta-í-tal á tækinu, samstilltan við spilun</string>
   <string name="morphe_vot_caption_language_title">Tungumál</string>
   <string name="morphe_vot_cost_free">Ókeypis</string>
@@ -2213,4 +2638,81 @@ Til að halda áfram að nota þýðingar skaltu skipta yfir í annan þýðinga
   <string name="morphe_tablet">Spjaldtölva</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_watch_later">Horfa síðar</string>
+  <string name="morphe_get_caption_cookies_loading">Sækist eftir vafrakökum fyrir texta…</string>
+  <string name="morphe_export_transcript_title">Vista umritun</string>
+  <string name="morphe_export_transcript_saved">Umritun vistuð</string>
+  <string name="morphe_export_transcript_error">Gat ekki vistað umritun</string>
+  <string name="morphe_captions_about_community_ass_summary">ASS/SSA samfélagsspor nota libass fyrir hönnuð stíla og hreyfingar. Uppsetning þeirra fylgir handritinu frekar en venjulegum stýringum á útliti. Vantar letur efnir gæti breytt niðurstöðunni. Ef ekki er hægt að hlaða innbyggðum bókkerfum, eins og á sumum root uppsetningum, eru þessi spor ekki sýnd.</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">t.d. fela Shorts, sleppa spónsoraðum hluta, stöðva sjálfvirk uppspilun myndbanda</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ég finn aðeins stillingar til að sérsniða og breyta YouTube appinu. Prófaðu eitthvað eins og \"fela Shorts\" eða \"hoppa yfir spónsaða hluta\".</string>
+  <string name="morphe_youtube_builtin_appearance_title">Útlit</string>
+  <string name="morphe_youtube_builtin_appearance_path">Stillingar &gt; Almennt &gt; Útlitsstillingar</string>
+  <string name="morphe_youtube_builtin_appearance_does">Velkur ljósa eða dökkan þema, eða fylgir stillingum símans.</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_title">Spilun í flæðum</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_path">Stillingar &gt; Almennt &gt; Spilun í flæðum</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_does">Velkur hvort myndbönd spili þegar blaðrað er í gegnum flæði.</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_title">Snúið Shorts</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_path">Stillingar &gt; Almennt &gt; Snúið Shorts</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_does">Sýnir Shorts í landsuppsetningu þegar þú snýr símanum.</string>
+  <string name="morphe_youtube_builtin_location_title">Staðsetning</string>
+  <string name="morphe_youtube_builtin_location_path">Stillingar &gt; Almennt &gt; Staðsetning</string>
+  <string name="morphe_youtube_builtin_location_does">Breytir landinu sem YouTube sýnir efni fyrir.</string>
+  <string name="morphe_youtube_builtin_restricted_mode_title">Takmörkuðun</string>
+  <string name="morphe_youtube_builtin_restricted_mode_path">Stillingar &gt; Almennt &gt; Takmörkuðun</string>
+  <string name="morphe_youtube_builtin_restricted_mode_does">Felur myndbönd sem gætu verið fyrir fullorðna á þessu tæki.</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_title">Virkja tölfræði fyrir tækniáhugaða</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_path">Stillingar &gt; Almennt &gt; Virkja tölfræði fyrir tækniáhugaða</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_does">Bætir tæknilegri tölfræði myndbanda við valmynd spilarans.</string>
+  <string name="morphe_youtube_builtin_autoplay_next_title">Sjálfvirk spilun næsta myndbands</string>
+  <string name="morphe_youtube_builtin_autoplay_next_path">Stillingar &gt; Spilun &gt; Sjálfvirk spilun næsta myndbands</string>
+  <string name="morphe_youtube_builtin_autoplay_next_does">Spilar tilmælt myndband þegar núverandi myndband lýkur.</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_title">Tvöfold snerting til að spóla</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_path">Stillingar &gt; Spilun &gt; Tvöfold snerting til að spóla</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_does">Stillir hversu margar sekúndur tvöfold snerting spólar.</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_title">Útzóma til að fylla skjá</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_path">Stillingar &gt; Spilun &gt; Útzóma til að fylla skjá</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_does">Útzómar myndbönd alltaf til að fylla skjá í fullskjástillingu.</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_title">Mynd-í-mynd</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_path">Stillingar &gt; Spilun &gt; Mynd-í-mynd</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_does">Haldir áfram að spila í litlu glugga þegar þú yfirgefir appið.</string>
+  <string name="morphe_youtube_builtin_captions_title">Undirtextar</string>
+  <string name="morphe_youtube_builtin_captions_path">Stillingar &gt; Undirtextar</string>
+  <string name="morphe_youtube_builtin_captions_does">Kveikja á undirtextum og stillir stærð og stíl þeirra.</string>
+  <string name="morphe_youtube_builtin_data_saving_title">Gagnaþriftstilling</string>
+  <string name="morphe_youtube_builtin_data_saving_path">Stillingar &gt; Gagnaþrift &gt; Gagnaþriftstilling</string>
+  <string name="morphe_youtube_builtin_data_saving_does">Stillir valkosti til að nota minna farsímaneta.</string>
+  <string name="morphe_youtube_builtin_video_quality_title">Kjör fyrir gæði myndbanda</string>
+  <string name="morphe_youtube_builtin_video_quality_path">Stillingar &gt; Kostlyndi fyrir myndgæði</string>
+  <string name="morphe_youtube_builtin_video_quality_does">Stiller sjálfgefin myndgæði á farsímaneti og Wi-Fi.</string>
+  <string name="morphe_youtube_builtin_background_play_title">Spilun í bakgrunni</string>
+  <string name="morphe_youtube_builtin_background_play_path">Stillingar &gt; Bakgrunnur &amp; sækjunarstærðir &gt; Spilun í bakgrunni</string>
+  <string name="morphe_youtube_builtin_background_play_does">Haldar áfram að spila hljóð þegar skjárinn er slökkuðu eða í öðrum forritum.</string>
+  <string name="morphe_youtube_builtin_download_quality_title">Gæði sækjunar</string>
+  <string name="morphe_youtube_builtin_download_quality_path">Stillingar &gt; Bakgrunnur &amp; sækjunarstærðir &gt; Gæði sækjunar</string>
+  <string name="morphe_youtube_builtin_download_quality_does">Stýrir gæðumstigistjónunni á hlaðnum myndböndum.</string>
+  <string name="morphe_youtube_builtin_download_wifi_title">Hlaða niður aðeins yfir Wi-Fi</string>
+  <string name="morphe_youtube_builtin_download_wifi_path">Stillingar &gt; Bakgrunnur &amp; hlaðningar &gt; Hlaða niður aðeins yfir Wi-Fi</string>
+  <string name="morphe_youtube_builtin_download_wifi_does">Hlaðningar eiga sér stað aðeins á Wi-Fi.</string>
+  <string name="morphe_youtube_builtin_app_language_title">Tungumál forrits</string>
+  <string name="morphe_youtube_builtin_app_language_path">Stillingar &gt; Tungumál &gt; Tungumál appsins</string>
+  <string name="morphe_youtube_builtin_app_language_does">Stýrir tungumáli í valmyndum YouTube.</string>
+  <string name="morphe_youtube_builtin_preferred_languages_title">Fjöldi valinna tungumála</string>
+  <string name="morphe_youtube_builtin_preferred_languages_path">Stillingar &gt; Tungumál &gt; Valin tungumál</string>
+  <string name="morphe_youtube_builtin_preferred_languages_does">Velur tungumálin sem þú vilt horfa á myndbönd á.</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_title">Minna mig á hvenær er leggjastíminn</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_path">Stillingar &gt; Tímastýring &gt; Minna mig á hvenær er leggjastíminn</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_does">Minnir þig á að hætta að horfa þegar leggjastími er kominn.</string>
+  <string name="morphe_youtube_builtin_break_reminder_title">Minna mig á að taka hleypa hvíld</string>
+  <string name="morphe_youtube_builtin_break_reminder_path">Stillingar &gt; Tímastýring &gt; Minna mig á að taka hleypa hvíld</string>
+  <string name="morphe_youtube_builtin_break_reminder_does">Minnir þig á að taka hvíld eftir tilteknum tíma.</string>
+  <string name="morphe_youtube_builtin_notifications_title">Tilkynningar</string>
+  <string name="morphe_youtube_builtin_notifications_path">Stillingar &gt; Tilkynningar</string>
+  <string name="morphe_youtube_builtin_notifications_does">Velur hvaða tilkynningar YouTube sendir þér.</string>
+  <string name="morphe_youtube_builtin_watch_history_title">Áhorfsferill</string>
+  <string name="morphe_youtube_builtin_watch_history_path">Stillingar &gt; Ferill &amp; persónuvernd &gt; Stöðva / hreinsa áhorfsferil</string>
+  <string name="morphe_youtube_builtin_watch_history_does">Stöðvar eða hreinsar áhorfsferil þinn.</string>
+  <string name="morphe_youtube_builtin_search_history_title">Leitarferill</string>
+  <string name="morphe_youtube_builtin_search_history_path">Stillingar &gt; Ferill &amp; persónuvernd &gt; Stöðva / hreinsa leitarferil</string>
+  <string name="morphe_youtube_builtin_search_history_does">Stöðvar eða hreinsar leitarferil þinn.</string>
 </resources>

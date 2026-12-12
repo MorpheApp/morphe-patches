@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -49,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Թաքցնել</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Լրահոսի ավտոմատ թողարկում</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Լրահոսերում ցուցադրվում է նվագարկման կոճակ, որը դանդաղ թողարկում է լրահոսը: Լրահոսին հպվելը կդադարեցնի թողարկումը</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Լիգաները ցույց են տալիս նվագարկման կոճակ, որը դանդաղ թերթում է լիգան: «Թաքցնել նավիգացիայի կոճակները» կարգավորման դեպքում հեռախոսները ցույց են տալիս կոճակը նավիգացիայի վահանակում: Լիգային հպվելը դադարեցնում է թերթումը</string>
   <string name="morphe_feed_auto_scroll_summary_off">Լրահոսերում նվագարկման կոճակը չի ցուցադրվում</string>
   <string name="morphe_feed_auto_scroll_speed_title">Ավտոմատ թողարկման արագություն</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Դանդաղ</string>
@@ -57,13 +61,38 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Արագ</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Շատ արագ</string>
   <string name="morphe_feed_auto_scroll_start">Սկսել ավտոմատ թերթումը</string>
-  <string name="morphe_feed_auto_scroll_stop">Կանգնեցնել ավտոմատ թերթումը</string>
+  <string name="morphe_feed_auto_scroll_pause">Դադարեցնել ավտոմատ թերթումը</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Լրահոսի snap-թողարկում</string>
+  <string name="morphe_snap_feed_scroll_summary_on">Յուրաքանչյուր արագ շարժումը սահում է դեպի հաջորդ կամ նախորդ հրապարակման վերևը: Դանդաղ քաշելը թողարկում է ինչպես սովորաբար</string>
+  <string name="morphe_snap_feed_scroll_summary_off">Արագ շարժումները ազատ թողարկում են լրահոսը</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Կլորացված սեղմնակարտեր</string>
+  <string name="morphe_feed_cards_summary_on">Ֆիդի հրապարակումները ցուցադրվում են որպես կլորացված քարտեր՝ շուրջը ազատ տարածքով</string>
+  <string name="morphe_feed_cards_summary_off">Ֆիդի հրապարակումները ցուցադրվում են որպես հարթ ցուցակ՝ բաժանիչ գծերով</string>
+  <string name="morphe_feed_cards_ai_hint">Ֆիդի հրապարակումները դարձրեք առանձին կլորացված քարտեր՝ բաժանիչ գծերով հարթ ցուցակի փոխարեն</string>
+  <string name="morphe_feed_cards_corner_title">Անկյունների կլորացում</string>
+  <string name="morphe_feed_cards_corner_summary">Քարտի անկյունների կլորացման աստիճանը: 0-ն տալիս է քառակուսի քարտեր</string>
+  <string name="morphe_feed_cards_spacing_title">Քարտերի միջև տարածություն</string>
+  <string name="morphe_feed_cards_spacing_summary">Տարածությունը յուրաքանչյուր քարտի շուրջ</string>
+  <string name="morphe_feed_cards_stacked_title">Շերտավորված քարտեր</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Գլխավոր էջի ленտաներում հաջորդող գրառումները կուտակվում են ներքևի սահմանի վերևում՝ որպես փափուկ ստվերներով քարտերի տուփ</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Հաջորդող գրառումները թողնվում են որպես սովորական ցուցակ</string>
+  <string name="morphe_feed_cards_stack_count_title">Քարտերը շերտում</string>
+  <string name="morphe_feed_cards_stack_count_summary">Թե քանի հաջորդող գրառում կուտակվի ներքևի սահմանի վերևում</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Շերտի մգացում</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Թե որքանով են շերտի քարտերը մգնում ու միախառնվում ֆոնին: 0-ն անջատում է այս ֆունկցիան</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Շերտավոր լղոզում</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Թե որքանով են լղոզված շերտի քարտերը: 0-ն անջատում է այն</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Բարձրորակ ավատարներ</string>
   <string name="morphe_high_quality_avatars_summary">Ցուցադրում է օգտատերերի ավատարները լիարժեք роздіլ resolution-ով</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">Անջատել թարմացումը հետ գնալիս դուրս գալու համար</string>
   <string name="morphe_disable_refresh_on_back_summary">Գլխավոր ленտայում հետ գնալըこれ այլևս չի թարմացնում էջը և չի վերադառնում վերև: Հավելվածից դուրս գալու համար սեղմեք հետ գնալ կոճակը երկու անգամ</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">Թաքցնել ելքի հուշումը</string>
+  <string name="morphe_hide_exit_hint_summary">Գլխավոր ленտայում «հետդարձի նորից ելքի համար» հուշումն այլևս չի ցուցադրվի: Հավելվածից դուրս գալու համար սեղմեք «հետ» կոճակը երկու անգամ</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">Պահպանել վահանակի տեսանելիությունը ոլորման ժամանակ</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">Պահպանում է ստորին նավիգացիոն վահանակի տեսանելիությունը ոլորման ժամանակ</string>
@@ -74,6 +103,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Բարձր կոնտրաստային կոճակներ</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Ցուցադրում է կողմնորոշման վահանակի չընտրված կոճirները և վերին ներդիրները սև գույնով լուսավոր ռեժիմում և սպիտակ գույնով մութ ռեժիմում՝ մոխրագույնի փոխարեն</string>
+  <!-- layout.bottombar.navigationLabelSizePatch -->
+  <string name="morphe_navigation_label_size_title">Պիտակի չափը</string>
+  <string name="morphe_navigation_label_size_summary">Նավիգացիայի վահանակի կոճակների անվանումների տեքստի չափը: Անվանումները, որոնք չեն տեղավորվում, ավարտվում են \"…\" նշանով</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
   <string name="morphe_collapse_all_comments_title">Բոլոր մեկնաբանությունները փակել կոճակը</string>
   <string name="morphe_collapse_all_comments_summary">Ցուցադրում է կոճակ հրապարակման մեկնաբանությունների քանակի կողքին, որը փակում կամ բացում է բոլոր մեկնաբանությունները</string>
@@ -83,6 +115,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Պատասխաններ (գլխավոր մեկնաբանությունները մնում են բաց)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Պատասխանների պատասխաններ (ուղղակի պատասխանները մնում են բաց)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Թաքցնել օգտատերերի ավատարները մեկնաբանություններում</string>
+  <string name="morphe_hide_comment_avatars_summary">Թաքցնում է ավատարը մեկնաբանությունների հեղինակների անունների կողքին</string>
   <string name="morphe_hide_comment_community_badges_title">Թաքցնել համայնքի կնիքները մեկնաբանություններում</string>
   <string name="morphe_hide_comment_community_badges_summary">Թաքցնում է համայնքի ձեռքբերումների կնիքը մեկնաբանությունների հեղինակների անունների կողքին</string>
   <string name="morphe_hide_comment_user_flairs_title">Թաքցնել օգտատերերի նշանները մեկնաբանություններում</string>
@@ -128,6 +162,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">Հոսքը նույն դիրքում է պահում հրապարակումը, պատկերը կամ տեսանյութը փակելուց հետո՝ բացված հրապարակումը վերև տեղափոխելու փոխարեն</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Թեգերի զտիչներ</string>
+  <string name="morphe_flair_filters_ai_hint">Արգելեք կամ անդարձնեք հատուկ թեմատիկ թեգերով հրապարակումները subreddit-ում</string>
   <string name="morphe_flair_filters_summary">Թաքցնել լիգայի feed-ի գրառումները, որոնք ունեն համայնքի թեգ: Համընկնումը չի հաշվի մեծատառ-փոքրատառ տարբերակումը</string>
   <string name="morphe_flair_filters_hint">համայնք::թեգ</string>
   <string name="morphe_flair_filters_empty">Թեգերի զտիչներ չկան</string>
@@ -144,6 +179,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">Լրիվ լայնությամբ հոսքի մեդիան</string>
   <string name="morphe_full_width_feed_media_summary">Ցուցադրում է պատկերները և տեսանյութերը հոսքում և հրապարակման մանրամասներում եզրից եզր, առանց կողային լուսանցքների և կլորացված անկյունների</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">Փոխակերպված էջի վերնագրեր</string>
+  <string name="morphe_collapsed_page_headers_summary">Համայնքները, հատուկ ленտաները և պրոֆիլները բացվում են վերնագրով, որը փոքրացված է վերևի տողի մեջ: Թերթեք վերև՝ այն ցուցադրելու համար</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">Միացված</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">Անջատված</string>
@@ -159,6 +197,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">Ավտոմատ</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">Լուսավոր</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">Մուգ</string>
+  <string name="morphe_glass_navigation_bar_grain_title">Հատիկավորություն</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">Նուրբ հատիկներ ապակու վրա, ինչպես մատset ապակին: Նաև թաքցնում է գույների գիծերը ուժեղ լղոզման ժամանակ</string>
   <string name="morphe_glass_navigation_bar_height_title">Բարձրություն</string>
   <string name="morphe_glass_navigation_bar_height_summary">Զώνի բարձրությունը հեռախոսների վրա</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">Պիտակը սիմվոլի կողքին</string>
@@ -178,6 +218,16 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_harmony_os">HarmonyOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_my_preset">Իմ նախադրույքը</string>
+  <string name="morphe_glass_navigation_bar_preset_save">Պահպանել որպես Իմ նախադրույք</string>
+  <string name="morphe_glass_navigation_bar_preset_remove">Հեռացնել Իմ նախադրույքը</string>
+  <string name="morphe_glass_navigation_bar_preset_saved">Պահպանված է որպես Իմ նախադրույք</string>
+  <string name="morphe_glass_navigation_bar_preset_removed">Իմ նախադրույքը հեռացված է</string>
+  <string name="morphe_glass_navigation_bar_readability_title">Կարդացելիություն</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">Լուսավորում է էջը բաց մատset ապակու հետևում և մգնում այն մուգ ապակու հետևում, որպեսզի պատկերակները և պիտակները մնան հստակ</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">Հրկնում</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">Մատնամուտ ապակինը ծալում է իր եզրերից հետևում գտնվող էջը, ինչպես ոսպնյակը</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">Կլոր ծայրեր</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">Ծայրերը լիովին կլոր են</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">Ծայրերն ունեն կլորացված անկյուններ</string>
@@ -185,9 +235,17 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Որոնումը կլոր կոճակ է նավիգացիոն վահանակի կողքին, կամ պլանշետների դեպքում՝ կողային վահանակի տակ: Այն վահանակի ներսում տեղադրելու համար ավելացրեք «Որոնումը» «Խմբագրել նավիգացիոն վահանակը» բաժնում</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Որոնումը գտնվում է Գլխավոր էջի վերևում</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Որոնում</string>
+  <string name="morphe_glass_navigation_bar_search_side_title">Որոնման կոճակի կողմը</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_right">Աջ</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_left">Ձախ</string>
+  <string name="morphe_glass_navigation_bar_shine_title">Փայլ</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">Լույսը ընկնում է ապակու եզրերին՝ ավելի պայծառ լինելով անկյուններում և մեղմ փայլ ունենալով վերևի մասով</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Ցուցադրել պիտակները</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">Կոճirները ցուցադրում են իրենց պիտակները</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">Կոճակները ցույց են տալիս միայն պատկերակները</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">Սահող ընտրություն</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">Շեշտումը սահում է դեպի ընտրված կոճակը</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">Շեշտումը տեղափոխվում է ընտրված կոճակին առանց սահելու</string>
   <string name="morphe_glass_navigation_bar_strength_title">Հակադրություն</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">Մաքրել</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">Հավասարակշռված</string>
@@ -219,6 +277,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Կանոնավոր արտահայտություն</string>
   <string name="morphe_keyword_filters_empty">Բանալի բառերի զտիչներ չկան</string>
   <string name="morphe_keyword_filters_invalid">Անվալիդ կանոնավոր արտահայտություն. %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit-ի զտիչներ</string>
+  <string name="morphe_subreddit_filters_summary">Թաքցրեք լրահոսի հրապարակումները այն subreddit-ներից, որոնց անվանումը համապատասխանում է կանոնավոր արտահայտությանը: Համապատասխանությունը չի կախվի մեծատառ-փոքրատառից: Հրապարակումները չեն թաքցվում հենց subreddit-ի ներսում</string>
+  <string name="morphe_subreddit_filters_hint">Կանոնավոր արտահայտություն</string>
+  <string name="morphe_subreddit_filters_empty">Չկան subreddit-ի զտիչներ</string>
+  <string name="morphe_subreddit_filters_invalid">Անվալիդ կանոնավոր արտահայտություն. %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Հոսքի մեդիայի առավելագույն բարձրությունը</string>
   <string name="morphe_feed_media_max_height_summary">Հոսքում նկարների, տեսանյութերի և պատկերասրահների առավելագույն բարձրությունը՝ որպես դրանց լայնության բազմապատիկ: Ավելի բարձր մեդիան կտրվում է: 1.33-ը Reddit-ի լռելյայն արժեքն է</string>
@@ -242,6 +306,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">Մեդիա դիտիչում վերև սլայդ անելը բացում է մեկնաբանությունները՝ հաջորդ գրառման փոխարեն: Հաջորդ գրառման համար սլայդ කරන්න կողքի</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">Անջատել գլխավոր էջի ժամանակակից UI-ը</string>
+  <string name="morphe_disable_modern_home_ai_hint">Վերականգնեք Home Լ 당연թի դասական դրվածքը՝ առանց «Ձեզ համար» և «Հետևում եք» ներդիրների</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">Թաքցնել \"Հետևում եմ\" բաժինը</string>
   <string name="morphe_hide_following_tab_summary">Թաքցնում է գլխավոր ленտայի \"Հետևում եմ\" բաժինը</string>
@@ -258,6 +323,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Պրոֆիլի կոճակը վերին շերտում</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">«Դուք»-ը հեռացված է նավիգացիայի շերտից: Բացելու համար սեղմեք պրոֆիլի սիմվոլի վրա վերին շերտում</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Հեռացնում է «Դուք»-ը նավիգացիայի շերտից և ցուցադրում այն որպես սիմվոլ վերին շերտում</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Թերթել</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Լիգայի ավտոմատ թերթում (նվագարկել/դադարեցնել)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Չատ</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Չատ (կարճուղի)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Կամ տեղադրեք արտաքին ֆիդի հղումը</string>
@@ -274,6 +341,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe-ի կարգավորումները</string>
   <string name="morphe_navigation_bar_shortcut_popular">Հայտնի</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">Պահպանված</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">Պահպանված գրառումներ</string>
   <string name="morphe_navigation_bar_shortcut_settings">Կարգավորումներ</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit-ի կարգավորումները</string>
   <string name="morphe_navigation_bar_tab_answers">Պատասխաններ</string>
@@ -288,7 +357,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">Խմբագրել նավիգացիայի շերտը</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">Քարշեք՝ հերթականությունը փոխելու համար: «Գլխավոր»-ը չի կարող հեռացվել: «Դուք»-ի հեռացումը կցուցադրի այն որպես սիմվոլ վերին շերտում: Փոփոխությունները կկիրառվեն Reddit-ը վերագործարկելուց հետո:</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">Քարշեք՝ հերթականությունը փոխելու համար: «Գլխավոր»-ը և «Դուք»-ը չեն կարող հեռացվել: Փոփոխությունները կկիրառվեն Reddit-ը վերագործարկելուց հետո:</string>
-  <string name="morphe_navigation_bar_tabs_full">Զուգնի մեջ տեղավորվում է մինչև %d կոճակ: Հեռացրեք մեկը՝ մեկ այլն ավելացնելու համար:</string>
+  <string name="morphe_navigation_bar_tabs_full">Զուգնիչը տեղավորում է մինչև %s կոճակ: Հեռացրեք մեկը՝ մեկ այլն ավելացնելու համար:</string>
   <string name="morphe_navigation_bar_tabs_removed">Հեռացված է</string>
   <string name="morphe_subreddit_create_button_title">Ստեղծել կոճակը համայնքներում</string>
   <string name="morphe_subreddit_create_button_summary">Ցույց է տալիս գրառում ստեղծելու կոճակը համայնքներում, երբ «Ստեղծել»-ը հեռացված է navigացիայի տողից</string>
@@ -339,6 +408,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Անջատել հրապարակման մանրամասների սահումը</string>
   <string name="morphe_disable_post_detail_swipe_summary">Հրապարակման մեջ կողմնակի սահումն այլևս չի բացի հաջորդ կամ նախորդ հրապարակումը</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Ցուցադրել գրառման տեքստը ленտայում</string>
+  <string name="morphe_show_post_text_in_feed_summary">Ցուցադրում է նկարների, պատկերասրահների և տեսանյութերի գրառումների տեքստը մեդիայի ներքևում լենտաներում</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Գրառման տեքստի տողերը</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Մեդիայի ներքևում ցուցադրվող գրառման տեքստի տողերի առավելագույն քանակը</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Փնտրել թաքցված պրոֆիլները</string>
   <string name="morphe_search_hidden_profiles_summary">Թույլ է տալիս պրոֆիլների որոնման ժամանակ գտնել այն պրոֆիլների գրառումները, որոնք թաքցնում են իրենց գրառումները կամ մեկնաբանությունները</string>
@@ -369,6 +443,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">Ցուցադրել անհատական ֆիդերը որպես առանձին տող</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">Տեղափոխում է անհատական ֆիդերը «Համայանք» բաժնից դեպի սեփական տողը՝ «Ֆավորիտների» վերևում</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">Ցուցադրել հատուկ հոսքերը որպես առանձին բաժին</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">Տեղափոխում է հատուկ հոսքերը «Համայնքներ» բաժնից դեպի Պատվիրվածների վերևում գտնվող սեփական ծալվող բաժին, որտեղ յուրաքանչյուր հատուկ հոսքի համար կլինի առանձին տող: Մեկ անգամ բացեք հատուկ հոսքերը՝ ցուցակը լրացնելու համար</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">Թաքցնել Մասին դարակը</string>
   <string name="morphe_hide_discover_communities_shelf_title">Թաքցնել «Բացահայտել համայնքներ» դարակը</string>
@@ -383,6 +459,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">Ցուցադրել Morphe-ի կարգավորումները</string>
   <string name="morphe_settings_in_sidebar_summary">Ցուցադրում է Morphe-ի կարգավորումները կողային մենյուի վերևում</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">Հրապարակման ներքևի թերթիկ</string>
+  <string name="morphe_post_bottom_sheet_summary">Ավելի նեղ էկրաններին հրապարակումները բացվում են թերթիկի տեսքով՝ լիգայի վրա: Փակելու համար սահեցրեք ներքև հրապարակման վերևի մասում կամ հպվեք լիգային</string>
   <string name="morphe_post_side_panel_title">Հրապարակման կողային վահանակ</string>
   <string name="morphe_post_side_panel_summary">Պլանշետի լայն էկրաններին հրապարակումները բացվում են լիգի կողքի վահանակում</string>
   <string name="morphe_post_side_panel_dim_title">Լրահոսի մթողում</string>
@@ -406,6 +484,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">Թափանցիկ կարգավիճակի տող</string>
   <string name="morphe_see_through_status_bar_summary">Գլխավոր էջի ленտան թափանցում է կարգավիճակի տողի տակ և միաձուլվում է դրա հետ: Միայն հեռախոսի դասավորության համար</string>
+  <string name="morphe_see_through_status_bar_fade_title">Կարգավիճակի տողի մգլրում</string>
+  <string name="morphe_see_through_status_bar_fade_summary">Մգլում է լրահոսի վերևի մասը՝ կարգավիճակի տողի տակ, որպեսզի ժամը և սիմվոլները մնան ընթեռնելի: Անջատեք՝ լիարժեք թափանցիկ կարգավիճակի տող ունենալու համար</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">Հասուն բովանդակությամբ գրառման հեռացման երկխոսություն</string>
   <string name="morphe_remove_mature_post_dialog_summary">Ավտոմատ կերպով ընդունում է հասուն բովանդակության զգուշացումը 18+ գրառումը բացելիս: Պահանջվում է, որ Reddit-ի կարգավորումներում միացված լինի հասուն բովանդակության հնարավորությունը</string>
@@ -462,6 +542,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_title">Անհատական շեշտադրվող գույն</string>
   <string name="morphe_theme_accent_color_summary">Հղումների, ընդգծումների, դրական ձայների նարնջագույնի և լցված կոճակների գույնը</string>
   <string name="morphe_theme_dark_title">Մութ թեմա. հիմնական ֆոն</string>
+  <string name="morphe_theme_dark_ai_hint">Փոխեք մութ ռեժիմի էջի գույնը, ներառյալ մաքուր սև AMOLED-ը կամ Catppuccin-ը</string>
   <string name="morphe_theme_dark_summary">Լիգների, գրառումների և մեկնաբանությունների հետևում</string>
   <string name="morphe_theme_dark_color_title">Անհատական մուգ ֆոն</string>
   <string name="morphe_theme_dark_color_summary">Մութ թեմայի ֆոնի գույնը</string>
@@ -487,6 +568,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_pip_summary_on">Հավելվածից դուրս գալը լրամասշտաբ տեսանյութի ընթացքում այն բացում է փոքր պատուհանում</string>
   <string name="morphe_video_pip_summary_off">Լրամասշտաբ տեսանյութերը դադարեցվում են, երբ դուք լքում եք հավելվածը</string>
   <string name="morphe_video_background_playback_title">Ֆոնային նվագարկում</string>
+  <string name="morphe_video_background_playback_ai_hint">Թույլ տվեք տեսանյութի ձայնին հնչել էկրանը անջատված ժամանակ կամ հավելվածները փոխելուց հետո</string>
   <string name="morphe_video_background_playback_summary_on">Երբ փոքր պատուհանը չի բացվում, լրամասշտաբ տեսանյութը պահպանում է ձայնը հավելվածից դուրս գալուց հետո: Դադարեցրեք այն ծանուցումների միջոցով</string>
   <string name="morphe_video_background_playback_summary_off">Լրամասշտաբ տեսանյութերը կանգնում են, երբ դուք լքում եք հավելվածը</string>
   <string name="morphe_video_pip_skip_nsfw_title">Բաց թողնել NSFW տեսանյութերը</string>
@@ -498,6 +580,9 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">Դադարեցնել</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">Թաքցնել \"Ձեզ համար տեսանյութեր\" դարակը</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">Ձայնի կոճակների նավիգացիա</string>
+  <string name="morphe_volume_key_navigation_summary">Լրահոսերում ձայնի ցածրացման կոճակը տեղափոխում է հաջորդ հրապարակման, իսկ ձայնի բարձրացմանը՝ նախորդի: Հրապարակման էջում կոճակները թռիչք են կատարում բարձր մակարդակի մեկնաբանությունների միջև և փոխում են ձայնի մակարդակը աուդիո- կամ վիդեո-նվագարկման ժամանակ</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">Ընտրել հավելվածի պատկերակը</string>
   <string name="morphe_app_icon_default">Լռելյայն</string>
@@ -508,7 +593,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Հիշել փակված մեկնաբանությունները</string>
   <string name="morphe_remember_collapsed_comments_summary">Ձեր փակած մեկնաբանությունները կմնան փակ, երբ նորից բացեք հրապարակումը</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Թույլատրել տեսանյութերի ներբեռնումը</string>
+  <string name="morphe_allow_video_downloads_summary">Ցույց տալ «Ներբեռնել» տարբերակը այն տեսանյութերի համար, որոնց համար Reddit-ը ներբեռնում չի առաջարկում, օրինակ՝ որոշ subreddits-ների տեսանյութերի և մեկնաբանություններում տեղադրված տեսանյութերի համար</string>
   <string name="morphe_download_all_dialog_message">Պահպանե՞լ միայն դիտվող տարրը, թե՞ պատկերասրահի բոլոր տարրերը։</string>
   <string name="morphe_download_all_all">Բոլոր %s-երը</string>
   <string name="morphe_download_all_done">%s տարր պահպանված է</string>
@@ -518,7 +605,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">Պահպանված է %1$s-ը %2$s տարրերից</string>
   <string name="morphe_download_all_started">Ներբեռնվում է %s տարր</string>
   <string name="morphe_download_all_this_one">Միայն սա</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Ներբեռնման վայրը</string>
   <string name="morphe_download_location_account_anonymous">Անանուն (դուրս է եկել կամ ինկոգնիտո ռեժիմում)</string>
   <string name="morphe_download_location_account_current">%s (ընթացիկ)</string>
@@ -625,4 +711,78 @@ Second \"item\" text"</string>
   <string name="morphe_share_post_content_preparing">Պատրաստվում է կիսվելուն...</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">Թարմացրեք ленտան՝ փոփոխությունները կիրառելու համար</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">օր. դարձրեք ներքևի զուգնիշը թափանցիկ, կանգնեցրեք տեսանյութերի ավտոմատ միացումը</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ես գտնում եմ միայն կարգավորումներ %s հավելվածը հարմարեցնելու և մոդիֆիկացնելու համար: Փորձեք նման բան, ինչպես \"թաքցնել գովազդային գրառումները\" կամ \"դարձնել զուգնիշը թափանցիկ\":</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">Բացում է խմբագրիչը. քաշեք կոճ botãoները՝ հերթականությունը փոխելու համար, սեղմեք «Հեռացնել»՝ մեկը թաքցնելու, օգտագործեք «Ավելացնել»՝ Search, Chat, Create կամ Inbox-ը վերադարձնելու կամ համայնքի կապի հապարակում ավելացնելու համար: Պահպանելուց հետո վերագործարկեք Reddit-ը:</string>
+  <string name="morphe_finer_text_size_ai_hint">Բացում է Reddit-ի տեքստի չափսի սահիչը՝ ավելի մանր քայլերով՝ 85%-ից մինչև 200%:</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">Մութ ռեժիմ</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">Կարգավորումներ &gt; Մութ ռեժիմ &gt; Մութ ռեժիմ</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">Փոխում է Reddit-ը լուսավոր և մութ ռեժիմների միջև:</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">Ավտոմատ մութ ռեժիմ</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">Կարգավորումներ &gt; Մութ ռեժիմ &gt; Ավտոմատ մութ ռեժիմ</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">Հետևում է ձեր հեռախոսի մութ ռեժիմին կամ փոխվում է արևի throughout և մայրման ժամանակ:</string>
+  <string name="morphe_reddit_builtin_themes_title">Լուսավոր թեման և Մութ թեման</string>
+  <string name="morphe_reddit_builtin_themes_path">Կարգավորումներ &gt; Մութ ռեժիմ &gt; Լուսավոր թեմա / Մութ թեմա</string>
+  <string name="morphe_reddit_builtin_themes_does">Ընտրում է Reddit-ի գունային թեման, օրինակ՝ Night կամ Midnight (AMOLED):</string>
+  <string name="morphe_reddit_builtin_default_view_title">Լռելյայն տեսք</string>
+  <string name="morphe_reddit_builtin_default_view_path">Կարգավորումներ &gt; Տեսքի տարբերակներ &gt; Լռելյայն տեսք</string>
+  <string name="morphe_reddit_builtin_default_view_does">Ցուցադրում է լրահոսերը մեծ քարտերի կամ կոմպակտ տողերի տեսքով:</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">Մինիատյուրներ</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">Կարգավորումներ &gt; Տեսքի տարբերակներ &gt; Մինիատյուրներ</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">Միշտ ցուցադրում է, երբեք չի ցուցադրում կամ հետևում է համայնքի կարգավորումներին գրառումների մինիատյուրների համար:</string>
+  <string name="morphe_reddit_builtin_show_mature_title">Ցուցադրելผู้ lớn բովանդակությունը</string>
+  <string name="morphe_reddit_builtin_show_mature_path">Կարգավորումներ &gt; Ցուցադրման տարբերակներ &gt; Ցուցադրելผู้ lớn բովանդակությունը</string>
+  <string name="morphe_reddit_builtin_show_mature_does">Ցուցադրում կամ թաքցնում էผู้ lớn (NSFW) գրառումները: Դուք պետք է հաստատեք, որ 18 տարեկանից ավելի եք:</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">Շտկելผู้ lớn մեդիան</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">Կարգավորումներ &gt; Ցուցադրման տարբերակներ &gt; Շտկելผู้ lớn մեդիան, մինչև դիպչեք դրան այն տեսնելու համար</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">Շտկում էผู้ lớn պատկերները և տեսանյութերը, մինչև դուք դիպչեք դրանց:</string>
+  <string name="morphe_reddit_builtin_low_data_title">Տվյալների խնայողության ռեժիմ</string>
+  <string name="morphe_reddit_builtin_low_data_path">Կարգավորումներ &gt; Տվյալների օգտագործում &gt; Տվյալների խնայողության ռեժիմ</string>
+  <string name="morphe_reddit_builtin_low_data_does">Օգտագործում է ավելի քիչ տվյալներ տեսանյութերի, պատկերների և անիմացիաների համար:</string>
+  <string name="morphe_reddit_builtin_text_size_title">Մեծացնել տեքստի չափսը</string>
+  <string name="morphe_reddit_builtin_text_size_path">Կարգավորումներ &gt; Հասանելիություն &gt; Մեծացնել տեքստի չափսը</string>
+  <string name="morphe_reddit_builtin_text_size_does">Դարձնում է Reddit-ի տեքստն ավելի մեծ կամ փոքր։</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">Տեսանյութերի նախադիտումների ավտոմատ միացում</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">Կարգավորումներ &gt; Հասանելիություն &gt; Մեդիա և անիմացիաներ &gt; Տեսանյութերի նախադիտումների ավտոմատ միացում</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">Նվագում է տեսանյութերը ավտոմատ կերպով՝ միշտ, միայն Wi-Fi-ով կամ երբեք։</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">Անիմացիոն պատկերների ավտոմատ միացում</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">Կարգավորումներ &gt; Հասանելիություն &gt; Մեդիա և անիմացիաներ &gt; Անիմացիոն պատկերների ավտոմատ միացում</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">Ավտոմատ կերպով նվագում է GIF-երը։</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">Նվազեցնել շարժումը</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">Կարգավորումներ &gt; Հասանելիություն &gt; Մեդիա և անիմացիաներ &gt; Նվազեցնել շարժումը</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">Կտրում է ոչ էական անիմացիաները և էկրանի անցումները:</string>
+  <string name="morphe_reddit_builtin_language_title">Լեզու և թարգմանություններ</string>
+  <string name="morphe_reddit_builtin_language_path">Կարգավորումներ &gt; Լեզվի կարգավորումներ &gt; Լեզու և թարգմանություններ</string>
+  <string name="morphe_reddit_builtin_language_does">Սահմանում է հավելվածի լեզուն, լեզուները, որոնք կարդում եք և թարգմանությունները:</string>
+  <string name="morphe_reddit_builtin_open_links_title">Բացել հղումները</string>
+  <string name="morphe_reddit_builtin_open_links_path">Կարգավորումներ &gt; Ընդլայնված &gt; Բացել հղումները</string>
+  <string name="morphe_reddit_builtin_open_links_does">Բացում է վեբ հղումները Reddit-ի ներսում կամ ձեր լռելյայն բրաուզերում:</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">Մեկնաբանությունների լռելյայն տեսակավորումը</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">Կարգավորումներ &gt; Ընդլայնված &gt; Մեկնաբանությունների լռելյայն տեսակավորումը</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">Լռելյայն տեսակավորում է մեկնաբանությունները ըստ Լավագույնի, Գլխավորի, Նորի, Հինի և այլն։</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">Մեկնաբանությունների միջև անցման կոճակ</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">Կարգավորումներ &gt; Ընդլայնված &gt; Մեկնաբանությունների միջև անցման կոճակ</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">Ցուցադրում է կոճակը, որն անցնում է հաջորդ առաջին մակարդակի մեկնաբանությանը։</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">Մեկնաբանությունների բանալի բառերի ընդգծում</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">Կարգավորումներ &gt; Ընդլայնված &gt; Մեկնաբանությունների բանալի բառերի ընդգծում</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">Ընդգծում է մեկնաբանությունների բանալի բառերը, որոնց վրա կարող եք սեղմել որոնման համար։</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">Պահպանված պատկերի հեղինակության նշում</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">Կարգավորումներ &gt; Ընդլայնված &gt; Պահպանված պատկերի հեղինակության նշում</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">Ավելացնում է Reddit-ի հեղինակության նշումը ձեր կողմից պահպանվող կամ տարածվող պատկերներին:</string>
+  <string name="morphe_reddit_builtin_notifications_title">Ծանուցումներ</string>
+  <string name="morphe_reddit_builtin_notifications_path">Կարգավորումներ &gt; Հաշվի կարգավորումներ &gt; Կառավարել ծանուցումները</string>
+  <string name="morphe_reddit_builtin_notifications_does">Ընտրում է, թե որ հաղորդագրություններն ու գործողությունները ուղարկեն push կամ ներքին ծանուցումներ:</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">Չատի թույլտվություններ</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">Կարգավորումներ &gt; Հաշվի կարգավորումներ &gt; Չատի թույլտվություններ</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">Կառավարում է, թե ով կարող է ուղարկել ձեզ չատեր և չատի հարցումներ:</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">Լռեցված համայնքներ</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">Կարգավորումներ &gt; Հաշվի կարգավորումներ &gt; Կառավարել լռեցված համայնքները</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">Ցուցակագրում է ձեր լռեցված համայնքները, որպեսզի դրանք մնան ձեր ленտայից դուրս:</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">Արգելափակված հաշիվներ</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">Կարգավորումներ &gt; Հաշվի կարգավորումներ &gt; Կառավարել արգելափակված հաշիվները</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">Ցուցակագրում և արգելափակում է հանում ձեր կողմից արգելափակված հաշիվները:</string>
+  <string name="morphe_reddit_builtin_account_title">Հաշվի կարգավորումներ</string>
+  <string name="morphe_reddit_builtin_account_path">Կարգավորումներ &gt; Հաշվի կարգավորումներ</string>
+  <string name="morphe_reddit_builtin_account_does">Էլ. փոստ, գաղտնաբառ, կապված հաշիվներ և տեղադիր:</string>
 </resources>

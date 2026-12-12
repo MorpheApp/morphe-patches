@@ -12,7 +12,6 @@ package app.morphe.extension.youtube.patches.playback.quality;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.google.protobuf.MessageLite;
@@ -451,7 +450,7 @@ public class RememberVideoQualityPatch {
     private static void logQualityDecision(Logger.LogMessage message) {
         Logger.printDebug(() -> {
             final String text = message.buildMessageString();
-            if (text.equals(lastQualityDecisionLog)) return null;
+            if (text == null || text.equals(lastQualityDecisionLog)) return null;
             lastQualityDecisionLog = text;
             return text;
         });
@@ -460,7 +459,7 @@ public class RememberVideoQualityPatch {
     /**
      * Injection point.
      */
-    public static List<FormatInterface> setVideoFormats(@NonNull String videoId, @NonNull List<FormatInterface> adaptiveFormats) {
+    public static List<FormatInterface> setVideoFormats(String videoId, List<FormatInterface> adaptiveFormats) {
         try {
             final Map<Integer, String> codecs = new HashMap<>();
             final List<int[]> sizes = new ArrayList<>();
@@ -616,18 +615,23 @@ public class RememberVideoQualityPatch {
         qualitySetting.save(qualityResolution);
 
         if (Settings.REMEMBER_VIDEO_QUALITY_LAST_SELECTED_TOAST.get()) {
-            final String toastStringId;
-            if (shortPlayerOpen && isMobile) {
-                toastStringId = "morphe_remember_video_quality_toast_shorts_mobile";
-            } else if (shortPlayerOpen) {
-                toastStringId = "morphe_remember_video_quality_toast_shorts_wifi";
-            } else if (isMobile) {
-                toastStringId = "morphe_remember_video_quality_toast_mobile";
-            } else {
-                toastStringId = "morphe_remember_video_quality_toast_wifi";
-            }
+            final String toastStringId = getToastStringId(shortPlayerOpen, isMobile);
             Utils.showSnackbarShort(str(toastStringId, qualityResolution + "p"));
         }
+    }
+
+    private static String getToastStringId(boolean shortPlayerOpen, boolean isMobile) {
+        final String toastStringId;
+        if (shortPlayerOpen && isMobile) {
+            toastStringId = "morphe_remember_video_quality_toast_shorts_mobile";
+        } else if (shortPlayerOpen) {
+            toastStringId = "morphe_remember_video_quality_toast_shorts_wifi";
+        } else if (isMobile) {
+            toastStringId = "morphe_remember_video_quality_toast_mobile";
+        } else {
+            toastStringId = "morphe_remember_video_quality_toast_wifi";
+        }
+        return toastStringId;
     }
 
     /**

@@ -52,7 +52,7 @@ val showFlairsInHomeFeedPatch = patch(
             findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { returnIndex ->
                 addInstruction(
                     returnIndex,
-                    "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->rememberFlair(Lcom/reddit/domain/model/Link;)V"
+                    "invoke-static { p0 }, $EXTENSION_CLASS->rememberFlair(Lcom/reddit/domain/model/Link;)V"
                 )
             }
         }
@@ -273,7 +273,7 @@ val showFlairsInHomeFeedPatch = patch(
             it.method.addInstructions(
                 returnMatch.index,
                 """
-                    invoke-static/range { v$sectionRegister .. v$sectionRegister }, $EXTENSION_CLASS->showHomeFlair(Ljava/lang/Object;)Ljava/lang/Object;
+                    invoke-static { v$sectionRegister }, $EXTENSION_CLASS->showHomeFlair(Ljava/lang/Object;)Ljava/lang/Object;
                     move-result-object v$sectionRegister
                     check-cast v$sectionRegister, $feedPostType
                 """
@@ -286,7 +286,7 @@ val showFlairsInHomeFeedPatch = patch(
             addInstructions(
                 0,
                 """
-                    invoke-static/range { v$elementsRegister .. v$elementsRegister }, $EXTENSION_CLASS->showHomeFlairs(Ljava/util/List;)Ljava/util/List;
+                    invoke-static { v$elementsRegister }, $EXTENSION_CLASS->showHomeFlairs(Ljava/util/List;)Ljava/util/List;
                     move-result-object v$elementsRegister
                 """
             )

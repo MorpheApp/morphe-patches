@@ -36,7 +36,6 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.io.IOException;
@@ -245,8 +244,7 @@ final class DeArrowVoteDialog {
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f));
         mainLayout.addView(contentLayout);
 
-        SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(
-                context, mainLayout, LegacyPlayerControlButton.fadeInDuration);
+        SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, mainLayout);
         MissingFrames missingFrames = new MissingFrames(playerButton, videoId, videoLength);
         // Voting also closes the sheet, which moves the video back.
         PipDismissHelper.dismissOnPip(dialog, missingFrames::cancel);
@@ -724,7 +722,6 @@ final class DeArrowVoteDialog {
         }
     }
 
-    @NonNull
     private static Runnable getUpdateViews(ChosenFrame chosen, TextView messageView, ImageView imageView) {
         Runnable updateViews = () -> {
             String message = str("morphe_dearrow_vote_current_frame_content",

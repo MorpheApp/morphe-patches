@@ -17,7 +17,7 @@ import java.util.List;
 /** Unit tests for the static string helpers of {@link LRCRedProvider}: normalize, cleanBaseTitle, extractArtists. */
 public class LRCRedProviderStaticTest {
 
-    // ── normalize ──
+    // -- normalize --
 
     @Test
     public void normalizeLowercases() {
@@ -55,7 +55,7 @@ public class LRCRedProviderStaticTest {
         assertEquals("你好 world", LRCRedProvider.normalize("你好, world!"));
     }
 
-    // ── cleanBaseTitle ──
+    // -- cleanBaseTitle --
 
     @Test
     public void cleanBaseTitleRemovesBracketedTags() {
@@ -89,7 +89,7 @@ public class LRCRedProviderStaticTest {
         assertEquals("hello world", LRCRedProvider.cleanBaseTitle("Hello World"));
     }
 
-    // ── extractArtists ──
+    // -- extractArtists --
 
     @Test
     public void extractArtistsCommaSeparated() {

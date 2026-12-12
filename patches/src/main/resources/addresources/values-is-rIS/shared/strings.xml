@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- misc.settings.settingsResourcePatch -->
@@ -23,6 +27,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_save">Vista</string>
   <string name="morphe_settings_reset">Endurstilla</string>
   <string name="morphe_settings_reset_color">Endurstilla lit</string>
+  <string name="morphe_settings_move_up">Flytja upp</string>
+  <string name="morphe_settings_move_down">Flytja niður</string>
   <string name="morphe_settings_color_invalid">Ógildur litur</string>
   <string name="morphe_settings_restart_title">Endurræsing krafist</string>
   <string name="morphe_settings_restart_dialog_message">Endurræstu forritið til að breytingin taki gildi</string>
@@ -33,10 +39,13 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Innflutning mistókst: %s</string>
   <string name="morphe_settings_navigate_up">Fara upp</string>
   <string name="morphe_settings_search_hint">Leita í stillingum</string>
+  <string name="morphe_settings_search_bar_hint">Leita í %s</string>
+  <string name="morphe_settings_search_idle_description">Leita í Morphe-stillingum</string>
   <string name="morphe_settings_screen_info_title">Um</string>
   <string name="morphe_settings_search_no_results_title">Engar niðurstöður fundust fyrir \'%s\'</string>
   <string name="morphe_settings_search_no_results_summary">Reyndu annað leitarorð</string>
   <string name="morphe_settings_search_recent_searches">Nýlegar leitir</string>
+  <string name="morphe_settings_search_more_results">Fleiri niðurstöður</string>
   <string name="morphe_settings_search_remove_message">Fjarlægja úr leitarsögu?</string>
   <string name="morphe_settings_search_remove">Fjarlægja úr leitarsögu</string>
   <string name="morphe_settings_search_clear_history">Hreinsa leitarsögu</string>
@@ -50,6 +59,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_empty_history_title">Leitarsaga er tóm</string>
   <string name="morphe_settings_search_empty_history_summary">Til að vista leitarsögu skaltu slá inn leitarfyrirspurn og ýta á Enter</string>
   <string name="morphe_settings_search_history_title">Sýna leitarsögu</string>
+  <string name="morphe_settings_search_bar_title">Sýna leitstól í stillingum</string>
+  <string name="morphe_settings_search_bar_summary">Stillingaskjá sýnir leitibar með hnöppum fyrir Tungumál og Um, í stað þess að sýna heiti stillinganna og leitihnapp</string>
   <string name="morphe_settings_name_title">Morphe-stillingaheiti</string>
   <string name="morphe_settings_name_default_item">Sjálfgefið</string>
   <string name="morphe_settings_name_entry_2">Viðbætur</string>
@@ -68,6 +79,7 @@ Second \"item\" text"</string>
   <string name="morphe_show_menu_icons_title">Sýna Morphe stillingartákn</string>
   <string name="morphe_settings_menu_copy_path">Afritað: %s</string>
   <string name="morphe_language_title">Morphe tungumál</string>
+  <string name="morphe_language_ai_hint">Notað appið á öðru tungumáli en síminn</string>
   <string name="morphe_language_user_dialog_message">"Þýðingar fyrir sum tungumál gætu vantað eða verið ófullkomnar.
 
 Til að þýða ný tungumál eða bæta núverandi þýðingar skaltu heimsækja morphe.software/translate"</string>
@@ -80,6 +92,13 @@ Til að þýða ný tungumál eða bæta núverandi þýðingar skaltu heimsækj
   <string name="morphe_settings_export_file">Flytja út í skrá</string>
   <string name="morphe_settings_export_file_success">Stillingar fluttar út</string>
   <string name="morphe_settings_export_file_failed">Útflutning mistókst</string>
+  <string name="morphe_settings_copy_too_large_title">Stillingar of stórar til að afrita</string>
+  <string name="morphe_settings_copy_too_large_message">"Stillingar þínar eru of stórar til þess að sumir lykjaþýðingar geti afritað þær og hluti stillinga gæti glataðst.
+
+flyttu stillingarnar í skrá til að vista þær allar, eða afrita án stærstu stillinganna."</string>
+  <string name="morphe_settings_copy_without_large">Afrita án stærsta</string>
+  <!-- %s is a comma separated list of the setting keys that were not copied -->
+  <string name="morphe_settings_copy_without_large_success">Stillingum afritað, eftir því að leyfa: %s</string>
   <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
   <string name="morphe_settings_about_component">Bætur</string>
   <string name="morphe_settings_about_version">Útgáfa</string>
@@ -100,6 +119,11 @@ Til að þýða ný tungumál eða bæta núverandi þýðingar skaltu heimsækj
   <string name="morphe_settings_about_contributors_period_menu">Tímabil</string>
   <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
   <string name="morphe_settings_about_contributors_count">%s notendur</string>
+  <!-- Card that opens when a contributor is tapped, with what they committed in the period picked -->
+  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
+  <string name="morphe_settings_about_contributor_commits_one">+%s commit</string>
+  <string name="morphe_settings_about_contributor_commits">+%s commita</string>
+  <string name="morphe_settings_about_contributor_profile">GitHub-prófíll</string>
   <!-- People who donate to Morphe -->
   <string name="morphe_settings_about_supporters">Stuðningsmenn</string>
   <string name="morphe_settings_about_supporters_summary">Stuðningsmenn á Open Collective</string>
@@ -190,6 +214,8 @@ Hegðun appsins virðist ekki stjórnast af eiginleikaflöggum"</string>
 Hegðunin hvarf fyrr í leitinni, svo líklega eru fleiri en eitt flögg að verki, eða eitt af svörunum var rangt."</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">Stilla MicroG valkosti</string>
+  <string name="microg_settings_ai_hint">Stýra innsláttarstillingum Google-reikningsins, GmsCore og stillingum fyrir tilkynningar í bakgrunni</string>
   <string name="microg_settings_summary">Opna MicroG stillingar</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_toast_not_installed_message">MicroG er ekki uppsett. Settu það upp</string>
@@ -223,6 +249,9 @@ Sé rafhlöðusparnaður ekki breyttur gætir þú lent í:
 • Appið lokast óvænt
 • Tilkynningar virka ekki
 • Spilun í bakgrunni virkar ekki"</string>
+  <string name="morphe_gms_core_remote_auth_title">Skráðu þig inn í Google-forrit</string>
+  <string name="morphe_gms_core_remote_auth_summary">Leyfir innskráningu í önnur Google-forrit í gegnum MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Krefst uppfærslu í nýjasta MicroG-RE</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Opna deilingarvalmynd kerfisins</string>
   <string name="morphe_open_system_share_sheet_summary">Opnar deilingarvalmynd kerfisins í stað innbyggðrar þegar efni er deilt</string>
@@ -284,4 +313,47 @@ Ef þú vilt sem minnst vesen, þá skaltu &lt;b&gt;fjarlægja&lt;/b&gt; þetta 
   <string name="morphe_settings_delete">Eyða</string>
   <string name="morphe_settings_remove">Fjarlægja</string>
   <string name="morphe_settings_update">Uppfæra</string>
+  <!-- Settings assistant -->
+  <string name="morphe_settings_assistant_title">Lýsið því sem þið vilið</string>
+  <string name="morphe_settings_assistant_summary_gemini">Gemini finnur réttaru stellingarnar fyrir þig</string>
+  <string name="morphe_settings_assistant_summary_search">Finna réttaru stellingarnar með því að lýsa þeim</string>
+  <string name="morphe_settings_assistant_summary_local">Gervigreindarleit á símanum þínum finnur stillingar eftir því hvað þú átt við</string>
+  <string name="morphe_settings_assistant_suggestions">Tillögur frá gervigreind</string>
+  <string name="morphe_settings_assistant_best_matches">Bestu samsvörunir</string>
+  <string name="morphe_settings_ai_search_type_title">AI-leit</string>
+  <string name="morphe_settings_ai_search_type_entry_none">Leit án gervigreind</string>
+  <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
+  <string name="morphe_settings_ai_search_gemini_nano_unavailable">Gemini Nano er ekki stutt á þessu tæki</string>
+  <string name="morphe_settings_ai_search_summary_gemini_nano">Finndu stillingar með því að lýsa því sem þú vilt. Notað er Gemini Nano á tækinu</string>
+  <string name="morphe_settings_ai_search_summary_embedding_gemma">Finndu stillingar með því að lýsa því sem þú vilt. Notað er Gemma AI á tækinu</string>
+  <string name="morphe_settings_ai_search_summary_unavailable">Gervigreindarleit er í boði á nýrri símanum</string>
+  <string name="morphe_settings_ai_search_delete_title">Eyða niðurhlaðningi gervigreindarleitar?</string>
+  <string name="morphe_settings_ai_search_delete_message">Frelsar %s. Ef þú velur Gemma Embeddings aftur, er það sýnt niður aftur yfir Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_confirm">Eyða</string>
+  <string name="morphe_settings_ai_search_delete_keep">Helda</string>
+  <string name="morphe_settings_assistant_downloading">Búi Gemini til… %s%%</string>
+  <string name="morphe_settings_assistant_downloading_starting">Búi Gemini til…</string>
+  <string name="morphe_settings_assistant_looking">Leita í %s…</string>
+  <string name="morphe_settings_assistant_unavailable">Snjöll svör krefjast síma með Gemini Nano. Notast er við leit í stað</string>
+  <string name="morphe_settings_assistant_unavailable_download">Þessi sími hefur ekki Gemini Nano. Sækðu AI-leit til að finna stillingar eftir því hvað þú átt við, eða haltu áfram að nota orðaleit</string>
+  <string name="morphe_settings_assistant_model_failed">AI-leit gat ekki byrjað á þessum síma. Notast er við orðaleit í stað þess</string>
+  <string name="morphe_settings_assistant_model_download">Sækja AI-leit</string>
+  <string name="morphe_settings_assistant_model_download_title">Sækja AI-leit?</string>
+  <string name="morphe_settings_assistant_model_download_message">AI-leit finnur stillingar eftir því hvað þú átt við, ekki aðeins eftir orðunum sem þú slærð inn. Hún sækir %s einu sinni og keyrir á símanum þínum, svo það sem þú slærð inn fer aldrei út úr honum.</string>
+  <string name="morphe_settings_assistant_model_download_confirm">Sækja</string>
+  <string name="morphe_settings_assistant_model_cancel">Hætta við niðurhal</string>
+  <string name="morphe_settings_assistant_model_downloading">Sæki AI leit… %s%%</string>
+  <string name="morphe_settings_assistant_model_verifying">Athugum niðurhal…</string>
+  <string name="morphe_settings_assistant_model_loading">Hefur átt á AI-leit…</string>
+  <string name="morphe_settings_assistant_model_indexing">Búir til AI leit… %s%%</string>
+  <string name="morphe_settings_assistant_model_download_failed">Niðurhaling mislaukast. Athugaðu tenginguna og prófaðu aftur.</string>
+  <string name="morphe_settings_assistant_model_no_space">Ekki nóg pláss. Niðurhalingin þarf %s frítt pláss.</string>
+  <string name="morphe_settings_assistant_no_match">Morphe getur ekki gert það enn þá</string>
+  <string name="morphe_settings_assistant_reason_match">Samsvarar „%s“</string>
+  <string name="morphe_settings_assistant_linked_reason">Nefnt af %s að ofan</string>
+  <string name="morphe_settings_assistant_more">Aðrar stillingar sem gætu hjálpað</string>
+  <string name="morphe_settings_assistant_builtin_header">Í eigin stillingum %s</string>
+  <string name="morphe_settings_assistant_builtin_help">Snertu til að opna stillingar %s og fylgðu síðan leiðinni.</string>
+  <string name="morphe_settings_assistant_builtin_open_cd">%1$s, opnaðu stillingar %2$s</string>
 </resources>

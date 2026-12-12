@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -49,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">隐藏</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Feed 自动滚动</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Feed 中会显示一个播放按钮，用于缓慢滚动 Feed。触摸 Feed 可停止滚动</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Feed 会显示一个播放按钮，用于缓慢滚动 Feed。在开启“隐藏导航按钮”时，手机将在导航栏中显示该按钮。触摸 Feed 将暂停滚动</string>
   <string name="morphe_feed_auto_scroll_summary_off">Feed 中不显示播放按钮</string>
   <string name="morphe_feed_auto_scroll_speed_title">自动滚动速度</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">慢</string>
@@ -57,13 +61,38 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">快</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">很快</string>
   <string name="morphe_feed_auto_scroll_start">开始自动滚动</string>
-  <string name="morphe_feed_auto_scroll_stop">停止自动滚动</string>
+  <string name="morphe_feed_auto_scroll_pause">暂停自动滚动</string>
+  <!-- layout.snapscroll.snapFeedScrollPatch -->
+  <string name="morphe_snap_feed_scroll_title">Feed 快速滚动</string>
+  <string name="morphe_snap_feed_scroll_summary_on">每次轻扫都会滑动到下一个或上一个帖子的顶部。慢速拖动则照常滚动</string>
+  <string name="morphe_snap_feed_scroll_summary_off">轻扫可自由滚动 Feed</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">圆角帖子卡片</string>
+  <string name="morphe_feed_cards_summary_on">Feed 帖子将显示为四周留空的圆角卡片</string>
+  <string name="morphe_feed_cards_summary_off">Feed 帖子将显示为带有分隔线的扁平列表</string>
+  <string name="morphe_feed_cards_ai_hint">将 Feed 帖子转换为独立的圆角卡片，而非带有分隔线的扁平列表</string>
+  <string name="morphe_feed_cards_corner_title">圆角幅度</string>
+  <string name="morphe_feed_cards_corner_summary">卡片圆角的弧度。0 为直角卡片</string>
+  <string name="morphe_feed_cards_spacing_title">卡片间距</string>
+  <string name="morphe_feed_cards_spacing_summary">每个卡片周围的间距</string>
+  <string name="morphe_feed_cards_stacked_title">堆叠卡片</string>
+  <string name="morphe_feed_cards_stacked_summary_on">在主页 feed 中，接下来的帖子将以带有柔和阴影的卡片组形式堆叠在底栏上方</string>
+  <string name="morphe_feed_cards_stacked_summary_off">接下来的帖子将以普通列表形式滚动进入</string>
+  <string name="morphe_feed_cards_stack_count_title">堆栈中的卡片数量</string>
+  <string name="morphe_feed_cards_stack_count_summary">在底栏上方堆叠多少个接下来的帖子</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">堆栈变暗</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">堆栈中的卡片在多大程度上淡入背景。0 为关闭</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">堆叠模糊</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">堆叠中卡片的模糊程度。0 为关闭</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">高质量头像</string>
   <string name="morphe_high_quality_avatars_summary">以全分辨率显示用户头像</string>
   <!-- layout.backtoexit.disableRefreshOnBackPatch -->
   <string name="morphe_disable_refresh_on_back_title">禁用返回以退出时的刷新</string>
   <string name="morphe_disable_refresh_on_back_summary">在首页 feed 中点击返回将不再滚动到顶部并重新加载。连续点击两次返回键即可退出应用</string>
+  <!-- layout.exithint.hideExitHintPatch -->
+  <string name="morphe_hide_exit_hint_title">隐藏退出提示</string>
+  <string name="morphe_hide_exit_hint_summary">在首页 feed 中返回时不再显示\"再次滑动以退出\"提示。需按两次返回键才能离开应用</string>
   <!-- layout.bottombar.disableBottomBarAutoHidePatch -->
   <string name="morphe_disable_bottom_bar_auto_hide_title">滚动时保持工具栏可见</string>
   <string name="morphe_disable_bottom_bar_auto_hide_summary">在滚动时保持底部导航栏可见</string>
@@ -74,6 +103,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">高对比度按钮</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">在浅色模式下将导航栏未选中的按钮和顶部标签页显示为黑色，在深色模式下显示为白色，而非灰色</string>
+  <!-- layout.bottombar.navigationLabelSizePatch -->
+  <string name="morphe_navigation_label_size_title">标签大小</string>
+  <string name="morphe_navigation_label_size_summary">导航栏中按钮名称的文本大小。无法完整显示的名称将以“…”结尾</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
   <string name="morphe_collapse_all_comments_title">折叠所有评论按钮</string>
   <string name="morphe_collapse_all_comments_summary">在帖子的评论数旁边显示一个按钮，用于折叠或展开所有评论</string>
@@ -83,6 +115,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">回复（顶级评论保持展开）</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">回复的回复（直接回复保持展开）</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">在评论中隐藏用户头像</string>
+  <string name="morphe_hide_comment_avatars_summary">隐藏评论作者姓名旁边的头像</string>
   <string name="morphe_hide_comment_community_badges_title">在评论中隐藏社区徽章</string>
   <string name="morphe_hide_comment_community_badges_summary">隐藏评论作者姓名旁边的社区成就徽章</string>
   <string name="morphe_hide_comment_user_flairs_title">在评论中隐藏用户标签</string>
@@ -128,6 +162,7 @@ Second \"item\" text"</string>
   <string name="morphe_keep_feed_position_summary">关闭帖子、图片或视频后，保持信息流位置不变，而不是将已打开的帖子移到顶部</string>
   <!-- layout.flair.flairFiltersPatch -->
   <string name="morphe_flair_filters_title">Flair 过滤器</string>
+  <string name="morphe_flair_filters_ai_hint">屏蔽或静音 subreddit 中带有特定话题标签的帖子</string>
   <string name="morphe_flair_filters_summary">隐藏带有社区 Flair 的动态帖子。匹配时忽略大小写</string>
   <string name="morphe_flair_filters_hint">社区::标签</string>
   <string name="morphe_flair_filters_empty">没有 Flair 过滤器</string>
@@ -144,6 +179,9 @@ Second \"item\" text"</string>
   <!-- layout.fullwidth.fullWidthFeedMediaPatch -->
   <string name="morphe_full_width_feed_media_title">全宽信息流媒体</string>
   <string name="morphe_full_width_feed_media_summary">在信息流和帖子详情中，图片和视频将铺满全宽显示，没有侧边留白和圆角</string>
+  <!-- layout.collapsedheaders.collapsedHeadersPatch -->
+  <string name="morphe_collapsed_page_headers_title">折叠页面页眉</string>
+  <string name="morphe_collapsed_page_headers_summary">社区、自定义 Feed 和个人主页在打开时页眉将折叠至顶部栏。向上滚动以显示页眉</string>
   <!-- layout.glassnav.glassNavigationBarPatch -->
   <string name="morphe_glass_navigation_bar_screen_summary_on">开启</string>
   <string name="morphe_glass_navigation_bar_screen_summary_off">关闭</string>
@@ -159,6 +197,8 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_color_entry_auto">自动</string>
   <string name="morphe_glass_navigation_bar_color_entry_light">浅色</string>
   <string name="morphe_glass_navigation_bar_color_entry_dark">深色</string>
+  <string name="morphe_glass_navigation_bar_grain_title">颗粒感</string>
+  <string name="morphe_glass_navigation_bar_grain_summary">在玻璃上添加细颗粒，类似于磨砂亚克力。同时可隐藏强模糊时的色彩分带</string>
   <string name="morphe_glass_navigation_bar_height_title">高度</string>
   <string name="morphe_glass_navigation_bar_height_summary">手机上导航栏的高度</string>
   <string name="morphe_glass_navigation_bar_label_beside_icon_title">标签在图标旁边</string>
@@ -178,6 +218,16 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_harmony_os">HarmonyOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_my_preset">我的预设</string>
+  <string name="morphe_glass_navigation_bar_preset_save">保存为我的预设</string>
+  <string name="morphe_glass_navigation_bar_preset_remove">删除我的预设</string>
+  <string name="morphe_glass_navigation_bar_preset_saved">已保存为我的预设</string>
+  <string name="morphe_glass_navigation_bar_preset_removed">我的预设已删除</string>
+  <string name="morphe_glass_navigation_bar_readability_title">可读性</string>
+  <string name="morphe_glass_navigation_bar_readability_summary">在浅色磨砂玻璃背后调亮页面，在深色玻璃背后调暗页面，以确保图标和标签清晰可见</string>
+  <string name="morphe_glass_navigation_bar_refraction_title">折射</string>
+  <string name="morphe_glass_navigation_bar_refraction_summary">磨砂玻璃像透镜一样弯曲其边缘背后的页面</string>
   <string name="morphe_glass_navigation_bar_round_ends_title">圆端</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_on">两端完全圆润</string>
   <string name="morphe_glass_navigation_bar_round_ends_summary_off">两端具有圆角</string>
@@ -185,9 +235,17 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">搜索是一个位于导航栏旁边的圆形按钮，或者在平板电脑上位于侧轨下方。要将其放入导航栏中，请在“编辑导航栏”中添加“搜索”</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">搜索位于首页顶部</string>
   <string name="morphe_glass_navigation_bar_search_button_label">搜索</string>
+  <string name="morphe_glass_navigation_bar_search_side_title">搜索按钮位置</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_right">右侧</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_left">左侧</string>
+  <string name="morphe_glass_navigation_bar_shine_title">光泽</string>
+  <string name="morphe_glass_navigation_bar_shine_summary">光线捕捉玻璃边缘，角落处更亮，顶部带有柔和光芒</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">显示标签</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_on">按钮显示其标签</string>
   <string name="morphe_glass_navigation_bar_show_labels_summary_off">按钮仅显示图标</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_title">滑动选择</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_on">高亮部分滑动到所选按钮</string>
+  <string name="morphe_glass_navigation_bar_sliding_selection_summary_off">高亮部分在不滑动的情况下移动到所选按钮</string>
   <string name="morphe_glass_navigation_bar_strength_title">对比度</string>
   <string name="morphe_glass_navigation_bar_strength_entry_clear">清除</string>
   <string name="morphe_glass_navigation_bar_strength_entry_balanced">平衡</string>
@@ -219,6 +277,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">正则表达式</string>
   <string name="morphe_keyword_filters_empty">没有关键字过滤器</string>
   <string name="morphe_keyword_filters_invalid">无效的正则表达式：%s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit 过滤器</string>
+  <string name="morphe_subreddit_filters_summary">隐藏名称符合正则表达式的 subreddit 的动态帖子。匹配时忽略大小写。帖子在 subreddit 内部不会被隐藏</string>
+  <string name="morphe_subreddit_filters_hint">正则表达式</string>
+  <string name="morphe_subreddit_filters_empty">无 subreddit 过滤器</string>
+  <string name="morphe_subreddit_filters_invalid">无效的正则表达式：%s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">信息流媒体最大高度</string>
   <string name="morphe_feed_media_max_height_summary">信息流中图片、视频和图库的最大高度，为其宽度的倍数。超过该高度的媒体会被裁剪。1.33 是 Reddit 的默认值</string>
@@ -242,6 +306,7 @@ Second \"item\" text"</string>
   <string name="morphe_swipe_up_for_comments_summary">在媒体查看器中向上滑动将打开评论而非下一个帖子。请向侧面滑动以查看下一个帖子</string>
   <!-- layout.modern.disableModernHomePatch -->
   <string name="morphe_disable_modern_home_title">禁用现代主界面</string>
+  <string name="morphe_disable_modern_home_ai_hint">恢复经典的首页 feed 布局，取消“为您推荐”和“关注”标签页</string>
   <!-- layout.modern.hideHomeTabsPatch -->
   <string name="morphe_hide_following_tab_title">隐藏“正在关注”标签页</string>
   <string name="morphe_hide_following_tab_summary">隐藏主 feed 的“正在关注”标签页</string>
@@ -258,6 +323,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">顶部栏中的个人资料按钮</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">“个人”已从导航栏中移除。点击顶部栏中的个人资料图标即可打开</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">将“个人”从导航栏中移除，并将其作为图标显示在顶部栏中</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">滚动</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Feed 自动滚动 (播放/暂停)</string>
   <string name="morphe_navigation_bar_shortcut_chat">聊天</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">聊天 (快捷方式)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">或粘贴自定义 feed 链接</string>
@@ -274,6 +341,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_shortcut_morphe_editor">Morphe 设置</string>
   <string name="morphe_navigation_bar_shortcut_popular">热门</string>
   <string name="morphe_navigation_bar_shortcut_popular_editor">r/popular</string>
+  <string name="morphe_navigation_bar_shortcut_saved">已保存</string>
+  <string name="morphe_navigation_bar_shortcut_saved_editor">已保存的帖子</string>
   <string name="morphe_navigation_bar_shortcut_settings">设置</string>
   <string name="morphe_navigation_bar_shortcut_settings_editor">Reddit 设置</string>
   <string name="morphe_navigation_bar_tab_answers">回答</string>
@@ -288,7 +357,7 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_tabs_title">编辑导航栏</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary_profile">拖动以重新排序。“首页”无法移除。移除“个人”后，它将作为图标显示在顶部栏中。更改将在重启 Reddit 后生效。</string>
   <string name="morphe_navigation_bar_tabs_dialog_summary">拖动以重新排序。“首页”和“个人”无法移除。更改将在重启 Reddit 后生效。</string>
-  <string name="morphe_navigation_bar_tabs_full">工具栏最多可容纳 %d 个按钮。请移除一个以添加另一个。</string>
+  <string name="morphe_navigation_bar_tabs_full">该工具栏最多可容纳 %s 个按钮。请删除一个后再添加另一个。</string>
   <string name="morphe_navigation_bar_tabs_removed">已移除</string>
   <string name="morphe_subreddit_create_button_title">社区中的创建按钮</string>
   <string name="morphe_subreddit_create_button_summary">当导航栏中移除“创建”时，在社区中显示“创建帖子”按钮</string>
@@ -339,6 +408,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">禁用帖子详情滑动</string>
   <string name="morphe_disable_post_detail_swipe_summary">在帖子中向侧面滑动不再打开下一个或上一个帖子</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">在 Feed 中显示帖子文本</string>
+  <string name="morphe_show_post_text_in_feed_summary">在 Feed 中将图片、相册和视频帖子的文本显示在媒体下方</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">帖子文本行数</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">显示在媒体下方的帖子文本最大行数</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">搜索隐藏个人资料</string>
   <string name="morphe_search_hidden_profiles_summary">使个人资料搜索能够找到隐藏了其帖子或评论的个人资料的帖子</string>
@@ -369,6 +443,8 @@ Second \"item\" text"</string>
   <!-- layout.sidebar.customFeedsSidebarRowPatch -->
   <string name="morphe_custom_feeds_sidebar_row_title">将自定义 Feed 显示为独立行</string>
   <string name="morphe_custom_feeds_sidebar_row_summary">将自定义 Feed 从“社区”移至“收藏”之上的独立行</string>
+  <string name="morphe_custom_feeds_sidebar_section_title">将自定义 Feed 显示为独立板块</string>
+  <string name="morphe_custom_feeds_sidebar_section_summary">将自定义 Feed 从社区移至“收藏”之上的独立可折叠板块，每个自定义 Feed 占据一行。打开一次自定义 Feed 即可填充列表</string>
   <!-- layout.sidebar.hideSidebarComponentsPatch -->
   <string name="morphe_hide_about_shelf_title">隐藏“关于”专栏</string>
   <string name="morphe_hide_discover_communities_shelf_title">隐藏“发现社区”板块</string>
@@ -383,6 +459,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_in_sidebar_title">显示 Morphe 设置</string>
   <string name="morphe_settings_in_sidebar_summary">在侧边栏顶部显示 Morphe 设置</string>
   <!-- layout.sidepanel.postSidePanelPatch -->
+  <string name="morphe_post_bottom_sheet_title">帖子底部工作表</string>
+  <string name="morphe_post_bottom_sheet_summary">在较窄的屏幕上，帖子将在 feed 之上的工作表中打开。向下轻扫帖子顶部，或点击 feed 即可将其关闭</string>
   <string name="morphe_post_side_panel_title">帖子侧边栏</string>
   <string name="morphe_post_side_panel_summary">在宽屏平板电脑上，帖子将在 feed 旁边的面板中打开</string>
   <string name="morphe_post_side_panel_dim_title">Feed 调暗</string>
@@ -406,6 +484,8 @@ Second \"item\" text"</string>
   <!-- layout.statusbar.seeThroughStatusBarPatch -->
   <string name="morphe_see_through_status_bar_title">透明状态栏</string>
   <string name="morphe_see_through_status_bar_summary">首页feed在状态栏下方向上滚动并渐隐。仅限手机布局</string>
+  <string name="morphe_see_through_status_bar_fade_title">状态栏渐变</string>
+  <string name="morphe_see_through_status_bar_fade_summary">在状态栏下方的 feed 顶部添加阴影，以确保时钟和图标清晰可见。关闭此选项可获得完全透明的状态栏</string>
   <!-- layout.subredditdialog.removeSubRedditDialogPatch -->
   <string name="morphe_remove_mature_post_dialog_title">移除成人帖子对话框</string>
   <string name="morphe_remove_mature_post_dialog_summary">在打开 18+ 帖子时自动接受成人内容警告。要求在 Reddit 设置中启用成人内容</string>
@@ -462,6 +542,7 @@ Second \"item\" text"</string>
   <string name="morphe_theme_accent_color_title">自定义强调色</string>
   <string name="morphe_theme_accent_color_summary">链接、高亮、点赞橙色和填充按钮的颜色</string>
   <string name="morphe_theme_dark_title">深色主题：主背景</string>
+  <string name="morphe_theme_dark_ai_hint">更改深色模式的页面颜色，包括纯黑 AMOLED 或 Catppuccin</string>
   <string name="morphe_theme_dark_summary">馈送、帖子和评论的背景</string>
   <string name="morphe_theme_dark_color_title">自定义深色背景</string>
   <string name="morphe_theme_dark_color_summary">深色主题的背景颜色</string>
@@ -487,6 +568,7 @@ Second \"item\" text"</string>
   <string name="morphe_video_pip_summary_on">在全屏视频播放时退出应用，将在小窗口中打开该视频</string>
   <string name="morphe_video_pip_summary_off">退出应用时，全屏视频将暂停</string>
   <string name="morphe_video_background_playback_title">后台播放</string>
+  <string name="morphe_video_background_playback_ai_hint">在屏幕关闭或切换应用后继续播放视频声音</string>
   <string name="morphe_video_background_playback_summary_on">未开启小窗口时，退出应用后全屏视频仍会继续播放声音。可通过通知栏将其暂停</string>
   <string name="morphe_video_background_playback_summary_off">退出应用时，全屏视频将停止播放</string>
   <string name="morphe_video_pip_skip_nsfw_title">跳过 NSFW 视频</string>
@@ -498,6 +580,9 @@ Second \"item\" text"</string>
   <string name="morphe_video_background_pause">暂停</string>
   <!-- layout.videosforyou.hideVideosForYouShelfPatch -->
   <string name="morphe_hide_videos_for_you_shelf_title">隐藏“为你推荐的视频”内容</string>
+  <!-- layout.volumekeys.volumeKeyNavigationPatch -->
+  <string name="morphe_volume_key_navigation_title">音量键导航</string>
+  <string name="morphe_volume_key_navigation_summary">在 feed 中，音量减键跳转到下一条帖子，音量加键跳转到上一条。在帖子页面中，这些按键可在顶级评论之间跳转，并在音频或视频播放时调节音量</string>
   <!-- misc.appicon.appIconPatch -->
   <string name="morphe_app_icon_choose_title">选择应用图标</string>
   <string name="morphe_app_icon_default">默认</string>
@@ -508,7 +593,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">记住已折叠的评论</string>
   <string name="morphe_remember_collapsed_comments_summary">你折叠的评论在重新打开帖子时保持折叠状态</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">允许视频下载</string>
+  <string name="morphe_allow_video_downloads_summary">对于 Reddit 不提供下载的视频，例如某些 subreddit 的视频和评论中的视频，显示下载选项</string>
   <string name="morphe_download_all_dialog_message">仅保存当前查看的项目，还是保存图集中的所有项目？</string>
   <string name="morphe_download_all_all">所有 %s</string>
   <string name="morphe_download_all_done">已保存 %s 个项目</string>
@@ -518,7 +605,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">已保存 %2$s 个项目中的 %1$s 个</string>
   <string name="morphe_download_all_started">正在下载 %s 个项目</string>
   <string name="morphe_download_all_this_one">仅此一项</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">下载位置</string>
   <string name="morphe_download_location_account_anonymous">匿名（未登录或隐私模式）</string>
   <string name="morphe_download_location_account_current">%s（当前）</string>
@@ -625,4 +711,78 @@ Second \"item\" text"</string>
   <string name="morphe_share_post_content_preparing">正在准备分享……</string>
   <!-- Shared Reddit strings -->
   <string name="morphe_filters_saved">刷新 feed 以应用更改</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">例如：让底部栏透明，停止视频自动播放</string>
+  <string name="morphe_settings_assistant_offtopic_note">我只能找到用于自定义和修改 %s 应用的设置。请尝试输入例如 \"隐藏推广帖子\" 或 \"使工具栏透明\" 之类的指令。</string>
+  <string name="morphe_navigation_bar_tabs_ai_hint">打开编辑器：拖动按钮以重新排序，点击“移除”以隐藏，使用“添加”来恢复搜索、聊天、创建或收件箱，或添加社区快捷方式。保存后请重启 Reddit。</string>
+  <string name="morphe_finer_text_size_ai_hint">打开 Reddit 的文本大小滑块，提供 85% 到 200% 的更精细步进调节。</string>
+  <string name="morphe_reddit_builtin_dark_mode_title">深色模式</string>
+  <string name="morphe_reddit_builtin_dark_mode_path">设置 &gt; 深色模式 &gt; 深色模式</string>
+  <string name="morphe_reddit_builtin_dark_mode_does">在 Reddit 的浅色和深色模式之间切换。</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_title">自动深色模式</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_path">设置 &gt; 深色模式 &gt; 自动深色模式</string>
+  <string name="morphe_reddit_builtin_auto_dark_mode_does">跟随手机的深色模式，或在日出和日落时切换。</string>
+  <string name="morphe_reddit_builtin_themes_title">浅色主题和深色主题</string>
+  <string name="morphe_reddit_builtin_themes_path">设置 &gt; 深色模式 &gt; 浅色主题 / 深色主题</string>
+  <string name="morphe_reddit_builtin_themes_does">选择 Reddit 的配色方案，例如夜间或午夜 (AMOLED)。</string>
+  <string name="morphe_reddit_builtin_default_view_title">默认视图</string>
+  <string name="morphe_reddit_builtin_default_view_path">设置 &gt; 视图选项 &gt; 默认视图</string>
+  <string name="morphe_reddit_builtin_default_view_does">将馈送显示为大卡片或紧凑行。</string>
+  <string name="morphe_reddit_builtin_thumbnails_title">缩略图</string>
+  <string name="morphe_reddit_builtin_thumbnails_path">设置 &gt; 视图选项 &gt; 缩略图</string>
+  <string name="morphe_reddit_builtin_thumbnails_does">针对帖子缩略图，选择始终显示、从不显示或跟随社区设置。</string>
+  <string name="morphe_reddit_builtin_show_mature_title">显示成人内容</string>
+  <string name="morphe_reddit_builtin_show_mature_path">设置 &gt; 查看选项 &gt; 显示成人内容</string>
+  <string name="morphe_reddit_builtin_show_mature_does">显示或隐藏成人 (NSFW) 帖子。您需要确认您已年满 18 岁。</string>
+  <string name="morphe_reddit_builtin_blur_mature_title">模糊处理成人媒体</string>
+  <string name="morphe_reddit_builtin_blur_mature_path">设置 &gt; 查看选项 &gt; 在点击查看之前模糊处理成人媒体</string>
+  <string name="morphe_reddit_builtin_blur_mature_does">在点击之前模糊处理成人图像和视频。</string>
+  <string name="morphe_reddit_builtin_low_data_title">低数据模式</string>
+  <string name="morphe_reddit_builtin_low_data_path">设置 &gt; 数据使用 &gt; 低数据模式</string>
+  <string name="morphe_reddit_builtin_low_data_does">减少视频、图片和动画的数据使用量。</string>
+  <string name="morphe_reddit_builtin_text_size_title">增大文字大小</string>
+  <string name="morphe_reddit_builtin_text_size_path">设置 &gt; 辅助功能 &gt; 增大文字大小</string>
+  <string name="morphe_reddit_builtin_text_size_does">让 Reddit 的文字变大或变小。</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_title">自动播放视频预览</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_path">设置 &gt; 辅助功能 &gt; 媒体和动画 &gt; 自动播放视频预览</string>
+  <string name="morphe_reddit_builtin_autoplay_videos_does">可选择始终自动播放视频、仅在 Wi-Fi 时自动播放或从不自动播放。</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_title">自动播放动态图像</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_path">设置 &gt; 辅助功能 &gt; 媒体和动画 &gt; 自动播放动态图像</string>
+  <string name="morphe_reddit_builtin_autoplay_gifs_does">自动播放 GIF。</string>
+  <string name="morphe_reddit_builtin_reduce_motion_title">减少动态效果</string>
+  <string name="morphe_reddit_builtin_reduce_motion_path">设置 &gt; 辅助功能 &gt; 媒体和动画 &gt; 减少动态效果</string>
+  <string name="morphe_reddit_builtin_reduce_motion_does">削减非必要的动画和屏幕过渡效果。</string>
+  <string name="morphe_reddit_builtin_language_title">语言和翻译</string>
+  <string name="morphe_reddit_builtin_language_path">设置 &gt; 语言设置 &gt; 语言和翻译</string>
+  <string name="morphe_reddit_builtin_language_does">设置应用语言、阅读语言以及翻译。</string>
+  <string name="morphe_reddit_builtin_open_links_title">打开链接</string>
+  <string name="morphe_reddit_builtin_open_links_path">设置 &gt; 高级 &gt; 打开链接</string>
+  <string name="morphe_reddit_builtin_open_links_does">在 Reddit 内部或您的默认浏览器中打开网页链接。</string>
+  <string name="morphe_reddit_builtin_comment_sort_title">默认评论排序</string>
+  <string name="morphe_reddit_builtin_comment_sort_path">设置 &gt; 高级 &gt; 默认评论排序</string>
+  <string name="morphe_reddit_builtin_comment_sort_does">默认按最佳、最高、最新、最旧等对评论进行排序。</string>
+  <string name="morphe_reddit_builtin_comment_jump_title">评论跳转按钮</string>
+  <string name="morphe_reddit_builtin_comment_jump_path">设置 &gt; 高级 &gt; 评论跳转按钮</string>
+  <string name="morphe_reddit_builtin_comment_jump_does">显示跳转到下一个顶级评论的按钮。</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_title">评论关键词高亮</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_path">设置 &gt; 高级 &gt; 评论关键词高亮</string>
+  <string name="morphe_reddit_builtin_keyword_highlights_does">高亮显示评论中的关键词，点击即可搜索。</string>
+  <string name="morphe_reddit_builtin_image_attribution_title">保存图片的归属信息</string>
+  <string name="morphe_reddit_builtin_image_attribution_path">设置 &gt; 高级 &gt; 保存图片的归属信息</string>
+  <string name="morphe_reddit_builtin_image_attribution_does">为您保存或分享的图片添加 Reddit 归属信息。</string>
+  <string name="morphe_reddit_builtin_notifications_title">通知</string>
+  <string name="morphe_reddit_builtin_notifications_path">设置 &gt; 账户设置 &gt; 管理通知</string>
+  <string name="morphe_reddit_builtin_notifications_does">选择哪些消息和活动会向您发送推送或收件箱通知。</string>
+  <string name="morphe_reddit_builtin_chat_permissions_title">聊天权限</string>
+  <string name="morphe_reddit_builtin_chat_permissions_path">设置 &gt; 账户设置 &gt; 聊天权限</string>
+  <string name="morphe_reddit_builtin_chat_permissions_does">控制谁可以向您发送聊天消息和聊天请求。</string>
+  <string name="morphe_reddit_builtin_muted_communities_title">已屏蔽的社区</string>
+  <string name="morphe_reddit_builtin_muted_communities_path">设置 &gt; 账户设置 &gt; 管理已屏蔽的社区</string>
+  <string name="morphe_reddit_builtin_muted_communities_does">列出您已屏蔽的社区，使其不会出现在您的 Feed 中。</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_title">被屏蔽的账户</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_path">设置 &gt; 账户设置 &gt; 管理被屏蔽的账户</string>
+  <string name="morphe_reddit_builtin_blocked_accounts_does">列出并取消屏蔽您已屏蔽的账户。</string>
+  <string name="morphe_reddit_builtin_account_title">账户设置</string>
+  <string name="morphe_reddit_builtin_account_path">设置 &gt; 账户设置</string>
+  <string name="morphe_reddit_builtin_account_does">电子邮件、密码、关联账户和位置。</string>
 </resources>

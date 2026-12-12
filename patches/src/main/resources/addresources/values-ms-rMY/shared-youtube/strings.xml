@@ -17,10 +17,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Animasi permulaan</string>
+  <string name="morphe_splash_screen_style_ai_hint">Logo beranimasi yang dipaparkan semasa aplikasi dibuka semasa pelancaran</string>
   <string name="morphe_splash_screen_style_entry_1">Dilumpuhkan</string>
   <string name="morphe_splash_screen_style_entry_2">Warna</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe Berwarna</string>
@@ -30,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Mulakan semula untuk menghabiskan penyediaan</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Nama aplikasi</string>
+  <string name="morphe_custom_branding_name_ai_hint">Nama yang dipaparkan di bawah ikon aplikasi pada pelancar</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Latar belakang tema gelap</string>
   <string name="morphe_theme_color_dark_entry_2">Hitam pekat</string>
@@ -55,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">Lalai</string>
   <string name="morphe_download_mode_entry_in_app">Muat turun dalam aplikasi</string>
   <string name="morphe_download_mode_entry_external">Pemuat turun luaran</string>
+  <string name="morphe_download_mode_entry_export">Eksport ke dokumen</string>
+  <string name="morphe_export_video_download_quality">Kualiti</string>
+  <string name="morphe_export_video_download_format">Format</string>
+  <string name="morphe_export_video_download_audio_language">Bahasa audio</string>
+  <string name="morphe_export_video_download_audio_only">Audio sahaja</string>
+  <string name="morphe_export_video_download_button">Muat turun</string>
   <string name="morphe_external_downloader_name_title">Nama pakej pemuat turun</string>
   <string name="morphe_external_downloader_name_summary">Nama pakej aplikasi pemuat turun luaran yang dipasang</string>
   <string name="morphe_external_downloader_other_item_hint">Masukkan nama pakej</string>
@@ -95,6 +107,7 @@ Tetapan ini tidak akan mengubah ikon di mana-mana lokasi berikut:
 
 Untuk mengubah ikon di semua tempat, tampal semula dan ubah pilihan tampalan 'Ikon aplikasi'"</string>
   <string name="morphe_custom_branding_notification_icon_title">Ikon pemberitahuan</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">Ikon kecil dalam bar status dan pemberitahuan</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Padankan ikon aplikasi</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -106,6 +119,7 @@ Untuk mengubah ikon di semua tempat, tampal semula dan ubah pilihan tampalan 'Ik
   <string name="morphe_spoof_video_streams_summary">"Memperbaiki isu main balik untuk kebanyakan pengguna dengan meminta strim video yang serasi
 
 Jika anda pengguna YouTube Premium, tetapan ini mungkin tidak diperlukan"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Memperbaiki video yang tidak dapat dimainkan, terus memuatkan atau buffering, atau menunjukkan ralat main balik atau \'kandungan tidak tersedia\'</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Tidak dapat mengambil sebarang penstriman klien</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Klien lalai tidak berfungsi</string>
@@ -172,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' memerlukan log masuk berasingan. Ketik di sini untuk meneruskan</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Kini log masuk ke \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">Untuk menggunakan ciri ini, tukar \'Klien lalai\' kepada \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Untuk menggunakan ciri ini, tukar \'Klien lalai\' kepada \'Android VR\'</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Dikawal oleh MicroG-RE
+
+Untuk menggunakan aliran log masuk legasi, nyahaktifkan 'Log masuk ke aplikasi Google'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Log masuk ke \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Log masuk ke 'Android VR' boleh membaiki isu main balik bagi sesetengah pengguna
 
@@ -233,6 +251,7 @@ Untuk log masuk, tekan teruskan di bawah"</string>
   <string name="morphe_disable_notification_media_seekbar_title">Kecilkan seekbar</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Menghalang penarikan seekbar pada skrin kunci dan panel pemberitahuan</string>
   <string name="morphe_seek_notification_media_prev_next_title">Cari dengan butang Sebelumnya &amp; Seterusnya</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Jadikan butang pemberitahuan dan skrin kunci melangkau ke hadapan dan belakang dan bukannya menukar trek</string>
   <string name="morphe_seek_notification_media_prev_next_summary">Mengubah kawalan untuk pemberitahuan media, skrin kunci, dan fon kepala untuk mencari daripada menukar video</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Panjang undur</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Saat untuk mengundur dengan butang Sebelumnya</string>
@@ -255,6 +274,7 @@ Untuk log masuk, tekan teruskan di bawah"</string>
   <string name="morphe_force_original_audio_summary">Sentiasa mainkan trek audio asal video berbanding versi alih suara</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Langkau senyap</string>
+  <string name="morphe_skip_silence_ai_hint">Langkau bahagian senyap tanpa bunyi</string>
   <string name="morphe_skip_silence_summary">Melangkau jeda senyap secara automatik dalam audio video</string>
   <string name="morphe_skip_silence_minimum_pause_title">Panjang jeda minimum</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Hanya jeda yang sekurang-kurangnya sepanjang ini akan dipendekkan. Berkesan apabila video seterusnya bermula</string>
@@ -274,9 +294,9 @@ Untuk log masuk, tekan teruskan di bawah"</string>
   <string name="morphe_video_effects_custom_error_message">"Video dipaparkan tanpa kesan sehingga kod diperbetulkan. Berikan ralat ini kepada AI yang menulis kod tersebut:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Kod berakhir di dalam fungsi atau komen, jadi ia mungkin terpotong semasa disalin atau ditampal. Teks yang ditampal boleh terpotong pada %d aksara.
+  <string name="morphe_video_effects_custom_cut_off_message">"Kod berakhir di dalam fungsi atau komen, jadi ia mungkin terpotong semasa disalin atau ditampal. Teks yang ditampal boleh terpotong pada %s aksara.
 
-Minta AI untuk kod yang lebih pendek, atau tampal kod secara berperingkat."</string>
+Minta kod yang lebih pendek daripada AI, atau tampal kod dalam beberapa bahagian."</string>
   <string name="morphe_video_effects_custom_copy_error"> Salin ralat</string>
   <string name="morphe_video_effects_custom_save_anyway">Simpan juga</string>
   <string name="morphe_video_effects_custom_delete_title">Padam kesan?</string>
@@ -312,6 +332,7 @@ Minta AI untuk kod yang lebih pendek, atau tampal kod secara berperingkat."</str
   <string name="morphe_replace_links_with_shortener_summary">Memaksa video menggunakan format URL \'youtu.be\' yang dipendekkan</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Ingat kualiti video</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Kekalkan resolusi yang anda pilih daripada aplikasi mengubahnya</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Gunakan pilihan kualiti manual anda untuk semua video akan datang</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Notifikasi perubahan kualiti</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Paparkan notifikasi apabila kualiti lalai baharu disimpan</string>
@@ -364,6 +385,7 @@ Ketik di sini untuk memuat turun PotHelper"</string>
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Hidupkan</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Tiru versi apl</string>
+  <string name="morphe_spoof_app_version_ai_hint">Kembalikan rupa dan tata letak aplikasi yang lebih lama</string>
   <string name="morphe_spoof_app_version_summary">Menipu pelayan supaya menganggap anda menggunakan versi apl yang lebih lama untuk memulihkan ciri UI legasi</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"Versi aplikasi akan ditiru kepada versi yang lebih lama.
 
@@ -450,8 +472,6 @@ ID video yang anda tonton dihantar ke API Return YouTube Dislike, dan suka serta
   <string name="morphe_navigation_screen_title">Pandu arah</string>
   <string name="morphe_privacy_screen_title">Privasi &amp; pautan</string>
   <string name="morphe_morphe_settings_screen_title">Tetapan &amp; sandaran</string>
-  <string name="morphe_settings_search_bar_title">Tunjukkan bar carian dalam tetapan</string>
-  <string name="morphe_settings_search_bar_summary">Skrin tetapan memaparkan bar carian dengan butang Bahasa dan Mengenai, menggantikan nama tetapan dan butang carian</string>
   <string name="morphe_video_quality_category_title">Kualiti</string>
   <string name="morphe_video_audio_category_title">Audio</string>
   <string name="morphe_video_picture_category_title">Gambar</string>
@@ -474,6 +494,7 @@ ID video yang anda tonton dihantar ke API Return YouTube Dislike, dan suka serta
   <string name="morphe_change_start_page_entry_search">Carian</string>
   <string name="morphe_change_start_page_entry_subscriptions">Langganan</string>
   <string name="morphe_change_start_page_title">Laman mula</string>
+  <string name="morphe_change_start_page_ai_hint">Tab atau halaman yang dibuka oleh aplikasi, seperti Langganan, Teroka atau Perpustakaan</string>
   <string name="morphe_action_buttons_screen_title">Butang tindakan</string>
   <string name="morphe_flyout_menu_screen_title">Menu flyout</string>
   <string name="morphe_miniplayer_screen_title">Pemain mini</string>
@@ -486,6 +507,7 @@ ID video yang anda tonton dihantar ke API Return YouTube Dislike, dan suka serta
   <string name="morphe_download_force_4k_title">Paksa ketersediaan muat turun 4K</string>
   <string name="morphe_glass_opacity_title">Kelegapan kaca</string>
   <string name="morphe_header_logo_title">Logo pengepala</string>
+  <string name="morphe_header_logo_ai_hint">Logo di sudut atas kiri skrin utama</string>
   <string name="morphe_hide_action_bar_title">Sorokkan bar tindakan</string>
   <string name="morphe_hide_cast_button_title">Sorokkan butang siaran</string>
   <string name="morphe_hide_comments_button_title">Sorokkan butang Komen</string>
@@ -532,4 +554,25 @@ ID video yang anda tonton dihantar ke API Return YouTube Dislike, dan suka serta
   <string name="morphe_videos">Video</string>
   <string name="morphe_vote_downvote">Undi turun</string>
   <string name="morphe_vote_upvote">Undi naik</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Dayakan Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_account_title">Akaun Discord</string>
+  <string name="morphe_discord_rpc_account_login_failed">Tidak dapat log masuk ke Discord: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Tidak dapat log masuk ke Discord, tiada pelayar web dipasang</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">Tidak diperlukan, aplikasi Discord pada peranti ini menunjukkan aktiviti anda. Ketik untuk log masuk juga</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">Log masuk sebagai %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">Tidak log masuk. Ketik untuk log masuk</string>
+  <string name="morphe_discord_rpc_account_log_out">Log keluar</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">Telah log keluar</string>
+  <string name="morphe_discord_rpc_activity_name_title">Nama aktiviti</string>
+  <string name="morphe_discord_rpc_button_label_title">Label butang</string>
+  <string name="morphe_discord_rpc_details_template_title">Baris pertama</string>
+  <string name="morphe_discord_rpc_display_category_title">Paparan</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">Sembunyi apabila dijeda</string>
+  <string name="morphe_discord_rpc_show_buttons_title">Tunjukkan butang</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">Tunjukkan penanda masa</string>
+  <string name="morphe_discord_rpc_state_template_title">Baris kedua</string>
+  <string name="morphe_discord_rpc_templates_category_title">Teks</string>
 </resources>

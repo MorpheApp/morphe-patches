@@ -16,6 +16,10 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- ad.hideAdsPatch -->
@@ -40,6 +44,7 @@ Second \"item\" text"</string>
   <string name="morphe_ask_summarize_unavailable">Az Ask nem elérhető a fiókodhoz vagy a jelenlegi országodhoz</string>
   <!-- interaction.autoplay.autoplayControlPatch -->
   <string name="morphe_autoplay_control_title">Automatikus lejátszás vezérlése</string>
+  <string name="morphe_autoplay_control_ai_hint">Allítsd úgy, hogy a következő videó ne induljon el automatikusan az előző befejezése után</string>
   <string name="morphe_autoplay_control_summary">Hozzáad egy lejátszó gombot és egy szabályt a következő videóra. A lejátszási listák és sorok továbbfutnak, a Mix egy bizonyos számú videó után megáll, a javasolt videók soha nem futnak le. Koppints a gombra a következő mód váltásához, és tartsd nyomva a lista megjelenítéséhez</string>
   <string name="morphe_autoplay_mix_length">Mix: %s videó</string>
   <string name="morphe_autoplay_mix_no_limit">Keverés: korlátlan</string>
@@ -117,12 +122,28 @@ Second \"item\" text"</string>
   <string name="morphe_copy_video_link_with_timestamp_button_summary">Megfordítja a \"Videolink másolása\" gomb megérintésének és hosszan nyomva tartásának funkcióit</string>
   <string name="morphe_share_copy_link_button_success">Link másolva a vágólapra</string>
   <string name="morphe_share_copy_link_with_timestamp_button_success">A videó időbélyeggel ellátott linkje másolva a vágólapra</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Megmutatja a nézett videót a Discord felhasználói profilod állapotában</string>
+  <string name="morphe_discord_rpc_about_summary">"A Discord Rich Presence megjeleníti a lejátszási videót a Discord profilodon
+
+Ha a Discord alkalmazás telepítve van ezen a készüléken, a videót azon a fiókon mutatja, amely be van jelentkezve. Ellenkező esetben jelentkezz be a Discord fiókoddal
+
+Ha a videó nem jelenik meg, kapcsold be a \"Oszted az észlelt tevékenységeidet másokkal\" opciót a Discord tevékenységi adatvédelmi beállításaiban
+
+A háttérben történő lejátszás közbeni működéshez állítsd a YouTube akkumulátorhasználatát \"Korlátlan\" lehetőségre"</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Csatorna neve</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Videó címe</string>
+  <string name="morphe_discord_rpc_button_label_summary">A videót megnyitó gomb szövege</string>
+  <string name="morphe_discord_rpc_details_template_summary">Helyőrzők: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Eltünteti a videót a profilodból, amíg a lejátszítás szünetben van</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Mutasson egy gombot, amely megnyitja a videót a YouTube-on</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Mutassa a videó lejátszott és hátralévő idejét</string>
+  <string name="morphe_discord_rpc_state_template_summary">Helyőrzők: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <string name="morphe_disable_chapter_skip_double_tap_title">Fejezetugrás dupla koppintással letiltása</string>
   <string name="morphe_disable_chapter_skip_double_tap_summary">Letiltja a kétujjas dupla koppintásos fejezetugrást, amely véletlenül egy ujjal is aktiválódhat</string>
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Töltsön le videókat, podcastokat vagy dalokat harmadik féles alkalmazásokkal</string>
   <string name="morphe_download_force_4k_summary">Lehetővé teszi a 1440p és 4K felbontású letöltéseket, még akkor is, ha a YouTube úgy dönti, hogy ez az eszköz nem képes lejátszani őket</string>
   <string name="morphe_download_audio_language_title">Preferált letöltési audio nyelv</string>
   <string name="morphe_download_audio_language_summary">A videók esetében, amelyek nem rendelkeznek ezzel a nyelvű audiosávval, az alapértelmezett sáv zostanie mentve</string>
@@ -130,6 +151,13 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_entry_default">Alapértelmezett audiosáv</string>
   <string name="morphe_download_quality_about_title">A 1080p nem érhető el</string>
   <string name="morphe_download_quality_about_summary">Ha az alkalmazáson belüli letöltések nem kínálnak 1080p felbontást, kapcsolja be a \"Készülék méreteinek szimulálása\" opciót a Haladó beállításokban</string>
+  <string name="morphe_export_video_download_load_failed">Nem sikerült betölteni a videóformátumokat</string>
+  <string name="morphe_export_video_download_in_progress">A videó letöltése már folyamatban van</string>
+  <string name="morphe_export_video_download_started">Videó letöltése</string>
+  <string name="morphe_export_video_download_playlist_unsupported">A lejátszási listák nem exportálhatók dokumentumokba. Ehelyett töltse le minden videót külön</string>
+  <string name="morphe_export_video_download_progress">Videó letöltése: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Letöltés törölve</string>
+  <string name="morphe_export_video_download_failed">Nem sikerült letölteni a videót</string>
   <string name="morphe_export_download_failed">Nem sikerült exportálni a videót</string>
   <string name="morphe_export_download_folder_title">Mentett videók exportálása</string>
   <string name="morphe_export_download_folder_summary">"Exportálja az alkalmazáson belül mentett videókat a készülék tárolójába a letöltések legördülő menüjével. Koppintson ide az export mappa módosításához
@@ -253,6 +281,21 @@ Export mappa: %s"</string>
   <string name="morphe_mark_as_watched_flyout_action">Megtekintettnek jelölése</string>
   <string name="morphe_mark_as_watched_done">Megtekintettnek jelölve</string>
   <string name="morphe_mark_as_watched_failed">Nem sikerült megjelölni megtekintettként</string>
+  <!-- interaction.videobookmarks.videoBookmarksPatch -->
+  <string name="morphe_video_bookmarks_button_title">Könyvjelző gomb megjelenítése</string>
+  <string name="morphe_video_bookmarks_button_summary">Koppints a videó aktuális idejének könyvjelzéséhez, koppints és tartsd nyomva a videó könyvjelzőinek megjelenítéséhez</string>
+  <string name="morphe_video_bookmarks_library_button_title">Összes könyvjelző megjelenítése gomb</string>
+  <string name="morphe_video_bookmarks_library_button_summary">Koppints az összes videó könyvjelzőinek megjelenítéséhez</string>
+  <string name="morphe_video_bookmarks_library_title">Összes könyvjelző</string>
+  <string name="morphe_video_bookmarks_library_summary">Összes videó könyvjelzőinek megjelenítése, átnevezése és törlése</string>
+  <string name="morphe_video_bookmarks_title">Könyvjelzők</string>
+  <string name="morphe_video_bookmarks_search_hint">Videók és könyvjelzők keresése</string>
+  <string name="morphe_video_bookmarks_empty">Még nincsenek könyvjelzők. Koppints a videólejátszó Könyvjelző gombjára az aktuális idő könyvjelzéséhez</string>
+  <string name="morphe_video_bookmarks_no_results">Nem található könyvjelző</string>
+  <string name="morphe_video_bookmarks_added">Könyvjelző mentve: %s</string>
+  <string name="morphe_video_bookmarks_already_added">Már könyvjelzővel van ellátva a(z) %s</string>
+  <string name="morphe_video_bookmarks_label_hint">Könyvjelző neve</string>
+  <string name="morphe_video_bookmarks_delete">Törlés</string>
   <!-- interaction.nativeplaylistqueue.nativePlaylistQueuePatch -->
   <string name="morphe_native_playlist_queue_clear">Sor törlése</string>
   <string name="morphe_native_playlist_queue_cleared">A sor törölve</string>
@@ -266,6 +309,7 @@ Export mappa: %s"</string>
   <!-- interaction.onthego.onTheGoPatch -->
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_title">Morphe aktiválása az utazás közben</string>
+  <string name="morphe_on_the_go_ai_hint">Adj hozzá egy „Utazás közben” gyorselérést a lejátszó menüjébe a hang módhoz és az egyedi vezérlőkhöz</string>
   <!-- 'On-the-go' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_on_the_go_summary">A lejátszó „utazás közben” felugró ablakában megnyílnak a Morphe egyedi lejátszási vezérlői</string>
   <string name="morphe_on_the_go_audio_mode">Váltás audio módra</string>
@@ -323,6 +367,37 @@ Figyelem: Lehet, hogy az élő közvetítéseknél nem működik"</string>
   <!-- interaction.playlistpanel.playlistPanelButtonPatch -->
   <string name="morphe_playlist_panel_button_title">Lejátszási lista megjelenítése gomb</string>
   <string name="morphe_playlist_panel_button_summary">Koppintson a lejátszási lista paneljének megnyitásához. Csak lejátszási lista lejátszása esetén jelenik meg</string>
+  <!-- interaction.playlistcleanup.playlistCleanupPatch -->
+  <string name="morphe_playlist_cleanup_title">Lejátszlista-tisztítás megjelenítése</string>
+  <string name="morphe_playlist_cleanup_summary">Olyan elemet ad a lejátszlistáid menüjéhez, amely lehetővé teszi, hogy egyszerre több videót is törölj a lejátszlistából</string>
+  <string name="morphe_playlist_cleanup_menu_item">Lejátszlista tisztítása</string>
+  <string name="morphe_playlist_cleanup_open_title">Lejátszlista tisztítása</string>
+  <string name="morphe_playlist_cleanup_open_summary">Válassz egy lejátszlistát, például a Később megnézem listát, és törölj egyszerre több videót belőle</string>
+  <string name="morphe_playlist_cleanup_choose">Válasszon egy lejátszási listát</string>
+  <string name="morphe_playlist_cleanup_loading_playlists">Lejátszási listák betöltése…</string>
+  <string name="morphe_playlist_cleanup_load_playlists_failed">Nem sikerült betölteni a lejátszási listákat</string>
+  <string name="morphe_playlist_cleanup_not_logged_in">Jelentkezzen be a lejátszási listák tisztításához</string>
+  <string name="morphe_playlist_cleanup_not_editable">Csak a saját lejátszási listáik tisztíthatók</string>
+  <string name="morphe_playlist_cleanup_message">A %1$s listában %2$s videó van. Az első és az utolsó a lejátszási lista oldalon megjelenített sorrendre utal.</string>
+  <string name="morphe_playlist_cleanup_keep_first">Tartsa meg az első videókat, a többit törölje</string>
+  <string name="morphe_playlist_cleanup_keep_number">Megtartandó videók száma:</string>
+  <string name="morphe_playlist_cleanup_keep_last">Tartsa meg az utolsó videókat, a többit törölje</string>
+  <string name="morphe_playlist_cleanup_remove_watched">Megnézett videók törlése</string>
+  <string name="morphe_playlist_cleanup_remove_watched_number">A videó legalább ennek a százalékát nézték meg:</string>
+  <string name="morphe_playlist_cleanup_remove_unavailable">Privát és törölt videók eltávolítása</string>
+  <string name="morphe_playlist_cleanup_remove_shorts">Shorts eltávolítása</string>
+  <string name="morphe_playlist_cleanup_remove_all">Összes videó eltávolítása</string>
+  <string name="morphe_playlist_cleanup_preview">%1$s videót távolít el a %2$s videóból</string>
+  <string name="morphe_playlist_cleanup_remove">Eltávolítás</string>
+  <string name="morphe_playlist_cleanup_confirm">%1$s videót távolíts el a %2$s videóból a %3$s listából? Ez a művelet visszafordíthatatlan.</string>
+  <string name="morphe_playlist_cleanup_progress">%1$s videót eltávolítva a %2$s videóból</string>
+  <string name="morphe_playlist_cleanup_stop">Leállítás</string>
+  <string name="morphe_playlist_cleanup_done">%s videó törölve. Frissítse a lejátszási listát a változások megjelenítéséhez</string>
+  <string name="morphe_playlist_cleanup_loading">Lejátszási lista betöltése…</string>
+  <string name="morphe_playlist_cleanup_load_failed">A lejátszási lista nem lett teljesen betöltve</string>
+  <string name="morphe_playlist_cleanup_empty">Ebben a lejátszási listában nincsenek videók</string>
+  <string name="morphe_playlist_cleanup_nothing">Nincs egyező videó</string>
+  <string name="morphe_playlist_cleanup_running">A lejátszási lista tisztítása már folyamatban van</string>
   <!-- interaction.playlistsearch.playlistSearchPatch -->
   <string name="morphe_playlist_search_title">Keresés a lejátszási lista内で</string>
   <string name="morphe_playlist_search_summary">Második kereső gombot ad hozzá a lejátszási lista oldalakra, hogy csak az adott listában keresse</string>
@@ -402,6 +477,12 @@ Figyelem: Lehet, hogy az élő közvetítéseknél nem működik"</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
   <string name="morphe_disable_precise_seeking_gesture_title">Pontos keresési kézmozdulat letiltása</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Letiltja a pontos pozíciókeresési módot, amely a lejátszósáv felhúzásakor aktiválódik</string>
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">Húzza a béhésitez képeket az előnézeti megtekintéshez</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Nyomja rövid ideig egy feed videó béhésitez képét, majd húzza oldalra a videó előnézeti megtekintéséhez és a kiválasztott időpontban történő megnyitásához. A művelet törléséhez húzzon felfelé vagy lefelé a béhésitez képen kívül</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">A gyorsgörgetés megnyitja a videót</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">A videó a kiválasztott időpontnál nyílik meg, amikor elengedjük a bélyegképek gyorsgörgetését. Kapcsolja ki, ha csak előnézetet szeretne</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Engedje el a törléshez</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Csúsztatás engedélyezése a kereséshez</string>
   <string name="morphe_slide_to_seek_summary">Nyomja hosszan a videót a csúsztatás és keresés érdekében a 2x-es sebességű lejátszás helyett</string>
@@ -415,6 +496,7 @@ Figyelem: Lehet, hogy az élő közvetítéseknél nem működik"</string>
   <string name="morphe_hide_seekbar_thumbnail_summary">Elrejti a már megnézett videók miniatűrjein megjelenő lejátszási folyamat jelzőcsíkját</string>
   <!-- interaction.seekbar.liveStreamDVRPatch -->
   <string name="morphe_live_stream_dvr_title">Élő közvetítések DVR-jének engedélyezése</string>
+  <string name="morphe_live_stream_dvr_ai_hint">Tekerits vissza és görgesd hátra az élő közvetítésekben akkor is, ha a DVR ki van kapcsolva</string>
   <string name="morphe_live_stream_dvr_summary">Lehetővé teszi a tekerést minden élő közvetítésnél, még azoknál is, amelyek ezt egyébként korlátozzák.</string>
   <!-- interaction.seekbar.seekbarThumbnailPreviewPatch -->
   <string name="morphe_expand_live_stream_dvr_duration_title">Élő stream DVR időtartamának növelése</string>
@@ -430,9 +512,6 @@ A javításhoz kapcsolja be a „Videostreamek meghamisítása” beállítást,
   <string name="morphe_seekbar_thumbnail_heatmap_peak_point">Legtöbbször újrajátszott</string>
   <string name="morphe_seekbar_thumbnail_preview_title">Engedélyezze a keresősáv bélyegképeit</string>
   <string name="morphe_seekbar_thumbnail_preview_summary">Videó bélyegképet jelenít meg a keresősáv húzásakor</string>
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">Sima keresősáv engedélyezése</string>
-  <string name="morphe_smooth_seekbar_summary">A keresősáv haladása folyamatosan mozog a videó lejátszása közben, nem pedig másodenként ugrik</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">Zónák</string>
   <string name="morphe_swipe_seek_category_title">Keresés</string>
@@ -569,12 +648,17 @@ A javításhoz kapcsolja be a „Videostreamek meghamisítása” beállítást,
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <string name="morphe_disable_auto_hide_navigation_bar_title">Kapcsold ki az automatikus elrejtést a navigációs sávra</string>
   <string name="morphe_disable_auto_hide_navigation_bar_summary">A navigációs sáv látható marad a görgetés közben</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_title">Címkék nélküli navigációs gombok letiltása</string>
-  <string name="morphe_disable_icon_only_navigation_buttons_summary">Megjeleníti a navigációs gombokat címkékkel, ha a YouTube címkék nélkül küldi azokat</string>
   <string name="morphe_disable_toolbar_navigation_tabs_title">Toolbar navigációs lapok kikapcsolása</string>
   <string name="morphe_disable_toolbar_navigation_tabs_summary">Megjeleníti az Előfizetéseket a navigációs sávban, ha a YouTube a Kezdőlap tetejére helyezi át</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_hide_home_button_title">Kezdőlap gomb elrejtése</string>
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">Saját gomb elrejtése</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"Ez elrejti a \"Saját\" gombot, amely a Beállítások eléréséhez szolgál.
+
+A Beállítások eléréséhez engedélyezze a Beállítások gombot itt:
+• Navigáció $\rightarrow$ Navigációs sáv $\rightarrow$ Beállítások gomb mutatása
+• Navigáció $\rightarrow$ Eszközsáv $\rightarrow$ Beállítások gomb mutatása"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"Ez teljesen elrejti a navigációs sávot, beleértve a \"Saját\" fület is.
 
 A Beállítások eléréséhez aktiválja a Beállítások gombot a Navigáció → Eszköztár → Beállítások gomb megjelenítése menüpontban"</string>
@@ -635,12 +719,28 @@ A Beállítások eléréséhez aktiválja a Beállítások gombot a Navigáció 
   <string name="morphe_player_control_buttons_background_opacity_title">Vezérlőgombok hátterének átlátszatlansága</string>
   <string name="morphe_player_control_buttons_background_opacity_summary">A lejátszó vezérlőgombjai és az idővonal mögötti háttér átlátszatlanságának beállítása (0 láthatatlan, 100 átlátszatlan)</string>
   <!-- layout.captions.autoCaptionsPatch -->
-  <string name="morphe_auto_captions_style_title">Automatikus feliratok láthatósága</string>
+  <string name="morphe_auto_captions_style_title">Automatikus feliratok</string>
   <string name="morphe_auto_captions_style_entry_default">Alapértelmezett</string>
   <string name="morphe_auto_captions_style_entry_1">Mindig megjelenítés</string>
   <string name="morphe_auto_captions_style_entry_2">Soha ne jelenjen meg</string>
   <string name="morphe_auto_captions_style_entry_3">Megjelenítés, ha a hang ki van némítva</string>
   <string name="morphe_auto_captions_style_entry_4">Némításkor jelenjen meg</string>
+  <string name="morphe_caption_known_audio_languages_title">Ismertek nyelvek</string>
+  <string name="morphe_caption_known_audio_languages_summary">Rejtse az automatikus feliratokat olyan nyelvek esetén, amelyeket már ismer.</string>
+  <string name="morphe_auto_captions_style_summary">A mód kiválasztása videókra és Shorts videókra is vonatkozik. Mindegyik különi feliratbeállításokat jegyez meg később.</string>
+  <string name="morphe_caption_shorts_mode_migrated">A Shorts videók mostantól ezt a módot használják, amíg nem választ egy feliratbeállítást.</string>
+  <string name="morphe_shorts_auto_captions_style_title">Shorts automatikus feliratok láthatósága</string>
+  <string name="morphe_shorts_auto_captions_style_entry_inherit">Ugyanaz, mint a szokásos videóknál</string>
+  <string name="morphe_caption_known_languages_empty">Nincs kiválasztott ismert nyelv</string>
+  <string name="morphe_caption_reset_cc_title">Képalulírási kézi beállítások törlése</string>
+  <string name="morphe_caption_reset_cc_summary">Törli a mentett be- vagy kikapcsolási választást, és visszatér az aktuális láthatósági módhoz</string>
+  <string name="morphe_caption_reset_watch_cc">Választás törlése a videók esetén</string>
+  <string name="morphe_caption_reset_shorts_cc">Választás törlése a Shorts esetén</string>
+  <string name="morphe_caption_visibility_reset_hint">A mód váltása törli a videókra és a Shorts-okra vonatkozó mentett kézi felirásbeállításokat.</string>
+  <string name="morphe_caption_known_picker_hint">Rejtszi az automatikus felirásokat, ha a hang olyan nyelven van, amelyet itt választasz.</string>
+  <string name="morphe_caption_reset_cc_empty">Nincsenek mentett kézi felirásbeállítások</string>
+  <string name="morphe_caption_reset_watch_done">A videók az aktuális feliratláthatósági módot használják</string>
+  <string name="morphe_caption_reset_shorts_done">A Shorts videók az aktuális feliratláthatósági módot használják</string>
   <!-- layout.captions.autoTranslateCaptionsPatch -->
   <string name="morphe_auto_translate_additional_languages_title">További automatikus fordítási nyelvek</string>
   <string name="morphe_auto_translate_additional_languages_summary">Több nyelv kerül az automatikus fordítás menübe</string>
@@ -662,12 +762,169 @@ A Beállítások eléréséhez aktiválja a Beállítások gombot a Navigáció 
   <string name="morphe_captions_advanced_summary">Süti- és átirat-beállítások</string>
   <string name="morphe_captions_languages_title">Nyelv és fordítás</string>
   <string name="morphe_captions_presentation_title">Megjelenés és viselkedés</string>
+  <string name="morphe_caption_visibility_group_title">Láthatóság</string>
+  <string name="morphe_caption_languages_group_title">Nyelvek</string>
+  <string name="morphe_caption_visibility_explanation">A videókra és a Shorts videókra vonatkozik. A manuális CC választásokat külön jegyzük vissza, és ezeknek elsőbbsége van, amíg nem változtatja ezt a módot.</string>
+  <string name="morphe_community_captions_title">Közösségi feliratok engedélyezése</string>
+  <string name="morphe_community_captions_summary">Küldje az aktuális YouTube videó azonosítóját a NekoCap-nek a nyilvános feliratok megtalálásához. A felirat tartalmát csak akkor kérjük lekérve, amikor választ egy sávot.</string>
+  <string name="morphe_community_captions_provider">NekoCap</string>
+  <string name="morphe_community_captions_track">"%1$s · %2$s
+%3$s · %4$s kedvelés"</string>
+  <string name="morphe_community_captions_unknown_author">Ismeretlen fordító</string>
+  <string name="morphe_community_captions_verified">Ellenőrizve</string>
+  <string name="morphe_community_captions_unverified">Nem ellenőrzött</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">Kiválasztva · %s</string>
+  <string name="morphe_community_captions_no_video">Engedélyezze a közösségi feliratokat, majd nyisson meg egy videót a lejátszóban.</string>
+  <string name="morphe_community_captions_no_tracks">Még nincsenek elérhető NekoCap sínnyek. Várjon a felfedezésre, majd próbálja újra.</string>
+  <string name="morphe_community_captions_off">NekoCap kikapcsolása</string>
+  <string name="morphe_community_captions_loading">Közösségi feliratok betöltése…</string>
+  <string name="morphe_community_captions_raw_format">Ez a NekoCap szám használ egy nem támogatott feliratfájl-formátumot. A jelenlegi feliratok megmaradnak.</string>
+  <string name="morphe_community_captions_error">Nem sikerült betölteni a közösségi feliratokat. A jelenlegi feliratok megmaradnak.</string>
+  <string name="morphe_community_captions_ready">Közösségi feliratok beállítva ehhez a videóhoz</string>
+  <string name="morphe_captions_about_visibility_title">Automatikus láthatóság</string>
+  <string name="morphe_captions_about_visibility_summary">"Válaszd ki, hogy a feliratok kövessék a YouTube beállításait, mindig jelen legyenek, maradjanak kiakapcsolva, vagy csak akkor jelenjenek meg, amikor a hang némítva vagy felkapcsolva van.
+
+A manuális CC választásaid prioritást élveznek, és külön kerülnek megjegyezve a Videók és a Shorts esetében. Használd az \" Manuális feliratválasztások törlése\" opciót a mentett választások törléséhez az automatikus mód megváltoztatása nélkül. Egy másik mód választása törli mindkét mentett választást."</string>
+  <string name="morphe_captions_about_languages_title">Nyelvi preferenciák</string>
+  <string name="morphe_captions_about_languages_summary">"Rendezze a preferált nyelveket prioritási sorrendbe. Az első elérhető választás kerül alkalmazásra. Az alkalmazás nyelve a jelenlegi alkalmazásnyelvet követi; az eredeti videónyelv pedig a videót követi a fix nyelv helyett.
+
+Az ismert nyelvek automatikusan elrejtik a feliratokat, ha a jelenlegi audionyelv megerősített olyan nyelvként, amelyet Ön ért.
+
+Használja az Automatikus fordítás menüt a kedvencek rendezéséhez, és válassza ki, hogy a legutóbbi vagy a további nyelvek jelenjenek-e meg. Mielőtt kilépne, mentse a nyelvbeállítási módosításokat."</string>
+  <string name="morphe_captions_about_bilingual_title">Kétszáraz feliratok</string>
+  <string name="morphe_captions_about_bilingual_summary">"Válasszon egy másodlagos nyelvet, majd kapcsolja be a kétszáraz feliratokat a videó Feliratok menüjében. Mindkét lépés szükséges a két nyelv megjelenítéséhez.
+
+Amennyiben elérhető, feltöltött sín vagy YouTube fordítás kerül használatra. A feltöltött sínok megőrzik az időzítésüket és stílusukat. Egy külső fordító szolgáltató is biztosíthatja a második nyelvet; ebben az esetben a feliratszávegek a kiválasztott szolgáltatásnak kerülnek küldve.
+
+Az állapotüzenetek tájékoztatják Önt, ha a második nyelv készítés alatt áll vagy nem érhető el."</string>
+  <string name="morphe_captions_about_stable_title">Stabil feliratszigetek</string>
+  <string name="morphe_captions_about_stable_summary">"Engedélyezze a stabil feliratszigeteket, hogy a támogatott automatikus feliratokat teljes blokkokban olvashassa, a gyakran változó részletek helyett. A szigetek követik az eredeti felirat időzítését, keresés után is.
+
+Ahol az időzítés lehetővé teszi, a szigetek két sorba férnek szöveg törlése vagy a választott betűméret csökkentése nélkül. A feltöltött feliratok megőrzik az eredeti elrendezésüket."</string>
+  <string name="morphe_captions_about_appearance_title">Megjelenés és elrendezés</string>
+  <string name="morphe_captions_about_appearance_summary">"Nyissa meg a Feliratok testreszabása vagy a Méret és stílus menüpontot a lejátszó menüben. A változtatások automatikusan mentésre kerülnek. Az egynyelvű és a kétnyelvű profilok függetlenek. A kétnyelvű profilnál használjon közös stílust, vagy szabja testreszab a primer és a szekunder stílusokat külön; a távolság és a megjelenítési sorrend közös marad.
+
+Állítsa be a méretet, a betűtípust, a színeket, az áttetszőséget, a szövegéleket és a háttereket. Az automatikus szélesség egy olvasható szélességet választ a támogatott Stable blokkokhoz; a manuális szélesség egy maximumot határoz meg. Az automatikus pozicionálás megőrzi a lejátszó elhelyezését. A manuális pozicionálással az egyszerű feliratok a lejátszó biztonságos területén belül mozgathatóak, beleértve a teljes képernyős fekete sávokat is. Egy automatikus vezérlés kikapcsolásával visszaáll az utolsó manuális értéke.
+
+Az Android hozzáferhetőségi beállításai és a kiadó szándékos elhelyezése elsőbbséget élvezhet. Az alapértékek visszaállítása lehetővé teszi a profiljához megfelelő hatáskör kiválasztását."</string>
+  <string name="morphe_captions_about_publisher_title">Kiadói formázás</string>
+  <string name="morphe_captions_about_publisher_summary">"A támogatott feltöltött feliratok megőrzik a betűtípusokat, a relatív szövegméreteket, a színeket, az áttetszőséget, a háttereket, a szövegéleket és az elhelyezést, beleértve egy soron belüli különbségeket is. A Ruby-olvasások, a függőleges szövegek, a forgatott karakterek és a tömörített szövegek a támogatott kombinációk esetén megmaradnak.
+
+A karaoke és az animációs változások a feliratokkal együtt szolgáltatott időzítést követik. A nem támogatott kombinációknál a lejátszó eredeti renderelése vagy egy olvasható tartalék megoldás kerül alkalmazásra."</string>
+  <string name="morphe_captions_about_playback_title">Lejátszási módok</string>
+  <string name="morphe_captions_about_playback_summary">"A feliratok követik a lejátszót kereséskor vagy teljes képernyős módba váltáskor. A minimalizált lejátszó támogatása a YouTube verziójától függ. Engedélyezze a feliratokat a kép a képben funkciónál a támogatott PiP-lejátszás esetén.
+
+A kompakt lejátszó esetleg csak az elsődleges nyelvet jeleníti meg, ha mindkét nyelv nem fér bele."</string>
+  <string name="morphe_captions_about_limitations_title">Korlátozások</string>
+  <string name="morphe_captions_about_limitations_summary">"A feliratok és fordítások elérhetősége a videótól és a kiválasztott szolgáltatástól függ. A második nyelv megjelenése eltarthat egy ideig, vagy előfordulhat, hogy nem érhető el.
+
+A stabil blokkok meghaladhatják a két sort, vagy visszatérhetnek a lejátszó eredeti felirataira, ha az időzítés, a helyszín vagy a sín kapacitása megakadályozza a biztonságos csoportosítást.
+
+ Egyes átfedő rétegek, élelvonalak, ablakszegélyek és speciális tipográfiák csak részben támogatottak. Az elérhető funkciók a YouTube verziójától és a lejátszási módtól is függenek."</string>
+  <string name="morphe_captions_about_community_title">Közösségi feliratok</string>
+  <string name="morphe_captions_about_community_summary">"Engedélyezze a közösségi feliratokat, hogy a NekoCap segítségével nyilvános sávokat keresse a videó aktuális azonosítójával. Ha sávok találzódnak, a NekoCap megjelenik a videó Feliratok menüjében. Ellenőrizze a nyelvet és a fordítót, majd válasszon egy sávot a letöltéshez és a lejátszáshoz.
+
+A közösségi feliratok a videóval szinkronban futnak, még akkor is, ha a YouTube CC ki van kapcsolva, vagy nincs elérhető YouTube feliratsáv. A leállításhoz használja a Ki kapcsolás vagy a NekoCap kikapcsolása opciót.
+
+A keresés csak a videó azonosítóját küldi el, nem a YouTube sütiket vagy a fiók adatait. A felirat tartalom csak a sáv kiválasztása után kerül letöltésre. Ez a kísérleti funkció a Watch lejátszóhoz készült, és a NekoCap elérhetőségétől függ."</string>
   <!-- layout.captions.captionViewportPatch -->
   <string name="morphe_caption_scale_title">Feliratméret</string>
   <string name="morphe_caption_scale_summary">Egynyelvű és kétnyelvű feliratokra is vonatkozik</string>
+  <string name="morphe_caption_appearance_group_title">Megjelenés és viselkedés</string>
+  <string name="morphe_caption_appearance_editor_title">Feliratok testreszabása</string>
+  <string name="morphe_caption_width_title">Szélesség</string>
+  <string name="morphe_caption_size_slider_title">Méret</string>
+  <string name="morphe_caption_position_slider_title">Pozíció</string>
+  <string name="morphe_caption_position_automatic">YouTube (automatikus)</string>
+  <string name="morphe_caption_appearance_style">Stílus</string>
+  <string name="morphe_caption_appearance_style_summary">Az explicit Android feliratstílusok prioritást élveznek. A színt és az átlátszóságot külön lehet örökölni.</string>
+  <string name="morphe_caption_appearance_back">Vissza</string>
+  <string name="morphe_caption_appearance_layout">Elrendezés</string>
+  <string name="morphe_caption_appearance_background">Háttér</string>
+  <string name="morphe_caption_appearance_edge">Szín</string>
+  <string name="morphe_caption_appearance_profile_single">Egynyelvű</string>
+  <string name="morphe_caption_appearance_profile_bilingual">Kéttnyelvű</string>
+  <string name="morphe_caption_appearance_primary">Elsődleges</string>
+  <string name="morphe_caption_appearance_secondary">Másodlagos</string>
+  <string name="morphe_caption_appearance_independent">Testre szabása minden egyes nyelvnek</string>
+  <string name="morphe_caption_appearance_match_primary">Elsődleges feliratok követése</string>
+  <string name="morphe_caption_appearance_automatic_width">Automatikus szélesség</string>
+  <string name="morphe_caption_appearance_automatic_position">Automatikus pozíció</string>
+  <string name="morphe_caption_appearance_gap">Távolság a nyelvek között (dp)</string>
+  <string name="morphe_caption_appearance_primary_below">Elsődleges alul</string>
+  <string name="morphe_caption_appearance_primary_above">Elsődleges felül</string>
+  <string name="morphe_caption_appearance_none">Egyik sem</string>
+  <string name="morphe_caption_appearance_accessibility">Az Android feliratbeállításai felülírhatják az itt kiválasztott beállításokat.</string>
+  <string name="morphe_caption_menu_appearance_title">Méret és stílus</string>
+  <string name="morphe_caption_menu_appearance_summary">Állítsa be a felirat méretét, színeit és stílusát</string>
+  <string name="morphe_caption_appearance_editor_summary">Állítsa be a méretet, a színeket és a kétnyelvű stílusokat</string>
+  <string name="morphe_caption_appearance_default_opacity">Alapértelmezett átlátszóság használata</string>
+  <string name="morphe_caption_appearance_opacity">Áttetszőség</string>
+  <string name="morphe_caption_appearance_shared_layout">Közös elrendezés</string>
+  <string name="morphe_caption_appearance_bottom">Alul</string>
+  <string name="morphe_caption_appearance_top">Felül</string>
+  <string name="morphe_caption_appearance_auto_save">A változtatások automatikusan mentésre kerülnek</string>
+  <string name="morphe_caption_appearance_reset_primary">Elsődleges stílus alapértelmezett állapotba állítása</string>
+  <string name="morphe_caption_appearance_reset_secondary">Másodlagos stílus alapértelmezett állapotba állítása</string>
+  <string name="morphe_caption_appearance_reset_bilingual">Teljes kétnyelvű profil alapértelmezett állapotára állítsa vissza</string>
+  <string name="morphe_caption_appearance_reset_single">Egyetlen profil alapértelmezett állapotára állítsa vissza</string>
+  <string name="morphe_caption_appearance_reset_primary_detail">Állítsa vissza az elsődleges szöveg, méret, sormenet háttér és szegély alapértelmezett beállításait. A közös beállítások és a másodlagos megjelenés változatlan marad.</string>
+  <string name="morphe_caption_appearance_reset_secondary_detail">Állítsa vissza a másodlagos szöveg, méret, sormenet háttér és szegély alapértelmezett beállításait. A közös beállítások és az elsődleges megjelenés változatlan marad.</string>
+  <string name="morphe_caption_appearance_reset_profile_detail">Állítsa vissza ennek a profilnak minden beállítását az alapértelmezett állapotra.</string>
+  <string name="morphe_caption_appearance_shared_window">Ablak háttérszíne (közös)</string>
+  <string name="morphe_caption_appearance_matches_primary">Megegyezik az elsődlegesvel (%s)</string>
+  <string name="morphe_caption_appearance_matches_primary_style">Megegyezik az elsődleges stílussal</string>
+  <string name="morphe_caption_appearance_edge_default_detail">Alapértelmezett (hasznolja az eredeti szegélyt)</string>
+  <string name="morphe_caption_appearance_font">Betűtípus család</string>
+  <string name="morphe_caption_appearance_text_color">Szöveg színe</string>
+  <string name="morphe_caption_appearance_text_opacity">Szöveg átlátszósága</string>
+  <string name="morphe_caption_appearance_line_color">Sor háttérszíne</string>
+  <string name="morphe_caption_appearance_line_opacity">Sor háttér átlátszósága</string>
+  <string name="morphe_caption_appearance_window_color">Ablak háttérszíne</string>
+  <string name="morphe_caption_appearance_window_opacity">Ablak háttér átlátszósága</string>
+  <string name="morphe_caption_appearance_shadow">Szegélyeffekt</string>
+  <string name="morphe_caption_appearance_shadow_color">Szegélyszín</string>
+  <string name="morphe_caption_appearance_outline">Körvonal</string>
+  <string name="morphe_caption_appearance_text_group">Szöveg</string>
+  <string name="morphe_caption_appearance_line_group">Sornév háttér</string>
+  <string name="morphe_caption_appearance_window_group">Ablak háttér</string>
+  <string name="morphe_caption_appearance_edge_group">Szöveg szegély</string>
+  <string name="morphe_caption_appearance_inherit">Öröklés</string>
+  <string name="morphe_caption_appearance_default">Alapértelmezett</string>
+  <string name="morphe_caption_appearance_color_auto">Automatikus</string>
+  <string name="morphe_caption_appearance_sans_serif">Talpas nélküli</string>
+  <string name="morphe_caption_appearance_serif">Talpas</string>
+  <string name="morphe_caption_appearance_monospace">Egyszoros betűtávolság</string>
+  <string name="morphe_caption_appearance_condensed">Összehasonított</string>
+  <string name="morphe_caption_appearance_custom_font_remove_hint">Hosszú nyomás a betű أجل eltávolításához</string>
+  <string name="morphe_caption_appearance_custom_font_remove_title">Eltávolítás %s?</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">Eltávolítsuk ezt a betűt أجل minden feliratszabványból? Azon a profiloknál, amelyek ezt használják, az alapértelmezett betű أجل lesz alkalmazva.</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">Nem sikerült eltávolítani a betűt أجل.</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">Nem sikerült betölteni a betűtípust. Válasszon egy érvényes TTF vagy OTF fájlt.</string>
+  <string name="morphe_caption_appearance_hard_shadow">Éles árnyék</string>
+  <string name="morphe_caption_appearance_soft_shadow">Puha árnyék</string>
+  <string name="morphe_caption_appearance_white">Fehér</string>
+  <string name="morphe_caption_appearance_black">Fekete</string>
+  <string name="morphe_caption_appearance_yellow">Sárga</string>
+  <string name="morphe_caption_appearance_cyan">Kék</string>
+  <string name="morphe_caption_appearance_green">Zöld</string>
+  <string name="morphe_caption_appearance_red">Piros</string>
+  <string name="morphe_caption_appearance_blue">Kék</string>
+  <string name="morphe_caption_appearance_single">Egyedi feliratok</string>
+  <string name="morphe_caption_preview_primary">A tó csendes ez a reggel.</string>
+  <string name="morphe_caption_preview_secondary">A tó nyugodt ez a reggel.</string>
+  <string name="morphe_caption_vertical_offset_title">Feliratok függőleges eltoltása</string>
+  <string name="morphe_caption_vertical_offset_summary">A pozitív értékek emelik a feliratokat a szokványos lejátszóban. Az alapértékek visszaállítják az eredeti pozíciót</string>
   <!-- layout.captions.copyTranscriptPatch -->
-  <string name="morphe_captions_in_pip_title">Feliratok megjelenítése kép a képben módban</string>
+  <string name="morphe_captions_in_pip_title">Feliratok a kép a képben módban</string>
+  <string name="morphe_captions_about_export_title">Szöveges átirat exportálása</string>
+  <string name="morphe_captions_about_export_summary">"Engedélyezze a Szöveges átirat másolását a Haladó beállítások alatt, majd nyissa meg a videó szöveges átirat paneljét. a Másolás funkció a vágólapra másolja a szöveget; az Exportálás pedig TXT, SRT vagy WebVTT fájlt ment ment az Android dokumentumválasztó segítségével.
+
+A szöveges átiratnak elérhetőnek kell lennie. Az SRT és a WebVTT a rendelkezésre álló időbélyegzőket használja; az exportált fájlok nem reprodukálják a kiadó összes vizuális effektiét."</string>
   <string name="morphe_copy_transcript_title">Átirat másolása</string>
+  <string name="morphe_copy_transcript_ai_hint">Másold ki a videóban mondott összes szöveget</string>
+  <string name="morphe_copy_transcript_summary">Hozzáad egy gombot a transzkripciós panelhez, amely lemásolja a transzkripciót abban a nyelven, amelyben a panel megnyílik. Tartsa hosszan a gombot a beállítások és egyetlen példány nyelvének módosításához</string>
   <string name="morphe_copy_transcript_copied">Az átirat másolva a vágólapra</string>
   <string name="morphe_copy_transcript_empty">Nincs elérhető átirat</string>
   <string name="morphe_copy_transcript_error">Nem sikerült kimásolni az átiratot</string>
@@ -677,18 +934,58 @@ A Beállítások eléréséhez aktiválja a Beállítások gombot a Navigáció 
   <string name="morphe_copy_transcript_timestamps_summary">A másolt átirathoz minden sor időbélyegzővel kezdődik</string>
   <string name="morphe_copy_transcript_chapters_title">Fejezetek beinclusionálása</string>
   <string name="morphe_copy_transcript_chapters_summary">A másolt átirathoz minden fejezet címe szerepel a sorok előtt</string>
+  <string name="morphe_copy_transcript_chapter_number">%s. fejezet</string>
+  <string name="morphe_copy_transcript_language_title">Nyelv</string>
+  <string name="morphe_copy_transcript_auto_generated">%s (automatikusan generálva)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
   <string name="morphe_preferred_caption_language_title">Preferált feliratnyelv</string>
-  <string name="morphe_preferred_caption_language_summary">Automatikusan választ feliratnyelvet minden videóhoz</string>
+  <string name="morphe_preferred_caption_language_summary">Kiválaszt egy egyező sínre, ha a feliratok be vannak kapcsolva. Használhat automatikus fordítást, ha nincs elérhető egyező sín</string>
   <string name="morphe_preferred_caption_language_entry_off">Ki</string>
+  <string name="morphe_caption_original_language">Eredeti videonyelv</string>
+  <string name="morphe_caption_video_language">Videónyelve</string>
+  <string name="morphe_caption_fallback_language_1_title">Másodlagos prioritású nyelv</string>
+  <string name="morphe_caption_fallback_language_2_title">Harmadlagos prioritású nyelv</string>
+  <string name="morphe_caption_fallback_language_summary">Egynyelvű feliratok esetén próbálja meg a sávok párosítását a prioritási sorrendben az automatikus fordítás előtt</string>
+  <string name="morphe_caption_favorite_language_1_title">Első kedvenc feliratnyelv</string>
+  <string name="morphe_caption_favorite_language_2_title">Második kedvenc feliratnyelv</string>
+  <string name="morphe_caption_favorite_language_3_title">Harmadik kedvenc feliratnyelv</string>
+  <string name="morphe_caption_favorite_language_summary">Egy elérhető nyelvet tesz az Automatikus fordítás menü tetejére</string>
+  <string name="morphe_caption_show_recent_languages_title">Legutóbb kiválasztott feliratnyelvek megjelenítése</string>
+  <string name="morphe_caption_show_recent_languages_summary">Akár öt manuálisan kiválasztott nyelvet jelenít meg a kedvencek után az automatikus fordítási menüben</string>
+  <string name="morphe_caption_language_order_title">Preferált nyelvek</string>
+  <string name="morphe_caption_language_order_ai_hint">A feliratok rossz nyelven jelennek meg</string>
+  <string name="morphe_caption_language_order_empty">A YouTube választja ki a nyelvet</string>
+  <string name="morphe_caption_favorites_title">Kedvenc nyelvek</string>
+  <string name="morphe_caption_favorites_empty">Nincsenek kedvenc nyelvek</string>
+  <string name="morphe_caption_language_separator">", "</string>
+  <string name="morphe_caption_translation_menu_title">Automatikus fordítási menü</string>
+  <string name="morphe_caption_translation_menu_summary">Kedvencek, legutóbbi nyelvek és további nyelvek</string>
+  <string name="morphe_caption_translation_menu_recent">Legutóbbi nyelvek megjelenítése</string>
+  <string name="morphe_caption_translation_menu_additional">További nyelvek megjelenítése</string>
+  <string name="morphe_caption_language_search">Nyelvek keresése</string>
+  <string name="morphe_caption_language_app">Alkalmazás nyelve</string>
+  <string name="morphe_caption_language_selected">Kiválasztott nyelvek</string>
+  <string name="morphe_caption_language_no_matches">Nincs egyező nyelv</string>
+  <string name="morphe_caption_language_priority_hint">Az első elérhető nyelv zostanie használata.</string>
+  <string name="morphe_caption_language_available">Elérhető nyelvek</string>
+  <string name="morphe_caption_language_limit">Akár %s nyelv. Törölj egyet a másik hozzáadásához.</string>
+  <string name="morphe_caption_menu_favorites_summary">Kedvencek: %s</string>
+  <string name="morphe_caption_menu_recent_enabled">Legutóbbi nyelvek bekapcsolva</string>
+  <string name="morphe_caption_menu_additional_enabled">További nyelvek bekapcsolva</string>
+  <string name="morphe_caption_menu_default">Alapértelmezett YouTube menü</string>
   <!-- layout.captions.stableCaptionBlocksPatch -->
   <string name="morphe_caption_block_translation_failed">Néhány feliratfordítás nem érhető el. A rendelkezésre álló feliratok jelennek meg.</string>
   <string name="morphe_caption_blocks_too_large">Mindkét feliratnyelv nem fér bele ebbe a lejátszóba. Az elsődleges nyelv jelenik meg.</string>
   <string name="morphe_dual_captions_enabled_title">Kétnyelvű feliratok</string>
-  <string name="morphe_secondary_caption_language_title">Másodlagos feliratnyelv</string>
-  <string name="morphe_secondary_caption_language_summary">Megjelenít egy második nyelvet a feliratokkal, és hozzáad egy Kétnyelvű feliratok kapcsolót a feliratmenühöz</string>
+  <string name="morphe_secondary_caption_language_title">Másodlagos nyelv</string>
+  <string name="morphe_secondary_caption_language_summary">A nyelv kiválasztása után kapcsolja be a kétnyelvű feliratokat a lejátszó Feliratok menüjében. A feltöltött sínerek megőrzik az időzítésüket és stílusukat. Ha egy külső szolgáltatás fordítja a feliratokat, az alkalmazás elküldi a felirat szövegét az adott szolgáltatásnak.</string>
   <string name="morphe_stable_caption_blocks_title">Stabil feliratsorok</string>
-  <string name="morphe_stable_caption_blocks_summary">Csoportolja az egynyelvű automatikus feliratokat stabil, jól olvasható blokkokba. A kétnyelvű feliratok mindig blokkokat használnak. Egyes szavak megjelenhetnek, mielőtt kimondnák őket</string>
+  <string name="morphe_stable_caption_blocks_ai_hint">Csoportosítsd az automatikusan generált feliratokat teljes mondatokba a szavas villogás helyett</string>
+  <string name="morphe_stable_caption_blocks_summary">Automatikus feliratok megjelenítése teljes blokkokban</string>
+  <string name="morphe_caption_secondary_status_preparing">A másodlagos feliratok előkészítése…</string>
+  <string name="morphe_caption_secondary_status_unavailable">A másodlagos feliratok nem érhetők el</string>
+  <string name="morphe_caption_secondary_status_retry">A második felirat fordítása átmenetileg nem érhető el</string>
+  <string name="morphe_caption_secondary_menu_hint">Kapcsolja be a kétnyelvű feliratokat a lejátszó menüben.</string>
   <!-- layout.captions.transcriptPatch -->
   <string name="morphe_fix_transcript_title">Átirat javítása</string>
   <string name="morphe_fix_transcript_summary">Megoldja egy előfeltétel-ellenőrzési hibát, amely megakadályozhatja az átirat betöltését</string>
@@ -726,6 +1023,7 @@ A videókat a hash-elt videóazonosító rövid előtagjával kérik le, így a 
   <string name="morphe_dearrow_thumbnail_options_entry_2">DeArrow és eredeti indexképek</string>
   <string name="morphe_dearrow_thumbnail_options_entry_3">DeArrow &amp; Állóképek</string>
   <string name="morphe_dearrow_thumbnail_options_entry_4">Pillanatképek</string>
+  <string name="morphe_dearrow_thumbnail_home_ai_hint">Cseréld le a clickbait borítóképeket a videó egy kédkérével</string>
   <string name="morphe_dearrow_thumbnail_stills_about_title">Videó pillanatképek</string>
   <string name="morphe_dearrow_thumbnail_stills_about_summary">Pillanatképek minden videó elejéről/közepéről/végéről készülnek. Ezek a képek be vannak építve a YouTube-ba és nem használnak külső API-t</string>
   <string name="morphe_dearrow_thumbnail_stills_time_title">Keret kinyerése a videóból</string>
@@ -733,18 +1031,22 @@ A videókat a hash-elt videóazonosító rövid előtagjával kérik le, így a 
   <string name="morphe_dearrow_thumbnail_stills_time_entry_2">Közép</string>
   <string name="morphe_dearrow_thumbnail_stills_time_entry_3">Végpont</string>
   <string name="morphe_dearrow_thumbnails_title">DeArrow bélyegképek</string>
+  <string name="morphe_dearrow_thumbnails_ai_hint">Cseréld le a clickbait videó borítóképeket közösségi választásokra vagy egyetlen videoképre</string>
   <!-- "DeArrow" must be kept untranslated. -->
   <string name="morphe_dearrow_titles_title">DeArrow-címek</string>
+  <string name="morphe_dearrow_titles_ai_hint">Cserélje a clickbait videocímeket pontos, közösségi forrásból származó címekre</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_home_title">Kezdőlap</string>
   <string name="morphe_dearrow_titles_icon_title">DeArrow ikon megjelenítése</string>
-  <string name="morphe_dearrow_titles_icon_summary">Megjeleníti a DeArrow ikont azon videók cimlerinde, amelyek crowdsourced címmal vagy bélyegképpel rendelkeznek. Koppints az ikonra az eredeti cím és bélyegkép megjelenítéséhez</string>
+  <string name="morphe_dearrow_titles_icon_summary">Megjeleníti a DeArrow ikont azon videók cimlerinde, amelyek crowdsourced cimmet vagy bélyegképet, illetve egy rögzített képbélyegképet használnak. Koppintson az ikonra az eredeti cim és bélyegkép megjelenítéséhez</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_library_title">Te lap</string>
   <string name="morphe_dearrow_titles_player_title">Lejátszó lejátszási listák &amp; ajánlások</string>
   <string name="morphe_dearrow_titles_search_title">Keresési eredmények</string>
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
   <string name="morphe_dearrow_titles_subscription_title">Feliratkozások fül</string>
+  <string name="morphe_dearrow_unblur_thumbnails_title">Elblurítatlan bércserepek megjelenítése</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">Kicseréli továbbá azokat a bércserepeket is, amelyeket a YouTube érzékeny tartalomként blurít, így azok nem lesznek blurítva</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">DeArrow gomb megjelenítése</string>
   <string name="morphe_dearrow_vote_button_summary">Gombot ad hozzá a videolejátszó tetejéhez a DeArrow címekre és borítóképekre való szavazáshoz, vagy új proposals benyújtásához</string>
@@ -808,6 +1110,9 @@ A változások ezeket tartalmazzák:
   <!-- layout.feedviews.feedViewCountPatch -->
   <string name="morphe_feed_view_count_title">Megtekintésszám megjelenítése a bélyegképeken</string>
   <string name="morphe_feed_view_count_summary">A hírfolyam videóinak megtekintésszáma a bélyegkép bal alsó sarkában jelenik meg, nem a cím alatt. Egyes videók, például a polcokon lévők, nem mutathatnak megtekintésszámot</string>
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">Üvegbeburkolt bélyképi jelzések</string>
+  <string name="morphe_feed_glass_badges_summary">A feed videók bélyképein található jelzések, például a hossz, a megtekintések száma, a lájkok száma és a Később megnézem gomb, mattüvegként jelennek meg. Android 12 vagy újabb verziót igényel</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_local_queue_empty">Nincs semmi a sorban</string>
   <string name="morphe_local_queue_empty_hint">Bármelyik videón használd a „Lejátszás a sorban következőként” lehetőséget</string>
@@ -833,6 +1138,7 @@ A változások ezeket tartalmazzák:
   <string name="morphe_queue_type_entry_4">Morphe klienstoldali sor</string>
   <!-- layout.formfactor.changeFormFactorPatch -->
   <string name="morphe_change_form_factor_title">Eszköz elrendezés</string>
+  <string name="morphe_change_form_factor_ai_hint">Tegye úgy, hogy az alkalmazás úgy nézzen ki, mint a táblaszámítós, TV-s vagy autós verzió</string>
   <string name="morphe_change_form_factor_entry_1">Alapértelmezett</string>
   <string name="morphe_change_form_factor_entry_2">Telefon</string>
   <string name="morphe_change_form_factor_entry_4">Autóipari</string>
@@ -854,37 +1160,45 @@ Autós elrendezés
 • A Shorts a szabályos lejátszóban nyílik meg
 • A nem összecsukott régi videóműveletsáv megjelenítése"</string>
   <string name="morphe_change_form_factor_car_display_title">Autóelrendezés autóos kijelzőkön</string>
-  <string name="morphe_change_form_factor_car_display_summary_on">Az autóelrendezést akkor használják, amikor a YouTube egy autóos kijelzőn jelenik meg, például az Android Auto vagy a DriveDeck segítségével</string>
-  <string name="morphe_change_form_factor_car_display_summary_off">Az autóelrendezés nem kerül alkalmazásra az autóos kijelzőkön</string>
   <string name="morphe_change_form_factor_car_display_any_title">Használata bármilyen külső kijelzőn</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_on">Minden kijelző, amely nem a telefon képernyője, autóos kijelzőnek számít, beleértve a TV-ket vagy a monitorokat</string>
-  <string name="morphe_change_form_factor_car_display_any_summary_off">"Az autóos kijelzőket az Android Auto, a kijelzőnevek és az autó UI módja határozza meg. Az Android 15 és újabb verziókban a DriveDeck, a Gearslip, a graphene-auto vagy a MyCar által történő képernyőtükrözés szintén autóos kijelzőnek számít"</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_title">Navigációs sáv automatikus elrejtése autóos kijelzőkön</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_on">A navigációs sáv egy autóos kijelzőn egy ideig tartó használatatlanság utáni elrejtésre kerül. Húzza felfelé az alsó szélről a megjelenítéséhez</string>
-  <string name="morphe_change_form_factor_car_display_hide_navigation_bar_summary_off">A navigációs sáv mindig megjelenik az autóos kijelzőkön</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_title">Automatikus elrejtési késleltetés</string>
   <string name="morphe_change_form_factor_car_display_hide_navigation_bar_delay_summary">Mennyi időig marad megjelenve a navigációs sáv azután, hogy megjelenült vagy hozzáértek</string>
   <!-- layout.hide.ambientmode.ambientModePatch -->
   <string name="morphe_ambient_mode_screen_title">Mozifilmes mód</string>
+  <string name="morphe_ambient_mode_screen_ai_hint">Beállítások a videolejátszó körül megjelenő színű ragyogáshoz és a fényerő működéséhez</string>
   <string name="morphe_ambient_mode_screen_summary">Az Ambient üzemmód láthatóságának és az energiakorlátozások kezelése</string>
   <string name="morphe_bypass_ambient_mode_restrictions_title">Mozifilmes mód korlátozásainak elkerülése</string>
   <string name="morphe_bypass_ambient_mode_restrictions_summary">Lehetővé teszi, hogy az Ambient mód aktív maradjon az akkumulátortakarékos módban</string>
   <string name="morphe_disable_ambient_mode_title">Mozifilmes világítás letiltása</string>
+  <string name="morphe_disable_ambient_mode_ai_hint">A videó színeinek ragyogása a lejátszó körül sötét módban</string>
   <string name="morphe_disable_fullscreen_ambient_mode_title">Ambient mód letiltása teljes képernyős módban</string>
   <string name="morphe_enhanced_ambient_mode_title">Fejlesztett Mozifilmes világítás</string>
   <string name="morphe_enhanced_ambient_mode_summary">A Mozifilmes világítás helyett a videó színei világítják meg az egész megtekintési oldalt és a fekete sávokat</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_title">Akkumulátor-megtakarítás</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_1">Ki</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_2">Egyensúlyos</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_3">Maximális</string>
   <string name="morphe_enhanced_ambient_mode_blur_title">Fény elmosódása</string>
   <string name="morphe_enhanced_ambient_mode_blur_summary">Mennyire legyen elmosódva a videk melletti fény. 0 esetén megmaradnak a videó formái</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_title">Sötkitési időtartam</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">Meddig marad sötétebb a fény a görgetés leállása után. A 0 értékkel csak a görgetés sötkíti a fényt, és amint a görgetés megáll, a fény visszatér a korábbi állapotába</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">Sötkítse görgetés közben</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">Sötkíti a fényt, amíg az oldal görgetve vagy érintve van</string>
+  <string name="morphe_enhanced_ambient_mode_placement_title">Fény megjelenítése a következőben</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_1">Nézési oldal és teljes képernyő</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_2">Csak a nézési oldal</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_3">Csak teljes képernyő</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_title">A szöveg olvashatósága megőrzése</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_summary">Csökkenti a fényt a világos videóknál, hogy az oldalon lévő szöveg olvasható maradjon</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">Fény simítása</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_summary">Mennyi idő alatt követi a fény a videót. 0 esetén szorosan követi a videót</string>
   <string name="morphe_enhanced_ambient_mode_strength_title">Fényerő</string>
   <string name="morphe_enhanced_ambient_mode_strength_summary">A fény erőssége az óra lapján és a fekete sávokon</string>
+  <string name="morphe_interface_ambient_colors_title">Interfész környezeti színei</string>
+  <string name="morphe_interface_ambient_colors_summary">Lágy fényvel színezi a kezdőoldal és a csatornaoldalak felső részét a bélyegképek, bannerek vagy avatarok alapján</string>
+  <string name="morphe_shorts_ambient_mode_title">Shorts mozifilmes világítás</string>
+  <string name="morphe_shorts_ambient_mode_summary">Lágy fényvel tölti fel a Shorts körüli sötét területeket a videó színeiben</string>
   <!-- layout.hide.autoplaypreview.hideAutoplayPreviewPatch -->
   <string name="morphe_hide_autoplay_preview_title">Automatikus előnézet elrejtése</string>
   <string name="morphe_hide_autoplay_preview_summary">Elrejti a következő videó előnézetét teljes képernyős módban az automatikus lejátszás megkezdése előtt</string>
@@ -913,16 +1227,20 @@ Beállítások → Lejátszás (vagy Automatikus lejátszás) → Következő vi
   <string name="morphe_hide_ask_gemini_button_summary">Elrejti az \'Ask Gemini\' gombot a \'Kérdezés erről a videóról\' panel alján</string>
   <string name="morphe_hide_auto_generated_chapters_title">Automatikusan generált fejezetek elrejtése</string>
   <string name="morphe_hide_channel_bar_title">Csatornasáv elrejtése</string>
+  <string name="morphe_hide_channel_bar_ai_hint">Távolítsa el az alkotó avatarját, nevét és az előfizetési sort a videolejátszó alól</string>
   <string name="morphe_hide_channel_buttons_title">Csatornagombok elrejtése</string>
   <string name="morphe_hide_channel_buttons_summary">Elrejti az olyan gombokat, mint a Feliratkozás, Csatorna megtekintése, Közösség és a YouTube Music a csatornaprofilokon a keresési találatokban</string>
   <string name="morphe_hide_channel_watermark_title">Csatorna-vízjel elrejtése</string>
   <string name="morphe_hide_chapters_button_title">Fejezetek gomb elrejtése</string>
   <string name="morphe_hide_community_posts_title">Közösségi posztok elrejtése</string>
+  <string name="morphe_hide_community_posts_screen_summary">Válassza ki, hol rejtsük el a közösségi bejegyzéseket</string>
   <string name="morphe_hide_compact_banner_title">Kompakt szalaghirdetések elrejtése</string>
   <string name="morphe_hide_compact_banner_summary">Kompakt szalagképek és az egyes összetevők közötti térköz elrejtése</string>
   <string name="morphe_hide_crowdfunding_box_title">Közösségi finanszírozási doboz elrejtése</string>
   <string name="morphe_hide_emergency_box_title">Vészhelyzeti információs dobozok elrejtése</string>
+  <string name="morphe_hide_emergency_box_ai_hint">Távolítsa el a válságkezelő segélyvonal és a vészhelyzeti erőforrás bannereket a keresés vagy a videók fölül</string>
   <string name="morphe_hide_expandable_card_title">Kibontható kártyák a videók alatt</string>
+  <string name="morphe_hide_expandable_card_ai_hint">Távolítsa el vagy collapse-elje a témával, termékkel vagy információkkal kapcsolatos kártyákat a lejátszó alól</string>
   <string name="morphe_hide_expandable_card_entry_1">Az összes megjelenítése</string>
   <string name="morphe_hide_expandable_card_entry_2">Csak az összefoglaló kártya elrejtése</string>
   <string name="morphe_hide_expandable_card_entry_3">Az összes elrejtése</string>
@@ -941,6 +1259,7 @@ Beállítások → Lejátszás (vagy Automatikus lejátszás) → Következő vi
   <string name="morphe_hide_image_shelf_summary">Képpolcok elrejtése a keresési találatok között</string>
   <string name="morphe_hide_in_this_video_button_title">„Ebben a videóban” gomb elrejtése</string>
   <string name="morphe_hide_info_panels_title">Információs panelek elrejtése</string>
+  <string name="morphe_hide_info_panels_ai_hint">Távolítsa el a videók alatt megjelenő tényellenőrző, Wikipédia és kontextus dobozokat</string>
   <string name="morphe_hide_info_panels_summary">Tájékoztató kontextusüzenetek elrejtése, mint pl. az orvosi információk</string>
   <!-- 'Invite others to message' should be translated using the same localized wording YouTube displays
           for the card in the Messages section at the top of the Notifications tab. -->
@@ -950,6 +1269,10 @@ Beállítások → Lejátszás (vagy Automatikus lejátszás) → Következő vi
           This button usually appears in the Home feed for refreshing the feed. -->
   <string name="morphe_hide_latest_videos_button_title">„Legújabb videók” gomb elrejtése</string>
   <string name="morphe_hide_latest_videos_button_summary">A Kezdőlap tetején megjelenő kék „Legújabb videók” sáv elrejtése</string>
+  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
+          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
+  <string name="morphe_hide_live_chat_replay_button_title">„Élő csevegés ismétlése” gomb elrejtése</string>
+  <string name="morphe_hide_live_chat_replay_button_summary">Az élő csevegés ismétlése gomb elrejtése teljes képernyős módban</string>
   <string name="morphe_hide_live_streams_title">Élő közvetítések elrejtése</string>
   <string name="morphe_hide_live_streams_summary">Elrejti a jelenleg élő videókat a kezdőlapi hírfolyamban és a keresési találatokban</string>
   <string name="morphe_hide_medical_panels_title">Egészségügyi információs panelek elrejtése</string>
@@ -978,6 +1301,7 @@ Beállítások → Lejátszás (vagy Automatikus lejátszás) → Következő vi
   <string name="morphe_hide_show_more_button_title">„Továbbiak” gomb elrejtése</string>
   <string name="morphe_hide_show_more_button_summary">Kibontás gomb elrejtése a keresési találatok alatt</string>
   <string name="morphe_hide_subscribed_channels_bar_title">Feliratkozott csatornák sávjának elrejtése</string>
+  <string name="morphe_hide_subscribed_channels_bar_ai_hint">Távolítsa el a csatorna avatarok vízszintes sorát az Előfizetések tetejéről</string>
   <string name="morphe_hide_subscribed_channels_bar_names_title">Feliratkozott csatornák neveinek elrejtése</string>
   <string name="morphe_hide_subscribed_channels_bar_names_summary">Elrejti a csatornaneveket a feliratkozott csatornák sávjában</string>
   <string name="morphe_hide_subscribers_community_guidelines_title">Csatorna-irányelvek elrejtése</string>
@@ -1006,6 +1330,15 @@ Beállítások → Lejátszás (vagy Automatikus lejátszás) → Következő vi
   <string name="morphe_hide_view_count_summary">"Korlátozások:
 • A Shorts-polcok továbbra is megjeleníthetik a megtekintések számát
 • Nem működik az autós elrendezéssel"</string>
+  <!-- 'View channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears under the account name at the top of the 'You' tab. -->
+  <string name="morphe_hide_view_channel_button_title">„Csatorna megtekintése” gomb elrejtése</string>
+  <!-- 'Visit channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_channel_button_title">„Csatorna látogatása” gomb elrejtése</string>
+  <!-- 'Visit Community' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_community_button_title">„Közösség megtekintése” gomb elrejtése</string>
   <string name="morphe_hide_web_search_results_title">Internetes találatok elrejtése</string>
   <string name="morphe_hide_web_search_results_summary">„A webes találatok” szakasz elrejtése a keresési eredményekből</string>
   <string name="morphe_hide_you_may_like_section_title">Ajánlott tartalom szakasz elrejtése</string>
@@ -1074,6 +1407,7 @@ Beállítások → Lejátszás (vagy Automatikus lejátszás) → Következő vi
   <string name="morphe_hide_news_menu_title">Hírek menü elrejtése</string>
   <string name="morphe_hide_playables_menu_title">Lejátszható elemek menü elrejtése</string>
   <string name="morphe_hide_podcasts_menu_title">Podcastok menü elrejtése</string>
+  <string name="morphe_hide_posts_menu_title">Bejegyzések menü elrejtése</string>
   <string name="morphe_hide_privacy_tos_footer_title">Rejtse el a jogi és adatvédelmi láblécet</string>
   <string name="morphe_hide_shopping_menu_title">Vásárlás menü elrejtése</string>
   <string name="morphe_hide_sports_menu_title">Sport menü elrejtése</string>
@@ -1103,6 +1437,7 @@ Beállítások → Lejátszás (vagy Automatikus lejátszás) → Következő vi
   <string name="morphe_hide_featured_videos_section_title">Kiemelt videók szekció elrejtése</string>
   <string name="morphe_hide_hashtag_section_title">Hashtag szekció elrejtése</string>
   <string name="morphe_hide_how_this_was_made_section_title">A \'Hogyan készült\' szakasz elrejtése</string>
+  <string name="morphe_hide_how_this_was_made_section_ai_hint">Eltávolítja a módosított vagy szintetikus AI-tartalomra vonatkozó tájékoztatót a leírásból</string>
   <string name="morphe_hide_hype_points_title">Hájp pontok elrejtése</string>
   <string name="morphe_hide_info_cards_section_title">Információs kártyák szekció elrejtése</string>
   <string name="morphe_hide_key_concepts_section_title">Kulcsfogalmak szekció elrejtése</string>
@@ -1115,6 +1450,7 @@ Beállítások → Lejátszás (vagy Automatikus lejátszás) → Következő vi
   <string name="morphe_hide_filter_bar_screen_summary">Válaszd ki, hol szeretnéd elrejteni a görgethető szűrősávot</string>
   <string name="morphe_hide_filter_bar_in_comments_title">Elrejtés a hozzászólásokban</string>
   <string name="morphe_hide_filter_bar_in_feed_title">Elrejtés a feedekben</string>
+  <string name="morphe_hide_filter_bar_in_feed_ai_hint">A Kezdőlap tetején található téma-chippek sora, például az Összes, Zene és Játékos</string>
   <string name="morphe_hide_filter_bar_in_related_videos_title">Elrejtés a kapcsolódó videókban</string>
   <string name="morphe_hide_keyword_content_screen_title">Kulcsszószűrő</string>
   <string name="morphe_hide_keyword_content_screen_summary">Videók elrejtése a hírfolyamokban és a keresésben megadott szavak vagy kifejezések alapján</string>
@@ -1148,6 +1484,29 @@ A kulcsszavak bármilyen a videók címében szereplő szöveg lehet. Az @Felhas
   <string name="morphe_hide_stats_hidden_24h_reset_title">Visszaállítsam az elmúlt 24 óra számlálóját?</string>
   <string name="morphe_hide_stats_hidden_all_title">Elrejtett videók, összességében</string>
   <string name="morphe_hide_stats_hidden_all_reset_title">Visszaállítja az összes idő alatti számlálót?</string>
+  <string name="morphe_unwatched_videos_screen_title">Megtekintetlen videók</string>
+  <string name="morphe_unwatched_videos_screen_summary">Szűrd ki a megtekintett videókat, és válaszd ki, hol jelenjen meg az eszköznupszó kapcsolója</string>
+  <string name="morphe_hide_watched_videos_title">Megtekintett videók elrejtése</string>
+  <string name="morphe_hide_watched_videos_summary">Rejtse el azokat a videókat, amelyek megtekintési folyamata eléri a kiválasztott százalékot</string>
+  <string name="morphe_watched_video_percentage_title">Megtekintési százalék</string>
+  <string name="morphe_watched_video_percentage_ai_hint">A videó megtekintett részének aránya, amely egy sávként jelenik meg a bélyegképen</string>
+  <string name="morphe_watched_video_percentage_summary">Minimum megtekintési haladás ahhoz, hogy egy videót megtekintettnek számoljuk</string>
+  <string name="morphe_unwatched_videos_button_title">Eszköztár kapcsoló megjelenítése</string>
+  <string name="morphe_unwatched_videos_button_summary">Válts az összes videó és a megtekintetlen videók között az eszköztár segítségével</string>
+  <string name="morphe_unwatched_videos_screens_title">Mutasd a kapcsolót és kapcsold be a szűrést</string>
+  <string name="morphe_unwatched_videos_home_title">Főoldal</string>
+  <string name="morphe_unwatched_videos_subscriptions_title">Feliratkozások</string>
+  <string name="morphe_unwatched_videos_search_title">Keresési eredmények</string>
+  <string name="morphe_unwatched_videos_channels_title">Csatornaoldalak</string>
+  <string name="morphe_unwatched_videos_about_category_title">A megtekintetlen videókról</string>
+  <string name="morphe_unwatched_videos_about_summary">"A videók a bélyegképeik megtekintési haladási sávja alapján vannak elrejtve
+Azok a videók, amelyeknek nincs haladási sávja, mindig megjelennek. A Shorts videók, lejátszási listák és mixek soha nem lesznek elrejtve
+A kiválasztott képernyők szűrésre vannak beállítva, és megjelenítik az eszköztár kapcsolóját
+Az eszköztár kapcsolója újratölti az oldalt. A szűrő módosítása után frissítse vagy nyissa újra az oldalt a szűréshez"</string>
+  <string name="morphe_unwatched_videos_show_all">Összes videó megjelenítése</string>
+  <string name="morphe_unwatched_videos_chip">Megtekintetlen</string>
+  <string name="morphe_unwatched_videos_show_unwatched">Megtekintetlen videók megjelenítése</string>
+  <string name="morphe_unwatched_videos_refresh">Frissítse vagy nyissa meg újra ezt az oldalt a videószűrő alkalmazásához</string>
   <string name="morphe_hide_videos_by_duration_screen_title">Hosszúság szűrő</string>
   <string name="morphe_hide_videos_by_duration_screen_summary">Rejtelje a hírfolyamokban és a keresésben található túl rövid vagy túl hosszú videókat</string>
   <string name="morphe_hide_videos_by_duration_about_summary">"A Kezdőlap / Feliratkozások / Keresés szűrésre kerül a videók időtartama alapján történő elrejtéséhez
@@ -1156,6 +1515,7 @@ Korlátozások:
 • az élő közvetítések, a Shorts, a lejátszási listák és a mixek nem lesznek elrejtve
 • a ismeretlen időtartamú videók nem lesznek elrejtve"</string>
   <string name="morphe_hide_videos_by_duration_home_title">Főoldali videók elrejtése hosszúság alapján</string>
+  <string name="morphe_hide_videos_by_duration_home_ai_hint">Rövid vagy nagyon hosszú videók elrejtése a feedből</string>
   <string name="morphe_hide_videos_by_duration_maximum_title">Maximum időtartam (perc)</string>
   <string name="morphe_hide_videos_by_duration_maximum_summary">A ennél hosszabb videók lesznek elrejtve. 0 = nincs maximum</string>
   <string name="morphe_hide_videos_by_duration_minimum_title">Minimum időtartam (perc)</string>
@@ -1187,16 +1547,16 @@ Korlátozások:
   <string name="morphe_hide_live_chat_donators_bar_title">Adományozósáv elrejtése</string>
   <string name="morphe_hide_live_chat_gift_animation_and_cards_title">Ajándékanimációk és kártyák elrejtése</string>
   <string name="morphe_hide_live_chat_gift_button_title">Ajándék gomb elrejtése</string>
-  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
-          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
-  <string name="morphe_hide_live_chat_replay_button_title">„Élő csevegés ismétlése” gomb elrejtése</string>
-  <string name="morphe_hide_live_chat_replay_button_summary">Az élő csevegés ismétlése gomb elrejtése teljes képernyős módban</string>
   <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">Lelapító gomb elrejtése</string>
   <string name="morphe_hide_live_chat_timed_reactions_title">Időzített reakciók elrejtése</string>
   <string name="morphe_hide_live_chat_timed_reactions_summary">Elrejti azt a gombot, amely lehetővé teszi a felhasználók számára, hogy emojikkal reagáljanak az élő chaten</string>
   <string name="morphe_hide_live_chat_tooltips_title">Súgók elrejtése</string>
   <string name="morphe_hide_live_chat_tooltips_summary">Elrejti a csevegő beviteli sáv közelében megjelenő súgó buborékokat, például a csak feliratkozottaknak szóló csevegési értesítést</string>
   <string name="morphe_hide_live_chat_top_fans_button_title">Rejtsd el a „Legjobb rajongók” gombot</string>
+  <!-- 'All messages' and 'Top messages' should be translated using the same localized wording YouTube displays
+          for the live chat filter options in the menu at the top of the live chat. -->
+  <string name="morphe_show_live_chat_all_messages_title">Mutassa az \"Összes üzenet\" opciót</string>
+  <string name="morphe_show_live_chat_all_messages_summary">Az élő csevegés az \"Összes üzenet\" opcióval nyílik meg a \"Legfontosabb üzenetek\" helyett</string>
   <string name="morphe_post_buttons_screen_summary">Válassza ki a közösségi bejegyzések alatti gombok elrendezését, és azt, hogy mely gombokat rejtsük el</string>
   <string name="morphe_hide_post_comments_preview_title">Kommentek előnézetének elrejtése</string>
   <string name="morphe_hide_post_comments_preview_summary">Elrejti a bejegyzések alatti kommentek előnézetét</string>
@@ -1207,6 +1567,7 @@ Korlátozások:
   <string name="morphe_post_buttons_layout_entry_2">Kényszerített</string>
   <!-- layout.hide.infocards.hideInfoCardsPatch -->
   <string name="morphe_hide_info_cards_title">Infó kártyák elrejtése</string>
+  <string name="morphe_hide_info_cards_ai_hint">Eltávolítja a felugró i-ikonos bannereket és a javasolt linkeket a videó sarkából</string>
   <!-- layout.hide.player.flyoutmenu.hidePlayerFlyoutMenuComponentsPatch -->
   <!-- 'Lock screen' should be translated using the same localized wording YouTube displays for the menu item. -->
   <string name="morphe_hide_player_flyout_lock_screen_title">„Zár képernyő” menü elrejtése</string>
@@ -1249,6 +1610,7 @@ Az 'Audio Track' menü megjelenítéséhez állítsa a 'Videóstream-ek megtéve
   <string name="morphe_hide_player_flyout_watch_in_vr_title">„Megtekintés VR-ban” menü elrejtése</string>
   <!-- layout.hide.player.popup.disablePlayerPopupPanelsPatch -->
   <string name="morphe_disable_player_popup_panels_title">Lejátszó előugró panelek letiltása</string>
+  <string name="morphe_disable_player_popup_panels_ai_hint">Megakadályozza, hogy a leírás, a kommentek vagy a fejezetek automatikusan megnyíljanak a videó kezdésekor</string>
   <string name="morphe_disable_player_popup_panels_summary">Letiltja a felugró panelek automatikus megnyílását (lejátszási lista, élő csevegőpanel)</string>
   <!-- layout.hide.relatedvideooverlay.hideRelatedVideoOverlayPatch -->
   <string name="morphe_hide_player_related_videos_overlay_title">Elrejti a „További videók” átfedést</string>
@@ -1257,16 +1619,19 @@ Az 'Audio Track' menü megjelenítéséhez állítsa a 'Videóstream-ek megtéve
   <string name="morphe_hide_player_related_videos_title">Kapcsolódó videók elrejtése</string>
   <!-- layout.hide.rollingnumber.disableRollingNumberAnimationPatch -->
   <string name="morphe_disable_rolling_number_animations_title">Gördülőszám-animációk letiltása</string>
+  <string name="morphe_disable_rolling_number_animations_ai_hint">A forgó számláló animáció a Like-ok vagy a megtekintések számának változása 시</string>
   <string name="morphe_disable_rolling_number_animations_summary">Leállítja a számláló animációt a lájkok és a megtekintések számán</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_double_tap_to_like_title">A dupla koppintásos lájkolás letiltása</string>
   <string name="morphe_disable_shorts_horizontal_swiping_title">Vízszintes görgetés letiltása</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">Függélyes csúsztatás kikapcsolása</string>
   <string name="morphe_hide_shorts_action_button_labels_title">Az akciógombok címkéinek elrejtése</string>
   <string name="morphe_hide_shorts_ai_button_title">AI gomb elrejtése</string>
   <string name="morphe_hide_shorts_auto_dubbed_label_title">Rejtsd el az „Automatikus szinkronizálás” címkét</string>
   <string name="morphe_hide_shorts_category_title">Shorts elrejtése</string>
   <string name="morphe_hide_shorts_effect_button_title">Effekt gomb elrejtése</string>
   <string name="morphe_hide_shorts_full_video_link_label_title">Videóhivatkozás címkéjének elrejtése</string>
+  <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Távolítsa el a kapcsolódó teljes hosszúságú videó chipjét a Shorts cím felett</string>
   <string name="morphe_hide_shorts_gesture_hints_title">Gesztustippek elrejtése</string>
   <string name="morphe_hide_shorts_green_screen_button_title">Rejtsd el a „Zöld háttér” gombot</string>
   <string name="morphe_hide_shorts_hashtag_button_title">A hashtag gomb elrejtése</string>
@@ -1357,6 +1722,7 @@ Az 'Audio Track' menü megjelenítéséhez állítsa a 'Videóstream-ek megtéve
   <string name="morphe_miniplayer_swipe_up_expand_title">Bővítés felfelé húzással</string>
   <string name="morphe_miniplayer_swipe_up_expand_summary">A minimalizált lejátszó felfelé húzása kibontja a lejátszót, nem pedig a képernyő tetejére mozgatja</string>
   <string name="morphe_miniplayer_type_title">Minilejátszó típus</string>
+  <string name="morphe_miniplayer_type_ai_hint">A kis lebegő videolejátszó, amely megjelenik, ha elhagyja a videót vagy messzebbszorol</string>
   <string name="morphe_miniplayer_type_entry_0">Kikapcsolva</string>
   <string name="morphe_miniplayer_type_entry_1">Alapértelmezett</string>
   <string name="morphe_miniplayer_type_entry_2">Minimális</string>
@@ -1375,12 +1741,19 @@ Az 'Audio Track' menü megjelenítéséhez állítsa a 'Videóstream-ek megtéve
   <string name="morphe_override_youtube_music_buttons_summary">A kívánt zenealkalmazást nyitja meg az alapértelmezett YouTube Music alkalmazás helyett</string>
   <!-- layout.niconicocomments.niconicoCommentsPatch -->
   <string name="morphe_niconico_comments_screen_title">Niconico kommentek</string>
+  <string name="morphe_niconico_comments_screen_ai_hint">Mutassa a danmaku vagy bullet-stílusú, a videón átszoruló csevegési üzeneteket</string>
   <string name="morphe_niconico_comments_screen_summary">Mutassa a élő chatet és a chat lejátszást olyan kommentekként, amelyek végiggurulnak a videón</string>
   <string name="morphe_niconico_comments_summary">Egy átfedő gombot jelenít meg a videolejátszóban. Koppintson a kommentek megjelenítéséhez vagy elrejtéséhez, és tartsa nyomva a gyorsbeállításokhoz</string>
   <string name="morphe_niconico_comments_display_area_title">Megjelenítési terület</string>
   <string name="morphe_niconico_comments_display_area_summary">A lejátszó felső részéből mekkora területet használjanak a kommentek. Az alacsonyabb értékek tisztán tartják a videó alsó részét</string>
   <string name="morphe_niconico_comments_ended_premieres_title">Megjelenítés befejezett premiereken</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">A befejezett premierek csevegésének visszajátszása</string>
+  <string name="morphe_niconico_comments_filter_title">Hozzászólás-szűrés</string>
+  <string name="morphe_niconico_comments_filter_all">Összes hozzászólás</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">Csak emojik</string>
+  <string name="morphe_niconico_comments_filter_text_only">Csak szöveg</string>
+  <string name="morphe_niconico_comments_font_color_title">Hozzászólások betűszíne</string>
+  <string name="morphe_niconico_comments_font_color_summary">Állítson be egy hex színt a szokványos hozzászólásoknak</string>
   <string name="morphe_niconico_comments_font_size_title">Kommentek betűmérete</string>
   <string name="morphe_niconico_comments_font_size_summary">A kommentek szövegmérete (12-40 sp)</string>
   <string name="morphe_niconico_comments_hide_crowded_title">Overlapő kommentekre vonatkozó ehrlichítés</string>
@@ -1412,6 +1785,9 @@ Az 'Audio Track' menü megjelenítéséhez állítsa a 'Videóstream-ek megtéve
   <string name="morphe_niconico_comments_timed_comments_summary">A chat nélküli videóknál a 1:23 formátumú időpontot tartalmazó legjobb kommentek az adott időpontban jelennek meg</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">Időzített kommentek megjelenítése chat-visszajátszással</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">Az élő közvetítések és premierek visszajátszásakor az időzített kommentek a chattel együtt is megjelennek</string>
+  <string name="morphe_niconico_comments_translate_title">Hozzászólások fordítása</string>
+  <string name="morphe_niconico_comments_translate_summary">Lefejezti a külföldönzi nyelvű kommenteket, mielőtt megjelenitenné őket a képernyőn</string>
+  <string name="morphe_niconico_comments_translation_title">Fordítás</string>
   <string name="morphe_niconico_comments_travel_duration_title">Mozgási időtartam</string>
   <string name="morphe_niconico_comments_travel_duration_summary">Hány másodperc alatt haladjanak át a kommentek a képernyőn. Az alacsonyabb értékek gyorsabb mozgást jelentenek</string>
   <string name="morphe_niconico_comments_video_types_title">Videótípusok</string>
@@ -1424,6 +1800,7 @@ Az 'Audio Track' menü megjelenítéséhez állítsa a 'Videóstream-ek megtéve
   <string name="morphe_restore_original_titles_loading">Cím betöltése…</string>
   <!-- layout.playbackinfeeds.playbackInFeedsPatch -->
   <string name="morphe_playback_in_feeds_title">Lejátszás a hírfolyamokban</string>
+  <string name="morphe_playback_in_feeds_ai_hint">A hírfolyamban lévő videók automatikusan elindulnak a görgetés során</string>
   <string name="morphe_playback_in_feeds_entry_always_on">Mindig bekapcsolva</string>
   <string name="morphe_playback_in_feeds_entry_wifi_only">Csak Wi-Fi esetén</string>
   <string name="morphe_playback_in_feeds_entry_off">Ki</string>
@@ -1436,6 +1813,7 @@ Az 'Audio Track' menü megjelenítéséhez állítsa a 'Videóstream-ek megtéve
   <string name="morphe_disable_fullscreen_gestures_title">Teljes képernyős gesztusok</string>
   <string name="morphe_disable_fullscreen_gestures_summary">Lejátszó gesztusai teljes képernyős módban</string>
   <string name="morphe_disable_fullscreen_pulled_up_gesture_title">A teljes képernyős felhúzásos gesztus letiltása</string>
+  <string name="morphe_disable_fullscreen_pulled_up_gesture_ai_hint">A teljes képernyős módban felfelé törnyezés egy másik videók listáját nyit meg</string>
   <string name="morphe_disable_fullscreen_sliding_down_gesture_title">Portré gesztus letiltása – lefelé húzás</string>
   <string name="morphe_disable_fullscreen_zoom_gesture_title">Csípés-nagyítás gesztus letiltása</string>
   <string name="morphe_restore_pinch_to_zoom_title">Csipetnyomásos nagyítás visszaállítása</string>
@@ -1456,6 +1834,7 @@ Az 'Audio Track' menü megjelenítéséhez állítsa a 'Videóstream-ek megtéve
   <string name="morphe_fullscreen_video_alignment_button_title">Videó igazítás gombjának megjelenítése</string>
   <string name="morphe_fullscreen_video_alignment_button_summary">Koppintson a felül, közép és alul közötti váltáshoz teljes képernyőben</string>
   <string name="morphe_fullscreen_video_scale_title">Teljes képernyős videó mérete</string>
+  <string name="morphe_fullscreen_video_scale_ai_hint">Nagyítsa vagy vágja ki a képet a fekete sávok eltávolításához és a teljes képernyő kitöltéséhez</string>
   <string name="morphe_fullscreen_video_scale_entry_default">Alapértelmezett</string>
   <string name="morphe_fullscreen_video_scale_entry_stretch">Nyújtás (képernyő kitöltése)</string>
   <string name="morphe_fullscreen_video_scale_entry_zoom">Nagyítás (vágás a kitöltéshez)</string>
@@ -1465,6 +1844,7 @@ Az 'Audio Track' menü megjelenítéséhez állítsa a 'Videóstream-ek megtéve
   <string name="morphe_fullscreen_video_scale_button_fullscreen_only_summary">A videóméretezés-gomb elrejtése az álló módú lejátszóban</string>
   <!-- layout.player.fullscreen.openVideosFullscreenPatch -->
   <string name="morphe_open_videos_fullscreen_title">Videók megnyitása teljes képernyős módban</string>
+  <string name="morphe_open_videos_fullscreen_ai_hint">Minden videót teljes képernyős tájékzatban indítson</string>
   <string name="morphe_open_videos_fullscreen_entry_1">Kikapcsolva</string>
   <string name="morphe_open_videos_fullscreen_entry_3">Tájkép</string>
   <!-- layout.player.icons.playerIconStylePatch -->
@@ -1526,6 +1906,7 @@ Az 'Audio Track' menü megjelenítéséhez állítsa a 'Videóstream-ek megtéve
   <string name="morphe_shorts_icon_style_title">Shorts ikonstílus</string>
   <!-- layout.shortsincognito.enableShortsIncognitoScrollingPatch -->
   <string name="morphe_enable_shorts_incognito_scrolling_title">Görgetés engedélyezése inkognitó módban</string>
+  <string name="morphe_enable_shorts_incognito_scrolling_ai_hint">Nézz Shorts videókat úgy, hogy azok ne kerüljenek a lejátszási előzményekbe</string>
   <string name="morphe_enable_shorts_incognito_scrolling_summary">Ajánlott Shorts videók megjelenítése inkognitó módban, a nézési előzmények használata nélkül</string>
   <!-- layout.shortsnoresume.disableShortsResumingOnStartupPatch -->
   <string name="morphe_disable_shorts_resuming_on_startup_title">A Shorts lejátszás folytatásának letiltása</string>
@@ -1536,6 +1917,7 @@ Az 'Audio Track' menü megjelenítéséhez állítsa a 'Videóstream-ek megtéve
   <string name="morphe_shorts_player_type_shorts">Shorts lejátszó</string>
   <!-- layout.snackbar.snackbarPatch -->
   <string name="morphe_snackbar_screen_title">Snackbar</string>
+  <string name="morphe_snackbar_screen_ai_hint">Szabályozd vagy távolítsd el a képernyő alján megjelenő kis értesítési bannereket</string>
   <string name="morphe_snackbar_screen_summary">Rejtse el a snackbarokat, vagy módosítsa azok színét és alakját</string>
   <string name="morphe_custom_snackbar_color_dark_title">Sötét téma háttérszíne</string>
   <string name="morphe_custom_snackbar_color_dark_summary">A snackbarok háttérszíne a sötét témában. A szöveg fekete vagy fehér, attól függően, hogy melyik könnyebben olvasható</string>
@@ -1547,6 +1929,7 @@ Az 'Audio Track' menü megjelenítéséhez állítsa a 'Videóstream-ek megtéve
   <string name="morphe_custom_snackbar_theme_title">Egyedi snackbar</string>
   <string name="morphe_custom_snackbar_theme_summary">A snackbarok az alábbi színeket és sarokradiuszt használják az ellentétes téma színei helyett</string>
   <string name="morphe_hide_snackbar_title">Snackbar elrejtése</string>
+  <string name="morphe_hide_snackbar_ai_hint">A lent megjelenő kis üzenetsor, például a \"Mentve a Később megnézésekre\"</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_all_subscriptions">Összes feliratkozás</string>
   <string name="morphe_change_start_page_entry_browse">Csatornák böngészése</string>
@@ -1559,15 +1942,19 @@ Az 'Audio Track' menü megjelenítéséhez állítsa a 'Videóstream-ek megtéve
   <string name="morphe_change_start_page_entry_music">Zene</string>
   <string name="morphe_change_start_page_entry_news">Hírek</string>
   <string name="morphe_change_start_page_entry_notifications">Értesítések</string>
+  <string name="morphe_change_start_page_entry_premium_member_hub">Premium tagasok központja</string>
+  <string name="morphe_change_start_page_entry_purchases">Vásárlások</string>
   <string name="morphe_change_start_page_entry_shopping">Bevásárlás</string>
   <string name="morphe_change_start_page_entry_sports">Sportok</string>
   <string name="morphe_change_start_page_entry_trending">Felkapott</string>
   <string name="morphe_change_start_page_entry_virtual_reality">Virtuális valóság</string>
   <string name="morphe_change_start_page_entry_your_clips">A saját klipjeid</string>
+  <string name="morphe_change_start_page_entry_your_videos">A videóid</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_fix_status_bar_layout_title">Állítsa be, hogy az állapotsáv ne takarja ki a felső sávokat</string>
   <string name="morphe_fix_status_bar_layout_summary">Az állapotsáv elrendezése konzisztens marad, így nem takarja le a felső sávokat, és nincs üres hely a lejátszó felett. Kapcsolja ki ezt, ha az alkalmazás összeomlik vagy a felső sávok rossz megjelenésűek</string>
   <string name="morphe_hide_status_bar_title">Állapotsor elrejtése</string>
+  <string name="morphe_hide_status_bar_ai_hint">Rejtsd el a felül található rendszersávot, amelyen az óra, az akkumulátor és az értesítések láthatók</string>
   <string name="morphe_hide_status_bar_summary">Elrejti a rendszer állapotsorát. Húzza le az ujját a felső szélétől, hogy egy pillanatra megjelenjen</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">Lejátszó tartása a kijelző kiszaladás alatt</string>
   <string name="morphe_hide_status_bar_avoid_cutout_summary">Elcsúsztatja a portré módú videolejátszót a kijelző kiszaladása alá, amikor az állapotruharecsze el vanrejtve, így egy üres sáv marad a tetején. Kapcsolja ki ezt, hogy a videó kitöltse a képernyőt a kiszaladás mögött is</string>
@@ -1577,6 +1964,7 @@ Az 'Audio Track' menü megjelenítéséhez állítsa a 'Videóstream-ek megtéve
   <string name="morphe_gradient_loading_screen_title">Színátmenetes betöltési képernyő engedélyezése</string>
   <string name="morphe_gradient_loading_screen_summary">Árnyékoló háttér megjelenítése a betöltési képernyőn a tömör szín helyett</string>
   <string name="morphe_seekbar_custom_color_title">Egyéni keresősáv szín engedélyezése</string>
+  <string name="morphe_seekbar_custom_color_ai_hint">A videó haladási sávjának színe, amely alapértelmezetten piros</string>
   <string name="morphe_seekbar_custom_color_invalid">Érvénytelen keresősáv színértéke</string>
   <string name="morphe_seekbar_custom_color_accent_title">Keresősáv kiemelő színe</string>
   <string name="morphe_seekbar_custom_color_accent_summary">Állítsa be a videó lejátszás jelzője másodlagos színét</string>
@@ -1611,6 +1999,7 @@ Az 'Audio Track' menü megjelenítéséhez állítsa a 'Videóstream-ek megtéve
   <string name="morphe_searchbar_type_entry_extra_wide">Extra széles</string>
   <!-- misc.aislist.aiSListPatch -->
   <string name="morphe_hide_aislist_screen_title">AI csatornaszűrő</string>
+  <string name="morphe_hide_aislist_screen_ai_hint">Blokkoljon slop tartalmat és szintetikus hangú vagy vizuális feltöltéseket az AiSList adatbázis segítségével</string>
   <string name="morphe_hide_aislist_screen_summary">Rejtse el a csatornákból származó videókat, amelyeket az AiSList közösség AI-generált tartalomként jelölt meg</string>
   <string name="morphe_aislist_submit_title">AI-csatorna jelentése</string>
   <string name="morphe_aislist_submit_dialog_message">"Küldd el a(z) %s csatornát az AiSListnek, bizonyítékként ezt a videót használva?
@@ -1663,7 +2052,16 @@ A lista a GitHubról töltődik le, és a videók az eszközödön kerülnek sz�
   <string name="morphe_auto_pause_on_screen_lock_always">Mindig szüneteltetés, ha le van zárva</string>
   <string name="morphe_auto_pause_on_screen_lock_except_wireless">Szüneteltetés, hacsak nincs vezeték nélküli hang csatlakoztatva</string>
   <string name="morphe_remove_background_playback_restrictions_title">Háttérben lejátszás korlátozásainak feloldása</string>
+  <string name="morphe_remove_background_playback_restrictions_ai_hint">Folyattassa a hanglejátszást kikapcsolt képernyővel, zárolt telefonon vagy egy másik alkalmazásra váltás után</string>
   <string name="morphe_shorts_disable_background_playback_title">Háttérben történő lejátszás kikapcsolása</string>
+  <!-- misc.dailylimit.dailyVideoLimitPatch -->
+  <string name="morphe_daily_video_limit_screen_title">Napi videólimit</string>
+  <string name="morphe_daily_video_limit_screen_summary">Rejtje el a Kezdőlap és az Előfizetések feedjeit, miután egy nap során meghatározott számú videó został megtekintve</string>
+  <string name="morphe_daily_video_limit_enabled_title">Napi videólimit engedélyezése</string>
+  <string name="morphe_daily_video_limit_enabled_summary">A Kezdőlap és az Előfizetések feedjei rejtésre kerülnek, amint a napi limit elérkezik. A csak a feedben lejátszott videók nem számítanak</string>
+  <string name="morphe_daily_video_limit_max_title">Maximum videó naponta</string>
+  <string name="morphe_daily_video_limit_max_summary">A naponta nézhető egyedi videók maximális száma a hírfolyamok rejtése előtt. Éjfélekor automatikusan alaphelyzetbe áll</string>
+  <string name="morphe_daily_video_limit_reached_message">A napi videókquota elérte (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">Push értesítések mentése</string>
   <string name="morphe_debug_save_push_notifications_summary">Menti a kapott push értesítéseket egy fájlba az alkalmazás adatain belül. A fájl olyan privát információkat tartalmazhat, mint például értesítési szövegek és csatornanévvel</string>
@@ -1699,9 +2097,14 @@ A lista a GitHubról töltődik le, és a videók az eszközödön kerülnek sz�
   <!-- misc.playercontrols.legacyPlayerControlsPatch -->
   <string name="morphe_restore_old_player_buttons_title">Régi lejátszó gomb stílusának visszaállítása</string>
   <string name="morphe_restore_old_player_buttons_summary">A videólejátszó vezérlőgombok régi, keskenyebb stílusához való visszatérés</string>
+  <!-- misc.privacy.disablePostHistoryPatch -->
+  <string name="morphe_disable_post_history_title">Bejegyzési előzmények letiltása</string>
+  <string name="morphe_disable_post_history_summary">A megnyitott vagy átgörgetett közösségi bejegyzések nem kerülnek hozzáadásra a YouTube előzményeihez</string>
   <!-- misc.privacy.ghostplay.ghostPlayPatch -->
   <string name="morphe_ghost_play_screen_title">Szellem mód</string>
+  <string name="morphe_ghost_play_screen_ai_hint">Privát inkognitó lejátszás, amely kívül tartja a megtekintéseket a előzményekből és a feed javaslatokból</string>
   <string name="morphe_ghost_play_screen_summary">Nézz videókat úgy, hogy ne befolyásold a megtekintési előzményeket vagy az ajánlásokat</string>
+  <string name="morphe_ghost_play_already_saved_to_history_toast">Már mentve a YouTube megtekintési előzményekbe</string>
   <string name="morphe_ghost_play_anonymize_requests_title">Lejátszási kérések anonimizálása</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">Eltávolítja a fiókfejleceket a ghost lejátszási és eseménykérésekből az erősebb izoláció érdekében. Az életkor korlátozású, csak tagoknak szóló és Premium funkciók nem érhetőek el, amíg ez bekapcsolva van</string>
   <string name="morphe_ghost_play_auto_search_title">Keresésből származó videók automatikus Ghost módja</string>
@@ -1722,15 +2125,16 @@ A lista a GitHubról töltődik le, és a videók az eszközödön kerülnek sz�
   <string name="morphe_ghost_play_channels_loading_details">Legutóbbi videók betöltése…</string>
   <string name="morphe_ghost_play_channels_no_recent_videos">Nem található legutóbbi videó (koppints az újrapróbához)</string>
   <string name="morphe_ghost_play_channels_recent_videos">Legutóbbi videók</string>
-  <string name="morphe_ghost_play_channels_search_count">%d csatorna található — koppints a Hozzáadás gombra az automatikus szellem üzemmód engedélyezéséhez</string>
+  <string name="morphe_ghost_play_channels_search_count">%s csatorna találva — koppints a Hozzáadásra az automatikus ghost mód engedélyezéséhez</string>
   <string name="morphe_ghost_play_channels_search_error">A keresés sikertelen. Ellenőrizze a kapcsolatát, majd próbálkozzon újra.</string>
   <string name="morphe_ghost_play_channels_search_guide">Adjon meg egy csatornanevet, @handle-t vagy egy YouTube csatorna URL-t, majd koppintson a Keresés gombra</string>
   <string name="morphe_ghost_play_channels_search_hint">Csatornanév, @handle vagy URL…</string>
   <string name="morphe_ghost_play_channels_search_no_results">A megadott lekérdezéshez nem található csatorna</string>
   <string name="morphe_ghost_play_channels_searching">YouTube csatornák keresése…</string>
-  <string name="morphe_ghost_play_channels_tab_saved">Hozzáadva (%d)</string>
+  <string name="morphe_ghost_play_channels_tab_saved">Hozzáadva (%s)</string>
   <string name="morphe_ghost_play_channels_tab_search">Keresés &amp; hozzáadás</string>
   <string name="morphe_ghost_play_enabled_title">Engedélyezed a Ghost módot</string>
+  <string name="morphe_ghost_play_enabled_ai_hint">Inkognitó megtekintés: nézzen videókat anélkül, hogy azok mentésre kerülnének a megtekintési előzményekbe</string>
   <string name="morphe_ghost_play_enabled_summary">Lehetővé teszi a kiválasztott videók, Shorts videók, keresések, csatornák vagy teljes munkamenetek megtekintését anélkül, hogy befolyásolná a megtekintési előzményeket vagy a ajánlásokat</string>
   <string name="morphe_ghost_play_external_links_title">Más alkalmazásokból megnyitott videók</string>
   <string name="morphe_ghost_play_external_links_entry_normal">Normál nyitás</string>
@@ -1753,37 +2157,51 @@ A lista a GitHubról töltődik le, és a videók az eszközödön kerülnek sz�
   <string name="morphe_ghost_play_history_item_removed_toast">Eltávolítva a helyi Ghost-előzményekből</string>
   <string name="morphe_ghost_play_history_limit_title">Helyi Ghost előzmények korláta</string>
   <string name="morphe_ghost_play_history_limit_summary">A készüléken tárolt videók maximális száma (a legrégebbi bejegyzések automatikusan törlődnek)</string>
-  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$d mentett videó (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · Nincsenek mentett videók</string>
+  <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s mentett videó (%3$s)</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · Nincs mentett videó</string>
   <string name="morphe_ghost_play_history_limit_100">100 videó</string>
   <string name="morphe_ghost_play_history_limit_500">500 videó</string>
   <string name="morphe_ghost_play_history_limit_2000">2000 videó</string>
   <string name="morphe_ghost_play_history_limit_unlimited">Korlátlan</string>
   <string name="morphe_ghost_play_history_no_match">Nincsenek egyező videók a helyi Ghost előzményekben</string>
+  <string name="morphe_ghost_play_history_save_cd">Mentés a YouTube megtekintési előzményekbe</string>
+  <string name="morphe_ghost_play_history_saved_cd">Mentve a YouTube megtekintési előzményekbe</string>
   <string name="morphe_ghost_play_history_search_hint">Szűrés videocím vagy csatorna alapján…</string>
-  <string name="morphe_ghost_play_history_subtitle_size">%d videó (%s) · koppintson a Ghost módban való folytatáshoz, tartsa nyomva a törléshez</string>
+  <string name="morphe_ghost_play_history_subtitle_size">%s videó (%s) · koppints a folytatáshoz Ghost módban, tartáson a törléshez</string>
   <string name="morphe_ghost_play_local_history_title">Helyi Ghost előzmények megőrzése</string>
   <string name="morphe_ghost_play_local_history_summary">Jegyezi a Ghost mód videóit és a lejátszási pozíciókat csak ezen a készüléken (soha nem kerülnek küldésre a YouTube-nek)</string>
   <string name="morphe_ghost_play_manage_channels_title">Csatornák automatikus Ghost módja</string>
   <string name="morphe_ghost_play_manage_channels_summary">Keresse, adjon hozzá, vizsgálja meg és kezelje azokat a csatornákat, amelyek mindig Ghost módban futnak</string>
-  <string name="morphe_ghost_play_manage_channels_summary_count">%d konfigurált csatorna — koppintson a kereséshez, vizsgálathoz vagy törléshez</string>
+  <string name="morphe_ghost_play_manage_channels_summary_count">%s konfigurált csatorna — koppints a kereséshez, ellenőrzéshez vagy törléshez</string>
   <string name="morphe_ghost_play_mode_active_title">Ghost mód aktív</string>
   <string name="morphe_ghost_play_mode_active_summary">Ha BE kapcsolod, minden videó, amelyet normálisan nyitsz meg hírfolyamokból, kapcsolódó videókból vagy keresésből, Ghost módban fut le a hárompontos menü használata nélkül, és a keresések nem mentődnek a keresési előzményekbe</string>
   <string name="morphe_ghost_play_persist_mode_title">Ghost mód megjegyzése az újraindítások során</string>
   <string name="morphe_ghost_play_persist_mode_summary">A Ghost mód BE marad még a YouTube bezárása és újbóli megnyitása után is</string>
+  <string name="morphe_ghost_play_player_button_action_title">Lejátszó gomb művelete</string>
+  <string name="morphe_ghost_play_player_button_action_entry_toggle">Ghost mód váltása</string>
+  <string name="morphe_ghost_play_player_button_action_entry_save">Mentés a megtekintési előzményekbe</string>
   <string name="morphe_ghost_play_player_button_title">Ghost mód gomb megjelenítése</string>
-  <string name="morphe_ghost_play_player_button_summary">Ghost mód kapcsoló gombot jelenít meg a videolejátszóban (hosszan nyomva tartva gyors vezérlők)</string>
-  <string name="morphe_ghost_play_quick_channel_count">%d csatorna konfigurálva</string>
-  <string name="morphe_ghost_play_quick_channel_manage_btn">Lista (%d)</string>
+  <string name="morphe_ghost_play_player_button_summary">Ghost mód gombot jelenít a videolejátszóban (hosszan tartó nyomás a gyorsvezérléshez)</string>
+  <string name="morphe_ghost_play_quick_channel_count">%s konfigurált csatorna</string>
+  <string name="morphe_ghost_play_quick_channel_manage_btn">Lista (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">Auto-ghost KI ehhez a csatornához</string>
   <string name="morphe_ghost_play_quick_channel_state_on">Auto-ghost BE ehhez a csatornához</string>
+  <string name="morphe_ghost_play_quick_history_sub">%s videó · folytatás vagy mentés a YouTube-ra</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s videó · koppints a Ghost módban történő folytatáshoz</string>
   <string name="morphe_ghost_play_quick_power_hint">Koppints a Szellem mód váltásához</string>
+  <string name="morphe_ghost_play_quick_save_btn">Mentés</string>
+  <string name="morphe_ghost_play_quick_save_history_title">Mentés a megtekintési előzményekbe</string>
+  <string name="morphe_ghost_play_quick_saved_btn">Mentve ✓</string>
+  <string name="morphe_ghost_play_quick_saved_history_title">Mentve a megtekintési előzményekbe</string>
+  <string name="morphe_ghost_play_quick_saving_btn">Mentés…</string>
   <string name="morphe_ghost_play_quick_timer_title">Időzített Szellem mód</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">Időzítő törlése (maradjon BE)</string>
   <string name="morphe_ghost_play_quick_timer_change">Idő módosítása</string>
-  <string name="morphe_ghost_play_quick_timer_running">Aktív időzítő · %d perc maradt</string>
+  <string name="morphe_ghost_play_quick_timer_running">Időzítő aktív · %s perc maradt</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">A befejezést követően automatikusan visszakapcsol a normál módba</string>
   <string name="morphe_ghost_play_quick_timer_sub">Koppints az időtartam kiválasztásához</string>
+  <string name="morphe_ghost_play_save_to_history_failed_toast">Nem sikerült menteni a YouTube nézési előzményekbe</string>
+  <string name="morphe_ghost_play_saved_to_history_toast">Mentve a YouTube nézési előzményekbe</string>
   <string name="morphe_ghost_play_session_off_toast">Szellem mód KI — visszatérés a normál lejátszáshoz</string>
   <string name="morphe_ghost_play_session_on_toast">Ghost mód BE — a videók nem befolyásolják az előzményeket vagy az ajánlásokat</string>
   <string name="morphe_ghost_play_state_off">Ki</string>
@@ -1791,16 +2209,16 @@ A lista a GitHubról töltődik le, és a videók az eszközödön kerülnek sz�
   <string name="morphe_ghost_play_timer_cancelled_keep_on_toast">Időzítő törölve — a Szellem mód BE marad</string>
   <string name="morphe_ghost_play_timer_custom_hint">Egyedi percszám (1–720)…</string>
   <string name="morphe_ghost_play_timer_invalid_toast">Adj meg egy időtartamot 1 és 720 perc között</string>
-  <string name="morphe_ghost_play_timer_set_toast">Szellem mód aktív %d percig</string>
+  <string name="morphe_ghost_play_timer_set_toast">Szellem mód aktív %s percig</string>
   <string name="morphe_ghost_play_toolbar_button_title">Ghost mód kapcsoló megjelenítése a felső sávban</string>
   <string name="morphe_ghost_play_toolbar_button_summary">Egy kompakt Ghost mód kapcsolót helyez a felső sáv ikonjai mellé (érintés a váltáshoz, hosszú nyomás a gyors vezérléshez)</string>
-  <string name="morphe_ghost_play_toolbar_timed_badge">%dm</string>
+  <string name="morphe_ghost_play_toolbar_timed_badge">%sm</string>
   <string name="morphe_ghost_play_video_active_toast">A Ghost mód aktív — a megtekintési előzmények és a ajánlások védettek</string>
   <string name="morphe_ghost_play_video_off_toast">Ghost mód KI kapcsolva ehhez a videóhoz</string>
   <string name="morphe_ghost_play_view_history_title">Helyi Ghost-előzmények megnyitása</string>
   <string name="morphe_ghost_play_view_history_summary">Tekintse át, keresse vissza, folytassa Ghost módban, vagy törölje az eszközön tárolt előzményeit</string>
   <string name="morphe_ghost_play_view_history_summary_empty">Még nincs rögzített videó (csak ezen az eszközön tárolva)</string>
-  <string name="morphe_ghost_play_view_history_summary_count">%1$d videó tárolva az eszközön (%2$s) — koppintson a megtekintéshez vagy a folytatáshoz</string>
+  <string name="morphe_ghost_play_view_history_summary_count">%1$s videó mentve a készüléken (%2$s) — koppints a megtekintéshez vagy a folytatáshoz</string>
   <!-- misc.settings.settingsPatch -->
   <string name="morphe_native_snackbar_title">Üzenetek megjelenítése YouTube snackbarban</string>
   <string name="morphe_native_snackbar_summary">Morphe üzenetek, például a lejátszó gomb megerősítése, a YouTube snackbarban jelennek meg felugró ablak helyett</string>
@@ -1829,6 +2247,7 @@ A lista a GitHubról töltődik le, és a videók az eszközödön kerülnek sz�
   <string name="morphe_spoof_app_version_target_entry_20_13">20.13.41 - Csatornanév visszaállítása a videólejátszó alá</string>
   <!-- misc.spoof.dimensions.spoofDeviceDimensionsPatch -->
   <string name="morphe_spoof_device_dimensions_title">Eszközméret hamisítása</string>
+  <string name="morphe_spoof_device_dimensions_ai_hint">Szimuláljon nagyobb képernyőfelbontást, hogy a YouTube kínálja a 1440p vagy 4K lejátszási lehetőségeket</string>
   <string name="morphe_spoof_device_dimensions_summary">Ennek engedélyezése magasabb videóminőségeket oldhat fel</string>
   <string name="morphe_spoof_device_dimensions_user_dialog_message">Ennek engedélyezése a videólejátszás akadozását, rosszabb akkuidőt és ismeretlen hatásokat okozhat</string>
   <!-- misc.spoof.spoofVideoStreamsPatch -->
@@ -1879,12 +2298,14 @@ Az AV1-es videólejátszás akadozhat vagy képkockákat ejthet"</string>
   <string name="morphe_channel_whitelist_channel_removed">A csatorna eltávolítva a fehérlistáról</string>
   <!-- video.buffer.playbackBufferPatch -->
   <string name="morphe_playback_buffer_size_title">Lejátszási puffer mérete</string>
+  <string name="morphe_playback_buffer_size_ai_hint">Szabályozza a videók előtöltésének mértékét a püfélezés csökkentése vagy a mobiladatok megtakarítása érdekében</string>
   <string name="morphe_playback_buffer_size_entry_default">Alapértelmezett</string>
   <string name="morphe_playback_buffer_size_entry_low">Alacsony</string>
   <string name="morphe_playback_buffer_size_entry_medium">Közepes</string>
   <string name="morphe_playback_buffer_size_entry_maximum">Maximális</string>
   <!-- video.codecs.disableVideoCodecsPatch -->
   <string name="morphe_disable_hdr_video_title">HDR videó letiltása</string>
+  <string name="morphe_disable_hdr_video_ai_hint">Az HDR videók túl fényesek, fakók, vagy a színek nem megfelelők</string>
   <string name="morphe_force_hdr_video_title">HDR videó kényszerítése</string>
   <string name="morphe_force_hdr_video_summary">Arra kényszeríti az alkalmazást, hogy HDR-képes eszközként ismerje fel ezt az eszközt</string>
   <string name="morphe_force_hdr_video_user_dialog_message">"Használd ezt, ha a HDR dekódolás működik, de a YouTube nem kínál HDR-t, például egyes HyperOS eszközökön, amelyek elrejtik a HLG-t.
@@ -1894,6 +2315,7 @@ Korlátozások:
 • A lejátszás meghiúsulhat, ha a dekódoló nem tudja kezelni a HDR-t
 • A HDR továbbra is a videostreamek meghamisítására szolgáló klienstől függ"</string>
   <string name="morphe_video_codec_title">Videó kodek</string>
+  <string name="morphe_video_codec_ai_hint">Válasszon egy könnyebb videoformátumot az akkumulátor kímélése és a túlmelegedés csökkentése érdekében</string>
   <string name="morphe_video_codec_entry_default">Alapértelmezett</string>
   <string name="morphe_video_codec_user_dialog_message">"VP9
 • Javíthatja az akkumulátor-üzemidőt, és megszüntetheti a lejátszás akadozását
@@ -1926,6 +2348,7 @@ AVC (H.264)
   <string name="morphe_advanced_video_quality_menu_summary">A minőségi beállítások menüt kihagyva közvetlenül megnyitja a Speciális minőségi menüt</string>
   <!-- video.quality.hidePremiumVideoQualityPatch -->
   <string name="morphe_hide_premium_video_quality_title">Premium minőség opciók elrejtése</string>
+  <string name="morphe_hide_premium_video_quality_ai_hint">Távolítsa el a 1080p Enhanced bitrate bejegyzéseket, amelyek fizetős előfizetést igényelnek</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_shorts_quality_last_selected_title">A Shorts minőség megjegyzése</string>
   <string name="morphe_remember_shorts_quality_last_selected_summary">Az egyéni minőségválasztás alkalmazása minden jövőbeli Shortsra</string>
@@ -2097,6 +2520,7 @@ Az automatikus rögzítés abbamarad incognito módban, amikor a fiókazonosság
   <string name="morphe_custom_playback_speeds_parse_exception">Érvénytelen egyéni lejátszási sebességek</string>
   <string name="morphe_custom_speed_menu_title">Egyedi lejátszási sebesség menü</string>
   <string name="morphe_enable_playback_audio_pitch_controls_title">Hangmagasság-vezérlés engedélyezése</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">A hangok túl magasak vagy csipmunkásszerűek a gyorsítástól</string>
   <string name="morphe_playback_audio_time_stretching_title">Audió időnyújtás</string>
   <string name="morphe_playback_audio_time_stretching_summary">Lehetővé teszi a sebesség és a hangmagasság független beállítását, ami audio artefaktumokat okozhat</string>
   <string name="morphe_restore_old_speed_menu_title">Régi lejátszási sebesség menü visszaállítása</string>
@@ -2137,6 +2561,7 @@ Az automatikus rögzítés abbamarad incognito módban, amikor a fiókazonosság
   <string name="morphe_shorts_playback_speed_flyout_button_summary">Lejátszási sebesség lehetőséget ad a Shorts lejátszó menüjéhez</string>
   <!-- video.voiceovertranslation.voiceOverTranslationPatch -->
   <string name="morphe_vot_screen_title">Hangfelirat hangos felolvasása</string>
+  <string name="morphe_vot_screen_ai_hint">Szinkronizálja a külföldi videókat a fordított feliratok TTS-es felolvasásával</string>
   <string name="morphe_vot_screen_summary">Olvassa fel a videó feliratait hangosan a készüléken található szöveg-beszéddé alakító segítségével, szinkronban a lejátszással.</string>
   <string name="morphe_vot_caption_language_title">Nyelv</string>
   <string name="morphe_vot_cost_free">Ingyenes</string>
@@ -2213,4 +2638,81 @@ A fordítások folytatásához váltson másik fordításszolgáltatót a beáll
   <string name="morphe_tablet">Táblagép</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
   <string name="morphe_watch_later">Megnézem később</string>
+  <string name="morphe_get_caption_cookies_loading">Felirat cookie-k lekérése…</string>
+  <string name="morphe_export_transcript_title">Átirat mentése</string>
+  <string name="morphe_export_transcript_saved">Átirat mentve</string>
+  <string name="morphe_export_transcript_error">Nem sikerült menteni az átiratot</string>
+  <string name="morphe_captions_about_community_ass_summary">Az ASS/SSA közösségi sávok a libass könyvtárat használják a szerzett stílusokhoz és animációkhoz. Elrendezésük a forgatókönyvet követi a szokásos megjelenési beállítások helyett. A hiányzó betűk változtathatják az eredményt. Ha a natív könyvtárak nem tölthetők be, például bizonyos root telepítéseknél, ezek a sávok nem szerepelnek a listában.</string>
+  <!-- misc.assistant.settingsAssistantPatch -->
+  <string name="morphe_settings_assistant_hint">pl. rejtsze el a Shorts videókat, ugorja át a szponzorált szegmenteket, állítsa le a videók automatikus lejátszását</string>
+  <string name="morphe_settings_assistant_offtopic_note">Csak olyan beállításokat találok, amelyekkel a YouTube alkalmazás testreszabható és módosítható. Próbálj ki olyasmit, mint a \"Shorts elrejtése\" vagy a \"szponzorált részletek átugrasztása\".</string>
+  <string name="morphe_youtube_builtin_appearance_title">Megjelenés</string>
+  <string name="morphe_youtube_builtin_appearance_path">Beállítások &gt; Általános &gt; Megjelenés</string>
+  <string name="morphe_youtube_builtin_appearance_does">Kiválaszt egy világos vagy sötét témát, vagy követi a telefon beállításait.</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_title">Lejátszás a hírfolyamokban</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_path">Beállítások &gt; Általános &gt; Lejátszás a hírsímekben</string>
+  <string name="morphe_youtube_builtin_playback_in_feeds_does">Beállíthatja, hogy a videók lejátszódjanak a hírsímek görgetése közben.</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_title">Shorts forgatása</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_path">Beállítások &gt; Általános &gt; Shorts forgatása</string>
+  <string name="morphe_youtube_builtin_rotate_shorts_does">Tájékozódási mód váltásakor tájlakékban jeleníti meg a Shorts videókat.</string>
+  <string name="morphe_youtube_builtin_location_title">Helyzet</string>
+  <string name="morphe_youtube_builtin_location_path">Beállítások &gt; Általános &gt; Helyzet</string>
+  <string name="morphe_youtube_builtin_location_does">Módosítja azt az országot, amelyhez a YouTube tartalmakat jelenít.</string>
+  <string name="morphe_youtube_builtin_restricted_mode_title">Korlátozott mód</string>
+  <string name="morphe_youtube_builtin_restricted_mode_path">Beállítások &gt; Általános &gt; Korlátozott mód</string>
+  <string name="morphe_youtube_builtin_restricted_mode_does">Elrejti a potenciálisan felnőtt tartalmadús videókat ezen a készüléken.</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_title">Statisztikák szakembereknek engedélyezése</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_path">Beállítások &gt; Általános &gt; Statisztikák szakembereknek engedélyezése</string>
+  <string name="morphe_youtube_builtin_stats_for_nerds_does">Technikai videóstatisztikákat ad hozzá a lejátszó menühöz.</string>
+  <string name="morphe_youtube_builtin_autoplay_next_title">Következő videó automatikus lejátszása</string>
+  <string name="morphe_youtube_builtin_autoplay_next_path">Beállítások &gt; Lejátszás &gt; Következő videó automatikus lejátszása</string>
+  <string name="morphe_youtube_builtin_autoplay_next_does">Javasolt videót játszik le az aktuális videó lejátszása után.</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_title">Két alkalommal való érintés a kereséshez</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_path">Beállítások &gt; Lejátszás &gt; Két alkalommal való koppintás kereséshez</string>
+  <string name="morphe_youtube_builtin_double_tap_seek_does">Beállítja, hogy egy két alkalommal való koppintás hány másodpercet ugorjon yli.</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_title">Képernyőkitöltő nagyítás</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_path">Beállítások &gt; Lejátszás &gt; Képernyőkitöltő nagyítás</string>
+  <string name="morphe_youtube_builtin_zoom_to_fill_does">Teljes képernyőmódban mindig nagyítja a videókat a képernyő kitöltéséig.</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_title">Kép a képben</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_path">Beállítások &gt; Lejátszás &gt; Kép a képben</string>
+  <string name="morphe_youtube_builtin_picture_in_picture_does">Folytatja a lejátszítást egy kis ablakban, amikor kilép az alkalmazásból.</string>
+  <string name="morphe_youtube_builtin_captions_title">Feliratok</string>
+  <string name="morphe_youtube_builtin_captions_path">Beállítások &gt; Feliratok</string>
+  <string name="morphe_youtube_builtin_captions_does">Bekapcsolja a feliratokat, valamint beállítja azok méretét és stílusát.</string>
+  <string name="morphe_youtube_builtin_data_saving_title">Adatmegtakarítási mód</string>
+  <string name="morphe_youtube_builtin_data_saving_path">Beállítások &gt; Adatmegtakarítás &gt; Adatmegtakarítási mód</string>
+  <string name="morphe_youtube_builtin_data_saving_does">Beállítást módosít a mobiladatok kisebb használata érdekében.</string>
+  <string name="morphe_youtube_builtin_video_quality_title">Videóminőségi beállítások</string>
+  <string name="morphe_youtube_builtin_video_quality_path">Beállítások &gt; Videóminőségi beállítások</string>
+  <string name="morphe_youtube_builtin_video_quality_does">Beállítja az alapértelmezett videóminőséget mobilhálón és Wi-Fi kapcsolaton.</string>
+  <string name="morphe_youtube_builtin_background_play_title">Háttérben történő lejátszás</string>
+  <string name="morphe_youtube_builtin_background_play_path">Beállítások &gt; Háttér és letöltések &gt; Háttérben történő lejátszás</string>
+  <string name="morphe_youtube_builtin_background_play_does">Folytatja a hang lejátszását kikapcsolt képernyővel vagy más alkalmazásokban.</string>
+  <string name="morphe_youtube_builtin_download_quality_title">Letöltési minőség</string>
+  <string name="morphe_youtube_builtin_download_quality_path">Beállítások &gt; Háttér és letöltések &gt; Letöltési minőség</string>
+  <string name="morphe_youtube_builtin_download_quality_does">Beállítja a letöltött videók minőségét.</string>
+  <string name="morphe_youtube_builtin_download_wifi_title">Letöltés csak Wi-Fi kapcsolaton</string>
+  <string name="morphe_youtube_builtin_download_wifi_path">Beállítások &gt; Háttér és letöltések &gt; Csak Wi-Fi über letöltés</string>
+  <string name="morphe_youtube_builtin_download_wifi_does">Letöltések csak Wi-Fi kapcsolaton.</string>
+  <string name="morphe_youtube_builtin_app_language_title">Alkalmazás nyelve</string>
+  <string name="morphe_youtube_builtin_app_language_path">Beállítások &gt; Nyelvek &gt; App nyelve</string>
+  <string name="morphe_youtube_builtin_app_language_does">Beállítja a YouTube menüinek nyelvét.</string>
+  <string name="morphe_youtube_builtin_preferred_languages_title">Preferált nyelvek</string>
+  <string name="morphe_youtube_builtin_preferred_languages_path">Beállítások &gt; Nyelvek &gt; Preferált nyelvek</string>
+  <string name="morphe_youtube_builtin_preferred_languages_does">Kiválasztja azokat a nyelveket, amelyekben szeretne videókat nézni.</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_title">Emlékeztetés lefekvéskor</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_path">Beállítások &gt; Időgazdaságosság &gt; Emlékeztetés lefekvési időben</string>
+  <string name="morphe_youtube_builtin_bedtime_reminder_does">Emlékezteti Önt, hogy állítsa le a megtekintést lefekvési időben.</string>
+  <string name="morphe_youtube_builtin_break_reminder_title">Emlékeztetés szünetre</string>
+  <string name="morphe_youtube_builtin_break_reminder_path">Beállítások &gt; Időgazdaságosság &gt; Emlékeztetés szünetre</string>
+  <string name="morphe_youtube_builtin_break_reminder_does">Emlékezteti Önt a szünetre egy meghatározott idő után.</string>
+  <string name="morphe_youtube_builtin_notifications_title">Értesítések</string>
+  <string name="morphe_youtube_builtin_notifications_path">Beállítások &gt; Értesítések</string>
+  <string name="morphe_youtube_builtin_notifications_does">Beállíthatja, hogy milyen értesítéseket küldjön Önnek a YouTube.</string>
+  <string name="morphe_youtube_builtin_watch_history_title">Megtekintési előzmények</string>
+  <string name="morphe_youtube_builtin_watch_history_path">Beállítások &gt; Előzmények és adatvédelem &gt; Megtekintési előzmények szüneteltetése / törlése</string>
+  <string name="morphe_youtube_builtin_watch_history_does">Szünetelteti vagy törli a megtekintési előzményeket.</string>
+  <string name="morphe_youtube_builtin_search_history_title">Keresési előzmények</string>
+  <string name="morphe_youtube_builtin_search_history_path">Beállítások &gt; Előzmények és adatvédelem &gt; Keresési előzmények szüneteltetése / törlése</string>
+  <string name="morphe_youtube_builtin_search_history_does">Szünetelteti vagy törli a keresési előzményeket.</string>
 </resources>

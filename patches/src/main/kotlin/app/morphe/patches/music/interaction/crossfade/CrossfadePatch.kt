@@ -158,20 +158,19 @@ val crossfadePatch = patch(
         // app updates its own state as usual.
         MedialibPlayerSeekToFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p2 }, $EXTENSION_CLASS->onBeforeSeekTo(Ljava/lang/Object;J)V"
+            "invoke-static { p0, p1, p2 }, $EXTENSION_CLASS->onBeforeSeekTo(Ljava/lang/Object;J)V"
         )
         TimeBarTouchFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->" +
+            "invoke-static { p0, p1 }, $EXTENSION_CLASS->" +
                     "onTimeBarTouch(Landroid/view/View;Landroid/view/MotionEvent;)V"
         )
 
         // Shows the casting disclaimer before the device picker. Returns true, the click is handled.
-        // Range form because performClick has enough locals to push p0 past v15.
         MdxMediaRouteButtonPerformClickFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onCastButtonClick(Landroid/view/View;)Z
+                invoke-static { p0 }, $EXTENSION_CLASS->onCastButtonClick(Landroid/view/View;)Z
                 move-result v0
                 if-eqz v0, :continue
                 return v0
@@ -201,25 +200,24 @@ val crossfadePatch = patch(
             "invoke-static { p0 }, $EXTENSION_CLASS->onPlayVideo(Ljava/lang/Object;)V"
         )
 
-        // Range form because loadVideo has enough locals to push p0 past v15.
         // The descriptor is cached so repeat-one can reload the same track.
         LoadVideoFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p0 .. p1 }, $EXTENSION_CLASS->" +
+            "invoke-static { p0, p1 }, $EXTENSION_CLASS->" +
                     "onBeforeLoadVideo(Ljava/lang/Object;Ljava/lang/Object;)V"
         )
 
         // Detects repeat-one.
         LoopStateAdapterFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->onLoopStateChanged(Ljava/lang/Object;)V"
+            "invoke-static { p1 }, $EXTENSION_CLASS->onLoopStateChanged(Ljava/lang/Object;)V"
         )
 
         // The end of song sleep timer waits for the track to end naturally, which a crossfade
         // never lets happen (#2017).
         SleepTimerStateSetterFingerprint.method.addInstruction(
             0,
-            "invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->onSleepTimerStateChanged(Ljava/lang/Object;)V"
+            "invoke-static { p1 }, $EXTENSION_CLASS->onSleepTimerStateChanged(Ljava/lang/Object;)V"
         )
 
         CloseAudioEffectSessionFingerprint.let {
@@ -511,7 +509,7 @@ val crossfadePatch = patch(
                 it.method.addInstructions(
                     postMatch.index,
                     """
-                        invoke-static/range { v$runnableRegister .. v$runnableRegister }, $EXTENSION_CLASS->filterAnalyticsRelease(Ljava/lang/Runnable;)Ljava/lang/Runnable;
+                        invoke-static { v$runnableRegister }, $EXTENSION_CLASS->filterAnalyticsRelease(Ljava/lang/Runnable;)Ljava/lang/Runnable;
                         move-result-object v$runnableRegister
                     """
                 )
@@ -593,8 +591,7 @@ val crossfadePatch = patch(
         // Every decorator in the player chain needs DelegateAccess, or the runtime walk to the
         // coordinator stops at the first one without it (9.23+ has several decorators).
         val playerChainType = playerChainField.type
-        PlayerChainDelegateFingerprint.matchAll().map { it.classDef.type }.distinct().forEach { type ->
-            val delegateClass = mutableClassDefBy(type)
+        PlayerChainDelegateFingerprint.matchAllClasses().forEach { delegateClass ->
             delegateClass.addPatchInterface(
                 DELEGATE_INTERFACE,
                 "patch_getDelegate",

@@ -17,10 +17,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Animation de démarrage</string>
+  <string name="morphe_splash_screen_style_ai_hint">​Le logo animé affiché pendant l\'ouverture de l\'application au démarrage</string>
   <string name="morphe_splash_screen_style_entry_1">Désactivé</string>
   <string name="morphe_splash_screen_style_entry_2">Coloré</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe Coloré</string>
@@ -30,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Redémarrez pour terminer la configuration</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Nom de l\'application</string>
+  <string name="morphe_custom_branding_name_ai_hint">​Le nom affiché sous l\'icône de l\'application dans le lanceur</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Arrière-plan du thème sombre</string>
   <string name="morphe_theme_color_dark_entry_2">Noir pur</string>
@@ -55,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">Par défaut</string>
   <string name="morphe_download_mode_entry_in_app">Téléchargement dans l\'application</string>
   <string name="morphe_download_mode_entry_external">Téléchargeur externe</string>
+  <string name="morphe_download_mode_entry_export">Exporter vers les documents</string>
+  <string name="morphe_export_video_download_quality">Qualité</string>
+  <string name="morphe_export_video_download_format">Format</string>
+  <string name="morphe_export_video_download_audio_language">Langue audio</string>
+  <string name="morphe_export_video_download_audio_only">Audio uniquement</string>
+  <string name="morphe_export_video_download_button">Télécharger</string>
   <string name="morphe_external_downloader_name_title">Nom de paquet du téléchargeur</string>
   <string name="morphe_external_downloader_name_summary">Nom de paquet de votre application de téléchargement externe installée</string>
   <string name="morphe_external_downloader_other_item_hint">Entrez le nom du paquet</string>
@@ -95,6 +107,7 @@ Ce paramètre ne changera pas l'icône dans les emplacements suivants :
 
 Pour changer l'icône partout, Patchez à nouveau et changez l'option de patch 'Icône de l'application'"</string>
   <string name="morphe_custom_branding_notification_icon_title">Icône de notification</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">La petite icône dans la barre d\'état et les notifications</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Faire correspondre l\'icône de l\'application</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -106,6 +119,7 @@ Pour changer l'icône partout, Patchez à nouveau et changez l'option de patch '
   <string name="morphe_spoof_video_streams_summary">"Corrige les problèmes de lecture pour la plupart des utilisateurs en demandant un flux vidéo compatible
 
 Si vous êtes un utilisateur YouTube Premium, ce paramètre peut ne pas être nécessaire"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Corrige les vidéos qui ne se lancent pas, restent en chargement ou en mémoire tampon, ou affichent une erreur de lecture ou \'le contenu n\'est pas disponible\'</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Impossible de récupérer les flux du client</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Le client par défaut ne fonctionne pas</string>
@@ -172,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () => {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' nécessite une connexion distincte. Appuyez ici pour continuer</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Actuellement connecté à \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">Pour utiliser cette fonctionnalité, définissez \'Client par défaut\' sur \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Pour utiliser cette fonctionnalité, définissez \'Client par défaut\' sur \'Android VR\'</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Contrôlé par MicroG-RE
+
+Pour utiliser l'ancienne méthode de connexion, désactivez 'Se connecter aux applications Google'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Connexion à \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Se connecter à 'Android VR' peut résoudre les problèmes de lecture pour certains utilisateurs
 
@@ -233,6 +251,7 @@ Pour vous connecter, appuyez sur continuer ci-dessous"</string>
   <string name="morphe_disable_notification_media_seekbar_title">Désactiver la barre de progression</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Empêche le déplacement de la barre de progression sur l\'écran de verrouillage et le panneau de notifications</string>
   <string name="morphe_seek_notification_media_prev_next_title">Naviguer avec les boutons \'Précédent\' &amp; \'Suivant\'</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Faire en sorte que les boutons des notifications et de l\'écran de verrouillage avancent ou reculent au lieu de changer de morceaux</string>
   <string name="morphe_seek_notification_media_prev_next_summary">Change les contrôles des notifications multimédias, de l\'écran de verrouillage et du casque pour avancer ou reculer dans la vidéo au lieu de passer d\'une vidéo à l\'autre</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Durée du retour en arrière</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Secondes de retour en arrière avec le bouton \'Précédent\'</string>
@@ -255,6 +274,7 @@ Pour vous connecter, appuyez sur continuer ci-dessous"</string>
   <string name="morphe_force_original_audio_summary">Lit toujours la piste audio originale de la vidéo au lieu d\'une version doublée</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Passer les silences</string>
+  <string name="morphe_skip_silence_ai_hint">Passer les passages silencieux sans son</string>
   <string name="morphe_skip_silence_summary">Passe automatiquement les pauses silencieuses dans l\'audio des vidéos</string>
   <string name="morphe_skip_silence_minimum_pause_title">Durée minimale de pause</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Seules les pauses d\'au moins cette durée sont raccourcies. Prend effet au démarrage de la vidéo suivante</string>
@@ -274,7 +294,7 @@ Pour vous connecter, appuyez sur continuer ci-dessous"</string>
   <string name="morphe_video_effects_custom_error_message">"Les vidéos sont affichées sans l'effet tant que le code n'est pas corrigé. Transmettez cette erreur à l'IA qui a écrit le code :
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Le code se termine à l'intérieur d'une fonction ou d'un commentaire, il a donc probablement été coupé lors de la copie ou du collage. Le texte collé peut être coupé à %d caractères.
+  <string name="morphe_video_effects_custom_cut_off_message">"Le code se termine à l'intérieur d'une fonction ou d'un commentaire, il a donc probablement été coupé lors de la copie ou du collage. Le texte collé peut être coupé à %s caractères.
 
 Demandez un code plus court à l'IA ou collez le code en plusieurs parties."</string>
   <string name="morphe_video_effects_custom_copy_error">Copier l\'erreur</string>
@@ -312,6 +332,7 @@ Demandez un code plus court à l'IA ou collez le code en plusieurs parties."</st
   <string name="morphe_replace_links_with_shortener_summary">Force les vidéos à utiliser le format d\'URL raccourcie \'youtu.be\'</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Mémoriser la qualité vidéo</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Conserver la résolution que vous avez choisie au lieu que l\'application la change</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Applique votre sélection de qualité manuelle à toutes les vidéos futures</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Notifications de changement de qualité</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Affiche une notification lorsqu\'une nouvelle qualité par défaut est enregistrée</string>
@@ -366,6 +387,7 @@ Activez 'Falsifier les flux vidéo' pour résoudre le problème de lecture"</str
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Activer</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Falsifier la version de l\'application</string>
+  <string name="morphe_spoof_app_version_ai_hint">Rétablir une ancienne apparence et une ancienne mise en page de l\'application</string>
   <string name="morphe_spoof_app_version_summary">Fait croire au serveur que vous utilisez une ancienne version de l\'application afin de restaurer des fonctionnalités d\'interface héritées</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"La version de l'application sera falsifiée pour apparaître comme une version plus ancienne.
 
@@ -452,8 +474,6 @@ L'identifiant de la vidéo que vous regardez est envoyé à l'API de Return YouT
   <string name="morphe_navigation_screen_title">Navigation</string>
   <string name="morphe_privacy_screen_title">Confidentialité &amp; liens</string>
   <string name="morphe_morphe_settings_screen_title">Paramètres &amp; sauvegarde</string>
-  <string name="morphe_settings_search_bar_title">Afficher la barre de recherche dans les paramètres</string>
-  <string name="morphe_settings_search_bar_summary">L\'écran des paramètres affiche une barre de recherche avec les boutons \'Langue\' et \'À propos\', au lieu du nom des paramètres et d\'un bouton de recherche</string>
   <string name="morphe_video_quality_category_title">Qualité</string>
   <string name="morphe_video_audio_category_title">Audio</string>
   <string name="morphe_video_picture_category_title">Image</string>
@@ -476,6 +496,7 @@ L'identifiant de la vidéo que vous regardez est envoyé à l'API de Return YouT
   <string name="morphe_change_start_page_entry_search">Rechercher</string>
   <string name="morphe_change_start_page_entry_subscriptions">Abonnements</string>
   <string name="morphe_change_start_page_title">Page de démarrage</string>
+  <string name="morphe_change_start_page_ai_hint">​L\'onglet ou la page d\'ouverture de l\'application, tels que \'Abonnements\', \'Explorer\' ou \'Bibliothèque\'</string>
   <string name="morphe_action_buttons_screen_title">Boutons d\'action</string>
   <string name="morphe_flyout_menu_screen_title">Menu déroulant</string>
   <string name="morphe_miniplayer_screen_title">Mini-lecteur</string>
@@ -488,6 +509,7 @@ L'identifiant de la vidéo que vous regardez est envoyé à l'API de Return YouT
   <string name="morphe_download_force_4k_title">Forcer la disponibilité du téléchargement en 4K</string>
   <string name="morphe_glass_opacity_title">Opacité du verre</string>
   <string name="morphe_header_logo_title">Logo d\'en-tête</string>
+  <string name="morphe_header_logo_ai_hint">Le logo dans le coin supérieur gauche de l\'écran d\'accueil</string>
   <string name="morphe_hide_action_bar_title">Masquer la barre d\'action</string>
   <string name="morphe_hide_cast_button_title">Masquer le bouton \'Caster\'</string>
   <string name="morphe_hide_comments_button_title">Masquer le bouton \'Commentaires\'</string>
@@ -534,4 +556,25 @@ L'identifiant de la vidéo que vous regardez est envoyé à l'API de Return YouT
   <string name="morphe_videos">Vidéos</string>
   <string name="morphe_vote_downvote">Voter contre</string>
   <string name="morphe_vote_upvote">Voter pour</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Activer Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_account_title">Compte Discord</string>
+  <string name="morphe_discord_rpc_account_login_failed">Impossible de se connecter à Discord : %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Impossible de se connecter à Discord, aucun navigateur web n\'est installé</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">Pas nécessaire, l\'application Discord sur cet appareil affiche votre activité. Appuyez pour vous connecter quand même</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">Connecté en tant que %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">Non connecté. Appuyez pour vous connecter</string>
+  <string name="morphe_discord_rpc_account_log_out">Se déconnecter</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">Déconnecté</string>
+  <string name="morphe_discord_rpc_activity_name_title">Nom de l\'activité</string>
+  <string name="morphe_discord_rpc_button_label_title">Libellé du bouton</string>
+  <string name="morphe_discord_rpc_details_template_title">Première ligne</string>
+  <string name="morphe_discord_rpc_display_category_title">Affichage</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">Masquer lorsque la lecture est en pause</string>
+  <string name="morphe_discord_rpc_show_buttons_title">Afficher le bouton</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">Afficher les horodatages</string>
+  <string name="morphe_discord_rpc_state_template_title">Deuxième ligne</string>
+  <string name="morphe_discord_rpc_templates_category_title">Texte</string>
 </resources>

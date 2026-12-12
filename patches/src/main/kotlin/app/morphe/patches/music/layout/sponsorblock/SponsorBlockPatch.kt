@@ -16,6 +16,8 @@ import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.all.misc.resources.addAppResources
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.music.interaction.downloads.MusicOfflineVideoEndpointFingerprint
+import app.morphe.patches.music.interaction.downloads.MusicRemoveOfflineTrackActionFingerprint
+import app.morphe.patches.music.interaction.downloads.MusicRemoveOfflineTrackFingerprint
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
@@ -88,7 +90,7 @@ val musicSponsorBlockPatch = patch(
 
             it.method.addInstructionsAtControlFlowLabel(
                 saveCall.index,
-                "invoke-static/range { v$videoIdRegister .. v$videoIdRegister }, " +
+                "invoke-static { v$videoIdRegister }, " +
                         "$EXTENSION_SEGMENT_PLAYBACK_CONTROLLER_CLASS->offlineVideoAdded(Ljava/lang/String;)V"
             )
         }

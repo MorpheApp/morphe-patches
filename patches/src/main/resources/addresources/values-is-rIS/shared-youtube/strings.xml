@@ -17,10 +17,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">Ræsingarhreyfimynd</string>
+  <string name="morphe_splash_screen_style_ai_hint">Hreyfð lógó sem sýnt er þegar appið opnast við ræsingu</string>
   <string name="morphe_splash_screen_style_entry_1">Óvirkt</string>
   <string name="morphe_splash_screen_style_entry_2">Litur</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe Litir</string>
@@ -30,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">Endurræstu til að ljúka uppsetningunni</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">Heiti forrits</string>
+  <string name="morphe_custom_branding_name_ai_hint">Nafnið sem sýnt er undir app-tákninu á ræsivindugluggann</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">Bakgrunnur fyrir dökkt þema</string>
   <string name="morphe_theme_color_dark_entry_2">Hreint svart</string>
@@ -55,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">Sjálfgefið</string>
   <string name="morphe_download_mode_entry_in_app">Niðurhal í forriti</string>
   <string name="morphe_download_mode_entry_external">Ytra niðurhalsforrit</string>
+  <string name="morphe_download_mode_entry_export">Flytja í skjöl</string>
+  <string name="morphe_export_video_download_quality">Gæði</string>
+  <string name="morphe_export_video_download_format">Snið</string>
+  <string name="morphe_export_video_download_audio_language">Hljóðtungumál</string>
+  <string name="morphe_export_video_download_audio_only">Aðeins hljóð</string>
+  <string name="morphe_export_video_download_button">Sækja</string>
   <string name="morphe_external_downloader_name_title">Nafn pakkans fyrir niðurhal</string>
   <string name="morphe_external_downloader_name_summary">Pakkanafn uppsetts niðurhalsforrits</string>
   <string name="morphe_external_downloader_other_item_hint">Sláðu inn pakkarnafn</string>
@@ -95,6 +107,7 @@ Staðfestu að pakkanafnið sé rétt og að forritið sé uppsett"</string>
 
 Til að breyta tákninu alls staðar skaltu keyra plástra aftur og breyta plástravalkostinum 'Forritstákn'."</string>
   <string name="morphe_custom_branding_notification_icon_title">Tákn tilkynninga</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">Lítla tákninu í stöðustálanum og tilkynningum</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">Passa við tákn forrits</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe spila</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -106,6 +119,7 @@ Til að breyta tákninu alls staðar skaltu keyra plástra aftur og breyta plás
   <string name="morphe_spoof_video_streams_summary">"Lagfærir vandamál með spilun fyrir flesta notendur með því að krefjast samhæfs myndstreymis
 
 Ef þú ert YouTube Premium notandi gæti þessi stilling ekki verið nauðsynleg"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">Lagar myndbönd sem spilast ekki, halda áfram að hlaða eða búfra, eða sýna spilunarskilaboð eða \"efni er ekki aðgengilegt\"</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">Ekki tókst að sækja biðlarastrauma</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">Sjálfgefinn biðlari virkar ekki</string>
@@ -172,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' krefst sérstakrar innskráningar. Ýttu hér til að halda áfram</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Núna skráð inn á \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">Til að nota þennan eiginleika skaltu breyta \'Sjálfgefnum biðlara\' í \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Til að nota þennan eiginleika skaltu breyta \'Sjálfgefnum biðlara\' í \'Android VR\'</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Stýrt af MicroG-RE
+
+Til að nota gamla skráningarferlið skaltu slökkva á 'Skrá inn í Google-forrit'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Skráðu þig inn á \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Innskráning á \"Android VR\" getur lagað spilunarvandamál hjá sumum notendum
 
@@ -233,6 +251,7 @@ Til að skrá þig inn, Ýttu á halda áfram hér að neðan"</string>
   <string name="morphe_disable_notification_media_seekbar_title">Slökkva á framvindustiku</string>
   <string name="morphe_disable_notification_media_seekbar_summary">Kemur í veg fyrir að hægt sé að draga framvindustikuna á læsiskjánum og tilkynningaspjaldinu</string>
   <string name="morphe_seek_notification_media_prev_next_title">Leita með fyrra og næsta hnöppum</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">Gera hnappa í tilkynningum og á læsingarskjá spretta áfram og til baka í stað þess að skipta um lög</string>
   <string name="morphe_seek_notification_media_prev_next_summary">Breytir stýringum fyrir margmiðlunartilkynningu, læsiskjá og heyrnartól þannig að þær leiti í myndbandinu í stað þess að skipta um myndbönd</string>
   <string name="morphe_seek_notification_media_rewind_length_title">Skref til baka</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">Sekúndur til að spóla til baka með fyrri hnappnum</string>
@@ -255,6 +274,7 @@ Til að skrá þig inn, Ýttu á halda áfram hér að neðan"</string>
   <string name="morphe_force_original_audio_summary">Spilar alltaf upprunalega hljóðrás myndbandsins í stað talsettra útgáfa</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">Sleppa þögnum</string>
+  <string name="morphe_skip_silence_ai_hint">Sleppa hljóðlausum hlutum án hljóðs</string>
   <string name="morphe_skip_silence_summary">Sleppir sjálfkrafa hljóðlátum hléum í myndbandshljóði</string>
   <string name="morphe_skip_silence_minimum_pause_title">Lágmarkslengd hlés</string>
   <string name="morphe_skip_silence_minimum_pause_summary">Aðeins hlé sem eru að minnsta kosti svona löng verða stytt. Tekur gildi þegar næsta myndband byrjar</string>
@@ -274,9 +294,9 @@ Til að skrá þig inn, Ýttu á halda áfram hér að neðan"</string>
   <string name="morphe_video_effects_custom_error_message">"Myndband sýnst án áhrifa þar til kóðinn er lagaður. Gefðu þessa villu á AI sem skrifaði kóðann:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Kóðinn lýkur inni í falli eða athugasemd, svo var hann líklega skorið af við afritun eða límun. Límður texti getur verið skorenn af við %d stafi.
+  <string name="morphe_video_effects_custom_cut_off_message">"Kóðinn lýkur innan functions eða athugasemdar, svo var hann líklega skorið af þegar hann var afritaður eða límdur. Límdur texti getur verið skorið af við %s stafi.
 
-Biððu gervigreindina um styttra kóða eða límdu kóðann í hluta."</string>
+Biððu AI um styttra kóða eða límðu kóðann í hlutum."</string>
   <string name="morphe_video_effects_custom_copy_error">Afrita villu</string>
   <string name="morphe_video_effects_custom_save_anyway">Vista samt</string>
   <string name="morphe_video_effects_custom_delete_title">Eyða áhrifum?</string>
@@ -312,6 +332,7 @@ Biððu gervigreindina um styttra kóða eða límdu kóðann í hluta."</string
   <string name="morphe_replace_links_with_shortener_summary">Neyðir myndbönd til að nota styttri \'youtu.be\'-vefslóðarsnið</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">Muna gæði myndskeiðs</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">Halda upplausn sem þú valdir í stað þess að appið breyti henni</string>
   <string name="morphe_remember_video_quality_last_selected_summary">Beitir handvöldu gæðavali á öll næstu myndskeið</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">Tilkynningar um gæðabreytingar</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">Sýnir tilkynningu þegar nýtt sjálfgefið gæði er vistað</string>
@@ -366,6 +387,7 @@ Kveiktu á 'Spoofa myndstrauma' til að laga spilun"</string>
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">Kveikja á</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">Breyta útgáfu forrits</string>
+  <string name="morphe_spoof_app_version_ai_hint">Afturkalla eldri útlit og uppsetningu appsins</string>
   <string name="morphe_spoof_app_version_summary">Blekkir netþjóninn til að halda að þú notir eldri útgáfu forritsins og endurheimtir eldri viðmótseiginleika</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"Útgáfa forritsins verður fölsuð sem eldri útgáfa.
 
@@ -452,8 +474,6 @@ Auðkenni myndbandsins sem þú horfir á er sent til Return YouTube Dislike API
   <string name="morphe_navigation_screen_title">Leiðsögn</string>
   <string name="morphe_privacy_screen_title">Persónuvernd &amp; tenglar</string>
   <string name="morphe_morphe_settings_screen_title">Stillingar &amp; öryggisafrit</string>
-  <string name="morphe_settings_search_bar_title">Sýna leitstól í stillingum</string>
-  <string name="morphe_settings_search_bar_summary">Stillingaskjá sýnir leitstól með hnappum fyrir tungumál og upplýsingar, í stað þess að sýna heiti stillinga og leitahnapp</string>
   <string name="morphe_video_quality_category_title">Gæði</string>
   <string name="morphe_video_audio_category_title">Hljóð</string>
   <string name="morphe_video_picture_category_title">Mynd</string>
@@ -476,6 +496,7 @@ Auðkenni myndbandsins sem þú horfir á er sent til Return YouTube Dislike API
   <string name="morphe_change_start_page_entry_search">Leita</string>
   <string name="morphe_change_start_page_entry_subscriptions">Áskriftir</string>
   <string name="morphe_change_start_page_title">Upphafssíða</string>
+  <string name="morphe_change_start_page_ai_hint">Hvaða reit eða síðu appið opnast á, til dæmis Áskriftir, Kanna eða Bókasafn</string>
   <string name="morphe_action_buttons_screen_title">Aðgerðahnappar</string>
   <string name="morphe_flyout_menu_screen_title">Fljótandi valmynd</string>
   <string name="morphe_miniplayer_screen_title">Smáspilari</string>
@@ -488,6 +509,7 @@ Auðkenni myndbandsins sem þú horfir á er sent til Return YouTube Dislike API
   <string name="morphe_download_force_4k_title">Þvinga 4K niðurh للجningu</string>
   <string name="morphe_glass_opacity_title">Gegnsæi glers</string>
   <string name="morphe_header_logo_title">Logo í haus</string>
+  <string name="morphe_header_logo_ai_hint">Lógóið í efri vinstra horninu á heimsíðunni</string>
   <string name="morphe_hide_action_bar_title">Fela aðgerðastiku</string>
   <string name="morphe_hide_cast_button_title">Fela Cast-hnappinn</string>
   <string name="morphe_hide_comments_button_title">Fela athugasemdahnappinn</string>
@@ -534,4 +556,25 @@ Auðkenni myndbandsins sem þú horfir á er sent til Return YouTube Dislike API
   <string name="morphe_videos">Myndbönd</string>
   <string name="morphe_vote_downvote">Atkvæði niður</string>
   <string name="morphe_vote_upvote">Atkvæði upp</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Virkja Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_account_title">Discord reikningur</string>
+  <string name="morphe_discord_rpc_account_login_failed">Gat ekki skráð sig inn á Discord: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Gat ekki skráð sig inn á Discord, enginn vefupplýsingaforrit er uppsett</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">Ekki þarfynt, Discord appið á þessu tæki sýnir virkni þína. Ýttu til að skrá þig samt inn</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">Skráð inn sem %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">Ekki skráð inn. Ýttu til að skrá þig inn</string>
+  <string name="morphe_discord_rpc_account_log_out">Skrá út</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">Skráð út</string>
+  <string name="morphe_discord_rpc_activity_name_title">Hefni virkni</string>
+  <string name="morphe_discord_rpc_button_label_title">Merki hnappa</string>
+  <string name="morphe_discord_rpc_details_template_title">Fyrsta lína</string>
+  <string name="morphe_discord_rpc_display_category_title">Sýning</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">Fela þegar stansað</string>
+  <string name="morphe_discord_rpc_show_buttons_title">Sýna hnapp</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">Sýna tímastempel</string>
+  <string name="morphe_discord_rpc_state_template_title">Önnur lína</string>
+  <string name="morphe_discord_rpc_templates_category_title">Texti</string>
 </resources>

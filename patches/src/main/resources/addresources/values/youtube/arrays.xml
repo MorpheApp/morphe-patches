@@ -498,6 +498,28 @@
         <item>CUSTOM</item>
     </string-array>
 
+    <!-- layout.hide.ambientmode.ambientModePatch -->
+    <string-array name="morphe_enhanced_ambient_mode_placement_entries">
+        <item>@string/morphe_enhanced_ambient_mode_placement_entry_1</item>
+        <item>@string/morphe_enhanced_ambient_mode_placement_entry_2</item>
+        <item>@string/morphe_enhanced_ambient_mode_placement_entry_3</item>
+    </string-array>
+    <string-array name="morphe_enhanced_ambient_mode_placement_entry_values" translatable="false">
+        <item>EVERYWHERE</item>
+        <item>WATCH_PAGE_ONLY</item>
+        <item>FULLSCREEN_ONLY</item>
+    </string-array>
+    <string-array name="morphe_enhanced_ambient_mode_battery_saving_entries">
+        <item>@string/morphe_enhanced_ambient_mode_battery_saving_entry_1</item>
+        <item>@string/morphe_enhanced_ambient_mode_battery_saving_entry_2</item>
+        <item>@string/morphe_enhanced_ambient_mode_battery_saving_entry_3</item>
+    </string-array>
+    <string-array name="morphe_enhanced_ambient_mode_battery_saving_entry_values" translatable="false">
+        <item>OFF</item>
+        <item>BALANCED</item>
+        <item>MAXIMUM</item>
+    </string-array>
+
     <!-- layout.hide.general.hideLayoutComponentsPatch -->
     <string-array name="morphe_hide_expandable_card_entries">
         <item>@string/morphe_hide_expandable_card_entry_1</item>
@@ -614,7 +636,6 @@
         <item>WITH_VOLUME_ONLY</item>
         <item>WITHOUT_VOLUME_ONLY</item>
     </string-array>
-
 
     <!-- interaction.posttranslate.postTranslatePatch -->
     <string-array name="morphe_post_translate_language_entries">
@@ -953,6 +974,8 @@
         <item>@string/morphe_change_start_page_entry_news</item>
         <item>@string/morphe_change_start_page_entry_notifications</item>
         <item>@string/morphe_change_start_page_entry_playlists</item>
+        <item>@string/morphe_change_start_page_entry_premium_member_hub</item>
+        <item>@string/morphe_change_start_page_entry_purchases</item>
         <item>@string/morphe_change_start_page_entry_search</item>
         <item>@string/morphe_change_start_page_entry_shopping</item>
         <item>@string/morphe_shorts_title</item>
@@ -961,6 +984,7 @@
         <item>@string/morphe_change_start_page_entry_virtual_reality</item>
         <item>@string/morphe_watch_later</item>
         <item>@string/morphe_change_start_page_entry_your_clips</item>
+        <item>@string/morphe_change_start_page_entry_your_videos</item>
     </string-array>
     <string-array name="morphe_change_start_page_entry_values">
         <item>DEFAULT</item>
@@ -978,6 +1002,8 @@
         <item>NEWS</item>
         <item>NOTIFICATIONS</item>
         <item>PLAYLISTS</item>
+        <item>PREMIUM_MEMBER_HUB</item>
+        <item>PURCHASES</item>
         <item>SEARCH</item>
         <item>SHOPPING</item>
         <item>SHORTS</item>
@@ -986,6 +1012,7 @@
         <item>VIRTUAL_REALITY</item>
         <item>WATCH_LATER</item>
         <item>YOUR_CLIPS</item>
+        <item>YOUR_VIDEOS</item>
     </string-array>
 
     <!-- layout.searchbar.wideSearchbarPatch -->
@@ -1377,6 +1404,18 @@
         <item>TRANSLATED_AND_ORIGINAL</item>
     </string-array>
 
+    <!-- layout.niconicocomments.niconicoCommentsPatch -->
+    <string-array name="morphe_niconico_comments_filter_entries">
+        <item>@string/morphe_niconico_comments_filter_all</item>
+        <item>@string/morphe_niconico_comments_filter_text_only</item>
+        <item>@string/morphe_niconico_comments_filter_emoji_only</item>
+    </string-array>
+    <string-array name="morphe_niconico_comments_filter_entry_values">
+        <item>ALL</item>
+        <item>TEXT_ONLY</item>
+        <item>EMOJI_ONLY</item>
+    </string-array>
+
     <!-- interaction.pictureinpicture.changePipActionsPatch -->
     <string-array name="morphe_pip_action_entries">
         <item>@string/morphe_pip_action_entry_default</item>
@@ -1430,6 +1469,14 @@
         <item>ASK</item>
         <item>GHOST</item>
     </string-array>
+    <string-array name="morphe_ghost_play_player_button_action_entries">
+        <item>@string/morphe_ghost_play_player_button_action_entry_toggle</item>
+        <item>@string/morphe_ghost_play_player_button_action_entry_save</item>
+    </string-array>
+    <string-array name="morphe_ghost_play_player_button_action_entry_values" translatable="false">
+        <item>TOGGLE</item>
+        <item>SAVE_TO_HISTORY</item>
+    </string-array>
     <!-- interaction.cast.castingPatch -->
     <string-array name="morphe_cast_ad_free_codecs_entries">
         <item>@string/morphe_cast_ad_free_codecs_entry_h264</item>
@@ -1454,5 +1501,19 @@
         <item>P1080</item>
         <item>P720</item>
         <item>P480</item>
+    </string-array>
+
+    <!-- interaction.discordrpc.discordRpcPatch -->
+    <string-array name="morphe_discord_rpc_activity_name_entries">
+        <item>YouTube</item>
+        <item>YouTube Morphe</item>
+        <item>@string/morphe_discord_rpc_activity_name_entry_author</item>
+        <item>@string/morphe_discord_rpc_activity_name_entry_title</item>
+    </string-array>
+    <string-array name="morphe_discord_rpc_activity_name_entry_values">
+        <item>YOUTUBE</item>
+        <item>YOUTUBE_MORPHE</item>
+        <item>AUTHOR</item>
+        <item>TITLE</item>
     </string-array>
 </resources>

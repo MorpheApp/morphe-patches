@@ -43,7 +43,7 @@ val sharedExtensionPatch = patch {
                     MethodUtil.methodSignaturesMatch(it, onCreate)
                 }.addInstruction(
                     0,
-                    "invoke-static/range { p0 .. p0 }, $SHARED_UTILS_EXTENSION_CLASS->setContext(Landroid/content/Context;)V"
+                    "invoke-static { p0 }, $SHARED_UTILS_EXTENSION_CLASS->setContext(Landroid/content/Context;)V"
                 )
                 break
             }

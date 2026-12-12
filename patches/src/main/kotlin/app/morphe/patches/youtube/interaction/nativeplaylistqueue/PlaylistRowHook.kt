@@ -192,7 +192,7 @@ internal fun installPlaylistRowPlayback(
     val listenerRegister = endpointRead.getInstruction<TwoRegisterInstruction>().registerB
     click.method.addInstruction(
         endpointRead.index + 1,
-        "invoke-static/range {v$listenerRegister .. v$listenerRegister}, " +
+        "invoke-static { v$listenerRegister }, " +
                 "$EXTENSION_CLASS->onRowClicked($ROW_CLICK_INTERFACE)V"
     )
 

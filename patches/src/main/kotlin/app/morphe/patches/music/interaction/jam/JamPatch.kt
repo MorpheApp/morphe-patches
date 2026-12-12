@@ -12,6 +12,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
+import app.morphe.patches.music.misc.playservice.is_9_50_or_greater
 import app.morphe.patches.music.misc.playservice.versionCheckPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
@@ -29,16 +30,9 @@ private const val EXTENSION_BAR_CLASS = "Lapp/morphe/extension/music/patches/jam
 private val jamResources = patch {
     dependsOn(versionCheckPatch)
     execute {
+        // The companion app binds to this service, and binding to the companion needs package
+        // visibility. Root installations keep the original manifest, so the patch does not support them.
         resourceXml("AndroidManifest.xml").use { manifest ->
-            if (
-                manifest.elements("uses-permission").none {
-                    it.attribute("android:name") == "android.permission.ACCESS_WIFI_STATE"
-                }
-            ) {
-                manifest.root.appendChild("uses-permission") {
-                    setAttribute("android:name", "android.permission.ACCESS_WIFI_STATE")
-                }
-            }
             manifest.elements("application").first().appendChild("service") {
                 setAttribute("android:name", "app.morphe.extension.music.patches.jam.JamBridgeService")
                 setAttribute("android:exported", "true")
@@ -87,10 +81,15 @@ val jamQueueSharingPatch = patch(
 
         MusicActivityOnCreateFingerprint.method.addInstructions(
             0,
-            "invoke-static/range {p0 .. p0}, $EXTENSION_CLASS->install(Landroid/app/Activity;)V",
+            "invoke-static { p0 }, $EXTENSION_CLASS->install(Landroid/app/Activity;)V",
         )
 
-        BottomSheetPeekHeightFingerprint.let {
+        val bottomSheetPeekHeightFingerprint = if (is_9_50_or_greater) {
+            BottomSheetPeekHeight950Fingerprint
+        } else {
+            BottomSheetPeekHeightFingerprint
+        }
+        bottomSheetPeekHeightFingerprint.let {
             it.method.apply {
                 val index = it.instructionMatches.last().index
                 val register = getInstruction<OneRegisterInstruction>(index).registerA

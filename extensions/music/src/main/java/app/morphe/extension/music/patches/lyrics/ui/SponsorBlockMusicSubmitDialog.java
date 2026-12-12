@@ -67,8 +67,6 @@ final class SponsorBlockMusicSubmitDialog {
     /** How long the server takes before a new segment is returned by segment requests. */
     private static final long REFRESH_DELAY_MS = 10_000;
 
-    private static final int SLIDE_ANIMATION_MILLIS = 160;
-
     private SponsorBlockMusicSubmitDialog() {
     }
 
@@ -183,7 +181,7 @@ final class SponsorBlockMusicSubmitDialog {
 
         LinearLayout sheet = SheetBottomDialog.createMainLayout(
                 context, LyricsSheetChrome.BACKGROUND_COLOR);
-        SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, sheet, SLIDE_ANIMATION_MILLIS);
+        SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, sheet);
 
         final boolean[] cleaned = {false};
         Runnable cleanup = () -> {

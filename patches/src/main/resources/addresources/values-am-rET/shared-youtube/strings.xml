@@ -17,10 +17,15 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <!-- layout.theme.splashAnimationPatch -->
   <string name="morphe_splash_screen_style_title">የመጀመሪያ ማስጀመሪያ አኒሜሽን</string>
+  <string name="morphe_splash_screen_style_ai_hint">መተግበሪያው ሲከፈት የሚታየው ተንቀሳቃሽ ሎጎ</string>
   <string name="morphe_splash_screen_style_entry_1">ተዘግቷል</string>
   <string name="morphe_splash_screen_style_entry_2">ቀለም</string>
   <string name="morphe_splash_screen_style_entry_3">Morphe ቀለም</string>
@@ -30,6 +35,7 @@ Second \"item\" text"</string>
   <string name="morphe_restart_first_run">ቅንብሩን ለማጠናቀቅ እንደገና ያስነሱ</string>
   <!-- layout.branding.baseCustomBrandingPatch -->
   <string name="morphe_custom_branding_name_title">የመተግበሪያ ስም</string>
+  <string name="morphe_custom_branding_name_ai_hint">በላንቸሩ ላይ ከመተግበሪያው አይኮን በታች የሚታየው ስም</string>
   <!-- layout.theme.baseThemePatch -->
   <string name="morphe_theme_color_dark_title">የጨለማ ጭብጥ ዳራ</string>
   <string name="morphe_theme_color_dark_entry_2">ንጹህ ጥቁር</string>
@@ -55,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">መደበኛ</string>
   <string name="morphe_download_mode_entry_in_app">በመተግበሪያው ውስጥ አውርድ</string>
   <string name="morphe_download_mode_entry_external">የውጭ ማውረጃ</string>
+  <string name="morphe_download_mode_entry_export">ወደ ሰነዶች ላክ</string>
+  <string name="morphe_export_video_download_quality">ጥራት</string>
+  <string name="morphe_export_video_download_format">ቅርጸት</string>
+  <string name="morphe_export_video_download_audio_language">የድምጽ ቋንቋ</string>
+  <string name="morphe_export_video_download_audio_only">ድምጽ ብቻ</string>
+  <string name="morphe_export_video_download_button">አውርድ</string>
   <string name="morphe_external_downloader_name_title">የዳውንሎደር ፓኬጅ ስም</string>
   <string name="morphe_external_downloader_name_summary">የተጫነው የውጪ ዳውንሎደር መተግበሪያ ፓኬጅ ስም</string>
   <string name="morphe_external_downloader_other_item_hint">የጥቅል ስምን ያስገቡ</string>
@@ -95,6 +107,7 @@ Second \"item\" text"</string>
 
 ምልክቱን በሁሉም ቦታዎች ለመቀየር፣ እንደገና ፓች ያድርጉ እና የ'App icon' ፓች አማራጭን ይቀይሩ"</string>
   <string name="morphe_custom_branding_notification_icon_title">የማሳወቂያ ምልክት</string>
+  <string name="morphe_custom_branding_notification_icon_ai_hint">በሁኔታው አሞሌ እና ማሳወቂያዎች ውስጥ የሚታየው ትንሽ አይኮን</string>
   <string name="morphe_custom_branding_notification_icon_entry_1">ከመተግበሪያው ምልክት ጋር አመሳስል</string>
   <string name="morphe_custom_branding_notification_icon_entry_3">Morphe play</string>
   <!-- misc.dns.checkWatchHistoryDomainNameResolutionPatch -->
@@ -106,6 +119,7 @@ Second \"item\" text"</string>
   <string name="morphe_spoof_video_streams_summary">"ተስማሚ የቪዲዮ ስትሪም በመጠየቅ ለአብዛኛዎቹ ተጠቃሚዎች የቪዲዮ ማጫወቻ ችግሮችን ይፈታል።
 
 የ YouTube Premium ተጠቃሚ ከሆኑ ይህ ቅንብር ላይፈለግ ይችላል"</string>
+  <string name="morphe_spoof_video_streams_ai_hint">የማይሰሩን፣ ሁልጊዜ የሚጫኑን ወይም የድግግሞሽ ስህተት ወይም \'ይዘቱ አይገኝም\' የሚሉትን ቪዲዮዎች ያስተካክላል</string>
   <string name="morphe_spoof_video_streams_no_clients_toast">ምንም ዓይነት የደንበኛ ስትሪሞች ማግኘት አልተቻለም</string>
   <!-- 'Default client' must use the same translation as morphe_spoof_video_streams_client_type_title -->
   <string name="morphe_spoof_video_streams_client_failing_dialog_title">መደበኛው ክሊየንት አይሰራም</string>
@@ -172,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' የተለየ መግቢያ ይፈልጋል። ለመቀጠል እዚህ ይጫኑ</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">በአሁኑ ጊዜ ወደ \'Android VR\' ተገብቷል</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">ይህን ባህሪ ለመጠቀም፣ \'Default client\'ን ወደ \'Android VR\' ይቀይሩ</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">ይህን ባህሪ ለመጠቀም \'Default client\'ን ወደ \'Android VR\' ይቀይሩ</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"በ MicroG-RE ቁጥጥር ስር ነው
+
+የድሮውን የምዝገባ ሂደት ለመጠቀም 'Sign in to Google apps'ን ያጥፉ"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">ወደ \'Android VR\' ይግቡ</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"ወደ 'Android VR' መግባት ለአንዳንድ ተጠቃሚዎች የቪዲዮ ማጫወቻ ችግሮችን ሊያስተካክል ይችላል
 
@@ -233,6 +251,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_disable_notification_media_seekbar_title">Seekbarን አግድ</string>
   <string name="morphe_disable_notification_media_seekbar_summary">በመቆለፊያ ስክሪን እና በማሳወቂያ ፓነል ላይ seekbarን እንዳይሳብ ይከላከላል</string>
   <string name="morphe_seek_notification_media_prev_next_title">በቀድሞ እና በሚቀጥሉት ቁልፎች ፈልግ</string>
+  <string name="morphe_seek_notification_media_prev_next_ai_hint">የማሳወቂያ እና የቁልፍ ስክሪን ቁልፎች ትራኮችን ከመቀየር ይልቅ ወደ ፊት እና ወደ ኋላ እንዲዘልጉ ያድርጉ</string>
   <string name="morphe_seek_notification_media_prev_next_summary">ቪዲዮዎችን ከመቀየር ይልቅ ፍለጋ እንዲያደርጉ የሚዲያ ማሳወቂያ፣ የቁልፍ ስክሪን እና የጆሮ ማዳመጫ መቆጣጠሪያዎችን ይቀይራል</string>
   <string name="morphe_seek_notification_media_rewind_length_title">የኋላ ፍለጋ ርዝመት</string>
   <string name="morphe_seek_notification_media_rewind_length_summary">በቀድሞው ቁልፍ ወደ ኋላ የሚመለስባቸው ሰከንዶች</string>
@@ -255,6 +274,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_force_original_audio_summary">በተተረጎመው የድምፅ ስሪት ፋንታ ሁልጊዜ የቪዲዮውን ዋና የድምፅ ትራክ ያጫውታል</string>
   <!-- misc.audio.silence.skipSilencePatch -->
   <string name="morphe_skip_silence_title">ዝምታን ዝለል</string>
+  <string name="morphe_skip_silence_ai_hint">ድምጽ የሌለባቸውን ዝምታዎች ይዝለሉ</string>
   <string name="morphe_skip_silence_summary">በቪዲዮ ኦዲዮ ውስጥ ያሉ ዝምታዎችን በራስ-ሰር ይዘላል</string>
   <string name="morphe_skip_silence_minimum_pause_title">አነስተኛ የዝምታ ርዝመት</string>
   <string name="morphe_skip_silence_minimum_pause_summary">ቢያንስ ይህ ያህል የሚረዝሙ ዝምታዎች ብቻ ይቀነሳሉ። በሚቀጥለው ቪዲዮ ሲጀምር ተፈጻሚ ይሆናል</string>
@@ -274,9 +294,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"ኮዱ እስኪስተካከል ድረስ ቪዲዮዎች ያለ ተፅዕኖው ይታያሉ። ይህንን ስህተት ኮዱን ለጻፈው AI ይስጡት፦
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"ኮዱ በአንድ ፈንክሽን ወይም አስተያየት ውስጥ ያበቃል። ስለዚህ ኮፒ ሲደረግ ወይም ፔስት ሲደረግ ተቆርጦ ሊሆን ይችላል። ፔስት የተደረገ ጽሑፍ በ %d ቁምፊዎች ላይ ሊቆረጥ ይችላል።
+  <string name="morphe_video_effects_custom_cut_off_message">"ኮዱ በአንድ ተግባር ወይም አስተያየት ውስጥ ያበቃል። ስለዚህ ኮፒ ሲደረግ ወይም ፔስት ሲደረግ ተቆርጦ ሊሆን ይችላል። ፔስት የተደረገ ጽሁፍ በ %s ቁምፊዎች ላይ ሊቆረጥ ይችላል።
 
-AIውን አጭር ኮድ እንዲሰጥዎ ይጠይቁት ወይም ኮዱን በክፍሎች ፔስት ያድርጉ።"</string>
+AIውን አጭር ኮድ እንዲሰጥዎት ይጠይቁ፣ ወይም ኮዱን በክፍል በክፍል ፔስት ያድርጉ።"</string>
   <string name="morphe_video_effects_custom_copy_error">የቅጂ ስህተት</string>
   <string name="morphe_video_effects_custom_save_anyway">ያም ሆኖ ያስቀምጡ</string>
   <string name="morphe_video_effects_custom_delete_title">ተፅዕኖውን ይሰርዙ?</string>
@@ -312,6 +332,7 @@ AIውን አጭር ኮድ እንዲሰጥዎ ይጠይቁት ወይም ኮዱን
   <string name="morphe_replace_links_with_shortener_summary">ቪዲዮዎች አጫጭር የ\'youtu.be\' URL ቅርጸትን እንዲጠቀሙ ያስገድዳል</string>
   <!-- video.quality.rememberVideoQualityPatch -->
   <string name="morphe_remember_video_quality_last_selected_title">የቪዲዮ ጥራትን አስታውስ</string>
+  <string name="morphe_remember_video_quality_last_selected_ai_hint">መተግበሪያው ከመቀየሩ ይልቅ እርስዎ የመረጡትን የጥራት ደረጃ ይጠቀሙ</string>
   <string name="morphe_remember_video_quality_last_selected_summary">የመረጡትን የጥራት ደረጃ ለወደፊት ለሁሉም ቪዲዮዎች ይጠቀማል</string>
   <string name="morphe_remember_video_quality_last_selected_toast_title">የጥራት ለውጥ ማሳወቂያዎች</string>
   <string name="morphe_remember_video_quality_last_selected_toast_summary">አዲስ መደበኛ የጥራት ደረጃ ሲቀመጥ ማሳወቂያ ያሳያል</string>
@@ -366,6 +387,7 @@ PotHelperን ለማውረድ እዚህ ይንኩ"</string>
   <string name="morphe_external_potoken_provider_expired_dialog_turn_on">አብራ</string>
   <!-- misc.spoof.appversion.spoofAppVersionPatch -->
   <string name="morphe_spoof_app_version_title">የመተግበሪያውን ስሪት አስመስል</string>
+  <string name="morphe_spoof_app_version_ai_hint">የቀድሞውን የመተግበሪያ ገጽታ እና አቀማመጥ ይመልሱ</string>
   <string name="morphe_spoof_app_version_summary">የቆዩ የUI ባህሪያትን ለመመለስ የድሮ የመተግበሪያ ስሪት እየተጠቀሙ እንደሆነ ሰርቨሩ እንዲያስብ ያታልለዋል</string>
   <string name="morphe_spoof_app_version_user_dialog_message">"የመተግበሪያው ስሪት ወደ አሮጌ ስሪት እንዲመስል ይደረጋል።
 
@@ -452,8 +474,6 @@ PotHelperን ለማውረድ እዚህ ይንኩ"</string>
   <string name="morphe_navigation_screen_title">ግመና</string>
   <string name="morphe_privacy_screen_title">ግላዊነት እና ሊንኮች</string>
   <string name="morphe_morphe_settings_screen_title">ቅንብሮች እና ጥባቂ</string>
-  <string name="morphe_settings_search_bar_title">የፍለጋ አሞል በቅንብሮች ውስጥ ይታይ</string>
-  <string name="morphe_settings_search_bar_summary">የቅንብሮች ስክሪን ከቅንብሮቹ ስም እና ከፍለጋ ቁልፍ ይልቅ የቋንቋ እና ስለ እኛ ቁልፎች ያሉበትን የፍለጋ አሞል ያሳያል</string>
   <string name="morphe_video_quality_category_title">ጥራት</string>
   <string name="morphe_video_audio_category_title">ድምፅ</string>
   <string name="morphe_video_picture_category_title">ምስል</string>
@@ -476,6 +496,7 @@ PotHelperን ለማውረድ እዚህ ይንኩ"</string>
   <string name="morphe_change_start_page_entry_search">ፈልግ</string>
   <string name="morphe_change_start_page_entry_subscriptions">የደንበኝነት ምዝገባዎች</string>
   <string name="morphe_change_start_page_title">የመጀመሪያ ገጽ</string>
+  <string name="morphe_change_start_page_ai_hint">መተግበሪያው የሚጀምርበት ታብ ወይም ገጽ፣ ለምሳሌ እንደ ምዝገባዎች፣ ፍለጋ ወይም ላይብረሪ</string>
   <string name="morphe_action_buttons_screen_title">የድርጊት ቁልፎች</string>
   <string name="morphe_flyout_menu_screen_title">የጎን ሜኑ</string>
   <string name="morphe_miniplayer_screen_title">ትንሽ ማጫወቻ</string>
@@ -488,6 +509,7 @@ PotHelperን ለማውረድ እዚህ ይንኩ"</string>
   <string name="morphe_download_force_4k_title">የ 4K ዳውንሎድ አቅርቦትን አስገድድ</string>
   <string name="morphe_glass_opacity_title">የብርጭቆ ግልጽነት</string>
   <string name="morphe_header_logo_title">የራስጌ አርማ</string>
+  <string name="morphe_header_logo_ai_hint">በመነሻ ስክሪኑ የላይኛው ግራ ጥግ ላይ የሚገኘው አርማ</string>
   <string name="morphe_hide_action_bar_title">የድርጊት አሞሌውን ደብቅ</string>
   <string name="morphe_hide_cast_button_title">የCast ቁልፍን ደብቅ</string>
   <string name="morphe_hide_comments_button_title">የአስተያየቶች ቁልፍን ደብቅ</string>
@@ -534,4 +556,25 @@ PotHelperን ለማውረድ እዚህ ይንኩ"</string>
   <string name="morphe_videos">ቪዲዮዎች</string>
   <string name="morphe_vote_downvote">ወደ ታች ቋጥሮ</string>
   <string name="morphe_vote_upvote">ወደ ላይ ቋጥሮ</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Discord Rich Presenceን አብራ</string>
+  <string name="morphe_discord_rpc_account_title">የDiscord አካውንት</string>
+  <string name="morphe_discord_rpc_account_login_failed">ወደ Discord መግባት አልተቻለም: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">ወደ Discord መግባት አልተቻለም፣ የተጫነ የዌብ ብሮውዘር የለም</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">አያስፈልግም፣ በዚህ መሳሪያ ላይ ያለው የDiscord መተግበሪያ የእርስዎን እንቅስቃሴ ያሳያል። ለማረጋገጫ ለመግባት ይጫኑ</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">እንደ %s ገብተዋል</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">አልገቡም። ለመግባት ይጫኑ</string>
+  <string name="morphe_discord_rpc_account_log_out">ውጣ</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">ወጥተዋል</string>
+  <string name="morphe_discord_rpc_activity_name_title">የእንቅስቃሴ ስም</string>
+  <string name="morphe_discord_rpc_button_label_title">የቁልፍ ምልክት</string>
+  <string name="morphe_discord_rpc_details_template_title">የመጀመሪያው መስመር</string>
+  <string name="morphe_discord_rpc_display_category_title">ማሳያ</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">ሲቆም ደብቅ</string>
+  <string name="morphe_discord_rpc_show_buttons_title">ቁልፍን አሳይ</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">የጊዜ ማህተሞችን አሳይ</string>
+  <string name="morphe_discord_rpc_state_template_title">ሁለተኛው መስመር</string>
+  <string name="morphe_discord_rpc_templates_category_title">ጽሑፍ</string>
 </resources>

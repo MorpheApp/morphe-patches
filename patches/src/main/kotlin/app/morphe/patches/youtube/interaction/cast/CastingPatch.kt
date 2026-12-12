@@ -10,7 +10,6 @@ package app.morphe.patches.youtube.interaction.cast
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.patch.resourceXml
@@ -274,10 +273,6 @@ val castingPatch = patch(
             val descriptionIndex = matches.last().index
             val descriptionRegister = matches.last().getInstruction<FiveRegisterInstruction>().registerD
 
-            // Instructions with higher registers do not compile.
-            if (screenRegister > 15 || descriptionRegister > 15) {
-                throw PatchException("Unexpected registers of the route description")
-            }
             it.method.addInstructions(
                 descriptionIndex,
                 """

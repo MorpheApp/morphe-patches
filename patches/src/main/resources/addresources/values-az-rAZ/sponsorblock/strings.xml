@@ -14,9 +14,14 @@
         <string name="summary_key">"First 'item' text
 Second \"item\" text"</string>
 
+    Optional <setting key>_ai_hint strings are only read by the AI settings search and are never
+    shown in the app. Use them to describe what a setting does, or the problem it fixes, in
+    everyday words that are not already in the title or summary.
+
 -->
 <resources>
   <string name="morphe_sb_enabled_title">SponsorBlock-u aktivləşdir</string>
+  <string name="morphe_sb_enabled_ai_hint">Sponsorları, girişləri, sonluqları və digər seqmentləri avtomatik ötürün</string>
   <string name="morphe_sb_enabled_summary">SponsorBlock YouTube videolarının cansıxıcı hissələrini ötürmək üçün icma mənbəli sistemdir</string>
   <string name="morphe_sb_voting_button_title">Səsvermə düyməsini göstər</string>
   <string name="morphe_sb_voting_button_summary">Bölümlərə müsbət və ya mənfi səs vermək üçün düymə əlavə edir</string>
@@ -150,6 +155,7 @@ Artıq var"</string>
   <string name="morphe_sb_vote_failed_timeout">Bölümə səs vermək olmur (API zaman aşımı)</string>
   <string name="morphe_sb_vote_failed_unknown_error">Bölümə səs vermək olmur (status: %1$s %2$s)</string>
   <string name="morphe_sb_vote_failed_forbidden">Bölümə səs vermək olmur: %s</string>
+  <string name="morphe_sb_vote_title">Seqmentlərə səs verin</string>
   <string name="morphe_sb_vote_category">Kateqoriyanı dəyişdir</string>
   <string name="morphe_sb_vote_no_segments">Səsvermə üçün bölüm yoxdur</string>
   <!-- A segment start and end time, such as "02:10 to 03:40". -->

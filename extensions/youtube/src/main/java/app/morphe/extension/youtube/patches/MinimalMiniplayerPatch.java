@@ -44,6 +44,7 @@ import android.view.ViewOutlineProvider;
 import android.view.ViewTreeObserver;
 import android.view.WindowInsets;
 import android.view.animation.DecelerateInterpolator;
+import android.view.animation.LinearInterpolator;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -64,6 +65,7 @@ import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.ViewAnimations;
+import app.morphe.extension.shared.ui.ViewDirection;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 import app.morphe.extension.shared.ui.glass.GlassCapsuleDrawable;
 import app.morphe.extension.youtube.patches.originaltitles.RestoreOriginalTitlesPatch;
@@ -189,6 +191,11 @@ public final class MinimalMiniplayerPatch {
     private static final long MORPH_MILLIS = 220;
 
     /**
+     * How far the player slides towards the bar before the contents of the bar start to fade in on it.
+     */
+    private static final float SLIDE_CONTENTS_FADE_START = 0.5f;
+
+    /**
      * Reused, because the bounds hooks run for every frame of a drag.
      */
     private static final Rect originalBounds = new Rect();
@@ -258,6 +265,14 @@ public final class MinimalMiniplayerPatch {
     private static boolean slideClipped;
 
     /**
+     * Whether the player slides between the expanded player and the bar. A video that opens slides the
+     * player in as well, from wherever YouTube starts it, such as the thumbnail that was tapped.
+     */
+    private static boolean barSlide;
+    @Nullable
+    private static PlayerType lastPlayerType;
+
+    /**
      * The height of the player while it is expanded, where a drag down starts from.
      */
     private static int expandedPlayerHeight;
@@ -267,7 +282,14 @@ public final class MinimalMiniplayerPatch {
      * Kept once the player is minimized, until the bar takes the contents over.
      */
     private static boolean slideContentShown;
+    /**
+     * How far the player has slid towards the bar.
+     */
     private static float slideContentAlpha;
+    /**
+     * How far the buttons and the texts of the bar are faded in, from halfway of the slide.
+     */
+    private static float slideControlsAlpha;
 
     /**
      * Whether the controls were given the size of the bar for the slide, and the size and padding they had before.
@@ -528,13 +550,52 @@ public final class MinimalMiniplayerPatch {
                 }
             });
 
+            // While the player slides, the watch layout drags it along with a finger put down anywhere on the
+            // page, not only on the bar, until the finger is lifted. The bar container spans the whole page then,
+            // in front of the player, so it takes the touch and does nothing with it, as the bar does.
+            // The bar and its buttons take a touch on them first, see holdTouch(). Decided once per touch,
+            // as the player is minimized while the finger is still down.
+            if (controlsLayout.getParent() instanceof View barContainer) {
+                barContainer.setOnTouchListener(new View.OnTouchListener() {
+                    boolean held;
+
+                    @Override
+                    public boolean onTouch(View view, MotionEvent event) {
+                        if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+                            held = PlayerType.getCurrent() == PlayerType.WATCH_WHILE_SLIDING_MINIMIZED_MAXIMIZED;
+                            if (!held && view.isClickable()) {
+                                // A clickable view takes the touch even when this lets it through. Before 21.39
+                                // YouTube leaves the container over the expanded page, with the size the bar
+                                // gave it, and once the page has shown a panel the container is in front of
+                                // the description, the buttons and the comments. The bar expands through
+                                // performClick(), which does not need it.
+                                view.setClickable(false);
+                            }
+                            if (held) {
+                                keepTouchFromParent(view);
+                            }
+                        }
+
+                        return held;
+                    }
+                });
+            }
+
             listenToWindowLayout(controlsLayout);
 
             if (!listenersInstalled) {
                 listenersInstalled = true;
+                lastPlayerType = PlayerType.getCurrent();
 
                 PlayerType.getOnChange().addObserver((PlayerType type) -> {
                     final boolean minimized = type == PlayerType.WATCH_WHILE_MINIMIZED;
+
+                    // Taken in the order the type changes, before the change is handled on the main thread.
+                    if (type == PlayerType.WATCH_WHILE_SLIDING_MINIMIZED_MAXIMIZED) {
+                        barSlide = lastPlayerType == PlayerType.WATCH_WHILE_MAXIMIZED
+                                || lastPlayerType == PlayerType.WATCH_WHILE_MINIMIZED;
+                    }
+                    lastPlayerType = type;
 
                     Utils.runOnMainThreadNowOrLater(() -> {
                         // The type is also changed from other threads, so a change can arrive here after
@@ -546,6 +607,18 @@ public final class MinimalMiniplayerPatch {
 
                         if (minimized) {
                             refreshContents();
+
+                            // YouTube shows its progress bar under the bar at once, so it fades in
+                            // on its own. The contents follow the drag or the morph instead.
+                            View timeBar = findInWindow("floaty_bar_time_bar_view");
+                            if (timeBar != null) {
+                                timeBar.animate().cancel();
+                                timeBar.setAlpha(0f);
+                                timeBar.animate()
+                                        .alpha(1f)
+                                        .setDuration(MORPH_MILLIS)
+                                        .setInterpolator(new LinearInterpolator());
+                            }
 
                             // Animates whatever shape the player was left in into the bar. A slow
                             // collapse settles the bounds while the player still reports itself as
@@ -587,7 +660,7 @@ public final class MinimalMiniplayerPatch {
                                             updateVideoClip();
                                             setContentAlpha(1f);
                                         } else {
-                                            morphFadeFrom = afterSlide ? slideContentAlpha : 0f;
+                                            morphFadeFrom = afterSlide ? slideControlsAlpha : 0f;
                                             setContentAlpha(morphFadeFrom);
                                             runMorph(true, () -> setContentAlpha(1f));
                                         }
@@ -745,6 +818,14 @@ public final class MinimalMiniplayerPatch {
                 return currentBounds;
             }
 
+            // YouTube lays the miniplayer out again with the bounds the offscreen handler got back,
+            // which are already the bar. Taken as where YouTube rests the player, the margin would be
+            // taken off again while the navigation bar is away, and the bar would stop above the bottom.
+            if (barShapeApplied && PlayerType.getCurrent() == PlayerType.WATCH_WHILE_MINIMIZED
+                    && original.equals(currentBounds)) {
+                return original;
+            }
+
             // Prevents the video from anchoring into one of the display corners by spanning the
             // bounds to full display width, making the transition to miniplayer smoother.
             updateBarSpan();
@@ -785,6 +866,11 @@ public final class MinimalMiniplayerPatch {
                 currentBounds.set(barBounds);
                 if (minimized) {
                     barShapeApplied = true;
+                } else {
+                    // Also asked while the window is measured for a rotation, before the layout
+                    // that holds the player has its new size, which places the bar for the old
+                    // window. It is placed again once the layout has it.
+                    Utils.runOnMainThread(MinimalMiniplayerPatch::reapplyBarBounds);
                 }
                 return barBounds;
             }
@@ -801,11 +887,11 @@ public final class MinimalMiniplayerPatch {
     /**
      * @param atTop Whether the bar rests at the top of the layout instead of the bottom.
      */
+    @SuppressWarnings("deprecation")
     private static void barBoundsFor(Rect resting, boolean atTop) {
         View playerLayout = barPlayerLayout();
 
         // A floating miniplayer keeps a margin to the navigation bar, a docked bar sits against it.
-        // While the navigation bar is away, YouTube's own resting edge is already the right one.
         int dockedBottom = resting.bottom;
 
         View navigationBar = navigationBarRef.get();
@@ -839,11 +925,30 @@ public final class MinimalMiniplayerPatch {
             // Docked against it even when YouTube rests lower. After a recreated activity its
             // resting bounds are still the ones from before the system insets moved everything up.
             dockedBottom = top - origin;
+        } else if (playerLayout != null) {
+            // Without the navigation bar, such as when it is hidden or a rail beside the content,
+            // the bar sits against the bottom of the layout, above the system navigation buttons.
+            // YouTube rests its own miniplayer higher, with a margin of its own.
+            dockedBottom = playerLayout.getHeight();
+
+            WindowInsets insets = playerLayout.getRootWindowInsets();
+            if (insets != null) {
+                final int navigationInset = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+                        ? insets.getInsets(WindowInsets.Type.navigationBars()).bottom
+                        : insets.getStableInsetBottom();
+                playerLayout.getLocationInWindow(windowLocation);
+                dockedBottom = Math.min(dockedBottom, playerLayout.getRootView().getHeight()
+                        - navigationInset - windowLocation[1]);
+            }
         }
 
         // Above a snackbar, the margin it keeps above itself is the one between them.
+        // A keyboard covers the snackbar, so above the keyboard the bar only keeps its own margin.
+        WindowInsets insets = playerLayout == null ? null : playerLayout.getRootWindowInsets();
+        final boolean keyboardShown = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
+                && insets != null && insets.isVisible(WindowInsets.Type.ime());
         final int bottom = Math.min(dockedBottom, windowBottomFor(playerLayout))
-                - Math.max(BAR_MARGIN, bottomUiHeight);
+                - (keyboardShown ? BAR_MARGIN : Math.max(BAR_MARGIN, bottomUiHeight));
 
         updateBarSpan();
         barBounds.set(barSpan.left + BAR_MARGIN, bottom - BAR_HEIGHT,
@@ -1209,6 +1314,8 @@ public final class MinimalMiniplayerPatch {
      * nothing with it, and keep it from the watch layout as well, which would otherwise drag the player
      * along with the finger behind the bar.
      */
+    // Reads as the condition it checks, which the callers negate to bail out.
+    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private static boolean isPlayerMinimized() {
         return PlayerType.getCurrent() == PlayerType.WATCH_WHILE_MINIMIZED;
     }
@@ -1485,7 +1592,7 @@ public final class MinimalMiniplayerPatch {
             }
 
             clipBounds.set(padding, padding, padding + videoWidth, height - padding);
-            if (Utils.isRightToLeftLocale()) {
+            if (ViewDirection.isRightToLeft(watchPlayer)) {
                 clipBounds.offset(width - videoWidth - 2 * padding, 0);
             }
 
@@ -1518,6 +1625,19 @@ public final class MinimalMiniplayerPatch {
      */
     static boolean isGlass() {
         return GLASS;
+    }
+
+    /**
+     * The room the video of type 1 has in the glass bar while the player slides. It grows as far as the player
+     * is dragged towards the bar, as the contents fade in, so the video does not shrink at once when the player
+     * becomes the bar.
+     */
+    private static int slideVideoPadding(int width, int height) {
+        final float fadeStartHeight = width * 9 / 16f;
+        return GLASS_VIDEO_PADDING > 0 && fadeStartHeight > BAR_HEIGHT
+                ? Math.round(GLASS_VIDEO_PADDING * Math.min(1f,
+                        Math.max(0f, (fadeStartHeight - height) / (fadeStartHeight - BAR_HEIGHT))))
+                : 0;
     }
 
     /**
@@ -1877,6 +1997,7 @@ public final class MinimalMiniplayerPatch {
         public void setColorFilter(@Nullable ColorFilter colorFilter) {
         }
 
+        @Deprecated
         @Override
         public int getOpacity() {
             return PixelFormat.TRANSLUCENT;
@@ -1899,7 +2020,8 @@ public final class MinimalMiniplayerPatch {
     private static void updateSlide(View watchPlayer) {
         final int width = watchPlayer.getWidth();
         final int height = watchPlayer.getHeight();
-        final boolean sliding = PlayerType.getCurrent() == PlayerType.WATCH_WHILE_SLIDING_MINIMIZED_MAXIMIZED
+        final boolean sliding = barSlide
+                && PlayerType.getCurrent() == PlayerType.WATCH_WHILE_SLIDING_MINIMIZED_MAXIMIZED
                 && height > 0;
 
         if (getCurrentMiniplayerType() == MINIMAL_BAR_2) {
@@ -1971,15 +2093,9 @@ public final class MinimalMiniplayerPatch {
 
         slideClipped = besideVideo;
         if (besideVideo) {
-            // The room the video has in the glass bar grows as far as the player is dragged towards the bar,
-            // as the contents fade in, so the video does not shrink at once when the player becomes the bar.
-            final float fadeStartHeight = width * 9 / 16f;
-            final int padding = GLASS_VIDEO_PADDING > 0 && fadeStartHeight > BAR_HEIGHT
-                    ? Math.round(GLASS_VIDEO_PADDING * Math.min(1f,
-                            Math.max(0f, (fadeStartHeight - height) / (fadeStartHeight - BAR_HEIGHT))))
-                    : 0;
+            final int padding = slideVideoPadding(width, height);
             final int paddedVideoWidth = videoWidthFor(height - 2 * padding);
-            if (Utils.isRightToLeftLocale()) {
+            if (ViewDirection.isRightToLeft(watchPlayer)) {
                 slideClipBounds.set(width - paddedVideoWidth - padding, padding, width - padding, height - padding);
             } else {
                 slideClipBounds.set(padding, padding, padding + paddedVideoWidth, height - padding);
@@ -2065,11 +2181,25 @@ public final class MinimalMiniplayerPatch {
             controlsHeight = Math.max(BAR_HEIGHT, height);
             fadeStartHeight = expandedPlayerHeight > 0 ? expandedPlayerHeight : width * 9 / 16f;
         } else {
-            // The text begins where the video ends, as in the bar.
+            // The text begins where the video ends, as in the bar. The video is drawn with the room it has
+            // in the bar, so the text ends up where the bar has it once the player becomes the bar.
             final int textStart = GLASS_VIDEO_PADDING + videoWidthFor(BAR_HEIGHT - 2 * GLASS_VIDEO_PADDING);
-            controlsWidth = width - Math.max(0, videoWidthFor(height) - textStart);
+            final int padding = slideVideoPadding(width, height);
+            final int videoEnd = padding + videoWidthFor(height - 2 * padding);
+            controlsWidth = width - Math.max(0, videoEnd - textStart);
             controlsHeight = BAR_HEIGHT;
             fadeStartHeight = width * 9 / 16f;
+        }
+
+        // A drag finds the container already over the whole page. When the bar is tapped YouTube lays it out
+        // over the page only some frames into the slide, and until then the glass and the contents are cut
+        // to the place of the bar, which the player leaves. So the container is laid out over the page here.
+        if (container.getParent() instanceof View parent && parent.getWidth() > 0 && parent.getHeight() > 0
+                && (container.getLeft() != 0 || container.getTop() != 0
+                || container.getWidth() != parent.getWidth() || container.getHeight() != parent.getHeight())) {
+            container.measure(View.MeasureSpec.makeMeasureSpec(parent.getWidth(), View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(parent.getHeight(), View.MeasureSpec.EXACTLY));
+            container.layout(0, 0, parent.getWidth(), parent.getHeight());
         }
 
         if (!controlsResized) {
@@ -2102,7 +2232,7 @@ public final class MinimalMiniplayerPatch {
         final float playerTop = glassPlayerLocation[1] - glassContainerLocation[1];
 
         // The controls end where the player does, and sit in the middle of it.
-        controls.setTranslationX(Utils.isRightToLeftLocale()
+        controls.setTranslationX(ViewDirection.isRightToLeft(controls)
                 ? playerLeft - controls.getLeft()
                 : playerLeft + width - controls.getRight());
         controls.setTranslationY(playerTop + (height - controlsHeight) / 2f - controls.getTop());
@@ -2110,17 +2240,23 @@ public final class MinimalMiniplayerPatch {
         slideContentAlpha = fadeStartHeight > BAR_HEIGHT
                 ? Math.min(1f, Math.max(0f, (fadeStartHeight - height) / (fadeStartHeight - BAR_HEIGHT)))
                 : 1f;
+        slideControlsAlpha = Math.max(0f,
+                (slideContentAlpha - SLIDE_CONTENTS_FADE_START) / (1f - SLIDE_CONTENTS_FADE_START));
         setSlideAlpha(container, controls);
     }
 
     /**
      * Type 1 fades in the contents alone, the glass or the fill beside the video is there from the start.
      * Type 2 fades in the whole bar on the video, with the glass or the scrim of the contents that dims it.
+     * The buttons and the texts fade in from halfway of the slide, with both types.
      */
     private static void setSlideAlpha(View container, ViewGroup controls) {
         final boolean overVideo = getCurrentMiniplayerType() == MINIMAL_BAR_2;
         container.setAlpha(overVideo ? slideContentAlpha : 1f);
-        controls.setAlpha(overVideo ? 1f : slideContentAlpha);
+        // The controls of type 2 are drawn with the alpha of the container as well.
+        controls.setAlpha(overVideo && slideContentAlpha > 0f
+                ? slideControlsAlpha / slideContentAlpha
+                : slideControlsAlpha);
     }
 
     /**
@@ -2369,7 +2505,7 @@ public final class MinimalMiniplayerPatch {
      * Injection point.
      * Records the encoded video size.
      */
-    public static List<VideoFormat.FormatInterface> setVideoAspectRatio(@NonNull String videoId, @NonNull List<VideoFormat.FormatInterface> adaptiveFormats) {
+    public static List<VideoFormat.FormatInterface> setVideoAspectRatio(String videoId, List<VideoFormat.FormatInterface> adaptiveFormats) {
         if (ShortsPlayerState.isOpen()) {
             Logger.printDebug(() -> "Ignoring shorts video aspect ratio, videoId: " + videoId);
             return adaptiveFormats;

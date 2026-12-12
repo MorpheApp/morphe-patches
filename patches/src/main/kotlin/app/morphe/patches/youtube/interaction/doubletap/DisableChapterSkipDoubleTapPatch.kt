@@ -5,6 +5,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_11_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_50_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -50,7 +51,11 @@ val disableDoubleTapActionsPatch = patch(
         )
 
         // Some accounts get the chapter skip turned off by the server config.
-        DoubleTapChapterSkipConfigFingerprint.let {
+        if (is_21_50_or_greater) {
+            DoubleTapChapterSkipConfigFingerprint
+        } else {
+            DoubleTapChapterSkipConfigLegacyFingerprint
+        }.let {
             it.method.apply {
                 val index = it.instructionMatches.first().index
                 val register = it.instructionMatches.first().getInstruction<TwoRegisterInstruction>().registerA
