@@ -9,6 +9,7 @@ package app.morphe.extension.music.patches.lyrics.model;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import app.morphe.extension.music.patches.lyrics.LyricsMatch;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -84,6 +85,7 @@ public record Lyrics(List<LyricsLine> lines, String providerName, boolean synced
     public Lyrics {
         lines = Collections.unmodifiableList(lines);
         romanization = (romanization == null) ? null : Collections.unmodifiableList(romanization);
+providerName = LyricsMatch.formatProviderName(providerName);
         translations = (translations == null) ? null : unmodifiableTranslations(translations);
         romanizations = (romanizations == null) ? null : unmodifiableTranslations(romanizations);
         credits = (credits == null) ? null : Collections.unmodifiableList(credits);
