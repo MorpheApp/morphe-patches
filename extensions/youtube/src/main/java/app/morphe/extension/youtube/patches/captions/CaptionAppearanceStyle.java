@@ -8,8 +8,6 @@
 
 package app.morphe.extension.youtube.patches.captions;
 
-import android.content.ContentResolver;
-import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Typeface;
@@ -21,10 +19,8 @@ import android.text.TextPaint;
 import android.text.style.LineBackgroundSpan;
 import android.text.style.MetricAffectingSpan;
 import android.text.style.ReplacementSpan;
-import android.view.accessibility.CaptioningManager;
 
 import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
 
 import java.util.Arrays;
 import java.util.StringJoiner;
@@ -201,7 +197,13 @@ public final class CaptionAppearanceStyle {
     }
 
     static CaptionAppearanceStyle forCue(Object cue, StableCaptionBlocks.Frame frame) {
-        if (PublisherCaptionPolicy.protects(cue)) return DEFAULT;
+        return forCue(cue, frame, PublisherCaptionPolicy.protects(cue));
+    }
+
+    static CaptionAppearanceStyle forCue(Object cue, StableCaptionBlocks.Frame frame, boolean publisher) {
+        // Authored tracks must bypass every Morphe appearance field, including independent dual styles.
+        if (publisher) return DEFAULT;
+        // The normal profile selection keeps independent native pair styles.
         if (BilingualCaptionAppearance.independent()) {
             if (!isNativePairFrame(frame) && cue instanceof StableCaptionBlocks.Cue nativeCue)
                 frame = nativeCue.patch_getBlockFrame();
@@ -210,8 +212,17 @@ public final class CaptionAppearanceStyle {
         return current();
     }
 
+    /**
+     * The RGB of a fully transparent color is not visible, such as Android's transparent blue
+     * "no window" color, so raising its opacity must show black and not that RGB.
+     */
+    static int visibleRgb(int color) {
+        return (color >>> 24) == 0 ? 0 : color & 0xFFFFFF;
+    }
+
     static int resolveColor(int inherited, int rgb, int alphaStep) {
-        int color = rgb == INHERIT ? inherited & 0xFFFFFF : COLORS[rgb];
+        int color = rgb != INHERIT ? COLORS[rgb]
+                : alphaStep > 0 ? visibleRgb(inherited) : inherited & 0xFFFFFF;
         int alpha = alphaStep == INHERIT ? inherited >>> 24 : (alphaStep * 255 + 5) / 10;
         return color | (alpha << 24);
     }
@@ -227,44 +238,11 @@ public final class CaptionAppearanceStyle {
     int lineColor(int inherited) { return color(inherited, Field.LINE_COLOR, Field.LINE_OPACITY); }
     int windowColor(int inherited) { return color(inherited, Field.WINDOW_COLOR, Field.WINDOW_OPACITY); }
 
-    /** Exposes the existing precedence to the editor without changing the resolved style. */
-    public boolean isOverriddenByAndroid(Context context, Field field) {
-        return switch (field) {
-            case LINE_COLOR, LINE_OPACITY -> hasUserBackgroundPreference(context, true);
-            case WINDOW_COLOR, WINDOW_OPACITY -> hasUserBackgroundPreference(context, false);
-            default -> accessible(context).get(field) != get(field);
-        };
-    }
+    /** An explicit Morphe edge replaces the base edge on ordinary captions. */
+    boolean hasShadowOverride() { return get(Field.SHADOW) != INHERIT; }
 
-    CaptionAppearanceStyle accessible(Context context) {
-        CaptionAppearanceStyle result = this;
-        if (get(Field.FONT) != INHERIT && hasUserFontPreference(context)) {
-            result = result.with(Field.FONT, INHERIT);
-        }
-        if (overridesColor(Field.TEXT_COLOR, Field.TEXT_OPACITY)) {
-            CaptioningManager.CaptionStyle system = declaredCaptionStyle(
-                    context, "accessibility_captioning_foreground_color");
-            if (system != null && system.hasForegroundColor()) {
-                result = result.with(Field.TEXT_COLOR, INHERIT).with(Field.TEXT_OPACITY, INHERIT);
-            }
-        }
-        if (get(Field.SHADOW) != INHERIT && (hasUserEdgePreference(context)
-                || hasUserEdgeColorPreference(context))) {
-            result = result.with(Field.SHADOW, INHERIT);
-        }
-        return result;
-    }
-
-    int overlayLineColor(Context context, int nativeColor) {
-        return overridesColor(Field.LINE_COLOR, Field.LINE_OPACITY)
-                && !hasUserBackgroundPreference(context, true)
-                ? lineColor(nativeColor) : nativeColor;
-    }
-
-    int overlayWindowColor(Context context, int nativeColor) {
-        return overridesColor(Field.WINDOW_COLOR, Field.WINDOW_OPACITY)
-                && !hasUserBackgroundPreference(context, false)
-                ? windowColor(nativeColor) : nativeColor;
+    int foregroundColor(int inherited) {
+        return color(inherited, Field.TEXT_COLOR, Field.TEXT_OPACITY);
     }
 
     /** An imported font that is missing or cannot be loaded keeps the native font. */
@@ -298,7 +276,7 @@ public final class CaptionAppearanceStyle {
     static boolean isOutlinePass() { return Boolean.TRUE.equals(outlinePass.get()); }
 
     int outlineColor(int inherited) {
-        int foreground = color(inherited, Field.TEXT_COLOR, Field.TEXT_OPACITY);
+        int foreground = foregroundColor(inherited);
         return resolveColor(0xFF000000, get(Field.SHADOW_COLOR), INHERIT) & 0xFFFFFF
                 | foreground & 0xFF000000;
     }
@@ -342,42 +320,6 @@ public final class CaptionAppearanceStyle {
         return true;
     }
 
-    static boolean hasDeclaredStylePreference(int preset, boolean customFieldPresent) {
-        return preset >= 0 || (preset == -1 && customFieldPresent);
-    }
-
-    static boolean hasUserBackgroundPreference(Context context, boolean row) {
-        CaptioningManager.CaptionStyle style = declaredCaptionStyle(context, row
-                ? "accessibility_captioning_background_color" : "accessibility_captioning_window_color");
-        return style != null && (row ? style.hasBackgroundColor() : style.hasWindowColor());
-    }
-
-    @Nullable
-    static CaptioningManager.CaptionStyle declaredCaptionStyle(Context context, String field) {
-        ContentResolver settings = context.getContentResolver();
-        // Android uses preset 0 when absent and stores -1 for the custom preset.
-        int preset = android.provider.Settings.Secure.getInt(settings, "accessibility_captioning_preset", Integer.MIN_VALUE);
-        boolean customFieldPresent = preset == -1 && android.provider.Settings.Secure.getString(settings, field) != null;
-        if (!hasDeclaredStylePreference(preset, customFieldPresent)) return null;
-        CaptioningManager manager = context.getSystemService(CaptioningManager.class);
-        return manager == null ? null : manager.getUserStyle();
-    }
-
-    static boolean hasUserFontPreference(Context context) {
-        CaptioningManager.CaptionStyle style = declaredCaptionStyle(context, "accessibility_captioning_typeface");
-        return style != null && style.getTypeface() != null;
-    }
-
-    static boolean hasUserEdgePreference(Context context) {
-        CaptioningManager.CaptionStyle style = declaredCaptionStyle(context, "accessibility_captioning_edge_type");
-        return style != null && style.hasEdgeType();
-    }
-
-    static boolean hasUserEdgeColorPreference(Context context) {
-        CaptioningManager.CaptionStyle style = declaredCaptionStyle(context, "accessibility_captioning_edge_color");
-        return style != null && style.hasEdgeColor();
-    }
-
     final class TextStyle extends MetricAffectingSpan {
         boolean isOutline() { return hasOutline(); }
 
@@ -413,7 +355,7 @@ public final class CaptionAppearanceStyle {
                 paint.clearShadowLayer();
                 paint.setColor(outlineColor(paint.getColor()));
             } else if (paint.getStyle() == Paint.Style.FILL) {
-                paint.setColor(color(paint.getColor(), Field.TEXT_COLOR, Field.TEXT_OPACITY));
+                paint.setColor(foregroundColor(paint.getColor()));
                 if (paint.getAlpha() == 0 || hasNoEdge()) paint.clearShadowLayer();
                 else if (!hasOutline() && get(Field.SHADOW) != INHERIT) {
                     int edge = resolveColor(0xFF000000, get(Field.SHADOW_COLOR), INHERIT);

@@ -26,9 +26,9 @@ import app.morphe.extension.youtube.videoplayer.LegacyPlayerControlButton;
 public final class DownloadsPatch {
 
     /**
-     * Ordinal of the action of the offline playlist endpoint that saves the playlist.
+     * Ordinal of the action of the offline video and playlist endpoints that saves the video or playlist.
      */
-    private static final int OFFLINE_PLAYLIST_ACTION_ADD_ORDINAL = 1;
+    private static final int OFFLINE_ACTION_ADD_ORDINAL = 1;
 
     @SuppressWarnings("SameReturnValue")
     public static boolean isPatchIncluded() {
@@ -52,11 +52,15 @@ public final class DownloadsPatch {
      * Called from the in-app download hook,
      * for both the player action button (below the video)
      * and the 'Download video' flyout option for feed videos.
+     * Only saving is handled, so videos saved in-app can still be removed, paused or resumed
+     * after the download mode is changed.
      * <p>
      * Appears to always be called from the main thread.
+     *
+     * @param action Action of the offline video endpoint.
      */
-    public static boolean inAppDownloadButtonOnClick(String videoId) {
-        return downloadVideo(videoId);
+    public static boolean inAppDownloadButtonOnClick(String videoId, Enum<?> action) {
+        return action.ordinal() == OFFLINE_ACTION_ADD_ORDINAL && downloadVideo(videoId);
     }
 
     /**
@@ -122,7 +126,7 @@ public final class DownloadsPatch {
     public static boolean offlinePlaylistEndpointOnClick(String playlistId, Enum<?> action) {
         try {
             DownloadMode mode = Settings.DOWNLOAD_MODE.get();
-            if (action.ordinal() != OFFLINE_PLAYLIST_ACTION_ADD_ORDINAL) {
+            if (action.ordinal() != OFFLINE_ACTION_ADD_ORDINAL) {
                 return false;
             }
             if (mode == DownloadMode.EXPORT) {

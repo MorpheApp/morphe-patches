@@ -148,7 +148,6 @@ public final class FeedThumbnailScrubPatch {
     private static final Rect activeThumbnailRect = new Rect();
     private static float activeDownY;
     private static int activeCornerRadiusPx;
-    private static boolean activeRtl;
     private static int activeDurationSeconds;
     private static int activeSelectedSeconds;
     private static float activeFraction;
@@ -248,7 +247,6 @@ public final class FeedThumbnailScrubPatch {
         activeDownY = downY;
         activeCornerRadiusPx = resolved.cornerRadiusPx();
         activeDurationSeconds = resolved.durationSeconds();
-        activeRtl = FeedViewCountPatch.isRtl(cardHost);
         rootHost.addOnAttachStateChangeListener(rootDetachListener);
         return true;
     }
@@ -263,6 +261,9 @@ public final class FeedThumbnailScrubPatch {
                 && !FeedVideoCardsPatch.isLiveCard(cardHost);
     }
 
+    /**
+     * Shows the preview once the thumbnail is held, before the finger is dragged sideways.
+     */
     static void startScrubbing(float touchX, float touchY) {
         ComponentHost rootHost = rootHostRef.get();
         String videoId = activeVideoId;
@@ -279,7 +280,8 @@ public final class FeedThumbnailScrubPatch {
         lastRequestedSheetUrl = null;
         displayedBitmap = null;
 
-        ScrubOverlayDrawable overlay = new ScrubOverlayDrawable(rootHost, activeThumbnailRect, activeCornerRadiusPx, activeRtl);
+        ScrubOverlayDrawable overlay = new ScrubOverlayDrawable(rootHost, activeThumbnailRect,
+                activeCornerRadiusPx, Settings.FEED_THUMBNAIL_SCRUB_OPEN_ON_RELEASE.get());
         activeOverlay = overlay;
         rootHost.getOverlay().add(overlay);
         rootHost.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
@@ -309,14 +311,15 @@ public final class FeedThumbnailScrubPatch {
         if (activeScrubbing && rootHost != null) {
             applyTouchPosition(rootHost, activeSessionId.get(), touchX, touchY);
         }
-        final boolean cancelled = !activeScrubbing || activeInCancelZone;
+        final boolean open = Settings.FEED_THUMBNAIL_SCRUB_OPEN_ON_RELEASE.get()
+                && activeScrubbing && !activeInCancelZone;
         String videoId = activeVideoId;
         final int selectedSec = activeSelectedSeconds;
         final int durationSec = activeDurationSeconds;
 
         cleanup();
 
-        if (!cancelled && videoId != null) {
+        if (open && videoId != null) {
             openAtTimestamp(videoId, selectedSec, durationSec);
         }
     }
@@ -376,18 +379,20 @@ public final class FeedThumbnailScrubPatch {
         final int minUpwardTravelPx = dp(rootHost, FeedThumbnailStoryboard.CANCEL_MIN_UPWARD_TRAVEL_DP);
         final int minDownwardTravelPx = dp(rootHost, FeedThumbnailStoryboard.CANCEL_MIN_DOWNWARD_TRAVEL_DP);
         final int hysteresisPx = dp(rootHost, FeedThumbnailStoryboard.CANCEL_HYSTERESIS_DP);
-        final boolean cancelNow = FeedThumbnailStoryboard.isInVerticalCancelZone(
-                touchY,
-                activeDownY,
-                activeThumbnailRect.top,
-                activeThumbnailRect.bottom,
-                cancelAbovePx,
-                cancelBelowPx,
-                minUpwardTravelPx,
-                minDownwardTravelPx,
-                activeInCancelZone,
-                hysteresisPx
-        );
+        // If releasing does not open the video, then there is nothing to cancel.
+        final boolean cancelNow = Settings.FEED_THUMBNAIL_SCRUB_OPEN_ON_RELEASE.get()
+                && FeedThumbnailStoryboard.isInVerticalCancelZone(
+                        touchY,
+                        activeDownY,
+                        activeThumbnailRect.top,
+                        activeThumbnailRect.bottom,
+                        cancelAbovePx,
+                        cancelBelowPx,
+                        minUpwardTravelPx,
+                        minDownwardTravelPx,
+                        activeInCancelZone,
+                        hysteresisPx
+                );
         if (cancelNow != activeInCancelZone) {
             activeInCancelZone = cancelNow;
             rootHost.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
@@ -397,7 +402,7 @@ public final class FeedThumbnailScrubPatch {
             final int trackMarginPx = dp(rootHost, TRACK_HORIZONTAL_MARGIN_DP);
             final float trackLeft = activeThumbnailRect.left + trackMarginPx;
             final float trackRight = activeThumbnailRect.right - trackMarginPx;
-            activeFraction = FeedThumbnailStoryboard.computeScrubFraction(touchX, trackLeft, trackRight, activeRtl);
+            activeFraction = FeedThumbnailStoryboard.computeScrubFraction(touchX, trackLeft, trackRight);
             if (activeDurationSeconds > 0) {
                 activeSelectedSeconds = Math.round(activeFraction * activeDurationSeconds);
             }
@@ -968,7 +973,7 @@ public final class FeedThumbnailScrubPatch {
         private final WeakReference<View> hostRef;
         private final Rect thumbBounds;
         private final int cornerRadiusPx;
-        private final boolean rtl;
+        private final boolean showPlayIcon;
         private final float density;
         private final float trackStrokePx;
         private final float activeChapterTrackStrokePx;
@@ -986,11 +991,11 @@ public final class FeedThumbnailScrubPatch {
         private boolean inCancelZone;
         private boolean loading;
 
-        ScrubOverlayDrawable(View host, Rect thumbnailBounds, int cornerRadiusPx, boolean rtl) {
+        ScrubOverlayDrawable(View host, Rect thumbnailBounds, int cornerRadiusPx, boolean showPlayIcon) {
             this.hostRef = new WeakReference<>(host);
             this.thumbBounds = new Rect(thumbnailBounds);
             this.cornerRadiusPx = cornerRadiusPx;
-            this.rtl = rtl;
+            this.showPlayIcon = showPlayIcon;
             this.density = host.getResources().getDisplayMetrics().density;
             this.trackStrokePx = TRACK_HEIGHT_DP * density;
             this.activeChapterTrackStrokePx = TRACK_ACTIVE_CHAPTER_HEIGHT_DP * density;
@@ -1184,8 +1189,9 @@ public final class FeedThumbnailScrubPatch {
                     ? " / " + FeedThumbnailStoryboard.formatTimestamp(durationSeconds)
                     : "";
 
-            final float iconSize = PILL_ICON_SIZE_DP * density;
-            final float iconGap = PILL_ICON_GAP_DP * density;
+            final boolean showIcon = loading || showPlayIcon;
+            final float iconSize = showIcon ? PILL_ICON_SIZE_DP * density : 0f;
+            final float iconGap = showIcon ? PILL_ICON_GAP_DP * density : 0f;
             final float currentWidth = primaryTextPaint.measureText(currentText);
             final float suffixWidth = totalSuffix.isEmpty() ? 0f : secondaryTextPaint.measureText(totalSuffix);
             final float baseContentWidth = iconSize + iconGap + currentWidth + suffixWidth;
@@ -1227,7 +1233,7 @@ public final class FeedThumbnailScrubPatch {
             if (loading) {
                 spinnerOval.set(iconLeft, centerY - iconSize / 2f, iconLeft + iconSize, centerY + iconSize / 2f);
                 FeedVideoCardsPatch.drawSpinner(canvas, spinnerOval, spinnerPaint);
-            } else {
+            } else if (showPlayIcon) {
                 playIconPath.reset();
                 final float halfH = iconSize * 0.5f;
                 playIconPath.moveTo(iconLeft + iconSize * 0.1f, centerY - halfH);
@@ -1260,20 +1266,16 @@ public final class FeedThumbnailScrubPatch {
             }
             final float trackY = thumbBounds.bottom - TRACK_BOTTOM_MARGIN_DP * density;
             final float span = trackRight - trackLeft;
-            final float thumbX = rtl ? trackRight - fraction * span : trackLeft + fraction * span;
+            final float thumbX = trackLeft + fraction * span;
             progressPaint.setColor(inCancelZone ? CANCELLED_PROGRESS_COLOR : PROGRESS_RED_COLOR);
 
             if (chapters.size() >= 2 && durationSeconds > 0) {
-                drawChapterSegmentedTrack(canvas, trackLeft, trackRight, trackY, span, thumbX);
+                drawChapterSegmentedTrack(canvas, trackLeft, trackY, span, thumbX);
             } else {
                 trackBgPaint.setStrokeWidth(trackStrokePx);
                 progressPaint.setStrokeWidth(trackStrokePx);
                 canvas.drawLine(trackLeft, trackY, trackRight, trackY, trackBgPaint);
-                if (rtl) {
-                    canvas.drawLine(trackRight, trackY, thumbX, trackY, progressPaint);
-                } else {
-                    canvas.drawLine(trackLeft, trackY, thumbX, trackY, progressPaint);
-                }
+                canvas.drawLine(trackLeft, trackY, thumbX, trackY, progressPaint);
             }
 
             final float outerRadius = THUMB_RADIUS_DP * density;
@@ -1287,7 +1289,6 @@ public final class FeedThumbnailScrubPatch {
         private void drawChapterSegmentedTrack(
                 Canvas canvas,
                 float trackLeft,
-                float trackRight,
                 float trackY,
                 float span,
                 float thumbX
@@ -1303,15 +1304,8 @@ public final class FeedThumbnailScrubPatch {
                 final float startFrac = Math.max(0f, Math.min(1f, (float) startSec / durationSeconds));
                 final float endFrac = Math.max(startFrac, Math.min(1f, (float) endSec / durationSeconds));
 
-                float segLeft;
-                float segRight;
-                if (rtl) {
-                    segRight = trackRight - startFrac * span - (i > 0 ? gapInsetPx : 0f);
-                    segLeft = trackRight - endFrac * span + (i + 1 < count ? gapInsetPx : 0f);
-                } else {
-                    segLeft = trackLeft + startFrac * span + (i > 0 ? gapInsetPx : 0f);
-                    segRight = trackLeft + endFrac * span - (i + 1 < count ? gapInsetPx : 0f);
-                }
+                float segLeft = trackLeft + startFrac * span + (i > 0 ? gapInsetPx : 0f);
+                float segRight = trackLeft + endFrac * span - (i + 1 < count ? gapInsetPx : 0f);
                 if (segRight <= segLeft) {
                     final float mid = (segLeft + segRight) * 0.5f;
                     segLeft = mid - 0.5f;
@@ -1325,11 +1319,7 @@ public final class FeedThumbnailScrubPatch {
                 progressPaint.setStrokeWidth(stroke);
 
                 canvas.drawLine(segLeft, trackY, segRight, trackY, trackBgPaint);
-                if (rtl) {
-                    if (thumbX < segRight) {
-                        canvas.drawLine(Math.max(segLeft, thumbX), trackY, segRight, trackY, progressPaint);
-                    }
-                } else if (thumbX > segLeft) {
+                if (thumbX > segLeft) {
                     canvas.drawLine(segLeft, trackY, Math.min(segRight, thumbX), trackY, progressPaint);
                 }
             }

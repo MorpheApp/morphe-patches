@@ -86,6 +86,25 @@ public final class VideoPipPatch {
         boolean patch_isNsfw();
     }
 
+    /**
+     * Video page before Reddit 2026.45.0. Interface added during patching.
+     */
+    public interface LegacyVideoPage {
+        @Nullable
+        Object patch_getPost();
+    }
+
+    /**
+     * Analytics model of the post of a video page, before Reddit 2026.45.0. Interface added during patching.
+     */
+    public interface LegacyPost {
+        /**
+         * @return A {@link Boolean}.
+         */
+        @Nullable
+        Object patch_getNsfw();
+    }
+
     private static final String PLAYER_ACTIVITY_CLASS = "com.reddit.fullbleedplayer.common.FbpActivity";
     private static final String PLAYING_STATE = "Playing";
 
@@ -175,6 +194,16 @@ public final class VideoPipPatch {
     }
 
     /**
+     * Used before Reddit 2026.45.0, where the app passes if the player is active
+     * and does not calculate it from its conditions.
+     *
+     * @return If the app considers the active player to be active.
+     */
+    public static boolean isAppActive() {
+        return appActive;
+    }
+
+    /**
      * Injection point. Called when the user leaves any activity.
      */
     public static void onUserLeaveHint(Activity activity) {
@@ -192,7 +221,7 @@ public final class VideoPipPatch {
                 return;
             }
             ChromeState chrome = page.patch_getChromeState() instanceof ChromeState state ? state : null;
-            if (Settings.VIDEO_PIP_SKIP_NSFW.get() && chrome != null && chrome.patch_isNsfw()) {
+            if (Settings.VIDEO_PIP_SKIP_NSFW.get() && isNsfw(page, chrome)) {
                 return;
             }
 
@@ -211,6 +240,16 @@ public final class VideoPipPatch {
         } catch (Exception ex) {
             Logger.printException(() -> "onUserLeaveHint failure", ex);
         }
+    }
+
+    private static boolean isNsfw(VideoPage page, @Nullable ChromeState chrome) {
+        if (chrome != null && chrome.patch_isNsfw()) {
+            return true;
+        }
+        // The chrome state has no NSFW flag before Reddit 2026.45.0.
+        return page instanceof LegacyVideoPage legacyPage
+                && legacyPage.patch_getPost() instanceof LegacyPost post
+                && Boolean.TRUE.equals(post.patch_getNsfw());
     }
 
     private static boolean enterPip(Activity activity, VideoPage page) {

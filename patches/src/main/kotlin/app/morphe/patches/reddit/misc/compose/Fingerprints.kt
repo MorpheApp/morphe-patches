@@ -170,7 +170,7 @@ internal object LimitInsetsGetTopFingerprint : Fingerprint(
 )
 
 /**
- * RowScope.weight / ColumnScope.weight, 2026.45.0+
+ * RowScope.weight / ColumnScope.weight, 2026.40.0+
  */
 internal object WeightElementFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
@@ -198,7 +198,7 @@ private object RoundedCornerShapeToStringFingerprint : Fingerprint(
 )
 
 /**
- * RoundedCornerShape(size: Dp), 2026.45.0+
+ * RoundedCornerShape(size: Dp), 2026.40.0+
  */
 internal object RoundedCornerShapeFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC, AccessFlags.FINAL),
@@ -246,7 +246,7 @@ internal object NewWeightModifierFingerprint : Fingerprint(
 )
 
 /**
- * Modifier.graphicsLayer, 2026.45.0+
+ * Modifier.graphicsLayer, 2026.40.0+
  */
 internal object GraphicsLayerFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),

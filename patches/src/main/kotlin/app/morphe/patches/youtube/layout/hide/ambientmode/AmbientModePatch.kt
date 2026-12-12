@@ -35,9 +35,12 @@ import app.morphe.patches.youtube.layout.sponsorblock.ControlsOverlayFingerprint
 import app.morphe.patches.youtube.layout.theme.MainActivityOnCreateFingerprint
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.navigation.EXTENSION_BROWSE_PAGE_INTERFACE
+import app.morphe.patches.youtube.misc.navigation.EXTENSION_SEARCH_RESULTS_PAGE_INTERFACE
 import app.morphe.patches.youtube.misc.navigation.addBrowsePageHook
 import app.morphe.patches.youtube.misc.navigation.addBrowseViewHook
-import app.morphe.patches.youtube.misc.navigation.addSearchResultsHook
+import app.morphe.patches.youtube.misc.navigation.addSearchResultsPageHook
+import app.morphe.patches.youtube.misc.navigation.addSearchResultsViewHook
+import app.morphe.patches.youtube.misc.navigation.addSearchViewHook
 import app.morphe.patches.youtube.misc.navigation.browseIdHookPatch
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_02_or_greater
@@ -240,7 +243,7 @@ val ambientModePatch = patch(
         )
 
         //
-        // Interface ambient colors (home feeds and channel pages).
+        // Interface ambient colors (home feeds, channel pages and the search pages).
         //
         addBrowsePageHook(
             "$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->setBrowsePage(${EXTENSION_BROWSE_PAGE_INTERFACE}Ljava/lang/String;)V"
@@ -248,7 +251,27 @@ val ambientModePatch = patch(
         addBrowseViewHook(
             "$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->onBrowseViewCreated(${EXTENSION_BROWSE_PAGE_INTERFACE}Landroid/view/View;)V"
         )
-        addSearchResultsHook("$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->clearBrowseId()V")
+        addSearchResultsPageHook(
+            "$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->setSearchResultsPage(${EXTENSION_SEARCH_RESULTS_PAGE_INTERFACE})V"
+        )
+        addSearchResultsViewHook(
+            "$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->onSearchResultsViewCreated(${EXTENSION_SEARCH_RESULTS_PAGE_INTERFACE}Landroid/view/View;)V"
+        )
+        addSearchViewHook(
+            "$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->onSearchViewCreated(Ljava/lang/Object;Landroid/view/View;)V"
+        )
+        BackgroundPromoBindFingerprint.let {
+            it.method.apply {
+                val index = it.instructionMatches.last().index
+                val register = getInstruction<FiveRegisterInstruction>(index).registerC
+
+                addInstruction(
+                    index + 1,
+                    "invoke-static { v$register }, $EXTENSION_PAGE_AMBIENT_COLORS_CLASS->" +
+                            "setPromoBackground(Landroid/view/View;)V"
+                )
+            }
+        }
 
         //
         // Bypass ambient mode restrictions.

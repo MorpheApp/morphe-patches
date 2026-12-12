@@ -15,7 +15,6 @@ import app.morphe.patches.reddit.layout.glassnav.BottomNavBarFingerprint
 import app.morphe.patches.reddit.misc.extension.sharedExtensionPatch
 import app.morphe.patches.reddit.misc.version.is_2026_24_0_or_greater
 import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
-import app.morphe.patches.reddit.misc.version.is_2026_45_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 
 private const val CONTENT_DRAW_SCOPE_INTERFACE =
@@ -91,7 +90,8 @@ internal val composePatch = patch {
             """
         )
 
-        if (is_2026_45_0_or_greater) {
+        // Used by 2026.40.0+ code only. 2026.24.0 has no matching mutableStateOf.
+        if (is_2026_40_0_or_greater) {
             // Each RowScope and ColumnScope implementation creates the same weight element.
             val weightInit = WeightElementFingerprint.matchAll().first().instructionMatches[1].methodReference
 
@@ -137,10 +137,7 @@ internal val composePatch = patch {
                     return-object v0
                 """
             )
-        }
 
-        // Used by 2026.40.0+ code only. 2026.24.0 has no matching mutableStateOf.
-        if (is_2026_40_0_or_greater) {
             NewMutableStateFingerprint.method.addInstructions(
                 0,
                 """

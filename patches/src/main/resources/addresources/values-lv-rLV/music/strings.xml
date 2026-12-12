@@ -244,6 +244,9 @@ Pāreju apturēšana mūzikas video skatīšanai var izraisīt melnu ekrānu da�
   <string name="morphe_music_remember_repeat_state_title">Atcerēties atkārtošanas stāvokli</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Atcerēties nejaušas atskaņošanas stāvokli</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Miksujiet tikai nenospēlētās albuma dziesmas</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Iespēlējot miksujumu albuma laikā, tiek saglabātas dziesmas, kas jau tika atskaņotas pirms pašreizējās, un tiek izmiksujotas tikai pārējās</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Pauzēt, ja skaņa ir izslēgta</string>
   <string name="morphe_music_pause_when_muted_summary">Pauzē atskaņošanu, ja sistēmas skaļums ir izslēgts, un atsāk to, kad skaļums tiek palielināts</string>
@@ -917,6 +920,9 @@ Obligātie sīkfaili: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_search_empty">Ievadiet dziesmas nosaukumu un mākslinieku</string>
   <string name="morphe_music_lyrics_search_google">Meklēt ar Google</string>
   <string name="morphe_music_lyrics_search_no_providers">Neviens no iespējotajiem pakalpojumu sniedzējiem nevar meklēt citas dziesmas</string>
+  <string name="morphe_music_lyrics_import_ttml">Importēt TTML failu</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Dziesmu vārdi importēti no faila</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Failā nav TTML dziesmu vārdiem</string>
   <string name="morphe_music_lyrics_saved">Saglabāts</string>
   <string name="morphe_music_lyrics_written_by">Rakstījis: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Izcelt sinhronizētos vārdus vai zilbes</string>

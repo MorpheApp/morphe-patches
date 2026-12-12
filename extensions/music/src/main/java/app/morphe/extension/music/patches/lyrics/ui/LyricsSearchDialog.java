@@ -30,6 +30,7 @@ import app.morphe.extension.music.patches.lyrics.derive.SectionDetector;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
 import app.morphe.extension.music.patches.lyrics.requests.LyricsRequests;
+import app.morphe.extension.music.patches.lyrics.storage.ImportedLyricsStore;
 import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
@@ -42,8 +43,9 @@ import app.morphe.extension.shared.ui.SheetBottomDialog.SlideDialog;
 
 /**
  * The dialog opened by long-pressing the refresh button. It edits the search terms and can
- * either hand them to the enabled providers or open them as a Google web search, so it lives on
- * its own rather than as another block inside the panel view.
+ * either hand them to the enabled providers or open them as a Google web search, or import a
+ * TTML file for the playing song, so it lives on its own rather than as another block inside the
+ * panel view.
  */
 final class LyricsSearchDialog {
 
@@ -85,16 +87,11 @@ final class LyricsSearchDialog {
     @SuppressWarnings("deprecation")
     static void show(Context context, LyricsManager manager, Callbacks callbacks) {
         TrackInfo track = manager.getCurrentTrack();
-        if (track == null) {
+        if (track == null || context == null) {
             return;
         }
-        if (!manager.hasSearchProviders()) {
-            callbacks.toastError(str("morphe_music_lyrics_search_no_providers"));
-            return;
-        }
-        if (context == null) {
-            return;
-        }
+        // Opens without searchable providers too, so a TTML file can still be imported.
+        final boolean canSearch = manager.hasSearchProviders();
 
         AutoCompleteTextView titleInput = LyricsSearchUI.createSearchInput(context,
                 str("morphe_music_lyrics_search_title_hint"));
@@ -157,6 +154,22 @@ final class LyricsSearchDialog {
         });
 
         final SlideDialog[] dialogRef = new SlideDialog[1];
+
+        // Imported lyrics are kept by video id and shown before any provider on later loads.
+        final String importVideoId = VideoInformation.getVideoId();
+        if (!importVideoId.isEmpty()) {
+            TextView importButton = new TextView(context);
+            callbacks.styleButton(importButton);
+            LinearLayout.LayoutParams importParams = new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT);
+            importParams.topMargin = Dim.dp16;
+            content.addView(importButton, importParams);
+
+            importButton.setText(str("morphe_music_lyrics_import_ttml"));
+            importButton.setOnClickListener(view -> TTMLFilePicker.pick(
+                    uri -> importTtml(manager, importVideoId, uri, dialogRef)));
+        }
 
         // Sits with the terms rather than in the button row, which this dialog leaves empty: it
         // reuses the same two fields rather than searching on its own. Read at open time, so the
@@ -266,6 +279,10 @@ final class LyricsSearchDialog {
                 ResourceUtils.getSystemStringByLocale("ok",
                         BaseSettings.MORPHE_LANGUAGE.get().getLocale()),
                 () -> {
+                    if (!canSearch) {
+                        callbacks.toastError(str("morphe_music_lyrics_search_no_providers"));
+                        return;
+                    }
                     String title = titleInput.getText().toString().trim();
                     String artist = artistInput.getText().toString().trim();
                     if (title.isEmpty() || artist.isEmpty()) {
@@ -316,6 +333,32 @@ final class LyricsSearchDialog {
                 }
                 if (!artists.isEmpty()) {
                     LyricsSearchUI.setSuggestionAdapter(context, artistInput, artists);
+                }
+            });
+        });
+    }
+
+    /**
+     * Parses and saves the picked file off the main thread. The file is kept for the song the
+     * dialog was opened on, and only shown if that song is still the one playing.
+     */
+    private static void importTtml(LyricsManager manager, String videoId, @Nullable Uri uri,
+                                   SlideDialog[] dialogRef) {
+        if (uri == null) {
+            return;
+        }
+        Utils.runOnBackgroundThread(() -> {
+            Lyrics imported = ImportedLyricsStore.importFile(videoId, uri);
+            Utils.runOnMainThread(() -> {
+                if (imported == null) {
+                    Utils.showToastShort(str("morphe_music_lyrics_import_ttml_invalid"));
+                    return;
+                }
+                manager.publishImported(videoId, imported);
+                Utils.showToastShort(str("morphe_music_lyrics_import_ttml_success"));
+                SlideDialog dialog = dialogRef[0];
+                if (dialog != null) {
+                    dialog.dismissImmediately();
                 }
             });
         });

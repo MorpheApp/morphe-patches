@@ -103,6 +103,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Przyciski o wysokim kontraście</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Wyświetla niezaznaczone przyciski paska nawigacji oraz górne zakładki na czarno w trybie jasnym i na biało w trybie ciemnym, zamiast na szaro</string>
+  <!-- layout.bottombar.navigationLabelSizePatch -->
+  <string name="morphe_navigation_label_size_title">Rozmiar etykiet</string>
+  <string name="morphe_navigation_label_size_summary">Rozmiar tekstu nazw przycisków na pasku nawigacji. Nazwy, które się nie mieszczą, kończą się znakiem \"…\"</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
   <string name="morphe_collapse_all_comments_title">Przycisk zwijania wszystkich komentarzy</string>
   <string name="morphe_collapse_all_comments_summary">Wyświetla przycisk obok liczby komentarzy posta, który zwija lub rozwija wszystkie komentarze</string>
@@ -276,7 +279,7 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_invalid">Nieprawidłowe wyrażenie regularne: %s</string>
   <!-- layout.subredditfilter.subredditFiltersPatch -->
   <string name="morphe_subreddit_filters_title">Filtry subredditów</string>
-  <string name="morphe_subreddit_filters_summary">Ukryj posty z kanału z subredditów, których nazwa pasuje do wyrażenia regularnego. Dopasowanie ignoruje wielkość liter. Posty nie są ukrywane wewnątrz samego subreddita</string>
+  <string name="morphe_subreddit_filters_summary">Ukrywaj posty w kanale z subredditów, których nazwa pasuje do wyrażenia regularnego. Wielkość liter nie ma znaczenia. Posty nie są ukrywane wewnątrz samego subreddita</string>
   <string name="morphe_subreddit_filters_hint">Wyrażenie regularne</string>
   <string name="morphe_subreddit_filters_empty">Brak filtrów subredditów</string>
   <string name="morphe_subreddit_filters_invalid">Nieprawidłowe wyrażenie regularne: %s</string>

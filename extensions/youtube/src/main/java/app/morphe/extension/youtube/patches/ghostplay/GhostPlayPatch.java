@@ -23,6 +23,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -33,6 +34,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.zip.GZIPInputStream;
+import java.util.zip.GZIPOutputStream;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
@@ -44,27 +46,47 @@ import app.morphe.extension.shared.patches.MediaHttpRequest;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AddToPlaylistButtonViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AddToPlaylistEndpoint;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ButtonViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.CompactChannelBarModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.CompactChannelBarViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ComponentType;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.DislikeButtonViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.Element;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ElementModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.InnertubeCommand;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.InnertubeCommandHolder;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LikeButtonViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LikeEndpoint;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LikeStatusEntityKey;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LikeTarget;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.LockupViewModelHolder;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.QuickActionButton;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.QuickActionsModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ReelActionBarViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ReelChannelBarViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ReelMetapanelItem;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ReelMetapanelViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ReelPlayerOverlayViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.SignInEndpoint;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.SubscribeButtonContent;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.SubscribeButtonViewModel;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.SubscribeButtonViewModelHolder;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ToggleButtonViewModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarData;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarItem;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarItemContent;
+import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarLikeDislike;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarModel;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarOverflow;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.VideoActionBarViewModel;
+import app.morphe.extension.youtube.innertube.NextRequestOuterClass.ContinuationToken;
+import app.morphe.extension.youtube.innertube.NextRequestOuterClass.NextRequest;
+import app.morphe.extension.youtube.patches.DiscordRpcPatch;
 import app.morphe.extension.youtube.patches.LoadVideoPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
 import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
+import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.patches.utils.requests.MarkWatchedRequest;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.NavigationBar;
@@ -98,10 +120,20 @@ public final class GhostPlayPatch {
     private static final String HEADER_PAGE_ID = "x-goog-pageid";
     private static final String HEADER_COOKIE = "cookie";
     private static final String HEADER_VISITOR_ID = "x-goog-visitor-id";
+    private static final String HEADER_CONTENT_LENGTH = "content-length";
 
-    // Protobuf wire constants for reading videoId from InnerTube request bodies.
+    // Continuation token type of the comments section.
+    private static final int COMMENTS_CONTINUATION_TYPE = 6;
+
+    // Protobuf fields and wire constants of InnerTube request bodies.
+    private static final int CONTEXT_FIELD = 1;
+    private static final int CONTEXT_CLIENT_FIELD = 1;
+    private static final int CLIENT_AUTH_REQUIRED_FLAG_FIELD = 107;
+    private static final int CONTEXT_USER_FIELD = 3;
+    private static final int USER_ON_BEHALF_OF_USER_FIELD = 3;
     private static final int VIDEO_ID_FIELD = 2;
     private static final int PLAYER_REQUEST_FIELD = 2;
+    private static final int WATCH_NEXT_REQUEST_FIELD = 3;
     private static final int WIRE_TYPE_VARINT = 0;
     private static final int WIRE_TYPE_64BIT = 1;
     private static final int WIRE_TYPE_LENGTH_DELIMITED = 2;
@@ -146,14 +178,34 @@ public final class GhostPlayPatch {
     private static final String VIDEO_ACTION_BAR_TEMPLATE = "video_action_bar.e";
 
     /**
+     * Template of the channel bar of the watch page (contains the Subscribe button).
+     */
+    private static final String COMPACT_CHANNEL_BAR_TEMPLATE = "compact_channel_bar.e";
+
+    /**
+     * Template of the fullscreen quick actions bar (contains Save, Like, Dislike).
+     */
+    private static final String QUICK_ACTIONS_TEMPLATE = "quick_actions.e";
+
+    /**
      * Template of the buttons and texts over a Short of the Shorts player.
      */
     private static final String REEL_PLAYER_OVERLAY_TEMPLATE = "reel_player_overlay.e";
 
     /**
+     * Standalone Shorts templates used on older YouTube versions instead of {@link #REEL_PLAYER_OVERLAY_TEMPLATE}.
+     */
+    private static final String REEL_ACTION_BAR_TEMPLATE = "reel_action_bar.e";
+    private static final String REEL_METAPANEL_TEMPLATE = "reel_metapanel.e";
+
+    /**
      * Start of the visibility key of the Shorts player overlay, which ends with the video ID of the Short.
      */
     private static final String REEL_VIDEO_ID_KEY_PREFIX = "reel_content_visibility_trigger_condition:";
+
+    private static final int LIKE_STATUS_LIKE = 0;
+    private static final int LIKE_STATUS_DISLIKE = 1;
+    private static final int LIKE_STATUS_INDIFFERENT = 2;
 
     private static volatile boolean runtimeInitialized = false;
     private static volatile long timedGhostUntilMs = 0L;
@@ -288,6 +340,7 @@ public final class GhostPlayPatch {
                 scheduleLocalHistoryRecording(currentId);
             }
         }
+        DiscordRpcPatch.onGhostModeChanged();
         refreshAllUi();
     }
 
@@ -336,6 +389,7 @@ public final class GhostPlayPatch {
             pendingGhostVideoId = null;
             pendingGhostUntilMs = 0L;
             unmarkCurrentVideo();
+            DiscordRpcPatch.onGhostModeChanged();
             refreshAllUi();
             Utils.showSnackbarShort(str("morphe_ghost_play_video_off_toast"));
         } else {
@@ -365,6 +419,7 @@ public final class GhostPlayPatch {
                 scheduleLocalHistoryRecording(currentId);
             }
         }
+        DiscordRpcPatch.onGhostModeChanged();
         refreshAllUi();
     }
 
@@ -636,7 +691,20 @@ public final class GhostPlayPatch {
                 }
                 filtered.add(h);
             }
-            return modified ? request.patch_withBodyAndHeaders(request.patch_getBody(), filtered) : request;
+            if (!modified) {
+                return request;
+            }
+            byte[] body = request.patch_getBody();
+            if (body != null) {
+                byte[] anonymizedBody = removeAccountFromBody(url, body);
+                if (anonymizedBody != body) {
+                    // The length of the new body is different.
+                    filtered.removeIf(h -> h instanceof MediaHttpHeader mh
+                            && HEADER_CONTENT_LENGTH.equalsIgnoreCase(mh.patch_getName()));
+                    body = anonymizedBody;
+                }
+            }
+            return request.patch_withBodyAndHeaders(body, filtered);
         } catch (Exception ex) {
             Logger.printException(() -> "GhostPlayPatch.onMediaRequest failure", ex);
             return request;
@@ -692,6 +760,29 @@ public final class GhostPlayPatch {
         } catch (Exception ex) {
             Logger.printException(() -> "overrideRequestHeaders failure", ex);
             return headers;
+        }
+    }
+
+    /**
+     * Injection point (BuildRequestPatch hookBuildRequest with hookBody=true, first=true).
+     * <p>
+     * Runs after {@link #overrideRequestHeaders}. A request sent without the account must not have
+     * the account in its body either, otherwise watch pages and Shorts fail to load.
+     */
+    @Nullable
+    public static byte[] overrideRequestBody(
+            @Nullable String url,
+            @Nullable Map<String, String> headers,
+            @Nullable byte[] body
+    ) {
+        if (!(headers instanceof AnonymizedHeaders) || url == null || body == null) {
+            return body;
+        }
+        try {
+            return removeAccountFromBody(url, body);
+        } catch (Exception ex) {
+            Logger.printException(() -> "overrideRequestBody failure", ex);
+            return body;
         }
     }
 
@@ -760,6 +851,12 @@ public final class GhostPlayPatch {
             return headers;
         }
 
+        // Comments loaded without the account cannot be written, replied to, or liked.
+        if (isNext && isCommentsRequest(body)) {
+            Logger.printDebug(() -> "Comments with the account in Ghost mode");
+            return headers;
+        }
+
         String videoId = extractQueryParam(url, "id");
         if ((videoId == null || videoId.isEmpty()) && body != null && body.length > 0) {
             videoId = readVideoIdFromBody(body, isReelWatch || isGetWatch);
@@ -802,79 +899,147 @@ public final class GhostPlayPatch {
     /**
      * Injection point.
      * <p>
-     * The watch page and the Short of the Shorts player loaded without the account have a Save button
-     * that signs in, which opens the account switcher because an account is signed in. The button opens
-     * the Save to playlist panel of the app instead, which saves the video with the account.
+     * The watch page and the Short of the Shorts player loaded without the account have buttons that
+     * sign in, which opens the account switcher because an account is signed in. The Save, Like,
+     * Dislike and Subscribe buttons get the command that does their action with the account instead.
      */
     public static byte[] restoreSaveButton(byte[] bytes) {
-        if (anonymousWatchPageVideoIds.isEmpty() && anonymousShortsWithoutVideoId.get() == 0) {
+        if (!hasAnonymousResponses()) {
             return bytes;
         }
-        String elementText = FeedVideoCardsPatch.getElementText(bytes);
-        if (!elementText.contains(VIDEO_ACTION_BAR_TEMPLATE) && !elementText.contains(REEL_PLAYER_OVERLAY_TEMPLATE)) {
-            return bytes;
-        }
+        return restoreActionButtons(bytes, FeedVideoCardsPatch.getElementText(bytes));
+    }
 
+    static byte[] restoreActionButtons(byte[] bytes, String elementText) {
         try {
+            if (!hasAnonymousResponses() || !hasActionButtonTemplate(elementText)) {
+                return bytes;
+            }
+
             Element element = Element.parseFrom(bytes);
             ComponentType componentType = element.getType().getComponentType();
-            ElementModel model = componentType.getModel();
-            ElementModel newModel;
-            if (model.hasVideoActionBarModel()) {
-                // Action bar that is not collapsed, such as on tablets.
-                VideoActionBarModel actionBarModel = model.getVideoActionBarModel();
-                VideoActionBarData data = actionBarModel.getVideoActionBarData();
-                List<VideoActionBarItem> actions = withSaveCommands(data.getActionsList());
-                if (actions == null) {
-                    return bytes;
-                }
-                newModel = model.toBuilder()
-                        .setVideoActionBarModel(actionBarModel.toBuilder()
-                                .setVideoActionBarData(data.toBuilder().clearActions().addAllActions(actions)))
-                        .build();
-            } else {
-                LockupModel lockupModel = model.getLockupModel();
-                LockupViewModelHolder viewModel = lockupModel.getViewModel();
-                LockupViewModelHolder.Builder newViewModel;
-                if (viewModel.hasReelPlayerOverlayViewModel()) {
-                    ReelPlayerOverlayViewModel overlay = withShortsSaveCommand(viewModel.getReelPlayerOverlayViewModel());
-                    if (overlay == null) {
-                        return bytes;
-                    }
-                    newViewModel = viewModel.toBuilder().setReelPlayerOverlayViewModel(overlay);
-                } else {
-                    VideoActionBarViewModel actionBar = viewModel.getVideoActionBarViewModel();
-                    List<VideoActionBarItem> actions = withSaveCommands(actionBar.getActionsList());
-                    if (actions == null) {
-                        return bytes;
-                    }
-                    newViewModel = viewModel.toBuilder()
-                            .setVideoActionBarViewModel(actionBar.toBuilder().clearActions().addAllActions(actions));
-                }
-                newModel = model.toBuilder()
-                        .setLockupModel(lockupModel.toBuilder().setViewModel(newViewModel))
-                        .build();
+            ElementModel newModel = withActionCommands(componentType.getModel());
+            if (newModel == null) {
+                return bytes;
             }
 
             return element.toBuilder()
                     .setType(element.getType().toBuilder()
                             .setComponentType(componentType.toBuilder().setModel(newModel)))
                     .build().toByteArray();
-        } catch (InvalidProtocolBufferException ex) {
+        } catch (Exception ex) {
             Logger.printException(() -> "restoreSaveButton failure", ex);
             return bytes;
         }
     }
 
+    private static boolean hasAnonymousResponses() {
+        return !anonymousWatchPageVideoIds.isEmpty() || anonymousShortsWithoutVideoId.get() > 0;
+    }
+
+    private static boolean hasActionButtonTemplate(String elementText) {
+        // Also matches compactify_video_action_bar.e.
+        return elementText.contains(VIDEO_ACTION_BAR_TEMPLATE)
+                || elementText.contains(COMPACT_CHANNEL_BAR_TEMPLATE)
+                || elementText.contains(QUICK_ACTIONS_TEMPLATE)
+                || elementText.contains(REEL_PLAYER_OVERLAY_TEMPLATE)
+                || elementText.contains(REEL_ACTION_BAR_TEMPLATE)
+                || elementText.contains(REEL_METAPANEL_TEMPLATE);
+    }
+
     /**
-     * @return The actions with the Save buttons that sign in changed, or null if no button changed.
+     * @return The model with the buttons that sign in changed, or null if no button changed.
      */
     @Nullable
-    private static List<VideoActionBarItem> withSaveCommands(List<VideoActionBarItem> actions) {
+    private static ElementModel withActionCommands(ElementModel model) throws InvalidProtocolBufferException {
+        if (model.hasVideoActionBarModel()) {
+            // Action bar that is not collapsed, such as on tablets.
+            VideoActionBarModel actionBarModel = model.getVideoActionBarModel();
+            VideoActionBarData data = actionBarModel.getVideoActionBarData();
+            List<VideoActionBarItem> actions = withActionCommands(data.getActionsList());
+            return actions == null ? null : model.toBuilder()
+                    .setVideoActionBarModel(actionBarModel.toBuilder()
+                            .setVideoActionBarData(data.toBuilder().clearActions().addAllActions(actions)))
+                    .build();
+        }
+
+        if (model.hasCompactChannelBarModel()) {
+            CompactChannelBarModel channelBar = model.getCompactChannelBarModel();
+            CompactChannelBarViewModel viewModel = channelBar.getViewModel().getCompactChannelBarViewModel();
+            SubscribeButtonViewModelHolder subscribeButton = withSubscribeCommand(viewModel.getSubscribeButton());
+            return subscribeButton == null ? null : model.toBuilder()
+                    .setCompactChannelBarModel(channelBar.toBuilder()
+                            .setViewModel(channelBar.getViewModel().toBuilder()
+                                    .setCompactChannelBarViewModel(viewModel.toBuilder()
+                                            .setSubscribeButton(subscribeButton))))
+                    .build();
+        }
+
+        if (model.hasQuickActionsModel()) {
+            // Buttons over the video in fullscreen.
+            QuickActionsModel quickActions = model.getQuickActionsModel();
+            QuickActionsModel.Builder builder = null;
+            for (int i = 0, count = quickActions.getQuickActionButtonsCount(); i < count; i++) {
+                QuickActionButton quickAction = quickActions.getQuickActionButtons(i);
+                VideoActionBarItemContent button = withActionCommand(quickAction.getButton());
+                if (button != quickAction.getButton()) {
+                    if (builder == null) builder = quickActions.toBuilder();
+                    builder.setQuickActionButtons(i, quickAction.toBuilder().setButton(button));
+                }
+            }
+            return builder == null ? null : model.toBuilder().setQuickActionsModel(builder).build();
+        }
+
+        LockupModel lockupModel = model.getLockupModel();
+        LockupViewModelHolder viewModel = withActionCommands(lockupModel.getViewModel());
+        return viewModel == null ? null : model.toBuilder()
+                .setLockupModel(lockupModel.toBuilder().setViewModel(viewModel))
+                .build();
+    }
+
+    /**
+     * @return The view model with the buttons that sign in changed, or null if no button changed.
+     */
+    @Nullable
+    private static LockupViewModelHolder withActionCommands(LockupViewModelHolder viewModel)
+            throws InvalidProtocolBufferException {
+        if (viewModel.hasReelPlayerOverlayViewModel()) {
+            ReelPlayerOverlayViewModel overlay = withShortsOverlayCommands(viewModel.getReelPlayerOverlayViewModel());
+            return overlay == null ? null : viewModel.toBuilder().setReelPlayerOverlayViewModel(overlay).build();
+        }
+        // Older app versions have the buttons and the channel of a Short in separate elements.
+        if (viewModel.hasReelActionBarViewModel()) {
+            ReelActionBarViewModel actionBar = withStandaloneShortsActionBarCommands(viewModel.getReelActionBarViewModel());
+            return actionBar == null ? null : viewModel.toBuilder().setReelActionBarViewModel(actionBar).build();
+        }
+        if (viewModel.hasReelMetapanelViewModel()) {
+            ReelMetapanelViewModel metapanel = withShortsMetapanelCommands(viewModel.getReelMetapanelViewModel());
+            return metapanel == null ? null : viewModel.toBuilder().setReelMetapanelViewModel(metapanel).build();
+        }
+
+        VideoActionBarViewModel actionBar = viewModel.getVideoActionBarViewModel();
+        List<VideoActionBarItem> actions = withActionCommands(actionBar.getActionsList());
+        VideoActionBarItemContent subscribeButton = withActionCommand(actionBar.getSubscribeButton());
+        boolean subscribeChanged = subscribeButton != actionBar.getSubscribeButton();
+        if (actions == null && !subscribeChanged) {
+            return null;
+        }
+        VideoActionBarViewModel.Builder builder = actionBar.toBuilder();
+        if (actions != null) builder.clearActions().addAllActions(actions);
+        if (subscribeChanged) builder.setSubscribeButton(subscribeButton);
+        return viewModel.toBuilder().setVideoActionBarViewModel(builder).build();
+    }
+
+    /**
+     * @return The actions with the buttons that sign in changed, or null if no button changed.
+     */
+    @Nullable
+    private static List<VideoActionBarItem> withActionCommands(List<VideoActionBarItem> actions)
+            throws InvalidProtocolBufferException {
         List<VideoActionBarItem> newActions = null;
         for (int i = 0, count = actions.size(); i < count; i++) {
             VideoActionBarItem action = actions.get(i);
-            VideoActionBarItemContent content = withSaveCommand(action.getContent());
+            VideoActionBarItemContent content = withActionCommand(action.getContent());
             if (content != action.getContent()) {
                 if (newActions == null) newActions = new ArrayList<>(actions);
                 newActions.set(i, action.toBuilder().setContent(content).build());
@@ -884,22 +1049,23 @@ public final class GhostPlayPatch {
     }
 
     /**
-     * @return The same content if it has no Save button that signs in.
+     * @return The content of a watch page button, which is the same if it has no button that signs in.
      */
-    private static VideoActionBarItemContent withSaveCommand(VideoActionBarItemContent content) {
+    private static VideoActionBarItemContent withActionCommand(VideoActionBarItemContent content)
+            throws InvalidProtocolBufferException {
         if (content.hasOverflow()) {
             // The buttons of the minimal layout, and the items of its menu.
             VideoActionBarOverflow overflow = content.getOverflow();
             VideoActionBarOverflow.Builder builder = null;
             for (int i = 0, count = overflow.getShownItemsCount(); i < count; i++) {
-                VideoActionBarItemContent item = withSaveCommand(overflow.getShownItems(i));
+                VideoActionBarItemContent item = withActionCommand(overflow.getShownItems(i));
                 if (item != overflow.getShownItems(i)) {
                     if (builder == null) builder = overflow.toBuilder();
                     builder.setShownItems(i, item);
                 }
             }
             for (int i = 0, count = overflow.getMenuItemsCount(); i < count; i++) {
-                VideoActionBarItemContent item = withSaveCommand(overflow.getMenuItems(i));
+                VideoActionBarItemContent item = withActionCommand(overflow.getMenuItems(i));
                 if (item != overflow.getMenuItems(i)) {
                     if (builder == null) builder = overflow.toBuilder();
                     builder.setMenuItems(i, item);
@@ -908,12 +1074,33 @@ public final class GhostPlayPatch {
             return builder == null ? content : content.toBuilder().setOverflow(builder).build();
         }
 
-        if (!content.hasSaveButton()) {
-            return content;
+        if (content.hasLikeDislikeButtons()) {
+            VideoActionBarLikeDislike pair = content.getLikeDislikeButtons();
+            VideoActionBarItemContent like = withActionCommand(pair.getLikeButton());
+            VideoActionBarItemContent dislike = withActionCommand(pair.getDislikeButton());
+            if (like == pair.getLikeButton() && dislike == pair.getDislikeButton()) {
+                return content;
+            }
+            return content.toBuilder()
+                    .setLikeDislikeButtons(pair.toBuilder().setLikeButton(like).setDislikeButton(dislike))
+                    .build();
         }
 
-        AddToPlaylistButtonViewModel saveButton = content.getSaveButton();
-        ToggleButtonViewModel toggleButton = saveButton.getToggleButtonViewModel().getToggleButtonViewModel();
+        if (content.hasSubscribeButton()) {
+            CompactChannelBarViewModel channelBar = CompactChannelBarViewModel.parseFrom(content.getSubscribeButton());
+            SubscribeButtonViewModelHolder subscribeButton = withSubscribeCommand(channelBar.getSubscribeButton());
+            return subscribeButton == null ? content : content.toBuilder()
+                    .setSubscribeButton(channelBar.toBuilder()
+                            .setSubscribeButton(subscribeButton)
+                            .build().toByteString())
+                    .build();
+        }
+
+        // Other toggle buttons of the watch page are not the Save button, unlike on a Short.
+        ToggleButtonViewModel toggleButton = content.hasToggleButton() ? null : toggleButtonOf(content);
+        if (toggleButton == null) {
+            return content;
+        }
         SignInEndpoint signIn = signInEndpoint(toggleButton.getDefaultButtonViewModel().getButtonViewModel().getOnTap());
         if (signIn == null) {
             return content;
@@ -922,53 +1109,225 @@ public final class GhostPlayPatch {
         if (videoId.isEmpty() || !anonymousWatchPageVideoIds.contains(videoId)) {
             return content;
         }
+        return withAccountCommand(content, toggleButton, videoId);
+    }
 
+    /**
+     * @return The toggle button of a Save, Like or Dislike button, or null if the content is another button.
+     */
+    @Nullable
+    private static ToggleButtonViewModel toggleButtonOf(VideoActionBarItemContent content) {
+        if (content.hasSaveButton()) {
+            return content.getSaveButton().getToggleButtonViewModel().getToggleButtonViewModel();
+        }
+        if (content.hasLikeButton()) {
+            return content.getLikeButton().getToggleButtonViewModel().getToggleButtonViewModel();
+        }
+        if (content.hasDislikeButton()) {
+            return content.getDislikeButton().getToggleButtonViewModel().getToggleButtonViewModel();
+        }
+        // Save button of a Short.
+        return content.hasToggleButton() ? content.getToggleButton() : null;
+    }
+
+    /**
+     * @param toggleButton The button of {@link #toggleButtonOf(VideoActionBarItemContent)}.
+     * @return The content with the button that does its action on the video instead of signing in.
+     */
+    private static VideoActionBarItemContent withAccountCommand(VideoActionBarItemContent content,
+                                                                ToggleButtonViewModel toggleButton,
+                                                                String videoId) {
+        if (content.hasLikeButton()) {
+            LikeButtonViewModel likeButton = content.getLikeButton();
+            return content.toBuilder()
+                    .setLikeButton(likeButton.toBuilder()
+                            .setToggleButtonViewModel(likeButton.getToggleButtonViewModel().toBuilder()
+                                    .setToggleButtonViewModel(
+                                            toggleButtonWithLikeCommand(toggleButton, videoId, LIKE_STATUS_LIKE))))
+                    .build();
+        }
+        if (content.hasDislikeButton()) {
+            DislikeButtonViewModel dislikeButton = content.getDislikeButton();
+            return content.toBuilder()
+                    .setDislikeButton(dislikeButton.toBuilder()
+                            .setToggleButtonViewModel(dislikeButton.getToggleButtonViewModel().toBuilder()
+                                    .setToggleButtonViewModel(
+                                            toggleButtonWithLikeCommand(toggleButton, videoId, LIKE_STATUS_DISLIKE))))
+                    .build();
+        }
+        if (content.hasSaveButton()) {
+            AddToPlaylistButtonViewModel saveButton = content.getSaveButton();
+            return content.toBuilder()
+                    .setSaveButton(saveButton.toBuilder()
+                            .setToggleButtonViewModel(saveButton.getToggleButtonViewModel().toBuilder()
+                                    .setToggleButtonViewModel(toggleButtonWithSaveCommand(toggleButton, videoId))))
+                    .build();
+        }
         return content.toBuilder()
-                .setSaveButton(saveButton.toBuilder()
-                        .setToggleButtonViewModel(saveButton.getToggleButtonViewModel().toBuilder()
-                                .setToggleButtonViewModel(toggleButtonWithSaveCommand(toggleButton, videoId))))
+                .setToggleButton(toggleButtonWithSaveCommand(toggleButton, videoId))
                 .build();
     }
 
     /**
-     * @return The overlay with the Save button that signs in changed, or null if no button changed.
+     * The signed out Subscribe button signs in and then runs the subscribe command, which is run directly.
+     *
+     * @return The button that subscribes, or null if the button does not sign in to subscribe.
      */
     @Nullable
-    private static ReelPlayerOverlayViewModel withShortsSaveCommand(ReelPlayerOverlayViewModel overlay) {
-        // The Save button of a Short signs in without the video, which is only in the key of the overlay.
+    private static SubscribeButtonViewModelHolder withSubscribeCommand(SubscribeButtonViewModelHolder holder) {
+        SubscribeButtonViewModel button = holder.getSubscribeButtonViewModel();
+        SubscribeButtonContent content = button.getSubscribeButtonContent();
+        SignInEndpoint signIn = signInEndpoint(content.getOnTapCommand());
+        if (signIn == null || !signIn.getNextEndpoint().hasSubscribeEndpoint()) {
+            return null;
+        }
+        Logger.printDebug(() -> "Restoring Subscribe button");
+        return holder.toBuilder()
+                .setSubscribeButtonViewModel(button.toBuilder()
+                        .setSubscribeButtonContent(content.toBuilder()
+                                .setOnTapCommand(InnertubeCommandHolder.newBuilder()
+                                        .setInnertubeCommand(signIn.getNextEndpoint())))
+                        .clearIsSignedOut())
+                .build();
+    }
+
+    /**
+     * @return The overlay with the buttons that sign in changed, or null if no button changed.
+     */
+    @Nullable
+    private static ReelPlayerOverlayViewModel withShortsOverlayCommands(ReelPlayerOverlayViewModel overlay) {
+        // The buttons of a Short sign in without the video, which is only in the key of the overlay.
         String key = overlay.getContentVisibilityTriggerConditionIdentifier();
         if (!key.startsWith(REEL_VIDEO_ID_KEY_PREFIX)) {
             return null;
         }
         String videoId = key.substring(REEL_VIDEO_ID_KEY_PREFIX.length());
 
-        ReelActionBarViewModel actionBar = overlay.getActionBar().getReelActionBarViewModel();
-        for (int i = 0, count = actionBar.getButtonsCount(); i < count; i++) {
-            VideoActionBarItemContent button = actionBar.getButtons(i);
-            // The like and dislike buttons have their own model, so the Save button is the toggle button that signs in.
-            if (!button.hasToggleButton() || signInEndpoint(
-                    button.getToggleButton().getDefaultButtonViewModel().getButtonViewModel().getOnTap()) == null) {
+        ReelActionBarViewModel actionBar = withShortsActionBarCommands(
+                overlay.getActionBar().getReelActionBarViewModel(), videoId);
+        ReelMetapanelViewModel metapanel = withShortsMetapanelCommands(
+                overlay.getMetapanel().getReelMetapanelViewModel());
+        if (metapanel != null && !claimAnonymousShort(videoId)) {
+            metapanel = null;
+        }
+        if (actionBar == null && metapanel == null) {
+            return null;
+        }
+
+        ReelPlayerOverlayViewModel.Builder builder = overlay.toBuilder();
+        if (actionBar != null) {
+            builder.setActionBar(overlay.getActionBar().toBuilder().setReelActionBarViewModel(actionBar));
+        }
+        if (metapanel != null) {
+            builder.setMetapanel(overlay.getMetapanel().toBuilder().setReelMetapanelViewModel(metapanel));
+        }
+        return builder.build();
+    }
+
+    /**
+     * The action bar of older app versions has the video only in the entity key of the like button.
+     *
+     * @return The action bar with the buttons that sign in changed, or null if no button changed.
+     */
+    @Nullable
+    private static ReelActionBarViewModel withStandaloneShortsActionBarCommands(ReelActionBarViewModel actionBar)
+            throws InvalidProtocolBufferException {
+        for (VideoActionBarItemContent button : actionBar.getButtonsList()) {
+            String entityKey = button.getLikeButton().getLikeStatusEntityKey();
+            if (entityKey.isEmpty()) {
                 continue;
             }
-            // Only a response loaded without the account has a button that signs in, so a Short that is not
-            // known is a Short loaded without the account whose video was chosen by the server.
-            if (!anonymousWatchPageVideoIds.contains(videoId)) {
-                if (anonymousShortsWithoutVideoId.getAndUpdate(pending -> Math.max(0, pending - 1)) == 0) {
-                    return null;
-                }
-                // The element is parsed again when it is converted.
-                anonymousWatchPageVideoIds.add(videoId);
-            }
-
-            VideoActionBarItemContent newButton = button.toBuilder()
-                    .setToggleButton(toggleButtonWithSaveCommand(button.getToggleButton(), videoId))
-                    .build();
-            return overlay.toBuilder()
-                    .setActionBar(overlay.getActionBar().toBuilder()
-                            .setReelActionBarViewModel(actionBar.toBuilder().setButtons(i, newButton)))
-                    .build();
+            String videoId = LikeStatusEntityKey.parseFrom(
+                    Base64.getUrlDecoder().decode(entityKey.replace("%3D", "="))).getVideoId();
+            return videoId.isEmpty() ? null : withShortsActionBarCommands(actionBar, videoId);
         }
         return null;
+    }
+
+    /**
+     * @return The action bar with the buttons that sign in changed, or null if no button changed.
+     */
+    @Nullable
+    private static ReelActionBarViewModel withShortsActionBarCommands(ReelActionBarViewModel actionBar,
+                                                                      String videoId) {
+        ReelActionBarViewModel.Builder builder = null;
+        for (int i = 0, count = actionBar.getButtonsCount(); i < count; i++) {
+            VideoActionBarItemContent button = actionBar.getButtons(i);
+            ToggleButtonViewModel toggleButton = toggleButtonOf(button);
+            if (toggleButton == null || signInEndpoint(
+                    toggleButton.getDefaultButtonViewModel().getButtonViewModel().getOnTap()) == null) {
+                continue;
+            }
+            if (!claimAnonymousShort(videoId)) {
+                return null;
+            }
+            if (builder == null) builder = actionBar.toBuilder();
+            builder.setButtons(i, withAccountCommand(button, toggleButton, videoId));
+        }
+        return builder == null ? null : builder.build();
+    }
+
+    /**
+     * @return The channel of the Short with the Subscribe button changed, or null if it does not sign in.
+     */
+    @Nullable
+    private static ReelMetapanelViewModel withShortsMetapanelCommands(ReelMetapanelViewModel metapanel) {
+        ReelMetapanelViewModel.Builder builder = null;
+        for (int i = 0, count = metapanel.getMetadataItemsCount(); i < count; i++) {
+            ReelMetapanelItem item = metapanel.getMetadataItems(i);
+            ReelChannelBarViewModel channelBar = item.getReelChannelBarViewModel();
+            SubscribeButtonViewModelHolder subscribeButton = withSubscribeCommand(channelBar.getSubscribeButton());
+            if (subscribeButton == null) {
+                continue;
+            }
+            if (builder == null) builder = metapanel.toBuilder();
+            builder.setMetadataItems(i, item.toBuilder()
+                    .setReelChannelBarViewModel(channelBar.toBuilder().setSubscribeButton(subscribeButton)));
+        }
+        return builder == null ? null : builder.build();
+    }
+
+    /**
+     * Only a response loaded without the account has a button that signs in, so a Short that is not
+     * known is a Short loaded without the account whose video was chosen by the server.
+     *
+     * @return If the Short was loaded without the account.
+     */
+    private static boolean claimAnonymousShort(String videoId) {
+        if (anonymousWatchPageVideoIds.contains(videoId)) {
+            return true;
+        }
+        if (anonymousShortsWithoutVideoId.getAndUpdate(pending -> Math.max(0, pending - 1)) == 0) {
+            return false;
+        }
+        // The element is parsed again when it is converted.
+        anonymousWatchPageVideoIds.add(videoId);
+        return true;
+    }
+
+    /**
+     * @param status {@link #LIKE_STATUS_LIKE} or {@link #LIKE_STATUS_DISLIKE}.
+     * @return The Like or Dislike button that rates the video, and removes the rating when toggled again.
+     */
+    private static ToggleButtonViewModel toggleButtonWithLikeCommand(ToggleButtonViewModel toggleButton,
+                                                                     String videoId,
+                                                                     int status) {
+        Logger.printDebug(() -> "Restoring rating button " + status + ": " + videoId);
+        // The signed out button does not toggle.
+        return toggleButtonWithCommands(toggleButton, likeCommand(videoId, status),
+                likeCommand(videoId, LIKE_STATUS_INDIFFERENT))
+                .toBuilder()
+                .clearIsTogglingDisabled()
+                .build();
+    }
+
+    private static InnertubeCommandHolder likeCommand(String videoId, int status) {
+        return InnertubeCommandHolder.newBuilder()
+                .setInnertubeCommand(InnertubeCommand.newBuilder()
+                        .setLikeEndpoint(LikeEndpoint.newBuilder()
+                                .setStatus(status)
+                                .setTarget(LikeTarget.newBuilder().setVideoId(videoId))))
+                .build();
     }
 
     /**
@@ -981,15 +1340,20 @@ public final class GhostPlayPatch {
                 .setInnertubeCommand(InnertubeCommand.newBuilder()
                         .setAddToPlaylistEndpoint(AddToPlaylistEndpoint.newBuilder().setVideoId(videoId)))
                 .build();
+        return toggleButtonWithCommands(toggleButton, saveCommand, saveCommand);
+    }
+
+    private static ToggleButtonViewModel toggleButtonWithCommands(ToggleButtonViewModel toggleButton,
+                                                                  InnertubeCommandHolder defaultCommand,
+                                                                  InnertubeCommandHolder toggledCommand) {
         ButtonViewModel defaultButton = toggleButton.getDefaultButtonViewModel().getButtonViewModel();
         ToggleButtonViewModel.Builder newToggleButton = toggleButton.toBuilder()
                 .setDefaultButtonViewModel(toggleButton.getDefaultButtonViewModel().toBuilder()
-                        .setButtonViewModel(defaultButton.toBuilder().setOnTap(saveCommand)));
+                        .setButtonViewModel(defaultButton.toBuilder().setOnTap(defaultCommand)));
         if (toggleButton.hasToggledButtonViewModel()) {
-            // Shown once the video is saved.
             ButtonViewModel toggledButton = toggleButton.getToggledButtonViewModel().getButtonViewModel();
             newToggleButton.setToggledButtonViewModel(toggleButton.getToggledButtonViewModel().toBuilder()
-                    .setButtonViewModel(toggledButton.toBuilder().setOnTap(saveCommand)));
+                    .setButtonViewModel(toggledButton.toBuilder().setOnTap(toggledCommand)));
         }
         return newToggleButton.build();
     }
@@ -1025,10 +1389,17 @@ public final class GhostPlayPatch {
     }
 
     /**
+     * Headers with the account removed by this patch, so {@link #overrideRequestBody}
+     * does not change requests that were never signed in or that another patch changed.
+     */
+    private static final class AnonymizedHeaders extends HashMap<String, String> {
+    }
+
+    /**
      * Returns a shallow copy of headers with account-identifying headers removed.
      */
     static Map<String, String> stripAuthHeaders(Map<String, String> original) {
-        Map<String, String> sanitized = new HashMap<>(original.size());
+        Map<String, String> sanitized = new AnonymizedHeaders();
         for (Map.Entry<String, String> entry : original.entrySet()) {
             String key = entry.getKey();
             if (key == null || isAuthOrVisitorHeader(key)) {
@@ -1040,15 +1411,37 @@ public final class GhostPlayPatch {
     }
 
     /**
+     * @return If a /next request body loads comments: the panel, more pages, sorting, or replies.
+     */
+    static boolean isCommentsRequest(@Nullable byte[] body) {
+        if (body == null || body.length == 0) {
+            return false;
+        }
+        try {
+            String continuation = NextRequest.parseFrom(decompressIfGzip(body)).getContinuation();
+            if (continuation.isEmpty()) {
+                return false;
+            }
+            // The padding of the token is URL encoded, and the decoder does not need it.
+            byte[] token = Base64.getUrlDecoder().decode(continuation.replace("%3D", ""));
+            return ContinuationToken.parseFrom(token).getType() == COMMENTS_CONTINUATION_TYPE;
+        } catch (IOException | IllegalArgumentException ex) {
+            Logger.printException(() -> "isCommentsRequest failure", ex);
+            return false;
+        }
+    }
+
+    private static byte[] decompressIfGzip(byte[] body) throws IOException {
+        return isGzip(body) ? decompressGzip(body) : body;
+    }
+
+    /**
      * Reads videoId (field 2) from a raw or GZIP-compressed InnerTube protobuf request body.
      */
     @Nullable
     static String readVideoIdFromBody(byte[] body, boolean holdsPlayerRequest) {
         try {
-            byte[] message = body.length > 1
-                    && (body[0] & 0xFF) == GZIP_MAGIC_FIRST
-                    && (body[1] & 0xFF) == GZIP_MAGIC_SECOND
-                    ? decompressGzip(body) : body;
+            byte[] message = decompressIfGzip(body);
             if (holdsPlayerRequest) {
                 message = readLengthDelimitedField(message, PLAYER_REQUEST_FIELD);
                 if (message == null) {
@@ -1120,6 +1513,76 @@ public final class GhostPlayPatch {
             }
         }
         return null;
+    }
+
+    /**
+     * Removes the account fields of the context of an InnerTube request body, which can be GZIP compressed.
+     * A request without the account headers that still has them fails with HTTP 401 or 403.
+     *
+     * @return The new body, or the same array if the body has none of the fields.
+     */
+    private static byte[] removeAccountFromBody(String url, byte[] body) {
+        String path = extractPath(url);
+        if (path == null || !path.startsWith(INNERTUBE_PATH)) {
+            return body;
+        }
+        try {
+            boolean isGzip = isGzip(body);
+            List<ProtoNode> request = ProtoNode.parse(isGzip ? decompressGzip(body) : body);
+            if (request == null) {
+                return body;
+            }
+
+            removeAccountFromContext(request);
+            // These requests also hold a player request, and get_watch a watch next request,
+            // each with its own context.
+            boolean isGetWatch = path.contains("get_watch");
+            if (isGetWatch || path.contains("reel/reel_item_watch")) {
+                removeAccountFromContext(ProtoNode.message(request, PLAYER_REQUEST_FIELD));
+            }
+            if (isGetWatch) {
+                removeAccountFromContext(ProtoNode.message(request, WATCH_NEXT_REQUEST_FIELD));
+            }
+
+            if (!ProtoNode.isModified(request)) {
+                return body;
+            }
+            Logger.printDebug(() -> "Removed the account from the request body: " + path);
+            byte[] message = ProtoNode.write(request);
+            return isGzip ? compressGzip(message) : message;
+        } catch (IOException ex) {
+            Logger.printException(() -> "removeAccountFromBody failure", ex);
+            return body;
+        }
+    }
+
+    private static void removeAccountFromContext(List<ProtoNode> request) {
+        removeField(ProtoNode.message(request, CONTEXT_FIELD, CONTEXT_CLIENT_FIELD),
+                CLIENT_AUTH_REQUIRED_FLAG_FIELD);
+        // The id of the Brand Account in use.
+        removeField(ProtoNode.message(request, CONTEXT_FIELD, CONTEXT_USER_FIELD),
+                USER_ON_BEHALF_OF_USER_FIELD);
+    }
+
+    private static void removeField(List<ProtoNode> message, int fieldNumber) {
+        ProtoNode field = ProtoNode.field(message, fieldNumber);
+        if (field != null) {
+            field.remove();
+        }
+    }
+
+    private static boolean isGzip(byte[] data) {
+        return data.length > 1
+                && (data[0] & 0xFF) == GZIP_MAGIC_FIRST
+                && (data[1] & 0xFF) == GZIP_MAGIC_SECOND;
+    }
+
+    private static byte[] compressGzip(byte[] data) throws IOException {
+        ByteArrayOutputStream out = new ByteArrayOutputStream(data.length);
+        try (GZIPOutputStream gzip = new GZIPOutputStream(out)) {
+            gzip.write(data);
+        }
+        return out.toByteArray();
     }
 
     private static byte[] decompressGzip(byte[] data) throws IOException {

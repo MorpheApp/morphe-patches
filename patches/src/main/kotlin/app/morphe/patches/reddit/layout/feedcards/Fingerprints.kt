@@ -27,10 +27,11 @@ internal const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/RoundedPostCardsPatch;"
 
 /**
- * Post unit composables. Reddit has several post unit layouts, so this is used with matchAll().
+ * Post unit composables of the feed post sections: FeedPostSection, PostPreviewSection and
+ * (2026.49.0+) PostPreviewLayoutSection. Use with matchAll().
  * The filters after "_unit" match backwards, so they find the last calls before it.
  */
-internal object FeedPostUnitFingerprint : Fingerprint(
+internal object PostUnitFingerprint : Fingerprint(
     returnType = "V",
     filters = listOf(
         string("_unit"),
@@ -42,40 +43,14 @@ internal object FeedPostUnitFingerprint : Fingerprint(
             location = MatchBeforeAnywhere()
         ),
         opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
-        // Adds the modifier parameter of the post unit to its own modifier.
+        // PostContentViewport.containerModifier(composer, modifier). Only makes the match precise:
+        // the preview sections skip this call when they have no viewport.
         methodCall(
             opcodes = listOf(Opcode.INVOKE_INTERFACE, Opcode.INVOKE_INTERFACE_RANGE),
             parameters = listOf("L", "L"),
             returnType = "L",
             location = MatchBeforeAnywhere()
         )
-    )
-)
-
-/**
- * Some post unit layouts add their optional shared element modifier
- * (the modifier call of [FeedPostUnitFingerprint]) only if it is not null.
- * Matched against each method of [FeedPostUnitFingerprint].
- */
-internal object FeedPostUnitModifierNullCheckFingerprint : Fingerprint(
-    returnType = "V",
-    filters = listOf(
-        opcode(Opcode.IF_NEZ),
-        methodCall(
-            opcodes = listOf(Opcode.INVOKE_INTERFACE, Opcode.INVOKE_INTERFACE_RANGE),
-            parameters = listOf("L", "L"),
-            returnType = "L",
-            location = MatchAfterWithin(10)
-        ),
-        // Modifier.background(color, shape)
-        methodCall(
-            opcodes = listOf(Opcode.INVOKE_STATIC, Opcode.INVOKE_STATIC_RANGE),
-            parameters = listOf("L", "J", "L"),
-            returnType = "L",
-            location = MatchAfterWithin(40)
-        ),
-        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
-        string("_unit", location = MatchAfterWithin(10))
     )
 )
 
@@ -138,7 +113,7 @@ internal object GraphicsLayerBlockFingerprint : Fingerprint(
 )
 
 /**
- * Calls Modifier.onGloballyPositioned(callback).
+ * Calls Modifier.onGloballyPositioned(callback), 2026.44.0+
  */
 internal object OnGloballyPositionedFingerprint : Fingerprint(
     filters = listOf(
@@ -146,6 +121,20 @@ internal object OnGloballyPositionedFingerprint : Fingerprint(
             $$"Lcom/reddit/mediacomponent/composables/extensions/" +
                 $$"PausableUpdatesKt$onGloballyPositionedUnlessPaused$1$1;"
         ),
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            parameters = listOf("L", "Lkotlin/jvm/functions/Function1;"),
+            returnType = "L"
+        )
+    )
+)
+
+/**
+ * LazyColumn of a feed, which calls Modifier.onGloballyPositioned(callback) on the list modifier.
+ */
+internal object LegacyOnGloballyPositionedFingerprint : Fingerprint(
+    filters = listOf(
+        string("feed_lazy_column"),
         methodCall(
             opcode = Opcode.INVOKE_STATIC,
             parameters = listOf("L", "Lkotlin/jvm/functions/Function1;"),
@@ -199,13 +188,26 @@ internal object RequiredHeightFingerprint : Fingerprint(
 )
 
 /**
- * Modifier.pointerInteropFilter(onTouchEvent, requestDisallowInterceptTouchEvent).
+ * Modifier.pointerInteropFilter(onTouchEvent, requestDisallowInterceptTouchEvent), 2026.45.0+
+ * The unused receiver is removed.
  */
 internal object PointerInteropFilterFingerprint : Fingerprint(
     definingClass = "Landroidx/compose/ui/input/pointer/",
     isStatic = true,
     returnType = { modifierType },
     parameters = listOf("Lkotlin/jvm/functions/Function1;", "L"),
+    filters = listOf(
+        newInstance($$"Landroidx/compose/ui/input/pointer/PointerInteropFilter_androidKt$pointerInteropFilter$2;")
+    )
+)
+
+/**
+ * Modifier.pointerInteropFilter(requestDisallowInterceptTouchEvent, onTouchEvent).
+ */
+internal object LegacyPointerInteropFilterFingerprint : Fingerprint(
+    isStatic = true,
+    returnType = { modifierType },
+    parameters = { listOf(modifierType, "L", "Lkotlin/jvm/functions/Function1;") },
     filters = listOf(
         newInstance($$"Landroidx/compose/ui/input/pointer/PointerInteropFilter_androidKt$pointerInteropFilter$2;")
     )

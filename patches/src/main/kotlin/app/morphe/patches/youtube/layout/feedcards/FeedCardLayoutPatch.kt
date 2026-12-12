@@ -10,7 +10,6 @@ package app.morphe.patches.youtube.layout.feedcards
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
@@ -239,7 +238,7 @@ val feedCardLayoutPatch = patch(
                     val panelIdRegister =
                         findFreeRegister(controllerIndex + 1, controllerRegister, commentsControllerRegister)
 
-                    addInstructionsWithLabels(
+                    addInstructions(
                         controllerIndex + 1,
                         """
                             invoke-static { }, $EXTENSION_CLASS->getCommentsPanelController()Ljava/lang/Object;

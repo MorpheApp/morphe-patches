@@ -140,11 +140,11 @@ public class ThemePatch extends BaseThemePatch {
      * Injection point.
      * <p>
      * The flags that leave the top bar, the tabs bar and the header of a page without the background
-     * of the theme. On a page that glows with Interface ambient colors, the glow goes on below them,
-     * as the app has it. Other pages keep the background of the theme.
+     * of the theme. On a feed page that glows with Interface ambient colors, the glow goes
+     * on below them, as the app has it. Other pages keep the background of the theme.
      */
     public static boolean useTransparentTopBar(boolean original) {
-        return original && PageAmbientColors.isShownPageLit();
+        return original && PageAmbientColors.hasTransparentTopBar();
     }
 
     /**

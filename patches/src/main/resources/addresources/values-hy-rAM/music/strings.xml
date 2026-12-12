@@ -244,6 +244,9 @@ Crossfade-ի դադարեցումը տեսահոլովակը դիտելու հա
   <string name="morphe_music_remember_repeat_state_title">Հիշել կրկնության վիճակը</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Հիշել խառնման վիճակը</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Խառնել միայն ալբոմի չնվագված թրեկները</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Ալբոմի ընթացքում խառնմիքի միացումը պահպանում է այն թրեկները, որոնք արդեն հնչել են ընթացիկ թրեկից առաջ, և խառնում է միայն մնացածները</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Դադարեցնել ձայնազրկման ժամանակ</string>
   <string name="morphe_music_pause_when_muted_summary">Դադարեցնում է հետազոտումը, երբ համակարգի ձայնը ձայնազրկված է, և վերսկսում է այն, երբ ձայնը բարձրացվում է</string>
@@ -917,6 +920,9 @@ Spotify-ի հաշիվն այս կերպ օգտագործելը չի համապա
   <string name="morphe_music_lyrics_search_empty">Մուտքագրեք երգի վերնագիրը և արտիստին</string>
   <string name="morphe_music_lyrics_search_google">Փնտրել Google-ով</string>
   <string name="morphe_music_lyrics_search_no_providers">Ակտիվացված մատակարարներից ոչ մեկը չի կարող փնտրել այլ երգեր</string>
+  <string name="morphe_music_lyrics_import_ttml">Ներմուծել TTML ֆայլը</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Բառերը ներմուծվեցին ֆայլից</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Ֆայլը չունի TTML բառեր</string>
   <string name="morphe_music_lyrics_saved">Պահպանված է</string>
   <string name="morphe_music_lyrics_written_by">Գրված է՝ %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Ընդգծել սինխրոնացված բառերը կամ վանկերը</string>

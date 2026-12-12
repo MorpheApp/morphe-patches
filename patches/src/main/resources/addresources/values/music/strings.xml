@@ -269,6 +269,10 @@ Pausing crossfade to watch a music video can leave some videos black. Pausing cr
     <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
     <string name="morphe_music_remember_shuffle_state_title">Remember shuffle state</string>
 
+    <!-- interaction.remember.shufflestate.albumShufflePatch -->
+    <string name="morphe_music_shuffle_unplayed_albums_title">Shuffle only unplayed album tracks</string>
+    <string name="morphe_music_shuffle_unplayed_albums_summary">Turning on shuffle during an album keeps the tracks that already played before the current track, and shuffles only the rest</string>
+
     <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
     <string name="morphe_music_pause_when_muted_title">Pause when muted</string>
     <string name="morphe_music_pause_when_muted_summary">Pauses playback when the system volume is muted and resumes it when the volume is raised</string>
@@ -985,6 +989,9 @@ Required cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
     <string name="morphe_music_lyrics_search_empty">Enter a song title and an artist</string>
     <string name="morphe_music_lyrics_search_google">Search with Google</string>
     <string name="morphe_music_lyrics_search_no_providers">None of the enabled providers can search for other songs</string>
+    <string name="morphe_music_lyrics_import_ttml">Import TTML file</string>
+    <string name="morphe_music_lyrics_import_ttml_success">Imported lyrics from the file</string>
+    <string name="morphe_music_lyrics_import_ttml_invalid">The file has no TTML lyrics</string>
     <string name="morphe_music_lyrics_saved">Saved</string>
     <string name="morphe_music_lyrics_written_by">Written by: %s</string>
     <string name="morphe_music_lyrics_word_sync_title">Highlight synced words or syllables</string>

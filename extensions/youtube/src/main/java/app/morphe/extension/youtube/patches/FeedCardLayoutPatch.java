@@ -245,9 +245,13 @@ public class FeedCardLayoutPatch {
     private static final String PLAYLIST_BROWSE_ID_PREFIX = "VL";
     private static final String MIX_PLAYLIST_ID_PREFIX = "RD";
     /**
-     * Parameter of the playlist id in the url of the mixes.
+     * Parameter of the playlist id in the url of the mixes and the playlists.
      */
-    private static final String MIX_PLAYLIST_URL_PARAMETER = "list";
+    private static final String PLAYLIST_URL_PARAMETER = "list";
+    /**
+     * Path of the url of the playlists.
+     */
+    private static final String PLAYLIST_URL_PATH = "/playlist";
     /**
      * Values of the playlists and the mixes of the classic layout.
      */
@@ -1052,18 +1056,26 @@ public class FeedCardLayoutPatch {
                         }
 
                         // Playlists open their page, and show the number of videos instead of the duration.
+                        // The playlists below the player play their videos instead, and are known by their url.
                         // Mixes open their first video, and show the mix badge instead of the duration.
                         InnertubeCommandHolder onTap = InnertubeCommandHolder.parseFrom(data.getOnTap());
+                        Uri url = Uri.parse(videoData.getUrl());
                         final boolean isMix = thumbnail.getIsMix();
-                        final boolean isPlaylist = isMix || onTap.getInnertubeCommand().hasBrowseEndpoint();
+                        final boolean hasPlaylistPage = onTap.getInnertubeCommand().hasBrowseEndpoint();
+                        final boolean isPlaylist = isMix || hasPlaylistPage || PLAYLIST_URL_PATH.equals(url.getPath());
                         String contentId;
                         String badgeText;
                         String badgeLabel;
                         if (isPlaylist) {
                             if (isMix) {
                                 // The url of the mixes is the url of the first video in the mix playlist.
-                                contentId = Uri.parse(videoData.getUrl()).getQueryParameter(MIX_PLAYLIST_URL_PARAMETER);
+                                contentId = url.getQueryParameter(PLAYLIST_URL_PARAMETER);
                                 if (contentId == null || !contentId.startsWith(MIX_PLAYLIST_ID_PREFIX)) {
+                                    break toCard;
+                                }
+                            } else if (!hasPlaylistPage) {
+                                contentId = url.getQueryParameter(PLAYLIST_URL_PARAMETER);
+                                if (Utils.isEmpty(contentId)) {
                                     break toCard;
                                 }
                             } else {

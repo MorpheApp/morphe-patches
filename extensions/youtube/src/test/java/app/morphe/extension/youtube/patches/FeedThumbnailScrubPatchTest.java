@@ -341,14 +341,11 @@ public class FeedThumbnailScrubPatchTest {
     }
 
     @Test
-    public void scrubFractionRtlCancelZoneDurationParsingAndOpenTimestampBehaveDeterministically() {
-        assertEquals(0f, FeedThumbnailStoryboard.computeScrubFraction(10f, 20f, 320f, false), 0.0001f);
-        assertEquals(0.5f, FeedThumbnailStoryboard.computeScrubFraction(170f, 20f, 320f, false), 0.0001f);
-        assertEquals(1f, FeedThumbnailStoryboard.computeScrubFraction(350f, 20f, 320f, false), 0.0001f);
-
-        // RTL mirrors progress from right to left.
-        assertEquals(0.25f, FeedThumbnailStoryboard.computeScrubFraction(245f, 20f, 320f, true), 0.0001f);
-        assertEquals(1f, FeedThumbnailStoryboard.computeScrubFraction(20f, 20f, 320f, true), 0.0001f);
+    public void scrubFractionCancelZoneDurationParsingAndOpenTimestampBehaveDeterministically() {
+        assertEquals(0f, FeedThumbnailStoryboard.computeScrubFraction(10f, 20f, 320f), 0.0001f);
+        assertEquals(0.25f, FeedThumbnailStoryboard.computeScrubFraction(95f, 20f, 320f), 0.0001f);
+        assertEquals(0.5f, FeedThumbnailStoryboard.computeScrubFraction(170f, 20f, 320f), 0.0001f);
+        assertEquals(1f, FeedThumbnailStoryboard.computeScrubFraction(350f, 20f, 320f), 0.0001f);
 
         // Cancel zone: starting near bottom progress bar (downY=280 in [100, 300]) and drifting down 150px
         // (touchY=430, 130px below bottom < 192px=96dp@2x) does NOT freeze or cancel scrubbing!

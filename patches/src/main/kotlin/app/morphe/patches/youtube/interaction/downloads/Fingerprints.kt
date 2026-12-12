@@ -34,7 +34,7 @@ internal object YouTubeOfflineVideoEndpointFingerprint : Fingerprint(
         "Ljava/util/Map;",
         "L",
         "Ljava/lang/String", // Video ID
-        "L",
+        "L", // Action
     ),
     filters = listOf(
         anyInstruction(

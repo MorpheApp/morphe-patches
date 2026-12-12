@@ -9,6 +9,8 @@ package app.morphe.patches.youtube.interaction.seekbar
 
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.all.misc.resources.addResourcesPatch
+import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
+import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference.Sorting
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.interaction.feedactions.feedVideoActionsHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -45,7 +47,16 @@ internal val feedThumbnailScrubPatch = patch(
 
     execute {
         PreferenceScreen.FEED_THUMBNAILS.addPreferences(
-            SwitchPreference("morphe_feed_thumbnail_scrub", summary = true),
+            PreferenceScreenPreference(
+                key = "morphe_feed_thumbnail_scrub_screen",
+                titleKey = "morphe_feed_thumbnail_scrub_title",
+                summaryKey = "morphe_feed_thumbnail_scrub_summary",
+                sorting = Sorting.UNSORTED,
+                preferences = setOf(
+                    SwitchPreference("morphe_feed_thumbnail_scrub", summary = true),
+                    SwitchPreference("morphe_feed_thumbnail_scrub_open_on_release", summary = true),
+                ),
+            ),
         )
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)

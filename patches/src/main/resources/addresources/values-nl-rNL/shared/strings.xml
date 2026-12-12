@@ -214,6 +214,7 @@ Het app-gedrag lijkt niet door een feature flag te worden bepaald"</string>
 Het gedrag verdween eerder in de zoektocht, dus er kan meer dan één flag bij betrokken zijn of één van de antwoorden was fout"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">Configure MicroG-opties</string>
   <string name="microg_settings_ai_hint">Beheer Google-accountaanmelding, GmsCore en instellingen voor pushmeldingen op de achtergrond</string>
   <string name="microg_settings_summary">Open de MicroG-instellingen</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -248,6 +249,9 @@ Als batterijoptimalisaties niet worden gewijzigd, kun je het volgende ervaren:
 • De app kan willekeurig sluiten
 • Meldingen werken mogelijk niet
 • Achtergrondafspelen werkt mogelijk niet"</string>
+  <string name="morphe_gms_core_remote_auth_title">Aanmelden bij Google-apps</string>
+  <string name="morphe_gms_core_remote_auth_summary">Maakt aanmelden bij andere Google-apps via MicroG mogelijk</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Vereist bijwerken naar de nieuwste MicroG-RE</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Systeemdeelblad openen</string>
   <string name="morphe_open_system_share_sheet_summary">Opent het systeemdeelblad i.p.v. het ingebouwde deelblad bij het delen van content</string>

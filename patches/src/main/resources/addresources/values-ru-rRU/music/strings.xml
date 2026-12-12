@@ -244,6 +244,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_remember_repeat_state_title">Запомнить состояние повтора</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Запомнить состояние перемешивания</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Перемешивать только непрослушанные треки альбома</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Включение перемешивания во время прослушивания альбома сохраняет треки, которые уже прозвучали до текущего, и перемешивает только остальные</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Пауза при беззвучном режиме</string>
   <string name="morphe_music_pause_when_muted_summary">Приостанавливает воспроизведение, когда системный звук выключен, и возобновляет его при увеличении громкости</string>
@@ -917,6 +920,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_search_empty">Введите название песни и исполнителя</string>
   <string name="morphe_music_lyrics_search_google">Поиск в Google</string>
   <string name="morphe_music_lyrics_search_no_providers">Ни один из включённых провайдеров не может искать другие песни</string>
+  <string name="morphe_music_lyrics_import_ttml">Импортировать файл TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Текст песни импортирован из файла</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">В файле отсутствует текст песни в формате TTML</string>
   <string name="morphe_music_lyrics_saved">Сохранено</string>
   <string name="morphe_music_lyrics_written_by">Автор: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Подсвечивать синхронизированные слова или слоги</string>

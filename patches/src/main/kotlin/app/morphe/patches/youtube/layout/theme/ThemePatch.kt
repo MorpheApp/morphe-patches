@@ -57,10 +57,10 @@ import app.morphe.patches.youtube.misc.playservice.is_21_06_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_08_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_35_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_39_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_41_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_44_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_45_or_greater
-import app.morphe.patches.youtube.misc.playservice.is_21_46_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -704,8 +704,8 @@ val themePatch = baseThemePatch(
         // A transparent top bar and tabs bar of a channel page show the previous page through them
         // while the channel page slides in over it. They keep the background of the theme instead.
         // The transparent top bar itself is kept, as the gradient at the top of the 'You' tab goes on below it.
-        // With Interface ambient colors (Ambient mode patch) a glowing page keeps them transparent,
-        // so the glow goes on below them.
+        // With Interface ambient colors (Ambient mode patch) a glowing feed page keeps them
+        // transparent, so the glow goes on below them.
         if (is_21_35_or_greater) {
             val transparentTopBar = "$EXTENSION_CLASS->useTransparentTopBar(Z)Z"
             // The header of a page, such as the one of a channel, gets the background of the theme
@@ -722,7 +722,7 @@ val themePatch = baseThemePatch(
             }
 
             // The tabs bar of a page is left without a background while the transparent top bar is on.
-            if (is_21_46_or_greater) {
+            if (is_21_39_or_greater) {
                 TabsBarTransparentTopBarFeatureFlagFingerprint.let {
                     it.method.insertLiteralOverride(it.instructionMatches.last().index, transparentTopBar)
                 }

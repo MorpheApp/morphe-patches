@@ -14,6 +14,7 @@ import androidx.annotation.Nullable;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.discordrpc.Track;
+import app.morphe.extension.youtube.patches.ghostplay.GhostPlayPatch;
 
 /**
  * Shows the playing video with {@link app.morphe.extension.shared.discordrpc.DiscordRpcPatch}.
@@ -51,9 +52,21 @@ public final class DiscordRpcPatch {
         }
     }
 
+    /**
+     * Re-evaluates the presence after Ghost mode changed, to hide or resume it immediately.
+     */
+    public static void onGhostModeChanged() {
+        Utils.runOnMainThreadNowOrLater(DiscordRpcPatch::updateTrack);
+    }
+
     private static void updateTrack() {
         MediaMetadata metadata = currentMetadata;
         if (metadata == null || !app.morphe.extension.shared.discordrpc.DiscordRpcPatch.isEnabled()) {
+            return;
+        }
+
+        if (GhostPlayPatch.isCurrentVideoGhost()) {
+            app.morphe.extension.shared.discordrpc.DiscordRpcPatch.clearPresence();
             return;
         }
 

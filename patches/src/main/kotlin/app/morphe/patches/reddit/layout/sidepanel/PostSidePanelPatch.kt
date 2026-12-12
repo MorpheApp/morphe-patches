@@ -132,20 +132,21 @@ val postSidePanelPatch = patch(
                 0,
                 presentationHookSmali("useProfilePanel")
             )
+        }
 
-            // Open screens from the profile panel on top of it, instead of replacing the feed behind it.
-            ScreenPushFingerprint.let {
-                val pushMatch = it.instructionMatches.last()
-                val mainRegister = pushMatch.instruction.registersUsed.last()
+        // Screens pushed as the main screen open behind a panel or bottom sheet. Close a post
+        // panel before the push, and open screens from the profile panel on top of it.
+        ScreenPushFingerprint.let {
+            val pushMatch = it.instructionMatches.last()
+            val mainRegister = pushMatch.instruction.registersUsed.last()
 
-                it.method.addInstructions(
-                    pushMatch.index,
-                    """
-                        invoke-static { v$mainRegister }, $EXTENSION_CLASS->pushAsMainScreen(Z)Z
-                        move-result v$mainRegister
-                    """
-                )
-            }
+            it.method.addInstructions(
+                pushMatch.index,
+                """
+                    invoke-static { v$mainRegister }, $EXTENSION_CLASS->pushAsMainScreen(Z)Z
+                    move-result v$mainRegister
+                """
+            )
         }
 
         // Show the full-screen reply editor like the post or profile it is opened from,

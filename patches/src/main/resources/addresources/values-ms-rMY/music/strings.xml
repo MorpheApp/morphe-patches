@@ -244,6 +244,9 @@ Menjeda crossfade untuk menonton video muzik boleh menyebabkan beberapa video me
   <string name="morphe_music_remember_repeat_state_title">Ingat keadaan ulangan</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Ingat status rawak</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Rawak trek album yang belum dimainkan sahaja</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Menghidupkan rawak semasa album mengekalkan trek yang telah dimainkan sebelum trek semasa, dan hanya merawakkan baki trek yang lain</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Jeda apabila disenyapkan</string>
   <string name="morphe_music_pause_when_muted_summary">Menjedakan mainan semula apabila volum sistem disenyapkan dan menyambung semula apabila volum dinaikkan</string>
@@ -917,6 +920,9 @@ Kuki yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_search_empty">Masukkan tajuk lagu dan artis</string>
   <string name="morphe_music_lyrics_search_google">Cari dengan Google</string>
   <string name="morphe_music_lyrics_search_no_providers">Tiada penyedia yang didayakan boleh mencari lagu lain</string>
+  <string name="morphe_music_lyrics_import_ttml">Import fail TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Lirik telah diimport daripada fail</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Fail tidak mempunyai lirik TTML</string>
   <string name="morphe_music_lyrics_saved">Disimpan</string>
   <string name="morphe_music_lyrics_written_by">Ditulis oleh: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Serlahkan perkataan atau suku kata yang disinkronkan</string>

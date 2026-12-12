@@ -143,10 +143,8 @@ public final class CaptionViewportPolicy {
     }
 
     static boolean dualPartNeedsInvalidate(boolean textChanged, boolean metricsChanged, boolean appearanceChanged,
-                                           boolean styleChanged, boolean foregroundChanged,
-                                           boolean lineBackgroundChanged) {
-        return textChanged || metricsChanged || appearanceChanged || styleChanged
-                || foregroundChanged || lineBackgroundChanged;
+                                           boolean foregroundChanged, boolean lineBackgroundChanged) {
+        return textChanged || metricsChanged || appearanceChanged || foregroundChanged || lineBackgroundChanged;
     }
 
     static boolean dualOverlayNeedsForceLayout(boolean wasVisible, boolean childrenOrPlacementChanged) {

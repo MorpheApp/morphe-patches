@@ -62,7 +62,7 @@ private object PostPreviewComponentToStringFingerprint : Fingerprint(
     )
 )
 
-/** The optional fragment of a GraphQL post preview with the saved state of the post. */
+/** The optional fragment of a GraphQL post preview with the viewer's Save and Follow states. */
 private object PostPreviewPostToStringFingerprint : Fingerprint(
     name = "toString",
     filters = listOf(
@@ -71,6 +71,21 @@ private object PostPreviewPostToStringFingerprint : Fingerprint(
             opcode = Opcode.IGET_OBJECT,
             definingClass = "this",
             location = MatchAfterWithin(5)
+        )
+    )
+)
+
+/** The followed status in the action states of a GraphQL post preview. */
+private object PostPreviewFollowedStatusFingerprint : Fingerprint(
+    name = "toString",
+    filters = listOf(
+        string("PostPreviewActionHandlerInfoFragment(__typename="),
+        string(", followedForNotificationsStatus="),
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "this",
+            type = "Lcom/reddit/type/PostFollowedStatus;",
+            location = MatchAfterWithin(7)
         )
     )
 )
@@ -151,6 +166,25 @@ private fun saveCompletionFingerprint(operation: String) = Fingerprint(
     )
 )
 
+/** Reads the remote follow result before the repository updates the local post. */
+private fun followCompletionFingerprint(operation: String) = Fingerprint(
+    definingClass = "Lcom/reddit/link/impl/data/repository/",
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.IGET_OBJECT,
+            definingClass = "Lcom/reddit/link/impl/data/repository/RedditLinkRepository\$$operation\$1;",
+            name = "result"
+        ),
+        methodCall(smali = "Ljava/lang/Boolean;->booleanValue()Z"),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+        methodCall(
+            parameters = listOf(LINK_TYPE, "Z", "Lkotlin/coroutines/jvm/internal/ContinuationImpl;"),
+            returnType = "Ljava/lang/Object;",
+            location = MatchAfterWithin(10)
+        )
+    )
+)
+
 /** Activates a Reddit session and persists the new session name and mode. */
 private object ActivateRedditSessionFingerprint : Fingerprint(
     definingClass = "Lcom/reddit/session/",
@@ -162,13 +196,13 @@ private object ActivateRedditSessionFingerprint : Fingerprint(
     filters = listOf(string("active_session_mode"), string("active_session_name"))
 )
 
-internal fun hookSavedPostState() {
+internal fun hookPostActionState() {
     ActivateRedditSessionFingerprint.method.addInstructions(
         0,
-        "invoke-static {}, $EXTENSION_CLASS->clearSavedPostStates()V"
+        "invoke-static {}, $EXTENSION_CLASS->clearPostActionStates()V"
     )
 
-    hookFeedPreviewSaveState()
+    hookFeedPreviewState()
 
     LinkFeedActionBarFingerprint.method.apply {
         val link = if (AccessFlags.STATIC.isSet(accessFlags)) "p0" else "p1"
@@ -191,13 +225,31 @@ internal fun hookSavedPostState() {
             )
         }
     }
+
+    listOf("subscribeToPost" to 1, "unsubscribeFromPost" to 0).forEach { (operation, followed) ->
+        followCompletionFingerprint(operation).let {
+            val (_, _, result, updateLink) = it.instructionMatches
+            val resultRegister = result.getInstruction<OneRegisterInstruction>().registerA
+            val linkRegister = updateLink.instruction.registersUsed[1]
+            it.method.addInstructions(
+                result.index + 1,
+                """
+                    move-object/from16 t0, v$linkRegister
+                    move/from16 t1, v$resultRegister
+                    const/16 t2, $followed
+                    invoke-static/range { t0 .. t2 }, $EXTENSION_CLASS->onLinkFollowCompleted(${LINK_TYPE}ZZ)V
+                """
+            )
+        }
+    }
 }
 
-private fun hookFeedPreviewSaveState() = GraphQlFeedPostLinkFingerprint.let {
+private fun hookFeedPreviewState() = GraphQlFeedPostLinkFingerprint.let {
     val (_, mapperCall, linkResult) = it.instructionMatches
     val previewType = mapperCall.methodReference.parameterTypes.last().toString()
     val postField = PostPreviewComponentToStringFingerprint.instructionMatches.last().fieldReference
     val actionInfoField = PostPreviewPostToStringFingerprint.instructionMatches.last().fieldReference
+    val followedStatusField = PostPreviewFollowedStatusFingerprint.instructionMatches.last().fieldReference
 
     val previewRegister = mapperCall.instruction.registersUsed.last()
     val linkRegister = linkResult.getInstruction<OneRegisterInstruction>().registerA
@@ -205,16 +257,17 @@ private fun hookFeedPreviewSaveState() = GraphQlFeedPostLinkFingerprint.let {
         throw PatchException("The preview mapper overwrites the post preview with its result")
     }
 
-    // The mapper sets Link.saved to false if the preview has no action info fragment.
+    // The mapper defaults missing saved and subscription states to false.
     val publish = it.classDef.addMethod(
-        name = "patch_publishPreviewSaveState",
+        name = "patch_publishPreviewState",
         accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
         parameters = listOf(previewType, LINK_TYPE),
         smali = """
             iget-object v0, p0, $postField
             iget-object v0, v0, $actionInfoField
             if-eqz v0, :done
-            invoke-static { p1 }, $PUBLISH_LINK
+            iget-object v0, v0, $followedStatusField
+            invoke-static { p1, v0 }, $EXTENSION_CLASS->onPostPreviewLink(${LINK_TYPE}Ljava/lang/Object;)V
             :done
             return-void
         """
@@ -230,7 +283,7 @@ private fun hookFeedPreviewSaveState() = GraphQlFeedPostLinkFingerprint.let {
 }
 
 private fun hookFeedLinkFetch() {
-    // Post previews have no saved state until the secondary fetch loads their full posts.
+    // The secondary fetch supplies saved and followed states that post previews can omit.
     // Other patches also change this flag, and then the fingerprint no longer matches again.
     PostsToLoadFingerprint.let {
         val flag = it.instructionMatches.last()
@@ -255,9 +308,9 @@ private fun hookFeedLinkFetch() {
 }
 
 /**
- * Passes the post ID to the action bar and publishes saved state from the same Link Reddit uses.
+ * Passes the post ID to the action bar and publishes Save and Follow states from its Link.
  */
-internal fun hookPostDetailSaveState(): FieldReference {
+internal fun hookPostDetailActionState(): FieldReference {
     PostUnitViewStateFingerprint.let {
         it.clearMatch()
         val link = it.instructionMatches[1]

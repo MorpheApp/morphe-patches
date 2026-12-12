@@ -244,6 +244,9 @@ Pozastavení crossfade kvůli sledování hudebního videa může zanechat někt
   <string name="morphe_music_remember_repeat_state_title">Zapamatovat si stav opakování</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Zapamatovat si stav náhodného přehrávání</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Přehrávat náhodně pouze nepřehrané skladby z alba</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Zapnutí náhodného přehrávání během alba ponechá skladby, které již byly přehrány před aktuální skladbou, a náhodně promíchá pouze zbytek</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Pozastavit při vypnutém zvuku</string>
   <string name="morphe_music_pause_when_muted_summary">Pozastaví přehrávání, když je systémový zvuk vypnutý, a obnoví jej po zvýšení hlasitosti</string>
@@ -917,6 +920,9 @@ Požadované cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAP
   <string name="morphe_music_lyrics_search_empty">Zadejte název skladby a interpreta.</string>
   <string name="morphe_music_lyrics_search_google">Hledat pomocí Google</string>
   <string name="morphe_music_lyrics_search_no_providers">Žádný z povolených poskytovatelů nemůže vyhledávat jiné skladby.</string>
+  <string name="morphe_music_lyrics_import_ttml">Importovat soubor TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Text písně byl ze souboru importován</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Soubor neobsahuje text písně ve formátu TTML</string>
   <string name="morphe_music_lyrics_saved">Uloženo</string>
   <string name="morphe_music_lyrics_written_by">Napsal: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Zvýrazňovat synchronizovaná slova nebo slabiky</string>
