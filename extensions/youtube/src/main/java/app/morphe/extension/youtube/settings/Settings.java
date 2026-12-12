@@ -240,6 +240,8 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting RESTORE_ORIGINAL_TITLES = new BooleanSetting("morphe_restore_original_titles", FALSE, true);
     public static final BooleanSetting DISABLE_AUTO_FEED_REFRESH = new BooleanSetting("morphe_disable_auto_feed_refresh", FALSE);
     public static final BooleanSetting DISABLE_HOME_BUTTON_FEED_REFRESH = new BooleanSetting("morphe_disable_home_button_feed_refresh", FALSE);
+    public static final BooleanSetting RESTORE_HOME_FEED = new BooleanSetting("morphe_restore_home_feed", FALSE);
+    public static final BooleanSetting RESTORE_HOME_FEED_REDO = new BooleanSetting("morphe_restore_home_feed_redo", TRUE, parent(RESTORE_HOME_FEED));
     public static final EnumSetting<FeedCardLayout> FEED_CARD_LAYOUT = new EnumSetting<>("morphe_feed_card_layout", FeedCardLayout.CLASSIC, true);
     public static final BooleanSetting ASK_SUMMARIZE_FLYOUT_MENU = new BooleanSetting("morphe_ask_summarize_flyout_menu", FALSE);
     public static final StringSetting ASK_PANEL_TEMPLATE = new StringSetting("morphe_ask_panel_template", "", false, false);

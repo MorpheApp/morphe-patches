@@ -2002,6 +2002,14 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_reverse_playlist_autoplay_title">Reverse playlist autoplay</string>
     <string name="morphe_reverse_playlist_autoplay_summary">Playlists autoplay from the last video to the first. Mixes are not reversed</string>
 
+    <!-- layout.restorehomefeed.restoreHomeFeedPatch -->
+    <string name="morphe_restore_home_feed_title">Restore Home feed</string>
+    <string name="morphe_restore_home_feed_summary">After Home is refreshed, an undo button in the toolbar brings back the feed it replaced, as far as it was scrolled</string>
+    <string name="morphe_restore_home_feed_redo_title">Show the redo button</string>
+    <string name="morphe_restore_home_feed_redo_summary">Keeps the button after an undo, so the feed you came from can be brought back. Turn this off to have the button do nothing but undo</string>
+    <string name="morphe_restore_home_feed_undo_description">Undo Home feed refresh</string>
+    <string name="morphe_restore_home_feed_redo_description">Redo Home feed refresh</string>
+
     <!-- layout.returnyoutubedislike.returnYouTubeDislikePatch -->
     <string name="morphe_ryd_feed_counts_position_title">Feed thumbnail like position</string>
     <string name="morphe_ryd_feed_counts_position_entry_1">Next to view count</string>
