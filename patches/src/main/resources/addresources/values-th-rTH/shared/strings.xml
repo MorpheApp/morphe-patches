@@ -214,6 +214,7 @@ Second \"item\" text"</string>
 พฤติกรรมดังกล่าวหายไปก่อนหน้านี้ในการค้นหา ดังนั้นอาจมีแฟล็กคุณสมบัติมากกว่าหนึ่งอันที่เกี่ยวข้อง หรือคำตอบใดคำตอบหนึ่งอาจผิด"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">กำหนดค่าตัวเลือก MicroG</string>
   <string name="microg_settings_ai_hint">จัดการการลงชื่อเข้าใช้บัญชี Google, GmsCore และการตั้งค่าการแจ้งเตือนแบบพุชพื้นหลัง</string>
   <string name="microg_settings_summary">เปิดการตั้งค่า MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -248,6 +249,9 @@ Second \"item\" text"</string>
 • แอปพลิเคชันอาจปิดโดยสุ่ม
 • การแจ้งเตือนอาจใช้งานไม่ได้
 • การเล่นเพลง/วิดีโอขณะอยู่เบื้องหลังอาจใช้งานไม่ได้"</string>
+  <string name="morphe_gms_core_remote_auth_title">ลงชื่อเข้าใช้แอป Google</string>
+  <string name="morphe_gms_core_remote_auth_summary">อนุญาตให้ลงชื่อเข้าใช้แอป Google อื่นๆ ผ่าน MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">จำเป็นต้องอัปเดตเป็น MicroG-RE เวอร์ชันล่าสุด</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">เปิดแผ่นแชร์ระบบ</string>
   <string name="morphe_open_system_share_sheet_summary">เปิดแผ่นแชร์ของระบบแทนแผ่นในแอปเมื่อแชร์เนื้อหา</string>

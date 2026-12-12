@@ -244,6 +244,9 @@ crossfade-ის შეჩერებამ მუსიკალური ვ�
   <string name="morphe_music_remember_repeat_state_title">გამეორების მდგომარეობის დამახსოვრება</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">არევის მდგომარეობის დამახსოვრება</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">გაურიეთ მხოლოდ ალბომის გაუსმენელი ტრეკები</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">ალბომის მოსმენისას შემთხვევითი რეჟიმის ჩართვა ინარჩუნებს იმ ტრეკებს, რომლებიც უკვე გაისმა მიმდინარე ტრეკამდე, და მხოლოდ დანარჩენებს ურევს</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">შეაჩეროს ხმის გათიშვისას</string>
   <string name="morphe_music_pause_when_muted_summary">აჩერებს დაკვრას, როდესაც სისტემის ხმა გათიშულია და განაახლებს მას ხმის მომატებისას</string>
@@ -917,6 +920,9 @@ Spotify-ის ანგარიშის ამგვარი გამოყ
   <string name="morphe_music_lyrics_search_empty">შეიყვანეთ სიმღერის სათაური და მომღერალი</string>
   <string name="morphe_music_lyrics_search_google">ძებნა Google-ით</string>
   <string name="morphe_music_lyrics_search_no_providers">ჩართულ პროვაიდერებს არ შეუძლიათ სხვა სიმღერების ძიება</string>
+  <string name="morphe_music_lyrics_import_ttml">TTML ფაილის იმპორტი</string>
+  <string name="morphe_music_lyrics_import_ttml_success">ტექსტი იმპორტირებულია ფაილიდან</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">ფაილს არ აქვს TTML ტექსტი</string>
   <string name="morphe_music_lyrics_saved">შენახულია</string>
   <string name="morphe_music_lyrics_written_by">დაწერა: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">სინქრონიზებული სიტყვების ან მარცვლების გამოკვეთა</string>

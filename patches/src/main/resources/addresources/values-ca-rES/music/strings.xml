@@ -244,6 +244,9 @@ Pausar el crossfade per veure un vídeo musical pot deixar alguns vídeos en neg
   <string name="morphe_music_remember_repeat_state_title">Recordar l\'estat de repetició</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Recordar l\'estat de reproducció aleatòria</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Barrajar només les pistes de l\'àlbum no reproduïdes</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Si actives la barreja durant un àlbum, es mantinen les pistes que ja s\'han reproduït abans de la pista actual i només es barregen la resta</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Pausa quan està silenciat</string>
   <string name="morphe_music_pause_when_muted_summary">Atura la reproducció quan el volum del sistema està silenciat i la reprende quan es puja el volum</string>
@@ -917,6 +920,9 @@ Cookies requerides: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_search_empty">Introdueix un títol de la cançó i un artista</string>
   <string name="morphe_music_lyrics_search_google">Cerca amb Google</string>
   <string name="morphe_music_lyrics_search_no_providers">Cap dels proveïdors habilitats pot cercar altres cançons</string>
+  <string name="morphe_music_lyrics_import_ttml">Importa fitxer TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Lletra importada del fitxer</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">El fitxer no té lletres TTML</string>
   <string name="morphe_music_lyrics_saved">Desat</string>
   <string name="morphe_music_lyrics_written_by">Escrit per: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Ressaltar paraules o síl·labes sincronitzades</string>

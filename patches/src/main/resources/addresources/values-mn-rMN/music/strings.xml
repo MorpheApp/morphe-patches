@@ -244,6 +244,9 @@ Fade-ийн хугацаанаас богино дуунууд crossfade хий�
   <string name="morphe_music_remember_repeat_state_title">Давтах төлөвийг санаж байх</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Холих төлөвийг санаж байх</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Альбомын зөвхөн тоглоогүй дуунуудыг хольж тоглуулах</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Альбом тоглуулж байх үед хольж тоглуулах функцийг асаавал өмнө нь тогلسон дуунуудыг хэвээр үлдээж, үлдсэн дуунуудыг хольж тоглуулна</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Дууггүй болгох үед түр зогсоох</string>
   <string name="morphe_music_pause_when_muted_summary">Системийн дууг дууггүй болгох үед тоглуулалтыг түр зогсоож, дууг ихэсгэх үед дахин ажиллуулна</string>
@@ -917,6 +920,9 @@ Spotify-ийн бүртгэлийг ингэж ашиглах нь Spotify-ий�
   <string name="morphe_music_lyrics_search_empty">Дууны нэр болон уран бүтээлчийг оруулна уу</string>
   <string name="morphe_music_lyrics_search_google">Google-ээр хайх</string>
   <string name="morphe_music_lyrics_search_no_providers">Идэвхжүүлсэн нийлүүлэгчдийн хэн нь ч бусад дууг хайж чадахгүй байна</string>
+  <string name="morphe_music_lyrics_import_ttml">TTML файл импортлох</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Файлаас дууны үгийг импортлолоо</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Файлд TTML дууны үг байхгүй байна</string>
   <string name="morphe_music_lyrics_saved">Хадгалагдсан</string>
   <string name="morphe_music_lyrics_written_by">Зохиолч: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Цаг хугацааны синхрончлолтой үг эсвэл үеийг тодруулах</string>

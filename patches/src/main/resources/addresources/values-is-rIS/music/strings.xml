@@ -244,6 +244,9 @@ Að gera hlé á crossfade til að horfa á tónlistarmyndband getur skilið sum
   <string name="morphe_music_remember_repeat_state_title">Muna endurtekningarstillingu</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Muna stillingu fyrir handahófsspilun</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Sveifla aðeins óspilaðar ljóðlagasnúðningar albums</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Ef sveiflan er kveikt á meðan album spilar er haldið í þeim lögum sem spiluðu fyrir núverandi lag, og aðeins restunum er sveiflað</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Stöðva þegar slökkt er á hljóði</string>
   <string name="morphe_music_pause_when_muted_summary">Stöðvar spilun þegar hljóðstyrkur kerfisins er slökkvaður og hefur hana aftur upp þegar hljóðstyrkurinn hækkar</string>
@@ -917,6 +920,9 @@ Nauðsynlegar vafrakökur: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure
   <string name="morphe_music_lyrics_search_empty">Sláðu inn lagtitil og flytjanda</string>
   <string name="morphe_music_lyrics_search_google">Leita með Google</string>
   <string name="morphe_music_lyrics_search_no_providers">Enginn af virkum þjónustuaðilum getur leitað að öðrum lögum.</string>
+  <string name="morphe_music_lyrics_import_ttml">Flytja TTML-skrá inn</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Fluttst texti frá skrá</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Skráin inniheldur engar TTML-lög</string>
   <string name="morphe_music_lyrics_saved">Vistað</string>
   <string name="morphe_music_lyrics_written_by">Ritið af: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Auðkenna samstillt orð eða atkvæði</string>

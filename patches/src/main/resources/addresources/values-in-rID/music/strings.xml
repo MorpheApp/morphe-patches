@@ -244,6 +244,9 @@ Menjeda crossfade untuk menonton video musik dapat membuat beberapa video menjad
   <string name="morphe_music_remember_repeat_state_title">Ingat status ulangi</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Ingat status acak</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Kocok hanya trek album yang belum diputar</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Mengaktifkan kocok saat memutar album akan mempertahankan trek yang sudah diputar sebelum trek saat ini, dan hanya mengocok sisanya</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Jeda saat dibisukan</string>
   <string name="morphe_music_pause_when_muted_summary">Menjeda pemutaran saat volume sistem dibisukan dan melanjutkannya saat volume dinaikkan</string>
@@ -917,6 +920,9 @@ Cookie yang diperlukan: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1P
   <string name="morphe_music_lyrics_search_empty">Masukkan judul lagu dan artis</string>
   <string name="morphe_music_lyrics_search_google">Cari dengan Google</string>
   <string name="morphe_music_lyrics_search_no_providers">Tidak ada penyedia yang diaktifkan yang dapat mencari lagu lain.</string>
+  <string name="morphe_music_lyrics_import_ttml">Impor file TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Lirik telah diimpor dari file</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">File tidak memiliki lirik TTML</string>
   <string name="morphe_music_lyrics_saved">Tersimpan</string>
   <string name="morphe_music_lyrics_written_by">Ditulis oleh: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Sorot kata atau suku kata yang disinkronkan</string>

@@ -480,6 +480,8 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">サムネイルをスクラブしてプレビュー</string>
   <string name="morphe_feed_thumbnail_scrub_summary">フィードの動画サムネイルを短く押し、横にドラッグして動画をプレビューし、選択した時間から開きます。サムネイルの外側を上下にスライドするとキャンセルされます</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">スクラブで動画を開く</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">サムネイルのスクラブを離したときに、選択した時間の動画を開く。プレビューのみにする場合はオフにする</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">離してキャンセル</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">スライドによるシークを有効化</string>
@@ -862,7 +864,6 @@ Androidのユーザー補助設定や、配信者が意図的に配置した設�
   <string name="morphe_caption_appearance_shared_layout">共有レイアウト</string>
   <string name="morphe_caption_appearance_bottom">下</string>
   <string name="morphe_caption_appearance_top">上</string>
-  <string name="morphe_caption_appearance_accessibility_override">Androidの字幕設定によって上書きされます。</string>
   <string name="morphe_caption_appearance_auto_save">変更は自動的に保存されます</string>
   <string name="morphe_caption_appearance_reset_primary">プライマリスタイルをリセット</string>
   <string name="morphe_caption_appearance_reset_secondary">セカンダリスタイルをリセット</string>

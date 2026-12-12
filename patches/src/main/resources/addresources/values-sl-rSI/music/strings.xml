@@ -244,6 +244,9 @@ Začasna ustavitev crossfadea za ogled glasbenega videoposnetka lahko pusti neka
   <string name="morphe_music_remember_repeat_state_title">Zapomni stanje ponavljanja</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Zapomni stanje naključnega vrstnega reda</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Premešaj samo nepredvane skladbe albuma</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Vklopitev premešavanja med predvajanjem albuma ohrani skladbe, ki so se že predvajale pred trenutno skladbo, in premeša le ostale</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Zakdni, ko je izklopljen zvok</string>
   <string name="morphe_music_pause_when_muted_summary">Zakdni predvajanje, ko je sistemska glasnost izklopljena, ter ga ponovno zažene, ko se glasnost poveča</string>
@@ -912,6 +915,9 @@ Zahtevani piškotki: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_search_empty">Vnesite naslov pesmi in izvajalca</string>
   <string name="morphe_music_lyrics_search_google">Išči z Googlom</string>
   <string name="morphe_music_lyrics_search_no_providers">Noben od omogočenih ponudnikov ne more iskati drugih pesmi</string>
+  <string name="morphe_music_lyrics_import_ttml">Uvozi datoteko TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Besedilo pesmi je bilo uvoženo iz datoteke</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Datoteka ne vsebuje TTML besedila pesmi</string>
   <string name="morphe_music_lyrics_saved">Shranjeno</string>
   <string name="morphe_music_lyrics_written_by">Napisal: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Poudarite sinhronizirane besede ali zloge</string>

@@ -244,6 +244,9 @@ Pausar o crossfade para ver un vídeo musical pode deixar algúns vídeos en neg
   <string name="morphe_music_remember_repeat_state_title">Lembrar estado de repetición</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Lembrar estado de reprodución aleatoria</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Aleatorizar só as pistas do álbum non reproducidas</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Activar a aleatorización durante un álbum mantén as pistas que xa se reproduciron antes da pista actual, e aleatoriza só o resto</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Pausa cando está silenciado</string>
   <string name="morphe_music_pause_when_muted_summary">Pausa a reprodución cando o volume do sistema está silenciado e retómala cando se aumenta o volume</string>
@@ -917,6 +920,9 @@ Cookies necesarias: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_search_empty">Introduce un título de canción e un artista</string>
   <string name="morphe_music_lyrics_search_google">Búsca con Google</string>
   <string name="morphe_music_lyrics_search_no_providers">Ningún dos provedores activados pode buscar outras cancións</string>
+  <string name="morphe_music_lyrics_import_ttml">Importar ficheiro TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Letras importadas desde o ficheiro</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">O ficheiro non ten letras TTML</string>
   <string name="morphe_music_lyrics_saved">Gardado</string>
   <string name="morphe_music_lyrics_written_by">Escrito por: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Resaltar palabras ou sílabas sincronizadas</string>

@@ -244,6 +244,9 @@ As jy oorgangsvervaging onderbreek om 'n musiekvideo te kyk, kan sommige video's
   <string name="morphe_music_remember_repeat_state_title">Onthou herhalingsstatus</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Onthou lukrake volgorde-status</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Skuif slegs ongespeelde albumsnitte gedeeltelik</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">As skuif tydens \'n album aangeskakel word, word die snitte wat reeds voor die huidige snit gespeel het behou, en word slegs die res geskuif</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Pause wanneer gedemp</string>
   <string name="morphe_music_pause_when_muted_summary">Pauseer terugspeel wanneer die sisteemvolume gedemp is en hervat dit wanneer die volume verhoog word</string>
@@ -917,6 +920,9 @@ Vereiste koekies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_search_empty">Voer \'n liedtitel en \'n kunstenaar in</string>
   <string name="morphe_music_lyrics_search_google">Soek met Google</string>
   <string name="morphe_music_lyrics_search_no_providers">Geen van die geaktiveerde verskaffers kan na ander liedjies soek nie</string>
+  <string name="morphe_music_lyrics_import_ttml">Voer TTML-lêer in</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Liriek vanaf die lêer ingevoer</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Die lêer het geen TTML-liriek nie</string>
   <string name="morphe_music_lyrics_saved">Gestoor</string>
   <string name="morphe_music_lyrics_written_by">Geskryf deur: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Beklemtoon gesinchroniseerde woorde of lettergrepe</string>

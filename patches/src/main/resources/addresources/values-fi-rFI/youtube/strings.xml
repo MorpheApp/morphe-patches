@@ -480,6 +480,8 @@ Tieto: Ei välttämättä toimi suoratoistoissa"</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">Selaa pikkukuvia esikatselua varten</string>
   <string name="morphe_feed_thumbnail_scrub_summary">Pidä hetken feedin videon pikkukuvaa painettuna ja vedä sivusuunnassa esikatsellaksesi videota ja avataksesi sen valitulla ajanhetkellä. Liukasta ylös tai alas pikkukuvan ulkopuolella peruuttaaksesi</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Kelaus avaa videon</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Avaa video valitussa kohdassa, kun vapautat pikkukuvan kelauksen. Poista käytöstä nähdäksesi vain esikatselun</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Vapauta peruuttaaksesi</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Ota kelaus liu\'uttamalla käyttöön</string>
@@ -862,7 +864,6 @@ Haku lähettää videon tunnuksen, ei YouTube-evästeitä tai tilin tunnistetiet
   <string name="morphe_caption_appearance_shared_layout">Jaettu asettelu</string>
   <string name="morphe_caption_appearance_bottom">Alareuna</string>
   <string name="morphe_caption_appearance_top">Yläreuna</string>
-  <string name="morphe_caption_appearance_accessibility_override">Androidin tekstityksen asetukset ohittavat tämän.</string>
   <string name="morphe_caption_appearance_auto_save">Muutokset tallennetaan automaattisesti</string>
   <string name="morphe_caption_appearance_reset_primary">Nollaa ensisijainen tyyli</string>
   <string name="morphe_caption_appearance_reset_secondary">Nollaa toissijainen tyyli</string>
