@@ -36,21 +36,15 @@ jobs:
         run: chmod +x gradlew
 
       - name: Check string resources
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew :patches:checkStringResources --no-daemon
 
       - name: Test
         timeout-minutes: 30
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew :patches:test :extensions:youtube:testDebugUnitTest :extensions:music:testDebugUnitTest --no-daemon
 
       # buildAndroid adds DEX to the jar in place. A later JVM task can recreate
       # that same archive without DEX, so Android packaging must run last.
       - name: Build Android bundle
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: ./gradlew :patches:buildAndroid -PpatchesName="Morphe Test Build" --no-daemon
 
       - name: Upload artifacts

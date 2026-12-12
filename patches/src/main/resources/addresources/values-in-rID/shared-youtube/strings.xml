@@ -61,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">Bawaan</string>
   <string name="morphe_download_mode_entry_in_app">Unduh dalam aplikasi</string>
   <string name="morphe_download_mode_entry_external">Pengunduh eksternal</string>
+  <string name="morphe_download_mode_entry_export">Ekspor ke dokumen</string>
+  <string name="morphe_export_video_download_quality">Kualitas</string>
+  <string name="morphe_export_video_download_format">Format</string>
+  <string name="morphe_export_video_download_audio_language">Bahasa audio</string>
+  <string name="morphe_export_video_download_audio_only">Audio saja</string>
+  <string name="morphe_export_video_download_button">Unduh</string>
   <string name="morphe_external_downloader_name_title">Nama paket pengunduh</string>
   <string name="morphe_external_downloader_name_summary">Nama paket aplikasi pengunduh eksternal yang terpasang</string>
   <string name="morphe_external_downloader_other_item_hint">Masukkan nama paket</string>
@@ -180,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' memerlukan masuk secara terpisah. Ketuk di sini untuk melanjutkan</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Saat ini sedang masuk ke \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">Untuk menggunakan fitur ini, ubah \'Klien bawaan\' menjadi \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Untuk menggunakan fitur ini, ubah \'Klien bawaan\' menjadi \'Android VR\'</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Dikontrol oleh MicroG-RE
+
+Untuk menggunakan alur masuk lama, nonaktifkan 'Masuk ke aplikasi Google'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Masuk ke \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Masuk ke 'Android VR' dapat memperbaiki masalah pemutaran untuk beberapa pengguna
 
@@ -284,7 +294,7 @@ Untuk masuk, tekan lanjutkan di bawah"</string>
   <string name="morphe_video_effects_custom_error_message">"Video ditampilkan tanpa efek sampai kode diperbaiki. Berikan kesalahan ini kepada AI yang menulis kodenya:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Kode berakhir di dalam fungsi atau komentar, jadi kemungkinan terpotong saat disalin atau ditempel. Teks yang ditempel dapat terpotong pada %d karakter.
+  <string name="morphe_video_effects_custom_cut_off_message">"Kode berakhir di dalam fungsi atau komentar, jadi kemungkinan terpotong saat disalin atau ditempel. Teks yang ditempel dapat terpotong pada %s karakter.
 
 Minta kode yang lebih pendek kepada AI, atau tempel kode dalam beberapa bagian."</string>
   <string name="morphe_video_effects_custom_copy_error">Kesalahan penyalinan</string>
@@ -464,8 +474,6 @@ ID video yang Anda tonton dikirim ke API Return YouTube Dislike, dan suka dan ti
   <string name="morphe_navigation_screen_title">Navigasi</string>
   <string name="morphe_privacy_screen_title">Privasi &amp; tautan</string>
   <string name="morphe_morphe_settings_screen_title">Setelan &amp; cadangan</string>
-  <string name="morphe_settings_search_bar_title">Tampilkan bilah pencarian di pengaturan</string>
-  <string name="morphe_settings_search_bar_summary">Layar pengaturan menampilkan bilah pencarian dengan tombol Bahasa dan Tentang, alih-alih nama pengaturan dan tombol pencarian</string>
   <string name="morphe_video_quality_category_title">Kualitas</string>
   <string name="morphe_video_audio_category_title">Audio</string>
   <string name="morphe_video_picture_category_title">Gambar</string>
@@ -548,4 +556,25 @@ ID video yang Anda tonton dikirim ke API Return YouTube Dislike, dan suka dan ti
   <string name="morphe_videos">Video</string>
   <string name="morphe_vote_downvote">Tidak sukai</string>
   <string name="morphe_vote_upvote">Sukai</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Aktifkan Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_account_title">Akun Discord</string>
+  <string name="morphe_discord_rpc_account_login_failed">Tidak dapat masuk ke Discord: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Tidak dapat masuk ke Discord, tidak ada browser web yang terinstal</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">Tidak diperlukan, aplikasi Discord di perangkat ini menampilkan aktivitas Anda. Ketuk untuk tetap masuk</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">Masuk sebagai %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">Belum masuk. Ketuk untuk masuk</string>
+  <string name="morphe_discord_rpc_account_log_out">Keluar</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">Telah keluar</string>
+  <string name="morphe_discord_rpc_activity_name_title">Nama aktivitas</string>
+  <string name="morphe_discord_rpc_button_label_title">Label tombol</string>
+  <string name="morphe_discord_rpc_details_template_title">Baris pertama</string>
+  <string name="morphe_discord_rpc_display_category_title">Tampilan</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">Sembunyikan saat dijeda</string>
+  <string name="morphe_discord_rpc_show_buttons_title">Tampilkan tombol</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">Tampilkan stempel waktu</string>
+  <string name="morphe_discord_rpc_state_template_title">Baris kedua</string>
+  <string name="morphe_discord_rpc_templates_category_title">Teks</string>
 </resources>

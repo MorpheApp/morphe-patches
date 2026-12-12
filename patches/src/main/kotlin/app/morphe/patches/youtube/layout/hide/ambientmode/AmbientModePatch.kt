@@ -22,10 +22,12 @@ import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.matchSingle
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
+import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.shared.layout.theme.lithoColorHookPatch
 import app.morphe.patches.shared.layout.theme.lithoDrawableColorHook
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
 import app.morphe.patches.shared.misc.fix.proto.parseByteArrayMethodRef
+import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
@@ -33,9 +35,12 @@ import app.morphe.patches.youtube.layout.sponsorblock.ControlsOverlayFingerprint
 import app.morphe.patches.youtube.layout.theme.MainActivityOnCreateFingerprint
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.navigation.EXTENSION_BROWSE_PAGE_INTERFACE
+import app.morphe.patches.youtube.misc.navigation.EXTENSION_SEARCH_RESULTS_PAGE_INTERFACE
 import app.morphe.patches.youtube.misc.navigation.addBrowsePageHook
 import app.morphe.patches.youtube.misc.navigation.addBrowseViewHook
-import app.morphe.patches.youtube.misc.navigation.addSearchResultsHook
+import app.morphe.patches.youtube.misc.navigation.addSearchResultsPageHook
+import app.morphe.patches.youtube.misc.navigation.addSearchResultsViewHook
+import app.morphe.patches.youtube.misc.navigation.addSearchViewHook
 import app.morphe.patches.youtube.misc.navigation.browseIdHookPatch
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_02_or_greater
@@ -60,6 +65,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.RegisterRangeInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.util.MethodUtil
 
@@ -122,18 +128,19 @@ val ambientModePatch = patch(
                 sorting = PreferenceScreenPreference.Sorting.UNSORTED,
                 preferences = setOf(
                     SwitchPreference("morphe_enhanced_ambient_mode", summary = true),
+                    ListPreference("morphe_enhanced_ambient_mode_placement"),
                     NonInteractivePreference(
                         key = "morphe_enhanced_ambient_mode_strength",
                         tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
                         selectable = true
                     ),
                     NonInteractivePreference(
-                        key = "morphe_enhanced_ambient_mode_smoothing",
+                        key = "morphe_enhanced_ambient_mode_blur",
                         tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
                         selectable = true
                     ),
                     NonInteractivePreference(
-                        key = "morphe_enhanced_ambient_mode_blur",
+                        key = "morphe_enhanced_ambient_mode_smoothing",
                         tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
                         selectable = true
                     ),
@@ -144,6 +151,7 @@ val ambientModePatch = patch(
                         tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference",
                         selectable = true
                     ),
+                    ListPreference("morphe_enhanced_ambient_mode_battery_saving"),
                     SwitchPreference("morphe_shorts_ambient_mode", summary = true),
                     SwitchPreference("morphe_interface_ambient_colors", summary = true),
                     SwitchPreference("morphe_bypass_ambient_mode_restrictions", summary = true),
@@ -158,6 +166,35 @@ val ambientModePatch = patch(
         //
         lithoDrawableColorHook("$EXTENSION_ENHANCED_AMBIENT_MODE_CLASS->getLithoColor(Landroid/graphics/drawable/Drawable;I)I")
         videoTimeHook(EXTENSION_ENHANCED_AMBIENT_MODE_CLASS, "setVideoTime")
+
+        // Battery saving captures the video less often, and a scene cut as it goes to the screen.
+        // The coded frames are followed from decoder input to output release (including flush on seek).
+        fun hookMediaCodecCalls(call: String, extensionMethod: String, afterCall: Boolean = false) {
+            methodCall(smali = "Landroid/media/MediaCodec;->$call").matchAllMethodIndicesForEach { index ->
+                val instruction = getInstruction(index)
+                val registers = instruction.registersUsed
+                // The extension method takes the same registers as the call, the codec first.
+                val invoke = if (instruction is RegisterRangeInstruction) {
+                    "invoke-static/range { v${registers.first()} .. v${registers.last()} }"
+                } else {
+                    "invoke-static { ${registers.joinToString { "v$it" }} }"
+                }
+                addInstruction(
+                    if (afterCall) index + 1 else index,
+                    "$invoke, $EXTENSION_ENHANCED_AMBIENT_MODE_CLASS->$extensionMethod"
+                )
+            }
+        }
+        // Before the call, while the input buffer still holds the coded frame.
+        hookMediaCodecCalls("queueInputBuffer(IIIJI)V", "onCodecInput(Landroid/media/MediaCodec;IIIJI)V")
+        hookMediaCodecCalls("releaseOutputBuffer(IZ)V", "onOutputBufferReleased(Landroid/media/MediaCodec;IZ)V")
+        hookMediaCodecCalls(
+            "releaseOutputBuffer(IJ)V",
+            "onVideoFrameReleased(Landroid/media/MediaCodec;IJ)V",
+            afterCall = true
+        )
+        hookMediaCodecCalls("flush()V", "onCodecFlushed(Landroid/media/MediaCodec;)V")
+
         // Without this the rows of the playlist panel keep their plain background.
         TouchFeedbackDrawableDrawFingerprint.let {
             it.methodOrNull?.apply {
@@ -206,7 +243,7 @@ val ambientModePatch = patch(
         )
 
         //
-        // Interface ambient colors (home feeds and channel pages).
+        // Interface ambient colors (home feeds, channel pages and the search pages).
         //
         addBrowsePageHook(
             "$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->setBrowsePage(${EXTENSION_BROWSE_PAGE_INTERFACE}Ljava/lang/String;)V"
@@ -214,7 +251,27 @@ val ambientModePatch = patch(
         addBrowseViewHook(
             "$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->onBrowseViewCreated(${EXTENSION_BROWSE_PAGE_INTERFACE}Landroid/view/View;)V"
         )
-        addSearchResultsHook("$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->clearBrowseId()V")
+        addSearchResultsPageHook(
+            "$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->setSearchResultsPage(${EXTENSION_SEARCH_RESULTS_PAGE_INTERFACE})V"
+        )
+        addSearchResultsViewHook(
+            "$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->onSearchResultsViewCreated(${EXTENSION_SEARCH_RESULTS_PAGE_INTERFACE}Landroid/view/View;)V"
+        )
+        addSearchViewHook(
+            "$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->onSearchViewCreated(Ljava/lang/Object;Landroid/view/View;)V"
+        )
+        BackgroundPromoBindFingerprint.let {
+            it.method.apply {
+                val index = it.instructionMatches.last().index
+                val register = getInstruction<FiveRegisterInstruction>(index).registerC
+
+                addInstruction(
+                    index + 1,
+                    "invoke-static { v$register }, $EXTENSION_PAGE_AMBIENT_COLORS_CLASS->" +
+                            "setPromoBackground(Landroid/view/View;)V"
+                )
+            }
+        }
 
         //
         // Bypass ambient mode restrictions.
@@ -227,7 +284,7 @@ val ambientModePatch = patch(
 
                 replaceInstruction(
                     index,
-                    "invoke-static/range { v$register .. v$register }, $EXTENSION_CLASS->" +
+                    "invoke-static { v$register }, $EXTENSION_CLASS->" +
                             "bypassAmbientModeRestrictions(Landroid/os/PowerManager;)Z",
                 )
             }
@@ -236,9 +293,6 @@ val ambientModePatch = patch(
         val intentActionFingerprints = mutableListOf<Fingerprint>(
             IntentActionBroadcastReceiverFingerprint
         )
-        if (!is_21_43_or_greater) {
-            intentActionFingerprints += IntentActionSyntheticFingerprint
-        }
         if (is_21_02_or_greater) {
             intentActionFingerprints += IntentActionBroadcastReceiverAlternativeFingerprint
         }
@@ -252,10 +306,9 @@ val ambientModePatch = patch(
                     // This fingerprint is used multiple times.
                     PowerSaveModeSyntheticFingerprint.clearMatch()
 
-                    // Match may be null, as it may have already been replaced by another fingerprint.
-                    PowerSaveModeSyntheticFingerprint.matchOrNull(
-                                        mutableClassDefBy(reference.definingClass)
-                                    )?.method?.hook()
+                    PowerSaveModeSyntheticFingerprint.match(
+                        mutableClassDefBy(reference.definingClass)
+                    ).method.hook()
 
                     // 21.43+ inlines the lambda into the receiver.
                     if (is_21_43_or_greater) hook()
@@ -289,7 +342,7 @@ val ambientModePatch = patch(
                 moveResultIndex + 1,
                 """
                     const v$register, 0x1
-                    invoke-static/range { v$register .. v$register }, $EXTENSION_IS_AMBIENT_MODE_ENABLED
+                    invoke-static { v$register }, $EXTENSION_IS_AMBIENT_MODE_ENABLED
                     move-result v$register
                 """
             )

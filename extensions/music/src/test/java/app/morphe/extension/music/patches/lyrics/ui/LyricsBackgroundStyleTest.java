@@ -24,7 +24,7 @@ import app.morphe.extension.music.patches.lyrics.LyricsDirectories;
 import app.morphe.extension.music.patches.lyrics.LyricsTestEnv;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsShareCardRenderer.BackgroundMode;
 import app.morphe.extension.music.settings.Settings;
-import app.morphe.extension.music.settings.preference.LyricsTextColorPreference;
+import app.morphe.extension.music.settings.preference.LyricsTextSizeColorPreference;
 import app.morphe.extension.shared.Utils;
 
 public class LyricsBackgroundStyleTest {
@@ -74,9 +74,9 @@ public class LyricsBackgroundStyleTest {
         assertEquals(LyricsShareCardRenderer.textColorPreset(9),
                 LyricsTextColor.resolve(9, "#00FF00"));
         assertEquals("morphe_music_lyrics_text_color_preset_7",
-                LyricsTextColorPreference.colorNameKeyForSlot(9));
+                LyricsTextSizeColorPreference.colorNameKeyForSlot(9));
         assertEquals("morphe_settings_name_default_item",
-                LyricsTextColorPreference.colorNameKeyForSlot(0));
+                LyricsTextSizeColorPreference.colorNameKeyForSlot(0));
     }
 
     @Test
@@ -127,6 +127,58 @@ public class LyricsBackgroundStyleTest {
     }
 
     @Test
+    public void animatedArtworkFallsBackToDynamicBlur() {
+        Settings.LYRICS_PANEL_BG_SEPARATE.save(false);
+        LyricsBackgroundStyle.saveSurfaceMode(false, BackgroundMode.ANIMATED_ARTWORK);
+
+        assertTrue(LyricsBackgroundStyle.isAnimatedArtwork(false));
+        assertTrue(LyricsBackgroundStyle.isAnimatedArtwork(true));
+        assertTrue(LyricsBackgroundStyle.usesSurfaceBlurMeshFallback(false, null, null));
+        assertTrue(LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(false, null));
+        assertTrue(LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(true, null));
+        LyricsBackgroundStyle.saveDynamicBlurEnabled(false, false);
+        assertTrue(LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(false, null));
+    }
+
+    @Test
+    public void animatedArtworkSurfaceModeRoundTripsWithoutChangingShareCardMode() {
+        Settings.LYRICS_PANEL_BG_SEPARATE.save(false);
+        LyricsBackgroundStyle.saveMode(BackgroundMode.BLUR_MESH);
+        LyricsBackgroundStyle.saveSurfaceMode(false, BackgroundMode.ANIMATED_ARTWORK);
+
+        assertEquals(BackgroundMode.ANIMATED_ARTWORK, LyricsBackgroundStyle.savedSurfaceMode(false));
+        assertEquals(BackgroundMode.ANIMATED_ARTWORK, LyricsBackgroundStyle.savedSurfaceMode(true));
+        assertEquals(Settings.SHARE_BG_ANIMATED_ARTWORK,
+                Settings.LYRICS_PANEL_BG_MODE.get());
+        assertEquals(BackgroundMode.BLUR_MESH, LyricsBackgroundStyle.savedMode());
+    }
+
+    @Test
+    public void animatedArtworkFullscreenSeparateModeRoundTrips() {
+        Settings.LYRICS_PANEL_BG_SEPARATE.save(true);
+        LyricsBackgroundStyle.saveSurfaceMode(false, BackgroundMode.BLUR_MESH);
+        LyricsBackgroundStyle.saveSurfaceMode(true, BackgroundMode.ANIMATED_ARTWORK);
+
+        assertEquals(BackgroundMode.BLUR_MESH, LyricsBackgroundStyle.savedSurfaceMode(false));
+        assertEquals(BackgroundMode.ANIMATED_ARTWORK, LyricsBackgroundStyle.savedSurfaceMode(true));
+        assertTrue(LyricsBackgroundStyle.isAnimatedArtwork(true));
+        assertFalse(LyricsBackgroundStyle.isAnimatedArtwork(false));
+    }
+
+    @Test
+    public void resetPanelBackgroundClearsAnimatedArtwork() {
+        LyricsBackgroundStyle.saveSurfaceMode(false, BackgroundMode.ANIMATED_ARTWORK);
+        LyricsBackgroundStyle.saveSurfaceMode(true, BackgroundMode.ANIMATED_ARTWORK);
+
+        LyricsBackgroundStyle.resetPanelBackground(null);
+
+        assertEquals(BackgroundMode.BLUR_MESH, LyricsBackgroundStyle.savedSurfaceMode(false));
+        assertEquals(BackgroundMode.BLUR_MESH, LyricsBackgroundStyle.savedSurfaceMode(true));
+        assertFalse(LyricsBackgroundStyle.isAnimatedArtwork(false));
+        assertFalse(LyricsBackgroundStyle.isAnimatedArtwork(true));
+    }
+
+    @Test
     public void panelBackgroundIsIsolatedFromShareCardBackground() {
         Settings.LYRICS_SHARE_BG_MODE.resetToDefault();
         Settings.LYRICS_PANEL_BG_MODE.resetToDefault();
@@ -155,7 +207,7 @@ public class LyricsBackgroundStyleTest {
 
         LyricsBackgroundStyle.saveSurfaceMode(false, BackgroundMode.CUSTOM_IMAGE);
         assertTrue(LyricsBackgroundStyle.usesSurfaceBlurMeshFallback(false, null, null));
-        assertFalse(LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(false, null, null));
+        assertFalse(LyricsBackgroundStyle.shouldShowSurfaceDynamicBlur(false, null));
     }
 
     @Test

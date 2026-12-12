@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Folaigh</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Scrollú uathoibríoch an fhotha</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Tá cnaipe súgartha le feiceáil ar na fothaí, a chuireann tús le scrollú mall an fhotha. Má dhéantar teagmháil leis an bhfotha, stopann an scrollú</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Taispeánann fothaí cnaipe súgartha a chuireann tús le scrollú mall an fhotha. Má roghnaítear na cnaipí nascleanúna a cheilt, taispeánfar an cnaipe sa bharra nascleanúna ar fhóin. Má dhéantar teagmháil leis an bhfotha, stadfaidh an scrollú.</string>
   <string name="morphe_feed_auto_scroll_summary_off">Ní thaispeánann fothaí cnaipe seinm</string>
   <string name="morphe_feed_auto_scroll_speed_title">Luas an scrollaithe uathoibríoch</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Mall</string>
@@ -61,11 +61,29 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Tapa</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">An-tapa</string>
   <string name="morphe_feed_auto_scroll_start">Cuir tús leis an scrollú uathoibríoch</string>
-  <string name="morphe_feed_auto_scroll_stop">Stad an scrollú uathoibríoch</string>
+  <string name="morphe_feed_auto_scroll_pause">Cuir an scrollú uathoibríoch ar sos</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Scrollú fhotha snap</string>
   <string name="morphe_snap_feed_scroll_summary_on">Sleamhnaíonn gach scuabadh go barr an phoist seo chugainn nó an phoist roimhe sin. Déanann tarraingt mhall scrollú mar is gnách.</string>
   <string name="morphe_snap_feed_scroll_summary_off">Scrollaíonn sé an fotha go saor le gluaiseacht thapa</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Cártaí poist le coirnéil chruinnithe</string>
+  <string name="morphe_feed_cards_summary_on">Taispeántar postálacha sa bhfotha mar chártaí le coirnéil chruinnithe agus spás timpeall orthu</string>
+  <string name="morphe_feed_cards_summary_off">Taispeántar postálacha sa bhfuaim mar liosta comhréidh le línte deighilte</string>
+  <string name="morphe_feed_cards_ai_hint">Athraigh postálacha sa bhfotha ina gcártaí ar leith le coirnéil chothromaithe, in áit liosta chothrom le línte deighilte</string>
+  <string name="morphe_feed_cards_corner_title">Cruinnú coirnéal</string>
+  <string name="morphe_feed_cards_corner_summary">Cé chomh cruinn is atá coirnéil an chárta. Tugann 0 cártaí cearnacha</string>
+  <string name="morphe_feed_cards_spacing_title">Spásáil cártaí</string>
+  <string name="morphe_feed_cards_spacing_summary">Spás timpeall gach cárta</string>
+  <string name="morphe_feed_cards_stacked_title">Cártaí cruachta</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Ar fhothaí baile, carnann postálacha atá le teacht os cionn an bharra ag bun an scáileáin, ar nós paca cártaí a bhfuil scáthanna boga fúthu.</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Tagann postálacha atá le teacht isteach mar ghnáthliosta</string>
+  <string name="morphe_feed_cards_stack_count_title">Cártaí sa chruach</string>
+  <string name="morphe_feed_cards_stack_count_summary">Cé mhéad post atá le teacht a charnann os cionn an bharra bun</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Maolú carnach</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Laghdaítear infheictheacht na gcártaí sa chruach de réir a chéile. Má shocraítear ar 0 é, díghníomhachtófar an ghné seo.</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Doiléiriú cruachta</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Cé mhéad cárta sa chruach atá doiléir? Má shocraíonn tú ar 0 é, múchfar an ghné seo.</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Abhatáir ardchaighdeáin</string>
   <string name="morphe_high_quality_avatars_summary">Taispeánann sé abhatár úsáideoirí i réiteach iomlán</string>
@@ -85,6 +103,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Cnaipí ardchodarsnachta</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Taispeánann sé na cnaipí sa bharra nascleanúna nach bhfuil roghnaithe, chomh maith leis na cluaisíní ag an mbarr, i ndath dubh sa mhód éadrom agus i ndath bán sa mhód dorcha, in áit a bheith liath.</string>
+  <!-- layout.bottombar.navigationLabelSizePatch -->
+  <string name="morphe_navigation_label_size_title">Méid an lipéid</string>
+  <string name="morphe_navigation_label_size_summary">Méid téacs ainmneacha na gcnaipe sa bharra nascleanúna. Críochnaíonn ainmneacha nach n-oireann le \"…\"</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
   <string name="morphe_collapse_all_comments_title">Cnaipe chun gach trácht a laghdú</string>
   <string name="morphe_collapse_all_comments_summary">Taispeánann sé cnaipe in aice le líon na dtuairimí ar phostáil, a dhúnann nó a osclaíonn na tuairimí go léir</string>
@@ -94,6 +115,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Freagraí (fanann na príomhthráchtanna oscailte)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Freagraí ar fhreagraí (fanann freagraí díreacha ar oscailt)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Folaigh abhatár úsáideoirí sna tráchtanna</string>
+  <string name="morphe_hide_comment_avatars_summary">Folaíonn sé an t-abhatár in aice le hainmneacha údair na dtuairimí</string>
   <string name="morphe_hide_comment_community_badges_title">Folaigh suaitheantais phobail i dtuairimí</string>
   <string name="morphe_hide_comment_community_badges_summary">Folaíonn sé an suaitheantas gnóthachtála pobail in aice le hainmneacha na n-údar tuairimí</string>
   <string name="morphe_hide_comment_user_flairs_title">Folaigh lipéid úsáideora i dtuairimí</string>
@@ -195,6 +218,12 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_harmony_os">HarmonyOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_my_preset">Mo réamhshocrú</string>
+  <string name="morphe_glass_navigation_bar_preset_save">Sábháil mar Mo réamhshocrú</string>
+  <string name="morphe_glass_navigation_bar_preset_remove">Bain Mo réamhshocrú</string>
+  <string name="morphe_glass_navigation_bar_preset_saved">Sábháilte mar Mo réamhshocrú</string>
+  <string name="morphe_glass_navigation_bar_preset_removed">Baineadh Mo réamhshocrú</string>
   <string name="morphe_glass_navigation_bar_readability_title">Inléiteacht</string>
   <string name="morphe_glass_navigation_bar_readability_summary">Déanann sé an leathanach a éadromú taobh thiar de ghloine reoite éadrom, agus a dhorchú taobh thiar de ghloine dhorcha, ionas go bhfanann deilbhíní agus lipéid soiléir.</string>
   <string name="morphe_glass_navigation_bar_refraction_title">Athraonadh</string>
@@ -206,6 +235,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Is cnaipe cruinn é an cuardach atá suite in aice leis an mbarra nascleanúna, nó faoin mbarra taoibh ar tháibléid. Chun é a chur taobh istigh den bharra, cuir an Cuardach leis tríd an mbarra nascleanúna a chur in eagar.</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Tá an cuardach ag barr an bhaile</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Cuardaigh</string>
+  <string name="morphe_glass_navigation_bar_search_side_title">Taobh an chnaipe cuardaigh</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_right">Ar dheis</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_left">Ar chlé</string>
   <string name="morphe_glass_navigation_bar_shine_title">Lonraigh</string>
   <string name="morphe_glass_navigation_bar_shine_summary">Solas ag bualadh le himeall an ghloine, níos gile ag na coirnéil, le lonradh bog feadh an chiumhais uachtair</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Taispeáin lipéid</string>
@@ -245,6 +277,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Slonn rialta</string>
   <string name="morphe_keyword_filters_empty">Gan scagairí eochairfhocal</string>
   <string name="morphe_keyword_filters_invalid">Slonn rialta neamhbhailí: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Scagairí subreddit</string>
+  <string name="morphe_subreddit_filters_summary">Folaigh postálacha sa fhuilteach ó fho-Reddit a bhfuil ainm acu a mheaitseálann slonn rialta. Ní chuirtear cás na litreach san áireamh agus an meaitseáil á déanamh. Ní bhíonn na postálacha i bhfolach laistigh den fho-Reddit féin.</string>
+  <string name="morphe_subreddit_filters_hint">Slonn rialta</string>
+  <string name="morphe_subreddit_filters_empty">Gan scagairí subreddit</string>
+  <string name="morphe_subreddit_filters_invalid">Slonn rialta neamhbhailí: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Uasairde meáin an fhotha</string>
   <string name="morphe_feed_media_max_height_summary">Uasairde na n-íomhánna, na bhfíseán agus na ngailearaithe san fhotha, mar iolra dá leithead. Gearrtar meáin atá níos airde. Is é 1.33 réamhshocrú Reddit</string>
@@ -285,6 +323,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Cnaipe próifíle sa bharra uachtarach</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Baintear Tú as an barra nascleanúna. Tapáil ar an ícono próifíle sa bharrbarra chun é a oscailt</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Baineann sé thú ón mbarra nascleanúna agus taispeánann sé mar dheilbhín sa bharra uachtarach thú</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Scrollaigh</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Scrollú uathoibríoch an fhotha (seinn/sos)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Comhrá</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Comhrá (aicearra)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Nó greamaigh nasc chuig fotha saincheaptha</string>
@@ -368,6 +408,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Díchumasaigh svaidhpeáil sonraí an phoist</string>
   <string name="morphe_disable_post_detail_swipe_summary">Ní osclaíonn swipeáil ar thaobh i bpostáil an chéad phostáil eile nó an phostáil roimhe sin a thuilleadh</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Taispeáin téacs an phoist sa bhfotha</string>
+  <string name="morphe_show_post_text_in_feed_summary">Taispeánann sé téacs postálacha íomhá, gailearaí agus físeáin faoin ábhar meán i bhfothaí</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Línte téacs a phostáil</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Uasmhéid línte de théacs an phoist a thaispeántar faoin meán</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Cuardaigh próifílí i bhfolach</string>
   <string name="morphe_search_hidden_profiles_summary">Cuireann sé ar chumas an chuardaigh phróifíle teacht ar phoist ó phróifílí a cheolaíonn a gcuid post nó tráchtanna</string>
@@ -548,7 +593,9 @@ Ní féidir é seo a mhúchadh san aip. Ní féidir é a chur ar ceal ach trí s
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Cuimhnigh ar thráchtanna fillte</string>
   <string name="morphe_remember_collapsed_comments_summary">Fanann tráchtanna a fhilleann tú fillte nuair a athosclaíonn tú an post</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Ceadaigh físeáin a íoslódáil</string>
+  <string name="morphe_allow_video_downloads_summary">Taispeáin Íoslódáil le haghaidh físeáin nach dtugann Reddit aon íoslódáil dóibh, amhail físeáin roinnt fo-reddits agus físeáin i dtuairimí</string>
   <string name="morphe_download_all_dialog_message">An sábhálfaidh tú an mhír atá á féachaint agat amháin, nó gach mír sa ghailearaí?</string>
   <string name="morphe_download_all_all">Gach %s</string>
   <string name="morphe_download_all_done">%s mír sábháilte</string>
@@ -558,7 +605,6 @@ Ní féidir é seo a mhúchadh san aip. Ní féidir é a chur ar ceal ach trí s
   <string name="morphe_download_all_partial">Sábháladh %1$s de na %2$s mír</string>
   <string name="morphe_download_all_started">Ag íoslódáil %s mír</string>
   <string name="morphe_download_all_this_one">An ceann seo</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Suíomh íoslódála</string>
   <string name="morphe_download_location_account_anonymous">Gan ainm (logáilte amach nó i mód incognito)</string>
   <string name="morphe_download_location_account_current">%s (reatha)</string>
@@ -667,7 +713,7 @@ Chun leagan níos sine a úsáid, ní mór duit Reddit a &lt;b&gt;dhíshuiteáil
   <string name="morphe_filters_saved">Athnuaigh an fotha chun na hathruithe a chur i bhfeidhm</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">m.sh. déan an barra bun trédhearcach, stop físeáin ó sheinm go huathoibríoch</string>
-  <string name="morphe_settings_assistant_offtopic_note">Ní fhaighim ach socruithe chun an aip %1$s a shaincheapadh agus a mhodhnú. Bain triail as rudaí ar nós \"folaigh postálacha cur chun cinn\" nó \"déan an barra trédhearcach\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ní fhaighim ach socruithe chun an aip %s a shaincheapadh agus a mhodhnú. Bain triail as rudaí ar nós \"folaigh postálacha cur chun cinn\" nó \"déan an barra trédhearcach\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Osclaíonn sé eagarthóir: tarraing cnaipí chun athordú a dhéanamh, tapáil Bain chun ceann a cheilt, bain úsáid as Cuir leis chun Cuardaigh, Comhrá, Cruthaigh nó Bosca Isteach a thabhairt ar ais, nó cuir aicearra pobail leis. Atosaigh Reddit tar éis duit na hathruithe a shábháil.</string>
   <string name="morphe_finer_text_size_ai_hint">Osclaíonn sé an sleamhnán méid téacs ar Reddit, le céimeanna níos míne ó 85% go 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Mód dorcha</string>

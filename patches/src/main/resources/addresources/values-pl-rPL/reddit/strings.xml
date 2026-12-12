@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Ukryj</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Automatyczne przewijanie kanałów</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Na kanałach wyświetlany jest przycisk odtwarzania, który powoli przewija treść. Dotknięcie ekranu zatrzymuje przewijanie</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Kanały wyświetlają przycisk odtwarzania, który powoli przewija treść. Przy włączonej opcji \"Ukryj przyciski nawigacji\" telefony pokazują ten przycisk na pasku nawigacji. Dotknięcie kanału wstrzymuje przewijanie</string>
   <string name="morphe_feed_auto_scroll_summary_off">Na kanałach nie jest wyświetlany przycisk odtwarzania</string>
   <string name="morphe_feed_auto_scroll_speed_title">Prędkość automatycznego przewijania</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Wolno</string>
@@ -61,11 +61,29 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Szybko</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Bardzo szybko</string>
   <string name="morphe_feed_auto_scroll_start">Rozpocznij automatyczne przewijanie</string>
-  <string name="morphe_feed_auto_scroll_stop">Zatrzymaj automatyczne przewijanie</string>
+  <string name="morphe_feed_auto_scroll_pause">Wstrzymaj automatyczne przewijanie</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Przyciąganie przy przewijaniu kanału</string>
   <string name="morphe_snap_feed_scroll_summary_on">Każde szybkie przesunięcie ustawia górę następnego lub poprzedniego posta. Powolne przeciąganie przewija jak zwykle</string>
   <string name="morphe_snap_feed_scroll_summary_off">Szybkie przesunięcia przewijają kanał swobodnie</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Zaokrąglone karty postów</string>
+  <string name="morphe_feed_cards_summary_on">Posty w kanale są wyświetlane jako zaokrąglone karty z odstępem wokół nich</string>
+  <string name="morphe_feed_cards_summary_off">Posty w kanale są wyświetlane jako płaska lista z liniami podziału</string>
+  <string name="morphe_feed_cards_ai_hint">Zamień posty w kanale w osobne zaokrąglone karty zamiast płaskiej listy z liniami podziału</string>
+  <string name="morphe_feed_cards_corner_title">Zaokrąglenie narożników</string>
+  <string name="morphe_feed_cards_corner_summary">Stopień zaokrąglenia narożników kart. 0 daje kwadratowe karty</string>
+  <string name="morphe_feed_cards_spacing_title">Odstępy między kartami</string>
+  <string name="morphe_feed_cards_spacing_summary">Odstęp wokół każdej karty</string>
+  <string name="morphe_feed_cards_stacked_title">Karty w stosie</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Na stronie głównej nadchodzące posty układają się nad dolnym paskiem w stos kart z miękkimi cieniami</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Nadchodzące posty przewijają się jako zwykła lista</string>
+  <string name="morphe_feed_cards_stack_count_title">Liczba kart w stosie</string>
+  <string name="morphe_feed_cards_stack_count_summary">Ile nadchodzących postów układa się nad dolnym paskiem</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Przyciemnienie stosu</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Jak mocno karty w stosie wtapiają się w tło. 0 wyłącza ten efekt</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Rozmycie stosu</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Jak mocno rozmyte są karty w stosie. 0 wyłącza ten efekt</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Awatary w wysokiej jakości</string>
   <string name="morphe_high_quality_avatars_summary">Wyświetla awatary użytkowników w pełnej rozdzielczości</string>
@@ -85,6 +103,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Przyciski o wysokim kontraście</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Wyświetla niezaznaczone przyciski paska nawigacji oraz górne zakładki na czarno w trybie jasnym i na biało w trybie ciemnym, zamiast na szaro</string>
+  <!-- layout.bottombar.navigationLabelSizePatch -->
+  <string name="morphe_navigation_label_size_title">Rozmiar etykiet</string>
+  <string name="morphe_navigation_label_size_summary">Rozmiar tekstu nazw przycisków na pasku nawigacji. Nazwy, które się nie mieszczą, kończą się znakiem \"…\"</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
   <string name="morphe_collapse_all_comments_title">Przycisk zwijania wszystkich komentarzy</string>
   <string name="morphe_collapse_all_comments_summary">Wyświetla przycisk obok liczby komentarzy posta, który zwija lub rozwija wszystkie komentarze</string>
@@ -94,6 +115,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Odpowiedzi (główne komentarze pozostają rozwinięte)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Odpowiedzi na odpowiedzi (bezpośrednie odpowiedzi pozostają rozwinięte)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Ukryj awatary użytkowników w komentarzach</string>
+  <string name="morphe_hide_comment_avatars_summary">Ukrywa awatar obok nazw autorów komentarzy</string>
   <string name="morphe_hide_comment_community_badges_title">Ukryj odznaki społeczności w komentarzach</string>
   <string name="morphe_hide_comment_community_badges_summary">Ukrywa odznakę osiągnięć społeczności obok nazw autorów komentarzy</string>
   <string name="morphe_hide_comment_user_flairs_title">Ukryj wyróżniki użytkowników w komentarzach</string>
@@ -195,6 +218,12 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_harmony_os">HarmonyOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_my_preset">Mój zestaw</string>
+  <string name="morphe_glass_navigation_bar_preset_save">Zapisz jako \"Mój zestaw\"</string>
+  <string name="morphe_glass_navigation_bar_preset_remove">Usuń \"Mój zestaw\"</string>
+  <string name="morphe_glass_navigation_bar_preset_saved">Zapisano jako \"Mój zestaw\"</string>
+  <string name="morphe_glass_navigation_bar_preset_removed">Usunięto \"Mój zestaw\"</string>
   <string name="morphe_glass_navigation_bar_readability_title">Czytelność</string>
   <string name="morphe_glass_navigation_bar_readability_summary">Rozjaśnia stronę pod jasnym matowym szkłem i przyciemnia ją pod ciemnym szkłem, dzięki czemu ikony i etykiety pozostają czytelne</string>
   <string name="morphe_glass_navigation_bar_refraction_title">Refrakcja</string>
@@ -206,6 +235,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Przycisk wyszukiwania jest okrągły i znajduje się obok paska nawigacji lub pod paskiem bocznym na tabletach. Aby umieścić go wewnątrz paska, dodaj \"Szukaj\" w \"Edytuj pasek nawigacji\"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Szukaj znajduje się u góry strony głównej</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Szukaj</string>
+  <string name="morphe_glass_navigation_bar_search_side_title">Strona przycisku Szukaj</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_right">Prawa</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_left">Lewa</string>
   <string name="morphe_glass_navigation_bar_shine_title">Połysk</string>
   <string name="morphe_glass_navigation_bar_shine_summary">Światło odbijające się na krawędzi szkła, jaśniejsze w rogach, z delikatną poświatą wzdłuż górnej krawędzi</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Pokaż etykiety</string>
@@ -245,6 +277,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Wyrażenie regularne</string>
   <string name="morphe_keyword_filters_empty">Brak filtrów słów</string>
   <string name="morphe_keyword_filters_invalid">Nieprawidłowe wyrażenie regularne: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Filtry subredditów</string>
+  <string name="morphe_subreddit_filters_summary">Ukrywaj posty w kanale z subredditów, których nazwa pasuje do wyrażenia regularnego. Wielkość liter nie ma znaczenia. Posty nie są ukrywane wewnątrz samego subreddita</string>
+  <string name="morphe_subreddit_filters_hint">Wyrażenie regularne</string>
+  <string name="morphe_subreddit_filters_empty">Brak filtrów subredditów</string>
+  <string name="morphe_subreddit_filters_invalid">Nieprawidłowe wyrażenie regularne: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Maksymalna wysokość multimediów w kanale</string>
   <string name="morphe_feed_media_max_height_summary">Maksymalna wysokość obrazów, filmów i galerii w kanale, wyrażona jako wielokrotność ich szerokości. Wyższe multimedia są przycinane. 1.33 to domyślna wartość Reddita</string>
@@ -285,6 +323,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Przycisk profilu na górnym pasku</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Zakładka \"Ty\" została usunięta z paska nawigacji. Dotknij ikony profilu na górnym pasku, aby ją otworzyć</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Usuwa zakładkę \"Ty\" z paska nawigacji i wyświetla ją jako ikonę na górnym pasku</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Przewijaj</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Automatyczne przewijanie kanałów (odtwórz/wstrzymaj)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Czat</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Czat (skrót)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Lub wklej link do niestandardowego kanału</string>
@@ -368,6 +408,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Wyłącz przesuwanie w widoku posta</string>
   <string name="morphe_disable_post_detail_swipe_summary">Przesuwanie w bok wewnątrz posta nie otwiera już następnego ani poprzedniego posta</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Pokazuj tekst posta w kanale</string>
+  <string name="morphe_show_post_text_in_feed_summary">Wyświetla tekst postów ze zdjęciami, galeriami i filmami pod multimediami w kanałach</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Wiersze tekstu posta</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Maksymalna liczba wierszy tekstu posta wyświetlana pod multimediami</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Przeszukuj ukryte profile</string>
   <string name="morphe_search_hidden_profiles_summary">Sprawia, że wyszukiwanie na profilu znajduje posty profili, które ukrywają swoje posty lub komentarze</string>
@@ -548,7 +593,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Zapamiętuj zwinięte komentarze</string>
   <string name="morphe_remember_collapsed_comments_summary">Komentarze, które zwiniesz, pozostają zwinięte po ponownym otwarciu posta</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Zezwalaj na pobieranie filmów</string>
+  <string name="morphe_allow_video_downloads_summary">Pokazuj opcję \"Pobierz\" przy filmach, dla których Reddit nie oferuje pobierania, np. filmach na niektórych subredditach oraz filmach w komentarzach</string>
   <string name="morphe_download_all_dialog_message">Zapisać tylko aktualnie wyświetlany element, czy wszystkie elementy w galerii?</string>
   <string name="morphe_download_all_all">Wszystkie (%s)</string>
   <string name="morphe_download_all_done">Zapisano elementów: %s</string>
@@ -558,7 +605,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">Zapisano %1$s z %2$s elementów</string>
   <string name="morphe_download_all_started">Pobieranie elementów: %s</string>
   <string name="morphe_download_all_this_one">Tylko ten</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Lokalizacja pobierania</string>
   <string name="morphe_download_location_account_anonymous">Anonimowe (wylogowano lub tryb incognito)</string>
   <string name="morphe_download_location_account_current">%s (bieżące)</string>
@@ -667,7 +713,7 @@ Aby korzystać ze starszej wersji, musisz &lt;b&gt;odinstalować&lt;/b&gt; aplik
   <string name="morphe_filters_saved">Odśwież kanał, aby zastosować zmiany</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">np. zrób przezroczysty dolny pasek, wyłącz autoodtwarzanie filmów</string>
-  <string name="morphe_settings_assistant_offtopic_note">Wyszukuję tylko ustawienia do dostosowywania i modyfikowania aplikacji %1$s. Spróbuj wpisać np. \"ukryj promowane posty\" lub \"zrób przezroczysty pasek\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Wyszukuję tylko ustawienia do dostosowywania i modyfikowania aplikacji %s. Spróbuj wpisać np. \"ukryj promowane posty\" lub \"zrób przezroczysty pasek\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Otwiera edytor: przeciągaj przyciski, aby zmienić kolejność, dotknij \"Usuń\", aby ukryć przycisk, użyj \"Dodaj\", aby przywrócić \"Szukaj\", \"Czat\", \"Utwórz\" lub \"Skrzynkę odbiorczą\" albo dodać skrót do społeczności. Uruchom ponownie Reddit po zapisaniu.</string>
   <string name="morphe_finer_text_size_ai_hint">Otwiera suwak rozmiaru tekstu w Reddit z dokładniejszymi krokami od 85% do 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Tryb ciemny</string>
@@ -678,7 +724,7 @@ Aby korzystać ze starszej wersji, musisz &lt;b&gt;odinstalować&lt;/b&gt; aplik
   <string name="morphe_reddit_builtin_auto_dark_mode_does">Dostosowuje się do trybu ciemnego telefonu lub przełącza o wschodzie i zachodzie słońca.</string>
   <string name="morphe_reddit_builtin_themes_title">Jasny i ciemny motyw</string>
   <string name="morphe_reddit_builtin_themes_path">Ustawienia &gt; Tryb ciemny &gt; Jasny motyw / Ciemny motyw</string>
-  <string name="morphe_reddit_builtin_themes_does">Wybiera motyw kolorystyczny Reddita, taki jak Noc lub Północ (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">Wybiera motyw kolorystyczny Reddita, np. Nocny lub Północ (AMOLED).</string>
   <string name="morphe_reddit_builtin_default_view_title">Widok domyślny</string>
   <string name="morphe_reddit_builtin_default_view_path">Ustawienia &gt; Opcje widoku &gt; Widok domyślny</string>
   <string name="morphe_reddit_builtin_default_view_does">Wyświetla kanały jako duże karty lub kompaktowe wiersze.</string>

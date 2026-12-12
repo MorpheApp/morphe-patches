@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Gizle</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Akış otomatik kaydırma</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Akışlar, akışı yavaşça kaydıran bir oynat düğmesi gösterir. Akışa dokunmak kaydırmayı durdurur</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Akışlar, akışı yavaşça kaydıran bir oynat düğmesi gösterir. Gezinme düğmelerini gizle seçeneğiyle, telefonlar düğmeyi gezinme çubuğunda gösterir. Akışa dokunmak kaydırmayı duraklatır</string>
   <string name="morphe_feed_auto_scroll_summary_off">Akışlar oynat düğmesi göstermez</string>
   <string name="morphe_feed_auto_scroll_speed_title">Otomatik kaydırma hızı</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Yavaş</string>
@@ -61,11 +61,29 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Hızlı</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Çok hızlı</string>
   <string name="morphe_feed_auto_scroll_start">Otomatik kaydırmayı başlat</string>
-  <string name="morphe_feed_auto_scroll_stop">Otomatik kaydırmayı durdur</string>
+  <string name="morphe_feed_auto_scroll_pause">Otomatik kaydırmayı duraklat</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Akışa göre kaydırma</string>
   <string name="morphe_snap_feed_scroll_summary_on">Her hızlı kaydırma hareketi, bir sonraki veya bir önceki gönderinin başına kayar. Yavaş sürüklemeler normal şekilde kaydırır</string>
   <string name="morphe_snap_feed_scroll_summary_off">Hızlı kaydırmalar akışı serbestçe kaydırır</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Yuvarlatılmış gönderi kartları</string>
+  <string name="morphe_feed_cards_summary_on">Akış gönderileri, etraflarında boşluk olan yuvarlatılmış kartlar şeklinde görünür</string>
+  <string name="morphe_feed_cards_summary_off">Akış gönderileri, ayırıcı çizgileri olan düz bir liste şeklinde görünür</string>
+  <string name="morphe_feed_cards_ai_hint">Akış gönderilerini, ayırıcı çizgileri olan düz bir liste yerine ayrı yuvarlatılmış kartlara dönüştürün</string>
+  <string name="morphe_feed_cards_corner_title">Köşe yuvarlaklığı</string>
+  <string name="morphe_feed_cards_corner_summary">Kart köşelerinin ne kadar yuvarlak olduğu. 0 değeri kare kartlar sağlar</string>
+  <string name="morphe_feed_cards_spacing_title">Kart boşluğu</string>
+  <string name="morphe_feed_cards_spacing_summary">Her kartın etrafındaki boşluk</string>
+  <string name="morphe_feed_cards_stacked_title">Üst üste binmiş kartlar</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Ana akışlarda, gelecek gönderiler alt çubuğun üzerinde yumuşak gölgeli bir kart destesi şeklinde birikir</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Gelecek gönderiler normal bir liste şeklinde kaydırılır</string>
+  <string name="morphe_feed_cards_stack_count_title">Destedeki kartlar</string>
+  <string name="morphe_feed_cards_stack_count_summary">Alt çubuğun üzerinde kaç gelecek gönderinin birikeceği</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Deste karartma</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Destedeki kartların arka plana ne kadar solacağı. 0 değeri bu özelliği kapatır</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Yığın bulanıklığı</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Yığındaki kartların ne kadar bulanık olacağını belirler. 0 değeri özelliği kapatır</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Yüksek kaliteli avatarlar</string>
   <string name="morphe_high_quality_avatars_summary">Kullanıcı avatarlarını tam çözünürlükte gösterir</string>
@@ -85,6 +103,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Yüksek kontrastlı düğmeler</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Navigasyon çubuğunun seçilmemiş düğmelerini ve üst sekmeleri, gri yerine açık modda siyah, koyu modda ise beyaz olarak gösterir</string>
+  <!-- layout.bottombar.navigationLabelSizePatch -->
+  <string name="morphe_navigation_label_size_title">Etiket boyutu</string>
+  <string name="morphe_navigation_label_size_summary">Gezinti çubuğundaki düğme adlarının metin boyutu. Sığmayan adlar \"…\" ile biter</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
   <string name="morphe_collapse_all_comments_title">Tüm yorumları daralt butonu</string>
   <string name="morphe_collapse_all_comments_summary">Bir gönderinin yorum sayısının yanında, tüm yorumları daraltan veya genişleten bir buton gösterir</string>
@@ -94,6 +115,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Yanıtlar (üst yorumlar açık kalır)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Yanıtlara verilen yanıtlar (doğrudan yanıtlar açık kalır)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Yorumlardaki kullanıcı avatarlarını gizle</string>
+  <string name="morphe_hide_comment_avatars_summary">Yorum yazarlarının isimlerinin yanındaki avatarı gizler</string>
   <string name="morphe_hide_comment_community_badges_title">Yorumlardaki topluluk rozetlerini gizle</string>
   <string name="morphe_hide_comment_community_badges_summary">Yorum yazarlarının isimlerinin yanındaki topluluk başarı rozetini gizler</string>
   <string name="morphe_hide_comment_user_flairs_title">Yorumlardaki kullanıcı flair\'lerini gizle</string>
@@ -195,6 +218,12 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_harmony_os">HarmonyOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_my_preset">Ön ayarım</string>
+  <string name="morphe_glass_navigation_bar_preset_save">Ön ayarım olarak kaydet</string>
+  <string name="morphe_glass_navigation_bar_preset_remove">Ön ayarımı kaldır</string>
+  <string name="morphe_glass_navigation_bar_preset_saved">Ön ayarım olarak kaydedildi</string>
+  <string name="morphe_glass_navigation_bar_preset_removed">Ön ayarım kaldırıldı</string>
   <string name="morphe_glass_navigation_bar_readability_title">Okunabilirlik</string>
   <string name="morphe_glass_navigation_bar_readability_summary">Simgelerin ve etiketlerin net kalması için açık renkli buzlu cam arkasındaki sayfayı aydınlatır, koyu renkli cam arkasındakini ise koyulaştırır</string>
   <string name="morphe_glass_navigation_bar_refraction_title">Kırılma</string>
@@ -206,6 +235,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Arama, gezinti çubuğunun yanındaki veya tabletlerde yan rayın altındaki yuvarlak bir düğmedir. Onu çubuğun içine yerleştirmek için, Gezinti çubuğunu düzenle kısmından Arama\'yı ekleyin</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Arama, Ana Sayfa\'nın üst kısmındadır</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Ara</string>
+  <string name="morphe_glass_navigation_bar_search_side_title">Arama düğmesi tarafı</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_right">Sağ</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_left">Sol</string>
   <string name="morphe_glass_navigation_bar_shine_title">Parlaklık</string>
   <string name="morphe_glass_navigation_bar_shine_summary">Işık camın kenarına vurur, köşelerde daha parlaktır ve üst boyunca yumuşak bir ışıltı yayar</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Etiketleri göster</string>
@@ -245,6 +277,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Düzenli ifade</string>
   <string name="morphe_keyword_filters_empty">Anahtar kelime filtresi yok</string>
   <string name="morphe_keyword_filters_invalid">Geçersiz düzenli ifade: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit filtreleri</string>
+  <string name="morphe_subreddit_filters_summary">Adı bir düzenli ifadeyle eşleşen subreddit\'lerden gelen akış gönderilerini gizle. Eşleşmede büyük/küçük harf gözetilmez. Gönderiler, subreddit\'in kendi içinde gizlenmez</string>
+  <string name="morphe_subreddit_filters_hint">Düzenli ifade</string>
+  <string name="morphe_subreddit_filters_empty">Subreddit filtresi yok</string>
+  <string name="morphe_subreddit_filters_invalid">Geçersiz düzenli ifade: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Akış medyası maksimum yüksekliği</string>
   <string name="morphe_feed_media_max_height_summary">Akıştaki görsellerin, videoların ve galerilerin genişliklerinin katı olarak maksimum yüksekliği. Daha uzun medya kırpılır. 1,33 Reddit\'in varsayılanıdır</string>
@@ -285,6 +323,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Üst çubuktaki profil düğmesi</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Siz sekmesi gezinme çubuğundan kaldırıldı. Açmak için üst çubuktaki profil simgesine dokunun</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Siz sekmesini gezinme çubuğundan kaldırır ve üst çubukta bir simge olarak gösterir</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Kaydır</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Akış otomatik kaydırma (oynat/duraklat)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Sohbet</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Sohbet (kısayol)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Veya özel bir akış bağlantısı yapıştırın</string>
@@ -368,6 +408,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Gönderi detayı kaydırmayı devre dışı bırak</string>
   <string name="morphe_disable_post_detail_swipe_summary">Bir gönderide yanlara doğru kaydırmak artık bir sonraki veya önceki gönderiyi açmaz</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Akışta gönderi metnini göster</string>
+  <string name="morphe_show_post_text_in_feed_summary">Akışlarda görsel, galeri ve video gönderilerinin metnini medyanın altında gösterir</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Gönderi metni satırları</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Medyanın altında gösterilen gönderi metninin maksimum satır sayısı</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Gizli profilleri ara</string>
   <string name="morphe_search_hidden_profiles_summary">Profil aramasının, gönderilerini veya yorumlarını gizleyen profillerin gönderilerini bulmasını sağlar</string>
@@ -548,7 +593,9 @@ Bu işlem uygulama içinden kapatılamaz. Yalnızca uygulama verilerini temizlem
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Daraltılmış yorumları hatırla</string>
   <string name="morphe_remember_collapsed_comments_summary">Daralttığınız yorumlar, gönderiyi yeniden açtığınızda daraltılmış olarak kalır</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Video indirmelerine izin ver</string>
+  <string name="morphe_allow_video_downloads_summary">Bazı subreddit videoları ve yorumlardaki videolar gibi Reddit\'in indirme imkanı sunmadığı videolar için İndir seçeneğini göster</string>
   <string name="morphe_download_all_dialog_message">Sadece görüntülediğiniz öğeyi mi yoksa galerideki tüm öğeleri mi kaydedelim?</string>
   <string name="morphe_download_all_all">Tüm %s</string>
   <string name="morphe_download_all_done">%s öğe kaydedildi</string>
@@ -558,7 +605,6 @@ Bu işlem uygulama içinden kapatılamaz. Yalnızca uygulama verilerini temizlem
   <string name="morphe_download_all_partial">%2$s öğenin %1$s kadarı kaydedildi</string>
   <string name="morphe_download_all_started">%s öğe indiriliyor</string>
   <string name="morphe_download_all_this_one">Sadece bu</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">İndirme konumu</string>
   <string name="morphe_download_location_account_anonymous">İsimsiz (çıkış yapıldı veya gizli hesap)</string>
   <string name="morphe_download_location_account_current">%s (şu andaki)</string>
@@ -666,7 +712,7 @@ Daha eski bir sürümü kullanmak için, Reddit'i &lt;b&gt;kaldırıp&lt;/b&gt; 
   <string name="morphe_filters_saved">Değişiklikleri uygulamak için akışı yenileyin</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">örn. alt çubuğu şeffaf yapın, videoların otomatik oynatılmasını durdurun</string>
-  <string name="morphe_settings_assistant_offtopic_note">Yalnızca %1$s uygulamasını özelleştirmek ve modlamak için ayarlar bulabiliyorum. \"Sponsorlu gönderileri gizle\" veya \"çubuğu şeffaf yap\" gibi bir şeyler deneyin.</string>
+  <string name="morphe_settings_assistant_offtopic_note">Sadece %s uygulamasını özelleştirmek ve modlamak için ayarlar bulabiliyorum. \"Öne çıkarılan gönderileri gizle\" veya \"çubuğu şeffaf yap\" gibi bir şeyler deneyin.</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Bir düzenleyici açar: yeniden sıralamak için düğmeleri sürükleyin, birini gizlemek için Kaldır\'a dokunun, Arama, Sohbet, Oluştur veya Gelen Kutusu\'nu geri getirmek için Ekle\'yi kullanın veya bir topluluk kısayolu ekleyin. Kaydettikten sonra Reddit\'i yeniden başlatın.</string>
   <string name="morphe_finer_text_size_ai_hint">Reddit\'in metin boyutu kaydırıcısını %85 ile %200 arasında daha hassas adımlarla açar.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Koyu mod</string>
@@ -677,7 +723,7 @@ Daha eski bir sürümü kullanmak için, Reddit'i &lt;b&gt;kaldırıp&lt;/b&gt; 
   <string name="morphe_reddit_builtin_auto_dark_mode_does">Telefonunuzun koyu modunu takip eder veya gün doğumu ve gün batımında geçiş yapar.</string>
   <string name="morphe_reddit_builtin_themes_title">Açık tema ve Koyu tema</string>
   <string name="morphe_reddit_builtin_themes_path">Ayarlar &gt; Karanlık mod &gt; Açık tema / Karanlık tema</string>
-  <string name="morphe_reddit_builtin_themes_does">Gece veya Gece Yarısı (AMOLED) gibi Reddit renk temasını seçer.</string>
+  <string name="morphe_reddit_builtin_themes_does">Gece veya Gece Yarısı (AMOLED) gibi Reddit\'in renk temasını seçer.</string>
   <string name="morphe_reddit_builtin_default_view_title">Varsayılan görünüm</string>
   <string name="morphe_reddit_builtin_default_view_path">Ayarlar &gt; Görünüm seçenekleri &gt; Varsayılan görünüm</string>
   <string name="morphe_reddit_builtin_default_view_does">Akışları büyük kartlar veya kompakt satırlar şeklinde gösterir.</string>

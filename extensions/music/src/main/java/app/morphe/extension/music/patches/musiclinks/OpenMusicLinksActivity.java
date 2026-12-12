@@ -23,7 +23,8 @@ import app.morphe.extension.shared.Utils;
 
 /**
  * Opens the music links that the patch adds to the manifest, and music links shared as text,
- * in YouTube Music. The activity has no layout and closes once the app opens.
+ * in YouTube Music. The activity has no layout and closes once the app opens. Toasts tell how far
+ * the search is, and the back button cancels it.
  */
 @SuppressWarnings("unused")
 public final class OpenMusicLinksActivity extends Activity {
@@ -41,7 +42,7 @@ public final class OpenMusicLinksActivity extends Activity {
 
         Utils.showToastShort(str("morphe_music_open_music_links_searching"));
         Utils.runOnBackgroundThread(() -> {
-            Intent target = null;
+            MusicLinks.Target target = null;
             try {
                 target = MusicLinks.findInYouTubeMusic(link);
             } catch (Exception ex) {
@@ -49,7 +50,7 @@ public final class OpenMusicLinksActivity extends Activity {
                 Logger.printInfo(() -> "Could not find: " + link, ex);
             }
 
-            Intent finalTarget = target;
+            MusicLinks.Target finalTarget = target;
             Utils.runOnMainThread(() -> {
                 // Closed during the search, such as with the back button.
                 if (isFinishing()) return;
@@ -59,12 +60,15 @@ public final class OpenMusicLinksActivity extends Activity {
         });
     }
 
-    private void open(@Nullable Intent target, String link) {
+    private void open(@Nullable MusicLinks.Target target, String link) {
         if (target != null) {
-            target.setPackage(getPackageName());
-            target.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-            Logger.printDebug(() -> "Opening " + link + " as " + target);
-            startActivity(target);
+            Intent intent = target.intent();
+            intent.setPackage(getPackageName());
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            Logger.printDebug(() -> "Opening " + link + " as " + intent);
+            // Only now, as the queue is not opened if the search was cancelled.
+            MusicLinks.addToQueueLater(target);
+            startActivity(intent);
             return;
         }
 

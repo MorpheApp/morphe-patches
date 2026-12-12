@@ -40,7 +40,7 @@ val hideAnswersPreviewPatch = patch(
                 classFingerprint = sectionFingerprint,
                 name = contentMethod.name,
                 returnType = "V",
-                parameters = contentMethod.parameterTypes.map { it.toString() }
+                parameters = contentMethod.parameterTypes
             ).method.returnEarlyIf("invoke-static { }, $EXTENSION_CLASS->hideAnswersPreview()Z")
         }
 

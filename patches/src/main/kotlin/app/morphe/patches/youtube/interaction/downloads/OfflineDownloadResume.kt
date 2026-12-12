@@ -200,7 +200,7 @@ internal fun hookOfflineDownloadResume() {
                 success.index + numberOfParameterRegistersLogical,
                 """
                     move-object/from16 p2, v$responseRegister
-                    invoke-static/range { p0 .. p2 }, $setDownloadStartTime
+                    invoke-static { p0, p1, p2 }, $setDownloadStartTime
                 """
             )
         }
@@ -272,7 +272,7 @@ private fun applyDownloadStartTime(
         // parameter registers of the cloned method.
         addInstructionsAtControlFlowLabel(
             startPlaybackCall.index + numberOfParameterRegistersLogical,
-            "invoke-static/range { p1 .. p2 }, $helperMethod"
+            "invoke-static { p1, p2 }, $helperMethod"
         )
     }
 }

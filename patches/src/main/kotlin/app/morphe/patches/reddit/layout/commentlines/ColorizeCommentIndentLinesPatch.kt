@@ -8,7 +8,6 @@
 package app.morphe.patches.reddit.layout.commentlines
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.registersUsed
 import app.morphe.patches.reddit.misc.settings.settingsPatch
@@ -35,12 +34,6 @@ val colorizeCommentIndentLinesPatch = patch(
             val colorRegister = drawLineRegisters[1]
             val alphaRegister = drawLineRegisters[10]
             val depthRegister = it.instructionMatches[4].instruction.registersUsed[0]
-
-            if (maxOf(depthRegister, colorRegister + 1, alphaRegister) > 15) {
-                throw PatchException(
-                    "Registers out of range: v$depthRegister v$colorRegister v$alphaRegister"
-                )
-            }
 
             it.method.addInstructions(
                 drawLineMatch.index,

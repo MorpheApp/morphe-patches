@@ -11,7 +11,6 @@ package app.morphe.extension.youtube.patches.captions;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.Paint;
 import android.os.Build;
 import android.text.Layout;
@@ -19,7 +18,6 @@ import android.text.StaticLayout;
 import android.text.TextPaint;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.accessibility.CaptioningManager;
 import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
@@ -100,14 +98,10 @@ public final class DualCaptionOverlay extends LinearLayout {
             layers.put(view, new WeakReference<>(layer));
             group.getOverlay().add(layer);
         }
-        CaptioningManager manager =
-                (CaptioningManager) view.getContext().getSystemService(Context.CAPTIONING_SERVICE);
-        CaptioningManager.CaptionStyle style = manager.getUserStyle();
         Context context = view.getContext();
-        CaptionAppearanceStyle appearance = CaptionAppearanceStyle.bilingualPrimary().accessible(context);
-        CaptionAppearanceStyle secondaryAppearance = CaptionAppearanceStyle.bilingualSecondary().accessible(context);
-        int resolvedWindowBackground = appearance.overlayWindowColor(context,
-                style.hasWindowColor() ? style.windowColor : Color.TRANSPARENT);
+        CaptionAppearanceStyle appearance = CaptionAppearanceStyle.bilingualPrimary();
+        CaptionAppearanceStyle secondaryAppearance = CaptionAppearanceStyle.bilingualSecondary();
+        int resolvedWindowBackground = appearance.windowColor(CaptionBaseStyle.windowColor());
         boolean windowBackgroundChanged = CaptionViewportPolicy.dualWindowBackgroundChanged(
                 layer.hasWindowBackgroundColor, layer.windowBackgroundColor, resolvedWindowBackground);
         if (windowBackgroundChanged) {
@@ -126,13 +120,13 @@ public final class DualCaptionOverlay extends LinearLayout {
         layer.contentWidthLimit = contentWidth;
         boolean wasVisible = layer.getVisibility() == VISIBLE;
         int previousRequestedWidth = layer.requestedWidth;
-        int backgroundColor = appearance.overlayLineColor(context, window.patch_getCaptionBackgroundColor());
+        int backgroundColor = appearance.lineColor(window.patch_getCaptionBackgroundColor());
         layer.primary.setVisibility(primarySlot ? VISIBLE : GONE);
         layer.secondary.setVisibility(secondarySlot ? VISIBLE : GONE);
-        boolean primaryNeedsLayout = layer.primary.configure(first, paint, style, appearance, backgroundColor,
+        boolean primaryNeedsLayout = layer.primary.configure(first, paint, appearance, backgroundColor,
                 reset || layer.firstKey != firstKey, !complete);
-        int secondaryBackground = secondaryAppearance.overlayLineColor(context, window.patch_getCaptionBackgroundColor());
-        boolean secondaryNeedsLayout = layer.secondary.configure(second, paint, style, secondaryAppearance,
+        int secondaryBackground = secondaryAppearance.lineColor(window.patch_getCaptionBackgroundColor());
+        boolean secondaryNeedsLayout = layer.secondary.configure(second, paint, secondaryAppearance,
                 secondaryBackground, reset || layer.secondKey != secondKey, !complete);
         layer.requestedWidth = automaticGroupWidth(layer.primary, layer.secondary, width,
                 CaptionViewportPatch.usesAutomaticWidth(view), complete);
@@ -340,7 +334,6 @@ public final class DualCaptionOverlay extends LinearLayout {
         private final TextPaint paint = new TextPaint();
         private final Paint background = new Paint(Paint.ANTI_ALIAS_FLAG);
         private String text = "";
-        private CaptioningManager.CaptionStyle style;
         private CaptionAppearanceStyle appearance = CaptionAppearanceStyle.DEFAULT;
         private CharSequence styledText = "";
         private StaticLayout layout;
@@ -363,7 +356,7 @@ public final class DualCaptionOverlay extends LinearLayout {
             padding = PART_PADDING;
         }
 
-        boolean configure(String text, TextPaint source, CaptioningManager.CaptionStyle style,
+        boolean configure(String text, TextPaint source,
                 CaptionAppearanceStyle appearance, int backgroundColor, boolean reset, boolean pending) {
             boolean textChanged = !this.text.equals(text);
             // Before Android 9 the paints cannot be compared, so the text is measured again.
@@ -372,11 +365,10 @@ public final class DualCaptionOverlay extends LinearLayout {
                     || paint.baselineShift != source.baselineShift || paint.density != source.density;
             boolean appearanceChanged = !this.appearance.equals(appearance);
             boolean pendingChanged = this.pending != pending;
-            boolean styleChanged = !sameCaptionStyle(this.style, style);
-            boolean foregroundChanged = paint.getColor() != style.foregroundColor;
+            boolean foregroundChanged = paint.getColor() != CaptionBaseStyle.foregroundColor();
             boolean lineBackgroundChanged = background.getColor() != backgroundColor;
             boolean visualChanged = CaptionViewportPolicy.dualPartNeedsInvalidate(textChanged, metricsChanged,
-                    appearanceChanged, styleChanged, foregroundChanged, lineBackgroundChanged);
+                    appearanceChanged, foregroundChanged, lineBackgroundChanged);
             boolean layoutChanged = CaptionViewportPolicy.dualPartNeedsLayout(reset, metricsChanged, appearanceChanged,
                     textChanged, pendingChanged, layout == null);
             if (reset || metricsChanged) slotHeight = 0;
@@ -394,23 +386,13 @@ public final class DualCaptionOverlay extends LinearLayout {
             this.pending = pending;
             if (textChanged) setContentDescription(text);
             this.text = text;
-            this.style = style;
             this.appearance = appearance;
             paint.set(source);
-            paint.setColor(style.foregroundColor);
+            paint.setColor(CaptionBaseStyle.foregroundColor());
             background.setColor(backgroundColor);
             if (layoutChanged) forceLayout();
             if (visualChanged) invalidate();
             return layoutChanged;
-        }
-
-        private static boolean sameCaptionStyle(CaptioningManager.CaptionStyle first,
-                                                CaptioningManager.CaptionStyle second) {
-            return first == second || first != null && second != null
-                    && first.foregroundColor == second.foregroundColor
-                    && first.backgroundColor == second.backgroundColor
-                    && first.edgeType == second.edgeType
-                    && first.edgeColor == second.edgeColor;
         }
 
         void useBalancedWrapping(boolean balanced) {
@@ -534,34 +516,9 @@ public final class DualCaptionOverlay extends LinearLayout {
                         padding,
                         padding,
                         background);
-            int color = paint.getColor();
             paint.clearShadowLayer();
-            if (appearance.hasOutline()) {
-                CaptionAppearanceStyle.drawCaptionLayout(layout, canvas);
-                canvas.restore();
-                return;
-            }
-            if (appearance.hasNoEdge()) {
-                layout.draw(canvas);
-                canvas.restore();
-                return;
-            }
-            if (style.edgeType == CaptioningManager.CaptionStyle.EDGE_TYPE_OUTLINE) {
-                paint.setStyle(Paint.Style.STROKE);
-                paint.setStrokeWidth(Math.max(1, paint.getTextSize() / 14));
-                paint.setStrokeJoin(Paint.Join.ROUND);
-                paint.setColor(style.edgeColor);
-                layout.draw(canvas);
-                paint.setStyle(Paint.Style.FILL);
-                paint.setColor(color);
-            } else if (style.edgeType != CaptioningManager.CaptionStyle.EDGE_TYPE_NONE) {
-                float offset =
-                        style.edgeType == CaptioningManager.CaptionStyle.EDGE_TYPE_DEPRESSED
-                                ? -padding
-                                : padding;
-                paint.setShadowLayer(padding, offset, offset, style.edgeColor);
-            }
-            layout.draw(canvas);
+            if (appearance.hasOutline()) CaptionAppearanceStyle.drawCaptionLayout(layout, canvas);
+            else layout.draw(canvas);
             canvas.restore();
         }
     }

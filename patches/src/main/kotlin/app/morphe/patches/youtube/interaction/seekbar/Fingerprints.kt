@@ -327,7 +327,8 @@ internal object SeekbarBigBoardsUpdateFingerprint : Fingerprint (
     filters = listOf(
         literal(1),
         opcode(opcode = Opcode.SGET_OBJECT),
-        opcode(opcode = Opcode.IF_EQ, location = MatchAfterImmediately()),
+        // 21.50+ sets a constant before the first check.
+        opcode(opcode = Opcode.IF_EQ, location = MatchAfterWithin(3)),
         opcode(opcode = Opcode.SGET_OBJECT, location = MatchAfterImmediately()),
         opcode(opcode = Opcode.IF_EQ, location = MatchAfterImmediately()),
         opcode(opcode = Opcode.SGET_OBJECT, location = MatchAfterImmediately())
@@ -424,8 +425,8 @@ internal object PreciseSeekingRecyclerViewFingerprint : Fingerprint (
 
 /**
  * Where a progress update of the player seekbar copies the played part for drawing.
- * The first instruction match reads the drawing state of the seekbar,
- * and the last one sets the copy of the played part.
+ * The first instruction match reads the drawing state of the seekbar, the second one sets the buffered part
+ * for drawing, which is the one the seekbar keeps, and the last one sets the copy of the played part.
  */
 internal object SeekbarCopyPlayedRectFingerprint : Fingerprint(
     classFingerprint = SeekbarFingerprint,

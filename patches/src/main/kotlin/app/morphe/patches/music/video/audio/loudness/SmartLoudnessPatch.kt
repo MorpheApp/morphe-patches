@@ -195,7 +195,7 @@ val smartLoudnessPatch = patch(
 
                 match.method.replaceInstruction(
                     call.index,
-                    "invoke-static/range { v$register .. v$register }, " +
+                    "invoke-static { v$register }, " +
                             "$EXTENSION_CLASS->$methodName($AUDIO_TRACK)V"
                 )
             }

@@ -12,8 +12,6 @@ import static org.junit.Assert.assertEquals;
 import org.junit.Before;
 import org.junit.Test;
 
-import java.lang.reflect.Method;
-
 public class LyricsManagerMathTest {
 
     @Before
@@ -22,68 +20,66 @@ public class LyricsManagerMathTest {
     }
 
     @Test
-    public void correctSmoothEstimateLargeErrorUsesFullFactor() throws Exception {
+    public void correctSmoothEstimateLargeErrorUsesFullFactor() {
         assertEquals(300L, callCorrectSmoothEstimate(0L, 300L));
     }
 
     @Test
-    public void correctSmoothEstimateMediumErrorUsesFortyFive() throws Exception {
+    public void correctSmoothEstimateMediumErrorUsesFortyFive() {
         assertEquals(90L, callCorrectSmoothEstimate(0L, 200L));
     }
 
     @Test
-    public void correctSmoothEstimateSmallErrorUsesTwenty() throws Exception {
+    public void correctSmoothEstimateSmallErrorUsesTwenty() {
         assertEquals(20L, callCorrectSmoothEstimate(0L, 100L));
     }
 
     @Test
-    public void correctSmoothEstimateNegativeError() throws Exception {
+    public void correctSmoothEstimateNegativeError() {
         assertEquals(90L, callCorrectSmoothEstimate(100L, 50L));
     }
 
     @Test
-    public void correctSmoothEstimateClampsToZero() throws Exception {
+    public void correctSmoothEstimateClampsToZero() {
         assertEquals(0L, callCorrectSmoothEstimate(0L, -100L));
     }
 
     @Test
-    public void correctSmoothEstimateNoError() throws Exception {
+    public void correctSmoothEstimateNoError() {
         assertEquals(100L, callCorrectSmoothEstimate(100L, 100L));
     }
 
     @Test
-    public void correctSmoothEstimateBoundaryError120() throws Exception {
+    public void correctSmoothEstimateBoundaryError120() {
         assertEquals(24L, callCorrectSmoothEstimate(0L, 120L));
     }
 
     @Test
-    public void correctSmoothEstimateBoundaryError121() throws Exception {
+    public void correctSmoothEstimateBoundaryError121() {
         assertEquals(54L, callCorrectSmoothEstimate(0L, 121L));
     }
 
     @Test
-    public void correctSmoothEstimateBoundaryError250() throws Exception {
+    public void correctSmoothEstimateBoundaryError250() {
         assertEquals(113L, callCorrectSmoothEstimate(0L, 250L));
     }
 
     @Test
-    public void correctSmoothEstimateBoundaryError251() throws Exception {
+    public void correctSmoothEstimateBoundaryError251() {
         assertEquals(251L, callCorrectSmoothEstimate(0L, 251L));
     }
 
     @Test
-    public void correctSmoothEstimateLargeNegative() throws Exception {
+    public void correctSmoothEstimateLargeNegative() {
         assertEquals(0L, callCorrectSmoothEstimate(0L, -200L));
     }
 
     @Test
-    public void correctSmoothEstimateFromNonZeroBase() throws Exception {
+    public void correctSmoothEstimateFromNonZeroBase() {
         assertEquals(520L, callCorrectSmoothEstimate(500L, 600L));
     }
 
-    private static long callCorrectSmoothEstimate(long current, long reported) throws Exception {
-        Method method = LyricsManager.class.getDeclaredMethod("correctSmoothEstimate", long.class, long.class);
-        method.setAccessible(true);
-        return (long) method.invoke(null, current, reported);
+    private static long callCorrectSmoothEstimate(long current, long reported) {
+        return PlaybackClock.correctSmoothEstimate(current, reported);
     }
 }

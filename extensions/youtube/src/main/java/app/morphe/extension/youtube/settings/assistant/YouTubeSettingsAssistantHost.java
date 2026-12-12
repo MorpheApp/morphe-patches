@@ -10,14 +10,15 @@ package app.morphe.extension.youtube.settings.assistant;
 import android.app.Activity;
 import android.content.Intent;
 
+import androidx.annotation.Nullable;
+
 import java.util.List;
 import java.util.Set;
-
-import androidx.annotation.Nullable;
 
 import app.morphe.extension.assistant.ActivitySettingsAssistantHost;
 import app.morphe.extension.assistant.BuiltInSetting;
 import app.morphe.extension.assistant.SettingsAssistant;
+import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
@@ -42,7 +43,7 @@ public final class YouTubeSettingsAssistantHost extends ActivitySettingsAssistan
             "youtube", "video", "videos", "short", "shorts", "player", "playback",
             "quality", "subtitle", "subtitles", "caption", "captions", "channel",
             "playlist", "comment", "feed", "sponsor", "dislike", "thumbnail",
-            "title", "miniplayer", "seekbar", "gesture", "swipe"
+            "title", "miniplayer", "seekbar", "gesture", "swipe", "discord"
     );
 
     private static final List<String> EXTRA_STOP_WORDS = List.of("youtube");
@@ -50,6 +51,7 @@ public final class YouTubeSettingsAssistantHost extends ActivitySettingsAssistan
     /**
      * Injection point.
      */
+    @SuppressWarnings("unused")
     public static void onMainActivityCreated(Activity activity) {
         SettingsAssistant.onMainActivityCreated(activity,
                 !SharedYouTubeSettings.SETTINGS_INITIALIZED.get());
@@ -114,7 +116,8 @@ public final class YouTubeSettingsAssistantHost extends ActivitySettingsAssistan
             }
             activity.startActivity(intent);
             activity.finish();
-        } catch (Exception ignored) {
+        } catch (Exception ex) {
+            Logger.printDebug(() -> "openBuiltIn failure", ex);
         }
     }
 
@@ -125,7 +128,8 @@ public final class YouTubeSettingsAssistantHost extends ActivitySettingsAssistan
         try {
             Class.forName(page, false, activity.getClassLoader());
             return true;
-        } catch (Exception | LinkageError ignored) {
+        } catch (Exception | LinkageError ex) {
+            Logger.printDebug(() -> "canLoadPage failure: " + ex);
             return false;
         }
     }

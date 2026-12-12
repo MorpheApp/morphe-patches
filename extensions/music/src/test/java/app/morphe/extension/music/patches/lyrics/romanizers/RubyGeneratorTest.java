@@ -14,7 +14,7 @@ import org.junit.Test;
 
 public class RubyGeneratorTest {
 
-    // ── formatRuby ──
+    // -- formatRuby --
 
     @Test
     public void formatRubyWithKatakanaRuby() {
@@ -58,7 +58,7 @@ public class RubyGeneratorTest {
         assertNull(result);
     }
 
-    // ── rubyStyleFromLanguage ──
+    // -- rubyStyleFromLanguage --
 
     @Test
     public void rubyStyleFromLanguageJapaneseKana() {

@@ -693,5 +693,135 @@ final class AboutStylesheet {
                 height: 20px;
                 fill: {on-accent};
             }
+            /* What someone committed in the period picked, in a card that opens from their picture
+               when it is tapped. The rest of the list fades back while it is open. */
+            .person {
+                transition: opacity 200ms;
+            }
+            .people-grid.focused .person:not(.selected) {
+                opacity: 0.35;
+            }
+            .person.selected .avatar {
+                box-shadow: 0 0 0 2px {bg}, 0 0 0 4px {accent};
+            }
+            .contribution {
+                position: absolute;
+                /* Over the head of the list and the footer, which stand over the list. */
+                z-index: 3;
+                width: min(360px, calc(100vw - 24px));
+                padding: 16px;
+                border-radius: 20px;
+                background: linear-gradient(rgba(128, 128, 128, 0.14), rgba(128, 128, 128, 0.14)), {bg};
+                border: 1px solid rgba(128, 128, 128, 0.22);
+                box-shadow: 0 10px 32px rgba(0, 0, 0, 0.30);
+            }
+            .contribution[hidden], .contribution [hidden] {
+                display: none;
+            }
+            /* Points at the person, on whichever side of the card they are. */
+            .contribution-arrow {
+                position: absolute;
+                top: -8px;
+                width: 14px;
+                height: 14px;
+                margin-left: -7px;
+                transform: rotate(45deg);
+                background: inherit;
+                border: inherit;
+                border-right: none;
+                border-bottom: none;
+                border-radius: 3px 0 0 0;
+            }
+            .contribution.above .contribution-arrow {
+                top: auto;
+                bottom: -8px;
+                transform: rotate(225deg);
+            }
+            .contribution-head {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+            }
+            .contribution-head .avatar {
+                width: 44px;
+                height: 44px;
+                font-size: 17px;
+                animation: none;
+            }
+            .contribution-title {
+                flex: 1;
+                min-width: 0;
+            }
+            .contribution-name {
+                font-size: 16px;
+                font-weight: 700;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+            .contribution-range {
+                font-size: 13px;
+                opacity: 0.7;
+                margin-top: 2px;
+            }
+            /* How many commits, as a small pill at the far end of the head. */
+            .contribution-commits {
+                flex: none;
+                align-self: flex-start;
+                padding: 3px 9px;
+                border-radius: 999px;
+                background: {accent}26;
+                color: {accent};
+                font-size: 12px;
+                font-weight: 700;
+                line-height: 18px;
+                white-space: nowrap;
+                text-decoration: none;
+            }
+            .contribution-commits:active {
+                background: {accent}4D;
+            }
+            .contribution-summary {
+                list-style: none;
+                margin-top: 14px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+            .contribution-summary li {
+                position: relative;
+                padding-inline-start: 16px;
+                font-size: 14px;
+                line-height: 20px;
+            }
+            .contribution-summary li::before {
+                content: '';
+                position: absolute;
+                inset-inline-start: 2px;
+                top: 7px;
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: {accent};
+            }
+            .contribution-profile {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                margin: 14px -16px -16px;
+                padding: 14px 16px;
+                border-top: 1px solid rgba(128, 128, 128, 0.20);
+                border-radius: 0 0 20px 20px;
+                font-size: 14px;
+                font-weight: 500;
+                color: inherit;
+                text-decoration: none;
+            }
+            .contribution-profile:active {
+                background: rgba(128, 128, 128, 0.12);
+            }
+            .contribution-profile span:nth-child(2) {
+                flex: 1;
+            }
             """;
 }

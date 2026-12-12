@@ -33,6 +33,9 @@ import androidx.annotation.Nullable;
 import java.util.function.Consumer;
 
 import app.morphe.extension.music.patches.lyrics.ui.LyricsBackgroundStyle;
+import app.morphe.extension.music.patches.lyrics.ui.LyricsSpanBuilder;
+import app.morphe.extension.music.patches.lyrics.ui.LyricsViewSupport;
+import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.settings.preference.ColorPickerView;
 import app.morphe.extension.shared.theme.ThemeUtils;
@@ -41,7 +44,7 @@ import app.morphe.extension.shared.ui.Dim;
 
 /**
  * Shared dialog controls, color swatches, surface tabs, and live preview cards
- * used by {@link LyricsBackgroundPreference} and {@link LyricsTextColorPreference}.
+ * used by {@link LyricsBackgroundPreference} and {@link LyricsTextSizeColorPreference}.
  */
 @SuppressWarnings("deprecation")
 final class LyricsAppearanceUi {
@@ -106,6 +109,8 @@ final class LyricsAppearanceUi {
         private final TextView activeLine;
         private final TextView subLine;
         private final TextView nextLine;
+        private final TextView backgroundLine;
+        private final TextView backgroundSubLine;
         private final TextView badge;
 
         PreviewCard(
@@ -115,6 +120,8 @@ final class LyricsAppearanceUi {
                 TextView activeLine,
                 TextView subLine,
                 TextView nextLine,
+                TextView backgroundLine,
+                TextView backgroundSubLine,
                 TextView badge) {
             this.root = root;
             this.backgroundLayer = backgroundLayer;
@@ -122,7 +129,20 @@ final class LyricsAppearanceUi {
             this.activeLine = activeLine;
             this.subLine = subLine;
             this.nextLine = nextLine;
+            this.backgroundLine = backgroundLine;
+            this.backgroundSubLine = backgroundSubLine;
             this.badge = badge;
+        }
+
+        void updateTextSize(int textSizeSp) {
+            float secondarySp = textSizeSp * LyricsSpanBuilder.TRANSLATION_RELATIVE_SIZE;
+            int backgroundMainSp = LyricsViewSupport.lineTextSizeSp(true, textSizeSp);
+            float backgroundSecondarySp = backgroundMainSp * LyricsSpanBuilder.TRANSLATION_RELATIVE_SIZE;
+            activeLine.setTextSize(TypedValue.COMPLEX_UNIT_SP, textSizeSp);
+            subLine.setTextSize(TypedValue.COMPLEX_UNIT_SP, secondarySp);
+            nextLine.setTextSize(TypedValue.COMPLEX_UNIT_SP, textSizeSp);
+            backgroundLine.setTextSize(TypedValue.COMPLEX_UNIT_SP, backgroundMainSp);
+            backgroundSubLine.setTextSize(TypedValue.COMPLEX_UNIT_SP, backgroundSecondarySp);
         }
 
         void update(
@@ -136,6 +156,8 @@ final class LyricsAppearanceUi {
             activeLine.setTextColor(inkColor | 0xFF000000);
             subLine.setTextColor(withAlpha(inkColor, 0xCC));
             nextLine.setTextColor(withAlpha(inkColor, 0x59));
+            backgroundLine.setTextColor(inkColor | 0xFF000000);
+            backgroundSubLine.setTextColor(withAlpha(inkColor, 0xCC));
             if (badgeText != null && !badgeText.isEmpty()) {
                 badge.setText(badgeText);
                 badge.setVisibility(View.VISIBLE);
@@ -197,7 +219,7 @@ final class LyricsAppearanceUi {
     }
 
     static PreviewCard createPreviewCard(Context context, int fg) {
-        FrameLayout root = createRoundedPreviewFrame(context, 112, Dim.dp8);
+        FrameLayout root = createRoundedPreviewFrame(context, 224, Dim.dp8);
 
         View backgroundLayer = new View(context);
         root.addView(backgroundLayer, new FrameLayout.LayoutParams(
@@ -235,16 +257,36 @@ final class LyricsAppearanceUi {
         nextLine.setEllipsize(TextUtils.TruncateAt.END);
         nextLine.setPadding(0, Dim.dp(6), 0, 0);
 
+        TextView backgroundLine = new TextView(context);
+        backgroundLine.setText(str("morphe_music_lyrics_preview_line_background"));
+        backgroundLine.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15.5f);
+        backgroundLine.setTypeface(null, Typeface.BOLD);
+        backgroundLine.setMaxLines(1);
+        backgroundLine.setEllipsize(TextUtils.TruncateAt.END);
+        backgroundLine.setPadding(0, Dim.dp(6), 0, 0);
+
+        TextView backgroundSubLine = new TextView(context);
+        backgroundSubLine.setText(str("morphe_music_lyrics_preview_line_background_translation"));
+        backgroundSubLine.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+        backgroundSubLine.setMaxLines(1);
+        backgroundSubLine.setEllipsize(TextUtils.TruncateAt.END);
+        backgroundSubLine.setPadding(0, Dim.dp(2), 0, 0);
+
         textStack.addView(activeLine);
         textStack.addView(subLine);
         textStack.addView(nextLine);
+        textStack.addView(backgroundLine);
+        textStack.addView(backgroundSubLine);
         root.addView(textStack, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
 
         TextView badge = addPreviewBadge(root);
         addPreviewBorder(root, fg);
 
-        return new PreviewCard(root, backgroundLayer, dynamicBlurView, activeLine, subLine, nextLine, badge);
+        PreviewCard previewCard = new PreviewCard(root, backgroundLayer, dynamicBlurView,
+                activeLine, subLine, nextLine, backgroundLine, backgroundSubLine, badge);
+        previewCard.updateTextSize(Settings.LYRICS_TEXT_SIZE.get());
+        return previewCard;
     }
 
     static SurfaceTabs createSurfaceTabs(

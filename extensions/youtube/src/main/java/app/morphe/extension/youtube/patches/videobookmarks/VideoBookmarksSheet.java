@@ -47,8 +47,6 @@ import app.morphe.extension.youtube.patches.videobookmarks.VideoBookmarks.Video;
  */
 public final class VideoBookmarksSheet {
 
-    private static final int DIALOG_ANIMATION_DURATION_MILLISECONDS = 300;
-
     /**
      * Share of the screen height the bookmarks take up at most.
      */
@@ -121,7 +119,7 @@ public final class VideoBookmarksSheet {
 
         showBookmarks();
 
-        dialog = SheetBottomDialog.createSlideDialog(context, mainLayout, DIALOG_ANIMATION_DURATION_MILLISECONDS);
+        dialog = SheetBottomDialog.createSlideDialog(context, mainLayout);
         dialog.setOnDismissListener(dismissed -> SearchResultsSheet.clearThumbnails());
         dialog.show();
     }
@@ -201,7 +199,18 @@ public final class VideoBookmarksSheet {
 
     private View createVideoRow(Video video) {
         LinearLayout row = SearchResultsSheet.createRowContainer(context);
-        row.setOnClickListener(view -> open(video.videoId, 0));
+        row.setOnClickListener(view -> {
+            // The videos are listed by their last bookmark, which is where the video opens.
+            long createdMillis = -1;
+            long timeMillis = 0;
+            for (Bookmark bookmark : video.bookmarks) {
+                if (bookmark.createdMillis > createdMillis) {
+                    createdMillis = bookmark.createdMillis;
+                    timeMillis = bookmark.timeMillis;
+                }
+            }
+            open(video.videoId, timeMillis);
+        });
 
         ImageView thumbnail = SearchResultsSheet.createThumbnailView(context);
         LinearLayout.LayoutParams thumbnailParams =
@@ -268,7 +277,7 @@ public final class VideoBookmarksSheet {
         String url = "https://www.youtube.com/watch?v=" + bookmarkVideoId
                 + (timeMillis > 0 ? "&t=" + timeMillis / 1000 + "s" : "");
         Utils.runOnMainThreadDelayed(() -> LoadVideoPatch.openUrl(url, false),
-                DIALOG_ANIMATION_DURATION_MILLISECONDS);
+                SheetBottomDialog.ANIMATION_DURATION);
     }
 
     /**

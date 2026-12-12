@@ -57,8 +57,6 @@ public class GhostLinkActivity extends Activity {
      */
     static final String EXTRA_LINK = "morphe_ghost_link";
 
-    private static final int ANIMATION_DURATION_MILLISECONDS = 250;
-
     @Nullable
     private SheetBottomDialog.SlideDialog dialog;
 
@@ -173,7 +171,7 @@ public class GhostLinkActivity extends Activity {
         remember.setLayoutParams(rememberParams);
         content.addView(remember);
 
-        dialog = SheetBottomDialog.createSlideDialog(context, root, ANIMATION_DURATION_MILLISECONDS);
+        dialog = SheetBottomDialog.createSlideDialog(context, root);
         // Closing the sheet without a choice opens nothing.
         dialog.setOnDismissListener(d -> {
             if (!isFinishing()) finish();

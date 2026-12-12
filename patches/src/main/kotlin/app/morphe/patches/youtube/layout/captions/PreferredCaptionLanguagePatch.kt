@@ -414,8 +414,7 @@ internal val preferredCaptionLanguagePatch = patch(
                     if-eqz t1, :unchanged
                     move-object/from16 t2, p1
                     if-ne t1, t2, :unchanged
-                    move/from16 t3, v$enabledRegister
-                    invoke-static { t3, t0 }, $AUTO_CAPTIONS_CLASS->enableRememberedCaptions(Z$EXTENSION_SUBTITLE_MANAGER_INTERFACE)Z
+                    invoke-static { v$enabledRegister, t0 }, $AUTO_CAPTIONS_CLASS->enableRememberedCaptions(Z$EXTENSION_SUBTITLE_MANAGER_INTERFACE)Z
                     move-result v$enabledRegister
                     :unchanged
                     nop

@@ -61,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">Zadano</string>
   <string name="morphe_download_mode_entry_in_app">Preuzmi u aplikaciji</string>
   <string name="morphe_download_mode_entry_external">Eksterni preuzimač</string>
+  <string name="morphe_download_mode_entry_export">Izvezi u dokumente</string>
+  <string name="morphe_export_video_download_quality">Kvalitet</string>
+  <string name="morphe_export_video_download_format">Format</string>
+  <string name="morphe_export_video_download_audio_language">Jezik audio zapisa</string>
+  <string name="morphe_export_video_download_audio_only">Samo audio</string>
+  <string name="morphe_export_video_download_button">Preuzmi</string>
   <string name="morphe_external_downloader_name_title">Naziv paketa preuzimača</string>
   <string name="morphe_external_downloader_name_summary">Naziv paketa vaše instalirane eksterne aplikacije za preuzimanje</string>
   <string name="morphe_external_downloader_other_item_hint">Unesite naziv paketa</string>
@@ -180,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">Za \'Android VR\' je potrebna posebna prijava. Dodirnite ovdje da nastavite</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Trenutno ste prijavljeni na \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">Da biste koristili ovu funkciju, promijenite \'Podrazumijevani klijent\' u \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Da biste koristili ovu funkciju, promijenite \'Podrazumijevani klijent\' u \'Android VR\'</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Kontrolisano putem MicroG-RE
+
+Da biste koristili stari postupak prijave, onemogućite 'Prijava u Google aplikacije'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Prijavite se na \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Prijava na 'Android VR' može riješiti probleme sa reprodukcijom za neke korisnike
 
@@ -284,9 +294,9 @@ Za prijavu pritisnite nastavite ispod"</string>
   <string name="morphe_video_effects_custom_error_message">"Videozapisi se prikazuju bez efekta dok kod ne bude ispravljen. Pošaljite ovu grešku AI-u koji je napisao kod:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Kod se završava unutar funkcije ili komentara, pa je vjerovatno odsečen prilikom kopiranja ili lijepljenja. Zalijepljeni tekst može biti odsečen na %d znakova.
+  <string name="morphe_video_effects_custom_cut_off_message">"Kod završava unutar funkcije ili komentara, pa je vjerovatno odsječen prilikom kopiranja ili lijepljenja. Zalijepljeni tekst može biti odsječen na %s znakova.
 
-Zatražite od AI-ja kraći kod ili zalijepite kod u dijelovima."</string>
+Zatražite kraći kod od AI-ja ili zalijepite kod u dijelovima."</string>
   <string name="morphe_video_effects_custom_copy_error">Kopiraj grešku</string>
   <string name="morphe_video_effects_custom_save_anyway">Ipak sačuvaj</string>
   <string name="morphe_video_effects_custom_delete_title">Obrisati efekat?</string>
@@ -464,8 +474,6 @@ ID videozapisa koji gledate šalje se Return YouTube Dislike API-ju, a vaši lik
   <string name="morphe_navigation_screen_title">Navigacija</string>
   <string name="morphe_privacy_screen_title">Privatnost &amp; poveznice</string>
   <string name="morphe_morphe_settings_screen_title">Postavke &amp; sigurnosna kopija</string>
-  <string name="morphe_settings_search_bar_title">Prikaži traku za pretragu u postavkama</string>
-  <string name="morphe_settings_search_bar_summary">Ekran s postavkama prikazuje traku za pretragu s gumbima Jezik i O aplikaciji, umjesto naziva postavki i gumba za pretragu</string>
   <string name="morphe_video_quality_category_title">Kvalitet</string>
   <string name="morphe_video_audio_category_title">Audio</string>
   <string name="morphe_video_picture_category_title">Slika</string>
@@ -548,4 +556,25 @@ ID videozapisa koji gledate šalje se Return YouTube Dislike API-ju, a vaši lik
   <string name="morphe_videos">Videozapisi</string>
   <string name="morphe_vote_downvote">Negativan glas</string>
   <string name="morphe_vote_upvote">Pozitivan glas</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Omogući Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_account_title">Discord račun</string>
+  <string name="morphe_discord_rpc_account_login_failed">Nije bilo moguće prijaviti se na Discord: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Nije bilo moguće prijaviti se na Discord, web preglednik nije instaliran</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">Nije potrebno, Discord aplikacija na ovom uređaju prikazuje vašu aktivnost. Dodirnite za prijavu u svakom slučaju</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">Prijavljeni ste kao %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">Niste prijavljeni. Dodirnite za prijavu</string>
+  <string name="morphe_discord_rpc_account_log_out">Odjavi se</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">Odjavljeno</string>
+  <string name="morphe_discord_rpc_activity_name_title">Naziv aktivnosti</string>
+  <string name="morphe_discord_rpc_button_label_title">Oznaka dugmeta</string>
+  <string name="morphe_discord_rpc_details_template_title">Prva linija</string>
+  <string name="morphe_discord_rpc_display_category_title">Prikaz</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">Sakrij kada je pauzirano</string>
+  <string name="morphe_discord_rpc_show_buttons_title">Prikaži dugme</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">Prikaži vremenske oznake</string>
+  <string name="morphe_discord_rpc_state_template_title">Druga linija</string>
+  <string name="morphe_discord_rpc_templates_category_title">Tekst</string>
 </resources>

@@ -9,19 +9,44 @@ package app.morphe.patches.music.interaction.remember.shufflestate
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
+/**
+ * The shuffle states. The third match sets the SHUFFLE_ALL value.
+ */
+internal object ShuffleEnumFingerprint : Fingerprint(
+    name = "<clinit>",
+    returnType = "V",
+    parameters = listOf(),
+    filters = listOf(
+        string("SHUFFLE_OFF"),
+        string("SHUFFLE_ALL"),
+        fieldAccess(opcode = Opcode.SPUT_OBJECT, definingClass = "this", location = MatchAfterWithin(5)),
+        string("SHUFFLE_DISABLED")
+    )
+)
+
+private val shuffleEnumType = { ShuffleEnumFingerprint.originalMethod.definingClass }
+
+/**
+ * The shuffle button's click listener. It toggles shuffle and then gets the new shuffle state
+ * from the shuffle controller.
+ */
 internal object ShuffleOnClickFingerprint : Fingerprint(
     name = "onClick",
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
     returnType = "V",
     parameters = listOf("Landroid/view/View;"),
     filters = listOf(
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, returnType = shuffleEnumType),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
         literal(45468L)
     )
 )
@@ -81,13 +106,36 @@ internal object ClearQueueFingerprint : Fingerprint(
     )
 )
 
-internal object ShuffleEnumFingerprint : Fingerprint(
-    name = "<clinit>",
-    returnType = "V",
-    parameters = listOf(),
+private val queueManagerType = { ReplaceQueueContentsFingerprint.originalMethod.definingClass }
+
+/**
+ * The shuffle controller method that sets the shuffle state, and shuffles or unshuffles the queue.
+ * It first reads the queue manager and gets the tracks of the queue from it.
+ */
+internal object ShuffleControllerSetStateFingerprint : Fingerprint(
+    definingClass = { ShuffleOnClickFingerprint.instructionMatches.first().methodReference.definingClass },
+    returnType = { "V" },
+    parameters = { listOf(shuffleEnumType()) },
     filters = listOf(
-        string("SHUFFLE_OFF"),
-        string("SHUFFLE_ALL"),
-        string("SHUFFLE_DISABLED")
+        fieldAccess(opcode = Opcode.IGET_OBJECT, definingClass = "this"),
+        methodCall(definingClass = queueManagerType, parameters = listOf("I")),
+        methodCall(definingClass = shuffleEnumType, name = "ordinal")
+    )
+)
+
+/**
+ * The shuffle controller constructor. App classes are merged into the shuffle controller class,
+ * so the class has more constructors. Only the shuffle controller's own takes the queue manager,
+ * which it reads from right away. The first match sets the queue manager field.
+ */
+internal object ShuffleControllerConstructorFingerprint : Fingerprint(
+    classFingerprint = ShuffleControllerSetStateFingerprint,
+    name = "<init>",
+    filters = listOf(
+        fieldAccess(
+            reference = { ShuffleControllerSetStateFingerprint.instructionMatches.first().fieldReference },
+            opcodes = listOf(Opcode.IPUT_OBJECT)
+        ),
+        methodCall(definingClass = queueManagerType, parameters = listOf("I"))
     )
 )

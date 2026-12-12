@@ -61,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">Жалпы</string>
   <string name="morphe_download_mode_entry_in_app">Тиркеменин ичинде жүктөө</string>
   <string name="morphe_download_mode_entry_external">Сырткы жүктөөчү</string>
+  <string name="morphe_download_mode_entry_export">Документтерге экспорттоо</string>
+  <string name="morphe_export_video_download_quality">Сапасы</string>
+  <string name="morphe_export_video_download_format">Форматы</string>
+  <string name="morphe_export_video_download_audio_language">Аудио тили</string>
+  <string name="morphe_export_video_download_audio_only">Аудио гана</string>
+  <string name="morphe_export_video_download_button">Жүктөө</string>
   <string name="morphe_external_downloader_name_title">Жүктөөчү пакеттин аталышы</string>
   <string name="morphe_external_downloader_name_summary">Орнотулган тышкы жүктөөчү колдонмоңуздун пакеттин аталышы</string>
   <string name="morphe_external_downloader_other_item_hint">Пакеттин атын киргизиңиз</string>
@@ -180,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' үчүн өзүнчө каттоосунан кирүү талап кылынат. Улантуу үчүн бул жерди басыңыз</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Учурда \'Android VR\' каттоосунан киргенсиз</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">Бул функцияны колдонуу үчүн \'Стандарттуу клиент\' параметрин \'Android VR\'ге өзгөртүңүз</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Бул функцияны колдонуу үчүн \'Стандарттуу клиент\' параметрин \'Android VR\'ге өзгөртүңүз</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG-RE тарабынан башкарылат
+
+Эски кирүү жолун колдонуу үчүн 'Google колдонмолоруна кирүү' функциясын өчүрүңүз"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">\'Android VR\' каттоосунан кириңиз</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"'Android VR'-ге кирүү айрым колдонуучулар үчүн ойнотуу көйгөйлөрүн чече алат
 
@@ -284,7 +294,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"Код оңдолгонго чейин видеолор эффектсиз көрсөтүлөт. Бул катаны кодду жазган AIга бериңиз:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Код функциянын же комментарийдин ичинде бүтөт, демек, ал көчүрүлгөндө же чапталганда кесилген болушу мүмкүн. Чапталган текст %d белгиден кийин кесилиши мүмкүн.
+  <string name="morphe_video_effects_custom_cut_off_message">"Код функциянын же комментарийдин ичинде аяктады, демек, ал көчүрүлгөндө же чапталганда кесилген болушу мүмкүн. Чапталган текст %s белгиден кийин кесилиши мүмкүн.
 
 Жасалма интеллекттен кыскараак код сураңыз же кодду бөлүк-бөлүк кылып чаптаңыз."</string>
   <string name="morphe_video_effects_custom_copy_error">Катаны көчүрүү</string>
@@ -464,8 +474,6 @@ PotHelper тиркемесин жүктөө үчүн бул жерди басы�
   <string name="morphe_navigation_screen_title">Навигация</string>
   <string name="morphe_privacy_screen_title">Купуялуулук &amp; шилтемелер</string>
   <string name="morphe_morphe_settings_screen_title">Орнотуулар &amp; резервдөө</string>
-  <string name="morphe_settings_search_bar_title">Жөндөөлөрдө издөө тилкесин көрсөтүү</string>
-  <string name="morphe_settings_search_bar_summary">Жөндөөлөр экранында жөндөөлөрдүн аталышы жана издөө баскычынын ордуна, Тил жана Тууралуу баскычтары бар издөө тилкеси көрсөтүлөт</string>
   <string name="morphe_video_quality_category_title">Сапат</string>
   <string name="morphe_video_audio_category_title">Аудио</string>
   <string name="morphe_video_picture_category_title">Сүрөт</string>
@@ -548,4 +556,25 @@ PotHelper тиркемесин жүктөө үчүн бул жерди басы�
   <string name="morphe_videos">Видеолор</string>
   <string name="morphe_vote_downvote">Терс добуш</string>
   <string name="morphe_vote_upvote">Оң добуш</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Discord Rich Presence функциясын күйгүзүү</string>
+  <string name="morphe_discord_rpc_account_title">Discord аккаунту</string>
+  <string name="morphe_discord_rpc_account_login_failed">Discord\'ко кирүү мүмкүн болгон жок: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Discord\'ко кирүү мүмкүн болгон жок, веб-браузер орнотулган эмес</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">Керек эмес, бул түзүлүштөгү Discord тиркемеси сиздин активдүүлүгүңүздү көрсөтөт. Ошондо да кирүү үчүн басыңыз</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">%s катары кирдиңиз</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">Кирилген жок. Кирүү үчүн басыңыз</string>
+  <string name="morphe_discord_rpc_account_log_out">Чыгуу</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">Чыгуу ийгиликтүү аяктады</string>
+  <string name="morphe_discord_rpc_activity_name_title">Активдүүлүктүн аталышы</string>
+  <string name="morphe_discord_rpc_button_label_title">Баскычтын белгиси</string>
+  <string name="morphe_discord_rpc_details_template_title">Биринчи сап</string>
+  <string name="morphe_discord_rpc_display_category_title">Көрсөтүү</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">Токтотулганда жашыруу</string>
+  <string name="morphe_discord_rpc_show_buttons_title">Баскычты көрсөтүү</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">Убакыт белгилерин көрсөтүү</string>
+  <string name="morphe_discord_rpc_state_template_title">Экинчи сап</string>
+  <string name="morphe_discord_rpc_templates_category_title">Текст</string>
 </resources>

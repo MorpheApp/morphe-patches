@@ -8,7 +8,6 @@
 package app.morphe.patches.music.interaction.playlisttracktap
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
@@ -17,7 +16,6 @@ import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
-import com.android.tools.smali.dexlib2.AccessFlags
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/music/patches/PlaylistTrackTapPatch;"
 private const val EXTENSION_COMMAND_INTERFACE = $$"Lapp/morphe/extension/music/patches/PlaylistTrackTapPatch$Command;"
@@ -63,13 +61,6 @@ val playlistTrackTapPatch = patch(
         val extendableBuilderClass = setExtensionMethod.definingClass
 
         val getExtensionMethod = CommandBuilderGetExtensionFingerprint.method
-
-        val queueAddEndpointExtensionField = QueueAddEndpointCommandFingerprint
-            .instructionMatches.first().fieldReference
-        val queueAddEndpointClass = queueAddEndpointExtensionField.definingClass
-        val queueAddEndpointDefaultInstanceField = classDefBy(queueAddEndpointClass).fields.first {
-            AccessFlags.STATIC.isSet(it.accessFlags) && it.type == queueAddEndpointClass
-        }
 
         // endregion
 
@@ -150,18 +141,7 @@ val playlistTrackTapPatch = patch(
             addPatchInterface(
                 EXTENSION_COMMAND_INTERFACE,
                 "patch_createQueueAddCommand",
-                """
-                    sget-object v0, $queueAddEndpointDefaultInstanceField
-                    invoke-static { v0, p1 }, $messageClass->parseFrom($messageClass[B)$messageClass
-                    move-result-object v0
-                    sget-object v1, $commandDefaultInstanceField
-                    invoke-virtual { v1 }, $messageClass->createBuilder()$messageBuilderClass
-                    move-result-object v1
-                    check-cast v1, $extendableBuilderClass
-                    sget-object v2, $queueAddEndpointExtensionField
-                    invoke-virtual { v1, v2, v0 }, $setExtensionMethod
-                    invoke-virtual { v1 }, $build
-                    move-result-object v0
+                createQueueAddCommandSmali("p1") + """
                     return-object v0
                 """
             )

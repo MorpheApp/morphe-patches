@@ -61,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">Verstek</string>
   <string name="morphe_download_mode_entry_in_app">Aflaai in-app</string>
   <string name="morphe_download_mode_entry_external">Eksterne aflaaier</string>
+  <string name="morphe_download_mode_entry_export">Voer uit na dokumente</string>
+  <string name="morphe_export_video_download_quality">Kwaliteit</string>
+  <string name="morphe_export_video_download_format">Formaat</string>
+  <string name="morphe_export_video_download_audio_language">Oudiotaal</string>
+  <string name="morphe_export_video_download_audio_only">Slegs oudio</string>
+  <string name="morphe_export_video_download_button">Aflaai</string>
   <string name="morphe_external_downloader_name_title">Aflaaier-pakketnaam</string>
   <string name="morphe_external_downloader_name_summary">Pakketnaam van jou geïnstalleerde eksterne aflaaier-app</string>
   <string name="morphe_external_downloader_other_item_hint">Voer pakketnaam in</string>
@@ -180,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' vereis \'n aparte aantekeningsproses. Tik hier om voort te gaan</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Tans by \'Android VR\' aangeteken</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">Om hierdie funksie te gebruik, verander \'Standaard kliënt\' na \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Om hierdie funksie te gebruik, verander \'Standaard kliënt\' na \'Android VR\'</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Beheer deur MicroG-RE
+
+Om die ou teken-in-vloei te gebruik, skakel 'Teken in by Google-toepassings' uit"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Teken by \'Android VR\' aan</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Om by 'Android VR' aan te meld, kan speelprobleme vir sommige gebruikers oplos.
 
@@ -284,7 +294,7 @@ Om in te teken, druk voortgaan hieronder"</string>
   <string name="morphe_video_effects_custom_error_message">"Video's word sonder die effek gewys totdat die kode reggestel is. Gee hierdie fout aan die KI wat die kode geskryf het:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Die kode eindig binne 'n funksie of kommentaar, so dit is waarskynlik afgesny terwyl dit gekopieer of geplak is. Geplakte teks kan by %d karakters afgesny word.
+  <string name="morphe_video_effects_custom_cut_off_message">"Die kode eindig binne 'n funksie of kommentaar, so dit is waarskynlik afgesny toe dit gekopieer of geplak is. Geplakte teks kan by %s karakters afgesny word.
 
 Vra die KI vir korter kode, of plak die kode in dele."</string>
   <string name="morphe_video_effects_custom_copy_error">Kopieer fout</string>
@@ -464,8 +474,6 @@ Die ID van die video wat jy kyk, word na die Return YouTube Dislike API gestuur,
   <string name="morphe_navigation_screen_title">Navigasie</string>
   <string name="morphe_privacy_screen_title">Privaatheid &amp; skakels</string>
   <string name="morphe_morphe_settings_screen_title">Instellings &amp; rugsteun</string>
-  <string name="morphe_settings_search_bar_title">Wys soekbalk in instellings</string>
-  <string name="morphe_settings_search_bar_summary">Instellingskerm wys \'n soekbalk met Taal- en Oor-knoppies, in plaas van die instellingsnaam en \'n soekknoppie</string>
   <string name="morphe_video_quality_category_title">Kwaliteit</string>
   <string name="morphe_video_audio_category_title">Oudio</string>
   <string name="morphe_video_picture_category_title">Prent</string>
@@ -548,4 +556,25 @@ Die ID van die video wat jy kyk, word na die Return YouTube Dislike API gestuur,
   <string name="morphe_videos">Video\'s</string>
   <string name="morphe_vote_downvote">Stem af</string>
   <string name="morphe_vote_upvote">Stem op</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Aktiveer Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_account_title">Discord-rekening</string>
+  <string name="morphe_discord_rpc_account_login_failed">Kon nie by Discord aanmeld nie: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Kon nie by Discord aanmeld nie, geen webblaaier is geïnstalleer nie</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">Nie nodig nie, die Discord-toepassing op hierdie toestel wys jou aktiwiteit. Tik om tog aan te meld</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">Aangemeld as %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">Nie aangemeld nie. Tik om aan te meld</string>
+  <string name="morphe_discord_rpc_account_log_out">Teken uit</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">Afgemeld</string>
+  <string name="morphe_discord_rpc_activity_name_title">Aktiwiteitsnaam</string>
+  <string name="morphe_discord_rpc_button_label_title">Knoppie-etiket</string>
+  <string name="morphe_discord_rpc_details_template_title">Eerste lyn</string>
+  <string name="morphe_discord_rpc_display_category_title">Vertoon</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">Steek weg wanneer gepouseer</string>
+  <string name="morphe_discord_rpc_show_buttons_title">Wys knoppie</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">Wys tydstempels</string>
+  <string name="morphe_discord_rpc_state_template_title">Tweede lyn</string>
+  <string name="morphe_discord_rpc_templates_category_title">Teks</string>
 </resources>

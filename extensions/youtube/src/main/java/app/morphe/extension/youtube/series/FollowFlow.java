@@ -16,13 +16,14 @@ import android.view.Gravity;
 import android.view.View;
 import android.widget.CheckBox;
 import android.widget.EditText;
-import android.widget.RadioButton;
 import android.widget.TextView;
 
+import java.util.List;
 import java.util.concurrent.Future;
 import java.util.function.Consumer;
 
 import app.morphe.extension.shared.misc.MediaTime;
+import app.morphe.extension.shared.ui.ChoiceGroup;
 
 /** One follow action resolves the catalog and its title. No rename or manual loading step. */
 final class FollowFlow {
@@ -312,28 +313,19 @@ final class FollowFlow {
     private void chooseOrder() {
         if (busy || catalog == null) return;
         NativeSheet choices = new NativeSheet(activity, "morphe_series_tracker_episode_order");
-        String[] labels = {"morphe_series_tracker_playlist_order", "morphe_series_tracker_reverse_order"};
-        for (int i = 0, length = labels.length; i < length; i++) {
-            final boolean selected = i == 1;
-            RadioButton option = new RadioButton(activity);
-            TrackerModels.Episode first = EpisodeOrder.first(catalog.episodes(), selected);
-            option.setText(UiText.get(labels[i])
-                    + (first == null ? "" : "\n" + UiText.episodeTitle(first)));
-            option.setMaxLines(3);
-            option.setEllipsize(TextUtils.TruncateAt.END);
-            option.setPadding(0, HistoryUi.dp(8), 0, HistoryUi.dp(8));
-            option.setTextColor(HistoryUi.foreground());
-            option.setTextSize(16);
-            option.setMinHeight(HistoryUi.dp(48));
-            option.setChecked(reverse == selected);
-            option.setOnClickListener(v -> {
-                reverse = selected;
-                orderChosen = true;
-                updateOrder();
-                choices.dialog.dismiss();
-            });
-            choices.body.addView(option);
-        }
+        ChoiceGroup<Boolean> options = ChoiceGroup.list(activity, reversed -> {
+            reverse = reversed;
+            orderChosen = true;
+            updateOrder();
+            choices.dialog.dismiss();
+        });
+        options.setOptions(List.of(false, true), reversed -> {
+            TrackerModels.Episode first = EpisodeOrder.first(catalog.episodes(), reversed);
+            return UiText.get(reversed ? "morphe_series_tracker_reverse_order" : "morphe_series_tracker_playlist_order")
+                    + (first == null ? "" : "\n" + UiText.episodeTitle(first));
+        });
+        options.setChecked(reverse);
+        choices.body.addView(options.getView());
         choices.action("morphe_cancel", choices.dialog::dismiss, false);
         choices.show();
     }

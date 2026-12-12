@@ -20,6 +20,7 @@ import java.util.WeakHashMap;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.youtube.patches.ForceAnimationsPatch.AnimationsMode;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.VideoState;
 
@@ -38,6 +39,8 @@ import app.morphe.extension.youtube.shared.VideoState;
  * <p>
  * Seeks that do not drag the thumb, such as a double tap or a chapter selected from a list,
  * move the played part to the new time with a short transition.
+ * <p>
+ * The buffered part grows to where each progress update sets it with a transition as well.
  * <p>
  * All methods are called on the main thread.
  */
@@ -86,6 +89,8 @@ public final class SmoothSeekbarPatch {
     ));
 
     private static final long SEEK_TRANSITION_DURATION_MS = 250;
+
+    private static final long BUFFERED_TRANSITION_DURATION_MS = 400;
 
     /**
      * Progress of each seekbar. The player keeps several seekbars, which are all updated.
@@ -140,6 +145,36 @@ public final class SmoothSeekbarPatch {
          */
         long transitionStartTime = -SEEK_TRANSITION_DURATION_MS;
 
+        /**
+         * Copy of the buffered part that is drawn, made again on every progress update.
+         */
+        Rect bufferedRect;
+
+        /**
+         * Right edge of the buffered part set by the last progress update.
+         */
+        int bufferedRight;
+
+        /**
+         * Width of the whole seekbar at the last progress update.
+         */
+        int bufferedBarWidth;
+
+        /**
+         * Right edge of the buffered part in the current draw.
+         */
+        int drawnBufferedRight;
+
+        /**
+         * Right edge of the buffered part when its last transition started.
+         */
+        int bufferedTransitionStartRight;
+
+        /**
+         * Start of the last transition of the buffered part, in {@link SystemClock#uptimeMillis()}.
+         */
+        long bufferedTransitionStartTime = -BUFFERED_TRANSITION_DURATION_MS;
+
         SeekbarProgress(View seekbar) {
             WeakReference<View> seekbarRef = new WeakReference<>(seekbar);
             invalidate = () -> {
@@ -162,9 +197,66 @@ public final class SmoothSeekbarPatch {
 
     private SmoothSeekbarPatch() {}
 
+    /**
+     * The seekbar moves continuously as an animation of the app, unless the animations are forced off.
+     */
+    private static boolean isEnabled() {
+        return Settings.FORCE_ANIMATIONS.get() != AnimationsMode.ALWAYS_OFF;
+    }
+
     private static void drawSeekbarsAgain() {
         for (View seekbar : seekbars.keySet()) {
             seekbar.invalidate();
+        }
+    }
+
+    private static SeekbarProgress getProgress(View seekbar) {
+        SeekbarProgress progress = seekbars.get(seekbar);
+        if (progress == null) {
+            progress = new SeekbarProgress(seekbar);
+            seekbars.put(seekbar, progress);
+        }
+        return progress;
+    }
+
+    /**
+     * Injection point. Called when a progress update sets the buffered part for drawing,
+     * before the played part is copied.
+     *
+     * @return The buffered part to draw.
+     */
+    public static Rect getBufferedRect(View seekbar, Rect buffered) {
+        try {
+            if (!isEnabled()) {
+                return buffered;
+            }
+
+            SeekbarProgress progress = getProgress(seekbar);
+            Rect copy = new Rect(buffered);
+            final int barWidth = ((ProgressBar) seekbar).patch_getProgressBarBounds().width();
+            // Only a buffered part that grows on the same seekbar has a transition. It shrinks at once,
+            // such as after a seek back or when another video starts, as does a live stream seekbar.
+            if (progress.bufferedRect != null && buffered.right > progress.drawnBufferedRight
+                    && buffered.left == progress.bufferedRect.left && barWidth == progress.bufferedBarWidth
+                    && !VideoInformation.isLiveStream()) {
+                if (buffered.right != progress.bufferedRight) {
+                    progress.bufferedTransitionStartRight = progress.drawnBufferedRight;
+                    progress.bufferedTransitionStartTime = SystemClock.uptimeMillis();
+                }
+                copy.right = progress.drawnBufferedRight;
+                seekbar.invalidate();
+            } else {
+                progress.bufferedTransitionStartTime = -BUFFERED_TRANSITION_DURATION_MS;
+                progress.drawnBufferedRight = buffered.right;
+            }
+
+            progress.bufferedRect = copy;
+            progress.bufferedRight = buffered.right;
+            progress.bufferedBarWidth = barWidth;
+            return copy;
+        } catch (Exception ex) {
+            Logger.printException(() -> "getBufferedRect failure", ex);
+            return buffered;
         }
     }
 
@@ -173,16 +265,11 @@ public final class SmoothSeekbarPatch {
      */
     public static void setPlayedRect(View seekbar, Rect played) {
         try {
-            if (!Settings.SMOOTH_SEEKBAR.get()) {
+            if (!isEnabled()) {
                 return;
             }
 
-            SeekbarProgress progress = seekbars.get(seekbar);
-            if (progress == null) {
-                progress = new SeekbarProgress(seekbar);
-                seekbars.put(seekbar, progress);
-            }
-
+            SeekbarProgress progress = getProgress(seekbar);
             ProgressBar bar = (ProgressBar) seekbar;
             progress.playedRect = played;
             progress.playedRight = played.right;
@@ -200,7 +287,7 @@ public final class SmoothSeekbarPatch {
      */
     public static void onSeek(Enum<?> source) {
         try {
-            if (!Settings.SMOOTH_SEEKBAR.get() || !TRANSITION_SEEK_SOURCES.contains(source.name())) {
+            if (!isEnabled() || !TRANSITION_SEEK_SOURCES.contains(source.name())) {
                 return;
             }
 
@@ -221,7 +308,7 @@ public final class SmoothSeekbarPatch {
      */
     public static void onSeekbarDraw(View seekbar) {
         try {
-            if (!Settings.SMOOTH_SEEKBAR.get()) {
+            if (!isEnabled()) {
                 return;
             }
 
@@ -230,6 +317,19 @@ public final class SmoothSeekbarPatch {
             // so the played part does not move with the playback time.
             if (progress == null || VideoInformation.isLiveStream()) {
                 return;
+            }
+
+            // Decelerates towards where the last progress update set the buffered part.
+            if (progress.bufferedRect != null) {
+                final float bufferedRemaining = Math.max(0f, 1 - (float) (SystemClock.uptimeMillis()
+                        - progress.bufferedTransitionStartTime) / BUFFERED_TRANSITION_DURATION_MS);
+                progress.drawnBufferedRight = progress.bufferedRight - Math.round(
+                        (progress.bufferedRight - progress.bufferedTransitionStartRight)
+                                * bufferedRemaining * bufferedRemaining);
+                progress.bufferedRect.right = progress.drawnBufferedRight;
+                if (bufferedRemaining > 0) {
+                    seekbar.postInvalidateOnAnimation();
+                }
             }
 
             ProgressBar bar = (ProgressBar) seekbar;
@@ -285,7 +385,7 @@ public final class SmoothSeekbarPatch {
      */
     public static int getThumbX(View seekbar, int thumbX) {
         try {
-            if (Settings.SMOOTH_SEEKBAR.get()) {
+            if (isEnabled()) {
                 SeekbarProgress progress = seekbars.get(seekbar);
                 if (progress != null && progress.thumbAtPlayedTime && thumbX == progress.playedThumbX
                         && !((ProgressBar) seekbar).patch_isThumbDragged()) {

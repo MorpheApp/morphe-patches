@@ -509,7 +509,6 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
         }
     }
 
-    @NonNull
     private EditText getEditText(Context context) {
         EditText editText = new EditText(context);
         editText.setText(existingSettings);
@@ -872,7 +871,6 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
          * @return Only the logs matching the current search filter, capped at
          *         {@link Logger#CLIPBOARD_MAX_LENGTH} to respect Android's Binder transaction limit.
          */
-        @NonNull
         String getFilteredLogsString() {
             if (filteredLogs.isEmpty()) {
                 return "";

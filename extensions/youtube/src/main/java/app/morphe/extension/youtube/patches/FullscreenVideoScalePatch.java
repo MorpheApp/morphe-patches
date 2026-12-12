@@ -17,7 +17,6 @@ import android.view.ViewTreeObserver;
 import android.view.Window;
 import android.view.WindowMetrics;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
@@ -173,7 +172,7 @@ public class FullscreenVideoScalePatch {
      * Injection point.
      * Records the encoded video size so Stretch/Zoom can map non-16:9 content.
      */
-    public static List<FormatInterface> setVideoAspectRatio(@NonNull String videoId, @NonNull List<FormatInterface> adaptiveFormats) {
+    public static List<FormatInterface> setVideoAspectRatio(String videoId, List<FormatInterface> adaptiveFormats) {
         if (ShortsPlayerState.isOpen()) {
             Logger.printDebug(() -> "Ignoring shorts video aspect ratio, videoId: " + videoId);
             return adaptiveFormats;
@@ -271,8 +270,9 @@ public class FullscreenVideoScalePatch {
         final float centerX = location[0] + view.getLeft() - parent.getScrollX() + viewW / 2f;
         final float centerY = location[1] + view.getTop() - parent.getScrollY() + viewH / 2f;
 
-        float scaleX = DisableFullscreenGesturesPatch.getPinchScale();
-        float scaleY = scaleX;
+        final float pinchScale = DisableFullscreenGesturesPatch.getPinchScale();
+        float scaleX = pinchScale;
+        float scaleY = pinchScale;
         float translationX = displayW / 2f - centerX;
         float translationY = displayH / 2f - centerY;
 

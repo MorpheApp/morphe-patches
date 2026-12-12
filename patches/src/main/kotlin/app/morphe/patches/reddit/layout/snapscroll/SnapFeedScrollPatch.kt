@@ -7,7 +7,9 @@
 
 package app.morphe.patches.reddit.layout.snapscroll
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addMethod
@@ -20,6 +22,7 @@ import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import java.util.logging.Logger
 
 private const val EXTENSION_CLASS =
@@ -77,10 +80,7 @@ val snapFeedScrollPatch = patch(
             it.method.addInstructions(
                 flingCall.index,
                 """
-                    move-object/from16 t0, v$lambdaRegister
-                    move-object/from16 t1, v$behaviorRegister
-                    move/from16 t2, v$velocityRegister
-                    invoke-static { t0, t1, t2 }, $EXTENSION_CLASS->getFlingBehavior(${FLING_ANIMATION_INTERFACE}Ljava/lang/Object;F)Ljava/lang/Object;
+                    invoke-static { v$lambdaRegister, v$behaviorRegister, v$velocityRegister }, $EXTENSION_CLASS->getFlingBehavior(${FLING_ANIMATION_INTERFACE}Ljava/lang/Object;F)Ljava/lang/Object;
                     move-result-object v$behaviorRegister
                     check-cast v$behaviorRegister, ${flingCall.methodReference.definingClass}
                 """
@@ -135,6 +135,30 @@ val snapFeedScrollPatch = patch(
                     move-result v0
                     return v0
                 """
+            )
+        }
+
+        // Custom feeds are not tracked by 'Volume key navigation', so record their list state.
+        CustomFeedContentFingerprint.let {
+            val castIndex = it.instructionMatches.first().index
+            val stateRegister = it.method.getInstruction<OneRegisterInstruction>(castIndex).registerA
+
+            it.method.addInstruction(
+                castIndex + 1,
+                "invoke-static { v$stateRegister }, " +
+                    "$EXTENSION_CLASS->onCustomFeedListState(Ljava/lang/Object;)V"
+            )
+        }
+
+        // Post screens use a feed list for their comments, which must not snap.
+        PostDetailListStateFingerprint.matchAll().forEach {
+            val moveResultIndex = it.instructionMatches[1].index
+            val stateRegister = it.method.getInstruction<OneRegisterInstruction>(moveResultIndex).registerA
+
+            it.method.addInstruction(
+                moveResultIndex + 1,
+                "invoke-static { v$stateRegister }, " +
+                    "$EXTENSION_CLASS->onPostListState(Ljava/lang/Object;)V"
             )
         }
 

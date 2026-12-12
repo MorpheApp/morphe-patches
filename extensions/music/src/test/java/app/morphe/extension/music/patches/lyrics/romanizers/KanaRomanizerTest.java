@@ -15,7 +15,7 @@ import org.junit.Test;
 
 public class KanaRomanizerTest {
 
-    // ── romanize ──
+    // -- romanize --
 
     @Test
     public void romanizeBasicHiragana() {
@@ -85,7 +85,7 @@ public class KanaRomanizerTest {
         assertEquals("konnichiha", KanaRomanizer.romanize("こんニチハ"));
     }
 
-    // ── romanizeSyllables ──
+    // -- romanizeSyllables --
 
     @Test
     public void romanizeSyllablesBasic() {
@@ -98,7 +98,7 @@ public class KanaRomanizerTest {
         assertEquals("", KanaRomanizer.romanizeSyllables(""));
     }
 
-    // ── toHiragana ──
+    // -- toHiragana --
 
     @Test
     public void toHiraganaFromKatakana() {
@@ -115,7 +115,7 @@ public class KanaRomanizerTest {
         assertEquals("", KanaRomanizer.toHiragana(""));
     }
 
-    // ── toKatakana ──
+    // -- toKatakana --
 
     @Test
     public void toKatakanaFromHiragana() {
@@ -132,7 +132,7 @@ public class KanaRomanizerTest {
         assertEquals("", KanaRomanizer.toKatakana(""));
     }
 
-    // ── isPackable / pack / unpack ──
+    // -- isPackable / pack / unpack --
 
     @Test
     public void isPackableKana() {

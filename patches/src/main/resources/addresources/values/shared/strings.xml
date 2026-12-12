@@ -39,6 +39,7 @@ Second \"item\" text"</string>
     <string name="morphe_settings_import_failure_parse">Import failed: %s</string>
     <string name="morphe_settings_navigate_up">Navigate up</string>
     <string name="morphe_settings_search_hint">Search settings</string>
+    <string name="morphe_settings_search_bar_hint">%s Search</string>
     <string name="morphe_settings_search_idle_description">Search Morphe settings</string>
     <string name="morphe_settings_screen_info_title">About</string>
     <string name="morphe_settings_search_no_results_title">No results found for \'%s\'</string>
@@ -58,6 +59,8 @@ Second \"item\" text"</string>
     <string name="morphe_settings_search_empty_history_title">Search history is empty</string>
     <string name="morphe_settings_search_empty_history_summary">To save search history, type a search query and press Enter</string>
     <string name="morphe_settings_search_history_title">Show settings search history</string>
+    <string name="morphe_settings_search_bar_title">Show search bar in settings</string>
+    <string name="morphe_settings_search_bar_summary">Settings screen shows a search bar with Language and About buttons, instead of the settings name and a search button</string>
     <string name="morphe_settings_name_title">Morphe settings name</string>
     <string name="morphe_settings_name_default_item">Default</string>
     <string name="morphe_settings_name_entry_1" translatable="false">Premium</string>
@@ -118,6 +121,11 @@ Export the settings to a file to save all of them, or copy without the largest s
     <string name="morphe_settings_about_contributors_period_menu">Time period</string>
     <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
     <string name="morphe_settings_about_contributors_count">%s users</string>
+    <!-- Card that opens when a contributor is tapped, with what they committed in the period picked -->
+    <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
+    <string name="morphe_settings_about_contributor_commits_one">+%s commit</string>
+    <string name="morphe_settings_about_contributor_commits">+%s commits</string>
+    <string name="morphe_settings_about_contributor_profile">GitHub profile</string>
     <!-- People who donate to Morphe -->
     <string name="morphe_settings_about_supporters">Supporters</string>
     <string name="morphe_settings_about_supporters_summary">Backers on Open Collective</string>
@@ -210,6 +218,8 @@ The behavior went away earlier in the search, so more than one flag may be invol
 
     <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
     <!-- misc.gms.gmsCoreSupportResourcePatch -->
+    <string name="morphe_gms_core_screen_title" translatable="false">MicroG</string>
+    <string name="morphe_gms_core_screen_summary">Configure MicroG options</string>
     <string name="microg_settings_title" translatable="false">MicroG</string>
     <string name="microg_settings_ai_hint">Manage Google account sign-in, GmsCore and background push notification settings</string>
     <string name="microg_settings_summary">Open the MicroG settings</string>
@@ -246,6 +256,9 @@ If battery optimizations are not changed then you may experience:
 • App may randomly close
 • Notifications may not work
 • Background playback may not work"</string>
+    <string name="morphe_gms_core_remote_auth_title">Sign in to Google apps</string>
+    <string name="morphe_gms_core_remote_auth_summary">Allows signing in to other Google apps via MicroG</string>
+    <string name="morphe_gms_core_remote_auth_not_available">Requires updating to latest MicroG-RE</string>
 
     <!-- misc.sharesheet.openSystemShareSheetPatch -->
     <string name="morphe_open_system_share_sheet_title">Open system share sheet</string>
@@ -334,9 +347,9 @@ If you want the most trouble free experience, then &lt;b>uninstall&lt;/b> this a
     <string name="morphe_settings_ai_search_delete_message">Frees %s. If you choose Gemma Embeddings again, it downloads again on Wi-Fi.</string>
     <string name="morphe_settings_ai_search_delete_confirm">Delete</string>
     <string name="morphe_settings_ai_search_delete_keep">Keep</string>
-    <string name="morphe_settings_assistant_downloading">Getting Gemini ready… %d%%</string>
+    <string name="morphe_settings_assistant_downloading">Getting Gemini ready… %s%%</string>
     <string name="morphe_settings_assistant_downloading_starting">Getting Gemini ready…</string>
-    <string name="morphe_settings_assistant_looking">Looking in %1$s…</string>
+    <string name="morphe_settings_assistant_looking">Looking in %s…</string>
     <string name="morphe_settings_assistant_unavailable">Smart answers need a phone with Gemini Nano. Using search instead</string>
     <string name="morphe_settings_assistant_unavailable_download">This phone does not have Gemini Nano. Download AI search to find settings by what you mean, or keep using word search</string>
     <string name="morphe_settings_assistant_model_failed">AI search could not start on this phone. Using word search instead</string>
@@ -345,17 +358,17 @@ If you want the most trouble free experience, then &lt;b>uninstall&lt;/b> this a
     <string name="morphe_settings_assistant_model_download_message">AI search finds settings by what you mean, not only by the words you type. It downloads %s once and runs on your phone, so what you type never leaves it.</string>
     <string name="morphe_settings_assistant_model_download_confirm">Download</string>
     <string name="morphe_settings_assistant_model_cancel">Cancel download</string>
-    <string name="morphe_settings_assistant_model_downloading">Downloading AI search… %d%%</string>
+    <string name="morphe_settings_assistant_model_downloading">Downloading AI search… %s%%</string>
     <string name="morphe_settings_assistant_model_verifying">Checking the download…</string>
     <string name="morphe_settings_assistant_model_loading">Starting AI search…</string>
-    <string name="morphe_settings_assistant_model_indexing">Preparing AI search… %d%%</string>
+    <string name="morphe_settings_assistant_model_indexing">Preparing AI search… %s%%</string>
     <string name="morphe_settings_assistant_model_download_failed">Download failed. Check your connection and try again.</string>
     <string name="morphe_settings_assistant_model_no_space">Not enough storage. The download needs %s free.</string>
     <string name="morphe_settings_assistant_no_match">Morphe can\'t do that yet</string>
     <string name="morphe_settings_assistant_reason_match">Matches “%s”</string>
-    <string name="morphe_settings_assistant_linked_reason">Mentioned by %1$s above</string>
+    <string name="morphe_settings_assistant_linked_reason">Mentioned by %s above</string>
     <string name="morphe_settings_assistant_more">Other settings that might help</string>
-    <string name="morphe_settings_assistant_builtin_header">In %1$s\'s own settings</string>
-    <string name="morphe_settings_assistant_builtin_help">Tap to open %1$s\'s settings, then follow the path.</string>
+    <string name="morphe_settings_assistant_builtin_header">In %s\'s own settings</string>
+    <string name="morphe_settings_assistant_builtin_help">Tap to open %s\'s settings, then follow the path.</string>
     <string name="morphe_settings_assistant_builtin_open_cd">%1$s, open %2$s settings</string>
 </resources>

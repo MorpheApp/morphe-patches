@@ -27,7 +27,7 @@ Second \"item\" text"</string>
   <string name="morphe_hide_post_ads_title">إخفاء إعلانات الموجز</string>
   <!-- font.customFontPatch -->
   <string name="morphe_custom_font_title">خط مخصص</string>
-  <string name="morphe_custom_font_summary">حمّل ملف خط TTF أو OTF مخصص من المسار أدناه. وتمكين هذا يؤدي أيضًا إلى إيقاف تشغيل خط النظام</string>
+  <string name="morphe_custom_font_summary">حمّل ملف خط TTF أو OTF مخصص من المسار أدناه. وتفعيل هذا يؤدي أيضًا إلى إيقاف تشغيل خط النظام</string>
   <string name="morphe_custom_font_failed_to_load">فشل تحميل الخط المخصص. اختر ملفًا مختلفًا</string>
   <string name="morphe_custom_font_file_path_title">ملف الخط المخصص</string>
   <string name="morphe_custom_font_file_path_summary">انقر لاختيار ملف خط TTF أو OTF</string>
@@ -39,7 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_finer_text_size_summary">الإعدادات ← إمكانية الوصول ← زيادة حجم النص تتغير من 85% إلى 200% بخطوات أكثر دقة</string>
   <!-- font.forceSystemFontPatch -->
   <string name="morphe_force_system_font_title">فرض خط النظام</string>
-  <string name="morphe_force_system_font_summary">استخدم خط النظام الخاص بالجهاز بدلًا من Reddit Sans أو Roboto. وتمكين هذا يؤدي أيضًا إلى إيقاف تشغيل الخط المخصص</string>
+  <string name="morphe_force_system_font_summary">استخدم خط النظام الخاص بالجهاز بدلًا من Reddit Sans أو Roboto. وتفعيل هذا يؤدي أيضًا إلى إيقاف تشغيل الخط المخصص</string>
   <!-- layout.answers.hideAnswersPreviewPatch -->
   <string name="morphe_hide_answers_preview_title">إخفاء معاينة الإجابات</string>
   <string name="morphe_hide_answers_preview_summary">إخفاء معاينة إجابات Reddit في أعلى نتائج البحث</string>
@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">إخفاء</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">التمرير التلقائي للخلاصة</string>
-  <string name="morphe_feed_auto_scroll_summary_on">تعرض الخلاصات زر تشغيل يقوم بتمرير الخلاصة ببطء. يؤدي لمس الخلاصة إلى إيقاف التمرير</string>
+  <string name="morphe_feed_auto_scroll_summary_on">تعرض الخلاصات زر تشغيل يقوم بالتمرير ببطء عبر الخلاصة. مع تفعيل خيار \"إخفاء أزرار التنقل\"، تظهر الهواتف الزر في شريط التنقل. يؤدي لمس الخلاصة إلى إيقاف التمرير مؤقتاً</string>
   <string name="morphe_feed_auto_scroll_summary_off">لا تعرض الخلاصات زر تشغيل</string>
   <string name="morphe_feed_auto_scroll_speed_title">سرعة التمرير التلقائي</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">بطيء</string>
@@ -61,11 +61,29 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Fast</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">سريع جداً</string>
   <string name="morphe_feed_auto_scroll_start">بدء التمرير التلقائي</string>
-  <string name="morphe_feed_auto_scroll_stop">إيقاف التمرير التلقائي</string>
+  <string name="morphe_feed_auto_scroll_pause">إيقاف التمرير التلقائي مؤقتاً</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">التمرير السريع في الخلاصة</string>
   <string name="morphe_snap_feed_scroll_summary_on">تؤدي كل نقرة سريعة إلى الانتقال إلى أعلى المنشور التالي أو السابق. أما السحب البطيء فيقوم بالتمرير كالمعتاد</string>
   <string name="morphe_snap_feed_scroll_summary_off">تؤدي النقرات السريعة إلى تمرير الخلاصة بحرية</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">بطاقات منشورات مستديرة</string>
+  <string name="morphe_feed_cards_summary_on">تظهر منشورات الخلاصات كبطاقات مستديرة مع وجود مساحات حولها</string>
+  <string name="morphe_feed_cards_summary_off">تظهر منشورات الخلاصات كقائمة مسطحة مع خطوط فاصلة</string>
+  <string name="morphe_feed_cards_ai_hint">تحويل منشورات الخلاصات إلى بطاقات مستديرة منفصلة بدلاً من قائمة مسطحة مع خطوط فاصلة</string>
+  <string name="morphe_feed_cards_corner_title">تقوس زاوية الأركان</string>
+  <string name="morphe_feed_cards_corner_summary">مدى استدارة زوايا البطاقة. القيمة 0 تعطي بطاقات مربعة</string>
+  <string name="morphe_feed_cards_spacing_title">تباعد البطاقات</string>
+  <string name="morphe_feed_cards_spacing_summary">المساحة حول كل بطاقة</string>
+  <string name="morphe_feed_cards_stacked_title">بطاقات مكدسة</string>
+  <string name="morphe_feed_cards_stacked_summary_on">في خلاصة الصفحة الرئيسية، تتراكم المنشورات القادمة فوق الشريط السفلي كمجموعة من البطاقات ذات ظلال ناعمة</string>
+  <string name="morphe_feed_cards_stacked_summary_off">تظهر المنشورات القادمة بالتمرير كقائمة عادية</string>
+  <string name="morphe_feed_cards_stack_count_title">البطاقات في المكدس</string>
+  <string name="morphe_feed_cards_stack_count_summary">عدد المنشورات القادمة التي تتراكم فوق الشريط السفلي</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">تعتيم المكدس</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">مدى تلاشي البطاقات في المكدس في الخلفية. القيمة 0 تؤدي إلى إيقاف هذه الميزة</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">تغبيش المكدس</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">مدى تغبيش البطاقات في المكدس. القيمة 0 تقوم بإيقاف هذه الميزة</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">صور رمزية عالية الجودة</string>
   <string name="morphe_high_quality_avatars_summary">عرض الصور الرمزية للمستخدمين بدقة كاملة</string>
@@ -85,6 +103,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">أزرار عالية التباين</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">يعرض الأزرار غير المحددة في شريط التنقل وعلامات التبويب العلوية باللون الأسود في الوضع الفاتح وباللون الأبيض في الوضع الداكن، بدلاً من اللون الرمادي</string>
+  <!-- layout.bottombar.navigationLabelSizePatch -->
+  <string name="morphe_navigation_label_size_title">حجم التسمية</string>
+  <string name="morphe_navigation_label_size_summary">حجم نص أسماء الأزرار في شريط التنقل. الأسماء التي لا تتناسب تنتهي بـ \"...\"</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
   <string name="morphe_collapse_all_comments_title">زر طي جميع التعليقات</string>
   <string name="morphe_collapse_all_comments_summary">يعرض زرًا بجوار عدد تعليقات المنشور يقوم بطي أو توسيع جميع التعليقات</string>
@@ -94,6 +115,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">الردود (تبقى التعليقات الرئيسية مفتوحة)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">الردود على الردود (تبقى الردود المباشرة مفتوحة)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">إخفاء الصور الرمزية للمستخدمين في التعليقات</string>
+  <string name="morphe_hide_comment_avatars_summary">يخفي الصورة الرمزية بجانب أسماء مؤلفي التعليقات</string>
   <string name="morphe_hide_comment_community_badges_title">إخفاء شارات المجتمع في التعليقات</string>
   <string name="morphe_hide_comment_community_badges_summary">إخفاء شارة إنجاز المجتمع الموجودة بجانب أسماء مؤلفي التعليقات</string>
   <string name="morphe_hide_comment_user_flairs_title">إخفاء شارات المستخدمين في التعليقات</string>
@@ -195,6 +218,12 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_harmony_os">HarmonyOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_my_preset">إعداداتي المسبقة</string>
+  <string name="morphe_glass_navigation_bar_preset_save">حفظ كإعداداتي المسبقة</string>
+  <string name="morphe_glass_navigation_bar_preset_remove">إزالة إعداداتي المسبقة</string>
+  <string name="morphe_glass_navigation_bar_preset_saved">تم الحفظ كإعداداتي المسبقة</string>
+  <string name="morphe_glass_navigation_bar_preset_removed">تمت إزالة إعداداتي المسبقة</string>
   <string name="morphe_glass_navigation_bar_readability_title">وضوح القراءة</string>
   <string name="morphe_glass_navigation_bar_readability_summary">تفتّح الصفحة خلف الزجاج المضبب الفاتح وتجعلها داكنة خلف الزجاج الداكن، لتبقى الأيقونات والتسميات واضحة</string>
   <string name="morphe_glass_navigation_bar_refraction_title">انكسار</string>
@@ -206,6 +235,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">البحث عبارة عن زر دائري بجوار شريط التنقل، أو أسفل السكة الجانبية في الأجهزة اللوحية. لوضعه داخل الشريط، أضف \"البحث\" في \"تعديل شريط التنقل\"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">يوجد البحث في أعلى الصفحة الرئيسية</string>
   <string name="morphe_glass_navigation_bar_search_button_label">البحث</string>
+  <string name="morphe_glass_navigation_bar_search_side_title">جهة زر البحث</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_right">يمين</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_left">يسار</string>
   <string name="morphe_glass_navigation_bar_shine_title">لمعان</string>
   <string name="morphe_glass_navigation_bar_shine_summary">التقاط الضوء لحافة الزجاج، ويكون أكثر سطوعاً عند الزوايا، مع توهج ناعم على طول الجزء العلوي</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">إظهار التسميات</string>
@@ -245,6 +277,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">تعبير نمطي</string>
   <string name="morphe_keyword_filters_empty">لا توجد عوامل تصفية للكلمات المفتاحية</string>
   <string name="morphe_keyword_filters_invalid">تعبير نمطي غير صالح: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">فلاتر Subreddit</string>
+  <string name="morphe_subreddit_filters_summary">إخفاء منشورات الخلاصات من subreddits التي يتطابق اسمها مع تعبير نمطي. يتم تجاهل حالة الأحرف عند المطابقة. لا يتم إخفاء المنشورات داخل subreddit نفسه</string>
+  <string name="morphe_subreddit_filters_hint">التعبير النمطي</string>
+  <string name="morphe_subreddit_filters_empty">لا توجد فلاتر Subreddit</string>
+  <string name="morphe_subreddit_filters_invalid">تعبير نمطي غير صالح: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">أقصى ارتفاع لوسائط الخلاصة</string>
   <string name="morphe_feed_media_max_height_summary">الحد الأقصى لارتفاع الصور والفيديوهات والمعارض في الخلاصة، كمضاعف لعرضها. يتم اقتصاص الوسائط الأطول. 1.33 هو الإعداد الافتراضي في Reddit</string>
@@ -285,6 +323,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">زر الملف الشخصي في الشريط العلوي</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">تمت إزالة \"أنت\" من شريط التنقل. اضغط على أيقونة الملف الشخصي في الشريط العلوي لفتحه</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">يزيل \"أنت\" من شريط التنقل ويظهرها كأيقونة في الشريط العلوي</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">تمرير</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">التمرير التلقائي للخلاصة (تشغيل/إيقاف مؤقت)</string>
   <string name="morphe_navigation_bar_shortcut_chat">الدردشة</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">الدردشة (اختصار)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">أو الصق رابط موجز مخصص</string>
@@ -368,6 +408,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">تعطيل السحب في تفاصيل المنشور</string>
   <string name="morphe_disable_post_detail_swipe_summary">لن يؤدي السحب جانبيًا في المنشور بعد الآن إلى فتح المنشور التالي أو السابق</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">إظهار نص المنشور في الخلاصات</string>
+  <string name="morphe_show_post_text_in_feed_summary">يُظهر نص منشورات الصور والمعرض والفيديو أسفل الوسائط في الخلاصات</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">أسطر نص المنشور</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">أقصى عدد من أسطر نص المنشور التي تظهر أسفل الوسائط</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">البحث عن الملفات الشخصية المخفية</string>
   <string name="morphe_search_hidden_profiles_summary">يجعل البحث في الملف الشخصي يجد منشورات الملفات الشخصية التي تخفي منشوراتها أو تعليقاتها</string>
@@ -548,7 +593,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">تذكّر التعليقات المطوية</string>
   <string name="morphe_remember_collapsed_comments_summary">التعليقات التي تطويها تبقى مطوية عند إعادة فتح المنشور</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">السماح بتنزيل مقاطع الفيديو</string>
+  <string name="morphe_allow_video_downloads_summary">إظهار خيار التنزيل لمقاطع الفيديو التي لا يوفر Reddit إمكانية تنزيلها، مثل مقاطع الفيديو في بعض المجتمعات الفرعية ومقاطع الفيديو في التعليقات</string>
   <string name="morphe_download_all_dialog_message">هل تريد حفظ العنصر الذي تشاهده فقط، أم جميع العناصر الموجودة في المعرض؟</string>
   <string name="morphe_download_all_all">الكل %s</string>
   <string name="morphe_download_all_done">تم حفظ %s من العناصر</string>
@@ -558,7 +605,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">تم حفظ %1$s من أصل %2$s من العناصر</string>
   <string name="morphe_download_all_started">جارٍ تنزيل %s من العناصر</string>
   <string name="morphe_download_all_this_one">هذا العنصر فقط</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">موضع التنزيل</string>
   <string name="morphe_download_location_account_anonymous">مجهول (غير مسجّل الدخول أو وضع التصفح الخفي)</string>
   <string name="morphe_download_location_account_current">%s (حالي)</string>
@@ -667,7 +713,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">حدث موجز الأخبار لتطبيق التغييرات</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">مثلاً: جعل الشريط السفلي شفافاً، إيقاف التشغيل التلقائي لمقاطع الفيديو</string>
-  <string name="morphe_settings_assistant_offtopic_note">أجد فقط إعدادات لتخصيص وتعديل تطبيق %1$s. جرّب شيئًا مثل \"إخفاء المنشورات المروّجة\" أو \"جعل الشريط شفافًا\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">أجد فقط إعدادات لتخصيص وتعديل تطبيق %s. جرّب شيئًا مثل \"إخفاء المنشورات المروّجة\" أو \"جعل الشريط شفافًا\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">يفتح محرراً: اسحب الأزرار لإعادة الترتيب، واضغط على \"إزالة\" لإخفاء أحدها، واستخدم \"إضافة\" لاستعادة البحث، أو الدردشة، أو الإنشاء، أو البريد الوارد، أو إضافة اختصار للمجتمع. أعد تشغيل Reddit بعد الحفظ.</string>
   <string name="morphe_finer_text_size_ai_hint">يفتح شريط تمرير حجم النص في Reddit بخطوات أدق من 85% إلى 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">الوضع الداكن</string>

@@ -61,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">Par défaut</string>
   <string name="morphe_download_mode_entry_in_app">Téléchargement dans l\'application</string>
   <string name="morphe_download_mode_entry_external">Téléchargeur externe</string>
+  <string name="morphe_download_mode_entry_export">Exporter vers les documents</string>
+  <string name="morphe_export_video_download_quality">Qualité</string>
+  <string name="morphe_export_video_download_format">Format</string>
+  <string name="morphe_export_video_download_audio_language">Langue audio</string>
+  <string name="morphe_export_video_download_audio_only">Audio uniquement</string>
+  <string name="morphe_export_video_download_button">Télécharger</string>
   <string name="morphe_external_downloader_name_title">Nom de paquet du téléchargeur</string>
   <string name="morphe_external_downloader_name_summary">Nom de paquet de votre application de téléchargement externe installée</string>
   <string name="morphe_external_downloader_other_item_hint">Entrez le nom du paquet</string>
@@ -180,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () => {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' nécessite une connexion distincte. Appuyez ici pour continuer</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Actuellement connecté à \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">Pour utiliser cette fonctionnalité, définissez \'Client par défaut\' sur \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Pour utiliser cette fonctionnalité, définissez \'Client par défaut\' sur \'Android VR\'</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Contrôlé par MicroG-RE
+
+Pour utiliser l'ancienne méthode de connexion, désactivez 'Se connecter aux applications Google'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Connexion à \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Se connecter à 'Android VR' peut résoudre les problèmes de lecture pour certains utilisateurs
 
@@ -284,7 +294,7 @@ Pour vous connecter, appuyez sur continuer ci-dessous"</string>
   <string name="morphe_video_effects_custom_error_message">"Les vidéos sont affichées sans l'effet tant que le code n'est pas corrigé. Transmettez cette erreur à l'IA qui a écrit le code :
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Le code se termine à l'intérieur d'une fonction ou d'un commentaire, il a donc probablement été coupé lors de la copie ou du collage. Le texte collé peut être coupé à %d caractères.
+  <string name="morphe_video_effects_custom_cut_off_message">"Le code se termine à l'intérieur d'une fonction ou d'un commentaire, il a donc probablement été coupé lors de la copie ou du collage. Le texte collé peut être coupé à %s caractères.
 
 Demandez un code plus court à l'IA ou collez le code en plusieurs parties."</string>
   <string name="morphe_video_effects_custom_copy_error">Copier l\'erreur</string>
@@ -464,8 +474,6 @@ L'identifiant de la vidéo que vous regardez est envoyé à l'API de Return YouT
   <string name="morphe_navigation_screen_title">Navigation</string>
   <string name="morphe_privacy_screen_title">Confidentialité &amp; liens</string>
   <string name="morphe_morphe_settings_screen_title">Paramètres &amp; sauvegarde</string>
-  <string name="morphe_settings_search_bar_title">Afficher la barre de recherche dans les paramètres</string>
-  <string name="morphe_settings_search_bar_summary">L\'écran des paramètres affiche une barre de recherche avec les boutons \'Langue\' et \'À propos\', au lieu du nom des paramètres et d\'un bouton de recherche</string>
   <string name="morphe_video_quality_category_title">Qualité</string>
   <string name="morphe_video_audio_category_title">Audio</string>
   <string name="morphe_video_picture_category_title">Image</string>
@@ -548,4 +556,25 @@ L'identifiant de la vidéo que vous regardez est envoyé à l'API de Return YouT
   <string name="morphe_videos">Vidéos</string>
   <string name="morphe_vote_downvote">Voter contre</string>
   <string name="morphe_vote_upvote">Voter pour</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Activer Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_account_title">Compte Discord</string>
+  <string name="morphe_discord_rpc_account_login_failed">Impossible de se connecter à Discord : %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Impossible de se connecter à Discord, aucun navigateur web n\'est installé</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">Pas nécessaire, l\'application Discord sur cet appareil affiche votre activité. Appuyez pour vous connecter quand même</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">Connecté en tant que %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">Non connecté. Appuyez pour vous connecter</string>
+  <string name="morphe_discord_rpc_account_log_out">Se déconnecter</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">Déconnecté</string>
+  <string name="morphe_discord_rpc_activity_name_title">Nom de l\'activité</string>
+  <string name="morphe_discord_rpc_button_label_title">Libellé du bouton</string>
+  <string name="morphe_discord_rpc_details_template_title">Première ligne</string>
+  <string name="morphe_discord_rpc_display_category_title">Affichage</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">Masquer lorsque la lecture est en pause</string>
+  <string name="morphe_discord_rpc_show_buttons_title">Afficher le bouton</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">Afficher les horodatages</string>
+  <string name="morphe_discord_rpc_state_template_title">Deuxième ligne</string>
+  <string name="morphe_discord_rpc_templates_category_title">Texte</string>
 </resources>

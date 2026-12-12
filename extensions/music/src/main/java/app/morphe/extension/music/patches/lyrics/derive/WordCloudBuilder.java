@@ -18,11 +18,18 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Pattern;
 
+import app.morphe.extension.assistant.LyricsEmbeddingBridge;
+import app.morphe.extension.assistant.LyricsEmbeddingBridge.Category;
+import app.morphe.extension.assistant.LyricsEmbeddingBridge.Scores;
+import app.morphe.extension.music.patches.lyrics.model.LyricsEmbeddingIndex;
+import app.morphe.extension.music.patches.lyrics.model.LyricsFilter;
+import app.morphe.extension.music.patches.lyrics.model.LyricsFilterDefaults;
 import app.morphe.extension.music.patches.lyrics.romanizers.CjkWordGroups;
 import app.morphe.extension.music.patches.lyrics.romanizers.JapaneseDictionaryStore;
 import app.morphe.extension.music.patches.lyrics.romanizers.KuromojiDictStore;
 import app.morphe.extension.music.patches.lyrics.romanizers.ScriptDetector;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 
 /** Local, offline word-cloud builder. */
 public final class WordCloudBuilder {
@@ -213,6 +220,10 @@ public final class WordCloudBuilder {
         ranked.sort(Comparator.<Map.Entry<String, Integer>>comparingInt(Map.Entry::getValue).reversed()
                 .thenComparing(e -> e.getKey().length(), Comparator.reverseOrder())
                 .thenComparing(Map.Entry::getKey));
+        ranked = excludeSemantic(ranked);
+        if (ranked.isEmpty()) {
+            return List.of();
+        }
         int n = Math.min(maxWords, ranked.size());
         List<WeightedWord> out = new ArrayList<>(n);
         for (int i = 0; i < n; i++) {
@@ -220,6 +231,71 @@ public final class WordCloudBuilder {
             out.add(new WeightedWord(ranked.get(i).getKey(), weight));
         }
         return out;
+    }
+
+    /**
+     * Drops top-ranked words semantically close to a user proper noun or stopword. Exclusion never
+     * touches the lyrics, so its threshold is looser than deletion; the first call fails open.
+     */
+    private static List<Map.Entry<String, Integer>> excludeSemantic(
+            List<Map.Entry<String, Integer>> ranked) {
+        if (ranked.isEmpty()
+                || !LyricsFilterDefaults.LYRICS_EMBEDDING_FILTER.get()
+                || Utils.isCurrentlyOnMainThread()) {
+            return ranked;
+        }
+        try {
+            if (!LyricsEmbeddingBridge.hasCategory(Category.PROPER_NOUN)
+                    && !LyricsEmbeddingBridge.hasCategory(Category.STOPWORD)) {
+                LyricsEmbeddingIndex.ensure(Utils.getContext(),
+                        Category.PROPER_NOUN, Category.STOPWORD);
+                return ranked;
+            }
+            float threshold = LyricsFilterDefaults.LYRICS_EMBEDDING_EXCLUDE_THRESHOLD.get();
+            if (Float.isNaN(threshold)) {
+                return ranked;
+            }
+            threshold = Math.max(0f, Math.min(1f, threshold));
+            float minOverlapRaw = LyricsFilterDefaults.LYRICS_EMBEDDING_MIN_LEXICAL_OVERLAP.get();
+            float minOverlap = Float.isNaN(minOverlapRaw) ? 0f
+                    : Math.max(0f, Math.min(1f, minOverlapRaw));
+            List<String> protectionSeeds = new ArrayList<>();
+            protectionSeeds.addAll(LyricsEmbeddingBridge.seeds(Category.PROPER_NOUN));
+            protectionSeeds.addAll(LyricsEmbeddingBridge.seeds(Category.STOPWORD));
+            if (protectionSeeds.isEmpty()) {
+                return ranked;
+            }
+            int scan = Math.min(ranked.size(), 40);
+            List<String> words = new ArrayList<>(scan);
+            for (int i = 0; i < scan; i++) {
+                words.add(ranked.get(i).getKey());
+            }
+            List<Scores> scores = LyricsEmbeddingBridge.scoreBatch(Utils.getContext(), words);
+            if (scores.size() != words.size()) {
+                return ranked;
+            }
+            List<Map.Entry<String, Integer>> out = new ArrayList<>(ranked.size());
+            for (int i = 0; i < ranked.size(); i++) {
+                if (i < scan) {
+                    Scores score = scores.get(i);
+                    float proper = score.properNoun();
+                    float stop = score.stopword();
+                    float overlap = LyricsFilter.lexicalOverlap(ranked.get(i).getKey(), protectionSeeds);
+                    boolean lexicalMatch = overlap >= minOverlap;
+                    if (!Float.isNaN(proper) && proper >= threshold && lexicalMatch) {
+                        continue;
+                    }
+                    if (!Float.isNaN(stop) && stop >= threshold && lexicalMatch) {
+                        continue;
+                    }
+                }
+                out.add(ranked.get(i));
+            }
+            return out;
+        } catch (Throwable ex) {
+            Logger.printDebug(() -> "Semantic word-cloud exclusion failed: " + ex);
+            return ranked;
+        }
     }
 
     private static List<int[]> phraseRanges(String lowerLine, @Nullable ProperNounFilter filter) {

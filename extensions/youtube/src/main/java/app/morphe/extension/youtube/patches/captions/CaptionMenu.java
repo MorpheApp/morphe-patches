@@ -26,7 +26,6 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
-import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
 
@@ -59,7 +58,10 @@ import app.morphe.extension.youtube.settings.preference.captions.CaptionAppearan
 public final class CaptionMenu {
     private static final String CAPTIONS_SHEET_PATH = "captions_sheet_content.e";
 
-    private static final Set<ViewGroup> menus = Collections.newSetFromMap(new WeakHashMap<>());
+    private static final int BOTTOM_SHEET_STATE_EXPANDED = 3;
+
+    /** Morphe controls of each native caption list. */
+    private static final WeakHashMap<ViewGroup, View> menus = new WeakHashMap<>();
     private static WeakReference<Dialog> activeDialog = new WeakReference<>(null);
     private static volatile boolean pendingSheet;
     private static volatile WeakReference<TextView> statusView = new WeakReference<>(null);
@@ -170,7 +172,7 @@ public final class CaptionMenu {
      * Called with the list of the old captions bottom sheet, before its footer is added.
      */
     public static void addToggle(ListView list) {
-        if (!hasControls() || menus.contains(list)) return;
+        if (!hasControls() || menus.containsKey(list)) return;
         if (menuPresentationPatched() && directAppearanceRows.add(list)) {
             // Register before YouTube adds its explanatory footer and binds the native adapter.
             list.addFooterView(createAppearanceRow(list), null, false);
@@ -248,37 +250,38 @@ public final class CaptionMenu {
 
     private static void addControlsAboveList(ViewGroup list, Runnable dismiss) {
         if (!(list.getParent() instanceof ViewGroup parent)) return;
-        if (menus.contains(list)) {
-            if (parent instanceof LinearLayout wrapper) moveHeaderInset(list, wrapper);
+        View added = menus.get(list);
+        if (added != null && added.getParent() == parent) {
+            // YouTube can apply its header inset to the list again.
+            moveHeaderInset(list, added);
             return;
         }
 
+        // Check before the controls make the sheet taller.
+        final boolean expandSheet = !(list instanceof ListView) && captionSheetFullyVisible(list);
+        LinearLayout controls = createControls(list.getContext(), dismiss);
+        moveHeaderInset(list, controls);
+        var controlsParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         final int index = parent.indexOfChild(list);
-        ViewGroup.LayoutParams params = list.getLayoutParams();
-        LinearLayout wrapper = new LinearLayout(list.getContext());
-        wrapper.setOrientation(LinearLayout.VERTICAL);
-        moveHeaderInset(list, wrapper);
-        parent.removeView(list);
-        wrapper.addView(createControls(list.getContext(), dismiss), new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-        wrapper.addView(list, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-        if (list instanceof ListView) {
-            parent.addView(wrapper, index, params);
+        if (parent instanceof LinearLayout column && column.getOrientation() == LinearLayout.VERTICAL) {
+            // Keep the list attached. Moving the list remounts and lays out every Litho
+            // caption option again, which stalls the opening animation of the sheet.
+            column.addView(controls, index, controlsParams);
         } else {
-            // The Litho caption options are a single laid-out group. Scroll the header and native
-            // options together when that group exceeds the bottom sheet's visible height.
-            ScrollView scroll = new ScrollView(list.getContext());
-            scroll.setNestedScrollingEnabled(true);
-            list.setNestedScrollingEnabled(false);
-            scroll.addView(wrapper, new ScrollView.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
-            parent.addView(scroll, index, params);
-            if (wrapper.getChildAt(0) instanceof ViewGroup controls && controls.getChildCount() > 0) {
-                expandCaptionSheet(scroll);
-            }
+            ViewGroup.LayoutParams params = list.getLayoutParams();
+            LinearLayout wrapper = new LinearLayout(list.getContext());
+            wrapper.setOrientation(LinearLayout.VERTICAL);
+            parent.removeView(list);
+            wrapper.addView(controls, controlsParams);
+            wrapper.addView(list, new LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
+            parent.addView(wrapper, index, params);
         }
-        menus.add(list);
+        if (expandSheet && controls.getChildCount() > 0) {
+            expandCaptionSheet(list);
+        }
+        menus.put(list, controls);
         if (menuPresentationPatched() && styledLists.add(list)) {
             list.getViewTreeObserver().addOnGlobalLayoutListener(() -> styleNativeSelection(list));
         }
@@ -357,14 +360,30 @@ public final class CaptionMenu {
         if (hiddenOffMarks.putIfAbsent(mark, mark.getAlpha()) == null) mark.setAlpha(0f);
     }
 
-    private static void expandCaptionSheet(ScrollView scroll) {
-        int sheetId = ResourceUtils.getIdentifier(ResourceType.ID, "design_bottom_sheet");
-        View sheet = sheetId == 0 ? null : scroll.getRootView().findViewById(sheetId);
+    @Nullable
+    private static View captionSheet(View list) {
+        final int sheetId = ResourceUtils.getIdentifier(ResourceType.ID, "design_bottom_sheet");
+        return sheetId == 0 ? null : list.getRootView().findViewById(sheetId);
+    }
+
+    /**
+     * YouTube sets the collapsed height of the sheet once, from its first layout without the
+     * controls. A sheet that shows all of its options then cuts off the last ones and is expanded.
+     * A taller sheet already scrolls its options and keeps the native height.
+     */
+    private static boolean captionSheetFullyVisible(View list) {
+        View sheet = captionSheet(list);
+        return sheet != null && sheet.getParent() instanceof View container
+                && container.getHeight() - sheet.getTop() >= sheet.getHeight();
+    }
+
+    private static void expandCaptionSheet(View list) {
+        View sheet = captionSheet(list);
         if (sheet == null) return;
         sheet.post(() -> {
             if (!sheet.isAttachedToWindow()) return;
             try {
-                expandNativeSheet(sheet, 3);
+                expandNativeSheet(sheet, BOTTOM_SHEET_STATE_EXPANDED);
             } catch (IllegalArgumentException ex) {
                 Logger.printException(() -> "Unable to expand native captions sheet", ex);
             }
@@ -378,11 +397,11 @@ public final class CaptionMenu {
     /**
      * The native list reserves space underneath the overlaid header of the sheet.
      */
-    private static void moveHeaderInset(View list, LinearLayout wrapper) {
+    private static void moveHeaderInset(View list, View controls) {
         final int inset = list.getPaddingTop();
         if (inset == 0) return;
 
-        wrapper.setPaddingRelative(0, inset, 0, 0);
+        controls.setPaddingRelative(0, inset, 0, 0);
         list.setPaddingRelative(list.getPaddingStart(), 0, list.getPaddingEnd(), list.getPaddingBottom());
     }
 
@@ -405,7 +424,7 @@ public final class CaptionMenu {
                 && list.getRootView() == dialog.getWindow().getDecorView()) dialog.dismiss();
     }
 
-    private static View createControls(Context context, Runnable closeMenu) {
+    private static LinearLayout createControls(Context context, Runnable closeMenu) {
         LinearLayout controls = new LinearLayout(context);
         controls.setOrientation(LinearLayout.VERTICAL);
         if (CaptionTracks.hasSecondaryLanguage()) addBilingualControls(controls);

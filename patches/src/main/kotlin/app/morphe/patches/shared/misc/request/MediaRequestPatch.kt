@@ -9,6 +9,7 @@ package app.morphe.patches.shared.misc.request
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.patch.PatchDefinition
 import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
@@ -22,10 +23,17 @@ private const val EXTENSION_MEDIA_HTTP_HEADER_INTERFACE =
 
 /**
  * Lets the extension read the media requests that native code starts, and replace them.
+ *
+ * @param hasNativeNetFetch If the app has the native implementation of the media requests.
  */
-internal val mediaRequestPatch = patch(
+internal fun mediaRequestPatch(
+    hasNativeNetFetch: PatchDefinition.() -> Boolean,
+    block: PatchDefinition.() -> Unit,
+) = patch(
     description = "mediaRequestPatch",
 ) {
+    block()
+
     execute {
         mutableClassDefBy(HTTP_REQUEST_CLASS_TYPE).apply {
             // Each field of the request has its own type.
@@ -75,14 +83,16 @@ internal val mediaRequestPatch = patch(
             addPatchInterface(EXTENSION_MEDIA_HTTP_HEADER_INTERFACE, "patch_getValue", valueField)
         }
 
-        // Since 21.46 a config of the server can make the media requests with a native implementation,
+        // A config of the server can make the media requests with a native implementation,
         // whose requests never reach the hooks of the app's own implementation.
         // The factory of the native one then gives none, so the app uses its own one,
-        // as it does without the config. Older versions and YouTube Music do not have it.
-        NativeNetFetchFingerprint.matchOrNull()?.let { match ->
-            val moveResult = match.instructionMatches.last()
-            val register = moveResult.getInstruction<OneRegisterInstruction>().registerA
-            match.method.addInstruction(moveResult.index + 1, "const/4 v$register, 0x0")
+        // as it does without the config.
+        if (hasNativeNetFetch()) {
+            NativeNetFetchFingerprint.let {
+                val moveResult = it.instructionMatches.last()
+                val register = moveResult.getInstruction<OneRegisterInstruction>().registerA
+                it.method.addInstruction(moveResult.index + 1, "const/4 v$register, 0x0")
+            }
         }
     }
 }
@@ -103,7 +113,7 @@ internal fun hookMediaRequest(
             addInstructions(
                 0,
                 """
-                    invoke-static/range { p1 .. p2 }, $descriptor(${EXTENSION_MEDIA_HTTP_REQUEST_INTERFACE}Ljava/lang/Object;)$EXTENSION_MEDIA_HTTP_REQUEST_INTERFACE
+                    invoke-static { p1, p2 }, $descriptor(${EXTENSION_MEDIA_HTTP_REQUEST_INTERFACE}Ljava/lang/Object;)$EXTENSION_MEDIA_HTTP_REQUEST_INTERFACE
                     move-result-object p1
                     check-cast p1, $HTTP_REQUEST_CLASS_TYPE
                 """
@@ -111,7 +121,7 @@ internal fun hookMediaRequest(
         } else {
             addInstruction(
                 0,
-                "invoke-static/range { p1 .. p2 }, $descriptor(${EXTENSION_MEDIA_HTTP_REQUEST_INTERFACE}Ljava/lang/Object;)V"
+                "invoke-static { p1, p2 }, $descriptor(${EXTENSION_MEDIA_HTTP_REQUEST_INTERFACE}Ljava/lang/Object;)V"
             )
         }
     }
@@ -125,6 +135,6 @@ internal fun hookMediaRequest(
 internal fun hookMediaResponseChunk(descriptor: String) {
     NetFetchResponseChunkFingerprint.method.addInstruction(
         0,
-        "invoke-static/range { p0 .. p1 }, $descriptor(Ljava/lang/Object;Ljava/nio/ByteBuffer;)V"
+        "invoke-static { p0, p1 }, $descriptor(Ljava/lang/Object;Ljava/nio/ByteBuffer;)V"
     )
 }

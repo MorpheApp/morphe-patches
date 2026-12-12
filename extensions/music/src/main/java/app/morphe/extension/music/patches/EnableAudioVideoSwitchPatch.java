@@ -669,7 +669,7 @@ public final class EnableAudioVideoSwitchPatch {
         StringBuilder details = new StringBuilder();
         for (String value : new String[]{track.title, track.artist, track.duration}) {
             if (value.isEmpty()) continue;
-            if (details.length() > 0) details.append(VERSION_DETAILS_SEPARATOR);
+            if (Utils.isNotEmpty(details)) details.append(VERSION_DETAILS_SEPARATOR);
             details.append(value);
         }
         return details.toString();
@@ -1188,6 +1188,7 @@ public final class EnableAudioVideoSwitchPatch {
             paint.setColorFilter(colorFilter);
         }
 
+        @Deprecated
         @Override
         public int getOpacity() {
             return PixelFormat.TRANSLUCENT;

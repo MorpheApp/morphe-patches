@@ -30,13 +30,12 @@ public final class DualCaptionOverlayPerformanceTest {
 
     @Test
     public void unchangedPartInputsDoNotInvalidate() {
-        assertFalse(CaptionViewportPolicy.dualPartNeedsInvalidate(false, false, false, false, false, false));
-        assertTrue(CaptionViewportPolicy.dualPartNeedsInvalidate(true, false, false, false, false, false));
-        assertTrue(CaptionViewportPolicy.dualPartNeedsInvalidate(false, true, false, false, false, false));
-        assertTrue(CaptionViewportPolicy.dualPartNeedsInvalidate(false, false, true, false, false, false));
-        assertTrue(CaptionViewportPolicy.dualPartNeedsInvalidate(false, false, false, true, false, false));
-        assertTrue(CaptionViewportPolicy.dualPartNeedsInvalidate(false, false, false, false, true, false));
-        assertTrue(CaptionViewportPolicy.dualPartNeedsInvalidate(false, false, false, false, false, true));
+        assertFalse(CaptionViewportPolicy.dualPartNeedsInvalidate(false, false, false, false, false));
+        assertTrue(CaptionViewportPolicy.dualPartNeedsInvalidate(true, false, false, false, false));
+        assertTrue(CaptionViewportPolicy.dualPartNeedsInvalidate(false, true, false, false, false));
+        assertTrue(CaptionViewportPolicy.dualPartNeedsInvalidate(false, false, true, false, false));
+        assertTrue(CaptionViewportPolicy.dualPartNeedsInvalidate(false, false, false, true, false));
+        assertTrue(CaptionViewportPolicy.dualPartNeedsInvalidate(false, false, false, false, true));
     }
 
     @Test

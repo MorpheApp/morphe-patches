@@ -18,7 +18,6 @@ import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
 import com.android.tools.smali.dexlib2.AccessFlags
-import com.android.tools.smali.dexlib2.Opcode
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/SettingsInSidebarPatch;"
@@ -69,7 +68,7 @@ val settingsInSidebarPatch = patch(
                 addInstructions(
                     index,
                     """
-                        invoke-static/range { v$listRegister .. v$listRegister }, $EXTENSION_CLASS->addSettingsRow(Ljava/util/List;)Ljava/util/List;
+                        invoke-static { v$listRegister }, $EXTENSION_CLASS->addSettingsRow(Ljava/util/List;)Ljava/util/List;
                         move-result-object v$listRegister
                     """
                 )
@@ -87,10 +86,10 @@ val settingsInSidebarPatch = patch(
                 addInstructions(
                     insertIndex,
                     """
-                        invoke-static/range { v$itemRegister .. v$itemRegister }, $EXTENSION_CLASS->isSettingsRow(Ljava/lang/Object;)Z
+                        invoke-static { v$itemRegister }, $EXTENSION_CLASS->isSettingsRow(Ljava/lang/Object;)Z
                         move-result t0
                         if-eqz t0, :ignore
-                        invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->openSettings($EXTENSION_SIDEBAR_PRESENTER_INTERFACE)V
+                        invoke-static { p0 }, $EXTENSION_CLASS->openSettings($EXTENSION_SIDEBAR_PRESENTER_INTERFACE)V
                         return-void
                         :ignore
                         nop
@@ -105,16 +104,9 @@ val settingsInSidebarPatch = patch(
             val setText = match.instruction
             val (viewRegister, titleRegister) = setText.registersUsed
 
-            // A range call has consecutive registers, so the static call can use the same form.
-            val invoke = if (setText.opcode == Opcode.INVOKE_VIRTUAL_RANGE) {
-                "invoke-static/range { v$viewRegister .. v$titleRegister }"
-            } else {
-                "invoke-static { v$viewRegister, v$titleRegister }"
-            }
-
             it.method.replaceInstruction(
                 match.index,
-                "$invoke, $EXTENSION_CLASS->setRowTitle(Landroid/widget/TextView;I)V"
+                "invoke-static { v$viewRegister, v$titleRegister }, $EXTENSION_CLASS->setRowTitle(Landroid/widget/TextView;I)V"
             )
         }
 

@@ -56,6 +56,7 @@ public class MiscellaneousPreferenceCategory extends ConditionalPreferenceCatego
 
     @Override
     public void addPreferences(Context context) {
+        addPreference(new BooleanSettingPreference(context, SharedSettings.SETTINGS_SEARCH_BAR));
         addPreference(new SettingsNamePreference(context, SharedSettings.SETTINGS_NAME));
         addPreference(new SeekBarSettingPreference(context, SharedSettings.SETTINGS_NEW_INDICATOR_DAYS));
         Preference clearNewIndicator = new ClearNewSettingsIndicatorPreference(context);

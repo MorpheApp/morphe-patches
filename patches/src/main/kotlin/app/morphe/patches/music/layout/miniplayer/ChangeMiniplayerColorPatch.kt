@@ -63,14 +63,14 @@ internal val miniplayerColorHookPatch = patch {
         if (is_9_32_or_greater) {
             SwitchToggleColorFingerprint.let {
                 val colorMathFieldReference = it.instructionMatches.last().fieldReference
-                colorMathIGetReference = it.instructionMatches[4].fieldReference
+                colorMathIGetReference = it.instructionMatches[5].fieldReference
                 getColorMath = { register -> "iget-object $register, p1, $colorMathFieldReference" }
             }
         } else {
             SwitchToggleColorLegacyFingerprint.let {
                 val colorMathGetterReference = it.instructionMatches.last()
                     .getInstruction<ReferenceInstruction>().reference
-                colorMathIGetReference = it.instructionMatches[4].fieldReference
+                colorMathIGetReference = it.instructionMatches[6].fieldReference
                 getColorMath = { register ->
                     """
                         invoke-virtual { p1 }, $colorMathGetterReference

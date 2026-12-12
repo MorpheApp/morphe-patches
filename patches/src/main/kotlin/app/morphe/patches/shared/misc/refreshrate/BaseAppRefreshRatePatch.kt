@@ -50,7 +50,7 @@ fun baseAppRefreshRatePatch(
         ActivityOnCreateFingerprint.matchAll().forEach {
             it.method.addInstruction(
                 0,
-                "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->" +
+                "invoke-static { p0 }, $EXTENSION_CLASS->" +
                         "setActivityRefreshRate(Landroid/app/Activity;)V"
             )
         }

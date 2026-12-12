@@ -30,7 +30,7 @@ public class LyricsFilterTest {
         track = LyricsFixtures.track("My Song", "My Artist");
     }
 
-    // ── filterCreditLines: null / empty / NOT_FOUND ──
+    // -- filterCreditLines: null / empty / NOT_FOUND --
 
     @Test
     public void filterCreditLinesNullReturnsNull() {
@@ -48,7 +48,7 @@ public class LyricsFilterTest {
         assertSame(empty, LyricsFilter.filterCreditLines(empty, track));
     }
 
-    // ── filterCreditLines: no credit lines → unchanged ──
+    // -- filterCreditLines: no credit lines -> unchanged --
 
     @Test
     public void filterCreditLinesNoCreditsReturnsUnchanged() {
@@ -60,7 +60,7 @@ public class LyricsFilterTest {
         assertSame(lyrics, result);
     }
 
-    // ── filterCreditLines: #3518 regression: gap tolerance ──
+    // -- filterCreditLines: #3518 regression: gap tolerance --
 
     @Test
     public void filterCreditLinesGapToleranceAllows3NonCreditLines() {
@@ -71,7 +71,7 @@ public class LyricsFilterTest {
                 new LyricsLine(3000, "third real line"),
                 new LyricsLine(4000, "Produced: Another"));
         Lyrics result = LyricsFilter.filterCreditLines(lyrics, track);
-        // Gap of 3 ≤ tolerance of 3: both credit lines are in the same block and filtered.
+        // Gap of 3 <= tolerance of 3: both credit lines are in the same block and filtered.
         assertEquals(3, result.lines().size());
         assertEquals("first real line", result.lines().get(0).text());
         assertEquals("second real line", result.lines().get(1).text());
@@ -121,7 +121,7 @@ public class LyricsFilterTest {
         assertSame(lyrics, result);
     }
 
-    // ── filterCreditLines: artist-song pattern ──
+    // -- filterCreditLines: artist-song pattern --
 
     @Test
     public void filterCreditLinesArtistSongPattern() {
@@ -143,7 +143,7 @@ public class LyricsFilterTest {
         assertEquals(2, result.lines().size());
     }
 
-    // ── filterCreditLines: slash count ──
+    // -- filterCreditLines: slash count --
 
     @Test
     public void filterCreditLinesHighSlashCount() {
@@ -155,7 +155,7 @@ public class LyricsFilterTest {
         assertEquals(2, result.lines().size());
     }
 
-    // ── filterCreditLines: moves credits to credits field ──
+    // -- filterCreditLines: moves credits to credits field --
 
     @Test
     public void filterCreditLinesMovesCreditsToCredits() {
@@ -171,7 +171,7 @@ public class LyricsFilterTest {
         assertEquals(2, result.lines().size());
     }
 
-    // ── filterLyricsText ──
+    // -- filterLyricsText --
 
     @Test
     public void filterLyricsTextNullReturnsNull() {

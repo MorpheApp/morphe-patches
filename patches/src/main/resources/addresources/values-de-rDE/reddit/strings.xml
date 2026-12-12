@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Ausblenden</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Feed-Auto-Scroll</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Feeds zeigen eine Wiedergabetaste an, mit der der Feed langsam gescrollt wird. Durch Berühren des Feeds wird das Scrollen gestoppt</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Feeds zeigen eine Play-Schaltfläche, die den Feed langsam scrollt. Bei aktivierter Option \"Navigationsschaltflächen ausblenden\" wird die Schaltfläche auf Telefonen in der Navigationsleiste angezeigt. Durch Berühren des Feeds wird das Scrollen pausiert</string>
   <string name="morphe_feed_auto_scroll_summary_off">Feeds zeigen keine Wiedergabetaste an</string>
   <string name="morphe_feed_auto_scroll_speed_title">Auto-Scroll-Geschwindigkeit</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Langsam</string>
@@ -61,11 +61,29 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Schnell</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Sehr schnell</string>
   <string name="morphe_feed_auto_scroll_start">Auto-Scroll starten</string>
-  <string name="morphe_feed_auto_scroll_stop">Auto-Scroll stoppen</string>
+  <string name="morphe_feed_auto_scroll_pause">Auto-Scroll pausieren</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Snap-Feed-Scrolling</string>
   <string name="morphe_snap_feed_scroll_summary_on">Jedes Wischen gleitet zum oberen Rand des nächsten oder vorherigen Beitrags. Langsame Ziehbewegungen scrollen wie gewohnt</string>
   <string name="morphe_snap_feed_scroll_summary_off">Wischbewegungen scrollen durch den Feed</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Abgerundete Postkarten</string>
+  <string name="morphe_feed_cards_summary_on">Feed-Beiträge werden als abgerundete Karten mit Abstand dazwischen angezeigt</string>
+  <string name="morphe_feed_cards_summary_off">Feed-Beiträge werden als flache Liste mit Trennlinien angezeigt</string>
+  <string name="morphe_feed_cards_ai_hint">Wandelt Feed-Beiträge in separate abgerundete Karten anstelle einer flachen Liste mit Trennlinien um</string>
+  <string name="morphe_feed_cards_corner_title">Eckenabrundung</string>
+  <string name="morphe_feed_cards_corner_summary">Wie stark die Kartenecken abgerundet sind. 0 ergibt quadratische Karten</string>
+  <string name="morphe_feed_cards_spacing_title">Kartenabstand</string>
+  <string name="morphe_feed_cards_spacing_summary">Abstand um jede Karte</string>
+  <string name="morphe_feed_cards_stacked_title">Gestapelte Karten</string>
+  <string name="morphe_feed_cards_stacked_summary_on">In Home-Feeds stapeln sich kommende Posts über der unteren Leiste wie ein Kartendeck mit weichen Schatten</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Kommende Posts werden als normale Liste gescrollt</string>
+  <string name="morphe_feed_cards_stack_count_title">Karten im Stapel</string>
+  <string name="morphe_feed_cards_stack_count_summary">Wie viele kommende Posts sich über der unteren Leiste stapeln</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Stapel-Abdunkelung</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Wie stark die Karten im Stapel in den Hintergrund treten. 0 schaltet dies aus</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Stack-Blur</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Wie viele Karten im Stapel weichgezeichnet werden. 0 schaltet dies aus</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Hochwertige Avatare</string>
   <string name="morphe_high_quality_avatars_summary">Zeigt Benutzer-Avatare in voller Auflösung</string>
@@ -85,6 +103,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Hochkontrast-Buttons</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Zeigt die nicht ausgewählten Schaltflächen der Navigationsleiste und die oberen Tabs im hellen Modus in Schwarz und im dunklen Modus in Weiß an, anstatt in Grau</string>
+  <!-- layout.bottombar.navigationLabelSizePatch -->
+  <string name="morphe_navigation_label_size_title">Label-Größe</string>
+  <string name="morphe_navigation_label_size_summary">Textgröße der Schaltflächennamen in der Navigationsleiste. Namen, die nicht passen, enden mit \"…\"</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
   <string name="morphe_collapse_all_comments_title">Schaltfläche „Alle Kommentare einklappen“</string>
   <string name="morphe_collapse_all_comments_summary">Zeigt neben der Anzahl der Kommentare eines Beitrags eine Schaltfläche an, mit der alle Kommentare ein- oder ausgeklappt werden können</string>
@@ -94,6 +115,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Antworten (Top-Kommentare bleiben geöffnet)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Antworten auf Antworten (direkte Antworten bleiben geöffnet)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Benutzer-Avatare in Kommentaren ausblenden</string>
+  <string name="morphe_hide_comment_avatars_summary">Blendet den Avatar neben den Namen der Kommentarautoren aus</string>
   <string name="morphe_hide_comment_community_badges_title">Community-Abzeichen in Kommentaren ausblenden</string>
   <string name="morphe_hide_comment_community_badges_summary">Blendet das Community-Leistungsabzeichen neben den Namen der Kommentarautoren aus</string>
   <string name="morphe_hide_comment_user_flairs_title">User-Flairs in Kommentaren ausblenden</string>
@@ -195,6 +218,12 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_harmony_os">HarmonyOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_my_preset">Mein Preset</string>
+  <string name="morphe_glass_navigation_bar_preset_save">Als Mein Preset speichern</string>
+  <string name="morphe_glass_navigation_bar_preset_remove">Mein Preset entfernen</string>
+  <string name="morphe_glass_navigation_bar_preset_saved">Als Mein Preset gespeichert</string>
+  <string name="morphe_glass_navigation_bar_preset_removed">Mein Preset entfernt</string>
   <string name="morphe_glass_navigation_bar_readability_title">Lesbarkeit</string>
   <string name="morphe_glass_navigation_bar_readability_summary">Hellt die Seite hinter hellem Milchglas auf und dunkelt sie hinter dunklem Glas ab, damit Symbole und Beschriftungen klar bleiben</string>
   <string name="morphe_glass_navigation_bar_refraction_title">Refraktion</string>
@@ -206,6 +235,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Die Suche ist eine runde Schaltfläche neben der Navigationsleiste oder bei Tablets unter der Seitenleiste. Um sie in die Leiste zu integrieren, füge \"Suche\" unter \"Navigationsleiste bearbeiten\" hinzu</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Die Suche befindet sich oben auf Start</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Suche</string>
+  <string name="morphe_glass_navigation_bar_search_side_title">Position der Suchschaltfläche</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_right">Rechts</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_left">Links</string>
   <string name="morphe_glass_navigation_bar_shine_title">Glanz</string>
   <string name="morphe_glass_navigation_bar_shine_summary">Licht fängt die Kante des Glases ein, an den Ecken heller, mit einem weichen Leuchten an der Oberseite</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Beschriftungen anzeigen</string>
@@ -245,6 +277,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Regulärer Ausdruck</string>
   <string name="morphe_keyword_filters_empty">Keine Stichwortfilter</string>
   <string name="morphe_keyword_filters_invalid">Ungültiger regulärer Ausdruck: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit-Filter</string>
+  <string name="morphe_subreddit_filters_summary">Feed-Beiträge von Subreddits ausblenden, deren Name einem regulären Ausdruck entspricht. Die Groß- und Kleinschreibung wird dabei ignoriert. Beiträge innerhalb des Subreddits selbst werden nicht ausgeblendet</string>
+  <string name="morphe_subreddit_filters_hint">Regulärer Ausdruck</string>
+  <string name="morphe_subreddit_filters_empty">Keine Subreddit-Filter</string>
+  <string name="morphe_subreddit_filters_invalid">Ungültiger regulärer Ausdruck: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Maximale Höhe von Feed-Medien</string>
   <string name="morphe_feed_media_max_height_summary">Maximale Höhe von Bildern, Videos und Galerien im Feed, als Vielfaches ihrer Breite. Höhere Medien werden beschnitten. 1,33 ist der Standardwert von Reddit</string>
@@ -285,6 +323,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Profil-Button in der oberen Leiste</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">„Du“ wurde aus der Navigationsleiste entfernt. Tippe auf das Profil-Symbol in der oberen Leiste, um es zu öffnen</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Entfernt „Du“ aus der Navigationsleiste und zeigt es als Symbol in der oberen Leiste an</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Scrollen</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Feed-Auto-Scroll (Play/Pause)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Chat</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (Kurzbefehl)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Oder einen benutzerdefinierten Feed-Link einfügen</string>
@@ -368,6 +408,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Post-Detail-Swipe deaktivieren</string>
   <string name="morphe_disable_post_detail_swipe_summary">Durch seitliches Wischen in einem Post wird nicht mehr der nächste oder vorherige Post geöffnet</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Beitragstext im Feed anzeigen</string>
+  <string name="morphe_show_post_text_in_feed_summary">Zeigt den Text von Bild-, Galerie- und Videobeiträgen unter den Medien in Feeds an</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Beitragstext-Zeilen</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Maximale Anzahl an Zeilen des Beitragstexts, die unter den Medien angezeigt werden</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Versteckte Profile suchen</string>
   <string name="morphe_search_hidden_profiles_summary">Bewirkt, dass die Profilsuche Beiträge von Profilen findet, die ihre Beiträge oder Kommentare ausblenden</string>
@@ -548,7 +593,9 @@ Dies kann nicht in der App deaktiviert werden. Nur das Löschen der App-Daten ma
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Eingeklappte Kommentare merken</string>
   <string name="morphe_remember_collapsed_comments_summary">Kommentare, die du einklappst, bleiben eingeklappt, wenn du den Beitrag wieder öffnest</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Video-Downloads zulassen</string>
+  <string name="morphe_allow_video_downloads_summary">Download-Option für Videos anzeigen, für die Reddit normalerweise keinen Download anbietet, wie z. B. Videos in einigen Subreddits und Videos in Kommentaren</string>
   <string name="morphe_download_all_dialog_message">Nur das aktuell angezeigte Element oder alle Elemente in der Galerie speichern?</string>
   <string name="morphe_download_all_all">Alle %s</string>
   <string name="morphe_download_all_done">%s Elemente gespeichert</string>
@@ -558,7 +605,6 @@ Dies kann nicht in der App deaktiviert werden. Nur das Löschen der App-Daten ma
   <string name="morphe_download_all_partial">%1$s von %2$s Elementen gespeichert</string>
   <string name="morphe_download_all_started">%s Elemente werden heruntergeladen</string>
   <string name="morphe_download_all_this_one">Nur dieses</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Download-Ordner</string>
   <string name="morphe_download_location_account_anonymous">Anonym (abgemeldet oder Inkognito)</string>
   <string name="morphe_download_location_account_current">%s (aktuell)</string>
@@ -667,7 +713,7 @@ Um eine ältere Version zu verwenden, musst du Reddit &lt;b&gt;deinstallieren&lt
   <string name="morphe_filters_saved">Aktualisieren Sie den Feed, um die Änderungen zu übernehmen</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">z. B. die untere Leiste transparent machen, Video-Autoplay stoppen</string>
-  <string name="morphe_settings_assistant_offtopic_note">Ich finde nur Einstellungen zum Anpassen und Modden der %1$s-App. Versuche es mit etwas wie \"gesponserte Beiträge ausblenden\" oder \"Leiste transparent machen\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Ich finde nur Einstellungen, um die %s-App anzupassen und zu modden. Versuche es mit etwas wie \"gesponserte Posts ausblenden\" oder \"Leiste transparent machen\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Öffnet einen Editor: Ziehe Buttons zum Neuordnen, tippe auf Entfernen, um einen auszublenden, nutze Hinzufügen, um Suche, Chat, Erstellen oder Posteingang wiederherzustellen, oder füge eine Community-Verknüpfung hinzu. Starte Reddit nach dem Speichern neu.</string>
   <string name="morphe_finer_text_size_ai_hint">Öffnet den Schieberegler für die Textgröße von Reddit mit feineren Schritten von 85% bis 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Dunkelmodus</string>
@@ -678,7 +724,7 @@ Um eine ältere Version zu verwenden, musst du Reddit &lt;b&gt;deinstallieren&lt
   <string name="morphe_reddit_builtin_auto_dark_mode_does">Folgt dem Dunkelmodus Ihres Telefons oder wechselt bei Sonnenaufgang und Sonnenuntergang.</string>
   <string name="morphe_reddit_builtin_themes_title">Helles Design und dunkles Design</string>
   <string name="morphe_reddit_builtin_themes_path">Einstellungen &gt; Dunkelmodus &gt; Helles Design / Dunkles Design</string>
-  <string name="morphe_reddit_builtin_themes_does">Wählt das Farbschema von Reddit aus, z. B. Nacht oder Mitternacht (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">Wählt das Farbschema von Reddit, wie z. B. Nacht oder Mitternacht (AMOLED).</string>
   <string name="morphe_reddit_builtin_default_view_title">Standardansicht</string>
   <string name="morphe_reddit_builtin_default_view_path">Einstellungen &gt; Ansichtsoptionen &gt; Standardansicht</string>
   <string name="morphe_reddit_builtin_default_view_does">Zeigt Feeds als große Karten oder kompakte Zeilen an.</string>

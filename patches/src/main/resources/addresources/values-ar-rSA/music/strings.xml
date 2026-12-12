@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">تشغيل نسخة الأغنية دائماً</string>
   <string name="morphe_music_auto_song_version_summary">يستبدل مقاطع الفيديو الموسيقية الرسمية في قائمة الانتظار بالأغنية المطابقة. يتطلب تفعيل إعداد التطبيق \"عدم تشغيل مقاطع الفيديو الموسيقية\". تظل المسارات التي لا تملك تطابقاً تاماً دون تغيير</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">تنزيل مقاطع الفيديو الموسيقية أو البودكاست أو الأغاني باستخدام تطبيقات تنزيل خارجية</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">استخدام أداة التنزيل الخارجية لقائمة التنزيل</string>
   <string name="morphe_external_downloader_menu_summary">خيار التنزيل في القوائم يفتح أداة التنزيل الخارجية الخاصة بك بدلًا من ذلك</string>
@@ -144,6 +143,13 @@ Second \"item\" text"</string>
   <string name="morphe_export_download_notification_channel">تنزيل الصادرات</string>
   <string name="morphe_export_download_saved">تم تصدير التنزيل إلى %s</string>
   <string name="morphe_export_download_failed">تعذر تصدير التنزيل</string>
+  <string name="morphe_export_video_download_load_failed">تعذر تحميل تنسيقات التنزيل</string>
+  <string name="morphe_export_video_download_in_progress">جارٍ التنزيل بالفعل</string>
+  <string name="morphe_export_video_download_started">جارٍ التنزيل</string>
+  <string name="morphe_export_video_download_progress">جارٍ التنزيل: %s٪</string>
+  <string name="morphe_export_video_download_canceled">تم إلغاء التنزيل</string>
+  <string name="morphe_export_video_download_failed">تعذر التنزيل</string>
+  <string name="morphe_export_video_download_playlist_unsupported">لا يمكن تصدير الألبومات وقوائم التشغيل إلى المستندات. قم بتنزيل كل أغنية على حدة بدلاً من ذلك</string>
   <string name="morphe_export_download_all_flyout_title">تصدير الكل إلى الجهاز</string>
   <string name="morphe_export_download_all_started">جاري تصدير جميع التنزيلات</string>
   <string name="morphe_export_download_all_title">جميع التنزيلات</string>
@@ -238,23 +244,27 @@ Second \"item\" text"</string>
   <string name="morphe_music_remember_repeat_state_title">تذكر حالة التكرار</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">تذكر حالة التشغيل العشوائي</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">تبديل مسارات الألبوم غير الملعوبة فقط</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">عند تفعيل التبديل أثناء تشغيل ألبوم، يتم الاحتفاظ بالمسارات التي تم تشغيلها بالفعل قبل المسار الحالي، ويتم تبديل المسارات المتبقية فقط</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">إيقاف مؤقت عند كتم الصوت</string>
   <string name="morphe_music_pause_when_muted_summary">يوقف التشغيل مؤقتاً عند كتم صوت النظام ويستأنفه عند رفع مستوى الصوت</string>
-  <!-- interaction.sonos.sonosCastPatch -->
-  <string name="morphe_music_sonos_cast_title">بث Sonos</string>
-  <string name="morphe_music_sonos_cast_summary">يمكن لزر البث أيضًا البث إلى Sonos ومكبرات الصوت الأخرى التي تدعم UPnP على شبكة Wi-Fi الخاصة بك</string>
-  <string name="morphe_music_sonos_cast_sheet_title">الاتصال بجهاز</string>
-  <string name="morphe_music_sonos_cast_searching">جاري البحث عن مكبرات صوت على شبكة Wi-Fi الخاصة بك…</string>
-  <string name="morphe_music_sonos_cast_choose_speaker">اختر مكبر صوت على شبكة Wi-Fi الخاصة بك</string>
-  <string name="morphe_music_sonos_cast_casting_to">بث إلى %s</string>
-  <string name="morphe_music_sonos_cast_connected">متصل</string>
-  <string name="morphe_music_sonos_cast_disconnect">قطع الاتصال</string>
-  <string name="morphe_music_sonos_cast_speakers_header">مكبرات الصوت عبر Wi-Fi</string>
-  <string name="morphe_music_sonos_cast_active">نشط</string>
-  <string name="morphe_music_sonos_cast_google_cast">Google Cast</string>
-  <string name="morphe_music_sonos_cast_google_cast_summary">أجهزة Chromecast وNest وGoogle TV</string>
-  <string name="morphe_music_sonos_cast_connection_failed">تعذر الاتصال بـ %s</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">البث</string>
+  <string name="morphe_music_casting_summary">يمكن لزر Cast أيضاً البث بدون إعلانات إلى أجهزة Cast، والبث إلى Sonos ومكبرات الصوت الأخرى التي تدعم UPnP على شبكة Wi-Fi الخاصة بك</string>
+  <string name="morphe_music_casting_sheet_title">الاتصال بجهاز</string>
+  <string name="morphe_music_casting_searching">جارٍ البحث عن مكبرات الصوت على شبكة Wi-Fi الخاصة بك...</string>
+  <string name="morphe_music_casting_choose_speaker">اختر مكبر صوت على شبكة Wi-Fi الخاصة بك</string>
+  <string name="morphe_music_casting_to">جارٍ البث إلى %s</string>
+  <string name="morphe_music_casting_connected">متصل</string>
+  <string name="morphe_music_casting_disconnect">قطع الاتصال</string>
+  <string name="morphe_music_casting_speakers_header">مكبرات الصوت على Wi-Fi</string>
+  <string name="morphe_music_casting_active">نشط</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">أجهزة Chromecast وNest وGoogle TV</string>
+  <string name="morphe_music_casting_cast_device">جهاز بث، بدون إعلانات</string>
+  <string name="morphe_music_casting_connection_failed">تعذر الاتصال بـ %s</string>
   <!-- video.speed.playbackSpeedPatch -->
   <string name="morphe_music_playback_speed_title">سرعة التشغيل</string>
   <string name="morphe_music_playback_speed_summary">السرعة المستخدمة لجميع المسارات. عند 100%، تُستخدم سرعة التطبيق، مثل سرعة تشغيل البودكاست</string>
@@ -268,6 +278,15 @@ Second \"item\" text"</string>
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">تعطيل الترجمة التلقائية</string>
   <string name="morphe_music_disable_auto_captions_summary">لن يتم تفعيل الشروحات تلقائيًا عند بدء تشغيل الفيديو، بما في ذلك الشروحات التي يفعلها الفيديو بشكل افتراضي</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">تأثيرات التدرج</string>
+  <string name="morphe_music_gradient_effects_screen_summary">تعطيل خلفيات التدرج للمشغل، وعلامة تبويب الصفحة الرئيسية، والرؤوس</string>
+  <string name="morphe_music_disable_player_background_gradient_title">تعطيل تدرج خلفية المشغل</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">تكون خلفية المشغل بلون خلفية التطبيق بدلاً من تدرج ألوان غلاف الألبوم</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">تعطيل تدرج علامة تبويب الصفحة الرئيسية</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">يتم إخفاء التدرج الملون في أعلى علامة تبويب الصفحة الرئيسية</string>
+  <string name="morphe_music_disable_header_gradient_title">تعطيل تدرج رأس قائمة التشغيل والألبوم</string>
+  <string name="morphe_music_disable_header_gradient_summary">يتم إخفاء العمل الفني المموّه والتدرج خلف رؤوس قوائم التشغيل والألبومات</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">تعطيل خفض الصوت التلقائي</string>
   <string name="morphe_music_disable_audio_ducking_summary">لن يتم خفض مستوى الصوت عند تشغيل تطبيق آخر لصوت قصير، مثل التنبيهات</string>
@@ -380,8 +399,15 @@ Second \"item\" text"</string>
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">إخفاء قائمة \"عرض حقوق الأغنية\"</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">الرسوم البيانية</string>
+  <string name="morphe_change_start_page_entry_device_files">ملفات الجهاز</string>
+  <string name="morphe_change_start_page_entry_downloads">التنزيلات</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">حلقات للمشاهدة لاحقًا</string>
   <string name="morphe_change_start_page_entry_liked_music">موسيقى أعجبتني</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">الأمزجة والأنواع</string>
+  <string name="morphe_change_start_page_entry_new_releases">إصدارًا جديدًا</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">الإصدارات الجديدة (ألبومات)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">الإصدارات الجديدة (فيديوهات)</string>
+  <string name="morphe_change_start_page_entry_uploads">التحميلات</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">فرض الاتجاه العمودي</string>
   <string name="morphe_music_force_portrait_orientation_summary">يحافظ على التطبيق في الاتجاه العمودي عند تدوير الجهاز</string>
@@ -415,6 +441,10 @@ Second \"item\" text"</string>
   <string name="morphe_music_navigation_bar_glass_summary">يعرض شريط التنقل ككبسولة عائمة ومستديرة وشبه شفافة</string>
   <string name="morphe_music_navigation_bar_glass_size_title">حجم ونمط شريط التنقل الزجاجي</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">ضبط الارتفاع، والعرض، وتباعد الأزرار، والشفافية وسطوع الحافة لشريط التنقل الزجاجي، مع معاينة. يتم إخفاء الأزرار التي لا تتناسب مع عرض الشاشة</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">شريط تنقل زجاجي بكامل العرض</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">يقوم بتوسيع شريط التنقل الزجاجي إلى العرض المحدد في حجمه، ليكون بعرض المشغل المصغر عند نسبة 100%، مع وجود أزرار قليلة أيضاً</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">شريط تنقل زجاجي دائري</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">يجعل أطراف شريط التنقل الزجاجي دائرية، بدلًا من الزوايا كما في المشغل المصغر الزجاجي</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">تغبيش الزجاج</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">مدى تمويه الصفحة خلف شريط التنقل الزجاجي (Android 12 والإصدارات الأحدث). عند القيمة 0 تظهر الصفحة بوضوح، وقبل Android 12 تكون الصفحة مغطاة</string>
   <string name="morphe_music_navigation_bar_glass_light_title">زجاج فاتح</string>
@@ -515,6 +545,27 @@ Second \"item\" text"</string>
   <string name="morphe_music_scrobbling_about_summary">"يقوم التتبع التلقائي بمزامنة استخدامك لـ YouTube Music مع ملف تعريف Last.fm أو ListenBrainz الخاص بك.
 
 لضمان مزامنة التتبع أثناء التشغيل في الخلفية، تأكد من تعيين استخدام تطبيق YouTube Music للبطارية على \"غير مقيد\"."</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">يعرض الأغنية التي تستمع إليها في حالة ملف تعريف المستخدم الخاص بك على Discord</string>
+  <string name="morphe_discord_rpc_about_summary">"تعرض ميزة Discord Rich Presence المقطع الذي يتم تشغيله في ملف تعريف Discord الخاص بك
+
+إذا كان تطبيق Discord مثبتاً على هذا الجهاز، فسيظهر المقطع في الحساب الذي تم تسجيل الدخول إليه. خلاف ذلك، قم بتسجيل الدخول باستخدام حساب Discord الخاص بك
+
+إذا لم يظهر المقطع، فقم بتفعيل \"مشاركة أنشطتك المكتشفة مع الآخرين\" في إعدادات خصوصية النشاط في Discord
+
+لضمان استمرار عملها أثناء التشغيل في الخلفية، اضبط استخدام البطارية لـ YouTube Music على \"غير مقيد\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">الفنان</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">عنوان الأغنية</string>
+  <string name="morphe_discord_rpc_button_label_summary">نص الزر الذي يفتح المقطع</string>
+  <string name="morphe_discord_rpc_details_template_summary">العناصر النائبة: {song.name}، {artist.name}، {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">إزالة المقطع من ملفك الشخصي عند إيقاف التشغيل مؤقتًا</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">تنظيف البيانات الوصفية</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">إزالة الفوضى مثل \"Official Video\" و\"Remastered\" و\"- Topic\"</string>
+  <string name="morphe_discord_rpc_show_album_title">عرض اسم الألبوم</string>
+  <string name="morphe_discord_rpc_show_album_summary">عرض اسم الألبوم مع غلاف العمل الفني</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">عرض زر يفتح المقطع في YouTube Music</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">عرض الوقت المنقضي والمتبقي من المقطع</string>
+  <string name="morphe_discord_rpc_state_template_summary">عناصر نائبة: {song.name}، {artist.name}، {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">تخطي مقاطع الفنانين الذين أبلغ المجتمع عن كونهم يعملون بالذكاء الاصطناعي</string>
@@ -577,7 +628,13 @@ Second \"item\" text"</string>
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;يعرض فيديو Canvas المتكرر كخلفية للمشغل. يستخدم رمز Spotify الخاص بك، تمامًا مثل كلمات أغاني Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;غلاف Apple Music&lt;/b&gt;&lt;br&gt;يعرض غلاف الألبوم المتحرك فوق غلاف المشغل.&lt;br&gt;&lt;br&gt;&lt;b&gt;لقطات فيديو Yandex Music&lt;/b&gt;&lt;br&gt;يعرض لقطة فيديو متكررة كخلفية للمشغل. لا يلزم وجود حساب، ولكن Yandex Music غير متوفر في جميع البلدان.&lt;br&gt;&lt;br&gt;&lt;b&gt;الغلاف المفضل&lt;/b&gt;&lt;br&gt;إذا تم تفعيل أكثر من خيار، يتم استخدام الغلاف المفضل عندما تكون الأغنية تحتوي عليه. لا يتم عرض الغلاف المتحرك عندما يعرض المشغل فيديو.&lt;br&gt;&lt;br&gt;&lt;b&gt;إخلاء مسؤولية&lt;/b&gt;&lt;br&gt;يستخدم Spotify Canvas واجهة برمجة تطبيقات Spotify غير رسمية مع حساب Spotify الخاص بك. استخدمه بحذر.</string>
+  <string name="morphe_music_glass_action_buttons_title">أزرار الإجراءات الزجاجية</string>
+  <string name="morphe_music_glass_action_buttons_summary">يعرض أزرار الإجراءات الخاصة بالمشغل، مثل الإعجاب والمشاركة، بنمط زجاجي، بحيث تظل مقروءة فوق الأعمال الفنية المتحركة</string>
+  <string name="morphe_music_fullscreen_animated_player_title">مشغل ملء الشاشة</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">يعرض جميع الأعمال الفنية المتحركة كخلفية للمشغل، ويخفي عناصر التحكم في المشغل بعد 5 ثوانٍ أو عند النقر على العمل الفني</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">إخفاء شريط الحالة في مشغل ملء الشاشة</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">يخفي شريط الحالة بينما تكون عناصر التحكم في المشغل مخفية</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;يعرض فيديو Canvas المتكرر كخلفية للمشغل. يستخدم رمز Spotify الخاص بك، وهو نفس الرمز المستخدم لكلمات أغاني Spotify.&lt;br&gt;&lt;br&gt;&lt;b&gt;غلاف Apple Music&lt;/b&gt;&lt;br&gt;يعرض غلاف الألبوم المتحرك فوق غلاف المشغل.&lt;br&gt;&lt;br&gt;&lt;b&gt;لقطات فيديو Yandex Music&lt;/b&gt;&lt;br&gt;يعرض لقطة فيديو متكررة كخلفية للمشغل. لا يلزم وجود حساب، ولكن Yandex Music غير متوفر في جميع البلدان.&lt;br&gt;&lt;br&gt;&lt;b&gt;الغلاف المفضل&lt;/b&gt;&lt;br&gt;إذا تم تمكين أكثر من غلاف، فسيتم استخدام الغلاف المفضل عندما تتوفر الأغنية عليه. لا يتم عرض الغلاف المتحرك أثناء عرض المشغل لفيديو.&lt;br&gt;&lt;br&gt;&lt;b&gt;مشغل ملء الشاشة&lt;/b&gt;&lt;br&gt;يعرض الغلاف المتحرك لجميع المصادر كخلفية للمشغل. يتم إخفاء عناصر تحكم المشغل بعد 5 ثوانٍ، أو عند النقر على الغلاف، ويظهر شريط يعرض الأغنية وكلمات الأغاني المباشرة والتقدم. انقر لإظهار عناصر التحكم مرة أخرى، أو انقر على الكلمات لفتحها.&lt;br&gt;&lt;br&gt;&lt;b&gt;أزرار الإجراءات الزجاجية&lt;/b&gt;&lt;br&gt;يرسم أزرار إجراءات المشغل، مثل الإعجاب والمشاركة، ككبسولات زجاجية. يعمل مع أو بدون غلاف متحرك.&lt;br&gt;&lt;br&gt;&lt;b&gt;إخلاء مسؤولية&lt;/b&gt;&lt;br&gt;يستخدم Spotify Canvas واجهة برمجة تطبيقات Spotify غير رسمية مع حساب Spotify الخاص بك. استخدمها بحذر.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">كلمات الأغاني غير متوفرة لملف الجهاز هذا.</string>
   <string name="morphe_music_lyrics_enabled_title">استخدام كلمات أغاني من طرف ثالث</string>
@@ -835,7 +892,7 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_share_story_loading">جاري إنشاء القصة…</string>
   <string name="morphe_music_lyrics_share_story_failed">تعذر إنشاء القصة</string>
   <string name="morphe_music_lyrics_story_source_lyrics">صور كلمات الأغاني</string>
-  <string name="morphe_music_lyrics_share_source_line">تم الإنشاء من %1$s</string>
+  <string name="morphe_music_lyrics_share_source_line">تم الإنشاء من %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">تم الإنشاء بواسطة الذكاء الاصطناعي</string>
   <string name="morphe_music_lyrics_share_custom_color">اللون المخصص</string>
   <string name="morphe_music_lyrics_share_text_color">لون نص كلمات الأغاني</string>
@@ -863,15 +920,23 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_search_empty">أدخل عنوان الأغنية واسم الفنان</string>
   <string name="morphe_music_lyrics_search_google">البحث باستخدام Google</string>
   <string name="morphe_music_lyrics_search_no_providers">لا يمكن لأي من المزودين المفعّلين البحث عن أغانٍ أخرى</string>
+  <string name="morphe_music_lyrics_import_ttml">استيراد ملف TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_success">تم استيراد كلمات الأغاني من الملف</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">الملف لا يحتوي على كلمات أغاني بتنسيق TTML</string>
   <string name="morphe_music_lyrics_saved">محفوظة</string>
   <string name="morphe_music_lyrics_written_by">تأليف: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">قم بتمييز الكلمات والمقاطع اللفظية المتزامنة</string>
   <string name="morphe_music_lyrics_word_sync_summary">أعطِ الأولوية للكلمات المتزامنة كلمةً بكلمة عند توفرها. وعندما تحمل الكلمات توقيتًا للكلمات، يتم تمييز كل كلمة أو مقطع في توقيت مع الموسيقى.</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">نمط تمييز الكلمات</string>
+  <string name="morphe_music_lyrics_word_anim_style_label">نمط التمييز</string>
   <string name="morphe_music_lyrics_word_anim_smooth">انتقال سلس وتوهج</string>
+  <string name="morphe_music_lyrics_word_anim_smooth_desc">مسح تدرجي ناعم مع رفع طفيف وتغيير في المقياس وتوهج عند كلمات التوقف</string>
   <string name="morphe_music_lyrics_word_anim_sharp">انتقال حاد</string>
+  <string name="morphe_music_lyrics_word_anim_sharp_desc">مسح تدريجي عبر كل كلمة بحدود واضحة وبدون توهج</string>
   <string name="morphe_music_lyrics_word_anim_character">حدود الأحرف</string>
+  <string name="morphe_music_lyrics_word_anim_character_desc">إضاءة كل كلمة أو وحدة دفعة واحدة عند بدء الطابع الزمني الخاص بها</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">كاراوكي</string>
+  <string name="morphe_music_lyrics_word_anim_karaoke_desc">تمييز الكلمة النشطة فقط وتعتيم الكلمات السابقة مرة أخرى</string>
   <string name="morphe_music_lyrics_spring_scroll_title">استخدام التمرير المرن</string>
   <string name="morphe_music_lyrics_spring_scroll_summary">تمرير كلمات الأغنية بفيزياء مرنة، وتحريك كل سطر قليلاً بعد السطر الذي يسبقه. قم بإيقاف هذه الميزة لتوفير البطارية في الأجهزة البطيئة</string>
   <string name="morphe_music_lyrics_relax_scroll_title">التمرير المريح</string>
@@ -890,10 +955,51 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_hide_played_summary">إخفاء سطور الكلمات الموجودة فوق السطر الحالي</string>
   <string name="morphe_music_lyrics_hide_unplayed_title">إخفاء الكلمات غير المشغّلة</string>
   <string name="morphe_music_lyrics_hide_unplayed_summary">إخفاء أسطر الكلمات أسفل السطر الجاري تشغيله على الشاشة.</string>
-  <string name="morphe_music_lyrics_dynamic_background_title">خلفية ديناميكية</string>
-  <string name="morphe_music_lyrics_dynamic_background_summary">إظهار خلفية ضبابية مكونة من غلاف الألبوم خلف كلمات الأغاني</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">تحريك الخلفية الديناميكية</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">تحريك الخلفية أثناء التشغيل، وجعلها تنبض مع الموسيقى إذا كان لدى YouTube Music إذن الوصول إلى الميكروفون. قم بإيقاف التشغيل للحصول على خلفية ثابتة تستهلك طاقة أقل من البطارية</string>
+  <string name="morphe_music_lyrics_panel_bg_title">خلفية كلمات الأغاني</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">قم بتكوين الخلفية الافتراضية، أو خلفية ديناميكية، أو غلاف الألبوم، أو لون ثابت، أو صورة، أو عمل فني متحرك</string>
+  <string name="morphe_music_lyrics_panel_bg_style_label">نمط الخلفية</string>
+  <string name="morphe_music_lyrics_panel_bg_default">افتراضي (خلفية التطبيق)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic">ديناميكي</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">عمل فني متحرك</string>
+  <string name="morphe_music_lyrics_panel_bg_default_hint">يستخدم الخلفية الافتراضية البسيطة لـ YouTube Music بدون خلفية ديناميكية أو تراكبات مخصصة</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">يشغل العمل الفني المتحرك للأغنية، إذا كان خيار \"العمل الفني المتحرك\" مفعلًا وكانت الأغنية تحتوي على واحد. بخلاف ذلك، يتم استخدام الخلفية الديناميكية</string>
+  <string name="morphe_music_lyrics_panel_bg_cover_hint">يستخدم غلاف الألبوم للمقطع النشط مع تراكب داكن لسهولة القراءة خلف كلمات الأغاني</string>
+  <string name="morphe_music_lyrics_panel_bg_color_label">لون الخلفية</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_label">صورة مخصصة</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_saved">الصورة المخصصة المحفوظة جاهزة</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_empty">لم يتم اختيار صورة (يعود إلى الافتراضي)</string>
+  <string name="morphe_music_lyrics_panel_bg_choose_photo">اختر صورة</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_applied">تم حفظ صورة خلفية كلمات الأغاني المخصصة</string>
+  <string name="morphe_music_lyrics_appearance_separate_title">فصل اللوحة ووضع ملء الشاشة</string>
+  <string name="morphe_music_lyrics_bg_separate_summary">استخدام أنماط خلفية مختلفة للوحة كلمات الأغاني ووضع ملء الشاشة</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">استخدام حجم نص ولون مختلفين للوحة كلمات الأغاني والشاشة الكاملة</string>
+  <string name="morphe_music_lyrics_surface_panel">اللوحة</string>
+  <string name="morphe_music_lyrics_surface_fullscreen">ملء الشاشة</string>
+  <string name="morphe_music_lyrics_surface_pair_summary">اللوحة: %1$s · ملء الشاشة: %2$s</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both_short">كلاهما</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">ديناميكي (متحرك)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">ديناميكي (ثابت)</string>
+  <string name="morphe_music_lyrics_panel_bg_off">متوقف (الافتراضي للتطبيق)</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both">ملء الشاشة &amp; اللوحة</string>
+  <string name="morphe_music_lyrics_text_color_swatch_label">لون النص</string>
+  <string name="morphe_music_lyrics_text_color_auto">لون الألبوم</string>
+  <string name="morphe_music_lyrics_text_color_preset_1">كهرماني</string>
+  <string name="morphe_music_lyrics_text_color_preset_2">مرجاني</string>
+  <string name="morphe_music_lyrics_text_color_preset_3">نعناعي</string>
+  <string name="morphe_music_lyrics_text_color_preset_4">السماء</string>
+  <string name="morphe_music_lyrics_text_color_preset_5">لافندر</string>
+  <string name="morphe_music_lyrics_text_color_preset_6">أبيض دافئ</string>
+  <string name="morphe_music_lyrics_text_color_preset_7">أسود</string>
+  <string name="morphe_music_lyrics_duet_palette">تعديل ألوان الدويتو</string>
+  <string name="morphe_music_lyrics_duet_colors_title">ألوان صوت الدويتو</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">اضغط على وكيل لتبديل الألوان المحددة مسبقًا. اضغط مطولًا لتعيين لون مخصص</string>
+  <string name="morphe_music_lyrics_preview_line_active">سطر كلمات الأغنية الحالي</string>
+  <string name="morphe_music_lyrics_preview_line_translation">السطر المترجم أو الثانوي</string>
+  <string name="morphe_music_lyrics_preview_line_next">سطر كلمات الأغنية القادم</string>
+  <string name="morphe_music_lyrics_preview_line_background">صوت خلفي</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">سطر مترجم في الخلفية أو سطر ثانوي</string>
   <string name="morphe_music_lyrics_mediasession_title">أظهار كلمات \"MediaSession\" في شاشة القفل</string>
   <string name="morphe_music_lyrics_mediasession_summary">يعرض السطر الحالي على شاشة القفل، وAndroid Auto والبلوتوث</string>
   <string name="morphe_music_lyrics_miniplayer_title">إظهار الكلمات في المشغّل المصغّر</string>
@@ -937,6 +1043,8 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_title">إزاحة التوقيت في المشغل المصغر و MediaSession</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">يحدد موعد ظهور السطر التالي في المشغل المصغر وMediaSession. استخدم قيمة سالبة إذا كانت الأسطر تظهر متأخرة، على سبيل المثال في شاشة القفل</string>
   <string name="morphe_settings_music_lyrics_metadata_title">الفلاتر</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">استخدام مرشح التشابه LiteRT-LM</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">يقوم أيضًا بإزالة الأسطر وزخارف العناوين التي تطابق المرشحات التي حفظتها، باستخدام نموذج التضمين المدمج الذي تم تنزيله. تحمي الأسماء العلم وكلمات التوقف النص فقط. يتطلب نموذج بحث الذكاء الاصطناعي؛ ولا يمكن تفعيله حتى يتم تنزيله.</string>
   <string name="morphe_music_lyrics_custom_regex_title">تعبير نمطي للبيانات الوصفية</string>
   <string name="morphe_music_lyrics_custom_regex_summary">تعبير نمطي يُطبَّق على العناوين والفنانين والألبومات قبل البحث عن كلمات الأغاني وعند تقييم درجة تطابق عنوانين. اتركه فارغًا لتعطيل الاستخدامين معًا. الإعداد الافتراضي يزيل العبارات الزائدة الشائعة مثل \"Official Video\" و\"Remaster\" و\"【插曲】\" و\"- Topic\".</string>
   <string name="morphe_music_lyrics_text_filter_title">\"Regex\" فلترة الكلمات</string>
@@ -949,8 +1057,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">يزيل النقاط والفواصل والنقطتين الرأسيتين والفاصلة المنقوطة في نهاية أسطر كلمات الأغاني. مع الإبقاء على علامات الاستفهام وعلامات التعجب وعلامات الحذف وعلامات الاقتباس والأقواس</string>
   <string name="morphe_music_lyrics_han_form_title">تحويل الصيغة الصينية</string>
   <string name="morphe_music_lyrics_han_form_summary">عند تفعيل هذا الخيار، يتم اتباع لغة الترجمة المستهدفة لتحويل كلمات الأغاني بين الكتابة المبسطة والتقليدية</string>
-  <string name="morphe_music_lyrics_text_size_title">حجم النص</string>
-  <string name="morphe_music_lyrics_text_size_summary">حجم نص كلمات الأغنية</string>
+  <string name="morphe_music_lyrics_text_size_title">حجم النص ولونه</string>
+  <string name="morphe_music_lyrics_text_size_summary">حجم ولون نص كلمات الأغاني</string>
+  <string name="morphe_music_lyrics_text_size_section_label">حجم النص</string>
   <string name="morphe_music_lyrics_offset_ms_title">إزاحة التوقيت العامة</string>
   <string name="morphe_music_lyrics_offset_ms_summary">تتبع الكلمات المتزامنة التشغيل. إذا انحرفت، فاضبط إزاحة التوقيت. قدّم الكلمات المتزامنة أو أخّرها. استخدم قيمة موجبة إذا كانت الكلمات تسبق الأغنية.</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"اسحب أفقيًا لتعيين إزاحة مؤقتة
@@ -1034,11 +1143,12 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">عناصر نائبة: {task}، {language}، {title}، {artist}، {count}، {lines}. تترك العناصر غير المعروفة كما هي مكتوبة</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">تم حفظ الإعدادات، ولكن نقطة نهاية الذكاء الاصطناعي غير قابلة للاستخدام بعد</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">تم حفظ الإعدادات</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">تم الحفظ في الخانة %1$s</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">تم الحفظ في خانة %s</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">إعادة تعيين الإعدادات إلى الوضع الافتراضي</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">يجب أن يبدأ عنوان URL الأساسي بـ http:// أو https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">الإعدادات غير مكتملة أو تم رفضها من قبل المزود</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">جارٍ التحقق من الاتصال…</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Gemini Nano غير مثبت أو غير متوفر على هذا الجهاز</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: متصل! (%2$s)</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">فشل الاتصال: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">اختبار الاتصال</string>
@@ -1099,49 +1209,18 @@ Second \"item\" text"</string>
   <string name="morphe_music_crossfade_setup_dialog_potoken">لا يتم استخدام مزود PoToken الخارجي (PotHelper) أثناء تفعيل \"محاكاة تدفقات الفيديو\".</string>
   <string name="morphe_music_crossfade_setup_dialog_title">إعداد التلاشي المتقاطع</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">يتطلب التلاشي المتداخل رقعة \"تزييف تدفقات الفيديو\". قم بتثبيت رقعة التطبيق مرة أخرى مع تضمينها.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">يعرض الأغنية التي تستمع إليها في حالة ملف تعريف المستخدم الخاص بك على Discord</string>
-  <string name="morphe_music_discord_rpc_about_summary">"تعرض خاصية Discord Rich Presence المسار الذي يتم تشغيله على ملفك الشخصي في Discord
-
-إذا كان تطبيق Discord مثبتًا على هذا الجهاز، فسيتم عرض المسار على الحساب المسجل به الدخول. خلاف ذلك، قم بتسجيل الدخول باستخدام حساب Discord الخاص بك
-
-إذا لم يتم عرض المسار، فقم بتفعيل \"مشاركة أنشطتك المكتشفة مع الآخرين\" في إعدادات خصوصية النشاط في Discord
-
-لضمان استمرار عملها أثناء التشغيل في الخلفية، قم بتعيين استخدام البطارية لتطبيق YouTube Music على \"غير مقيد\""</string>
-  <string name="morphe_music_discord_rpc_account_title">حساب Discord</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">تعذر تسجيل الدخول إلى Discord: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">تعذر تسجيل الدخول إلى Discord، لا يوجد متصفح ويب مثبت</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">غير مطلوب، يعرض تطبيق Discord على هذا الجهاز المقطع. اضغط لتسجيل الدخول على أي حال</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">تم تسجيل الدخول باسم %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">لم يتم تسجيل الدخول. اضغط لتسجيل الدخول</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">اسم النشاط</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">الفنان</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">عنوان الأغنية</string>
-  <string name="morphe_music_discord_rpc_button_label_title">تسمية الزر</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">نص الزر الذي يفتح المقطع الصوتي</string>
-  <string name="morphe_music_discord_rpc_details_template_title">السطر الأول</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">عناصر نائبة: {song.name}، {artist.name}، {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">العرض</string>
-  <string name="morphe_music_discord_rpc_enabled_title">تفعيل Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">إخفاء عند الإيقاف المؤقت</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">إزالة المقطع من ملفك الشخصي أثناء إيقاف التشغيل مؤقتًا</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">تنظيف البيانات الوصفية</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">إزالة الفوضى مثل \"Official Video\" و\"Remastered\" و\"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_show_album_title">عرض اسم الألبوم</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">عرض اسم الألبوم مع الغلاف</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">عرض الزر</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">عرض زر يفتح المقطع في YouTube Music</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">إظهار الطوابع الزمنية</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">إظهار الوقت المنقضي والمتبقي من المقطع</string>
-  <string name="morphe_music_discord_rpc_state_template_title">السطر الثاني</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">عناصر نائبة: {song.name}، {artist.name}، {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">النص</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">تحريك الكلمات المتزامنة بسلاسة</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">يبرز كل كلمة بمسحة ناعمة وتوهج ورفع طفيف أثناء غنائها. قم بإيقاف التشغيل لتوفير البطارية أو للحصول على تعبئة حادة على الأجهزة الأبطأ</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">تشغيل على YouTube Music</string>
   <string name="morphe_music_open_music_links_searching">جارٍ البحث في YouTube Music</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">يمكن تشغيل أول %1$s فقط من بين %2$s أغنية في قائمة التشغيل</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">تم تحميل %1$s من أصل %2$s أغنية</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">تم تحميل قائمة التشغيل: تم العثور على %1$s من أصل %2$s أغنية</string>
   <string name="morphe_music_open_music_links_not_found">لم يتم العثور عليه في YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">لم يتم العثور على رابط Spotify أو Apple Music أو Deezer</string>
   <string name="morphe_music_background_audio_video_search_title">البحث في الخلفية</string>
@@ -1155,7 +1234,7 @@ Second \"item\" text"</string>
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">التحكم الذكي في مستوى الصوت</string>
   <string name="morphe_music_smart_loudness_ai_hint">يوحد مستوى صوت المسارات بين الأغاني الهادئة والصاخبة من قائمة المشغل</string>
-  <string name="morphe_music_smart_loudness_summary">يضيف التحكم الذكي في مستوى الصوت إلى قائمة المشغل لتغيير مستوى الصوت المستهدف. لا يوجد تأثير عند البث إلى مكبر صوت Sonos أو عند تعطيل تسوية مستوى الصوت</string>
+  <string name="morphe_music_smart_loudness_summary">يضيف تحكمًا ذكيًا في مستوى الصوت إلى قائمة المشغل لتغيير مستوى الصوت المستهدف. ليس له أي تأثير أثناء البث إلى مكبر صوت أو عند تعطيل تسوية مستوى الصوت</string>
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">مستوى الصوت المستهدف</string>

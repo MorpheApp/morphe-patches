@@ -68,6 +68,7 @@ import app.morphe.extension.youtube.patches.LocalQueuePatch;
 import app.morphe.extension.youtube.patches.LoopCountPatch;
 import app.morphe.extension.youtube.patches.MarkAsWatchedPatch;
 import app.morphe.extension.youtube.patches.PictureinPictureButtonPatch;
+import app.morphe.extension.youtube.patches.PlaylistCleanupPatch;
 import app.morphe.extension.youtube.patches.PostImageDownloadPatch;
 import app.morphe.extension.youtube.patches.PostTranslatePatch;
 import app.morphe.extension.youtube.patches.SaveToWatchLaterPatch;
@@ -578,11 +579,24 @@ public final class FlyoutUtils {
         }
     }
 
+    /**
+     * Playlist pages use the playlist id with this prefix as their browse id.
+     */
+    private static final String PLAYLIST_BROWSE_ID_PREFIX = "VL";
+
     private static final byte[] PLAYLIST_ID_PREFIX_BYTES =
             getAsciiBytes("playlist?list=");
     private static final List<byte[]> VIDEO_ID_PREFIXES_BYTES = List.of(
             getAsciiBytes(".ytimg.com/vi/"),
             getAsciiBytes("youtube.com/watch?v=")
+    );
+    /**
+     * Thumbnail urls of a video. Some thumbnails are webp images, such as the
+     * thumbnails of videos saved from the recommended downloads.
+     */
+    private static final List<byte[]> THUMBNAIL_VIDEO_ID_PREFIXES_BYTES = List.of(
+            getAsciiBytes(".ytimg.com/vi/"),
+            getAsciiBytes(".ytimg.com/vi_webp/")
     );
     /**
      * The icon names of the Save to playlist item, by preference.
@@ -742,6 +756,48 @@ public final class FlyoutUtils {
     }
 
     /**
+     * Unlike {@link #getFlyoutPlaylistId()}, this also finds the short ids of newer playlists and Watch later.
+     * The menu of a playlist has its link and its browse id, and only an id that is in both is returned,
+     * so the end of the id is certain.
+     *
+     * @return The playlist of the menu of a playlist, or empty if the menu is not the menu of a playlist.
+     */
+    public static String getFlyoutPlaylistIdOfMenu() {
+        final byte[] buffer = flyoutBuffer;
+        if (buffer == null) {
+            return "";
+        }
+        final int index = byteIndexOf(buffer, PLAYLIST_ID_PREFIX_BYTES);
+        if (index < 0) {
+            return "";
+        }
+
+        final int start = index + PLAYLIST_ID_PREFIX_BYTES.length;
+        int end = start;
+        while (end < buffer.length && isPlaylistIdByte(buffer[end])) {
+            end++;
+        }
+        // The link can be followed by a length byte that looks like part of the id.
+        for (int candidateEnd = end; candidateEnd > start + 1; candidateEnd--) {
+            String candidate = new String(buffer, start, candidateEnd - start, StandardCharsets.US_ASCII);
+            byte[] browseId = getAsciiBytes(PLAYLIST_BROWSE_ID_PREFIX + candidate);
+            int browseIndex = byteIndexOf(buffer, browseId);
+            while (browseIndex >= 0) {
+                final int after = browseIndex + browseId.length;
+                if (after >= buffer.length || !isPlaylistIdByte(buffer[after])) {
+                    return candidate;
+                }
+                browseIndex = byteIndexOf(buffer, browseId, browseIndex + 1);
+            }
+        }
+        return "";
+    }
+
+    private static boolean isPlaylistIdByte(byte b) {
+        return (b >= 'A' && b <= 'Z') || (b >= 'a' && b <= 'z') || (b >= '0' && b <= '9') || b == '-' || b == '_';
+    }
+
+    /**
      * Some menus, such as the menus of the downloads list, have no description to find
      * the video by. Their buffer is of a single video, so its first thumbnail is of that video.
      *
@@ -753,10 +809,14 @@ public final class FlyoutUtils {
             return "";
         }
 
-        byte[] prefix = VIDEO_ID_PREFIXES_BYTES.get(0);
-        final int index = byteIndexOf(buffer, prefix);
-        final int videoIdStart = index + prefix.length;
-        if (index < 0 || videoIdStart + VideoInformation.VIDEO_ID_LENGTH > buffer.length) {
+        int videoIdStart = -1;
+        for (byte[] prefix : THUMBNAIL_VIDEO_ID_PREFIXES_BYTES) {
+            final int index = byteIndexOf(buffer, prefix);
+            if (index >= 0 && (videoIdStart < 0 || index + prefix.length < videoIdStart)) {
+                videoIdStart = index + prefix.length;
+            }
+        }
+        if (videoIdStart < 0 || videoIdStart + VideoInformation.VIDEO_ID_LENGTH > buffer.length) {
             return "";
         }
         return new String(buffer, videoIdStart, VideoInformation.VIDEO_ID_LENGTH, StandardCharsets.US_ASCII);
@@ -944,6 +1004,9 @@ public final class FlyoutUtils {
         } else {
             nextButtonIndex = addVideoFlyoutButtons(flyoutPanel, nextButtonIndex);
         }
+        // Menus opened without an element, such as the player settings menu, do not set the sender.
+        // Otherwise, they get the items of the post the previous menu was opened from.
+        senderViewRef = new WeakReference<>(null);
 
         if (nextButtonIndex > 0) {
             addFlyoutMenuItem(flyoutPanel, null, null, null, nextButtonIndex, true, null, null, true);
@@ -1088,6 +1151,8 @@ public final class FlyoutUtils {
             }
 
             nextButtonIndex = ChannelWhitelist.addFlyoutButtons(flyoutPanel, nextButtonIndex, isMyTabHistoryFlyout);
+        } else if (PlaylistCleanupPatch.isPatchIncluded()) {
+            nextButtonIndex = PlaylistCleanupPatch.addFlyoutButton(flyoutPanel, nextButtonIndex);
         }
 
         // Check the patch first. Loading the button classes runs their static
@@ -1992,10 +2057,7 @@ public final class FlyoutUtils {
 
             int playlistIdEnd = playlistIdStart;
             while (playlistIdEnd < flyoutBuffer.length) {
-                byte b = flyoutBuffer[playlistIdEnd];
-                if (!((b >= 'A' && b <= 'Z') || (b >= 'a' && b <= 'z') || (b >= '0' && b <= '9') ||
-                        b == '-' ||
-                        b == '_')) {
+                if (!isPlaylistIdByte(flyoutBuffer[playlistIdEnd])) {
                     break;
                 }
                 playlistIdEnd++;

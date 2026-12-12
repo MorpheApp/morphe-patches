@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">شاردنەوە</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">سکرۆڵکردنی خۆکارى فید</string>
-  <string name="morphe_feed_auto_scroll_summary_on">فیدەکان دوگمەیەکی لێدان نیشان دەدەن کە بە هێواشی فیدەکە سکرۆڵ دەکات. دەست لێدانی فیدەکە سکرۆڵکردنی دەوەستێنێت</string>
+  <string name="morphe_feed_auto_scroll_summary_on">فیدەکان دوگمەیەکی لێخوێندنەوە نیشان دەدەن کە بە هێواشی فیدەکە دەجوڵێنێت. بە بەکارهێنانی \"دوگمەکانی گەڕان شاراوە\"، مۆبایلەکان ئەو دوگمەیە لە شریتی گەڕان نیشان دەدەن. دەستلێدان لە فیدەکە پرۆسەی جوڵانەوەکە ڕادەگرێت</string>
   <string name="morphe_feed_auto_scroll_summary_off">فیدەکان دوگمەیەکی لێدان نیشان نادەن</string>
   <string name="morphe_feed_auto_scroll_speed_title">خێرایی سکرۆڵکردنی خۆکار</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">خاوەن</string>
@@ -61,11 +61,29 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">بەسرع</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">زۆر بەسرع</string>
   <string name="morphe_feed_auto_scroll_start">دەستپێکردنی سکرۆڵ-ئۆتۆماتیکی</string>
-  <string name="morphe_feed_auto_scroll_stop">ڕاوەستانی سکرۆڵ-ئۆتۆماتیکی</string>
+  <string name="morphe_feed_auto_scroll_pause">ڕاگرتنی جوڵانەوەی خۆکار</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">سکرۆڵکردنی Snap feed</string>
   <string name="morphe_snap_feed_scroll_summary_on">هەر جوڵەیەکی خێرا بە شێوەیەکی ڕەوان دەچێت بۆ سەری پۆستی داهاتوو یان پێشوەختە. ڕاکێشانی خاو بە شێوەی ئاسایی سکرۆڵ دەکات</string>
   <string name="morphe_snap_feed_scroll_summary_off">جوڵەی خێرا بە ئازادی سکرۆڵ لە feed دەکەن</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">کارتەکانی پۆستە خڕکراوەکان</string>
+  <string name="morphe_feed_cards_summary_on">پۆستەکانی فید وەک کارتێکی خڕ پیشان دەدرێن کە بۆشایی لە دەوروبەریانە</string>
+  <string name="morphe_feed_cards_summary_off">پۆستەکانی فید وەک لیستێکی تەخت لەگەڵ هێڵەکانی جیاکەرەوە پیشان دەدرێن</string>
+  <string name="morphe_feed_cards_ai_hint">پۆستەکانی فید بگۆڕە بۆ کارتە خڕە جیاوازەکان لەجیاتی لیستێکی تەخت کە هێڵی جیاکەرەوەی تێدایە</string>
+  <string name="morphe_feed_cards_corner_title">خڕی گۆشەکان</string>
+  <string name="morphe_feed_cards_corner_summary">پێی دەگات گۆشەکانی کارتەکە تا چەند خڕ بن. 0 کارتەکانی خشتەیی دەکات</string>
+  <string name="morphe_feed_cards_spacing_title">بۆشایی کارتەکان</string>
+  <string name="morphe_feed_cards_spacing_summary">بۆشایی دەوروبەری هەر کارتێک</string>
+  <string name="morphe_feed_cards_stacked_title">کارتەکانی کۆکراوە</string>
+  <string name="morphe_feed_cards_stacked_summary_on">لە فیدەکانی سەرەکی، پۆستەکانی داهاتووەکانی سەرووی شریتی خوارەوە کۆدەبنەوە وەک کۆمەڵە کارتێک بە سێبەرێکی نەرم</string>
+  <string name="morphe_feed_cards_stacked_summary_off">پۆستەکانی داهاتووەکانی وەک لیستێکی ئاسایی دەردەکەون</string>
+  <string name="morphe_feed_cards_stack_count_title">ژمارەی کارتەکانی کۆکراوە</string>
+  <string name="morphe_feed_cards_stack_count_summary">چەند پۆستێکی داهاتووەکانی سەرووی شریتی خوارەوە کۆدەبنەوە</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">تاریکی کۆکراوە</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">بڕی کارتەکانی کۆکراوە کە لەگەڵ پاشبنەمایەکەدا دەتوێنەوە. 0 دایخات</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">بلورکردنی کۆمەڵە کارتەکان</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">بڕی بلورکردنی کارتەکانی ناو کۆمەڵەکە. 0 دایخات</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">ئەڤاتارەکانی کوالێتی بەرز</string>
   <string name="morphe_high_quality_avatars_summary">ئەڤاتارەکانی بەکارهێنەر بە تەواوی ڕەزۆلۆشن نیشان دەدات</string>
@@ -85,6 +103,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">دوگمەکانی ڕەنگی توند</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">دوگمەکانی هەڵنەبژێردراوی شریتی گەڕان و تابات سەرەوە بە ڕەنگی ڕەش پیشان دەدات لە شێوازی ڕوون و بە ڕەنگی سپی لە شێوازی تاریک، لە جیاتی ڕەنگی خۆڵەمێشی</string>
+  <!-- layout.bottombar.navigationLabelSizePatch -->
+  <string name="morphe_navigation_label_size_title">قەبارەی ناونیشان</string>
+  <string name="morphe_navigation_label_size_summary">قەبارەی تێکستی ناوەکانی دوگمەکە لە شریتی گەڕان. ئەو ناوانەی کە جێگایان نایەت بە \"…\" کۆتایی دێن</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
   <string name="morphe_collapse_all_comments_title">دوگمەی کۆنراوەکردنی هەموو کۆمێنتەکان</string>
   <string name="morphe_collapse_all_comments_summary">دوگمەیەک لە تەنیشت ژمارەی کۆمێنتەکانی پۆستێک پیشان دەدات کە هەموو کۆمێنتەکان کۆ دەکاتەوە یان دەیکاتەوە</string>
@@ -94,6 +115,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">وەڵامەکان (کۆمێنتە سەرەکییەکان کراوە دەمێنن)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">وەڵامی وەڵامەکان (وەڵامە ڕاستەوخۆکان کراوە دەمێنن)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">شاشەی وێنەی بەکارهێنەران لە کۆمێنتەکاندا بشارە</string>
+  <string name="morphe_hide_comment_avatars_summary">وێنەی لای ناوی نووسەرانی کۆمێنتەکان دەشارێتەوە</string>
   <string name="morphe_hide_comment_community_badges_title">شاردنەوەی نیشانەکانی کۆمەڵگە لە کۆمێنتەکاندا</string>
   <string name="morphe_hide_comment_community_badges_summary">نیشانەی دەستکەوتی کۆمەڵگە لای ناوی نووسەرانی کۆمێنتەکان دەشارێتەوە</string>
   <string name="morphe_hide_comment_user_flairs_title">شاردنەوەی فلێرەکانی بەکارهێنەر لە کۆمێنتەکاندا</string>
@@ -195,6 +218,12 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_harmony_os">HarmonyOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_my_preset">پێشسەتی من</string>
+  <string name="morphe_glass_navigation_bar_preset_save">وەک پێشسەتی من پاشکەوت بکە</string>
+  <string name="morphe_glass_navigation_bar_preset_remove">سڕینەوەی پێشسەتی من</string>
+  <string name="morphe_glass_navigation_bar_preset_saved">وەک پێشسەتی من پاشکەوت کرا</string>
+  <string name="morphe_glass_navigation_bar_preset_removed">پێشسەتی من سڕایەوە</string>
   <string name="morphe_glass_navigation_bar_readability_title">خوێندنەوە</string>
   <string name="morphe_glass_navigation_bar_readability_summary">لاپەڕەکەی پشت شیشی لێڵی ڕوون ڕووناک دەکاتەوە و لە پشت شیشی تاریکدا تاری دەکات، بۆ ئەوەی ئایکۆن و ناونیشانەکان ڕوون بمێنن</string>
   <string name="morphe_glass_navigation_bar_refraction_title">پەیوەستبوون</string>
@@ -206,6 +235,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">گەڕان دوگمەیەکی بازنەییە لە تەنیشت شریتی گەڕان، یان لە ژێر شریتی لاوەکی لە تابلێتەکاندا. بۆ خستنی ناو شریتەکە، گەڕان زیاد بکە لە دەستکاریکردنی شریتی گەڕان</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">گەڕان لە سەرووی لاپەڕەی سەرەکییە</string>
   <string name="morphe_glass_navigation_bar_search_button_label">گەڕان</string>
+  <string name="morphe_glass_navigation_bar_search_side_title">لای دوگمەی گەڕان</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_right">ڕاست</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_left">چەپ</string>
   <string name="morphe_glass_navigation_bar_shine_title">بریقە</string>
   <string name="morphe_glass_navigation_bar_shine_summary">ڕووناکی لێواری شوشەکە دەگرێت، لە گۆشەکاندا ڕووناکترە، لەگەڵ تیشکێکی نەرم لە سەرەوە</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">نیشاندانی ناونیشانەکان</string>
@@ -245,6 +277,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">دەربڕینی ڕێگایەکی</string>
   <string name="morphe_keyword_filters_empty">هیچ فلتەرێکی وشەی کلیلی نییە</string>
   <string name="morphe_keyword_filters_invalid">دەربڕینێکی ڕێگایەکی نادروستە: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">فلتەرەکانی Subreddit</string>
+  <string name="morphe_subreddit_filters_summary">پۆستەکانی فید بشارەەوە لەو subredditـانەی کە ناوەکەی لەگەڵ دەربڕینێکی ڕێکخراو دەگونجێت. گونجانەکە جیاوازی پیتی گەورە و بچووک نایبینێت. پۆستەکان لە ناو خودی subredditـەکەدا ناشرێنەوە</string>
+  <string name="morphe_subreddit_filters_hint">دەربڕینی ڕێکخراو</string>
+  <string name="morphe_subreddit_filters_empty">هیچ فلتەرێکی subreddit نییە</string>
+  <string name="morphe_subreddit_filters_invalid">دەربڕینێکی ڕێکخراوی نادروستە: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">بەرزترین بەرزی میدیای فید</string>
   <string name="morphe_feed_media_max_height_summary">بەرزترین بەرزی وێنە و ڤیدیۆ و گەلەرییەکان لە فیدەکەدا، وەک گونجاندنی لەگەڵ پانییان. میدیاکانی بەرزتر بڕین دەکرێن. 1.33 پێشنیاری ڕێدیتە</string>
@@ -285,6 +323,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">دوگمەی پرۆفایل لە شریتی سەرەوە</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">\"تۆ\" لە شریتی گەشتکردن لابردراوە. بۆ کردنەوەی، کلیک لە ئایکۆنی پرۆفایل بکە لە شریتی سەرەوە</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">\"تۆ\" لە شریتی گەشتکردن لادەبات و وەک ئایکۆنێک لە شریتی سەرەوە پیشانی دەدات</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">جوڵاندن</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">جوڵانەوەی خۆکاری فید (لێخوێندنەوە/ڕاگرتن)</string>
   <string name="morphe_navigation_bar_shortcut_chat">چات</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">چات (کورتکەر)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">یان لینکی فیدێکی تایبەت دابنێ</string>
@@ -368,6 +408,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">بێکارکردنی ڕاکێشانی وردەکاری بابەت</string>
   <string name="morphe_disable_post_detail_swipe_summary">ڕاکێشانی لایەنی لە بابەتێکدا چیتر بابەتەکەی داهاتوو یان پێشوو ناکاتەوە</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">پیشاندانی دەقی پۆست لە فید</string>
+  <string name="morphe_show_post_text_in_feed_summary">دەقی پۆستەکانی وێنە، گەلەری و ڤیدیۆ لە خوارەوەی میدیا لە فیدەکان نیشان دەدات</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">هێڵەکانی دەقی پۆست</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">زۆرترین ژمارەی هێڵی دەقی پۆست کە لە خوارەوەی میدیا نیشان دەدرێت</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">گەڕان بەدوای پرۆفایلە شاراوەکاندا</string>
   <string name="morphe_search_hidden_profiles_summary">وایە گەڕانی پرۆفایل پۆستەکانی ئەو پرۆفایلانە بدۆزێتەوە کە پۆستەکانیان یان کۆمێنتەکانیان شاردووەتەوە</string>
@@ -548,7 +593,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">بیرهێنانەوەی کۆمێنتە داخراوەکان</string>
   <string name="morphe_remember_collapsed_comments_summary">ئەو کۆمێنتانەی دایدەخەیت، داخراو دەمێننەوە کاتێک دووبارە پۆستەکە دەکەیتەوە</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">ڕێگە بدە بە دابەزاندنی ڤیدیۆکان</string>
+  <string name="morphe_allow_video_downloads_summary">بژاردەی دابەزاندن نیشان بدە بۆ ئەو ڤیدیۆیانەی کە Reddit ڕێگەی پێ نادات دابەزێنرێن، وەک ڤیدیۆکانی هەندێک لە سابڕیدیتەکان و ڤیدیۆکانی ناو کۆمێنتەکان</string>
   <string name="morphe_download_all_dialog_message">تەنها ئەو شتە پاشکەوت بکە کە سەیری دەکەیت، یان هەموو شتەکانی گەلەرییەکە؟</string>
   <string name="morphe_download_all_all">هەموو %s</string>
   <string name="morphe_download_all_done">%s شت پاشکەوت کران</string>
@@ -558,7 +605,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">پاشکەوتکردنی %1$s لە %2$s شت</string>
   <string name="morphe_download_all_started">دابەزاندنی %s شت</string>
   <string name="morphe_download_all_this_one">تەنها ئەمەیەک</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">شوێنی داگرتن</string>
   <string name="morphe_download_location_account_anonymous">نەناسراو (چوونەدەرەوە یان مۆدی نهێنی)</string>
   <string name="morphe_download_location_account_current">%s (ئێستا)</string>
@@ -667,7 +713,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">فیدەکە نوێ بکەرەوە بۆ جێبەجێکردنی گۆڕانکارییەکان</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">بۆ نموونە: شریتی خوارەوە بکە بە شەفاف، ڕاگرتنی لێدانی خۆکارى ڤیدیۆکان</string>
-  <string name="morphe_settings_assistant_offtopic_note">تەنها ڕێکخستنەکان دەدۆزمەوە بۆ مۆدکردن و گۆڕینی ئەپی %1$s. تاقیکردنەوەی شتێکی وەک \"شاردنەوەی پۆستە ریکلامییەکان\" یان \"شریتەکە بکە بە شەفاف\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">من تەنها ڕێکخستنەکان دەدۆزمەوە بۆ گۆڕین و دەستکاری کردنی ئەپی %s. شتێکی وەک \"پۆستە ریکلامییەکان بشارەوە\" یان \"شریتی سەرەوە بکە بە شەفاف\" تاق بکەرەوە.</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">ئەدیتەرێک دەکاتەوە: دوگمەکان ڕابکێشە بۆ گۆڕینی ڕیزبەندی، کلیک لەسەر لابدان بکە بۆ شاردنی یەکێکیان، Add بەکاربهێنە بۆ گەڕاندنەوەی گەڕان، چات، دروستکردن یان Inbox، یان کورتکراوەی کۆمینێتییەکی زیاد بکە. دوای پاشکەوتکردن ڕێدیت دووبارە پێدەست پێ بکەوە.</string>
   <string name="morphe_finer_text_size_ai_hint">سلایدەری قەبارەی دەقی ڕێدیت دەکاتەوە بە هەنگاوی وردتر لە ٨٥٪ بۆ ٢٠٠٪.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">مۆدی تاریک</string>
@@ -678,7 +724,7 @@ Second \"item\" text"</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_does">پەیڕەوی مۆدی تاریکی تەلەفۆنەکەت دەکات یان لە کاتی خۆرهەڵات و خۆرئاوادا دەگۆڕێت.</string>
   <string name="morphe_reddit_builtin_themes_title">تێمای ڕووناک و تێمای تاریک</string>
   <string name="morphe_reddit_builtin_themes_path">ڕێکخستنەکان &gt; شێوەزی تاریک &gt; تێمای ڕوون / تێمای تاریک</string>
-  <string name="morphe_reddit_builtin_themes_does">تێمای ڕەنگی ڕێدیت هەڵدەبژێرێت، وەک شەو یان نیوەشەو (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">تێمای ڕەنگی Reddit هەڵدەبژێرێت، وەک Night یان Midnight (AMOLED).</string>
   <string name="morphe_reddit_builtin_default_view_title">دیمەنی پێشنیارکراو</string>
   <string name="morphe_reddit_builtin_default_view_path">ڕێکخستنەکان &gt; بژاردەکانی دیمەن &gt; دیمەنی پێشنیارکراو</string>
   <string name="morphe_reddit_builtin_default_view_does">فیدەکان وەک کارتی گەورە یان ڕیزبەندی کورت پیشان دەدات.</string>

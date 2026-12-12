@@ -61,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">پیش‌فرض</string>
   <string name="morphe_download_mode_entry_in_app">دانلود درون‌برنامه‌ای</string>
   <string name="morphe_download_mode_entry_external">دانلودگر خارجی</string>
+  <string name="morphe_download_mode_entry_export">خروجی به اسناد</string>
+  <string name="morphe_export_video_download_quality">کیفیت</string>
+  <string name="morphe_export_video_download_format">فرمت</string>
+  <string name="morphe_export_video_download_audio_language">زبان صوتی</string>
+  <string name="morphe_export_video_download_audio_only">فقط صوتی</string>
+  <string name="morphe_export_video_download_button">دانلود</string>
   <string name="morphe_external_downloader_name_title">نام بستهٔ دانلودکننده</string>
   <string name="morphe_external_downloader_name_summary">نام بستهٔ برنامهٔ دانلودکنندهٔ خارجی نصب‌شدهٔ شما</string>
   <string name="morphe_external_downloader_other_item_hint">نام بسته را وارد کنید</string>
@@ -180,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\"Android VR\" به یک ورود جداگانه نیاز دارد. برای ادامه اینجا را لمس کنید</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">در حال حاضر به \"Android VR\" وارد شده‌اید</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">برای استفاده از این قابلیت، \"کلاینت پیش‌فرض\" را به \"Android VR\" تغییر دهید</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">برای استفاده از این قابلیت، «کلاینت پیش‌فرض» را به \'Android VR\' تغییر دهید</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"توسط MicroG-RE کنترل می‌شود
+
+برای استفاده از جریان ورود قدیمی، «ورود به برنامه‌های گوگل» را غیرفعال کنید"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">ورود به \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"ورود به 'Android VR' می‌تواند مشکلات پخش را برای برخی کاربران برطرف کند
 
@@ -284,7 +294,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"تا زمانی که کد اصلاح شود، ویدیوها بدون افکت نمایش داده می‌شوند. این خطا را به هوش مصنوعی که کد را نوشته است بدهید:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"کد در داخل یک تابع یا کامنت به پایان رسیده است، بنابراین احتمالاً هنگام کپی یا چسباندن قطع شده است. متن چسبانده شده می‌تواند در %d کاراکتر قطع شود.
+  <string name="morphe_video_effects_custom_cut_off_message">"کد در داخل یک تابع یا کامنت به پایان می‌رسد، بنابراین احتمالاً هنگام کپی یا چسباندن قطع شده است. متن چسبانده شده می‌تواند در %s کاراکتر قطع شود.
 
 از هوش مصنوعی بخواهید کد کوتاه‌تری ارائه دهد یا کد را در بخش‌های مختلف بچسبانید."</string>
   <string name="morphe_video_effects_custom_copy_error">کپی خطا</string>
@@ -464,8 +474,6 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_navigation_screen_title">پیمایش</string>
   <string name="morphe_privacy_screen_title">حریم خصوصی &amp; لینک‌ها</string>
   <string name="morphe_morphe_settings_screen_title">تنظیمات &amp; پشتیبان‌گیری</string>
-  <string name="morphe_settings_search_bar_title">نمایش نوار جستجو در تنظیمات</string>
-  <string name="morphe_settings_search_bar_summary">صفحه تنظیمات به جای نام تنظیمات و دکمه جستجو، یک نوار جستجو به همراه دکمه‌های زبان و درباره نمایش می‌دهد</string>
   <string name="morphe_video_quality_category_title">کیفیت</string>
   <string name="morphe_video_audio_category_title">صدا</string>
   <string name="morphe_video_picture_category_title">تصویر</string>
@@ -548,4 +556,25 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_videos">ویدئوها</string>
   <string name="morphe_vote_downvote">رأی منفی</string>
   <string name="morphe_vote_upvote">رأی مثبت</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">فعال کردن Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_account_title">حساب Discord</string>
+  <string name="morphe_discord_rpc_account_login_failed">خطا در ورود به Discord: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">خطا در ورود به Discord، هیچ مرورگر وب نصب نشده است</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">نیازی نیست، اپلیکیشن Discord در این دستگاه فعالیت شما را نمایش می‌دهد. برای ورود به هر حال ضربه بزنید</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">وارد شده به عنوان %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">وارد نشده‌اید. برای ورود ضربه بزنید</string>
+  <string name="morphe_discord_rpc_account_log_out">خروج</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">خارج شدید</string>
+  <string name="morphe_discord_rpc_activity_name_title">نام فعالیت</string>
+  <string name="morphe_discord_rpc_button_label_title">برچسب دکمه</string>
+  <string name="morphe_discord_rpc_details_template_title">خط اول</string>
+  <string name="morphe_discord_rpc_display_category_title">نمایش</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">پنهان کردن هنگام توقف</string>
+  <string name="morphe_discord_rpc_show_buttons_title">نمایش دکمه</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">نمایش برچسب‌های زمانی</string>
+  <string name="morphe_discord_rpc_state_template_title">خط دوم</string>
+  <string name="morphe_discord_rpc_templates_category_title">متن</string>
 </resources>

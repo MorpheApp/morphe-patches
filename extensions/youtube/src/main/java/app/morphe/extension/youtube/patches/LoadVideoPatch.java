@@ -14,7 +14,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
@@ -86,14 +85,14 @@ public final class LoadVideoPatch {
     /**
      * Injection point.
      */
-    public static void initialize(@NonNull PlayerInterface playerInterfaceInit) {
+    public static void initialize(PlayerInterface playerInterfaceInit) {
         playerInterfaceRef = new WeakReference<>(Objects.requireNonNull(playerInterfaceInit));
     }
 
     /**
      * Injection point.
      */
-    public static void initializeInlinePlayback(@NonNull InlinePlaybackInterface inlinePlaybackInterface) {
+    public static void initializeInlinePlayback(InlinePlaybackInterface inlinePlaybackInterface) {
         inlinePlaybackInterfaceRef = new WeakReference<>(Objects.requireNonNull(inlinePlaybackInterface));
     }
 

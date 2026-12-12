@@ -32,6 +32,12 @@ Second \"item\" text"</string>
   <string name="morphe_custom_branding_name_ai_hint">லாஞ்சரில் ஆப் ஐகானுக்குக் கீழே காட்டப்படும் பெயர்</string>
   <!-- layout.theme.baseThemePatch -->
   <!-- interaction.downloads.downloadsPatch -->
+  <string name="morphe_download_mode_entry_export">ஆவணங்களுக்கு ஏற்றுமதி செய்</string>
+  <string name="morphe_export_video_download_quality">தரம்</string>
+  <string name="morphe_export_video_download_format">வடிவம்</string>
+  <string name="morphe_export_video_download_audio_language">ஆடியோ மொழி</string>
+  <string name="morphe_export_video_download_audio_only">ஆடியோ மட்டும்</string>
+  <string name="morphe_export_video_download_button">பதிவிறக்கு</string>
   <string name="morphe_export_download_folder_dialog_title">ஏற்றுமதி கோப்புறை</string>
   <string name="morphe_export_download_folder_change">கோப்புறையை மாற்றவும்</string>
   <string name="morphe_export_download_folder_changed">ஏற்றுமதி கோப்புறை மாற்றப்பட்டது</string>
@@ -105,7 +111,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\'-க்கு தனி உள்நுழைவு தேவை. தொடர இங்கே தட்டவும்</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">தற்போது \'Android VR\'-இல் உள்நுழைந்துள்ளீர்கள்</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">இந்த அம்சத்தைப் பயன்படுத்த, \'Default client\'-ஐ \'Android VR\' என மாற்றவும்</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">இந்த அம்சத்தைப் பயன்படுத்த, \'Default client\'-ஐ \'Android VR\' என மாற்றவும்</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG-RE ஆல் கட்டுப்படுத்தப்படுகிறது
+
+பழைய உள்நுழைவு முறையைப் பயன்படுத்த, 'Sign in to Google apps'-ஐ முடக்கவும்"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">\'Android VR\'-இல் உள்நுழையவும்</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"'Android VR'-இல் உள்நுழைவது சில பயனர்களுக்குப் பதிப்புவலையில் ஏற்படும் சிக்கல்களைச் சரிசெய்யும்
 
@@ -167,7 +177,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"குறியீடு சரிசெய்யப்படும் வரை வீடியோக்கள் விளைவு இல்லாமல் காட்டப்படும். குறியீட்டை எழுதிய AI-க்கு இந்தப் பிழையை வழங்கவும்:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"குறியீடு ஒரு செயல்பாட்டிற்குள்ளோ அல்லது கருத்திற்குள்ளோ முடிகிறது, எனவே இது நகலெடுக்கப்பட்ட அல்லது ஒட்டப்பட்ட போது துண்டிக்கப்பட்டிருக்கலாம். ஒட்டப்பட்ட உரை %d எழுத்துக்களில் துண்டிக்கப்படலாம்.
+  <string name="morphe_video_effects_custom_cut_off_message">"குறியீடு ஒரு செயல்பாட்டிற்குள்ளோ அல்லது கருத்துக்குள்ளோ முடிகிறது, எனவே அது நகலெடுக்கப்பட்ட போதோ அல்லது ஒட்டப்பட்ட போதோ துண்டிக்கப்பட்டிருக்கலாம். ஒட்டப்பட்ட உரை %s எழுத்துக்களில் துண்டிக்கப்படலாம்.
 
 AI-யிடம் குறுகிய குறியீட்டைக் கேட்கவும் அல்லது குறியீட்டைப் பகுதிகளாக ஒட்டவும்."</string>
   <string name="morphe_video_effects_custom_copy_error">நகல் எடுத்ததில் பிழை</string>
@@ -243,8 +253,6 @@ AI-யிடம் குறுகிய குறியீட்டைக் �
   <string name="morphe_navigation_screen_title">வழிசெலுத்தல்</string>
   <string name="morphe_privacy_screen_title">தனியுரிமை &amp; இணைப்புகள்</string>
   <string name="morphe_morphe_settings_screen_title">அமைப்புகள் &amp; காப்புப்பிரதி</string>
-  <string name="morphe_settings_search_bar_title">அமைப்புகளில் தேடல் பட்டையைக் காட்டு</string>
-  <string name="morphe_settings_search_bar_summary">அமைப்புகள் திரையில் அமைப்புகளின் பெயர் மற்றும் தேடல் பொத்தானுக்குப் பதிலாக, மொழி மற்றும் இதைப் பற்றி ஆகிய பொத்தான்களுடன் கூடிய தேடல் பட்டை காட்டப்படும்</string>
   <string name="morphe_video_quality_category_title">தரம்</string>
   <string name="morphe_video_audio_category_title">ஆடியோ</string>
   <string name="morphe_video_picture_category_title">படம்</string>
@@ -327,4 +335,25 @@ AI-யிடம் குறுகிய குறியீட்டைக் �
   <string name="morphe_videos">வீடியோக்கள்</string>
   <string name="morphe_vote_downvote">எதிர்மறை வாக்கு</string>
   <string name="morphe_vote_upvote">நேர்மறை வாக்கு</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Discord Rich Presence-ஐ இயக்கு</string>
+  <string name="morphe_discord_rpc_account_title">Discord கணக்கு</string>
+  <string name="morphe_discord_rpc_account_login_failed">Discord-இல் உள்நுழைய முடியவில்லை: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Discord-இல் உள்நுழைய முடியவில்லை, வலை உலாவி நிறுவப்படவில்லை</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">தேவை இல்லை, இந்த சாதனத்திலுள்ள Discord செயலி உங்கள் செயல்பாட்டைக் காட்டுகிறது. இருப்பினும் உள்நுழைய தட்டவும்</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">%s ஆக உள்நுழைந்துள்ளீர்கள்</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">உள்நுழையவில்லை. உள்நுழைய தட்டவும்</string>
+  <string name="morphe_discord_rpc_account_log_out">வெளியேறு</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">வெளியேற்றப்பட்டது</string>
+  <string name="morphe_discord_rpc_activity_name_title">செயல்பாட்டின் பெயர்</string>
+  <string name="morphe_discord_rpc_button_label_title">பொத்தானின் லேபல்</string>
+  <string name="morphe_discord_rpc_details_template_title">முதல் வரி</string>
+  <string name="morphe_discord_rpc_display_category_title">காட்சி</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">இடைநிறுத்தப்படும்போது மறைக்கவும்</string>
+  <string name="morphe_discord_rpc_show_buttons_title">பொத்தானைக் காட்டு</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">நேர முத்திரைகளைக் காட்டு</string>
+  <string name="morphe_discord_rpc_state_template_title">இரண்டாம் வரி</string>
+  <string name="morphe_discord_rpc_templates_category_title">உரை</string>
 </resources>

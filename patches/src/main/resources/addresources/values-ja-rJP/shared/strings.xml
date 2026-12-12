@@ -39,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">インポートに失敗しました: %s</string>
   <string name="morphe_settings_navigate_up">上へ移動</string>
   <string name="morphe_settings_search_hint">設定を検索</string>
+  <string name="morphe_settings_search_bar_hint">%s を検索</string>
   <string name="morphe_settings_search_idle_description">Morphe の設定を検索</string>
   <string name="morphe_settings_screen_info_title">このフィルタについて</string>
   <string name="morphe_settings_search_no_results_title">「%s」に対する検索結果が見つかりませんでした</string>
@@ -58,6 +59,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_empty_history_title">検索履歴はありません</string>
   <string name="morphe_settings_search_empty_history_summary">検索履歴を保存するには、検索クエリを入力して Enter キーを押してください</string>
   <string name="morphe_settings_search_history_title">設定の検索履歴を表示</string>
+  <string name="morphe_settings_search_bar_title">設定に検索バーを表示</string>
+  <string name="morphe_settings_search_bar_summary">設定画面に、設定名と検索ボタンの代わりに、言語ボタンとバージョン情報ボタンを備えた検索バーが表示されます</string>
   <string name="morphe_settings_name_title">Morphe の設定の表示名</string>
   <string name="morphe_settings_name_default_item">デフォルト</string>
   <string name="morphe_settings_name_entry_2">追加設定</string>
@@ -116,6 +119,11 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_contributors_period_menu">期間</string>
   <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
   <string name="morphe_settings_about_contributors_count">%s 人のユーザー</string>
+  <!-- Card that opens when a contributor is tapped, with what they committed in the period picked -->
+  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
+  <string name="morphe_settings_about_contributor_commits_one">+%s コミット</string>
+  <string name="morphe_settings_about_contributor_commits">+%s コミット</string>
+  <string name="morphe_settings_about_contributor_profile">GitHubプロフィール</string>
   <!-- People who donate to Morphe -->
   <string name="morphe_settings_about_supporters">サポーター</string>
   <string name="morphe_settings_about_supporters_summary">Open Collective の支援者</string>
@@ -206,6 +214,7 @@ Second \"item\" text"</string>
 探索の途中で挙動が現れなくなったため、複数のフラグが関与しているか、回答のいずれかが間違っていた可能性があります"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">MicroGオプションを設定する</string>
   <string name="microg_settings_ai_hint">Googleアカウントのサインイン、GmsCore、およびバックグラウンドプッシュ通知設定を管理します</string>
   <string name="microg_settings_summary">MicroG の設定メニューを開く</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -240,6 +249,9 @@ MicroG に対するバッテリー最適化を無効にしても、バッテリ�
 • アプリが突然終了する
 • 通知が機能しない
 • バックグラウンド再生が正常に動作しない"</string>
+  <string name="morphe_gms_core_remote_auth_title">Google アプリにログイン</string>
+  <string name="morphe_gms_core_remote_auth_summary">MicroG 経由で他の Google アプリへのログインを許可します</string>
+  <string name="morphe_gms_core_remote_auth_not_available">最新の MicroG-RE への更新が必要です</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">システムの共有メニューを開く</string>
   <string name="morphe_open_system_share_sheet_summary">コンテンツを共有するときにアプリ内の共有メニューではなくシステムの共有メニューを開きます</string>
@@ -308,17 +320,21 @@ MicroG に対するバッテリー最適化を無効にしても、バッテリ�
   <string name="morphe_settings_assistant_summary_local">デバイス上のAI検索により、意図に沿った設定が見つかります</string>
   <string name="morphe_settings_assistant_suggestions">AIによる提案</string>
   <string name="morphe_settings_assistant_best_matches">最適な一致</string>
-  <string name="morphe_settings_ai_search_title">AI検索</string>
+  <string name="morphe_settings_ai_search_type_title">AI検索</string>
+  <string name="morphe_settings_ai_search_type_entry_none">AIなし検索</string>
+  <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
+  <string name="morphe_settings_ai_search_gemini_nano_unavailable">このデバイスではGemini Nanoはサポートされていません</string>
   <string name="morphe_settings_ai_search_summary_gemini_nano">やりたいことを説明して設定を検索します。デバイス上のGemini Nanoを使用します</string>
   <string name="morphe_settings_ai_search_summary_embedding_gemma">やりたいことを説明して設定を検索します。デバイス上のGemma AIを使用します</string>
   <string name="morphe_settings_ai_search_summary_unavailable">AI検索は新しいスマートフォンで利用可能です</string>
   <string name="morphe_settings_ai_search_delete_title">AI検索のダウンロードデータを削除しますか？</string>
-  <string name="morphe_settings_ai_search_delete_message">%s の空き容量を増やします。AI検索を再度オンにすると、Wi-Fi経由で再ダウンロードされます。</string>
+  <string name="morphe_settings_ai_search_delete_message">%sを解放します。再度Gemma Embeddingsを選択すると、Wi-Fi経由で再ダウンロードされます。</string>
   <string name="morphe_settings_ai_search_delete_confirm">削除</string>
   <string name="morphe_settings_ai_search_delete_keep">保持</string>
-  <string name="morphe_settings_assistant_downloading">Geminiを準備中… %d%%</string>
+  <string name="morphe_settings_assistant_downloading">Geminiを準備しています… %s%%</string>
   <string name="morphe_settings_assistant_downloading_starting">Geminiを準備中…</string>
-  <string name="morphe_settings_assistant_looking">%1$s 内を検索中…</string>
+  <string name="morphe_settings_assistant_looking">%s を検索中…</string>
   <string name="morphe_settings_assistant_unavailable">スマート回答にはGemini Nano搭載のスマートフォンが必要です。代わりに検索を使用します</string>
   <string name="morphe_settings_assistant_unavailable_download">このスマートフォンにはGemini Nanoが搭載されていません。AI検索をダウンロードして意図に基づいた設定検索を行うか、引き続きワード検索をご利用ください</string>
   <string name="morphe_settings_assistant_model_failed">この電話ではAI検索を開始できませんでした。代わりにワード検索を使用します</string>
@@ -327,17 +343,17 @@ MicroG に対するバッテリー最適化を無効にしても、バッテリ�
   <string name="morphe_settings_assistant_model_download_message">AI検索は、入力した単語だけでなく、意味に基づいて設定を検索します。%sを一度ダウンロードして電話内で動作するため、入力した内容が外部に送信されることはありません。</string>
   <string name="morphe_settings_assistant_model_download_confirm">ダウンロード</string>
   <string name="morphe_settings_assistant_model_cancel">ダウンロードをキャンセル</string>
-  <string name="morphe_settings_assistant_model_downloading">AI検索をダウンロード中… %d%%</string>
+  <string name="morphe_settings_assistant_model_downloading">AI検索をダウンロード中… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">ダウンロードを確認中…</string>
   <string name="morphe_settings_assistant_model_loading">AI検索を起動中…</string>
-  <string name="morphe_settings_assistant_model_indexing">AI検索を準備中… %d%%</string>
+  <string name="morphe_settings_assistant_model_indexing">AI検索を準備中… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">ダウンロードに失敗しました。インターネット接続を確認してもう一度お試しください。</string>
   <string name="morphe_settings_assistant_model_no_space">ストレージ容量が不足しています。ダウンロードには %s の空き容量が必要です。</string>
   <string name="morphe_settings_assistant_no_match">Morpheはまだそれを行うことができません</string>
   <string name="morphe_settings_assistant_reason_match">「%s」に一致</string>
-  <string name="morphe_settings_assistant_linked_reason">上の %1$s で言及されています</string>
+  <string name="morphe_settings_assistant_linked_reason">上記で %s が言及しています</string>
   <string name="morphe_settings_assistant_more">役立つ可能性のあるその他の設定</string>
-  <string name="morphe_settings_assistant_builtin_header">%1$s 自の設定内</string>
-  <string name="morphe_settings_assistant_builtin_help">タップして%1$sの設定を開き、パスに従ってください。</string>
+  <string name="morphe_settings_assistant_builtin_header">%s 自身の設定内</string>
+  <string name="morphe_settings_assistant_builtin_help">タップして %s の設定を開き、パスに従ってください。</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s、%2$sの設定を開いて</string>
 </resources>

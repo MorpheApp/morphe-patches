@@ -61,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">기본값</string>
   <string name="morphe_download_mode_entry_in_app">내부 다운로드</string>
   <string name="morphe_download_mode_entry_external">외부 다운로더</string>
+  <string name="morphe_download_mode_entry_export">문서로 내보내기</string>
+  <string name="morphe_export_video_download_quality">화질</string>
+  <string name="morphe_export_video_download_format">형식</string>
+  <string name="morphe_export_video_download_audio_language">오디오 언어</string>
+  <string name="morphe_export_video_download_audio_only">오디오 전용</string>
+  <string name="morphe_export_video_download_button">오프라인 저장</string>
   <string name="morphe_external_downloader_name_title">다운로더 앱 패키지명</string>
   <string name="morphe_external_downloader_name_summary">설치된 외부 다운로더 앱 패키지명을 설정하세요</string>
   <string name="morphe_external_downloader_other_item_hint">앱 패키지명을 입력하세요</string>
@@ -180,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\'은 별도의 로그인이 필요합니다. 계속하려면 여기를 탭하세요</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">현재 \'Android VR\'에 로그인되어 있습니다</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">이 기능을 사용하려면 \'기본 클라이언트\'를 \'Android VR\'로 변경하세요</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">이 기능을 사용하려면 \'기본 클라이언트\'를 \'Android VR\'로 변경하세요</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG-RE에서 제어함
+
+레거시 로그인 플로우를 사용하려면 'Google 앱에 로그인'을 비활성화하세요"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">\'Android VR\'에 로그인하기</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"'Android VR'에 로그인하면 일부 사용자의 재생 문제가 해결될 수 있습니다
 
@@ -284,9 +294,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"코드가 수정될 때까지 비디오가 효과 없이 표시됩니다. 이 오류를 코드를 작성한 AI에게 전달하세요:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"코드가 함수나 주석 내부에서 끝나므로, 복사하거나 붙여넣는 과정에서 잘렸을 가능성이 높습니다. 붙여넣은 텍스트는 %d자에서 잘릴 수 있습니다.
+  <string name="morphe_video_effects_custom_cut_off_message">"코드가 함수 또는 주석 내부에서 끝나므로, 복사하거나 붙여넣는 과정에서 잘렸을 가능성이 높습니다. 붙여넣은 텍스트는 %s자에서 잘릴 수 있습니다.
 
-AI에게 더 짧은 코드를 요청하거나, 코드를 여러 부분으로 나누어 붙여넣으세요."</string>
+AI에게 더 짧은 코드를 요청하거나, 코드를 나누어 붙여넣으세요."</string>
   <string name="morphe_video_effects_custom_copy_error">오류 복사</string>
   <string name="morphe_video_effects_custom_save_anyway">그래도 저장하기</string>
   <string name="morphe_video_effects_custom_delete_title">효과를 삭제하시겠습니까?</string>
@@ -464,8 +474,6 @@ PotHelper를 다운로드하려면 여기를 탭하세요"</string>
   <string name="morphe_navigation_screen_title">탐색</string>
   <string name="morphe_privacy_screen_title">개인정보 보호 &amp; 링크</string>
   <string name="morphe_morphe_settings_screen_title">설정 &amp; 백업</string>
-  <string name="morphe_settings_search_bar_title">설정에서 검색창 표시</string>
-  <string name="morphe_settings_search_bar_summary">설정 화면에 설정 이름과 검색 버튼 대신 언어 및 정보 버튼이 포함된 검색창이 표시됩니다</string>
   <string name="morphe_video_quality_category_title">화질</string>
   <string name="morphe_video_audio_category_title">오디오</string>
   <string name="morphe_video_picture_category_title">화면</string>
@@ -548,4 +556,25 @@ PotHelper를 다운로드하려면 여기를 탭하세요"</string>
   <string name="morphe_videos">동영상</string>
   <string name="morphe_vote_downvote">싫어요</string>
   <string name="morphe_vote_upvote">좋아요</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Discord Rich Presence 활성화</string>
+  <string name="morphe_discord_rpc_account_title">Discord 계정</string>
+  <string name="morphe_discord_rpc_account_login_failed">Discord에 로그인할 수 없습니다: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Discord에 로그인할 수 없습니다. 설치된 웹 브라우저가 없습니다</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">필요하지 않습니다. 이 기기의 Discord 앱에서 활동이 표시됩니다. 그래도 로그인하려면 탭하세요</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">%s로 로그인됨</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">로그인되어 있지 않습니다. 로그인하려면 탭하세요</string>
+  <string name="morphe_discord_rpc_account_log_out">로그아웃</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">로그아웃하였습니다</string>
+  <string name="morphe_discord_rpc_activity_name_title">활동 이름</string>
+  <string name="morphe_discord_rpc_button_label_title">버튼 레이블</string>
+  <string name="morphe_discord_rpc_details_template_title">첫 번째 줄</string>
+  <string name="morphe_discord_rpc_display_category_title">디스플레이</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">일시중지 시 숨기기</string>
+  <string name="morphe_discord_rpc_show_buttons_title">버튼 표시</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">타임스탬프 표시</string>
+  <string name="morphe_discord_rpc_state_template_title">두 번째 줄</string>
+  <string name="morphe_discord_rpc_templates_category_title">텍스트</string>
 </resources>

@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Sembunyikan</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Gulir otomatis feed</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Feed menampilkan tombol putar yang menggulir feed secara perlahan. Menyentuh feed akan menghentikan pengguliran</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Feed menampilkan tombol putar yang menggulir feed secara perlahan. Dengan Sembunyikan tombol navigasi, ponsel menampilkan tombol tersebut di bilah navigasi. Menyentuh feed akan menghentikan pengguliran</string>
   <string name="morphe_feed_auto_scroll_summary_off">Feed tidak menampilkan tombol putar</string>
   <string name="morphe_feed_auto_scroll_speed_title">Kecepatan gulir otomatis</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Lambat</string>
@@ -61,11 +61,29 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Cepat</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Sangat cepat</string>
   <string name="morphe_feed_auto_scroll_start">Mulai gulir otomatis</string>
-  <string name="morphe_feed_auto_scroll_stop">Hentikan gulir otomatis</string>
+  <string name="morphe_feed_auto_scroll_pause">Jeda gulir otomatis</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Pengguliran feed snap</string>
   <string name="morphe_snap_feed_scroll_summary_on">Setiap sentakan meluncur ke bagian atas postingan berikutnya atau sebelumnya. Tarikan lambat menggulir seperti biasa</string>
   <string name="morphe_snap_feed_scroll_summary_off">Sentakan menggulir feed dengan bebas</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Kartu postingan membulat</string>
+  <string name="morphe_feed_cards_summary_on">Postingan feed tampil sebagai kartu membulat dengan ruang di sekitarnya</string>
+  <string name="morphe_feed_cards_summary_off">Postingan feed tampil sebagai daftar datar dengan garis pemisah</string>
+  <string name="morphe_feed_cards_ai_hint">Ubah postingan feed menjadi kartu membulat terpisah, bukan daftar datar dengan garis pemisah</string>
+  <string name="morphe_feed_cards_corner_title">Kebulatan sudut</string>
+  <string name="morphe_feed_cards_corner_summary">Seberapa bulat sudut kartu. 0 menghasilkan kartu persegi</string>
+  <string name="morphe_feed_cards_spacing_title">Jarak antar kartu</string>
+  <string name="morphe_feed_cards_spacing_summary">Spasi di sekitar setiap kartu</string>
+  <string name="morphe_feed_cards_stacked_title">Kartu bertumpuk</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Pada feed beranda, postingan mendatang menumpuk di atas bilah bawah sebagai dek kartu dengan bayangan lembut</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Postingan mendatang digulir sebagai daftar biasa</string>
+  <string name="morphe_feed_cards_stack_count_title">Kartu dalam tumpukan</string>
+  <string name="morphe_feed_cards_stack_count_summary">Berapa banyak postingan mendatang yang menumpuk di atas bilah bawah</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Peredupan tumpukan</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Seberapa banyak kartu dalam tumpukan memudar ke latar belakang. 0 untuk menonaktifkannya</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Blur tumpukan</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Seberapa banyak kartu dalam tumpukan yang diburamkan. 0 untuk menonaktifkannya</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatar berkualitas tinggi</string>
   <string name="morphe_high_quality_avatars_summary">Menampilkan avatar pengguna dalam resolusi penuh</string>
@@ -85,6 +103,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Tombol kontras tinggi</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Menampilkan tombol navigasi yang tidak dipilih dan tab atas dalam warna hitam pada mode terang dan putih pada mode gelap, alih-alih abu-abu</string>
+  <!-- layout.bottombar.navigationLabelSizePatch -->
+  <string name="morphe_navigation_label_size_title">Ukuran label</string>
+  <string name="morphe_navigation_label_size_summary">Ukuran teks nama tombol di bilah navigasi. Nama yang tidak muat akan diakhiri dengan \"…\"</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
   <string name="morphe_collapse_all_comments_title">Tombol ciutkan semua komentar</string>
   <string name="morphe_collapse_all_comments_summary">Menampilkan tombol di samping jumlah komentar postingan yang menciutkan atau memperluas semua komentar</string>
@@ -94,6 +115,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Balasan (komentar teratas tetap terbuka)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Balasan dari balasan (balasan langsung tetap terbuka)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Sembunyikan avatar pengguna di komentar</string>
+  <string name="morphe_hide_comment_avatars_summary">Menyembunyikan avatar di samping nama penulis komentar</string>
   <string name="morphe_hide_comment_community_badges_title">Sembunyikan lencana komunitas di komentar</string>
   <string name="morphe_hide_comment_community_badges_summary">Menyembunyikan lencana pencapaian komunitas di samping nama penulis komentar</string>
   <string name="morphe_hide_comment_user_flairs_title">Sembunyikan flair pengguna di komentar</string>
@@ -195,6 +218,12 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_harmony_os">HarmonyOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_my_preset">Prasetelan Saya</string>
+  <string name="morphe_glass_navigation_bar_preset_save">Simpan sebagai Prasetelan Saya</string>
+  <string name="morphe_glass_navigation_bar_preset_remove">Hapus Prasetelan Saya</string>
+  <string name="morphe_glass_navigation_bar_preset_saved">Tersimpan sebagai Prasetelan Saya</string>
+  <string name="morphe_glass_navigation_bar_preset_removed">Prasetelan Saya dihapus</string>
   <string name="morphe_glass_navigation_bar_readability_title">Keterbacaan</string>
   <string name="morphe_glass_navigation_bar_readability_summary">Menerangkan halaman di belakang kaca Buram terang dan menggelapkannya di belakang kaca gelap, sehingga ikon dan label tetap jelas</string>
   <string name="morphe_glass_navigation_bar_refraction_title">Refraksi</string>
@@ -206,6 +235,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Pencarian adalah tombol bulat di samping bilah navigasi, atau di bawah rel sisi pada tablet. Untuk menempatkannya di dalam bilah, tambahkan Pencarian di Edit bilah navigasi</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Telusuri berada di bagian atas Beranda</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Telusuri</string>
+  <string name="morphe_glass_navigation_bar_search_side_title">Sisi tombol pencarian</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_right">Kanan</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_left">Kiri</string>
   <string name="morphe_glass_navigation_bar_shine_title">Kilauan</string>
   <string name="morphe_glass_navigation_bar_shine_summary">Cahaya mengenai tepi kaca, lebih terang di sudut-sudut, dengan kilau lembut di sepanjang bagian atas</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Tampilkan label</string>
@@ -245,6 +277,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Ekspresi reguler</string>
   <string name="morphe_keyword_filters_empty">Tidak ada filter kata kunci</string>
   <string name="morphe_keyword_filters_invalid">Ekspresi reguler tidak valid: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Filter subreddit</string>
+  <string name="morphe_subreddit_filters_summary">Sembunyikan postingan feed dari subreddit dengan nama yang cocok dengan ekspresi reguler. Pencocokan mengabaikan huruf besar/kecil. Postingan tidak disembunyikan di dalam subreddit itu sendiri</string>
+  <string name="morphe_subreddit_filters_hint">Ekspresi reguler</string>
+  <string name="morphe_subreddit_filters_empty">Tidak ada filter subreddit</string>
+  <string name="morphe_subreddit_filters_invalid">Ekspresi reguler tidak valid: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Tinggi maksimum media feed</string>
   <string name="morphe_feed_media_max_height_summary">Tinggi maksimum gambar, video, dan galeri di feed, sebagai kelipatan dari lebarnya. Media yang lebih tinggi akan dipotong. 1.33 adalah default Reddit</string>
@@ -285,6 +323,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Tombol profil di bilah atas</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Anda dihapus dari bilah navigasi. Ketuk ikon profil di bilah atas untuk membukanya</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Menghapus Anda dari bilah navigasi dan menampilkannya sebagai ikon di bilah atas</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Gulir</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Gulir otomatis feed (putar/jeda)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Obrolan</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (pintasan)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Atau tempel tautan feed kustom</string>
@@ -368,6 +408,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Nonaktifkan geser detail postingan</string>
   <string name="morphe_disable_post_detail_swipe_summary">Menggeser ke samping dalam postingan tidak lagi membuka postingan berikutnya atau sebelumnya</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Tampilkan teks postingan di feed</string>
+  <string name="morphe_show_post_text_in_feed_summary">Menampilkan teks postingan gambar, galeri, dan video di bawah media dalam feed</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Baris teks postingan</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Jumlah maksimum baris teks postingan yang ditampilkan di bawah media</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Cari profil tersembunyi</string>
   <string name="morphe_search_hidden_profiles_summary">Membuat pencarian profil menemukan postingan dari profil yang menyembunyikan postingan atau komentar mereka</string>
@@ -548,7 +593,9 @@ Ini tidak dapat dimatikan di dalam aplikasi. Hanya menghapus data aplikasi yang 
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Ingat komentar yang diciutkan</string>
   <string name="morphe_remember_collapsed_comments_summary">Komentar yang Anda ciutkan akan tetap ciut saat Anda membuka kembali postingan</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Izinkan unduhan video</string>
+  <string name="morphe_allow_video_downloads_summary">Tampilkan Unduh untuk video yang tidak disediakan unduhannya oleh Reddit, seperti video di beberapa subreddit dan video di komentar</string>
   <string name="morphe_download_all_dialog_message">Simpan hanya item yang Anda lihat, atau setiap item di galeri?</string>
   <string name="morphe_download_all_all">Semua %s</string>
   <string name="morphe_download_all_done">%s item disimpan</string>
@@ -558,7 +605,6 @@ Ini tidak dapat dimatikan di dalam aplikasi. Hanya menghapus data aplikasi yang 
   <string name="morphe_download_all_partial">Menyimpan %1$s dari %2$s item</string>
   <string name="morphe_download_all_started">Mengunduh %s item</string>
   <string name="morphe_download_all_this_one">Yang ini</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Lokasi unduhan</string>
   <string name="morphe_download_location_account_anonymous">Anonim (masuk atau mode penyamaran)</string>
   <string name="morphe_download_location_account_current">%s (saat ini)</string>
@@ -667,7 +713,7 @@ Untuk menggunakan versi yang lebih lama, Anda harus &lt;b&gt;mencopot pemasangan
   <string name="morphe_filters_saved">Segarkan feed untuk menerapkan perubahan</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">contoh: buat bilah bawah transparan, hentikan putar otomatis video</string>
-  <string name="morphe_settings_assistant_offtopic_note">Saya hanya menemukan pengaturan untuk menyesuaikan dan memodifikasi aplikasi %1$s. Coba sesuatu seperti \"sembunyikan postingan promosi\" atau \"buat bilah transparan\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Saya hanya menemukan setelan untuk menyesuaikan dan memodifikasi aplikasi %s. Coba sesuatu seperti \"sembunyikan postingan promosi\" atau \"buat bilah menjadi transparan\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Membuka editor: seret tombol untuk mengatur ulang urutan, ketuk Hapus untuk menyembunyikan satu tombol, gunakan Tambah untuk mengembalikan Pencarian, Chat, Buat atau Kotak Masuk, atau tambahkan pintasan komunitas. Mulai ulang Reddit setelah menyimpan.</string>
   <string name="morphe_finer_text_size_ai_hint">Membuka slider ukuran teks Reddit dengan langkah yang lebih halus dari 85% hingga 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Mode gelap</string>

@@ -26,8 +26,11 @@ import java.util.regex.Pattern;
 
 import app.morphe.extension.reddit.settings.RedditActivityHook;
 import app.morphe.extension.reddit.settings.Settings;
+import app.morphe.extension.reddit.utils.ComposeUtils;
+import app.morphe.extension.reddit.utils.ComposeUtils.MutableState;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.Utils;
 import kotlin.jvm.functions.Function2;
 
 /**
@@ -38,8 +41,14 @@ public final class NavigationShortcuts {
 
     public static final String FAVORITE_ID = "ShortcutFavorite";
     public static final String CUSTOM_FEED_ID = "ShortcutCustomFeed";
+    public static final String AUTO_SCROLL_ID = "ShortcutAutoScroll";
     private static final String MORPHE_ID = "ShortcutMorphe";
     private static final String SAVED_ID = "ShortcutSaved";
+
+    /**
+     * Name of the Reddit icon that the auto-scroll shortcut shows while scrolling.
+     */
+    private static final String AUTO_SCROLL_PAUSE_ICON_NAME = "pause";
 
     /**
      * Compose group key of the first shortcut icon. Each shortcut adds its index.
@@ -153,6 +162,11 @@ public final class NavigationShortcuts {
                     null,
                     "com.reddit.screen.customfeed.customfeed.CustomFeedScreen",
                     "com.reddit.feeds.custom.impl.screen.CustomFeedPostsScreen"),
+            new Shortcut(AUTO_SCROLL_ID,
+                    "morphe_navigation_bar_shortcut_auto_scroll",
+                    "morphe_navigation_bar_shortcut_auto_scroll_editor",
+                    "play",
+                    null),
     };
 
     /**
@@ -172,9 +186,33 @@ public final class NavigationShortcuts {
         }
     }
 
+    /**
+     * Icon content of the auto-scroll shortcut tab. Reading the state recomposes the icon when it changes.
+     */
+    private record AutoScrollIconContent(
+            HideNavigationButtonsPatch.ShortcutIconInterface playIcon,
+            HideNavigationButtonsPatch.ShortcutIconInterface pauseIcon,
+            MutableState scrolling) implements Function2<Object, Object, Object> {
+
+        @Override
+        public Object invoke(Object composer, Object changed) {
+            try {
+                (Boolean.TRUE.equals(scrolling.patch_getValue()) ? pauseIcon : playIcon).patch_drawIcon(composer);
+            } catch (Exception ex) {
+                Logger.printException(() -> "AutoScrollIconContent failure", ex);
+            }
+            return null;
+        }
+    }
+
     @Nullable
     private static List<Object> models;
     private static volatile Map<Object, Shortcut> modelToShortcut = Collections.emptyMap();
+    /**
+     * Whether auto-scroll is scrolling, or null if the auto-scroll shortcut was not created.
+     */
+    @Nullable
+    private static volatile MutableState autoScrollState;
 
     private NavigationShortcuts() {
     }
@@ -221,22 +259,59 @@ public final class NavigationShortcuts {
         Map<Object, Shortcut> shortcutsByModel = new IdentityHashMap<>(SHORTCUTS.length);
         for (int i = 0; i < SHORTCUTS.length; i++) {
             Shortcut shortcut = SHORTCUTS[i];
+            final boolean isAutoScroll = AUTO_SCROLL_ID.equals(shortcut.id);
+            // Feed auto-scroll needs a restart to turn on or off.
+            if (isAutoScroll && !FeedAutoScrollPatch.isTrackingFeeds()) {
+                continue;
+            }
             Object icon = icons.get(shortcut.iconName);
             if (!(icon instanceof HideNavigationButtonsPatch.ShortcutIconInterface shortcutIcon)) {
                 Logger.printException(() -> "Icon not found: " + shortcut.iconName);
                 continue;
             }
+            Function2<Object, Object, Object> iconContent;
+            if (isAutoScroll) {
+                Object pauseIcon = icons.get(AUTO_SCROLL_PAUSE_ICON_NAME);
+                if (!(pauseIcon instanceof HideNavigationButtonsPatch.ShortcutIconInterface pauseShortcutIcon)) {
+                    Logger.printException(() -> "Icon not found: " + AUTO_SCROLL_PAUSE_ICON_NAME);
+                    continue;
+                }
+                MutableState state = (MutableState) ComposeUtils.newMutableState(Boolean.FALSE);
+                autoScrollState = state;
+                iconContent = new AutoScrollIconContent(shortcutIcon, pauseShortcutIcon, state);
+            } else {
+                iconContent = new IconContent(shortcutIcon);
+            }
             Object model = factory.patch_newShortcutTab(
                     shortcut.labelId,
                     ICON_COMPOSABLE_KEY + i,
-                    new IconContent(shortcutIcon));
+                    iconContent);
             list.add(model);
             shortcutsByModel.put(model, shortcut);
         }
 
         modelToShortcut = shortcutsByModel;
         models = list;
+        if (autoScrollState != null) {
+            // The floating button can already be shown.
+            Utils.runOnMainThread(FeedAutoScrollButton::updateVisibility);
+        }
         return list;
+    }
+
+    /**
+     * @return If the navigation bar has the auto-scroll button, which replaces the floating button.
+     *         Tablets keep the floating button.
+     */
+    static boolean isAutoScrollShortcutShown() {
+        return autoScrollState != null && !Utils.isTablet();
+    }
+
+    static void setAutoScrollScrolling(boolean scrolling) {
+        MutableState state = autoScrollState;
+        if (state != null) {
+            state.patch_setValue(scrolling);
+        }
     }
 
     /**
@@ -265,6 +340,10 @@ public final class NavigationShortcuts {
         Shortcut shortcut = modelToShortcut.get(tabModel);
         if (shortcut == null) {
             return false;
+        }
+        if (AUTO_SCROLL_ID.equals(shortcut.id)) {
+            FeedAutoScrollPatch.onNavigationBarButtonClick();
+            return true;
         }
 
         // The page of the shortcut is already shown.

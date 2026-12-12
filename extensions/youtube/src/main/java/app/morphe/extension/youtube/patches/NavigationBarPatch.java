@@ -40,7 +40,6 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.ChecksSdkIntAtLeast;
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
@@ -117,6 +116,7 @@ public final class NavigationBarPatch {
             put(NavigationBar.NavigationButton.NOTIFICATIONS, Settings.HIDE_NOTIFICATIONS_BUTTON.get());
             put(NavigationBar.NavigationButton.SHORTS, Settings.HIDE_SHORTS_BUTTON.get());
             put(NavigationBar.NavigationButton.SUBSCRIPTIONS, Settings.HIDE_SUBSCRIPTIONS_BUTTON.get());
+            put(NavigationBar.NavigationButton.LIBRARY, Settings.HIDE_YOU_BUTTON.get());
         }
     };
 
@@ -143,6 +143,18 @@ public final class NavigationBarPatch {
         @Override
         public List<Setting<?>> getParentSettings() {
             return List.of(Settings.HIDE_NAVIGATION_BAR, Settings.SWAP_CREATE_WITH_NOTIFICATIONS_BUTTON);
+        }
+    }
+
+    public static final class YouButtonAccountSwitcherAvailability implements Setting.Availability {
+        @Override
+        public boolean isAvailable() {
+            return !Settings.HIDE_NAVIGATION_BAR.get() && !Settings.HIDE_YOU_BUTTON.get();
+        }
+
+        @Override
+        public List<Setting<?>> getParentSettings() {
+            return List.of(Settings.HIDE_NAVIGATION_BAR, Settings.HIDE_YOU_BUTTON);
         }
     }
 
@@ -1482,7 +1494,8 @@ public final class NavigationBarPatch {
     private static volatile WeakReference<View> settingsTabRef = new WeakReference<>(null);
 
     // 'You' button account switcher
-    private static final boolean YOU_BUTTON_ACCOUNT_SWITCHER = Settings.YOU_BUTTON_ACCOUNT_SWITCHER.get();
+    private static final boolean YOU_BUTTON_ACCOUNT_SWITCHER = Settings.YOU_BUTTON_ACCOUNT_SWITCHER.get()
+            && Settings.YOU_BUTTON_ACCOUNT_SWITCHER.isAvailable();
 
     /**
      * The server rejects the request of versions before 21.35 for the content of the lite account
@@ -2048,6 +2061,8 @@ public final class NavigationBarPatch {
 
     private static final boolean HIDE_TOOLBAR_SEARCH_BUTTON = Settings.HIDE_TOOLBAR_SEARCH_BUTTON.get();
 
+    private static final boolean WIDE_SEARCHBAR_ENABLED = Settings.SEARCHBAR_TYPE.get().isEnabled();
+
     private static final boolean HIDE_TOOLBAR_MICROPHONE_BUTTON = Settings.HIDE_TOOLBAR_MICROPHONE_BUTTON.get();
 
     private static final boolean SHOW_TOOLBAR_SETTINGS_BUTTON = Settings.SHOW_TOOLBAR_SETTINGS_BUTTON.get();
@@ -2308,7 +2323,7 @@ public final class NavigationBarPatch {
     /**
      * Injection point.
      */
-    public static void setSettingsController(@NonNull SettingsController settingsController) {
+    public static void setSettingsController(SettingsController settingsController) {
         if (SHOW_TOOLBAR_SETTINGS_BUTTON || SHOW_SETTINGS_BUTTON) {
             settingsControllerRef = new WeakReference<>(settingsController);
         }
@@ -2455,9 +2470,12 @@ public final class NavigationBarPatch {
                     boolean isNotification = Utils.equalsAny(iconName, NOTIFICATION_BUTTON_ENUMS);
                     boolean isSearch = NavigationBar.NavigationButton.SEARCH.ytEnumNames.contains(iconName);
 
+                    // The wide search bar opens the search with a click on this button, which is hidden
+                    // by its view. Without the button the search is opened with an intent, and then
+                    // the back arrow of the search does nothing.
                     if ((HIDE_TOOLBAR_CREATE_BUTTON && isCreate) ||
                             (HIDE_TOOLBAR_NOTIFICATION_BUTTON && isNotification) ||
-                            (HIDE_TOOLBAR_SEARCH_BUTTON && isSearch)) {
+                            (HIDE_TOOLBAR_SEARCH_BUTTON && isSearch && !WIDE_SEARCHBAR_ENABLED)) {
                         rawButtonList.remove(i);
                     }
                 }

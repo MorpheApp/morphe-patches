@@ -61,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">بنەڕەت</string>
   <string name="morphe_download_mode_entry_in_app">دابەزاندن لە ناو ئەپەکەدا</string>
   <string name="morphe_download_mode_entry_external">دابەزاندەری دەرەکی</string>
+  <string name="morphe_download_mode_entry_export">هەناردەکردن بۆ بەڵگەنامەکان</string>
+  <string name="morphe_export_video_download_quality">کوالێتی</string>
+  <string name="morphe_export_video_download_format">فۆرمات</string>
+  <string name="morphe_export_video_download_audio_language">زمانی دەنگ</string>
+  <string name="morphe_export_video_download_audio_only">تەنها دەنگ</string>
+  <string name="morphe_export_video_download_button">دابەزاندن</string>
   <string name="morphe_external_downloader_name_title">ناوی پاکێجی داگرتنەر</string>
   <string name="morphe_external_downloader_name_summary">ناوی پاکێجی ئەپڵیکەیشنی دابەزاندنی دەرەکی کە دامەزراوە</string>
   <string name="morphe_external_downloader_other_item_hint">ناوی پاکێج بنووسە</string>
@@ -180,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' پێویستی بە چوونەژوورەوەیەکی سەربەخۆ هەیە. لێرە کلیک بکە بۆ بەردەوامبوون</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">ئێستا چووەتە ژوورەوە بۆ \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">بۆ بەکارهێنانی ئەم تایبەتمەندییە، \'کڕیاری بنەڕەت\' بگۆڕە بۆ \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">بۆ بەکارهێنانی ئەم تایبەتمەندیە، \'کڕیاری بنەڕەت\' بگۆڕە بۆ \'Android VR\'</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"لایەنێک لە MicroG-RE کۆنترۆڵ دەکرێت
+
+بۆ بەکارهێنانی ڕێگەی چوونەژوورەوە کۆنەکە، 'چوونەژوورەوە بۆ ئەپەکانی گوگڵ' لادەبەرە"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">چوونەژوورەوە بۆ \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"چوونەژوورەوە بۆ 'Android VR' دەتوانێت کێشەکانی لێدان بۆ هەندێک بەکارهێنەر چارەسەر بکات
 
@@ -284,9 +294,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"ڤیدیۆکان بێ ئێفێکت پیشان دەدرێن تا ئەو کاتەی کۆدەکە چاک دەکرێت. ئەم هەڵەیە بدە بەو AIیەی کە کۆدەکەی نووسیوە:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"کۆدەکە لە ناو فەنکشنێک یان کۆمێنتێکدا کۆتایی دێت، بۆیە پێدەچێت لە کاتی کۆپیکردن یان لێداندا بڕابێت. دەقە لێدراوەکان دەکرێت لە %d کاراکتەر بڕابرێن.
+  <string name="morphe_video_effects_custom_cut_off_message">"کۆدەکە لە ناو فەنکشنێک یان کۆمێنتێکدا کۆتایی دێت، بۆیە ئەگەریt هەیە لە کاتی کۆپی یان پەستکردندا بڕابێتەوە. دەقە پەستکراوەکان دەکرێت لە %s کارەکتەر بڕابرێنەوە.
 
-داوا لە AI بکە کۆدێکی کورتترت بدات، یان کۆدەکە بە بەش بەش لێبدە."</string>
+داوای کۆدێکی کورتتر لە AI بکە، یان کۆدەکە بە بەش بەش پەست بکە."</string>
   <string name="morphe_video_effects_custom_copy_error">هەڵەی کۆپیکردن</string>
   <string name="morphe_video_effects_custom_save_anyway">بە هەر حاڵ پاشکەوت بکە</string>
   <string name="morphe_video_effects_custom_delete_title">سڕینەوەی کاریگەرییەکە؟</string>
@@ -464,8 +474,6 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_navigation_screen_title">ناڤیگەیشن</string>
   <string name="morphe_privacy_screen_title">پاراستنی نهێنی و لینکەکان</string>
   <string name="morphe_morphe_settings_screen_title">ڕێکخستنەکان و پشتەنگ</string>
-  <string name="morphe_settings_search_bar_title">نیشاندانی شریتی گەڕان لە ڕێکخستنەکاندا</string>
-  <string name="morphe_settings_search_bar_summary">لاپەڕەی ڕێکخستنەکان شریتێکی گەڕانی نیشان دەدات لەگەڵ دوگمەی زمان و دەربارەی، لە جیاتی ناوی ڕێکخستنەکان و دوگمەی گەڕان</string>
   <string name="morphe_video_quality_category_title">کوالێتی</string>
   <string name="morphe_video_audio_category_title">دەنگ</string>
   <string name="morphe_video_picture_category_title">وێنە</string>
@@ -548,4 +556,25 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_videos">ڤیدیۆکان</string>
   <string name="morphe_vote_downvote">دەنگی خراپ</string>
   <string name="morphe_vote_upvote">دەنگی باش</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">چالاککردنی Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_account_title">هەژماری Discord</string>
+  <string name="morphe_discord_rpc_account_login_failed">نەتوانرا بچینە ناو Discord: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">نەتوانرا بچینە ناو Discord، هیچ وێبگەڕاوێک دامەزراونە</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">پێویست نییە، ئەپڵیکەیشنی Discord لەم ئامێرەدا چالاکییەکانت نیشان دەدات. بۆ چوونە ژوورەوە کلیک بکە</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">چووەتە ژوورەوە وەک %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">چوونەدەرەوەی هەژمار. کلیک بکە بۆ چوونەژوورەوە</string>
+  <string name="morphe_discord_rpc_account_log_out">چوونەدەرەوە</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">چوونەدەرەوە</string>
+  <string name="morphe_discord_rpc_activity_name_title">ناوی چالاکی</string>
+  <string name="morphe_discord_rpc_button_label_title">ناونیشانی دوگمەکە</string>
+  <string name="morphe_discord_rpc_details_template_title">هێڵی یەکەم</string>
+  <string name="morphe_discord_rpc_display_category_title">پیشاندان</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">بیشاردە کاتێک ڕاوەستاوە</string>
+  <string name="morphe_discord_rpc_show_buttons_title">نیشاندانی دوگمەکە</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">کاتەکانی نیشان بدە</string>
+  <string name="morphe_discord_rpc_state_template_title">هێڵی دووەم</string>
+  <string name="morphe_discord_rpc_templates_category_title">دەق</string>
 </resources>

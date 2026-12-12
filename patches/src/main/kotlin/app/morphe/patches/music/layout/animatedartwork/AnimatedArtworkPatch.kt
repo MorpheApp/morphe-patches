@@ -3,6 +3,7 @@
  * https://github.com/MorpheApp/morphe-patches/pull/5082
  * https://github.com/MorpheApp/morphe-patches/pull/5858
  * https://github.com/MorpheApp/morphe-patches/pull/6001
+ * https://github.com/MorpheApp/morphe-patches/pull/6024
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -13,12 +14,12 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
-import app.morphe.patches.music.misc.mediasession.addSetMetadataHook
-import app.morphe.patches.music.misc.mediasession.addSetPlaybackStateHook
-import app.morphe.patches.music.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
+import app.morphe.patches.shared.misc.mediasession.addSetMetadataHook
+import app.morphe.patches.shared.misc.mediasession.addSetPlaybackStateHook
+import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.settings.preference.ListPreference
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
@@ -34,7 +35,8 @@ private const val EXTENSION_CLASS =
 val animatedArtworkPatch = patch(
     name = "Animated artwork",
     description = "Adds options to show the animated artwork of Spotify (Canvas), " +
-            "Apple Music and Yandex Music (video shots) in the player."
+            "Apple Music and Yandex Music (video shots) in the player, " +
+            "and to show the player action buttons with a glass style."
 ) {
     dependsOn(
         sharedExtensionPatch,
@@ -66,6 +68,9 @@ val animatedArtworkPatch = patch(
                         selectable = true
                     ),
                     ListPreference("morphe_music_animated_artwork_priority"),
+                    SwitchPreference("morphe_music_glass_action_buttons", summary = true),
+                    SwitchPreference("morphe_music_fullscreen_animated_player", summary = true),
+                    SwitchPreference("morphe_music_fullscreen_hide_status_bar", summary = true),
                     screenInfoPreferenceCategory(
                         key = "morphe_music_animated_artwork_about_category",
                         preferences = setOf(
@@ -87,7 +92,7 @@ val animatedArtworkPatch = patch(
 
                 addInstruction(
                     index + 1,
-                    "invoke-static/range { v$register .. v$register }, " +
+                    "invoke-static { v$register }, " +
                             "$EXTENSION_CLASS->setPlayerThumbnail(Landroid/widget/ImageView;)V"
                 )
             }

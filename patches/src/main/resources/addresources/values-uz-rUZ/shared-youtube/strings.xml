@@ -61,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">Standart</string>
   <string name="morphe_download_mode_entry_in_app">Ilova ichida yuklab olish</string>
   <string name="morphe_download_mode_entry_external">Tashqi yuklovchi</string>
+  <string name="morphe_download_mode_entry_export">Hujjatlarga eksport qilish</string>
+  <string name="morphe_export_video_download_quality">Sifat</string>
+  <string name="morphe_export_video_download_format">Format</string>
+  <string name="morphe_export_video_download_audio_language">Audio tili</string>
+  <string name="morphe_export_video_download_audio_only">Faqat audio</string>
+  <string name="morphe_export_video_download_button">Yuklab olish</string>
   <string name="morphe_external_downloader_name_title">Yuklab olish paketi nomi</string>
   <string name="morphe_external_downloader_name_summary">O\'rnatilgan tashqi yuklab olish ilovangizning paket nomi</string>
   <string name="morphe_external_downloader_other_item_hint">Paket nomini kiriting</string>
@@ -180,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' alohida tizimga kirishni talab qiladi. Davom etish uchun bu yerni bosing</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Hozirda \'Android VR\' tizimiga kirilgan</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">Ushbu funksiyadan foydalanish uchun \'Standart mijoz\'ni \'Android VR\'ga o\'zgartiring</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Ushbu funksiyadan foydalanish uchun \'Standart mijoz\'ni \'Android VR\'ga o\'zgartiring</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG-RE tomonidan boshqariladi
+
+Eski tizimga kirish oqimidan foydalanish uchun 'Google ilovalariga kirish' funksiyasini o'chiring"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">\'Android VR\' tizimiga kiring</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"'Android VR'ga kirish ba'zi foydalanuvchilar uchun ijro muammolarini bartaraf etishi mumkin
 
@@ -284,9 +294,10 @@ Tizimga kirish uchun quyida davom etish tugmasini bosing"</string>
   <string name="morphe_video_effects_custom_error_message">"Kod tuzatilguncha videolar effektsiz ko'rsatiladi. Ushbu xatolikni kodni yozgan AIga taqdim eting:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Kod funksiya yoki izoh ichida tugagan, shuning uchun u nusxalangan yoki joylashtirilgan vaqtda qirqilib ketgan bo'lishi mumkin. Joylashtirilgan matn %d belgidan keyin qirqilishi mumkin.
+  <string name="morphe_video_effects_custom_cut_off_message">"Kod funksiya yoki izoh ichida tugagan, shuning uchun u nushalanganda yoki joylashtirilganda qirqilib ketgan bo\"lishi mumkin. Joylashtirilgan matn %s belgidan keyin qirqilishi mumkin.
 
-AI dan qisqaroq kod so'rang yoki kodni qismlarga bo'lib joylashtiring."</string>
+AI
+dan qisqaroq kod so\"rang yoki kodni qismlarga bo\"lib joylashtiring."</string>
   <string name="morphe_video_effects_custom_copy_error">Nusxalashda xatolik</string>
   <string name="morphe_video_effects_custom_save_anyway">Baribir saqlash</string>
   <string name="morphe_video_effects_custom_delete_title">Effektni o\'chirish?</string>
@@ -464,8 +475,6 @@ Siz tomosha qilayotgan videoning ID-si Return YouTube Dislike API-ga yuboriladi,
   <string name="morphe_navigation_screen_title">Navigatsiya</string>
   <string name="morphe_privacy_screen_title">Maxfiylik &amp; havolalar</string>
   <string name="morphe_morphe_settings_screen_title">Sozlamalar &amp; zaxira nusxalash</string>
-  <string name="morphe_settings_search_bar_title">Sozlamalarda qidiruv satrini ko\'rsatish</string>
-  <string name="morphe_settings_search_bar_summary">Sozlamalar ekranda sozlamalar nomi va qidiruv tugmasi o\'rniga Til va Haqqida tugmalari bo\'lgan qidiruv satri ko\'rsatiladi</string>
   <string name="morphe_video_quality_category_title">Sifat</string>
   <string name="morphe_video_audio_category_title">Audio</string>
   <string name="morphe_video_picture_category_title">Tasvir</string>
@@ -548,4 +557,25 @@ Siz tomosha qilayotgan videoning ID-si Return YouTube Dislike API-ga yuboriladi,
   <string name="morphe_videos">Videolar</string>
   <string name="morphe_vote_downvote">Ovozni pasaytirish</string>
   <string name="morphe_vote_upvote">Ovozni ko\'tarish</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Discord Rich Presence-ni yoqish</string>
+  <string name="morphe_discord_rpc_account_title">Discord hisobi</string>
+  <string name="morphe_discord_rpc_account_login_failed">Discord-ga kirishning imkoni bo\"lmadi: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Discord-ga kirishning imkoni bo\"lmadi, veb-brauzer o\"rnatilmagan</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">Kerak emas, ushbu qurilmadagi Discord ilovasi faoliyatingizni ko\"rsatadi. Baribir kirish uchun bosing</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">%s sifatida kirdingiz</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">Tizimga kirmagansiz. Kirish uchun bosing</string>
+  <string name="morphe_discord_rpc_account_log_out">Profildan chiqish</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">Profildan chiqilgan</string>
+  <string name="morphe_discord_rpc_activity_name_title">Faoliyat nomi</string>
+  <string name="morphe_discord_rpc_button_label_title">Tugma yozuvi</string>
+  <string name="morphe_discord_rpc_details_template_title">Birinchi qator</string>
+  <string name="morphe_discord_rpc_display_category_title">Ko\'rinish</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">Tanaffus paytida yashirish</string>
+  <string name="morphe_discord_rpc_show_buttons_title">Tugmani ko\'rsatish</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">Vaqt belgilarini ko\'rsatish</string>
+  <string name="morphe_discord_rpc_state_template_title">Ikkinchi qator</string>
+  <string name="morphe_discord_rpc_templates_category_title">Matn</string>
 </resources>

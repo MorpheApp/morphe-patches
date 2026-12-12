@@ -90,7 +90,7 @@ val musicSponsorBlockPatch = patch(
 
             it.method.addInstructionsAtControlFlowLabel(
                 saveCall.index,
-                "invoke-static/range { v$videoIdRegister .. v$videoIdRegister }, " +
+                "invoke-static { v$videoIdRegister }, " +
                         "$EXTENSION_SEGMENT_PLAYBACK_CONTROLLER_CLASS->offlineVideoAdded(Ljava/lang/String;)V"
             )
         }

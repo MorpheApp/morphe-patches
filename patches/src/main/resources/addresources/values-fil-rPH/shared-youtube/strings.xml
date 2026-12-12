@@ -61,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">Awtomatiko</string>
   <string name="morphe_download_mode_entry_in_app">Mag-download sa loob ng app</string>
   <string name="morphe_download_mode_entry_external">Panlabas na downloader</string>
+  <string name="morphe_download_mode_entry_export">I-export sa mga dokumento</string>
+  <string name="morphe_export_video_download_quality">Kalidad</string>
+  <string name="morphe_export_video_download_format">Format</string>
+  <string name="morphe_export_video_download_audio_language">Wika ng audio</string>
+  <string name="morphe_export_video_download_audio_only">Audio lamang</string>
+  <string name="morphe_export_video_download_button">I-download</string>
   <string name="morphe_external_downloader_name_title">Pangalan ng pakete ng tagapag-download</string>
   <string name="morphe_external_downloader_name_summary">Pangalan ng pakete ng iyong naka-install na panlabas na app ng tagapag-download</string>
   <string name="morphe_external_downloader_other_item_hint">Ipasok ang pangalan ng pakete</string>
@@ -180,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">Nangangailangan ang \'Android VR\' ng hiwalay na pag-sign in. I-tap dito para magpatuloy</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Kasalukuyang naka-sign in sa \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">Upang gamitin ang tampok na ito, baguhin ang \'Default na kliyente\' sa \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Upang gamitin ang tampok na ito, baguhin ang \'Default na kliyente\' sa \'Android VR\'</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Kontrolado ng MicroG-RE
+
+Upang gamitin ang legacy sign-in flow, i-disable ang 'Mag-sign in sa mga app ng Google'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Mag-sign in sa \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Maaaring ayusin ng pag-sign in sa 'Android VR' ang mga isyu sa pag-playback para sa ilang user
 
@@ -284,9 +294,9 @@ Para mag-sign in, pindutin ang continue sa ibaba"</string>
   <string name="morphe_video_effects_custom_error_message">"Ipinapakita ang mga video nang walang effect hanggang sa maayos ang code. Ibigay ang error na ito sa AI na sumulat ng code:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Ang code ay nagtatapos sa loob ng isang function o comment, kaya malamang na naputol ito habang kinokopya o ipinapaste. Ang ipinasteng text ay maaaring maputol sa %d na mga character.
+  <string name="morphe_video_effects_custom_cut_off_message">"Ang code ay nagtatapos sa loob ng isang function o comment, kaya malamang na naputol ito habang kinokopya o i-pinapaste. Ang i-pinasteng text ay maaaring maputol sa %s na mga character.
 
-Humingi sa AI ng mas maikling code, o i-paste ang code nang pira-piraso."</string>
+Hilingin sa AI ang mas maikling code, o i-paste ang code nang patingi-tingi."</string>
   <string name="morphe_video_effects_custom_copy_error">Kopyahin ang error</string>
   <string name="morphe_video_effects_custom_save_anyway">I-save pa rin</string>
   <string name="morphe_video_effects_custom_delete_title">Burahin ang effect?</string>
@@ -464,8 +474,6 @@ Ang ID ng video na iyong pinapanood ay ipinapadala sa Return YouTube Dislike API
   <string name="morphe_navigation_screen_title">Nabigasyon</string>
   <string name="morphe_privacy_screen_title">Privacy &amp; mga link</string>
   <string name="morphe_morphe_settings_screen_title">Mga setting &amp; backup</string>
-  <string name="morphe_settings_search_bar_title">Ipakita ang search bar sa settings</string>
-  <string name="morphe_settings_search_bar_summary">Ang screen ng settings ay nagpapakita ng search bar na may mga button na Wika at Tungkol, sa halip na ang pangalan ng settings at isang search button</string>
   <string name="morphe_video_quality_category_title">Kalidad</string>
   <string name="morphe_video_audio_category_title">Audio</string>
   <string name="morphe_video_picture_category_title">Larawan</string>
@@ -548,4 +556,25 @@ Ang ID ng video na iyong pinapanood ay ipinapadala sa Return YouTube Dislike API
   <string name="morphe_videos">Mga Video</string>
   <string name="morphe_vote_downvote">Ibaba ang boto</string>
   <string name="morphe_vote_upvote">Itaas ang boto</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">I-enable ang Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_account_title">Account ng Discord</string>
+  <string name="morphe_discord_rpc_account_login_failed">Hindi makapag-log in sa Discord: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Hindi makapag-log in sa Discord, walang naka-install na web browser</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">Hindi kailangan, ipinapakita ng Discord app sa device na ito ang iyong aktibidad. I-tap para mag-log in pa rin</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">Naka-log in bilang %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">Hindi naka-log in. I-tap para mag-log in</string>
+  <string name="morphe_discord_rpc_account_log_out">Mag-log out</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">Naka-log out</string>
+  <string name="morphe_discord_rpc_activity_name_title">Pangalan ng aktibidad</string>
+  <string name="morphe_discord_rpc_button_label_title">Label ng button</string>
+  <string name="morphe_discord_rpc_details_template_title">Unang linya</string>
+  <string name="morphe_discord_rpc_display_category_title">Ipakita</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">Itago kapag naka-pause</string>
+  <string name="morphe_discord_rpc_show_buttons_title">Ipakita ang button</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">Ipakita ang mga timestamp</string>
+  <string name="morphe_discord_rpc_state_template_title">Ikalawang linya</string>
+  <string name="morphe_discord_rpc_templates_category_title">Teksto</string>
 </resources>

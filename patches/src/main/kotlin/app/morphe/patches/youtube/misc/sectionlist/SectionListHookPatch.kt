@@ -56,7 +56,7 @@ val sectionListHookPatch = patch(description = "Hooks the controllers of the sec
         SectionListControllerConstructorFingerprint.let {
             it.method.addInstruction(
                 it.instructionMatches.last().index,
-                "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->onCreated($ACCESS_INTERFACE)V"
+                "invoke-static { p0 }, $EXTENSION_CLASS->onCreated($ACCESS_INTERFACE)V"
             )
         }
     }

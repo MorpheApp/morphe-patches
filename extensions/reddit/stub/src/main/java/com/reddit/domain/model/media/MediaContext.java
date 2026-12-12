@@ -5,7 +5,7 @@ import com.reddit.listing.common.ListingType;
 import java.util.List;
 
 @SuppressWarnings("unused")
-public final class MediaContext {
+public class MediaContext {
     public List<String> getSeedSubredditIds() {
         throw new UnsupportedOperationException("Stub");
     }

@@ -39,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Ошибка импорта: %s</string>
   <string name="morphe_settings_navigate_up">Назад</string>
   <string name="morphe_settings_search_hint">Поиск настроек</string>
+  <string name="morphe_settings_search_bar_hint">Поиск %s</string>
   <string name="morphe_settings_search_idle_description">Поиск в настройках Morphe</string>
   <string name="morphe_settings_screen_info_title">Информация</string>
   <string name="morphe_settings_search_no_results_title">По запросу \"%s\" ничего не найдено</string>
@@ -58,6 +59,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_empty_history_title">История поиска пуста</string>
   <string name="morphe_settings_search_empty_history_summary">Для сохранения истории поиска введите поисковый запрос и нажмите Enter</string>
   <string name="morphe_settings_search_history_title">Показать историю поиска настроек</string>
+  <string name="morphe_settings_search_bar_title">Показывать строку поиска в настройках</string>
+  <string name="morphe_settings_search_bar_summary">На экране настроек отображается строка поиска с кнопками \"Язык\" и \"О приложении\" вместо названия настроек и кнопки поиска</string>
   <string name="morphe_settings_name_title">Настройки Morphe</string>
   <string name="morphe_settings_name_default_item">По умолчанию</string>
   <string name="morphe_settings_name_entry_2">Прочее</string>
@@ -116,6 +119,11 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_contributors_period_menu">Период времени</string>
   <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
   <string name="morphe_settings_about_contributors_count">%s пользователей</string>
+  <!-- Card that opens when a contributor is tapped, with what they committed in the period picked -->
+  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
+  <string name="morphe_settings_about_contributor_commits_one">+%s коммит</string>
+  <string name="morphe_settings_about_contributor_commits">+%s коммитов</string>
+  <string name="morphe_settings_about_contributor_profile">Профиль GitHub</string>
   <!-- People who donate to Morphe -->
   <string name="morphe_settings_about_supporters">Спонсоры</string>
   <string name="morphe_settings_about_supporters_summary">Спонсоры на Open Collective</string>
@@ -206,6 +214,7 @@ Second \"item\" text"</string>
 Поведение исчезло ранее в поиске, поэтому, возможно, задействовано более одного флага или один из ответов был неверным"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">Настройте параметры MicroG</string>
   <string name="microg_settings_ai_hint">Управление входом в аккаунт Google, GmsCore и настройками фоновых push-уведомлений</string>
   <string name="microg_settings_summary">Откройте настройки MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -240,6 +249,9 @@ Second \"item\" text"</string>
 • Приложение может случайно закрываться
 • Уведомления могут не работать
 • Фоновое воспроизведение может не работать"</string>
+  <string name="morphe_gms_core_remote_auth_title">Вход в приложения Google</string>
+  <string name="morphe_gms_core_remote_auth_summary">Позволяет входить в другие приложения Google через MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Требуется обновление до последней версии MicroG-RE</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Открыть системное окно общего доступа</string>
   <string name="morphe_open_system_share_sheet_summary">Открывает системное меню \"Поделиться\" вместо встроенного при отправке контента</string>
@@ -308,17 +320,21 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_summary_local">ИИ-поиск на вашем телефоне находит настройки по смыслу вашего запроса</string>
   <string name="morphe_settings_assistant_suggestions">Рекомендации ИИ</string>
   <string name="morphe_settings_assistant_best_matches">Лучшие совпадения</string>
-  <string name="morphe_settings_ai_search_title">ИИ-поиск</string>
+  <string name="morphe_settings_ai_search_type_title">AI-поиск</string>
+  <string name="morphe_settings_ai_search_type_entry_none">Поиск без ИИ</string>
+  <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
+  <string name="morphe_settings_ai_search_gemini_nano_unavailable">Это устройство не поддерживает Gemini Nano</string>
   <string name="morphe_settings_ai_search_summary_gemini_nano">Ищите настройки, описывая то, что вам нужно. Использует Gemini Nano на устройстве</string>
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Ищите настройки, описывая то, что вам нужно. Использует Gemma AI на устройстве</string>
   <string name="morphe_settings_ai_search_summary_unavailable">Поиск с ИИ доступен на новых моделях телефонов</string>
   <string name="morphe_settings_ai_search_delete_title">Удалить загруженные данные поиска с ИИ?</string>
-  <string name="morphe_settings_ai_search_delete_message">Это освободит %s. Если вы снова включите поиск с ИИ, он будет загружен через Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_message">Освобождает %s. Если вы снова выберете Gemma Embeddings, она будет повторно загружена через Wi-Fi.</string>
   <string name="morphe_settings_ai_search_delete_confirm">Удалить</string>
   <string name="morphe_settings_ai_search_delete_keep">Оставить</string>
-  <string name="morphe_settings_assistant_downloading">Подготовка Gemini… %d%%</string>
+  <string name="morphe_settings_assistant_downloading">Подготовка Gemini… %s%%</string>
   <string name="morphe_settings_assistant_downloading_starting">Подготовка Gemini…</string>
-  <string name="morphe_settings_assistant_looking">Поиск в %1$s…</string>
+  <string name="morphe_settings_assistant_looking">Поиск в %s…</string>
   <string name="morphe_settings_assistant_unavailable">Для умных ответов нужен телефон с Gemini Nano. Вместо этого используется обычный поиск</string>
   <string name="morphe_settings_assistant_unavailable_download">В этом телефоне нет Gemini Nano. Загрузите поиск с ИИ, чтобы находить настройки по смыслу, или продолжайте использовать поиск по словам</string>
   <string name="morphe_settings_assistant_model_failed">ИИ-поиск не удалось запустить на этом телефоне. Вместо этого используется поиск по словам</string>
@@ -327,17 +343,17 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_download_message">ИИ-поиск находит настройки по смыслу, а не только по словам, которые вы вводите. Он один раз загружает %s и работает на вашем телефоне, поэтому вводимый текст никогда не покидает устройство.</string>
   <string name="morphe_settings_assistant_model_download_confirm">Загрузить</string>
   <string name="morphe_settings_assistant_model_cancel">Отменить загрузку</string>
-  <string name="morphe_settings_assistant_model_downloading">Загрузка AI-поиска… %d%%</string>
+  <string name="morphe_settings_assistant_model_downloading">Загрузка ИИ-поиска… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Проверка загрузки…</string>
   <string name="morphe_settings_assistant_model_loading">Запуск AI-поиска…</string>
-  <string name="morphe_settings_assistant_model_indexing">Подготовка AI-поиска… %d%%</string>
+  <string name="morphe_settings_assistant_model_indexing">Подготовка ИИ-поиска… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Ошибка загрузки. Проверьте подключение и попробуйте снова.</string>
   <string name="morphe_settings_assistant_model_no_space">Недостаточно места. Для загрузки требуется %s свободного места.</string>
   <string name="morphe_settings_assistant_no_match">Morphe пока не умеет этого делать</string>
   <string name="morphe_settings_assistant_reason_match">Соответствует «%s»</string>
-  <string name="morphe_settings_assistant_linked_reason">Упомянуто %1$s выше</string>
+  <string name="morphe_settings_assistant_linked_reason">Упомянуто %s выше</string>
   <string name="morphe_settings_assistant_more">Другие настройки, которые могут помочь</string>
-  <string name="morphe_settings_assistant_builtin_header">В собственных настройках %1$s</string>
-  <string name="morphe_settings_assistant_builtin_help">Нажмите, чтобы открыть настройки %1$s, затем перейдите по указанному пути.</string>
+  <string name="morphe_settings_assistant_builtin_header">В собственных настройках %s</string>
+  <string name="morphe_settings_assistant_builtin_help">Нажмите, чтобы открыть настройки %s, затем перейдите по указанному пути.</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, открой настройки %2$s</string>
 </resources>

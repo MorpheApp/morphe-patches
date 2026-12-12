@@ -21,10 +21,10 @@ import android.graphics.Shader;
 import android.graphics.SweepGradient;
 import android.graphics.drawable.Drawable;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.music.patches.lyrics.derive.CoverStyleConfig;
-import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.ui.Dim;
 
 final class CoverStyleDrawable extends Drawable {
@@ -80,7 +80,7 @@ final class CoverStyleDrawable extends Drawable {
     }
 
     @Override
-    public void draw(Canvas canvas) {
+    public void draw(@NonNull Canvas canvas) {
         Rect bounds = getBounds();
         float size = Math.min(bounds.width(), bounds.height());
         if (size <= 0f) {
@@ -621,7 +621,6 @@ final class CoverStyleDrawable extends Drawable {
     }
 
     private void drawRecordBox(Canvas canvas, float left, float top, float size) {
-        float cx = left + size / 2f;
         float cy = top + size / 2f;
         float radius = Dim.dp(Math.max(4, config.cornerRadiusDp()));
         int box = CoverStyleConfig.color(config.shellColor(), 0xFF3A3A40);
@@ -652,21 +651,20 @@ final class CoverStyleDrawable extends Drawable {
                 cover.right + Dim.dp(1), cover.bottom + Dim.dp(1)), coverR, coverR, paint);
 
         float discCx = left + size * 0.78f;
-        float discCy = cy;
         float discR = size * 0.24f;
         paint.setStyle(Paint.Style.FILL);
         paint.setColor(darken(disc, 0.15f));
-        canvas.drawCircle(discCx, discCy, discR, paint);
+        canvas.drawCircle(discCx, cy, discR, paint);
         paint.setColor(withAlpha(0x000000, 0x44));
-        canvas.drawCircle(discCx + Dim.dp(2), discCy + Dim.dp(2), discR, paint);
+        canvas.drawCircle(discCx + Dim.dp(2), cy + Dim.dp(2), discR, paint);
         if (hasArtwork()) {
-            drawArtwork(canvas, new RectF(discCx - discR * 0.55f, discCy - discR * 0.55f,
-                    discCx + discR * 0.55f, discCy + discR * 0.55f), true);
+            drawArtwork(canvas, new RectF(discCx - discR * 0.55f, cy - discR * 0.55f,
+                    discCx + discR * 0.55f, cy + discR * 0.55f), true);
         }
         paint.setStyle(Paint.Style.STROKE);
         paint.setStrokeWidth(Dim.dp(1));
         paint.setColor(withAlpha(accent, 0x88));
-        canvas.drawCircle(discCx, discCy, discR, paint);
+        canvas.drawCircle(discCx, cy, discR, paint);
 
         RectF lid = new RectF(left + size * 0.06f, top + size * 0.05f,
                 left + size * 0.94f, top + size * 0.18f);
@@ -926,6 +924,7 @@ final class CoverStyleDrawable extends Drawable {
         invalidateSelf();
     }
 
+    @Deprecated
     @Override
     public int getOpacity() {
         return PixelFormat.TRANSLUCENT;

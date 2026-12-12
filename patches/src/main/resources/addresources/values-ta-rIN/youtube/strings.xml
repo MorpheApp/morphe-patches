@@ -81,6 +81,23 @@ Second \"item\" text"</string>
   <string name="morphe_copy_select_text_dialog_title">உரையைத் தேர்ந்தெடுக்கவும்</string>
   <string name="morphe_copy_select_text_success">உரை கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டது</string>
   <!-- interaction.copyvideolink.copyVideoLinkButtonPatch -->
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">உங்கள் Discord பயனர் சுயவிவர நிலைக்கு நீங்கள் பார்த்துக் கொண்டிருக்கும் வீடியோவைக் காட்டுகிறது</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence உங்கள் Discord சுயவிவரத்தில் இயக்கப்படும் வீடியோவைக் காட்டுகிறது
+
+இந்த சாதனத்தில் Discord செயலி நிறுவப்பட்டிருந்தால், அது உள்நுழைந்துள்ள கணக்கில் வீடியோவைக் காட்டும். இல்லையெனில், உங்கள் Discord கணக்கைப் பயன்படுத்தி உள்நுழையவும்
+
+வீடியோ தெரியவில்லை என்றால், Discord-ன் Activity Privacy அமைப்புகளில் \"Share your detected activities with others\" என்பதை ஆன் செய்யவும்
+
+பின்னணி இயக்கத்தின் போது இது தொடர்ந்து செயல்பட, YouTube-ன் பேட்டரி பயன்பாட்டை \"Unrestricted\" என அமைக்கவும்"</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">சேனல் பெயர்</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">வீடியோ தலைப்பு</string>
+  <string name="morphe_discord_rpc_button_label_summary">வீடியோவைத் திறக்கும் பொத்தானின் உரை</string>
+  <string name="morphe_discord_rpc_details_template_summary">இடholders: {video.name}, {channel.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">இயக்கம் நிறுத்தப்பட்டிருக்கும் போது உங்கள் சுயவிவரத்திலிருந்து வீடியோவை நீக்கவும்</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">YouTube-இல் வீடியோவைத் திறக்கும் பொத்தானைக் காட்டு</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">வீடியோவின் கடந்த மற்றும் மீதமுள்ள நேரத்தைக் காட்டு</string>
+  <string name="morphe_discord_rpc_state_template_summary">இடholders: {video.name}, {channel.name}</string>
   <!-- interaction.doubletap.disableDoubleTapActionsPatch -->
   <!-- interaction.doubletap.doubleTapLengthPatch -->
   <!-- interaction.downloads.downloadsPatch -->
@@ -91,6 +108,13 @@ Second \"item\" text"</string>
   <string name="morphe_download_audio_language_entry_default">இயல்புநிலை ஆடியோ டிராக்</string>
   <string name="morphe_download_quality_about_title">1080p கிடைக்கவில்லை</string>
   <string name="morphe_download_quality_about_summary">ஆப்-உள் பதிவிறக்கங்கள் 1080p-ஐ வழங்கவில்லை என்றால், மேம்பட்ட அமைப்புகளில் \' Spoof device dimensions\' என்பதை ஆன் செய்யவும்</string>
+  <string name="morphe_export_video_download_load_failed">வீடியோ வடிவங்களை ஏற்ற முடியவில்லை</string>
+  <string name="morphe_export_video_download_in_progress">வீடியோ ஏற்கனவே பதிவிறக்கம் செய்யப்படுகிறது</string>
+  <string name="morphe_export_video_download_started">வீடியோ பதிவிறக்கம் செய்யப்படுகிறது</string>
+  <string name="morphe_export_video_download_playlist_unsupported">ப்ளேலிஸ்ட்களை ஆவணங்களுக்கு ஏற்றுமதி செய்ய முடியாது. அதற்குப் பதிலாக ஒவ்வொரு வீடியோவையும் பதிவிறக்கவும்</string>
+  <string name="morphe_export_video_download_progress">வீடியோ பதிவிறக்கம் செய்யப்படுகிறது: %s%%</string>
+  <string name="morphe_export_video_download_canceled">பதிவிறக்கம் ரத்து செய்யப்பட்டது</string>
+  <string name="morphe_export_video_download_failed">வீடியோவைப் பதிவிறக்கம் செய்ய முடியவில்லை</string>
   <string name="morphe_export_download_failed">வீடியோவை ஏற்றுமதி செய்ய முடியவில்லை</string>
   <string name="morphe_export_download_folder_title">சேமிக்கப்பட்ட வீடியோக்களை ஏற்றுமதி செய்</string>
   <string name="morphe_export_download_folder_summary">"உள்-செயலி பதிவிறக்கங்கள் flyout மெனுவைப் பயன்படுத்தி, செயலியினுள் சேமிக்கப்பட்ட வீடியோக்களை உங்கள் சாதனச் சேமிப்பகத்திற்கு ஏற்றுமதி செய்யவும். ஏற்றுமதி கோப்புறையை மாற்ற இங்கே தட்டவும்
@@ -233,6 +257,37 @@ Second \"item\" text"</string>
   <!-- interaction.playlistpanel.playlistPanelButtonPatch -->
   <string name="morphe_playlist_panel_button_title">பிளேலிஸ்ட்டைக் காட்டு பொத்தான்</string>
   <string name="morphe_playlist_panel_button_summary">பிளேலிஸ்ட் பேனலைத் திறக்கத் தட்டவும். பிளேலிஸ்ட்டை இயக்கும்போது மட்டுமே இது காட்டப்படும்</string>
+  <!-- interaction.playlistcleanup.playlistCleanupPatch -->
+  <string name="morphe_playlist_cleanup_title">பிளேலிஸ்ட் சுத்திகரிப்பைக் காட்டு</string>
+  <string name="morphe_playlist_cleanup_summary">உங்கள் பிளேலிஸ்ட்களின் மெனுக்களில், பிளேலிஸ்ட்டில் உள்ள பல வீடியோக்களை ஒரே நேரத்தில் நீக்கும் ஒரு விருப்பத்தைச் சேர்க்கிறது</string>
+  <string name="morphe_playlist_cleanup_menu_item">பிளேலிஸ்ட்டைச் சுத்திகரி</string>
+  <string name="morphe_playlist_cleanup_open_title">ஒரு பிளேலிஸ்ட்டைச் சுத்திகரித்து நீக்கு</string>
+  <string name="morphe_playlist_cleanup_open_summary">Watch later போன்ற உங்கள் பிளேலிஸ்ட்களில் ஒன்றைத்தேர்வு செய்து, அதிலுள்ள பல வீடியோக்களை ஒரே நேரத்தில் நீக்கவும்</string>
+  <string name="morphe_playlist_cleanup_choose">பிளேலிஸ்ட்டைத் தேர்ந்தெடுக்கவும்</string>
+  <string name="morphe_playlist_cleanup_loading_playlists">உங்கள் பிளேலிஸ்ட்டுகள் ஏற்றப்படுகின்றன…</string>
+  <string name="morphe_playlist_cleanup_load_playlists_failed">உங்கள் பிளேலிஸ்ட்டுகளை ஏற்ற முடியவில்லை</string>
+  <string name="morphe_playlist_cleanup_not_logged_in">உங்கள் பிளேலிஸ்ட்டுகளைச் சுத்தம் செய்ய உள்நுழையவும்</string>
+  <string name="morphe_playlist_cleanup_not_editable">உங்களுடைய சொந்த பிளேலிஸ்ட்டுகளை மட்டுமே சுத்தம் செய்ய முடியும்</string>
+  <string name="morphe_playlist_cleanup_message">%1$s-இல் %2$s வீடியோக்கள் உள்ளன. முதல் மற்றும் கடைசி என்பது பிளேலிஸ்ட் பக்கத்தில் காட்டப்படும் வரிசையைக் குறிக்கும்.</string>
+  <string name="morphe_playlist_cleanup_keep_first">முதல் வீடியோக்களை வைத்துக்கொள்ளுங்கள், மற்றவற்றை நீக்குங்கள்</string>
+  <string name="morphe_playlist_cleanup_keep_number">வைத்துக்கொள்ள வேண்டிய வீடியோக்களின் எண்ணிக்கை:</string>
+  <string name="morphe_playlist_cleanup_keep_last">கடைசி வீடியோக்களை வைத்துக்கொள்ளுங்கள், மற்றவற்றை நீக்குங்கள்</string>
+  <string name="morphe_playlist_cleanup_remove_watched">பார்த்த வீடியோக்களை நீக்கவும்</string>
+  <string name="morphe_playlist_cleanup_remove_watched_number">வீடியோவின் குறைந்தபட்சம் இந்த சதவீதத்தைப் பார்த்தவர்கள்:</string>
+  <string name="morphe_playlist_cleanup_remove_unavailable">தனியார் மற்றும் நீக்கப்பட்ட வீடியோக்களை நீக்கவும்</string>
+  <string name="morphe_playlist_cleanup_remove_shorts">Shorts-களை நீக்கவும்</string>
+  <string name="morphe_playlist_cleanup_remove_all">அனைத்து வீடியோக்களையும் நீக்கவும்</string>
+  <string name="morphe_playlist_cleanup_preview">%2$s வீடியோக்களில் %1$s நீக்கப்படுகிறது</string>
+  <string name="morphe_playlist_cleanup_remove">நீக்கு</string>
+  <string name="morphe_playlist_cleanup_confirm">%3$s-லிருந்து %2$s வீடியோக்களில் %1$s-ஐ நீக்க வேண்டுமா? இதை மீண்டும் செய்ய முடியாது.</string>
+  <string name="morphe_playlist_cleanup_progress">%2$s வீடியோக்களில் %1$s நீக்கப்பட்டது</string>
+  <string name="morphe_playlist_cleanup_stop">நிறுத்து</string>
+  <string name="morphe_playlist_cleanup_done">%s வீடியோக்கள் நீக்கப்பட்டன. மாற்றத்தைப் பார்க்க பிளேலிஸ்ட்டைப் புதுப்பிக்கவும்</string>
+  <string name="morphe_playlist_cleanup_loading">பிளேலிஸ்ட் ஏற்றப்படுகிறது…</string>
+  <string name="morphe_playlist_cleanup_load_failed">முழு பிளேலிஸ்ட்டையும் ஏற்ற முடியவில்லை</string>
+  <string name="morphe_playlist_cleanup_empty">இந்த பிளேலிஸ்ட்டில் வீடியோக்கள் எதுவுமில்லை</string>
+  <string name="morphe_playlist_cleanup_nothing">பொருத்தமான வீடியோக்கள் எதுவுமில்லை</string>
+  <string name="morphe_playlist_cleanup_running">பிளேலிஸ்ட் க்ளீனப் ஏற்கனவே இயங்கிக் கொண்டிருக்கிறது</string>
   <!-- interaction.playlistsearch.playlistSearchPatch -->
   <string name="morphe_playlist_search_title">பிளேலிஸ்ட்டிற்குள் தேடுங்கள்</string>
   <string name="morphe_playlist_search_summary">அந்த பிளேலிஸ்ட்டில் மட்டும் தேடுவதற்கு, பிளேலிஸ்ட் பக்கங்களில் இரண்டாவது தேடல் பொத்தானைச் சேர்க்கிறது</string>
@@ -267,6 +322,12 @@ Second \"item\" text"</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_fit_seekbar">Seekbar-க்கு பொருத்தமாக மாற்றவும்</string>
   <string name="morphe_custom_seekbar_thumb_scale_type_entry_original">அசல் அளவு</string>
   <!-- interaction.seekbar.disablePreciseSeekingGesturePatch -->
+  <!-- interaction.seekbar.feedThumbnailScrubPatch -->
+  <string name="morphe_feed_thumbnail_scrub_title">முன்னோட்டத்தைப் பார்க்க தம்ப்நெயில்களை ஸ்க்ரப் செய்யவும்</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">ஃபீட் வீடியோ தம்ப்நெயிலை சிறிது நேரம் அழுத்திப் பிடித்து, வீடியோவின் முன்னோட்டத்தைப் பார்க்க பக்கவாட்டில் இழுக்கவும் மற்றும் தேர்ந்தெடுக்கப்பட்ட நேரத்தில் அதைத் திறக்கவும். ரத்து செய்ய தம்ப்நெயிலுக்கு வெளியே மேலே அல்லது கீழே ஸ்லைடு செய்யவும்</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">ஸ்க்ரப்பிங் வீடியோவைத் திறக்கும்</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">தம்ப்நைல் ஸ்க்ரப்பை விடுவிக்கும் போது, தேர்ந்தெடுக்கப்பட்ட நேரத்தில் வீடியோவைத் திறக்கவும். முன்னோட்டத்திற்கு மட்டும் வேண்டுமெனில் இதை அணைக்கவும்</string>
+  <string name="morphe_feed_thumbnail_scrub_release_to_cancel">ரத்து செய்ய விடுவிக்கவும்</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_summary">2x வேகத்தில் இயக்குவதற்குப் பதிலாக, ஸ்லைடு செய்து தேடுவதற்கு வீடியோவை அழுத்திப் பிடிக்கவும்</string>
   <!-- interaction.seekbar.enableTapToSeekPatch -->
@@ -277,9 +338,6 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.seekbarThumbnailPreviewPatch -->
   <!-- 'Spoof video streams' should be the same translation used for 'morphe_spoof_video_streams_screen_title'. -->
   <!-- 'Spoof video streams' should be the same translation used for 'morphe_spoof_video_streams_screen_title'. -->
-  <!-- interaction.seekbar.smoothSeekbarPatch -->
-  <string name="morphe_smooth_seekbar_title">மென்மையான சீக் பாரை இயக்கு</string>
-  <string name="morphe_smooth_seekbar_summary">வீடியோ இயங்கும்போது, சீக் பார் முன்னேற்றம் வினாடிக்கு ஒருமுறை குதிப்பதற்குப் பதிலாகத் தொடர்ச்சியாக நகரும்</string>
   <!-- interaction.swipecontrols.swipeControlsPatch -->
   <string name="morphe_swipe_zones_category_title">மண்டலங்கள்</string>
   <string name="morphe_swipe_seek_category_title">தேடுதல்</string>
@@ -322,6 +380,13 @@ Second \"item\" text"</string>
   <!-- 'Thanks' should be translated using the same localized wording YouTube displays for the button. -->
   <!-- layout.buttons.navigation.navigationBarPatch -->
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
+  <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_hide_you_button_title">உங்களை மறைக்கும் பொத்தானை மறைக்கவும்</string>
+  <string name="morphe_hide_you_button_user_dialog_message">"இது 'நீங்கள்' பொத்தானை மறைக்கிறது, இது அமைப்புகளை அணுகப் பயன்படுத்தப்படுகிறது.
+
+அமைப்புகளை அணுக, பின்வருவனவற்றின் மூலம் அமைப்புகள் பொத்தானை இயக்கவும்:
+• வழிசெலுத்தல் $\rightarrow$ வழிசெலுத்தல் பட்டை $\rightarrow$ அமைப்புகள் பொத்தானைக் காட்டு
+• வழிசெலுத்தல் $\rightarrow$ கருவிப்பட்டை $\rightarrow$ அமைப்புகள் பொத்தானைக் காட்டு"</string>
   <string name="morphe_hide_navigation_bar_user_dialog_message">"இது 'நீங்கள்' டேப் உட்பட நேவிகேஷன் பாரை முழுமையாக மறைக்கும்.
 
 Settings-ஐ அணுக, Navigation → Toolbar → Show Settings button வழியாக Settings பட்டனை இயக்கவும்"</string>
@@ -392,8 +457,8 @@ Settings-ஐ அணுக, Navigation → Toolbar → Show Settings button வ�
   <string name="morphe_community_captions_unknown_author">தெரியாத மொழிபெயர்ப்பாளர்</string>
   <string name="morphe_community_captions_verified">சரிபார்க்கப்பட்டது</string>
   <string name="morphe_community_captions_unverified">சரிபார்க்கப்படாதவை</string>
-  <string name="morphe_community_captions_active">NekoCap · %1$s</string>
-  <string name="morphe_community_captions_selected">தேர்ந்தெடுக்கப்பட்டது · %1$s</string>
+  <string name="morphe_community_captions_active">NekoCap · %s</string>
+  <string name="morphe_community_captions_selected">தேர்ந்தெடுக்கப்பட்டது · %s</string>
   <string name="morphe_community_captions_no_video">சமூகக் குறிப்புகளைச் செயல்படுத்தி, வாட்ச் பிளேயரில் ஒரு வீடியோவைத் திறக்கவும்.</string>
   <string name="morphe_community_captions_no_tracks">NekoCap டிராக்குகள் இன்னும் கிடைக்கவில்லை. தேடல் முடியும் வரை காத்திருந்து மீண்டும் முயற்சிக்கவும்.</string>
   <string name="morphe_community_captions_off">NekoCap-ஐ ஆஃப் செய்யவும்</string>
@@ -483,7 +548,6 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_caption_appearance_shared_layout">பகிர்ந்துகொள்ளப்பட்ட தளவமைப்பு</string>
   <string name="morphe_caption_appearance_bottom">கீழ்</string>
   <string name="morphe_caption_appearance_top">மேல்</string>
-  <string name="morphe_caption_appearance_accessibility_override">Android தலைப்பு அமைப்புகளால் மேலெழுதப்பட்டது.</string>
   <string name="morphe_caption_appearance_auto_save">மாற்றங்கள் தானாகவே சேமிக்கப்படும்</string>
   <string name="morphe_caption_appearance_reset_primary">முதன்மை பாணியை மீட்டமைக்கவும்</string>
   <string name="morphe_caption_appearance_reset_secondary">இரண்டாம் நிலை பாணியை மீட்டமைக்கவும்</string>
@@ -512,10 +576,16 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_caption_appearance_edge_group">உரை விளிம்பு</string>
   <string name="morphe_caption_appearance_inherit">வாரிசுரிமை</string>
   <string name="morphe_caption_appearance_default">இயல்புநிலை</string>
+  <string name="morphe_caption_appearance_color_auto">தானியங்கி</string>
   <string name="morphe_caption_appearance_sans_serif">சான்ஸ் செரிஃப்</string>
   <string name="morphe_caption_appearance_serif">செரிஃப்</string>
   <string name="morphe_caption_appearance_monospace">மோனோஸ்பேஸ்</string>
   <string name="morphe_caption_appearance_condensed">சுருக்கப்பட்ட</string>
+  <string name="morphe_caption_appearance_custom_font_remove_hint">எழுத்துருவை நீக்க நீண்ட நேரம் அழுத்தவும்</string>
+  <string name="morphe_caption_appearance_custom_font_remove_title">%s-ஐ நீக்குங்களா?</string>
+  <string name="morphe_caption_appearance_custom_font_remove_message">அனைத்து தலைப்பு விவரப் சுயவிவரங்களில் இருந்தும் இந்த எழுத்துருவை நீக்க வேண்டுமா? இதைப்பயன்படுத்தும் சுயவிவரங்கள் இயல்பான எழுத்துருவைப் பயன்படுத்தும்.</string>
+  <string name="morphe_caption_appearance_custom_font_remove_failed">எழுத்துருவை நீக்க முடியவில்லை.</string>
+  <string name="morphe_caption_appearance_custom_font_invalid">எழுத்துருவை ஏற்ற முடியவில்லை. சரியான TTF அல்லது OTF கோப்பைத் தேர்ந்தெடுக்கவும்.</string>
   <string name="morphe_caption_appearance_hard_shadow">கடின நிழல்</string>
   <string name="morphe_caption_appearance_soft_shadow">மென்மையான நிழல்</string>
   <string name="morphe_caption_appearance_white">வெள்ளை</string>
@@ -548,7 +618,7 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_copy_transcript_timestamps_summary">நகலெடுக்கப்பட்ட டிரான்ஸ்கிரிப்ட்டின் ஒவ்வொரு வரியும் அதன் நேரத்துடன் தொடங்கும்</string>
   <string name="morphe_copy_transcript_chapters_title">அத்தியாயங்களைச் சேர்க்கவும்</string>
   <string name="morphe_copy_transcript_chapters_summary">நகலெடுக்கப்பட்ட டிரான்ஸ்கிரிப்ட்டில், அதன் வரிகளுக்கு முன்னால் ஒவ்வொரு அத்தியாயத்தின் தலைப்பு இருக்கும்</string>
-  <string name="morphe_copy_transcript_chapter_number">அத்தியாயம் %1$d</string>
+  <string name="morphe_copy_transcript_chapter_number">அத்தியாயம் %s</string>
   <string name="morphe_copy_transcript_language_title">மொழி</string>
   <string name="morphe_copy_transcript_auto_generated">%s (தானாக உருவாக்கப்பட்டது)</string>
   <!-- layout.captions.preferredCaptionLanguagePatch -->
@@ -623,9 +693,11 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <!-- "DeArrow" must be kept untranslated. -->
   <string name="morphe_dearrow_titles_ai_hint">கிளிக்பைட் வீடியோ தலைப்புகளை துல்லியமான க்ரவுட்சோர்ஸ் தலைப்புகளால் மாற்றவும்</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
-  <string name="morphe_dearrow_titles_icon_summary">கூட்டுப்பணி மூலம் உருவாக்கப்பட்ட தலைப்பு அல்லது தம்ப்நைல் கொண்ட வீடியோக்களின் தலைப்புகளில் DeArrow ஐகானைக் காட்டுகிறது. அசல் தலைப்பு மற்றும் தம்ப்நைலைக் காண ஐகானைத் தட்டவும்</string>
+  <string name="morphe_dearrow_titles_icon_summary">கூட்டsourced தலைப்பு அல்லது தம்ப்னைல், அல்லது ஸ்டில் கேப்சர் தம்ப்னைல் கொண்ட வீடியோக்களின் தலைப்புகளில் DeArrow ஐகானைக் காட்டுகிறது. அசல் தலைப்பு மற்றும் தம்ப்னைலைக் காண ஐகானைத் தட்டவும்</string>
   <!-- 'You' should be translated using the same localized wording YouTube displays for the tab. -->
   <!-- 'Subscriptions' should be translated using the same localized wording YouTube displays for the tab. -->
+  <string name="morphe_dearrow_unblur_thumbnails_title">மங்கலாக்கப்பட்ட சிறுபடங்களைக் காட்டு</string>
+  <string name="morphe_dearrow_unblur_thumbnails_summary">உணர்திறன் மிக்க உள்ளடக்கமாக YouTube மங்கலாக்கும் சிறுபடங்களையும் இது மாற்றியமைக்கிறது, எனவே அவை மங்கலாகத் தெரியாது</string>
   <string name="morphe_dearrow_vote_title">DeArrow</string>
   <string name="morphe_dearrow_vote_button_title">DeArrow பொத்தானைக் காட்டு</string>
   <string name="morphe_dearrow_vote_button_summary">DeArrow தலைப்புகள் மற்றும் தம்ப்நெயில்களுக்கு வாக்களிக்க அல்லது புதியவற்றை சமர்ப்பிக்க வீடியோ பிளேயரின் மேற்பகுதியில் ஒரு பொத்தானைச் சேர்க்கிறது</string>
@@ -679,6 +751,9 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_disable_home_button_feed_refresh_title">ஹோம் பொத்தான் ஃபீட் புதுப்பிப்பை முடக்கவும்</string>
   <string name="morphe_disable_home_button_feed_refresh_summary">ஹோம் பொத்தானை இருமுறை தட்டும்போது ஹோம் ஃபீட் புதுப்பிக்கப்படுவதைத் தடுக்கிறது. ஃபீட் மேல் பகுதிக்கு மட்டும் ஸ்க்ரோல் செய்யப்படும்</string>
   <!-- layout.feedviews.feedViewCountPatch -->
+  <!-- layout.feedviews.glassThumbnailBadgesPatch -->
+  <string name="morphe_feed_glass_badges_title">கிளாஸ் தம்ப்நெயில் பேட்ஜ்கள்</string>
+  <string name="morphe_feed_glass_badges_summary">ஃபீட் வீடியோக்களின் தம்ப்நெயில்களில் உள்ள கால அளவு, பார்வைகளின் எண்ணிக்கை, விருப்பங்களின் எண்ணிக்கை மற்றும் \'பின்னரே பார்க்கவும்\' பொத்தான் போன்ற பேட்ஜ்கள், உறைந்த கண்ணாடி வடிவில் வரையப்படும். இதற்கு ஆண்ட்ராய்டு 12 அல்லது அதற்குப் பிந்தைய பதிப்பு தேவை</string>
   <!-- layout.flyout.addToQueuePatch -->
   <string name="morphe_native_queue_fetch_on_scroll_title">ஸ்க்ரோல் செய்யும்போது வரிசை பக்கங்களை ஏற்றவும்</string>
   <string name="morphe_native_queue_fetch_on_scroll_summary">வரிசையின் முடிவை நெருங்கி ஸ்க்ரோல் செய்யும்போது கூடுதல் பிளேலிஸ்ட் வீடியோக்களை ஏற்றும்</string>
@@ -699,12 +774,20 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_disable_ambient_mode_ai_hint">டார்க் மோடில் பிளேயரைச் சுற்றியுள்ள வீடியோ வண்ணங்களின் ஒளி</string>
   <string name="morphe_enhanced_ambient_mode_title">மேம்படுத்தப்பட்ட ஆம்பியண்ட் பயன்முறை</string>
   <string name="morphe_enhanced_ambient_mode_summary">ஆம்பியண்ட் பயன்முறைக்கு பதிலாக, வீடியோவுடன் முழு வாட்ச் பக்கத்தையும் மற்றும் கருப்புப் பட்டைகளையும் ஒளிரச் செய்யும்</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_title">பேட்டரி சேமிப்பு</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_1">ஆஃப்</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_2">சமநிலை</string>
+  <string name="morphe_enhanced_ambient_mode_battery_saving_entry_3">அதிகபட்சம்</string>
   <string name="morphe_enhanced_ambient_mode_blur_title">ஒளி மங்கலாக்கம்</string>
   <string name="morphe_enhanced_ambient_mode_blur_summary">வீடியோவிற்கு அருகில் உள்ள ஒளி எவ்வளவு மங்கலாக உள்ளது. 0-வில் இருக்கும்போது அது வீடியோவின் வடிவங்களைத் தக்க வைத்துக் கொள்ளும்</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_title">மங்கலாக்கும் கால அளவு</string>
   <string name="morphe_enhanced_ambient_mode_dim_duration_summary">ஸ்க்ரோலிங் நிறுத்தப்பட்ட பிறகு ஒளி எவ்வளவு நேரம் மங்கலாக இருக்க வேண்டும். 0 என இருந்தால், ஸ்க்ரோலிங் செய்யும்போது மட்டுமே ஒளி மங்கலாக இருக்கும், ஸ்க்ரோலிங் நிறுத்தப்பட்டவுடன் அது மீண்டும் பழைய நிலைக்கு வரும்</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_title">ஸ்க்ரோலிங் செய்யும்போது மங்கலாக்கு</string>
   <string name="morphe_enhanced_ambient_mode_dim_while_scrolling_summary">பக்கம் ஸ்க்ரோலிங் செய்யப்படும்போது அல்லது தொடும்போது ஒளியை மங்கலாக்குகிறது</string>
+  <string name="morphe_enhanced_ambient_mode_placement_title">இங்கு ஒளியைக் காட்டு</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_1">கவனிப்புப் பக்கம் மற்றும் முழுத்திரை</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_2">கவனிப்புப் பக்கம் மட்டும்</string>
+  <string name="morphe_enhanced_ambient_mode_placement_entry_3">முழுத்திரை மட்டும்</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_title">உரையை வாசிக்கக்கூடியதாக வைத்திருங்கள்</string>
   <string name="morphe_enhanced_ambient_mode_readable_text_summary">பிரகாசமான வீடியோக்களில் ஒளியைக் குறைப்பதன் மூலம் பக்கத்தில் உள்ள உரை வாசிக்கக்கூடியதாக இருக்கும்</string>
   <string name="morphe_enhanced_ambient_mode_smoothing_title">ஒளியைச் சீராக்குதல்</string>
@@ -736,6 +819,8 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
           for the card in the Messages section at the top of the Notifications tab. -->
   <!-- 'Latest videos' should be translated using the same localized wording YouTube displays for the button.
           This button usually appears in the Home feed for refreshing the feed. -->
+  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
+          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
   <!-- 'Members only' should be translated using the same localized wording YouTube displays for the badge of the videos. -->
   <string name="morphe_hide_members_only_videos_title">\'உறுப்பினர்களுக்கு மட்டும்\' வீடியோக்களை மறைக்கவும்</string>
   <string name="morphe_hide_members_only_videos_summary">ஃபீட்கள், சேனல் பக்கங்கள் மற்றும் தொடர்புடைய வீடியோக்களில் சேனல் உறுப்பினர் சேர்க்கைகளின் \'உறுப்பினர்களுக்கு மட்டும்\' பேட்ஜ் கொண்ட வீடியோக்களையும், சேனல் வடிகட்டி பட்டியில் உள்ள \'உறுப்பினர்களுக்கு மட்டும்\' சிப்பையும் மறைக்கிறது</string>
@@ -759,6 +844,15 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_hide_view_count_summary">"வரம்புகள்:
 • Shorts அடுக்குகள் இன்னும் பார்வைகளின் எண்ணிக்கையைக் காட்டலாம்
 • வாகன வடிவமைப்புடன் வேலை செய்யாது"</string>
+  <!-- 'View channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears under the account name at the top of the 'You' tab. -->
+  <string name="morphe_hide_view_channel_button_title">\'சேனலைப் பார்க்கவும்\' பொத்தானை மறைக்கவும்</string>
+  <!-- 'Visit channel' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_channel_button_title">\'சேனலுக்குச் செல்லவும்\' பொத்தானை மறைக்கவும்</string>
+  <!-- 'Visit Community' should be translated using the same localized wording YouTube displays for the button.
+          This button appears in the Subscriptions feed when a channel of the subscribed channels bar is selected. -->
+  <string name="morphe_hide_visit_community_button_title">\'சமூகத்தைப் பார்க்கவும்\' பொத்தானை மறைக்கவும்</string>
   <!-- https://logos.fandom.com/wiki/YouTube/Yoodles -->
   <!-- 'Community' should be translated using the same localized wording YouTube displays for the button. -->
   <!-- 'Join' should be translated using the same localized wording YouTube displays for the button. -->
@@ -774,6 +868,7 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_hide_comments_topics_title">\'தலைப்புகள்\'-ஐ மறைக்கவும்</string>
   <string name="morphe_hide_comments_topics_summary">\'தலைப்புகள்\' வடிகட்டி பட்டை விருப்பத்தையும், வீடியோவிற்கு கீழே உள்ள \'தலைப்பு\' கருத்து முன்னோட்டங்களையும் மறைக்கிறது</string>
   <string name="morphe_hide_comments_visit_the_community_section_title">\'சமூகத்தைப் பார்வையிடவும்\' பகுதியை மறைக்கவும்</string>
+  <string name="morphe_hide_posts_menu_title">பதிவுகள் மெனுவை மறைக்கவும்</string>
   <string name="morphe_hide_how_this_was_made_section_ai_hint">விவரிப்பிற்குள் இருக்கும் மாற்றப்பட்ட அல்லது செயற்கை AI உள்ளடக்க வெளிப்படுத்தலை நீக்குங்கள்</string>
   <string name="morphe_hide_filter_bar_in_feed_ai_hint">முகப்புப் பக்கத்தின் மேலே உள்ள All, Music மற்றும் Gaming போன்ற தலைப்பு சிப்களின் வரிசை</string>
   <string name="morphe_hide_keyword_content_about_summary">"முகப்பு / சந்தாக்கள் / தேடல் / கருத்துகள் / பதிவுகள் ஆகியவற்றில் முக்கிய வார்த்தை சொற்றொடர்களுடன் பொருந்தும் உள்ளடக்கத்தை மறைக்க வடிகட்டப்படுகின்றன
@@ -855,14 +950,16 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_hide_live_chat_donators_bar_title">நன்கொடையாளர்கள் பாரை மறைக்கவும்</string>
   <string name="morphe_hide_live_chat_gift_animation_and_cards_title">பரிசு அனிமேஷன் மற்றும் கார்டுகளை மறைக்கவும்</string>
   <string name="morphe_hide_live_chat_gift_button_title">பரிசு பொத்தானை மறைக்கவும்</string>
-  <!-- 'Live chat replay' should be translated using the same localized wording YouTube displays for the button.
-          This button usually appears when in fullscreen for live-streamed videos after opening live chat. -->
   <string name="morphe_hide_live_chat_scroll_to_bottom_button_title">கீழே ஸ்க்ரோல் செய்யும் பொத்தானை மறைக்கவும்</string>
   <string name="morphe_hide_live_chat_timed_reactions_title">காலவரையறை வினைகளை மறைக்கவும்</string>
   <string name="morphe_hide_live_chat_timed_reactions_summary">நேரடி அரட்டையில் பயனர்கள் எமோஜிகள் மூலம் வினையாற்ற அனுமதிக்கும் பொத்தானை மறைக்கிறது</string>
   <string name="morphe_hide_live_chat_tooltips_title">டூல்டிப்புகளை மறைக்கவும்</string>
   <string name="morphe_hide_live_chat_tooltips_summary">சந்தாதாரர்-மட்டும அரட்டை அறிவிப்பு போன்ற அரட்டை உள்ளீட்டுப் பட்டையின் அருகே காட்டப்படும் டூல்டிப் பாப்-அப்களை மறைக்கிறது</string>
   <string name="morphe_hide_live_chat_top_fans_button_title">\'சிறந்த ரசிகர்கள்\' பொத்தானை மறைக்கவும்</string>
+  <!-- 'All messages' and 'Top messages' should be translated using the same localized wording YouTube displays
+          for the live chat filter options in the menu at the top of the live chat. -->
+  <string name="morphe_show_live_chat_all_messages_title">\'அனைத்துச் செய்திகளும்\' என்பதைக் காட்டு</string>
+  <string name="morphe_show_live_chat_all_messages_summary">நேரடி அரட்டை \'முக்கியச் செய்திகள்\' என்பதற்குப் பதிலாக \'அனைத்துச் செய்திகளும்\' என்பதோடு திறக்கிறது</string>
   <string name="morphe_post_buttons_screen_summary">சமூகப் பதிவுகளுக்குக் கீழே உள்ள பொத்தான்களின் தளவமைப்பைத் தேர்வு செய்யவும் மற்றும் எந்தப் பொத்தான்களை மறைக்க வேண்டும் என்பதையும் தேர்வு செய்யவும்</string>
   <string name="morphe_hide_post_comments_preview_title">கருத்துகளின் முன்னோட்டத்தை மறைக்கவும்</string>
   <string name="morphe_hide_post_comments_preview_summary">பதிவுகளுக்குக் கீழே உள்ள கருத்துகளின் முன்னோட்டத்தை மறைக்கிறது</string>
@@ -898,6 +995,7 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_disable_rolling_number_animations_ai_hint">லைக் அல்லது பார்வைகளின் எண்ணிக்கை மாறும் போது தோன்றும் சுழலும் கவுண்டர் அனிமேஷன்</string>
   <!-- layout.hide.shorts.hideShortsComponentsPatch -->
   <string name="morphe_disable_shorts_horizontal_swiping_title">கிடைமட்டமாக ஸ்வைப் செய்வதை முடக்கு</string>
+  <string name="morphe_disable_shorts_vertical_swiping_title">செங்குத்து ஸ்வைப்பிங்கை முடக்கவும்</string>
   <string name="morphe_hide_shorts_action_button_labels_title">செயல் பொத்தான் லேபிள்களை மறைக்கவும்</string>
   <string name="morphe_hide_shorts_full_video_link_label_ai_hint">Shorts தலைப்பிற்கு மேலே உள்ள தொடர்புடைய முழு நீள கிளிப் பில்லை நீக்கவும்</string>
   <!-- 'Home' should be translated using the same localized wording YouTube displays for the tab. -->
@@ -957,6 +1055,12 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_niconico_comments_display_area_summary">பிளேயரின் மேல் பகுதியிலிருந்து, கருத்துகள் எவ்வளவு இடத்தை எடுத்துக்கொள்ள வேண்டும் என்பதைக் குறிக்கிறது. குறைந்த மதிப்புகள் வீடியோவின் கீழ் பகுதியைத் தெளிவாக வைத்திருக்கும்</string>
   <string name="morphe_niconico_comments_ended_premieres_title">முடிவடைந்த பிரீமியர்களில் காண்பி</string>
   <string name="morphe_niconico_comments_ended_premieres_summary">முடிவடைந்த Premiere-களின் சேட் ரீப்ளே</string>
+  <string name="morphe_niconico_comments_filter_title">கருத்து வடிகட்டி</string>
+  <string name="morphe_niconico_comments_filter_all">அனைத்து கருத்துக்களும்</string>
+  <string name="morphe_niconico_comments_filter_emoji_only">எமோஜி மட்டும்</string>
+  <string name="morphe_niconico_comments_filter_text_only">உரை மட்டும்</string>
+  <string name="morphe_niconico_comments_font_color_title">கருத்து எழுத்து நிறம்</string>
+  <string name="morphe_niconico_comments_font_color_summary">சாதாரண கருத்துக்களின் ஹெக்ஸ் நிறத்தை அமைக்கவும்</string>
   <string name="morphe_niconico_comments_hide_crowded_title">ஒன்றின் மேல் ஒன்று வரும் கருத்துகளை மறைக்கவும்</string>
   <string name="morphe_niconico_comments_hide_crowded_summary">காட்சிப் பகுதி முழுமையாக இருக்கும்போது, மற்ற கருத்துகளின் மேல் படிவதற்குப் பதிலாக புதிய கருத்துகள் மறைக்கப்படும்</string>
   <string name="morphe_niconico_comments_live_premieres_title">பிரீமியர்களில் காண்பி</string>
@@ -982,6 +1086,9 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_niconico_comments_timed_comments_summary">சாட் இல்லாத வீடியோக்களில், 1:23 போன்ற நேரத்தைக் கொண்ட சிறந்த கருத்துகள் அந்த நேரத்தில் காட்டப்படும்</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_title">சாட் ரீப்ளேவுடன் நேரக் குறிப்புகளைக் காட்டு</string>
   <string name="morphe_niconico_comments_timed_comments_with_replay_summary">நேரடி ஒளிபரப்புகள் மற்றும் பிரீமியர்களின் ரீப்ளேக்களில், நேரக் குறிப்புகள் சாட் உடன் காட்டப்படும்</string>
+  <string name="morphe_niconico_comments_translate_title">கருத்துக்களை மொழிபெயர்க்கவும்</string>
+  <string name="morphe_niconico_comments_translate_summary">திரையில் காண்பிக்கும் முன் வெளிநாட்டு மொழி கருத்துக்களை மொழிபெயர்க்கிறது</string>
+  <string name="morphe_niconico_comments_translation_title">மொழிபெயர்ப்பு</string>
   <string name="morphe_niconico_comments_video_types_title">வீடியோ வகைகள்</string>
   <!-- layout.notifications.ungroupNotificationsPatch -->
   <string name="morphe_ungroup_notifications_title">அறிவிப்புகளை ungroup செய்யவும்</string>
@@ -1067,6 +1174,9 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_custom_snackbar_theme_summary">எதிர் தீமின் வண்ணங்களுக்குப் பதிலாக, ஸ்நாக் பார்கள் கீழே உள்ள வண்ணங்கள் மற்றும் மூலை ஆரத்தைப் பயன்படுத்துகின்றன</string>
   <string name="morphe_hide_snackbar_ai_hint">\'பின்னாளாகப் பார்க்க சேமிக்கப்பட்டது\' என்பது போன்ற திரையின் கீழ் பகுதியில் தோன்றும் சிறிய செய்திப் பட்டை</string>
   <!-- layout.startpage.changeStartPagePatch -->
+  <string name="morphe_change_start_page_entry_premium_member_hub">Premium உறுப்பினர் மையம்</string>
+  <string name="morphe_change_start_page_entry_purchases">வாங்குதல்கள்</string>
+  <string name="morphe_change_start_page_entry_your_videos">உங்கள் வீடியோக்கள்</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
   <string name="morphe_hide_status_bar_ai_hint">கடிகாரம், பேட்டரி மற்றும் அறிவிப்புகளைக் கொண்ட மேல்பகுதியின் சிஸ்டம் பட்டையை மறைக்கவும்</string>
   <string name="morphe_hide_status_bar_avoid_cutout_title">டிஸ்ப்ளே கட்அவுட்டுக்கு கீழே பிளேயரை வைத்திருங்கள்</string>
@@ -1088,6 +1198,14 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
 • மொத்தம்: %3$s"</string>
   <!-- misc.backgroundplayback.backgroundPlaybackPatch -->
   <string name="morphe_remove_background_playback_restrictions_ai_hint">திரை அணைக்கப்பட்டிருக்கும் போதும், போன் லாக் செய்யப்பட்டிருக்கும் போதும் அல்லது மற்றொரு ஆப்பிற்கு மாறிய பிறகும் ஆடியோ தொடர்ந்து இயங்குமாறு செய்யவும்</string>
+  <!-- misc.dailylimit.dailyVideoLimitPatch -->
+  <string name="morphe_daily_video_limit_screen_title">தினசரி வீடியோ வரம்பு</string>
+  <string name="morphe_daily_video_limit_screen_summary">ஒரு நாளில் குறிப்பிட்ட எண்ணிக்கையிலான வீடியோக்களைப் பார்த்த பிறகு முகப்பு மற்றும் சந்தா ஃபீட்களை மறைக்கவும்</string>
+  <string name="morphe_daily_video_limit_enabled_title">தினசரி வீடியோ வரம்பை இயக்கு</string>
+  <string name="morphe_daily_video_limit_enabled_summary">தினசரி வரம்பை எட்டியவுடன் முகப்பு மற்றும் சந்தா ஃபீட்கள் மறைக்கப்படும். ஃபீடில் மட்டுமே இயங்கும் வீடியோக்கள் கணக்கிடப்படாது</string>
+  <string name="morphe_daily_video_limit_max_title">ஒரு நாளைக்கு அதிகபட்ச வீடியோக்கள்</string>
+  <string name="morphe_daily_video_limit_max_summary">ஃபீட்களை மறைப்பதற்கு முன்பு ஒரு நாளைக்கு பார்க்கக்கூடிய அதிகபட்ச தனித்துவமான வீடியோக்களின் எண்ணிக்கை. நள்ளிரவில் தானாகவே மீட்டமைக்கப்படும்</string>
+  <string name="morphe_daily_video_limit_reached_message">தினசரி வீடியோ வரம்பு எட்டப்பட்டது (%1$s / %2$s)</string>
   <!-- misc.debugging.enableDebuggingPatch -->
   <string name="morphe_debug_save_push_notifications_title">புஷ் அறிவிப்புகளைச் சேமிக்கவும்</string>
   <string name="morphe_debug_save_push_notifications_summary">பெறப்பட்ட புஷ் அறிவிப்புகளை ஆப் டேட்டாவில் உள்ள ஒரு கோப்பில் சேமிக்கிறது. இந்தக் கோப்பில் அறிவிப்பு உரைகள் மற்றும் சேனல் பெயர்கள் போன்ற தனிப்பட்ட தகவல்கள் இருக்கலாம்</string>
@@ -1121,6 +1239,7 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_ghost_play_screen_title">கோஸ்ட் மோட்</string>
   <string name="morphe_ghost_play_screen_ai_hint">உங்கள் பார்வைகள் வரலாறு மற்றும் ஃபீட் பரிந்துரைகளில் இடம்பெறாத வகையில் ரகசியமான இன்காக்னிட்டோ பிளேபேக்</string>
   <string name="morphe_ghost_play_screen_summary">கதாவ் வரலாறு அல்லது பரிந்துரைகளைப் பாதிக்காமல் வீடியோக்களைப் பார்க்கவும்</string>
+  <string name="morphe_ghost_play_already_saved_to_history_toast">ஏற்கனவே YouTube பார்க்கும் வரலாற்றில் சேமிக்கப்பட்டுள்ளது</string>
   <string name="morphe_ghost_play_anonymize_requests_title">இயக்கக் கோரிக்கைகளை அநாமதேயமாக்கு</string>
   <string name="morphe_ghost_play_anonymize_requests_summary">வலிமையான தனிமைப்படுத்தலுக்காக ghost playback மற்றும் நிகழ்வு கோரிக்கைகளில் இருந்து கணக்கு தலைப்புகளை நீக்குகிறது. இது இயக்கப்பட்டிருக்கும் போது வயதுக் கட்டுப்பாடு கொண்டவை, உறுப்பினர்களுக்கு மட்டுமே உரியவை மற்றும் Premium அம்சங்கள் கிடைக்காது</string>
   <string name="morphe_ghost_play_auto_search_title">தேடலில் இருந்து வரும் வீடியோக்களை தானாக ghost செய்யவும்</string>
@@ -1174,12 +1293,14 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_ghost_play_history_limit_title">உள்ளூர் Ghost வரலாறு வரம்பு</string>
   <string name="morphe_ghost_play_history_limit_summary">சாதனத்தில் வைக்கப்படும் அதிகபட்ச வீடியோக்கள் (பழைய பதிவுகள் தானாகவே நீக்கப்படும்)</string>
   <string name="morphe_ghost_play_history_limit_summary_active">%1$s · %2$s வீடியோக்கள் சேமிக்கப்பட்டன (%3$s)</string>
-  <string name="morphe_ghost_play_history_limit_summary_empty">%1$s · வீடியோக்கள் எதுவும் சேமிக்கப்படவில்லை</string>
+  <string name="morphe_ghost_play_history_limit_summary_empty">%s · வீடியோக்கள் எதுவும் சேமிக்கப்படவில்லை</string>
   <string name="morphe_ghost_play_history_limit_100">100 வீடியோக்கள்</string>
   <string name="morphe_ghost_play_history_limit_500">500 வீடியோக்கள்</string>
   <string name="morphe_ghost_play_history_limit_2000">2,000 வீடியோக்கள்</string>
   <string name="morphe_ghost_play_history_limit_unlimited">வரம்பற்றது</string>
   <string name="morphe_ghost_play_history_no_match">உள்ளூர் Ghost வரலாற்றில் பொருந்தும் வீடியோக்கள் இல்லை</string>
+  <string name="morphe_ghost_play_history_save_cd">YouTube பார்க்கும் வரலாற்றில் சேமிக்கவும்</string>
+  <string name="morphe_ghost_play_history_saved_cd">YouTube பார்க்கும் வரலாற்றில் சேமிக்கப்பட்டது</string>
   <string name="morphe_ghost_play_history_search_hint">வீடியோ தலைப்பு அல்லது சேனல் மூலம் வடிகட்டவும்…</string>
   <string name="morphe_ghost_play_history_subtitle_size">%s வீடியோக்கள் (%s) · கோஸ்ட் பயன்முறையில் மீண்டும் தொடரத் தட்டவும், நீக்க அழுத்தவும்</string>
   <string name="morphe_ghost_play_local_history_title">உள்ளூர் Ghost வரலாற்றைத் தக்கவைக்கவும்</string>
@@ -1191,19 +1312,31 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_ghost_play_mode_active_summary">ON நிலையில் இருக்கும்போது, ஃபீட்களிலிருந்து, தொடர்புடைய வீடியோக்களிலிருந்து அல்லது தேடலில் இருந்து நீங்கள் இயல்பாகத் திறக்கும் ஒவ்வொரு வீடியோவும் மூன்று-புள்ளி மெனுவைப் பயன்படுத்தாமலேயே Ghost பயன்முறையில் இயங்கும், மேலும் தேடல்கள் தேடல் வரலாற்றில் சேமிக்கப்படாது</string>
   <string name="morphe_ghost_play_persist_mode_title">மறுதொடக்கம் செய்த பிறகும் Ghost mode-ஐ நினைவில் கொள்க</string>
   <string name="morphe_ghost_play_persist_mode_summary">YouTube-ஐ மூடிவிட்டு மீண்டும் திறந்த பிறகும் Ghost mode-ஐ ஆன் நிலையில் வைத்திருக்கும்</string>
+  <string name="morphe_ghost_play_player_button_action_title">பிளேயர் பொத்தான் செயல்பாடு</string>
+  <string name="morphe_ghost_play_player_button_action_entry_toggle">கோஸ்ட் பயன்முறையை மாற்றவும்</string>
+  <string name="morphe_ghost_play_player_button_action_entry_save">காட்சி வரலாற்றில் சேமிக்கவும்</string>
   <string name="morphe_ghost_play_player_button_title">Ghost mode பொத்தானைக் காட்டு</string>
-  <string name="morphe_ghost_play_player_button_summary">வீடியோ பிளேயரில் Ghost mode சுவிட்ச் பொத்தானைக் காட்டுகிறது (விரைவான கட்டுப்பாடுகளுக்கு நீண்ட நேரம் அழுத்தவும்)</string>
+  <string name="morphe_ghost_play_player_button_summary">வீடியோ பிளேயரில் Ghost பயன்முறை பொத்தானைக் காட்டுகிறது (விரைவான கட்டுப்பாடுகளுக்கு நீண்ட நேரம் அழுத்தவும்)</string>
   <string name="morphe_ghost_play_quick_channel_count">%s சேனல்கள் கட்டமைக்கப்பட்டன</string>
   <string name="morphe_ghost_play_quick_channel_manage_btn">பட்டியல் (%s)</string>
   <string name="morphe_ghost_play_quick_channel_state_off">இந்த சேனலுக்கு Auto-ghost ஆஃப் செய்யப்பட்டுள்ளது</string>
   <string name="morphe_ghost_play_quick_channel_state_on">இந்த சேனலுக்கு Auto-ghost ஆன் செய்யப்பட்டுள்ளது</string>
+  <string name="morphe_ghost_play_quick_history_sub">%s வீடியோக்கள் · YouTube-இல் தொடரவும் அல்லது சேமிக்கவும்</string>
+  <string name="morphe_ghost_play_quick_history_sub_signed_out">%s வீடியோக்கள் · Ghost பயன்முறையில் தொடரத் தட்டவும்</string>
   <string name="morphe_ghost_play_quick_power_hint">Ghost பயன்முறையை மாற்ற தட்டவும்</string>
+  <string name="morphe_ghost_play_quick_save_btn">சேமிக்கவும்</string>
+  <string name="morphe_ghost_play_quick_save_history_title">காட்சி வரலாற்றில் சேமிக்கவும்</string>
+  <string name="morphe_ghost_play_quick_saved_btn">சேமிக்கப்பட்டது ✓</string>
+  <string name="morphe_ghost_play_quick_saved_history_title">காட்சி வரலாற்றில் சேமிக்கப்பட்டது</string>
+  <string name="morphe_ghost_play_quick_saving_btn">சேமிக்கப்படுகிறது…</string>
   <string name="morphe_ghost_play_quick_timer_title">நேரக் கட்டுப்பாடு கொண்ட Ghost பயன்முறை</string>
   <string name="morphe_ghost_play_quick_timer_cancel_keep_on">டைமரை நீக்கவும் (தொடரவும்)</string>
   <string name="morphe_ghost_play_quick_timer_change">நேரத்தை மாற்றவும்</string>
   <string name="morphe_ghost_play_quick_timer_running">டைமர் செயல்பாட்டில் உள்ளது · %s நிமிடம் மீதமுள்ளது</string>
   <string name="morphe_ghost_play_quick_timer_running_sub">முடிந்ததும் தானாகவே சாதாரண பயன்முறைக்குத் திரும்பும்</string>
   <string name="morphe_ghost_play_quick_timer_sub">கால அளவைத் தேர்ந்தெடுக்க தட்டவும்</string>
+  <string name="morphe_ghost_play_save_to_history_failed_toast">YouTube காட்சி வரலாற்றில் சேமிக்க முடியவில்லை</string>
+  <string name="morphe_ghost_play_saved_to_history_toast">YouTube காட்சி வரலாற்றில் சேமிக்கப்பட்டது</string>
   <string name="morphe_ghost_play_session_off_toast">கோஸ்ட் மோட் ஆஃப் — சாதாரண இயக்கத்திற்குத் திரும்பியது</string>
   <string name="morphe_ghost_play_session_on_toast">கோஸ்ட் மோட் ஆன் — வீடியோக்கள் வரலாறு அல்லது பரிந்துரைகளைப் பாதிக்காது</string>
   <string name="morphe_ghost_play_state_off">ஆஃப்</string>
@@ -1283,7 +1416,7 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_playback_speed_button_cycle_speeds_summary">தட்டுவதன் மூலம் சுழலும் வேகங்கள், ஒரு வரிக்கு ஒன்று. கடைசி வேகத்திற்குப் பிறகு, தட்டுவது மீண்டும் முதலாவதிற்குச் செல்லும்</string>
   <string name="morphe_playback_speed_button_cycle_speeds_invalid">தவறான வேக சுழற்சிப் பட்டியல், இயல்புநிலைக்கு மீட்டமைக்கப்பட்டது</string>
   <!-- video.speed.custom.customPlaybackSpeedPatch -->
-  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">வேகத்தை அதிகரிக்கும் போது குரல்கள் அதிக சுருதியிலோ அல்லது சிப்மங்க்ஸ் போலவோ ஒலிக்கின்றன</string>
+  <string name="morphe_enable_playback_audio_pitch_controls_ai_hint">வேகத்தை அதிகரிக்கும் போது குரல்கள் அதிக சுருதி கொண்டதாகவோ அல்லது சிப்மங்க்ஸ் போலவோ ஒலிக்கின்றன</string>
   <!-- video.speed.remember.rememberPlaybackSpeedPatch -->
   <!-- video.speed.replay.replaySlowerPatch -->
   <string name="morphe_replay_video_button_title">மெதுவாக மீண்டும் காண்பி பொத்தானைக் காட்டு</string>
@@ -1337,7 +1470,7 @@ YouTube CC ஆஃப் செய்யப்பட்டிருந்தா�
   <string name="morphe_captions_about_community_ass_summary">ASS/SSA சமூகத் தடங்கள் வடிவமைக்கப்பட்ட பாணிகள் மற்றும் அனிமேஷன்களுக்கு libass-ஐப் பயன்படுத்துகின்றன. அவற்றின் தளவமைப்பு சாதாரண தோற்றக் கட்டுப்பாடுகளை விட ஸ்கிரிப்டையே பின்பற்றுகிறது. விடுபட்ட எழுத்துருக்கள் முடிவை மாற்றக்கூடும். சில ரூட் நிறுவல்கள் போல நேட்டிவ் லைப்ரரிகளை ஏற்ற முடியாவிட்டால், இந்தத் தடங்கள் பட்டியலிடப்படாது.</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">உதாரணமாக Shorts-ஐ மறைக்கவும், ஸ்பான்சர் செய்யப்பட்ட பகுதிகளைத் தவிர்க்கவும், வீடியோக்கள் தானாக இயங்குவதை நிறுத்தவும்</string>
-  <string name="morphe_settings_assistant_offtopic_note">YouTube செயலியைத் தனிப்பயனாக்கவும் மற்றும் மாற்றி அமைக்கவும் தேவையான அமைப்புகளை மட்டுமே என்னால் காண முடிகிறது. \"Shorts-ஐ மறைக்கவும்\" அல்லது \"ஸ்பான்சர் செய்யப்பட்ட பகுதிகளைத் தவிர்க்கவும்\" என்பது போன்ற ஒன்றை முயற்சிக்கவும்.</string>
+  <string name="morphe_settings_assistant_offtopic_note">YouTube செயலியைத் தனிப்பயனாக்கவும் மாற்றி அமைக்கவும் தேவையான அமைப்புகளை மட்டுமே என்னால் கண்டறிய முடிகிறது. \"Shorts-ஐ மறை \" அல்லது \"விளம்பரப் பகுதிகளைத் 건너டு\" போன்றவற்றை முயற்சிக்கவும்.</string>
   <string name="morphe_youtube_builtin_appearance_title">தோற்றம்</string>
   <string name="morphe_youtube_builtin_appearance_path">அமைப்புகள் &gt; பொதுவானவை &gt; தோற்றம்</string>
   <string name="morphe_youtube_builtin_appearance_does">ஒளி அல்லது இருண்ட கருப்பொருளைத் தேர்வு செய்கிறது, அல்லது உங்கள் தொலைபேசியைப் பின்பற்றுகிறது.</string>

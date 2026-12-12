@@ -129,7 +129,7 @@ public class SkipSponsorButton extends FrameLayout {
         }
     }
 
-    public void updateSkipButtonText(@NonNull SponsorSegment segment) {
+    public void updateSkipButtonText(SponsorSegment segment) {
         this.segment = segment;
         CharSequence newText = segment.getSkipButtonText();
 

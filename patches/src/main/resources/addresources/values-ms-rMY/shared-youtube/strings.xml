@@ -61,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">Lalai</string>
   <string name="morphe_download_mode_entry_in_app">Muat turun dalam aplikasi</string>
   <string name="morphe_download_mode_entry_external">Pemuat turun luaran</string>
+  <string name="morphe_download_mode_entry_export">Eksport ke dokumen</string>
+  <string name="morphe_export_video_download_quality">Kualiti</string>
+  <string name="morphe_export_video_download_format">Format</string>
+  <string name="morphe_export_video_download_audio_language">Bahasa audio</string>
+  <string name="morphe_export_video_download_audio_only">Audio sahaja</string>
+  <string name="morphe_export_video_download_button">Muat turun</string>
   <string name="morphe_external_downloader_name_title">Nama pakej pemuat turun</string>
   <string name="morphe_external_downloader_name_summary">Nama pakej aplikasi pemuat turun luaran yang dipasang</string>
   <string name="morphe_external_downloader_other_item_hint">Masukkan nama pakej</string>
@@ -180,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' memerlukan log masuk berasingan. Ketik di sini untuk meneruskan</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Kini log masuk ke \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">Untuk menggunakan ciri ini, tukar \'Klien lalai\' kepada \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Untuk menggunakan ciri ini, tukar \'Klien lalai\' kepada \'Android VR\'</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Dikawal oleh MicroG-RE
+
+Untuk menggunakan aliran log masuk legasi, nyahaktifkan 'Log masuk ke aplikasi Google'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Log masuk ke \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Log masuk ke 'Android VR' boleh membaiki isu main balik bagi sesetengah pengguna
 
@@ -284,9 +294,9 @@ Untuk log masuk, tekan teruskan di bawah"</string>
   <string name="morphe_video_effects_custom_error_message">"Video dipaparkan tanpa kesan sehingga kod diperbetulkan. Berikan ralat ini kepada AI yang menulis kod tersebut:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Kod berakhir di dalam fungsi atau komen, jadi ia mungkin terpotong semasa disalin atau ditampal. Teks yang ditampal boleh terpotong pada %d aksara.
+  <string name="morphe_video_effects_custom_cut_off_message">"Kod berakhir di dalam fungsi atau komen, jadi ia mungkin terpotong semasa disalin atau ditampal. Teks yang ditampal boleh terpotong pada %s aksara.
 
-Minta AI untuk kod yang lebih pendek, atau tampal kod secara berperingkat."</string>
+Minta kod yang lebih pendek daripada AI, atau tampal kod dalam beberapa bahagian."</string>
   <string name="morphe_video_effects_custom_copy_error"> Salin ralat</string>
   <string name="morphe_video_effects_custom_save_anyway">Simpan juga</string>
   <string name="morphe_video_effects_custom_delete_title">Padam kesan?</string>
@@ -462,8 +472,6 @@ ID video yang anda tonton dihantar ke API Return YouTube Dislike, dan suka serta
   <string name="morphe_navigation_screen_title">Pandu arah</string>
   <string name="morphe_privacy_screen_title">Privasi &amp; pautan</string>
   <string name="morphe_morphe_settings_screen_title">Tetapan &amp; sandaran</string>
-  <string name="morphe_settings_search_bar_title">Tunjukkan bar carian dalam tetapan</string>
-  <string name="morphe_settings_search_bar_summary">Skrin tetapan memaparkan bar carian dengan butang Bahasa dan Mengenai, menggantikan nama tetapan dan butang carian</string>
   <string name="morphe_video_quality_category_title">Kualiti</string>
   <string name="morphe_video_audio_category_title">Audio</string>
   <string name="morphe_video_picture_category_title">Gambar</string>
@@ -546,4 +554,25 @@ ID video yang anda tonton dihantar ke API Return YouTube Dislike, dan suka serta
   <string name="morphe_videos">Video</string>
   <string name="morphe_vote_downvote">Undi turun</string>
   <string name="morphe_vote_upvote">Undi naik</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Dayakan Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_account_title">Akaun Discord</string>
+  <string name="morphe_discord_rpc_account_login_failed">Tidak dapat log masuk ke Discord: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Tidak dapat log masuk ke Discord, tiada pelayar web dipasang</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">Tidak diperlukan, aplikasi Discord pada peranti ini menunjukkan aktiviti anda. Ketik untuk log masuk juga</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">Log masuk sebagai %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">Tidak log masuk. Ketik untuk log masuk</string>
+  <string name="morphe_discord_rpc_account_log_out">Log keluar</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">Telah log keluar</string>
+  <string name="morphe_discord_rpc_activity_name_title">Nama aktiviti</string>
+  <string name="morphe_discord_rpc_button_label_title">Label butang</string>
+  <string name="morphe_discord_rpc_details_template_title">Baris pertama</string>
+  <string name="morphe_discord_rpc_display_category_title">Paparan</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">Sembunyi apabila dijeda</string>
+  <string name="morphe_discord_rpc_show_buttons_title">Tunjukkan butang</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">Tunjukkan penanda masa</string>
+  <string name="morphe_discord_rpc_state_template_title">Baris kedua</string>
+  <string name="morphe_discord_rpc_templates_category_title">Teks</string>
 </resources>

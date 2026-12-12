@@ -9,6 +9,7 @@ package app.morphe.patches.youtube.layout.player.buttons
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
@@ -33,3 +34,11 @@ internal object ExploderUIFullscreenButtonParentFingerprint : Fingerprint(
     )
 )
 
+/**
+ * A/B test that shows the native YouTube mute button in the player. 21.44+
+ */
+internal object NativeMuteButtonFeatureFlagFingerprint : Fingerprint(
+    filters = listOf(
+        literal(45848341L)
+    )
+)

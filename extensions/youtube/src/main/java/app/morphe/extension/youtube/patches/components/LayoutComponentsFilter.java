@@ -321,6 +321,11 @@ public final class LayoutComponentsFilter extends Filter {
             "page_header.e"
     );
 
+    private static final ByteArrayFilterGroup subscriptionsSectionHeaderBuffer = new ByteArrayFilterGroup(
+            null,
+            "subscriptions_section_header.e"
+    );
+
     /**
      * Ids of the page header buttons: the accessibility ids (such as 'id.sponsor_button'),
      * or the browse id of the Premium page.
@@ -344,6 +349,17 @@ public final class LayoutComponentsFilter extends Filter {
             )
     };
     private static final ByteArrayFilterGroupList pageHeaderButtonIdsBufferGroupList = new ByteArrayFilterGroupList();
+
+    /**
+     * Ids of the buttons of the Subscriptions section header, shown when a channel of the
+     * subscribed channels bar is selected. 'Visit channel' is found by its channel id.
+     */
+    private static final StringFilterGroup[] subscriptionsHeaderButtonIds = {
+            new StringFilterGroup(
+                    Settings.HIDE_VISIT_COMMUNITY_BUTTON,
+                    COMMUNITY_PAGE_BROWSE_ID
+            )
+    };
 
     static {
         for (StringFilterGroup buttonId : pageHeaderButtonIds) {
@@ -369,9 +385,30 @@ public final class LayoutComponentsFilter extends Filter {
     private static final AtomicInteger singleItemInformationPanelIndex = new AtomicInteger(-1);
 
     /**
+     * The app ends its tap and hold as soon as the finger moves, before the drag shows the player
+     * controls and their gradient. The grace keeps the gradient hidden while the drag goes on.
+     * It is measured from the hold end, so a drag cannot hide the gradient longer than this, even
+     * if it keeps sending move events.
+     */
+    private static final long TAP_AND_HOLD_GRADIENT_MAX_NANOS = 10_000_000_000L;
+    /**
+     * Longest gap between two panel drag events that is still the same drag. A real finger can
+     * pause between move events, so this is far above the measured cadence (touch events every
+     * 16 ms, drag events measured up to 42 ms apart). This gap check is also what ends the grace:
+     * once the drag events stop, the next one no longer hides the gradient.
+     */
+    private static final long TAP_AND_HOLD_DRAG_GAP_NANOS = 300_000_000L;
+
+    /**
      * Touch and playback speed callbacks all run on the main thread.
      */
     private static boolean tapAndHoldActive;
+    /**
+     * If the gradient stays hidden while the drag that follows a tap and hold is still running.
+     */
+    private static boolean tapAndHoldGradientGrace;
+    private static long tapAndHoldEndNanos;
+    private static long lastPanelDragNanos;
 
     private final StringTrieSearch exceptions = new StringTrieSearch();
 
@@ -1016,7 +1053,7 @@ public final class LayoutComponentsFilter extends Filter {
      * and the related videos below the player are not part of the channel.
      */
     private static boolean isChannelPage() {
-        return browseId.length() == CHANNEL_ID_LENGTH && browseId.startsWith("UC")
+        return isChannelId(browseId)
                 && !PlayerType.getCurrent().isMaximizedOrFullscreen();
     }
 
@@ -1871,6 +1908,22 @@ public final class LayoutComponentsFilter extends Filter {
 
     /**
      * Injection point.
+     * <p>
+     * The chip cloud of a list item, such as the filter bar shown as the first item of the search results.
+     * The item clears its container every time it is bound, so a chip cloud that is not added leaves it empty.
+     */
+    public static void hideInSearch(FrameLayout container, View chipCloud) {
+        if (Settings.HIDE_FILTER_BAR_IN_SEARCH.get()
+                && NavigationBar.isSearchBarActive()
+                && !PlayerType.getCurrent().isMaximizedOrFullscreen()) {
+            return;
+        }
+
+        container.addView(chipCloud);
+    }
+
+    /**
+     * Injection point.
      */
     public static void hideLatestVideosButton(View view) {
         Utils.hideViewUnderCondition(Settings.HIDE_LATEST_VIDEOS_BUTTON.get(), view);
@@ -2007,7 +2060,10 @@ public final class LayoutComponentsFilter extends Filter {
             }
 
             hideChannelProfileHeaderSpacers = false;
+            final boolean hideViewChannelButton = Settings.HIDE_VIEW_CHANNEL_BUTTON.get()
+                    && NavigationButton.getSelectedNavigationButton() == NavigationButton.LIBRARY;
             if (!Settings.HIDE_SUBSCRIBE_BUTTON_IN_CHANNEL_PAGE.get()
+                    && !hideViewChannelButton
                     && !pageHeaderButtonIdsBufferGroupList.check(bytes).isFiltered()) {
                 return bytes;
             }
@@ -2034,7 +2090,7 @@ public final class LayoutComponentsFilter extends Filter {
                         hasHiddenSubscribeButton = Settings.HIDE_SUBSCRIBE_BUTTON_IN_CHANNEL_PAGE.get();
                     } else {
                         if (ProtoNode.field(fields, BUTTON_VIEW_MODEL_FIELD) != null) {
-                            if (isPageHeaderButtonHidden(fields)) {
+                            if (isHeaderButtonHidden(fields, pageHeaderButtonIds, hideViewChannelButton)) {
                                 button.remove();
                                 modified = true;
                             } else {
@@ -2056,6 +2112,65 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         return bytes;
+    }
+
+    /**
+     * Injection point.
+     * Removes the hidden buttons from the data of the Subscriptions section header, so the other
+     * button takes the whole row. The header holds only the buttons, so it's removed if all are hidden.
+     */
+    public static byte[] hideSubscriptionsHeaderButtons(byte[] bytes) {
+        try {
+            final boolean hideVisitChannelButton = Settings.HIDE_VISIT_CHANNEL_BUTTON.get();
+            if ((!hideVisitChannelButton && !Settings.HIDE_VISIT_COMMUNITY_BUTTON.get())
+                    || !subscriptionsSectionHeaderBuffer.check(bytes).isFiltered()) {
+                return bytes;
+            }
+
+            List<ProtoNode> element = ProtoNode.parse(bytes);
+            if (element == null) {
+                return bytes;
+            }
+
+            int buttonCount = 0;
+            List<ProtoNode> hiddenButtons = new ArrayList<>();
+            for (List<ProtoNode> buttons : findButtonLists(element)) {
+                for (ProtoNode button : buttons) {
+                    List<ProtoNode> fields = button.children;
+                    if (fields == null || ProtoNode.field(fields, BUTTON_VIEW_MODEL_FIELD) == null) {
+                        continue;
+                    }
+
+                    buttonCount++;
+                    if (isHeaderButtonHidden(fields, subscriptionsHeaderButtonIds, hideVisitChannelButton)) {
+                        hiddenButtons.add(button);
+                    }
+                }
+            }
+
+            if (hiddenButtons.isEmpty()) {
+                return bytes;
+            }
+
+            if (hiddenButtons.size() == buttonCount) {
+                Logger.printDebug(() -> "Hiding Subscriptions section header");
+                return EMPTY_BYTE_ARRAY;
+            }
+
+            for (ProtoNode button : hiddenButtons) {
+                button.remove();
+            }
+
+            return ProtoNode.write(element);
+        } catch (Exception ex) {
+            Logger.printException(() -> "hideSubscriptionsHeaderButtons failure", ex);
+        }
+
+        return bytes;
+    }
+
+    private static boolean isChannelId(String value) {
+        return value.length() == CHANNEL_ID_LENGTH && value.startsWith("UC");
     }
 
     /**
@@ -2088,12 +2203,19 @@ public final class LayoutComponentsFilter extends Filter {
     }
 
     /**
+     * @param buttonIds         Ids of the buttons of the header.
+     * @param hideChannelButton If the button that opens a channel is hidden, such as 'View channel' of
+     *                          the 'You' tab. Its label is localized, so it's found by the channel id.
      * @return If the button has the id of a hidden button, as the full text or after the id prefix.
      */
-    private static boolean isPageHeaderButtonHidden(List<ProtoNode> button) {
+    private static boolean isHeaderButtonHidden(List<ProtoNode> button, StringFilterGroup[] buttonIds,
+                                                boolean hideChannelButton) {
         for (ProtoNode text : ProtoNode.textNodes(button)) {
             String value = text.getText();
-            for (StringFilterGroup buttonId : pageHeaderButtonIds) {
+            if (hideChannelButton && isChannelId(value)) {
+                return true;
+            }
+            for (StringFilterGroup buttonId : buttonIds) {
                 String id = buttonId.filters[0].toString();
                 if (buttonId.isEnabled() && value.endsWith(id)
                         && (value.length() == id.length() || value.charAt(value.length() - id.length() - 1) == '.')) {
@@ -2222,7 +2344,25 @@ public final class LayoutComponentsFilter extends Filter {
      * @return If the player controls should not be shown by a vertical drag.
      */
     public static boolean hideTapAndHoldGradient() {
-        return tapAndHoldActive && Settings.HIDE_TAP_AND_HOLD_GRADIENT.get();
+        if (!Settings.HIDE_TAP_AND_HOLD_GRADIENT.get()) {
+            return false;
+        }
+        if (tapAndHoldActive) {
+            return true;
+        }
+        if (!tapAndHoldGradientGrace) {
+            return false;
+        }
+
+        final long now = System.nanoTime();
+        if (now - tapAndHoldEndNanos > TAP_AND_HOLD_GRADIENT_MAX_NANOS
+                || now - lastPanelDragNanos > TAP_AND_HOLD_DRAG_GAP_NANOS) {
+            tapAndHoldGradientGrace = false;
+            return false;
+        }
+
+        lastPanelDragNanos = now;
+        return true;
     }
 
     /**
@@ -2538,6 +2678,14 @@ public final class LayoutComponentsFilter extends Filter {
      * Injection point.
      */
     public static void onTapAndHoldEnd() {
+        if (tapAndHoldActive) {
+            // The drag that follows the hold shows the player controls and their gradient. The app
+            // reports the hold end before that, so keep hiding the gradient while the drag runs.
+            final long now = System.nanoTime();
+            tapAndHoldEndNanos = now;
+            lastPanelDragNanos = now;
+            tapAndHoldGradientGrace = true;
+        }
         tapAndHoldActive = false;
     }
 

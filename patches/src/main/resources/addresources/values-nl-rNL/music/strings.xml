@@ -128,7 +128,6 @@ Second \"item\" text"</string>
   <string name="morphe_music_auto_song_version_title">Altijd de songversie afspelen</string>
   <string name="morphe_music_auto_song_version_summary">Vervangt officiële muziekvideo\'s in de wachtrij door het bijbehorende nummer. Vereist dat de app-instelling \'Muziekvideo\'s niet afspelen\' is ingeschakeld. Nummers zonder exacte match blijven ongewijzigd</string>
   <!-- interaction.downloads.downloadsPatch -->
-  <string name="morphe_external_downloader_screen_summary">Download muziekvideo\'s, podcasts of nummers met apps van derden</string>
   <!-- 'Download' should be translated using the same localized wording YouTube displays for the menu. -->
   <string name="morphe_external_downloader_menu_title">Externe downloader gebruiken voor menu \'Downloads\'</string>
   <string name="morphe_external_downloader_menu_summary">De optie Download in menu\'s opent je externe downloader</string>
@@ -144,6 +143,13 @@ Exportmap: %s"</string>
   <string name="morphe_export_download_notification_channel">Export downloads</string>
   <string name="morphe_export_download_saved">Download geëxporteerd naar %s</string>
   <string name="morphe_export_download_failed">De download kon niet worden geëxporteerd</string>
+  <string name="morphe_export_video_download_load_failed">Kon de downloadformaten niet laden</string>
+  <string name="morphe_export_video_download_in_progress">Bezig met downloaden</string>
+  <string name="morphe_export_video_download_started">Downloaden</string>
+  <string name="morphe_export_video_download_progress">Downloaden: %s%%</string>
+  <string name="morphe_export_video_download_canceled">Download geannuleerd</string>
+  <string name="morphe_export_video_download_failed">Kon niet downloaden</string>
+  <string name="morphe_export_video_download_playlist_unsupported">Albums en afspeellijsten kunnen niet naar documenten worden geëxporteerd. Download in plaats daarvan elk nummer afzonderlijk</string>
   <string name="morphe_export_download_all_flyout_title">Alles exporteren naar apparaat</string>
   <string name="morphe_export_download_all_started">Alle downloads exporteren</string>
   <string name="morphe_export_download_all_title">Alle downloads</string>
@@ -238,23 +244,27 @@ Crossfade pauzeren om een muziekvideo te bekijken kan sommige video's zwart acht
   <string name="morphe_music_remember_repeat_state_title">Onthoud herhaalstatus</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Onthoud willekeurstatus</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Shuffle alleen niet afgespeelde albumtracks</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Wanneer shuffle tijdens een album wordt ingeschakeld, blijven de tracks die al vóór de huidige track zijn afgespeeld behouden, en wordt alleen de rest geschuffeld</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Pauzeren wanneer gedempt</string>
   <string name="morphe_music_pause_when_muted_summary">Pauzeert het afspelen wanneer het systeemvolume gedempt is en hervat dit wanneer het volume wordt verhoogd</string>
-  <!-- interaction.sonos.sonosCastPatch -->
-  <string name="morphe_music_sonos_cast_title">Sonos Cast</string>
-  <string name="morphe_music_sonos_cast_summary">Met de Cast-knop kun je ook streamen naar Sonos en andere UPnP-luidsprekers op je wifi-netwerk</string>
-  <string name="morphe_music_sonos_cast_sheet_title">Verbind met een apparaat</string>
-  <string name="morphe_music_sonos_cast_searching">Zoeken naar luidsprekers op je wifi-netwerk…</string>
-  <string name="morphe_music_sonos_cast_choose_speaker">Kies een luidspreker op je wifi-netwerk</string>
-  <string name="morphe_music_sonos_cast_casting_to">Casten naar %s</string>
-  <string name="morphe_music_sonos_cast_connected">Verbonden</string>
-  <string name="morphe_music_sonos_cast_disconnect">Verbinding verbreken</string>
-  <string name="morphe_music_sonos_cast_speakers_header">Luidsprekers op Wi-Fi</string>
-  <string name="morphe_music_sonos_cast_active">Actief</string>
-  <string name="morphe_music_sonos_cast_google_cast">Google Cast</string>
-  <string name="morphe_music_sonos_cast_google_cast_summary">Chromecast-, Nest- en Google TV-apparaten</string>
-  <string name="morphe_music_sonos_cast_connection_failed">Kon geen verbinding maken met %s</string>
+  <!-- interaction.casting.castingPatch -->
+  <string name="morphe_music_casting_title">Casten</string>
+  <string name="morphe_music_casting_summary">Met de Cast-knop kun je ook zonder advertenties streamen naar Cast-apparaten, Sonos en andere UPnP-luidsprekers in je wifi-netwerk</string>
+  <string name="morphe_music_casting_sheet_title">Verbinden met een apparaat</string>
+  <string name="morphe_music_casting_searching">Zoeken naar luidsprekers in je wifi-netwerk…</string>
+  <string name="morphe_music_casting_choose_speaker">Kies een luidspreker in je wifi-netwerk</string>
+  <string name="morphe_music_casting_to">Streamen naar %s</string>
+  <string name="morphe_music_casting_connected">Verbonden</string>
+  <string name="morphe_music_casting_disconnect">Verbinding verbreken</string>
+  <string name="morphe_music_casting_speakers_header">Luidsprekers op wifi</string>
+  <string name="morphe_music_casting_active">Actief</string>
+  <string name="morphe_music_casting_google_cast">Google Cast</string>
+  <string name="morphe_music_casting_google_cast_summary">Chromecast-, Nest- en Google TV-apparaten</string>
+  <string name="morphe_music_casting_cast_device">Cast-apparaat, geen advertenties</string>
+  <string name="morphe_music_casting_connection_failed">Kon geen verbinding maken met %s</string>
   <!-- video.speed.playbackSpeedPatch -->
   <string name="morphe_music_playback_speed_title">Afspeelsnelheid</string>
   <string name="morphe_music_playback_speed_summary">Snelheid gebruikt voor alle nummers. Bij 100% wordt de app-snelheid gebruikt, zoals de afspeelsnelheid van podcasts.</string>
@@ -268,6 +278,15 @@ Crossfade pauzeren om een muziekvideo te bekijken kan sommige video's zwart acht
   <!-- layout.captions.disableAutoCaptionsPatch -->
   <string name="morphe_music_disable_auto_captions_title">Automatische ondertitels uitschakelen</string>
   <string name="morphe_music_disable_auto_captions_summary">Ondertiteling wordt niet automatisch ingeschakeld wanneer een video start, inclusief ondertiteling die de video standaard inschakelt</string>
+  <!-- layout.gradienteffects.gradientEffectsPatch -->
+  <string name="morphe_music_gradient_effects_screen_title">Verloopeffecten</string>
+  <string name="morphe_music_gradient_effects_screen_summary">Schakel de verloopachtergronden van de speler, het tabblad Home en de headers uit</string>
+  <string name="morphe_music_disable_player_background_gradient_title">Achtergrondverloop speler uitschakelen</string>
+  <string name="morphe_music_disable_player_background_gradient_summary">De achtergrond van de speler is de achtergrondkleur van de app in plaats van een verloop van de kleuren van de albumhoes</string>
+  <string name="morphe_music_disable_home_tab_gradient_title">Verloop tabblad Home uitschakelen</string>
+  <string name="morphe_music_disable_home_tab_gradient_summary">Het gekleurde verloop bovenaan het tabblad Home wordt verborgen</string>
+  <string name="morphe_music_disable_header_gradient_title">Schakel verloop van afspeellijst- en albumkoptekst uit</string>
+  <string name="morphe_music_disable_header_gradient_summary">De vervaagde artwork en het verloop achter de afspeellijst- en albumkopteksten worden verborgen</string>
   <!-- interaction.audioducking.disableAudioDuckingPatch -->
   <string name="morphe_music_disable_audio_ducking_title">Audio-ducking uitschakelen</string>
   <string name="morphe_music_disable_audio_ducking_summary">Het volume wordt niet verlaagd wanneer een andere app een kort geluid afspeelt, zoals een melding</string>
@@ -380,8 +399,15 @@ Crossfade pauzeren om een muziekvideo te bekijken kan sommige video's zwart acht
   <string name="morphe_music_hide_flyout_menu_view_song_credit_title">Verberg \'Bekijk credits\' menu</string>
   <!-- layout.startpage.changeStartPagePatch -->
   <string name="morphe_change_start_page_entry_charts">Grafieken</string>
+  <string name="morphe_change_start_page_entry_device_files">Apparaatbestanden</string>
+  <string name="morphe_change_start_page_entry_downloads">Downloads</string>
   <string name="morphe_change_start_page_entry_episodes_for_later">Afspelen later</string>
   <string name="morphe_change_start_page_entry_liked_music">Gelikte muziek</string>
+  <string name="morphe_change_start_page_entry_moods_and_genres">Stemmingen en genres</string>
+  <string name="morphe_change_start_page_entry_new_releases">Nieuwe releases</string>
+  <string name="morphe_change_start_page_entry_new_releases_albums">Nieuwe releases (albums)</string>
+  <string name="morphe_change_start_page_entry_new_releases_videos">Nieuwe releases (video\'s)</string>
+  <string name="morphe_change_start_page_entry_uploads">Uploads</string>
   <!-- layout.orientation.forcePortraitOrientationPatch -->
   <string name="morphe_music_force_portrait_orientation_title">Forceer portretstand</string>
   <string name="morphe_music_force_portrait_orientation_summary">Houdt de app in portretstand wanneer het apparaat wordt gedraaid</string>
@@ -415,6 +441,10 @@ Crossfade pauzeren om een muziekvideo te bekijken kan sommige video's zwart acht
   <string name="morphe_music_navigation_bar_glass_summary">Toont de navigatiebalk als een zwevende, afgeronde, doorschijnende capsule</string>
   <string name="morphe_music_navigation_bar_glass_size_title">Grootte en stijl van glazen navigatiebalk</string>
   <string name="morphe_music_navigation_bar_glass_size_summary">Pas de hoogte, breedte, knopafstand, opaciteit en randhelderheid van de glazen navigatiebalk aan, inclusief voorbeeld. Knoppen die niet in de schermbreedte passen, worden verborgen</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_title">Glas navigatiebalk over volledige breedte</string>
+  <string name="morphe_music_navigation_bar_glass_full_width_summary">Rekkt de glas navigatiebalk uit tot de breedte die in de grootte is ingesteld, even breed als de miniplayer bij 100%, ook met enkele knoppen</string>
+  <string name="morphe_music_navigation_bar_glass_round_title">Ronde glas navigatiebalk</string>
+  <string name="morphe_music_navigation_bar_glass_round_summary">Geeft de glazen navigatiebalk ronde uiteinden, in plaats van hoeken zoals de glazen geminimaliseerde speler</string>
   <string name="morphe_music_navigation_bar_glass_blur_title">Glasblur</string>
   <string name="morphe_music_navigation_bar_glass_blur_summary">Hoeveel de pagina achter de glazen navigatiebalk vervaagd is (Android 12 en later). Bij 0 is de pagina scherp zichtbaar, en vóór Android 12 is de pagina bedekt</string>
   <string name="morphe_music_navigation_bar_glass_light_title">Licht glas</string>
@@ -515,6 +545,27 @@ Crossfade pauzeren om een muziekvideo te bekijken kan sommige video's zwart acht
   <string name="morphe_music_scrobbling_about_summary">"Scrobbling synchroniseert automatisch jouw YouTube Music gebruik met je Last.fm of ListenBrainz profiel
 
 Om ervoor te zorgen dat scrobbling tijdens het afspelen op de achtergrond wordt gesynchroniseerd, zorg er dan voor dat de batterijgebruik van YouTube Music is ingesteld op \"Onbeperkt\""</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <string name="morphe_discord_rpc_screen_ai_hint">Toont het nummer dat je beluistert in de status van je Discord-gebruikersprofiel</string>
+  <string name="morphe_discord_rpc_about_summary">"Discord Rich Presence toont het afgespeelde nummer op je Discord-profiel
+
+Als de Discord-app op dit apparaat is geïnstalleerd, wordt het nummer getoond op het account waarmee is ingelogd. Log anders in met je Discord-account
+
+Als het nummer niet wordt getoond, schakel dan \"Deel je gedetecteerde activiteiten met anderen\" in bij de Privacyinstellingen voor activiteiten van Discord
+
+Om dit tijdens het afspelen op de achtergrond te laten werken, moet het batterijgebruik van YouTube Music worden ingesteld op \"Onbeperkt\""</string>
+  <string name="morphe_discord_rpc_activity_name_entry_author">Artiest</string>
+  <string name="morphe_discord_rpc_activity_name_entry_title">Titel van nummer</string>
+  <string name="morphe_discord_rpc_button_label_summary">Tekst van de knop die het nummer opent</string>
+  <string name="morphe_discord_rpc_details_template_summary">Placeholders: {song.name}, {artist.name}, {album.name}</string>
+  <string name="morphe_discord_rpc_hide_when_paused_summary">Verwijder het nummer van je profiel wanneer het afspelen is gepauzeerd</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Metadata opschonen</string>
+  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Verwijder onnodige tekst zoals \"Official Video\", \"Remastered\" en \"- Topic\"</string>
+  <string name="morphe_discord_rpc_show_album_title">Toon albumnaam</string>
+  <string name="morphe_discord_rpc_show_album_summary">Toon de albumnaam met de artwork</string>
+  <string name="morphe_discord_rpc_show_buttons_summary">Toon een knop die het nummer opent in YouTube Music</string>
+  <string name="morphe_discord_rpc_show_timestamps_summary">Toon de verstreken en resterende tijd van het nummer</string>
+  <string name="morphe_discord_rpc_state_template_summary">Placeholders: {song.name}, {artist.name}, {album.name}</string>
   <!-- interaction.soundproof.soundProofPatch -->
   <!-- 'SoundProof' must be kept untranslated -->
   <string name="morphe_music_soundproof_screen_summary">Sla tracks over van artiesten die door de community als AI zijn gerapporteerd</string>
@@ -577,7 +628,13 @@ De database is gelicentieerd onder de ODC Open Database License (ODbL). Vermeldi
   <string name="morphe_music_animated_artwork_priority_entry_spotify_canvas">Spotify Canvas</string>
   <string name="morphe_music_animated_artwork_priority_entry_apple_music">Apple Music</string>
   <string name="morphe_music_animated_artwork_priority_entry_yandex_music">Yandex Music</string>
-  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Toont de loopende Canvas-video als achtergrond van de speler. Gebruikt je Spotify-token, net als Spotify-songteksten.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music-artwork&lt;/b&gt;&lt;br&gt;Toont het geanimeerde albumartwork over het artwork van de speler.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music videobeelden&lt;/b&gt;&lt;br&gt;Toont het loopende videobeeld als achtergrond van de speler. Er is geen account nodig, maar Yandex Music is niet in alle landen beschikbaar.&lt;br&gt;&lt;br&gt;&lt;b&gt;Voorkeursartwork&lt;/b&gt;&lt;br&gt;Als er meer dan één is ingeschakeld, wordt het voorkeursartwork gebruikt wanneer het nummer dit heeft. Geanimeerd artwork wordt niet getoond terwijl de speler een video afspeelt.&lt;br&gt;&lt;br&gt;&lt;b&gt;Disclaimer&lt;/b&gt;&lt;br&gt;Spotify Canvas maakt gebruik van een onofficiële Spotify API met je Spotify-account. Gebruik dit met voorzichtigheid.</string>
+  <string name="morphe_music_glass_action_buttons_title">Glazen actieknoppen</string>
+  <string name="morphe_music_glass_action_buttons_summary">Toont de actieknoppen van de speler, zoals vind-ik-leuk en delen, in een glazen stijl, zodat ze leesbaar blijven over geanimeerde artwork</string>
+  <string name="morphe_music_fullscreen_animated_player_title">Volledig scherm speler</string>
+  <string name="morphe_music_fullscreen_animated_player_summary">Toont alle geanimeerde artwork als achtergrond van de speler en verbergt de bedieningselementen na 5 seconden of wanneer er op de artwork wordt getikt</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_title">Statusbalk verbergen in volledig scherm speler</string>
+  <string name="morphe_music_fullscreen_hide_status_bar_summary">Verbergt de statusbalk terwijl de bedieningselementen van de speler verborgen zijn</string>
+  <string name="morphe_music_animated_artwork_about_summary">&lt;b&gt;Spotify Canvas&lt;/b&gt;&lt;br&gt;Toont de herhalende Canvas-video als achtergrond van de speler. Maakt gebruik van je Spotify-token, hetzelfde als voor Spotify-songteksten.&lt;br&gt;&lt;br&gt;&lt;b&gt;Apple Music artwork&lt;/b&gt;&lt;br&gt;Toont de geanimeerde albumhoes over de artwork van de speler.&lt;br&gt;&lt;br&gt;&lt;b&gt;Yandex Music video shots&lt;/b&gt;&lt;br&gt;Toont het herhalende videobeeld als achtergrond van de speler. Er is geen account nodig, maar Yandex Music is niet in alle landen beschikbaar.&lt;br&gt;&lt;br&gt;&lt;b&gt;Voorkeursartwork&lt;/b&gt;&lt;br&gt;Als er meer dan één is ingeschakeld, wordt de voorkeursartwork gebruikt wanneer het nummer deze heeft. Geanimeerde artwork wordt niet getoond terwijl de speler een video afspeelt.&lt;br&gt;&lt;br&gt;&lt;b&gt;Volledig scherm speler&lt;/b&gt;&lt;br&gt;Toont de geanimeerde artwork van alle bronnen als achtergrond van de speler. De bedieningselementen van de speler worden na 5 seconden verborgen, of wanneer op de artwork wordt getikt, en een balk toont het nummer, de live songteksten en de voortgang. Tik om de bedieningselementen opnieuw te tonen, of tik op de songteksten om deze te openen.&lt;br&gt;&lt;br&gt;&lt;b&gt;Glazen actieknoppen&lt;/b&gt;&lt;br&gt;Tekent de actieknoppen van de speler, zoals leuken en delen, als glazen capsules. Werkt met of zonder geanimeerde artwork.&lt;br&gt;&lt;br&gt;&lt;b&gt;Disclaimer&lt;/b&gt;&lt;br&gt;Spotify Canvas maakt gebruik van een onofficiële Spotify API met je Spotify-account. Gebruik dit met voorzichtigheid.</string>
   <!-- layout.lyrics.lyricsPatch -->
   <string name="morphe_music_lyrics_device_unavailable">Songteksten zijn niet beschikbaar voor dit apparaatbestand.</string>
   <string name="morphe_music_lyrics_enabled_title">Gebruik songteksten van derden</string>
@@ -835,7 +892,7 @@ Vereiste cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_share_story_loading">Story wordt gebouwd…</string>
   <string name="morphe_music_lyrics_share_story_failed">Story konnen niet worden gebouwd</string>
   <string name="morphe_music_lyrics_story_source_lyrics">Songtekst afbeeldingen</string>
-  <string name="morphe_music_lyrics_share_source_line">Gegenereerd vanuit %1$s</string>
+  <string name="morphe_music_lyrics_share_source_line">Gegenereerd vanuit %s</string>
   <string name="morphe_music_lyrics_share_source_ai_line">Gegenereerd door AI</string>
   <string name="morphe_music_lyrics_share_custom_color">Aangepaste kleur</string>
   <string name="morphe_music_lyrics_share_text_color">Tekstkleur songtekst</string>
@@ -863,15 +920,23 @@ Vereiste cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_search_empty">Voer een songtitel en een artiest in</string>
   <string name="morphe_music_lyrics_search_google">Zoeken met Google</string>
   <string name="morphe_music_lyrics_search_no_providers">Geen van de ingeschakelde providers kan naar andere nummers zoeken</string>
+  <string name="morphe_music_lyrics_import_ttml">Importeer TTML-bestand</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Songteksten uit het bestand geïmporteerd</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Het bestand bevat geen TTML-songteksten</string>
   <string name="morphe_music_lyrics_saved">Opgeslagen</string>
   <string name="morphe_music_lyrics_written_by">Geschreven door: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Gesynchroniseerde woorden of lettergrepen markeren</string>
   <string name="morphe_music_lyrics_word_sync_summary">Geef prioriteit aan woord-voor-woord songteksten wanneer beschikbaar. Wanneer songteksten woordtiming bevatten, wordt elk woord of elke lettergreep gemarkeerd in de maat met de muziek</string>
   <string name="morphe_music_lyrics_word_animation_mode_title">Stijl voor woordmarkering</string>
+  <string name="morphe_music_lyrics_word_anim_style_label">Stijl van markering</string>
   <string name="morphe_music_lyrics_word_anim_smooth">Vloeiende overgang en gloed</string>
+  <string name="morphe_music_lyrics_word_anim_smooth_desc">Zachte gradiëntsweep met subtiele lift, schaal en gloed bij aangehouden woorden</string>
   <string name="morphe_music_lyrics_word_anim_sharp">Scherpe overgang</string>
+  <string name="morphe_music_lyrics_word_anim_sharp_desc">Progressieve sweep over elk woord met een scherpe rand en zonder gloed</string>
   <string name="morphe_music_lyrics_word_anim_character">Karaktergrenzen</string>
+  <string name="morphe_music_lyrics_word_anim_character_desc">Verlicht elk woord of onderdeel tegelijkertijd zodra de tijdstempel begint</string>
   <string name="morphe_music_lyrics_word_anim_karaoke">Karaoke</string>
+  <string name="morphe_music_lyrics_word_anim_karaoke_desc">Markeert alleen het actieve woord en dimt eerdere woorden opnieuw</string>
   <string name="morphe_music_lyrics_spring_scroll_title">Spring-scrolling gebruiken</string>
   <string name="morphe_music_lyrics_spring_scroll_summary">Scrollt de songtekst met springfysica en verschuift elke regel een beetje ten opzichte van de regel erboven. Schakel dit uit om batterij te besparen op tragere apparaten</string>
   <string name="morphe_music_lyrics_relax_scroll_title">Ontspannen scrollen</string>
@@ -890,10 +955,51 @@ Vereiste cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_hide_played_summary">Verberg songtekstregels boven de regel die momenteel wordt afgespeeld</string>
   <string name="morphe_music_lyrics_hide_unplayed_title">Verberg niet-afgespeelde songteksten</string>
   <string name="morphe_music_lyrics_hide_unplayed_summary">Songtekstregels onder de huidige regel verbergen</string>
-  <string name="morphe_music_lyrics_dynamic_background_title">Dynamische achtergrond</string>
-  <string name="morphe_music_lyrics_dynamic_background_summary">Toon een vervaagde achtergrond gemaakt van de albumhoes achter de songteksten</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Dynamische achtergrond animeren</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Beweeg de achtergrond tijdens het afspelen, en laat deze pulseren op de muziek als YouTube Music toestemming heeft voor de microfoon. Schakel dit uit voor een stilstaande achtergrond die minder batterij verbruikt</string>
+  <string name="morphe_music_lyrics_panel_bg_title">Achtergrond songteksten</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Configure standaardachtergrond, dynamische achtergrond, albumhoes, effen kleur, foto of geanimeerd artwork</string>
+  <string name="morphe_music_lyrics_panel_bg_style_label">Achtergrondstijl</string>
+  <string name="morphe_music_lyrics_panel_bg_default">Standaard (App-achtergrond)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic">Dynamisch</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Geanimeerd artwork</string>
+  <string name="morphe_music_lyrics_panel_bg_default_hint">Maakt gebruik van de eenvoudige standaardachtergrond van YouTube Music zonder dynamische achtergrond of aangepaste overlays</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Speelt het geanimeerde artwork van het nummer af als geanimeerd artwork is ingeschakeld en het nummer dit heeft. Anders wordt de dynamische achtergrond gebruikt</string>
+  <string name="morphe_music_lyrics_panel_bg_cover_hint">Maakt gebruik van de albumhoes van het actieve nummer met een donkere overlay voor de leesbaarheid achter de songteksten</string>
+  <string name="morphe_music_lyrics_panel_bg_color_label">Achtergrondkleur</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_label">Aangepaste foto</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_saved">Opgeslagen aangepaste foto is gereed</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_empty">Geen foto geselecteerd (valt terug naar Standaard)</string>
+  <string name="morphe_music_lyrics_panel_bg_choose_photo">Kies foto</string>
+  <string name="morphe_music_lyrics_panel_bg_photo_applied">Aangepaste achtergrondfoto voor songteksten opgeslagen</string>
+  <string name="morphe_music_lyrics_appearance_separate_title">Paneel en volledig scherm scheiden</string>
+  <string name="morphe_music_lyrics_bg_separate_summary">Gebruik verschillende achtergrondstijlen voor het songtekstpaneel en het volledige scherm</string>
+  <string name="morphe_music_lyrics_text_color_separate_summary">Gebruik een andere tekstgrootte en kleur voor het songtekstpaneel en volledig scherm</string>
+  <string name="morphe_music_lyrics_surface_panel">Paneel</string>
+  <string name="morphe_music_lyrics_surface_fullscreen">Volledig scherm</string>
+  <string name="morphe_music_lyrics_surface_pair_summary">Paneel: %1$s · Volledig scherm: %2$s</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both_short">Beide</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_animated">Dynamisch (Geanimeerd)</string>
+  <string name="morphe_music_lyrics_panel_bg_dynamic_static">Dynamisch (Statisch)</string>
+  <string name="morphe_music_lyrics_panel_bg_off">Uit (Standaard app)</string>
+  <string name="morphe_music_lyrics_panel_bg_scope_both">Volledig scherm &amp; paneel</string>
+  <string name="morphe_music_lyrics_text_color_swatch_label">Tekstkleur</string>
+  <string name="morphe_music_lyrics_text_color_auto">Albumkleur</string>
+  <string name="morphe_music_lyrics_text_color_preset_1">Amber</string>
+  <string name="morphe_music_lyrics_text_color_preset_2">Koraal</string>
+  <string name="morphe_music_lyrics_text_color_preset_3">Munt</string>
+  <string name="morphe_music_lyrics_text_color_preset_4">Hemel</string>
+  <string name="morphe_music_lyrics_text_color_preset_5">Lavendel</string>
+  <string name="morphe_music_lyrics_text_color_preset_6">Warm wit</string>
+  <string name="morphe_music_lyrics_text_color_preset_7">Zwart</string>
+  <string name="morphe_music_lyrics_duet_palette">Duetkleuren bewerken</string>
+  <string name="morphe_music_lyrics_duet_colors_title">Kleuren duetzang</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Tik op een agent om van vooraf ingestelde kleuren te wisselen. Houd lang ingedrukt om een aangepaste kleur in te stellen</string>
+  <string name="morphe_music_lyrics_preview_line_active">Huidige tekstregel</string>
+  <string name="morphe_music_lyrics_preview_line_translation">Vertaalde of secundaire regel</string>
+  <string name="morphe_music_lyrics_preview_line_next">Volgende tekstregel</string>
+  <string name="morphe_music_lyrics_preview_line_background">Achtergrondzang</string>
+  <string name="morphe_music_lyrics_preview_line_background_translation">Achtergrond van vertaalde of secundaire regel</string>
   <string name="morphe_music_lyrics_mediasession_title">MediaSession-songteksten op het vergrendelscherm weergeven</string>
   <string name="morphe_music_lyrics_mediasession_summary">Toont de huidige regel op het vergrendelscherm, Android Auto en Bluetooth</string>
   <string name="morphe_music_lyrics_miniplayer_title">Toon miniplayer-songteksten</string>
@@ -937,6 +1043,8 @@ Van toepassing op beide limieten. Bij 1,75 tellen vier tekens van volledige bree
   <string name="morphe_music_lyrics_mini_next_offset_ms_title">Timing-offset miniplayer en MediaSession</string>
   <string name="morphe_music_lyrics_mini_next_offset_ms_summary">Verschuift wanneer de volgende regel wordt getoond in de Miniplayer en MediaSession. Gebruik een negatieve waarde als regels te laat verschijnen, bijvoorbeeld op het vergrendelscherm</string>
   <string name="morphe_settings_music_lyrics_metadata_title">Filters</string>
+  <string name="morphe_music_lyrics_embedding_filter_title">LiteRT-LM-gelijkenisfilter gebruiken</string>
+  <string name="morphe_music_lyrics_embedding_filter_summary">Verwijdert ook regels en titeldecoraties die overeenkomen met de opgeslagen filters, met behulp van het gedownloade on-device embedding-model. Alleen eigennamen en stopwoorden beschermen de tekst. Vereist het AI-zoekmodel; kan niet worden ingeschakeld voordat dit is gedownload.</string>
   <string name="morphe_music_lyrics_custom_regex_title">Metadata-regex</string>
   <string name="morphe_music_lyrics_custom_regex_summary">Reguliere expressie die wordt toegepast op titels, artiesten en albums voordat songteksten worden opgezocht en bij het beoordelen of twee titels overeenkomen. Laat leeg om beide uit te schakelen. De standaard verwijdert veelvoorkomende rommel zoals \"Official Video\", \"Remaster\", \"【插曲】\" en \"- Topic\".</string>
   <string name="morphe_music_lyrics_text_filter_title">Regex voor songtekstfilter</string>
@@ -949,8 +1057,9 @@ Van toepassing op beide limieten. Bij 1,75 tellen vier tekens van volledige bree
   <string name="morphe_music_lyrics_strip_trailing_punctuation_summary">Verwijdert punten, komma\'s, dubbele punten en puntkomma\'s aan het einde van songtekstregels. Vraagtekens, uitroeptekens, beletseltekens, aanhalingstekens en haakjes blijven behouden</string>
   <string name="morphe_music_lyrics_han_form_title">Chinese vormconversie</string>
   <string name="morphe_music_lyrics_han_form_summary">Wanneer ingeschakeld, volgt dit je doeltaal voor vertaling om songteksten te converteren tussen vereenvoudigd en traditioneel schrift</string>
-  <string name="morphe_music_lyrics_text_size_title">Tekstgrootte</string>
-  <string name="morphe_music_lyrics_text_size_summary">Grootte van de songtekst</string>
+  <string name="morphe_music_lyrics_text_size_title">Tekstgrootte en kleur</string>
+  <string name="morphe_music_lyrics_text_size_summary">Grootte en kleur van de songtekst</string>
+  <string name="morphe_music_lyrics_text_size_section_label">Tekstgrootte</string>
   <string name="morphe_music_lyrics_offset_ms_title">Globale timing-offset</string>
   <string name="morphe_music_lyrics_offset_ms_summary">Gesynchroniseerde songteksten volgen de weergave. Als ze afwijken, pas dan de timing-offset aan. Verschuif gesynchroniseerde songteksten vooruit of achteruit. Gebruik een positieve waarde als de songteksten voorlopen op het nummer.</string>
   <string name="morphe_music_lyrics_offset_slider_hint">"Veeg horizontaal om een tijdelijke offset in te stellen
@@ -1034,11 +1143,12 @@ Songteksten komen van derde-dienstverleners die niet gelieerd zijn aan, gesponso
   <string name="morphe_music_lyrics_ai_prompt_dialog_hint">Plaatshouders: {task}, {language}, {title}, {artist}, {count}, {lines}. Onbekende plaatshouders blijven ongewijzigd</string>
   <string name="morphe_music_lyrics_ai_prompt_toast_endpoint_invalid">Instellingen opgeslagen, maar het AI-eindpunt is nog niet bruikbaar</string>
   <string name="morphe_music_lyrics_ai_config_toast_saved">Instellingen opgeslagen</string>
-  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Opgeslagen in slot %1$s</string>
+  <string name="morphe_music_lyrics_ai_config_toast_slot_saved">Opgeslagen in slot %s</string>
   <string name="morphe_music_lyrics_ai_config_toast_reset">Instellingen zijn teruggezet naar de standaardinstellingen</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid_url">Basis-URL moet beginnen met http:// of https://</string>
   <string name="morphe_music_lyrics_ai_config_status_invalid">Instellingen onvolledig of afgewezen door de aanbieder</string>
   <string name="morphe_music_lyrics_ai_config_status_validating">Verbinding valideren…</string>
+  <string name="morphe_music_lyrics_ai_gemini_nano_unavailable">Gemini Nano is niet geïnstalleerd of niet beschikbaar op dit apparaat</string>
   <string name="morphe_music_lyrics_ai_config_status_connected">%1$s: Verbonden! (%2$s)</string>
   <string name="morphe_music_lyrics_ai_config_status_failed_reason">Verbinding mislukt: %s</string>
   <string name="morphe_music_lyrics_ai_config_test_connection">Verbinding testen</string>
@@ -1099,49 +1209,18 @@ Het inschakelen van crossfade wijzigt deze instellingen voor je. De app start op
   <string name="morphe_music_crossfade_setup_dialog_potoken">De externe PoToken-provider (PotHelper) wordt niet gebruikt wanneer \'Videostreams nabootsen\' is ingeschakeld.</string>
   <string name="morphe_music_crossfade_setup_dialog_title">Crossfade instellen</string>
   <string name="morphe_music_crossfade_setup_unavailable_message">Crossfade heeft de \'Spoof video streams\'-patch nodig. Patch de app opnieuw inclusief deze patch.</string>
-  <string name="morphe_music_discord_rpc_screen_title">Discord Rich Presence</string>
-  <string name="morphe_music_discord_rpc_screen_ai_hint">Toont het nummer dat je beluistert in de status van je Discord-gebruikersprofiel</string>
-  <string name="morphe_music_discord_rpc_about_summary">"Discord Rich Presence toont het afgespeelde nummer op je Discord-profiel
-
-Als de Discord-app op dit apparaat is geïnstalleerd, wordt het nummer getoond op het account waarmee is ingelogd. Log anders in met je Discord-account
-
-Als het nummer niet wordt getoond, schakel dan \"Deel je gedetecteerde activiteiten met anderen\" in onder de privacyinstellingen voor activiteiten van Discord
-
-Om dit tijdens het afspelen op de achtergrond te laten werken, moet het batterijgebruik van YouTube Music worden ingesteld op \"Onbeperkt\""</string>
-  <string name="morphe_music_discord_rpc_account_title">Discord-account</string>
-  <string name="morphe_music_discord_rpc_account_login_failed">Kon niet inloggen bij Discord: %s</string>
-  <string name="morphe_music_discord_rpc_account_no_browser">Kon niet inloggen bij Discord, er is geen webbrowser geïnstalleerd</string>
-  <string name="morphe_music_discord_rpc_account_summary_discord_app">Niet nodig, de Discord-app op dit apparaat toont het nummer. Tik om toch in te loggen</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_in">Ingelogd als %s</string>
-  <string name="morphe_music_discord_rpc_account_summary_logged_out">Niet ingelogd. Tik om in te loggen</string>
-  <string name="morphe_music_discord_rpc_activity_name_title">Activiteitsnaam</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_artist">Artiest</string>
-  <string name="morphe_music_discord_rpc_activity_name_entry_song_title">Titel van nummer</string>
-  <string name="morphe_music_discord_rpc_button_label_title">Knoplabel</string>
-  <string name="morphe_music_discord_rpc_button_label_summary">Tekst van de knop die het nummer opent</string>
-  <string name="morphe_music_discord_rpc_details_template_title">Eerste regel</string>
-  <string name="morphe_music_discord_rpc_details_template_summary">Placeholders: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_display_category_title">Weergave</string>
-  <string name="morphe_music_discord_rpc_enabled_title">Discord Rich Presence inschakelen</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_title">Verbergen bij pauzeren</string>
-  <string name="morphe_music_discord_rpc_hide_when_paused_summary">Verwijder het nummer uit je profiel terwijl het afspelen is gepauzeerd</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_title">Metadata opschonen</string>
-  <string name="morphe_music_discord_rpc_metadata_cleanup_summary">Verwijder onnodige tekst zoals \"Official Video\", \"Remastered\" en \"- Topic\"</string>
-  <string name="morphe_music_discord_rpc_show_album_title">Albumnaam tonen</string>
-  <string name="morphe_music_discord_rpc_show_album_summary">Toon de albumnaam met de artwork</string>
-  <string name="morphe_music_discord_rpc_show_buttons_title">Knop tonen</string>
-  <string name="morphe_music_discord_rpc_show_buttons_summary">Toon een knop die het nummer opent in YouTube Music</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_title">Tijdstempels tonen</string>
-  <string name="morphe_music_discord_rpc_show_timestamps_summary">Toon de verstreken en resterende tijd van het nummer</string>
-  <string name="morphe_music_discord_rpc_state_template_title">Tweede regel</string>
-  <string name="morphe_music_discord_rpc_state_template_summary">Placeholders: {song.name}, {artist.name}, {album.name}</string>
-  <string name="morphe_music_discord_rpc_templates_category_title">Tekst</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_title">Gesynchroniseerde woorden vloeiend animeren</string>
   <string name="morphe_music_lyrics_word_smooth_sweep_summary">Markeert elk woord met een zachte veeg, gloed en lichte lift terwijl het gezongen wordt. Schakel dit uit om batterij te besparen of voor een scherpere weergave op tragere apparaten</string>
   <!-- misc.musiclinks.openMusicLinksPatch -->
   <!-- Name of the share target in the system share sheet. -->
   <string name="morphe_music_open_music_links_share_label">Afspelen op YouTube Music</string>
   <string name="morphe_music_open_music_links_searching">Zoeken op YouTube Music</string>
+  <!-- Shown when only the first songs of a playlist can be read from the service, such as the first 100 songs of a Spotify playlist, or when the playlist has more than 500 songs. -->
+  <string name="morphe_music_open_music_links_playlist_partial">Alleen de eerste %1$s van de %2$s nummers van de afspeellijst kunnen worden afgespeeld</string>
+  <!-- Number of playlist songs in the queue so far, out of all songs. Shown when the queue opens and every 25 songs, while the others are still searched. -->
+  <string name="morphe_music_open_music_links_playlist_progress">%1$s van de %2$s nummers geladen</string>
+  <!-- Number of playlist songs found on YouTube Music and added to the queue, out of all songs. -->
+  <string name="morphe_music_open_music_links_playlist_loaded">Afspeellijst geladen: %1$s van de %2$s nummers gevonden</string>
   <string name="morphe_music_open_music_links_not_found">Niet gevonden op YouTube Music</string>
   <string name="morphe_music_open_music_links_no_link">Geen Spotify-, Apple Music- of Deezer-link gevonden</string>
   <string name="morphe_music_background_audio_video_search_title">Zoeken op de achtergrond</string>
@@ -1155,7 +1234,7 @@ Om dit tijdens het afspelen op de achtergrond te laten werken, moet het batterij
   <!-- video.audio.loudness.smartLoudnessPatch -->
   <string name="morphe_music_smart_loudness_title">Slimme luidheidsregeling</string>
   <string name="morphe_music_smart_loudness_ai_hint">Normaliseert het volume van tracks tussen zachte en harde nummers via het spelermenu</string>
-  <string name="morphe_music_smart_loudness_summary">Voegt Slimme luidheidsregeling toe aan het spelersmenu om het luidheidsdoel te wijzigen. Heeft geen effect tijdens het streamen naar een Sonos-speaker of wanneer luidheidsnormalisatie is uitgeschakeld</string>
+  <string name="morphe_music_smart_loudness_summary">Voegt Slimme luidheidsregeling toe aan het spelermenu om het luidheidsdoel te wijzigen. Heeft geen effect tijdens het streamen naar een luidspreker of wanneer luidheidsnormalisatie is uitgeschakeld</string>
   <!-- LKFS is a unit of loudness. %s is a negative number. -->
   <string name="morphe_music_smart_loudness_target_value">%s LKFS</string>
   <string name="morphe_music_smart_loudness_target_title">Luidheidsdoel</string>

@@ -9,10 +9,15 @@ package app.morphe.patches.reddit.layout.snapscroll
 
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.newInstance
 import app.morphe.patcher.opcode
+import app.morphe.patcher.string
+import app.morphe.patches.reddit.layout.volumekeys.LazyListRequestScrollToItemFingerprint
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -50,7 +55,7 @@ internal object ScrollingLogicConstructorFingerprint : Fingerprint(
 )
 
 /**
- * Coroutine of SnapFlingBehavior.fling, which calls the SnapLayoutInfoProvider methods
+ * Coroutine of 'SnapFlingBehavior.fling', which calls the SnapLayoutInfoProvider methods
  * calculateApproachOffset(velocity, decayOffset) and calculateSnapOffset(velocity).
  */
 internal object SnapFlingResultFingerprint : Fingerprint(
@@ -98,5 +103,47 @@ internal object SpringFactoryFingerprint : Fingerprint(
         literal(1.0f),
         literal(1500.0f),
         opcode(Opcode.NEW_INSTANCE)
+    )
+)
+
+/**
+ * Content of the custom feed screen, which creates the list state of its feed.
+ * Custom feeds do not use the feed list state holder of the other feeds.
+ */
+internal object CustomFeedContentFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/feeds/custom/impl/screen/",
+    name = "invoke",
+    filters = listOf(
+        checkCast({ LazyListRequestScrollToItemFingerprint.originalClassDef.type }),
+        string("custom_screen_surface"),
+        fieldAccess(
+            opcode = Opcode.SGET_OBJECT,
+            definingClass = "Lcom/reddit/feeds/data/FeedType;",
+            name = "CUSTOM",
+            location = MatchAfterWithin(5)
+        )
+    )
+)
+
+/**
+ * Remembers the list state of a feed, with the feed list state holder that 'Volume key navigation' tracks.
+ */
+internal object FeedListStateFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/feeds/ui/composables/feed/",
+    // Not the create method of a holder lambda, which also makes a new instance of its own class.
+    isStatic = true,
+    filters = listOf(
+        newInstance($$"Lcom/reddit/feeds/ui/composables/feed/LazyListStateWithPostTrackingKt$rememberFeedListStateHolder$")
+    )
+)
+
+/**
+ * A post screen, which also shows its comments in a list from [FeedListStateFingerprint].
+ */
+internal object PostDetailListStateFingerprint : Fingerprint(
+    definingClass = "Lcom/reddit/postdetail/",
+    filters = listOf(
+        methodCall(reference = { FeedListStateFingerprint.originalMethod }),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately())
     )
 )

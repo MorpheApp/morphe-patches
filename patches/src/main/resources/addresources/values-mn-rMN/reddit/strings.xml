@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Нуух</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Фидийн авто-скролл</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Фид дээр фидийг удаан гүйлгэх \"play\" товчлуур харагдана. Фид дээр товслох үед гүйлгэх үйл явц зогсоно</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Feed-үүд дээр feed-ийг алгуур гүйлгэх тоглуулах товчлуур харагддаг. Навигацийн товчлууруудыг нуух тохиргоог идэвхжүүлсэн үед утаснууд дээр уг товчлуур навигацийн мөрөнд харагдана. Feed дээр товших нь гүйлгэхийг зогсооно</string>
   <string name="morphe_feed_auto_scroll_summary_off">Фид дээр \"play\" товчлуур харагдахгүй</string>
   <string name="morphe_feed_auto_scroll_speed_title">Авто-скроллын хурд</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Уудаан</string>
@@ -61,11 +61,29 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Хурдан</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Маш хурдан</string>
   <string name="morphe_feed_auto_scroll_start">Автоматаар гүйлгэхийг эхлүүлэх</string>
-  <string name="morphe_feed_auto_scroll_stop">Автоматаар гүйлгэхийг зогсоох</string>
+  <string name="morphe_feed_auto_scroll_pause">Автоматаар гүйлгэхийг зогсоох</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Feed-ийг гүйлгэх snap хэлбэр</string>
   <string name="morphe_snap_feed_scroll_summary_on">Хуруугаараа гүйлгэх бүрд дараагийн эсвэл өмнөх нийтлэл шууд дээгүүр гарч ирнэ. Удаан чирвэл ердийнхөөр гүйлгэнэ</string>
   <string name="morphe_snap_feed_scroll_summary_off">Хуруугаараа гүйлгэхэд feed чөлөөтэй гүйнэ</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Булангир пост карт</string>
+  <string name="morphe_feed_cards_summary_on">Feed-ийн постууд нь эргэн тойронд нь зайтай, булангир картуудаар харагдана</string>
+  <string name="morphe_feed_cards_summary_off">Feed-ийн постууд нь тусгаарлах шугамаар зааглагдсан хавтгай жагсаалтаар харагдана</string>
+  <string name="morphe_feed_cards_ai_hint">Feed-ийн постуудыг тусгаарлах шугамаар зааглагдсан хавтгай жагсаалтын оронд тусдаа булангир картууд болгох</string>
+  <string name="morphe_feed_cards_corner_title">Булангийн бөөрөнхийлэл</string>
+  <string name="morphe_feed_cards_corner_summary">Картын булангууд хэр зэрэг бөөрөнхий байхыг заана. 0 нь дөрвөлжин карт болгоно</string>
+  <string name="morphe_feed_cards_spacing_title">Картын зай</string>
+  <string name="morphe_feed_cards_spacing_summary">Картуудын хоорондох зай</string>
+  <string name="morphe_feed_cards_stacked_title">Давхарласан картууд</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Нүүр хуудасны фийд дээр ирэх постууд нь доод хэсгийн хэсэгт зөөлөн сүүдэртэй картын багц хэлбэрээр хуримтлагдана</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Ирэх постууд нь энгийн жагсаалтынх шиг гүйлгэгдэнэ</string>
+  <string name="morphe_feed_cards_stack_count_title">Багцад байгаа картууд</string>
+  <string name="morphe_feed_cards_stack_count_summary">Доод хэсгийн дээр хэдэн ирэх пост хуримтлагдахыг заана</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Багцын бүдгэрэлт</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Багц дахь картууд арын дэвсгэрт хэр их бүдгэрэхийг заана. 0 нь унтраана</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Давхарлалын бүдгэрүүлэлт</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Давхарлал дахь хэдэн карт бүдгэрүүлэхийг заана. 0 бол унтраана</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Өндөр чанартай аватарууд</string>
   <string name="morphe_high_quality_avatars_summary">Хэрэглэгчийн аватаруудыг бүтэн нягтралтайгаар харуулна</string>
@@ -85,6 +103,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Өндөр контрасттай товчлуурууд</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Навигацийн хэсгийн сонгогдоогүй товчнууд болон дээд талын табыг саарал өнгөөр биш, гэрэлт горимд хар, харанхуй горимд цагаан өнгөөр харуулна</string>
+  <!-- layout.bottombar.navigationLabelSizePatch -->
+  <string name="morphe_navigation_label_size_title">Шовны хэмжээ</string>
+  <string name="morphe_navigation_label_size_summary">Навигацийн хэсэг дэх товчлуурын нэрний текстийн хэмжээ. Багтахгүй байгаа нэрсийг \"...\" хэлбэрээр харуулна</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
   <string name="morphe_collapse_all_comments_title">Бүх сэтгэгдлийг хумигнах товчлуур</string>
   <string name="morphe_collapse_all_comments_summary">Постын сэтгэгдлийн тооны хажууд бүх сэтгэгдлийг хумигнах эсвэл дэлгэх товчлуурыг харуулна</string>
@@ -94,6 +115,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Хариултууд (гол сэтгэгдлүүд нээлттэй хэвээр байна)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Хариултын хариултууд (шууд хариултууд нээлттэй хэвээр байна)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Сэтгэгдэл дэх хэрэглэгчийн аватарыг нуух</string>
+  <string name="morphe_hide_comment_avatars_summary">Сэтгэгдэл бичсэн хүмүүсийн нэрийн хажууд байх аватарыг нууна</string>
   <string name="morphe_hide_comment_community_badges_title">Сэтгэгдэл дээрх хамт олны тэмдгийг нуух</string>
   <string name="morphe_hide_comment_community_badges_summary">Сэтгэгдэл бичсэн хүмүүсийн нэрний хажууд байх хамт олны ололт амжилтын тэмдгийг нууна</string>
   <string name="morphe_hide_comment_user_flairs_title">Сэтгэгдэл дээрх хэрэглэгчийн тэмдгийг нуух</string>
@@ -195,6 +218,12 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_harmony_os">HarmonyOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_my_preset">Миний урьдчилсан тохиргоо</string>
+  <string name="morphe_glass_navigation_bar_preset_save">Миний урьдчилсан тохиргоогоор хадгалах</string>
+  <string name="morphe_glass_navigation_bar_preset_remove">Миний урьдчилсан тохиргоог устгах</string>
+  <string name="morphe_glass_navigation_bar_preset_saved">Миний урьдчилсан тохиргоогоор хадгалалаа</string>
+  <string name="morphe_glass_navigation_bar_preset_removed">Миний урьдчилсан тохиргоог устгалаа</string>
   <string name="morphe_glass_navigation_bar_readability_title">Уншигдах байдал</string>
   <string name="morphe_glass_navigation_bar_readability_summary">Цайвар бүрсийн шилний ард хуудсыг гэрэлтгэж, бараан шилний ард бараан болгосноор дүрс болон шошгонуудыг тод харагдуулна</string>
   <string name="morphe_glass_navigation_bar_refraction_title">Гуялт</string>
@@ -206,6 +235,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Хайлт нь навигацийн зурхны хажууд, эсвэл таблет дээр хажуугийн хашaan доор байрлах дугуй товчлуур юм. Үүнийг зурхны дотор байршуулахын тулд \"Навигацийн зурхыг засах\" хэсэгт \"Хайлт\"-ыг нэмнэ үү</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Хайлт нь Нүүр хуудасны дээд хэсэгт байрлана</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Хайлт</string>
+  <string name="morphe_glass_navigation_bar_search_side_title">Хайлтын товчлуурын байрлал</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_right">Баруун</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_left">Зүүн</string>
   <string name="morphe_glass_navigation_bar_shine_title">Гялалзах</string>
   <string name="morphe_glass_navigation_bar_shine_summary">Гэрэл шилний ирмэгт тусах бөгөөд булангуур хэсгүүд нь илүү тод, дээд хэсгээрээ зөөлөн гэрэлтэнэ</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Шовруудыг харуулах</string>
@@ -245,6 +277,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Регуляр илэрхийлэл</string>
   <string name="morphe_keyword_filters_empty">Түлхүүр үг шүүлтүүр байхгүй байна</string>
   <string name="morphe_keyword_filters_invalid">Буруу регуляр илэрхийлэл: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit-ийн шүүлтүүрүүд</string>
+  <string name="morphe_subreddit_filters_summary">Регуляр илэрхийллээс хамаарсан нэртэй subreddit-үүдийн feed-ийн постуудыг нуух. Том жижиг үсгийг ялгахгүй. Постууд тухайн subreddit дотор нуугдахгүй</string>
+  <string name="morphe_subreddit_filters_hint">Регуляр илэрхийлэл</string>
+  <string name="morphe_subreddit_filters_empty">Subreddit-ийн шүүлтүүр байхгүй байна</string>
+  <string name="morphe_subreddit_filters_invalid">Буруу регуляр илэрхийлэл: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Фийдийн медиагийн дээд өндөр</string>
   <string name="morphe_feed_media_max_height_summary">Фийд дэх зураг, видео болон галерейн өндрийн дээд хэмжээг тэдгээрийн өргөний олон тололтоор заана. Илүү өндөр медиаг таслаж харуулна. 1.33 нь Reddit-ийн үндсэн тохиргоо юм</string>
@@ -285,6 +323,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Дээд мэнюйн профайл товч</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">\"Та\" хэсгийг навигацийн цэснээс устгалаа. Үүнийг нээхийн тулд дээд мэнюйн профайл дүрс дээр дарна уу</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">\"Та\" хэсгийг навигацийн цэснээс устгаж, дээд мэнүнд дүрсээр харуулна</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Гүйлгэх</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Feed автоматаар гүйлгэх (тоглуулах/зогсоох)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Чат</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Чат (товчлуур)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Эсвэл тусгай фидийн холбоосыг хуулж тавина уу</string>
@@ -368,6 +408,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Постын дэлгэрэнгүйг гүйлгэхийг идэвхгүй болгох</string>
   <string name="morphe_disable_post_detail_swipe_summary">Пост дотор хажуу тийш гүйлгэхэд дараах эсвэл өмнөх пост нээгдэхгүй болно</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Постын текстийг фийд дээр харуулах</string>
+  <string name="morphe_show_post_text_in_feed_summary">Зураг, галерей болон видео постын текстийг фийд дээрх медиа файлын доор харуулна</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Постын текстийн мөр</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Медиа файлын доор харуулах постын текстийн мөрийн дээд тоо</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Нууцлагдсан профайлуудыг хайх</string>
   <string name="morphe_search_hidden_profiles_summary">Профайл хайлт хийхэд пост болон сэтгэгдлээ нуусан профайлуудын постуудыг олох боломжийг олгоно</string>
@@ -548,7 +593,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Нугалаа сэтгэгдлийг санаж байх</string>
   <string name="morphe_remember_collapsed_comments_summary">Таны нугалсан сэтгэгдлүүд постыг дахин нээх үед нугалсан хэвээр байна</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Видео татаж авахыг зөвшөөрөх</string>
+  <string name="morphe_allow_video_downloads_summary">Зарим subreddits болон сэтгэгдэл дэх видео шиг Reddit-ээс татаж авах боломжгүй видеонуудад \"Татаж авах\" товчлуурыг харуулах</string>
   <string name="morphe_download_all_dialog_message">Зөвхөн үзэж буй зүйлээ хадгалах уу, эсвэл галерейн бүх зүйлсийг хадгалах уу?</string>
   <string name="morphe_download_all_all">Бүх %s</string>
   <string name="morphe_download_all_done">%s зүйл хадгалагдлаа</string>
@@ -558,7 +605,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">%2$s зүйлийн %1$s-ыг хадгаллаа</string>
   <string name="morphe_download_all_started">%s зүйл татаж байна</string>
   <string name="morphe_download_all_this_one">Зөвхөн үүнийг</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Татаж авах байршил</string>
   <string name="morphe_download_location_account_anonymous">Нэрээ нууцлах (гаралтын цонх эсвэл нэвтрээгүй)</string>
   <string name="morphe_download_location_account_current">%s (одоогийнх)</string>
@@ -667,7 +713,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">Өөрчлөлтийг хэрэглэхийн тулд фийдийг шинэчлээрэй</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">жишээ нь: доод хэсгийн барыг тунгалаг болгох, видео автоматаар тоглуулахыг зогсоох</string>
-  <string name="morphe_settings_assistant_offtopic_note">Би зөвхөн %1$s аппликейшнийг тохируулах болон өөрчлөх тохиргоонуудыг олдог. \"Сурталчилгааны постуудыг нуух\" эсвэл \"барыг тунгалаг болгох\" гэх мэт зүйлийг туршаад үзээрэй.</string>
+  <string name="morphe_settings_assistant_offtopic_note">Би зөвхөн %s апп-ыг тохируулах болон өөрчлөх тохиргоонуудыг олдог. \"сурталчилгааг нуух\" эсвэл \"барыг тунгалаг болгох\" гэх мэт зүйлсийг туршаад үзээрэй.</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Засварлагчийг нээнэ: товчнуудыг чирж дарааллыг өөрчлөх, устгахын тулд \"Устгах\" дээр дарах, Хайлт, Чат, Бүтээх эсвэл Оролтын хайрцгийг буцаан гарах эсвэл нийгэмлэгийн дэнлүүг нэмэхийн тулд \"Нэмэх\"-ийг ашиглана уу. Хадгалсны дараа Reddit-ийг дахин ачааллана уу.</string>
   <string name="morphe_finer_text_size_ai_hint">Reddit-ийн текстийн хэмжээг 85%-аас 200% хүртэл нарийвчлан тохируулах глэйдерийг нээнэ.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Харанхуй горим</string>

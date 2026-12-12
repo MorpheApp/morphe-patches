@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Skryť</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Automatické skrolovanie feedu</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Feedy zobrazujú tlačidlo prehratie, ktoré pomaly skroluje feed. Dotknutie sa feedu zastaví skrolovanie</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Feedy zobrazujú tlačidlo prehratie, ktoré pomaly posúva feed. Pri zapnutom Skryť navigačné tlačidlá telefóny zobrazujú toto tlačidlo v navigačnej lište. Dotknutím feedu sa posúvanie zastaví</string>
   <string name="morphe_feed_auto_scroll_summary_off">Feedy nezobrazujú tlačidlo prehratie</string>
   <string name="morphe_feed_auto_scroll_speed_title">Rýchlosť automatického skrolovania</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Pomalý</string>
@@ -61,11 +61,29 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Rýchly</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Veľmi rýchly</string>
   <string name="morphe_feed_auto_scroll_start">Spustiť automatické skrolovanie</string>
-  <string name="morphe_feed_auto_scroll_stop">Zastaviť automatické skrolovanie</string>
+  <string name="morphe_feed_auto_scroll_pause">Poznať automatické posúvanie</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Preskokové scrolling prúdu</string>
   <string name="morphe_snap_feed_scroll_summary_on">Každý rýchly pohyb presunie obsah na začiatok nasledujúceho alebo predchádzajúceho príspevku. Pomalé potiahnutie posúva obsah ako obvykle</string>
   <string name="morphe_snap_feed_scroll_summary_off">Rýchle pohyby posúvajú prúd voľne</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Zaoblené karty príspevkov</string>
+  <string name="morphe_feed_cards_summary_on">Príspevky vo feede sa zobrazujú ako zaoblené karty s medzerami okolo nich</string>
+  <string name="morphe_feed_cards_summary_off">Príspevky vo feede sa zobrazujú ako plochý zoznam s deliacimi čiarami</string>
+  <string name="morphe_feed_cards_ai_hint">Premeňte príspevky vo feede na samostatné zaoblené karty namiesto plochého zoznamu s deliacimi čiarami</string>
+  <string name="morphe_feed_cards_corner_title">Zaoblenie rohov</string>
+  <string name="morphe_feed_cards_corner_summary">Ako sú zaoblené rohy karty. 0 znamená hranaté karty</string>
+  <string name="morphe_feed_cards_spacing_title">Medzery medzi kartami</string>
+  <string name="morphe_feed_cards_spacing_summary">Priestor okolo každej karty</string>
+  <string name="morphe_feed_cards_stacked_title">Vrstvené karty</string>
+  <string name="morphe_feed_cards_stacked_summary_on">V domovských feedoch sa nad spodným panelom hromadia nadchádzajúce príspevky ako balík kariet s jemnými tieňmi</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Nadchádzajúce príspevky sa posúvajú ako bežný zoznam</string>
+  <string name="morphe_feed_cards_stack_count_title">Karty v balíku</string>
+  <string name="morphe_feed_cards_stack_count_summary">Koľko nadchádzajúcich príspevkov sa hromadí nad spodným panelom</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Ztmavenie balíka</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Do akéj miery karty v balíku splývajú s pozadím. Hodnota 0 funkciu vypne</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Rozostrenie zásobníka</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Koľko kariet v zásobníku je rozostrených. 0 túto funkciu vypne</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatary vo vysokej kvalite</string>
   <string name="morphe_high_quality_avatars_summary">Zobrazuje avatary používateľov v plnom rozlíšení</string>
@@ -85,6 +103,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Tlačidlá s vysokým kontrastom</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Zobrazuje nevybrané tlačidlá navigačnej lišty a horné karty v čiernej farbe vo svetlom režime a v bielej farbe v tmavom režime namiesto sivej</string>
+  <!-- layout.bottombar.navigationLabelSizePatch -->
+  <string name="morphe_navigation_label_size_title">Veľkosť popisov</string>
+  <string name="morphe_navigation_label_size_summary">Veľkosť textu názvov tlačidiel v navigačnej lište. Názvy, ktoré sa nezmestia, končia znakmi \"…\"</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
   <string name="morphe_collapse_all_comments_title">Tlačidlo na z collapse-ovanie všetkých komentárov</string>
   <string name="morphe_collapse_all_comments_summary">Zobrazí tlačidlo vedľa počtu komentárov príspevku, ktoré zcollapse-uje alebo rozbalí všetky komentáre</string>
@@ -94,6 +115,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Odpovede (hlavné komentáre zostanú otvorené)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Odpovede na odpovede (priame odpovede zostanú otvorené)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Skryť avatary používateľov v komentároch</string>
+  <string name="morphe_hide_comment_avatars_summary">Skryje avatar vedľa mien autorov komentárov</string>
   <string name="morphe_hide_comment_community_badges_title">Skryť odznaky komunity v komentároch</string>
   <string name="morphe_hide_comment_community_badges_summary">Skryje odznak úspechu komunity vedľa mien autorov komentárov</string>
   <string name="morphe_hide_comment_user_flairs_title">Skryť používateľské flairy v komentároch</string>
@@ -195,6 +218,12 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_harmony_os">HarmonyOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_my_preset">Moje nastavenie</string>
+  <string name="morphe_glass_navigation_bar_preset_save">Uložiť ako Moje nastavenie</string>
+  <string name="morphe_glass_navigation_bar_preset_remove">Odstrániť Moje nastavenie</string>
+  <string name="morphe_glass_navigation_bar_preset_saved">Uložené ako Moje nastavenie</string>
+  <string name="morphe_glass_navigation_bar_preset_removed">Moje nastavenie bolo odstránené</string>
   <string name="morphe_glass_navigation_bar_readability_title">Čitateľnosť</string>
   <string name="morphe_glass_navigation_bar_readability_summary">Zosvetľuje stránku za svetlým mrazeným sklom a stmieva ju za tmavým sklom, aby ikony a popisky zostali jasné</string>
   <string name="morphe_glass_navigation_bar_refraction_title">Refrakcia</string>
@@ -206,6 +235,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Vyhľadávanie je okrúhle tlačidlo vedľa navigačného panela alebo pod bočným panelom na tabletoch. Ak ho chcete umiestniť do panelu, pridajte Vyhľadávanie v časti Upraviť navigačný panel</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Hľadanie sa nachádza v hornej časti Domov</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Hľadať</string>
+  <string name="morphe_glass_navigation_bar_search_side_title">Strana tlačidla Hľadať</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_right">Pravo</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_left">Ľavo</string>
   <string name="morphe_glass_navigation_bar_shine_title">Lesk</string>
   <string name="morphe_glass_navigation_bar_shine_summary">Svetlo dopadajúce na hranu skla, v rohoch jasnejšie, s jemnou žiarou pozdĺž horného okrajov</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Zobraziť popisky</string>
@@ -245,6 +277,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Regulárny výraz</string>
   <string name="morphe_keyword_filters_empty">Žiadne filtre kľúčových slov</string>
   <string name="morphe_keyword_filters_invalid">Neplatný regulárny výraz: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Filtre subredditov</string>
+  <string name="morphe_subreddit_filters_summary">Skryte príspevky z feedu z subredditov, ktorých názov zodpovedá regulárnemu výrazu. Pri zodpovedaní sa nezohľadňuje veľkosť písmen. Príspevky nie sú skryté priamo v danom subreddite</string>
+  <string name="morphe_subreddit_filters_hint">Regulárny výraz</string>
+  <string name="morphe_subreddit_filters_empty">Žiadne filtre subredditov</string>
+  <string name="morphe_subreddit_filters_invalid">Neplatný regulárny výraz: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Maximálna výška médií v informačnom kanáli</string>
   <string name="morphe_feed_media_max_height_summary">Maximálna výška obrázkov, videí a galérií v informačnom kanáli ako násobok ich šírky. Vyššie médiá sa orezávajú. Predvolená hodnota Redditu je 1,33.</string>
@@ -285,6 +323,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Tlačidlo Profil v hornom paneli</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Položka Vy bola odstránená z navigačného panela. Na jej otvorenie klepnite na ikonu profilu v hornom paneli</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Odstráni položku Vy z navigačného panela a zobrazí ju ako ikonu v hornom paneli</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Posúvať</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Automatické posúvanie feedu (prehrať/poznať)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Chat</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Chat (skratka)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Alebo vložte odkaz na vlastný feed</string>
@@ -368,6 +408,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Zakázať potiahnutie v detailoch príspevku</string>
   <string name="morphe_disable_post_detail_swipe_summary">Bocné potiahnutie v príspevku už neotvorí nasledujúci ani predchádzajúci príspevok</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Zobrazovať text príspevku vo feede</string>
+  <string name="morphe_show_post_text_in_feed_summary">Zobrazuje text príspevkov s obrázkami, galériami a videami pod médiom vo feedoch</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Riadky textu príspevku</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Maximálny počet riadkov textu príspevku zobrazených pod médiom</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Hľadať skryté profily</string>
   <string name="morphe_search_hidden_profiles_summary">Umožňuje vyhľadávanie v profiloch nájsť príspevky profilov, ktoré svoje príspevky alebo komentáre skrývajú</string>
@@ -548,7 +593,9 @@ V aplikácii je toto nastavenie možné vypnúť. Operáciu zruší len vymazani
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Pamätať si zbalené komentáre</string>
   <string name="morphe_remember_collapsed_comments_summary">Komentáre, ktoré zbalíte, zostanú zbalené, keď príspevok znova otvoríte.</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Povoliť sťahovanie videí</string>
+  <string name="morphe_allow_video_downloads_summary">Zobrazovať možnosť sťahovania pre videá, ktoré Reddit neponúka, napríklad videá v niektorých subredditoch a videá v komentároch</string>
   <string name="morphe_download_all_dialog_message">Uložiť len položku, ktorú si prezeráte, alebo všetky položky v galérii?</string>
   <string name="morphe_download_all_all">Všetkých %s</string>
   <string name="morphe_download_all_done">%s položiek uložených</string>
@@ -558,7 +605,6 @@ V aplikácii je toto nastavenie možné vypnúť. Operáciu zruší len vymazani
   <string name="morphe_download_all_partial">Uložených %1$s z %2$s položiek</string>
   <string name="morphe_download_all_started">Sťahujem %s položiek</string>
   <string name="morphe_download_all_this_one">Len túto</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Umiestnenie na sťahovanie</string>
   <string name="morphe_download_location_account_anonymous">Anonymné (odhlásené alebo inkognito)</string>
   <string name="morphe_download_location_account_current">%s (aktuálny)</string>
@@ -667,7 +713,7 @@ Ak chcete použiť staršiu verziu, musíte Reddit &lt;b&gt;odinštalovať&lt;/b
   <string name="morphe_filters_saved">Aktualizujte feed, aby sa zmeny aplikovali</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">napr. urobte spodný panel priehľadným, zastavte automatické prehrávanie videí</string>
-  <string name="morphe_settings_assistant_offtopic_note">Nájdem len nastavenia na prispôsobenie a modovanie aplikácie %1$s. Skúste niečo ako \"skryť sponzorované príspevky\" alebo \"urobiť panel priehľadným\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Nájdem len nastavenia na prispôsobenie a modifikáciu aplikácie %s. Skúste niečo ako \"skryť propagované príspevky\" alebo \"urobiť lištu priehľadnou\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Otvára editor: tlačidlá môžete presúvať pre zmenu poradia, ťuknutím na Odstraniť ich skryjete, pomocou Pridať môžete vrátiť Hľadanie, Chat, Vytvoriť alebo Inbox, prípadne pridať skratku na komunitu. Po uložení Reddit reštartujte.</string>
   <string name="morphe_finer_text_size_ai_hint">Otvára posuvník veľkosti textu v Reddite s jemnejšími krokmi od 85 % do 200 %.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Tmavý režim</string>
@@ -678,7 +724,7 @@ Ak chcete použiť staršiu verziu, musíte Reddit &lt;b&gt;odinštalovať&lt;/b
   <string name="morphe_reddit_builtin_auto_dark_mode_does">Sleduje tmavý režim vášho telefónu alebo prepína pri východe a západe slnka.</string>
   <string name="morphe_reddit_builtin_themes_title">Svetlá téma a tmavá téma</string>
   <string name="morphe_reddit_builtin_themes_path">Nastavenia &gt; Tmavý režim &gt; Svetlá téma / Tmavá téma</string>
-  <string name="morphe_reddit_builtin_themes_does">Vyberie farebnú tému Redditu, napríklad Night alebo Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">Vyberá farebnú tému Redditu, napríklad Night alebo Midnight (AMOLED).</string>
   <string name="morphe_reddit_builtin_default_view_title">Predvolený zobrazenie</string>
   <string name="morphe_reddit_builtin_default_view_path">Nastavenia &gt; Možnosti zobrazenia &gt; Predvolené zobrazenie</string>
   <string name="morphe_reddit_builtin_default_view_does">Zobrazuje feedy ako veľké karty alebo kompaktné riadky.</string>

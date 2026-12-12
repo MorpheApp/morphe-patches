@@ -311,7 +311,7 @@ val videoInformationPatch = patch(
                     addInstructions(
                         2,
                         """
-                            invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->setPlaybackSpeedMenu($EXTENSION_PLAYBACK_SPEED_MENU_INTERFACE)V                            
+                            invoke-static { p0 }, $EXTENSION_CLASS->setPlaybackSpeedMenu($EXTENSION_PLAYBACK_SPEED_MENU_INTERFACE)V                            
                             iput-object v$playerControllerClassRegister, p0, $playerControllerField
                         """
                     )
@@ -719,7 +719,7 @@ fun playerStatusHook(targetMethodClass: String, targetMethodName: String) {
         val insertIndex = indexOfFirstInstructionOrThrow(Opcode.SGET_OBJECT) + 1
         addInstruction(
             insertIndex,
-            "invoke-static/range { p1 .. p1 }, $targetMethodClass->$targetMethodName(Ljava/lang/Enum;)V"
+            "invoke-static { p1 }, $targetMethodClass->$targetMethodName(Ljava/lang/Enum;)V"
         )
     }
 }
@@ -733,7 +733,7 @@ fun playerStatusOverrideHook(targetMethodClass: String, targetMethodName: String
         addInstructions(
             indexOfFirstInstructionOrThrow(Opcode.SGET_OBJECT),
             """
-                invoke-static/range { p1 .. p1 }, $targetMethodClass->$targetMethodName(Ljava/lang/Enum;)Z
+                invoke-static { p1 }, $targetMethodClass->$targetMethodName(Ljava/lang/Enum;)Z
                 move-result t0
                 if-eqz t0, :continue
                 return-void

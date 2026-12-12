@@ -16,7 +16,6 @@ import static app.morphe.extension.youtube.patches.voiceovertranslation.Transcri
 import static app.morphe.extension.youtube.patches.voiceovertranslation.TranscriptTranslator.TRANSLATION_SERVICE_MY_MEMORY;
 import static app.morphe.extension.youtube.patches.voiceovertranslation.TranscriptTranslator.TRANSLATION_SERVICE_OPENROUTER;
 import static app.morphe.extension.youtube.patches.voiceovertranslation.VoiceOverTranslationPatch.TTS_ENGINE_SYSTEM;
-import static app.morphe.extension.youtube.videoplayer.LegacyPlayerControlButton.fadeInDuration;
 import static app.morphe.extension.youtube.videoplayer.LegacyPlayerControlButton.getDialogBackgroundColor;
 
 import android.content.Context;
@@ -148,7 +147,7 @@ public final class VOTBottomSheet {
 
         root.addView(scroll);
         SheetBottomDialog.SlideDialog dialog =
-                SheetBottomDialog.createSlideDialog(context, root, fadeInDuration);
+                SheetBottomDialog.createSlideDialog(context, root);
         mainRef[0] = dialog;
         PipDismissHelper.dismissOnPip(dialog);
         dialog.show();
@@ -220,14 +219,14 @@ public final class VOTBottomSheet {
 
         SheetBottomDialog.DraggableLinearLayout pickerRoot =
                 SheetBottomDialog.createMainLayout(context, getDialogBackgroundColor());
-        pickerRoot.setPadding(Dim.dp16, 0, Dim.dp16, Dim.dp16);
+        SheetBottomDialog.setContentPadding(pickerRoot);
         final int fg = ThemeUtils.getAppForegroundColor();
         pickerRoot.addView(SheetBottomDialog.createTitle(context, str("morphe_vot_translation_service_title"), fg));
 
         String selectedService = Settings.VOT_TRANSLATION_SERVICE.get();
 
         SheetBottomDialog.SlideDialog pickerDialog =
-                SheetBottomDialog.createSlideDialog(context, pickerRoot, fadeInDuration);
+                SheetBottomDialog.createSlideDialog(context, pickerRoot);
 
         LinearLayout listLayout = new LinearLayout(context);
         listLayout.setOrientation(LinearLayout.VERTICAL);
@@ -306,10 +305,10 @@ public final class VOTBottomSheet {
         final int fg = ThemeUtils.getAppForegroundColor();
         SheetBottomDialog.DraggableLinearLayout pickerRoot =
                 SheetBottomDialog.createMainLayout(context, getDialogBackgroundColor());
-        pickerRoot.setPadding(Dim.dp16, 0, Dim.dp16, Dim.dp16);
+        SheetBottomDialog.setContentPadding(pickerRoot);
         pickerRoot.addView(SheetBottomDialog.createTitle(context, str("morphe_vot_tts_voice_type"), fg));
         SheetBottomDialog.SlideDialog pickerDialog =
-                SheetBottomDialog.createSlideDialog(context, pickerRoot, fadeInDuration);
+                SheetBottomDialog.createSlideDialog(context, pickerRoot);
         ScrollView scroll = new ScrollView(context);
         LinearLayout listLayout = new LinearLayout(context);
         listLayout.setOrientation(LinearLayout.VERTICAL);
@@ -414,17 +413,15 @@ public final class VOTBottomSheet {
                                     String selectedValue, int fg, int rippleColor,
                                     int speakerRes,
                                     SheetBottomDialog.SlideDialog pickerDialog) {
-        LinearLayout row = createCheckedListItem(context);
+        LinearLayout row = createCheckedListItem(context, fg);
 
         ImageView check = row.findViewById(ID_MORPHE_CHECK_ICON);
-        check.setColorFilter(fg);
         boolean isSelected = value.equals(selectedValue);
         check.setVisibility(isSelected ? View.VISIBLE : View.GONE);
         row.findViewById(ID_MORPHE_CHECK_ICON_PLACEHOLDER)
                 .setVisibility(isSelected ? View.GONE : View.VISIBLE);
         TextView itemText = row.findViewById(ID_MORPHE_ITEM_TEXT);
         itemText.setText(label);
-        itemText.setLayoutParams(new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
 
         FrameLayout speakerButton = new FrameLayout(context);
         LinearLayout.LayoutParams buttonLp = new LinearLayout.LayoutParams(Dim.dp40, Dim.dp40);
@@ -543,7 +540,7 @@ public final class VOTBottomSheet {
                                            SheetBottomDialog.SlideDialog mainDialog) {
         SheetBottomDialog.DraggableLinearLayout pickerRoot =
                 SheetBottomDialog.createMainLayout(context, getDialogBackgroundColor());
-        pickerRoot.setPadding(Dim.dp16, 0, Dim.dp16, Dim.dp16);
+        SheetBottomDialog.setContentPadding(pickerRoot);
         pickerRoot.addView(SheetBottomDialog.createTitle(context, title, ThemeUtils.getAppForegroundColor()));
 
         ListView listView = new ListView(context);
@@ -556,7 +553,7 @@ public final class VOTBottomSheet {
         listView.setAdapter(adapter);
 
         SheetBottomDialog.SlideDialog pickerDialog =
-                SheetBottomDialog.createSlideDialog(context, pickerRoot, fadeInDuration);
+                SheetBottomDialog.createSlideDialog(context, pickerRoot);
 
         listView.setOnItemClickListener((parent, view, position, id) -> {
             Settings.VOT_CAPTION_LANGUAGE.save(langValues[position]);

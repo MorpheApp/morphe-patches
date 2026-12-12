@@ -9,6 +9,7 @@ package app.morphe.extension.music.patches.lyrics.derive;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
@@ -21,7 +22,7 @@ import java.util.Objects;
 
 public class OpenAIClientTest {
 
-    // ── chatUrl ──
+    // -- chatUrl --
 
     @Test
     public void chatUrlNullReturnsNull() {
@@ -84,7 +85,7 @@ public class OpenAIClientTest {
                 OpenAIClient.chatUrl("https://generativelanguage.googleapis.com/v1beta/openai"));
     }
 
-    // ── isValidExtraBody ──
+    // -- isValidExtraBody --
 
     @Test
     public void isValidExtraBodyNullOrEmptyTrue() {
@@ -105,7 +106,7 @@ public class OpenAIClientTest {
         assertFalse(OpenAIClient.isValidExtraBody("\"string\"")); // bare value
     }
 
-    // ── isValidExtraHeaders ──
+    // -- isValidExtraHeaders --
 
     @Test
     public void isValidExtraHeadersNullOrEmptyTrue() {
@@ -139,7 +140,7 @@ public class OpenAIClientTest {
         assertFalse(OpenAIClient.isValidExtraHeaders("not json"));
     }
 
-    // ── isSkipToken ──
+    // -- isSkipToken --
 
     @Test
     public void isSkipTokenNullTrue() {
@@ -173,7 +174,7 @@ public class OpenAIClientTest {
         assertFalse(OpenAIClient.isSkipToken("Skip a beat"));
     }
 
-    // ── extractLastNumberedBlock ──
+    // -- extractLastNumberedBlock --
 
     @Test
     public void extractLastNumberedBlockReturnsLastNumberedBlock() {
@@ -200,7 +201,7 @@ public class OpenAIClientTest {
         assertNull(OpenAIClient.extractLastNumberedBlock("just some text\nno numbers here"));
     }
 
-    // ── fitsOneRequest ──
+    // -- fitsOneRequest --
 
     @Test
     public void fitsOneRequestSmallListTrue() {
@@ -222,7 +223,7 @@ public class OpenAIClientTest {
         assertFalse(OpenAIClient.fitsOneRequest(lines));
     }
 
-    // ── mapResponse ──
+    // -- mapResponse --
 
     @Test
     public void mapResponseNullReturnsNull() {
@@ -287,7 +288,7 @@ public class OpenAIClientTest {
         assertEquals("translated two", result.get(1));
     }
 
-    // ── renderPrompt ──
+    // -- renderPrompt --
 
     @Test
     public void renderPromptFillsVariables() {
@@ -337,8 +338,8 @@ public class OpenAIClientTest {
                 "My Song", "My Artist", List.of("a line"));
         assertTrue(keywords.contains("My Song"));
         assertTrue(keywords.contains("a line"));
-        assertTrue(!OpenAIClient.STORY_PROMPT.equals(OpenAIClient.KEYWORD_PROMPT));
-        assertTrue(!OpenAIClient.KEYWORD_PROMPT.equals(OpenAIClient.DEFAULT_PROMPT));
+        assertNotEquals(OpenAIClient.STORY_PROMPT, OpenAIClient.KEYWORD_PROMPT);
+        assertNotEquals(OpenAIClient.KEYWORD_PROMPT, OpenAIClient.DEFAULT_PROMPT);
     }
 
     @Test
@@ -362,9 +363,12 @@ public class OpenAIClientTest {
 
     @Test
     public void parseStoryJsonStrictAndFallback() {
-        String json = "```json\n{\"has_verified_bg\": true, \"one_line_hook\": \"hook\","
-                + " \"background\": \"bg\", \"lyric_story\": \"story\","
-                + " \"key_metaphor\": \"meta\", \"mood_tags\": [\"m1\", \"m2\"]}\n```";
+        String json = """
+                ```json
+                {"has_verified_bg": true, "one_line_hook": "hook", \
+                "background": "bg", "lyric_story": "story", \
+                "key_metaphor": "meta", "mood_tags": ["m1", "m2"]}
+                ```""";
         StoryAiResult result = OpenAIClient.parseStoryJson(json, 200);
         assertNotNull(result);
         assertTrue(result.hasVerifiedBg());

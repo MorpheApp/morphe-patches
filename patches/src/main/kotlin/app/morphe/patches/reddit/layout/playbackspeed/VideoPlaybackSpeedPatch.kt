@@ -9,8 +9,10 @@ package app.morphe.patches.reddit.layout.playbackspeed
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.returnEarly
 import app.morphe.patches.reddit.misc.settings.settingsPatch
 import app.morphe.patches.reddit.misc.version.is_2026_40_0_or_greater
+import app.morphe.patches.reddit.misc.version.is_2026_41_0_or_greater
 import app.morphe.patches.reddit.misc.version.versionCheckPatch
 import app.morphe.patches.reddit.shared.Constants.COMPATIBILITY_REDDIT
 import app.morphe.util.setExtensionIsPatchIncluded
@@ -44,10 +46,15 @@ val videoPlaybackSpeedPatch = patch(
             it.method.addInstructions(
                 returnMatch.index,
                 """
-                    invoke-static/range { v$returnRegister .. v$returnRegister }, $EXTENSION_CLASS->getVariant(Lcom/reddit/features/VideoPlaybackSpeedVariant;)Lcom/reddit/features/VideoPlaybackSpeedVariant;
+                    invoke-static { v$returnRegister }, $EXTENSION_CLASS->getVariant(Lcom/reddit/features/VideoPlaybackSpeedVariant;)Lcom/reddit/features/VideoPlaybackSpeedVariant;
                     move-result-object v$returnRegister
                 """
             )
+        }
+
+        // 2026.40.0 only has the menu.
+        if (is_2026_41_0_or_greater) {
+            IsHoldToSpeedSupportedFingerprint.method.returnEarly(true)
         }
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)

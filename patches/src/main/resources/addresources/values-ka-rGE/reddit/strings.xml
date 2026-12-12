@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">దాმალვა</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">ფიდის ავტომატური სქროლირება一项</string>
-  <string name="morphe_feed_auto_scroll_summary_on">ფიდებში ჩნდება ღილაკი \"Play\", რომელიც ნელა სქროლავს ფიდს. ფიდზე შეხება სქროლვას აჩერებს</string>
+  <string name="morphe_feed_auto_scroll_summary_on">ფიდებში ჩნდება ღილაკი \"play\", რომელიც ნელა სქროლავს ფიდს. навіგაციის ღილაკების დამალვის შემთხვევაში, ტელეფონებში ღილაკი ჩნდება навіგაციის პანელზე. ფიდზე შეხმა მუშაობას შეაჩერებს</string>
   <string name="morphe_feed_auto_scroll_summary_off">ფიდებში ღილაკი \"Play\" არ ჩანს</string>
   <string name="morphe_feed_auto_scroll_speed_title">ავტომატური სქროლვების სიჩქარე</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">ნელი</string>
@@ -61,11 +61,29 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">სწრაფი</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">ძალიან სწრაფი</string>
   <string name="morphe_feed_auto_scroll_start">ავტო-სქროლიংის დაწყება</string>
-  <string name="morphe_feed_auto_scroll_stop">ავტო-სქროლინგის შეჩერება</string>
+  <string name="morphe_feed_auto_scroll_pause">შეაჩერეთ ავტო-სქროლვა</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">ფიდის სწრაფი სქროლინგი</string>
   <string name="morphe_snap_feed_scroll_summary_on">თითის სწრაფი მოძრაობით გადასვლა ხდება მომდევნო ან წინა პოსტის დასაწყისზე. ნელი გადაწევა სქროლავს ჩვეულებრივად</string>
   <string name="morphe_snap_feed_scroll_summary_off">სწრაფი მოძრაობებით ფიდი თავისუფლად სქროლავს</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">მრგვალკუთხიანი პოსტბარათები</string>
+  <string name="morphe_feed_cards_summary_on">ფიდის პოსტები ჩანს როგორც მომრგვალებული ბარათები მათ გარშემო თავისუფალი სივრცით</string>
+  <string name="morphe_feed_cards_summary_off">ფიდის პოსტები ჩანს როგორც ჩვეულებრივი სია გამყოფი ხაზებით</string>
+  <string name="morphe_feed_cards_ai_hint">შეცვალეთ ფიდის პოსტები ცალკეულ მომრგვალებულ ბარათებად გამყოფი ხაზების მქონე სიის ნაცვლად</string>
+  <string name="morphe_feed_cards_corner_title">კუთხეების მომრგვალება</string>
+  <string name="morphe_feed_cards_corner_summary">რამდენად მომრგვალებულია ბარათის კუთხეები. 0 ნიშნავს კვადრატულ ბარათებს</string>
+  <string name="morphe_feed_cards_spacing_title">ბარათებს შორის დაცილება</string>
+  <string name="morphe_feed_cards_spacing_summary">სივრცე თითოეული ბარათის გარშემო</string>
+  <string name="morphe_feed_cards_stacked_title">გროვებული ბარათები</string>
+  <string name="morphe_feed_cards_stacked_summary_on">მთავარი ფიდების გვერდზე, მომავალი პოსტები გროვდება ქვედა პანელის ზემოთ, როგორც ბარათების დასტა რბილი ჩრდილებით</string>
+  <string name="morphe_feed_cards_stacked_summary_off">მომავალი პოსტები ჩანს როგორც ჩვეულებრივი სია</string>
+  <string name="morphe_feed_cards_stack_count_title">ბარათები დასტაში</string>
+  <string name="morphe_feed_cards_stack_count_summary">რამდენი მომავალი პოსტი დაგროვდეს ქვედა პანელის ზემოთ</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">დასტას გაფერმკრთალება</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">რამდენად გაფერმკრთალდეს დასტაში არსებული ბარათები ფონზე. 0 რთავს ამ ფუნქციას</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">სტეკის გაბლურება</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">რამდენ ბარათია გაბლურებული სტეკში. 0 რთავს მას</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">მაღალი ხარისხის ავატარები</string>
   <string name="morphe_high_quality_avatars_summary">აჩვენებს მომხმარებლის ავატარებს სრული რეზოლუციით</string>
@@ -85,6 +103,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">მაღალი კონტრასტის ღილაკები</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">ანაჩვენებს ნავიგაციის პანელის არჩეულ ღილაკებსა და ზედა ჩანართებს შავში ღია რეჟიმში და თეთრში მუქ რეჟიმში, ნაცისფრის ნაცვლად</string>
+  <!-- layout.bottombar.navigationLabelSizePatch -->
+  <string name="morphe_navigation_label_size_title">იარლიყის ზომა</string>
+  <string name="morphe_navigation_label_size_summary">ნავიგაციის პანელზე ღილაკების სახელების ტექსტის ზომა. სახელები, რომლებიც არ ეტევა, სრულდება \"...\"-ით</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
   <string name="morphe_collapse_all_comments_title">ყველა კომენტარის ჩაკეცვის ღილაკი</string>
   <string name="morphe_collapse_all_comments_summary">აჩვენებს ღილაკს პოსტის კომენტარების რაოდენობის გვერდით, რომელიც კეცავს ან შლის ყველა კომენტარს</string>
@@ -94,6 +115,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">პასუხები (მთავარი კომენტარები რჩება გახსნილი)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">პასუხები პასუხებზე (პირდაპირი პასუხები რჩება გახსნილი)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">მომხმარებლების ავატარების დამალვა კომენტარებში</string>
+  <string name="morphe_hide_comment_avatars_summary">მალავს ავატარს კომენტარის ავტორების სახელების გვერდით</string>
   <string name="morphe_hide_comment_community_badges_title">საზოგადოების ბეიჯების დამალვა კომენტარებში</string>
   <string name="morphe_hide_comment_community_badges_summary">მალავს საზოგადოების მიღწევის ბეიჯს კომენტარის ავტორების სახელების გვერდით</string>
   <string name="morphe_hide_comment_user_flairs_title">მომხმარებლების ფლეირების დამალვა კომენტარებში</string>
@@ -195,6 +218,12 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_harmony_os">HarmonyOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_my_preset">ჩემი წინასწარი პარამეტრები</string>
+  <string name="morphe_glass_navigation_bar_preset_save">შენახვა როგორც ჩემი წინასწარი პარამეტრები</string>
+  <string name="morphe_glass_navigation_bar_preset_remove">ჩემი წინასწარი პარამეტრების წაშლა</string>
+  <string name="morphe_glass_navigation_bar_preset_saved">შენახულია როგორც ჩემი წინასწარი პარამეტრები</string>
+  <string name="morphe_glass_navigation_bar_preset_removed">ჩემი წინასწარი პარამეტრები წაშლილია</string>
   <string name="morphe_glass_navigation_bar_readability_title">წაკითხვადობა</string>
   <string name="morphe_glass_navigation_bar_readability_summary">აფ𝗰ალებს გვერდს ღია ფერის დააბრაზიან შუშის უკან და აბნელებს მას მუქი შუშის უკან, რათა ხატულები და წარწერები მკაფიო დარჩეს</string>
   <string name="morphe_glass_navigation_bar_refraction_title">რეფრაქცია</string>
@@ -206,6 +235,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">ძებნა არის მრგვალი ღილაკი ნავიგაციის პანელის გვერდით, ან პლანშეტებზე გვერდითა პანელის ქვემოთ. მისი პანელში მოსაქცევად, დაამატეთ ძებნა ნავიგაციის პანელის რედაქტირებაში</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">ძებნა არის მთავარი გვერდის ზედა ნაწილში</string>
   <string name="morphe_glass_navigation_bar_search_button_label">ძებნა</string>
+  <string name="morphe_glass_navigation_bar_search_side_title">ძებნის ღილაკის განლაგება</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_right">მარჯვნივ</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_left">მარცხნივ</string>
   <string name="morphe_glass_navigation_bar_shine_title">ბრწყინვალება</string>
   <string name="morphe_glass_navigation_bar_shine_summary">სინათლე, რომელიც ეხ trifft მინის კიდეს, უფრო მკვეთრია კუთხეებში და რბილი ნათებით არის ზედა ნაწილზე</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">ლეიბლების ჩვენება</string>
@@ -245,6 +277,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">რეგულარული გამოსახულება</string>
   <string name="morphe_keyword_filters_empty">საკვანძო სიტყვების ფილტრები არ არსებობს</string>
   <string name="morphe_keyword_filters_invalid">არასწორი რეგულარული გამოსახულება: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Subreddit-ის ფილტრები</string>
+  <string name="morphe_subreddit_filters_summary">დამალეთ ფიდის პოსტები იმ subreddit-ებიდან, რომელთა სახელიც შეესაბამება რეგულარულ გამოსახულებას. შესაბამისობისას რეგისტრი არ ითვალისწინება. პოსტები არ იმალება თავად subreddit-ის შიგნით</string>
+  <string name="morphe_subreddit_filters_hint">რეგულარული გამოსახულება</string>
+  <string name="morphe_subreddit_filters_empty">Subreddit-ის ფილტრები არ არის</string>
+  <string name="morphe_subreddit_filters_invalid">არასწორი რეგულარული გამოსახულება: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">ფიდის მედიის მაქსიმალური სიმაღლე</string>
   <string name="morphe_feed_media_max_height_summary">სურათების, ვიდეოებისა და გალერეების მაქსიმალური სიმაღლე ფიდში, როგორც მათი სიგანის ჯერადი. უფრო მაღალი მედია იჭრება. 1.33 არის Reddit-ის ნაგულისხმევი მნიშვნელობა</string>
@@ -285,6 +323,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">პროფილის ღილაკი ზედა პანელში</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">თქვენი პროფილი წაშლილია ნავიგაციის პანელიდან. მის გასახსნელად დააჭირეთ პროფილის ხატულას ზედა პანელში</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">შლის თქვენს პროფილს ნავიგაციის პანელიდან და აჩვენებს მას როგორც ხატულას ზედა პანელში</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">სქროლვა</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">ფიდის ავტო-სქროლვა (ჩართვა/შეჩერება)</string>
   <string name="morphe_navigation_bar_shortcut_chat">ჩატი</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">ჩატი (სწრაფი წვდომა)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">ან ჩასვით ფიდის პერსონალური ბმული</string>
@@ -368,6 +408,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">გამოთიშეთ პოსტის დეტალების გადასვრიფვა</string>
   <string name="morphe_disable_post_detail_swipe_summary">პოსტში გვერდით გადასვრიფვას აღარ გახსნის მომდევნო ან წინა პოსტს</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">პოსტის ტექსტის ჩვენება ფიდში</string>
+  <string name="morphe_show_post_text_in_feed_summary">აჩვენებს სურათის, გალერეის და ვიდეო პოსტების ტექსტს მედიის ქვემოთ ფიდებში</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">პოსტის ტექსტის ხაზები</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">მედიის ქვემოთ wyświetნებული პოსტის ტექსტის ხაზების მაქსიმალური რაოდენობა</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">დამალული პროფილების ძებნა</string>
   <string name="morphe_search_hidden_profiles_summary">პროფილის ძიებისას პოულობს იმ პროფილების პოსტებს, რომლებიც მალავენ თავიანთ პოსტებს ან კომენტარებს</string>
@@ -548,7 +593,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">ჩაკეცილი კომენტარების დამახსოვრება</string>
   <string name="morphe_remember_collapsed_comments_summary">კომენტარები, რომლებსაც ჩაკეცავთ, ჩაკეცილი დარჩება პოსტის ხელახლა გახსნისას</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">ვიდეოების ჩამოტვირთვის დაშვება</string>
+  <string name="morphe_allow_video_downloads_summary">აჩვენე ჩამოტვირთვა იმ ვიდეოებისთვის, რომელთათვისაც Reddit არ სთავაზობს ჩამოტვირთვას, მაგალითად, ზოგიერთი სუბრედიტის ვიდეოებისა და კომენტარებში არსებული ვიდეოებისთვის</string>
   <string name="morphe_download_all_dialog_message">შენახოთ მხოლოდ ის ელემენტი, რომელსაც ნახულობთ, თუ გალერეის ყველა ელემენტი?</string>
   <string name="morphe_download_all_all">ყველა %s</string>
   <string name="morphe_download_all_done">%s ელემენტი შენახულია</string>
@@ -558,7 +605,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">შენახულია %1$s %2$s ელემენტიდან</string>
   <string name="morphe_download_all_started">%s ელემენტის ჩამოტვირთვა</string>
   <string name="morphe_download_all_this_one">მხოლოდ ეს</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">ჩამოტვირთვის მდებარეობა</string>
   <string name="morphe_download_location_account_anonymous">ანონიმური (სისტემიდან გასული ან ინკოგნიტო რეჟიმი)</string>
   <string name="morphe_download_location_account_current">%s (მიმდინარე)</string>
@@ -667,7 +713,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">გააახლეთ ფიდი ცვლილებების ასასახად</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">მაგ. გახადეთ ქვედა პანელი გამჭვირვალე, გათიშეთ ვიდეოების ავტომატური დაკვრა</string>
-  <string name="morphe_settings_assistant_offtopic_note">მე მხოლოდ %1$s აპლიკაციის მორგებისა და მოდიფიკაციის პარამეტრებს ვპოულობ. სცადეთ რამე, როგორიცაა \"დამალეთ რეკლამირებული პოსტები\" ან \"გახადეთ პანელი გამჭვირვალე\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">ვპოულობ მხოლოდ პარამეტრებს %s აპლიკაციის მორგებისა და მოდიფიკაციისთვის. სცადეთ რამე, მაგალითად: \"დამალე რეკლამირებული პოსტები\" ან \"გახადე პანელი გამჭვირვალე\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">აღებს რედაქტორს: გადააადგილეთ ღილაკები თანმიმდევრობის შესაცვლელად, დააჭირეთ „წაშლას“ ერთ-ერთის დასამალად, გამოიყენეთ „დამატება“ ძიების, ჩატის, შექმნისა ან შემოსულების აღსადგენად, ან დაამატეთ საზოგადოების ჩემოფანი. შენახვის შემდეგ გადატვირთეთ Reddit.</string>
   <string name="morphe_finer_text_size_ai_hint">ხსნის Reddit-ის ტექსტის ზომის სლაიდერს უფრო ზუსტი ნაბიჯებით 85%-დან 200%-მდე.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">ბნელი რეჟიმი</string>
@@ -678,7 +724,7 @@ Second \"item\" text"</string>
   <string name="morphe_reddit_builtin_auto_dark_mode_does">მიჰყვება თქვენი ტელეფონის ბნელ რეჟიმს ან იცვლება მზის ამოსვლისა და ჩასვლის დროს.</string>
   <string name="morphe_reddit_builtin_themes_title">ღია თემა და ბნელი თემა</string>
   <string name="morphe_reddit_builtin_themes_path">პარამეტრები &gt; ღამის რეჟიმი &gt; ღია თემა / მუქი თემა</string>
-  <string name="morphe_reddit_builtin_themes_does">ირჩევს Reddit-ის ფერების თემას, მაგალითად, Night ან Midnight (AMOLED).</string>
+  <string name="morphe_reddit_builtin_themes_does">ირჩევს Reddit-ის ფერების თემას, მაგალითად Night ან Midnight (AMOLED).</string>
   <string name="morphe_reddit_builtin_default_view_title">ნაგულისხმევი ხედი</string>
   <string name="morphe_reddit_builtin_default_view_path">პარამეტრები &gt; ხედის პარამეტრები &gt; ნაგულისხმევი ხედი</string>
   <string name="morphe_reddit_builtin_default_view_does">აჩვენებს ფიდებს დიდი ბარათების ან კომპაქტური სტრიქონების სახით.</string>

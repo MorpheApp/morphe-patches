@@ -69,6 +69,11 @@ public final class GlassNavigationBarPatch {
         SOLID
     }
 
+    public enum GlassSearchButtonSide {
+        END,
+        START
+    }
+
     public static final class FrostedGlassAvailability implements Setting.Availability {
         @Override
         public boolean isAvailable() {
@@ -209,8 +214,42 @@ public final class GlassNavigationBarPatch {
     }
 
     /**
-     * Keeps the touch ripple of a bottom bar button inside the glass. The button itself is not clipped,
-     * since the notification badge reaches above it.
+     * Makes the icon and the label of a bottom bar button smaller, in the middle of the button.
+     */
+    private static final class BarButtonContentDraw implements Function1<ContentDrawScope, Object> {
+        private static final BarButtonContentDraw INSTANCE = new BarButtonContentDraw();
+
+        private BarButtonContentDraw() {
+        }
+
+        @Override
+        public Object invoke(ContentDrawScope scope) {
+            Canvas canvas = null;
+            int saveCount = 0;
+
+            try {
+                final long size = scope.patch_getSize();
+                canvas = scope.patch_getCanvas().patch_getNativeCanvas();
+                saveCount = canvas.save();
+                canvas.scale(BAR_BUTTON_CONTENT_SCALE, BAR_BUTTON_CONTENT_SCALE,
+                        unpackFirst(size) / 2, unpackSecond(size) / 2);
+            } catch (Exception ex) {
+                Logger.printException(() -> "BarButtonContentDraw failure", ex);
+            }
+
+            scope.patch_drawContent();
+
+            if (canvas != null) {
+                canvas.restoreToCount(saveCount);
+            }
+            return null;
+        }
+    }
+
+    /**
+     * Keeps the touch ripple of a bottom bar button inside the glass.
+     * The icon, the label and the notification badge above the icon fit in the glass,
+     * since they are made smaller if the glass is shorter than they are.
      */
     private static final class BarButtonClipDraw implements Function1<ContentDrawScope, Object> {
         private static final BarButtonClipDraw INSTANCE = new BarButtonClipDraw();
@@ -227,12 +266,9 @@ public final class GlassNavigationBarPatch {
 
             try {
                 if (barCapsuleHeightPx > 0) {
-                    final long size = scope.patch_getSize();
-                    final float width = unpackFirst(size);
-                    // Content that fits in the button or the badge room is never clipped,
-                    // even if the glass is shorter.
-                    final float top = Math.min(barCapsuleTopPx, -BAR_BUTTON_BADGE_ROOM_DP * getDensity());
-                    final float bottom = Math.max(barCapsuleTopPx + barCapsuleHeightPx, unpackSecond(size));
+                    final float width = unpackFirst(scope.patch_getSize());
+                    final float top = barCapsuleTopPx;
+                    final float bottom = barCapsuleTopPx + barCapsuleHeightPx;
                     // The first and last buttons end where the glass ends.
                     final float radius = Math.min(barCapsuleRadiusPx, Math.min(width, bottom - top) / 2);
 
@@ -289,6 +325,11 @@ public final class GlassNavigationBarPatch {
      */
     private static final long COLOR_WITHOUT_ALPHA_MASK = 0x00FFFFFFFFFFFFFFL;
 
+    /**
+     * Chat view source of the Chats tab of the Inbox.
+     */
+    private static final String CHAT_SOURCE_INBOX = "MessageInbox";
+
     private static final int GLASS_RGB_DARK = 0x1C1C1E;
     private static final int GLASS_RGB_LIGHT = 0xF2F2F7;
 
@@ -315,9 +356,9 @@ public final class GlassNavigationBarPatch {
     private static final float BAR_CAPSULE_INSET_DP = 20;
     private static final float BAR_PILL_INSET_DP = 6;
     /**
-     * Room kept above a bottom bar button, where Reddit draws the top of the notification badge.
+     * Height of the icon and the label below it in a bottom bar button.
      */
-    private static final float BAR_BUTTON_BADGE_ROOM_DP = 4;
+    private static final float BAR_BUTTON_CONTENT_HEIGHT_DP = 44;
     private static final float LABEL_GAP_DP = 6;
     /**
      * Black at 7% opacity.
@@ -387,11 +428,21 @@ public final class GlassNavigationBarPatch {
     private static final boolean SLIDING_SELECTION = GLASS_ENABLED
             && isLabelBesideIconSupported()
             && Settings.GLASS_NAVIGATION_BAR_SLIDING_SELECTION.get();
+    /**
+     * How much smaller the icon and the label of a bottom bar button are, so they fit in a shorter pill.
+     * An icon without a label below it always fits.
+     */
+    private static final float BAR_BUTTON_CONTENT_SCALE = GLASS_ENABLED && !HIDE_LABELS && !LABEL_BESIDE_ICON
+            ? Math.min(1, (BAR_CAPSULE_HEIGHT_DP * HEIGHT_PERCENT / 100 - 2 * BAR_PILL_INSET_DP)
+                    / BAR_BUTTON_CONTENT_HEIGHT_DP)
+            : 1;
     private static final boolean SEARCH_BUTTON_ENABLED = GLASS_ENABLED
             && isSearchButtonSupported()
             && Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON.get();
     private static final boolean SEARCH_TAB_ADDED = SEARCH_BUTTON_ENABLED
             && HideNavigationButtonsPatch.isSearchTabAdded();
+    private static final boolean SEARCH_BUTTON_AT_START = SEARCH_BUTTON_ENABLED
+            && Settings.GLASS_NAVIGATION_BAR_SEARCH_SIDE.get() == GlassSearchButtonSide.START;
 
     @ChecksSdkIntAtLeast(api = Build.VERSION_CODES.S)
     static final boolean FROSTED_ENABLED = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
@@ -423,6 +474,10 @@ public final class GlassNavigationBarPatch {
     private static float topBarButtonGlassHeightPx;
     private static float railWidthPx;
 
+    /**
+     * Height of the bottom bar, including the system navigation bar, in pixels.
+     */
+    private static float barHeightPx;
     /**
      * Glass of the bottom bar, in pixels from the top of the bar.
      */
@@ -541,12 +596,14 @@ public final class GlassNavigationBarPatch {
 
             setRailShown(false);
 
-            // The buttons sit inside the capsule, which ends before the search button when shown.
-            final float start = getSidePadding(getScreenWidthDp())
+            // The buttons sit inside the capsule, which leaves room for the search button on its side.
+            final float side = getSidePadding(getScreenWidthDp())
                     + BAR_CAPSULE_INSET_DP * WIDTH_PERCENT / 100;
-            final float end = isSearchButtonShown()
-                    ? start + BAR_CAPSULE_HEIGHT_DP * HEIGHT_PERCENT / 100 + SEARCH_BUTTON_GAP_DP
-                    : start;
+            final float searchSpace = isSearchButtonShown()
+                    ? BAR_CAPSULE_HEIGHT_DP * HEIGHT_PERCENT / 100 + SEARCH_BUTTON_GAP_DP
+                    : 0;
+            final float start = SEARCH_BUTTON_AT_START ? side + searchSpace : side;
+            final float end = SEARCH_BUTTON_AT_START ? side : side + searchSpace;
             return modifier.patch_padding(start, 0, end, 0);
         } catch (Exception ex) {
             Logger.printException(() -> "getBarModifier failure", ex);
@@ -598,10 +655,26 @@ public final class GlassNavigationBarPatch {
     /**
      * Injection point.
      *
-     * @return If the screen content ends above the navigation bar.
+     * @param modifier Modifier of the create chat button, which is at the bottom of its screen.
+     * @param source   Chat view source of the screen of the button.
      */
-    public static boolean padContentForBottomNav(boolean original) {
-        return !GLASS_ENABLED && original;
+    public static Object getCreateChatButtonModifier(Modifier modifier, @Nullable Object source) {
+        // The bar floats over the Chats tab of the Inbox, so the button is placed above it.
+        if (!isBarPillActive()
+                || !(source instanceof Enum<?> sourceEnum)
+                || !CHAT_SOURCE_INBOX.equals(sourceEnum.name())) {
+            return modifier;
+        }
+
+        try {
+            final float density = getDensity();
+            final float barHeight = barHeightPx > 0 ? barHeightPx : getBarRowHeightPx(density);
+            return modifier.patch_padding(0, 0, 0, (barHeight + getLift()) / density);
+        } catch (Exception ex) {
+            Logger.printException(() -> "getCreateChatButtonModifier failure", ex);
+        }
+
+        return modifier;
     }
 
     /**
@@ -755,6 +828,26 @@ public final class GlassNavigationBarPatch {
         return drawn instanceof Modifier drawnModifier
                 ? drawnModifier.patch_drawWithContent(BarButtonClipDraw.INSTANCE)
                 : drawn;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param modifier Modifier of the bottom navigation bar button, after the modifier that draws its ripple.
+     */
+    @Nullable
+    public static Object getBarButtonContentModifier(@Nullable Modifier modifier) {
+        if (modifier == null || BAR_BUTTON_CONTENT_SCALE >= 1 || !isBarPillActive()) {
+            return modifier;
+        }
+
+        try {
+            return modifier.patch_drawWithContent(BarButtonContentDraw.INSTANCE);
+        } catch (Exception ex) {
+            Logger.printException(() -> "getBarButtonContentModifier failure", ex);
+        }
+
+        return modifier;
     }
 
     /**
@@ -1104,6 +1197,13 @@ public final class GlassNavigationBarPatch {
         return SEARCH_BUTTON_ENABLED && !SEARCH_TAB_ADDED;
     }
 
+    /**
+     * @return If the search button is at the start of the bar instead of the end.
+     */
+    static boolean isSearchButtonAtStart() {
+        return SEARCH_BUTTON_AT_START;
+    }
+
     static boolean isBarPillActive() {
         return GLASS_ENABLED && !isRailShown && !isWideWindow();
     }
@@ -1264,7 +1364,7 @@ public final class GlassNavigationBarPatch {
 
         float capsuleWidth = width - 2 * left;
         if (isSearchButtonShown()) {
-            // The search button is a circle as tall as the capsule, at the end of the bar.
+            // The search button is a circle as tall as the capsule, at the side of the bar.
             GlassNavigationBarSearchButton.setBounds(
                     Math.round(height),
                     Math.round(left),
@@ -1273,11 +1373,12 @@ public final class GlassNavigationBarPatch {
 
             final float buttonWidth = height + SEARCH_BUTTON_GAP_DP * density;
             capsuleWidth -= buttonWidth;
-            if (ViewDirection.isRightToLeft()) {
+            if (ViewDirection.isRightToLeft() != SEARCH_BUTTON_AT_START) {
                 left += buttonWidth;
             }
         }
 
+        barHeightPx = barHeight;
         barCapsuleTopPx = top;
         barCapsuleHeightPx = height;
         barCapsuleRadiusPx = getCapsuleRadius(capsuleWidth, height, density);

@@ -52,6 +52,7 @@ import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.search.BaseSearchViewController;
 import app.morphe.extension.shared.settings.search.SearchAssistant;
+import app.morphe.extension.shared.settings.search.SparkleDrawable;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
@@ -97,8 +98,9 @@ final class AssistantSearch implements SearchAssistant {
         @Nullable
         Runnable buttonAction;
         /**
-         * If the card is shown even after the user closed the guide, such as while something
-         * downloads, so it can still be canceled.
+         * If the card is shown even after the user closed the guide: only while a model
+         * downloads, so it can still be canceled. Loading and indexing are not, because they
+         * often take only a moment and would make the closed card flash.
          */
         boolean busy;
     }
@@ -119,6 +121,11 @@ final class AssistantSearch implements SearchAssistant {
      * If a setting changed since the entries were loaded, so their values and summaries are old.
      */
     private boolean entriesStale = true;
+    /**
+     * Search model documents of the entries, or null if not built since the entries were loaded.
+     */
+    @Nullable
+    private List<AssistantLocalModel.SearchDocument> documents;
     private final AtomicInteger requestId = new AtomicInteger();
     @Nullable
     private Runnable pendingSearch;
@@ -141,12 +148,15 @@ final class AssistantSearch implements SearchAssistant {
                 entriesStale = true;
                 if (SharedSettings.SETTINGS_AI_SEARCH_TYPE.key.equals(key)) {
                     SettingsAssistant.onTypeChanged(this);
+                    updateSearchIcon();
                 }
             };
 
     AssistantSearch(SettingsAssistantHost host) {
         this.host = host;
         Setting.preferences.preferences.registerOnSharedPreferenceChangeListener(enabledListener);
+        // After the settings screen started and collected its search items.
+        handler.post(() -> AssistantCatalog.loadAiHintIdsInBackground(host, SEARCH_EXECUTOR));
         handler.postDelayed(this::indexSettings, INDEX_DELAY_MS);
     }
 
@@ -155,6 +165,13 @@ final class AssistantSearch implements SearchAssistant {
         cancelSearch();
         handler.removeCallbacksAndMessages(null);
         Setting.preferences.preferences.unregisterOnSharedPreferenceChangeListener(enabledListener);
+    }
+
+    private void updateSearchIcon() {
+        BaseSearchViewController controller = host.getSearchController();
+        if (controller != null) {
+            controller.updateSearchIcon(true);
+        }
     }
 
     boolean isClosed() {
@@ -176,6 +193,7 @@ final class AssistantSearch implements SearchAssistant {
      * main thread and takes a while, so it is done only once and after settings change.
      */
     private void loadEntries() {
+        documents = null;
         entries = AssistantCatalog.loadEntries(host);
         builtIns = host.getBuiltInSettings();
         entriesStale = entries.isEmpty() && builtIns.isEmpty();
@@ -197,22 +215,32 @@ final class AssistantSearch implements SearchAssistant {
         }
     }
 
+    /**
+     * @return The search model documents of the settings. Reuses the documents of the last call
+     *         unless a setting changed since, so opening the search after the settings were
+     *         indexed does not read the preferences again.
+     */
     List<AssistantLocalModel.SearchDocument> buildDocuments() {
-        loadEntries();
-        List<AssistantLocalModel.SearchDocument> documents =
+        if (entriesStale) {
+            loadEntries();
+        } else if (documents != null) {
+            return documents;
+        }
+        List<AssistantLocalModel.SearchDocument> built =
                 new ArrayList<>(entries.size() + builtIns.size());
         for (SettingEntry entry : entries) {
-            documents.add(new AssistantLocalModel.SearchDocument(entry.key,
+            built.add(new AssistantLocalModel.SearchDocument(entry.key,
                     AssistantLocalModel.buildDocumentText(
                             entry.title, AssistantKeywords.buildSearchText(entry))));
         }
         for (BuiltInSetting builtIn : builtIns) {
             if (!builtIn.title.isEmpty()) {
-                documents.add(new AssistantLocalModel.SearchDocument(builtIn.key,
+                built.add(new AssistantLocalModel.SearchDocument(builtIn.key,
                         AssistantLocalModel.buildDocumentText(
                                 builtIn.title, AssistantKeywords.buildBuiltInSearchText(builtIn))));
             }
         }
+        documents = Collections.unmodifiableList(built);
         return documents;
     }
 
@@ -293,6 +321,16 @@ final class AssistantSearch implements SearchAssistant {
 
     // endregion
 
+    @Override
+    public boolean isEnabled() {
+        return SettingsAssistant.isEnabled();
+    }
+
+    @Override
+    public boolean isGuideDismissed() {
+        return SettingsAssistant.isGuideDismissed();
+    }
+
     // region Guide
 
     @Nullable
@@ -366,10 +404,8 @@ final class AssistantSearch implements SearchAssistant {
             status.text = String.format(Locale.getDefault(),
                     str("morphe_settings_assistant_model_indexing"),
                     AssistantLocalModel.getSearchPreparePercent());
-            status.busy = true;
         } else if (AssistantLocalModel.isSearchPreparing()) {
             status.text = str("morphe_settings_assistant_model_loading");
-            status.busy = true;
         } else if (!AssistantLocalModel.isModelInstalled(activity)) {
             String error = SettingsAssistant.getDownloadError();
             status.text = error != null

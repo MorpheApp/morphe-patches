@@ -35,15 +35,19 @@ import app.morphe.extension.reddit.patches.HideVideosForYouShelfPatch;
 import app.morphe.extension.reddit.patches.HomeFeedTabsPatch;
 import app.morphe.extension.reddit.patches.KeepFeedPositionPatch;
 import app.morphe.extension.reddit.patches.KeywordFiltersPatch;
+import app.morphe.extension.reddit.patches.RoundedPostCardsPatch;
 import app.morphe.extension.reddit.patches.ShowFlairsInHomeFeedPatch;
+import app.morphe.extension.reddit.patches.ShowPostTextInFeedPatch;
 import app.morphe.extension.reddit.patches.ShowViewCountPatch;
 import app.morphe.extension.reddit.patches.SnapFeedScrollPatch;
+import app.morphe.extension.reddit.patches.SubredditFiltersPatch;
 import app.morphe.extension.reddit.patches.TabletGridFeedPatch;
 import app.morphe.extension.reddit.settings.Settings;
 import app.morphe.extension.reddit.settings.preference.BooleanSettingPreference;
 import app.morphe.extension.reddit.settings.preference.FlairFiltersPreference;
-import app.morphe.extension.reddit.settings.preference.KeywordFiltersPreference;
 import app.morphe.extension.reddit.settings.preference.NumberSettingPreference;
+import app.morphe.extension.reddit.settings.preference.RegexFiltersPreference;
+import app.morphe.extension.reddit.settings.preference.SeekBarSettingPreference;
 import app.morphe.extension.reddit.settings.preference.SeenFlairsPreference;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 
@@ -67,11 +71,13 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
                 SnapFeedScrollPatch.isPatchIncluded() ||
                 TabletGridFeedPatch.isPatchIncluded() ||
                 FullWidthFeedMediaPatch.isPatchIncluded() ||
+                RoundedPostCardsPatch.isPatchIncluded() ||
                 CollapsedHeadersPatch.isPatchIncluded() ||
                 FeedMediaMaxHeightPatch.isPatchIncluded() ||
                 ShowViewCountPatch.isPatchIncluded() ||
                 HidePostHeaderElementsPatch.isPatchIncluded() ||
                 ShowFlairsInHomeFeedPatch.isPatchIncluded() ||
+                ShowPostTextInFeedPatch.isPatchIncluded() ||
                 AlwaysShowHidePatch.isPatchIncluded() ||
                 HideInteractivePostsPatch.isPatchIncluded() ||
                 HideCommunitiesShelfPatch.isPatchIncluded() ||
@@ -81,6 +87,7 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
                 ContentTypeFilterPatch.isPatchIncluded() ||
                 FlairFiltersPatch.isPatchIncluded() ||
                 KeywordFiltersPatch.isPatchIncluded() ||
+                SubredditFiltersPatch.isPatchIncluded() ||
                 HideAskButtonPatch.isPatchIncluded() ||
                 HidePeopleAlsoSearchForSectionPatch.isPatchIncluded() ||
                 HideAnswersPreviewPatch.isPatchIncluded();
@@ -204,6 +211,39 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
             ));
         }
 
+        if (RoundedPostCardsPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.FEED_CARDS
+            ));
+            addIndentedPreference(group, new SeekBarSettingPreference(
+                    context,
+                    Settings.FEED_CARDS_CORNER
+            ));
+            addIndentedPreference(group, new SeekBarSettingPreference(
+                    context,
+                    Settings.FEED_CARDS_SPACING
+            ));
+            addIndentedPreference(group, new BooleanSettingPreference(
+                    context,
+                    Settings.FEED_CARDS_STACKED
+            ));
+            addIndentedPreference(group, new SeekBarSettingPreference(
+                    context,
+                    Settings.FEED_CARDS_STACK_COUNT
+            ));
+            addIndentedPreference(group, new SeekBarSettingPreference(
+                    context,
+                    Settings.FEED_CARDS_STACK_DIM_AMOUNT
+            ));
+            if (RoundedPostCardsPatch.isStackBlurSupported()) {
+                addIndentedPreference(group, new SeekBarSettingPreference(
+                        context,
+                        Settings.FEED_CARDS_STACK_BLUR_AMOUNT
+                ));
+            }
+        }
+
         if (CollapsedHeadersPatch.isPatchIncluded()) {
             group.addPreference(new BooleanSettingPreference(
                     context,
@@ -252,6 +292,17 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
             group.addPreference(new BooleanSettingPreference(
                     context,
                     Settings.SHOW_FLAIRS_IN_HOME_FEED
+            ));
+        }
+
+        if (ShowPostTextInFeedPatch.isPatchIncluded()) {
+            group.addPreference(new BooleanSettingPreference(
+                    context,
+                    Settings.SHOW_POST_TEXT_IN_FEED
+            ));
+            addIndentedPreference(group, new SeekBarSettingPreference(
+                    context,
+                    Settings.POST_TEXT_IN_FEED_MAX_LINES
             ));
         }
 
@@ -318,7 +369,11 @@ public class FeedPreferenceCategory extends ConditionalPreferenceCategory {
         }
 
         if (KeywordFiltersPatch.isPatchIncluded()) {
-            group.addPreference(new KeywordFiltersPreference(context));
+            group.addPreference(new RegexFiltersPreference(context, Settings.KEYWORD_FILTERS));
+        }
+
+        if (SubredditFiltersPatch.isPatchIncluded()) {
+            group.addPreference(new RegexFiltersPreference(context, Settings.SUBREDDIT_FILTERS));
         }
     }
 

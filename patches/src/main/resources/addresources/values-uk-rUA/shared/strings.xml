@@ -39,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Не вдалося імпортувати: %s</string>
   <string name="morphe_settings_navigate_up">Перейти вгору</string>
   <string name="morphe_settings_search_hint">Пошук налаштувань</string>
+  <string name="morphe_settings_search_bar_hint">Пошук %s</string>
   <string name="morphe_settings_search_idle_description">Пошук у налаштуваннях Morphe</string>
   <string name="morphe_settings_screen_info_title">Про Morphe</string>
   <string name="morphe_settings_search_no_results_title">За запитом \'%s\' нічого не знайдено</string>
@@ -58,6 +59,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_empty_history_title">Історія пошуку порожня</string>
   <string name="morphe_settings_search_empty_history_summary">Щоб зберегти історію пошуку, введіть пошуковий запит і натисніть Enter</string>
   <string name="morphe_settings_search_history_title">Показувати історію пошуку налаштувань</string>
+  <string name="morphe_settings_search_bar_title">Показувати рядок пошуку в налаштуваннях</string>
+  <string name="morphe_settings_search_bar_summary">Екран налаштувань показує рядок пошуку з кнопками \"Мова\" та \"Про\", замість назви налаштувань і кнопки пошуку</string>
   <string name="morphe_settings_name_title">Назва налаштувань Morphe</string>
   <string name="morphe_settings_name_default_item">Типова</string>
   <string name="morphe_settings_name_entry_2">Додатково</string>
@@ -116,6 +119,11 @@ Second \"item\" text"</string>
   <string name="morphe_settings_about_contributors_period_menu">Період часу</string>
   <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
   <string name="morphe_settings_about_contributors_count">%s користувачів</string>
+  <!-- Card that opens when a contributor is tapped, with what they committed in the period picked -->
+  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
+  <string name="morphe_settings_about_contributor_commits_one">+%s коміт</string>
+  <string name="morphe_settings_about_contributor_commits">+%s комітів</string>
+  <string name="morphe_settings_about_contributor_profile">Профіль GitHub</string>
   <!-- People who donate to Morphe -->
   <string name="morphe_settings_about_supporters">Підтримувачі</string>
   <string name="morphe_settings_about_supporters_summary">Спонсори в Open Collective</string>
@@ -206,6 +214,7 @@ Second \"item\" text"</string>
 Поведінка зникла раніше в процесі пошуку, тож можливо, задіяно декілька прапорців, або одна з відповідей була неправильною"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">Налаштувати параметри MicroG</string>
   <string name="microg_settings_ai_hint">Керуйте входом в обліковий запис Google, GmsCore та налаштуваннями фонових push-повідомлень</string>
   <string name="microg_settings_summary">Відкриває налаштування MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -240,6 +249,9 @@ Second \"item\" text"</string>
 • Застосунок може випадково закриватися
 • Сповіщення можуть не працювати
 • Фонове відтворення може не працювати"</string>
+  <string name="morphe_gms_core_remote_auth_title">Вхід у застосунки Google</string>
+  <string name="morphe_gms_core_remote_auth_summary">Дозволяє входити в інші застосунки Google через MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Потребує оновлення до останньої версії MicroG-RE</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Відкрити системне меню \"Поділитися\"</string>
   <string name="morphe_open_system_share_sheet_summary">Відкриває системне меню \"Поділитися\" замість вбудованого, коли ви ділитеся вмістом</string>
@@ -308,17 +320,21 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_summary_local">ШІ-пошук на вашому телефоні знаходить налаштування за змістом вашого запиту</string>
   <string name="morphe_settings_assistant_suggestions">ШІ-підказки</string>
   <string name="morphe_settings_assistant_best_matches">Найкращі збіги</string>
-  <string name="morphe_settings_ai_search_title">ШІ-пошук</string>
+  <string name="morphe_settings_ai_search_type_title">ШІ-пошук</string>
+  <string name="morphe_settings_ai_search_type_entry_none">Пошук без ШІ</string>
+  <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
+  <string name="morphe_settings_ai_search_gemini_nano_unavailable">Gemini Nano не підтримується на цьому пристрої</string>
   <string name="morphe_settings_ai_search_summary_gemini_nano">Шукайте налаштування, описуючи те, що вам потрібно. Використовує Gemini Nano на пристрої</string>
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Шукайте налаштування, описуючи те, що вам потрібно. Використовує Gemma AI на пристрої</string>
   <string name="morphe_settings_ai_search_summary_unavailable">ШІ-пошук доступний на новіших телефонах</string>
   <string name="morphe_settings_ai_search_delete_title">Видалити завантаження ШІ-пошуку?</string>
-  <string name="morphe_settings_ai_search_delete_message">Це звільнить %s. Якщо ви знову увімкнете ШІ-пошук, він завантажиться через Wi-Fi.</string>
+  <string name="morphe_settings_ai_search_delete_message">Звільнить %s. Якщо ви знову виберете Gemma Embeddings, їх буде завантажено через Wi-Fi.</string>
   <string name="morphe_settings_ai_search_delete_confirm">Видалити</string>
   <string name="morphe_settings_ai_search_delete_keep">Залишити</string>
-  <string name="morphe_settings_assistant_downloading">Підготовка Gemini… %d%%</string>
+  <string name="morphe_settings_assistant_downloading">Підготовка Gemini… %s%%</string>
   <string name="morphe_settings_assistant_downloading_starting">Підготовка Gemini…</string>
-  <string name="morphe_settings_assistant_looking">Пошук у %1$s…</string>
+  <string name="morphe_settings_assistant_looking">Пошук у %s…</string>
   <string name="morphe_settings_assistant_unavailable">Для розумних відповідей потрібен телефон із Gemini Nano. Замість цього використовуватиметься пошук</string>
   <string name="morphe_settings_assistant_unavailable_download">Цей телефон не має Gemini Nano. Завантажте ШІ-пошук, щоб знаходити налаштування за змістом, або продовжуйте використовувати текстовий пошук</string>
   <string name="morphe_settings_assistant_model_failed">ШІ-пошук не вдалося запустити на цьому телефоні. Замість нього використано пошук за словами</string>
@@ -327,17 +343,17 @@ Second \"item\" text"</string>
   <string name="morphe_settings_assistant_model_download_message">ШІ-пошук знаходить налаштування за змістом, а не лише за словами, які ви вводите. Він завантажує %s один раз і працює на вашому телефоні, тому введені вами дані нікуди не передаються.</string>
   <string name="morphe_settings_assistant_model_download_confirm">Завантажити</string>
   <string name="morphe_settings_assistant_model_cancel">Скасувати завантаження</string>
-  <string name="morphe_settings_assistant_model_downloading">Завантаження ШІ-пошуку… %d%%</string>
+  <string name="morphe_settings_assistant_model_downloading">Завантаження ШІ-пошуку… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Перевірка завантаження…</string>
   <string name="morphe_settings_assistant_model_loading">Запуск ШІ-пошуку…</string>
-  <string name="morphe_settings_assistant_model_indexing">Підготовка ШІ-пошуку… %d%%</string>
+  <string name="morphe_settings_assistant_model_indexing">Підготовка ШІ-пошуку… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">Помилка завантаження. Перевірте з\'єднання та спробуйте ще раз.</string>
   <string name="morphe_settings_assistant_model_no_space">Недостатньо пам\'яті. Для завантаження потрібно %s вільного місця.</string>
   <string name="morphe_settings_assistant_no_match">Morphe ще не вміє цього робити</string>
   <string name="morphe_settings_assistant_reason_match">Відповідає запиту \"%s\"</string>
-  <string name="morphe_settings_assistant_linked_reason">Згадано %1$s вище</string>
+  <string name="morphe_settings_assistant_linked_reason">Згадано %s вище</string>
   <string name="morphe_settings_assistant_more">Інші налаштування, які можуть допомогти</string>
-  <string name="morphe_settings_assistant_builtin_header">У власних налаштуваннях %1$s</string>
-  <string name="morphe_settings_assistant_builtin_help">Натисніть, щоб відкрити налаштування %1$s, а потім перейдіть за вказаним шляхом.</string>
+  <string name="morphe_settings_assistant_builtin_header">У власних налаштуваннях %s</string>
+  <string name="morphe_settings_assistant_builtin_help">Натисніть, щоб відкрити налаштування %s, а потім перейдіть за вказаним шляхом.</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, відкрити налаштування %2$s</string>
 </resources>

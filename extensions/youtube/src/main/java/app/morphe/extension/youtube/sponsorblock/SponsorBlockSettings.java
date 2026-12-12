@@ -14,7 +14,6 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
@@ -42,7 +41,7 @@ public class SponsorBlockSettings {
         }
     };
 
-    public static void importDesktopSettings(@NonNull String json) {
+    public static void importDesktopSettings(String json) {
         Utils.verifyOnMainThread();
         try {
             JSONObject settingsJson = new JSONObject(json);
@@ -130,7 +129,6 @@ public class SponsorBlockSettings {
         }
     }
 
-    @NonNull
     public static String exportDesktopSettings() {
         Utils.verifyOnMainThread();
         try {

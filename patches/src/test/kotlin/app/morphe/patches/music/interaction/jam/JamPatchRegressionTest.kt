@@ -17,6 +17,8 @@ import app.morphe.patcher.util.addMethod
 import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.matchSingle
 import app.morphe.patcher.util.proxy.mutableTypes.MutableField.Companion.toMutable
+import app.morphe.patches.music.misc.playservice.is_9_35_or_greater
+import app.morphe.patches.music.misc.playservice.versionCheckPatch
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.immutable.ImmutableField
 import kotlinx.coroutines.runBlocking
@@ -38,11 +40,17 @@ class JamPatchRegressionTest {
             "Pass -PjamApk to verify both native player layouts"
         }
         val fixture = patch {
+            dependsOn(versionCheckPatch)
             execute {
                 val ui = resolveJamUiAbi(resolveJamQueueAbi())
                 val presenter = PlayerMetadataViewsFingerprint.matchSingle().originalClassDef
                 val controls = PlaybackControlViewsFingerprint.matchSingle().originalClassDef
-                val miniClicks = playbackButtonClickFingerprint(presenter.type).matchAll()
+                val miniClicks =
+                    if (is_9_35_or_greater) {
+                        PlayerMetadataCastClickFingerprint.matchAll()
+                    } else {
+                        PlayerMetadataFieldClickFingerprint.matchAll()
+                    }
                 val fullClicks = PlaybackControlsClickFingerprint.matchAll()
                 for (click in miniClicks + fullClicks) {
                     assertTrue(ui.buttons.any { it.click == click.originalMethod })
@@ -74,7 +82,7 @@ class JamPatchRegressionTest {
     @Test fun `queue ABI rejects ambiguous constructors`() = rejectInvalidConstructor(true)
 
     @Test
-    fun `dispatcher resolution ignores unused merged fields and rejects ambiguous enqueue fields`() {
+    fun `dispatcher resolution follows the enqueue dispatch call`() {
         val apkPath = System.getProperty("jamApk")
         assumeTrue(!apkPath.isNullOrBlank()) {
             "Pass -PjamApk to exercise real APK resolver failures"
@@ -97,15 +105,16 @@ class JamPatchRegressionTest {
                 manager.fields.add(extraDispatcher)
 
                 // A same-type field alone must not change which native dispatcher is selected.
+                QueueEnqueueFingerprint.clearMatch()
                 assertEquals(queue.menu.dispatcher, resolveJamQueueAbi().menu.dispatcher)
 
-                // This intentionally invalid fixture is inspected only, never serialized or
-                // installed.
+                // Nor may a read of it away from the dispatch call. This intentionally invalid
+                // fixture is inspected only, never serialized or installed.
                 queue.enqueue
                     .getMutableMethod()
                     .addInstructions(0, "iget-object v0, p0, $extraDispatcher")
-                val failure = assertFailsWith<IllegalStateException> { resolveJamQueueAbi() }
-                assertTrue(failure.message.orEmpty().contains("dispatcher field"))
+                QueueEnqueueFingerprint.clearMatch()
+                assertEquals(queue.menu.dispatcher, resolveJamQueueAbi().menu.dispatcher)
             }
         }
         val workspace = createTempDirectory("jam-dispatcher-resolution")

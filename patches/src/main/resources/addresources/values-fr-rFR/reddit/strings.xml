@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Masquer</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Défilement automatique du flux</string>
-  <string name="morphe_feed_auto_scroll_summary_on">Les flux affichent un bouton de lecture qui fait défiler lentement le flux. Toucher le flux arrête le défilement</string>
+  <string name="morphe_feed_auto_scroll_summary_on">Les flux affichent un bouton de lecture qui fait défiler lentement le flux. Avec l\'option \'Masquer les boutons de navigation\', les téléphones affichent le bouton dans la barre de navigation. Toucher le flux met le défilement en pause</string>
   <string name="morphe_feed_auto_scroll_summary_off">Les flux n\'affichent pas de bouton de lecture</string>
   <string name="morphe_feed_auto_scroll_speed_title">Vitesse du défilement automatique</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Lent</string>
@@ -61,11 +61,29 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Rapide</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Très rapide</string>
   <string name="morphe_feed_auto_scroll_start">Démarrer le défilement automatique</string>
-  <string name="morphe_feed_auto_scroll_stop">Arrêter le défilement automatique</string>
+  <string name="morphe_feed_auto_scroll_pause">Mettre en pause le défilement automatique</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Défilement par publication dans le flux</string>
   <string name="morphe_snap_feed_scroll_summary_on">Chaque mouvement rapide fait glisser vers le haut de la publication suivante ou précédente. Les glissements lents défilent normalement</string>
   <string name="morphe_snap_feed_scroll_summary_off">Les mouvements rapides font défiler le flux librement</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Cartes de publications arrondies</string>
+  <string name="morphe_feed_cards_summary_on">Les publications du flux s\'affichent sous forme de cartes arrondies espacées entre elles</string>
+  <string name="morphe_feed_cards_summary_off">Les publications du flux s\'affichent sous forme d\'une liste plate avec des lignes de séparation</string>
+  <string name="morphe_feed_cards_ai_hint">Transformez les publications du flux en cartes arrondies distinctes plutôt qu\'en une liste plate avec des lignes de séparation</string>
+  <string name="morphe_feed_cards_corner_title">Arrondi des coins</string>
+  <string name="morphe_feed_cards_corner_summary">Niveau d\'arrondi des coins des cartes. 0 donne des cartes carrées</string>
+  <string name="morphe_feed_cards_spacing_title">Espacement des cartes</string>
+  <string name="morphe_feed_cards_spacing_summary">Espace autour de chaque carte</string>
+  <string name="morphe_feed_cards_stacked_title">Cartes empilées</string>
+  <string name="morphe_feed_cards_stacked_summary_on">Dans les flux d\'accueil, les publications à venir s\'empilent au-dessus de la barre inférieure comme un jeu de cartes aux ombres douces</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Les publications à venir défilent comme une liste normale</string>
+  <string name="morphe_feed_cards_stack_count_title">Cartes de la pile</string>
+  <string name="morphe_feed_cards_stack_count_summary">Nombre de publications à venir qui s\'empilent au-dessus de la barre inférieure</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Assombrissement de la pile</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Nombre de cartes de la pile qui s\'estompent en arrière-plan. 0 pour désactiver</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Flou de la pile</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Nombre de cartes de la pile qui sont floutées. 0 pour désactiver</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Avatars en haute qualité</string>
   <string name="morphe_high_quality_avatars_summary">Affiche les avatars des utilisateurs en pleine résolution</string>
@@ -85,6 +103,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Boutons à contraste élevé</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Affiche les boutons non sélectionnés de la barre de navigation et les onglets supérieurs en noir en mode clair et en blanc en mode sombre, au lieu de les afficher en gris</string>
+  <!-- layout.bottombar.navigationLabelSizePatch -->
+  <string name="morphe_navigation_label_size_title">Taille du libellé</string>
+  <string name="morphe_navigation_label_size_summary">Taille du texte des boutons de la barre de navigation. Les noms qui ne tiennent pas se terminent par \"…\"</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
   <string name="morphe_collapse_all_comments_title">Bouton \'Réduire tous les commentaires\'</string>
   <string name="morphe_collapse_all_comments_summary">Affiche un bouton à côté du nombre de commentaires d\'une publication pour réduire ou étendre tous les commentaires</string>
@@ -94,6 +115,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Réponses (les commentaires principaux restent affichés)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Réponses aux réponses (les réponses directes restent affichées)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Masquer les avatars des utilisateurs dans les commentaires</string>
+  <string name="morphe_hide_comment_avatars_summary">Masque l\'avatar à côté du nom des auteurs des commentaires</string>
   <string name="morphe_hide_comment_community_badges_title">Masquer les badges des communautés dans les commentaires</string>
   <string name="morphe_hide_comment_community_badges_summary">Masque le badge de trophée de la communauté à côté du nom des auteurs des commentaires</string>
   <string name="morphe_hide_comment_user_flairs_title">Masquer les flairs des utilisateurs dans les commentaires</string>
@@ -195,6 +218,12 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_harmony_os">HarmonyOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_my_preset">Mon préréglage</string>
+  <string name="morphe_glass_navigation_bar_preset_save">Enregistrer comme \'Mon préréglage\'</string>
+  <string name="morphe_glass_navigation_bar_preset_remove">Supprimer \'Mon préréglage\'</string>
+  <string name="morphe_glass_navigation_bar_preset_saved">Enregistré comme \'Mon préréglage\'</string>
+  <string name="morphe_glass_navigation_bar_preset_removed">Mon préréglage supprimé</string>
   <string name="morphe_glass_navigation_bar_readability_title">Lisibilité</string>
   <string name="morphe_glass_navigation_bar_readability_summary">Éclaircit la page derrière le verre dépoli clair et l\'assombrit derrière le verre sombre, afin que les icônes et les libellés restent nets</string>
   <string name="morphe_glass_navigation_bar_refraction_title">Réfraction</string>
@@ -206,6 +235,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">La recherche est un bouton rond à côté de la barre de navigation, ou sous le panneau latéral sur tablette. Pour la placer dans la barre, ajoutez \'Rechercher\' dans \'Modifier la barre de navigation\'</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">La recherche se trouve en haut de \'Accueil\'</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Rechercher</string>
+  <string name="morphe_glass_navigation_bar_search_side_title">Côté du bouton \'Rechercher\'</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_right">À droite</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_left">À gauche</string>
   <string name="morphe_glass_navigation_bar_shine_title">Éclat</string>
   <string name="morphe_glass_navigation_bar_shine_summary">La lumière accroche le contour du verre, plus intense dans les coins, avec une douce lueur le long du bord supérieur</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Afficher les libellés</string>
@@ -245,6 +277,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Expression régulière</string>
   <string name="morphe_keyword_filters_empty">Aucun filtre par mot-clé</string>
   <string name="morphe_keyword_filters_invalid">Expression régulière invalide : %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Filtres de subreddit</string>
+  <string name="morphe_subreddit_filters_summary">Masquer les publications du flux provenant de subreddits dont le nom correspond à une expression régulière. La correspondance ne tient pas compte de la casse. Les publications ne sont pas masquées à l\'intérieur du subreddit lui-même</string>
+  <string name="morphe_subreddit_filters_hint">Expression régulière</string>
+  <string name="morphe_subreddit_filters_empty">Aucun filtre de subreddit</string>
+  <string name="morphe_subreddit_filters_invalid">Expression régulière invalide : %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Hauteur maximale des médias du flux</string>
   <string name="morphe_feed_media_max_height_summary">Hauteur maximale des images, vidéos et galeries dans le flux, exprimée en multiple de leur largeur. Les médias plus hauts sont recadrés. 1,33 est la valeur par défaut de Reddit</string>
@@ -285,6 +323,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Bouton \'Profil\' dans la barre supérieure</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">\'Toi\' a été supprimé de la barre de navigation. Appuyez sur l\'icône de profil dans la barre supérieure pour l\'ouvrir</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Supprime \'Toi\' de la barre de navigation et l\'affiche sous forme d\'icône dans la barre supérieure</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Faire défiler</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Défilement automatique du flux (lecture/pause)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Discussion</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Discussion (raccourci)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Ou collez un lien de flux personnalisé</string>
@@ -368,6 +408,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Désactiver le balayage des détails de la publication</string>
   <string name="morphe_disable_post_detail_swipe_summary">Balayer latéralement dans une publication ne permet plus d\'ouvrir la publication suivante ou précédente</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Afficher le texte des publications dans le flux</string>
+  <string name="morphe_show_post_text_in_feed_summary">Affiche le texte des publications contenant des images, des galeries et des vidéos sous les médias dans le flux</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Lignes de texte des publications</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Nombre maximal de lignes de texte des publications affichées sous les médias</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Rechercher les profils masqués</string>
   <string name="morphe_search_hidden_profiles_summary">Permet à la recherche de profils de trouver les publications des profils qui masquent leurs publications ou leurs commentaires</string>
@@ -548,7 +593,9 @@ Ceci ne peut pas être désactivé dans l'application. Seul l'effacement des don
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Mémoriser les commentaires réduits</string>
   <string name="morphe_remember_collapsed_comments_summary">Les commentaires que vous réduisez restent réduits lorsque vous rouvrez la publication</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Autoriser le téléchargement des vidéos</string>
+  <string name="morphe_allow_video_downloads_summary">Afficher \'Télécharger\' pour les vidéos que Reddit ne propose pas au téléchargement, comme les vidéos de certains subreddits et celles présentes dans les commentaires</string>
   <string name="morphe_download_all_dialog_message">Enregistrer uniquement l\'élément que vous consultez, ou tous les éléments de la galerie ?</string>
   <string name="morphe_download_all_all">Tous les %s</string>
   <string name="morphe_download_all_done">%s éléments enregistrés</string>
@@ -558,7 +605,6 @@ Ceci ne peut pas être désactivé dans l'application. Seul l'effacement des don
   <string name="morphe_download_all_partial">Enregistrement de %1$s sur %2$s éléments</string>
   <string name="morphe_download_all_started">Téléchargement de %s éléments</string>
   <string name="morphe_download_all_this_one">Celui-ci</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Emplacement de téléchargement</string>
   <string name="morphe_download_location_account_anonymous">Anonyme (déconnecté ou en navigation privée)</string>
   <string name="morphe_download_location_account_current">%s (actuel)</string>
@@ -667,7 +713,7 @@ Pour utiliser une ancienne version, vous devez &lt;b&gt;désinstaller&lt;/b&gt; 
   <string name="morphe_filters_saved">Actualisez le flux pour appliquer les modifications</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">par ex. rendre la barre inférieure transparente, empêcher la lecture automatique des vidéos</string>
-  <string name="morphe_settings_assistant_offtopic_note">Je trouve uniquement des paramètres permettant de personnaliser et de modifier l\'application %1$s. Essayez une recherche comme \"masquer les publications sponsorisées\" ou \"rendre la barre transparente\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Je trouve uniquement des paramètres permettant de personnaliser et de modifier l\'application %s. Essayez une recherche comme \"masquer les publications sponsorisées\" ou \"rendre la barre transparente\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Ouvre un éditeur : faites glisser les boutons pour les réorganiser, appuyez sur \'Supprimer\' pour en masquer un, utilisez \'Ajouter\' pour rétablir \'Rechercher\', \'Discussion\', \'Créer\' ou \'Boîte de réception\', ou ajoutez un raccourci vers une communauté. Redémarrez Reddit après l\'enregistrement.</string>
   <string name="morphe_finer_text_size_ai_hint">Ouvre le curseur de taille du texte de Reddit avec des paliers plus fins de 85% à 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Mode Sombre</string>

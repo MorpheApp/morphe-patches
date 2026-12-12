@@ -23,8 +23,6 @@ import app.morphe.patcher.resource.resourceId
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patches.music.layout.miniplayer.miniplayerColorHookPatch
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
-import app.morphe.patches.music.misc.mediasession.addSetPlaybackStateHook
-import app.morphe.patches.music.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.music.misc.playservice.is_9_38_or_greater
 import app.morphe.patches.music.misc.playservice.is_9_39_or_greater
 import app.morphe.patches.music.misc.playservice.versionCheckPatch
@@ -33,6 +31,8 @@ import app.morphe.patches.music.misc.settings.settingsPatch
 import app.morphe.patches.music.shared.Constants.COMPATIBILITY_YOUTUBE_MUSIC
 import app.morphe.patches.music.shared.MUSIC_PLAYBACK_CONTROLS_TIME_BAR_CLASS_TYPE
 import app.morphe.patches.shared.misc.fix.proto.fixProtoLibraryPatch
+import app.morphe.patches.shared.misc.mediasession.addSetPlaybackStateHook
+import app.morphe.patches.shared.misc.mediasession.mediaSessionHookPatch
 import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreference
 import app.morphe.patches.shared.misc.settings.preference.PreferenceScreenPreference
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
@@ -94,6 +94,8 @@ val navigationBarPatch = patch(
                         tag = "app.morphe.extension.music.settings.preference.MusicGlassNavigationBarPreference",
                         selectable = true
                     ),
+                    SwitchPreference("morphe_music_navigation_bar_glass_full_width", summary = true),
+                    SwitchPreference("morphe_music_navigation_bar_glass_round", summary = true),
                     NonInteractivePreference(
                         key = "morphe_music_navigation_bar_glass_blur",
                         tag = "app.morphe.extension.shared.settings.preference.SeekBarPreference"
@@ -231,6 +233,21 @@ val navigationBarPatch = patch(
                 it.method.insertLiteralOverride(
                     it.instructionMatches.first().index,
                     "$EXTENSION_GLASS_CLASS->useFloatingMiniplayer(Z)Z"
+                )
+            }
+        }
+
+        // The glass navigation bar shows the indicator behind the button the app shows as selected.
+        NavigationButtonIconsFingerprint.let {
+            it.method.apply {
+                val selectedRegister = getInstruction<OneRegisterInstruction>(it.instructionMatches[1].index).registerA
+                val iconIndex = it.instructionMatches[4].index
+                val iconRegister = getInstruction<OneRegisterInstruction>(iconIndex).registerA
+
+                addInstruction(
+                    iconIndex + 1,
+                    "invoke-static { v$iconRegister, v$selectedRegister }, " +
+                            "$EXTENSION_GLASS_CLASS->navigationButtonIconSet(Landroid/view/View;Z)V"
                 )
             }
         }

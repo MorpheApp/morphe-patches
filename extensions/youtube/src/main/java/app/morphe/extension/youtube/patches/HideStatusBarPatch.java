@@ -35,6 +35,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.EngagementPanel;
 import app.morphe.extension.youtube.shared.PlayerType;
+import app.morphe.extension.youtube.shared.ShortsPlayerState;
 
 @SuppressWarnings({"unused", "deprecation"})
 public final class HideStatusBarPatch {
@@ -162,6 +163,13 @@ public final class HideStatusBarPatch {
     private static volatile boolean isWatchingVideo;
 
     /**
+     * If the Shorts player is open. The top inset is then left out the same as while watching
+     * a video, so Shorts fills the screen behind the display cutout, see
+     * {@link #setSystemWindowInsetTop(Rect, View)}.
+     */
+    private static volatile boolean isShortsOpen;
+
+    /**
      * Value of the edge to edge top bar feature flag used by the whole app, or null if not read yet.
      */
     @Nullable
@@ -174,6 +182,13 @@ public final class HideStatusBarPatch {
      */
     @Nullable
     private static volatile Boolean edgeToEdgeTopBarUsed;
+
+    /**
+     * Largest top system window inset the main window can have: the part of the status bar that is
+     * over the window, or -1 if the window is at the top of the screen or not full screen,
+     * see {@link #setWindowInsetsTop(Rect, Rect)}.
+     */
+    private static volatile int maxWindowInsetTop = -1;
 
     /**
      * Changed during patching since this class is also
@@ -305,21 +320,33 @@ public final class HideStatusBarPatch {
                 activityLifecycleCallbacksRegistered = true;
                 activity.getApplication().registerActivityLifecycleCallbacks(ACTIVITY_LIFECYCLE_CALLBACKS);
 
-                // The display cutout inset depends on the player, so it is applied again
-                // when the player fills the screen or leaves it.
                 PlayerType.getOnChange().addObserver((PlayerType type) -> {
                     final boolean watchingVideo = type == PlayerType.WATCH_WHILE_MAXIMIZED;
                     if (watchingVideo != isWatchingVideo) {
                         isWatchingVideo = watchingVideo;
-                        for (Activity hiddenStatusBarActivity : activities) {
-                            hiddenStatusBarActivity.getWindow().getDecorView().requestApplyInsets();
-                        }
+                        applyInsetsAgain();
+                    }
+                });
+                ShortsPlayerState.getOnChange().addObserver((Boolean open) -> {
+                    if (open != isShortsOpen) {
+                        isShortsOpen = open;
+                        applyInsetsAgain();
                     }
                 });
             }
             hideStatusBar(activity);
         } catch (Exception ex) {
             Logger.printException(() -> "initialize failure", ex);
+        }
+    }
+
+    /**
+     * The top inset depends on the player, so it is applied again
+     * when the player or Shorts fills the screen or leaves it.
+     */
+    private static void applyInsetsAgain() {
+        for (Activity hiddenStatusBarActivity : activities) {
+            hiddenStatusBarActivity.getWindow().getDecorView().requestApplyInsets();
         }
     }
 
@@ -331,7 +358,9 @@ public final class HideStatusBarPatch {
      * <p>
      * The flag is read before the window is laid out, so the position is saved and the flag is
      * turned off from the next app start. Only the full screen window in portrait with the status bar
-     * shown is checked, where the status bar is above the window.
+     * shown is checked, where the status bar is above the window. 21.49+ has no flag, and the top
+     * inset of the views is kept within the part of the status bar over the window instead,
+     * see {@link #setWindowInsetsTop(Rect, Rect)}.
      * <p>
      * The same way, a window drawn edge to edge, or by Android 15 and later, is expected to end behind
      * the system navigation buttons, which the navigation bar covering them relies on. Some devices and Android versions
@@ -350,11 +379,7 @@ public final class HideStatusBarPatch {
         decorView.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
             try {
                 WindowInsets insets = decorView.getRootWindowInsets();
-                // The keyboard can resize the window on some devices.
-                if (insets == null || insets.isVisible(WindowInsets.Type.ime())
-                        || activity.isInMultiWindowMode() || activity.isInPictureInPictureMode()
-                        || activity.getResources().getConfiguration().orientation
-                        != Configuration.ORIENTATION_PORTRAIT) {
+                if (insets == null) {
                     return;
                 }
 
@@ -372,6 +397,34 @@ public final class HideStatusBarPatch {
 
                 decorView.getLocationOnScreen(location);
                 final int windowTop = location[1];
+
+                if (FIX_STATUS_BAR_LAYOUT) {
+                    // The status bar of the display, also while it is hidden.
+                    final int statusBarBottom = activity.getWindowManager().getMaximumWindowMetrics()
+                            .getWindowInsets().getInsetsIgnoringVisibility(WindowInsets.Type.statusBars()).top;
+                    // Only the full screen window, the system lays out the others itself.
+                    // The caption bar of a desktop window is also part of the top inset.
+                    final int maxInsetTop = windowTop > 0 && !activity.isInMultiWindowMode()
+                            && !activity.isInPictureInPictureMode()
+                            ? Math.max(statusBarBottom - windowTop,
+                            insets.getInsets(WindowInsets.Type.captionBar()).top)
+                            : -1;
+                    if (maxInsetTop != maxWindowInsetTop) {
+                        Logger.printDebug(() -> "Largest window inset top: " + maxInsetTop
+                                + " (window top: " + windowTop + ", status bar bottom: " + statusBarBottom + ")");
+                        maxWindowInsetTop = maxInsetTop;
+                        // The insets were already handed to the views.
+                        decorView.requestApplyInsets();
+                    }
+                }
+
+                // The keyboard can resize the window on some devices.
+                if (insets.isVisible(WindowInsets.Type.ime())
+                        || activity.isInMultiWindowMode() || activity.isInPictureInPictureMode()
+                        || activity.getResources().getConfiguration().orientation
+                        != Configuration.ORIENTATION_PORTRAIT) {
+                    return;
+                }
                 final int windowBottom = windowTop + height;
                 final int displayHeight = activity.getWindowManager().getMaximumWindowMetrics().getBounds().height();
                 Logger.printDebug(() -> "Window top: " + windowTop + " bottom: " + windowBottom
@@ -651,7 +704,7 @@ public final class HideStatusBarPatch {
      * The top inset is replaced by the inset of a display cutout at the top, so the top bars
      * are still laid out below a front camera hole, the same as with the status bar inset.
      * <p>
-     * While watching a video the top inset is removed, so the player fills the screen behind
+     * While watching a video or Shorts the top inset is removed, so the player fills the screen behind
      * the cutout. With {@link Settings#HIDE_STATUS_BAR_AVOID_CUTOUT} it is kept, so the top bars
      * stay aligned with the player below the cutout. The status bar hidden in the tabletop layout
      * is only hidden while watching a video.
@@ -663,7 +716,7 @@ public final class HideStatusBarPatch {
 
         final boolean watchingVideo;
         if (HIDE_STATUS_BAR) {
-            watchingVideo = isWatchingVideo;
+            watchingVideo = isWatchingVideo || isShortsOpen;
         } else {
             TabletopStatusBar tabletop = getHiddenTabletopStatusBar();
             if (tabletop == null || !tabletop.isInWindow(view)) {
@@ -683,6 +736,42 @@ public final class HideStatusBarPatch {
                     ? 0 : getDisplayCutoutInsetTop(insets);
         } catch (Exception ex) {
             Logger.printException(() -> "setSystemWindowInsetTop failure", ex);
+        }
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * Without the edge to edge top bar, Shorts pads its player with the top inset of the window
+     * from {@link #setSystemWindowInsetTop(Rect, View)}. The window is already laid out below
+     * that inset, so with the status bar hidden the top padding is left out. Otherwise, with
+     * {@link Settings#HIDE_STATUS_BAR_AVOID_CUTOUT}, the Shorts player is laid out below
+     * the display cutout twice.
+     */
+    public static void setShortsPlayerPadding(View view, int left, int top, int right, int bottom) {
+        view.setPadding(left, HIDE_STATUS_BAR ? 0 : top, right, bottom);
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * 21.49+ always uses the edge to edge top bar, which gives the top bars the top inset of the window.
+     * Some devices keep the window below the status bar but still give it the status bar inset, and
+     * the top bars then make room for a status bar that is not over the window, leaving an empty bar
+     * above them (<a href="https://github.com/MorpheApp/morphe-patches/issues/2969">issue 2969</a>).
+     * The top inset is kept within the part of the status bar over the window,
+     * see {@link #watchWindowPosition(Activity)}.
+     */
+    public static void setWindowInsetsTop(Rect systemWindowInsets, Rect stableInsets) {
+        final int maxInsetTop = maxWindowInsetTop;
+        if (maxInsetTop < 0) {
+            return;
+        }
+        if (systemWindowInsets.top > maxInsetTop) {
+            systemWindowInsets.top = maxInsetTop;
+        }
+        if (stableInsets.top > maxInsetTop) {
+            stableInsets.top = maxInsetTop;
         }
     }
 
@@ -711,6 +800,22 @@ public final class HideStatusBarPatch {
             return playerInsets;
         }
         return insets;
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * With the edge to edge top bar, the views laid out with the window insets are laid out again
+     * every time the system UI visibility is applied. Without it, they are laid out again only when
+     * the window insets change, which they don't with the status bar hidden. After the player leaves
+     * fullscreen, the player overlays then keep the padding computed while the player was still in
+     * fullscreen, which moves their top buttons down by the height of the display cutout
+     * (<a href="https://github.com/MorpheApp/morphe-patches/issues/5885">issue 5885</a>).
+     *
+     * @return If the views are told to lay out again, the same as with the edge to edge top bar.
+     */
+    public static boolean notifySystemUiChanged() {
+        return HIDE_STATUS_BAR || HIDE_STATUS_BAR_TABLETOP;
     }
 
     private static int getDisplayCutoutInsetTop(WindowInsets insets) {

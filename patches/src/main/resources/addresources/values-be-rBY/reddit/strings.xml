@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">Схаваць</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">Аўтапракрутка стужкі</string>
-  <string name="morphe_feed_auto_scroll_summary_on">У стужках паказваецца кнопка прайгравання, якая павольна пракручвае стужку. Націсканне на стужку спыняе пракрутку</string>
+  <string name="morphe_feed_auto_scroll_summary_on">У стрымовых навінах паказваецца кнопка прайгравання, якая павольна пракручвае стрымовую навіну. Пры ўключанні функцыі \"Схаваць кнопкі навігацыі\" на тэлефонах кнопка паказваецца ў панэлі навігацыі. Націсканне на стрымовую навіну прыпыняе пракручванне</string>
   <string name="morphe_feed_auto_scroll_summary_off">У стужках не паказваецца кнопка прайгравання</string>
   <string name="morphe_feed_auto_scroll_speed_title">Шумасць аўтапракруткі</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">Павольна</string>
@@ -61,11 +61,29 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">Хутка</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">Вельмі хутка</string>
   <string name="morphe_feed_auto_scroll_start">Пачаць аўтапракрутку</string>
-  <string name="morphe_feed_auto_scroll_stop">Спыніць аўтапракрутку</string>
+  <string name="morphe_feed_auto_scroll_pause">Прыпыніць аўтапракручванне</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">Прыгаючая пракрутка стужкі</string>
   <string name="morphe_snap_feed_scroll_summary_on">Кожны рэзкі рух перамяшчае ў верхнюю частку наступнага або папярэдняга паста. Павольныя перамішчэнні пракручваюць як звычайна</string>
   <string name="morphe_snap_feed_scroll_summary_off">Рэзкія рухі пракручваюць стужку свабодна</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">Закругленыя карткі пастоў</string>
+  <string name="morphe_feed_cards_summary_on">Пасты ў стужцы паказваюцца ў выглядзе закругленых картак з адступамі вакол іх</string>
+  <string name="morphe_feed_cards_summary_off">Пасты ў стужцы паказваюцца ў выглядзе плоскага спіса з лініямі-раздзельнікамі</string>
+  <string name="morphe_feed_cards_ai_hint">Ператварыце пасты ў стужцы ў асобныя закругленыя карткі замест плоскага спіса з лініямі-раздзельнікамі</string>
+  <string name="morphe_feed_cards_corner_title">Закругленасць углаў</string>
+  <string name="morphe_feed_cards_corner_summary">Насколько закругленыя углы карткі. 0 робіць карткі квадратнымі</string>
+  <string name="morphe_feed_cards_spacing_title">Адступы паміж карткамі</string>
+  <string name="morphe_feed_cards_spacing_summary">Просторы вакол кожнай карткі</string>
+  <string name="morphe_feed_cards_stacked_title">Штабелькі картак</string>
+  <string name="morphe_feed_cards_stacked_summary_on">У галоўных стужках наступныя публікацыінакапаюцца над ніжняй панэллю ў выглядзе калоды картак з мяккімі ценямі</string>
+  <string name="morphe_feed_cards_stacked_summary_off">Наступныя публікацыі пракручваюцца як звычайны спіс</string>
+  <string name="morphe_feed_cards_stack_count_title">Карткі ў штабельку</string>
+  <string name="morphe_feed_cards_stack_count_summary">Колькі наступных публікацый накапаюцца над ніжняй панэллю</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">Заціменне штабелькі</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">Насколько карткі ў штабельку зліваюцца з фонам. 0 выключае гэтую функцыю</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">Размыццё стоса</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">Колькі карт у стосе размыты. 0 выключае гэтую функцыю</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">Выявы аватарў высокай якасці</string>
   <string name="morphe_high_quality_avatars_summary">Паказвае аватары карыстальнікаў у поўным раздыле</string>
@@ -85,6 +103,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Высокакантрастыя кнопкі</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Панэль навігацыі і верхнія ўкладкі, якія не выбраны, паказваюцца чорнымі ў светлым рэжыме і белымі ў цёмным замест шэрых</string>
+  <!-- layout.bottombar.navigationLabelSizePatch -->
+  <string name="morphe_navigation_label_size_title">Памеры тэчкі</string>
+  <string name="morphe_navigation_label_size_summary">Памер тэксту назваў кнопак у панэлі навігацыі. Назвы, якія не ўмяшчаюцца, заканчваюцца на \"…\"</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
   <string name="morphe_collapse_all_comments_title">Кнопка \"Згарнуць усе\"</string>
   <string name="morphe_collapse_all_comments_summary">Паказвае кнопку побач з колькасцю каментарыяў да публікацыі, якая згарнае або разгарнае ўсе каментарыі</string>
@@ -94,6 +115,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">Адказы (галоўныя каментарыі застаюцца разгарнутымі)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">Адказы на адказы (прамыя адказы застаюцца разгарнутымі)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">Схаваць аватары карыстальнікаў у каментарах</string>
+  <string name="morphe_hide_comment_avatars_summary">Схавае аватар побач з імёнамі аўтараў каментарыяў</string>
   <string name="morphe_hide_comment_community_badges_title">Схаваць значкі супольнасці ў каментарах</string>
   <string name="morphe_hide_comment_community_badges_summary">Схаваць значок дасягнення супольнасці побач з імёнамі аўтараў каментарыяў</string>
   <string name="morphe_hide_comment_user_flairs_title">Схаваць флеры карыстальнікаў у каментарах</string>
@@ -195,6 +218,12 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_harmony_os">HarmonyOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_my_preset">Мой прэсет</string>
+  <string name="morphe_glass_navigation_bar_preset_save">Захаваць як Мой прэсет</string>
+  <string name="morphe_glass_navigation_bar_preset_remove">Выдаліць Мой прэсет</string>
+  <string name="morphe_glass_navigation_bar_preset_saved">Захавана як Мой прэсет</string>
+  <string name="morphe_glass_navigation_bar_preset_removed">Мой прэсет выдалены</string>
   <string name="morphe_glass_navigation_bar_readability_title">Чытабельнасць</string>
   <string name="morphe_glass_navigation_bar_readability_summary">Пасвятляе старонку за светлым матавым шклом і затемняе яе за цёмным шклом, каб іконкі і подпісы заставаліся выразнамі</string>
   <string name="morphe_glass_navigation_bar_refraction_title">Рэфракцыя</string>
@@ -206,6 +235,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">Поиск прадстаўляе сабой круглую кнопку побач з панэллю навігацыі або пад бакавой панэллю на планшетах. Каб размясціць яе ўнутры панэлі, дадайце \"Поиск\" у раздзеле \"Рэдагаваць панэль навігацыі\"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">Пошук знаходзіцца ў верхняй частцы галоўнай старонкі</string>
   <string name="morphe_glass_navigation_bar_search_button_label">Пошук</string>
+  <string name="morphe_glass_navigation_bar_search_side_title">Бак размяшчэння кнопкі пошуку</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_right">Правы</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_left">Левы</string>
   <string name="morphe_glass_navigation_bar_shine_title">Блеск</string>
   <string name="morphe_glass_navigation_bar_shine_summary">Святло падае на край шкла, яснагаючы куты і ствараючы мяккае святленне ўдоль верхняга краю</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">Паказаць подпісы</string>
@@ -245,6 +277,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">Рэгулярны выраз</string>
   <string name="morphe_keyword_filters_empty">Няма фільтраў па ключавых словах</string>
   <string name="morphe_keyword_filters_invalid">Няправільны рэгулярны выраз: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">Фільтры сабрэдытаў</string>
+  <string name="morphe_subreddit_filters_summary">Схавайце пасты ў стужцы з сабрэдытаў, назва якіх адпавядае рэгулярнаму выразе. Рэгістр пры пошуку ігнаруецца. Пасты не будуць схаваны ўнутры самога сабрэдыта</string>
+  <string name="morphe_subreddit_filters_hint">Рэгулярны выраз</string>
+  <string name="morphe_subreddit_filters_empty">Няма фільтраў сабрэдытаў</string>
+  <string name="morphe_subreddit_filters_invalid">Некарэктны рэгулярны выраз: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">Макс. вышыня медыя ў стужцы</string>
   <string name="morphe_feed_media_max_height_summary">Максімальная вышыня выяваў, відэа і галерэй у стужцы, як множнік іх шырыні. Вышэйшыя матэрыялы абрэзаюцца. 1.33 — значэнне Reddit па змаўчанні</string>
@@ -285,6 +323,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">Кнопка профілю ў верхняй панэлі</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">Раздзел «Вы» выдалены з панэлі навігацыі. Націсніце іконку профілю ў верхняй панэлі, каб адкрыць яго</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">Выдаляе раздзел «Вы» з панэлі навігацыі і адлюстроўвае яго ў выглядзе іконкі ў верхняй панэлі</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">Пракручванне</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">Аўтапракручванне стрымовых навін (прайграць/прыпыніць)</string>
   <string name="morphe_navigation_bar_shortcut_chat">Чат</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">Чат (скаротка)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">Або ўстаўце спасылку на кастомную стужку</string>
@@ -368,6 +408,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">Адключаць прагартванне дэталяў поста</string>
   <string name="morphe_disable_post_detail_swipe_summary">Прагартванне ўбак у посце больш не адкрывае наступны або папярэдні пост</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">Паказваць тэкст паста ў стужцы</string>
+  <string name="morphe_show_post_text_in_feed_summary">Паказвае тэкст пастоў з выявамі, галерэямі і відэа пад медыяфайламі ў стужках</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">Радкі тэксту паста</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">Максімальная колькасць радкоў тэксту паста, якія паказваюцца пад медыяфайламі</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">Пошук схаваных профіляў</string>
   <string name="morphe_search_hidden_profiles_summary">Дае магчымасць пошуку па профілях знаходзіць пасты профіляў, якія схавалі свае пасты або каментары</string>
@@ -548,7 +593,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">Запамятоўваць згорнутыя каментары</string>
   <string name="morphe_remember_collapsed_comments_summary">Каментары, якія вы згортнулі, застануць згорнутымі пры паўторным адкрыцці публікацыі</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">Дазволіць спампоўваць відэа</string>
+  <string name="morphe_allow_video_downloads_summary">Паказваць кнопку \"Спампаваць\" для відэа, для якіх Reddit не прапануе спампоўкі, напрыклад, для відэа ў некаторых сабрэдзітах і відэа ў каментарыях</string>
   <string name="morphe_download_all_dialog_message">Захаваць толькі гэты элемент ці ўсе элементы ў галерэі?</string>
   <string name="morphe_download_all_all">Усе %s</string>
   <string name="morphe_download_all_done">%s элементаў захавана</string>
@@ -558,7 +605,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">Захавана %1$s з %2$s элементаў</string>
   <string name="morphe_download_all_started">Спампоўванне %s элементаў</string>
   <string name="morphe_download_all_this_one">Гэты</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">Месца загрузкі</string>
   <string name="morphe_download_location_account_anonymous">Анонім (выхад з уліковага запісу або рэжым інкогніто)</string>
   <string name="morphe_download_location_account_current">%s (бягучы)</string>
@@ -667,7 +713,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">Абнавіце стужку, каб прымяніць змены</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">напрыклад, зрабіць ніжнюю панэль празрыстай, спыніць аўтазапуск відэа</string>
-  <string name="morphe_settings_assistant_offtopic_note">Я знаходжу толькі налады для налады і мадыфікацыі праграмы %1$s. Паспрабуйце нешта накшталт \"схаваць рэкламныя пасты\" або \"зрабіць панэль празрыстай\".</string>
+  <string name="morphe_settings_assistant_offtopic_note">Я знаходжу толькі налады для настройстваў і мадыфікацыі праграмы %s. Паспрабуйце штосьці накліту \"схаваць рэкламныя пасты\" або \"зрабіць панэль празрыстай\".</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">Адкрывае рэдактар: перацягвайце кнопкі, каб змяніць іх парадность, націсніце \"Выдаліць\", каб схаваць кнопку, выкарыстоўвайце \"Дадаць\", каб вернуць Пошук, Чат, Стварыць або Уваходныя, або дадаць спасылку на супольнасць. Перазапусціце Reddit пасля захавання.</string>
   <string name="morphe_finer_text_size_ai_hint">Адкрывае паўсувак памераў тэксту Reddit з больш дакладнымі крокамі ад 85% да 200%.</string>
   <string name="morphe_reddit_builtin_dark_mode_title">Цёмны рэжым</string>

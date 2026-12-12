@@ -61,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">ຄ່າເລີ່ມຕົ້ນ</string>
   <string name="morphe_download_mode_entry_in_app">ດາວໂຫຼດໃນແອັບ</string>
   <string name="morphe_download_mode_entry_external">ຕົວດາວໂຫຼດພາຍນອກ</string>
+  <string name="morphe_download_mode_entry_export">ສົ່ງອອກໄປຍັງເອກະສານ</string>
+  <string name="morphe_export_video_download_quality">ຄຸນນະພາບ</string>
+  <string name="morphe_export_video_download_format">ຮູບແບບ</string>
+  <string name="morphe_export_video_download_audio_language">ພາສາຂອງສຽງ</string>
+  <string name="morphe_export_video_download_audio_only">ສະເພາະສຽງເທົ່ານັ້ນ</string>
+  <string name="morphe_export_video_download_button">ດາວໂຫຼດ</string>
   <string name="morphe_external_downloader_name_title">ຊື່ແພັກເກັດຂອງຕົວດາວໂຫຼດ</string>
   <string name="morphe_external_downloader_name_summary">ຊື່ແພັກເກັດຂອງແອັບຕົວດາວໂຫຼດພາຍນອກທີ່ຕິດຕັ້ງໄວ້</string>
   <string name="morphe_external_downloader_other_item_hint">ປ້ອນຊື່ແພັກເກດ</string>
@@ -180,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' ຮຽກຮ້ອງໃຫ້ມີການລົງຊື່ເຂົ້າໃຊ້ແຍກຕ່າງຫາກ. ແຕະບ່ອນນີ້ເພື່ອດຳເນີນການຕໍ່</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">ປັດຈຸບັນໄດ້ລົງຊື່ເຂົ້າໃຊ້ໃນ \'Android VR\' ແລ້ວ</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">ເພື່ອໃຊ້ຄຸນສົມບັດນີ້, ໃຫ້ປ່ຽນ \'ລູກຄ້າເລີ່ມຕົ້ນ\' ເປັນ \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">ເພື່ອໃຊ້ງານຄຸນສົມບັດນີ້, ໃຫ້ປ່ຽນ \'ລູກຄ້າເລີ່ມຕົ້ນ\' ເປັນ \'Android VR\'</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"ຄວບຄຸມໂດຍ MicroG-RE
+
+ເພື່ອໃຊ້ຂັ້ນຕອນການລົງຊື່ເຂົ້າໃຊ້ແບບເກົ່າ, ໃຫ້ປິດການໃຊ້ງານ 'ລົງຊື່ເຂົ້າໃຊ້ໃນແອັບ Google'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">ລົງຊື່ເຂົ້າໃຊ້ໃນ \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"ການລົງຊື່ເຂົ້າໃຊ້ໃນ 'Android VR' ສາມາດແກ້ໄຂບັນຫາການຫຼິ້ນສຳລັບບາງຜູ້ໃຊ້
 
@@ -284,7 +294,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"ວິດີໂອຈະຖືກສະແດງໂດຍບໍ່ມີເອັບເຟັກ ຈົນກວ່າໂຄ້ດຈະຖືກແກ້ໄຂ. ສົ່ງຂໍ້ຜິດພາດນີ້ໃຫ້ກັບ AI ທີ່ຂຽນໂຄ້ດ:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"ລະຫັດສິ້ນສຸດພາຍໃນຟັງຊັນ ຫຼື ຄຳອະທິບາຍ, ສະນັ້ນມັນອາດຈະຖືກຕັດອອກໃນຂະນະທີ່ຄັດລອກ ຫຼື ວາງ. ຂໍ້ຄວາມທີ່ວາງອາດຈະຖືກຕັດອອກທີ່ %d ຕົວອັກສອນ.
+  <string name="morphe_video_effects_custom_cut_off_message">"ລະຫັດສິ້ນສຸດພາຍໃນຟັງຊັນ ຫຼື ຄຳອະທິບາຍ, ດັ່ງນັ້ນມັນອາດຈະຖືກຕັດອອກໃນຂະນະທີ່ຄັດລອກ ຫຼື ວາງ. ຂໍ້ຄວາມທີ່ວາງອາດຖືກຕັດອອກທີ່ %s ຕົວອັກສອນ.
 
 ຂໍໃຫ້ AI ຂຽນລະຫັດໃຫ້ສັ້ນລົງ, ຫຼື ວາງລະຫັດເປັນສ່ວນໆ."</string>
   <string name="morphe_video_effects_custom_copy_error">ຂໍ້ຜິດພາດໃນການຄັດລອກ</string>
@@ -464,8 +474,6 @@ ID ຂອງວິດີໂອທີ່ທ່ານເບິ່ງຈະຖື�
   <string name="morphe_navigation_screen_title">ການນຳທາງ</string>
   <string name="morphe_privacy_screen_title">ຄວາມເປັນສ່ວນຕົວ &amp; ລິ້ງ</string>
   <string name="morphe_morphe_settings_screen_title">ການຕັ້ງຄ່າ &amp; ການສຳຮອງຂໍ້ມູນ</string>
-  <string name="morphe_settings_search_bar_title">ສະແດງແຖບຄົ້ນຫາໃນການຕັ້ງຄ່າ</string>
-  <string name="morphe_settings_search_bar_summary">ໜ້າການຕັ້ງຄ່າຈະສະແດງແຖບຄົ້ນຫາພ້ອມກັບປຸ່ມ ພາສາ ແລະ ກ່ຽວກັບ, ແທນທີ່ຈະເປັນຊື່ການຕັ້ງຄ່າ ແລະ ປຸ່ມຄົ້ນຫາ</string>
   <string name="morphe_video_quality_category_title">ຄຸນນະພາບ</string>
   <string name="morphe_video_audio_category_title">ສຽງ</string>
   <string name="morphe_video_picture_category_title">ຮູບພາບ</string>
@@ -548,4 +556,25 @@ ID ຂອງວິດີໂອທີ່ທ່ານເບິ່ງຈະຖື�
   <string name="morphe_videos">ວິດີໂອ</string>
   <string name="morphe_vote_downvote">ລົງຄະແນນບໍ່ມັກ</string>
   <string name="morphe_vote_upvote">ລົງຄະແນນມັກ</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">ເປີດໃຊ້ Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_account_title">ບັນຊີ Discord</string>
+  <string name="morphe_discord_rpc_account_login_failed">ບໍ່ສາມາດເຂົ້າສູ່ລະບົບ Discord ໄດ້: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">ບໍ່ສາມາດເຂົ້າສູ່ລະບົບ Discord ໄດ້, ບໍ່ມີເວັບບຣາວເຊີຕິດຕັ້ງໄວ້</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">ບໍ່ຈຳເປັນ, ແອັບ Discord ໃນອຸປະກອນນີ້ສະແດງກິດຈະກຳຂອງທ່ານຢູ່ແລ້ວ. ແຕະເພື່ອເຂົ້າສູ່ລະບົບຢູ່ດີ</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">ເຂົ້າສູ່ລະບົບໃນນາມ %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">ຍັງບໍ່ໄດ້ເຂົ້າສູ່ລະບົບ. ແຕະເພື່ອເຂົ້າສູ່ລະບົບ</string>
+  <string name="morphe_discord_rpc_account_log_out">ອອກຈາກລະບົບ</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">ອອກຈາກລະບົບແລ້ວ</string>
+  <string name="morphe_discord_rpc_activity_name_title">ຊື່ກິດຈະກຳ</string>
+  <string name="morphe_discord_rpc_button_label_title">ປ້າຍຊື່ປຸ່ມ</string>
+  <string name="morphe_discord_rpc_details_template_title">ແຖວທຳອິດ</string>
+  <string name="morphe_discord_rpc_display_category_title">ການສະແດງຜົນ</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">ເຊື່ອງເມື່ອຢຸດຊົ່ວຄາວ</string>
+  <string name="morphe_discord_rpc_show_buttons_title">ສະແດງປຸ່ມ</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">ສະແດງປະທັບເວລາ</string>
+  <string name="morphe_discord_rpc_state_template_title">ແຖວທີສອງ</string>
+  <string name="morphe_discord_rpc_templates_category_title">ຂໍ້ຄວາມ</string>
 </resources>

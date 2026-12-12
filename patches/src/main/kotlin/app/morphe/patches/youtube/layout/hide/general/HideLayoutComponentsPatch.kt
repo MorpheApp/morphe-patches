@@ -57,6 +57,7 @@ import app.morphe.patches.youtube.misc.engagement.engagementPanelHookPatch
 import app.morphe.patches.youtube.misc.litho.filter.lithoFilterPatch
 import app.morphe.patches.youtube.misc.litho.node.treeNodeElementHookPatch
 import app.morphe.patches.youtube.misc.navigation.addBrowseIdHook
+import app.morphe.patches.youtube.misc.navigation.addBrowseResponseTabsHook
 import app.morphe.patches.youtube.misc.navigation.addSearchResultsHook
 import app.morphe.patches.youtube.misc.navigation.browseIdHookPatch
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
@@ -65,6 +66,7 @@ import app.morphe.patches.youtube.misc.playservice.is_21_11_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_20_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_25_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_35_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_46_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_49_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
@@ -256,7 +258,8 @@ val hideLayoutComponentsPatch = patch(
                     SwitchPreference("morphe_hide_live_chat_thanks_button", titleKey = "morphe_hide_thanks_button_title"),
                     SwitchPreference("morphe_hide_live_chat_timed_reactions", summary = true),
                     SwitchPreference("morphe_hide_live_chat_tooltips", summary = true),
-                    SwitchPreference("morphe_hide_live_chat_top_fans_button")
+                    SwitchPreference("morphe_hide_live_chat_top_fans_button"),
+                    SwitchPreference("morphe_show_live_chat_all_messages", summary = true)
                 )
             )
         )
@@ -301,6 +304,7 @@ val hideLayoutComponentsPatch = patch(
                         SwitchPreference("morphe_hide_learning_menu"),
                         SwitchPreference("morphe_hide_fashion_menu"),
                         SwitchPreference("morphe_hide_podcasts_menu"),
+                        SwitchPreference("morphe_hide_posts_menu"),
                         SwitchPreference("morphe_hide_playables_menu"),
                         SwitchPreference("morphe_hide_memberships_menu"),
                         SwitchPreference("morphe_hide_youtube_premium_menu"),
@@ -501,6 +505,9 @@ val hideLayoutComponentsPatch = patch(
             SwitchPreference("morphe_hide_surveys", summary = true),
             SwitchPreference("morphe_hide_ticket_shelf"),
             SwitchPreference("morphe_hide_unavailable_videos_hidden_banner", summary = true),
+            SwitchPreference("morphe_hide_view_channel_button"),
+            SwitchPreference("morphe_hide_visit_channel_button"),
+            SwitchPreference("morphe_hide_visit_community_button"),
             SwitchPreference("morphe_hide_web_search_results", summary = true)
         )
 
@@ -586,6 +593,10 @@ val hideLayoutComponentsPatch = patch(
         if (is_20_31_or_greater) {
             addLithoFilter(EXPLORE_MENU_FILTER)
         }
+        if (is_21_35_or_greater) {
+            // The A/B layout with tabs at the top of Home shows some items of the explore menu as tabs.
+            addBrowseResponseTabsHook("$EXPLORE_MENU_FILTER->filterBrowseTabs(Ljava/util/List;)Ljava/util/List;")
+        }
         addLithoFilter(COMMENTS_FILTER)
         addLithoFilter(KEYWORD_FILTER)
         addLithoFilter(VIEW_COUNT_FILTER)
@@ -620,10 +631,10 @@ val hideLayoutComponentsPatch = patch(
                 addInstructionsAtControlFlowLabel(
                     insertIndex,
                     """
-                        invoke-static/range { p3 .. p3 }, $LAYOUT_COMPONENTS_FILTER->filterMixPlaylists([B)Z
+                        invoke-static { p3 }, $LAYOUT_COMPONENTS_FILTER->filterMixPlaylists([B)Z
                         move-result t0
                         if-eqz t0, :show
-                        invoke-static/range { p2 .. p2 }, $LITHO_FILTER_EXTENSION_CLASS->removeFilteredElementListItem($EXTENSION_CONTEXT_INTERFACE)V
+                        invoke-static { p2 }, $LITHO_FILTER_EXTENSION_CLASS->removeFilteredElementListItem($EXTENSION_CONTEXT_INTERFACE)V
                         move-object/from16 v$returnEmptyComponentRegister, p1   # Required for 19.47
                         goto :return_empty_component
                         :show
@@ -692,7 +703,7 @@ val hideLayoutComponentsPatch = patch(
                 findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
                     addInstructionsAtControlFlowLabel(
                         index,
-                        "invoke-direct/range { p0 .. p0 }, $helperMethod"
+                        "invoke-direct { p0 }, $helperMethod"
                     )
                 }
             }
@@ -754,6 +765,12 @@ val hideLayoutComponentsPatch = patch(
         // region hide page header buttons
 
         hookElement("$LAYOUT_COMPONENTS_FILTER->hidePageHeaderButtons")
+
+        // endregion
+
+        // region hide Subscriptions section header buttons
+
+        hookElement("$LAYOUT_COMPONENTS_FILTER->hideSubscriptionsHeaderButtons")
 
         // endregion
 
@@ -899,8 +916,7 @@ val hideLayoutComponentsPatch = patch(
 
         if (is_21_11_or_greater) {
             // Hook every controller class, because a server flag chooses which one is used.
-            ShowFloatingMicrophoneButtonParentFingerprint.matchAll().forEach { parent ->
-                val classDef = parent.classDef
+            ShowFloatingMicrophoneButtonParentFingerprint.matchAllClasses().forEach { classDef ->
                 // matchAll, because match(classDef) keeps the first match and returns it for every class.
                 ShowFloatingMicrophoneButtonFingerprint.matchAll(classDef, 1..1)
                     .forEach { it.hideFloatingMicrophoneButton() }
@@ -1023,6 +1039,21 @@ val hideLayoutComponentsPatch = patch(
                         move-result v$sizeRegister
                     """
                 )
+            }
+        }
+
+        // The search results can also show the filter bar as a chip cloud item of the results list.
+        ChipCloudPresenterBindFingerprint.let {
+            it.method.apply {
+                it.instructionMatches.takeLast(2).forEach { match ->
+                    val addViewInstruction = match.getInstruction<FiveRegisterInstruction>()
+
+                    replaceInstruction(
+                        match.index,
+                        "invoke-static { v${addViewInstruction.registerC}, v${addViewInstruction.registerD} }, " +
+                                "$LAYOUT_COMPONENTS_FILTER->hideInSearch(Landroid/widget/FrameLayout;Landroid/view/View;)V"
+                    )
+                }
             }
         }
 
@@ -1152,7 +1183,7 @@ val hideLayoutComponentsPatch = patch(
 
                 addInstruction(
                     0,
-                    "invoke-direct/range { p0 .. p1 }, $helperMethod"
+                    "invoke-direct { p0, p1 }, $helperMethod"
                 )
             }
         }
@@ -1224,7 +1255,7 @@ val hideLayoutComponentsPatch = patch(
                 addInstructions(
                     addItemsIndex,
                     """
-                        invoke-static/range { v$itemsRegister .. v$itemsRegister }, $LAYOUT_COMPONENTS_FILTER->hideFlyoutMenuItems(Ljava/lang/Iterable;)Ljava/lang/Iterable;
+                        invoke-static { v$itemsRegister }, $LAYOUT_COMPONENTS_FILTER->hideFlyoutMenuItems(Ljava/lang/Iterable;)Ljava/lang/Iterable;
                         move-result-object v$itemsRegister
                     """
                 )
@@ -1242,7 +1273,7 @@ val hideLayoutComponentsPatch = patch(
                 addInstructions(
                     streamIndex,
                     """
-                        invoke-static/range { v$itemsRegister .. v$itemsRegister }, $LAYOUT_COMPONENTS_FILTER->hideFlyoutMenuItems(Ljava/lang/Iterable;)Ljava/lang/Iterable;
+                        invoke-static { v$itemsRegister }, $LAYOUT_COMPONENTS_FILTER->hideFlyoutMenuItems(Ljava/lang/Iterable;)Ljava/lang/Iterable;
                         move-result-object v$itemsRegister
                         check-cast v$itemsRegister, Ljava/util/Collection;
                     """
@@ -1477,6 +1508,21 @@ val hideLayoutComponentsPatch = patch(
 
         // endregion
 
+        // region hide live chat timed reactions button
+
+        // 21.46+ shows the reactions button in the chat input bar, outside the Litho emoji panel.
+        if (is_21_46_or_greater) {
+            LiveChatHeartButtonContainerFingerprint.matchAll().forEach {
+                it.method.injectHideViewCall(
+                    it.instructionMatches.last().index,
+                    COMMENTS_FILTER,
+                    "hideLiveChatTimedReactionsButton"
+                )
+            }
+        }
+
+        // endregion
+
         // region fix live chat text field behind the navigation bar
 
         // https://github.com/MorpheApp/morphe-patches/issues/3453
@@ -1629,6 +1675,31 @@ val hideLayoutComponentsPatch = patch(
                 iconTypeMatch.index,
                 "invoke-static { v$imageViewRegister, v$iconTypeRegister }, " +
                         "$COMMENTS_FILTER->hideLiveChatShopButton(Landroid/widget/ImageView;Ljava/lang/Enum;)V"
+            )
+        }
+
+        // endregion
+
+        // region show all live chat messages
+
+        // The chat filter is a parameter of the continuation the live chat starts with.
+        LiveChatControllerStartFingerprint.let {
+            val readContinuationData = it.instructionMatches[2]
+            val continuationDataRegister = readContinuationData.getInstruction<TwoRegisterInstruction>().registerA
+            val continuationField = mutableClassDefBy(readContinuationData.fieldReference.type)
+                .fields.single { field -> field.type == "Ljava/lang/String;" }
+
+            it.method.addInstructions(
+                readContinuationData.index + 1,
+                """
+                    if-eqz v$continuationDataRegister, :no_continuation_data
+                    iget-object t0, v$continuationDataRegister, $continuationField
+                    invoke-static { t0 }, $COMMENTS_FILTER->setLiveChatInitialFilter(Ljava/lang/String;)Ljava/lang/String;
+                    move-result-object t0
+                    iput-object t0, v$continuationDataRegister, $continuationField
+                    :no_continuation_data
+                    nop
+                """
             )
         }
 

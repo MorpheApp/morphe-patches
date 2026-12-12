@@ -27,6 +27,7 @@ import app.morphe.extension.reddit.patches.ContentTypeFilterPatch.ContentType;
 import app.morphe.extension.reddit.patches.FeedAutoScrollPatch.ScrollSpeed;
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.FrostedGlassAvailability;
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassColor;
+import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassSearchButtonSide;
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassStrength;
 import app.morphe.extension.reddit.patches.GlassNavigationBarPatch.GlassStyle;
 import app.morphe.extension.reddit.patches.HideNavigationButtonsPatch;
@@ -73,6 +74,10 @@ public class Settings extends BaseSettings {
      * Regular expressions, one per line.
      */
     public static final StringSetting KEYWORD_FILTERS = new StringSetting("morphe_keyword_filters", "");
+    /**
+     * Regular expressions, one per line.
+     */
+    public static final StringSetting SUBREDDIT_FILTERS = new StringSetting("morphe_subreddit_filters", "");
 
     // Layout
     public static final BooleanSetting ALWAYS_SHOW_HIDE = new BooleanSetting("morphe_always_show_hide", FALSE);
@@ -96,6 +101,13 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting FEED_AUTO_SCROLL = new BooleanSetting("morphe_feed_auto_scroll", FALSE, true);
     public static final EnumSetting<ScrollSpeed> FEED_AUTO_SCROLL_SPEED = new EnumSetting<>("morphe_feed_auto_scroll_speed", ScrollSpeed.MEDIUM, parent(FEED_AUTO_SCROLL));
     public static final BooleanSetting SNAP_FEED_SCROLL = new BooleanSetting("morphe_snap_feed_scroll", FALSE);
+    public static final BooleanSetting FEED_CARDS = new BooleanSetting("morphe_feed_cards", FALSE, true);
+    public static final IntegerSetting FEED_CARDS_CORNER = new IntegerSetting("morphe_feed_cards_corner", 16, true, parent(FEED_CARDS));
+    public static final IntegerSetting FEED_CARDS_SPACING = new IntegerSetting("morphe_feed_cards_spacing", 8, true, parent(FEED_CARDS));
+    public static final BooleanSetting FEED_CARDS_STACKED = new BooleanSetting("morphe_feed_cards_stacked", FALSE, true, parent(FEED_CARDS));
+    public static final IntegerSetting FEED_CARDS_STACK_COUNT = new IntegerSetting("morphe_feed_cards_stack_count", 3, true, parentsAll(parent(FEED_CARDS), parent(FEED_CARDS_STACKED)));
+    public static final IntegerSetting FEED_CARDS_STACK_DIM_AMOUNT = new IntegerSetting("morphe_feed_cards_stack_dim_amount", 40, true, parentsAll(parent(FEED_CARDS), parent(FEED_CARDS_STACKED)));
+    public static final IntegerSetting FEED_CARDS_STACK_BLUR_AMOUNT = new IntegerSetting("morphe_feed_cards_stack_blur_amount", 0, true, parentsAll(parent(FEED_CARDS), parent(FEED_CARDS_STACKED)));
     public static final FloatSetting FEED_MEDIA_MAX_HEIGHT = new FloatSetting("morphe_feed_media_max_height", 1.33f);
     public static final BooleanSetting FINER_TEXT_SIZE = new BooleanSetting("morphe_finer_text_size", FALSE, true);
     public static final BooleanSetting FLIP_POST_ACTION_BAR = new BooleanSetting("morphe_flip_post_action_bar", FALSE, true);
@@ -104,6 +116,7 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting FULL_WIDTH_FEED_MEDIA = new BooleanSetting("morphe_full_width_feed_media", FALSE, true);
     public static final BooleanSetting HIDE_ANSWERS_PREVIEW = new BooleanSetting("morphe_hide_answers_preview", FALSE, true);
     public static final BooleanSetting HIDE_ASK_BUTTON = new BooleanSetting("morphe_hide_ask_button", FALSE, true);
+    public static final BooleanSetting HIDE_COMMENT_AVATARS = new BooleanSetting("morphe_hide_comment_avatars", FALSE, true);
     public static final BooleanSetting HIDE_COMMENT_COMMUNITY_BADGES = new BooleanSetting("morphe_hide_comment_community_badges", FALSE, true);
     public static final BooleanSetting HIDE_COMMENT_USER_FLAIRS = new BooleanSetting("morphe_hide_comment_user_flairs", FALSE, true);
     public static final BooleanSetting HIDE_COMMUNITIES_SHELF = new BooleanSetting("morphe_hide_communities_shelf", FALSE, true);
@@ -161,6 +174,8 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting SEE_THROUGH_STATUS_BAR = new BooleanSetting("morphe_see_through_status_bar", FALSE, true, parentNot(IMMERSIVE_MODE));
     public static final BooleanSetting SEE_THROUGH_STATUS_BAR_FADE = new BooleanSetting("morphe_see_through_status_bar_fade", TRUE, parent(SEE_THROUGH_STATUS_BAR));
     public static final BooleanSetting SHOW_FLAIRS_IN_HOME_FEED = new BooleanSetting("morphe_show_flairs_in_home_feed", FALSE, true, "morphe_show_flairs_in_home_feed_user_dialog_message");
+    public static final BooleanSetting SHOW_POST_TEXT_IN_FEED = new BooleanSetting("morphe_show_post_text_in_feed", FALSE, true);
+    public static final IntegerSetting POST_TEXT_IN_FEED_MAX_LINES = new IntegerSetting("morphe_post_text_in_feed_max_lines", 3, true, parent(SHOW_POST_TEXT_IN_FEED));
     public static final BooleanSetting SWAP_POST_VOTE_COMMENT_BUTTONS = new BooleanSetting("morphe_swap_post_vote_comment_buttons", FALSE, true);
     public static final BooleanSetting SWIPE_UP_FOR_COMMENTS = new BooleanSetting("morphe_swipe_up_for_comments", FALSE, true);
     public static final BooleanSetting TABLET_GRID_FEED = new BooleanSetting("morphe_tablet_grid_feed", TRUE);
@@ -187,6 +202,7 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting VOLUME_KEY_NAVIGATION = new BooleanSetting("morphe_volume_key_navigation", FALSE);
 
     // Miscellaneous
+    public static final BooleanSetting ALLOW_VIDEO_DOWNLOADS = new BooleanSetting("morphe_allow_video_downloads", TRUE);
     /**
      * JSON object of account names to their download options, which override the options below.
      */
@@ -235,6 +251,8 @@ public class Settings extends BaseSettings {
     public static final BooleanSetting GLASS_NAVIGATION_BAR_LABEL_BESIDE_ICON = new BooleanSetting("morphe_glass_navigation_bar_label_beside_icon", FALSE, true, parentsAll(parent(GLASS_NAVIGATION_BAR), parent(GLASS_NAVIGATION_BAR_SHOW_LABELS), parent(GLASS_NAVIGATION_BAR_LABELS_SELECTED_ONLY)));
     public static final BooleanSetting GLASS_NAVIGATION_BAR_SLIDING_SELECTION = new BooleanSetting("morphe_glass_navigation_bar_sliding_selection", FALSE, true, parent(GLASS_NAVIGATION_BAR));
     public static final BooleanSetting GLASS_NAVIGATION_BAR_SEARCH_BUTTON = new BooleanSetting("morphe_glass_navigation_bar_search_button", FALSE, true, parent(GLASS_NAVIGATION_BAR));
+    public static final EnumSetting<GlassSearchButtonSide> GLASS_NAVIGATION_BAR_SEARCH_SIDE = new EnumSetting<>("morphe_glass_navigation_bar_search_side", GlassSearchButtonSide.END, true,
+            parentsAll(parent(GLASS_NAVIGATION_BAR), parent(GLASS_NAVIGATION_BAR_SEARCH_BUTTON)));
     public static final BooleanSetting GLASS_NAVIGATION_BAR_TOP_TABS = new BooleanSetting("morphe_glass_navigation_bar_top_tabs", TRUE, true, parentsAll(parent(GLASS_NAVIGATION_BAR), parent(GLASS_NAVIGATION_BAR_SEARCH_BUTTON)));
     public static final BooleanSetting GLASS_NAVIGATION_BAR_TOP_TABS_GLASS = new BooleanSetting("morphe_glass_navigation_bar_top_tabs_glass", TRUE, true,
             parentsAll(parent(GLASS_NAVIGATION_BAR), parent(GLASS_NAVIGATION_BAR_SEARCH_BUTTON), parent(GLASS_NAVIGATION_BAR_TOP_TABS)));
@@ -244,6 +262,7 @@ public class Settings extends BaseSettings {
             parentsAll(parent(GLASS_NAVIGATION_BAR), parent(GLASS_NAVIGATION_BAR_SEARCH_BUTTON), parent(GLASS_NAVIGATION_BAR_TOP_TABS)));
     public static final StringSetting GLASS_NAVIGATION_BAR_MY_PRESET = new StringSetting("morphe_glass_navigation_bar_my_preset", "");
     public static final BooleanSetting HIGH_CONTRAST_NAVIGATION_BUTTONS = new BooleanSetting("morphe_high_contrast_navigation_buttons", FALSE, true);
+    public static final IntegerSetting NAVIGATION_LABEL_SIZE = new IntegerSetting("morphe_navigation_label_size", 100, true);
     public static final StringSetting NAVIGATION_BAR_CUSTOM_FEED = new StringSetting("morphe_navigation_bar_custom_feed", "", true);
     public static final StringSetting NAVIGATION_BAR_CUSTOM_FEED_NAME = new StringSetting("morphe_navigation_bar_custom_feed_name", "", true);
     public static final StringSetting NAVIGATION_BAR_CUSTOM_FEEDS_KNOWN = new StringSetting("morphe_navigation_bar_custom_feeds_known", "");
@@ -324,6 +343,20 @@ public class Settings extends BaseSettings {
                 80, 140, 5, "%"));
         SeekBarPreference.register(new SeekBarConfig(GLASS_NAVIGATION_BAR_TOP_TABS_WIDTH,
                 60, 100, 5, "%"));
+        SeekBarPreference.register(new SeekBarConfig(POST_TEXT_IN_FEED_MAX_LINES,
+                1, 20, 1, ""));
+        SeekBarPreference.register(new SeekBarConfig(FEED_CARDS_CORNER,
+                0, 28, 2, "dp"));
+        SeekBarPreference.register(new SeekBarConfig(FEED_CARDS_SPACING,
+                0, 16, 2, "dp"));
+        SeekBarPreference.register(new SeekBarConfig(FEED_CARDS_STACK_COUNT,
+                1, 5, 1, ""));
+        SeekBarPreference.register(new SeekBarConfig(FEED_CARDS_STACK_DIM_AMOUNT,
+                0, 80, 5, "%"));
+        SeekBarPreference.register(new SeekBarConfig(FEED_CARDS_STACK_BLUR_AMOUNT,
+                0, 8, 1, "dp"));
+        SeekBarPreference.register(new SeekBarConfig(NAVIGATION_LABEL_SIZE,
+                80, 150, 10, "%"));
 
         // region Migration
 

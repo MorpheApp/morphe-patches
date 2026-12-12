@@ -61,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">Noklusējums</string>
   <string name="morphe_download_mode_entry_in_app">Lejupielādēt lietotnē</string>
   <string name="morphe_download_mode_entry_external">Ārējais lejupielādētājs</string>
+  <string name="morphe_download_mode_entry_export">Eksportēt dokumentos</string>
+  <string name="morphe_export_video_download_quality">Kvalitāte</string>
+  <string name="morphe_export_video_download_format">Formāts</string>
+  <string name="morphe_export_video_download_audio_language">Audio valoda</string>
+  <string name="morphe_export_video_download_audio_only">Tikai audio</string>
+  <string name="morphe_export_video_download_button">Lejupielādēt</string>
   <string name="morphe_external_downloader_name_title">Lejupielādētāja paketes nosaukums</string>
   <string name="morphe_external_downloader_name_summary">Jūsu instalētās ārējās lejupielādētāja lietotnes paketes nosaukums</string>
   <string name="morphe_external_downloader_other_item_hint">Ievadiet paketes nosaukumu</string>
@@ -180,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' prasīta atsevišķa pierakstīšanās. Pieskarieties šeit, lai turpinātu</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Šobrīd pierakstīts \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">Lai izmantotu šo funkciju, mainiet \'Noklusējuma klients\' uz \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Lai izmantotu šo funkciju, mainiet \'Noklusējuma klients\' uz \'Android VR\'</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Kontrolē MicroG-RE
+
+Lai izmantotu novecināto pierakstīšanās procesu, izslēdziet 'Pierakstīties Google lietotnēs'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Pierakstīties \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Pieslēgšanās 'Android VR' var novērst atskaņošanas problēmas dažiem lietotājiem
 
@@ -284,9 +294,9 @@ Lai pierakstītos, nospiediet turpmākālīgo pogu \"Turpināt\""</string>
   <string name="morphe_video_effects_custom_error_message">"Video tiek rādīti bez efekta, līdz kods tiek labots. Nosūtiet šo kļūdu AI, kas rakstīja kodu:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Kods beidzas funkcijas vai komentāra vidū, tāpēc tas, iespējams, tika apgriezts kopēšanas vai ielīmēšanas laikā. Ielīmēts teksts var tikt apgriezts pie %d rakstzīmēm.
+  <string name="morphe_video_effects_custom_cut_off_message">"Kods beidzas funkcijas vai komentāra vidū, tāpēc tas, visticamāk, tika apgriezts kopēšanas vai ievietošanas laikā. Ievietotais teksts var tikt apgriezts pie %s rakstzīmēm.
 
-Lūdziet AI īsāku kodu vai ielīmējiet kodu daļām."</string>
+Lūdziet AI īsāku kodu vai ievietojiet kodu daļām."</string>
   <string name="morphe_video_effects_custom_copy_error">Kopēšanas kļūda</string>
   <string name="morphe_video_effects_custom_save_anyway">Saglabāt jebkurā gadījumā</string>
   <string name="morphe_video_effects_custom_delete_title">Dzēst efektu?</string>
@@ -464,8 +474,6 @@ Video ID, kuru jūs skatāties, tiek nosūtīts Return YouTube Dislike API, bet 
   <string name="morphe_navigation_screen_title">Navigācija</string>
   <string name="morphe_privacy_screen_title">Privātums &amp; saites</string>
   <string name="morphe_morphe_settings_screen_title">Iestatījumi &amp; rezervkopija</string>
-  <string name="morphe_settings_search_bar_title">Rādīt meklēšanas joslu iestatījumos</string>
-  <string name="morphe_settings_search_bar_summary">Iestatījumu ekrānā tiek rādīta meklēšanas josla ar pogām \"Valoda\" un \"Par\", vietā par iestatījumu nosaukumu un meklēšanas pogu</string>
   <string name="morphe_video_quality_category_title">Kvalitāte</string>
   <string name="morphe_video_audio_category_title">Audio</string>
   <string name="morphe_video_picture_category_title">Attēls</string>
@@ -548,4 +556,25 @@ Video ID, kuru jūs skatāties, tiek nosūtīts Return YouTube Dislike API, bet 
   <string name="morphe_videos">Video</string>
   <string name="morphe_vote_downvote">Balsot pret</string>
   <string name="morphe_vote_upvote">Balsot par</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Ienablet Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_account_title">Discord konts</string>
+  <string name="morphe_discord_rpc_account_login_failed">Neizdevās pieslēgties Discord: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Neizdevās pieslēgties Discord, jo nav instalēts tīmekļa pārlūks</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">Tas nav nepieciešams, šīs ierīces Discord lietotne rāda jūsu darbību. Pieskarieties, lai pieslēgtos jebkurā gadījumā</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">Pieslēgts kā %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">Nav pieslēgts. Pieskarieties, lai pieslēgtos</string>
+  <string name="morphe_discord_rpc_account_log_out">Izrakstīties</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">Izrakstīts</string>
+  <string name="morphe_discord_rpc_activity_name_title">Aktivitātes nosaukums</string>
+  <string name="morphe_discord_rpc_button_label_title">Pogas apraksts</string>
+  <string name="morphe_discord_rpc_details_template_title">Pirmā rinda</string>
+  <string name="morphe_discord_rpc_display_category_title">Rādīšana</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">Slēpt, kad apturēts</string>
+  <string name="morphe_discord_rpc_show_buttons_title">Rādīt pogu</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">Rādīt laika zīmējumus</string>
+  <string name="morphe_discord_rpc_state_template_title">Otrā rinda</string>
+  <string name="morphe_discord_rpc_templates_category_title">Teksts</string>
 </resources>

@@ -85,8 +85,7 @@ internal fun videoFormatPatch(
                     insertIndex,
                     """
                         # Get video ID.
-                        move-object/from16 t0, p0
-                        iget-object t0, t0, $videoIdField
+                        iget-object t0, p0, $videoIdField
                         
                         # Override adaptive formats.
                         invoke-static { t0, v$adaptiveFormatsRegister }, $EXTENSION_CLASS->hookAdaptiveFormats(Ljava/lang/String;Ljava/util/List;)Ljava/util/List;

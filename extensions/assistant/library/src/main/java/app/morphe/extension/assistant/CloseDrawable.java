@@ -14,6 +14,7 @@ import android.graphics.PixelFormat;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 
+import app.morphe.extension.shared.settings.search.SparkleDrawable;
 import app.morphe.extension.shared.ui.Dim;
 
 /**

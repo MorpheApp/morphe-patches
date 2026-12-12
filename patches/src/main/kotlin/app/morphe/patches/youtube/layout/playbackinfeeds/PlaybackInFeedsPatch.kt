@@ -104,7 +104,7 @@ val playbackInFeedsPatch = patch(
 
                         addInstruction(
                             index + 1,
-                            "invoke-static/range { v$register .. v$register }, " +
+                            "invoke-static { v$register }, " +
                                     "$EXTENSION_CLASS->hideEmptySeekBackwardsButton(Landroid/view/View;)V"
                         )
                     }

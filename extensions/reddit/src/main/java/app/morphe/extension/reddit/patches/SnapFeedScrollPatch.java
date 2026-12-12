@@ -54,6 +54,14 @@ public final class SnapFeedScrollPatch {
 
     private static final Map<Object, Object> snapBehaviors = new WeakHashMap<>();
     private static final Map<LazyListState, FeedLayout> feedLayouts = new WeakHashMap<>();
+    /**
+     * List states of custom feeds, which are not tracked by 'Volume key navigation'.
+     */
+    private static final Map<Object, Boolean> customFeedStates = new WeakHashMap<>();
+    /**
+     * List states of post screens, which show the comments in a feed list.
+     */
+    private static final Map<Object, Boolean> postListStates = new WeakHashMap<>();
     private static final SnapLayoutProvider provider = new SnapLayoutProvider();
 
     /**
@@ -64,6 +72,32 @@ public final class SnapFeedScrollPatch {
     @SuppressWarnings("SameReturnValue")
     public static boolean isPatchIncluded() {
         return false; // Modified during patching.
+    }
+
+    /**
+     * Injection point. Called when the feed of a custom feed is composed.
+     */
+    public static void onCustomFeedListState(Object state) {
+        try {
+            if (Settings.SNAP_FEED_SCROLL.get()) {
+                customFeedStates.put(state, Boolean.TRUE);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onCustomFeedListState failure", ex);
+        }
+    }
+
+    /**
+     * Injection point. Called when the list of a post screen is composed.
+     */
+    public static void onPostListState(Object state) {
+        try {
+            if (Settings.SNAP_FEED_SCROLL.get()) {
+                postListStates.put(state, Boolean.TRUE);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onPostListState failure", ex);
+        }
     }
 
     /**
@@ -97,8 +131,26 @@ public final class SnapFeedScrollPatch {
                 return behavior;
             }
 
-            FeedEntry feed = VolumeKeyNavigationPatch.getFeed(fling.patch_getScrollableState());
-            LazyListState state = feed == null ? null : feed.get();
+            Object scrollableState = fling.patch_getScrollableState();
+            if (postListStates.containsKey(scrollableState)) {
+                return behavior;
+            }
+
+            FeedEntry feed = VolumeKeyNavigationPatch.getFeed(scrollableState);
+            final LazyListState state;
+            final float contentOffsetTop;
+            final boolean customFeed;
+            if (feed != null) {
+                state = feed.get();
+                contentOffsetTop = feed.contentOffsetTop;
+                customFeed = false;
+            } else if (customFeedStates.containsKey(scrollableState)) {
+                state = (LazyListState) scrollableState;
+                contentOffsetTop = 0;
+                customFeed = true;
+            } else {
+                return behavior;
+            }
             if (state == null) {
                 return behavior;
             }
@@ -110,8 +162,11 @@ public final class SnapFeedScrollPatch {
 
             final int viewportStart = state.patch_getViewportStart();
             // Top of a post when the top bar is shown, and when it is hidden.
-            final int shownTop = viewportStart + Math.round(feed.contentOffsetTop * density);
-            final int hiddenTop = viewportStart + SeeThroughStatusBarPatch.getFeedTopInset();
+            final int shownTop = viewportStart + Math.round(contentOffsetTop * density);
+            // Top bar of a custom feed is above the feed and does not hide.
+            final int hiddenTop = customFeed
+                    ? shownTop
+                    : viewportStart + SeeThroughStatusBarPatch.getFeedTopInset();
 
             FeedLayout layout = feedLayouts.get(state);
             if (layout == null) {
@@ -152,7 +207,7 @@ public final class SnapFeedScrollPatch {
                 final int nextTop = nextItem != null
                         ? nextItem.patch_getOffset()
                         : currentOffset + current.patch_getSize() + layout.itemSpacing;
-                // A forward flick hides the top bar, so stop at the top of the feed.
+                // A forward flick hides the top bar of the main feeds, so stop at the top of the feed.
                 snapDistance = nextTop - hiddenTop;
             } else if (currentOffset < hiddenTop - FEED_ALIGNMENT_TOLERANCE_PX) {
                 // The current post is partly scrolled out of view: snap to its top below the shown top bar.

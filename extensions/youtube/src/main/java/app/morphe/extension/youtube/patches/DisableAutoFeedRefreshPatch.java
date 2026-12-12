@@ -7,6 +7,7 @@
 
 package app.morphe.extension.youtube.patches;
 
+import android.os.Build;
 import android.os.SystemClock;
 import android.view.View;
 import android.view.ViewGroup;
@@ -22,6 +23,7 @@ import java.util.WeakHashMap;
 import java.util.concurrent.TimeUnit;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.NavigationBar;
 
@@ -84,6 +86,12 @@ public class DisableAutoFeedRefreshPatch {
          */
         @Nullable
         View patch_getTabsBarContainer();
+
+        /**
+         * @return The view of the page, or null if the page has no view.
+         */
+        @Nullable
+        View patch_getView();
     }
 
     /**
@@ -127,6 +135,28 @@ public class DisableAutoFeedRefreshPatch {
      * Page of the Shorts player.
      */
     public interface ShortsPaneFragment {
+    }
+
+    /**
+     * Page that gives the container of the pages the background color the server sends for it.
+     */
+    public interface ServerBackgroundColorPage {
+        /**
+         * Gives the container of the pages the background color the server sends for the page,
+         * as the page does when it resumes.
+         */
+        void patch_setServerBackgroundColor();
+    }
+
+    /**
+     * Search results, which give their search query to the search button of the toolbar.
+     */
+    public interface SearchQueryPage {
+        /**
+         * Gives the search query of the search results to the search button of the toolbar,
+         * as the search results do when they start.
+         */
+        void patch_setSearchQuery();
     }
 
     /**
@@ -393,6 +423,7 @@ public class DisableAutoFeedRefreshPatch {
                                           @Nullable String tag, @Nullable Object entry, @Nullable List<?> backStack) {
         Object shownPage = shownPageRef.get();
         Object shownPageEntry = shownPageEntryRef.get();
+        final boolean hadHiddenPages = !hiddenPages.isEmpty();
         Object pageShown = page;
         String action;
         try {
@@ -436,6 +467,12 @@ public class DisableAutoFeedRefreshPatch {
                     || shownPage instanceof NavigationBar.SearchResultsPage
                     || (page instanceof ShortsPaneFragment && isKeptBrowsePage(shownPage, HISTORY_BROWSE_ID)));
 
+            if (hiddenIndex < 0) {
+                // The back button the toolbar shows is the one of the page opened, even if the toolbar
+                // has not yet removed the back button of the previous page.
+                NavigationBar.pageOpened();
+            }
+
             if (hiddenIndex >= 0) {
                 // The pages hidden after it were opened from it.
                 for (int i = hiddenPages.size() - 1; i > hiddenIndex; i--) {
@@ -451,12 +488,20 @@ public class DisableAutoFeedRefreshPatch {
                 }
                 transaction.patch_show(pageShown);
                 // The back button of the previous page stays a moment after the page sets its toolbar buttons.
-                transaction.patch_runOnCommit(NavigationBar::keptPageShown);
+                // Only Home and Subscriptions show no back button. The other kept pages show their own back button,
+                // and the toolbar shows every back button in the same view, so it is not the one of the previous page.
+                if (isKeptBrowsePage(pageShown, HOME_BROWSE_ID) || isKeptBrowsePage(pageShown, SUBSCRIPTIONS_BROWSE_ID)) {
+                    transaction.patch_runOnCommit(NavigationBar::keptPageShown);
+                }
                 // The hooks of the page that is opened run first, as when the page is created.
                 if (pageShown instanceof NavigationBar.BrowsePage browsePage) {
                     transaction.patch_runOnCommit(browsePage::patch_showBrowseId);
                 } else if (pageShown instanceof NavigationBar.SearchResultsPage searchResultsPage) {
                     transaction.patch_runOnCommit(searchResultsPage::patch_showSearchResults);
+                }
+                // Other search results that stopped cleared the search query of the search button.
+                if (pageShown instanceof SearchQueryPage searchQueryPage) {
+                    transaction.patch_runOnCommit(searchQueryPage::patch_setSearchQuery);
                 }
                 PaneFragment paneFragment = (PaneFragment) pageShown;
                 TabsBarState tabsBarState = hiddenPageShown.tabsBarState;
@@ -464,6 +509,12 @@ public class DisableAutoFeedRefreshPatch {
                     transaction.patch_runOnCommit(() -> tabsBarState.restore(paneFragment));
                 }
                 transaction.patch_runOnCommit(paneFragment::patch_onShown);
+                // The page style sets the background of the theme while the page is shown, and the page sets
+                // the color of the server after it, as when it resumes.
+                if (pageShown instanceof ServerBackgroundColorPage serverBackgroundColorPage) {
+                    transaction.patch_runOnCommit(() -> Utils.runOnMainThread(
+                            serverBackgroundColorPage::patch_setServerBackgroundColor));
+                }
                 action = "Showing the hidden page again";
             } else if (keepShownPage) {
                 if (backStack == null) {
@@ -501,6 +552,11 @@ public class DisableAutoFeedRefreshPatch {
             action = "Replacing the page after a failure";
         }
 
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R && (hadHiddenPages || !hiddenPages.isEmpty())) {
+            final Object pageShownOnCommit = pageShown;
+            transaction.patch_runOnCommit(() -> moveHiddenPagesAfterShownPage(containerId, pageShownOnCommit));
+        }
+
         if (Logger.isDebugEnabled()) {
             final Object pageShownFinal = pageShown;
             final String actionFinal = action;
@@ -517,6 +573,51 @@ public class DisableAutoFeedRefreshPatch {
         shownPageRef = new WeakReference<>(pageShown);
         shownPageEntryRef = new WeakReference<>(entry);
         return pageShown;
+    }
+
+    /**
+     * Before Android 11, a view gives the window insets to its children in order, and stops at the first child
+     * that consumes them, also if that child is hidden. A hidden page is before the page opened from it in the
+     * container of the pages and takes the insets, so the page shown gets no room for the status bar, and its
+     * search bar is behind the status bar (<a href="https://github.com/MorpheApp/morphe-patches/issues/6086">issue 6086</a>).
+     * The hidden pages are moved after the page shown, which then gets the insets first, as when it is the only page.
+     * <p>
+     * The hidden pages then get the insets that the page shown leaves, so the insets are applied again
+     * also when a hidden page is shown again.
+     */
+    private static void moveHiddenPagesAfterShownPage(int containerId, Object pageShown) {
+        try {
+            ViewGroup container = getPageContainer(pageShown, containerId);
+            for (HiddenPage hidden : hiddenPages) {
+                if (!(hidden.pageRef.get() instanceof PaneFragment paneFragment)) {
+                    continue;
+                }
+                ViewGroup parent = getPageContainer(paneFragment, containerId);
+                if (parent != null) {
+                    paneFragment.patch_getView().bringToFront();
+                    container = parent;
+                }
+            }
+            if (container != null) {
+                container.requestApplyInsets();
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "moveHiddenPagesAfterShownPage failure", ex);
+        }
+    }
+
+    /**
+     * @return The container of the pages that holds the view of the page, or null if the page is not in it.
+     */
+    @Nullable
+    private static ViewGroup getPageContainer(@Nullable Object page, int containerId) {
+        if (page instanceof PaneFragment paneFragment) {
+            View view = paneFragment.patch_getView();
+            if (view != null && view.getParent() instanceof ViewGroup parent && parent.getId() == containerId) {
+                return parent;
+            }
+        }
+        return null;
     }
 
     private static boolean isKeptBrowsePage(Object page, String browseId) {

@@ -23,7 +23,7 @@ internal fun searchDeviceFilesWithMediaProvider() {
         it.method.addInstructions(
             0,
             """
-                invoke-static/range { p1 .. p2 }, $EXTENSION_CLASS->search(Ljava/lang/String;[Ljava/lang/String;)Ljava/util/concurrent/Callable;
+                invoke-static { p1, p2 }, $EXTENSION_CLASS->search(Ljava/lang/String;[Ljava/lang/String;)Ljava/util/concurrent/Callable;
                 move-result-object v0
                 move-object/from16 v1, p0
                 iget-object v1, v1, $executorField

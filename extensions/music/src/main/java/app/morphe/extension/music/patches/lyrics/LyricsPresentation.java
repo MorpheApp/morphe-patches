@@ -46,6 +46,16 @@ public final class LyricsPresentation {
     private static int chunksHanMode = LyricsTextFormatter.HAN_NONE;
     private static List<MiniLyricsFormatter.Chunk> chunks = List.of();
 
+    /** Full render snapshot shared with lock-screen outputs. */
+    public record RenderState(
+            @Nullable String onlyMode,       // NONE / TRANS / ROMA / BOTH
+            boolean translationShown,
+            boolean romanizationShown,
+            boolean swapTransRoma,
+            @Nullable List<String> translatedLines,
+            @Nullable List<LyricsLine> romanizedLines) {
+    }
+
     // The panel's only/dual mode, shared so the miniplayer and the media session mirror its main line.
     @Nullable
     private static List<String> sharedTranslatedLines;
@@ -53,6 +63,10 @@ public final class LyricsPresentation {
     private static List<LyricsLine> sharedRomanizedLines;
     private static boolean sharedShowTranslation;
     private static boolean sharedShowRomanization;
+    private static boolean sharedTranslationShown;
+    private static boolean sharedRomanizationShown;
+    private static boolean sharedSwapTransRoma;
+    private static String sharedOnlyMode = "NONE";
 
     private LyricsPresentation() {
     }
@@ -116,10 +130,29 @@ public final class LyricsPresentation {
     public static void setMainLineOnlyState(boolean translationOnly, boolean romanizeOnly,
                                             @Nullable List<String> translatedLines,
                                             @Nullable List<LyricsLine> romanizedLines) {
-        sharedShowTranslation = translationOnly;
-        sharedShowRomanization = romanizeOnly;
+        setRenderState(
+                translationOnly && romanizeOnly ? "BOTH" : translationOnly ? "TRANS" : romanizeOnly ? "ROMA" : "NONE",
+                translationOnly, romanizeOnly, Settings.LYRICS_SWAP_TRANS_ROMA.get(), translatedLines, romanizedLines);
+    }
+
+    /** Full panel rendering state for outputs that can carry more than the mirrored main line. */
+    public static void setRenderState(@Nullable String onlyMode, boolean translationShown, boolean romanizationShown,
+                                      boolean swapTransRoma, @Nullable List<String> translatedLines,
+                                      @Nullable List<LyricsLine> romanizedLines) {
+        sharedOnlyMode = onlyMode == null || onlyMode.isEmpty() ? "NONE" : onlyMode;
+        sharedTranslationShown = translationShown;
+        sharedRomanizationShown = romanizationShown;
+        sharedSwapTransRoma = swapTransRoma;
         sharedTranslatedLines = translatedLines;
         sharedRomanizedLines = romanizedLines;
+        sharedShowTranslation = "TRANS".equals(sharedOnlyMode) || "BOTH".equals(sharedOnlyMode);
+        sharedShowRomanization = "ROMA".equals(sharedOnlyMode) || "BOTH".equals(sharedOnlyMode);
+    }
+
+    /** Snapshot of current panel rendering choices and per-line side data. */
+    public static RenderState renderState() {
+        return new RenderState(sharedOnlyMode, sharedTranslationShown, sharedRomanizationShown,
+                sharedSwapTransRoma, sharedTranslatedLines, sharedRomanizedLines);
     }
 
     /**
@@ -130,7 +163,7 @@ public final class LyricsPresentation {
         if (!sharedShowTranslation && !sharedShowRomanization) {
             return null;
         }
-        final boolean swap = Settings.LYRICS_SWAP_TRANS_ROMA.get();
+        final boolean swap = sharedSwapTransRoma;
         String translation = sharedShowTranslation
                 ? LyricsSpanBuilder.translationAt(line, index, sharedTranslatedLines) : null;
         String romanization = sharedShowRomanization

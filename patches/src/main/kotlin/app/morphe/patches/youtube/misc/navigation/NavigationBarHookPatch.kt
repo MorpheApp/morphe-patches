@@ -93,6 +93,32 @@ fun hookNavigationButtonCreated(extensionClassDescriptor: String) {
 }
 
 /**
+ * Calls the extension method with the tab protos of every browse response, before the tabs are
+ * converted to the tabs that are shown. The tabs that are removed from the list are not shown.
+ * Only for YouTube 21.35 and newer.
+ *
+ * @param descriptor Static extension method with a List parameter, that returns the List of tabs to show.
+ */
+fun addBrowseResponseTabsHook(descriptor: String) {
+    BrowseResponseTabsFingerprint.let {
+        // Other patches can add hooks to the same call, which shifts its index.
+        it.clearMatch()
+        it.method.apply {
+            val streamIndex = it.instructionMatches[1].index
+            val tabsRegister = getInstruction<FiveRegisterInstruction>(streamIndex).registerC
+
+            addInstructions(
+                streamIndex,
+                """
+                    invoke-static { v$tabsRegister }, $descriptor
+                    move-result-object v$tabsRegister
+                """
+            )
+        }
+    }
+}
+
+/**
  * Method of the browse page that calls the hooks of [addBrowseIdHook], with the browse id in v0.
  */
 private lateinit var browseIdMethodRef: WeakReference<MutableMethod>
@@ -113,7 +139,7 @@ internal const val EXTENSION_BROWSE_PAGE_INTERFACE =
  * Implemented by [browseIdHookPatch] on the fragment of the search results,
  * whose method calls the hooks of the search results.
  */
-private const val EXTENSION_SEARCH_RESULTS_PAGE_INTERFACE =
+internal const val EXTENSION_SEARCH_RESULTS_PAGE_INTERFACE =
     $$"Lapp/morphe/extension/youtube/shared/NavigationBar$SearchResultsPage;"
 
 /**
@@ -150,19 +176,22 @@ fun addBrowsePageHook(descriptor: String) {
  *                   and a View parameter. The View can be null.
  */
 fun addBrowseViewHook(descriptor: String) {
-    BrowseFragmentOnCreateViewFingerprint.method.apply {
-        findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
-            val register = getInstruction<OneRegisterInstruction>(index).registerA
+    BrowseFragmentOnCreateViewFingerprint.method.addCreatedViewHook(descriptor)
+}
 
-            addInstructionsAtControlFlowLabel(
-                index,
-                """
-                    move-object/from16 t0, p0
-                    move-object/from16 t1, v$register
-                    invoke-static { t0, t1 }, $descriptor
-                """
-            )
-        }
+/**
+ * Calls the extension method with the fragment and the view it returns, at every return of its onCreateView.
+ */
+private fun MutableMethod.addCreatedViewHook(descriptor: String) {
+    findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
+        val register = getInstruction<OneRegisterInstruction>(index).registerA
+
+        addInstructionsAtControlFlowLabel(
+            index,
+            """
+                invoke-static { p0, v$register }, $descriptor
+            """
+        )
     }
 }
 
@@ -177,6 +206,39 @@ fun addSearchResultsHook(descriptor: String) {
         0,
         "invoke-static { }, $descriptor"
     )
+}
+
+/**
+ * Same as [addSearchResultsHook], but the extension method is also given the page.
+ *
+ * @param descriptor Static extension method with a [EXTENSION_SEARCH_RESULTS_PAGE_INTERFACE] parameter.
+ */
+fun addSearchResultsPageHook(descriptor: String) {
+    searchResultsMethodRef.get()!!.addInstruction(
+        0,
+        "invoke-static { p0 }, $descriptor"
+    )
+}
+
+/**
+ * Calls the extension method with the page and the view it returns when the search results create their view.
+ *
+ * @param descriptor Static extension method with a [EXTENSION_SEARCH_RESULTS_PAGE_INTERFACE]
+ *                   and a View parameter. The View can be null.
+ */
+fun addSearchResultsViewHook(descriptor: String) {
+    SearchResultsFragmentOnCreateViewFingerprint.method.addCreatedViewHook(descriptor)
+}
+
+/**
+ * Calls the extension method with the page and the view it returns when the search page,
+ * where the query is typed, creates its view. The search page is made again every time it is opened.
+ *
+ * @param descriptor Static extension method with an Object parameter, the page,
+ *                   and a View parameter. The View can be null.
+ */
+fun addSearchViewHook(descriptor: String) {
+    SearchFragmentOnCreateViewFingerprint.method.addCreatedViewHook(descriptor)
 }
 
 internal val browseIdHookPatch = patch(description = "Hooks the browse id of the page that is shown.") {
@@ -263,7 +325,7 @@ internal val browseIdHookPatch = patch(description = "Hooks the browse id of the
 
                     addInstruction(
                         endpointPutIndex + 1,
-                        "invoke-virtual/range { v$pageRegister .. v$pageRegister }, $showBrowseIdMethod"
+                        "invoke-virtual { v$pageRegister }, $showBrowseIdMethod"
                     )
                 }
             }
@@ -279,7 +341,7 @@ internal val browseIdHookPatch = patch(description = "Hooks the browse id of the
             )
             searchResultsMethodRef = WeakReference(showSearchResultsMethod)
 
-            it.method.addInstruction(0, "invoke-virtual/range { p0 .. p0 }, $showSearchResultsMethod")
+            it.method.addInstruction(0, "invoke-virtual { p0 }, $showSearchResultsMethod")
         }
     }
 }

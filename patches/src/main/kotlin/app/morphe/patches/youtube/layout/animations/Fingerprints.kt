@@ -94,7 +94,8 @@ internal object PageTransitionEnterAnimationFingerprint : Fingerprint(
     filters = listOf(
         // Page animation type of the navigation command.
         methodCall(opcode = Opcode.INVOKE_STATIC, returnType = "I", parameters = listOf("L")),
-        resourceLiteral(ResourceType.ANIM, "horizontal_enter_fragment_animation"),
+        // 21.50+ inlines it in a larger method, with other calls of the same shape before it.
+        resourceLiteral(ResourceType.ANIM, "horizontal_enter_fragment_animation", location = MatchAfterWithin(30)),
         resourceLiteral(ResourceType.ANIM, "horizontal_reverse_enter_fragment_animation"),
     )
 )
@@ -109,7 +110,7 @@ internal fun pageAnimationTypeFingerprint(method: MethodReference) = Fingerprint
     definingClass = method.definingClass,
     name = method.name,
     returnType = "I",
-    parameters = method.parameterTypes.map { it.toString() },
+    parameters = method.parameterTypes,
     filters = listOf(
         // Page animation type of the endpoint.
         fieldAccess(opcode = Opcode.IGET, type = "I"),

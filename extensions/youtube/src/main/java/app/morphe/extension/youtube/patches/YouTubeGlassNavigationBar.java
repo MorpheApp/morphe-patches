@@ -12,14 +12,17 @@ import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.drawable.Drawable;
+import android.text.Layout;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
 import java.util.Collections;
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
@@ -70,6 +73,11 @@ public final class YouTubeGlassNavigationBar {
 
     @Nullable
     private static volatile NavigationButton selectedButton;
+
+    /**
+     * The backgrounds the app gave the buttons, put back if the glass is not drawn.
+     */
+    private static final Map<View, Drawable> appButtonBackgrounds = new WeakHashMap<>();
 
     /**
      * The drawable of the navigation bar currently on screen.
@@ -511,6 +519,33 @@ public final class YouTubeGlassNavigationBar {
                 : appRoom;
     }
 
+    /**
+     * Gives the buttons touch feedback inside their selected button indicator, see
+     * {@link GlassCapsuleDrawable.ButtonRipple}.
+     */
+    private static void setButtonRipples(List<View> buttons, GlassCapsuleDrawable glass) {
+        final boolean dark = glass.isDark();
+        for (View button : buttons) {
+            Drawable background = button.getBackground();
+            if (background instanceof GlassCapsuleDrawable.ButtonRipple ripple) {
+                if (ripple.matches(dark)) continue;
+            } else {
+                appButtonBackgrounds.put(button, background);
+            }
+            button.setBackground(new GlassCapsuleDrawable.ButtonRipple(button, glass::getButtonIndicator, dark));
+        }
+    }
+
+    private static void restoreButtonBackgrounds() {
+        for (Map.Entry<View, Drawable> entry : appButtonBackgrounds.entrySet()) {
+            View button = entry.getKey();
+            if (button.getBackground() instanceof GlassCapsuleDrawable.ButtonRipple) {
+                button.setBackground(entry.getValue());
+            }
+        }
+        appButtonBackgrounds.clear();
+    }
+
     static void apply(View bottomBarContainer) {
         View pivotBar = bottomBarContainer.findViewById(PIVOT_BAR);
         if (pivotBar == null || pivotBar == currentPivotBar.get()) return;
@@ -548,8 +583,11 @@ public final class YouTubeGlassNavigationBar {
                 ViewGroup.LayoutParams barParams = pivotBar.getLayoutParams();
                 final int addedRoom = Math.max(getSystemButtonsRoom(pivotBar),
                         seenAppRoomKnown && pivotBar.getPaddingBottom() == seenAppRoomPadding ? seenAppRoom : 0);
+                // The app can round the room it adds differently from the room known, see updateSeenAppRoom(),
+                // so a height that misses the full height by no more than that is the full height. Otherwise,
+                // depending on the density, the bar would always seem animated, and the capsule never laid out.
                 final boolean heightAnimated = baseHeight > 0 && barParams != null && barParams.height >= 0
-                        && barParams.height < baseHeight + addedRoom;
+                        && barParams.height < baseHeight + addedRoom - SEEN_ROOM_TOLERANCE;
 
                 Drawable background = pivotBar.getBackground();
                 if (heightAnimated || GlassNavigationBarLayout.isHorizontalBottomBar(pivotBar)) {
@@ -654,6 +692,8 @@ public final class YouTubeGlassNavigationBar {
                             GlassNavigationBarLayout.lastContentHeight = contentHeight;
                             GlassNavigationBarLayout.lastBaseHeight = baseHeight;
                             GlassNavigationBarLayout.setLastButtons(buttons.views);
+
+                            setButtonRipples(buttons.views, glass);
                         }
                     }
                 } else if (background == glass) {
@@ -662,6 +702,7 @@ public final class YouTubeGlassNavigationBar {
                     pivotBar.setPadding(appPadding[0], appPadding[1],
                             appPadding[2], pivotBar.getPaddingBottom());
                     GlassNavigationBarLayout.showHiddenButtons(hiddenButtons);
+                    restoreButtonBackgrounds();
                     heightDelta = 0;
                     capsuleHost.capsuleTop = 0;
                 }
@@ -757,6 +798,27 @@ public final class YouTubeGlassNavigationBar {
         @Override
         public float getCornerRadius(RectF capsule) {
             return capsule.height() * CORNER_RADIUS_FRACTION;
+        }
+
+        @Override
+        public boolean getTabLabelBounds(View tab, RectF out) {
+            if (!(tab.findViewById(BUTTON_LABEL) instanceof TextView label)) return false;
+            Layout layout = label.getLayout();
+            final float labelLeft = GlassNavigationBarLayout.getLeftIn(label, tab);
+            if (layout == null || layout.getLineCount() == 0 || Float.isNaN(labelLeft)) return false;
+
+            // The lines as the label draws them, also if the app cuts a long label.
+            float left = Float.MAX_VALUE;
+            float right = -Float.MAX_VALUE;
+            final int lines = layout.getLineCount();
+            for (int line = 0; line < lines; line++) {
+                left = Math.min(left, layout.getLineLeft(line));
+                right = Math.max(right, layout.getLineRight(line));
+            }
+            final float x = labelLeft + label.getTotalPaddingLeft() - label.getScrollX();
+            final float y = GlassNavigationBarLayout.getTopIn(label, tab) + label.getTotalPaddingTop();
+            out.set(x + left, y + layout.getLineTop(0), x + right, y + layout.getLineBottom(lines - 1));
+            return true;
         }
     }
 

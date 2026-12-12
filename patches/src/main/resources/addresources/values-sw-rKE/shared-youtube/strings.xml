@@ -61,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">Ya kawaida</string>
   <string name="morphe_download_mode_entry_in_app">Pakua ndani ya programu</string>
   <string name="morphe_download_mode_entry_external">Kipakua cha nje</string>
+  <string name="morphe_download_mode_entry_export">Hamisha kwenda kwenye nyaraka</string>
+  <string name="morphe_export_video_download_quality">Ubora</string>
+  <string name="morphe_export_video_download_format">Muundo</string>
+  <string name="morphe_export_video_download_audio_language">Lugha ya sauti</string>
+  <string name="morphe_export_video_download_audio_only">Sauti pekee</string>
+  <string name="morphe_export_video_download_button">Pakua</string>
   <string name="morphe_external_downloader_name_title">Jina la kifurushi cha kipakuzi</string>
   <string name="morphe_external_downloader_name_summary">Jina la kifurushi cha programu yako ya kipakuzi ya nje iliyosakinishwa</string>
   <string name="morphe_external_downloader_other_item_hint">Ingiza jina la kifurushi</string>
@@ -180,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' inahitaji kuingia kando. Gusa hapa ili kuendelea</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Hivi sasa umeingia kwenye \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">Ili kutumia kipengele hiki, badilisha \'Mteja chaguo-msingi\' kuwa \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Ili kutumia kipengele hiki, badilisha \'Mteja chaguo-msingi\' kuwa \'Android VR\'</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Inadhibitiwa na MicroG-RE
+
+Ili kutumia mtiririko wa zamani wa kuingia, zima 'Ingia kwenye programu za Google'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Ingia kwenye \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Kuingia kwenye 'Android VR' kunaweza kurekebisha matatizo ya uchezaji kwa baadhi ya watumiaji
 
@@ -284,9 +294,9 @@ Ili kuingia, bonyeza endelea hapa chini"</string>
   <string name="morphe_video_effects_custom_error_message">"Video zinaonyeshwa bila athari hadi kodi itakaporekebishwa. Toa kosa hili kwa AI iliyoandika kodi:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Kodi inaishia ndani ya kazi au maoni, hivyo inawezekana ilikatika wakati ikinakiliwa au kubandikwa. Maandishi yaliyobandikwa yanaweza kukatika baada ya wahusika %d.
+  <string name="morphe_video_effects_custom_cut_off_message">"Kodi inaishia ndani ya function au comment, hivyo inawezekana ilikatika wakati ikiwa inanakiliwa au kubandikwa. Maandishi yaliyobandikwa yanaweza kukatika katika herufi %s.
 
-Omba AI kutoa kodi fupi zaidi, au bandika kodi katika sehemu."</string>
+Omba AI itoe kodi fupi zaidi, au bandika kodi katika sehemu."</string>
   <string name="morphe_video_effects_custom_copy_error">Nakili kosa</string>
   <string name="morphe_video_effects_custom_save_anyway">Hifadhi vyovyote</string>
   <string name="morphe_video_effects_custom_delete_title">Futa athari?</string>
@@ -464,8 +474,6 @@ ID ya video unayotazama hutumwa kwenye Return YouTube Dislike API, na likes na d
   <string name="morphe_navigation_screen_title">Urambazaji</string>
   <string name="morphe_privacy_screen_title">Faragha &amp; viunganishi</string>
   <string name="morphe_morphe_settings_screen_title">Mipangilio &amp; nakala</string>
-  <string name="morphe_settings_search_bar_title">Onyesha baa ya utafutaji kwenye mipangilio</string>
-  <string name="morphe_settings_search_bar_summary">Skrini ya mipangilio inaonyesha baa ya utafutaji ikiwa na vitufe vya Lugha na Kuhusu, badala ya jina la mipangilio na kitufe cha utafutaji</string>
   <string name="morphe_video_quality_category_title">Ubora</string>
   <string name="morphe_video_audio_category_title">Sauti</string>
   <string name="morphe_video_picture_category_title">Picha</string>
@@ -548,4 +556,25 @@ ID ya video unayotazama hutumwa kwenye Return YouTube Dislike API, na likes na d
   <string name="morphe_videos">Video</string>
   <string name="morphe_vote_downvote">Punguza kura</string>
   <string name="morphe_vote_upvote">Ongeza kura</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Washa Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_account_title">Akaunti ya Discord</string>
+  <string name="morphe_discord_rpc_account_login_failed">Imeshindwa kuingia kwenye Discord: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Imeshindwa kuingia kwenye Discord, hakuna kivinjari cha wavuti kilichosakinishwa</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">Haihitajiki, programu ya Discord kwenye kifaa hiki inaonyesha shughuli zako. Gusa ili kuingia hata hivyo</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">Umeingia kama %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">Hujaingia. Gusa ili kuingia</string>
+  <string name="morphe_discord_rpc_account_log_out">Toka</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">Umetoka</string>
+  <string name="morphe_discord_rpc_activity_name_title">Jina la shughuli</string>
+  <string name="morphe_discord_rpc_button_label_title">Label ya kitufe</string>
+  <string name="morphe_discord_rpc_details_template_title">Mstari wa kwanza</string>
+  <string name="morphe_discord_rpc_display_category_title">Onyesha</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">Ficha inapowekwa paused</string>
+  <string name="morphe_discord_rpc_show_buttons_title">Onyesha kitufe</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">Onyesha alama za muda</string>
+  <string name="morphe_discord_rpc_state_template_title">Mstari wa pili</string>
+  <string name="morphe_discord_rpc_templates_category_title">Maandishi</string>
 </resources>

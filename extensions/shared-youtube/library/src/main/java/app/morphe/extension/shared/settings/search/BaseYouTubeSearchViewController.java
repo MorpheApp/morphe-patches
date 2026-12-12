@@ -9,13 +9,14 @@ package app.morphe.extension.shared.settings.search;
 
 import android.app.Activity;
 import android.preference.Preference;
+import android.preference.PreferenceScreen;
 import android.view.View;
 import android.widget.Toolbar;
 
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.settings.BaseActivityHook;
-import app.morphe.extension.shared.settings.SharedYouTubeSettings;
+import app.morphe.extension.shared.settings.preference.ToolbarButtons;
 import app.morphe.extension.shared.sponsorblock.objects.SegmentCategoryPreference;
 
 /**
@@ -36,14 +37,22 @@ public abstract class BaseYouTubeSearchViewController extends BaseSearchViewCont
                 fragment);
     }
 
-    @Override
-    protected boolean showLanguageAndAboutButtons() {
-        return SharedYouTubeSettings.SETTINGS_SEARCH_BAR.get();
+    /**
+     * Constructs a search controller for a sub-page.
+     */
+    protected BaseYouTubeSearchViewController(Activity activity, Toolbar toolbar, PreferenceScreen subPage,
+                                              BasePreferenceFragment fragment) {
+        super(activity, toolbar, subPage, fragment);
     }
 
     @Override
-    protected boolean useWideSearchBar() {
-        return SharedYouTubeSettings.SETTINGS_SEARCH_BAR.get();
+    protected String getAboutIconName() {
+        return ToolbarButtons.APP_INFO_ICON;
+    }
+
+    @Override
+    protected String getAboutIconBoldName() {
+        return ToolbarButtons.APP_INFO_ICON_BOLD;
     }
 
     @Override

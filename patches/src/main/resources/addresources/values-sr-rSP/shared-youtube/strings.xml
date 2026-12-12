@@ -61,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">Подразумевано</string>
   <string name="morphe_download_mode_entry_in_app">Преузимање у апликацији</string>
   <string name="morphe_download_mode_entry_external">Спољни преузимач</string>
+  <string name="morphe_download_mode_entry_export">Извези у документе</string>
+  <string name="morphe_export_video_download_quality">Квалитет</string>
+  <string name="morphe_export_video_download_format">Формат</string>
+  <string name="morphe_export_video_download_audio_language">Језик аудио записa</string>
+  <string name="morphe_export_video_download_audio_only">Само аудио</string>
+  <string name="morphe_export_video_download_button">Преузми</string>
   <string name="morphe_external_downloader_name_title">Назив пакета програма за преузимање</string>
   <string name="morphe_external_downloader_name_summary">Назив пакета инсталиране апликације за преузимање</string>
   <string name="morphe_external_downloader_other_item_hint">Унесите назив пакета</string>
@@ -180,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">За \'Android VR\' је потребно посебно пријављивање. Додирните овде да наставите</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Тренутно сте пријављени на \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">Да бисте користили ову функцију, промените „Подразумевани клијент“ на \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Да бисте користили ову функцију, промените „Подразумевани клијент“ на „Android VR“</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Контролише MicroG-RE
+
+Да бисте користили старији поступак пријављивања, онемогучите „Пријави се на Google апликације“"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Пријавите се на \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Пријављивање на „Android VR” може да реши проблеме са репродукцијом за неке кориснике
 
@@ -284,9 +294,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"Видео снимци се приказују без ефекта док код не буде исправљен. Дајте ову грешку вештачкој интелигенцији која је написала код:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Код се завршава унутар функције или коментара, тако да је вероватно одсечен током копирања или налепљивања. Налепљени текст може бити одсечен на %d карактера.
+  <string name="morphe_video_effects_custom_cut_off_message">"Код се завршава унутар функције или коментара, па је вероватно одсечен приликом копирања или налепивања. Налепљени текст може бити одсечен на %s карактера.
 
-Затражите од АИ-а краћи код или налепите код у деловима."</string>
+Затражите од АИ краћи код или налепите код у деловима."</string>
   <string name="morphe_video_effects_custom_copy_error">Грешка при копирању</string>
   <string name="morphe_video_effects_custom_save_anyway">Ипак сачувај</string>
   <string name="morphe_video_effects_custom_delete_title">Обриши ефекат?</string>
@@ -464,8 +474,6 @@ ID видео снимка који гледате шаље се Return YouTube 
   <string name="morphe_navigation_screen_title">Навигација</string>
   <string name="morphe_privacy_screen_title">Приватност &amp; линкови</string>
   <string name="morphe_morphe_settings_screen_title">Подешавања &amp; резервна копија</string>
-  <string name="morphe_settings_search_bar_title">Прикажи траку за претрагу у подешавањима</string>
-  <string name="morphe_settings_search_bar_summary">Екран подешавања приказује траку за претрагу са дугмадима Језик и О о апликацији, уместо назива подешавања и дугмета за претрагу</string>
   <string name="morphe_video_quality_category_title">Квалитет</string>
   <string name="morphe_video_audio_category_title">Аудио</string>
   <string name="morphe_video_picture_category_title">Слика</string>
@@ -548,4 +556,25 @@ ID видео снимка који гледате шаље се Return YouTube 
   <string name="morphe_videos">Видео снимци</string>
   <string name="morphe_vote_downvote">Glasaj protiv</string>
   <string name="morphe_vote_upvote">Glasaj za</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Омогући Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_account_title">Discord налог</string>
+  <string name="morphe_discord_rpc_account_login_failed">Није било могућности пријављивања на Discord: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Није било могућности пријављивања на Discord, веб претраживач није инсталиран</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">Није потребно, Discord апликација на овом уређају приказује вашу активност. Додирните да се ипак пријавите</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">Пријављени сте као %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">Нисте пријављени. Додирните да се пријавите</string>
+  <string name="morphe_discord_rpc_account_log_out">Одјави се</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">Одјављен</string>
+  <string name="morphe_discord_rpc_activity_name_title">Назив активности</string>
+  <string name="morphe_discord_rpc_button_label_title">Ознака дугмета</string>
+  <string name="morphe_discord_rpc_details_template_title">Прва линија</string>
+  <string name="morphe_discord_rpc_display_category_title">Приказ</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">Сакриј када је на паузи</string>
+  <string name="morphe_discord_rpc_show_buttons_title">Прикажи дугме</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">Прикажи временске ознаке</string>
+  <string name="morphe_discord_rpc_state_template_title">Друга линија</string>
+  <string name="morphe_discord_rpc_templates_category_title">Текст</string>
 </resources>

@@ -53,7 +53,7 @@ Second \"item\" text"</string>
   <string name="morphe_automoderator_comments_entry_hide">ซ่อน</string>
   <!-- layout.autoscroll.feedAutoScrollPatch -->
   <string name="morphe_feed_auto_scroll_title">เลื่อนฟีดอัตโนมัติ</string>
-  <string name="morphe_feed_auto_scroll_summary_on">ฟีดจะแสดงปุ่มเล่นเพื่อเลื่อนฟีดอย่างช้าๆ การแตะที่ฟีดจะหยุดการเลื่อน</string>
+  <string name="morphe_feed_auto_scroll_summary_on">ฟีดจะแสดงปุ่มเล่นที่เลื่อนฟีดอย่างช้าๆ เมื่อเลือกซ่อนปุ่มนำทาง โทรศัพท์จะแสดงปุ่มนี้ในแถบนำทาง การแตะที่ฟีดจะหยุดการเลื่อนชั่วคราว</string>
   <string name="morphe_feed_auto_scroll_summary_off">ฟีดจะไม่แสดงปุ่มเล่น</string>
   <string name="morphe_feed_auto_scroll_speed_title">ความเร็วในการเลื่อนอัตโนมัติ</string>
   <string name="morphe_feed_auto_scroll_speed_entry_slow">ช้า</string>
@@ -61,11 +61,29 @@ Second \"item\" text"</string>
   <string name="morphe_feed_auto_scroll_speed_entry_fast">เร็ว</string>
   <string name="morphe_feed_auto_scroll_speed_entry_very_fast">เร็วมาก</string>
   <string name="morphe_feed_auto_scroll_start">เริ่มเลื่อนอัตโนมัติ</string>
-  <string name="morphe_feed_auto_scroll_stop">หยุดเลื่อนอัตโนมัติ</string>
+  <string name="morphe_feed_auto_scroll_pause">หยุดการเลื่อนอัตโนมัติชั่วคราว</string>
   <!-- layout.snapscroll.snapFeedScrollPatch -->
   <string name="morphe_snap_feed_scroll_title">การเลื่อนฟีดแบบ Snap</string>
   <string name="morphe_snap_feed_scroll_summary_on">การปัดแต่ละครั้งจะเลื่อนไปยังด้านบนของโพสต์ถัดไปหรือก่อนหน้า การลากช้าๆ จะเลื่อนตามปกติ</string>
   <string name="morphe_snap_feed_scroll_summary_off">การปัดจะเลื่อนฟีดได้อย่างอิสระ</string>
+  <!-- layout.feedcards.roundedPostCardsPatch -->
+  <string name="morphe_feed_cards_title">โพสต์แบบการ์ดขอบมน</string>
+  <string name="morphe_feed_cards_summary_on">โพสต์ในฟีดจะแสดงเป็นการ์ดขอบมนพร้อมมีพื้นที่ว่างรอบๆ</string>
+  <string name="morphe_feed_cards_summary_off">โพสต์ในฟีดจะแสดงเป็นรายการแบบเรียบพร้อมเส้นคั่น</string>
+  <string name="morphe_feed_cards_ai_hint">เปลี่ยนโพสต์ในฟีดให้เป็นการ์ดขอบมนแยกจากกัน แทนที่จะเป็นรายการแบบเรียบพร้อมเส้นคั่น</string>
+  <string name="morphe_feed_cards_corner_title">ความมนของมุม</string>
+  <string name="morphe_feed_cards_corner_summary">ระดับความมนของมุมการ์ด โดย 0 จะเป็นการ์ดรูปทรงสี่เหลี่ยม</string>
+  <string name="morphe_feed_cards_spacing_title">ระยะห่างของการ์ด</string>
+  <string name="morphe_feed_cards_spacing_summary">ระยะห่างรอบแต่ละการ์ด</string>
+  <string name="morphe_feed_cards_stacked_title">การ์ดแบบซ้อน</string>
+  <string name="morphe_feed_cards_stacked_summary_on">ในฟีดหน้าแรก โพสต์ที่กำลังจะมาถึงจะกองทับกันอยู่เหนือแถบด้านล่างเป็นชุดการ์ดพร้อมเงาฟุ้ง</string>
+  <string name="morphe_feed_cards_stacked_summary_off">โพสต์ที่กำลังจะมาถึงจะเลื่อนเข้ามาเป็นรายการปกติ</string>
+  <string name="morphe_feed_cards_stack_count_title">จำนวนการ์ดในชุดซ้อน</string>
+  <string name="morphe_feed_cards_stack_count_summary">จำนวนโพสต์ที่กำลังจะมาถึงที่จะกองทับกันอยู่เหนือแถบด้านล่าง</string>
+  <string name="morphe_feed_cards_stack_dim_amount_title">การลดแสงของชุดซ้อน</string>
+  <string name="morphe_feed_cards_stack_dim_amount_summary">ระดับที่การ์ดในชุดซ้อนจะจางลงไปในพื้นหลัง กำหนดเป็น 0 เพื่อปิดการใช้งาน</string>
+  <string name="morphe_feed_cards_stack_blur_amount_title">เบลอแบบ Stack</string>
+  <string name="morphe_feed_cards_stack_blur_amount_summary">จำนวนการ์ดใน Stack ที่จะถูกทำให้เบลอ หากตั้งค่าเป็น 0 จะเป็นการปิดการใช้งาน</string>
   <!-- layout.avatars.highQualityAvatarsPatch -->
   <string name="morphe_high_quality_avatars_title">อวตารคุณภาพสูง</string>
   <string name="morphe_high_quality_avatars_summary">แสดงอวตารของผู้ใช้ด้วยความละเอียดเต็ม</string>
@@ -85,6 +103,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">ปุ่มที่มีคอนทราสต์สูง</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">แสดงปุ่มที่ไม่ได้เลือกของแถบนำทางและแท็บด้านบนเป็นสีดำในโหมดสว่างและสีขาวในโหมดมืด แทนที่จะเป็นสีเทา</string>
+  <!-- layout.bottombar.navigationLabelSizePatch -->
+  <string name="morphe_navigation_label_size_title">ขนาดป้ายกำกับ</string>
+  <string name="morphe_navigation_label_size_summary">ขนาดข้อความของชื่อปุ่มในแถบนำทาง ชื่อที่ไม่พอจะลงท้ายด้วย \"…\"</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
   <string name="morphe_collapse_all_comments_title">ปุ่มย่อความคิดเห็นทั้งหมด</string>
   <string name="morphe_collapse_all_comments_summary">แสดงปุ่มข้างจำนวนความคิดเห็นของโพสต์เพื่อย่อหรือขยายความคิดเห็นทั้งหมด</string>
@@ -94,6 +115,8 @@ Second \"item\" text"</string>
   <string name="morphe_collapse_all_comments_scope_entry_replies">การตอบกลับ (ความคิดเห็นหลักยังคงเปิดอยู่)</string>
   <string name="morphe_collapse_all_comments_scope_entry_nested_replies">การตอบกลับของการตอบกลับ (การตอบกลับโดยตรงยังคงเปิดอยู่)</string>
   <!-- layout.commentflair.hideCommentFlairsAndBadgesPatch -->
+  <string name="morphe_hide_comment_avatars_title">ซ่อนรูปประจำตัวผู้ใช้ในความคิดเห็น</string>
+  <string name="morphe_hide_comment_avatars_summary">ซ่อนรูปประจำตัวที่อยู่ถัดจากชื่อของผู้เขียนความคิดเห็น</string>
   <string name="morphe_hide_comment_community_badges_title">ซ่อนตราสัญลักษณ์ชุมชนในความคิดเห็น</string>
   <string name="morphe_hide_comment_community_badges_summary">ซ่อนตราสัญลักษณ์ความสำเร็จของชุมชนที่อยู่ถัดจากชื่อของผู้เขียนความคิดเห็น</string>
   <string name="morphe_hide_comment_user_flairs_title">ซ่อน flair ของผู้ใช้ในความคิดเห็น</string>
@@ -195,6 +218,12 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_preset_entry_material">Material 3</string>
   <string name="morphe_glass_navigation_bar_preset_entry_one_ui">One UI</string>
   <string name="morphe_glass_navigation_bar_preset_entry_color_os">ColorOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_harmony_os">HarmonyOS</string>
+  <string name="morphe_glass_navigation_bar_preset_entry_my_preset">การตั้งค่าล่วงหน้าของฉัน</string>
+  <string name="morphe_glass_navigation_bar_preset_save">บันทึกเป็นการตั้งค่าล่วงหน้าของฉัน</string>
+  <string name="morphe_glass_navigation_bar_preset_remove">ลบการตั้งค่าล่วงหน้าของฉัน</string>
+  <string name="morphe_glass_navigation_bar_preset_saved">บันทึกเป็นการตั้งค่าล่วงหน้าของฉันแล้ว</string>
+  <string name="morphe_glass_navigation_bar_preset_removed">ลบการตั้งค่าล่วงหน้าของฉันแล้ว</string>
   <string name="morphe_glass_navigation_bar_readability_title">ความสามารถในการอ่าน</string>
   <string name="morphe_glass_navigation_bar_readability_summary">ทำให้หน้าที่อยู่เบื้องหลังกระจกฝ้าสีอ่อนสว่างขึ้น และทำให้หน้าที่อยู่เบื้องหลังกระจกสีเข้มมืดลง เพื่อให้ไอคอนและป้ายกำกับยังคงชัดเจน</string>
   <string name="morphe_glass_navigation_bar_refraction_title">การหักเหของแสง</string>
@@ -206,6 +235,9 @@ Second \"item\" text"</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_on">การค้นหาเป็นปุ่มกลมที่อยู่ถัดจากแถบนำทาง หรืออยู่ใต้แถบด้านข้างในแท็บเล็ต หากต้องการนำไปไว้ในแถบ ให้เพิ่มการค้นหาใน แก้ไขแถบนำทาง</string>
   <string name="morphe_glass_navigation_bar_search_button_summary_off">ปุ่มค้นหาจะอยู่ที่ด้านบนของหน้าแรก</string>
   <string name="morphe_glass_navigation_bar_search_button_label">ค้นหา</string>
+  <string name="morphe_glass_navigation_bar_search_side_title">ด้านของปุ่มค้นหา</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_right">ขวา</string>
+  <string name="morphe_glass_navigation_bar_search_side_entry_left">ซ้าย</string>
   <string name="morphe_glass_navigation_bar_shine_title">ความเงา</string>
   <string name="morphe_glass_navigation_bar_shine_summary">แสงตกกระทบที่ขอบกระจก โดยจะสว่างขึ้นที่บริเวณมุม และมีความเปล่งปลั่งอย่างนุ่มนวลตามแนวขอบด้านบน</string>
   <string name="morphe_glass_navigation_bar_show_labels_title">แสดงป้ายกำกับ</string>
@@ -245,6 +277,12 @@ Second \"item\" text"</string>
   <string name="morphe_keyword_filters_hint">นิพจน์ปกติ</string>
   <string name="morphe_keyword_filters_empty">ไม่มีตัวกรองคำสำคัญ</string>
   <string name="morphe_keyword_filters_invalid">นิพจน์เรกูลาร์ไม่ถูกต้อง: %s</string>
+  <!-- layout.subredditfilter.subredditFiltersPatch -->
+  <string name="morphe_subreddit_filters_title">ตัวกรอง Subreddit</string>
+  <string name="morphe_subreddit_filters_summary">ซ่อนโพสต์ในฟีดจาก subreddit ที่มีชื่อตรงกับ regular expression โดยไม่คำนึงถึงตัวพิมพ์เล็กหรือตัวพิมพ์ใหญ่ ทั้งนี้โพสต์จะไม่ถูกซ่อนเมื่ออยู่ใน subreddit นั้นๆ</string>
+  <string name="morphe_subreddit_filters_hint">นิพจน์ปกติ</string>
+  <string name="morphe_subreddit_filters_empty">ไม่มีตัวกรอง subreddit</string>
+  <string name="morphe_subreddit_filters_invalid">Regular expression ไม่ถูกต้อง: %s</string>
   <!-- layout.mediaheight.feedMediaMaxHeightPatch -->
   <string name="morphe_feed_media_max_height_title">ความสูงสูงสุดของสื่อในฟีด</string>
   <string name="morphe_feed_media_max_height_summary">ความสูงสูงสุดของรูปภาพ วิดีโอ และแกลเลอรีในฟีด โดยคิดเป็นเท่าของความกว้าง สื่อที่สูงเกินไปจะถูกครอบตัด 1.33 คือค่าเริ่มต้นของ Reddit</string>
@@ -285,6 +323,8 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_profile_button_title">ปุ่มโปรไฟล์ในแถบด้านบน</string>
   <string name="morphe_navigation_bar_profile_button_summary_on">นำ คุณ ออกจากแถบนำทางแล้ว แตะที่ไอคอนโปรไฟล์ในแถบด้านบนเพื่อเปิด</string>
   <string name="morphe_navigation_bar_profile_button_summary_off">นำ คุณ ออกจากแถบนำทางและแสดงเป็นไอคอนในแถบด้านบน</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll">เลื่อน</string>
+  <string name="morphe_navigation_bar_shortcut_auto_scroll_editor">การเลื่อนฟีดอัตโนมัติ (เล่น/หยุดชั่วคราว)</string>
   <string name="morphe_navigation_bar_shortcut_chat">แชท</string>
   <string name="morphe_navigation_bar_shortcut_chat_editor">แชท (ทางลัด)</string>
   <string name="morphe_navigation_bar_shortcut_custom_feed_hint">หรือวางลิงก์ฟีดที่กำหนดเอง</string>
@@ -368,6 +408,11 @@ Second \"item\" text"</string>
   <!-- layout.postswipe.disablePostDetailSwipePatch -->
   <string name="morphe_disable_post_detail_swipe_title">ปิดใช้งานการปัดรายละเอียดโพสต์</string>
   <string name="morphe_disable_post_detail_swipe_summary">การปัดไปด้านข้างในโพสต์จะไม่เปิดโพสต์ถัดไปหรือโพสต์ก่อนหน้าอีกต่อไป</string>
+  <!-- layout.posttext.showPostTextInFeedPatch -->
+  <string name="morphe_show_post_text_in_feed_title">แสดงข้อความของโพสต์ในฟีด</string>
+  <string name="morphe_show_post_text_in_feed_summary">แสดงข้อความของโพสต์ที่เป็นรูปภาพ แกลเลอรี และวิดีโอไว้ใต้สื่อในฟีด</string>
+  <string name="morphe_post_text_in_feed_max_lines_title">จำนวนบรรทัดข้อความของโพสต์</string>
+  <string name="morphe_post_text_in_feed_max_lines_summary">จำนวนบรรทัดสูงสุดของข้อความโพสต์ที่แสดงใต้สื่อ</string>
   <!-- layout.profile.searchHiddenProfilesPatch -->
   <string name="morphe_search_hidden_profiles_title">ค้นหาโปรไฟล์ที่ซ่อนอยู่</string>
   <string name="morphe_search_hidden_profiles_summary">ทำให้การค้นหาโปรไฟล์ค้นหาโพสต์ของโปรไฟล์ที่ซ่อนโพสต์หรือความคิดเห็นของตนเองได้</string>
@@ -548,7 +593,9 @@ Second \"item\" text"</string>
   <!-- misc.collapsedcomments.rememberCollapsedCommentsPatch -->
   <string name="morphe_remember_collapsed_comments_title">จดจำความคิดเห็นที่ยุบไว้</string>
   <string name="morphe_remember_collapsed_comments_summary">ความคิดเห็นที่คุณยุบไว้จะยังคงยุบอยู่เมื่อคุณเปิดโพสต์อีกครั้ง</string>
-  <!-- misc.downloadall.downloadAllFromGalleryPatch -->
+  <!-- misc.downloads.downloadsPatch -->
+  <string name="morphe_allow_video_downloads_title">อนุญาตให้ดาวน์โหลดวิดีโอ</string>
+  <string name="morphe_allow_video_downloads_summary">แสดงปุ่มดาวน์โหลดสำหรับวิดีโอที่ Reddit ไม่อนุญาตให้ดาวน์โหลด เช่น วิดีโอของบาง subreddit และวิดีโอในความคิดเห็น</string>
   <string name="morphe_download_all_dialog_message">บันทึกเฉพาะรายการที่คุณกำลังดูอยู่ หรือทุกรายการในแกลเลอรี?</string>
   <string name="morphe_download_all_all">%s ทั้งหมด</string>
   <string name="morphe_download_all_done">บันทึก %s รายการแล้ว</string>
@@ -558,7 +605,6 @@ Second \"item\" text"</string>
   <string name="morphe_download_all_partial">บันทึกแล้ว %1$s จาก %2$s รายการ</string>
   <string name="morphe_download_all_started">กำลังดาวน์โหลด %s รายการ</string>
   <string name="morphe_download_all_this_one">รายการนี้</string>
-  <!-- misc.downloadlocation.downloadLocationPatch -->
   <string name="morphe_download_location_title">ตำแหน่งที่ดาวน์โหลด</string>
   <string name="morphe_download_location_account_anonymous">ผู้ใช้ทั่วไป (ออกจากระบบหรือโหมดไม่ระบุตัวตน)</string>
   <string name="morphe_download_location_account_current">%s (ปัจจุบัน)</string>
@@ -667,7 +713,7 @@ Second \"item\" text"</string>
   <string name="morphe_filters_saved">รีเฟรชฟีดเพื่อใช้การเปลี่ยนแปลง</string>
   <!-- misc.assistant.settingsAssistantPatch -->
   <string name="morphe_settings_assistant_hint">เช่น ทำให้แถบด้านล่างโปร่งใส, หยุดการเล่นวิดีโออัตโนมัติ</string>
-  <string name="morphe_settings_assistant_offtopic_note">ฉันพบเพียงการตั้งค่าสำหรับปรับแต่งและม็อดแอป %1$s ลองใช้คำอย่าง \"ซ่อนโพสต์ที่ได้รับการโปรโมต\" หรือ \"ทำให้แถบโปร่งใส\"</string>
+  <string name="morphe_settings_assistant_offtopic_note">ฉันพบเพียงการตั้งค่าเพื่อปรับแต่งและดัดแปลงแอป %s เท่านั้น ลองใช้อย่างเช่น \"ซ่อนโพสต์ที่ได้รับการโปรโมต\" หรือ \"ทำให้แถบโปร่งใส\"</string>
   <string name="morphe_navigation_bar_tabs_ai_hint">เปิดตัวแก้ไข: ลากปุ่มเพื่อจัดลำดับใหม่, แตะ Remove เพื่อซ่อน, ใช้ Add เพื่อนำ Search, Chat, Create หรือ Inbox กลับมา หรือเพิ่มทางลัดชุมชน ให้รีสตาร์ท Reddit หลังจากบันทึก</string>
   <string name="morphe_finer_text_size_ai_hint">เปิดแถบเลื่อนขนาดข้อความของ Reddit ด้วยขั้นตอนที่ละเอียดขึ้นตั้งแต่ 85% ถึง 200%</string>
   <string name="morphe_reddit_builtin_dark_mode_title">โหมดมืด</string>

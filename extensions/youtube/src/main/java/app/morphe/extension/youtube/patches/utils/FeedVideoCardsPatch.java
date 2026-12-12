@@ -49,11 +49,14 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.patches.FeedEngagementCountsPatch;
+import app.morphe.extension.youtube.patches.FeedThumbnailScrubPatch;
 import app.morphe.extension.youtube.patches.FeedVideoActionsPatch;
 import app.morphe.extension.youtube.patches.FeedViewCountPatch;
+import app.morphe.extension.youtube.patches.GlassThumbnailBadgesPatch;
 import app.morphe.extension.youtube.patches.PostImageDownloadPatch;
 import app.morphe.extension.youtube.patches.PostTranslatePatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
+import app.morphe.extension.youtube.patches.dearrow.DeArrowTitleIcon;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
 
@@ -75,13 +78,15 @@ public final class FeedVideoCardsPatch {
 
     private static final boolean ENABLED = FeedEngagementCountsPatch.ENABLED
             || FeedViewCountPatch.ENABLED
+            || FeedThumbnailScrubPatch.ENABLED
             || Settings.FEED_WATCH_LATER_BUTTON.get()
             // FeedVideoActionsPatch is given every card, so its long press also works
             // when its own features are the only ones on.
             || Settings.FEED_LONG_PRESS_MENU.get()
             || FeedVideoActionsPatch.QUEUE_BUTTON_ENABLED
             || PostImageDownloadPatch.ENABLED
-            || PostTranslatePatch.ENABLED;
+            || PostTranslatePatch.ENABLED
+            || GlassThumbnailBadgesPatch.ENABLED;
 
     /**
      * If the video of every card is needed. The posts are found by their own texts, so with only
@@ -92,9 +97,12 @@ public final class FeedVideoCardsPatch {
     private static final boolean VIDEO_CARDS = ENABLED
             && (FeedEngagementCountsPatch.ENABLED
             || FeedViewCountPatch.ENABLED
+            || FeedThumbnailScrubPatch.ENABLED
             || Settings.FEED_WATCH_LATER_BUTTON.get()
             || Settings.FEED_LONG_PRESS_MENU.get()
-            || FeedVideoActionsPatch.QUEUE_BUTTON_ENABLED);
+            || FeedVideoActionsPatch.QUEUE_BUTTON_ENABLED
+            // The glass is not drawn on a card that plays its video in the feed.
+            || GlassThumbnailBadgesPatch.ENABLED);
 
     /**
      * A card must be as wide as a card of a grid of up to three columns, such as the feed in landscape.
@@ -128,8 +136,6 @@ public final class FeedVideoCardsPatch {
      * is laid out, and a title can replace the title of its video.
      */
     private static final long[] LATE_RETRY_DELAYS_MS = {2000, 5000, 10_000};
-    /** Time between checks of the cards that are partly shown, while the list scrolls. */
-    private static final long SCROLL_CHECK_DELAY_MS = 50;
 
     /** Duration of a turn of the loading spinner of the badges. */
     private static final long SPINNER_TURN_MS = 1000;
@@ -325,6 +331,63 @@ public final class FeedVideoCardsPatch {
         synchronized (liveVideoIds) {
             return liveVideoIds.containsKey(videoId);
         }
+    }
+
+    /**
+     * @return If the host was laid out as a Shorts card. Must be called on the main thread.
+     */
+    public static boolean isShortsCard(ComponentHost host) {
+        return shortsCards.contains(host);
+    }
+
+    /**
+     * @return If the video id belongs to a Short parsed from an element.
+     */
+    public static boolean isShortVideo(@Nullable String videoId) {
+        if (videoId == null) {
+            return false;
+        }
+        awaitElementAnalyses();
+        synchronized (shortsVideoIds) {
+            return shortsVideoIds.containsKey(videoId);
+        }
+    }
+
+    /**
+     * @return The known 11-character video id of a laid-out card, or null if not yet resolved.
+     */
+    @Nullable
+    public static String getKnownCardVideoId(ComponentHost host) {
+        String videoId = cardVideoIds.get(host);
+        return isUnknownVideo(videoId) ? null : videoId;
+    }
+
+    /**
+     * @return The child card containing {@code (rootX, rootY)} inside a multi-column grid row,
+     *         or null if {@code root} is a single card. Must be called on the main thread.
+     */
+    @Nullable
+    public static ComponentHost findInnerCardAt(ComponentHost root, float rootX, float rootY) {
+        List<ComponentHost> cards = innerCards.get(root);
+        if (cards == null || cards.size() < 2) {
+            return null;
+        }
+        Rect bounds = new Rect();
+        final int x = Math.round(rootX);
+        final int y = Math.round(rootY);
+        for (ComponentHost card : cards) {
+            if (card == null || !card.isShown()) {
+                continue;
+            }
+            bounds.set(0, 0, card.getWidth(), card.getHeight());
+            if (card != root) {
+                root.offsetDescendantRectToMyCoords(card, bounds);
+            }
+            if (bounds.contains(x, y)) {
+                return card;
+            }
+        }
+        return null;
     }
 
     /**
@@ -919,7 +982,7 @@ public final class FeedVideoCardsPatch {
                 && BADGE_PATTERN.matcher(text).matches();
     }
 
-    private static boolean isDurationText(String text) {
+    public static boolean isDurationText(String text) {
         final int length = text.length();
         if (length == 0 || length > MAX_DURATION_TEXT_LENGTH) {
             return false;
@@ -1091,7 +1154,8 @@ public final class FeedVideoCardsPatch {
         if (textContent != null) {
             for (CharSequence text : textContent.getTextItems()) {
                 if (text != null) {
-                    String item = normalizeText(text);
+                    // The titles of the video are known without the DeArrow icon.
+                    String item = normalizeText(DeArrowTitleIcon.removeIcon(text));
                     if (isVideoText(item) && !texts.contains(item)) {
                         texts.add(item);
                     }
@@ -1393,32 +1457,36 @@ public final class FeedVideoCardsPatch {
      * Used only on the main thread.
      */
     private static final Set<ComponentHost> scrollChecks = Collections.newSetFromMap(new WeakHashMap<>());
-    /** Tree observers of the windows the scroll listener was added to. Used only on the main thread. */
-    private static final Map<ViewTreeObserver, Boolean> scrollObservers = new WeakHashMap<>();
-    private static boolean scrollCheckScheduled;
+    /** Tree observers of the windows the listeners were added to. Used only on the main thread. */
+    private static final Map<ViewTreeObserver, Boolean> treeObservers = new WeakHashMap<>();
     private static final Rect visibleRect = new Rect();
 
-    private static final Runnable scrollCheckRunnable = () -> {
-        scrollCheckScheduled = false;
-        for (ComponentHost root : scrollChecks.toArray(new ComponentHost[0])) {
-            if (root != null) {
-                scheduleUpdate(root);
-            }
-        }
-    };
-
-    private static final ViewTreeObserver.OnScrollChangedListener scrollListener = () -> {
-        if (!scrollCheckScheduled && !scrollChecks.isEmpty()) {
-            scrollCheckScheduled = true;
-            Utils.runOnMainThreadDelayed(scrollCheckRunnable, SCROLL_CHECK_DELAY_MS);
-        }
-    };
-
+    /**
+     * Must be called on the main thread.
+     */
     private static void scheduleUpdate(ComponentHost root) {
         rootsToUpdate.put(root, Boolean.TRUE);
+        addTreeListeners(root);
         if (!rootsUpdateScheduled) {
             rootsUpdateScheduled = true;
+            // Checked before the next frame is drawn by the tree listeners, or here if no frame is drawn.
             Utils.runOnMainThread(updateRootsRunnable);
+        }
+    }
+
+    /**
+     * Adds the listeners that check the cards before a frame is drawn, to the window of the view.
+     * Must be called on the main thread.
+     */
+    private static void addTreeListeners(View view) {
+        // The observer of a view that is not attached is merged into the observer of the window when attached.
+        if (!view.isAttachedToWindow()) {
+            return;
+        }
+        ViewTreeObserver observer = view.getViewTreeObserver();
+        if (observer.isAlive() && treeObservers.put(observer, Boolean.TRUE) == null) {
+            observer.addOnPreDrawListener(preDrawListener);
+            observer.addOnScrollChangedListener(scrollListener);
         }
     }
 
@@ -1434,10 +1502,7 @@ public final class FeedVideoCardsPatch {
                 && (!root.getLocalVisibleRect(visibleRect) || visibleRect.height() < root.getHeight());
         if (partlyShown) {
             scrollChecks.add(root);
-            ViewTreeObserver observer = root.getViewTreeObserver();
-            if (observer.isAlive() && scrollObservers.put(observer, Boolean.TRUE) == null) {
-                observer.addOnScrollChangedListener(scrollListener);
-            }
+            addTreeListeners(root);
         }
         return partlyShown;
     }
@@ -1525,6 +1590,7 @@ public final class FeedVideoCardsPatch {
                 if (!root.isAttachedToWindow() || root.getParent() instanceof ComponentHost) {
                     continue;
                 }
+                GlassThumbnailBadgesPatch.onRootLaidOut(root);
                 if (!VIDEO_CARDS) {
                     // Only the post features are on, which do not use the video of the card.
                     PostImageDownloadPatch.onRootLaidOut(root);
@@ -1572,10 +1638,18 @@ public final class FeedVideoCardsPatch {
                 if (!fullWidthCard && !hasHorizontalList(root)) {
                     sideThumbnail = findSideThumbnail(root);
                     if (sideThumbnail != null) {
-                        cards.add(sideThumbnail);
-                        cardIds.add(videoId);
                         // A thumbnail beside the texts can show its duration after the texts are shown.
                         retry |= videoId == null || PLAYLIST.equals(videoId);
+                        // A row that enters from the top of the list shows the texts below its title first,
+                        // such as the channel and the upload time, which other videos show too, so it's known
+                        // by its description until its title is shown. Checked again until then.
+                        // The rows of a playlist of songs share the channel, and their short titles are
+                        // not enough to know them, so they are known by their description too.
+                        if (videoId == null) {
+                            videoId = findVideoIdByDescription(root, true);
+                        }
+                        cards.add(sideThumbnail);
+                        cardIds.add(videoId);
                     } else {
                         // The cards of a row can be inside hosts around all of them, such as in the tabs of a channel.
                         ComponentHost row = root;
@@ -1804,13 +1878,40 @@ public final class FeedVideoCardsPatch {
     };
 
     /**
+     * Checks the cards after the layout pass, before the frame is drawn, so what is drawn on a card
+     * is shown with the card, such as on a card that enters the list.
+     */
+    private static final ViewTreeObserver.OnPreDrawListener preDrawListener = () -> {
+        if (rootsUpdateScheduled) {
+            updateRootsRunnable.run();
+        }
+        return true;
+    };
+
+    /**
+     * Checks the cards that are partly shown when the list scrolls, before the frame is drawn,
+     * so what is drawn on a card that enters the list is shown as soon as it's drawn by Litho.
+     */
+    private static final ViewTreeObserver.OnScrollChangedListener scrollListener = () -> {
+        if (scrollChecks.isEmpty()) {
+            return;
+        }
+        for (ComponentHost root : scrollChecks.toArray(new ComponentHost[0])) {
+            if (root != null) {
+                rootsToUpdate.put(root, Boolean.TRUE);
+            }
+        }
+        updateRootsRunnable.run();
+    };
+
+    /**
      * Injection point.
      * Called when a compact video is bound, such as a video of the watch history, which is not drawn by Litho.
      * The like count and the view count are drawn on its thumbnail, the same as on the thumbnails beside the texts
-     * of the Litho lists.
+     * of the Litho lists, and its duration is drawn as glass.
      */
     public static void onCompactVideoBound(TextView titleView, @Nullable String videoId) {
-        if (!FeedEngagementCountsPatch.ENABLED && !FeedViewCountPatch.ENABLED) {
+        if (!FeedEngagementCountsPatch.ENABLED && !FeedViewCountPatch.ENABLED && !GlassThumbnailBadgesPatch.ENABLED) {
             return;
         }
         try {
@@ -1846,6 +1947,7 @@ public final class FeedVideoCardsPatch {
             duration = new Rect(0, 0, durationView.getWidth(), durationView.getHeight());
             ((ViewGroup) thumbnail).offsetDescendantRectToMyCoords(durationView, duration);
         }
+        GlassThumbnailBadgesPatch.onCompactVideoLaidOut(thumbnail, durationView);
         final Rect frame = new Rect(0, 0, thumbnail.getWidth(), thumbnail.getHeight());
         if (duration == null) {
             // The duration is not found, so its position is estimated, and the badge does not overlap it.

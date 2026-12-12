@@ -8,7 +8,6 @@
 package app.morphe.patches.reddit.layout.sidepanel
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
-import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addMethod
@@ -75,10 +74,10 @@ val postSidePanelPatch = patch(
         }
 
         fun presentationHookSmali(useModalMethod: String) = """
-            invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->$useModalMethod(Ljava/lang/Object;)Z
+            invoke-static { p0 }, $EXTENSION_CLASS->$useModalMethod(Ljava/lang/Object;)Z
             move-result t0
             if-eqz t0, :full_screen
-            invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->useSheet(Ljava/lang/Object;)Z
+            invoke-static { p0 }, $EXTENSION_CLASS->useSheet(Ljava/lang/Object;)Z
             move-result t0
             if-eqz t0, :panel
             invoke-static { }, $createSheetPresentation
@@ -99,9 +98,6 @@ val postSidePanelPatch = patch(
             val screenRegister = it.instructionMatches[4].instruction.registersUsed.first()
             val returnMatch = it.instructionMatches.last()
             val viewRegister = returnMatch.instruction.registersUsed.first()
-            if (screenRegister > 15 || viewRegister > 15) {
-                throw PatchException("Registers out of range: v$screenRegister v$viewRegister")
-            }
 
             it.method.addInstructionsAtControlFlowLabel(
                 returnMatch.index,
@@ -116,7 +112,7 @@ val postSidePanelPatch = patch(
         OpenPostWithTransitionFingerprint.method.addInstructions(
             0,
             """
-                invoke-static/range { p3 .. p3 }, $EXTENSION_CLASS->usePanel(Ljava/lang/Object;)Z
+                invoke-static { p3 }, $EXTENSION_CLASS->usePanel(Ljava/lang/Object;)Z
                 move-result v0
                 if-eqz v0, :card_transition
                 move-object/from16 v0, p1
@@ -136,20 +132,21 @@ val postSidePanelPatch = patch(
                 0,
                 presentationHookSmali("useProfilePanel")
             )
+        }
 
-            // Open screens from the profile panel on top of it, instead of replacing the feed behind it.
-            ScreenPushFingerprint.let {
-                val pushMatch = it.instructionMatches.last()
-                val mainRegister = pushMatch.instruction.registersUsed.last()
+        // Screens pushed as the main screen open behind a panel or bottom sheet. Close a post
+        // panel before the push, and open screens from the profile panel on top of it.
+        ScreenPushFingerprint.let {
+            val pushMatch = it.instructionMatches.last()
+            val mainRegister = pushMatch.instruction.registersUsed.last()
 
-                it.method.addInstructions(
-                    pushMatch.index,
-                    """
-                        invoke-static/range { v$mainRegister .. v$mainRegister }, $EXTENSION_CLASS->pushAsMainScreen(Z)Z
-                        move-result v$mainRegister
-                    """
-                )
-            }
+            it.method.addInstructions(
+                pushMatch.index,
+                """
+                    invoke-static { v$mainRegister }, $EXTENSION_CLASS->pushAsMainScreen(Z)Z
+                    move-result v$mainRegister
+                """
+            )
         }
 
         // Show the full-screen reply editor like the post or profile it is opened from,

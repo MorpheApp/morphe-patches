@@ -61,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">डिफ़ॉल्ट</string>
   <string name="morphe_download_mode_entry_in_app">इन-ऐप डाउनलोड</string>
   <string name="morphe_download_mode_entry_external">बाहरी डाउनलोडर</string>
+  <string name="morphe_download_mode_entry_export">दस्तावेजों में एक्सपोर्ट करें</string>
+  <string name="morphe_export_video_download_quality">गुणवत्ता</string>
+  <string name="morphe_export_video_download_format">फॉर्मेट</string>
+  <string name="morphe_export_video_download_audio_language">ऑडियो भाषा</string>
+  <string name="morphe_export_video_download_audio_only">केवल ऑडियो</string>
+  <string name="morphe_export_video_download_button">डाउनलोड करें</string>
   <string name="morphe_external_downloader_name_title">डाउनलोडर पैकेज नाम</string>
   <string name="morphe_external_downloader_name_summary">आपके इंस्टॉल किए गए बाहरी डाउनलोडर ऐप का पैकेज नाम</string>
   <string name="morphe_external_downloader_other_item_hint">पैकेज का नाम दर्ज करें</string>
@@ -180,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' के लिए एक अलग साइन-इन की आवश्यकता है। जारी रखने के लिए यहाँ टैप करें</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">वर्तमान में \'Android VR\' में साइन इन है</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">इस फ़ीचर का उपयोग करने के लिए, \'Default client\' को \'Android VR\' में बदलें</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">इस सुविधा का उपयोग करने के लिए, \'Default client\' को \'Android VR\' में बदलें</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG-RE द्वारा नियंत्रित
+
+लिगेसी साइन-इन फ्लो का उपयोग करने के लिए, 'Sign in to Google apps' को अक्षम करें"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">\'Android VR\' में साइन इन करें</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"'Android VR' में साइन इन करने से कुछ उपयोगकर्ताओं की प्लेबैक समस्याएं ठीक हो सकती हैं
 
@@ -284,7 +294,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"जब तक कोड ठीक नहीं हो जाता, तब तक वीडियो बिना प्रभाव के दिखाए जाएंगे। यह त्रुटि उस AI को दें जिसने कोड लिखा था:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"कोड किसी फ़ंक्शन या कमेंट के अंदर समाप्त होता है, इसलिए संभवतः इसे कॉपी या पेस्ट करते समय काट दिया गया था। पेस्ट किया गया टेक्स्ट %d वर्णों पर कट सकता है।
+  <string name="morphe_video_effects_custom_cut_off_message">"कोड एक फंक्शन या कमेंट के अंदर समाप्त होता है, इसलिए संभवतः कॉपी या पेस्ट करते समय यह कट गया होगा। पेस्ट किया गया टेक्स्ट %s कैरेक्टर्स पर कट सकता है।
 
 AI से छोटे कोड के लिए कहें, या कोड को हिस्सों में पेस्ट करें।"</string>
   <string name="morphe_video_effects_custom_copy_error">त्रुटि कॉपी करें</string>
@@ -464,8 +474,6 @@ PotHelper डाउनलोड करने के लिए यहां ट�
   <string name="morphe_navigation_screen_title">नेविगेशन</string>
   <string name="morphe_privacy_screen_title">गोपनीयता और लिंक</string>
   <string name="morphe_morphe_settings_screen_title">सेटिंग्स और बैकअप</string>
-  <string name="morphe_settings_search_bar_title">सेटिंग्स में सर्च बार दिखाएं</string>
-  <string name="morphe_settings_search_bar_summary">सेटिंग्स स्क्रीन पर सेटिंग्स के नाम और सर्च बटन के बजाय, भाषा और अबाउट बटन के साथ एक सर्च बार दिखाई देता है</string>
   <string name="morphe_video_quality_category_title">क्वालिटी</string>
   <string name="morphe_video_audio_category_title">ऑडियो</string>
   <string name="morphe_video_picture_category_title">पिक्चर</string>
@@ -548,4 +556,25 @@ PotHelper डाउनलोड करने के लिए यहां ट�
   <string name="morphe_videos">वीडियो</string>
   <string name="morphe_vote_downvote">डाउन वोट करें</string>
   <string name="morphe_vote_upvote">ऊपर वोट करें</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Discord Rich Presence सक्षम करें</string>
+  <string name="morphe_discord_rpc_account_title">Discord अकाउंट</string>
+  <string name="morphe_discord_rpc_account_login_failed">Discord में लॉग इन नहीं किया जा सका: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Discord में लॉग इन नहीं किया जा सका, कोई वेब ब्राउज़र इंस्टॉल नहीं है</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">ज़रूरत नहीं है, इस डिवाइस पर Discord ऐप आपकी गतिविधि दिखाता है। फिर भी लॉग इन करने के लिए टैप करें</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">%s के रूप में लॉग इन किया गया</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">लॉग इन नहीं किया गया। लॉग इन करने के लिए टैप करें</string>
+  <string name="morphe_discord_rpc_account_log_out">लॉग आउट करें</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">लॉग आउट हो गया</string>
+  <string name="morphe_discord_rpc_activity_name_title">गतिविधि का नाम</string>
+  <string name="morphe_discord_rpc_button_label_title">बटन लेबल</string>
+  <string name="morphe_discord_rpc_details_template_title">पहली पंक्ति</string>
+  <string name="morphe_discord_rpc_display_category_title">प्रदर्शित करें</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">रुकने पर छुपाएं</string>
+  <string name="morphe_discord_rpc_show_buttons_title">बटन दिखाएं</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">टाइमस्टैम्प दिखाएं</string>
+  <string name="morphe_discord_rpc_state_template_title">दूसरी पंक्ति</string>
+  <string name="morphe_discord_rpc_templates_category_title">टेक्स्ट</string>
 </resources>

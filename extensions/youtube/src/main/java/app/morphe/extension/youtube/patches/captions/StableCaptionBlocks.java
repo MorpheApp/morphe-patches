@@ -29,6 +29,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.WeakHashMap;
 import java.util.concurrent.CancellationException;
 
@@ -47,6 +48,10 @@ public final class StableCaptionBlocks {
     private static final Object FIXED_PARAGRAPH = new Object();
 
     private static final ThreadLocal<TextPaint> metricScratch = ThreadLocal.withInitial(TextPaint::new);
+
+    private static TextPaint scratchMetrics() {
+        return Objects.requireNonNull(metricScratch.get());
+    }
 
     private static final class BlockWidth {
         final int pixels;
@@ -332,13 +337,14 @@ public final class StableCaptionBlocks {
                 state.policy = StableCaptionBlockPolicy.parseForStableBlocks(
                         document, CaptionWidthTrace.enabled());
             }
+            StableCaptionBlockPolicy policy = state == null ? null : state.policy;
             if (CaptionWidthTrace.enabled()) {
                 CaptionWidthTrace.log("capture", "request=" + CaptionWidthTrace.parserRequest()
                         + " state=" + CaptionWidthTrace.id(state)
                         + " automatic=" + (state != null && state.automatic)
                         + " stableSetting=" + Settings.STABLE_CAPTION_BLOCKS.get()
                         + " xml=" + (document == null ? "unavailable" : document.getDocumentElement().getTagName())
-                        + " " + (state == null || state.policy == null ? "noPolicy" : state.policy.traceSource()));
+                        + " " + (policy == null ? "noPolicy" : policy.traceSource()));
             }
             CaptionTracks.observe(document, state);
         } catch (Exception ex) {
@@ -399,7 +405,7 @@ public final class StableCaptionBlocks {
         State state = null;
         try {
             state = timeline.patch_getBlockState();
-            if (state != null && state.unmergedPrimary != null && !CaptionTracks.isCurrentMerge(state)) {
+            if (state != null && state.unmergedPrimary != null && CaptionTracks.isStaleMerge(state)) {
                 traceFrame(timeline, state, "stale-merge");
                 return state.unmergedPrimary.patch_getOriginalCaptions(time);
             }
@@ -506,7 +512,7 @@ public final class StableCaptionBlocks {
     }
 
     /**
-     * Called before native window measurement, after its font/typeface/style have been configured.
+     * Called before native window measurement, once the font, typeface, and style have been configured.
      */
     public static void prepare(View view, int widthSpec) {
         NativeCaptionDirection.prepareMultiRow(view);
@@ -559,7 +565,7 @@ public final class StableCaptionBlocks {
             if (probe == null || probe.getWidth() <= 0) return;
             TextPaint effectiveMetrics = null;
             if (session == null) {
-                effectiveMetrics = metricScratch.get();
+                effectiveMetrics = scratchMetrics();
                 if (!resolveBlockMetrics(probe.getText(), probe.getPaint(), effectiveMetrics)) {
                     if (CaptionWidthTrace.enabled()) {
                         CaptionWidthTrace.log("fallback", "window=" + CaptionWidthTrace.id(view)
@@ -611,7 +617,7 @@ public final class StableCaptionBlocks {
             if (cache.blockMetrics == null) return;
             if (cache.last != block) {
                 SpannableStringBuilder text = new SpannableStringBuilder(block.text);
-                // YouTube reuses its Editable through clear()/append(). Remove the marker
+                // YouTube reuses the Editable buffer through clear()/append(). Remove the marker
                 // with its text so it cannot affect the next block or the width probe.
                 text.setSpan(FIXED_PARAGRAPH, 0, text.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 cache.lastWidth = new BlockWidth(block.layoutWidth, cache.blockMetrics);
@@ -733,7 +739,6 @@ public final class StableCaptionBlocks {
         });
     }
 
-    @SuppressWarnings("DataFlowIssue")
     private static void renderTranslation(View view, Frame frame, Cache cache, int contentWidth,
                                           List<CharSequence> full, List<CharSequence> visible, CaptionSession session) {
         long time = frame.time;
@@ -838,7 +843,7 @@ public final class StableCaptionBlocks {
                     .setIncludePad(includePad)
                     .build();
             if (block != null && block.rejection == null) {
-                TextPaint effective = metricScratch.get();
+                TextPaint effective = scratchMetrics();
                 boolean resolved = resolveBlockMetrics(text, paint, effective);
                 if (width < block.pixels) block.rejection = "width";
                 else if (!resolved || !sameMetrics(block.metrics, effective))

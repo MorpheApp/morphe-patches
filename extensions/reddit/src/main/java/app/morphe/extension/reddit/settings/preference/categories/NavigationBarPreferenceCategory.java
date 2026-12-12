@@ -23,6 +23,7 @@ import app.morphe.extension.reddit.patches.HideCommunityMenuBadgePatch;
 import app.morphe.extension.reddit.patches.HideNavigationButtonsPatch;
 import app.morphe.extension.reddit.patches.HideSidebarComponentsPatch;
 import app.morphe.extension.reddit.patches.HighContrastNavigationButtonsPatch;
+import app.morphe.extension.reddit.patches.NavigationLabelSizePatch;
 import app.morphe.extension.reddit.patches.NavigationProfileButtonPatch;
 import app.morphe.extension.reddit.patches.SettingsInSidebarPatch;
 import app.morphe.extension.reddit.patches.SubredditCreateButtonPatch;
@@ -55,6 +56,7 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                 GlassNavigationBarPatch.isPatchIncluded() ||
                 HideNavigationButtonsPatch.isPatchIncluded() ||
                 HighContrastNavigationButtonsPatch.isPatchIncluded() ||
+                NavigationLabelSizePatch.isPatchIncluded() ||
                 SettingsInSidebarPatch.isPatchIncluded() ||
                 CustomFeedsSidebarRowPatch.isPatchIncluded() ||
                 HideCommunityMenuBadgePatch.isPatchIncluded() ||
@@ -193,6 +195,10 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
                         context,
                         Settings.GLASS_NAVIGATION_BAR_SEARCH_BUTTON
                 ));
+                searchAndTabs.addPreference(new CustomDialogListPreference(
+                        context,
+                        Settings.GLASS_NAVIGATION_BAR_SEARCH_SIDE
+                ));
                 searchAndTabs.addPreference(new BooleanSettingPreference(
                         context,
                         Settings.GLASS_NAVIGATION_BAR_TOP_TABS
@@ -218,6 +224,13 @@ public class NavigationBarPreferenceCategory extends ConditionalPreferenceCatego
             group.addPreference(new BooleanSettingPreference(
                     context,
                     Settings.HIGH_CONTRAST_NAVIGATION_BUTTONS
+            ));
+        }
+
+        if (NavigationLabelSizePatch.isPatchIncluded()) {
+            group.addPreference(new SeekBarSettingPreference(
+                    context,
+                    Settings.NAVIGATION_LABEL_SIZE
             ));
         }
 

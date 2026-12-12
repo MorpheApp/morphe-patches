@@ -31,7 +31,6 @@ import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 
-import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.Locale;
@@ -79,7 +78,7 @@ class AboutWebViewDialog extends Dialog {
      * @param htmlContent The page, or null to open the dialog before the page is ready
      *                    and set it later with {@link #setHtmlContent(String)}.
      */
-    public AboutWebViewDialog(@NonNull Context context, @Nullable String htmlContent, boolean zoomableText) {
+    public AboutWebViewDialog(Context context, @Nullable String htmlContent, boolean zoomableText) {
         super(context, android.R.style.Theme_DeviceDefault_NoActionBar);
         this.htmlContent = htmlContent;
         this.zoomableText = zoomableText;
@@ -168,7 +167,7 @@ class AboutWebViewDialog extends Dialog {
     /**
      * Shows the page of a dialog that was opened before the page was ready.
      */
-    void setHtmlContent(@NonNull String htmlContent) {
+    void setHtmlContent(String htmlContent) {
         this.htmlContent = htmlContent;
         loadPageWhenReady();
         hideLoadingLogo();

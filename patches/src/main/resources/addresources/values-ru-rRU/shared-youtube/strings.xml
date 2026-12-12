@@ -61,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">По умолчанию</string>
   <string name="morphe_download_mode_entry_in_app">Загрузка в приложении</string>
   <string name="morphe_download_mode_entry_external">Внешний загрузчик</string>
+  <string name="morphe_download_mode_entry_export">Экспорт в документы</string>
+  <string name="morphe_export_video_download_quality">Качество</string>
+  <string name="morphe_export_video_download_format">Формат</string>
+  <string name="morphe_export_video_download_audio_language">Язык аудио</string>
+  <string name="morphe_export_video_download_audio_only">Только аудио</string>
+  <string name="morphe_export_video_download_button">Загрузить</string>
   <string name="morphe_external_downloader_name_title">Имя пакета загрузчика</string>
   <string name="morphe_external_downloader_name_summary">Имя пакета вашего установленного внешнего приложения для загрузки</string>
   <string name="morphe_external_downloader_other_item_hint">Введите имя пакета</string>
@@ -180,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">Для \"Android VR\" требуется отдельный вход. Нажмите здесь, чтобы продолжить</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">В данный момент выполнен вход в \"Android VR\"</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">Чтобы использовать эту функцию, измените \"Клиент по умолчанию\" на \"Android VR\"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Чтобы использовать эту функцию, измените «Клиент по умолчанию» на «Android VR»</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Управляется MicroG-RE
+
+Чтобы использовать устаревший процесс входа, отключите «Вход в приложения Google»"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Войти в \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Вход в \"Android VR\" может решить проблемы с воспроизведением для некоторых пользователей
 
@@ -284,9 +294,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"Видео будут отображаться без эффекта, пока код не будет исправлен. Передайте эту ошибку ИИ, который написал код:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Код заканчивается внутри функции или комментария, поэтому он, вероятно, был обрезан при копировании или вставке. Вставленный текст может быть обрезан на отметке %d символов.
+  <string name="morphe_video_effects_custom_cut_off_message">"Код заканчивается внутри функции или комментария, поэтому он, вероятно, был обрезан при копировании или вставке. Вставленный текст может быть обрезан на отметке %s символов.
 
-Попросите ИИ сократить код или вставьте его по частям."</string>
+Попросите ИИ предоставить более короткий код или вставьте код частями."</string>
   <string name="morphe_video_effects_custom_copy_error">Скопировать ошибку</string>
   <string name="morphe_video_effects_custom_save_anyway">Все равно сохранить</string>
   <string name="morphe_video_effects_custom_delete_title">Удалить эффект?</string>
@@ -464,8 +474,6 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_navigation_screen_title">Навигация</string>
   <string name="morphe_privacy_screen_title">Конфиденциальность и ссылки</string>
   <string name="morphe_morphe_settings_screen_title">Настройки и резервное копирование</string>
-  <string name="morphe_settings_search_bar_title">Показывать строку поиска в настройках</string>
-  <string name="morphe_settings_search_bar_summary">На экране настроек отображается строка поиска с кнопками \"Язык\" и \"О приложении\" вместо названия настроек и кнопки поиска</string>
   <string name="morphe_video_quality_category_title">Качество</string>
   <string name="morphe_video_audio_category_title">Звук</string>
   <string name="morphe_video_picture_category_title">Изображение</string>
@@ -548,4 +556,25 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_videos">Видео</string>
   <string name="morphe_vote_downvote">Голос \"против\"</string>
   <string name="morphe_vote_upvote">Голос \"за\"</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Включить Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_account_title">Аккаунт Discord</string>
+  <string name="morphe_discord_rpc_account_login_failed">Не удалось войти в Discord: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Не удалось войти в Discord, веб-браузер не установлен</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">Не требуется, приложение Discord на этом устройстве отображает вашу активность. Нажмите, чтобы все равно войти</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">Выполнен вход как %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">Вы не вошли в аккаунт. Нажмите, чтобы войти</string>
+  <string name="morphe_discord_rpc_account_log_out">Выйти</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">Выполнен выход</string>
+  <string name="morphe_discord_rpc_activity_name_title">Название активности</string>
+  <string name="morphe_discord_rpc_button_label_title">Текст кнопки</string>
+  <string name="morphe_discord_rpc_details_template_title">Первая строка</string>
+  <string name="morphe_discord_rpc_display_category_title">Отображение</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">Скрывать при паузе</string>
+  <string name="morphe_discord_rpc_show_buttons_title">Показать кнопку</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">Показывать отметки времени</string>
+  <string name="morphe_discord_rpc_state_template_title">Вторая строка</string>
+  <string name="morphe_discord_rpc_templates_category_title">Текст</string>
 </resources>

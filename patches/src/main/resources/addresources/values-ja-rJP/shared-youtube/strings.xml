@@ -61,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">デフォルト</string>
   <string name="morphe_download_mode_entry_in_app">アプリ内ダウンロード</string>
   <string name="morphe_download_mode_entry_external">外部ダウンローダー</string>
+  <string name="morphe_download_mode_entry_export">ドキュメントにエクスポート</string>
+  <string name="morphe_export_video_download_quality">画質</string>
+  <string name="morphe_export_video_download_format">フォーマット</string>
+  <string name="morphe_export_video_download_audio_language">音声言語</string>
+  <string name="morphe_export_video_download_audio_only">音声のみ</string>
+  <string name="morphe_export_video_download_button">ダウンロード</string>
   <string name="morphe_external_downloader_name_title">外部ダウンローダーのパッケージ名</string>
   <string name="morphe_external_downloader_name_summary">インストール済みの外部ダウンロード アプリのパッケージ名</string>
   <string name="morphe_external_downloader_other_item_hint">パッケージ名を入力してください</string>
@@ -180,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\"Android VR\" では別途ログインが必要です。こちらをタップして続行してください</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">現在 \"Android VR\" にログインしています</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">この機能を使用するには、\"デフォルトのクライアント\" を \"Android VR\" に変更してください</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">この機能を使用するには、「デフォルトのクライアント」を「Android VR」に変更してください</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG-RE によって制御されています
+
+レガシーなサインインフローを使用するには、「Google アプリへのサインイン」を無効にしてください"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">\"Android VR\" にログイン</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"\"Android VR\" にログインすると、動画の再生が止まる問題が一部のユーザーで解決する場合があります。
 
@@ -284,7 +294,7 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"コードが修正されるまで、ビデオはエフェクトなしで表示されます。このエラーを、コードを作成したAIに伝えてください:
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"コードが関数またはコメント内で終わっているため、コピーまたは貼り付け時に途切れた可能性があります。貼り付けられたテキストは%d文字で途切れる場合があります。
+  <string name="morphe_video_effects_custom_cut_off_message">"コードが関数またはコメントの途中で終わっているため、コピーまたは貼り付け時に途切れた可能性があります。貼り付けられたテキストは%s文字で途切れる場合があります。
 
 AIに短いコードをリクエストするか、コードを分割して貼り付けてください。"</string>
   <string name="morphe_video_effects_custom_copy_error">エラーをコピー</string>
@@ -464,8 +474,6 @@ YouTube Premium を利用している場合、この設定は必要ない可能�
   <string name="morphe_navigation_screen_title">ナビゲーション</string>
   <string name="morphe_privacy_screen_title">プライバシー &amp; リンク</string>
   <string name="morphe_morphe_settings_screen_title">設定 &amp; バックアップ</string>
-  <string name="morphe_settings_search_bar_title">設定に検索バーを表示</string>
-  <string name="morphe_settings_search_bar_summary">設定画面に、設定名と検索ボタンの代わりに、言語ボタンと概要ボタンを備えた検索バーが表示されます</string>
   <string name="morphe_video_quality_category_title">画質</string>
   <string name="morphe_video_audio_category_title">オーディオ</string>
   <string name="morphe_video_picture_category_title">写真</string>
@@ -548,4 +556,25 @@ YouTube Premium を利用している場合、この設定は必要ない可能�
   <string name="morphe_videos">動画</string>
   <string name="morphe_vote_downvote">低評価</string>
   <string name="morphe_vote_upvote">高評価</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Discord Rich Presenceを有効にする</string>
+  <string name="morphe_discord_rpc_account_title">Discordアカウント</string>
+  <string name="morphe_discord_rpc_account_login_failed">Discordにログインできませんでした: %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Discordにログインできませんでした。ウェブブラウザがインストールされていません</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">不要です。このデバイスのDiscordアプリでアクティビティが表示されます。それでもログインする場合はタップしてください</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">%sとしてログイン中</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">ログインしていません。タップしてログインしてください</string>
+  <string name="morphe_discord_rpc_account_log_out">ログアウト</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">ログアウトしました</string>
+  <string name="morphe_discord_rpc_activity_name_title">アクティビティ名</string>
+  <string name="morphe_discord_rpc_button_label_title">ボタンラベル</string>
+  <string name="morphe_discord_rpc_details_template_title">1行目</string>
+  <string name="morphe_discord_rpc_display_category_title">表示</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">一時停止時に非表示にする</string>
+  <string name="morphe_discord_rpc_show_buttons_title">ボタンを表示</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">タイムスタンプを表示</string>
+  <string name="morphe_discord_rpc_state_template_title">2行目</string>
+  <string name="morphe_discord_rpc_templates_category_title">テキスト</string>
 </resources>

@@ -61,6 +61,12 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_default">Լռելյայն</string>
   <string name="morphe_download_mode_entry_in_app">Ներբեռնում հավելվածի միջոցով</string>
   <string name="morphe_download_mode_entry_external">Արտաքին ներբեռնող</string>
+  <string name="morphe_download_mode_entry_export">Արտահանել փաստաթղթերի մեջ</string>
+  <string name="morphe_export_video_download_quality">Որակ</string>
+  <string name="morphe_export_video_download_format">Ձևաչափ</string>
+  <string name="morphe_export_video_download_audio_language">Աուդիո լեզու</string>
+  <string name="morphe_export_video_download_audio_only">Միայն աուդիո</string>
+  <string name="morphe_export_video_download_button">Ներբեռնել</string>
   <string name="morphe_external_downloader_name_title">Ներբեռնողի փաթեթի անվանում</string>
   <string name="morphe_external_downloader_name_summary">Ձեր տեղադրված արտաքին ներբեռնող հավելվածի փաթեթի անվանումը</string>
   <string name="morphe_external_downloader_other_item_hint">Մուտքագրեք փաթեթի անվանումը</string>
@@ -180,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\'-ը պահանջում է առանձին մուտք: Շարունակելու համար հպեք այստեղ</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Այս պահին մուտք եք կատարել \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">Այս հնարավորությունն օգտագործելու համար փոխեք \'Լռելյայն հաճախորդը\' \'Android VR\'-ի</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Այս ֆունկցիան օգտագործելու համար փոխեք \"Լռելյայն հաճախորդը\"-ն \"Android VR\"-ի</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Վերահսկվում է MicroG-RE-ի կողմից
+
+Մուտքի հին տարբերակն օգտագործելու համար անջատեք \"Մուտք գործեք Google հավելվածներ\" տարբերակը"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Մուտք կատարեք \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"'Android VR' մուտքը կարող է լուծել վերարտադրման խնդիրները որոշ օգտատերերի համար
 
@@ -284,9 +294,9 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_video_effects_custom_error_message">"Տեսանյութերը ցուցադրվում են առանց էֆեկտի, մինչև կոդը ուղղվի: Տրամադրեք այս սխալը AI-ին, որը գրել է կոդը.
 
 %s"</string>
-  <string name="morphe_video_effects_custom_cut_off_message">"Կոդն ավարտվում է ֆունկցիայի կամ մեկնաբանության ներսում, ուստի այն հավանաբար կտրվել է պատճենելիս կամ տեղադրելիս: Տեղադրված տեքստը կարող է կտրվել %d նիշից հետո:
+  <string name="morphe_video_effects_custom_cut_off_message">"Կոդն ավարտվում է ֆունկցիայի կամ մեկնաբանության ներսում, ուստի այն հավանաբար կտրվել է պատճենելու կամ տեղադրելու ժամանակ: Տեղադրված տեքստը կարող է կտրվել %s նիշերից հետո:
 
-Խնդրեք AI-ին տրամադրել ավելի կարճ կոդ կամ տեղադրեք կոդը մասៗ:"</string>
+Խնդրեք AI-ին տրամադրել ավելի կարճ կոդ, կամ տեղադրեք կոդը մասៗով:"</string>
   <string name="morphe_video_effects_custom_copy_error">Պատճենման սխալ</string>
   <string name="morphe_video_effects_custom_save_anyway">Այնուամենայնիվ, պահպանել</string>
   <string name="morphe_video_effects_custom_delete_title">Ջնջե՞լ էֆեկտը։</string>
@@ -464,8 +474,6 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_navigation_screen_title">Նավիգացիա</string>
   <string name="morphe_privacy_screen_title">Գաղտնիություն և հղումներ</string>
   <string name="morphe_morphe_settings_screen_title">Կարգավորումներ և պահպանում</string>
-  <string name="morphe_settings_search_bar_title">Ցուցադրել որոնման տողը կարգավորումներում</string>
-  <string name="morphe_settings_search_bar_summary">Կարգավորումների էկրանին ցուցադրվում է որոնման տող՝ «Լեզու» և «Մասին» կոճակներով, փոխարեն կարգավորումների անվան և որոնման կոճակի</string>
   <string name="morphe_video_quality_category_title">Որակ</string>
   <string name="morphe_video_audio_category_title">Աուդիո</string>
   <string name="morphe_video_picture_category_title">Պատկեր</string>
@@ -548,4 +556,25 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_videos">Տեսանյութեր</string>
   <string name="morphe_vote_downvote">Բացասական ձայն</string>
   <string name="morphe_vote_upvote">Դրական ձայն</string>
+  <!-- interaction.discordrpc.discordRpcPatch -->
+  <!-- 'Discord Rich Presence' is the name of a Discord feature. -->
+  <string name="morphe_discord_rpc_screen_title">Discord Rich Presence</string>
+  <string name="morphe_discord_rpc_enabled_title">Միացնել Discord Rich Presence-ը</string>
+  <string name="morphe_discord_rpc_account_title">Discord հաշիվ</string>
+  <string name="morphe_discord_rpc_account_login_failed">Չհաջողվեց մուտք գործել Discord. %s</string>
+  <string name="morphe_discord_rpc_account_no_browser">Չհաջողվեց մուտք գործել Discord, տեղադրված վեբ բրաուզեր չկա</string>
+  <string name="morphe_discord_rpc_account_summary_discord_app">Անհրաժեշտ չէ, այս սարքի Discord հավելվածը ցույց է տալիս ձեր գործունեությունը: Հպեք՝ միևնույն է մուտք գործելու համար</string>
+  <string name="morphe_discord_rpc_account_summary_logged_in">Մուտք եք գործել որպես %s</string>
+  <string name="morphe_discord_rpc_account_summary_logged_out">Չեք մուտք գործել: Մուտք գործելու համար հպեք</string>
+  <string name="morphe_discord_rpc_account_log_out">Դուրս գալ</string>
+  <string name="morphe_discord_rpc_account_logged_out_toast">Դուք դուրս եկաք</string>
+  <string name="morphe_discord_rpc_activity_name_title">Գործունեության անվանումը</string>
+  <string name="morphe_discord_rpc_button_label_title">Կոճակի պիտակը</string>
+  <string name="morphe_discord_rpc_details_template_title">Առաջին տողը</string>
+  <string name="morphe_discord_rpc_display_category_title">Ցուցադրում</string>
+  <string name="morphe_discord_rpc_hide_when_paused_title">Թաքցնել դադարեցման ժամանակ</string>
+  <string name="morphe_discord_rpc_show_buttons_title">Ցուցադրել կոճակը</string>
+  <string name="morphe_discord_rpc_show_timestamps_title">Ցուցադրել ժամանակային նշումները</string>
+  <string name="morphe_discord_rpc_state_template_title">Երկրորդ տող</string>
+  <string name="morphe_discord_rpc_templates_category_title">Տեքստ</string>
 </resources>

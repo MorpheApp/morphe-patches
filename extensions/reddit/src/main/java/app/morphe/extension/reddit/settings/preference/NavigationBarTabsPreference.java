@@ -289,12 +289,22 @@ public final class NavigationBarTabsPreference extends Preference implements Set
             return HideNavigationButtonsPatch.getMaxVisibleTabs(searchInBar);
         }
 
+        private int countVisibleForLimit() {
+            int count = 0;
+            for (int i = 0, n = visibleContainer.getChildCount(); i < n; i++) {
+                if (!NavigationShortcuts.AUTO_SCROLL_ID.equals(visibleContainer.getChildAt(i).getTag())) {
+                    count++;
+                }
+            }
+            return count;
+        }
+
         void updateEditorState() {
             removedHeading.setVisibility(
                     removedContainer.getChildCount() == 0 ? View.GONE : View.VISIBLE);
 
             int max = currentMaxVisibleTabs();
-            boolean full = visibleContainer.getChildCount() >= max;
+            boolean full = countVisibleForLimit() >= max;
             for (View plusButton : plusButtons) {
                 plusButton.setEnabled(!full);
                 plusButton.setClickable(!full);
@@ -400,7 +410,7 @@ public final class NavigationBarTabsPreference extends Preference implements Set
             Runnable addBack = () -> {
                 // The row may already be added back while the shortcut dialog was open.
                 if (row.getParent() != removedContainer
-                        || visibleContainer.getChildCount() >= currentMaxVisibleTabs()) {
+                        || countVisibleForLimit() >= currentMaxVisibleTabs()) {
                     return;
                 }
                 plusButtons.remove(plusButton);

@@ -80,6 +80,7 @@ public final class JamClock {
 
     @SuppressWarnings("unused")
     public static void capture(MediaSession session) {
+        if (!JamUI.enabled()) return;
         Utils.runOnMainThread(() -> {
             if (controller != null) controller.unregisterCallback(
                     localPlayback
@@ -413,6 +414,7 @@ public final class JamClock {
 
     @SuppressWarnings("unused")
     public static Object model(Object view, Object local) {
+        if (!JamUI.enabled()) return local;
         if (!(view instanceof Bar bar)) return local;
         bars.put(bar, local);
         return sample == null

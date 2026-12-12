@@ -39,6 +39,7 @@ Second \"item\" text"</string>
   <string name="morphe_settings_import_failure_parse">Sikertelen importálás: %s</string>
   <string name="morphe_settings_navigate_up">Feljebb navigálás</string>
   <string name="morphe_settings_search_hint">Beállítások keresése</string>
+  <string name="morphe_settings_search_bar_hint">%s keresése</string>
   <string name="morphe_settings_search_idle_description">Morphe beállítások keresése</string>
   <string name="morphe_settings_screen_info_title">Névjegy</string>
   <string name="morphe_settings_search_no_results_title">Nincs találat erre: „%s”</string>
@@ -58,6 +59,8 @@ Second \"item\" text"</string>
   <string name="morphe_settings_search_empty_history_title">A keresési előzmények üresek</string>
   <string name="morphe_settings_search_empty_history_summary">A keresési előzmények mentéséhez írjon be egy keresési lekérdezést, majd nyomja meg az Entert</string>
   <string name="morphe_settings_search_history_title">Beállítások keresési előzményeinek megjelenítése</string>
+  <string name="morphe_settings_search_bar_title">Keresősáv megjelenítése a beállításokban</string>
+  <string name="morphe_settings_search_bar_summary">A beállítások képernyőjén egy keresősáv jelenik meg a Nyelv és az Info gombokkal, a beállítások neve és a keresőgomb helyett</string>
   <string name="morphe_settings_name_title">Morphe-beállításnév</string>
   <string name="morphe_settings_name_default_item">Alapértelmezett</string>
   <string name="morphe_settings_name_entry_2">Extrák</string>
@@ -116,6 +119,11 @@ Exportálja a beállításokat fájlba az összes mentéséhez, vagy másolja ki
   <string name="morphe_settings_about_contributors_period_menu">Időszak</string>
   <!-- Under the title of the contributors, how many are listed for the period picked. %s is the number -->
   <string name="morphe_settings_about_contributors_count">%s felhasználó</string>
+  <!-- Card that opens when a contributor is tapped, with what they committed in the period picked -->
+  <!-- Beside the name on the card, how many commits they made in the period. %s is the number: the first string is for one, the second for any other number -->
+  <string name="morphe_settings_about_contributor_commits_one">+%s commit</string>
+  <string name="morphe_settings_about_contributor_commits">+%s commit</string>
+  <string name="morphe_settings_about_contributor_profile">GitHub-profil</string>
   <!-- People who donate to Morphe -->
   <string name="morphe_settings_about_supporters">Támogatók</string>
   <string name="morphe_settings_about_supporters_summary">Támogatók az Open Collective-en</string>
@@ -206,6 +214,7 @@ Az alkalmazás viselkedése úgy tűnik, nem függ funkciókapcsolótól."</stri
 A viselkedés korábban eltűnt a keresés során, így több funkciókapcsoló is érintett lehet, vagy az egyik válasz helytelen volt."</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">MicroG opciók konfigurálása</string>
   <string name="microg_settings_ai_hint">Kezelje a Google-fiókbejelentkezést, a GmsCore-t és a háttérben futó push-értesítések beállításait</string>
   <string name="microg_settings_summary">Nyissa meg a MicroG beállításait</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -240,6 +249,9 @@ Ha nem módosítják az akkumulátor-optimalizálást, akkor előfordulhat:
 • Az alkalmazás véletlenszerűen lezárulhat
 • Az értesítések nem működhetnek
 • A háttérbeli lejátszás nem működhet"</string>
+  <string name="morphe_gms_core_remote_auth_title">Bejelentkezés a Google alkalmazásokba</string>
+  <string name="morphe_gms_core_remote_auth_summary">Lehetővé teszi a bejelentkezést más Google alkalmazásokba a MicroG segítségével</string>
+  <string name="morphe_gms_core_remote_auth_not_available">A legújabb MicroG-RE verzióra történő frissítést igényli</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Rendszer megosztási ablakának megnyitása</string>
   <string name="morphe_open_system_share_sheet_summary">Tartalom megosztásakor a rendszer megosztási felületét nyitja meg az alkalmazásbelüli helyett</string>
@@ -308,17 +320,21 @@ A problémamentes élményhez &lt;b&gt;távolítsa el&lt;/b&gt; ezt, és javíts
   <string name="morphe_settings_assistant_summary_local">A telefonon található AI-keresés a jelentés alapján keresi a beállításokat</string>
   <string name="morphe_settings_assistant_suggestions">AI javaslatok</string>
   <string name="morphe_settings_assistant_best_matches">Legjobb egyezések</string>
-  <string name="morphe_settings_ai_search_title">AI-keresés</string>
+  <string name="morphe_settings_ai_search_type_title">AI keresés</string>
+  <string name="morphe_settings_ai_search_type_entry_none">Nem AI keresés</string>
+  <string name="morphe_settings_ai_search_type_entry_gemini_nano">Gemini Nano</string>
+  <string name="morphe_settings_ai_search_type_entry_gemma_embeddings">Gemma Embeddings</string>
+  <string name="morphe_settings_ai_search_gemini_nano_unavailable">A Gemini Nano nem támogatott ezen az eszközen</string>
   <string name="morphe_settings_ai_search_summary_gemini_nano">Keresse a beállításokat azáltal, hogy leírja, mire kíváncsi. A készüléken futó Gemini Nano-t használja</string>
   <string name="morphe_settings_ai_search_summary_embedding_gemma">Keresse a beállításokat azáltal, hogy leírja, mire kíváncsi. A készüléken futó Gemma AI-t használja</string>
   <string name="morphe_settings_ai_search_summary_unavailable">Az AI-keresés az újabb telefonokon érhető el</string>
   <string name="morphe_settings_ai_search_delete_title">Töröljük az AI-keresés letöltését?</string>
-  <string name="morphe_settings_ai_search_delete_message">%s szabad helyet szabadít fel. Ha újra bekapcsolja az AI-keresést, Wi-Fi kapcsolaton újra letöltődik.</string>
+  <string name="morphe_settings_ai_search_delete_message">%s felszabadítása. Ha újra a Gemma Embeddings-t választja, az újra letöltésre kerül Wi-Fi kapcsolaton.</string>
   <string name="morphe_settings_ai_search_delete_confirm">Törlés</string>
   <string name="morphe_settings_ai_search_delete_keep">Megtartás</string>
-  <string name="morphe_settings_assistant_downloading">Gemini előkészítése… %d%%</string>
+  <string name="morphe_settings_assistant_downloading">A Gemini készítése… %s%%</string>
   <string name="morphe_settings_assistant_downloading_starting">Gemini előkészítése…</string>
-  <string name="morphe_settings_assistant_looking">Keresés a(z) %1$s területén…</string>
+  <string name="morphe_settings_assistant_looking">Keresés a(z) %s…</string>
   <string name="morphe_settings_assistant_unavailable">Az okos válaszokhoz Gemini Nano rendszerű telefon szükséges. Ehelyett keresést használunk</string>
   <string name="morphe_settings_assistant_unavailable_download">Ezen a telefonon nincs Gemini Nano. Töltsön le egy AI-keresést, hogy a jelentés alapján találja meg a beállításokat, vagy használja tovább a szókeresést</string>
   <string name="morphe_settings_assistant_model_failed">Az AI keresés nem indult el ezen a telefonon. A szavas keresés zostanie használata</string>
@@ -327,17 +343,17 @@ A problémamentes élményhez &lt;b&gt;távolítsa el&lt;/b&gt; ezt, és javíts
   <string name="morphe_settings_assistant_model_download_message">Az AI keresés a jelentés alapján keresi a beállításokat, nem csak a beírt szavak alapján. Egyetlen alkalommal letölti a %s fájlt, és a telefonodon fut, így a beírtak soha nem hagyják el a készüléket.</string>
   <string name="morphe_settings_assistant_model_download_confirm">Letöltés</string>
   <string name="morphe_settings_assistant_model_cancel">Letöltés törlése</string>
-  <string name="morphe_settings_assistant_model_downloading">AI keresés letöltése… %d%%</string>
+  <string name="morphe_settings_assistant_model_downloading">AI keresés letöltése… %s%%</string>
   <string name="morphe_settings_assistant_model_verifying">Letöltés ellenőrzése…</string>
   <string name="morphe_settings_assistant_model_loading">AI keresés indítása…</string>
-  <string name="morphe_settings_assistant_model_indexing">AI keresés előkészítése… %d%%</string>
+  <string name="morphe_settings_assistant_model_indexing">AI keresés előkészítése… %s%%</string>
   <string name="morphe_settings_assistant_model_download_failed">A letöltés sikertelen. Ellenorizze a kapcsolatot, majd próbálja újra.</string>
   <string name="morphe_settings_assistant_model_no_space">Nincs elég tárhely. A letöltéshez %s szabad helyre van szükség.</string>
   <string name="morphe_settings_assistant_no_match">A Morphe még nem tudja ezt</string>
   <string name="morphe_settings_assistant_reason_match">Megfelel a „%s” kifejezésnek</string>
-  <string name="morphe_settings_assistant_linked_reason">A fentebb %1$s által említve</string>
+  <string name="morphe_settings_assistant_linked_reason">A fentebb említette %s</string>
   <string name="morphe_settings_assistant_more">További beállítások, amelyek segíthetnek</string>
-  <string name="morphe_settings_assistant_builtin_header">A %1$s saját beállításai között</string>
-  <string name="morphe_settings_assistant_builtin_help">Koppintson a %1$s beállításainak megnyitásához, majd kövesse az utat.</string>
+  <string name="morphe_settings_assistant_builtin_header">%s saját beállításai között</string>
+  <string name="morphe_settings_assistant_builtin_help">Koppintson a(z) %s beállításainak megnyitásához, majd kövesse az útvonalat.</string>
   <string name="morphe_settings_assistant_builtin_open_cd">%1$s, nyisd a %2$s beállításokat</string>
 </resources>
