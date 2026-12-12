@@ -244,6 +244,9 @@ Wstrzymanie przenikania, aby obejrzeć teledysk, może skutkować czarnym ekrane
   <string name="morphe_music_remember_repeat_state_title">Zapamiętaj stan powtarzania</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Zapamiętaj stan odtwarzania losowego</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Przetasuj tylko nieodtwarzane utwory z albumu</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Włączenie funkcji przetasuj podczas odtwarzania albumu zachowuje utwory, które zostały już odtworzone przed bieżącym utworem, i przetasowuje tylko pozostałe</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Wstrzymaj po wyciszeniu</string>
   <string name="morphe_music_pause_when_muted_summary">Wstrzymuje odtwarzanie po wyciszeniu głośności systemowej i wznawia je po jej zwiększeniu</string>
@@ -917,6 +920,9 @@ Wymagane ciasteczka: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_search_empty">Wprowadź tytuł utworu i wykonawcę</string>
   <string name="morphe_music_lyrics_search_google">Szukaj w Google</string>
   <string name="morphe_music_lyrics_search_no_providers">Żaden z włączonych dostawców nie obsługuje wyszukiwania innych utworów</string>
+  <string name="morphe_music_lyrics_import_ttml">Importuj plik TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Zaimportowano teksty piosenek z pliku</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Plik nie zawiera tekstów TTML</string>
   <string name="morphe_music_lyrics_saved">Zapisano</string>
   <string name="morphe_music_lyrics_written_by">Tekst: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Podświetlaj zsynchronizowane słowa lub sylaby</string>
@@ -952,13 +958,13 @@ Wymagane ciasteczka: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_dynamic_background_animated_title">Animuj dynamiczne tło</string>
   <string name="morphe_music_lyrics_dynamic_background_animated_summary">Porusza tłem podczas odtwarzania i pulsuje nim w rytm muzyki, jeśli YouTube Music ma uprawnienia do mikrofonu. Wyłącz, aby uzyskać statyczne tło zużywające mniej baterii</string>
   <string name="morphe_music_lyrics_panel_bg_title">Tło tekstu utworu</string>
-  <string name="morphe_music_lyrics_panel_bg_summary">Skonfiguruj domyślne tło, dynamiczne tło, okładkę albumu, jednolity kolor, zdjęcie lub animowaną grafikę</string>
+  <string name="morphe_music_lyrics_panel_bg_summary">Skonfiguruj domyślne tło, dynamiczne tło, okładkę albumu, jednolity kolor, zdjęcie lub animowaną okładkę</string>
   <string name="morphe_music_lyrics_panel_bg_style_label">Styl tła</string>
   <string name="morphe_music_lyrics_panel_bg_default">Domyślne (tło aplikacji)</string>
   <string name="morphe_music_lyrics_panel_bg_dynamic">Dynamiczne</string>
-  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Animowane okładki</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork">Animowana okładka</string>
   <string name="morphe_music_lyrics_panel_bg_default_hint">Używa zwykłego domyślnego tła YouTube Music bez dynamicznego tła ani własnych nakładek</string>
-  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Odtwarza animowaną okładkę utworu, jeśli animowana okładka jest włączona i utwór ją posiada. W przeciwnym razie używa dynamicznego tła</string>
+  <string name="morphe_music_lyrics_panel_bg_animated_artwork_hint">Odtwarza animowaną okładkę utworu, jeśli opcja \"Animowana okładka\" jest włączona i utwór ją posiada. W przeciwnym razie używa dynamicznego tła</string>
   <string name="morphe_music_lyrics_panel_bg_cover_hint">Używa okładki bieżącego utworu z ciemną nakładką poprawiającą czytelność pod tekstem</string>
   <string name="morphe_music_lyrics_panel_bg_color_label">Kolor tła</string>
   <string name="morphe_music_lyrics_panel_bg_photo_label">Własne zdjęcie</string>
@@ -988,7 +994,7 @@ Wymagane ciasteczka: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_text_color_preset_7">Czarny</string>
   <string name="morphe_music_lyrics_duet_palette">Edytuj kolory duetu</string>
   <string name="morphe_music_lyrics_duet_colors_title">Kolory wokali w duetach</string>
-  <string name="morphe_music_lyrics_duet_colors_hint">Dotknij agenta, aby zmienić kolory predefiniowane. Przytrzymaj, aby ustawić własny kolor</string>
+  <string name="morphe_music_lyrics_duet_colors_hint">Dotknij agenta, aby przełączyć predefiniowane kolory. Przytrzymaj, aby ustawić własny kolor</string>
   <string name="morphe_music_lyrics_preview_line_active">Bieżący wers tekstu</string>
   <string name="morphe_music_lyrics_preview_line_translation">Przetłumaczony lub dodatkowy wers</string>
   <string name="morphe_music_lyrics_preview_line_next">Następny wers tekstu</string>

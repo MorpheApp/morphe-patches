@@ -63,8 +63,8 @@ Second \"item\" text"</string>
   <string name="morphe_download_mode_entry_external">Íoslódálaí seachtrach</string>
   <string name="morphe_download_mode_entry_export">Easpórtáil chuig doiciméid</string>
   <string name="morphe_export_video_download_quality">Cáilíocht</string>
-  <string name="morphe_export_video_download_format">Format</string>
-  <string name="morphe_export_video_download_audio_language">Teanga an fhuaim</string>
+  <string name="morphe_export_video_download_format">Formáid</string>
+  <string name="morphe_export_video_download_audio_language">Teanga fuaime</string>
   <string name="morphe_export_video_download_audio_only">Fuaim amháin</string>
   <string name="morphe_export_video_download_button">Íoslódáil</string>
   <string name="morphe_external_downloader_name_title">Ainm pacáiste íoslódáil</string>
@@ -186,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">Teastaíonn logáil isteach ar leith le haghaidh \'Android VR\'. Tapáil anseo chun leanúint ar aghaidh</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Sínithe isteach i \'Android VR\' faoi láthair</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">Chun an ghné seo a úsáid, athraigh \'Cliant réamhshocraithe\' go \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Chun an ghné seo a úsáid, athraigh \'Cliant réamhshocraithe\' go \'Android VR\'</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Rialaithe ag MicroG-RE
+
+Chun an sruth sionnaiú legacy a úsáid, dírios \"Sionnaigh isteach i na happs Google\""</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Sínigh isteach chuig \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Is féidir le síniú isteach in 'Android VR' fadhbanna athsheinm a réiteach do roinnt úsáideoirí
 

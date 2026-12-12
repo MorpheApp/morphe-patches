@@ -244,6 +244,9 @@ Pausar el fundido para ver un vídeo musical puede dejar algunos vídeos en negr
   <string name="morphe_music_remember_repeat_state_title">Recordar estado de repetición</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Recordar estado de reproducción aleatoria</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Aleatorizar solo pistas del álbum no reproducidas</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Al activar la reproducción aleatoria durante un álbum, se mantienen las pistas que ya se reprodujeron antes de la pista actual y solo se aleatoriza el resto</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Pausar cuando está silenciado</string>
   <string name="morphe_music_pause_when_muted_summary">Pausa la reproducción cuando el volumen del sistema está silenciado y la reanuda cuando se sube el volumen</string>
@@ -917,6 +920,9 @@ Cookies requeridas: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPIS
   <string name="morphe_music_lyrics_search_empty">Introduce un título de canción y un artista</string>
   <string name="morphe_music_lyrics_search_google">Buscar con Google</string>
   <string name="morphe_music_lyrics_search_no_providers">Ninguno de los proveedores activados puede buscar otras canciones</string>
+  <string name="morphe_music_lyrics_import_ttml">Importar archivo TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Letras importadas desde el archivo</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">El archivo no contiene letras TTML</string>
   <string name="morphe_music_lyrics_saved">Guardado</string>
   <string name="morphe_music_lyrics_written_by">Escrito por: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Resaltar palabras o sílabas sincronizadas</string>

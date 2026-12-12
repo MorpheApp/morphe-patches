@@ -244,6 +244,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_remember_repeat_state_title">به‌خاطر سپردن وضعیت تکرار</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">به‌خاطر سپردن وضعیت پخش تصادفی</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">فقط پخش تصادفی قطعات پخش‌نشده آلبوم</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">فعال کردن پخش تصادفی در حین پخش یک آلبوم، قطعاتی را که پیش از قطعه فعلی پخش شده‌اند حفظ کرده و فقط باقی‌مانده را به‌صورت تصادفی پخش می‌کند</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">توقف هنگام بی‌صدا بودن</string>
   <string name="morphe_music_pause_when_muted_summary">پخش را هنگام بی‌صدا بودن صدای سیستم متوقف کرده و با افزایش صدا، آن را از سر می‌گیرد</string>
@@ -917,6 +920,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_search_empty">یک عنوان آهنگ و یک هنرمند وارد کنید</string>
   <string name="morphe_music_lyrics_search_google">جستجو با Google</string>
   <string name="morphe_music_lyrics_search_no_providers">هیچ‌یک از ارائه‌دهنده‌های فعال نمی‌توانند آهنگ‌های دیگر را جستجو کنند</string>
+  <string name="morphe_music_lyrics_import_ttml">وارد کردن فایل TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_success">متن ترانه از فایل وارد شد</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">فایل شامل متن ترانه TTML نیست</string>
   <string name="morphe_music_lyrics_saved">ذخیره‌شده</string>
   <string name="morphe_music_lyrics_written_by">نوشته شده توسط: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">برجسته‌کردن واژه‌ها یا هجاهای همگام‌شده</string>

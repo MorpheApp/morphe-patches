@@ -244,6 +244,9 @@ Pauziranje Crossfade-a da biste gledali muzički spot može ostaviti neke spotov
   <string name="morphe_music_remember_repeat_state_title">Zapamti stanje ponavljanja</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Zapamti stanje nasumičnog sviranja</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Nasumično puštaj samo nepuštene numere sa albuma</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">Uključivanje nasumičnog puštanja tokom albuma zadržava numere koje su već puštene pre trenutne numere, i nasumično pušta samo ostale</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Pauziraj kada je zvuk isključen</string>
   <string name="morphe_music_pause_when_muted_summary">Pauzira reprodukciju kada je sistemska jačina zvuka iskljuчена i nastavlja je kada se jačina zvuka poveća</string>
@@ -917,6 +920,9 @@ Potrebni kolačići: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPI
   <string name="morphe_music_lyrics_search_empty">Unesite naslov pesme i izvođača</string>
   <string name="morphe_music_lyrics_search_google">Pretraži pomoću Google-a</string>
   <string name="morphe_music_lyrics_search_no_providers">Nijedan od omogućenih provajdera ne može da pretražuje druge pesme</string>
+  <string name="morphe_music_lyrics_import_ttml">Uvezi TTML datoteku</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Tekst pesme je uvezen iz datoteke</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Datoteka ne sadrži TTML tekst pesme</string>
   <string name="morphe_music_lyrics_saved">Sačuvano</string>
   <string name="morphe_music_lyrics_written_by">Napisao: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Istakni sinhronizovane reči ili slogove.</string>

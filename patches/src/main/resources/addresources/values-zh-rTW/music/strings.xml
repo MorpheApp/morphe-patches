@@ -244,6 +244,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_remember_repeat_state_title">記住重複狀態</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">記住隨機播放狀態</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">僅隨機播放尚未播放的專輯曲目</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">在播放專輯時開啟隨機播放，將保留目前曲目之前已播放的曲目，並僅對其餘曲目進行隨機播放</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">靜音時暫停</string>
   <string name="morphe_music_pause_when_muted_summary">當系統音量靜音時暫停播放，並在調高音量時恢復播放</string>
@@ -912,6 +915,9 @@ Second \"item\" text"</string>
   <string name="morphe_music_lyrics_search_empty">請輸入歌曲標題及藝人</string>
   <string name="morphe_music_lyrics_search_google">使用 Google 搜尋</string>
   <string name="morphe_music_lyrics_search_no_providers">並無已啟用的提供者可搜尋其它歌曲</string>
+  <string name="morphe_music_lyrics_import_ttml">匯入 TTML 檔案</string>
+  <string name="morphe_music_lyrics_import_ttml_success">已從檔案匯入歌詞</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">該檔案沒有 TTML 歌詞</string>
   <string name="morphe_music_lyrics_saved">已儲存</string>
   <string name="morphe_music_lyrics_written_by">作者：%s</string>
   <string name="morphe_music_lyrics_word_sync_title">強調已同步的歌詞</string>

@@ -480,6 +480,8 @@ Athugið: Virkar ekki alltaf í beinum streymum"</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">Slekkur á myndþumblum til að skoða fyrirfram</string>
   <string name="morphe_feed_thumbnail_scrub_summary">Haldu stutt á myndþumblu myndbands í feed-inu og dragið til hliðar til að skoða myndbandið fyrirfram og opna það á valnum tíma. Dragið upp eða niður utan við myndþumluna til að afturkalla</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Sleifning opnar myndband</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Opna myndbandið á valnum tíma þegar sleifningu á thumbnail er sleppt. Slökkva til að sýna fyrirbragð aðeins</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Sleppið til að afturkalla</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Virkja að renna til að spóla</string>
@@ -862,7 +864,6 @@ Leit sendir myndbands-ID, ekki YouTube cookies eða aðgangsupplýsingar. Efni b
   <string name="morphe_caption_appearance_shared_layout">Sameiginleg uppsetning</string>
   <string name="morphe_caption_appearance_bottom">Neðst</string>
   <string name="morphe_caption_appearance_top">Efst</string>
-  <string name="morphe_caption_appearance_accessibility_override">Yfirstýrt af stillingum á textabreytum í Android.</string>
   <string name="morphe_caption_appearance_auto_save">Breytingar vistast sjálfkrafa</string>
   <string name="morphe_caption_appearance_reset_primary">Endurstillu aðalstíl</string>
   <string name="morphe_caption_appearance_reset_secondary">Endurstillu aukastíl</string>

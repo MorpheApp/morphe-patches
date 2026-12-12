@@ -478,8 +478,10 @@ Info : Peut ne pas fonctionner sur les diffusions en direct"</string>
   <string name="morphe_disable_precise_seeking_gesture_title">Désactiver le geste de barre de progression précise</string>
   <string name="morphe_disable_precise_seeking_gesture_summary">Désactive le mode de recherche précise qui s\'active lors d\'un glissement vers le haut sur la barre de progression</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
-  <string name="morphe_feed_thumbnail_scrub_title">Faire défiler les miniatures pour prévisualiser</string>
-  <string name="morphe_feed_thumbnail_scrub_summary">Maintenez brièvement sur la miniature d\'une vidéo du flux puis faites glisser horizontalement pour prévisualiser la vidéo et l\'ouvrir à l\'endroit sélectionné. Faites glisser vers le haut ou vers le bas en dehors de la miniature pour annuler l\'action</string>
+  <string name="morphe_feed_thumbnail_scrub_title">Faites défiler les miniatures pour avoir un aperçu</string>
+  <string name="morphe_feed_thumbnail_scrub_summary">Maintenez brièvement sur la miniature d\'une vidéo du flux puis faites glisser horizontalement pour avoir un aperçu  la vidéo et l\'ouvrir à l\'endroit sélectionné. Faites glisser vers le haut ou vers le bas en dehors de la miniature pour annuler l\'action</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Le balayage ouvre la vidéo</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Ouvrir la vidéo à l\'endroit sélectionné lors du relâchement de la miniature. Désactiver pour l\'aperçu uniquement</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Relâchez pour annuler</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Activer le déplacement par glissement</string>
@@ -863,7 +865,6 @@ La recherche envoie l'ID de la vidéo, et non les cookies YouTube ou les identif
   <string name="morphe_caption_appearance_shared_layout">Mise en page partagée</string>
   <string name="morphe_caption_appearance_bottom">Bas</string>
   <string name="morphe_caption_appearance_top">Haut</string>
-  <string name="morphe_caption_appearance_accessibility_override">Remplacé par les paramètres de sous-titres d\'Android.</string>
   <string name="morphe_caption_appearance_auto_save">Les modifications sont enregistrées automatiquement</string>
   <string name="morphe_caption_appearance_reset_primary">Réinitialiser le style principal</string>
   <string name="morphe_caption_appearance_reset_secondary">Réinitialiser le style secondaire</string>

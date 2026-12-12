@@ -244,6 +244,9 @@ Mettere in pausa il crossfade per guardare un video musicale può lasciare neri 
   <string name="morphe_music_remember_repeat_state_title">Ricorda stato ripetizione</string>
   <!-- interaction.remember.shufflestate.rememberShuffleStatePatch -->
   <string name="morphe_music_remember_shuffle_state_title">Ricorda stato riproduzione casuale</string>
+  <!-- interaction.remember.shufflestate.albumShufflePatch -->
+  <string name="morphe_music_shuffle_unplayed_albums_title">Riproduci in ordine casuale solo le tracce dell\'album non ancora riprodotte</string>
+  <string name="morphe_music_shuffle_unplayed_albums_summary">L\'attivazione della riproduzione casuale durante un album mantiene le tracce già riprodotte prima di quella corrente e mescola solo le restanti</string>
   <!-- interaction.pausewhenmuted.pauseWhenMutedPatch -->
   <string name="morphe_music_pause_when_muted_title">Metti in pausa quando silenzioso</string>
   <string name="morphe_music_pause_when_muted_summary">Mette in pausa la riproduzione quando il volume di sistema è silenzioso e la riprende quando il volume viene alzato</string>
@@ -912,6 +915,9 @@ Cookie richiesti: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
   <string name="morphe_music_lyrics_search_empty">Inserisci il titolo di un brano e un artista</string>
   <string name="morphe_music_lyrics_search_google">Cerca con Google</string>
   <string name="morphe_music_lyrics_search_no_providers">Nessuno dei provider abilitati può cercare altri brani</string>
+  <string name="morphe_music_lyrics_import_ttml">Importa file TTML</string>
+  <string name="morphe_music_lyrics_import_ttml_success">Testi importati dal file</string>
+  <string name="morphe_music_lyrics_import_ttml_invalid">Il file non contiene testi TTML</string>
   <string name="morphe_music_lyrics_saved">Salvato</string>
   <string name="morphe_music_lyrics_written_by">Scritto da: %s</string>
   <string name="morphe_music_lyrics_word_sync_title">Evidenzia le parole o le sillabe sincronizzate</string>
