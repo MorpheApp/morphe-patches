@@ -60,6 +60,7 @@ import app.morphe.extension.youtube.patches.ChangeFormFactorPatch.FormFactor;
 import app.morphe.extension.youtube.patches.ChangeHeaderPatch.HeaderLogo;
 import app.morphe.extension.youtube.patches.ChangePipActionsPatch.PipAction;
 import app.morphe.extension.youtube.patches.ChangeStartPagePatch.StartPage;
+import app.morphe.extension.youtube.patches.SeekLength;
 import app.morphe.extension.youtube.patches.ClassicSubscriptionsLayoutPatch;
 import app.morphe.extension.youtube.patches.CustomSeekbarThumbPatch.ThumbScaleType;
 import app.morphe.extension.youtube.patches.DisableContinueWatchingPromptPatch.ContinueWatchingPromptMode;
@@ -1182,6 +1183,26 @@ public class Settings extends SharedYouTubeSettings {
     public static final IntegerSetting SHORTS_QUALITY_DEFAULT_MOBILE = new IntegerSetting("morphe_shorts_quality_default_mobile", -2, true);
     public static final BooleanSetting REMEMBER_SHORTS_QUALITY_LAST_SELECTED = new BooleanSetting("morphe_remember_shorts_quality_last_selected", FALSE);
     public static final BooleanSetting REMEMBER_VIDEO_QUALITY_LAST_SELECTED_TOAST = new BooleanSetting("morphe_remember_video_quality_last_selected_toast", TRUE, false, parentsAny(REMEMBER_VIDEO_QUALITY_LAST_SELECTED, REMEMBER_SHORTS_QUALITY_LAST_SELECTED));
+
+    // Keyboard shortcuts.
+    public static final BooleanSetting KEYBOARD_SHORTCUTS = new BooleanSetting("morphe_keyboard_shortcuts", FALSE);
+    public static final BooleanSetting KEYBOARD_SHORTCUT_PLAY_PAUSE = new BooleanSetting("morphe_keyboard_shortcut_play_pause", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_HOLD_SPEED = new BooleanSetting("morphe_keyboard_shortcut_hold_speed", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_SEEK = new BooleanSetting("morphe_keyboard_shortcut_seek", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final EnumSetting<SeekLength> KEYBOARD_SHORTCUT_SEEK_LENGTH = new EnumSetting<>("morphe_keyboard_shortcut_seek_length", SeekLength.SECONDS_10, parent(KEYBOARD_SHORTCUT_SEEK));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_SPEED = new BooleanSetting("morphe_keyboard_shortcut_speed", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_STEP = new BooleanSetting("morphe_keyboard_shortcut_step", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_START_END = new BooleanSetting("morphe_keyboard_shortcut_start_end", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_PERCENTAGE = new BooleanSetting("morphe_keyboard_shortcut_percentage", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_VOLUME = new BooleanSetting("morphe_keyboard_shortcut_volume", FALSE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_MUTE = new BooleanSetting("morphe_keyboard_shortcut_mute", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_FULLSCREEN = new BooleanSetting("morphe_keyboard_shortcut_fullscreen", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_MINIPLAYER = new BooleanSetting("morphe_keyboard_shortcut_miniplayer", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_NEXT_PREVIOUS = new BooleanSetting("morphe_keyboard_shortcut_next_previous", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_SEARCH = new BooleanSetting("morphe_keyboard_shortcut_search", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUT_REFRESH = new BooleanSetting("morphe_keyboard_shortcut_refresh", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUTS_SHOW_LIST = new BooleanSetting("morphe_keyboard_shortcuts_show_list", TRUE, parent(KEYBOARD_SHORTCUTS));
+    public static final BooleanSetting KEYBOARD_SHORTCUTS_HIDE_CONTROLS = new BooleanSetting("morphe_keyboard_shortcuts_hide_controls", FALSE, parent(KEYBOARD_SHORTCUTS));
 
     // Voice over translation (Video)
     public static final BooleanSetting VOT_ENABLED = new BooleanSetting("morphe_vot_enabled", FALSE, true);
