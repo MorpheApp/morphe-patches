@@ -105,6 +105,7 @@ final class LyricsLineView extends TextView {
     @Nullable
     private Long adjustedEndTimeMs = null;
     private long lastDrawnClockPos = Long.MIN_VALUE;
+    private int lastReportedLayoutHeight = -1;
     private void releaseSyllableCache() {
         discardCache(syllableCache);
         syllableCache = null;
@@ -2178,6 +2179,21 @@ final class LyricsLineView extends TextView {
         super.setPadding(0, top, 0, bottom);
     }
 
+    private void reportMeasuredHeightChange() {
+        if (isSecondary || scrollEngine == null) return;
+        final int measuredHeight = getMeasuredHeight();
+        if (measuredHeight <= 0) return;
+        if (lastReportedLayoutHeight < 0) {
+            lastReportedLayoutHeight = measuredHeight;
+            return;
+        }
+        final int delta = measuredHeight - lastReportedLayoutHeight;
+        lastReportedLayoutHeight = measuredHeight;
+        if (delta != 0) {
+            scrollEngine.recordLayoutShift(this, delta);
+        }
+    }
+
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
         super.onMeasure(widthMeasureSpec, heightMeasureSpec);
@@ -2201,6 +2217,7 @@ final class LyricsLineView extends TextView {
                         + syllables.totalHeightPx + getPaddingBottom(), heightMeasureSpec));
             }
         }
+        if (width > 0) reportMeasuredHeightChange();
         secondaryFullHeight = getMeasuredHeight();
         if (isSecondary) {
             reportSecondaryLayoutHeight();
