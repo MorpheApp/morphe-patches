@@ -27,7 +27,7 @@ internal const val EXTENSION_CLASS =
     "Lapp/morphe/extension/reddit/patches/RoundedPostCardsPatch;"
 
 /**
- * Matches every post unit composable (Reddit has several layouts).
+ * Post unit composables. Reddit has several post unit layouts, so this is used with matchAll().
  * The filters after "_unit" match backwards, so they find the last calls before it.
  */
 internal object FeedPostUnitFingerprint : Fingerprint(
@@ -49,6 +49,33 @@ internal object FeedPostUnitFingerprint : Fingerprint(
             returnType = "L",
             location = MatchBeforeAnywhere()
         )
+    )
+)
+
+/**
+ * Some post unit layouts add their optional shared element modifier
+ * (the modifier call of [FeedPostUnitFingerprint]) only if it is not null.
+ * Matched against each method of [FeedPostUnitFingerprint].
+ */
+internal object FeedPostUnitModifierNullCheckFingerprint : Fingerprint(
+    returnType = "V",
+    filters = listOf(
+        opcode(Opcode.IF_NEZ),
+        methodCall(
+            opcodes = listOf(Opcode.INVOKE_INTERFACE, Opcode.INVOKE_INTERFACE_RANGE),
+            parameters = listOf("L", "L"),
+            returnType = "L",
+            location = MatchAfterWithin(10)
+        ),
+        // Modifier.background(color, shape)
+        methodCall(
+            opcodes = listOf(Opcode.INVOKE_STATIC, Opcode.INVOKE_STATIC_RANGE),
+            parameters = listOf("L", "J", "L"),
+            returnType = "L",
+            location = MatchAfterWithin(40)
+        ),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        string("_unit", location = MatchAfterWithin(10))
     )
 )
 

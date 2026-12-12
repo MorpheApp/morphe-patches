@@ -70,6 +70,12 @@ val roundedPostCardsPatch = patch(
 
                 val outerMatch = match.instructionMatches[3]
                 val outerRegister = outerMatch.instruction.registersUsed.last()
+                // Change the outer modifier before the null check of the shared element modifier,
+                // so it is also changed when the modifier call is skipped.
+                val outerIndex = FeedPostUnitModifierNullCheckFingerprint.let { nullCheck ->
+                    nullCheck.clearMatch()
+                    nullCheck.matchOrNull(this)?.instructionMatches?.first()?.index
+                } ?: outerMatch.index
 
                 // Insert from the last index to the first, so the indexes stay valid.
                 addInstructions(
@@ -93,7 +99,7 @@ val roundedPostCardsPatch = patch(
                 )
 
                 addInstructionsAtControlFlowLabel(
-                    outerMatch.index,
+                    outerIndex,
                     """
                         invoke-static/range { v$outerRegister .. v$outerRegister }, $EXTENSION_CLASS->getOuterModifier(Ljava/lang/Object;)Ljava/lang/Object;
                         move-result-object v$outerRegister
