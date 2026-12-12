@@ -64,6 +64,7 @@ public class VideoDelayDialogButton {
 
             TextView overlay = PlayerOverlayButton.addButtonWithTextOverlay(
                     controlsView,
+                    PlayerButton.VIDEO_DELAY,
                     getOnClickListener(),
                     getOnLongClickListener()
             );

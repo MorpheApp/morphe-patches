@@ -42,6 +42,7 @@ public class FullscreenVideoAlignmentButton {
 
             ImageView added = PlayerOverlayButton.addButton(
                     controlsView,
+                    PlayerButton.FULLSCREEN_VIDEO_ALIGNMENT,
                     PlayerIcons.name(Settings.FULLSCREEN_VIDEO_ALIGNMENT.get().iconBaseName),
                     FullscreenVideoAlignmentButton::isOverlayButtonEnabled,
                     view -> cycleAlignment(),

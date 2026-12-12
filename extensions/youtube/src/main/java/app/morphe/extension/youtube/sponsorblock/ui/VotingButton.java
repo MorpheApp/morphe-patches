@@ -16,6 +16,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.sponsorblock.SegmentPlaybackController;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.sponsorblock.SponsorBlockUtils;
+import app.morphe.extension.youtube.videoplayer.PlayerButton;
 import app.morphe.extension.youtube.videoplayer.PlayerIcons;
 import app.morphe.extension.youtube.videoplayer.PlayerTopButtons;
 
@@ -29,7 +30,7 @@ public class VotingButton {
         try {
             PlayerTopButtons.add(
                     controlsView,
-                    PlayerTopButtons.Position.SPONSOR_BLOCK_VOTING,
+                    PlayerButton.SPONSOR_BLOCK_VOTING,
                     PlayerIcons.id("morphe_sb_voting"),
                     VotingButton::isButtonEnabled,
                     v -> SponsorBlockUtils.onVotingClicked(v.getContext()),

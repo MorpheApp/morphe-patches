@@ -31,7 +31,7 @@ public class PictureinPictureButton {
         try {
             PlayerTopButtons.add(
                     controlsView,
-                    PlayerTopButtons.Position.PICTURE_IN_PICTURE,
+                    PlayerButton.PICTURE_IN_PICTURE,
                     PlayerIcons.id("morphe_pip_button"),
                     () -> Settings.PIP_OVERLAY_BUTTON.get() && PictureinPictureButtonPatch.isPipSupported(),
                     v -> PictureinPictureButtonPatch.enterPictureInPicture(),

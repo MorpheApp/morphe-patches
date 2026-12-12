@@ -15,6 +15,7 @@ import android.view.View;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.sponsorblock.SegmentPlaybackController;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.videoplayer.PlayerButton;
 import app.morphe.extension.youtube.videoplayer.PlayerIcons;
 import app.morphe.extension.youtube.videoplayer.PlayerTopButtons;
 import app.morphe.extension.youtube.whitelist.ChannelWhitelistDialog;
@@ -30,7 +31,7 @@ public class CreateSegmentButton {
         try {
             PlayerTopButtons.add(
                     controlsView,
-                    PlayerTopButtons.Position.SPONSOR_BLOCK_CREATE_SEGMENT,
+                    PlayerButton.SPONSOR_BLOCK_CREATE_SEGMENT,
                     PlayerIcons.id("morphe_sb_logo"),
                     CreateSegmentButton::isButtonEnabled,
                     v -> SponsorBlockViewController.toggleNewSegmentLayoutVisibility(),

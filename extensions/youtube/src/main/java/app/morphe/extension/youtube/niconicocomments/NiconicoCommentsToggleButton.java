@@ -33,6 +33,7 @@ import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.settings.YouTubeActivityHook;
 import app.morphe.extension.youtube.shared.PipDismissHelper;
 import app.morphe.extension.youtube.videoplayer.LegacyPlayerControlButton;
+import app.morphe.extension.youtube.videoplayer.PlayerButton;
 import app.morphe.extension.youtube.videoplayer.PlayerIcons;
 import app.morphe.extension.youtube.videoplayer.PlayerOverlayButton;
 
@@ -62,6 +63,7 @@ public final class NiconicoCommentsToggleButton {
 
             ImageView button = PlayerOverlayButton.addButton(
                     controlsView,
+                    PlayerButton.NICONICO_COMMENTS,
                     PlayerIcons.name(getIconBaseName()),
                     getOnClickListener(),
                     getOnLongClickListener()

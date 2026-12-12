@@ -63,7 +63,7 @@ public class PlayAllButton {
         try {
             PlayerTopButtons.add(
                     controlsView,
-                    PlayerTopButtons.Position.PLAY_ALL,
+                    PlayerButton.PLAY_ALL,
                     PlayerIcons.id("morphe_play_all_button"),
                     Settings.PLAY_ALL_BUTTON::get,
                     view -> openVideo(view, Settings.PLAY_ALL_BUTTON_TYPE.get()),

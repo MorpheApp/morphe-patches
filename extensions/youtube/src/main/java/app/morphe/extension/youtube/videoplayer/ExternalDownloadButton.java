@@ -41,7 +41,7 @@ public class ExternalDownloadButton {
         try {
             PlayerTopButtons.add(
                     controlsView,
-                    PlayerTopButtons.Position.EXTERNAL_DOWNLOAD,
+                    PlayerButton.EXTERNAL_DOWNLOAD,
                     PlayerIcons.id("morphe_yt_download_button"),
                     Settings.EXTERNAL_DOWNLOADER_OVERLAY_BUTTON::get,
                     ExternalDownloadButton::onDownloadClick,

@@ -59,6 +59,7 @@ public class PlaybackSpeedDialogButton {
 
             overlayTextRef = new WeakReference<>(PlayerOverlayButton.addButtonWithTextOverlay(
                     controlsView,
+                    PlayerButton.PLAYBACK_SPEED,
                     getOnClickListener(),
                     getOnLongClickListener()
             ));

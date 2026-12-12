@@ -56,6 +56,7 @@ public final class AutoplayButton {
 
             textRef = new WeakReference<>(PlayerOverlayButton.addButtonWithTextOverlay(
                     controlsView,
+                    PlayerButton.AUTOPLAY,
                     view -> cycleMode(),
                     view -> {
                         showList(view.getContext());

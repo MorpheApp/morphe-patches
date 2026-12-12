@@ -9,6 +9,7 @@ package app.morphe.patches.youtube.misc.playercontrols
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.patch
+import app.morphe.patches.youtube.layout.player.buttons.playerOverlayButtonsHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
@@ -37,6 +38,8 @@ internal val playerTopButtonsPatch = patch(
     dependsOn(
         sharedExtensionPatch,
         // Turns off the new top controls of the app, which have no place for the buttons.
-        legacyPlayerControlsPatch
+        legacyPlayerControlsPatch,
+        // The buttons can be moved to the bottom.
+        playerOverlayButtonsHookPatch
     )
 }

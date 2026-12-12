@@ -221,11 +221,12 @@ public class PlayerOverlayButton {
         }
     }
 
-    private interface SetViewBackgroundInterface {
-        void setBackground(Drawable drawable);
-    }
-
     private static class PlayerOverlayButtonController {
+        /**
+         * Null for the buttons of add-ons, which are always at the bottom.
+         */
+        @Nullable
+        private final PlayerButton id;
         /**
          * Fullscreen button of the player layout the button was added to. Each layout has its own,
          * and a button follows only its own, never the one of another layout.
@@ -234,19 +235,18 @@ public class PlayerOverlayButton {
         private final WeakReference<View> buttonRef;
         @Nullable
         private final PlayerOverlayButtonIsEnabledInterface isEnabled;
-        private final SetViewBackgroundInterface setBackground;
         // Track the ConstantState of the source background to detect real drawable changes.
         @Nullable
         private Drawable.ConstantState sourceBackgroundSnapshot;
 
-        private PlayerOverlayButtonController(View source,
+        private PlayerOverlayButtonController(@Nullable PlayerButton id,
+                                              View source,
                                               View newButton,
-                                              @Nullable PlayerOverlayButtonIsEnabledInterface enabledInterface,
-                                              SetViewBackgroundInterface backgroundInterface) {
+                                              @Nullable PlayerOverlayButtonIsEnabledInterface enabledInterface) {
+            this.id = id;
             sourceRef = new WeakReference<>(source);
             buttonRef = new WeakReference<>(newButton);
             isEnabled = enabledInterface;
-            setBackground = backgroundInterface;
 
             newButton.getViewTreeObserver().addOnPreDrawListener(() -> {
                 updateLayoutFromSourceButton();
@@ -364,7 +364,7 @@ public class PlayerOverlayButton {
                 Drawable newBackground = newConstantState != null
                         ? newConstantState.newDrawable().mutate()
                         : sourceButtonBackground;
-                setBackground.setBackground(
+                button.setBackground(
                         HidePlayerOverlayButtonsPatch.applyControlButtonsBackgroundOpacity(newBackground));
                 sourceBackgroundSnapshot = newConstantState;
             }
@@ -469,6 +469,77 @@ public class PlayerOverlayButton {
     }
 
     /**
+     * Adds the button to the place it has in the layout of the player buttons.
+     *
+     * @param id Button of the layout, or null to add it to the left of all other bottom buttons.
+     * @return If the button was added.
+     */
+    private static boolean placeButton(View sourceButton,
+                                       @Nullable PlayerButton id,
+                                       View button,
+                                       @Nullable PlayerOverlayButtonIsEnabledInterface isEnabled) {
+        if (id != null && PlayerButtonsLayout.CURRENT.isTop(id)
+                && PlayerTopButtons.addFromBottom(sourceButton, new PlayerTopButtons.Button(id, button,
+                isEnabled == null ? () -> true : isEnabled::isButtonCurrentlyEnabled))) {
+            return true;
+        }
+
+        ViewGroup sourceButtonViewGroup = updateRefsFromSourceButton(sourceButton);
+        if (sourceButtonViewGroup == null) return false;
+
+        button.setId(View.generateViewId());
+        sourceButtonViewGroup.addView(button);
+        addController(new PlayerOverlayButtonController(id, sourceButton, button, isEnabled));
+        return true;
+    }
+
+    /**
+     * The buttons are counted from the fullscreen button, so the rightmost button is the first.
+     */
+    private static void addController(PlayerOverlayButtonController added) {
+        int index = 0;
+        while (index < buttonControllers.size() && !isLeftOf(buttonControllers.get(index).id, added.id)) {
+            index++;
+        }
+        buttonControllers.add(index, added);
+    }
+
+    private static boolean isLeftOf(@Nullable PlayerButton button, @Nullable PlayerButton other) {
+        if (other == null) return false;
+        if (button == null) return true;
+        PlayerButtonsLayout layout = PlayerButtonsLayout.CURRENT;
+        return layout.indexOf(button) < layout.indexOf(other);
+    }
+
+    /**
+     * Adds an icon button that has a place in the layout of the player buttons.
+     */
+    @Nullable
+    public static ImageView addButton(View sourceButton,
+                                      PlayerButton id,
+                                      String drawableName,
+                                      View.OnClickListener onClickListener,
+                                      @Nullable View.OnLongClickListener onLongClickListener) {
+        return addButton(sourceButton, id, drawableName, null, onClickListener, onLongClickListener);
+    }
+
+    /**
+     * Adds an icon button that has a place in the layout of the player buttons.
+     *
+     * @param isEnabled allows selectively showing/hiding the button.
+     */
+    @Nullable
+    public static ImageView addButton(View sourceButton,
+                                      PlayerButton id,
+                                      String drawableName,
+                                      @Nullable PlayerOverlayButtonIsEnabledInterface isEnabled,
+                                      View.OnClickListener onClickListener,
+                                      @Nullable View.OnLongClickListener onLongClickListener) {
+        return addButton(sourceButton, id, new ImageView(sourceButton.getContext()),
+                drawableName, isEnabled, onClickListener, onLongClickListener);
+    }
+
+    /**
      * Adds an icon button to the player overlay, positioned to the left of {@code sourceButton}.
      * <p>
      * On first call, resolves the chapter title container so its end margin
@@ -556,19 +627,23 @@ public class PlayerOverlayButton {
                                                     @Nullable PlayerOverlayButtonIsEnabledInterface isEnabled,
                                                     View.OnClickListener onClickListener,
                                                     View.OnLongClickListener onLongClickListener) {
-        ViewGroup sourceButtonViewGroup = updateRefsFromSourceButton(sourceButton);
-        if (sourceButtonViewGroup == null) return null;
+        return addButton(sourceButton, null, button, drawableName, isEnabled, onClickListener, onLongClickListener);
+    }
 
-        button.setId(View.generateViewId());
+    @Nullable
+    private static <T extends ImageView> T addButton(View sourceButton,
+                                                     @Nullable PlayerButton id,
+                                                     T button,
+                                                     String drawableName,
+                                                     @Nullable PlayerOverlayButtonIsEnabledInterface isEnabled,
+                                                     View.OnClickListener onClickListener,
+                                                     @Nullable View.OnLongClickListener onLongClickListener) {
         button.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
         button.setImageResource(ResourceUtils.getIdentifierOrThrow(
                 ResourceType.DRAWABLE, drawableName)
         );
         PlayerIcons.setClickListeners(button, onClickListener, onLongClickListener);
-        sourceButtonViewGroup.addView(button);
-
-        buttonControllers.add(new PlayerOverlayButtonController(sourceButton, button, isEnabled, button::setBackground));
-        return button;
+        return placeButton(sourceButton, id, button, isEnabled) ? button : null;
     }
 
     /**
@@ -586,7 +661,18 @@ public class PlayerOverlayButton {
     public static TextView addButtonWithTextOverlay(View sourceButton,
                                                     View.OnClickListener onClickListener,
                                                     View.OnLongClickListener onLongClickListener) {
-        return addButtonWithTextOverlay(sourceButton, null, onClickListener, onLongClickListener);
+        return addButtonWithTextOverlay(sourceButton, null, null, onClickListener, onLongClickListener);
+    }
+
+    /**
+     * Adds a text-only button that has a place in the layout of the player buttons.
+     */
+    @Nullable
+    public static TextView addButtonWithTextOverlay(View sourceButton,
+                                                    PlayerButton id,
+                                                    View.OnClickListener onClickListener,
+                                                    View.OnLongClickListener onLongClickListener) {
+        return addButtonWithTextOverlay(sourceButton, id, null, onClickListener, onLongClickListener);
     }
 
     /**
@@ -606,21 +692,22 @@ public class PlayerOverlayButton {
                                                     @Nullable PlayerOverlayButtonIsEnabledInterface isEnabled,
                                                     View.OnClickListener onClickListener,
                                                     View.OnLongClickListener onLongClickListener) {
-        ViewGroup sourceButtonViewGroup = updateRefsFromSourceButton(sourceButton);
-        if (sourceButtonViewGroup == null) return null;
+        return addButtonWithTextOverlay(sourceButton, null, isEnabled, onClickListener, onLongClickListener);
+    }
 
+    @Nullable
+    private static TextView addButtonWithTextOverlay(View sourceButton,
+                                                     @Nullable PlayerButton id,
+                                                     @Nullable PlayerOverlayButtonIsEnabledInterface isEnabled,
+                                                     View.OnClickListener onClickListener,
+                                                     View.OnLongClickListener onLongClickListener) {
         // TextView itself is the tappable surface.
         TextView textOverlay = new TextView(sourceButton.getContext());
-        textOverlay.setId(View.generateViewId());
         textOverlay.setGravity(Gravity.CENTER);
         PlayerIcons.styleText(textOverlay);
         textOverlay.setOnClickListener(onClickListener);
         textOverlay.setOnLongClickListener(onLongClickListener);
-        sourceButtonViewGroup.addView(textOverlay);
-
-        buttonControllers.add(new PlayerOverlayButtonController(sourceButton, textOverlay, isEnabled, textOverlay::setBackground));
-
-        return textOverlay;
+        return placeButton(sourceButton, id, textOverlay, isEnabled) ? textOverlay : null;
     }
 
     /**
@@ -700,6 +787,10 @@ public class PlayerOverlayButton {
         Utils.verifyOnMainThread();
 
         try {
+            for (PlayerTopButtons.Button button : PlayerTopButtons.takeBottomButtons(controlsViewGroup)) {
+                placeButton(controlsViewGroup, button.id(), button.view(), button.isEnabled()::getAsBoolean);
+            }
+
             chapterTitleContainer.updateContainerRef(controlsViewGroup);
             controlsViewGroup.getViewTreeObserver().addOnPreDrawListener(() -> {
                 try {

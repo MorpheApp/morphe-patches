@@ -8,11 +8,11 @@
 package app.morphe.extension.youtube.videoplayer;
 
 import android.annotation.SuppressLint;
-import android.content.Context;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewParent;
 import android.view.ViewTreeObserver;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -23,6 +23,7 @@ import androidx.annotation.Nullable;
 import com.google.android.libraries.youtube.common.ui.TouchImageView;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.BooleanSupplier;
@@ -31,30 +32,14 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.ViewDirection;
 
 /**
  * Row of buttons at the top of the player, between the video title and the buttons of the app.
  */
 public final class PlayerTopButtons {
 
-    /**
-     * Order of the buttons from start to end, no matter in which order they are added.
-     */
-    public enum Position {
-        DEARROW_VOTE,
-        SPONSOR_BLOCK_VOTING,
-        SPONSOR_BLOCK_CREATE_SEGMENT,
-        SERIES_TRACKER,
-        SAVE_TO_WATCH_LATER,
-        RELOAD_VIDEO,
-        PLAYLIST_PANEL,
-        PLAY_ALL,
-        PICTURE_IN_PICTURE,
-        LOOP_VIDEO,
-        EXTERNAL_DOWNLOAD
-    }
-
-    private record Button(Position position, ImageView view, BooleanSupplier isEnabled) {
+    record Button(PlayerButton id, View view, BooleanSupplier isEnabled) {
     }
 
     /**
@@ -62,35 +47,92 @@ public final class PlayerTopButtons {
      */
     private static final int ROW_ID = View.generateViewId();
 
+    private static final int CONTROLS_ID = ResourceUtils.getIdentifier(ResourceType.ID, "controls_layout");
+    private static final int ICON_PADDING = ResourceUtils.getDimensionPixelSize(
+            "controls_overlay_action_button_padding");
+
     private PlayerTopButtons() {
     }
 
     /**
+     * Adds a button that is at the top by default, or keeps it for the bottom if it was moved there.
+     *
      * @param controlsView Root view of the player controls.
      * @param isEnabled    If the button is shown together with the other player controls.
      */
     public static ImageView add(View controlsView,
-                                Position position,
+                                PlayerButton id,
                                 int iconId,
                                 BooleanSupplier isEnabled,
                                 View.OnClickListener onClickListener,
                                 @Nullable View.OnLongClickListener onLongClickListener) {
         Utils.verifyOnMainThread();
 
-        Row row = controlsView.findViewById(ROW_ID);
-        if (row == null) {
-            row = new Row(controlsView);
-            ((RelativeLayout) controlsView).addView(row, createRowParams());
-            // The SponsorBlock skip button has no controls of its own to find the button in.
-            LegacyPlayerControlButton.findSourceButton(controlsView);
-        }
-
-        ImageView view = createView(controlsView.getContext());
+        ImageView view = new TouchImageView(controlsView.getContext());
+        view.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
+        view.setFocusable(true);
         view.setImageResource(iconId);
         PlayerIcons.setClickListeners(view, onClickListener, onLongClickListener);
 
-        row.addButton(new Button(position, view, isEnabled));
+        Row row = getRow((RelativeLayout) controlsView);
+        Button button = new Button(id, view, isEnabled);
+        if (PlayerButtonsLayout.CURRENT.isTop(id)) {
+            row.addButton(button);
+        } else {
+            row.bottomButtons.add(button);
+        }
         return view;
+    }
+
+    /**
+     * Adds a button that is at the bottom by default, but was moved to the top.
+     *
+     * @param sourceButton Button of the app at the bottom of the player.
+     * @return If the player has a top to add the button to.
+     */
+    static boolean addFromBottom(View sourceButton, Button button) {
+        RelativeLayout controls = findControls(sourceButton);
+        if (controls == null) return false;
+
+        getRow(controls).addButton(button);
+        return true;
+    }
+
+    /**
+     * The bottom of the player is created after the top, so its buttons wait in the row of the player.
+     *
+     * @param sourceButton Button of the app at the bottom of the player.
+     * @return Buttons that were moved to the bottom, which the caller adds there.
+     */
+    static List<Button> takeBottomButtons(View sourceButton) {
+        RelativeLayout controls = findControls(sourceButton);
+        Row row = controls == null ? null : controls.findViewById(ROW_ID);
+        if (row == null) return Collections.emptyList();
+
+        List<Button> buttons = new ArrayList<>(row.bottomButtons);
+        row.bottomButtons.clear();
+        return buttons;
+    }
+
+    @Nullable
+    private static RelativeLayout findControls(View view) {
+        for (ViewParent parent = view.getParent(); parent != null; parent = parent.getParent()) {
+            if (parent instanceof RelativeLayout layout && layout.getId() == CONTROLS_ID) {
+                return layout;
+            }
+        }
+        return null;
+    }
+
+    private static Row getRow(RelativeLayout controls) {
+        Row row = controls.findViewById(ROW_ID);
+        if (row == null) {
+            row = new Row(controls);
+            controls.addView(row, createRowParams());
+            // The SponsorBlock skip button has no controls of its own to find the button in.
+            LegacyPlayerControlButton.findSourceButton(controls);
+        }
+        return row;
     }
 
     private static RelativeLayout.LayoutParams createRowParams() {
@@ -104,33 +146,23 @@ public final class PlayerTopButtons {
         return params;
     }
 
-    /**
-     * Same look as the buttons the app has in its layout file.
-     */
-    private static ImageView createView(Context context) {
-        final int padding = ResourceUtils.getDimensionPixelSize("controls_overlay_action_button_padding");
-
-        ImageView view = new TouchImageView(context);
-        view.setPadding(padding, padding, padding, padding);
-        view.setFocusable(true);
-
-        TypedValue background = new TypedValue();
-        if (context.getTheme().resolveAttribute(ResourceUtils.getIdentifierOrThrow(
-                ResourceType.ATTR, "ytPlayerOverlayButtonBackground"), background, true)) {
-            view.setBackgroundResource(background.resourceId);
-        }
-        return view;
-    }
-
     @SuppressLint("ViewConstructor")
     private static final class Row extends LinearLayout implements ViewTreeObserver.OnPreDrawListener {
         private final List<Button> buttons = new ArrayList<>();
+        private final List<Button> bottomButtons = new ArrayList<>();
         /**
          * Settings button of the app. The app fades the player controls one by one,
          * and the row fades together with this button.
          */
         private final View sourceButton;
         private final View title;
+        /**
+         * Button of the app at the other end of the top.
+         */
+        @Nullable
+        private final View collapseButton;
+        private final int buttonBackgroundId;
+        private int buttonWidth = PlayerOverlayButton.BUTTON_SIZE;
 
         Row(View controlsView) {
             super(controlsView.getContext());
@@ -138,6 +170,12 @@ public final class PlayerTopButtons {
                     Utils.getChildViewByResourceName(controlsView, "player_overflow_button"));
             title = Objects.requireNonNull(
                     Utils.getChildViewByResourceName(controlsView, "player_video_heading"));
+            collapseButton = Utils.getChildViewByResourceName(controlsView, "player_collapse_button");
+
+            TypedValue background = new TypedValue();
+            getContext().getTheme().resolveAttribute(ResourceUtils.getIdentifierOrThrow(
+                    ResourceType.ATTR, "ytPlayerOverlayButtonBackground"), background, true);
+            buttonBackgroundId = background.resourceId;
 
             setId(ROW_ID);
             // If the buttons do not fit, the first ones are cut off and not the ones next to the app buttons.
@@ -145,15 +183,35 @@ public final class PlayerTopButtons {
             setVisibility(GONE);
         }
 
+        /**
+         * Gives the button the same look as the buttons the app has at the top.
+         */
         void addButton(Button button) {
+            PlayerButtonsLayout layout = PlayerButtonsLayout.CURRENT;
             int index = 0;
             while (index < buttons.size()
-                    && buttons.get(index).position.compareTo(button.position) < 0) {
+                    && layout.indexOf(buttons.get(index).id) < layout.indexOf(button.id)) {
                 index++;
             }
             buttons.add(index, button);
-            addView(button.view, index, new LayoutParams(
-                    PlayerOverlayButton.BUTTON_SIZE, PlayerOverlayButton.BUTTON_SIZE));
+
+            View view = button.view;
+            view.setId(View.generateViewId());
+            view.setBackgroundResource(buttonBackgroundId);
+            setIconPadding(view);
+            addView(view, index, new LayoutParams(buttonWidth, PlayerOverlayButton.BUTTON_SIZE));
+        }
+
+        /**
+         * A narrow button has less space around its icon, and the icon keeps its size.
+         */
+        private void setIconPadding(View view) {
+            // Text needs the whole width.
+            if (!(view instanceof ImageView)) return;
+
+            final int iconSize = PlayerOverlayButton.BUTTON_SIZE - 2 * ICON_PADDING;
+            final int horizontal = Math.max(0, (buttonWidth - iconSize) / 2);
+            view.setPadding(horizontal, ICON_PADDING, horizontal, ICON_PADDING);
         }
 
         @Override
@@ -180,9 +238,36 @@ public final class PlayerTopButtons {
                     button.view.setVisibility(isEnabled ? VISIBLE : GONE);
                     if (isEnabled) shownButtons++;
                 }
-                updateTitleMargin(shownButtons * PlayerOverlayButton.BUTTON_SIZE);
+                updateButtonWidth(shownButtons);
+                updateTitleMargin(shownButtons * buttonWidth);
             }
             return true;
+        }
+
+        /**
+         * Makes the buttons narrower if they would cover the button at the other end.
+         */
+        private void updateButtonWidth(int shownButtons) {
+            // Without a right edge the row is not laid out yet.
+            if (shownButtons == 0 || getRight() == 0 || !(getParent() instanceof View controls)) return;
+
+            int available = ViewDirection.isRightToLeft(this)
+                    ? controls.getWidth() - getLeft()
+                    : getRight();
+            if (collapseButton != null && collapseButton.isAttachedToWindow()) {
+                available -= collapseButton.getWidth();
+            }
+
+            final int width = Math.min(PlayerOverlayButton.BUTTON_SIZE, available / shownButtons);
+            if (width <= 0 || width == buttonWidth) return;
+            buttonWidth = width;
+
+            for (Button button : buttons) {
+                ViewGroup.LayoutParams params = button.view.getLayoutParams();
+                params.width = width;
+                button.view.setLayoutParams(params);
+                setIconPadding(button.view);
+            }
         }
 
         /**

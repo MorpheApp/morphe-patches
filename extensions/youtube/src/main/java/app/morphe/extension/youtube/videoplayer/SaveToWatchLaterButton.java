@@ -65,7 +65,7 @@ public class SaveToWatchLaterButton {
             final boolean swapSaveAndQueue = Settings.SWAP_SAVE_AND_QUEUE_ACTIONS.get();
             ImageView button = PlayerTopButtons.add(
                     controlsView,
-                    PlayerTopButtons.Position.SAVE_TO_WATCH_LATER,
+                    PlayerButton.SAVE_TO_WATCH_LATER,
                     swapSaveAndQueue
                             ? addToQueueResourceId
                             : PlayerIcons.id("morphe_save_to_watch_later_button"),

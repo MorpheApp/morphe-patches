@@ -56,7 +56,7 @@ public class LoopVideoButton {
         try {
             buttonRef = new WeakReference<>(PlayerTopButtons.add(
                     controlsView,
-                    PlayerTopButtons.Position.LOOP_VIDEO,
+                    PlayerButton.LOOP_VIDEO,
                     getTargetIcon(),
                     Settings.LOOP_VIDEO_BUTTON::get,
                     LoopVideoButton::handleShortClick,

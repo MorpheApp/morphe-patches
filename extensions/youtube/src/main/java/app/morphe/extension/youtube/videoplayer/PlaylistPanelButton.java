@@ -42,7 +42,7 @@ public class PlaylistPanelButton {
             // The icon is the app's own playlist icon, which has the color of the theme.
             PlayerTopButtons.add(
                     controlsView,
-                    PlayerTopButtons.Position.PLAYLIST_PANEL,
+                    PlayerButton.PLAYLIST_PANEL,
                     ResourceUtils.getIdentifierOrThrow(
                             ResourceType.DRAWABLE, "yt_outline_experimental_playlist_vd_theme_24"),
                     () -> Settings.PLAYLIST_PANEL_BUTTON.get() && !VideoInformation.getPlaylistId().isEmpty(),

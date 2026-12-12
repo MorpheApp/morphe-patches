@@ -26,7 +26,7 @@ public class ReloadVideoButton {
         try {
             PlayerTopButtons.add(
                     controlsView,
-                    PlayerTopButtons.Position.RELOAD_VIDEO,
+                    PlayerButton.RELOAD_VIDEO,
                     PlayerIcons.id("morphe_reload_video_button"),
                     Settings.RELOAD_VIDEO_BUTTON::get,
                     v -> LoadVideoPatch.initializeReloadVideo(),

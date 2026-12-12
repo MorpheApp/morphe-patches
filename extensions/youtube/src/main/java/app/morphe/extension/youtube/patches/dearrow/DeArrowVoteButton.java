@@ -13,6 +13,7 @@ import android.view.View;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.videoplayer.PlayerButton;
 import app.morphe.extension.youtube.videoplayer.PlayerIcons;
 import app.morphe.extension.youtube.videoplayer.PlayerTopButtons;
 
@@ -33,7 +34,7 @@ public final class DeArrowVoteButton {
         try {
             PlayerTopButtons.add(
                     controlsView,
-                    PlayerTopButtons.Position.DEARROW_VOTE,
+                    PlayerButton.DEARROW_VOTE,
                     PlayerIcons.id("morphe_yt_dearrow"),
                     Settings.DEARROW_VOTE_BUTTON::get,
                     DeArrowVoteButton::showDialog,
