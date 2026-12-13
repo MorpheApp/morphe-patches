@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/5099
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -19,6 +20,7 @@ import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.youtube.layout.sponsorblock.ControlsOverlayFingerprint
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
 import app.morphe.patches.youtube.misc.playercontrols.playerControlsOverlayVisibilityPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
@@ -46,6 +48,8 @@ val holdGesturePatch = patch(
         playerControlsOverlayVisibilityPatch,
         // Sets the speed of tap and hold and allows speeds above 2x.
         customPlaybackSpeedPatch,
+        // Finds the texts and images that Litho and RenderNext views draw over the player.
+        renderNextHookPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
