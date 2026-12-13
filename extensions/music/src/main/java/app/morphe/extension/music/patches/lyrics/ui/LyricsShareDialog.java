@@ -1688,61 +1688,11 @@ final class LyricsShareDialog {
         }
     }
 
-    private static void showCustomColorDialog(
-            Context context, int initialColor, Consumer<Integer> onColorSelected) {
-        ColorPickerView pickerView = new ColorPickerView(context);
-        pickerView.setOpacitySliderEnabled(false);
-        pickerView.setColor(0xFF000000 | (initialColor & 0x00FFFFFF));
-
-        LinearLayout container = new LinearLayout(context);
-        container.setOrientation(LinearLayout.VERTICAL);
-        container.setPadding(0, Dim.dp8, 0, Dim.dp8);
-        container.addView(pickerView, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp(240)));
-
-        CustomDialog colorDialog = new CustomDialog.Builder(context)
-                .setTitle(str("morphe_music_lyrics_share_custom_color"))
-                .setOkButton(str("morphe_settings_save"),
-                        () -> onColorSelected.accept(0xFF000000 | (pickerView.getColor() & 0x00FFFFFF)))
-                .setCancelButton(() -> {
-                })
-                .build();
-        addScrollableColorContent(context, colorDialog, container);
-        try {
-            colorDialog.show();
-        } catch (WindowManager.BadTokenException ex) {
-            Logger.printException(() -> "Failed to show custom color picker dialog", ex);
-        }
-    }
-
-    private static TextView createSegmentTab(Context context, String label) {
-        TextView tv = new TextView(context);
-        tv.setText(label);
-        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
-        tv.setTypeface(null, Typeface.BOLD);
-        tv.setSingleLine(true);
-        tv.setGravity(Gravity.CENTER);
-        tv.setMinimumHeight(Dim.dp(44));
-        tv.setFocusable(true);
-        return tv;
-    }
-
-    private static LinearLayout.LayoutParams segmentTabParams() {
-        return new LinearLayout.LayoutParams(0, Dim.dp(44), 1f);
-    }
-
-    private static void styleSegmentTab(TextView tab, boolean active) {
-        GradientDrawable bg = new GradientDrawable();
-        bg.setShape(GradientDrawable.RECTANGLE);
-        bg.setCornerRadius(Dim.dp(22));
-        if (active) {
-            bg.setColor(0xFFFFFFFF);
-            tab.setTextColor(0xFF141418);
-        } else {
-            bg.setColor(Color.TRANSPARENT);
-            tab.setTextColor(0xFFD2D2DC);
-        }
-        LyricsSheetChrome.attachInteractiveBackground(tab, bg, Dim.dp(22), active ? 0x22000000 : 0x2AFFFFFF);
+    private static LinearLayout.LayoutParams iconOptionLayoutParams(boolean leftSpace) {
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, Dim.dp(48));
+        if (leftSpace) params.leftMargin = Dim.dp8;
+        return params;
     }
 
     private static Button createOptionChip(Context context, String label) {
