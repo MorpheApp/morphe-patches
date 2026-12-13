@@ -57,9 +57,10 @@ public final class PlayerTopButtons {
     /**
      * Containers of the app for buttons that are only shown sometimes, such as captions and cast.
      */
-    private static final List<Integer> BUTTON_CONTAINER_IDS = List.of(
-            ResourceUtils.getIdentifier(ResourceType.ID, "player_additional_view_container"),
-            ResourceUtils.getIdentifier(ResourceType.ID, "ads_additional_view_container"));
+    private static final int BUTTON_CONTAINER_ID =
+            ResourceUtils.getIdentifier(ResourceType.ID, "player_additional_view_container");
+    private static final int ADS_BUTTON_CONTAINER_ID =
+            ResourceUtils.getIdentifier(ResourceType.ID, "ads_additional_view_container");
     private static final int ICON_PADDING = ResourceUtils.getDimensionPixelSize(
             "controls_overlay_action_button_padding");
 
@@ -193,34 +194,6 @@ public final class PlayerTopButtons {
         boolean isWide() {
             return width > PlayerOverlayButton.BUTTON_SIZE;
         }
-
-        /**
-         * @param distance Distance to move the button towards the edge of the player.
-         */
-        void move(float distance, boolean isRightToLeft) {
-            final float translation = isRightToLeft ? -distance : distance;
-            if (container == null) {
-                view.setTranslationX(translation);
-                return;
-            }
-            // A container cuts off what is outside it, so it moves with its button closest to the edge,
-            // which is the first one this is called for.
-            if (isClosestToEdge(isRightToLeft)) {
-                container.setTranslationX(translation);
-            }
-            view.setTranslationX(translation - container.getTranslationX());
-        }
-
-        private boolean isClosestToEdge(boolean isRightToLeft) {
-            for (int i = 0; i < container.getChildCount(); i++) {
-                View other = container.getChildAt(i);
-                if (other.getVisibility() == View.VISIBLE && other.getWidth() != 0
-                        && (isRightToLeft ? other.getLeft() < view.getLeft() : other.getLeft() > view.getLeft())) {
-                    return false;
-                }
-            }
-            return true;
-        }
     }
 
     @SuppressLint("ViewConstructor")
@@ -240,6 +213,9 @@ public final class PlayerTopButtons {
         private final View collapseButton;
         private final int buttonBackgroundId;
         private int buttonWidth = PlayerOverlayButton.BUTTON_SIZE;
+        /**
+         * Buttons of the app that are moved, from the edge of the player. Empty if all buttons fit.
+         */
         private final List<AppButton> appButtons = new ArrayList<>();
 
         Row(View controlsView) {
@@ -334,42 +310,63 @@ public final class PlayerTopButtons {
                 available -= collapseButton.getWidth();
             }
 
-            findAppButtons(controls, isRightToLeft, rowEnd);
-            if (appButtons.isEmpty() || rowEnd + shownButtons * PlayerOverlayButton.BUTTON_SIZE <= available) {
-                for (AppButton button : appButtons) {
-                    button.move(0, isRightToLeft);
-                }
+            final boolean fits = rowEnd + shownButtons * PlayerOverlayButton.BUTTON_SIZE <= available;
+            for (AppButton button : appButtons) {
+                // Moving a button back and forth would draw the player again and again.
+                if (!fits && button.view.getVisibility() == VISIBLE) continue;
+                button.view.setTranslationX(0);
+                if (fits && button.container != null) button.container.setTranslationX(0);
+            }
+            appButtons.clear();
+            if (fits) {
                 setTranslationX(0);
                 setButtonWidth(PlayerOverlayButton.BUTTON_SIZE);
                 return 0;
             }
+            findAppButtons(controls, isRightToLeft, rowEnd);
 
-            // The button at the edge keeps its place, so only half of it takes part.
+            float end = rowEnd;
+            float space = available - rowEnd;
             float slots = shownButtons;
-            float space = available - appButtons.get(0).center;
-            for (int i = 0; i < appButtons.size(); i++) {
-                AppButton button = appButtons.get(i);
-                final float part = i == 0 ? 0.5f : 1;
-                if (button.isWide()) {
-                    space -= part * button.width;
-                } else {
-                    slots += part;
+            if (!appButtons.isEmpty()) {
+                // The button at the edge keeps its place, so only half of it takes part.
+                end = appButtons.get(0).center;
+                space = available - end;
+                float part = 0.5f;
+                for (AppButton button : appButtons) {
+                    if (button.isWide()) {
+                        space -= part * button.width;
+                    } else {
+                        slots += part;
+                    }
+                    part = 1;
                 }
             }
             final int width = Math.min(PlayerOverlayButton.BUTTON_SIZE, (int) (space / slots));
             if (width <= 0) return 0;
 
-            float end = 0;
+            final int direction = isRightToLeft ? -1 : 1;
+            ViewGroup movedContainer = null;
             for (int i = 0; i < appButtons.size(); i++) {
                 AppButton button = appButtons.get(i);
                 final float halfWidth = (button.isWide() ? button.width : width) / 2f;
-                final float center = i == 0 ? button.center : end + halfWidth;
-                button.move(button.center - center, isRightToLeft);
+                final float center = i == 0 ? end : end + halfWidth;
+                float translation = direction * (button.center - center);
                 end = center + halfWidth;
+
+                if (button.container != null) {
+                    // A container cuts off what is outside it, so it moves with its button closest to the edge.
+                    if (button.container != movedContainer) {
+                        movedContainer = button.container;
+                        movedContainer.setTranslationX(translation);
+                    }
+                    translation -= movedContainer.getTranslationX();
+                }
+                button.view.setTranslationX(translation);
             }
 
             final int shift = (int) (rowEnd - end);
-            setTranslationX(isRightToLeft ? -shift : shift);
+            setTranslationX(direction * shift);
             setButtonWidth(width);
             return shift;
         }
@@ -378,7 +375,6 @@ public final class PlayerTopButtons {
          * Finds the shown buttons of the app between the row and the edge of the player, from the edge.
          */
         private void findAppButtons(ViewGroup controls, boolean isRightToLeft, int rowEnd) {
-            appButtons.clear();
             for (int i = 0; i < controls.getChildCount(); i++) {
                 View view = controls.getChildAt(i);
                 if (view == this || view.getVisibility() != VISIBLE || view.getWidth() == 0
@@ -387,7 +383,8 @@ public final class PlayerTopButtons {
                 final int start = isRightToLeft ? view.getRight() : controls.getWidth() - view.getLeft();
                 if (start > rowEnd) continue;
 
-                if (!(view instanceof LinearLayout container) || !BUTTON_CONTAINER_IDS.contains(view.getId())) {
+                if (!(view instanceof LinearLayout container)
+                        || (view.getId() != BUTTON_CONTAINER_ID && view.getId() != ADS_BUTTON_CONTAINER_ID)) {
                     appButtons.add(new AppButton(view, null, start - view.getWidth() / 2f, view.getWidth()));
                     continue;
                 }
