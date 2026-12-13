@@ -192,3 +192,45 @@ internal object PaintUnitOwnerTouchFingerprint : Fingerprint(
     parameters = listOf("Landroid/view/MotionEvent;"),
     custom = { _, classDef -> classDef.superclass == "Landroid/view/ViewGroup;" }
 )
+
+private const val NODE_TREE_PROCESSOR_CLASS =
+    "Lcom/google/android/libraries/multiplatform/elements/runtime/NodeTreeProcessorImpl;"
+
+private const val ELEMENTS_RETAINED_STATE_CLASS =
+    "Lcom/google/android/libraries/multiplatform/elements/ElementsRetainedState;"
+
+/**
+ * Passes an element to a RenderNext node tree processor, which draws it in its root view.
+ */
+internal object NodeTreeProcessorSetElementFingerprint : Fingerprint(
+    definingClass = NODE_TREE_PROCESSOR_CLASS,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("[B", ELEMENTS_RETAINED_STATE_CLASS)
+)
+
+/**
+ * Passes an element and the width of the list to a RenderNext node tree processor.
+ */
+internal object NodeTreeProcessorSetMeasuredElementFingerprint : Fingerprint(
+    definingClass = NODE_TREE_PROCESSOR_CLASS,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("[B", "I", "I", ELEMENTS_RETAINED_STATE_CLASS)
+)
+
+/**
+ * Attaches a RenderNext node tree processor to the root view that draws its element.
+ */
+internal object NodeTreeProcessorAttachFingerprint : Fingerprint(
+    definingClass = NODE_TREE_PROCESSOR_CLASS,
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.FINAL),
+    returnType = "V",
+    parameters = listOf("L"),
+    filters = listOf(
+        methodCall(
+            definingClass = "Lcom/google/android/libraries/multiplatform/elements/runtime/ElementsRuntimeImpl;",
+            name = "jniAttachNodeTreeProcessor"
+        )
+    )
+)

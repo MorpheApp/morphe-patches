@@ -14,9 +14,12 @@ import android.view.View;
 
 import androidx.annotation.Nullable;
 
+import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
+import java.util.WeakHashMap;
 
 /**
  * Reads the views that draw the elements of the app, which are rendered either with Litho
@@ -117,6 +120,49 @@ public final class ElementHostsPatch {
      * @param bounds   Where the image is drawn, relative to the view.
      */
     public record DrawnImage(Object unit, @Nullable Drawable drawable, Rect bounds) {
+    }
+
+    /**
+     * The element that each RenderNext node tree processor draws, as the list passed it to the processor.
+     */
+    private static final Map<Object, byte[]> processorElements = Collections.synchronizedMap(new WeakHashMap<>());
+
+    /**
+     * The node tree processor of each RenderNext root view. The processor keeps its root view.
+     */
+    private static final Map<View, WeakReference<Object>> rootViewProcessors =
+            Collections.synchronizedMap(new WeakHashMap<>());
+
+    /**
+     * Injection point.
+     * The element that a RenderNext node tree processor draws from now on.
+     */
+    public static void setProcessorElement(Object processor, byte[] element) {
+        processorElements.put(processor, element);
+    }
+
+    /**
+     * Injection point.
+     * The root view that a RenderNext node tree processor draws its element in.
+     */
+    public static void setProcessorRootView(Object processor, View rootView) {
+        rootViewProcessors.put(rootView, new WeakReference<>(processor));
+    }
+
+    /**
+     * RenderNext keeps the properties of the element in its native code, such as the accessibility label,
+     * so the views only show what they draw. The element tells which element a root view is.
+     *
+     * @return The element that a RenderNext root view draws, or null if the view is not a RenderNext root view.
+     */
+    @Nullable
+    public static byte[] getRootViewElement(@Nullable View view) {
+        if (view == null) {
+            return null;
+        }
+        WeakReference<Object> processor = rootViewProcessors.get(view);
+        Object processorObject = processor == null ? null : processor.get();
+        return processorObject == null ? null : processorElements.get(processorObject);
     }
 
     /**

@@ -618,6 +618,14 @@ public class FeedCardLayoutPatch {
      * The engagement panel controller that shows the comments panel that the comment button of the cards opens.
      */
     private static WeakReference<Object> commentsPanelController = new WeakReference<>(null);
+
+    /**
+     * The accessibility labels of the cards that RenderNext draws, by their element. See getRenderNextCardLabel().
+     */
+    private static final Map<byte[], String> renderNextCardLabels = Collections.synchronizedMap(new WeakHashMap<>());
+
+    private static final ByteTrieSearch cardLabelMarkerSearch = new ByteTrieSearch(
+            ByteTrieSearch.convertStringsToBytes(String.valueOf(CARD_LABEL_MARKER)));
     /**
      * Whether the elements are shelves with the card layout, by the bytes of the converted element.
      * The arrays are compared by identity.
@@ -1842,10 +1850,6 @@ public class FeedCardLayoutPatch {
         }
     }
 
-    // TODO RenderNext: the cards of RenderNext get no rounded corners. Their accessibility label, with the marker
-    //  of the converted cards, is kept by the native code of RenderNext and is not on the views (only with
-    //  a screen reader), so hasLabelMarker() never finds it. Find the converted cards by the element that the list
-    //  passes to the NodeTreeProcessor of the root, the views only have the element keys (imp_lockup_root).
     private static void updateCardOutline(View child) {
         if (isCardRow(child)) {
             setCardOutline(child, null);
@@ -2828,6 +2832,9 @@ public class FeedCardLayoutPatch {
     @Nullable
     private static CharSequence findLabelMarker(View view, char marker, int depth) {
         CharSequence label = view.getContentDescription();
+        if (label == null) {
+            label = getRenderNextCardLabel(view);
+        }
         if (endsWith(label, marker)) {
             return label;
         }
@@ -2840,6 +2847,37 @@ public class FeedCardLayoutPatch {
             }
         }
         return null;
+    }
+
+    /**
+     * RenderNext keeps the accessibility label of an element in its native code, and sets it on the views
+     * only with a screen reader, so the label of a card is read from the element of its root view.
+     *
+     * @return The accessibility label of the card that the RenderNext root view draws,
+     *         or null if the view is not a RenderNext root view.
+     */
+    @Nullable
+    private static String getRenderNextCardLabel(View view) {
+        byte[] element = ElementHostsPatch.getRootViewElement(view);
+        if (element == null) {
+            return null;
+        }
+        String label = renderNextCardLabels.get(element);
+        if (label == null) {
+            label = "";
+            // The elements without the marker of the converted cards are not parsed.
+            if (cardLabelMarkerSearch.matches(element)) {
+                try {
+                    label = Element.parseFrom(element).getType().getComponentType().getModel().getLockupModel()
+                            .getViewModel().getLockupViewModel().getRendererContext().getAccessibilityContext()
+                            .getLabel();
+                } catch (Exception ex) {
+                    Logger.printException(() -> "getRenderNextCardLabel failure", ex);
+                }
+            }
+            renderNextCardLabels.put(element, label);
+        }
+        return label;
     }
 
     /**

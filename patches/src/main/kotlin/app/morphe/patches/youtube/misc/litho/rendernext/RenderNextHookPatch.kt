@@ -7,14 +7,19 @@
 
 package app.morphe.patches.youtube.misc.litho.rendernext
 
+import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.shared.misc.litho.hosts.lithoHostsPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_13_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_32_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_43_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
+
+private const val EXTENSION_CLASS =
+    "Lapp/morphe/extension/shared/patches/ElementHostsPatch;"
 
 private const val EXTENSION_PAINT_UNITS_INTERFACE =
     $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$PaintUnitsInterface;"
@@ -137,6 +142,27 @@ val renderNextHookPatch = patch(
                     """
                 )
             }
+        }
+
+        // RenderNext keeps the properties of an element in its native code, so the extension keeps
+        // the element of each root view, to find which element a root view draws.
+        if (is_21_13_or_greater) {
+            // The lists pass the element with the width of the list, and some versions also without it.
+            // 21.17 - 21.26 have two methods that pass the element with the width.
+            (NodeTreeProcessorSetMeasuredElementFingerprint.matchAll().map { it.method }
+                    + listOfNotNull(NodeTreeProcessorSetElementFingerprint.methodOrNull)).forEach {
+                it.addInstruction(
+                    0,
+                    "invoke-static/range { p0 .. p1 }, " +
+                            "$EXTENSION_CLASS->setProcessorElement(Ljava/lang/Object;[B)V"
+                )
+            }
+
+            NodeTreeProcessorAttachFingerprint.method.addInstruction(
+                0,
+                "invoke-static/range { p0 .. p1 }, " +
+                        "$EXTENSION_CLASS->setProcessorRootView(Ljava/lang/Object;Landroid/view/View;)V"
+            )
         }
     }
 }
