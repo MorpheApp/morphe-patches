@@ -1329,6 +1329,11 @@ public final class LayoutComponentsFilter extends Filter {
         }
 
         if (matchedGroup == membersOnlyVideo) {
+            if (ElementHostsPatch.isRenderNextContext(contextInterface)) {
+                // RenderNext only has the root, whose buffer is the whole element. The element is then
+                // drawn with Litho, and its first container is hidden below.
+                return hasMembersOnlyBadge(buffer);
+            }
             // The text of the badge is localized, so the video is found by the icon of the badge.
             // Only newer app versions have the icon in the root of the video, but all have it
             // in the first container below the root, which holds the whole video.
