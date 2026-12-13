@@ -354,6 +354,8 @@ message ChannelBarHeaderViewModelHolder {
 }
 
 message ChannelBarHeaderViewModel {
+    // Avatar of the channel, with the live ring if the channel is live.
+    LockupImage avatar = 3;
     int32 style = 5;
 }
 

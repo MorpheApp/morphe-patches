@@ -34,7 +34,8 @@ val openChannelOfLiveAvatarPatch = patch(
             SwitchPreference("morphe_open_channel_of_live_avatar", summary = true)
         )
 
-        // The live ring of the feed videos is changed in its element, as the live ring of the channel header
+        // The live ring of the feed videos and of the channel bar of the watch page is changed in its element,
+        // as the live ring of the channel header
         // opens the live video too and is kept. A live ring that opens the live tab of the channel opens its home,
         // and one that opens the live video is marked.
         hookElement("$EXTENSION_CLASS->onElementLoaded")
