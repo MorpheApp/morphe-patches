@@ -13,15 +13,15 @@ package app.morphe.extension.youtube.sponsorblock;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
-import android.graphics.Color;
 
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.util.EnumMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
@@ -45,139 +45,161 @@ public class SponsorBlockSettings {
         }
     };
 
+    private interface ImportAction {
+        void run() throws Exception;
+    }
+
+    /**
+     * Runs a single import step. A failure is logged and added to the errors,
+     * so one invalid or missing value does not stop the rest of the import.
+     */
+    private static void importValue(List<String> errors, String name, ImportAction action) {
+        try {
+            action.run();
+        } catch (Exception ex) {
+            // Use info level, as the errors are shown to the user.
+            Logger.printInfo(() -> "Failed to import: " + name, ex);
+            errors.add(name + ": " + ex.getMessage());
+        }
+    }
+
+    /**
+     * Reads a whole number. getInt would silently narrow NaN to 0
+     * and huge values to Integer.MAX_VALUE.
+     */
+    private static int getInteger(JSONObject json, String key, int minimum) throws JSONException {
+        final double value = json.getDouble(key);
+        if (!Double.isFinite(value) || value != Math.floor(value)
+                || value < minimum || value > Integer.MAX_VALUE) {
+            throw new IllegalArgumentException("invalid " + key + ": " + value);
+        }
+        return (int) value;
+    }
+
     public static void importDesktopSettings(String json) {
         Utils.verifyOnMainThread();
+        final JSONObject settingsJson;
         try {
-            JSONObject settingsJson = new JSONObject(json);
-            JSONObject barTypesObject = settingsJson.getJSONObject("barTypes");
-            JSONArray categorySelectionsArray = settingsJson.getJSONArray("categorySelections");
+            settingsJson = new JSONObject(json);
+        } catch (Exception ex) {
+            Logger.printInfo(() -> "failed to import settings", ex); // Use info level, as we are showing our own message.
+            Utils.showSnackbarLong(str("morphe_sb_settings_import_failed", ex.getMessage()));
+            return;
+        }
 
-            // Read and validate everything before applying anything, so a malformed
-            // import cannot leave half of the settings overwritten.
-            SegmentCategory[] categories = SegmentCategory.categoriesWithoutUnsubmitted();
-            Map<SegmentCategory, String> colors = new EnumMap<>(SegmentCategory.class);
-            Map<SegmentCategory, Double> opacities = new EnumMap<>(SegmentCategory.class);
-            for (SegmentCategory category : categories) {
-                if (barTypesObject.has(category.keyValue)) {
+        List<String> errors = new ArrayList<>();
+
+        importValue(errors, "barTypes", () -> {
+            JSONObject barTypesObject = settingsJson.getJSONObject("barTypes");
+            for (SegmentCategory category : SegmentCategory.categoriesWithoutUnsubmitted()) {
+                if (!barTypesObject.has(category.keyValue)) continue;
+
+                importValue(errors, "barTypes." + category.keyValue, () -> {
                     JSONObject categoryObject = barTypesObject.getJSONObject(category.keyValue);
                     // Older Morphe SB exports lack an opacity value.
                     if (categoryObject.has("color") && categoryObject.has("opacity")) {
                         String color = categoryObject.getString("color");
-                        Color.parseColor(color); // Throws if the color cannot be parsed.
-                        double opacity = categoryObject.getDouble("opacity");
+                        final double opacity = categoryObject.getDouble("opacity");
                         if (!(opacity >= 0 && opacity <= 1)) {
                             throw new IllegalArgumentException("invalid opacity: " + opacity);
                         }
-                        colors.put(category, color);
-                        opacities.put(category, opacity);
+                        category.setColorWithOpacity(color); // Throws if the color cannot be parsed.
+                        category.setOpacity(opacity);
                     }
-                }
+                });
+            }
+        });
+
+        importValue(errors, "categorySelections", () -> {
+            JSONArray categorySelectionsArray = settingsJson.getJSONArray("categorySelections");
+
+            // Clear existing behavior, as browser plugin exports no behavior for ignored categories.
+            for (SegmentCategory category : SegmentCategory.categoriesWithoutUnsubmitted()) {
+                category.setBehaviour(CategoryBehaviour.IGNORE);
             }
 
             for (int i = 0, length = categorySelectionsArray.length(); i < length; i++) {
-                JSONObject categorySelectionObject = categorySelectionsArray.getJSONObject(i);
-                // Unknown categories are skipped when applying, so their option is not read either.
-                if (SegmentCategory.byCategoryKey(categorySelectionObject.getString("name")) != null) {
-                    // getInt would silently narrow NaN to 0 and huge values to Integer.MAX_VALUE.
-                    double option = categorySelectionObject.getDouble("option");
-                    if (!Double.isFinite(option) || option != Math.floor(option)
-                            || option < Integer.MIN_VALUE || option > Integer.MAX_VALUE) {
-                        throw new IllegalArgumentException("invalid option: " + option);
+                final int index = i;
+                importValue(errors, "categorySelections[" + index + "]", () -> {
+                    JSONObject categorySelectionObject = categorySelectionsArray.getJSONObject(index);
+
+                    String categoryKey = categorySelectionObject.getString("name");
+                    SegmentCategory category = SegmentCategory.byCategoryKey(categoryKey);
+                    if (category == null) {
+                        return; // Unsupported category, ignore.
                     }
-                }
+
+                    final int desktopValue = getInteger(categorySelectionObject, "option", Integer.MIN_VALUE);
+                    CategoryBehaviour behaviour = CategoryBehaviour.byDesktopKeyValue(desktopValue);
+                    if (behaviour == null) {
+                        throw new IllegalArgumentException(categoryKey + " unknown behavior key: " + desktopValue);
+                    }
+                    if (category == SegmentCategory.HIGHLIGHT && behaviour == CategoryBehaviour.SKIP_AUTOMATICALLY_ONCE) {
+                        errors.add("Skip-once behavior not allowed for " + categoryKey);
+                        behaviour = CategoryBehaviour.SKIP_AUTOMATICALLY; // Use the closest match.
+                    }
+                    category.setBehaviour(behaviour);
+                });
             }
+        });
+        SegmentCategory.updateEnabledCategories();
 
-            @Nullable String userID = settingsJson.has("userID") ? settingsJson.getString("userID") : null;
-            final boolean isVip = settingsJson.getBoolean("isVip");
-            final boolean dontShowNotice = settingsJson.getBoolean("dontShowNotice");
-            final boolean trackViewCount = settingsJson.getBoolean("trackViewCount");
-            final boolean showTimeWithSkips = settingsJson.getBoolean("showTimeWithSkips");
-            final String serverAddress = settingsJson.getString("serverAddress");
+        if (settingsJson.has("userID")) {
+            // User id does not exist if user never voted or created any segments.
+            importValue(errors, "userID", () -> {
+                String userID = settingsJson.getString("userID");
+                if (!SponsorBlockHelpers.isValidSBUserID(userID)) {
+                    throw new IllegalArgumentException("invalid userID");
+                }
+                Settings.SB_PRIVATE_USER_ID.save(userID);
+            });
+        }
 
+        importValue(errors, "isVip", () ->
+                Settings.SB_USER_IS_VIP.save(settingsJson.getBoolean("isVip")));
+        importValue(errors, "dontShowNotice", () ->
+                Settings.SB_TOAST_ON_SKIP.save(!settingsJson.getBoolean("dontShowNotice")));
+        importValue(errors, "trackViewCount", () ->
+                Settings.SB_TRACK_SKIP_COUNT.save(settingsJson.getBoolean("trackViewCount")));
+        importValue(errors, "showTimeWithSkips", () ->
+                Settings.SB_VIDEO_LENGTH_WITHOUT_SEGMENTS.save(settingsJson.getBoolean("showTimeWithSkips")));
+
+        importValue(errors, "serverAddress", () -> {
+            String serverAddress = settingsJson.getString("serverAddress");
+            if (!SponsorBlockHelpers.isValidSBServerAddress(serverAddress)) {
+                throw new IllegalArgumentException("invalid serverAddress: " + serverAddress);
+            }
+            Settings.SB_API_URL.save(serverAddress);
+        });
+
+        importValue(errors, "minDuration", () -> {
             final float minDuration = (float) settingsJson.getDouble("minDuration");
             if (minDuration < 0 || !Float.isFinite(minDuration)) {
                 throw new IllegalArgumentException("invalid minDuration: " + minDuration);
             }
+            Settings.SB_SEGMENT_MIN_DURATION.save(minDuration);
+        });
 
-            @Nullable Integer skipCount = null;
-            if (settingsJson.has("skipCount")) {
-                // getInt would silently narrow NaN to 0 and huge values to Integer.MAX_VALUE.
-                double skipCountValue = settingsJson.getDouble("skipCount");
-                if (!Double.isFinite(skipCountValue) || skipCountValue != Math.floor(skipCountValue)
-                        || skipCountValue < 0 || skipCountValue > Integer.MAX_VALUE) {
-                    throw new IllegalArgumentException("invalid skipCount: " + skipCountValue);
-                }
-                skipCount = (int) skipCountValue;
-            }
+        if (settingsJson.has("skipCount")) {
+            importValue(errors, "skipCount", () ->
+                    Settings.SB_LOCAL_TIME_SAVED_NUMBER_SEGMENTS.save(getInteger(settingsJson, "skipCount", 0)));
+        }
 
-            @Nullable Double minutesSaved = null;
-            if (settingsJson.has("minutesSaved")) {
-                minutesSaved = settingsJson.getDouble("minutesSaved");
+        if (settingsJson.has("minutesSaved")) {
+            importValue(errors, "minutesSaved", () -> {
+                final double minutesSaved = settingsJson.getDouble("minutesSaved");
                 if (minutesSaved < 0 || !Double.isFinite(minutesSaved)
                         || minutesSaved > Long.MAX_VALUE / 60000.0) {
                     throw new IllegalArgumentException("invalid minutesSaved: " + minutesSaved);
                 }
-            }
-
-            for (SegmentCategory category : categories) {
-                // Clear existing behavior, as browser plugin exports no behavior for ignored categories.
-                category.setBehaviour(CategoryBehaviour.IGNORE);
-                String color = colors.get(category);
-                if (color != null) {
-                    category.setColorWithOpacity(color);
-                    category.setOpacity(opacities.get(category));
-                }
-            }
-
-            for (int i = 0, length = categorySelectionsArray.length(); i < length; i++) {
-                JSONObject categorySelectionObject = categorySelectionsArray.getJSONObject(i);
-
-                String categoryKey = categorySelectionObject.getString("name");
-                SegmentCategory category = SegmentCategory.byCategoryKey(categoryKey);
-                if (category == null) {
-                    continue; // Unsupported category, ignore.
-                }
-
-                final int desktopValue = categorySelectionObject.getInt("option");
-                CategoryBehaviour behaviour = CategoryBehaviour.byDesktopKeyValue(desktopValue);
-                if (behaviour == null) {
-                    Utils.showSnackbarLong(categoryKey + " unknown behavior key: " + desktopValue);
-                } else if (category == SegmentCategory.HIGHLIGHT && behaviour == CategoryBehaviour.SKIP_AUTOMATICALLY_ONCE) {
-                    Utils.showSnackbarLong("Skip-once behavior not allowed for " + category.keyValue);
-                    category.setBehaviour(CategoryBehaviour.SKIP_AUTOMATICALLY); // Use the closest match.
-                } else {
-                    category.setBehaviour(behaviour);
-                }
-            }
-            SegmentCategory.updateEnabledCategories();
-
-            // User id does not exist if user never voted or created any segments.
-            if (userID != null && SponsorBlockHelpers.isValidSBUserID(userID)) {
-                Settings.SB_PRIVATE_USER_ID.save(userID);
-            }
-            Settings.SB_USER_IS_VIP.save(isVip);
-            Settings.SB_TOAST_ON_SKIP.save(!dontShowNotice);
-            Settings.SB_TRACK_SKIP_COUNT.save(trackViewCount);
-            Settings.SB_VIDEO_LENGTH_WITHOUT_SEGMENTS.save(showTimeWithSkips);
-
-            if (SponsorBlockHelpers.isValidSBServerAddress(serverAddress)) {
-                Settings.SB_API_URL.save(serverAddress);
-            }
-
-            Settings.SB_SEGMENT_MIN_DURATION.save(minDuration);
-
-            if (skipCount != null) {
-                Settings.SB_LOCAL_TIME_SAVED_NUMBER_SEGMENTS.save(skipCount);
-            }
-
-            if (minutesSaved != null) {
                 Settings.SB_LOCAL_TIME_SAVED_MILLISECONDS.save((long) (minutesSaved * 60 * 1000));
-            }
+            });
+        }
 
+        if (errors.isEmpty()) {
             Utils.showSnackbarLong(str("morphe_sb_settings_import_successful"));
-        } catch (Exception ex) {
-            Logger.printInfo(() -> "failed to import settings", ex); // Use info level, as we are showing our own message.
-            Utils.showSnackbarLong(str("morphe_sb_settings_import_failed", ex.getMessage()));
+        } else {
+            Utils.showSnackbarLong(str("morphe_sb_settings_import_partial", String.join("\n", errors)));
         }
     }
 
