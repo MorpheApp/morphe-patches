@@ -240,6 +240,10 @@ public class FeedCardLayoutPatch {
     private static final int LOCKUP_CONTENT_TYPE_PLAYLIST = 2;
     private static final int LOCKUP_CONTENT_TYPE_SHORT = 3;
     /**
+     * Playlist whose videos are the lessons of a course.
+     */
+    private static final int LOCKUP_CONTENT_TYPE_COURSE = 21;
+    /**
      * Browse id of the playlist pages, followed by the playlist id.
      */
     private static final String PLAYLIST_BROWSE_ID_PREFIX = "VL";
@@ -1501,13 +1505,15 @@ public class FeedCardLayoutPatch {
                 LockupModel card = model.getLockupModel();
                 toClassic: {
                     LockupViewModel lockupViewModel = card.getViewModel().getLockupViewModel();
-                    final boolean isPlaylist = lockupViewModel.getContentType() == LOCKUP_CONTENT_TYPE_PLAYLIST;
+                    final int contentType = lockupViewModel.getContentType();
+                    final boolean isPlaylist = contentType == LOCKUP_CONTENT_TYPE_PLAYLIST
+                            || contentType == LOCKUP_CONTENT_TYPE_COURSE;
                     ContentImage contentImage = lockupViewModel.getContentImage();
                     // The playlists and the mixes show a stack of thumbnails.
                     ThumbnailViewModel thumbnailViewModel = contentImage.hasCollectionThumbnailViewModel()
                             ? contentImage.getCollectionThumbnailViewModel().getPrimaryThumbnail().getThumbnailViewModel()
                             : contentImage.getThumbnailViewModel();
-                    if ((!isPlaylist && lockupViewModel.getContentType() != LOCKUP_CONTENT_TYPE_VIDEO)
+                    if ((!isPlaylist && contentType != LOCKUP_CONTENT_TYPE_VIDEO)
                             || thumbnailViewModel.getImage().isEmpty()) {
                         break toClassic;
                     }
@@ -1665,7 +1671,7 @@ public class FeedCardLayoutPatch {
                 }
 
                 // The other cards, such as the posts, have no classic layout, and the videos keep the card layout
-                // while the classic template is not cached, such as after the app data is cleared. The experiments
+                // while the version of the classic template is not known. The experiments
                 // of the card layout are sent only to the accounts of the A/B test, so without them the card style
                 // is not drawn. The videos also lose the buttons, which the classic layout does not have.
                 ElementsExperiments experiments = card.getContext().getElementsExperiments();
