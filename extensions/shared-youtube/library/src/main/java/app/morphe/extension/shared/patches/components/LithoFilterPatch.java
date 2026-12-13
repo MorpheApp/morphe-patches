@@ -24,6 +24,7 @@ import java.util.List;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.StringTrieSearch;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 
 @SuppressWarnings("unused")
@@ -84,9 +85,14 @@ public final class LithoFilterPatch {
          */
         public byte[] buffer() {
             if (buffer == null) {
-                byte[] bytes = element instanceof ElementBytesInterface elementBytes
-                        ? elementBytes.patch_getElementBytes()
-                        : null;
+                byte[] bytes;
+                if (element instanceof byte[] elementBytes) {
+                    bytes = elementBytes;
+                } else if (element instanceof ElementBytesInterface elementBytes) {
+                    bytes = elementBytes.patch_getElementBytes();
+                } else {
+                    bytes = null;
+                }
                 // Use an empty buffer if there is none, so the litho id/path filters that do not use a buffer still work.
                 buffer = bytes == null ? EMPTY_BYTE_ARRAY : bytes;
             }
@@ -337,6 +343,41 @@ public final class LithoFilterPatch {
         }
 
         return false;
+    }
+
+    /**
+     * Injection point.
+     * Called when the app checks if RenderNext draws an element of a list, such as the feed, instead of Litho.
+     * <p>
+     * The Litho filters don't see the elements that RenderNext draws, because RenderNext keeps the components
+     * of an element in its native code. An element that a filter hides as a whole, such as an ad, is drawn
+     * with Litho instead, and the filter then hides it as any other element.
+     *
+     * @param element The bytes of the element, which the check reads.
+     * @return The element, or empty bytes to draw the element with Litho.
+     */
+    public static byte[] getRenderNextElement(byte[] element) {
+        try {
+            ContextInterface context = ElementHostsPatch.getElementContext(element);
+            if (context == null) {
+                return element;
+            }
+
+            // RenderNext only has the identifier of the element, which is also the path of its root component.
+            String identifier = context.patch_getIdentifier();
+            StringBuilder pathBuilder = context.patch_getPathBuilder();
+            LithoFilterParameters parameter = new LithoFilterParameters(
+                    context, identifier, pathBuilder, null, null, element);
+            if (identifierSearchTree.matches(identifier, parameter)
+                    || pathSearchTree.matches(pathBuilder, parameter)) {
+                Logger.printDebug(() -> "Drawing filtered element with Litho: " + identifier);
+                return EMPTY_BYTE_ARRAY;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "getRenderNextElement failure", ex);
+        }
+
+        return element;
     }
 
     /**

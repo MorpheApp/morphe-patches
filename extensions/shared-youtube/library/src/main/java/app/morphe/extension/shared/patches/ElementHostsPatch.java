@@ -247,9 +247,10 @@ public final class ElementHostsPatch {
     }
 
     /**
-     * The context of a text that RenderNext lays out. RenderNext keeps the components of an element
-     * in its native code, so the identifier and the path are the identifier of the whole element,
-     * such as comment_thread.eml-js-fe, and not of the component that shows the text as with Litho.
+     * The context of a RenderNext element, such as of a text that RenderNext lays out. RenderNext keeps
+     * the components of an element in its native code, so the identifier and the path are the identifier
+     * of the whole element, such as comment_thread.eml-js-fe, and not of the component that shows the text
+     * as with Litho.
      */
     private record RenderNextContext(String identifier) implements ContextInterface {
         @Override
@@ -290,9 +291,15 @@ public final class ElementHostsPatch {
     public static ContextInterface getRunningProcessorContext() {
         Object processor = runningProcessor.get();
         byte[] element = processor == null ? null : processorElements.get(processor);
-        if (element == null) {
-            return null;
-        }
+        return element == null ? null : getElementContext(element);
+    }
+
+    /**
+     * @return The context of a RenderNext element, with the identifier of the whole element as the identifier
+     *         and the path, see {@link RenderNextContext}. Null if the element has no identifier.
+     */
+    @Nullable
+    public static ContextInterface getElementContext(byte[] element) {
         RenderNextContext context = elementContexts.get(element);
         if (context == null) {
             String identifier = findElementIdentifier(element);
