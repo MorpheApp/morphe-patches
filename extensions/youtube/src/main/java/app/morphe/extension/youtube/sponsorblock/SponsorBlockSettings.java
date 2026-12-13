@@ -19,6 +19,9 @@ import androidx.annotation.Nullable;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.util.EnumMap;
+import java.util.Map;
+
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.Setting;
@@ -48,16 +51,63 @@ public class SponsorBlockSettings {
             JSONObject barTypesObject = settingsJson.getJSONObject("barTypes");
             JSONArray categorySelectionsArray = settingsJson.getJSONArray("categorySelections");
 
-            for (SegmentCategory category : SegmentCategory.categoriesWithoutUnsubmitted()) {
-                // Clear existing behavior, as browser plugin exports no behavior for ignored categories.
-                category.setBehaviour(CategoryBehaviour.IGNORE);
+            // Read and validate everything before applying anything, so a malformed
+            // import cannot leave half of the settings overwritten.
+            SegmentCategory[] categories = SegmentCategory.categoriesWithoutUnsubmitted();
+            Map<SegmentCategory, String> colors = new EnumMap<>(SegmentCategory.class);
+            Map<SegmentCategory, Double> opacities = new EnumMap<>(SegmentCategory.class);
+            for (SegmentCategory category : categories) {
                 if (barTypesObject.has(category.keyValue)) {
                     JSONObject categoryObject = barTypesObject.getJSONObject(category.keyValue);
                     // Older Morphe SB exports lack an opacity value.
                     if (categoryObject.has("color") && categoryObject.has("opacity")) {
-                        category.setColorWithOpacity(categoryObject.getString("color"));
-                        category.setOpacity(categoryObject.getDouble("opacity"));
+                        colors.put(category, categoryObject.getString("color"));
+                        opacities.put(category, categoryObject.getDouble("opacity"));
                     }
+                }
+            }
+
+            for (int i = 0, length = categorySelectionsArray.length(); i < length; i++) {
+                JSONObject categorySelectionObject = categorySelectionsArray.getJSONObject(i);
+                categorySelectionObject.getString("name");
+                categorySelectionObject.getInt("option");
+            }
+
+            @Nullable String userID = settingsJson.has("userID") ? settingsJson.getString("userID") : null;
+            final boolean isVip = settingsJson.getBoolean("isVip");
+            final boolean dontShowNotice = settingsJson.getBoolean("dontShowNotice");
+            final boolean trackViewCount = settingsJson.getBoolean("trackViewCount");
+            final boolean showTimeWithSkips = settingsJson.getBoolean("showTimeWithSkips");
+            final String serverAddress = settingsJson.getString("serverAddress");
+
+            final float minDuration = (float) settingsJson.getDouble("minDuration");
+            if (minDuration < 0) {
+                throw new IllegalArgumentException("invalid minDuration: " + minDuration);
+            }
+
+            @Nullable Integer skipCount = null;
+            if (settingsJson.has("skipCount")) {
+                skipCount = settingsJson.getInt("skipCount");
+                if (skipCount < 0) {
+                    throw new IllegalArgumentException("invalid skipCount: " + skipCount);
+                }
+            }
+
+            @Nullable Double minutesSaved = null;
+            if (settingsJson.has("minutesSaved")) {
+                minutesSaved = settingsJson.getDouble("minutesSaved");
+                if (minutesSaved < 0) {
+                    throw new IllegalArgumentException("invalid minutesSaved: " + minutesSaved);
+                }
+            }
+
+            for (SegmentCategory category : categories) {
+                // Clear existing behavior, as browser plugin exports no behavior for ignored categories.
+                category.setBehaviour(CategoryBehaviour.IGNORE);
+                String color = colors.get(category);
+                if (color != null) {
+                    category.setColorWithOpacity(color);
+                    category.setOpacity(opacities.get(category));
                 }
             }
 
@@ -83,42 +133,26 @@ public class SponsorBlockSettings {
             }
             SegmentCategory.updateEnabledCategories();
 
-            if (settingsJson.has("userID")) {
-                // User id does not exist if user never voted or created any segments.
-                String userID = settingsJson.getString("userID");
-                if (SponsorBlockHelpers.isValidSBUserID(userID)) {
-                    Settings.SB_PRIVATE_USER_ID.save(userID);
-                }
+            // User id does not exist if user never voted or created any segments.
+            if (userID != null && SponsorBlockHelpers.isValidSBUserID(userID)) {
+                Settings.SB_PRIVATE_USER_ID.save(userID);
             }
-            Settings.SB_USER_IS_VIP.save(settingsJson.getBoolean("isVip"));
-            Settings.SB_TOAST_ON_SKIP.save(!settingsJson.getBoolean("dontShowNotice"));
-            Settings.SB_TRACK_SKIP_COUNT.save(settingsJson.getBoolean("trackViewCount"));
-            Settings.SB_VIDEO_LENGTH_WITHOUT_SEGMENTS.save(settingsJson.getBoolean("showTimeWithSkips"));
+            Settings.SB_USER_IS_VIP.save(isVip);
+            Settings.SB_TOAST_ON_SKIP.save(!dontShowNotice);
+            Settings.SB_TRACK_SKIP_COUNT.save(trackViewCount);
+            Settings.SB_VIDEO_LENGTH_WITHOUT_SEGMENTS.save(showTimeWithSkips);
 
-            String serverAddress = settingsJson.getString("serverAddress");
             if (SponsorBlockHelpers.isValidSBServerAddress(serverAddress)) {
                 Settings.SB_API_URL.save(serverAddress);
             }
 
-            final float minDuration = (float) settingsJson.getDouble("minDuration");
-            if (minDuration < 0) {
-                throw new IllegalArgumentException("invalid minDuration: " + minDuration);
-            }
             Settings.SB_SEGMENT_MIN_DURATION.save(minDuration);
 
-            if (settingsJson.has("skipCount")) {
-                int skipCount = settingsJson.getInt("skipCount");
-                if (skipCount < 0) {
-                    throw new IllegalArgumentException("invalid skipCount: " + skipCount);
-                }
+            if (skipCount != null) {
                 Settings.SB_LOCAL_TIME_SAVED_NUMBER_SEGMENTS.save(skipCount);
             }
 
-            if (settingsJson.has("minutesSaved")) {
-                final double minutesSaved = settingsJson.getDouble("minutesSaved");
-                if (minutesSaved < 0) {
-                    throw new IllegalArgumentException("invalid minutesSaved: " + minutesSaved);
-                }
+            if (minutesSaved != null) {
                 Settings.SB_LOCAL_TIME_SAVED_MILLISECONDS.save((long) (minutesSaved * 60 * 1000));
             }
 
