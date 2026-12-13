@@ -35,7 +35,7 @@ import app.morphe.patches.youtube.layout.sponsorblock.ControlsOverlayFingerprint
 import app.morphe.patches.youtube.layout.theme.MainActivityOnCreateFingerprint
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextBackgroundColor
-import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextImageHidden
+import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextImageDraw
 import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
 import app.morphe.patches.youtube.misc.navigation.EXTENSION_BROWSE_PAGE_INTERFACE
 import app.morphe.patches.youtube.misc.navigation.EXTENSION_SEARCH_RESULTS_PAGE_INTERFACE
@@ -170,7 +170,7 @@ val ambientModePatch = patch(
         //
         lithoDrawableColorHook("$EXTENSION_ENHANCED_AMBIENT_MODE_CLASS->getLithoColor(Landroid/graphics/drawable/Drawable;I)I")
         hookRenderNextBackgroundColor("$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->getRenderNextColor(Ljava/lang/Object;I)I")
-        hookRenderNextImageHidden("$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->isRenderNextImageHidden(Ljava/lang/Object;)Z")
+        hookRenderNextImageDraw("$EXTENSION_PAGE_AMBIENT_COLORS_CLASS->isRenderNextImageHidden(Ljava/lang/Object;Landroid/graphics/Canvas;)Z")
         videoTimeHook(EXTENSION_ENHANCED_AMBIENT_MODE_CLASS, "setVideoTime")
 
         // Battery saving captures the video less often, and a scene cut as it goes to the screen.

@@ -400,14 +400,15 @@ internal fun hookRenderNextBackgroundColor(methodDescriptor: String) {
 /**
  * Hooks the images that RenderNext draws. The patch must depend on [renderNextHookPatch].
  *
- * @param methodDescriptor A method that takes the image paint unit, and returns if the image is not drawn.
+ * @param methodDescriptor A method that takes the image paint unit and the [android.graphics.Canvas],
+ *                         and returns if RenderNext must not draw the image.
  */
-internal fun hookRenderNextImageHidden(methodDescriptor: String) {
+internal fun hookRenderNextImageDraw(methodDescriptor: String) {
     ImagePaintUnitDrawFingerprint.matchAll().forEach {
         it.method.addInstructions(
             0,
             """
-                invoke-static/range { p0 .. p0 }, $methodDescriptor
+                invoke-static/range { p0 .. p1 }, $methodDescriptor
                 move-result v0
                 if-eqz v0, :draw_image
                 return-void

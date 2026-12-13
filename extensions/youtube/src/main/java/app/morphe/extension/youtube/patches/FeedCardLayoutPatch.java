@@ -574,6 +574,12 @@ public class FeedCardLayoutPatch {
      */
     private static final Map<View, Boolean> movedShelfHeaderViews = new WeakHashMap<>();
     /**
+     * Images of the shelf headers that RenderNext draws on the view of the header, such as the menu button,
+     * and how far they are moved inside the spacing of the cards.
+     */
+    private static final Map<Object, Integer> movedShelfHeaderImages = new WeakHashMap<>();
+
+    /**
      * The views of the elements are recycled, so the moved views of the shelf headers are moved back
      * when they are removed from the header.
      */
@@ -2412,6 +2418,9 @@ public class FeedCardLayoutPatch {
      */
     private static void fitShelfHeaderViews(View header, View view, int left, int margin, List<View> moved,
                                             int depth) {
+        if (depth <= 4 && isRenderNextView(view)) {
+            fitRenderNextShelfHeaderImages(header, view, left, margin);
+        }
         if (depth > 4 || !(view instanceof ViewGroup group) || view instanceof RecyclerView) {
             return;
         }
@@ -2441,6 +2450,49 @@ public class FeedCardLayoutPatch {
                 child.addOnAttachStateChangeListener(SHELF_HEADER_VIEW_DETACH_LISTENER);
             }
         }
+    }
+
+    /**
+     * Moves the images at the end of the header by the spacing of the cards. The touch area of the button
+     * of the image is bigger than the image, so the moved image is still inside it.
+     */
+    private static void fitRenderNextShelfHeaderImages(View header, View view, int left, int margin) {
+        for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
+            Rect bounds = image.bounds();
+            final boolean move = 2 * bounds.width() < header.getWidth()
+                    && left + bounds.right > header.getWidth() - margin;
+            Integer translation = move ? -margin : null;
+            Integer previous = move
+                    ? movedShelfHeaderImages.put(image.unit(), translation)
+                    : movedShelfHeaderImages.remove(image.unit());
+            if (!Objects.equals(translation, previous)) {
+                ElementHostsPatch.invalidateWithLayers(view);
+            }
+        }
+    }
+
+    /**
+     * Injection point.
+     *
+     * @return If the image was drawn here, moved inside the spacing of the cards.
+     */
+    public static boolean drawMovedImage(Object unit, Canvas canvas) {
+        Integer translation = movedShelfHeaderImages.isEmpty() ? null : movedShelfHeaderImages.remove(unit);
+        if (translation == null) {
+            return false;
+        }
+        final int saveCount = canvas.save();
+        try {
+            canvas.translate(translation, 0);
+            // The image is not in the map while it's drawn, so this draws it as RenderNext does.
+            ElementHostsPatch.drawUnit(unit, canvas);
+        } catch (Exception ex) {
+            Logger.printException(() -> "drawMovedImage failure", ex);
+        } finally {
+            canvas.restoreToCount(saveCount);
+            movedShelfHeaderImages.put(unit, translation);
+        }
+        return true;
     }
 
     private static boolean isVideoShelfRow(View item) {

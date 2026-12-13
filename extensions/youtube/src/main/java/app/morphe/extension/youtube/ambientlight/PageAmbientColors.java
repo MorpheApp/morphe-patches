@@ -816,7 +816,7 @@ public final class PageAmbientColors {
     /**
      * Injection point.
      */
-    public static boolean isRenderNextImageHidden(Object unit) {
+    public static boolean isRenderNextImageHidden(Object unit, Canvas canvas) {
         return !renderNextHiddenImages.isEmpty() && renderNextHiddenImages.containsKey(unit);
     }
 
