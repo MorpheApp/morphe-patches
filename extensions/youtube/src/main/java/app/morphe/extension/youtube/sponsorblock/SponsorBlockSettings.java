@@ -80,7 +80,8 @@ public class SponsorBlockSettings {
                 if (SegmentCategory.byCategoryKey(categorySelectionObject.getString("name")) != null) {
                     // getInt would silently narrow NaN to 0 and huge values to Integer.MAX_VALUE.
                     double option = categorySelectionObject.getDouble("option");
-                    if (!Double.isFinite(option) || option < Integer.MIN_VALUE || option > Integer.MAX_VALUE) {
+                    if (!Double.isFinite(option) || option != Math.floor(option)
+                            || option < Integer.MIN_VALUE || option > Integer.MAX_VALUE) {
                         throw new IllegalArgumentException("invalid option: " + option);
                     }
                 }
@@ -102,8 +103,8 @@ public class SponsorBlockSettings {
             if (settingsJson.has("skipCount")) {
                 // getInt would silently narrow NaN to 0 and huge values to Integer.MAX_VALUE.
                 double skipCountValue = settingsJson.getDouble("skipCount");
-                if (!Double.isFinite(skipCountValue) || skipCountValue < 0
-                        || skipCountValue > Integer.MAX_VALUE) {
+                if (!Double.isFinite(skipCountValue) || skipCountValue != Math.floor(skipCountValue)
+                        || skipCountValue < 0 || skipCountValue > Integer.MAX_VALUE) {
                     throw new IllegalArgumentException("invalid skipCount: " + skipCountValue);
                 }
                 skipCount = (int) skipCountValue;
@@ -112,7 +113,8 @@ public class SponsorBlockSettings {
             @Nullable Double minutesSaved = null;
             if (settingsJson.has("minutesSaved")) {
                 minutesSaved = settingsJson.getDouble("minutesSaved");
-                if (minutesSaved < 0 || !Double.isFinite(minutesSaved)) {
+                if (minutesSaved < 0 || !Double.isFinite(minutesSaved)
+                        || minutesSaved > Long.MAX_VALUE / 60000.0) {
                     throw new IllegalArgumentException("invalid minutesSaved: " + minutesSaved);
                 }
             }
