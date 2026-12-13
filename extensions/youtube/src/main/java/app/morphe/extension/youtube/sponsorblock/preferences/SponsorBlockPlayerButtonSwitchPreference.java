@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/1842
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  */
@@ -15,24 +15,25 @@ import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.settings.preference.GuidelinesSwitchPreference;
 
 /**
- * Shows the SponsorBlock submission guidelines popup the first time creating new segments is turned on.
+ * Shows the SponsorBlock submission guidelines popup the first time the SponsorBlock button,
+ * which can create new segments, is turned on.
  */
 @SuppressWarnings("unused")
-public class SponsorBlockCreateSegmentSwitchPreference extends GuidelinesSwitchPreference {
+public class SponsorBlockPlayerButtonSwitchPreference extends GuidelinesSwitchPreference {
 
-    public SponsorBlockCreateSegmentSwitchPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
+    public SponsorBlockPlayerButtonSwitchPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
         super(context, attrs, defStyleAttr, defStyleRes);
     }
 
-    public SponsorBlockCreateSegmentSwitchPreference(Context context, AttributeSet attrs, int defStyleAttr) {
+    public SponsorBlockPlayerButtonSwitchPreference(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
     }
 
-    public SponsorBlockCreateSegmentSwitchPreference(Context context, AttributeSet attrs) {
+    public SponsorBlockPlayerButtonSwitchPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
     }
 
-    public SponsorBlockCreateSegmentSwitchPreference(Context context) {
+    public SponsorBlockPlayerButtonSwitchPreference(Context context) {
         super(context);
     }
 

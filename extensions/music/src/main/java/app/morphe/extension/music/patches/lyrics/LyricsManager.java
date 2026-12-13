@@ -167,6 +167,7 @@ public final class LyricsManager {
 
     private volatile State state = State.IDLE;
     private final PlaybackClock clock = new PlaybackClock();
+    private int explicitSeekGeneration;
     private int temporaryOffsetMs = 0;
     private volatile boolean phase2Done;
     /**
@@ -758,6 +759,35 @@ public final class LyricsManager {
     void applyPlaybackState(int state, long newPosition, float speed, long videoTime, long now) {
         clock.applyPlaybackState(state, newPosition, speed, videoTime, now, trackDurationMs());
         notifyPlaybackStateChanged();
+    }
+
+    public void notifyExplicitSeek(long videoTimeMs) {
+        Utils.verifyOnMainThread();
+        notifyExplicitSeekAt(videoTimeMs, SystemClock.uptimeMillis());
+    }
+
+    void notifyExplicitSeekAt(long videoTimeMs, long now) {
+        clock.onSeek(videoTimeMs, now, trackDurationMs());
+        explicitSeekGeneration++;
+        notifyExplicitSeekListeners(getPositionMs());
+    }
+
+    public int getExplicitSeekGeneration() {
+        return explicitSeekGeneration;
+    }
+
+    public boolean isExplicitSeekSettling() {
+        return clock.isExplicitSeekSettling();
+    }
+
+    private void notifyExplicitSeekListeners(long lyricPositionMs) {
+        for (Listener listener : new ArrayList<>(listeners)) {
+            try {
+                listener.onExplicitSeek(lyricPositionMs);
+            } catch (Exception ex) {
+                Logger.printException(() -> "Explicit seek listener failure", ex);
+            }
+        }
     }
 
     private void notifyPlaybackStateChanged() {
@@ -2787,6 +2817,9 @@ public final class LyricsManager {
 
         /** Called when playback state or seek timeline updates. */
         default void onPlaybackStateChanged(boolean playing) {
+        }
+
+        default void onExplicitSeek(long lyricPositionMs) {
         }
 
         /** Called when a track change is pending before metadata lookup starts or cancels. */

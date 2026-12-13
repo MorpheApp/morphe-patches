@@ -667,10 +667,8 @@ public final class GhostHistoryDialog {
 
                 List<GhostHistoryStore.Entry> filtered = new ArrayList<>(allEntries);
 
-                TextView emptyView = CustomDialog.createSecondaryText(
-                        context, str("morphe_ghost_play_history_no_match"), 14);
-                emptyView.setGravity(Gravity.CENTER);
-                emptyView.setPadding(Dim.dp12, Dim.dp20, Dim.dp12, Dim.dp20);
+                TextView emptyView = CustomDialog.createEmptyText(
+                        context, str("morphe_ghost_play_history_no_match"));
                 emptyView.setVisibility(View.GONE);
 
                 HistoryAdapter adapter = new HistoryAdapter(context, filtered,

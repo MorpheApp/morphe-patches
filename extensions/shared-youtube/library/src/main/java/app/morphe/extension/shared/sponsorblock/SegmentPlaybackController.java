@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6374
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  */
@@ -311,17 +311,9 @@ public class SegmentPlaybackController {
         }
     }
 
-    public static boolean videoHasSegments() {
-        return segments != null && segments.length > 0;
-    }
-
     @Nullable
     public static SponsorChapter[] getChapters() {
         return chapters;
-    }
-
-    public static boolean videoHasChapters() {
-        return chapters != null;
     }
 
     private static void setVideoChapters(List<SponsorChapter> videoChapters) {
@@ -928,9 +920,11 @@ public class SegmentPlaybackController {
 
     /**
      * Checks if the segment should be auto-skipped _and_ if undo autoskip is not active.
+     * The preview of a new segment is skipped regardless of undo, since its Skip button is not shown.
      */
     private static boolean shouldAutoSkipAndUndoSkipNotActive(SponsorSegment segment, long currentVideoTime) {
-        return segment.shouldAutoSkip() && (undoAutoSkipRange == null
+        return segment.shouldAutoSkip() && (segment.category == SegmentCategory.UNSUBMITTED
+                || undoAutoSkipRange == null
                 || !undoAutoSkipRange.contains(currentVideoTime));
     }
 
@@ -1212,25 +1206,32 @@ public class SegmentPlaybackController {
             final long videoLength = video().getVideoLength();
             if (videoLength <= 0) return;
 
-            final int thicknessDiv2 = seekbarThickness / 2; // Rounds down.
-            final float top = posY - (seekbarThickness - thicknessDiv2);
-            final float bottom = posY + thicknessDiv2;
-            final float videoMillisecondsToPixels = (1f / videoLength) * (seekbarAbsoluteRight - seekbarAbsoluteLeft);
-            final float leftPadding = seekbarAbsoluteLeft;
-
             for (SponsorSegment segment : segments) {
-                final float left = leftPadding + segment.start * videoMillisecondsToPixels;
-                final float right;
-                if (segment.category == SegmentCategory.HIGHLIGHT) {
-                    right = left + HIGHLIGHT_SEGMENT_DRAW_BAR_WIDTH;
-                } else {
-                    right = leftPadding + segment.end * videoMillisecondsToPixels;
-                }
-                canvas.drawRect(left, top, right, bottom, segment.category.paint);
+                final boolean isHighlight = segment.category == SegmentCategory.HIGHLIGHT;
+                drawTimeBar(canvas, posY, videoLength, segment.start, isHighlight ? segment.start : segment.end,
+                        segment.category.paint);
             }
         } catch (Exception ex) {
             Logger.printException(() -> "drawSponsorTimeBars failure", ex);
         }
+    }
+
+    /**
+     * Draws a part of the video in the seekbar.
+     *
+     * @param end The same as the start for a single point in time.
+     */
+    public static void drawTimeBar(Canvas canvas, float posY, long videoLength, long start, long end, Paint paint) {
+        final int thicknessDiv2 = seekbarThickness / 2; // Rounds down.
+        final float top = posY - (seekbarThickness - thicknessDiv2);
+        final float bottom = posY + thicknessDiv2;
+        final float videoMillisecondsToPixels = (1f / videoLength) * (seekbarAbsoluteRight - seekbarAbsoluteLeft);
+
+        final float left = seekbarAbsoluteLeft + start * videoMillisecondsToPixels;
+        final float right = start == end
+                ? left + HIGHLIGHT_SEGMENT_DRAW_BAR_WIDTH
+                : seekbarAbsoluteLeft + end * videoMillisecondsToPixels;
+        canvas.drawRect(left, top, right, bottom, paint);
     }
 
     /**

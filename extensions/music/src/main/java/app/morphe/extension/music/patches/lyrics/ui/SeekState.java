@@ -19,6 +19,8 @@ final class SeekState {
     private static final long SEEK_REACHED_BEFORE_MS = 200L;
     private static final long SEEK_REACHED_AFTER_MS = 2500L;
     private static final long PAUSED_PIN_TOLERANCE_MS = 400L;
+    /** Keeps small pre-tap overlap lines suppressed after settle so they do not flash back on. */
+    private static final long POST_TAP_OVERLAP_SUPPRESS_MS = 350L;
 
     private boolean seekPending;
     private long lastLivePosMs;
@@ -27,6 +29,16 @@ final class SeekState {
     private int pendingSeekMainIndex = -1;
     private int pinnedTappedMainIndex = -1;
     private long pinnedTappedPosMs = -1L;
+    private int postTapSuppressAfterIndex = -1;
+    private long postTapSuppressFromPosMs = -1L;
+    private long postTapSuppressUntilPosMs = -1L;
+    private int tappedSeekGeneration;
+
+    private void clearPostTapSuppression() {
+        postTapSuppressAfterIndex = -1;
+        postTapSuppressFromPosMs = -1L;
+        postTapSuppressUntilPosMs = -1L;
+    }
 
     void reset() {
         lastLivePosMs = 0L;
@@ -36,6 +48,7 @@ final class SeekState {
         pendingSeekMainIndex = -1;
         pinnedTappedMainIndex = -1;
         pinnedTappedPosMs = -1L;
+        clearPostTapSuppression();
     }
 
     void markSeekPending() {
@@ -67,7 +80,31 @@ final class SeekState {
         pendingSeekMainIndex = mainIndex;
         pinnedTappedMainIndex = mainIndex;
         pinnedTappedPosMs = pendingSeekPosMs;
+        postTapSuppressAfterIndex = mainIndex;
+        postTapSuppressFromPosMs = pendingSeekPosMs;
+        postTapSuppressUntilPosMs = mainIndex >= 0 ? (pendingSeekPosMs + POST_TAP_OVERLAP_SUPPRESS_MS) : -1L;
         lastLivePosMs = pendingSeekPosMs;
+        tappedSeekGeneration++;
+    }
+
+    int tappedSeekGeneration() {
+        return tappedSeekGeneration;
+    }
+
+    /** {@return the tapped lead index while playback stays in its post-tap overlap tail} */
+    int postTapSuppressAfterIndex(long resolvedPosMs) {
+        if (postTapSuppressAfterIndex < 0) {
+            return -1;
+        }
+        if (hasPendingSeek()) {
+            return postTapSuppressAfterIndex;
+        }
+        if (resolvedPosMs >= postTapSuppressFromPosMs - PAUSED_PIN_TOLERANCE_MS
+                && resolvedPosMs < postTapSuppressUntilPosMs) {
+            return postTapSuppressAfterIndex;
+        }
+        clearPostTapSuppression();
+        return -1;
     }
 
     /**
@@ -82,7 +119,8 @@ final class SeekState {
         if (hasPendingSeek()) {
             return pinnedTappedMainIndex;
         }
-        if (!isPlaying && Math.abs(resolvedPosMs - pinnedTappedPosMs) <= PAUSED_PIN_TOLERANCE_MS) {
+        if (Math.abs(resolvedPosMs - pinnedTappedPosMs) <= PAUSED_PIN_TOLERANCE_MS
+                && (!isPlaying || resolvedPosMs < pinnedTappedPosMs)) {
             return pinnedTappedMainIndex;
         }
         pinnedTappedMainIndex = -1;
@@ -98,20 +136,40 @@ final class SeekState {
         return pendingSeekMainIndex;
     }
 
-    long resolvePosition(long rawPosMs, long nowUptimeMs) {
+    private boolean hasSeekSettled(long rawPosMs, long elapsed, boolean isPlaying, boolean clockSettling) {
+        if (elapsed > SEEK_SETTLE_MAX_MS) {
+            return true;
+        }
+        if (clockSettling) {
+            return false;
+        }
+        // While playing, hold the tap seek until playback reaches targetStartMs to prevent preceding-line flash.
+        final long minReached = isPlaying ? pendingSeekPosMs : (pendingSeekPosMs - SEEK_REACHED_BEFORE_MS);
+        return elapsed >= SEEK_SETTLE_MIN_MS
+                && rawPosMs >= minReached
+                && rawPosMs <= pendingSeekPosMs + SEEK_REACHED_AFTER_MS;
+    }
+
+    long resolvePosition(long rawPosMs, long nowUptimeMs, boolean isPlaying, boolean clockSettling) {
         if (!hasPendingSeek()) {
             return rawPosMs;
         }
         final long elapsed = nowUptimeMs - pendingSeekUptimeMs;
-        final boolean reached = elapsed >= SEEK_SETTLE_MIN_MS
-                && rawPosMs >= pendingSeekPosMs - SEEK_REACHED_BEFORE_MS
-                && rawPosMs <= pendingSeekPosMs + SEEK_REACHED_AFTER_MS;
-        if (reached || elapsed > SEEK_SETTLE_MAX_MS) {
+        if (hasSeekSettled(rawPosMs, elapsed, isPlaying, clockSettling)) {
             pendingSeekPosMs = -1L;
             pendingSeekMainIndex = -1;
             return rawPosMs;
         }
         return pendingSeekPosMs;
+    }
+
+    /** Non-mutating counterpart used on draw frames so pre-seek clock samples stay pinned. */
+    long resolveDrawPosition(long rawPosMs, long nowUptimeMs, boolean isPlaying, boolean clockSettling) {
+        if (!hasPendingSeek()) {
+            return rawPosMs;
+        }
+        final long elapsed = nowUptimeMs - pendingSeekUptimeMs;
+        return hasSeekSettled(rawPosMs, elapsed, isPlaying, clockSettling) ? rawPosMs : pendingSeekPosMs;
     }
 
     static boolean isInitialJump(long prevPosMs, long posMs) {

@@ -12,7 +12,6 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.content.Context;
 import android.text.InputType;
 import android.text.TextUtils;
-import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
@@ -51,8 +50,6 @@ public final class VideoBookmarksSheet {
     private static final int THUMBNAIL_WIDTH = Dim.dp(96);
     private static final int THUMBNAIL_HEIGHT = Dim.dp(54);
     private static final int TIME_MIN_WIDTH = Dim.dp(64);
-
-    private static final float SECONDARY_TEXT_ALPHA = 0.7f;
 
     private final Context context;
     /**
@@ -174,11 +171,7 @@ public final class VideoBookmarksSheet {
     }
 
     private void showMessage(String message) {
-        TextView messageView = CustomDialog.createText(context, message, 14);
-        messageView.setAlpha(SECONDARY_TEXT_ALPHA);
-        messageView.setGravity(Gravity.CENTER);
-        messageView.setPadding(Dim.dp32, Dim.dp24, Dim.dp32, Dim.dp24);
-        listContainer.addView(messageView);
+        listContainer.addView(CustomDialog.createEmptyText(context, message));
     }
 
     private View createVideoRow(Video video) {
