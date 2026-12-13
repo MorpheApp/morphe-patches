@@ -176,6 +176,30 @@ internal object PaintUnitDrawFingerprint : Fingerprint(
 )
 
 /**
+ * Draws the background color of a RenderNext node, such as the background of a card.
+ */
+internal object BackgroundPaintUnitDrawFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf("Landroid/graphics/Canvas;"),
+    filters = listOf(
+        fieldAccess(
+            opcode = Opcode.SGET_OBJECT,
+            definingClass = "this",
+            type = "Landroid/graphics/Paint;"
+        ),
+        // The paint unit of the borders reads its color after the paint.
+        methodCall(
+            smali = "Landroid/graphics/Paint;->setColor(I)V",
+            location = MatchAfterImmediately()
+        )
+    ),
+    custom = { _, classDef ->
+        classDef.interfaces.contains(PAINT_UNIT_CLASS)
+                && classDef.instanceFields.any { it.type == PAINT_UNIT_OWNER_CLASS }
+    }
+)
+
+/**
  * Draws the image of a RenderNext image paint unit, such as a thumbnail, an avatar or an icon.
  * 21.38+ has two of them, one for the images that are loaded and one for the animated images.
  */

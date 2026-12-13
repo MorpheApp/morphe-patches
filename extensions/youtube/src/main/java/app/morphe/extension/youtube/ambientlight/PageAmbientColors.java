@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/5968
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -54,6 +55,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.youtube.patches.FeedCardLayoutPatch;
 import app.morphe.extension.youtube.settings.Settings;
@@ -799,6 +801,105 @@ public final class PageAmbientColors {
         }
     }
 
+    /**
+     * RenderNext views with a background of the page color, and if the glow shows through it. Main thread.
+     */
+    private static final Map<View, Boolean> renderNextViews = new WeakHashMap<>();
+    /**
+     * RenderNext images that are not drawn while the glow shows through the background below them,
+     * such as the avatar glow of the cards, which fades to the opaque color of the card. Main thread.
+     */
+    private static final Map<Object, Boolean> renderNextHiddenImages = new WeakHashMap<>();
+
+    /**
+     * Injection point.
+     */
+    public static boolean isRenderNextImageHidden(Object unit) {
+        return !renderNextHiddenImages.isEmpty() && renderNextHiddenImages.containsKey(unit);
+    }
+
+    /**
+     * A background is drawn before the images over it, so they are chosen every time they are drawn.
+     */
+    private static void hideRenderNextImages(View view, Rect background, boolean hide) {
+        for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
+            Rect bounds = image.bounds();
+            if (hide && background.contains(bounds)
+                    && bounds.width() >= background.width() * THUMBNAIL_WIDTH_FRACTION
+                    && bounds.height() <= bounds.width() * MAX_BLUR_HEIGHT_FRACTION) {
+                renderNextHiddenImages.put(image.unit(), Boolean.TRUE);
+            } else {
+                renderNextHiddenImages.remove(image.unit());
+            }
+        }
+    }
+
+    /**
+     * Injection point.
+     * <p>
+     * RenderNext draws the backgrounds of its elements itself, without a drawable, so their color
+     * is chosen every time they are drawn. See {@link #getLithoColor(Drawable, int)}.
+     *
+     * @param unit The RenderNext paint unit that draws the background.
+     * @return The color to draw the background with.
+     */
+    public static int getRenderNextColor(Object unit, int color) {
+        if (!ENABLED) return color;
+        try {
+            final int replacement = AmbientLightMath.seeThroughColor(color,
+                    ThemeUtils.getAppBackgroundColor(),
+                    Utils.isDarkModeEnabled()
+                            ? AmbientLightMath.APP_DARK_PAGE_COLOR
+                            : AmbientLightMath.APP_LIGHT_PAGE_COLOR);
+            if (replacement == color) return color;
+            View view = ElementHostsPatch.getBackgroundView(unit);
+            if (view == null || Looper.myLooper() != Looper.getMainLooper()) return color;
+            // The cards with the light theme stay opaque, as with Litho.
+            if (replacement == 0 && FeedCardLayoutPatch.isInRenderNextCard(view)) return color;
+
+            PageLight light = shownLight();
+            View root = light == null ? null : light.rootRef.get();
+            final boolean inPage = root != null
+                    && (isInside(view, root) || (isDrawn(view) && isInsideOtherPage(view, root)));
+            if (!inPage) {
+                // Another background of the view can already show the glow.
+                renderNextViews.putIfAbsent(view, Boolean.FALSE);
+                hideRenderNextImages(view, ElementHostsPatch.getBounds(view, unit), false);
+                return color;
+            }
+            // Not the small backgrounds of buttons.
+            Rect bounds = ElementHostsPatch.getBounds(view, unit);
+            if (bounds.width() < paneWidth(view, root) / 2) return color;
+            renderNextViews.put(view, Boolean.TRUE);
+            hideRenderNextImages(view, bounds, true);
+            return AmbientColorMath.seeThroughLithoColor(color, replacement);
+        } catch (Exception ex) {
+            Logger.printException(() -> "getRenderNextColor failure", ex);
+            return color;
+        }
+    }
+
+    /**
+     * Draws the RenderNext views that were drawn before the page glowed again.
+     */
+    private static void updateRenderNextViews(View root) {
+        for (Iterator<Map.Entry<View, Boolean>> iterator = renderNextViews.entrySet().iterator(); iterator.hasNext(); ) {
+            Map.Entry<View, Boolean> entry = iterator.next();
+            View view = entry.getKey();
+            if (view == null || entry.getValue() || !isInside(view, root)) continue;
+            iterator.remove();
+            view.invalidate();
+        }
+    }
+
+    private static void restoreRenderNextViews() {
+        List<View> views = new ArrayList<>(renderNextViews.keySet());
+        renderNextViews.clear();
+        for (View view : views) {
+            if (view != null) view.invalidate();
+        }
+    }
+
     @Nullable
     private static View hostOf(Drawable drawable) {
         Drawable.Callback callback = drawable.getCallback();
@@ -1310,6 +1411,7 @@ public final class PageAmbientColors {
                     fadeThumbnailBlurs(root, root, 0);
                 }
                 updateLithoDrawables(root);
+                updateRenderNextViews(root);
                 redrawMoved(root);
                 // Inline preview playback starts, moves, and stops without invalidating the page.
                 inlinePlayerBounds(root, inlinePlayerClip);
@@ -1561,6 +1663,7 @@ public final class PageAmbientColors {
                 }
             }
             restoreLithoDrawables();
+            restoreRenderNextViews();
         }
 
         private final class StatusBarCover extends Drawable {
@@ -2033,7 +2136,10 @@ public final class PageAmbientColors {
             if (isCurrent()) {
                 rememberColors();
                 View root = rootRef.get();
-                if (root != null) updateLithoDrawables(root);
+                if (root != null) {
+                    updateLithoDrawables(root);
+                    updateRenderNextViews(root);
+                }
             }
             invalidateSelf();
             invalidateToolbar();

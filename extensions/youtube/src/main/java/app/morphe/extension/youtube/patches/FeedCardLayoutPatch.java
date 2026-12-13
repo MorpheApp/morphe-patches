@@ -2881,6 +2881,32 @@ public class FeedCardLayoutPatch {
     }
 
     /**
+     * Like {@link #cardBackgrounds}, for the backgrounds that RenderNext draws.
+     *
+     * @return If the RenderNext view is in a card, or in another item of the feed, which are cards too.
+     */
+    public static boolean isInRenderNextCard(View view) {
+        View root = ElementHostsPatch.getRootView(view);
+        if (root == null || !feedShowsCards()) {
+            return false;
+        }
+        if (isCardLabel(getRenderNextCardLabel(root))) {
+            return true;
+        }
+        if (!CARD_LAYOUT) {
+            return false;
+        }
+        View item = root;
+        while (item.getParent() instanceof View parent) {
+            if (parent instanceof RecyclerView) {
+                return parent.getId() == getFeedId() && !isChipBar(item);
+            }
+            item = parent;
+        }
+        return false;
+    }
+
+    /**
      * The playlists and the cards without inline playback have no background below the thumbnail.
      * The label is on the card, or on a view inside it, depending on the server experiments of the account.
      */

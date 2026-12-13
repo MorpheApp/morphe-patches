@@ -28,6 +28,7 @@ import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS =
@@ -47,6 +48,9 @@ private const val EXTENSION_NODE_VIEW_INTERFACE =
 
 private const val EXTENSION_SINGLE_PAINT_UNIT_INTERFACE =
     $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$SinglePaintUnitInterface;"
+
+private const val EXTENSION_BACKGROUND_PAINT_UNIT_INTERFACE =
+    $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$BackgroundPaintUnitInterface;"
 
 private const val EXTENSION_TEXT_PAINT_UNIT_INTERFACE =
     $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$TextPaintUnitInterface;"
@@ -141,6 +145,14 @@ val renderNextHookPatch = patch(
                     )
                 }
             }
+        }
+
+        BackgroundPaintUnitDrawFingerprint.classDef.apply {
+            addPatchInterface(
+                EXTENSION_BACKGROUND_PAINT_UNIT_INTERFACE,
+                "patch_getOwner",
+                instanceFields.first { field -> field.type == PAINT_UNIT_OWNER_CLASS }
+            )
         }
 
         // The name of the icon of an image source, as the icon has no resource name or description.
@@ -340,6 +352,56 @@ internal fun hookRenderNextLayout(methodDescriptor: String) {
                 addInstruction(index, "invoke-static { p0 }, $methodDescriptor")
             }
         }
+    }
+}
+
+/**
+ * Hooks the background colors that RenderNext draws, like
+ * [app.morphe.patches.shared.layout.theme.lithoDrawableColorHook] does for Litho.
+ * The color is hooked every time it is drawn, so a view is invalidated to choose its colors again.
+ * The patch must depend on [renderNextHookPatch].
+ *
+ * @param methodDescriptor A method that takes the background paint unit and its color, and returns the color to draw.
+ */
+internal fun hookRenderNextBackgroundColor(methodDescriptor: String) {
+    BackgroundPaintUnitDrawFingerprint.let {
+        it.method.apply {
+            val paintIndex = it.instructionMatches.first().index
+            val setColor = getInstruction<FiveRegisterInstruction>(it.instructionMatches.last().index)
+            // The paint is read into its register after the hook.
+            val freeRegister = setColor.registerC
+            val colorRegister = setColor.registerD
+
+            addInstructionsAtControlFlowLabel(
+                paintIndex,
+                """
+                    move-object/from16 v$freeRegister, p0
+                    invoke-static { v$freeRegister, v$colorRegister }, $methodDescriptor
+                    move-result v$colorRegister
+                """
+            )
+        }
+    }
+}
+
+/**
+ * Hooks the images that RenderNext draws. The patch must depend on [renderNextHookPatch].
+ *
+ * @param methodDescriptor A method that takes the image paint unit, and returns if the image is not drawn.
+ */
+internal fun hookRenderNextImageHidden(methodDescriptor: String) {
+    ImagePaintUnitDrawFingerprint.matchAll().forEach {
+        it.method.addInstructions(
+            0,
+            """
+                invoke-static/range { p0 .. p0 }, $methodDescriptor
+                move-result v0
+                if-eqz v0, :draw_image
+                return-void
+                :draw_image
+                nop
+            """
+        )
     }
 }
 

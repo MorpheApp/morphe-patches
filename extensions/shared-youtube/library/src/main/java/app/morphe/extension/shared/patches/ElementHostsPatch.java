@@ -101,6 +101,17 @@ public final class ElementHostsPatch {
     }
 
     /**
+     * Interface added during patching to the RenderNext paint unit class that draws a background color.
+     */
+    public interface BackgroundPaintUnitInterface {
+        /**
+         * @return The view that draws the paint unit, or null if the paint unit is not drawn by a view.
+         */
+        @Nullable
+        Object patch_getOwner();
+    }
+
+    /**
      * Interface added to the RenderNext node view classes during patching.
      */
     public interface NodeViewInterface {
@@ -667,6 +678,16 @@ public final class ElementHostsPatch {
                 forEachDrawnText(group.getChildAt(i), action);
             }
         }
+    }
+
+    /**
+     * @return The view that draws a RenderNext background paint unit,
+     *         or null if the object is not such a paint unit or no view draws it.
+     */
+    @Nullable
+    public static View getBackgroundView(@Nullable Object unit) {
+        return unit instanceof BackgroundPaintUnitInterface background
+                && background.patch_getOwner() instanceof View view ? view : null;
     }
 
     /**
