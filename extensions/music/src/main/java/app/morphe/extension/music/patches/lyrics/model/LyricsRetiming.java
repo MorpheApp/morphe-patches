@@ -21,7 +21,7 @@ import java.util.Set;
 @SuppressWarnings("unused")
 public final class LyricsRetiming {
     /** Lines overlapping by more than this are sung together. */
-    private static final long RETIMING_OVERLAP_THRESHOLD_MS = 250L;
+    public static final long RETIMING_OVERLAP_THRESHOLD_MS = 250L;
     private static final long RETIMING_GAP_THRESHOLD_MS = 1L;
     /** How far at most a line's highlight reaches into the pause after it. */
     private static final long RETIMING_MAX_EXTENSION_MS = 1300L;

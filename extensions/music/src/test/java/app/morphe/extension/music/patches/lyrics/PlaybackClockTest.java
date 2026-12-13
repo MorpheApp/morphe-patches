@@ -8,6 +8,7 @@
 package app.morphe.extension.music.patches.lyrics;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
 import android.media.session.PlaybackState;
@@ -186,5 +187,65 @@ public class PlaybackClockTest {
         // Extrapolate 700ms ahead on the first tick, then seek backward 800ms (> 500ms threshold).
         final long seeked = clock.expectedPositionAt(9_900L, 1_700L, NO_DURATION);
         assertEquals(9_900L, seeked);
+    }
+
+    @Test
+    public void explicitBackwardSeekWithin500msSnapsImmediatelyAndIgnoresStalePreSeekSamples() {
+        clock.applyPlaybackState(PlaybackState.STATE_PLAYING, 20_000L, 1f, 20_000L, 1_000L,
+                NO_DURATION);
+        assertEquals(20_300L, clock.expectedPositionAt(20_300L, 1_300L, NO_DURATION));
+
+        // Tap same line 300ms after its start (< 500ms backward threshold).
+        clock.onSeek(20_000L, 1_300L, NO_DURATION);
+        // Stale pre-seek trajectory at 1,350ms must not pull the clock back forward, and the
+        // clock must hold at target instead of advancing before audio starts.
+        final long held = clock.expectedPositionAt(20_350L, 1_350L, NO_DURATION);
+        assertEquals(20_000L, held);
+        assertTrue(clock.isExplicitSeekSettling());
+
+        // Once the player lands near target, normal tracking resumes.
+        final long landed = clock.expectedPositionAt(20_160L, 1_460L, NO_DURATION);
+        assertEquals(20_160L, landed);
+        assertFalse(clock.isExplicitSeekSettling());
+    }
+
+    @Test
+    public void explicitLargeBackwardSeekIgnoresStalePreSeekVideoTimeAndPlaybackState() {
+        clock.applyPlaybackState(PlaybackState.STATE_PLAYING, 52_000L, 1f, 52_000L, 1_000L,
+                NO_DURATION);
+        assertEquals(52_000L, clock.expectedPositionAt(52_000L, 1_000L, NO_DURATION));
+
+        clock.onSeek(50_000L, 1_100L, NO_DURATION);
+        clock.applyPlaybackState(PlaybackState.STATE_PLAYING, 52_100L, 1f, 52_100L, 1_150L,
+                NO_DURATION);
+        final long duringSettle = clock.expectedPositionAt(52_120L, 1_180L, NO_DURATION);
+        assertEquals(50_000L, duringSettle);
+
+        final long afterLanding = clock.expectedPositionAt(50_150L, 1_250L, NO_DURATION);
+        assertEquals(50_150L, afterLanding);
+    }
+
+    @Test
+    public void explicitSeekHoldsClockThroughSyntheticVideoTimeAndBufferingUntilPlayingSample() {
+        clock.applyPlaybackState(PlaybackState.STATE_PLAYING, 46_000L, 1f, 46_000L, 1_000L,
+                NO_DURATION);
+        assertEquals(46_000L, clock.expectedPositionAt(46_000L, 1_000L, NO_DURATION));
+
+        // Explicit seek writes videoTime = 44_000 synchronously and calls expectedPositionAt at 0ms.
+        clock.onSeek(44_000L, 1_100L, NO_DURATION);
+        assertEquals(44_000L, clock.expectedPositionAt(44_000L, 1_100L, NO_DURATION));
+        assertTrue(clock.isExplicitSeekSettling());
+
+        // During ExoPlayer buffering, clock must hold at 44_000ms instead of running ahead of audio.
+        clock.applyPlaybackState(PlaybackState.STATE_BUFFERING, 44_000L, 1f, 44_000L, 1_220L,
+                NO_DURATION);
+        assertEquals(44_000L, clock.expectedPositionAt(44_000L, 1_350L, NO_DURATION));
+        assertTrue(clock.isExplicitSeekSettling());
+
+        // When audio actually starts playing from target, clock releases and advances smoothly.
+        clock.applyPlaybackState(PlaybackState.STATE_PLAYING, 44_020L, 1f, 44_000L, 1_400L,
+                NO_DURATION);
+        assertFalse(clock.isExplicitSeekSettling());
+        assertEquals(44_120L, clock.expectedPositionAt(44_000L, 1_500L, NO_DURATION));
     }
 }

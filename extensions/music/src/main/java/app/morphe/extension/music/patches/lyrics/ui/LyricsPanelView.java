@@ -1236,7 +1236,6 @@ public final class LyricsPanelView extends FrameLayout
                 touchDownX = event.getX();
                 touchDownY = event.getY();
                 followState.setDraggingScroll(false);
-                scrollEngine.reset();
             }
             case MotionEvent.ACTION_MOVE -> {
                 final float dx = Math.abs(event.getX() - touchDownX);
@@ -2495,6 +2494,7 @@ public final class LyricsPanelView extends FrameLayout
             final int duetColor = duetPlan.colorForLine(i);
             lineView.setCustomBaseColor(duetColor);
             lineView.setScrollEngine(scrollEngine);
+            lineView.setSeekState(seekState);
             lineView.setSecondary(isSec);
             lineView.setIsRightAligned(isRightAligned);
             lineView.setIsCentered(Settings.isAlignmentCenter()
@@ -2709,16 +2709,17 @@ public final class LyricsPanelView extends FrameLayout
         lineView.setParentLineIndex(currentParentIdx);
         lineView.setBgBeforeMain(bgBeforeMain);
 
+        final int spacingPx = LyricsLineView.secondarySpacingPx();
         LinearLayout.LayoutParams bgParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT);
         if (bgBeforeMain && currentParentIdx >= 0 && currentParentIdx < lineViews.size()) {
-            bgParams.bottomMargin = initialActive ? Dim.dp(4) : 0;
+            bgParams.bottomMargin = initialActive ? spacingPx : 0;
             TextView parentMainView = lineViews.get(currentParentIdx);
             final int mainIdxInRow = currentParentRow.indexOfChild(parentMainView);
             currentParentRow.addView(lineView, Math.max(0, mainIdxInRow), bgParams);
         } else {
-            bgParams.topMargin = initialActive ? Dim.dp(4) : 0;
+            bgParams.topMargin = initialActive ? spacingPx : 0;
             currentParentRow.addView(lineView, bgParams);
         }
         lineView.animateSecondaryExpansion(initialActive, true);
@@ -2801,16 +2802,17 @@ public final class LyricsPanelView extends FrameLayout
             }
             seekToLyricsTime(line.startTimeMs(), mainIndex);
             if (mainIndex >= 0) {
+                final long tapPos = Math.max(0L, line.startTimeMs());
+                final Set<Integer> tapActiveSet = buildTappedActiveSet(tapPos, mainIndex, lineIndex, isSec);
                 previousPrimaryActiveIndex = primaryActiveIndex;
                 primaryActiveIndex = mainIndex;
                 highlightedIndex = mainIndex;
                 activeIndicesSet.clear();
-                activeIndicesSet.add(mainIndex);
-                if (isSec) {
-                    activeIndicesSet.add(lineIndex);
-                }
-                updateLinesDepthOfField(activeIndicesSet, mainIndex, -1, false);
+                activeIndicesSet.addAll(tapActiveSet);
+                updateWordSync(tapPos);
+                // Scroll before depth-of-field so pending secondary deltas remain uncommitted during target measurement.
                 scrollToActiveLine(mainIndex, false);
+                updateLinesDepthOfField(activeIndicesSet, mainIndex, -1, false);
             }
         });
     }
@@ -5380,6 +5382,41 @@ public final class LyricsPanelView extends FrameLayout
         return Math.max(minAnchorPx, Math.round(viewportH * HIDE_PLAYED_ANCHOR_RATIO));
     }
 
+    private boolean shouldSecondaryBeExpanded(int lineIndex, int parentIndex) {
+        if (isShareSelectionMode) {
+            return (lyrics == null || !lyrics.synced())
+                    || !Settings.LYRICS_SPLIT_BACKGROUND.get()
+                    || shareSelection.isSelected(parentIndex)
+                    || activeIndicesSet.contains(lineIndex);
+        }
+        if (lyrics == null || !lyrics.synced() || !Settings.LYRICS_SPLIT_BACKGROUND.get()) {
+            return true;
+        }
+        if (activeIndicesSet.contains(lineIndex) || activeIndicesSet.contains(parentIndex)) {
+            return true;
+        }
+        for (int idx : activeIndicesSet) {
+            if (idx >= 0 && idx < lineViews.size()
+                    && lineViews.get(idx) instanceof LyricsLineView slv
+                    && slv.isSecondary() && slv.getParentLineIndex() == parentIndex) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private int pendingRowSecondaryDelta(int parentLineIndex) {
+        int delta = 0;
+        for (int i = 0; i < lineViews.size(); i++) {
+            if (lineViews.get(i) instanceof LyricsLineView slv
+                    && slv.isSecondary()
+                    && slv.getParentLineIndex() == parentLineIndex) {
+                delta += slv.getPendingLayoutDeltaForTarget(shouldSecondaryBeExpanded(i, parentLineIndex));
+            }
+        }
+        return delta;
+    }
+
     /**
      * {@return how much the gaps and background vocals up to this line are about to grow or
      * shrink, which the layout has not applied yet}
@@ -5391,11 +5428,11 @@ public final class LyricsPanelView extends FrameLayout
                 delta += gv.getPendingLayoutDelta();
             }
         }
-        for (TextView tv : lineViews) {
-            if (tv instanceof LyricsLineView slv && slv.isSecondary()) {
+        for (int i = 0; i < lineViews.size(); i++) {
+            if (lineViews.get(i) instanceof LyricsLineView slv && slv.isSecondary()) {
                 int pIdx = slv.getParentLineIndex();
                 if (pIdx >= 0 && pIdx < lineIndex) {
-                    delta += slv.getPendingLayoutDelta();
+                    delta += slv.getPendingLayoutDeltaForTarget(shouldSecondaryBeExpanded(i, pIdx));
                 }
             }
         }
@@ -5483,7 +5520,8 @@ public final class LyricsPanelView extends FrameLayout
         int top = Integer.MAX_VALUE;
         int bottom = Integer.MIN_VALUE;
         final int targetRowTop = targetRow.getTop() + pendingGapDeltaBefore(targetIndex);
-        final int targetRowH = targetRow.getHeight() > 0 ? targetRow.getHeight() : getPrimaryChildHeight(targetRow);
+        final int targetRowH = (targetRow.getHeight() > 0 ? targetRow.getHeight() : getPrimaryChildHeight(targetRow))
+                + pendingRowSecondaryDelta(targetIndex);
         final int targetRowBottom = targetRowTop + targetRowH;
         View prevRow = null;
         for (int i = runStart; i <= runEnd; i++) {
@@ -5492,8 +5530,10 @@ public final class LyricsPanelView extends FrameLayout
             if (row == prevRow || row.getVisibility() == View.GONE) continue;
             prevRow = row;
             final int rowTop = row.getTop() + pendingGapDeltaBefore(i);
+            final int rowH = (row.getHeight() > 0 ? row.getHeight() : getPrimaryChildHeight(row))
+                    + pendingRowSecondaryDelta(i);
             top = Math.min(top, rowTop);
-            bottom = Math.max(bottom, rowTop + (row.getHeight() > 0 ? row.getHeight() : getPrimaryChildHeight(row)));
+            bottom = Math.max(bottom, rowTop + rowH);
         }
         if (top == Integer.MAX_VALUE) {
             return clampScrollTargetY(targetRowTop + mainOffset - lyricAnchorPx);
@@ -5787,12 +5827,62 @@ public final class LyricsPanelView extends FrameLayout
             target = videoLength;
         }
         final long seekTime = target;
-        if (!VideoInformation.seekTo(seekTime)) {
+        final boolean sought = VideoInformation.seekTo(seekTime);
+        if (!sought) {
             Logger.printDebug(() -> "Seek to lyrics failed: " + seekTime);
+        } else {
+            manager.notifyExplicitSeek(seekTime);
         }
         final long lyricSeekPos = Math.max(0L, lyricsTimeMs);
         seekState.requestTappedSeek(lyricSeekPos, SystemClock.uptimeMillis(), mainIndex);
         handleSeekOrRewind(lyricSeekPos);
+    }
+
+    private Set<Integer> buildTappedActiveSet(long tapPosMs, int mainIndex, int tappedLineIndex, boolean isSec) {
+        if (lyrics == null || !lyrics.synced()) {
+            Set<Integer> fallback = new TreeSet<>();
+            fallback.add(mainIndex);
+            if (isSec && tappedLineIndex >= 0 && tappedLineIndex < lineViews.size()) {
+                fallback.add(tappedLineIndex);
+            }
+            return fallback;
+        }
+        Set<Integer> base = computeActiveLines(tapPosMs);
+        Set<Integer> filtered = (mainIndex < retimedLyrics.size())
+                ? filterPinnedTappedActiveSet(base, tapPosMs, tapPosMs, mainIndex, true)
+                : new TreeSet<>(Collections.singleton(mainIndex));
+        if (isSec && tappedLineIndex >= 0 && tappedLineIndex < lineViews.size()) {
+            filtered.add(tappedLineIndex);
+        }
+        return filtered;
+    }
+
+    private Set<Integer> filterPinnedTappedActiveSet(
+            Set<Integer> activeSet, long overlapAnchorMs, long cutoffPos, int pinnedTapped, boolean ensureLeadAdded) {
+        Set<Integer> filtered = new TreeSet<>(activeSet);
+        // Clear preceding lines inside the retiming overlap window so a tap seek does not flash them back on.
+        final long overlapLimit = overlapAnchorMs + 250L;
+        filtered.removeIf(idx -> {
+            if (idx == pinnedTapped || idx < 0 || idx >= retimedLyrics.size()) {
+                return false;
+            }
+            final int lead = leadLineIndex(idx);
+            if (lead == pinnedTapped) {
+                return false;
+            }
+            if (retimedLyrics.get(idx).actualEndTimeMs() <= cutoffPos) {
+                return true;
+            }
+            return lead < pinnedTapped
+                    && lead >= 0
+                    && lead < retimedLyrics.size()
+                    && retimedLyrics.get(lead).actualEndTimeMs() <= overlapLimit
+                    && retimedLyrics.get(idx).actualEndTimeMs() <= overlapLimit;
+        });
+        if (ensureLeadAdded) {
+            filtered.add(pinnedTapped);
+        }
+        return filtered;
     }
 
     /** Scrolls without the scroll counting as the user's. */
@@ -5985,9 +6075,11 @@ public final class LyricsPanelView extends FrameLayout
             }
 
             LyricsManager manager = LyricsManager.getInstance();
+            final boolean isPlaying = manager.isPlaying();
             final long rawPos = manager.getPositionMs();
             final boolean hasPendingSeek = seekState.hasPendingSeek();
-            final long pos = seekState.resolvePosition(rawPos, SystemClock.uptimeMillis());
+            final long pos = seekState.resolvePosition(
+                    rawPos, SystemClock.uptimeMillis(), isPlaying, manager.isExplicitSeekSettling());
             final long prevPos = seekState.livePosition();
             seekState.noteLivePosition(pos);
 
@@ -6039,20 +6131,24 @@ public final class LyricsPanelView extends FrameLayout
                     retimedLyrics, retimedAdjustedEndMax, predictiveTime, 50L))
                     : Collections.emptyList();
 
+            final int pinnedTapped = seekState.pinnedTappedMainIndex(pos, isPlaying);
+            final int suppressBeforeIdx = (!inGapBreak && pinnedTapped < 0)
+                    ? seekState.postTapSuppressAfterIndex(pos)
+                    : -1;
+            final int filterLeadIdx = pinnedTapped >= 0 ? pinnedTapped : suppressBeforeIdx;
+            final long activeLookupPos = (!inGapBreak && pinnedTapped >= 0 && pinnedTapped < retimedLyrics.size())
+                    ? Math.max(pos, retimedLyrics.get(pinnedTapped).startMs())
+                    : pos;
             Set<Integer> newActiveSet = inGapBreak
                     ? Collections.emptySet()
-                    : computeActiveLines(pos);
-            final int pinnedTapped = seekState.pinnedTappedMainIndex(pos, manager.isPlaying());
-            if (!inGapBreak && pinnedTapped >= 0 && pinnedTapped < retimedLyrics.size()) {
-                final long cutoffPos = Math.max(pos, retimedLyrics.get(pinnedTapped).startMs());
-                newActiveSet = new TreeSet<>(newActiveSet);
-                // A tap-to-seek pins playback at the new line's start. Retiming extends the
-                // previous line's end up to this start, so without this it stays lit alongside
-                // the tapped line while paused or while the seek settles.
-                newActiveSet.removeIf(idx -> idx != pinnedTapped
-                        && idx >= 0 && idx < retimedLyrics.size()
-                        && retimedLyrics.get(idx).actualEndTimeMs() <= cutoffPos);
-                newActiveSet.add(pinnedTapped);
+                    : computeActiveLines(activeLookupPos);
+            if (!inGapBreak && filterLeadIdx >= 0 && filterLeadIdx < retimedLyrics.size()) {
+                final long overlapAnchorMs = Math.max(activeLookupPos, retimedLyrics.get(filterLeadIdx).startMs());
+                final long suppressAnchorMs = pinnedTapped >= 0
+                        ? overlapAnchorMs
+                        : retimedLyrics.get(filterLeadIdx).startMs();
+                newActiveSet = filterPinnedTappedActiveSet(
+                        newActiveSet, suppressAnchorMs, activeLookupPos, filterLeadIdx, pinnedTapped >= 0);
             }
 
             int newPrimary;
@@ -6113,91 +6209,84 @@ public final class LyricsPanelView extends FrameLayout
 
             applyLineOverlay(primaryActiveIndex);
 
-            if (isSeek || activeSetChanged || primaryChanged || creditActiveChanged || gapBreakChanged) {
+            final boolean shouldUpdateLook = isSeek || activeSetChanged || primaryChanged
+                    || creditActiveChanged || gapBreakChanged;
+
+            // Scroll first so scrollEngine updates scrollDurationMs before secondary animations start.
+            if (!followState.isUserScrolling(SystemClock.uptimeMillis())) {
+                if (!springScrollOn) {
+                    if (inGapBreak) {
+                        final int targetIdx = activeGi.beforeLineIndex();
+                        final GapLineView gv = gapLineViewsByLine.get(targetIdx);
+                        if (targetIdx == 0) {
+                            scrollView.smoothScrollTo(0, 0);
+                        } else if (gv != null && gv.getTop() > 0) {
+                            scrollView.smoothScrollTo(0, Math.max(0, gapScrollTarget(gv)));
+                        } else if (targetIdx < lineRows.size()) {
+                            scrollAnchorIntoView(targetIdx, gapBreakChanged || isSeek);
+                        }
+                    } else if (primaryActiveIndex >= 0 && primaryActiveIndex < lineRows.size()) {
+                        // Collapsed rows above the anchor move the target even without a line change.
+                        scrollAnchorIntoView(primaryActiveIndex,
+                                primaryChanged || activeSetChanged || isSeek
+                                        || Settings.LYRICS_HIDE_PLAYED.get());
+                    }
+                } else if (inGapBreak && scrollView.getHeight() > 0) {
+                    final int targetIdx = activeGi.beforeLineIndex();
+                    final GapLineView gv = gapLineViewsByLine.get(targetIdx);
+                    final View lineRow = lineRowAt(targetIdx);
+                    final int clamped;
+                    if (targetIdx == 0) {
+                        clamped = 0;
+                    } else if (gv != null && gv.getTop() > 0) {
+                        clamped = gapScrollTarget(gv);
+                    } else if (lineRow != null && lineRow.getTop() > 0) {
+                        // The dots are not laid out yet, but go right above the line.
+                        int openGapH = gv != null ? gv.targetOpenHeightPx() : Dim.dp(GapLineView.TARGET_HEIGHT_DP);
+                        clamped = clampScrollTargetY(lineRow.getTop() + pendingGapDeltaBefore(targetIdx)
+                                - openGapH - anchorPx);
+                    } else {
+                        clamped = -1;
+                    }
+                    if (clamped >= 0) {
+                        if (isSeek || clamped != followState.lastScrollTarget()) {
+                            followState.setLastScrollTarget(clamped);
+                            final View targetView = gv != null ? gv : lineRow;
+                            final int prevRef = scrollReferenceIndex(targetIdx);
+                            final View refView = lineRowAt(prevRef);
+                            scrollEngine.scrollTo(clamped, targetView, targetIdx, null, targetIdx,
+                                    refView != null ? refView : targetView, prevRef,
+                                    scrollLookAheadMs, interLineGapMs, false);
+                        }
+                    }
+                } else if (creditLineActive) {
+                    final int clamped = computeBlockScrollTargetY(lineRows.size());
+                    if (clamped >= 0 && (isSeek || creditActiveChanged || followState.lastScrollTarget() < 0)) {
+                        followState.setLastScrollTarget(clamped);
+                        final int prevRef = primaryActiveIndex >= 0
+                                ? primaryActiveIndex : Math.max(0, lineRows.size() - 1);
+                        final View refView = lineRowAt(prevRef);
+                        scrollEngine.scrollTo(clamped, footerContainer, lineRows.size(), null, lineRows.size(),
+                                refView != null ? refView : footerContainer, prevRef,
+                                scrollLookAheadMs, interLineGapMs, false);
+                    }
+                } else if (primaryActiveIndex >= 0 && primaryActiveIndex < lineRows.size()) {
+                    final int clamped = computeBlockScrollTargetY(primaryActiveIndex);
+                    final boolean groupShifted = activeSetChanged && clamped != followState.lastScrollTarget();
+                    if (clamped >= 0 && (isSeek || primaryChanged || groupShifted || creditActiveChanged || followState.lastScrollTarget() < 0)) {
+                        if (clamped != followState.lastScrollTarget() || isSeek || primaryChanged) {
+                            followState.setLastScrollTarget(clamped);
+                            scrollToRow(clamped, primaryActiveIndex, scrollLookAheadMs, interLineGapMs);
+                        }
+                    }
+                }
+            }
+
+            if (shouldUpdateLook) {
                 // Update word sync before updateLinesDepthOfField so allSung is current when updateLineLook runs.
                 updateWordSync(pos);
                 updateLinesDepthOfField(activeIndicesSet, primaryActiveIndex,
                         inGapBreak ? activeGi.beforeLineIndex() : -1, false);
-            }
-
-            if (followState.isUserScrolling(SystemClock.uptimeMillis())) {
-                return;
-            }
-
-            if (!springScrollOn) {
-                if (inGapBreak) {
-                    final int targetIdx = activeGi.beforeLineIndex();
-                    final GapLineView gv = gapLineViewsByLine.get(targetIdx);
-                    if (targetIdx == 0) {
-                        scrollView.smoothScrollTo(0, 0);
-                    } else if (gv != null && gv.getTop() > 0) {
-                        scrollView.smoothScrollTo(0, Math.max(0, gapScrollTarget(gv)));
-                    } else if (targetIdx < lineRows.size()) {
-                        scrollAnchorIntoView(targetIdx, gapBreakChanged || isSeek);
-                    }
-                } else if (primaryActiveIndex >= 0 && primaryActiveIndex < lineRows.size()) {
-                    // Collapsed rows above the anchor move the target even without a line change.
-                    scrollAnchorIntoView(primaryActiveIndex,
-                            primaryChanged || activeSetChanged || isSeek
-                                    || Settings.LYRICS_HIDE_PLAYED.get());
-                }
-                return;
-            }
-
-            if (inGapBreak && scrollView.getHeight() > 0) {
-                final int targetIdx = activeGi.beforeLineIndex();
-                final GapLineView gv = gapLineViewsByLine.get(targetIdx);
-                final View lineRow = lineRowAt(targetIdx);
-                final int clamped;
-                if (targetIdx == 0) {
-                    clamped = 0;
-                } else if (gv != null && gv.getTop() > 0) {
-                    clamped = gapScrollTarget(gv);
-                } else if (lineRow != null && lineRow.getTop() > 0) {
-                    // The dots are not laid out yet, but go right above the line.
-                    int openGapH = gv != null ? gv.targetOpenHeightPx() : Dim.dp(GapLineView.TARGET_HEIGHT_DP);
-                    clamped = clampScrollTargetY(lineRow.getTop() + pendingGapDeltaBefore(targetIdx)
-                            - openGapH - anchorPx);
-                } else {
-                    clamped = -1;
-                }
-                if (clamped >= 0) {
-                    if (isSeek || clamped != followState.lastScrollTarget()) {
-                        followState.setLastScrollTarget(clamped);
-                        final View targetView = gv != null ? gv : lineRow;
-                        final int prevRef = scrollReferenceIndex(targetIdx);
-                        final View refView = lineRowAt(prevRef);
-                        scrollEngine.scrollTo(clamped, targetView, targetIdx, null, targetIdx,
-                                refView != null ? refView : targetView, prevRef,
-                                scrollLookAheadMs, interLineGapMs, false);
-                    }
-                    return;
-                }
-            }
-
-            if (creditLineActive) {
-                final int clamped = computeBlockScrollTargetY(lineRows.size());
-                if (clamped >= 0 && (isSeek || creditActiveChanged || followState.lastScrollTarget() < 0)) {
-                    followState.setLastScrollTarget(clamped);
-                    final int prevRef = primaryActiveIndex >= 0
-                            ? primaryActiveIndex : Math.max(0, lineRows.size() - 1);
-                    final View refView = lineRowAt(prevRef);
-                    scrollEngine.scrollTo(clamped, footerContainer, lineRows.size(), null, lineRows.size(),
-                            refView != null ? refView : footerContainer, prevRef,
-                            scrollLookAheadMs, interLineGapMs, false);
-                }
-                return;
-            }
-
-            if (primaryActiveIndex >= 0 && primaryActiveIndex < lineRows.size()) {
-                final int clamped = computeBlockScrollTargetY(primaryActiveIndex);
-                final boolean groupShifted = activeSetChanged && clamped != followState.lastScrollTarget();
-                if (clamped >= 0 && (isSeek || primaryChanged || groupShifted || creditActiveChanged || followState.lastScrollTarget() < 0)) {
-                    if (clamped != followState.lastScrollTarget() || isSeek || primaryChanged) {
-                        followState.setLastScrollTarget(clamped);
-                        scrollToRow(clamped, primaryActiveIndex, scrollLookAheadMs, interLineGapMs);
-                    }
-                }
             }
         } catch (Exception ex) {
             Logger.printException(() -> "updateHighlight failure", ex);
@@ -6289,7 +6378,10 @@ public final class LyricsPanelView extends FrameLayout
                 final long secStaggerMs = (!splitBgOn && springScrollOn)
                         ? Math.min(MAX_LOOK_STAGGER_MS, Math.round(secDist * delayIncrementMs)) : 0L;
                 slv.setActiveLine(isLineSinging);
-                slv.setPrewarmMasks(splitBgOn ? isExpanded : (isLineSinging || secDist <= 1));
+                slv.setPrewarmMasks(splitBgOn ? (isExpanded || secDist <= 1) : (isLineSinging || secDist <= 1));
+                if (splitBgOn && !isExpanded && secDist <= 1) {
+                    slv.prewarmUpcomingSecondary();
+                }
                 slv.updateLineLook(isLineSinging, splitBgOn ? (isLineSinging ? 0 : 1) : secDist,
                         secStaggerMs, isAutoScrollEnabled, isLrcSynced, instant);
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
