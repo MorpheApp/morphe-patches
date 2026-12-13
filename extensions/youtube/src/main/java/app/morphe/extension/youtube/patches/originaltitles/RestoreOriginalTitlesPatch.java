@@ -250,7 +250,8 @@ public final class RestoreOriginalTitlesPatch {
 
     /**
      * Replaces the span of an outdated text that RenderNext laid out, which RenderNext does not lay out again.
-     * The text is found again from the text that RenderNext gave, and drawn in place of the outdated text.
+     * The text is found again from the text that RenderNext gave, and drawn in place of the outdated text
+     * if its title changed.
      *
      * @param span      The span that the text had.
      * @param component Name of the element of the text, or null if not known.
@@ -272,7 +273,12 @@ public final class RestoreOriginalTitlesPatch {
         @Override
         public CharSequence getUpdatedText(Spanned outdatedText) {
             try {
-                return renderNextText(component, text);
+                CharSequence updatedText = renderNextText(component, text);
+                // A text whose title did not change is kept, as the text hooks after this one
+                // can have changed it, such as the view count removed from the text below the title.
+                final int markerStart = findTitleMarker(text);
+                CharSequence shownText = markerStart < 0 ? text : text.subSequence(0, markerStart);
+                return TextUtils.equals(updatedText.toString(), shownText.toString()) ? null : updatedText;
             } catch (Exception ex) {
                 Logger.printException(() -> "getUpdatedText failure", ex);
                 return null;
