@@ -52,6 +52,9 @@ private const val EXTENSION_SINGLE_PAINT_UNIT_INTERFACE =
 private const val EXTENSION_BACKGROUND_PAINT_UNIT_INTERFACE =
     $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$BackgroundPaintUnitInterface;"
 
+private const val EXTENSION_PAINT_UNIT_LAYER_INTERFACE =
+    $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$PaintUnitLayerInterface;"
+
 private const val EXTENSION_TEXT_PAINT_UNIT_INTERFACE =
     $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$TextPaintUnitInterface;"
 
@@ -96,6 +99,11 @@ val renderNextHookPatch = patch(
                     EXTENSION_PAINT_UNITS_INTERFACE,
                     "patch_getPaintUnits",
                     it.method
+                )
+                it.classDef.addPatchInterface(
+                    EXTENSION_PAINT_UNIT_LAYER_INTERFACE,
+                    "patch_getRenderNode",
+                    it.classDef.instanceFields.first { field -> field.type == "Landroid/graphics/RenderNode;" }
                 )
             }
         }

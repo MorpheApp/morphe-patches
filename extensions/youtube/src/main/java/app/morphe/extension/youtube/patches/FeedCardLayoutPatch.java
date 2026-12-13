@@ -3,6 +3,7 @@
  * https://github.com/MorpheApp/morphe-patches/pull/3768
  * https://github.com/MorpheApp/morphe-patches/pull/3769
  * https://github.com/MorpheApp/morphe-patches/pull/3801
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -620,12 +621,19 @@ public class FeedCardLayoutPatch {
     private static WeakReference<Object> commentsPanelController = new WeakReference<>(null);
 
     /**
-     * The accessibility labels of the cards that RenderNext draws, by their element. See getRenderNextCardLabel().
+     * The accessibility labels that end with a marker, by the element that RenderNext draws.
+     * See getRenderNextLabel().
      */
-    private static final Map<byte[], String> renderNextCardLabels = Collections.synchronizedMap(new WeakHashMap<>());
+    private static final Map<byte[], String> renderNextLabels = Collections.synchronizedMap(new WeakHashMap<>());
 
-    private static final ByteTrieSearch cardLabelMarkerSearch = new ByteTrieSearch(
-            ByteTrieSearch.convertStringsToBytes(String.valueOf(CARD_LABEL_MARKER)));
+    private static final ByteTrieSearch labelMarkerSearch = new ByteTrieSearch(
+            ByteTrieSearch.convertStringsToBytes(
+                    String.valueOf(CARD_LABEL_MARKER),
+                    String.valueOf(SHELF_HEADER_LABEL_MARKER),
+                    String.valueOf(SHORTS_CELL_LABEL_MARKER),
+                    String.valueOf(VIDEO_SHELF_HEADER_LABEL_MARKER),
+                    String.valueOf(VIDEO_SHELF_ROW_LABEL_MARKER)
+            ));
     /**
      * Whether the elements are shelves with the card layout, by the bytes of the converted element.
      * The arrays are compared by identity.
@@ -2493,12 +2501,14 @@ public class FeedCardLayoutPatch {
             findShortsCells(row, cells, 0);
             for (View cell : cells) {
                 cell.getLocationOnScreen(cellLocation);
-                final int cellLeft = Math.round(rowLeft + cellLocation[0] - rowLocation[0]);
-                final int cellRight = cellLeft + Math.round(cell.getWidth() * row.getScaleX());
+                Rect cellBounds = getShortsCellBounds(cell);
+                final int cellLeft = Math.round(rowLeft + cellLocation[0] - rowLocation[0]
+                        + cellBounds.left * row.getScaleX());
+                final int cellRight = cellLeft + Math.round(cellBounds.width() * row.getScaleX());
                 left = Math.min(left, Math.min(cellLeft, row.getWidth() - cellRight));
                 right = Math.max(right, Math.max(cellRight, row.getWidth() - cellLeft));
                 bottom = Math.max(bottom, rowTop + cellLocation[1] - rowLocation[1]
-                        + cell.getHeight() * row.getScaleY());
+                        + cellBounds.bottom * row.getScaleY());
             }
             rowCells.add(cells);
         }
@@ -2521,18 +2531,27 @@ public class FeedCardLayoutPatch {
             final float rowLeft = row.getPivotX() * (1 - row.getScaleX());
             for (View cell : rowCells.get(i)) {
                 cell.getLocationOnScreen(cellLocation);
-                final int cellLeft = Math.round(rowLeft + cellLocation[0] - rowLocation[0]);
+                Rect cellBounds = getShortsCellBounds(cell);
+                final int cellLeft = Math.round(rowLeft + cellLocation[0] - rowLocation[0]
+                        + cellBounds.left * row.getScaleX());
                 final boolean leftColumn = cellLeft <= left;
-                final boolean rightColumn = cellLeft + Math.round(cell.getWidth() * row.getScaleX()) >= right;
+                final boolean rightColumn = cellLeft + Math.round(cellBounds.width() * row.getScaleX()) >= right;
                 final int corners = (topRow && leftColumn ? 8 : 0) | (topRow && rightColumn ? 4 : 0)
                         | (bottomRow && leftColumn ? 2 : 0) | (bottomRow && rightColumn ? 1 : 0);
                 // The Shorts clip their thumbnail with the rounded outline of a view inside the Short,
                 // which is replaced. The views are recycled, so it's checked every time the list is drawn.
-                ViewOutlineProvider outline = SHORTS_CELL_OUTLINES[corners];
-                setShortsCellOutline(cell, cell.getWidth(), outline, 0);
+                ShortsCellOutlineProvider outline = SHORTS_CELL_OUTLINES[corners];
+                if (isRenderNextView(cell)) {
+                    // RenderNext clips the Short in a layer, and not in a view.
+                    Outline layerOutline = new Outline();
+                    outline.setOutline(layerOutline, cellBounds.width(), cellBounds.height());
+                    ElementHostsPatch.setLayerOutline(cell, cellBounds, layerOutline);
+                } else {
+                    setShortsCellOutline(cell, cell.getWidth(), outline, 0);
+                }
 
                 // The screen bounds of the Short, for the inline player above it.
-                shortsCellOutlines.put(getScreenBounds(cell), outline);
+                shortsCellOutlines.put(getScreenBounds(cell, cellBounds), outline);
             }
         }
 
@@ -2639,7 +2658,8 @@ public class FeedCardLayoutPatch {
     }
 
     private static void findShortsCells(View view, List<View> cells, int depth) {
-        if (endsWith(view.getContentDescription(), SHORTS_CELL_LABEL_MARKER)) {
+        CharSequence label = view.getContentDescription();
+        if (endsWith(label != null ? label : getRenderNextLabel(view), SHORTS_CELL_LABEL_MARKER)) {
             cells.add(view);
             return;
         }
@@ -2650,10 +2670,31 @@ public class FeedCardLayoutPatch {
         }
     }
 
+    private static boolean isRenderNextView(View view) {
+        return ElementHostsPatch.isElementHost(view) && !ElementHostsPatch.isLithoHost(view);
+    }
+
+    /**
+     * @return The bounds of the Short, relative to the view. RenderNext draws the Short with its margins in one view.
+     */
+    private static Rect getShortsCellBounds(View cell) {
+        return isRenderNextView(cell)
+                ? ElementHostsPatch.getBackgroundBounds(cell)
+                : new Rect(0, 0, cell.getWidth(), cell.getHeight());
+    }
+
     private static String getScreenBounds(View view) {
+        return getScreenBounds(view, new Rect(0, 0, view.getWidth(), view.getHeight()));
+    }
+
+    /**
+     * @param bounds Bounds relative to the view.
+     */
+    private static String getScreenBounds(View view, Rect bounds) {
         int[] location = new int[2];
         view.getLocationOnScreen(location);
-        return location[0] + "," + location[1] + "," + view.getWidth() + "," + view.getHeight();
+        return (location[0] + bounds.left) + "," + (location[1] + bounds.top)
+                + "," + bounds.width() + "," + bounds.height();
     }
 
     /**
@@ -2699,8 +2740,10 @@ public class FeedCardLayoutPatch {
          */
         @Override
         public void getOutline(View view, Outline outline) {
-            final int width = view.getWidth();
-            final int height = view.getHeight();
+            setOutline(outline, view.getWidth(), view.getHeight());
+        }
+
+        void setOutline(Outline outline, int width, int height) {
             if (!topLeft && !topRight && !bottomLeft && !bottomRight) {
                 outline.setRect(0, 0, width, height);
                 return;
@@ -2833,7 +2876,7 @@ public class FeedCardLayoutPatch {
     private static CharSequence findLabelMarker(View view, char marker, int depth) {
         CharSequence label = view.getContentDescription();
         if (label == null) {
-            label = getRenderNextCardLabel(view);
+            label = getRenderNextLabel(view);
         }
         if (endsWith(label, marker)) {
             return label;
@@ -2851,31 +2894,47 @@ public class FeedCardLayoutPatch {
 
     /**
      * RenderNext keeps the accessibility label of an element in its native code, and sets it on the views
-     * only with a screen reader, so the label of a card is read from the element of its root view.
+     * only with a screen reader, so the label is read from the element of its root view.
      *
-     * @return The accessibility label of the card that the RenderNext root view draws,
-     *         or null if the view is not a RenderNext root view.
+     * @return The accessibility label of the card, the Short, the shelf or the shelf header that the RenderNext
+     *         root view draws, or null if the view is not a RenderNext root view.
      */
     @Nullable
-    private static String getRenderNextCardLabel(View view) {
+    private static String getRenderNextLabel(View view) {
         byte[] element = ElementHostsPatch.getRootViewElement(view);
         if (element == null) {
             return null;
         }
-        String label = renderNextCardLabels.get(element);
+        String label = renderNextLabels.get(element);
         if (label == null) {
             label = "";
-            // The elements without the marker of the converted cards are not parsed.
-            if (cardLabelMarkerSearch.matches(element)) {
+            // The elements without a marker are not parsed.
+            if (labelMarkerSearch.matches(element)) {
                 try {
-                    label = Element.parseFrom(element).getType().getComponentType().getModel().getLockupModel()
-                            .getViewModel().getLockupViewModel().getRendererContext().getAccessibilityContext()
-                            .getLabel();
+                    ElementModel model = Element.parseFrom(element).getType().getComponentType().getModel();
+                    if (model.hasLockupModel()) {
+                        label = model.getLockupModel().getViewModel().getLockupViewModel().getRendererContext()
+                                .getAccessibilityContext().getLabel();
+                    } else if (model.hasShortsVideoCellModel()) {
+                        label = model.getShortsVideoCellModel().getData().getAccessibilityText();
+                    } else if (model.hasShortsPivotItemModel()) {
+                        label = model.getShortsPivotItemModel().getData().getAccessibilityText();
+                    } else if (model.hasShelfHeaderModel()) {
+                        label = model.getShelfHeaderModel().getData().getAccessibilityText();
+                    } else if (model.hasHorizontalShelfModel()) {
+                        label = model.getHorizontalShelfModel().getData().getHeader().getAccessibilityText();
+                    } else if (model.hasShortsShelfModel()) {
+                        label = model.getShortsShelfModel().getHeader().getAccessibilityText();
+                    } else if (model.hasGridVideoModel()) {
+                        label = model.getGridVideoModel().getAccessibilityText();
+                    } else if (model.hasCompactPlaylistModel()) {
+                        label = model.getCompactPlaylistModel().getData().getAccessibilityText();
+                    }
                 } catch (Exception ex) {
-                    Logger.printException(() -> "getRenderNextCardLabel failure", ex);
+                    Logger.printException(() -> "getRenderNextLabel failure", ex);
                 }
             }
-            renderNextCardLabels.put(element, label);
+            renderNextLabels.put(element, label);
         }
         return label;
     }
@@ -2890,7 +2949,7 @@ public class FeedCardLayoutPatch {
         if (root == null || !feedShowsCards()) {
             return false;
         }
-        if (isCardLabel(getRenderNextCardLabel(root))) {
+        if (isCardLabel(getRenderNextLabel(root))) {
             return true;
         }
         if (!CARD_LAYOUT) {

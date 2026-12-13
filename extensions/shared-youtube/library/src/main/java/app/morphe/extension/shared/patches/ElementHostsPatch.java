@@ -8,8 +8,11 @@
 package app.morphe.extension.shared.patches;
 
 import android.graphics.Canvas;
+import android.graphics.Outline;
 import android.graphics.Rect;
+import android.graphics.RenderNode;
 import android.graphics.drawable.Drawable;
+import android.os.Build;
 import android.text.Layout;
 import android.text.StaticLayout;
 import android.text.TextUtils;
@@ -17,6 +20,7 @@ import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
 
 import java.lang.ref.WeakReference;
 import java.nio.charset.StandardCharsets;
@@ -98,6 +102,18 @@ public final class ElementHostsPatch {
          * Draws the paint unit where its bounds are, on a canvas of the view that draws it.
          */
         void patch_draw(Canvas canvas);
+    }
+
+    /**
+     * Interface added during patching to the RenderNext layers.
+     */
+    public interface PaintUnitLayerInterface {
+        /**
+         * @return The {@link RenderNode} the layer is drawn in, which clips the layer with its outline,
+         *         or null if the layer has none.
+         */
+        @Nullable
+        Object patch_getRenderNode();
     }
 
     /**
@@ -688,6 +704,58 @@ public final class ElementHostsPatch {
     public static View getBackgroundView(@Nullable Object unit) {
         return unit instanceof BackgroundPaintUnitInterface background
                 && background.patch_getOwner() instanceof View view ? view : null;
+    }
+
+    /**
+     * @return The bounds of the biggest background that a RenderNext view draws itself, relative to the view,
+     *         such as of a card without its margins. The whole view if it draws no background.
+     */
+    public static Rect getBackgroundBounds(View view) {
+        Rect biggest = new Rect();
+        for (Object unit : getDrawnUnits(view)) {
+            if (unit instanceof BackgroundPaintUnitInterface) {
+                Rect bounds = getBounds(view, unit);
+                if (bounds.width() * bounds.height() > biggest.width() * biggest.height()) {
+                    biggest = bounds;
+                }
+            }
+        }
+        return biggest.isEmpty() ? new Rect(0, 0, view.getWidth(), view.getHeight()) : biggest;
+    }
+
+    /**
+     * Sets the outline of the layers of a RenderNext view that have the bounds, such as the rounded corners
+     * of a card. RenderNext sets its own outline again when it lays out the layers.
+     */
+    public static void setLayerOutline(View view, Rect bounds, Outline outline) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && view instanceof PaintUnitsInterface paintUnits) {
+            setLayerOutline(view, paintUnits, bounds, outline);
+        }
+    }
+
+    @RequiresApi(Build.VERSION_CODES.Q)
+    private static void setLayerOutline(View view, PaintUnitsInterface paintUnits, Rect bounds, Outline outline) {
+        List<?> units = getPaintUnits(paintUnits);
+        if (units == null) {
+            return;
+        }
+        for (Object unit : units) {
+            if (!(unit instanceof PaintUnitsInterface layer)) {
+                continue;
+            }
+            if (unit instanceof PaintUnitLayerInterface layerInterface
+                    && layerInterface.patch_getRenderNode() instanceof RenderNode renderNode
+                    && renderNode.getClipToOutline()) {
+                // The bounds can differ by a rounded pixel.
+                Rect layerBounds = getBounds(view, unit);
+                if (Math.abs(layerBounds.left - bounds.left) <= 1 && Math.abs(layerBounds.top - bounds.top) <= 1
+                        && Math.abs(layerBounds.right - bounds.right) <= 1
+                        && Math.abs(layerBounds.bottom - bounds.bottom) <= 1) {
+                    renderNode.setOutline(outline);
+                }
+            }
+            setLayerOutline(view, layer, bounds, outline);
+        }
     }
 
     /**
