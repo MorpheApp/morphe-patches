@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/3592
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -10,9 +11,15 @@ package app.morphe.extension.youtube.patches;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
+import android.graphics.Rect;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
+import android.view.HapticFeedbackConstants;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewParent;
+import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 
 import androidx.annotation.GuardedBy;
@@ -20,8 +27,12 @@ import androidx.annotation.Nullable;
 
 
 import java.lang.ref.WeakReference;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.WeakHashMap;
 import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
@@ -29,10 +40,14 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.ui.CustomDialog;
+import app.morphe.extension.youtube.patches.utils.FeedVideoCardsPatch;
+import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.settings.Settings;
 
-// TODO RenderNext: check if these views can be RenderNext views and support them with ElementHostsPatch
-//  (texts, images and their bounds), as the feed patches do.
+/**
+ * Litho texts are recognized when Litho creates them, by the path of their component.
+ * RenderNext texts are recognized when touched, by the element of the RenderNext view that draws them.
+ */
 @SuppressWarnings("unused")
 public final class CopyTextPatch {
 
@@ -54,6 +69,15 @@ public final class CopyTextPatch {
      * Included in the identifier of the post elements.
      */
     private static final String POST = "post";
+    /**
+     * Element of a comment and its replies, or of a single comment.
+     */
+    private static final String COMMENT_THREAD_IDENTIFIER = "comment_thread.e";
+    private static final String COMMENT_IDENTIFIER = "comment.e";
+    /**
+     * RenderNext pads a text it cuts off with an ellipsis with this character, to keep the length of the text.
+     */
+    private static final char ELLIPSIS_PADDING = '﻿';
     /**
      * Shorter texts of a post are the counts and the buttons, such as "12" or "Like".
      */
@@ -99,6 +123,18 @@ public final class CopyTextPatch {
     @GuardedBy("itself")
     private static final Map<String, String> selectableTexts =
             Utils.createSizeRestrictedMap(MAX_SELECTABLE_TEXTS, true);
+
+    private enum RenderNextElementType {
+        OTHER,
+        DESCRIPTION,
+        POST,
+        COMMENT
+    }
+
+    /**
+     * Elements of the RenderNext views -> their type. Used only on the main thread.
+     */
+    private static final Map<byte[], RenderNextElementType> renderNextElementTypes = new WeakHashMap<>();
 
     /**
      * The view made long clickable, so the long click is removed again
@@ -289,7 +325,7 @@ public final class CopyTextPatch {
                 longClickViewRef = new WeakReference<>(null);
             }
 
-            if (!findCopyableText(host)) {
+            if (!findCopyableText(ElementHostsPatch.getTexts(host))) {
                 return;
             }
 
@@ -311,16 +347,258 @@ public final class CopyTextPatch {
         }
     }
 
-    private static boolean findCopyableText(ViewGroup host) {
+    /**
+     * Injection point.
+     * <p>
+     * RenderNext views handle a long press themselves, without a long click listener,
+     * so the long press of a copyable text is detected here. Once the text is copied,
+     * the touch is canceled for the RenderNext views, so the tap is not handled too,
+     * and the rest of the touch is taken.
+     *
+     * @return If the touch is taken.
+     */
+    public static boolean onRenderNextTouch(ViewGroup host, MotionEvent event) {
+        if (!ENABLED) {
+            return false;
+        }
+
+        try {
+            final int action = event.getActionMasked();
+            if (renderNextLongPress.canceling) {
+                return false;
+            }
+            if (action == MotionEvent.ACTION_DOWN) {
+                // Parents get the touch before their children, so the view that draws the text
+                // is the last one found.
+                if (host == ElementHostsPatch.getRootView(host)) {
+                    renderNextLongPress.reset();
+                    renderNextLongPress.downX = event.getRawX();
+                    renderNextLongPress.downY = event.getRawY();
+                }
+                if (findCopyableText(getRenderNextShownTexts(host, event))) {
+                    renderNextLongPress.schedule(host);
+                }
+                return false;
+            }
+
+            if (renderNextLongPress.copied) {
+                // The root view takes the rest of the touch, so its children do not get it.
+                if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+                    renderNextLongPress.reset();
+                }
+                return true;
+            }
+
+            if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) {
+                renderNextLongPress.reset();
+            } else if (action == MotionEvent.ACTION_MOVE) {
+                final float dx = event.getRawX() - renderNextLongPress.downX;
+                final float dy = event.getRawY() - renderNextLongPress.downY;
+                final int slop = ViewConfiguration.get(host.getContext()).getScaledTouchSlop();
+                if (dx * dx + dy * dy > slop * slop) {
+                    renderNextLongPress.reset();
+                }
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onRenderNextTouch failure", ex);
+        }
+        return false;
+    }
+
+    /**
+     * A long press of a RenderNext view. Used only on the main thread.
+     */
+    private static final class RenderNextLongPress implements Runnable {
+        private final Handler handler = new Handler(Looper.getMainLooper());
+        private WeakReference<View> viewRef = new WeakReference<>(null);
+        private float downX;
+        private float downY;
+        private boolean scheduled;
+        /** If the text was copied, so the rest of the touch is taken. */
+        private boolean copied;
+        /** If the touch is being canceled for the RenderNext views. */
+        private boolean canceling;
+
+        void schedule(View view) {
+            handler.removeCallbacks(this);
+            viewRef = new WeakReference<>(view);
+            scheduled = true;
+            handler.postDelayed(this, ViewConfiguration.getLongPressTimeout());
+        }
+
+        void reset() {
+            if (scheduled) {
+                handler.removeCallbacks(this);
+                scheduled = false;
+            }
+            viewRef = new WeakReference<>(null);
+            copied = false;
+        }
+
+        @Override
+        public void run() {
+            try {
+                scheduled = false;
+                View view = viewRef.get();
+                if (view == null || !view.isAttachedToWindow()) {
+                    return;
+                }
+                if (!LONG_CLICK_LISTENER.onLongClick(view)) {
+                    return;
+                }
+                copied = true;
+                view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+
+                View root = ElementHostsPatch.getRootView(view);
+                if (root != null) {
+                    final long now = SystemClock.uptimeMillis();
+                    MotionEvent cancel = MotionEvent.obtain(now, now, MotionEvent.ACTION_CANCEL, 0, 0, 0);
+                    canceling = true;
+                    try {
+                        root.dispatchTouchEvent(cancel);
+                    } finally {
+                        canceling = false;
+                        cancel.recycle();
+                    }
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "RenderNextLongPress failure", ex);
+            }
+        }
+    }
+
+    private static final RenderNextLongPress renderNextLongPress = new RenderNextLongPress();
+
+    private static boolean isRenderNextView(View view) {
+        return ElementHostsPatch.isElementHost(view) && !ElementHostsPatch.isLithoHost(view);
+    }
+
+    /**
+     * RenderNext does not create its texts with the text hook, so the texts of a RenderNext view
+     * are recognized when it is touched, by the element of the view.
+     *
+     * @return The texts the RenderNext view group draws, with the texts of its child views under the touch
+     *         that are not view groups, such as a text with links, which do not get the touch hook.
+     */
+    private static List<CharSequence> getRenderNextShownTexts(ViewGroup host, MotionEvent event) {
+        List<CharSequence> hostTexts = ElementHostsPatch.getTexts(host);
+        List<CharSequence> childTexts = new ArrayList<>();
+        Rect bounds = new Rect();
+        for (int i = 0, count = host.getChildCount(); i < count; i++) {
+            View child = host.getChildAt(i);
+            if (child instanceof ViewGroup || child.getVisibility() != View.VISIBLE || !isRenderNextView(child)) {
+                continue;
+            }
+            bounds.set(child.getLeft(), child.getTop(), child.getRight(), child.getBottom());
+            if (bounds.contains((int) event.getX(), (int) event.getY())) {
+                childTexts.addAll(ElementHostsPatch.getTexts(child));
+            }
+        }
+
+        switch (getRenderNextElementType(host)) {
+            case DESCRIPTION -> {
+                // The description is drawn as one text, while the element has it in parts.
+                if (SELECT_TEXT) {
+                    addSelectableTexts(hostTexts);
+                    addSelectableTexts(childTexts);
+                }
+            }
+            case COMMENT -> {
+                // The comment text is not in the element. It is drawn by a child view of the column
+                // with the header row, the comment text and the buttons, which is the first node of the comment.
+                if (COPY_COMMENTS && host.getParent() instanceof View comment
+                        && comment.getParent() == ElementHostsPatch.getRootView(host)) {
+                    synchronized (commentTexts) {
+                        for (CharSequence text : childTexts) {
+                            String trimmed = removeEllipsisPadding(text.toString()).trim();
+                            if (!trimmed.isEmpty()) {
+                                commentTexts.put(trimmed, Boolean.TRUE);
+                            }
+                        }
+                    }
+                }
+            }
+            default -> {
+            }
+        }
+
+        if (childTexts.isEmpty()) {
+            return hostTexts;
+        }
+        List<CharSequence> texts = new ArrayList<>(hostTexts);
+        texts.addAll(childTexts);
+        return texts;
+    }
+
+    private static void addSelectableTexts(List<CharSequence> texts) {
+        synchronized (selectableTexts) {
+            for (CharSequence text : texts) {
+                String trimmed = removeEllipsisPadding(text.toString()).trim();
+                if (!trimmed.isEmpty()) {
+                    selectableTexts.put(normalize(trimmed), trimmed);
+                }
+            }
+        }
+    }
+
+    /**
+     * @return The type of the element of a RenderNext view, by its identifiers. When the element is first seen,
+     *         the texts of a post element are added, as a long post text is shown cut off.
+     */
+    private static RenderNextElementType getRenderNextElementType(View view) {
+        byte[] element = ElementHostsPatch.getRootViewElement(ElementHostsPatch.getRootView(view));
+        if (element == null) {
+            return RenderNextElementType.OTHER;
+        }
+        RenderNextElementType type = renderNextElementTypes.get(element);
+        if (type != null) {
+            return type;
+        }
+
+        type = RenderNextElementType.OTHER;
+        List<ProtoNode> message = ProtoNode.parse(element);
+        List<String> texts = message == null ? Collections.emptyList() : ProtoNode.texts(message);
+        // The first text with a template name is the identifier of the element.
+        String identifier = null;
+        for (String text : texts) {
+            if (FeedVideoCardsPatch.hasTemplate(text)) {
+                identifier = text;
+                break;
+            }
+        }
+        if (identifier != null) {
+            if (identifier.startsWith(DESCRIPTION_IDENTIFIER) || identifier.startsWith(SHORTS_DESCRIPTION_IDENTIFIER)) {
+                type = RenderNextElementType.DESCRIPTION;
+            } else if (identifier.startsWith(COMMENT_THREAD_IDENTIFIER) || identifier.startsWith(COMMENT_IDENTIFIER)) {
+                type = RenderNextElementType.COMMENT;
+            } else if (identifier.contains(POST)) {
+                type = RenderNextElementType.POST;
+                if (SELECT_TEXT) {
+                    synchronized (selectableTexts) {
+                        for (String text : texts) {
+                            String trimmed = text.trim();
+                            if (trimmed.length() >= MIN_POST_TEXT_LENGTH && !FeedVideoCardsPatch.hasTemplate(trimmed)) {
+                                selectableTexts.put(normalize(trimmed), trimmed);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        renderNextElementTypes.put(element, type);
+        return type;
+    }
+
+    private static boolean findCopyableText(List<CharSequence> shownTexts) {
         String shown = shownTitle;
         // Restore original titles replaces the shown title when its text hook runs after this one.
         String title = COPY_VIDEO_TITLE ? VideoInformation.getVideoTitle().trim() : "";
 
-        for (CharSequence text : ElementHostsPatch.getTexts(host)) {
+        for (CharSequence text : shownTexts) {
             if (text == null) {
                 continue;
             }
-            String itemText = text.toString().trim();
+            String itemText = removeEllipsisPadding(text.toString()).trim();
             if (itemText.isEmpty()) {
                 continue;
             }
@@ -361,6 +639,14 @@ public final class CopyTextPatch {
             }
         }
         return false;
+    }
+
+    private static String removeEllipsisPadding(String text) {
+        int end = text.length();
+        while (end > 0 && text.charAt(end - 1) == ELLIPSIS_PADDING) {
+            end--;
+        }
+        return text.substring(0, end);
     }
 
     private static void setTouchedText(String text, String toastKey, boolean selectable) {
@@ -466,7 +752,7 @@ public final class CopyTextPatch {
                 return view;
             }
             ViewParent parent = view.getParent();
-            if (!ElementHostsPatch.isLithoHost(parent)) {
+            if (!ElementHostsPatch.isElementHost(parent)) {
                 return null;
             }
             view = (View) parent;
