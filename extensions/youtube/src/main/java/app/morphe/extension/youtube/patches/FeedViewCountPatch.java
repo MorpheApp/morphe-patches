@@ -485,6 +485,31 @@ public final class FeedViewCountPatch {
     }
 
     /**
+     * Used by the Hide layout components patch for the RenderNext texts below the title, such as
+     * "Channel   1.2M   3d ago", which are not created by the hook of the feed subtitle and have no icon.
+     *
+     * @return The start and end index of the view count, and the start index of the upload time,
+     *         or null if the text has no view count. The view count section includes the delimiter
+     *         before it, or after it if the text starts with it, so no delimiter is left alone.
+     */
+    @Nullable
+    public static int[] findSubtitleSections(CharSequence text) {
+        ViewCountMatch match = findViewCount(text.toString(), Locale.getDefault());
+        if (match == null) {
+            return null;
+        }
+        List<Segment> segments = match.segments;
+        final int index = match.index;
+        final boolean isLast = index == segments.size() - 1;
+        Segment segment = segments.get(index);
+        final int uploadTimeStart = isLast ? text.length() : segment.end;
+        if (index > 0) {
+            return new int[]{segments.get(index - 1).end, segment.end, uploadTimeStart};
+        }
+        return new int[]{0, isLast ? segment.end : segments.get(1).start, uploadTimeStart};
+    }
+
+    /**
      * @return The view count of the texts below the title, or null if not found.
      */
     @Nullable
