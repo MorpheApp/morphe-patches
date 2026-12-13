@@ -15,6 +15,7 @@ import android.util.Pair;
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.Collections;
@@ -132,7 +133,7 @@ public final class ChannelWhitelist {
         // Reparsing only when the raw value changed also picks up setting imports.
         if (!json.equals(cachedJson.get(type))) {
             cachedJson.put(type, json);
-            cachedChannels.put(type, parse(json));
+            cachedChannels.put(type, parse(type, json));
         }
         return cachedChannels.get(type);
     }
@@ -173,23 +174,26 @@ public final class ChannelWhitelist {
         }
     }
 
-    private static Map<String, String> parse(String json) {
+    private static Map<String, String> parse(WhitelistType type, String json) {
         Map<String, String> channels = new LinkedHashMap<>();
         try {
             if (!json.isEmpty()) {
                 JSONArray whitelist = new JSONArray(json);
                 for (int i = 0, length = whitelist.length(); i < length; i++) {
-                    JSONObject entry = whitelist.optJSONObject(i);
-                    if (entry != null) {
-                        String id = entry.optString("id");
-                        if (!id.isEmpty()) {
-                            channels.put(id, entry.optString("name"));
-                        }
+                    JSONObject entry = whitelist.getJSONObject(i);
+                    String id = entry.getString("id");
+                    if (id.isEmpty()) {
+                        throw new JSONException("Whitelist entry with empty id");
                     }
+                    channels.put(id, entry.optString("name"));
                 }
             }
         } catch (Exception ex) {
+            // A partially parsed list must never be cached or saved back, which would
+            // permanently drop the channels that were not read. Reset, as logged.
             Logger.printInfo(() -> "Whitelist JSON parse error, resetting", ex);
+            type.setting.resetToDefault();
+            return Collections.emptyMap();
         }
         return Collections.unmodifiableMap(channels);
     }
