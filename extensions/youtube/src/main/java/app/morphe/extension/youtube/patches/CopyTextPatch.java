@@ -413,6 +413,9 @@ public final class CopyTextPatch {
         private WeakReference<View> viewRef = new WeakReference<>(null);
         private float downX;
         private float downY;
+        /** Location of the view on the screen when the touch started. */
+        private final int[] viewLocation = new int[2];
+        private final int[] currentLocation = new int[2];
         private boolean scheduled;
         /** If the text was copied, so the rest of the touch is taken. */
         private boolean copied;
@@ -422,6 +425,7 @@ public final class CopyTextPatch {
         void schedule(View view) {
             handler.removeCallbacks(this);
             viewRef = new WeakReference<>(view);
+            view.getLocationOnScreen(viewLocation);
             scheduled = true;
             handler.postDelayed(this, ViewConfiguration.getLongPressTimeout());
         }
@@ -441,6 +445,12 @@ public final class CopyTextPatch {
                 scheduled = false;
                 View view = viewRef.get();
                 if (view == null || !view.isAttachedToWindow()) {
+                    return;
+                }
+                // A list that scrolls takes the touch, and the view can miss the end of the touch
+                // if another hook took it first.
+                view.getLocationOnScreen(currentLocation);
+                if (currentLocation[0] != viewLocation[0] || currentLocation[1] != viewLocation[1]) {
                     return;
                 }
                 if (!LONG_CLICK_LISTENER.onLongClick(view)) {
