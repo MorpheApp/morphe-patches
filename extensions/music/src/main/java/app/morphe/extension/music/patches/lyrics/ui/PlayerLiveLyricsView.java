@@ -388,6 +388,16 @@ public final class PlayerLiveLyricsView extends View
         });
     }
 
+    /** Re-tints strips after the cover palette changes. */
+    public static void onTextColorPaletteChanged() {
+        Utils.runOnMainThreadNowOrLater(() -> {
+            for (PlayerLiveLyricsView view : ACTIVE_VIEWS) {
+                view.updateForegroundTint();
+                view.invalidate();
+            }
+        });
+    }
+
     /** Re-evaluates whether tapping the live lyrics strip can open the lyrics panel. */
     public static void refreshLaunchAvailability() {
         Utils.runOnMainThreadNowOrLater(() -> {
@@ -404,6 +414,20 @@ public final class PlayerLiveLyricsView extends View
     }
 
     private void updateForegroundTint() {
+        final int resolvedRgb = LyricsBackgroundStyle.keepsAppTextColor(false)
+                ? appForegroundRgb()
+                : LyricsBackgroundStyle.resolveSurfaceTextColor(false) & 0x00FFFFFF;
+        if (defaultForegroundRgb != resolvedRgb) {
+            defaultForegroundRgb = resolvedRgb;
+            foregroundRgb = cachedLineIndex >= 0 ? activeForegroundRgb(cachedLineIndex) : resolvedRgb;
+            invalidate();
+        }
+        textPaint.setColor(tintColor(SUNG_BASE_ALPHA));
+        chevronPaint.setColor(tintRgb(defaultForegroundRgb, CHEVRON_BASE_ALPHA));
+    }
+
+    /** The most opaque text colour of the sibling player views, or white if there is none. */
+    private int appForegroundRgb() {
         int resolvedRgb = 0xFFFFFF;
         if (getParent() instanceof ViewGroup parent) {
             int bestAlpha = -1;
@@ -422,13 +446,7 @@ public final class PlayerLiveLyricsView extends View
                 }
             }
         }
-        if (defaultForegroundRgb != resolvedRgb) {
-            defaultForegroundRgb = resolvedRgb;
-            foregroundRgb = cachedLineIndex >= 0 ? activeForegroundRgb(cachedLineIndex) : resolvedRgb;
-            invalidate();
-        }
-        textPaint.setColor(tintColor(SUNG_BASE_ALPHA));
-        chevronPaint.setColor(tintRgb(defaultForegroundRgb, CHEVRON_BASE_ALPHA));
+        return resolvedRgb;
     }
 
     private int activeForegroundRgb(int lineIndex) {

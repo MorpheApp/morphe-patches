@@ -156,11 +156,10 @@ public final class AiProtocolDetector {
         addCandidate(candidates, AiProtocol.ANTHROPIC);
 
         String lastError = "Could not detect protocol";
-        AiProtocol lastProtocol = preferred;
+        String preferredError = null;
 
         for (AiProtocol candidate : candidates) {
             String error = probe(endpoint.withProtocol(candidate), candidate);
-            lastProtocol = candidate;
             if (error == null) {
                 boolean locked = urlLocked && candidate == preferred;
                 Confidence confidence = locked ? Confidence.HIGH : Confidence.MEDIUM;
@@ -168,10 +167,15 @@ public final class AiProtocolDetector {
                 return ValidationResult.success(candidate, locked, confidence, reason);
             }
             lastError = error;
+            if (candidate == preferred) {
+                preferredError = error;
+            }
         }
 
-        // Keep uncertainty on failure; do not silently switch protocol.
-        return ValidationResult.failure(lastError, lastProtocol, urlLocked, urlConfidence, urlReason);
+        // Keep uncertainty on failure; do not silently switch protocol. Show why the
+        // protocol the URL/feature pointed at failed, not which probe happened to run last.
+        final String reportedError = preferredError != null ? preferredError : lastError;
+        return ValidationResult.failure(reportedError, preferred, urlLocked, urlConfidence, urlReason);
     }
 
     private static String probe(Endpoint endpoint, AiProtocol protocol) {

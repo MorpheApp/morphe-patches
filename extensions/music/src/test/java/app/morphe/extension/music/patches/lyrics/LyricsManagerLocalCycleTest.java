@@ -18,6 +18,7 @@ import java.util.List;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.requests.LocalLyricsFetcher;
+import app.morphe.extension.music.patches.lyrics.storage.ImportedLyricsStore;
 
 public class LyricsManagerLocalCycleTest {
 
@@ -87,5 +88,14 @@ public class LyricsManagerLocalCycleTest {
         assertFalse(LyricsManager.shouldRefreshLocal(local, null));
         assertFalse(LyricsManager.shouldRefreshLocal(local, Lyrics.NOT_FOUND));
         assertFalse(LyricsManager.shouldRefreshLocal(null, local));
+    }
+
+    @Test
+    public void importedLyricsAreRecognisedForQueueFiltering() {
+        assertTrue(LyricsManager.isImportedLyrics(
+                lyrics(ImportedLyricsStore.PROVIDER_NAME, "imported line")));
+        assertFalse(LyricsManager.isImportedLyrics(
+                lyrics(LocalLyricsFetcher.PROVIDER_NAME, "local line")));
+        assertFalse(LyricsManager.isImportedLyrics(null));
     }
 }

@@ -310,6 +310,7 @@ val lyricsPatch = patch(
                     SwitchPreference("morphe_music_lyrics_player_live", summary = true),
                     SwitchPreference("morphe_music_lyrics_miniplayer", summary = true),
                     SwitchPreference("morphe_music_lyrics_mediasession", summary = true),
+                    SwitchPreference("morphe_music_lyrics_lyricinfo_lockscreen", summary = true),
                     NonInteractivePreference(
                         key = "morphe_music_lyrics_mini_track_format",
                         summaryKey = "morphe_music_lyrics_mini_track_format_menu_summary",

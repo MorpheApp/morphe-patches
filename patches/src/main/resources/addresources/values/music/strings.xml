@@ -999,6 +999,9 @@ Required cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
     <string name="morphe_music_lyrics_import_ttml">Import TTML file</string>
     <string name="morphe_music_lyrics_import_ttml_success">Imported lyrics from the file</string>
     <string name="morphe_music_lyrics_import_ttml_invalid">The file has no TTML lyrics</string>
+    <string name="morphe_music_lyrics_import_ttml_cleared">Imported lyrics cleared</string>
+    <string name="morphe_music_lyrics_import_ttml_clear_failed">Could not clear the imported lyrics</string>
+    <string name="morphe_music_lyrics_import_ttml_stale">The song changed while importing the file</string>
     <string name="morphe_music_lyrics_saved">Saved</string>
     <string name="morphe_music_lyrics_written_by">Written by: %s</string>
     <string name="morphe_music_lyrics_word_sync_title">Highlight synced words or syllables</string>
@@ -1069,6 +1072,7 @@ Required cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
     <string name="morphe_music_lyrics_text_color_preset_6">Warm white</string>
     <string name="morphe_music_lyrics_text_color_preset_7">Black</string>
     <string name="morphe_music_lyrics_duet_palette">Edit duet colors</string>
+    <string name="morphe_music_lyrics_duet_palette_flash">Distinguish vocal colors</string>
     <string name="morphe_music_lyrics_duet_colors_title">Duet vocal colors</string>
     <string name="morphe_music_lyrics_duet_colors_hint">Tap an agent to switch preset colors. Long-press to set a custom color</string>
     <string name="morphe_music_lyrics_preview_line_active">Current lyric line</string>
@@ -1078,6 +1082,8 @@ Required cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
     <string name="morphe_music_lyrics_preview_line_background_translation">Background translated or secondary line</string>
     <string name="morphe_music_lyrics_mediasession_title">Show MediaSession Lyrics on lock screen</string>
     <string name="morphe_music_lyrics_mediasession_summary">Shows the current line on the lock screen, Android Auto and Bluetooth</string>
+    <string name="morphe_music_lyrics_lyricinfo_lockscreen_title">Show lyricInfo Lyrics on lock screen</string>
+    <string name="morphe_music_lyrics_lyricinfo_lockscreen_summary">Publishes timed lyrics in the lyricInfo metadata for ColorOS (OPPO systems) lock-screen lyrics and other apps or modules that read lyricInfo; some systems require enabling it for a specific package name</string>
     <string name="morphe_music_lyrics_miniplayer_title">Show Miniplayer Lyrics</string>
     <string name="morphe_music_lyrics_miniplayer_summary">Shows the current line in the miniplayer, with the track moved to the subtitle</string>
     <string name="morphe_music_lyrics_player_live_title">Show live lyrics below track title</string>
@@ -1106,7 +1112,7 @@ Required cookies: SID, HSID, SSID, SAPISID, __Secure-3PAPISID, __Secure-1PAPISID
     <string name="morphe_music_lyrics_mini_artist_timing_explanation">For multiline animations only. Keep each frame for at least the minimum time. At the maximum, advance the artist line even when the lyric stays the same.</string>
     <string name="morphe_music_lyrics_mini_artist_timing_invalid">Minimum must be 0 or greater. Maximum must be greater than 0 and at least the minimum.</string>
     <string name="morphe_music_lyrics_mini_line_limits_title">Line length limits</string>
-    <string name="morphe_music_lyrics_mini_line_limits_summary">Lyric and artist line limits, and full-width character weight</string>
+    <string name="morphe_music_lyrics_mini_line_limits_summary">Lyric and artist line limits for the Miniplayer and MediaSession, and full-width character weight</string>
     <string name="morphe_music_lyrics_mini_line_limits_lyrics">"Lyric line limit
 Split longer lyrics into balanced halves. 0 disables splitting."</string>
     <string name="morphe_music_lyrics_mini_line_limits_artist">"Artist line limit

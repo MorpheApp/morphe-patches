@@ -8,7 +8,6 @@
 package app.morphe.extension.music.patches.lyrics.ui;
 
 import android.content.Context;
-import android.graphics.Color;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -30,6 +29,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.theme.ThemeUtils;
 
 /**
  * Lyrics tab for device files.
@@ -160,7 +160,7 @@ public final class DeviceLyricsTab {
         TextView unavailable = new TextView(context);
         unavailable.setText(ResourceUtils.getIdentifier(ResourceType.STRING,
                 "morphe_music_lyrics_device_unavailable"));
-        unavailable.setTextColor(Color.WHITE);
+        unavailable.setTextColor(ThemeUtils.getAppForegroundColor());
         unavailable.setGravity(Gravity.CENTER);
         page.addView(unavailable, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));

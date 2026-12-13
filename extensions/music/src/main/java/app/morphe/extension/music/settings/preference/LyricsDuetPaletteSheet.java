@@ -11,8 +11,10 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -20,6 +22,7 @@ import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
@@ -35,6 +38,7 @@ import app.morphe.extension.music.patches.lyrics.ui.LyricsDuetColors.DuetSlot;
 import app.morphe.extension.music.settings.MusicActivityHook;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
@@ -56,8 +60,10 @@ public final class LyricsDuetPaletteSheet {
         }
         Map<String, String> agentNames = lyrics == null ? null : lyrics.agentNames();
 
-        LinearLayout sheet = SheetBottomDialog.createMainLayout(
-                context, str("morphe_music_lyrics_duet_colors_title"));
+        LinearLayout sheet = SheetBottomDialog.createMainLayout(context);
+        sheet.setPadding(Dim.dp(20), 0, Dim.dp(20), Dim.dp(16));
+        sheet.addView(SheetBottomDialog.createTitle(context,
+                str("morphe_music_lyrics_duet_colors_title")));
         SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, sheet);
 
         TagStrip tagStrip = createTagStrip(context, slots, agentNames, onChanged);
@@ -70,21 +76,35 @@ public final class LyricsDuetPaletteSheet {
         content.addView(tagStrip.root());
         content.addView(tagHint);
 
-        Button reset = CustomDialog.createAccentButton(
-                context, str("morphe_settings_reset"), () -> {
+        Button reset = pillButton(
+                context, str("morphe_settings_reset"),
+                ThemeUtils.getOkButtonTextColor(), ThemeUtils.getOkButtonBackgroundColor(), () -> {
                     LyricsDuetColors.resetAllToDefaults();
                     tagStrip.refresh().run();
                     if (onChanged != null) {
                         onChanged.run();
                     }
                 });
-        Button openTextSize = CustomDialog.createButton(
-                context, str("morphe_music_lyrics_text_size_title"), () -> {
+        Button openTextSize = pillButton(
+                context, str("morphe_music_lyrics_text_size_title"),
+                ThemeUtils.getCancelOrNeutralButtonTextColor(),
+                ThemeUtils.getCancelOrNeutralButtonBackgroundColor(), () -> {
                     dialog.dismissImmediately();
                     MusicActivityHook.openSettings(context, "morphe_music_lyrics_text_size");
                 });
-        SheetBottomDialog.addScrollableContent(sheet, content);
-        sheet.addView(CustomDialog.createButtonRow(context, openTextSize, reset));
+        ScrollView scroll = SheetBottomDialog.createCappedScrollView(context, 70);
+        scroll.addView(content);
+        sheet.addView(scroll);
+        LinearLayout actions = new LinearLayout(context);
+        actions.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams openParams = new LinearLayout.LayoutParams(0, Dim.dp(48), 1);
+        openParams.setMarginEnd(Dim.dp(8));
+        actions.addView(openTextSize, openParams);
+        actions.addView(reset, new LinearLayout.LayoutParams(0, Dim.dp(48), 1));
+        LinearLayout.LayoutParams actionsParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        actionsParams.topMargin = Dim.dp(12);
+        sheet.addView(actions, actionsParams);
 
         try {
             dialog.show();
@@ -143,7 +163,7 @@ public final class LyricsDuetPaletteSheet {
             tag.setEllipsize(TextUtils.TruncateAt.END);
             tag.setIncludeFontPadding(false);
             tag.setFocusable(true);
-            tag.setMinHeight(Dim.dp(40));
+            tag.setMinHeight(Dim.dp(48));
             tag.setPadding(Dim.dp12, Dim.dp8, Dim.dp12, Dim.dp8);
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT,
@@ -224,9 +244,7 @@ public final class LyricsDuetPaletteSheet {
 
     private static int resolvedColor(String agentId) {
         if (LyricsDuetColors.AGENT_V1.equalsIgnoreCase(agentId.trim())) {
-            int slot = LyricsBackgroundStyle.savedTextColorSlot(false);
-            String custom = LyricsBackgroundStyle.savedCustomTextColor(false);
-            return LyricsBackgroundStyle.resolveTextColor(slot, custom, false);
+            return LyricsDuetColors.normalLineTextColor();
         }
         return LyricsDuetColors.parseHexOrDefault(
                 LyricsDuetColors.savedHex(agentId), LyricsDuetColors.defaultColor(agentId));
@@ -277,5 +295,27 @@ public final class LyricsDuetPaletteSheet {
             }
         }
         return "v" + Math.max(1, ordinal);
+    }
+
+    /** A 48dp pill action button styled like the playback speed sheet actions. */
+    private static Button pillButton(Context context, String label, int textColor,
+                                     int background, Runnable action) {
+        Button button = new Button(context);
+        button.setText(label);
+        button.setAllCaps(false);
+        button.setTextColor(textColor);
+        button.setMinWidth(0);
+        button.setMinimumWidth(0);
+        button.setMinHeight(0);
+        button.setMinimumHeight(0);
+        button.setPaddingRelative(Dim.dp(8), 0, Dim.dp(8), 0);
+        button.setStateListAnimator(null);
+        GradientDrawable shape = new GradientDrawable();
+        shape.setCornerRadius(Dim.dp(24));
+        shape.setColor(background);
+        int ripple = (textColor & 0x00FFFFFF) | 0x29000000;
+        button.setBackground(new RippleDrawable(ColorStateList.valueOf(ripple), shape, null));
+        button.setOnClickListener(view -> action.run());
+        return button;
     }
 }

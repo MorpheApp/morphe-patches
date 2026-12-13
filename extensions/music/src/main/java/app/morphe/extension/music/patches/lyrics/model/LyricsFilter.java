@@ -46,6 +46,23 @@ public final class LyricsFilter {
     /** Credit blocks live at the top and bottom; only scan this many lines at each end. */
     private static final int CREDIT_SCAN_LINES = 15;
     private static final Pattern TOKEN_PATTERN = Pattern.compile("[\\p{L}\\p{N}']+");
+
+    /**
+     * The best lexical overlap of a line with a seed list, and where that seed appears
+     * contiguously in the line (letters and digits only, lower case), or -1 if it does not.
+     */
+    record OverlapMatch(float overlap, int matchStart) {
+        static final OverlapMatch NONE = new OverlapMatch(0f, -1);
+
+        boolean contiguous() {
+            return matchStart >= 0;
+        }
+
+        boolean matchAtStart() {
+            return matchStart == 0;
+        }
+    }
+
     @Nullable
     private static volatile String cachedCreditMarkers;
     @Nullable
@@ -187,8 +204,11 @@ public final class LyricsFilter {
         }
         if (!LyricsEmbeddingBridge.hasCategory(Category.LYRIC_JUNK)) {
             LyricsEmbeddingIndex.ensure(Utils.getContext(),
-                    Category.LYRIC_JUNK, Category.PROPER_NOUN);
+                    Category.LYRIC_JUNK, Category.PROPER_NOUN, Category.STOPWORD);
             return lyrics;
+        }
+        if (!LyricsEmbeddingBridge.hasCategory(Category.STOPWORD)) {
+            LyricsEmbeddingIndex.ensure(Utils.getContext(), Category.STOPWORD);
         }
 
         List<LyricsLine> original = lyrics.lines();
@@ -266,18 +286,13 @@ public final class LyricsFilter {
                 int lineIndex = candidates.get(k);
                 String text = original.get(lineIndex).text().trim();
                 float protection = maxProtection(score);
-                float overlap = lexicalOverlap(text, junkSeeds);
+                OverlapMatch match = lexicalOverlapMatch(text, junkSeeds);
                 boolean edgeLine = lineIndex < CREDIT_SCAN_LINES
                         || lineIndex >= size - CREDIT_SCAN_LINES;
                 float requiredOverlap = Math.min(1f,
                         minOverlap + (edgeLine ? 0f : middleBonus));
-                if (Float.isNaN(junk) || junk < effectiveThreshold) {
-                    continue;
-                }
-                if (!Float.isNaN(protection) && junk - protection < margin) {
-                    continue;
-                }
-                if (overlap < requiredOverlap) {
+                if (!isLyricJunk(junk, effectiveThreshold, protection, margin,
+                        match.overlap(), requiredOverlap, match.contiguous())) {
                     continue;
                 }
                 removals.add(new int[]{lineIndex, Float.floatToIntBits(junk)});
@@ -414,12 +429,28 @@ public final class LyricsFilter {
             float credit = scores.get(k).credit();
             int lineIndex = candidates.get(k);
             String text = lines.get(lineIndex).text().trim();
-            float overlap = lexicalOverlap(text, creditSeeds);
-            if (!Float.isNaN(credit) && credit >= effectiveThreshold
-                    && overlap >= minOverlap) {
+            OverlapMatch match = lexicalOverlapMatch(text, creditSeeds);
+            if (shouldMarkCreditEmbedding(credit, effectiveThreshold,
+                    match.overlap(), minOverlap, match.matchAtStart())) {
                 isCredit[lineIndex] = true;
             }
         }
+    }
+
+    static boolean shouldMarkCreditEmbedding(float credit, float effectiveThreshold,
+                                             float overlap, float minOverlap,
+                                             boolean matchAtStart) {
+        return !Float.isNaN(credit) && credit >= effectiveThreshold
+                && overlap >= minOverlap && matchAtStart;
+    }
+
+    static boolean isLyricJunk(float junk, float effectiveThreshold, float protection,
+                               float margin, float overlap, float requiredOverlap,
+                               boolean contiguousSeed) {
+        return !Float.isNaN(junk) && junk >= effectiveThreshold
+                && (Float.isNaN(protection) || junk - protection >= margin)
+                && overlap >= requiredOverlap
+                && contiguousSeed;
     }
 
     private static float clamp(float value, float min, float max) {
@@ -460,11 +491,16 @@ public final class LyricsFilter {
     }
 
     public static float lexicalOverlap(String text, List<String> seeds) {
+        return lexicalOverlapMatch(text, seeds).overlap();
+    }
+
+    static OverlapMatch lexicalOverlapMatch(String text, List<String> seeds) {
         Set<String> lineGrams = grams(text);
         if (lineGrams.isEmpty()) {
-            return 0f;
+            return OverlapMatch.NONE;
         }
         float best = 0f;
+        String bestSeed = null;
         for (String seed : seeds) {
             Set<String> seedGrams = grams(seed);
             if (seedGrams.isEmpty()) {
@@ -479,9 +515,24 @@ public final class LyricsFilter {
             float overlap = (float) common / Math.min(seedGrams.size(), lineGrams.size());
             if (overlap > best) {
                 best = overlap;
+                bestSeed = seed;
             }
         }
-        return best;
+        if (bestSeed == null) {
+            return OverlapMatch.NONE;
+        }
+        return new OverlapMatch(best, normalizedIndexOf(text, bestSeed));
+    }
+
+    private static int normalizedIndexOf(String text, String seed) {
+        String normalizedSeed = alnumLower(seed);
+        return normalizedSeed.isEmpty() ? -1 : alnumLower(text).indexOf(normalizedSeed);
+    }
+
+    private static String alnumLower(String value) {
+        int[] points = value.toLowerCase(Locale.ROOT).codePoints()
+                .filter(Character::isLetterOrDigit).toArray();
+        return new String(points, 0, points.length);
     }
 
     private static Set<String> grams(String text) {

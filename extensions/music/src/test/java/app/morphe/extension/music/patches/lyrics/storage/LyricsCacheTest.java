@@ -210,6 +210,15 @@ public class LyricsCacheTest {
         assertNull(LyricsCache.getPreference("video123", track));
     }
 
+    @Test
+    public void deletePreferenceRemovesTheSavedChoice() {
+        Lyrics lyrics = LyricsFixtures.synced(new LyricsLine(0, "hello"));
+        LyricsCache.putPreference("vid1", track, null, null, lyrics, List.of(), "fp1");
+        assertNotNull(LyricsCache.getPreference("vid1", track));
+        LyricsCache.deletePreference("vid1", track);
+        assertNull(LyricsCache.getPreference("vid1", track));
+    }
+
     // -- clear / size --
 
     @Test

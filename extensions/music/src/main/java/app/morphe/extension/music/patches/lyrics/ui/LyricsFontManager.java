@@ -344,16 +344,6 @@ public final class LyricsFontManager {
         return null;
     }
 
-    /** {@return whether the currently active lyrics font supports the OpenType 'wdth' axis} */
-    public static boolean activeFontSupportsWidthAxis() {
-        ensureLoaded();
-        FontMetadata meta = cachedMetadata;
-        if (cachedMainTypeface != null && meta != null) {
-            return meta.hasWidthAxis();
-        }
-        return true;
-    }
-
     /** {@return human-readable label for the active custom font, or empty string if default} */
     public static String activeFontSummaryName() {
         String raw = Settings.LYRICS_CUSTOM_FONT.get();
@@ -548,7 +538,6 @@ public final class LyricsFontManager {
 
             Settings.LYRICS_CUSTOM_FONT.save(targetName + "|" + label);
             reload(context);
-            LyricsFit.invalidateFontCache();
             return new FontImportResult(true, label);
         } catch (Exception ex) {
             Logger.printException(() -> "Failed to import custom lyrics font", ex);
@@ -571,6 +560,5 @@ public final class LyricsFontManager {
         }
         Settings.LYRICS_CUSTOM_FONT.resetToDefault();
         reload(context);
-        LyricsFit.invalidateFontCache();
     }
 }
