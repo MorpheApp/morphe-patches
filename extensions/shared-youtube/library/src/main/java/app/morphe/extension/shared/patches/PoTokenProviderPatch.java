@@ -25,7 +25,6 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.LongSetting;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
-import app.morphe.extension.shared.settings.autoexport.AutoExportSettings;
 import app.morphe.extension.shared.spoof.SabrResponseReader;
 import app.morphe.extension.shared.spoof.SpoofVideoStreamsPatch;
 import app.morphe.extension.shared.ui.ReminderDialog;
@@ -211,8 +210,7 @@ public class PoTokenProviderPatch {
                 str("morphe_external_potoken_provider_expired_dialog_turn_on"),
                 () -> {
                     SharedYouTubeSettings.SPOOF_VIDEO_STREAMS.save(true);
-                    // The settings file is written before the app restarts, so the last change is not lost.
-                    AutoExportSettings.flush(() -> Utils.restartApp(activity));
+                    Utils.restartApp(activity);
                 }
         );
     }

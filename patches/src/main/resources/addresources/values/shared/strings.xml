@@ -103,7 +103,7 @@ Export the settings to a file to save all of them, or copy without the largest s
 
     <string name="morphe_auto_export_title">Auto-export settings</string>
     <string name="morphe_auto_export_summary_off">Off</string>
-    <!-- %s is the name of the settings file -->
+    <!-- %s is the path of the folder the settings file is saved to -->
     <string name="morphe_auto_export_summary_location">Saves to %s</string>
     <string name="morphe_auto_export_change_folder">Change folder</string>
     <string name="morphe_auto_export_turn_off">Turn off</string>
@@ -115,7 +115,6 @@ Export the settings to a file to save all of them, or copy without the largest s
     <string name="morphe_auto_export_import">Import</string>
     <string name="morphe_auto_export_overwrite">Overwrite</string>
     <string name="morphe_auto_export_write_failed">Could not save the settings file</string>
-    <string name="morphe_auto_export_import_failed">Could not import the settings file</string>
 
     <!-- Names which part of Morphe the About dialog is about, under the name "Morphe". The Morphe app says "Manager" in the same place -->
     <string name="morphe_settings_about_component">Patches</string>

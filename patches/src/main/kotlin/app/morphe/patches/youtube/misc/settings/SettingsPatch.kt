@@ -239,10 +239,7 @@ val settingsPatch = patch(
             mainActivityFingerprint = YouTubeActivityOnCreateFingerprint,
             changelogScope = "YouTube"
         ),
-        autoExportPatch(
-            mainActivityFingerprint = YouTubeActivityOnCreateFingerprint,
-            appName = "YouTube"
-        ),
+        autoExportPatch(YouTubeActivityOnCreateFingerprint),
         initializationPatch(
             extensionPatch = sharedExtensionPatch
         )

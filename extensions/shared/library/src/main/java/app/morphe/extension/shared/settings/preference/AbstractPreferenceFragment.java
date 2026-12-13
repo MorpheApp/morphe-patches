@@ -90,7 +90,6 @@ import app.morphe.extension.shared.patches.SettingsNamePatch;
 import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.SharedSettings;
-import app.morphe.extension.shared.settings.autoexport.AutoExportSettings;
 import app.morphe.extension.shared.settings.preference.about.MorpheAboutPreference;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
@@ -442,8 +441,7 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
                 .build();
 
         Dialog dialog = customDialog.getDialog();
-        // The settings file is written before the app restarts, so the last change is not lost.
-        dialog.setOnDismissListener(d -> AutoExportSettings.flush(() -> Utils.restartApp(context)));
+        dialog.setOnDismissListener(d -> Utils.restartApp(context));
         dialog.show();
     }
 
@@ -612,7 +610,7 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
      * @return The settings text as JSON, or null if the text is not valid JSON.
      */
     @Nullable
-    private static JSONObject parseSettingsText(String settingsText) {
+    public static JSONObject parseSettingsText(String settingsText) {
         // Same parsing as Setting.importFromJSON(), which accepts the text without outer braces.
         String text = settingsText.trim();
         if (text.endsWith(",")) {

@@ -101,10 +101,7 @@ val settingsPatch = patch(
             mainActivityFingerprint = redditActivityOnCreateHook.fingerprint,
             changelogScope = "Reddit"
         ),
-        autoExportPatch(
-            mainActivityFingerprint = redditActivityOnCreateHook.fingerprint,
-            appName = "Reddit"
-        ),
+        autoExportPatch(redditActivityOnCreateHook.fingerprint),
         patch {
             execute {
                 copyResources(

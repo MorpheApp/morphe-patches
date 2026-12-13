@@ -132,36 +132,21 @@ public final class DocumentTree {
     }
 
     /**
-     * @param name The name of the file.
-     * @return The file with the name in the tree, or null if the tree has no file with that name.
+     * @return The file with the name in the top folder of the tree, or null if there is none.
      */
     @Nullable
     public static Uri findFile(String tree, String name) throws IOException {
-        ContentResolver resolver = getResolver();
         Uri treeUri = Uri.parse(tree);
-        Uri children = DocumentsContract.buildChildDocumentsUriUsingTree(treeUri,
-                DocumentsContract.getTreeDocumentId(treeUri));
-        // Documents providers ignore query selections, so the children are compared here.
-        try (Cursor cursor = resolver.query(children, new String[]{
-                Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME
-        }, null, null, null)) {
-            while (cursor != null && cursor.moveToNext()) {
-                if (name.equals(cursor.getString(1))) {
-                    return DocumentsContract.buildDocumentUriUsingTree(treeUri, cursor.getString(0));
-                }
-            }
-        }
-        return null;
+        String documentId = findChild(getResolver(), treeUri, DocumentsContract.getTreeDocumentId(treeUri), name, false);
+        return documentId == null ? null : DocumentsContract.buildDocumentUriUsingTree(treeUri, documentId);
     }
 
     /**
-     * @param name The name of the file.
-     * @return The file with the name in the tree, which is created if the tree has no file with that name.
+     * @return The file with the name in the top folder of the tree, which is created if there is none.
      */
     public static Uri findOrCreateFile(String tree, String name) throws IOException {
         Uri file = findFile(tree, name);
-        if (file != null) return file;
-        return createFile(tree, null, name, null);
+        return file != null ? file : createFile(tree, null, name, null);
     }
 
     /**
@@ -177,7 +162,7 @@ public final class DocumentTree {
             while ((read = input.read(chunk)) != -1) {
                 buffer.write(chunk, 0, read);
             }
-            return new String(buffer.toByteArray(), StandardCharsets.UTF_8);
+            return buffer.toString(StandardCharsets.UTF_8.name());
         }
     }
 
@@ -191,18 +176,31 @@ public final class DocumentTree {
         }
     }
 
-    private static String findOrCreateFolder(ContentResolver resolver, Uri treeUri, String parentId, String name)
+    /**
+     * Documents providers ignore query selections, so the children are compared here.
+     *
+     * @return The document id of the child with the name, or null if there is none.
+     */
+    @Nullable
+    private static String findChild(ContentResolver resolver, Uri treeUri, String parentId, String name, boolean folder)
             throws IOException {
         Uri children = DocumentsContract.buildChildDocumentsUriUsingTree(treeUri, parentId);
         try (Cursor cursor = resolver.query(children, new String[]{
                 Document.COLUMN_DOCUMENT_ID, Document.COLUMN_DISPLAY_NAME, Document.COLUMN_MIME_TYPE
         }, null, null, null)) {
             while (cursor != null && cursor.moveToNext()) {
-                if (name.equals(cursor.getString(1)) && Document.MIME_TYPE_DIR.equals(cursor.getString(2))) {
+                if (name.equals(cursor.getString(1)) && folder == Document.MIME_TYPE_DIR.equals(cursor.getString(2))) {
                     return cursor.getString(0);
                 }
             }
         }
+        return null;
+    }
+
+    private static String findOrCreateFolder(ContentResolver resolver, Uri treeUri, String parentId, String name)
+            throws IOException {
+        String existing = findChild(resolver, treeUri, parentId, name, true);
+        if (existing != null) return existing;
 
         Uri folder = DocumentsContract.createDocument(resolver,
                 DocumentsContract.buildDocumentUriUsingTree(treeUri, parentId), Document.MIME_TYPE_DIR, name);

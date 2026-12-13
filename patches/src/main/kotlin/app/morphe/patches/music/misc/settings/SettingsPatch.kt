@@ -132,10 +132,7 @@ val settingsPatch = patch(
             mainActivityFingerprint = youTubeMusicApplicationInitOnCreateHook.fingerprint,
             changelogScope = "YouTube Music"
         ),
-        autoExportPatch(
-            mainActivityFingerprint = youTubeMusicApplicationInitOnCreateHook.fingerprint,
-            appName = "YouTube Music"
-        ),
+        autoExportPatch(youTubeMusicApplicationInitOnCreateHook.fingerprint),
         initializationPatch(
             extensionPatch = sharedExtensionPatch
         )
