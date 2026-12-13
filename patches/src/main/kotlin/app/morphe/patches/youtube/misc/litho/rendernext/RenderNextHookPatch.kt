@@ -105,6 +105,11 @@ val renderNextHookPatch = patch(
                     "patch_getRenderNode",
                     it.classDef.instanceFields.first { field -> field.type == "Landroid/graphics/RenderNode;" }
                 )
+                it.classDef.addPatchInterface(
+                    EXTENSION_PAINT_UNIT_LAYER_INTERFACE,
+                    "patch_getOwner",
+                    it.classDef.instanceFields.first { field -> field.type == PAINT_UNIT_OWNER_CLASS }
+                )
             }
         }
 

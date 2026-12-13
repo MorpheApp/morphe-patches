@@ -114,6 +114,12 @@ public final class ElementHostsPatch {
          */
         @Nullable
         Object patch_getRenderNode();
+
+        /**
+         * @return The view or the layer that draws the layer, or null if nothing draws it.
+         */
+        @Nullable
+        Object patch_getOwner();
     }
 
     /**
@@ -121,7 +127,7 @@ public final class ElementHostsPatch {
      */
     public interface BackgroundPaintUnitInterface {
         /**
-         * @return The view that draws the paint unit, or null if the paint unit is not drawn by a view.
+         * @return The view or the layer that draws the paint unit, or null if nothing draws it.
          */
         @Nullable
         Object patch_getOwner();
@@ -702,8 +708,38 @@ public final class ElementHostsPatch {
      */
     @Nullable
     public static View getBackgroundView(@Nullable Object unit) {
-        return unit instanceof BackgroundPaintUnitInterface background
-                && background.patch_getOwner() instanceof View view ? view : null;
+        Object owner = unit instanceof BackgroundPaintUnitInterface background ? background.patch_getOwner() : null;
+        while (owner instanceof PaintUnitLayerInterface layer) {
+            owner = layer.patch_getOwner();
+        }
+        return owner instanceof View view ? view : null;
+    }
+
+    /**
+     * Draws a RenderNext view again with its layers, which otherwise keep what they have drawn.
+     */
+    public static void invalidateWithLayers(View view) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && view instanceof PaintUnitsInterface paintUnits) {
+            discardLayers(paintUnits);
+        }
+        view.invalidate();
+    }
+
+    @RequiresApi(Build.VERSION_CODES.Q)
+    private static void discardLayers(PaintUnitsInterface paintUnits) {
+        List<?> units = getPaintUnits(paintUnits);
+        if (units == null) {
+            return;
+        }
+        for (Object unit : units) {
+            if (unit instanceof PaintUnitLayerInterface layer
+                    && layer.patch_getRenderNode() instanceof RenderNode renderNode) {
+                renderNode.discardDisplayList();
+            }
+            if (unit instanceof PaintUnitsInterface layer) {
+                discardLayers(layer);
+            }
+        }
     }
 
     /**

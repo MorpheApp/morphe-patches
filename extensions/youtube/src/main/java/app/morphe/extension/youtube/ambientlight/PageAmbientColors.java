@@ -810,6 +810,8 @@ public final class PageAmbientColors {
      * such as the avatar glow of the cards, which fades to the opaque color of the card. Main thread.
      */
     private static final Map<Object, Boolean> renderNextHiddenImages = new WeakHashMap<>();
+    /** RenderNext backgrounds the glow shows through. Main thread. */
+    private static final Map<Object, Boolean> renderNextSeeThrough = new WeakHashMap<>();
 
     /**
      * Injection point.
@@ -864,6 +866,7 @@ public final class PageAmbientColors {
             if (!inPage) {
                 // Another background of the view can already show the glow.
                 renderNextViews.putIfAbsent(view, Boolean.FALSE);
+                renderNextSeeThrough.remove(unit);
                 hideRenderNextImages(view, ElementHostsPatch.getBounds(view, unit), false);
                 return color;
             }
@@ -871,6 +874,14 @@ public final class PageAmbientColors {
             Rect bounds = ElementHostsPatch.getBounds(view, unit);
             if (bounds.width() < paneWidth(view, root) / 2) return color;
             renderNextViews.put(view, Boolean.TRUE);
+            // A background over another one, such as below the avatar glow of a card, would add to its color.
+            for (Object other : ElementHostsPatch.getDrawnUnits(view)) {
+                if (other != unit && renderNextSeeThrough.containsKey(other)
+                        && ElementHostsPatch.getBounds(view, other).contains(bounds)) {
+                    return color & 0x00FFFFFF;
+                }
+            }
+            renderNextSeeThrough.put(unit, Boolean.TRUE);
             hideRenderNextImages(view, bounds, true);
             return AmbientColorMath.seeThroughLithoColor(color, replacement);
         } catch (Exception ex) {
@@ -888,7 +899,7 @@ public final class PageAmbientColors {
             View view = entry.getKey();
             if (view == null || entry.getValue() || !isInside(view, root)) continue;
             iterator.remove();
-            view.invalidate();
+            ElementHostsPatch.invalidateWithLayers(view);
         }
     }
 
@@ -896,7 +907,7 @@ public final class PageAmbientColors {
         List<View> views = new ArrayList<>(renderNextViews.keySet());
         renderNextViews.clear();
         for (View view : views) {
-            if (view != null) view.invalidate();
+            if (view != null) ElementHostsPatch.invalidateWithLayers(view);
         }
     }
 
