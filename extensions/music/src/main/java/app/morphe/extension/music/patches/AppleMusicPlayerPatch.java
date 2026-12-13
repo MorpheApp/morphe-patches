@@ -41,7 +41,6 @@ import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.WeakHashMap;
 
 import app.morphe.extension.music.patches.animatedartwork.AnimatedArtworkPatch;
 import app.morphe.extension.music.settings.Settings;
@@ -83,6 +82,18 @@ public final class AppleMusicPlayerPatch {
         } catch (Exception ex) {
             Logger.printException(() -> "setPlayerThumbnail failure", ex);
         }
+    }
+
+    /**
+     * Player artwork of the player whose track is swiped.
+     */
+    private static WeakReference<ImageView> swipingArtwork = new WeakReference<>(null);
+
+    /**
+     * @return If the track is swiped, and Canvas must not cover the swiped artwork.
+     */
+    public static boolean isSwiping(ImageView thumbnail) {
+        return swipingArtwork.get() == thumbnail;
     }
 
     /**
@@ -150,10 +161,6 @@ public final class AppleMusicPlayerPatch {
         private final List<Float> swipeOffsets = new ArrayList<>();
         private long lastSwipeTime;
         private long thumbnailHiddenTime;
-        /**
-         * Space above the artwork, so it ends close to the track title.
-         */
-        private int artworkTop;
         private boolean addPending;
         private boolean videoPending;
         @Nullable
@@ -196,7 +203,7 @@ public final class AppleMusicPlayerPatch {
             }
 
             // While the track is swiped, the app shows its pager instead of the artwork.
-            if (!AnimatedArtworkPatch.isPlayerBackgroundShown() && updateSwipe()) return;
+            if (updateSwipe()) return;
             endSwipe();
 
             // The player hides the artwork while it shows a video.
@@ -209,6 +216,8 @@ public final class AppleMusicPlayerPatch {
             // this artwork stays, so the player artwork never shows in between.
             if (AnimatedArtworkPatch.isPlayerBackgroundShown()) {
                 handOff();
+                // The pages of the app must not show when a swipe starts.
+                hidePagerImages();
                 return;
             }
 
@@ -243,12 +252,8 @@ public final class AppleMusicPlayerPatch {
             int top = pageLocation[1];
             if (top > 0 && top <= statusBarHeight(page)) top = 0;
 
-            // The artwork is square, so nothing of it is cut off. It is moved down to end
-            // close to the title, and the space above is filled from its blurred edge.
             final int width = page.getWidth();
-            final int thumbnailBottom = thumbnailLocation[1] + thumbnail.getHeight() - top;
-            artworkTop = Math.max(0, Math.min(Math.round(width * 0.3f),
-                    thumbnailBottom + Math.round(width * 0.05f) - width));
+            final int height = artworkHeight(width, top);
 
             final float x = pageLocation[0] - parentLocation[0] - view.getLeft();
             final float y = top - parentLocation[1] - view.getTop();
@@ -256,9 +261,11 @@ public final class AppleMusicPlayerPatch {
             if (view.getTranslationY() != y) view.setTranslationY(y);
             view.animate().cancel();
             if (view.getAlpha() != thumbnail.getAlpha()) view.setAlpha(thumbnail.getAlpha());
-            view.setArtwork(bitmap, width, artworkTop);
-            updateVideo(view, width, width);
-            if (video != null) video.setTranslationY(artworkTop);
+            // Animated album artwork is center cropped, so the still artwork under it
+            // must be cropped the same way. Otherwise the artwork is stretched in height.
+            view.setArtwork(bitmap, width, height,
+                    AnimatedArtworkPatch.currentSquareArtworkFile() != null);
+            updateVideo(view, width, height);
             hidePagerImages();
             addSwipeView();
 
@@ -314,7 +321,8 @@ public final class AppleMusicPlayerPatch {
             // A finger on the artwork hides it before the pages move.
             if (thumbnail.isShown()) {
                 thumbnailHiddenTime = 0;
-            } else if (thumbnailHiddenTime == 0 && (active || isSwipeShown())) {
+            } else if (thumbnailHiddenTime == 0 && (active || isSwipeShown()
+                    || AnimatedArtworkPatch.isPlayerBackgroundShown())) {
                 thumbnailHiddenTime = now;
             }
             final boolean justHidden = thumbnailHiddenTime != 0
@@ -346,7 +354,8 @@ public final class AppleMusicPlayerPatch {
             view.setTranslationX(pageLocation[0] - parentLocation[0] - view.getLeft());
             view.setTranslationY(top - parentLocation[1] - view.getTop());
             view.setVisibility(View.VISIBLE);
-            view.setPages(swipeBitmaps, swipeOffsets, width, artworkTop);
+            view.setPages(swipeBitmaps, swipeOffsets, width, artworkHeight(width, top));
+            swipingArtwork = new WeakReference<>(thumbnail);
             ParentClipping.disable(view, pager, null);
             clearViewsAbove();
 
@@ -354,6 +363,17 @@ public final class AppleMusicPlayerPatch {
             if (thumbnail.getImageAlpha() != 0) thumbnail.setImageAlpha(0);
             replacedArtwork = new WeakReference<>(thumbnail);
             return true;
+        }
+
+        /**
+         * @param top Window position of the top of the artwork.
+         * @return Height that covers the player from the top to just above the track title.
+         */
+        private int artworkHeight(int width, int top) {
+            thumbnail.getLocationInWindow(thumbnailLocation);
+            final int bottom = thumbnailLocation[1] + thumbnail.getHeight() - top
+                    + Math.round(width * 0.05f);
+            return Math.max(width, Math.min(Math.round(width * 1.3f), bottom));
         }
 
         private boolean isSwipeShown() {
@@ -424,6 +444,7 @@ public final class AppleMusicPlayerPatch {
         private void endSwipe() {
             ArtworkView view = swipeView;
             if (view == null || view.getVisibility() != View.VISIBLE) return;
+            swipingArtwork.clear();
 
             view.setVisibility(View.INVISIBLE);
             ParentClipping.restore(view);
@@ -642,6 +663,7 @@ public final class AppleMusicPlayerPatch {
         }
 
         private void deactivate() {
+            restorePagerImages();
             if (!active) return;
             active = false;
             clearReplacedArtwork();
@@ -651,7 +673,6 @@ public final class AppleMusicPlayerPatch {
                 artworkView.animate().cancel();
                 artworkView.setVisibility(View.INVISIBLE);
             }
-            restorePagerImages();
             ParentClipping.restore(this);
             restoreViewsBehind();
             thumbnail.setImageAlpha(255);
@@ -737,8 +758,7 @@ public final class AppleMusicPlayerPatch {
         private final Paint bitmapPaint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
         private final Paint fadePaint = new Paint();
         private final Paint scrimPaint = new Paint();
-        private final Paint edgePaint = new Paint();
-        private final Map<Bitmap, Bitmap> blurred = new WeakHashMap<>();
+        private boolean crop;
         private final Rect source = new Rect();
         private final RectF target = new RectF();
 
@@ -750,15 +770,17 @@ public final class AppleMusicPlayerPatch {
         ArtworkView(Context context) {
             super(context);
             fadePaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
-            edgePaint.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
             setImportantForAccessibility(IMPORTANT_FOR_ACCESSIBILITY_NO);
             setWillNotDraw(false);
             setClipChildren(false);
             setClipToPadding(false);
         }
 
-        void setArtwork(Bitmap bitmap, int width, int top) {
-            final int height = width + top;
+        void setArtwork(Bitmap bitmap, int width, int height, boolean cropped) {
+            if (crop != cropped) {
+                crop = cropped;
+                invalidate();
+            }
             if (artworks.size() == 1 && artworks.get(0) == bitmap && offsets.get(0) == 0
                     && width == artworkWidth && height == artworkHeight) {
                 return;
@@ -773,8 +795,11 @@ public final class AppleMusicPlayerPatch {
         /**
          * @param pageOffsets Horizontal position of each square artwork.
          */
-        void setPages(List<Bitmap> bitmaps, List<Float> pageOffsets, int width, int top) {
-            final int height = width + top;
+        void setPages(List<Bitmap> bitmaps, List<Float> pageOffsets, int width, int height) {
+            if (crop) {
+                crop = false;
+                invalidate();
+            }
             if (bitmaps.equals(artworks) && pageOffsets.equals(offsets)
                     && width == artworkWidth && height == artworkHeight) return;
             artworks.clear();
@@ -791,10 +816,6 @@ public final class AppleMusicPlayerPatch {
                         new int[]{0xFF000000, 0xFF000000, 0xCC000000, 0x66000000, 0},
                         new float[]{0f, 0.74f, 0.84f, 0.92f, 1f},
                         Shader.TileMode.CLAMP));
-                // Softens the edge between the artwork and the space above it.
-                final float space = height - width;
-                edgePaint.setShader(new LinearGradient(0, space, 0, space + width * 0.05f,
-                        Color.TRANSPARENT, Color.BLACK, Shader.TileMode.CLAMP));
                 // Keeps the status bar and the top buttons readable.
                 scrimPaint.setShader(new LinearGradient(0, 0, 0, height * 0.16f,
                         0x66000000, Color.TRANSPARENT, Shader.TileMode.CLAMP));
@@ -805,30 +826,15 @@ public final class AppleMusicPlayerPatch {
         }
 
         private void drawPage(Canvas canvas, Bitmap bitmap, float offset) {
-            final int space = artworkHeight - artworkWidth;
-            source.set(0, 0, bitmap.getWidth(), bitmap.getHeight());
-            target.set(offset, space, offset + artworkWidth, artworkHeight);
-            if (space <= 0) {
-                canvas.drawBitmap(bitmap, source, target, bitmapPaint);
-                return;
+            int inset = 0;
+            if (crop) {
+                // Center crop.
+                final float cropWidth = (float) bitmap.getHeight() * artworkWidth / artworkHeight;
+                inset = Math.max(0, Math.round((bitmap.getWidth() - cropWidth) / 2));
             }
-
-            // Mirrored and blurred upper part of the artwork, to reach the top of the screen.
-            Bitmap small = blurred.get(bitmap);
-            if (small == null) {
-                small = Bitmap.createScaledBitmap(bitmap, 24, 24, true);
-                blurred.put(bitmap, small);
-            }
-            canvas.save();
-            canvas.clipRect(offset, 0, offset + artworkWidth, space + artworkWidth * 0.05f);
-            canvas.scale(1, -1, 0, space);
-            canvas.drawBitmap(small, null, target, bitmapPaint);
-            canvas.restore();
-
-            final int layer = canvas.saveLayer(target, null);
+            source.set(inset, 0, bitmap.getWidth() - inset, bitmap.getHeight());
+            target.set(offset, 0, offset + artworkWidth, artworkHeight);
             canvas.drawBitmap(bitmap, source, target, bitmapPaint);
-            canvas.drawRect(target, edgePaint);
-            canvas.restoreToCount(layer);
         }
 
         /**

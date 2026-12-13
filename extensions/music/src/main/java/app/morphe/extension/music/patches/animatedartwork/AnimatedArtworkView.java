@@ -448,6 +448,10 @@ final class AnimatedArtworkView extends TextureView
             if (!playerBackground && !embedded && AppleMusicPlayerPatch.hidesArtwork(thumbnail)) {
                 visibility = GONE;
             }
+            // Canvas makes way for the artwork that follows a swipe.
+            if (playerBackground && AppleMusicPlayerPatch.isSwiping(thumbnail)) {
+                visibility = INVISIBLE;
+            }
             if (getVisibility() != visibility) {
                 // Updates the playback in onVisibilityChanged().
                 setVisibility(visibility);
