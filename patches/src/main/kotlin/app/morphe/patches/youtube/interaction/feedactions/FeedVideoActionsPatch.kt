@@ -55,9 +55,9 @@ internal val feedVideoActionsHookPatch = patch(
                     0,
                     """
                         invoke-static { p0, p1 }, $EXTENSION_CLASS->onComponentHostTouch(Landroid/view/ViewGroup;Landroid/view/MotionEvent;)Z
-                        move-result v0
-                        if-eqz v0, :original
-                        return v0
+                        move-result t0
+                        if-eqz t0, :original
+                        return t0
                         :original
                         nop
                     """

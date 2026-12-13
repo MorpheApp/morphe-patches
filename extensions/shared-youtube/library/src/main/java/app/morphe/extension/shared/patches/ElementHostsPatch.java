@@ -201,18 +201,11 @@ public final class ElementHostsPatch {
     }
 
     /**
-     * @return If the view can draw texts: a Litho component host, or a RenderNext view.
-     */
-    public static boolean isTextHost(@Nullable View view) {
-        return view instanceof LithoHostInterface || view instanceof PaintUnitsInterface;
-    }
-
-    /**
      * @return The texts of a Litho text content, such as a Litho text drawable,
      *         or null if the object is not a Litho text content.
      */
     @Nullable
-    public static List<CharSequence> getTextItems(@Nullable Object textContent) {
+    private static List<CharSequence> getTextItems(@Nullable Object textContent) {
         return textContent instanceof TextContentInterface content
                 ? content.patch_getTextItems()
                 : null;

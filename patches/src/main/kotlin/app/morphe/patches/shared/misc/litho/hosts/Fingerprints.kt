@@ -20,3 +20,13 @@ internal object ComponentHostTextContentFingerprint : Fingerprint(
     returnType = COMPONENT_TEXT_CONTENT,
     parameters = listOf()
 )
+
+/**
+ * The texts of a Litho text content, such as a Litho text drawable.
+ */
+internal object TextContentGetTextItemsFingerprint : Fingerprint(
+    definingClass = COMPONENT_TEXT_CONTENT,
+    name = "getTextItems",
+    returnType = "Ljava/util/List;",
+    parameters = listOf()
+)

@@ -17,6 +17,7 @@ import app.morphe.patches.shared.misc.litho.hosts.lithoHostsPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_13_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_28_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_32_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_42_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_43_or_greater
@@ -210,10 +211,11 @@ val renderNextHookPatch = patch(
         // RenderNext keeps the properties of an element in its native code, so the extension keeps
         // the element of each root view, to find which element a root view draws.
         if (is_21_13_or_greater) {
-            // The lists pass the element with the width of the list, and some versions also without it.
+            // The lists pass the element with the width of the list, and 21.28+ also without it.
             // 21.17 - 21.26 have two methods that pass the element with the width.
-            (NodeTreeProcessorSetMeasuredElementFingerprint.matchAll().map { it.method }
-                    + listOfNotNull(NodeTreeProcessorSetElementFingerprint.methodOrNull)).forEach {
+            val setElementMethods = NodeTreeProcessorSetMeasuredElementFingerprint.matchAll().map { it.method } +
+                    if (is_21_28_or_greater) listOf(NodeTreeProcessorSetElementFingerprint.method) else emptyList()
+            setElementMethods.forEach {
                 it.addInstruction(
                     0,
                     "invoke-static/range { p0 .. p1 }, " +

@@ -8,9 +8,7 @@
 package app.morphe.patches.shared.misc.litho.hosts
 
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.patch.mutableClassDefBy
 import app.morphe.patcher.util.addPatchInterface
-import app.morphe.patches.shared.misc.litho.relayout.COMPONENT_TEXT_CONTENT
 
 private const val EXTENSION_LITHO_HOST_INTERFACE =
     $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$LithoHostInterface;"
@@ -34,11 +32,11 @@ val lithoHostsPatch = patch(
         }
 
         // Added to the interface, so every Litho text content has it.
-        mutableClassDefBy(COMPONENT_TEXT_CONTENT).apply {
-            addPatchInterface(
+        TextContentGetTextItemsFingerprint.let {
+            it.classDef.addPatchInterface(
                 EXTENSION_TEXT_CONTENT_INTERFACE,
                 "patch_getTextItems",
-                methods.single { it.name == "getTextItems" }
+                it.method
             )
         }
     }
