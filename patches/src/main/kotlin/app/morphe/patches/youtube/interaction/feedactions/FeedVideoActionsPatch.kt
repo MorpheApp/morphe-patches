@@ -18,6 +18,8 @@ import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.feedcards.feedVideoCardsHookPatch
 import app.morphe.patches.youtube.misc.litho.rendernext.PaintUnitOwnerTouchFingerprint
 import app.morphe.patches.youtube.misc.navigation.browseIdHookPatch
+import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
+import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
@@ -35,13 +37,19 @@ internal val feedVideoActionsHookPatch = patch(
 ) {
     // The browse fragment tells the extension the browse id of its page,
     // to not show the thumbnail buttons on playlist pages.
-    dependsOn(sharedExtensionPatch, feedVideoCardsHookPatch, browseIdHookPatch)
+    dependsOn(sharedExtensionPatch, feedVideoCardsHookPatch, browseIdHookPatch, versionCheckPatch)
 
     execute {
         // The touches of the root host decide the long press and the Watch later button.
         // When the extension handles the touch, it is not given to the children.
         // RenderNext draws the feed videos too, with a view group for each node of the element.
-        (listOf(FeedComponentHostTouchFingerprint.method) + PaintUnitOwnerTouchFingerprint.matchAll().map { it.method })
+        // Its view groups dispatch their touches themselves since 20.51.
+        val renderNextTouchMethods = if (is_20_51_or_greater) {
+            PaintUnitOwnerTouchFingerprint.matchAll().map { it.method }
+        } else {
+            emptyList()
+        }
+        (listOf(FeedComponentHostTouchFingerprint.method) + renderNextTouchMethods)
             .forEach { method ->
                 method.addInstructions(
                     0,
