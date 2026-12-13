@@ -35,6 +35,7 @@ import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.TextPaint;
+import android.text.TextUtils;
 import android.text.method.LinkMovementMethod;
 import android.text.style.AlignmentSpan;
 import android.text.style.ClickableSpan;
@@ -171,6 +172,7 @@ public final class LyricsPanelView extends FrameLayout
     // Derived from the lyrics text size, so the pill and dots keep their proportions together.
     static final float SECTION_TAG_PADDING_HORIZONTAL_FACTOR = 0.44f;
     private static final float SECTION_TAG_PADDING_VERTICAL_FACTOR = 0.16f;
+    private static final float SECTION_TAG_LETTER_SPACING = 0.08f;
 
     // The app's own lyrics-button resources, so the pills follow its palette and icons.
     private static final String APP_BUTTON_BACKGROUND_COLOR = "ytm_color_white_at_10pct";
@@ -1142,6 +1144,22 @@ public final class LyricsPanelView extends FrameLayout
             final boolean lineCentered = lineView instanceof LyricsLineView llv2 && llv2.isCentered();
             final boolean centered = isCenteredForLayout(lineCentered, centerMode);
             applyDuetRowPadding(row, right, centered || !duet, inset);
+            // The tag row cancels the row padding so the agent tag aligns with the section tag
+            // at the container edge instead of the duet inset.
+            for (int c = 0; c < row.getChildCount(); c++) {
+                View child = row.getChildAt(c);
+                if (child instanceof FrameLayout
+                        && child.getLayoutParams() instanceof LinearLayout.LayoutParams tagLp) {
+                    final int negLeft = -row.getPaddingLeft();
+                    final int negRight = -row.getPaddingRight();
+                    if (tagLp.leftMargin != negLeft || tagLp.rightMargin != negRight) {
+                        tagLp.leftMargin = negLeft;
+                        tagLp.rightMargin = negRight;
+                        child.setLayoutParams(tagLp);
+                    }
+                    break;
+                }
+            }
             // Rows stay inside the lyrics container (the split pane's width), never stretched
             // over the cover or the panel.
             if (row.getLayoutParams() instanceof LinearLayout.LayoutParams lp
@@ -1152,8 +1170,14 @@ public final class LyricsPanelView extends FrameLayout
             }
             final TextView agentTag = agentTags.get(i);
             if (agentTag != null && agentTag.getLayoutParams() instanceof FrameLayout.LayoutParams lp) {
-                applyAgentTagMargins(lp, right, centered || !duet, inset);
+                applyAgentTagMargins(lp);
                 agentTag.setLayoutParams(lp);
+            }
+            if (i < sectionTags.size() && sectionTags.get(i) != null) {
+                applyTagMetrics(sectionTags.get(i));
+            }
+            if (agentTag != null) {
+                applyTagMetrics(agentTag);
             }
         }
     }
@@ -1177,10 +1201,15 @@ public final class LyricsPanelView extends FrameLayout
         row.setPadding(isRightAligned ? side : 0, Dim.dp(2), isRightAligned ? 0 : side, Dim.dp(2));
     }
 
-    private static void applyAgentTagMargins(FrameLayout.LayoutParams lp, boolean isRightAligned,
-                                             boolean centered, int inset) {
-        lp.leftMargin = !centered && isRightAligned ? -inset : 0;
-        lp.rightMargin = !centered && !isRightAligned ? -inset : 0;
+    /**
+     * Agent tags stay flush with the lyrics content edge. A duet inset pushed the pill outside the
+     * container, where an ancestor clipped it, so the margins are always zeroed instead.
+     */
+    private static void applyAgentTagMargins(FrameLayout.LayoutParams lp) {
+        lp.leftMargin = 0;
+        lp.rightMargin = 0;
+        lp.setMarginStart(0);
+        lp.setMarginEnd(0);
     }
 
     /** Touches this close around the view also count as on it. */
@@ -1761,6 +1790,7 @@ public final class LyricsPanelView extends FrameLayout
                     if (tag == null) {
                         continue;
                     }
+                    applyTagMetrics(tag);
                     boolean isRight = (lineViews.get(i) instanceof LyricsLineView llv)
                             ? llv.isRightAligned()
                             : ((lineViews.get(i).getGravity()
@@ -2615,6 +2645,7 @@ public final class LyricsPanelView extends FrameLayout
             previousLeadSongPart = songPart;
             TextView sectionTag = createSectionTag(context,
                     opensSection ? songPart : null);
+            applyTagMetrics(sectionTag);
 
             final String agentId = line.agentId();
             final boolean agentChanged = agentId != null && !agentId.isEmpty()
@@ -2626,14 +2657,11 @@ public final class LyricsPanelView extends FrameLayout
             final String agentName = agentChanged && agentNames != null
                     ? agentNames.get(agentId) : null;
             TextView agentTag = createSectionTag(context, agentName);
+            applyTagMetrics(agentTag);
             applyAgentTagColor(agentTag, duetColor);
 
             if (sectionTag != null || agentTag != null) {
-                final boolean centeredForLayout = isCenteredForLayout(line.isCentered(),
-                        Settings.isAlignmentCenter());
-                final int effectiveDuetInset = (isDuetSong && !centeredForLayout)
-                        ? duetSideInset : 0;
-                addTagRow(context, lineRow, sectionTag, agentTag, i, isRightAligned, effectiveDuetInset);
+                addTagRow(context, lineRow, sectionTag, agentTag, i, isRightAligned);
             }
 
             LinearLayout.LayoutParams lineViewParams = new LinearLayout.LayoutParams(
@@ -2749,25 +2777,28 @@ public final class LyricsPanelView extends FrameLayout
 
     /** Adds the section and singer labels above a lead line, on opposite sides. */
     private void addTagRow(Context context, LinearLayout lineRow, @Nullable TextView sectionTag,
-                           @Nullable TextView agentTag, int i, boolean isRightAligned,
-                           int duetSideInset) {
+                           @Nullable TextView agentTag, int i, boolean isRightAligned) {
         final boolean showSection = Settings.LYRICS_SHOW_SECTION.get();
         GapLineView gv = gapLineViewsByLine.get(i);
         if (gv != null) {
             gv.setHasTagBelow(showSection && (sectionTag != null || agentTag != null));
         }
         FrameLayout tagRow = new FrameLayout(context);
-        // The agent tag sits on the opposite side with a negative inset; the row must not clip it.
         tagRow.setClipChildren(false);
         if (sectionTag != null) {
             tagRow.addView(sectionTag, tagLayoutParams(isRightAligned));
         }
         if (agentTag != null) {
             FrameLayout.LayoutParams lp = tagLayoutParams(!isRightAligned);
-            applyAgentTagMargins(lp, isRightAligned, duetSideInset == 0, duetSideInset);
+            applyAgentTagMargins(lp);
             tagRow.addView(agentTag, lp);
         }
-        lineRow.addView(tagRow, tagRowLayoutParams(i, showSection));
+        FrameLayout.LayoutParams tagRowParams = tagRowLayoutParams(i, showSection);
+        // Span the full row width so the agent tag sits at the container edge like the section
+        // tag, instead of inheriting the duet inset carried by the lineRow padding.
+        tagRowParams.leftMargin = -lineRow.getPaddingLeft();
+        tagRowParams.rightMargin = -lineRow.getPaddingRight();
+        lineRow.addView(tagRow, tagRowParams);
     }
 
     /** Adds the dots of the break before a line, if a break ends at that line. */
@@ -6809,8 +6840,7 @@ public final class LyricsPanelView extends FrameLayout
         TextView tag = new TextView(context);
         tag.setText(songPart);
         tag.setAllCaps(true);
-        tag.setLetterSpacing(0.08f);
-        tag.setTextSize(TypedValue.COMPLEX_UNIT_SP, LyricsViewSupport.sectionTagTextSizeSp());
+        tag.setLetterSpacing(SECTION_TAG_LETTER_SPACING);
         int baseRgb = LyricsColors.lineTextColor() & 0x00FFFFFF;
         if (baseRgb == 0) {
             baseRgb = 0x00FFFFFF;
@@ -6819,13 +6849,10 @@ public final class LyricsPanelView extends FrameLayout
         tag.setTypeface(LyricsFontManager.mainTypeface());
         LyricsViewSupport.applyLyricsBoldPaint(tag.getPaint());
         tag.setSingleLine(true);
+        tag.setEllipsize(TextUtils.TruncateAt.END);
         tag.setGravity(Gravity.CENTER);
         tag.setIncludeFontPadding(false);
         tag.setBackground(new PillDrawable());
-        tag.setPadding(LyricsViewSupport.sectionTagPaddingHorizontal(context),
-                LyricsViewSupport.scaledPixels(context, SECTION_TAG_PADDING_VERTICAL_FACTOR),
-                LyricsViewSupport.sectionTagPaddingHorizontal(context),
-                LyricsViewSupport.scaledPixels(context, SECTION_TAG_PADDING_VERTICAL_FACTOR));
         tag.setLayoutParams(new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT));
@@ -7566,6 +7593,32 @@ public final class LyricsPanelView extends FrameLayout
         return LyricsViewSupport.currentTextSizeSp(isFullscreen());
     }
 
+    /**
+     * Applies the tag's size, padding and width cap from the current text size. The padding
+     * compensates the letter spacing left after the last glyph so the text stays optically
+     * centered, and the cap keeps a long label inside the lyrics container.
+     */
+    private void applyTagMetrics(TextView tag) {
+        if (tag == null) {
+            return;
+        }
+        final int textSize = currentTextSizeSp();
+        final int tagSize = LyricsViewSupport.sectionTagTextSizeSp(textSize);
+        tag.setTextSize(TypedValue.COMPLEX_UNIT_SP, tagSize);
+        final int insetH = LyricsViewSupport.sectionTagPaddingHorizontal(tag.getContext(), textSize);
+        final int insetV = LyricsViewSupport.scaledPixels(tag.getContext(),
+                SECTION_TAG_PADDING_VERTICAL_FACTOR, textSize);
+        final int trailing = Math.round(SECTION_TAG_LETTER_SPACING * tag.getTextSize());
+        tag.setPadding(insetH, insetV, Math.max(0, insetH - trailing), insetV);
+        if (linesContainer != null) {
+            final int contentW = linesContainer.getWidth()
+                    - linesContainer.getPaddingLeft() - linesContainer.getPaddingRight();
+            if (contentW > 0) {
+                tag.setMaxWidth(contentW);
+            }
+        }
+    }
+
     public void applyTextSize() {
         final int textSize = currentTextSizeSp();
         final int count = Math.min(lineViews.size(), lineIsBackground.size());
@@ -7580,25 +7633,12 @@ public final class LyricsPanelView extends FrameLayout
                 lineView.setLetterSpacing(LyricsViewSupport.lineLetterSpacing(line.text(), textSize));
             }
         }
-        final int tagSize = LyricsViewSupport.sectionTagTextSizeSp(textSize);
+        // Tracks the text size too, so a stale inset would not move with the text.
         for (TextView tag : sectionTags) {
-            if (tag != null) {
-                tag.setTextSize(TypedValue.COMPLEX_UNIT_SP, tagSize);
-                // Tracks the text size too, so a stale inset would not move with the text.
-                final int insetH = LyricsViewSupport.sectionTagPaddingHorizontal(tag.getContext(), textSize);
-                final int insetV = LyricsViewSupport.scaledPixels(tag.getContext(),
-                        SECTION_TAG_PADDING_VERTICAL_FACTOR, textSize);
-                tag.setPadding(insetH, insetV, insetH, insetV);
-            }
+            applyTagMetrics(tag);
         }
         for (TextView tag : agentTags) {
-            if (tag != null) {
-                tag.setTextSize(TypedValue.COMPLEX_UNIT_SP, tagSize);
-                final int insetH = LyricsViewSupport.sectionTagPaddingHorizontal(tag.getContext(), textSize);
-                final int insetV = LyricsViewSupport.scaledPixels(tag.getContext(),
-                        SECTION_TAG_PADDING_VERTICAL_FACTOR, textSize);
-                tag.setPadding(insetH, insetV, insetH, insetV);
-            }
+            applyTagMetrics(tag);
         }
     }
 

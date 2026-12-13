@@ -37,6 +37,7 @@ import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -44,13 +45,11 @@ import androidx.annotation.Nullable;
 
 import java.io.File;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
-import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
@@ -306,8 +305,10 @@ final class LyricsShareDialog {
         this.includeRoma = hasRomaOption && initialRomajiOn;
         this.includeTrans = hasTransOption && initialTranslateOn;
 
-        this.sheet = SheetBottomDialog.createMainLayout(
-                context, str("morphe_music_lyrics_share_preview_title"));
+        this.sheet = SheetBottomDialog.createMainLayout(context);
+        this.sheet.setPadding(Dim.dp(20), 0, Dim.dp(20), Dim.dp(16));
+        this.sheet.addView(SheetBottomDialog.createTitle(context,
+                str("morphe_music_lyrics_share_preview_title")));
         this.dialog = SheetBottomDialog.createSlideDialog(context, sheet);
         this.root = new LinearLayout(context);
         this.root.setOrientation(LinearLayout.VERTICAL);
@@ -377,7 +378,9 @@ final class LyricsShareDialog {
         buildOptionsStrip(bottomDock);
 
         root.addView(bottomDock);
-        SheetBottomDialog.addScrollableContent(sheet, root);
+        ScrollView sheetScroll = SheetBottomDialog.createCappedScrollView(context, 85);
+        sheetScroll.addView(root);
+        sheet.addView(sheetScroll);
         addActionRow();
 
         refreshCardModeTabs();
@@ -444,9 +447,25 @@ final class LyricsShareDialog {
 
     /** @param tabs A null tab is left out. */
     private void addTabs(LinearLayout bottomDock, Button... tabs) {
-        LinearLayout row = CustomDialog.createButtonRow(context,
-                Arrays.stream(tabs).filter(Objects::nonNull).toArray(Button[]::new));
-        ((LinearLayout.LayoutParams) row.getLayoutParams()).setMargins(0, 0, 0, Dim.dp8);
+        LinearLayout row = new LinearLayout(context);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        boolean first = true;
+        for (Button tab : tabs) {
+            if (tab == null) {
+                continue;
+            }
+            tab.setMinHeight(Dim.dp(48));
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, Dim.dp(48), 1.0f);
+            if (!first) {
+                params.setMarginStart(Dim.dp(8));
+            }
+            first = false;
+            row.addView(tab, params);
+        }
+        LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        rowParams.setMargins(0, 0, 0, Dim.dp8);
+        row.setLayoutParams(rowParams);
         bottomDock.addView(row);
     }
 
@@ -750,7 +769,15 @@ final class LyricsShareDialog {
         Button share = CustomDialog.createButton(context,
                 str("morphe_music_lyrics_share_card_cta"), this::onShareClicked);
         styleOptionChip(share, true, ICON_SHARE);
-        sheet.addView(CustomDialog.createButtonRow(context, copy, share));
+        LinearLayout actions = new LinearLayout(context);
+        actions.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams copyParams = new LinearLayout.LayoutParams(0, Dim.dp(48), 1);
+        copyParams.setMarginEnd(Dim.dp(8));
+        copy.setMinHeight(Dim.dp(48));
+        share.setMinHeight(Dim.dp(48));
+        actions.addView(copy, copyParams);
+        actions.addView(share, new LinearLayout.LayoutParams(0, Dim.dp(48), 1));
+        sheet.addView(actions);
         this.copyBtn = copy;
         this.shareBtn = share;
     }
@@ -1764,13 +1791,14 @@ final class LyricsShareDialog {
 
     private static LinearLayout.LayoutParams iconOptionLayoutParams(boolean leftSpace) {
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, Dim.dp36);
+                LinearLayout.LayoutParams.WRAP_CONTENT, Dim.dp(48));
         if (leftSpace) params.leftMargin = Dim.dp8;
         return params;
     }
 
     private static Button createOptionChip(Context context, String label) {
         Button chip = CustomDialog.createButton(context, label, null);
+        chip.setMinHeight(Dim.dp(48));
         chip.setContentDescription(label);
         return chip;
     }
