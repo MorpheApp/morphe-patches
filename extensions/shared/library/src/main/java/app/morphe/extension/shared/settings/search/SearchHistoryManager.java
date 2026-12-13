@@ -107,8 +107,14 @@ public class SearchHistoryManager {
                 // Imports can carry far more than the saved size limit. Entries are
                 // newest first, so keep only the first MAX_HISTORY_SIZE of them.
                 String[] loadedEntries = entries.split("\n", MAX_HISTORY_SIZE + 1);
+                // A positive split limit keeps a trailing empty part. Drop it, as an
+                // unbounded split would, so it cannot become a blank history row.
+                int count = loadedEntries.length;
+                while (count > 0 && loadedEntries[count - 1].isEmpty()) {
+                    count--;
+                }
                 searchHistory.addAll(Arrays.asList(loadedEntries).subList(0,
-                        Math.min(MAX_HISTORY_SIZE, loadedEntries.length)));
+                        Math.min(MAX_HISTORY_SIZE, count)));
             }
         } else {
             // Clear old saved history if the feature is disabled.
