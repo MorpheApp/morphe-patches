@@ -17,7 +17,6 @@ import app.morphe.extension.shared.sponsorblock.SegmentPlaybackController;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.sponsorblock.SponsorBlockUtils;
 import app.morphe.extension.youtube.videoplayer.PlayerButton;
-import app.morphe.extension.youtube.videoplayer.PlayerIcons;
 import app.morphe.extension.youtube.videoplayer.PlayerTopButtons;
 
 @SuppressWarnings("unused")
@@ -31,13 +30,12 @@ public class VotingButton {
             PlayerTopButtons.add(
                     controlsView,
                     PlayerButton.SPONSOR_BLOCK_VOTING,
-                    PlayerIcons.id("morphe_sb_voting"),
                     VotingButton::isButtonEnabled,
                     v -> SponsorBlockUtils.onVotingClicked(v.getContext()),
                     null
             );
         } catch (Exception ex) {
-            Logger.printException(() -> "initializeButton failure", ex);
+            Logger.printException(() -> "initializeTopButton failure", ex);
         }
     }
 

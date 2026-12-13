@@ -14,8 +14,6 @@ import android.view.View;
 import java.util.HashMap;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.ResourceType;
-import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.youtube.innertube.queue.fullscreen.QueueFullscreenRenderer;
 import app.morphe.extension.youtube.patches.CommandRouterPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
@@ -43,8 +41,6 @@ public class PlaylistPanelButton {
             PlayerTopButtons.add(
                     controlsView,
                     PlayerButton.PLAYLIST_PANEL,
-                    ResourceUtils.getIdentifierOrThrow(
-                            ResourceType.DRAWABLE, "yt_outline_experimental_playlist_vd_theme_24"),
                     () -> Settings.PLAYLIST_PANEL_BUTTON.get() && !VideoInformation.getPlaylistId().isEmpty(),
                     view -> openPlaylistPanel(),
                     null

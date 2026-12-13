@@ -16,7 +16,6 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.sponsorblock.SegmentPlaybackController;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.videoplayer.PlayerButton;
-import app.morphe.extension.youtube.videoplayer.PlayerIcons;
 import app.morphe.extension.youtube.videoplayer.PlayerTopButtons;
 import app.morphe.extension.youtube.whitelist.ChannelWhitelistDialog;
 import app.morphe.extension.youtube.whitelist.WhitelistType;
@@ -32,7 +31,6 @@ public class CreateSegmentButton {
             PlayerTopButtons.add(
                     controlsView,
                     PlayerButton.SPONSOR_BLOCK_CREATE_SEGMENT,
-                    PlayerIcons.id("morphe_sb_logo"),
                     CreateSegmentButton::isButtonEnabled,
                     v -> SponsorBlockViewController.toggleNewSegmentLayoutVisibility(),
                     v -> {
@@ -41,7 +39,7 @@ public class CreateSegmentButton {
                     }
             );
         } catch (Exception ex) {
-            Logger.printException(() -> "initializeButton failure", ex);
+            Logger.printException(() -> "initializeTopButton failure", ex);
         }
     }
 

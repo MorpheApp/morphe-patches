@@ -64,7 +64,6 @@ public class PlayAllButton {
             PlayerTopButtons.add(
                     controlsView,
                     PlayerButton.PLAY_ALL,
-                    PlayerIcons.id("morphe_play_all_button"),
                     Settings.PLAY_ALL_BUTTON::get,
                     view -> openVideo(view, Settings.PLAY_ALL_BUTTON_TYPE.get()),
                     view -> {
@@ -73,7 +72,7 @@ public class PlayAllButton {
                     }
             );
         } catch (Exception ex) {
-            Logger.printException(() -> "initializeButton failure", ex);
+            Logger.printException(() -> "initializeTopButton failure", ex);
         }
     }
 

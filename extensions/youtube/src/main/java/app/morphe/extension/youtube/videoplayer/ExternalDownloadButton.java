@@ -42,13 +42,12 @@ public class ExternalDownloadButton {
             PlayerTopButtons.add(
                     controlsView,
                     PlayerButton.EXTERNAL_DOWNLOAD,
-                    PlayerIcons.id("morphe_yt_download_button"),
                     Settings.EXTERNAL_DOWNLOADER_OVERLAY_BUTTON::get,
                     ExternalDownloadButton::onDownloadClick,
                     ExternalDownloadButton::onDownloadLongClick
             );
         } catch (Exception ex) {
-            Logger.printException(() -> "initializeButton failure", ex);
+            Logger.printException(() -> "initializeTopButton failure", ex);
         }
     }
 

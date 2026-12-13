@@ -14,7 +14,6 @@ import android.view.View;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.videoplayer.PlayerButton;
-import app.morphe.extension.youtube.videoplayer.PlayerIcons;
 import app.morphe.extension.youtube.videoplayer.PlayerTopButtons;
 
 @SuppressWarnings("unused")
@@ -26,7 +25,6 @@ public final class SeriesPlayerButton {
             PlayerTopButtons.add(
                     view,
                     PlayerButton.SERIES_TRACKER,
-                    PlayerIcons.id("morphe_series_tracker_button"),
                     Settings.SERIES_TRACKER_BUTTON::get,
                     v -> PlayerSeriesAction.open(v.getContext()),
                     null

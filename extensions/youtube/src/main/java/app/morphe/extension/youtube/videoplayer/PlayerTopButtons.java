@@ -59,20 +59,28 @@ public final class PlayerTopButtons {
      *
      * @param controlsView Root view of the player controls.
      * @param isEnabled    If the button is shown together with the other player controls.
+     * @return The button, with the icon of {@link PlayerButton#iconBaseName}.
+     *         Not added to the player if it is turned off.
      */
     public static ImageView add(View controlsView,
                                 PlayerButton id,
-                                int iconId,
                                 BooleanSupplier isEnabled,
                                 View.OnClickListener onClickListener,
                                 @Nullable View.OnLongClickListener onLongClickListener) {
         Utils.verifyOnMainThread();
 
+        // The SponsorBlock skip button has no controls of its own to find the button in,
+        // and waits for the next player controls.
+        LegacyPlayerControlButton.findSourceButton(controlsView);
+
         ImageView view = new TouchImageView(controlsView.getContext());
         view.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
         view.setFocusable(true);
-        view.setImageResource(iconId);
+        view.setImageResource(PlayerIcons.id(Objects.requireNonNull(id.iconBaseName)));
         PlayerIcons.setClickListeners(view, onClickListener, onLongClickListener);
+
+        // If all buttons are off, the player has no row and the title keeps its margin.
+        if (!id.isTurnedOn()) return view;
 
         Row row = getRow((RelativeLayout) controlsView);
         Button button = new Button(id, view, isEnabled);
@@ -129,8 +137,6 @@ public final class PlayerTopButtons {
         if (row == null) {
             row = new Row(controls);
             controls.addView(row, createRowParams());
-            // The SponsorBlock skip button has no controls of its own to find the button in.
-            LegacyPlayerControlButton.findSourceButton(controls);
         }
         return row;
     }
@@ -254,7 +260,9 @@ public final class PlayerTopButtons {
             int available = ViewDirection.isRightToLeft(this)
                     ? controls.getWidth() - getLeft()
                     : getRight();
-            if (collapseButton != null && collapseButton.isAttachedToWindow()) {
+            // A view that is gone keeps the width of its last layout.
+            if (collapseButton != null && collapseButton.isAttachedToWindow()
+                    && collapseButton.getVisibility() != GONE) {
                 available -= collapseButton.getWidth();
             }
 

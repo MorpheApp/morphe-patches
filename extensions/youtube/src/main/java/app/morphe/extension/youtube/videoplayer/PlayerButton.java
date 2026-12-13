@@ -63,4 +63,11 @@ public enum PlayerButton {
         this.setting = setting;
         this.iconBaseName = iconBaseName;
     }
+
+    /**
+     * @return If the button is turned on in the settings.
+     */
+    public boolean isTurnedOn() {
+        return setting.isAvailable() && setting.get();
+    }
 }

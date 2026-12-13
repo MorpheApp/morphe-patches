@@ -32,13 +32,12 @@ public class PictureinPictureButton {
             PlayerTopButtons.add(
                     controlsView,
                     PlayerButton.PICTURE_IN_PICTURE,
-                    PlayerIcons.id("morphe_pip_button"),
                     () -> Settings.PIP_OVERLAY_BUTTON.get() && PictureinPictureButtonPatch.isPipSupported(),
                     v -> PictureinPictureButtonPatch.enterPictureInPicture(),
                     null
             );
         } catch (Exception ex) {
-            Logger.printException(() -> "initialize failure", ex);
+            Logger.printException(() -> "initializeTopButton failure", ex);
         }
     }
 

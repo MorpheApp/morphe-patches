@@ -27,13 +27,12 @@ public class ReloadVideoButton {
             PlayerTopButtons.add(
                     controlsView,
                     PlayerButton.RELOAD_VIDEO,
-                    PlayerIcons.id("morphe_reload_video_button"),
                     Settings.RELOAD_VIDEO_BUTTON::get,
                     v -> LoadVideoPatch.initializeReloadVideo(),
                     null
             );
         } catch (Exception ex) {
-            Logger.printException(() -> "initialize failure", ex);
+            Logger.printException(() -> "initializeTopButton failure", ex);
         }
     }
 }

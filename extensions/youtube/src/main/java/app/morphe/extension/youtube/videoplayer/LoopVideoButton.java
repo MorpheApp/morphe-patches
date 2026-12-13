@@ -57,7 +57,6 @@ public class LoopVideoButton {
             buttonRef = new WeakReference<>(PlayerTopButtons.add(
                     controlsView,
                     PlayerButton.LOOP_VIDEO,
-                    getTargetIcon(),
                     Settings.LOOP_VIDEO_BUTTON::get,
                     LoopVideoButton::handleShortClick,
                     v -> {
@@ -65,8 +64,9 @@ public class LoopVideoButton {
                         return true;
                     }
             ));
+            updateButtonIcon();
         } catch (Exception ex) {
-            Logger.printException(() -> "initializeButton failure", ex);
+            Logger.printException(() -> "initializeTopButton failure", ex);
         }
     }
 

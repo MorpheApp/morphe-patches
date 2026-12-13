@@ -66,9 +66,6 @@ public class SaveToWatchLaterButton {
             ImageView button = PlayerTopButtons.add(
                     controlsView,
                     PlayerButton.SAVE_TO_WATCH_LATER,
-                    swapSaveAndQueue
-                            ? addToQueueResourceId
-                            : PlayerIcons.id("morphe_save_to_watch_later_button"),
                     Settings.SAVE_TO_WATCH_LATER_OVERLAY_BUTTON::get,
                     v -> handleClick(v.getContext(), swapSaveAndQueue),
                     v -> {
@@ -78,11 +75,12 @@ public class SaveToWatchLaterButton {
             );
 
             if (swapSaveAndQueue) {
+                button.setImageResource(addToQueueResourceId);
                 // The icon of the app can be black.
                 button.setImageTintList(ColorStateList.valueOf(Color.WHITE));
             }
         } catch (Exception ex) {
-            Logger.printException(() -> "initialize failure", ex);
+            Logger.printException(() -> "initializeTopButton failure", ex);
         }
     }
 

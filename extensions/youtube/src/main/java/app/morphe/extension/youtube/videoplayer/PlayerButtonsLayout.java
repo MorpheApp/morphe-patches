@@ -143,7 +143,7 @@ public final class PlayerButtonsLayout {
     public List<PlayerButton> getShownButtons(boolean isTop) {
         List<PlayerButton> shown = new ArrayList<>();
         for (PlayerButton button : getRow(isTop)) {
-            if (button.setting.isAvailable() && button.setting.get()) {
+            if (button.isTurnedOn()) {
                 shown.add(button);
             }
         }
