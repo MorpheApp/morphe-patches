@@ -71,6 +71,7 @@ public class VideoQualityDialogButton {
 
             overlayTextRef = new WeakReference<>(PlayerOverlayButton.addButtonWithTextOverlay(
                     controlsView,
+                    PlayerButton.VIDEO_QUALITY,
                     getOnClickListener(),
                     getOnLongClickListener()
             ));

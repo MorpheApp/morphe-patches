@@ -60,6 +60,7 @@ public final class GhostPlayButton {
 
             ImageView button = PlayerOverlayButton.addButton(
                     controlsView,
+                    PlayerButton.GHOST_PLAY,
                     getIconName(),
                     view -> handleShortClick(),
                     view -> {

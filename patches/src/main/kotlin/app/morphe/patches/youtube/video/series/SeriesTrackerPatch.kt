@@ -22,10 +22,8 @@ import app.morphe.patches.youtube.layout.playlistautoplay.navigationIntentHookPa
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.navigation.hookNavigationButtonCreated
 import app.morphe.patches.youtube.misc.navigation.navigationBarHookPatch
-import app.morphe.patches.youtube.misc.playercontrols.addTopControl
-import app.morphe.patches.youtube.misc.playercontrols.initializeTopControl
-import app.morphe.patches.youtube.misc.playercontrols.legacyPlayerControlsPatch
-import app.morphe.patches.youtube.misc.playercontrols.legacyPlayerControlsResourcePatch
+import app.morphe.patches.youtube.misc.playercontrols.addPlayerTopButton
+import app.morphe.patches.youtube.misc.playercontrols.playerTopButtonsPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_02_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
@@ -50,19 +48,9 @@ internal fun MethodReference.signature() =
     name + "(" + parameterTypes.joinToString("") + ")" + returnType
 
 private val seriesTrackerResourcesPatch = patch {
-    dependsOn(legacyPlayerControlsResourcePatch)
-
     execute {
         copyPlayerButtonIcons("seriestracker", "morphe_series_tracker_button", "morphe_series_tracker_button_fill")
         copyResources("seriestracker", ResourceGroup("layout", "morphe_series_tracker_history.xml"))
-    }
-
-    finalize {
-        addTopControl(
-            "seriestracker",
-            "@+id/morphe_series_tracker_button",
-            "@+id/morphe_series_tracker_button"
-        )
     }
 }
 
@@ -79,7 +67,7 @@ val seriesTrackerPatch = patch(
         videoInformationPatch,
         navigationBarHookPatch,
         seriesTrackerResourcesPatch,
-        legacyPlayerControlsPatch,
+        playerTopButtonsPatch,
         navigationIntentHookPatch,
     )
 
@@ -163,7 +151,7 @@ val seriesTrackerPatch = patch(
         wireNativeHistory(accountContract)
         onCreateHook(EXTENSION_CLASS, "newVideoStarted")
         videoTimeHook(EXTENSION_CLASS, "videoTimeChanged")
-        initializeTopControl(BUTTON)
+        addPlayerTopButton(BUTTON)
         navigationIntentHook(EXTENSION_CLASS, "navigationIntent")
         hookNavigationButtonCreated(EXTENSION_CLASS)
     }

@@ -30,40 +30,25 @@ import app.morphe.extension.youtube.patches.utils.requests.MarkWatchedRequest;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PipDismissHelper;
 import app.morphe.extension.youtube.shared.PlayerType;
-import app.morphe.extension.youtube.videoplayer.LegacyPlayerControlButton.ButtonVisibility;
 
 @SuppressWarnings("unused")
 public class ExternalDownloadButton {
 
-    static {
-        if (isEnabled()) {
-            LegacyPlayerControlButton.incrementUpperButtonCount();
-        }
-    }
-
     /**
      * Injection point.
      */
-    public static void initializeLegacyButton(View controlsView) {
+    public static void initializeTopButton(View controlsView) {
         try {
-            new LegacyPlayerControlButton(
+            PlayerTopButtons.add(
                     controlsView,
-                    "morphe_external_download_button",
-                    null,
-                    "morphe_yt_download_button",
-                    () -> isEnabled()
-                            ? ButtonVisibility.ENABLED
-                            : ButtonVisibility.DISABLED,
+                    PlayerButton.EXTERNAL_DOWNLOAD,
+                    Settings.EXTERNAL_DOWNLOADER_OVERLAY_BUTTON::get,
                     ExternalDownloadButton::onDownloadClick,
                     ExternalDownloadButton::onDownloadLongClick
             );
         } catch (Exception ex) {
-            Logger.printException(() -> "initializeButton failure", ex);
+            Logger.printException(() -> "initializeTopButton failure", ex);
         }
-    }
-
-    private static boolean isEnabled() {
-        return Settings.EXTERNAL_DOWNLOADER_OVERLAY_BUTTON.get();
     }
 
     /**

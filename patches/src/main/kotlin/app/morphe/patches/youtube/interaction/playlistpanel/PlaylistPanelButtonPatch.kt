@@ -13,28 +13,11 @@ import app.morphe.patches.youtube.layout.buttons.overlay.addPlayerOverlayPrefere
 import app.morphe.patches.youtube.layout.buttons.overlay.playerOverlayButtonsSettingsPatch
 import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
-import app.morphe.patches.youtube.misc.playercontrols.addTopControl
-import app.morphe.patches.youtube.misc.playercontrols.initializeTopControl
-import app.morphe.patches.youtube.misc.playercontrols.legacyPlayerControlsPatch
+import app.morphe.patches.youtube.misc.playercontrols.addPlayerTopButton
+import app.morphe.patches.youtube.misc.playercontrols.playerTopButtonsPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.video.information.videoInformationPatch
-
-private val playlistPanelButtonResourcePatch = patch {
-    dependsOn(
-        settingsPatch,
-        legacyPlayerControlsPatch,
-    )
-
-    finalize {
-        // The icon is the app's own playlist icon, so no icons are copied.
-        addTopControl(
-            "playlistpanelbutton",
-            "@+id/morphe_playlist_panel_button",
-            "@+id/morphe_playlist_panel_button",
-        )
-    }
-}
 
 private const val EXTENSION_BUTTON = "Lapp/morphe/extension/youtube/videoplayer/PlaylistPanelButton;"
 
@@ -46,7 +29,7 @@ val playlistPanelButtonPatch = patch(
     dependsOn(
         sharedExtensionPatch,
         settingsPatch,
-        playlistPanelButtonResourcePatch,
+        playerTopButtonsPatch,
         playerOverlayButtonsSettingsPatch,
         videoInformationPatch,
         commandRouterHookPatch,
@@ -59,6 +42,6 @@ val playlistPanelButtonPatch = patch(
             SwitchPreference("morphe_playlist_panel_button", summary = true),
         )
 
-        initializeTopControl(EXTENSION_BUTTON)
+        addPlayerTopButton(EXTENSION_BUTTON)
     }
 }

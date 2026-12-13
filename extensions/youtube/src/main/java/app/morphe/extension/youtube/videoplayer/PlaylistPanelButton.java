@@ -7,6 +7,8 @@
 
 package app.morphe.extension.youtube.videoplayer;
 
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.view.View;
 
 import java.util.HashMap;
@@ -17,7 +19,6 @@ import app.morphe.extension.youtube.patches.CommandRouterPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.queue.QueueFullscreenActions;
 import app.morphe.extension.youtube.settings.Settings;
-import app.morphe.extension.youtube.videoplayer.LegacyPlayerControlButton.ButtonVisibility;
 
 /**
  * Opens the playlist panel with the same command as the playlist quick action under the seekbar.
@@ -31,30 +32,21 @@ public class PlaylistPanelButton {
             .build()
             .toByteArray();
 
-    static {
-        if (Settings.PLAYLIST_PANEL_BUTTON.get()) {
-            LegacyPlayerControlButton.incrementUpperButtonCount();
-        }
-    }
-
     /**
      * Injection point.
      */
-    public static void initializeLegacyButton(View controlsView) {
+    public static void initializeTopButton(View controlsView) {
         try {
-            new LegacyPlayerControlButton(
+            // The icon is the app's own playlist icon, which has the color of the theme.
+            PlayerTopButtons.add(
                     controlsView,
-                    "morphe_playlist_panel_button",
-                    null,
-                    null,
-                    () -> Settings.PLAYLIST_PANEL_BUTTON.get() && !VideoInformation.getPlaylistId().isEmpty()
-                            ? ButtonVisibility.ENABLED
-                            : ButtonVisibility.DISABLED,
+                    PlayerButton.PLAYLIST_PANEL,
+                    () -> Settings.PLAYLIST_PANEL_BUTTON.get() && !VideoInformation.getPlaylistId().isEmpty(),
                     view -> openPlaylistPanel(),
                     null
-            );
+            ).setImageTintList(ColorStateList.valueOf(Color.WHITE));
         } catch (Exception ex) {
-            Logger.printException(() -> "initializeLegacyButton failure", ex);
+            Logger.printException(() -> "initializeTopButton failure", ex);
         }
     }
 

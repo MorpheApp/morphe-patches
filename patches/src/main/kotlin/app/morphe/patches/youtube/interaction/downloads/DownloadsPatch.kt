@@ -45,9 +45,8 @@ import app.morphe.patches.youtube.layout.flyout.flyoutPatch
 import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
 import app.morphe.patches.youtube.misc.auth.authHookPatch
 import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
-import app.morphe.patches.youtube.misc.playercontrols.addTopControl
-import app.morphe.patches.youtube.misc.playercontrols.initializeTopControl
-import app.morphe.patches.youtube.misc.playercontrols.legacyPlayerControlsPatch
+import app.morphe.patches.youtube.misc.playercontrols.addPlayerTopButton
+import app.morphe.patches.youtube.misc.playercontrols.playerTopButtonsPatch
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
@@ -67,7 +66,6 @@ import com.android.tools.smali.dexlib2.iface.reference.TypeReference
 
 private val downloadsResourcePatch = patch {
     dependsOn(
-        legacyPlayerControlsPatch,
         settingsPatch,
         // The download settings note points to its setting.
         spoofDeviceDimensionsPatch
@@ -112,12 +110,6 @@ private val downloadsResourcePatch = patch {
             )
         )
     }
-
-    finalize {
-        addTopControl("downloads",
-            "@+id/morphe_external_download_button",
-            "@+id/morphe_external_download_button")
-    }
 }
 
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/DownloadsPatch;"
@@ -148,7 +140,7 @@ val downloadsPatch = patch(
         formatStreamInterfacePatch,
         authHookPatch,
         videoInformationPatch,
-        legacyPlayerControlsPatch,
+        playerTopButtonsPatch,
         fixProtoLibraryPatch,
         elementProtoParserHookPatch,
         flyoutPatch,
@@ -159,7 +151,7 @@ val downloadsPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        initializeTopControl(EXTENSION_BUTTON)
+        addPlayerTopButton(EXTENSION_BUTTON)
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
         setExtensionIsPatchIncluded(EXTENSION_SHORTS_DOWNLOAD_BUTTON)

@@ -26,8 +26,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import androidx.annotation.Nullable;
-
+import java.lang.ref.WeakReference;
 import java.util.Locale;
 
 import app.morphe.extension.shared.Logger;
@@ -42,14 +41,7 @@ import app.morphe.extension.youtube.settings.Settings;
 @SuppressWarnings("unused")
 public class LoopVideoButton {
 
-    static {
-        if (Settings.LOOP_VIDEO_BUTTON.get()) {
-            LegacyPlayerControlButton.incrementUpperButtonCount();
-        }
-    }
-
-    @Nullable
-    private static LegacyPlayerControlButton legacy;
+    private static WeakReference<ImageView> buttonRef = new WeakReference<>(null);
 
     private static final int LOOP_VIDEO_ON = PlayerIcons.id("morphe_loop_video_button_on");
     private static final int LOOP_VIDEO_OFF = PlayerIcons.id("morphe_loop_video_button_off");
@@ -60,23 +52,21 @@ public class LoopVideoButton {
     /**
      * Injection point.
      */
-    public static void initializeLegacyButton(View controlsView) {
+    public static void initializeTopButton(View controlsView) {
         try {
-            legacy = new LegacyPlayerControlButton(
+            buttonRef = new WeakReference<>(PlayerTopButtons.add(
                     controlsView,
-                    "morphe_loop_video_button",
-                    null,
-                    null,
-                    Settings.LOOP_VIDEO_BUTTON,
+                    PlayerButton.LOOP_VIDEO,
+                    Settings.LOOP_VIDEO_BUTTON::get,
                     LoopVideoButton::handleShortClick,
                     v -> {
                         showRangeDialog(v.getContext());
                         return true;
                     }
-            );
+            ));
             updateButtonIcon();
         } catch (Exception ex) {
-            Logger.printException(() -> "initializeButton failure", ex);
+            Logger.printException(() -> "initializeTopButton failure", ex);
         }
     }
 
@@ -104,7 +94,6 @@ public class LoopVideoButton {
      * Short click: toggle loop on/off. Turning off also clears any active range.
      */
     private static void handleShortClick(View buttonView) {
-        if (legacy == null) return;
         Utils.verifyOnMainThread();
 
         toggleLoopState();
@@ -226,9 +215,10 @@ public class LoopVideoButton {
     }
 
     private static void updateButtonIcon() {
-        LegacyPlayerControlButton localInstance = legacy;
-        if (localInstance == null) return;
-        localInstance.setIcon(getTargetIcon());
+        ImageView button = buttonRef.get();
+        if (button != null) {
+            button.setImageResource(getTargetIcon());
+        }
     }
 
     /**
@@ -239,22 +229,14 @@ public class LoopVideoButton {
     }
 
     private static void animateButtonTransition(View buttonView, int newIcon) {
-        LegacyPlayerControlButton localInstance = legacy;
-        if (localInstance == null) return;
-
-        if (!(buttonView instanceof ImageView imageView)) {
-            localInstance.setIcon(newIcon);
-            return;
-        }
-
-        imageView.animate()
+        buttonView.animate()
                 .alpha(0.3f)
                 .scaleX(1.15f)
                 .scaleY(1.15f)
                 .setDuration(100)
                 .withEndAction(() -> {
-                    localInstance.setIcon(newIcon);
-                    imageView.animate()
+                    ((ImageView) buttonView).setImageResource(newIcon);
+                    buttonView.animate()
                             .alpha(1.0f)
                             .scaleX(1.0f)
                             .scaleY(1.0f)

@@ -68,20 +68,12 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import java.lang.ref.WeakReference
 
 /**
- * Add a new top to the bottom of the YouTube player.
- */
-internal lateinit var addTopControl: (String, String, String) -> Unit
-    private set
-
-private var insertElementId = "@id/player_video_heading"
-
-/**
  * Add a new bottom to the bottom of the YouTube player.
  */
 lateinit var addLegacyBottomControl: (String) -> Unit
     private set
 
-internal val legacyPlayerControlsResourcePatch = patch {
+private val legacyPlayerControlsResourcePatch = patch {
     /**
      * The element to the left of the element being added.
      */
@@ -109,33 +101,6 @@ internal val legacyPlayerControlsResourcePatch = patch {
         ).apply {
             setAttribute("android:layout_marginBottom", "6.0dip")
             setAttribute("android:layout_width", "48.0dip")
-        }
-
-        addTopControl = { resourceDirectoryName, startElementId, endElementId ->
-            val resourceFileName = "host/layout/youtube_controls_layout.xml"
-            val hostingResourceStream = inputStreamFromBundledResource(
-                resourceDirectoryName,
-                resourceFileName,
-            ) ?: throw PatchException("Could not find $resourceFileName")
-
-            val androidId = "android:id"
-            val androidLayoutToStartOf = "android:layout_toStartOf"
-
-            resourceXml("res/layout/youtube_controls_layout.xml").use { layout ->
-                readXml(hostingResourceStream).use { source ->
-                    val target = layout.elements("RelativeLayout").first()
-                    source.elements("RelativeLayout").first().children.forEach { target.appendCopy(it) }
-                }
-
-                val insertElement = layout.elementByAttribute(androidId, insertElementId)
-                val endElement = layout.elementByAttribute(androidId, endElementId)
-                val insertElementLayoutToStartOf = insertElement.attribute(androidLayoutToStartOf)!!
-
-                insertElement.setAttribute(androidLayoutToStartOf, startElementId)
-                endElement.setAttribute(androidLayoutToStartOf, insertElementLayoutToStartOf)
-
-                insertElementId = endElementId
-            }
         }
 
         addLegacyBottomControl = { resourceDirectoryName ->
@@ -231,18 +196,6 @@ internal fun disableNewPlayerControlsFeatureFlag() {
  * Injects the code to initialize the controls.
  * @param descriptor The descriptor of the method which should be called.
  */
-internal fun initializeTopControl(descriptor: String) {
-    inflateTopControlMethodRef.get()!!.addInstruction(
-        inflateTopControlInsertIndex++,
-        "invoke-static { v$inflateTopControlRegister }, $descriptor->" +
-                "initializeLegacyButton(Landroid/view/View;)V",
-    )
-}
-
-/**
- * Injects the code to initialize the controls.
- * @param descriptor The descriptor of the method which should be called.
- */
 fun initializeLegacyBottomControl(descriptor: String) {
     // 21.47+ has no layout with the old player buttons.
     if (is_21_47_or_greater) return
@@ -258,10 +211,6 @@ internal const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/Lega
 
 private const val METAPANEL_TEXT_COLOR_FILTER =
     "Lapp/morphe/extension/youtube/patches/spans/MetapanelTextColorFilter;"
-
-private lateinit var inflateTopControlMethodRef : WeakReference<MutableMethod>
-private var inflateTopControlInsertIndex = -1
-private var inflateTopControlRegister = -1
 
 private lateinit var inflateBottomControlMethodRef : WeakReference<MutableMethod>
 private var inflateBottomControlInsertIndex = -1
@@ -488,16 +437,6 @@ val legacyPlayerControlsPatch = patch(
                     inflateBottomControlRegister = getInstruction<OneRegisterInstruction>(inflateReturnObjectIndex).registerA
                     inflateBottomControlInsertIndex = inflateReturnObjectIndex + 1
                 }
-            }
-        }
-
-        PlayerTopControlsInflateFingerprint.let {
-            it.method.apply {
-                inflateTopControlMethodRef = WeakReference(this)
-
-                val inflateReturnObjectIndex = it.instructionMatches.last().index
-                inflateTopControlRegister = getInstruction<OneRegisterInstruction>(inflateReturnObjectIndex).registerA
-                inflateTopControlInsertIndex = inflateReturnObjectIndex + 1
             }
         }
 
