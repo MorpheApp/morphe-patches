@@ -114,7 +114,7 @@ final class SpotifyLinks {
         }
 
         int songs = queries.size() < MAX_EMBED_PAGE_SONGS ? queries.size() : readSongCount(spotifyUrl);
-        return new Item(ItemType.PLAYLIST, queries, Math.max(queries.size(), songs));
+        return new Item(ItemType.PLAYLIST, queries, Math.max(queries.size(), songs), "Spotify");
     }
 
     /**

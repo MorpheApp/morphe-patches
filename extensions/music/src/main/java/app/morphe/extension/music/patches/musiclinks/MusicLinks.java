@@ -132,10 +132,11 @@ final class MusicLinks {
      *
      * @param queries One search, or one for each song of a playlist.
      * @param songs   Songs of a playlist, more than the searches if the service lists only the first ones.
+     * @param service Name of the service that lists only the first songs of a playlist, for the toast.
      */
-    record Item(ItemType type, List<String> queries, int songs) {
+    record Item(ItemType type, List<String> queries, int songs, @Nullable String service) {
         Item(ItemType type, List<String> queries) {
-            this(type, queries, queries.size());
+            this(type, queries, queries.size(), null);
         }
 
         static Item of(ItemType type, String title, @Nullable String artist) {
@@ -276,8 +277,10 @@ final class MusicLinks {
         if (queries.isEmpty()) return null;
 
         List<String> songs = queries.subList(0, Math.min(queries.size(), MAX_PLAYLIST_SONGS));
-        // The service lists only the first songs, such as Spotify, or the playlist is too long.
-        if (songs.size() < playlist.songs()) {
+        if (queries.size() < playlist.songs()) {
+            Utils.showToastLong(str("morphe_music_open_music_links_playlist_service_limit",
+                    playlist.service(), queries.size(), playlist.songs()));
+        } else if (songs.size() < playlist.songs()) {
             Utils.showToastLong(str("morphe_music_open_music_links_playlist_partial", songs.size(), playlist.songs()));
         }
         List<String> firstSongs = songs.subList(0, Math.min(songs.size(), QUEUE_PART_SIZE));
