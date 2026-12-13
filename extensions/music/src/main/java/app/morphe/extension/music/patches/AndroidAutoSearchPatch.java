@@ -18,12 +18,10 @@ import androidx.annotation.Nullable;
 import com.google.common.util.concurrent.ListenableFuture;
 import com.google.protobuf.MessageLite;
 
-import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-import java.util.WeakHashMap;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -60,7 +58,6 @@ public final class AndroidAutoSearchPatch {
     private static final long TYPING_DELAY_MS = 250;
     @Nullable
     private static SearchLoad pendingSearch;
-    private static final Map<SearchRequest, SearchCompletion> searchCompletions = new WeakHashMap<>();
     @Nullable
     private static volatile PhoneSearchClient phoneSearchClient;
 
@@ -71,50 +68,38 @@ public final class AndroidAutoSearchPatch {
         phoneSearchClient = client;
     }
 
-    /** Injection point. Ends a YTM-handled search that cannot get an answer, so it does not keep loading indefinitely. */
+    /** Injection point. Clearing the query or searching offline can bypass handleSearch. */
     public static void onSearchRequest(SearchRequest request) {
         SearchLoad previous;
         synchronized (AndroidAutoSearchPatch.class) {
             previous = pendingSearch;
             if (previous != null && previous.query.equals(request.patch_query())) previous = null;
         }
-        // Clearing the query can return through YTM's local-search path before handleSearch runs.
         if (previous != null) previous.finish(Collections.emptyList());
-        synchronized (searchCompletions) {
-            SearchCompletion completion = searchCompletions.computeIfAbsent(request, ignored -> new SearchCompletion());
-            if (completion.delivered || completion.deadline != null) return;
-            // A completed request may still receive a late native callback. Keep its completion state until YTM
-            // releases it, without letting this deadline or the map keep the request alive.
-            WeakReference<SearchRequest> reference = new WeakReference<>(request);
-            completion.deadline = new AndroidAutoDeadline(true, () -> {
-                SearchRequest pending = reference.get();
-                if (pending == null) return;
-                try { pending.patch_deliverSearchResults(null); }
-                catch (Exception ex) { Logger.printException(() -> "Could not finish Android Auto search", ex); }
-            });
-            completion.deadline.start();
+    }
+
+    /** Injection point. YTM delivers local matches but only logs an empty or failed Library search. */
+    public static void onOfflineSearch(SearchRequest request, ListenableFuture<Map<?, ?>> response) {
+        try {
+            response.addListener(() -> {
+                try {
+                    var matches = response.get();
+                    if (matches != null && !matches.isEmpty()) return;
+                } catch (Exception ex) {
+                    Logger.printException(() -> "Could not read Android Auto Library search results", ex);
+                }
+                deliver(request, null);
+            }, mainHandler::post);
+        } catch (RuntimeException ex) {
+            Logger.printException(() -> "onOfflineSearch failure", ex);
         }
     }
 
-    /** Injection point before YTM delivers results. Allows each request to complete only once, including on timeout. */
-    public static boolean onSearchResult(SearchRequest request) {
-        synchronized (searchCompletions) {
-            SearchCompletion completion = searchCompletions.computeIfAbsent(request, ignored -> new SearchCompletion());
-            if (completion.delivered) return false;
-            completion.delivered = true;
-            completion.cancelDeadline();
-            return true;
-        }
-    }
-
-    private static final class SearchCompletion {
-        boolean delivered;
-        @Nullable
-        AndroidAutoDeadline deadline;
-
-        void cancelDeadline() {
-            if (deadline != null) deadline.cancel();
-            deadline = null;
+    private static void deliver(SearchRequest request, @Nullable List<MediaBrowserCompat.MediaItem> results) {
+        try {
+            request.patch_deliverSearchResults(results);
+        } catch (Exception ex) {
+            Logger.printException(() -> "Could not deliver Android Auto search results", ex);
         }
     }
 
@@ -129,10 +114,6 @@ public final class AndroidAutoSearchPatch {
         if (client == null) return false;
         String query = request.patch_query();
         if (query == null || query.trim().isEmpty()) return false;
-        synchronized (searchCompletions) {
-            SearchCompletion completion = searchCompletions.get(request);
-            if (completion != null) completion.cancelDeadline();
-        }
         SearchLoad load;
         SearchLoad previous;
         synchronized (AndroidAutoSearchPatch.class) {
@@ -203,17 +184,9 @@ public final class AndroidAutoSearchPatch {
             synchronized (pendingResponses) {
                 for (var response : pendingResponses) response.cancel(true);
             }
-            Utils.runOnMainThread(() -> deliver(playableResults));
-        }
-
-        void deliver(@Nullable List<MediaBrowserCompat.MediaItem> playableResults) {
-            for (SearchRequest request : requests) {
-                try {
-                    request.patch_deliverSearchResults(playableResults);
-                } catch (Exception ex) {
-                    Logger.printException(() -> "Could not deliver Android Auto search results", ex);
-                }
-            }
+            Utils.runOnMainThread(() -> {
+                for (SearchRequest request : requests) deliver(request, playableResults);
+            });
         }
 
         private void request(boolean uploaded, @Nullable String params, CompletableFuture<List<SearchResult>> results) {
