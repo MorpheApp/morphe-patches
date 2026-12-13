@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  */
@@ -237,11 +238,9 @@ internal fun hookSpannableStringResult(
     }
 }
 
-// TODO RenderNext: the texts of RenderNext are not built here, so the patches that change texts
-//  (Return YouTube Username, Copy text) do nothing on RenderNext. RenderNext builds its texts when it lays out
-//  a Paragraph (elements.text.experimental.Paragraph, from the TextType proto): the method that makes the Layout
-//  of a paragraph gets its plain text with Paragraph.t() (21.49), then the text with its spans from a static method
-//  that takes the paragraph and that text, and makes a StaticLayout with it.
+// RenderNext does not build its texts here: a patch that also changes the texts of RenderNext
+// calls hookRenderNextSpannableString() too, and handles the context of a whole element it gives.
+// TODO RenderNext: only Return YouTube Username does so. Port the other patches that change texts.
 internal fun hookLithoSpannableString(
     classDescriptor: String,
     methodName: String = "onLithoTextLoaded",

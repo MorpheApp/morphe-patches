@@ -16,11 +16,14 @@ import android.view.View;
 import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
+
+import app.morphe.extension.shared.patches.components.ContextInterface;
 
 /**
  * Reads the views that draw the elements of the app, which are rendered either with Litho
@@ -172,6 +175,17 @@ public final class ElementHostsPatch {
     private static final Map<Object, byte[]> processorElements = Collections.synchronizedMap(new WeakHashMap<>());
 
     /**
+     * The RenderNext node tree processor whose method runs on the thread, such as the one that lays out the texts
+     * of its element. Not cleared when the method ends, as RenderNext lays out texts only for a processor.
+     */
+    private static final ThreadLocal<Object> runningProcessor = new ThreadLocal<>();
+
+    /**
+     * The text context of each element, see {@link #getRunningProcessorContext()}.
+     */
+    private static final Map<byte[], RenderNextContext> elementContexts = Collections.synchronizedMap(new WeakHashMap<>());
+
+    /**
      * The icon of each RenderNext image source that shows an icon of the app, by the name of its type,
      * such as YTICON_OUTLINE_OVERFLOW_VERTICAL_S24.
      */
@@ -218,6 +232,129 @@ public final class ElementHostsPatch {
         WeakReference<Object> processor = rootViewProcessors.get(view);
         Object processorObject = processor == null ? null : processor.get();
         return processorObject == null ? null : processorElements.get(processorObject);
+    }
+
+    /**
+     * Injection point.
+     * A method of a RenderNext node tree processor runs on the thread.
+     */
+    public static void setRunningProcessor(Object processor) {
+        runningProcessor.set(processor);
+    }
+
+    /**
+     * The context of a text that RenderNext lays out. RenderNext keeps the components of an element
+     * in its native code, so the identifier and the path are the identifier of the whole element,
+     * such as comment_thread.eml-js-fe, and not of the component that shows the text as with Litho.
+     */
+    private record RenderNextContext(String identifier) implements ContextInterface {
+        @Override
+        public String patch_getIdentifier() {
+            return identifier;
+        }
+
+        @Override
+        public StringBuilder patch_getPathBuilder() {
+            return new StringBuilder(identifier).append('|');
+        }
+
+        @Nullable
+        @Override
+        public Integer patch_getHeightConstraint() {
+            return null;
+        }
+
+        @Nullable
+        @Override
+        public Object patch_getHorizontalCollectionSwipeProtector() {
+            return null;
+        }
+    }
+
+    /**
+     * @return If the context is of a text that RenderNext lays out, see {@link #getRunningProcessorContext()}.
+     */
+    public static boolean isRenderNextContext(@Nullable ContextInterface context) {
+        return context instanceof RenderNextContext;
+    }
+
+    /**
+     * @return The context of the element that the RenderNext node tree processor running on the thread draws,
+     *         or null if no processor runs on the thread or its element has no identifier.
+     */
+    @Nullable
+    public static ContextInterface getRunningProcessorContext() {
+        Object processor = runningProcessor.get();
+        byte[] element = processor == null ? null : processorElements.get(processor);
+        if (element == null) {
+            return null;
+        }
+        RenderNextContext context = elementContexts.get(element);
+        if (context == null) {
+            String identifier = findElementIdentifier(element);
+            if (identifier == null) {
+                return null;
+            }
+            context = new RenderNextContext(identifier);
+            elementContexts.put(element, context);
+        }
+        return context;
+    }
+
+    private static boolean isIdentifierChar(int c) {
+        return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9')
+                || c == '_' || c == '-' || c == '.';
+    }
+
+    /**
+     * @return The identifier of an element, such as video_metadata.eml-fe, which is the start of the first text
+     *         with a template name, such as video_metadata.eml-fe|e9138002c0b28eb4. Null if none is found.
+     */
+    @Nullable
+    static String findElementIdentifier(byte[] element) {
+        for (int index = indexOf(element, TEMPLATE_EXTENSION, 0); index >= 0;
+             index = indexOf(element, TEMPLATE_EXTENSION, index + 1)) {
+            int end = index + TEMPLATE_EXTENSION.length;
+            while (end < element.length && isIdentifierChar(element[end])) {
+                end++;
+            }
+            if (end >= element.length || element[end] != '|') {
+                continue;
+            }
+            int textEnd = end + 1;
+            while (textEnd < element.length && element[textEnd] >= 0x20 && element[textEnd] < 0x7f) {
+                textEnd++;
+            }
+            // The byte before a text is its length, which can be a letter or a digit,
+            // so the start of the text is found from its length.
+            int start = index;
+            while (start > 0 && isIdentifierChar(element[start - 1])) {
+                start--;
+            }
+            for (int textStart = start; textStart <= index; textStart++) {
+                if (textStart > 0 && element[textStart - 1] == textEnd - textStart) {
+                    start = textStart;
+                    break;
+                }
+            }
+            return new String(element, start, end - start, StandardCharsets.US_ASCII);
+        }
+        return null;
+    }
+
+    private static final byte[] TEMPLATE_EXTENSION = ".eml".getBytes(StandardCharsets.US_ASCII);
+
+    private static int indexOf(byte[] bytes, byte[] search, int from) {
+        outer:
+        for (int i = from, last = bytes.length - search.length; i <= last; i++) {
+            for (int j = 0; j < search.length; j++) {
+                if (bytes[i + j] != search[j]) {
+                    continue outer;
+                }
+            }
+            return i;
+        }
+        return -1;
     }
 
     /**

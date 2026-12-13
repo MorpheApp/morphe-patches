@@ -277,7 +277,7 @@ internal object NodeViewOnLayoutFingerprint : Fingerprint(
     parameters = listOf("Z", "I", "I", "I", "I")
 )
 
-private const val NODE_TREE_PROCESSOR_CLASS =
+internal const val NODE_TREE_PROCESSOR_CLASS =
     "Lcom/google/android/libraries/multiplatform/elements/runtime/NodeTreeProcessorImpl;"
 
 private const val ELEMENTS_RETAINED_STATE_CLASS =
@@ -315,6 +315,44 @@ internal object NodeTreeProcessorAttachFingerprint : Fingerprint(
         methodCall(
             definingClass = "Lcom/google/android/libraries/multiplatform/elements/runtime/ElementsRuntimeImpl;",
             name = "jniAttachNodeTreeProcessor"
+        )
+    )
+)
+
+/**
+ * Makes the text of a RenderNext text with its styles, before the text is measured.
+ * Matches one method for the texts of a TextType proto and, in some versions,
+ * one for the texts of a Paragraph.
+ */
+internal object RenderNextStyledTextFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
+    returnType = "Ljava/lang/CharSequence;",
+    parameters = listOf(
+        "Landroid/content/Context;",
+        "Landroid/util/DisplayMetrics;",
+        "L", // TextType or Paragraph.
+        "Ljava/lang/CharSequence;",
+        "L",
+        "L",
+        "L",
+        "Ljava/util/Map;",
+        "L",
+        "L",
+        "I"
+    )
+)
+
+/**
+ * The methods of the node tree processor that call its native code, which can lay out the texts of its element.
+ * Also matches the constructor, which must not be hooked.
+ */
+internal object NodeTreeProcessorNativeCallFingerprint : Fingerprint(
+    definingClass = NODE_TREE_PROCESSOR_CLASS,
+    isStatic = false,
+    filters = listOf(
+        methodCall(
+            opcode = Opcode.INVOKE_STATIC,
+            definingClass = "this"
         )
     )
 )

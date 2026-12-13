@@ -12,7 +12,9 @@ import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patches.shared.misc.litho.context.EXTENSION_CONTEXT_INTERFACE
 import app.morphe.patches.shared.misc.litho.hosts.lithoHostsPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
@@ -297,6 +299,18 @@ val renderNextHookPatch = patch(
                 "invoke-static/range { p0 .. p1 }, " +
                         "$EXTENSION_CLASS->setProcessorRootView(Ljava/lang/Object;Landroid/view/View;)V"
             )
+
+            // RenderNext lays out the texts of an element from the native code of its processor,
+            // so the processor that runs on a thread tells which element a text is of.
+            NodeTreeProcessorNativeCallFingerprint.matchAll().filter {
+                // The processor can't be passed on before its constructor initializes it.
+                it.method.name != "<init>"
+            }.forEach {
+                it.method.addInstruction(
+                    0,
+                    "invoke-static/range { p0 .. p0 }, $EXTENSION_CLASS->setRunningProcessor(Ljava/lang/Object;)V"
+                )
+            }
         }
     }
 }
@@ -312,6 +326,40 @@ internal fun hookRenderNextLayout(methodDescriptor: String) {
         it.method.apply {
             findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
                 addInstruction(index, "invoke-static { p0 }, $methodDescriptor")
+            }
+        }
+    }
+}
+
+/**
+ * Hooks the texts that RenderNext lays out, like [app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString]
+ * does for Litho. The extension method gets the context of the whole element, see
+ * ElementHostsPatch.getRunningProcessorContext(), and is not called for a text without one.
+ * The patch must depend on [renderNextHookPatch].
+ */
+internal fun hookRenderNextSpannableString(
+    classDescriptor: String,
+    methodName: String = "onLithoTextLoaded",
+) {
+    // The element of a processor is known only from 21.13.
+    if (!is_21_13_or_greater) return
+
+    RenderNextStyledTextFingerprint.matchAll().forEach { match ->
+        match.method.apply {
+            findInstructionIndicesReversedOrThrow(Opcode.RETURN_OBJECT).forEach { index ->
+                val register = getInstruction<OneRegisterInstruction>(index).registerA
+                addInstructionsAtControlFlowLabel(
+                    index,
+                    """
+                        invoke-static { }, $EXTENSION_CLASS->getRunningProcessorContext()$EXTENSION_CONTEXT_INTERFACE
+                        move-result-object t0
+                        if-eqz t0, :no_context_$index
+                        invoke-static { t0, v$register }, $classDescriptor->$methodName(${EXTENSION_CONTEXT_INTERFACE}Ljava/lang/CharSequence;)Ljava/lang/CharSequence;
+                        move-result-object v$register
+                        :no_context_$index
+                        nop
+                    """
+                )
             }
         }
     }
