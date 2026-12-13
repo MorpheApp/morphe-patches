@@ -14,6 +14,7 @@ import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addInstructionsAtControlFlowLabel
 import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patches.shared.misc.litho.context.EXTENSION_CONTEXT_INTERFACE
 import app.morphe.patches.shared.misc.litho.hosts.lithoHostsPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -366,6 +367,39 @@ internal fun hookRenderNextLayout(methodDescriptor: String) {
             }
         }
     }
+}
+
+/**
+ * Calls a static method with the touches of the RenderNext view groups, before they are given to their children.
+ * The view groups dispatch their touches themselves since 20.51. The patch must depend on [renderNextHookPatch].
+ *
+ * @param methodDescriptor A method that takes the [android.view.ViewGroup] and the [android.view.MotionEvent],
+ *                         and returns if the touch was handled and must not be given to the children.
+ */
+internal fun hookRenderNextTouch(methodDescriptor: String) {
+    if (!is_20_51_or_greater) return
+
+    PaintUnitOwnerTouchFingerprint.matchAll().forEach {
+        it.method.hookTouch(methodDescriptor)
+    }
+}
+
+/**
+ * Calls a static method at the start of a method that dispatches the touches of a view group,
+ * see [hookRenderNextTouch].
+ */
+internal fun MutableMethod.hookTouch(methodDescriptor: String) {
+    addInstructions(
+        0,
+        """
+            invoke-static { p0, p1 }, $methodDescriptor
+            move-result t0
+            if-eqz t0, :original
+            return t0
+            :original
+            nop
+        """
+    )
 }
 
 /**

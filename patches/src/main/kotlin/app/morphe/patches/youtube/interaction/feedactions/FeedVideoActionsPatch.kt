@@ -7,7 +7,6 @@
 
 package app.morphe.patches.youtube.interaction.feedactions
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
@@ -16,10 +15,9 @@ import app.morphe.patches.youtube.misc.auth.authHookPatch
 import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.feedcards.feedVideoCardsHookPatch
-import app.morphe.patches.youtube.misc.litho.rendernext.PaintUnitOwnerTouchFingerprint
+import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextTouch
+import app.morphe.patches.youtube.misc.litho.rendernext.hookTouch
 import app.morphe.patches.youtube.misc.navigation.browseIdHookPatch
-import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
-import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
@@ -37,32 +35,15 @@ internal val feedVideoActionsHookPatch = patch(
 ) {
     // The browse fragment tells the extension the browse id of its page,
     // to not show the thumbnail buttons on playlist pages.
-    dependsOn(sharedExtensionPatch, feedVideoCardsHookPatch, browseIdHookPatch, versionCheckPatch)
+    dependsOn(sharedExtensionPatch, feedVideoCardsHookPatch, browseIdHookPatch)
 
     execute {
         // The touches of the root host decide the long press and the Watch later button.
         // When the extension handles the touch, it is not given to the children.
         // RenderNext draws the feed videos too, with a view group for each node of the element.
-        // Its view groups dispatch their touches themselves since 20.51.
-        val renderNextTouchMethods = if (is_20_51_or_greater) {
-            PaintUnitOwnerTouchFingerprint.matchAll().map { it.method }
-        } else {
-            emptyList()
-        }
-        (listOf(FeedComponentHostTouchFingerprint.method) + renderNextTouchMethods)
-            .forEach { method ->
-                method.addInstructions(
-                    0,
-                    """
-                        invoke-static { p0, p1 }, $EXTENSION_CLASS->onComponentHostTouch(Landroid/view/ViewGroup;Landroid/view/MotionEvent;)Z
-                        move-result t0
-                        if-eqz t0, :original
-                        return t0
-                        :original
-                        nop
-                    """
-                )
-            }
+        val touchHook = "$EXTENSION_CLASS->onComponentHostTouch(Landroid/view/ViewGroup;Landroid/view/MotionEvent;)Z"
+        FeedComponentHostTouchFingerprint.method.hookTouch(touchHook)
+        hookRenderNextTouch(touchHook)
     }
 }
 

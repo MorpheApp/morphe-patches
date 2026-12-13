@@ -8,7 +8,6 @@
 
 package app.morphe.patches.youtube.interaction.postimages
 
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.proto.hookElement
@@ -17,9 +16,8 @@ import app.morphe.patches.youtube.interaction.feedactions.FeedComponentHostTouch
 import app.morphe.patches.youtube.layout.flyout.flyoutPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.feedcards.feedVideoCardsHookPatch
-import app.morphe.patches.youtube.misc.litho.rendernext.PaintUnitOwnerTouchFingerprint
-import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
-import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
+import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextTouch
+import app.morphe.patches.youtube.misc.litho.rendernext.hookTouch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -42,7 +40,6 @@ val postImageDownloadPatch = patch(
         flyoutPatch,
         // Finds the root host of each post when it is laid out.
         feedVideoCardsHookPatch,
-        versionCheckPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
@@ -57,25 +54,10 @@ val postImageDownloadPatch = patch(
 
         // The download button is drawn on the overlay of the root host of the post,
         // so the touches of the root host decide if it was tapped.
-        // RenderNext draws posts too, with a root view that dispatches its touches itself since 20.51.
-        val renderNextTouchMethods = if (is_20_51_or_greater) {
-            PaintUnitOwnerTouchFingerprint.matchAll().map { it.method }
-        } else {
-            emptyList()
-        }
-        (listOf(FeedComponentHostTouchFingerprint.method) + renderNextTouchMethods).forEach { method ->
-            method.addInstructions(
-                0,
-                """
-                    invoke-static { p0, p1 }, $EXTENSION_CLASS->onComponentHostTouch(Landroid/view/ViewGroup;Landroid/view/MotionEvent;)Z
-                    move-result t0
-                    if-eqz t0, :original
-                    return t0
-                    :original
-                    nop
-                """
-            )
-        }
+        // RenderNext draws posts too, with a root view for each post.
+        val touchHook = "$EXTENSION_CLASS->onComponentHostTouch(Landroid/view/ViewGroup;Landroid/view/MotionEvent;)Z"
+        FeedComponentHostTouchFingerprint.method.hookTouch(touchHook)
+        hookRenderNextTouch(touchHook)
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
     }

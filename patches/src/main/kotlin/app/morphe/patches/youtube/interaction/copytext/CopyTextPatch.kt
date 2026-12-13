@@ -9,17 +9,14 @@
 package app.morphe.patches.youtube.interaction.copytext
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString
 import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
-import app.morphe.patches.youtube.misc.litho.rendernext.PaintUnitOwnerTouchFingerprint
+import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextTouch
 import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
-import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
-import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
@@ -39,8 +36,7 @@ val copyTextPatch = patch(
         lithoSpannableStringPatch,
         // Reads the texts drawn by the touched views.
         renderNextHookPatch,
-        videoInformationPatch,
-        versionCheckPatch
+        videoInformationPatch
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
@@ -70,20 +66,6 @@ val copyTextPatch = patch(
         // RenderNext draws the texts as paint units of its view groups, which dispatch their touches
         // themselves since 20.51 and handle a long press without a long click listener,
         // so the extension detects the long press, and then takes the rest of the touch.
-        if (is_20_51_or_greater) {
-            PaintUnitOwnerTouchFingerprint.matchAll().forEach {
-                it.method.addInstructions(
-                    0,
-                    """
-                        invoke-static { p0, p1 }, $EXTENSION_CLASS->onRenderNextTouch(Landroid/view/ViewGroup;Landroid/view/MotionEvent;)Z
-                        move-result t0
-                        if-eqz t0, :original
-                        return t0
-                        :original
-                        nop
-                    """
-                )
-            }
-        }
+        hookRenderNextTouch("$EXTENSION_CLASS->onRenderNextTouch(Landroid/view/ViewGroup;Landroid/view/MotionEvent;)Z")
     }
 }
