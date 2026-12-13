@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/3862
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -997,7 +998,7 @@ public final class FeedViewCountPatch {
     /**
      * Injection point.
      * <p>
-     * Called when a Litho text is created or reused. Usually called off the main thread.
+     * Called when a Litho or RenderNext text is created or reused. Usually called off the main thread.
      * The view count is removed from the texts of the paths of the cards that show the badge.
      */
     public static CharSequence onLithoTextLoaded(ContextInterface contextInterface, CharSequence text) {
@@ -1005,6 +1006,15 @@ public final class FeedViewCountPatch {
             return text;
         }
         try {
+            if (ElementHostsPatch.isRenderNextContext(contextInterface) && getViewCountSpan(text) == null) {
+                // RenderNext does not create the text below the title with the hook of the feed subtitle,
+                // so the span is added here. The path is the identifier of the element.
+                ViewCountMatch match = findViewCount(text.toString(), Locale.getDefault());
+                if (match == null) {
+                    return text;
+                }
+                text = withSpan(text, new ViewCountSpan(match.parsed.count, null, false));
+            }
             ViewCountSpan span = getViewCountSpan(text);
             if (span == null || span.removed) {
                 return text;
