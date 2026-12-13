@@ -31,7 +31,7 @@ import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 public final class LithoFilterPatch {
 
     /**
-     * What {@link SharedYouTubeSettings#DEBUG_LITHO} logs of each Litho component.
+     * What {@link SharedYouTubeSettings#DEBUG_LITHO} logs of each Litho component and RenderNext element.
      */
     public enum LithoLogging {
         DISABLED,
@@ -368,6 +368,10 @@ public final class LithoFilterPatch {
             StringBuilder pathBuilder = context.patch_getPathBuilder();
             LithoFilterParameters parameter = new LithoFilterParameters(
                     context, identifier, pathBuilder, null, null, element);
+            if (SharedYouTubeSettings.DEBUG_LITHO.get() != LithoLogging.DISABLED) {
+                Logger.printDebug(() -> "Searching RenderNext element " + parameter);
+            }
+
             if (identifierSearchTree.matches(identifier, parameter)
                     || pathSearchTree.matches(pathBuilder, parameter)) {
                 Logger.printDebug(() -> "Drawing filtered element with Litho: " + identifier);
