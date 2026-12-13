@@ -65,7 +65,7 @@ public class SponsorBlockSettings {
                         String color = categoryObject.getString("color");
                         Color.parseColor(color); // Throws if the color cannot be parsed.
                         double opacity = categoryObject.getDouble("opacity");
-                        if (opacity < 0 || opacity > 1) {
+                        if (!(opacity >= 0 && opacity <= 1)) {
                             throw new IllegalArgumentException("invalid opacity: " + opacity);
                         }
                         colors.put(category, color);
@@ -76,8 +76,10 @@ public class SponsorBlockSettings {
 
             for (int i = 0, length = categorySelectionsArray.length(); i < length; i++) {
                 JSONObject categorySelectionObject = categorySelectionsArray.getJSONObject(i);
-                categorySelectionObject.getString("name");
-                categorySelectionObject.getInt("option");
+                // Unknown categories are skipped when applying, so their option is not read either.
+                if (SegmentCategory.byCategoryKey(categorySelectionObject.getString("name")) != null) {
+                    categorySelectionObject.getInt("option");
+                }
             }
 
             @Nullable String userID = settingsJson.has("userID") ? settingsJson.getString("userID") : null;
@@ -88,7 +90,7 @@ public class SponsorBlockSettings {
             final String serverAddress = settingsJson.getString("serverAddress");
 
             final float minDuration = (float) settingsJson.getDouble("minDuration");
-            if (minDuration < 0) {
+            if (minDuration < 0 || !Float.isFinite(minDuration)) {
                 throw new IllegalArgumentException("invalid minDuration: " + minDuration);
             }
 
@@ -103,7 +105,7 @@ public class SponsorBlockSettings {
             @Nullable Double minutesSaved = null;
             if (settingsJson.has("minutesSaved")) {
                 minutesSaved = settingsJson.getDouble("minutesSaved");
-                if (minutesSaved < 0) {
+                if (minutesSaved < 0 || !Double.isFinite(minutesSaved)) {
                     throw new IllegalArgumentException("invalid minutesSaved: " + minutesSaved);
                 }
             }
