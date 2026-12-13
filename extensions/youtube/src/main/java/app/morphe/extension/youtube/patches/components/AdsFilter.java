@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -57,6 +58,7 @@ public final class AdsFilter extends Filter {
      * Browse id of the Premium page, opened by the buttons of the Premium promotions.
      */
     private static final String PREMIUM_BROWSE_ID = "SPunlimited";
+    private static final String HOME_BROWSE_ID = "FEwhat_to_watch";
     /**
      * Images of the YouTube promotions, such as <a href="https://www.gstatic.com/youtube/img/promos/growth/abc_960x300.png">...</a>.
      * The images of the videos are on other hosts.
@@ -270,8 +272,10 @@ public final class AdsFilter extends Filter {
         }
 
         if (matchedGroup == premiumShelf) {
-            // The Premium page is not a promotion.
-            return contentIndex == 0 && !PREMIUM_BROWSE_ID.equals(LayoutComponentsFilter.browseId)
+            // The Premium page is not a promotion. The menus of the playlists of other shelves, such as
+            // the History shelf of the 'You' tab, can also open the Premium page: 'Play next in queue'
+            // opens it for the accounts without Premium. The Premium shelves are shown in the Home feed.
+            return contentIndex == 0 && HOME_BROWSE_ID.equals(LayoutComponentsFilter.browseId)
                     && premiumShelfBuffer.check(buffer).isFiltered();
         }
 
