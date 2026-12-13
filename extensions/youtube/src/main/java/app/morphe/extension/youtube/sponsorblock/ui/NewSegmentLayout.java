@@ -65,9 +65,6 @@ public final class NewSegmentLayout extends FrameLayout {
     private final TextView startView, endView;
     private final ImageButton previewButton, publishButton;
 
-    final int defaultBottomMargin;
-    final int ctaBottomMargin;
-
     private float dragStartX, dragStartY;
     private float initialTransX, initialTransY;
     private boolean isDragging;
@@ -131,9 +128,6 @@ public final class NewSegmentLayout extends FrameLayout {
         );
 
         updateTimes();
-
-        defaultBottomMargin = ResourceUtils.getDimensionPixelSize("brand_interaction_default_bottom_margin");
-        ctaBottomMargin = ResourceUtils.getDimensionPixelSize("brand_interaction_cta_bottom_margin");
     }
 
     /**
@@ -263,7 +257,7 @@ public final class NewSegmentLayout extends FrameLayout {
     @Override
     public boolean onInterceptTouchEvent(MotionEvent ev) {
         switch (ev.getActionMasked()) {
-            case MotionEvent.ACTION_DOWN:
+            case MotionEvent.ACTION_DOWN -> {
                 dragStartX = ev.getRawX();
                 dragStartY = ev.getRawY();
                 initialTransX = getTranslationX();
@@ -273,13 +267,11 @@ public final class NewSegmentLayout extends FrameLayout {
                 if (getParent() != null) {
                     getParent().requestDisallowInterceptTouchEvent(true);
                 }
-                return false;
-            case MotionEvent.ACTION_MOVE:
+            }
+            case MotionEvent.ACTION_MOVE -> {
                 return updateDragging(ev);
-            case MotionEvent.ACTION_UP:
-            case MotionEvent.ACTION_CANCEL:
-                isDragging = false;
-                return false;
+            }
+            case MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> isDragging = false;
         }
         return false;
     }
@@ -299,17 +291,19 @@ public final class NewSegmentLayout extends FrameLayout {
     @Override
     public boolean onTouchEvent(MotionEvent ev) {
         switch (ev.getActionMasked()) {
-            case MotionEvent.ACTION_DOWN:
+            case MotionEvent.ACTION_DOWN -> {
                 // A tap between the buttons must not reach the player below the panel.
                 return true;
-            case MotionEvent.ACTION_MOVE:
+            }
+            case MotionEvent.ACTION_MOVE -> {
                 if (updateDragging(ev)) {
                     setTranslationX(initialTransX + (ev.getRawX() - dragStartX));
                     setTranslationY(initialTransY + (ev.getRawY() - dragStartY));
                     clampTranslationToBounds();
                 }
                 return true;
-            case MotionEvent.ACTION_UP:
+            }
+            case MotionEvent.ACTION_UP -> {
                 if (isDragging) {
                     isDragging = false;
                     saveRelativePosition();
@@ -317,9 +311,11 @@ public final class NewSegmentLayout extends FrameLayout {
                     performClick();
                 }
                 return true;
-            case MotionEvent.ACTION_CANCEL:
+            }
+            case MotionEvent.ACTION_CANCEL -> {
                 isDragging = false;
                 return true;
+            }
         }
         return false;
     }
