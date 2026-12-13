@@ -23,10 +23,10 @@ public class SeekStateTest {
         assertEquals(7, state.pendingSeekMainIndex());
         assertEquals(30_000L, state.livePosition());
 
-        assertEquals(30_000L, state.resolvePosition(29_000L, 1_100L));
+        assertEquals(30_000L, state.resolvePosition(29_000L, 1_100L, false, false));
         assertEquals(7, state.pendingSeekMainIndex());
 
-        assertEquals(30_100L, state.resolvePosition(30_100L, 1_200L));
+        assertEquals(30_100L, state.resolvePosition(30_100L, 1_200L, false, false));
         assertFalse(state.hasPendingSeek());
         assertEquals(-1, state.pendingSeekMainIndex());
     }
@@ -35,7 +35,7 @@ public class SeekStateTest {
     public void tappedLineWaitTimesOutWhenPlayerNeverArrives() {
         SeekState state = new SeekState();
         state.requestTappedSeek(30_000L, 1_000L, 3);
-        assertEquals(1_000L, state.resolvePosition(1_000L, 3_000L));
+        assertEquals(1_000L, state.resolvePosition(1_000L, 3_000L, false, false));
         assertFalse(state.hasPendingSeek());
     }
 
@@ -80,7 +80,7 @@ public class SeekStateTest {
         assertEquals(7, state.pinnedTappedMainIndex(29_000L, false));
 
         // Settle while paused near the target: pinned index remains available.
-        assertEquals(29_900L, state.resolvePosition(29_900L, 1_200L));
+        assertEquals(29_900L, state.resolvePosition(29_900L, 1_200L, false, false));
         assertFalse(state.hasPendingSeek());
         assertEquals(7, state.pinnedTappedMainIndex(29_900L, false));
 
@@ -89,7 +89,7 @@ public class SeekStateTest {
 
         // Re-pin, settle while paused, then resume playback: pin clears on play.
         state.requestTappedSeek(40_000L, 2_000L, 9);
-        assertEquals(40_000L, state.resolvePosition(40_000L, 2_200L));
+        assertEquals(40_000L, state.resolvePosition(40_000L, 2_200L, false, false));
         assertEquals(9, state.pinnedTappedMainIndex(40_000L, false));
         assertEquals(-1, state.pinnedTappedMainIndex(40_050L, true));
     }
@@ -100,13 +100,13 @@ public class SeekStateTest {
         state.requestTappedSeek(30_000L, 1_000L, 8);
 
         // Player seek lands 150ms early while playing: hold at target so preceding line never flashes back on.
-        assertEquals(30_000L, state.resolveDrawPosition(29_850L, 1_200L, true));
-        assertEquals(30_000L, state.resolvePosition(29_850L, 1_200L, true));
+        assertEquals(30_000L, state.resolveDrawPosition(29_850L, 1_200L, true, false));
+        assertEquals(30_000L, state.resolvePosition(29_850L, 1_200L, true, false));
         assertTrue(state.hasPendingSeek());
         assertEquals(8, state.pinnedTappedMainIndex(30_000L, true));
 
         // Once playback crosses targetStartMs, pending releases and pin clears.
-        assertEquals(30_020L, state.resolvePosition(30_020L, 1_360L, true));
+        assertEquals(30_020L, state.resolvePosition(30_020L, 1_360L, true, false));
         assertFalse(state.hasPendingSeek());
         assertEquals(-1, state.pinnedTappedMainIndex(30_020L, true));
     }
@@ -125,7 +125,7 @@ public class SeekStateTest {
         assertTrue(gen2 > gen1);
 
         // Timed-out seek still slightly before target stays pinned until entering target.
-        assertEquals(49_850L, state.resolvePosition(49_850L, 3_000L, true));
+        assertEquals(49_850L, state.resolvePosition(49_850L, 3_000L, true, false));
         assertEquals(4, state.pinnedTappedMainIndex(49_850L, true));
     }
 
@@ -135,7 +135,7 @@ public class SeekStateTest {
         state.requestTappedSeek(20_000L, 1_000L, 8);
 
         // Settles once playing reaches >= 20_000 after 150ms, releasing pinned index.
-        assertEquals(20_150L, state.resolvePosition(20_150L, 1_160L, true));
+        assertEquals(20_150L, state.resolvePosition(20_150L, 1_160L, true, false));
         assertEquals(-1, state.pinnedTappedMainIndex(20_150L, true));
 
         // Preceding overlap suppression stays active through [20_000, 20_350).

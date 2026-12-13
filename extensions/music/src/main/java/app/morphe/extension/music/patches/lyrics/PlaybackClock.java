@@ -42,8 +42,18 @@ final class PlaybackClock {
     private static final long DRIFT_DEADBAND_MS = 15;
     /** Window after an explicit seek during which stale pre-seek samples are ignored. */
     private static final long EXPLICIT_SEEK_GRACE_MS = 600;
+    /** Before this, a sample that still follows the old position is always taken as stale. */
     private static final long EXPLICIT_SEEK_PRE_SETTLE_MS = 250;
+    /** A sample this close to the seek target means the player has landed. */
     private static final long EXPLICIT_SEEK_LANDED_TOLERANCE_MS = 350;
+    /** A sample this close to the old position, away from the target, is still from before the seek. */
+    private static final long EXPLICIT_SEEK_PRE_SEEK_TOLERANCE_MS = 900;
+    /** How far a backward seek's sample may lag the old position and still be from before the seek. */
+    private static final long PRE_SEEK_BACKWARD_SLACK_MS = 100;
+    /** How far a forward seek's sample may run past the old position and still be from before the seek. */
+    private static final long PRE_SEEK_FORWARD_SLACK_MS = 250;
+    /** How far a seek to the current position may run ahead and still be from before the seek. */
+    private static final long PRE_SEEK_SAME_TARGET_SLACK_MS = 150;
     private static final float MIN_DRIFT_SPEED_FACTOR = 0.88f;
     private static final float MAX_DRIFT_SPEED_FACTOR = 1.18f;
 
@@ -165,10 +175,14 @@ final class PlaybackClock {
             return false;
         }
         final long smoothMs = smoothPosition();
+        // The sample still follows the old position, so it was taken before the seek.
         final boolean preSeekMomentum =
-                (pendingExplicitSeekTargetMs < preSeekPositionSample && samplePosMs >= preSeekPositionSample - 100L)
-                || (pendingExplicitSeekTargetMs > preSeekPositionSample && samplePosMs <= preSeekPositionSample + 250L)
-                || (pendingExplicitSeekTargetMs == preSeekPositionSample && samplePosMs > smoothMs + 150L);
+                (pendingExplicitSeekTargetMs < preSeekPositionSample
+                        && samplePosMs >= preSeekPositionSample - PRE_SEEK_BACKWARD_SLACK_MS)
+                || (pendingExplicitSeekTargetMs > preSeekPositionSample
+                        && samplePosMs <= preSeekPositionSample + PRE_SEEK_FORWARD_SLACK_MS)
+                || (pendingExplicitSeekTargetMs == preSeekPositionSample
+                        && samplePosMs > smoothMs + PRE_SEEK_SAME_TARGET_SLACK_MS);
         if (preSeekMomentum && elapsed < EXPLICIT_SEEK_PRE_SETTLE_MS) {
             return true;
         }
@@ -177,7 +191,7 @@ final class PlaybackClock {
             return false;
         }
         if (Math.abs(samplePosMs - pendingExplicitSeekTargetMs) > EXPLICIT_SEEK_LANDED_TOLERANCE_MS
-                && Math.abs(samplePosMs - preSeekPositionSample) <= 900L) {
+                && Math.abs(samplePosMs - preSeekPositionSample) <= EXPLICIT_SEEK_PRE_SEEK_TOLERANCE_MS) {
             return true;
         }
         clearExplicitSeek();

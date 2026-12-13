@@ -349,14 +349,10 @@ final class LyricsLineView extends TextView {
     }
 
     /**
-     * {@return how much room a background vocal is about to take or give back, which the
-     * layout has not applied yet}
+     * {@return how much room a background vocal is about to take or give back when it opens
+     * or closes to targetVisible, which the layout has not applied yet}
      */
-    int getPendingLayoutDelta() {
-        return getPendingLayoutDeltaForTarget(secondaryLayoutVisible);
-    }
-
-    int getPendingLayoutDeltaForTarget(boolean targetVisible) {
+    int getPendingLayoutDelta(boolean targetVisible) {
         if (!isSecondary) {
             return 0;
         }
@@ -411,22 +407,6 @@ final class LyricsLineView extends TextView {
 
     int getParentLineIndex() {
         return parentLineIndex;
-    }
-
-    boolean isBgBeforeMain() {
-        return bgBeforeMain;
-    }
-
-    boolean isSecondaryLayoutVisible() {
-        return secondaryLayoutVisible;
-    }
-
-    int getSecondaryExpandedHeightWithMargin() {
-        if (!isSecondary) {
-            return 0;
-        }
-        final int fullH = secondaryFullHeight > 0 ? secondaryFullHeight : getMeasuredHeight();
-        return fullH > 0 ? fullH + SECONDARY_SPACING_PX : Dim.dp(32);
     }
 
     void setBgBeforeMain(boolean beforeMain) {
@@ -552,9 +532,7 @@ final class LyricsLineView extends TextView {
         setScaleX(revealScale);
         setScaleY(revealScale);
         setTranslationY(slideY);
-        if (getAlpha() != 1.0f) {
-            setAlpha(1.0f);
-        }
+        resetViewAlpha();
         setVisibility(shouldShowLayout ? View.VISIBLE : View.GONE);
         if (this.secondaryLayoutVisible != shouldShowLayout) {
             this.secondaryLayoutVisible = shouldShowLayout;
@@ -592,6 +570,13 @@ final class LyricsLineView extends TextView {
         return SECONDARY_CLOSED_SCALE + (1f - SECONDARY_CLOSED_SCALE) * fraction;
     }
 
+    /** Background vocal fades use paint alpha, so the view itself stays opaque and avoids HWUI layers. */
+    private void resetViewAlpha() {
+        if (getAlpha() != 1.0f) {
+            setAlpha(1.0f);
+        }
+    }
+
     private boolean ownsSecondaryExpansionAlpha() {
         return isSecondary && Settings.LYRICS_SPLIT_BACKGROUND.get();
     }
@@ -625,9 +610,7 @@ final class LyricsLineView extends TextView {
             setScaleX(1f);
             setScaleY(1f);
             setTranslationY(0f);
-            if (getAlpha() != 1.0f) {
-                setAlpha(1.0f);
-            }
+            resetViewAlpha();
             if (getVisibility() != View.VISIBLE) {
                 setVisibility(View.VISIBLE);
             }
@@ -652,18 +635,14 @@ final class LyricsLineView extends TextView {
                     setVisibility(View.GONE);
                 }
                 secondaryRevealAlpha = 0f;
-                if (getAlpha() != 1.0f) {
-                    setAlpha(1.0f);
-                }
+                resetViewAlpha();
                 setTranslationY(computeSecondarySlideMaxY());
             } else {
                 if (getVisibility() != View.VISIBLE) {
                     setVisibility(View.VISIBLE);
                 }
                 secondaryRevealAlpha = LyricsColors.ACTIVE_BG_ALPHA;
-                if (getAlpha() != 1.0f) {
-                    setAlpha(1.0f);
-                }
+                resetViewAlpha();
                 setScaleX(1f);
                 setScaleY(1f);
                 setTranslationY(0f);
@@ -702,9 +681,7 @@ final class LyricsLineView extends TextView {
             setScaleX(initScale);
             setScaleY(initScale);
             setTranslationY(initSlideY);
-            if (getAlpha() != 1.0f) {
-                setAlpha(1.0f);
-            }
+            resetViewAlpha();
             secondaryRevealAlpha = startAlpha;
 
             secondaryLayoutVisible = true;
@@ -778,9 +755,7 @@ final class LyricsLineView extends TextView {
             if (getVisibility() != View.VISIBLE) {
                 setVisibility(View.VISIBLE);
             }
-            if (getAlpha() != 1.0f) {
-                setAlpha(1.0f);
-            }
+            resetViewAlpha();
             updateSecondaryLayoutMargins(measuredExitH);
             reportSecondaryLayoutHeight();
             requestLayout();
@@ -1037,11 +1012,9 @@ final class LyricsLineView extends TextView {
             }
             setScaleX(lookCurScale);
             setScaleY(lookCurScale);
-            if (getAlpha() != 1.0f) {
-                setAlpha(1.0f);
-            }
-        } else if (!Settings.LYRICS_SPLIT_BACKGROUND.get() && getAlpha() != 1.0f) {
-            setAlpha(1.0f);
+            resetViewAlpha();
+        } else if (!Settings.LYRICS_SPLIT_BACKGROUND.get()) {
+            resetViewAlpha();
         }
         invalidate();
     }
@@ -1128,14 +1101,6 @@ final class LyricsLineView extends TextView {
     }
 
     /** Places the line and its translation for the scroll engine, and glides them if they moved. */
-    boolean syncInnerFlip(
-            LyricsScrollEngine engine,
-            int rowIndex,
-            boolean enabled,
-            float now) {
-        return syncInnerFlip(engine, rowIndex, enabled, now, true);
-    }
-
     boolean syncInnerFlip(
             LyricsScrollEngine engine,
             int rowIndex,

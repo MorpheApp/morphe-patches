@@ -150,14 +150,6 @@ final class SeekState {
                 && rawPosMs <= pendingSeekPosMs + SEEK_REACHED_AFTER_MS;
     }
 
-    long resolvePosition(long rawPosMs, long nowUptimeMs) {
-        return resolvePosition(rawPosMs, nowUptimeMs, false, false);
-    }
-
-    long resolvePosition(long rawPosMs, long nowUptimeMs, boolean isPlaying) {
-        return resolvePosition(rawPosMs, nowUptimeMs, isPlaying, false);
-    }
-
     long resolvePosition(long rawPosMs, long nowUptimeMs, boolean isPlaying, boolean clockSettling) {
         if (!hasPendingSeek()) {
             return rawPosMs;
@@ -172,10 +164,6 @@ final class SeekState {
     }
 
     /** Non-mutating counterpart used on draw frames so pre-seek clock samples stay pinned. */
-    long resolveDrawPosition(long rawPosMs, long nowUptimeMs, boolean isPlaying) {
-        return resolveDrawPosition(rawPosMs, nowUptimeMs, isPlaying, false);
-    }
-
     long resolveDrawPosition(long rawPosMs, long nowUptimeMs, boolean isPlaying, boolean clockSettling) {
         if (!hasPendingSeek()) {
             return rawPosMs;

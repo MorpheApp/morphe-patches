@@ -149,8 +149,8 @@ final class LyricsActiveLines {
             return;
         }
         boolean anyHasBg = false;
-        for (int i = 0; i < activeLeads.size(); i++) {
-            if (hasSecondaryForLead(activeLeads.get(i), ctx)) {
+        for (int lead : activeLeads) {
+            if (!secondaryIndicesOf(lead, ctx).isEmpty()) {
                 anyHasBg = true;
                 break;
             }
@@ -162,8 +162,8 @@ final class LyricsActiveLines {
         final int lastLead = activeLeads.get(activeLeads.size() - 1);
         final int prevLead = activeLeads.get(activeLeads.size() - 2);
         final boolean isConsecutive = areConsecutiveLeadLines(prevLead, lastLead, ctx);
-        final boolean prevHasBg = hasSecondaryForLead(prevLead, ctx);
-        final boolean lastHasBg = hasSecondaryForLead(lastLead, ctx);
+        final boolean prevHasBg = !secondaryIndicesOf(prevLead, ctx).isEmpty();
+        final boolean lastHasBg = !secondaryIndicesOf(lastLead, ctx).isEmpty();
         final boolean keepPrev = isConsecutive
                 && (!prevHasBg || !lastHasBg
                     || hasGenuineOverlapWithNext(prevLead, lastLead, ctx)
@@ -185,50 +185,42 @@ final class LyricsActiveLines {
 
     private static boolean hasGenuineOverlapWithNext(int prevLead, int lastLead, Context ctx) {
         final List<LyricsRetiming.RetimedEntry> retimed = ctx.retimedLyrics();
-        if (prevLead < 0 || lastLead < 0 || prevLead >= retimed.size() || lastLead >= retimed.size()) {
+        if (prevLead < 0 || prevLead >= retimed.size()) {
             return false;
         }
         return groupActualEndMs(prevLead, ctx) - retimed.get(lastLead).startMs()
                 > LyricsRetiming.RETIMING_OVERLAP_THRESHOLD_MS;
     }
 
-    private static boolean isNextLeadBoundary(int index, Context ctx) {
+    /** {@return the background vocal lines of a lead line, which come before the next lead line} */
+    private static List<Integer> secondaryIndicesOf(int leadIdx, Context ctx) {
         final LineSecondary[] secLines = ctx.secondary().lines();
-        return index < secLines.length && secLines[index].isLineView() && !secLines[index].isSecondary();
-    }
-
-    private static long groupActualEndMs(int leadIdx, Context ctx) {
-        final List<LyricsRetiming.RetimedEntry> retimed = ctx.retimedLyrics();
-        long endMs = retimed.get(leadIdx).actualEndTimeMs();
-        final int limit = retimed.size();
+        final int limit = Math.max(secLines.length, ctx.retimedLyrics().size());
+        List<Integer> result = new ArrayList<>();
         for (int i = leadIdx + 1; i < limit; i++) {
             if (!isSecondaryLineAt(i, ctx)) {
-                if (isNextLeadBoundary(i, ctx)) {
+                if (i < secLines.length && secLines[i].isLineView() && !secLines[i].isSecondary()) {
                     break;
                 }
                 continue;
             }
             if (leadLineIndex(i, ctx) == leadIdx) {
+                result.add(i);
+            }
+        }
+        return result;
+    }
+
+    /** {@return when the lead line or the last of its background vocals really ends} */
+    private static long groupActualEndMs(int leadIdx, Context ctx) {
+        final List<LyricsRetiming.RetimedEntry> retimed = ctx.retimedLyrics();
+        long endMs = retimed.get(leadIdx).actualEndTimeMs();
+        for (int i : secondaryIndicesOf(leadIdx, ctx)) {
+            if (i < retimed.size()) {
                 endMs = Math.max(endMs, retimed.get(i).actualEndTimeMs());
             }
         }
         return endMs;
-    }
-
-    private static boolean hasSecondaryForLead(int leadIdx, Context ctx) {
-        final int limit = Math.max(ctx.secondary().lines().length, ctx.retimedLyrics().size());
-        for (int i = leadIdx + 1; i < limit; i++) {
-            if (!isSecondaryLineAt(i, ctx)) {
-                if (isNextLeadBoundary(i, ctx)) {
-                    break;
-                }
-                continue;
-            }
-            if (leadLineIndex(i, ctx) == leadIdx) {
-                return true;
-            }
-        }
-        return false;
     }
 
     private static boolean areConsecutiveLeadLines(int prevLead, int lastLead, Context ctx) {
@@ -244,16 +236,11 @@ final class LyricsActiveLines {
     }
 
     private static boolean hasActiveMainVocals(int leadIdx, long currentTimeMs, Context ctx) {
-        final List<LyricsRetiming.RetimedEntry> retimed = ctx.retimedLyrics();
-        if (leadIdx < 0 || leadIdx >= retimed.size()) {
+        final List<Word> words = ctx.retimedLyrics().get(leadIdx).line().words();
+        if (words == null) {
             return false;
         }
-        final List<Word> words = retimed.get(leadIdx).line().words();
-        if (words == null || words.isEmpty()) {
-            return false;
-        }
-        for (int i = 0; i < words.size(); i++) {
-            final Word w = words.get(i);
+        for (Word w : words) {
             if (currentTimeMs >= w.startMs() && currentTimeMs < w.endMs()) {
                 return true;
             }
@@ -261,32 +248,22 @@ final class LyricsActiveLines {
         return false;
     }
 
+    /** {@return whether a background vocal of prevLead is still sung after its main words ended} */
     private static boolean hasTrailingBgEcho(
             int prevLead, int lastLead, long currentTimeMs, Context ctx) {
         final List<LyricsRetiming.RetimedEntry> retimed = ctx.retimedLyrics();
-        if (prevLead < 0 || lastLead < 0 || prevLead >= retimed.size() || lastLead >= retimed.size()) {
-            return false;
-        }
         final List<Word> words = retimed.get(prevLead).line().words();
         if (words == null || words.isEmpty()) {
             return false;
         }
         // Keep trailing secondary vocals open only when main words finished before lastLead entered look-ahead.
         final long nextEnterMs = retimed.get(lastLead).startMs() - LyricsRetiming.HIGHLIGHT_LOOK_AHEAD_MS;
-        final long lastMainWordEndMs = words.get(words.size() - 1).endMs();
-        if (lastMainWordEndMs > nextEnterMs) {
+        if (words.get(words.size() - 1).endMs() > nextEnterMs) {
             return false;
         }
-        final int limit = retimed.size();
-        for (int i = prevLead + 1; i < limit; i++) {
-            if (!isSecondaryLineAt(i, ctx)) {
-                if (isNextLeadBoundary(i, ctx)) {
-                    break;
-                }
-                continue;
-            }
-            if (leadLineIndex(i, ctx) == prevLead) {
-                LyricsRetiming.RetimedEntry sec = retimed.get(i);
+        for (int i : secondaryIndicesOf(prevLead, ctx)) {
+            if (i < retimed.size()) {
+                final LyricsRetiming.RetimedEntry sec = retimed.get(i);
                 if (currentTimeMs >= sec.startMs() && currentTimeMs < sec.actualEndTimeMs()) {
                     return true;
                 }
@@ -298,11 +275,8 @@ final class LyricsActiveLines {
     private static boolean isLineSyncedLookAheadHandoff(
             int prevLead, int lastLead, long currentTimeMs, Context ctx) {
         final List<LyricsRetiming.RetimedEntry> retimed = ctx.retimedLyrics();
-        if (prevLead < 0 || lastLead < 0 || prevLead >= retimed.size() || lastLead >= retimed.size()) {
-            return false;
-        }
-        final LyricsLine prevLine = retimed.get(prevLead).line();
-        if (prevLine.words() != null && !prevLine.words().isEmpty()) {
+        final List<Word> prevWords = retimed.get(prevLead).line().words();
+        if (prevWords != null && !prevWords.isEmpty()) {
             return false;
         }
         // Without word timings, drop prevLead once look-ahead pre-lights lastLead.

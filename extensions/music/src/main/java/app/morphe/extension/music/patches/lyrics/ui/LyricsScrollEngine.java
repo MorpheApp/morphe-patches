@@ -123,6 +123,7 @@ final class LyricsScrollEngine {
 
         private static final int MAX_ACTIVE_LAYERS = 8;
 
+        /** Adds a spring for a new move on top of those still running, so each keeps its own motion. */
         void addAdditive(float nowMs, float delta, float delayMs, LyricsSpring spring) {
             if (Math.abs(delta) < MIN_FLIP_DISTANCE_PX) return;
             for (int i = layers.size() - 1; i >= 0; i--) {
@@ -310,10 +311,6 @@ final class LyricsScrollEngine {
         LyricsScrollStagger st = currentStagger;
         if (st == null || now >= txEndMs) return 0f;
         return Math.max(0f, st.steps(index) * st.delayIncrementMs - (now - txStartMs));
-    }
-
-    void onInnerPlaced(LyricsItemFlip flip, int rowIndex, float topInParent, boolean enabled) {
-        onInnerPlaced(flip, rowIndex, topInParent, enabled, true);
     }
 
     void onInnerPlaced(LyricsItemFlip flip, int rowIndex, float topInParent,

@@ -5441,36 +5441,45 @@ public final class LyricsPanelView extends FrameLayout
         return Math.max(minAnchorPx, Math.round(viewportH * HIDE_PLAYED_ANCHOR_RATIO));
     }
 
-    private boolean shouldSecondaryBeExpanded(int lineIndex, int parentIndex) {
-        if (isShareSelectionMode) {
-            return (lyrics == null || !lyrics.synced())
-                    || !Settings.LYRICS_SPLIT_BACKGROUND.get()
-                    || shareSelection.isSelected(parentIndex)
-                    || activeIndicesSet.contains(lineIndex);
-        }
-        if (lyrics == null || !lyrics.synced() || !Settings.LYRICS_SPLIT_BACKGROUND.get()) {
-            return true;
-        }
-        if (activeIndicesSet.contains(lineIndex) || activeIndicesSet.contains(parentIndex)) {
-            return true;
-        }
-        for (int idx : activeIndicesSet) {
+    /** {@return the lead lines whose background vocal is in the active set} */
+    private Set<Integer> activeSecondaryParents(Set<Integer> activeSet) {
+        Set<Integer> parents = new HashSet<>();
+        for (int idx : activeSet) {
             if (idx >= 0 && idx < lineViews.size()
                     && lineViews.get(idx) instanceof LyricsLineView slv
-                    && slv.isSecondary() && slv.getParentLineIndex() == parentIndex) {
-                return true;
+                    && slv.isSecondary() && slv.getParentLineIndex() >= 0) {
+                parents.add(slv.getParentLineIndex());
             }
         }
-        return false;
+        return parents;
     }
 
-    private int pendingRowSecondaryDelta(int parentLineIndex) {
+    /**
+     * {@return whether the background vocal at lineIndex is open for this active set}
+     *
+     * @param activeParents The lines from {@link #activeSecondaryParents} of the same active set.
+     */
+    private boolean isSecondaryExpanded(int lineIndex, int parentIndex,
+                                        Set<Integer> activeSet, Set<Integer> activeParents) {
+        if (lyrics == null || !lyrics.synced() || !Settings.LYRICS_SPLIT_BACKGROUND.get()
+                || activeSet.contains(lineIndex)) {
+            return true;
+        }
+        if (isShareSelectionMode) {
+            return shareSelection.isSelected(parentIndex);
+        }
+        return activeSet.contains(parentIndex) || activeParents.contains(parentIndex);
+    }
+
+    /** {@return how much the background vocals of this row are about to grow or shrink} */
+    private int pendingRowSecondaryDelta(int parentLineIndex, Set<Integer> activeParents) {
         int delta = 0;
         for (int i = 0; i < lineViews.size(); i++) {
             if (lineViews.get(i) instanceof LyricsLineView slv
                     && slv.isSecondary()
                     && slv.getParentLineIndex() == parentLineIndex) {
-                delta += slv.getPendingLayoutDeltaForTarget(shouldSecondaryBeExpanded(i, parentLineIndex));
+                delta += slv.getPendingLayoutDelta(
+                        isSecondaryExpanded(i, parentLineIndex, activeIndicesSet, activeParents));
             }
         }
         return delta;
@@ -5487,11 +5496,13 @@ public final class LyricsPanelView extends FrameLayout
                 delta += gv.getPendingLayoutDelta();
             }
         }
+        final Set<Integer> activeParents = activeSecondaryParents(activeIndicesSet);
         for (int i = 0; i < lineViews.size(); i++) {
             if (lineViews.get(i) instanceof LyricsLineView slv && slv.isSecondary()) {
                 int pIdx = slv.getParentLineIndex();
                 if (pIdx >= 0 && pIdx < lineIndex) {
-                    delta += slv.getPendingLayoutDeltaForTarget(shouldSecondaryBeExpanded(i, pIdx));
+                    delta += slv.getPendingLayoutDelta(
+                            isSecondaryExpanded(i, pIdx, activeIndicesSet, activeParents));
                 }
             }
         }
@@ -5578,9 +5589,10 @@ public final class LyricsPanelView extends FrameLayout
         final int runEnd = activeGroupEdge(targetIndex, true);
         int top = Integer.MAX_VALUE;
         int bottom = Integer.MIN_VALUE;
+        final Set<Integer> activeParents = activeSecondaryParents(activeIndicesSet);
         final int targetRowTop = targetRow.getTop() + pendingGapDeltaBefore(targetIndex);
         final int targetRowH = (targetRow.getHeight() > 0 ? targetRow.getHeight() : getPrimaryChildHeight(targetRow))
-                + pendingRowSecondaryDelta(targetIndex);
+                + pendingRowSecondaryDelta(targetIndex, activeParents);
         final int targetRowBottom = targetRowTop + targetRowH;
         View prevRow = null;
         for (int i = runStart; i <= runEnd; i++) {
@@ -5590,7 +5602,7 @@ public final class LyricsPanelView extends FrameLayout
             prevRow = row;
             final int rowTop = row.getTop() + pendingGapDeltaBefore(i);
             final int rowH = (row.getHeight() > 0 ? row.getHeight() : getPrimaryChildHeight(row))
-                    + pendingRowSecondaryDelta(i);
+                    + pendingRowSecondaryDelta(i, activeParents);
             top = Math.min(top, rowTop);
             bottom = Math.max(bottom, rowTop + rowH);
         }
@@ -5920,7 +5932,7 @@ public final class LyricsPanelView extends FrameLayout
             Set<Integer> activeSet, long overlapAnchorMs, long cutoffPos, int pinnedTapped, boolean ensureLeadAdded) {
         Set<Integer> filtered = new TreeSet<>(activeSet);
         // Clear preceding lines inside the retiming overlap window so a tap seek does not flash them back on.
-        final long overlapLimit = overlapAnchorMs + 250L;
+        final long overlapLimit = overlapAnchorMs + LyricsRetiming.RETIMING_OVERLAP_THRESHOLD_MS;
         filtered.removeIf(idx -> {
             if (idx == pinnedTapped || idx < 0 || idx >= retimedLyrics.size()) {
                 return false;
@@ -6405,15 +6417,7 @@ public final class LyricsPanelView extends FrameLayout
                 ? creditOrd
                 : ((anchorLineIdx >= 0 && anchorLineIdx < count) ? mainOrd[anchorLineIdx] : -1);
 
-        Set<Integer> activeParentsFromSecondary = new HashSet<>();
-        for (int i = 0; i < count; i++) {
-            TextView v = lineViews.get(i);
-            if (v instanceof LyricsLineView slv && slv.isSecondary() && slv.getParentLineIndex() >= 0) {
-                if (activeSet.contains(i)) {
-                    activeParentsFromSecondary.add(slv.getParentLineIndex());
-                }
-            }
-        }
+        final Set<Integer> activeParentsFromSecondary = activeSecondaryParents(activeSet);
 
         final boolean springScrollOn = Settings.LYRICS_SPRING_SCROLL.get();
         final boolean splitBgOn = Settings.LYRICS_SPLIT_BACKGROUND.get();
@@ -6423,15 +6427,14 @@ public final class LyricsPanelView extends FrameLayout
                 int pIdx = slv.getParentLineIndex();
                 if (isShareSelectionMode) {
                     boolean parentSelected = shareSelection.isSelected(pIdx);
-                    boolean isExpanded = !isLrcSynced || !splitBgOn || parentSelected || activeSet.contains(i);
+                    boolean isExpanded = isSecondaryExpanded(i, pIdx, activeSet, activeParentsFromSecondary);
                     slv.updateShareSelectionLook(parentSelected, instant);
                     slv.clearBlur();
                     slv.animateSecondaryExpansion(isExpanded, instant || !splitBgOn);
                     slv.setAlpha((!splitBgOn || parentSelected) ? 1.0f : 0.36f);
                     continue;
                 }
-                boolean parentActive = activeSet.contains(pIdx) || activeParentsFromSecondary.contains(pIdx);
-                boolean isExpanded = !isLrcSynced || !splitBgOn || activeSet.contains(i) || parentActive;
+                boolean isExpanded = isSecondaryExpanded(i, pIdx, activeSet, activeParentsFromSecondary);
                 boolean isLineSinging = !isLrcSynced || activeSet.contains(i);
                 final int secDist = lineDistance(isLineSinging, mainOrd[i], anchorOrd);
                 final long secStaggerMs = (!splitBgOn && springScrollOn)
