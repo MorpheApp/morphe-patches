@@ -15,7 +15,7 @@ package app.morphe.extension.music.patches.animatedartwork;
  * duration is the one signal that tells them apart: an episode is usually
  * much longer than any song with the same name.
  */
-final class ArtworkDuration {
+public final class ArtworkDuration {
 
     /**
      * How far the catalog duration may differ from the played song. Catalog
@@ -31,7 +31,7 @@ final class ArtworkDuration {
      * @return If the candidate can be the played song. Unknown durations never reject a match,
      * because not every catalog returns one for every song.
      */
-    static boolean matches(long expectedMs, long candidateMs) {
+    public static boolean matches(long expectedMs, long candidateMs) {
         return expectedMs <= 0
                 || candidateMs <= 0
                 || Math.abs(expectedMs - candidateMs) <= TOLERANCE_MS;
