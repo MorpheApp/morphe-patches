@@ -13,6 +13,7 @@ import android.graphics.BitmapRegionDecoder;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.LinearGradient;
+import android.graphics.Outline;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PixelFormat;
@@ -27,6 +28,7 @@ import android.text.TextUtils;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewOutlineProvider;
 import android.view.ViewParent;
 import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
@@ -835,8 +837,12 @@ public final class FeedThumbnailScrubPatch {
         return new ResolvedThumbnail(rectInRoot, durationSeconds, cornerRadiusPx);
     }
 
-    // TODO RenderNext: only checks image views, also check the images drawn by RenderNext.
+    /**
+     * @return If the thumbnail image has rounded corners: an image view clipped to its outline,
+     *         or a RenderNext view with a rounded outline that draws an image as wide as the thumbnail.
+     */
     private static boolean hasClippedThumbnailImage(ViewGroup cardHost, Rect thumbInCard) {
+        final int tolerance = dp(cardHost, CLIPPED_IMAGE_WIDTH_TOLERANCE_DP);
         Rect rect = new Rect();
         for (int i = 0, count = cardHost.getChildCount(); i < count; i++) {
             View child = cardHost.getChildAt(i);
@@ -846,8 +852,15 @@ public final class FeedThumbnailScrubPatch {
             if (child instanceof ImageView && child.getClipToOutline()) {
                 rect.set(0, 0, child.getWidth(), child.getHeight());
                 cardHost.offsetDescendantRectToMyCoords(child, rect);
-                if (Math.abs(rect.width() - thumbInCard.width()) <= dp(cardHost, CLIPPED_IMAGE_WIDTH_TOLERANCE_DP)) {
+                if (Math.abs(rect.width() - thumbInCard.width()) <= tolerance) {
                     return true;
+                }
+            }
+            if (ElementHostsPatch.isElementHost(child) && hasRoundedOutline(child)) {
+                for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(child)) {
+                    if (Math.abs(image.bounds().width() - thumbInCard.width()) <= tolerance) {
+                        return true;
+                    }
                 }
             }
             if (child instanceof ViewGroup group && hasClippedThumbnailImage(group, thumbInCard)) {
@@ -855,6 +868,21 @@ public final class FeedThumbnailScrubPatch {
             }
         }
         return false;
+    }
+
+    /**
+     * RenderNext rounds the corners of a view with its outline. Depending on an A/B flag the view
+     * either clips to its outline or clips its drawing to the same rounded rectangle,
+     * so the outline is checked and not {@link View#getClipToOutline()}.
+     */
+    private static boolean hasRoundedOutline(View view) {
+        ViewOutlineProvider provider = view.getOutlineProvider();
+        if (provider == null) {
+            return false;
+        }
+        Outline outline = new Outline();
+        provider.getOutline(view, outline);
+        return outline.getRadius() > 0;
     }
 
     private static int findDurationSecondsInThumbnail(ViewGroup cardHost, View view, Rect thumbInCard, Rect scratch) {
