@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/6374
+ * https://github.com/MorpheApp/morphe-patches/pull/6377
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  */
@@ -12,6 +13,7 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.app.Activity;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.Rect;
 import android.graphics.drawable.ShapeDrawable;
 import android.os.Build;
@@ -174,6 +176,7 @@ public class SegmentPlaybackController {
     private static int seekbarAbsoluteTop;
     private static int seekbarAbsoluteBottom;
     private static int seekbarThickness;
+    private static final Path seekbarPath = new Path();
 
     @Nullable
     private static SponsorSegment lastSegmentSkipped;
@@ -1235,8 +1238,7 @@ public class SegmentPlaybackController {
     }
 
     /**
-     * Injection point. Overload without posY - draws centered on the rect captured by
-     * {@link #setSeekbarRectangle(Rect)} as a single line.
+     * Injection point. Overload without posY - draws in the rect captured by {@link #setSeekbarRectangle(Rect)}.
      */
     public static void drawSegmentTimeBars(Canvas canvas) {
         try {
@@ -1246,26 +1248,28 @@ public class SegmentPlaybackController {
             final long videoLength = video().getVideoLength();
             if (videoLength <= 0) return;
 
-            final float barWidth = seekbarAbsoluteRight - seekbarAbsoluteLeft;
+            final int barWidth = seekbarAbsoluteRight - seekbarAbsoluteLeft;
             if (barWidth <= 0) return;
 
-            final int rectHeight = seekbarAbsoluteBottom - seekbarAbsoluteTop;
-            final int thickness = Math.max(1, seekbarThickness > 0 ? seekbarThickness : rectHeight);
-            final float centerY = (seekbarAbsoluteTop + seekbarAbsoluteBottom) / 2f;
+            // Only the ends of the seekbar are round, so the segments start and end exactly at their times.
+            final float radius = (seekbarAbsoluteBottom - seekbarAbsoluteTop) / 2f;
+            seekbarPath.rewind();
+            seekbarPath.addRoundRect(seekbarAbsoluteLeft, seekbarAbsoluteTop, seekbarAbsoluteRight,
+                    seekbarAbsoluteBottom, radius, radius, Path.Direction.CW);
+            canvas.save();
+            canvas.clipPath(seekbarPath);
 
             for (SponsorSegment seg : segs) {
                 if (seg.category.behaviour == CategoryBehaviour.IGNORE) continue;
 
-                float left  = seekbarAbsoluteLeft + (float) seg.start / videoLength * barWidth;
-                float right = seekbarAbsoluteLeft + (float) seg.end   / videoLength * barWidth;
-                right = Math.max(left + 2, right);
-
-                seg.category.paint.setStrokeCap(Paint.Cap.ROUND);
-                seg.category.paint.setStrokeWidth(thickness);
-                canvas.drawLine(left, centerY, right, centerY, seg.category.paint);
+                final float left = seekbarAbsoluteLeft + (float) seg.start / videoLength * barWidth;
+                final float right = seekbarAbsoluteLeft + (float) seg.end / videoLength * barWidth;
+                final Paint paint = seg.category.paint;
+                canvas.drawRect(left, seekbarAbsoluteTop, Math.max(left + 2, right), seekbarAbsoluteBottom, paint);
             }
+            canvas.restore();
         } catch (Exception ex) {
-            Logger.printException(() -> "drawSegmentTimeBars (centered) failure", ex);
+            Logger.printException(() -> "drawSegmentTimeBars (rect) failure", ex);
         }
     }
 }
