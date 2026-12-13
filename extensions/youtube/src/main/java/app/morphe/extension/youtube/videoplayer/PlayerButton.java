@@ -116,9 +116,12 @@ public enum PlayerButton {
     }
 
     /**
-     * @return If the button is turned on in the settings.
+     * @return If the button is turned on in the settings and has its icon.
      */
     public boolean isTurnedOn() {
-        return setting.isAvailable() && setting.get();
+        // The setting stays on if the app is patched again without the patch that adds the icon.
+        return setting.isAvailable() && setting.get()
+                && (iconBaseName == null
+                || ResourceUtils.getIdentifier(ResourceType.DRAWABLE, getIconName()) != 0);
     }
 }
