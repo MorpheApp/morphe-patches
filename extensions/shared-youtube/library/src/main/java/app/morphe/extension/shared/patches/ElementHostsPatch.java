@@ -310,9 +310,9 @@ public final class ElementHostsPatch {
     /**
      * Draws a paint unit of a RenderNext view where its bounds are, so the canvas must start
      * where the view starts. Does nothing if the object is not a paint unit.
+     * A paint unit inside a layer also draws in the coordinates of the view: a layer records its paint units
+     * in its own render node, moved back by the position of the layer, and draws the render node there.
      */
-    // TODO RenderNext: check that a unit inside a layer draws in the coordinates of the view that owns it,
-    //  as its bounds are, also for the glass of the badges.
     public static void drawUnit(Object unit, Canvas canvas) {
         if (unit instanceof PaintUnitInterface paintUnit) {
             paintUnit.patch_draw(canvas);
