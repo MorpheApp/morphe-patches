@@ -289,8 +289,10 @@ public final class AndroidAutoPatch {
     private static final String HOME_TITLE_RESOURCE_NAME = "pivot_home";
     private static final String LIBRARY_TITLE_RESOURCE_NAME = "pivot_library";
 
-    // Return collected playlists when this timeout expires.
-    private static final int PLAYLIST_TIMEOUT_MS = 30_000;
+    // YTM can return the first page of Home while subsequent pages are still needed,
+    // or return no matching uploads while the catalog search is still pending.
+    // Shortening the timeout after either response can discard results that are still loading.
+    static final int REQUEST_TIMEOUT_MS = 30_000;
     private static final int LIBRARY_REFRESH_DELAY_MS = 5_000;
 
     private static final int MAX_COMMAND_BYTES = 16 * 1024;
@@ -502,7 +504,7 @@ public final class AndroidAutoPatch {
             try {
                 Utils.runOnMainThreadDelayed(
                         () -> deliverPlaylists(request, load, "timed out"),
-                        PLAYLIST_TIMEOUT_MS);
+                        REQUEST_TIMEOUT_MS);
                 requestLibraryPage(request, load, null);
             } catch (RuntimeException ex) {
                 // Only this patch should answer the request, including after failure.
@@ -1186,6 +1188,11 @@ public final class AndroidAutoPatch {
                 folderDelivery.deliver(loadNumber, () -> {
                     preview = first;
                     sendHome(request, first, client);
+
+                    // Once Auto has the first page, give all remaining pages one shared timeout.
+                    mainHandler.removeCallbacks(timeout);
+                    mainHandler.postDelayed(timeout, REQUEST_TIMEOUT_MS);
+                    if (finished.get()) mainHandler.removeCallbacks(timeout);
                 });
             });
         }
@@ -1421,8 +1428,7 @@ public final class AndroidAutoPatch {
         final AtomicBoolean finished = new AtomicBoolean();
         @Nullable
         volatile ListenableFuture<?> pending;
-        // YTM may answer a browse request from what it has stored, so the lack of a network does not end it.
-        final AndroidAutoDeadline deadline = new AndroidAutoDeadline(false, this::timedOut);
+        final Runnable timeout = this::timedOut;
 
         Load(BrowseRequest request) {
             this.request = request;
@@ -1431,7 +1437,7 @@ public final class AndroidAutoPatch {
         }
 
         final void start() {
-            deadline.start();
+            mainHandler.postDelayed(timeout, REQUEST_TIMEOUT_MS);
             BACKGROUND_EXECUTOR.execute(() -> {
                 try { load(); }
                 catch (Exception ex) {
@@ -1462,9 +1468,7 @@ public final class AndroidAutoPatch {
                 future.addListener(() -> {
                     if (finished.get()) return;
                     try {
-                        var response = BrowseResponse.parseFrom(future.get().patch_getResponse().toByteArray());
-                        deadline.answerArrived();
-                        receive.accept(response);
+                        receive.accept(BrowseResponse.parseFrom(future.get().patch_getResponse().toByteArray()));
                     } catch (Exception ex) {
                         Logger.printException(() -> "Could not read Android Auto page", ex);
                         timedOut();
@@ -1478,7 +1482,7 @@ public final class AndroidAutoPatch {
 
         void finish(List<MediaBrowserCompat.MediaItem> items) {
             if (!finished.compareAndSet(false, true)) return;
-            deadline.cancel();
+            mainHandler.removeCallbacks(timeout);
             var future = pending;
             if (future != null) future.cancel(true);
             mainHandler.post(() -> folderDelivery.deliver(loadNumber,
