@@ -727,7 +727,7 @@ final class LyricsProviderConfigDialog {
         return () -> value.setText(reasoningEffortLabel(effort[0]));
     }
 
-    private static String reasoningEffortLabel(String effort) {
+    static String reasoningEffortLabel(String effort) {
         if (effort.isEmpty()) {
             return str("morphe_music_lyrics_ai_config_reasoning_effort_default");
         }

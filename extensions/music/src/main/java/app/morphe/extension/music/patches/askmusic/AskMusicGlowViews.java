@@ -1,3 +1,10 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches/pull/6285
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
 package app.morphe.extension.music.patches.askmusic;
 
 import android.animation.ValueAnimator;
@@ -25,19 +32,22 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-public final class AskMusicGlowViews {
+/**
+ * Animated views of the chat: the glowing background, input and title, and the thinking sparkle.
+ */
+final class AskMusicGlowViews {
 
     private AskMusicGlowViews() {}
 
-    public static final class MorphingGlowTitleView extends TextView {
+    static final class MorphingGlowTitleView extends TextView {
         private final Matrix matrix = new Matrix();
         private LinearGradient shimmerShader;
         private ValueAnimator animator;
         private float shift = 0f;
 
-        public MorphingGlowTitleView(Context context) {
+        MorphingGlowTitleView(Context context, CharSequence text) {
             super(context);
-            setText("It's Morphing Time!");
+            setText(text);
             setTextSize(28);
             setTypeface(Typeface.SERIF, Typeface.BOLD);
             setGravity(Gravity.CENTER);
@@ -95,11 +105,11 @@ public final class AskMusicGlowViews {
         }
     }
 
-    public static final class HamburgerDrawable extends Drawable {
+    static final class HamburgerDrawable extends Drawable {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final int sizePx;
 
-        public HamburgerDrawable(Context context) {
+        HamburgerDrawable(Context context) {
             float density = context.getResources().getDisplayMetrics().density;
             this.sizePx = Math.round(22 * density);
             paint.setColor(Color.WHITE);
@@ -128,68 +138,7 @@ public final class AskMusicGlowViews {
         @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     }
 
-    public static final class GalleryIconDrawable extends Drawable {
-        private final Paint strokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final Paint fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
-        private final RectF frame = new RectF();
-        private final Path mountain = new Path();
-        private final int sizePx;
-        private final float radiusPx;
-
-        public GalleryIconDrawable(Context context) {
-            float density = context.getResources().getDisplayMetrics().density;
-            this.sizePx = Math.round(21 * density);
-            this.radiusPx = 4f * density;
-            int color = Color.parseColor("#E9D5FF");
-            strokePaint.setColor(color);
-            strokePaint.setStyle(Paint.Style.STROKE);
-            strokePaint.setStrokeWidth(1.8f * density);
-            strokePaint.setStrokeJoin(Paint.Join.ROUND);
-
-            fillPaint.setColor(color);
-            fillPaint.setStyle(Paint.Style.FILL);
-        }
-
-        @Override public int getIntrinsicWidth() { return sizePx; }
-        @Override public int getIntrinsicHeight() { return sizePx; }
-
-        @Override
-        public void draw(@NonNull Canvas canvas) {
-            Rect b = getBounds();
-            float pad = b.width() * 0.12f;
-            frame.set(b.left + pad, b.top + pad, b.right - pad, b.bottom - pad);
-            canvas.drawRoundRect(frame, radiusPx, radiusPx, strokePaint);
-
-            canvas.drawCircle(
-                    frame.left + frame.width() * 0.30f,
-                    frame.top + frame.height() * 0.32f,
-                    frame.width() * 0.09f,
-                    fillPaint);
-
-            mountain.reset();
-            mountain.moveTo(frame.left + frame.width() * 0.14f, frame.bottom - frame.height() * 0.16f);
-            mountain.lineTo(frame.left + frame.width() * 0.44f, frame.top + frame.height() * 0.54f);
-            mountain.lineTo(frame.left + frame.width() * 0.62f, frame.top + frame.height() * 0.72f);
-            mountain.lineTo(frame.left + frame.width() * 0.76f, frame.top + frame.height() * 0.48f);
-            mountain.lineTo(frame.right - frame.width() * 0.12f, frame.bottom - frame.height() * 0.16f);
-            mountain.close();
-            canvas.drawPath(mountain, fillPaint);
-        }
-
-        @Override public void setAlpha(int alpha) {
-            strokePaint.setAlpha(alpha);
-            fillPaint.setAlpha(alpha);
-        }
-
-        @Override public void setColorFilter(@Nullable ColorFilter cf) {
-            strokePaint.setColorFilter(cf);
-            fillPaint.setColorFilter(cf);
-        }
-
-        @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
-    }
-
-    public static final class AuraGlowBackgroundDrawable extends Drawable {
+    static final class AuraGlowBackgroundDrawable extends Drawable {
         private final Paint basePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint purplePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint pinkPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -197,6 +146,7 @@ public final class AskMusicGlowViews {
         private final Matrix matrix1 = new Matrix();
         private final Matrix matrix2 = new Matrix();
         private final RectF rectF = new RectF();
+        private final Path clip = new Path();
         private final float cornerRadiusPx;
         private final ValueAnimator animator;
 
@@ -206,7 +156,7 @@ public final class AskMusicGlowViews {
         private int cachedH = -1;
         private float phase = 0f;
 
-        public AuraGlowBackgroundDrawable(Context context, int cornerRadiusDp) {
+        AuraGlowBackgroundDrawable(Context context, int cornerRadiusDp) {
             float density = context.getResources().getDisplayMetrics().density;
             this.cornerRadiusPx = cornerRadiusDp * density;
 
@@ -253,9 +203,9 @@ public final class AskMusicGlowViews {
             }
 
             rectF.set(b);
-            int save = canvas.save();
-            Path clip = new Path();
+            clip.reset();
             clip.addRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, Path.Direction.CW);
+            int save = canvas.save();
             canvas.clipPath(clip);
 
             canvas.drawRect(rectF, basePaint);
@@ -277,7 +227,7 @@ public final class AskMusicGlowViews {
             canvas.drawRoundRect(rectF, cornerRadiusPx, cornerRadiusPx, borderPaint);
         }
 
-        public void stop() {
+        void stop() {
             animator.cancel();
         }
 
@@ -286,7 +236,7 @@ public final class AskMusicGlowViews {
         @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     }
 
-    public static final class GlowingPillDrawable extends Drawable {
+    static final class GlowingPillDrawable extends Drawable {
         private final Paint fillPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint borderPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Matrix matrix = new Matrix();
@@ -300,7 +250,7 @@ public final class AskMusicGlowViews {
         private int cachedH = -1;
         private float angleDeg = 0f;
 
-        public GlowingPillDrawable(Context context, int radiusDp) {
+        GlowingPillDrawable(Context context, int radiusDp) {
             float density = context.getResources().getDisplayMetrics().density;
             this.radiusPx = radiusDp * density;
             this.strokePx = 1.6f * density;
@@ -354,7 +304,7 @@ public final class AskMusicGlowViews {
             canvas.drawRoundRect(rectF, radiusPx, radiusPx, borderPaint);
         }
 
-        public void stop() {
+        void stop() {
             animator.cancel();
         }
 
@@ -363,7 +313,7 @@ public final class AskMusicGlowViews {
         @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
     }
 
-    public static final class GeminiThinkingView extends View {
+    static final class ThinkingView extends View {
         private final Paint glowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint mainStarPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private final Paint miniStarPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -371,7 +321,7 @@ public final class AskMusicGlowViews {
         private ValueAnimator animator;
         private float progress = 0f;
 
-        public GeminiThinkingView(Context context) {
+        ThinkingView(Context context) {
             super(context);
             mainStarPaint.setStyle(Paint.Style.FILL);
             miniStarPaint.setStyle(Paint.Style.FILL);
