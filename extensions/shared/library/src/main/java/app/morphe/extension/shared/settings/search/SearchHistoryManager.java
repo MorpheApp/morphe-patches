@@ -106,7 +106,7 @@ public class SearchHistoryManager {
             if (!entries.isBlank()) {
                 // Imports can carry far more than the saved size limit. Entries are
                 // newest first, so keep only the first MAX_HISTORY_SIZE of them.
-                String[] loadedEntries = entries.split("\n");
+                String[] loadedEntries = entries.split("\n", MAX_HISTORY_SIZE + 1);
                 searchHistory.addAll(Arrays.asList(loadedEntries).subList(0,
                         Math.min(MAX_HISTORY_SIZE, loadedEntries.length)));
             }
