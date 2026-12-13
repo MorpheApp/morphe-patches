@@ -15,7 +15,6 @@ import android.util.Pair;
 import androidx.annotation.Nullable;
 
 import org.json.JSONArray;
-import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.util.Collections;
@@ -180,17 +179,20 @@ public final class ChannelWhitelist {
             if (!json.isEmpty()) {
                 JSONArray whitelist = new JSONArray(json);
                 for (int i = 0, length = whitelist.length(); i < length; i++) {
-                    JSONObject entry = whitelist.getJSONObject(i);
-                    String id = entry.getString("id");
-                    if (id.isEmpty()) {
-                        throw new JSONException("Whitelist entry with empty id");
+                    // Skip only the malformed entry. It cannot whitelist anything, and
+                    // the valid entries after it must still be read.
+                    JSONObject entry = whitelist.optJSONObject(i);
+                    if (entry != null) {
+                        String id = entry.optString("id");
+                        if (!id.isEmpty()) {
+                            channels.put(id, entry.optString("name"));
+                        }
                     }
-                    channels.put(id, entry.optString("name"));
                 }
             }
         } catch (Exception ex) {
-            // A partially parsed list must never be cached or saved back, which would
-            // permanently drop the channels that were not read. Reset, as logged.
+            // The stored value is not a readable whitelist at all. Reset it instead of
+            // returning an empty list that the next add/remove would save back.
             Logger.printInfo(() -> "Whitelist JSON parse error, resetting", ex);
             type.setting.resetToDefault();
             return Collections.emptyMap();
