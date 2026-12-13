@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/3966
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -16,6 +17,9 @@ import app.morphe.patches.youtube.interaction.feedactions.FeedComponentHostTouch
 import app.morphe.patches.youtube.layout.flyout.flyoutPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.feedcards.feedVideoCardsHookPatch
+import app.morphe.patches.youtube.misc.litho.rendernext.PaintUnitOwnerTouchFingerprint
+import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
+import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -38,6 +42,7 @@ val postImageDownloadPatch = patch(
         flyoutPatch,
         // Finds the root host of each post when it is laid out.
         feedVideoCardsHookPatch,
+        versionCheckPatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
@@ -52,17 +57,25 @@ val postImageDownloadPatch = patch(
 
         // The download button is drawn on the overlay of the root host of the post,
         // so the touches of the root host decide if it was tapped.
-        FeedComponentHostTouchFingerprint.method.addInstructions(
-            0,
-            """
-                invoke-static { p0, p1 }, $EXTENSION_CLASS->onComponentHostTouch(Landroid/view/ViewGroup;Landroid/view/MotionEvent;)Z
-                move-result v0
-                if-eqz v0, :original
-                return v0
-                :original
-                nop
-            """
-        )
+        // RenderNext draws posts too, with a root view that dispatches its touches itself since 20.51.
+        val renderNextTouchMethods = if (is_20_51_or_greater) {
+            PaintUnitOwnerTouchFingerprint.matchAll().map { it.method }
+        } else {
+            emptyList()
+        }
+        (listOf(FeedComponentHostTouchFingerprint.method) + renderNextTouchMethods).forEach { method ->
+            method.addInstructions(
+                0,
+                """
+                    invoke-static { p0, p1 }, $EXTENSION_CLASS->onComponentHostTouch(Landroid/view/ViewGroup;Landroid/view/MotionEvent;)Z
+                    move-result t0
+                    if-eqz t0, :original
+                    return t0
+                    :original
+                    nop
+                """
+            )
+        }
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
     }

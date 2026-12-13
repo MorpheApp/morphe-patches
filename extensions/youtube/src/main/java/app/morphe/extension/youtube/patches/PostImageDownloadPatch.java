@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/3966
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -75,8 +76,6 @@ import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.settings.Settings;
 
-// TODO RenderNext: check if these views can be RenderNext views and support them with ElementHostsPatch
-//  (texts, images and their bounds), as the feed patches do.
 /**
  * Downloads the images and GIFs of posts.
  * <p>
@@ -94,6 +93,9 @@ import app.morphe.extension.youtube.settings.Settings;
  * of a marked Comment button, or before the menu button of a post of the feed. It downloads the image
  * the post shows, and a Download images item is added to the menu of the post, which downloads
  * all images of the post. Polls and posts with an embedded video are not used.
+ * <p>
+ * RenderNext draws a post with its own root view, whose element has the marker, and draws the buttons
+ * of the post as icons. The download button is placed by the icons of the Share and Comment buttons.
  */
 @SuppressWarnings("unused")
 public final class PostImageDownloadPatch {
@@ -172,6 +174,11 @@ public final class PostImageDownloadPatch {
      * is found by its Share button, also if its texts are too short or the post has no text.
      * Posts without a Share button have their Comment button or Like button marked instead.
      */
+    /** Icon of the Share button of a RenderNext post. */
+    private static final String RENDER_NEXT_SHARE_ICON = "_SHARE_";
+    /** Icons of the buttons of a RenderNext post the download button is placed next to, in order. */
+    private static final String[] RENDER_NEXT_ANCHOR_ICONS = {RENDER_NEXT_SHARE_ICON, "_TEXT_BUBBLE_"};
+
     private static final char BUTTON_LABEL_MARKER = '\u2064';
     private static final int TAG_DIGIT_ZERO = 0xE0030;
     /**
@@ -1027,6 +1034,11 @@ public final class PostImageDownloadPatch {
             return;
         }
         try {
+            if (isRenderNextRoot(root)) {
+                onRenderNextRootLaidOut(root);
+                return;
+            }
+
             PostCard card = cards.get(root);
             // Most root hosts are not posts and have no anchor button,
             // so the texts are only looked up for the ones that do.
@@ -1067,6 +1079,160 @@ public final class PostImageDownloadPatch {
         }
     }
 
+    private static boolean isRenderNextRoot(ViewGroup root) {
+        return ElementHostsPatch.isElementHost(root) && !ElementHostsPatch.isLithoHost(root)
+                && ElementHostsPatch.getRootView(root) == root;
+    }
+
+    /**
+     * A RenderNext post has no button views and no labels on its views: it draws its buttons as image units
+     * of a view. The key of the post is found from the marker in the labels of the element of the root view,
+     * and the download button is placed by the icons the post draws: left of the Share button,
+     * or after the last button of the row of the Comment button.
+     */
+    private static void onRenderNextRootLaidOut(ViewGroup root) {
+        PostCard card = cards.get(root);
+        String key = FeedVideoCardsPatch.isInDialog(root) ? null : getRenderNextPostKey(root);
+        List<RowButton> row = new ArrayList<>();
+        DrawnIcon anchor = key == null ? null : findRenderNextAnchor(root, row);
+        if (anchor == null) {
+            if (card != null) {
+                card.removeButton(root);
+                cards.remove(root);
+            }
+            return;
+        }
+
+        if (card == null) {
+            card = new PostCard();
+            cards.put(root, card);
+        }
+        card.key = key;
+        final Placement placement = anchor.is(RENDER_NEXT_SHARE_ICON) ? Placement.LEFT_OF_ANCHOR : Placement.ROW_END;
+        if (!card.placeButton(root, anchor.view(), new Rect(anchor.rect()), placement, row)) {
+            card.removeButton(root);
+        }
+    }
+
+    /**
+     * @return The key of the images of the post from the marker in its element, or null if it has none.
+     */
+    @Nullable
+    private static String getRenderNextPostKey(ViewGroup root) {
+        byte[] element = ElementHostsPatch.getRootViewElement(root);
+        if (element == null) {
+            return null;
+        }
+        String key = renderNextPostKeys.get(element);
+        if (key == null) {
+            key = "";
+            List<ProtoNode> message = FeedVideoCardsPatch.templateTextLacks(element, POST)
+                    && !FeedVideoCardsPatch.contains(element, POSTS_LOCKUP_BYTES)
+                    ? null
+                    : ProtoNode.parse(element);
+            if (message != null) {
+                for (String text : ProtoNode.texts(message)) {
+                    final int markerIndex = text.indexOf(BUTTON_LABEL_MARKER);
+                    if (markerIndex < 0) {
+                        continue;
+                    }
+                    int markerEnd = text.length();
+                    if (text.endsWith(LIKE_BUTTON_MARKER_SUFFIX)) {
+                        markerEnd -= LIKE_BUTTON_MARKER_SUFFIX.length();
+                    }
+                    String found;
+                    synchronized (postMarkers) {
+                        found = markerPostKeys.get(text.substring(markerIndex, markerEnd));
+                    }
+                    if (found != null) {
+                        key = found;
+                        break;
+                    }
+                }
+            }
+            renderNextPostKeys.put(element, key);
+        }
+        return key.isEmpty() ? null : key;
+    }
+
+    /**
+     * An icon drawn by a RenderNext view, such as a button of a post.
+     *
+     * @param rect  Bounds of the icon in the root view.
+     * @param names Names of the icon.
+     */
+    private record DrawnIcon(View view, Rect rect, List<String> names) {
+        boolean is(String icon) {
+            for (String name : names) {
+                if (name.contains(icon)) {
+                    return true;
+                }
+            }
+            return false;
+        }
+    }
+
+    /**
+     * Finds the Share button the RenderNext post draws, or else its Comment button.
+     *
+     * @param row Gets the other buttons in the row of the button.
+     * @return The button, or null if none.
+     */
+    @Nullable
+    private static DrawnIcon findRenderNextAnchor(ViewGroup root, List<RowButton> row) {
+        List<DrawnIcon> icons = new ArrayList<>();
+        collectRenderNextIcons(root, root, icons);
+        DrawnIcon anchor = null;
+        for (String name : RENDER_NEXT_ANCHOR_ICONS) {
+            for (DrawnIcon icon : icons) {
+                if (icon.is(name) && icon.rect().width() <= Dim.dp(MAX_SHARE_BUTTON_DP)) {
+                    anchor = icon;
+                    break;
+                }
+            }
+            if (anchor != null) {
+                break;
+            }
+        }
+        if (anchor == null) {
+            return null;
+        }
+
+        for (DrawnIcon icon : icons) {
+            Rect rect = icon.rect();
+            if (icon != anchor && rect.width() < root.getWidth() / 2
+                    && rect.centerY() >= anchor.rect().top && rect.centerY() <= anchor.rect().bottom) {
+                row.add(new RowButton(icon.view(), rect));
+            }
+        }
+        return anchor;
+    }
+
+    private static void collectRenderNextIcons(ViewGroup root, View view, List<DrawnIcon> icons) {
+        if (view.getVisibility() != View.VISIBLE) {
+            return;
+        }
+        for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
+            List<String> names = ElementHostsPatch.getImageIcons(image.unit());
+            if (!names.isEmpty()) {
+                Rect rect = new Rect(image.bounds());
+                root.offsetDescendantRectToMyCoords(view, rect);
+                icons.add(new DrawnIcon(view, rect, names));
+            }
+        }
+        if (view instanceof ViewGroup group) {
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                collectRenderNextIcons(root, group.getChildAt(i), icons);
+            }
+        }
+    }
+
+    /**
+     * Elements of the RenderNext root views -> the key of the images of their post, or empty if none.
+     * Used only on the main thread.
+     */
+    private static final Map<byte[], String> renderNextPostKeys = new WeakHashMap<>();
+
     private static final class PostCard {
         String key;
         final DownloadButton button = new DownloadButton();
@@ -1080,11 +1246,21 @@ public final class PostImageDownloadPatch {
          * @return If the button was placed.
          */
         boolean placeButton(ViewGroup root, View anchorView, Rect anchor, Placement placement) {
+            List<RowButton> row = new ArrayList<>();
+            collectRowButtons(root, root, anchorView, anchor, row);
+            return placeButton(root, anchorView, anchor, placement, row);
+        }
+
+        /**
+         * Places the button in the row of the anchor button.
+         *
+         * @param row The other buttons in the row of the anchor button.
+         * @return If the button was placed.
+         */
+        boolean placeButton(ViewGroup root, View anchorView, Rect anchor, Placement placement, List<RowButton> row) {
             resetShiftedButtons(root);
             final int size = Math.max(Dim.dp(MIN_BUTTON_DP), Math.min(Dim.dp(MAX_BUTTON_DP), anchor.height()));
 
-            List<RowButton> row = new ArrayList<>();
-            collectRowButtons(root, root, anchorView, anchor, row);
             int leftNeighbor = 0;
             int rowRight = anchor.right;
             Rect last = null;
