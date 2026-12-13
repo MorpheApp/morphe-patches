@@ -236,11 +236,20 @@ val renderNextHookPatch = patch(
                 "patch_getLayout",
                 layoutField
             )
+            // The text is recorded once in a render node, which is recorded again only once cleared.
+            val renderNodeField = it.classDef.fields.firstOrNull { field ->
+                field.type == "Landroid/graphics/RenderNode;"
+            }
+            val clearRenderNode = if (renderNodeField == null) "" else """
+                const/4 v0, 0x0
+                iput-object v0, p0, $renderNodeField
+            """
             it.classDef.addPatchInterface(
                 EXTENSION_TEXT_PAINT_UNIT_INTERFACE,
                 "patch_setLayout",
                 """
                     iput-object p1, p0, $layoutField
+                    $clearRenderNode
                     return-void
                 """
             )

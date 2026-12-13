@@ -11,7 +11,10 @@ import android.graphics.Canvas;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.text.Layout;
+import android.text.StaticLayout;
+import android.text.TextUtils;
 import android.view.View;
+import android.view.ViewGroup;
 
 import androidx.annotation.Nullable;
 
@@ -19,6 +22,7 @@ import java.lang.ref.WeakReference;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
@@ -585,6 +589,74 @@ public final class ElementHostsPatch {
     public static void setTextLayout(@Nullable Object unit, Layout layout) {
         if (unit instanceof TextPaintUnitInterface textUnit) {
             textUnit.patch_setLayout(layout);
+        }
+    }
+
+    /**
+     * Draws another text in place of the text of a RenderNext text paint unit, laid out with the same paint
+     * and in the same width and number of lines, until RenderNext lays out the text again.
+     * RenderNext lays out its elements in its native code, so a text can't be laid out bigger than it was.
+     * Must be called on the main thread.
+     *
+     * @param view   The view that draws the paint unit, which is invalidated.
+     * @param layout The current layout of the paint unit, see {@link #getTextLayout(Object)}.
+     * @return If the text was replaced. Not replaced if the new text does not fit, and is cut with an ellipsis
+     *         while the text was not, or if RenderNext laid out the paint unit again meanwhile.
+     */
+    public static boolean replaceText(View view, Object unit, Layout layout, CharSequence newText) {
+        final int lineCount = layout.getLineCount();
+        Layout newLayout = StaticLayout.Builder.obtain(newText, 0, newText.length(), layout.getPaint(), layout.getWidth())
+                .setAlignment(layout.getAlignment())
+                .setLineSpacing(layout.getSpacingAdd(), layout.getSpacingMultiplier())
+                .setIncludePad(layout.getTopPadding() != 0 || layout.getBottomPadding() != 0)
+                .setEllipsize(TextUtils.TruncateAt.END)
+                .setMaxLines(lineCount)
+                .build();
+        if ((isEllipsized(newLayout) && !isEllipsized(layout)) || getTextLayout(unit) != layout) {
+            return false;
+        }
+        setTextLayout(unit, newLayout);
+        view.invalidate();
+        return true;
+    }
+
+    private static boolean isEllipsized(Layout layout) {
+        for (int line = 0, count = layout.getLineCount(); line < count; line++) {
+            if (layout.getEllipsisCount(line) > 0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Must be called on the main thread.
+     *
+     * @return The texts drawn by the RenderNext views of the elements, with the views that draw them,
+     *         including the views that are not attached, such as the recycled views of lists.
+     */
+    public static Map<DrawnText, View> getRenderNextDrawnTexts() {
+        List<View> rootViews;
+        synchronized (rootViewProcessors) {
+            rootViews = new ArrayList<>(rootViewProcessors.keySet());
+        }
+        Map<DrawnText, View> drawnTexts = new LinkedHashMap<>();
+        for (View rootView : rootViews) {
+            addRenderNextDrawnTexts(rootView, drawnTexts);
+        }
+        return drawnTexts;
+    }
+
+    private static void addRenderNextDrawnTexts(View view, Map<DrawnText, View> drawnTexts) {
+        if (view instanceof PaintUnitsInterface) {
+            for (DrawnText text : getDrawnTexts(view)) {
+                drawnTexts.put(text, view);
+            }
+        }
+        if (view instanceof ViewGroup group) {
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                addRenderNextDrawnTexts(group.getChildAt(i), drawnTexts);
+            }
         }
     }
 

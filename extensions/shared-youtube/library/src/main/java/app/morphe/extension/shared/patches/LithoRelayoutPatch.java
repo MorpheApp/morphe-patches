@@ -2,6 +2,7 @@
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/3384
  * https://github.com/MorpheApp/morphe-patches/pull/3447
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -10,6 +11,7 @@ package app.morphe.extension.shared.patches;
 
 import android.graphics.drawable.Drawable;
 import android.os.SystemClock;
+import android.text.Layout;
 import android.text.Spanned;
 import android.view.Choreographer;
 import android.view.View;
@@ -56,6 +58,10 @@ import app.morphe.extension.shared.patches.ElementHostsPatch.TextContentInterfac
  * already show what was fetched, and the texts unmounted meanwhile are not laid out again.
  * A fast scroll, such as a fling, is waited for longer than a slow scroll, and the views are laid out
  * again or mounted again one per frame, so a single frame does not mount all the views.
+ * <p>
+ * RenderNext lays out its elements in its native code, and does not lay out a text again when only
+ * the text hook would change it. An outdated text of RenderNext is instead drawn again with its updated text,
+ * in the bounds that RenderNext laid out, if the span gives an updated text.
  */
 @SuppressWarnings("unused")
 public final class LithoRelayoutPatch {
@@ -112,6 +118,18 @@ public final class LithoRelayoutPatch {
          */
         default boolean canRelayoutHost(View host) {
             return true;
+        }
+
+        /**
+         * Called on the main thread for an outdated text that RenderNext laid out. RenderNext does not
+         * lay out its texts again, so the new text is drawn in place of the text, in the same bounds.
+         *
+         * @param text The outdated text, which has this span.
+         * @return The new text, or null to show the text until RenderNext lays it out again.
+         */
+        @Nullable
+        default CharSequence getUpdatedText(Spanned text) {
+            return null;
         }
     }
 
@@ -464,6 +482,8 @@ public final class LithoRelayoutPatch {
                 }
             }
 
+            updateRenderNextTexts();
+
             // Unmounting a Litho view also unmounts its nested Litho views,
             // so the views are found before any is unmounted.
             // The views of the app in the background are mounted again too, as they are not bound
@@ -498,6 +518,31 @@ public final class LithoRelayoutPatch {
             }
         } catch (Exception ex) {
             Logger.printException(() -> "relayoutOutdatedViews failure", ex);
+        }
+    }
+
+    /**
+     * Draws the updated texts of the outdated texts that RenderNext laid out, see {@link RelayoutSpan#getUpdatedText(Spanned)}.
+     */
+    private static void updateRenderNextTexts() {
+        for (Map.Entry<ElementHostsPatch.DrawnText, View> entry : ElementHostsPatch.getRenderNextDrawnTexts().entrySet()) {
+            Object unit = entry.getKey().unit();
+            View view = entry.getValue();
+            Layout layout = ElementHostsPatch.getTextLayout(unit);
+            if (layout == null || !(layout.getText() instanceof Spanned spanned)) {
+                continue;
+            }
+            for (RelayoutSpan span : spanned.getSpans(0, spanned.length(), RelayoutSpan.class)) {
+                if (span.isOutdated() && span.canRelayoutHost(view)) {
+                    CharSequence updatedText = span.getUpdatedText(spanned);
+                    if (updatedText != null) {
+                        final boolean replaced = ElementHostsPatch.replaceText(view, unit, layout, updatedText);
+                        Logger.printDebug(() -> (replaced ? "Updated RenderNext text: " : "RenderNext text does not fit: ")
+                                + updatedText);
+                    }
+                    break;
+                }
+            }
         }
     }
 

@@ -11,6 +11,7 @@ package app.morphe.extension.youtube.patches.returnyoutubeusername;
 import android.text.BidiFormatter;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
+import android.text.TextUtils;
 
 import androidx.annotation.Nullable;
 
@@ -26,6 +27,9 @@ import app.morphe.extension.youtube.settings.Settings;
  * Comments and some other layouts include only the handle of the channel, which is shown as
  * its own text. When the text is laid out, the channel name of the handle is fetched. Until it is
  * fetched, the handle is shown, and the text is laid out again once the name is fetched.
+ * <p>
+ * RenderNext does not lay out a text again, so its text is drawn again with the name, in the bounds of the handle.
+ * A name that does not fit is shown once RenderNext lays out the element again, such as after restarting the app.
  */
 @SuppressWarnings("unused")
 public final class ReturnYouTubeUsernamePatch {
@@ -97,6 +101,19 @@ public final class ReturnYouTubeUsernamePatch {
         public boolean isOutdated() {
             return !ChannelNameRequest.isPending(handle);
         }
+
+        @Nullable
+        @Override
+        public CharSequence getUpdatedText(Spanned text) {
+            String name = ChannelNameRequest.fetch(handle).getNow(null);
+            if (name == null || !TextUtils.regionMatches(text, 0, handle, 0, handle.length())) {
+                return null;
+            }
+            SpannableStringBuilder updated = new SpannableStringBuilder(text);
+            updated.removeSpan(this);
+            updated.replace(0, handle.length(), formatName(handle, name));
+            return updated;
+        }
     }
 
     private ReturnYouTubeUsernamePatch() {
@@ -118,8 +135,6 @@ public final class ReturnYouTubeUsernamePatch {
             if (handleLength == 0) {
                 return original;
             }
-            // TODO RenderNext: a name fetched after RenderNext laid out the text is shown only once the element
-            //  is laid out again, such as after restarting the app, as LithoRelayoutPatch only lays out Litho views.
             if (ElementHostsPatch.isRenderNextContext(contextInterface)) {
                 if (!showsRenderNextHandle(contextInterface.patch_getIdentifier(), original, handleLength)) {
                     return original;
