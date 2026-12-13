@@ -7,8 +7,6 @@
 
 package app.morphe.extension.youtube.patches.utils;
 
-import static app.morphe.extension.shared.settings.preference.ColorPickerPreference.DISABLED_ALPHA;
-
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.Dialog;
@@ -61,6 +59,7 @@ import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
 import app.morphe.extension.shared.patches.components.LithoFilterPatch.LithoLogging;
 import app.morphe.extension.shared.patches.glassmenus.GlassMenusPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.patches.AddToQueuePatch;
 import app.morphe.extension.youtube.patches.FeedVideoActionsPatch;
@@ -1730,7 +1729,7 @@ public final class FlyoutUtils {
         }
 
         if (!enabled) {
-            setFlyoutButtonEnabled(customButton, false);
+            CustomDialog.setEnabled(customButton, false);
         }
 
         if (buttonResource != null) {
@@ -1740,7 +1739,7 @@ public final class FlyoutUtils {
             } else {
                 // The button is shown right away, so the menu does not change its size while the user taps it,
                 // and the resource is waited for in the background.
-                setFlyoutButtonEnabled(customButton, false);
+                CustomDialog.setEnabled(customButton, false);
                 if (textView != null) {
                     // The loading text can take fewer lines than the button text, so it replaces the button text
                     // only once the button is laid out, and keeps the height of the button text.
@@ -1809,7 +1808,7 @@ public final class FlyoutUtils {
         if (textView != null) {
             textView.setText(text);
         }
-        setFlyoutButtonEnabled(button, buttonResource.onLoaded().test(textView));
+        CustomDialog.setEnabled(button, buttonResource.onLoaded().test(textView));
     }
 
     /**
@@ -1820,13 +1819,8 @@ public final class FlyoutUtils {
         if (endView.getParent() instanceof View secondaryContainer
                 && secondaryContainer.getId() == SECONDARY_CONTAINER_ID
                 && secondaryContainer.getParent() instanceof View button) {
-            setFlyoutButtonEnabled(button, enabled);
+            CustomDialog.setEnabled(button, enabled);
         }
-    }
-
-    private static void setFlyoutButtonEnabled(View button, boolean enabled) {
-        button.setEnabled(enabled);
-        button.setAlpha(enabled ? 1.0f : DISABLED_ALPHA);
     }
 
     public static View createFlyoutDivider(Context context) {

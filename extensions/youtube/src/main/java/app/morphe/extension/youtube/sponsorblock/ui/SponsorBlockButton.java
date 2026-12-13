@@ -1,50 +1,65 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6374
  *
- * Original hard forked code:
- * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
- *
- * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
 
 package app.morphe.extension.youtube.sponsorblock.ui;
+
+import static app.morphe.extension.shared.StringRef.str;
 
 import android.view.View;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.sponsorblock.SegmentPlaybackController;
 import app.morphe.extension.youtube.settings.Settings;
+import app.morphe.extension.youtube.sponsorblock.SponsorBlockUtils;
 import app.morphe.extension.youtube.videoplayer.PlayerButton;
 import app.morphe.extension.youtube.videoplayer.PlayerTopButtons;
 import app.morphe.extension.youtube.whitelist.ChannelWhitelistDialog;
 import app.morphe.extension.youtube.whitelist.WhitelistType;
 
+/**
+ * Button at the top of the player that opens the segments of the video,
+ * to vote on them or create a new one.
+ */
 @SuppressWarnings("unused")
-public class CreateSegmentButton {
+public final class SponsorBlockButton {
+
+    private SponsorBlockButton() {
+    }
 
     /**
-     * injection point.
+     * Injection point.
      */
     public static void initializeTopButton(View controlsView) {
         try {
             PlayerTopButtons.add(
                     controlsView,
                     PlayerButton.SPONSOR_BLOCK_CREATE_SEGMENT,
-                    CreateSegmentButton::isButtonEnabled,
-                    v -> SponsorBlockViewController.toggleNewSegmentLayoutVisibility(),
+                    SponsorBlockButton::isButtonEnabled,
+                    SponsorBlockButton::onClick,
                     v -> {
                         ChannelWhitelistDialog.show(v.getContext(), WhitelistType.SPONSOR_BLOCK);
                         return true;
                     }
-            );
+            ).setContentDescription(str("morphe_sponsorblock_screen_title"));
         } catch (Exception ex) {
             Logger.printException(() -> "initializeTopButton failure", ex);
         }
     }
 
     private static boolean isButtonEnabled() {
-        return Settings.SB_ENABLED.get() && Settings.SB_CREATE_NEW_SEGMENT.get()
+        return Settings.SB_ENABLED.get() && Settings.SB_PLAYER_BUTTON.get()
                 && !SegmentPlaybackController.isAdProgressTextVisible();
+    }
+
+    private static void onClick(View view) {
+        if (SponsorBlockViewController.isNewSegmentLayoutVisible()) {
+            SponsorBlockViewController.hideNewSegmentLayout();
+        } else {
+            SponsorBlockUtils.showSegmentsSheet(view.getContext());
+        }
     }
 }

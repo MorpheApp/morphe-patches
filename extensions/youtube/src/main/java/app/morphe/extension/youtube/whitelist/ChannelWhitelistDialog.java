@@ -89,11 +89,7 @@ public final class ChannelWhitelistDialog {
         Map<String, String> channels = ChannelWhitelist.getWhitelistedChannels(type);
 
         if (channels.isEmpty()) {
-            TextView emptyView = CustomDialog.createSecondaryText(
-                    context, str("morphe_channel_whitelist_empty"), 14);
-            emptyView.setGravity(Gravity.CENTER_HORIZONTAL);
-            emptyView.setPadding(0, Dim.dp8, 0, Dim.dp8);
-            container.addView(emptyView);
+            container.addView(CustomDialog.createEmptyText(context, str("morphe_channel_whitelist_empty")));
         } else {
             container.addView(createChannelList(context, type, container, channels));
         }

@@ -65,13 +65,10 @@ named after the icon it replaces. Any icon left out keeps the **Automatic** styl
 | `morphe_player_settings.xml`                   | Player settings button                |
 | `morphe_reload_video_button.xml`               | Reload video button                   |
 | `morphe_save_to_watch_later_button.xml`        | Save to Watch later button            |
-| `morphe_sb_adjust.xml`                         | SponsorBlock, adjust segment          |
 | `morphe_sb_backward.xml`                       | SponsorBlock, rewind                  |
 | `morphe_sb_compare.xml`                        | SponsorBlock, preview segment         |
-| `morphe_sb_edit.xml`                           | SponsorBlock, edit segment            |
 | `morphe_sb_forward.xml`                        | SponsorBlock, fast forward            |
 | `morphe_sb_publish.xml`                        | SponsorBlock, submit segment          |
-| `morphe_sb_voting.xml`                         | SponsorBlock, vote                    |
 | `morphe_series_tracker_button.xml`             | Series tracker button                 |
 | `morphe_sleep_timer_button.xml`                | Sleep timer button                    |
 | `morphe_yt_copy.xml`                           | Copy video link button                |
