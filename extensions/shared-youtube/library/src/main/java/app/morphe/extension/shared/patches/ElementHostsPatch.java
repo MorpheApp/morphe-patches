@@ -332,20 +332,25 @@ public final class ElementHostsPatch {
             if (end >= element.length || element[end] != '|') {
                 continue;
             }
-            int textEnd = end + 1;
-            while (textEnd < element.length && element[textEnd] >= 0x20 && element[textEnd] < 0x7f) {
-                textEnd++;
+            // The printable bytes after the separator, which can go on past the end of the text.
+            int printableEnd = end + 1;
+            while (printableEnd < element.length
+                    && element[printableEnd] >= 0x20 && element[printableEnd] < 0x7f) {
+                printableEnd++;
             }
             // The byte before a text is its length, which can be a letter or a digit,
-            // so the start of the text is found from its length.
+            // so the start of the text is the first one whose length ends the text after the separator.
             int start = index;
             while (start > 0 && isIdentifierChar(element[start - 1])) {
                 start--;
             }
             for (int textStart = start; textStart <= index; textStart++) {
-                if (textStart > 0 && element[textStart - 1] == textEnd - textStart) {
-                    start = textStart;
-                    break;
+                if (textStart > 0) {
+                    int textEnd = textStart + (element[textStart - 1] & 0xff);
+                    if (textEnd > end && textEnd <= printableEnd) {
+                        start = textStart;
+                        break;
+                    }
                 }
             }
             return new String(element, start, end - start, StandardCharsets.US_ASCII);
