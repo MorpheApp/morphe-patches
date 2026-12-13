@@ -37,7 +37,6 @@ import androidx.annotation.GuardedBy;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -414,7 +413,7 @@ public final class PostTranslatePatch {
      * Collects the texts of the host and its child hosts, with the drawables that show them.
      */
     private static void collectShownTexts(ViewGroup root, ViewGroup host, List<ShownText> texts) {
-        if (isRenderNextView(host)) {
+        if (ElementHostsPatch.isRenderNextView(host)) {
             collectRenderNextShownTexts(root, host, texts);
             return;
         }
@@ -450,10 +449,6 @@ public final class PostTranslatePatch {
         }
     }
 
-    private static boolean isRenderNextView(View view) {
-        return ElementHostsPatch.isElementHost(view) && !ElementHostsPatch.isLithoHost(view);
-    }
-
     /**
      * RenderNext draws the texts as paint units of the view and its child views,
      * which are shown through {@link RenderNextTextDrawable}.
@@ -470,7 +465,7 @@ public final class PostTranslatePatch {
         if (view instanceof ViewGroup group) {
             for (int i = 0, count = group.getChildCount(); i < count; i++) {
                 View child = group.getChildAt(i);
-                if (child.getVisibility() == View.VISIBLE && isRenderNextView(child)) {
+                if (child.getVisibility() == View.VISIBLE && ElementHostsPatch.isRenderNextView(child)) {
                     collectRenderNextShownTexts(root, child, texts);
                 }
             }
@@ -794,8 +789,7 @@ public final class PostTranslatePatch {
         }
         for (int i = 0, count = group.getChildCount(); i < count; i++) {
             View child = group.getChildAt(i);
-            if (((child instanceof ViewGroup && ElementHostsPatch.isLithoHost(child)) || isRenderNextView(child))
-                    && showsTranslatedText(child)) {
+            if (ElementHostsPatch.isElementHost(child) && showsTranslatedText(child)) {
                 return true;
             }
         }

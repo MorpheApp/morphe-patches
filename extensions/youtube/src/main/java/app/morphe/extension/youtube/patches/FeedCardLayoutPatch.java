@@ -2418,7 +2418,7 @@ public class FeedCardLayoutPatch {
      */
     private static void fitShelfHeaderViews(View header, View view, int left, int margin, List<View> moved,
                                             int depth) {
-        if (depth <= 4 && isRenderNextView(view)) {
+        if (depth <= 4 && ElementHostsPatch.isRenderNextView(view)) {
             fitRenderNextShelfHeaderImages(header, view, left, margin);
         }
         if (depth > 4 || !(view instanceof ViewGroup group) || view instanceof RecyclerView) {
@@ -2593,7 +2593,7 @@ public class FeedCardLayoutPatch {
                 // The Shorts clip their thumbnail with the rounded outline of a view inside the Short,
                 // which is replaced. The views are recycled, so it's checked every time the list is drawn.
                 ShortsCellOutlineProvider outline = SHORTS_CELL_OUTLINES[corners];
-                if (isRenderNextView(cell)) {
+                if (ElementHostsPatch.isRenderNextView(cell)) {
                     // RenderNext clips the Short in a layer, and not in a view.
                     Outline layerOutline = new Outline();
                     outline.setOutline(layerOutline, cellBounds.width(), cellBounds.height());
@@ -2710,8 +2710,7 @@ public class FeedCardLayoutPatch {
     }
 
     private static void findShortsCells(View view, List<View> cells, int depth) {
-        CharSequence label = view.getContentDescription();
-        if (endsWith(label != null ? label : getRenderNextLabel(view), SHORTS_CELL_LABEL_MARKER)) {
+        if (endsWith(getLabel(view), SHORTS_CELL_LABEL_MARKER)) {
             cells.add(view);
             return;
         }
@@ -2722,15 +2721,11 @@ public class FeedCardLayoutPatch {
         }
     }
 
-    private static boolean isRenderNextView(View view) {
-        return ElementHostsPatch.isElementHost(view) && !ElementHostsPatch.isLithoHost(view);
-    }
-
     /**
      * @return The bounds of the Short, relative to the view. RenderNext draws the Short with its margins in one view.
      */
     private static Rect getShortsCellBounds(View cell) {
-        return isRenderNextView(cell)
+        return ElementHostsPatch.isRenderNextView(cell)
                 ? ElementHostsPatch.getBackgroundBounds(cell)
                 : new Rect(0, 0, cell.getWidth(), cell.getHeight());
     }
@@ -2856,7 +2851,8 @@ public class FeedCardLayoutPatch {
         if (view.getVisibility() != View.VISIBLE || view.getWidth() <= 0 || view.getHeight() <= 0) {
             return;
         }
-        if (ElementHostsPatch.isElementHost(view) && !ElementHostsPatch.isLithoHost(view)) {
+        final boolean renderNextView = ElementHostsPatch.isRenderNextView(view);
+        if (renderNextView) {
             // RenderNext draws the content on the views of the elements, which have no children of their own content.
             for (ElementHostsPatch.DrawnText text : ElementHostsPatch.getDrawnTexts(view)) {
                 bounds[0] = Math.min(bounds[0], left + text.bounds().left);
@@ -2874,7 +2870,7 @@ public class FeedCardLayoutPatch {
             }
             return;
         }
-        if (ElementHostsPatch.isElementHost(view) && !ElementHostsPatch.isLithoHost(view)) {
+        if (renderNextView) {
             return;
         }
         if (skipEmptyHosts && ElementHostsPatch.isLithoHost(view) && ElementHostsPatch.getTexts(view).isEmpty()) {
@@ -2926,10 +2922,7 @@ public class FeedCardLayoutPatch {
      */
     @Nullable
     private static CharSequence findLabelMarker(View view, char marker, int depth) {
-        CharSequence label = view.getContentDescription();
-        if (label == null) {
-            label = getRenderNextLabel(view);
-        }
+        CharSequence label = getLabel(view);
         if (endsWith(label, marker)) {
             return label;
         }
@@ -2942,6 +2935,12 @@ public class FeedCardLayoutPatch {
             }
         }
         return null;
+    }
+
+    @Nullable
+    private static CharSequence getLabel(View view) {
+        CharSequence label = view.getContentDescription();
+        return label != null ? label : getRenderNextLabel(view);
     }
 
     /**

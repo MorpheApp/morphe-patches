@@ -1066,9 +1066,7 @@ public final class ShortsFilter extends Filter {
                         if (view.getVisibility() != View.VISIBLE) {
                             continue;
                         }
-                        final boolean renderNextView = ElementHostsPatch.isElementHost(view)
-                                && !ElementHostsPatch.isLithoHost(view);
-                        if (renderNextView) {
+                        if (ElementHostsPatch.isRenderNextView(view)) {
                             if (!ElementHostsPatch.getTexts(view).isEmpty()
                                     || !ElementHostsPatch.getDrawnImages(view).isEmpty()) {
                                 return true;

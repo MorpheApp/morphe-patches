@@ -18,7 +18,6 @@ import android.view.ViewGroup;
 
 import androidx.annotation.Nullable;
 
-
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;

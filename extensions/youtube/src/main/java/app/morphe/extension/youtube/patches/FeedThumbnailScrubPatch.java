@@ -34,11 +34,9 @@ import android.view.ViewParent;
 import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.ScrollView;
-import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-
 
 import java.io.IOException;
 import java.lang.ref.WeakReference;
@@ -887,15 +885,7 @@ public final class FeedThumbnailScrubPatch {
     }
 
     private static int findDurationSecondsInThumbnail(ViewGroup cardHost, View view, Rect thumbInCard, Rect scratch) {
-        List<ElementHostsPatch.DrawnText> texts;
-        if (view instanceof TextView textView) {
-            CharSequence text = textView.getText();
-            texts = text == null ? List.of() : List.of(new ElementHostsPatch.DrawnText(text,
-                    new Rect(0, 0, view.getWidth(), view.getHeight()), null));
-        } else {
-            texts = ElementHostsPatch.getDrawnTexts(view);
-        }
-        for (ElementHostsPatch.DrawnText text : texts) {
+        for (ElementHostsPatch.DrawnText text : FeedVideoActionsPatch.getDrawnTexts(view)) {
             scratch.set(text.bounds());
             if (view != cardHost) {
                 cardHost.offsetDescendantRectToMyCoords(view, scratch);

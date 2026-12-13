@@ -25,7 +25,6 @@ import android.view.ViewGroup;
 import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
 
-
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -479,10 +478,6 @@ public final class CopyTextPatch {
 
     private static final RenderNextLongPress renderNextLongPress = new RenderNextLongPress();
 
-    private static boolean isRenderNextView(View view) {
-        return ElementHostsPatch.isElementHost(view) && !ElementHostsPatch.isLithoHost(view);
-    }
-
     /**
      * RenderNext does not create its texts with the text hook, so the texts of a RenderNext view
      * are recognized when it is touched, by the element of the view.
@@ -496,7 +491,7 @@ public final class CopyTextPatch {
         Rect bounds = new Rect();
         for (int i = 0, count = host.getChildCount(); i < count; i++) {
             View child = host.getChildAt(i);
-            if (child instanceof ViewGroup || child.getVisibility() != View.VISIBLE || !isRenderNextView(child)) {
+            if (child instanceof ViewGroup || child.getVisibility() != View.VISIBLE || !ElementHostsPatch.isRenderNextView(child)) {
                 continue;
             }
             bounds.set(child.getLeft(), child.getTop(), child.getRight(), child.getBottom());

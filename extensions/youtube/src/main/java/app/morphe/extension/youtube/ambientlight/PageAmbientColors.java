@@ -728,6 +728,12 @@ public final class PageAmbientColors {
         toolbar.invalidate();
     }
 
+    private static int seeThroughColor(int color) {
+        return AmbientLightMath.seeThroughColor(color, ThemeUtils.getAppBackgroundColor(), Utils.isDarkModeEnabled()
+                ? AmbientLightMath.APP_DARK_PAGE_COLOR
+                : AmbientLightMath.APP_LIGHT_PAGE_COLOR);
+    }
+
     /** Litho backgrounds of the page color that wait to be mounted in the page. Main thread. */
     private static final Map<Drawable, Boolean> lithoPending = new WeakHashMap<>();
     /** Litho backgrounds of the page color the glow shows through. Main thread. */
@@ -745,15 +751,11 @@ public final class PageAmbientColors {
     public static int getLithoColor(Drawable drawable, int color) {
         if (!ENABLED) return color;
         try {
-            final int pageColor = ThemeUtils.getAppBackgroundColor();
-            final int appPageColor = Utils.isDarkModeEnabled()
-                    ? AmbientLightMath.APP_DARK_PAGE_COLOR
-                    : AmbientLightMath.APP_LIGHT_PAGE_COLOR;
             // The page color, a darker one, and a slightly raised one, which is drawn as a
             // translucent fill, as the Enhanced ambient mode does on the watch page.
             // The cards of the feed card layout have the page color with the light theme,
             // and they stay opaque instead, otherwise they blend into the page.
-            final int seeThrough = AmbientLightMath.seeThroughColor(color, pageColor, appPageColor);
+            final int seeThrough = seeThroughColor(color);
             final int replacement = seeThrough == 0 && FeedCardLayoutPatch.cardBackgrounds.containsKey(drawable)
                     ? color
                     : seeThrough;
@@ -848,11 +850,7 @@ public final class PageAmbientColors {
     public static int getRenderNextColor(Object unit, int color) {
         if (!ENABLED) return color;
         try {
-            final int replacement = AmbientLightMath.seeThroughColor(color,
-                    ThemeUtils.getAppBackgroundColor(),
-                    Utils.isDarkModeEnabled()
-                            ? AmbientLightMath.APP_DARK_PAGE_COLOR
-                            : AmbientLightMath.APP_LIGHT_PAGE_COLOR);
+            final int replacement = seeThroughColor(color);
             if (replacement == color) return color;
             View view = ElementHostsPatch.getBackgroundView(unit);
             if (view == null || Looper.myLooper() != Looper.getMainLooper()) return color;

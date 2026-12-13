@@ -30,6 +30,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.function.BiConsumer;
+import java.util.function.Consumer;
 
 import app.morphe.extension.shared.patches.components.ContextInterface;
 
@@ -450,6 +451,13 @@ public final class ElementHostsPatch {
     }
 
     /**
+     * @return If the object is a RenderNext view, see {@link #isElementHost(Object)}.
+     */
+    public static boolean isRenderNextView(@Nullable Object object) {
+        return isElementHost(object) && !isLithoHost(object);
+    }
+
+    /**
      * @return The texts of a Litho text content, such as a Litho text drawable,
      *         or null if the object is not a Litho text content.
      */
@@ -472,7 +480,12 @@ public final class ElementHostsPatch {
         }
         if (view instanceof PaintUnitsInterface paintUnits) {
             List<CharSequence> texts = new ArrayList<>();
-            addPaintUnitTexts(paintUnits, texts);
+            forEachDrawnUnit(paintUnits, unit -> {
+                CharSequence text = unit instanceof TextPaintUnitInterface textUnit ? textUnit.patch_getText() : null;
+                if (text != null) {
+                    texts.add(text);
+                }
+            });
             return texts;
         }
         return Collections.emptyList();
@@ -498,7 +511,12 @@ public final class ElementHostsPatch {
         }
         if (view instanceof PaintUnitsInterface paintUnits) {
             List<DrawnText> drawnTexts = new ArrayList<>();
-            addDrawnTexts(view, paintUnits, drawnTexts);
+            forEachDrawnUnit(paintUnits, unit -> {
+                CharSequence text = unit instanceof TextPaintUnitInterface textUnit ? textUnit.patch_getText() : null;
+                if (text != null) {
+                    drawnTexts.add(new DrawnText(text, getBounds(view, unit), unit));
+                }
+            });
             return drawnTexts;
         }
         return Collections.emptyList();
@@ -552,7 +570,11 @@ public final class ElementHostsPatch {
             return Collections.emptyList();
         }
         List<DrawnImage> drawnImages = new ArrayList<>();
-        addDrawnImages(view, paintUnits, drawnImages);
+        forEachDrawnUnit(paintUnits, unit -> {
+            if (unit instanceof ImagePaintUnitInterface imageUnit) {
+                drawnImages.add(new DrawnImage(unit, imageUnit.patch_getDrawable(), getBounds(view, unit)));
+            }
+        });
         return drawnImages;
     }
 
@@ -594,7 +616,7 @@ public final class ElementHostsPatch {
             return Collections.emptyList();
         }
         List<Object> drawnUnits = new ArrayList<>();
-        addDrawnUnits(paintUnits, drawnUnits);
+        forEachDrawnUnit(paintUnits, drawnUnits::add);
         return drawnUnits;
     }
 
@@ -720,26 +742,9 @@ public final class ElementHostsPatch {
      */
     public static void invalidateWithLayers(View view) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && view instanceof PaintUnitsInterface paintUnits) {
-            discardLayers(paintUnits);
+            forEachLayer(paintUnits, (layer, renderNode) -> renderNode.discardDisplayList());
         }
         view.invalidate();
-    }
-
-    @RequiresApi(Build.VERSION_CODES.Q)
-    private static void discardLayers(PaintUnitsInterface paintUnits) {
-        List<?> units = getPaintUnits(paintUnits);
-        if (units == null) {
-            return;
-        }
-        for (Object unit : units) {
-            if (unit instanceof PaintUnitLayerInterface layer
-                    && layer.patch_getRenderNode() instanceof RenderNode renderNode) {
-                renderNode.discardDisplayList();
-            }
-            if (unit instanceof PaintUnitsInterface layer) {
-                discardLayers(layer);
-            }
-        }
     }
 
     /**
@@ -765,32 +770,18 @@ public final class ElementHostsPatch {
      */
     public static void setLayerOutline(View view, Rect bounds, Outline outline) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && view instanceof PaintUnitsInterface paintUnits) {
-            setLayerOutline(view, paintUnits, bounds, outline);
-        }
-    }
-
-    @RequiresApi(Build.VERSION_CODES.Q)
-    private static void setLayerOutline(View view, PaintUnitsInterface paintUnits, Rect bounds, Outline outline) {
-        List<?> units = getPaintUnits(paintUnits);
-        if (units == null) {
-            return;
-        }
-        for (Object unit : units) {
-            if (!(unit instanceof PaintUnitsInterface layer)) {
-                continue;
-            }
-            if (unit instanceof PaintUnitLayerInterface layerInterface
-                    && layerInterface.patch_getRenderNode() instanceof RenderNode renderNode
-                    && renderNode.getClipToOutline()) {
+            forEachLayer(paintUnits, (layer, renderNode) -> {
+                if (!renderNode.getClipToOutline()) {
+                    return;
+                }
                 // The bounds can differ by a rounded pixel.
-                Rect layerBounds = getBounds(view, unit);
+                Rect layerBounds = getBounds(view, layer);
                 if (Math.abs(layerBounds.left - bounds.left) <= 1 && Math.abs(layerBounds.top - bounds.top) <= 1
                         && Math.abs(layerBounds.right - bounds.right) <= 1
                         && Math.abs(layerBounds.bottom - bounds.bottom) <= 1) {
                     renderNode.setOutline(outline);
                 }
-            }
-            setLayerOutline(view, layer, bounds, outline);
+            });
         }
     }
 
@@ -827,48 +818,40 @@ public final class ElementHostsPatch {
         return allUnits;
     }
 
-    private static void addDrawnTexts(View view, PaintUnitsInterface paintUnits, List<DrawnText> drawnTexts) {
-        List<?> units = getPaintUnits(paintUnits);
-        if (units == null) {
-            return;
-        }
-        for (Object unit : units) {
-            if (unit instanceof TextPaintUnitInterface textUnit) {
-                CharSequence text = textUnit.patch_getText();
-                if (text != null) {
-                    drawnTexts.add(new DrawnText(text, getBounds(view, unit), unit));
-                }
-            } else if (unit instanceof PaintUnitsInterface layer) {
-                // The paint units of a layer have bounds relative to the view too.
-                addDrawnTexts(view, layer, drawnTexts);
-            }
-        }
-    }
-
-    private static void addDrawnImages(View view, PaintUnitsInterface paintUnits, List<DrawnImage> drawnImages) {
-        List<?> units = getPaintUnits(paintUnits);
-        if (units == null) {
-            return;
-        }
-        for (Object unit : units) {
-            if (unit instanceof ImagePaintUnitInterface imageUnit) {
-                drawnImages.add(new DrawnImage(unit, imageUnit.patch_getDrawable(), getBounds(view, unit)));
-            } else if (unit instanceof PaintUnitsInterface layer) {
-                addDrawnImages(view, layer, drawnImages);
-            }
-        }
-    }
-
-    private static void addDrawnUnits(PaintUnitsInterface paintUnits, List<Object> drawnUnits) {
+    /**
+     * Calls the action for every paint unit drawn by a RenderNext view or layer, in drawing order.
+     * The paint units of the layers are given, which have bounds relative to the view too, and not the layers.
+     */
+    private static void forEachDrawnUnit(PaintUnitsInterface paintUnits, Consumer<Object> action) {
         List<?> units = getPaintUnits(paintUnits);
         if (units == null) {
             return;
         }
         for (Object unit : units) {
             if (unit instanceof PaintUnitsInterface layer) {
-                addDrawnUnits(layer, drawnUnits);
+                forEachDrawnUnit(layer, action);
             } else if (unit != null) {
-                drawnUnits.add(unit);
+                action.accept(unit);
+            }
+        }
+    }
+
+    /**
+     * Calls the action for every layer of a RenderNext view or layer that is drawn in a render node.
+     */
+    @RequiresApi(Build.VERSION_CODES.Q)
+    private static void forEachLayer(PaintUnitsInterface paintUnits, BiConsumer<Object, RenderNode> action) {
+        List<?> units = getPaintUnits(paintUnits);
+        if (units == null) {
+            return;
+        }
+        for (Object unit : units) {
+            if (unit instanceof PaintUnitLayerInterface layer
+                    && layer.patch_getRenderNode() instanceof RenderNode renderNode) {
+                action.accept(unit, renderNode);
+            }
+            if (unit instanceof PaintUnitsInterface layer) {
+                forEachLayer(layer, action);
             }
         }
     }
@@ -884,22 +867,5 @@ public final class ElementHostsPatch {
             }
         }
         return false;
-    }
-
-    private static void addPaintUnitTexts(PaintUnitsInterface paintUnits, List<CharSequence> texts) {
-        List<?> units = getPaintUnits(paintUnits);
-        if (units == null) {
-            return;
-        }
-        for (Object unit : units) {
-            if (unit instanceof TextPaintUnitInterface textUnit) {
-                CharSequence text = textUnit.patch_getText();
-                if (text != null) {
-                    texts.add(text);
-                }
-            } else if (unit instanceof PaintUnitsInterface layer) {
-                addPaintUnitTexts(layer, texts);
-            }
-        }
     }
 }

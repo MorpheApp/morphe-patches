@@ -42,7 +42,6 @@ import androidx.annotation.GuardedBy;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -168,17 +167,17 @@ public final class PostImageDownloadPatch {
     private static final String POSTS_LOCKUP = "posts_lockup";
     private static final byte[] POSTS_LOCKUP_BYTES = POSTS_LOCKUP.getBytes(StandardCharsets.US_ASCII);
 
+    /** Icon of the Share button of a RenderNext post. */
+    private static final String RENDER_NEXT_SHARE_ICON = "_SHARE_";
+    /** Icons of the buttons of a RenderNext post the download button is placed next to, in order. */
+    private static final String[] RENDER_NEXT_ANCHOR_ICONS = {RENDER_NEXT_SHARE_ICON, "_TEXT_BUBBLE_"};
+
     /**
      * Invisible character added to the label of the Share button of an image post, followed by
      * the number of the post in invisible tag digits (U+E0030 to U+E0039). The card of the post
      * is found by its Share button, also if its texts are too short or the post has no text.
      * Posts without a Share button have their Comment button or Like button marked instead.
      */
-    /** Icon of the Share button of a RenderNext post. */
-    private static final String RENDER_NEXT_SHARE_ICON = "_SHARE_";
-    /** Icons of the buttons of a RenderNext post the download button is placed next to, in order. */
-    private static final String[] RENDER_NEXT_ANCHOR_ICONS = {RENDER_NEXT_SHARE_ICON, "_TEXT_BUBBLE_"};
-
     private static final char BUTTON_LABEL_MARKER = '\u2064';
     private static final int TAG_DIGIT_ZERO = 0xE0030;
     /**
@@ -1080,8 +1079,7 @@ public final class PostImageDownloadPatch {
     }
 
     private static boolean isRenderNextRoot(ViewGroup root) {
-        return ElementHostsPatch.isElementHost(root) && !ElementHostsPatch.isLithoHost(root)
-                && ElementHostsPatch.getRootView(root) == root;
+        return ElementHostsPatch.isRenderNextView(root) && ElementHostsPatch.getRootView(root) == root;
     }
 
     /**

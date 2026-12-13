@@ -791,7 +791,7 @@ public final class FeedVideoActionsPatch {
     /**
      * @return The texts drawn by the view itself, with where they are drawn in the view.
      */
-    private static List<ElementHostsPatch.DrawnText> getDrawnTexts(View view) {
+    static List<ElementHostsPatch.DrawnText> getDrawnTexts(View view) {
         if (view instanceof TextView textView) {
             CharSequence text = textView.getText();
             return text == null ? List.of() : List.of(new ElementHostsPatch.DrawnText(text,
