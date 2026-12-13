@@ -565,7 +565,13 @@ message LockupImage {
 message DecoratedAvatarViewModel {
     AvatarViewModelHolder avatar = 1;
     string a11yLabel = 6;
+    // Only the avatar of a live channel has it, with the live ring.
+    AvatarLiveData liveData = 16;
     RendererContext rendererContext = 997;
+}
+
+message AvatarLiveData {
+    string liveBadgeText = 3;
 }
 
 message AvatarViewModelHolder {
@@ -701,6 +707,8 @@ message SerialCommand {
 message InnertubeCommand {
     BrowseEndpoint browseEndpoint = 48687626;
     WatchEndpoint watchEndpoint = 48687757;
+    // Opens a video in the Shorts player, such as the live video of the live ring of some channels.
+    ReelWatchEndpoint reelWatchEndpoint = 139608561;
     LikeEndpoint likeEndpoint = 63158558;
     OpenPopupAction openPopupAction = 98150882;
     SignInEndpoint signInEndpoint = 49706687;
@@ -716,6 +724,10 @@ message ShowEngagementPanelEndpoint {
 }
 
 message WatchEndpoint {
+    string videoId = 1;
+}
+
+message ReelWatchEndpoint {
     string videoId = 1;
 }
 
@@ -737,6 +749,8 @@ message OpenPopupAction {
 
 message BrowseEndpoint {
     string browseId = 2;
+    // Tab of the channel to open, such as the live tab of the live ring of some channels.
+    string params = 3;
 }
 
 message LikeEndpoint {
