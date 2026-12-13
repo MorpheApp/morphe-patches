@@ -73,6 +73,7 @@ import app.morphe.extension.shared.innertube.queue.PlaylistQueueRenderer.Playlis
 import app.morphe.extension.shared.innertube.queue.PlaylistQueueRenderer.PlaylistPlaybackOptions;
 import app.morphe.extension.shared.innertube.queue.PlaylistQueueRenderer.PlaylistSupportedConfig;
 import app.morphe.extension.shared.innertube.queue.PlaylistQueueRenderer.WatchPlaylistEndpoint;
+import app.morphe.extension.shared.requests.NetworkReconnect;
 
 /**
  * Uses YTM's phone browse responses for music recommendations and Library content.
@@ -1140,9 +1141,12 @@ public final class AndroidAutoPatch {
         private enum Mode { HOME, SHELF, SPEED_DIAL }
 
         @Nullable
-        private final FolderSubscription firstHome;
+        private final FolderSubscription subscription;
+        private final boolean previewAllowed;
         @Nullable
         private HomeItems preview;
+        @Nullable
+        private String retryContinuation;
         private final Mode mode;
         private final String browseId;
         private final String shelfTitle;
@@ -1156,9 +1160,9 @@ public final class AndroidAutoPatch {
             super(request);
             this.mode = mode;
             synchronized (AndroidAutoPatch.class) {
+                subscription = mode == Mode.HOME ? homeSubscriptionFor(request) : null;
                 // Replacing a full list with just the first page moves the user's scroll position.
-                firstHome = mode == Mode.HOME && !homePages.containsKey(request.patch_getBrowserConnection())
-                        ? homeSubscriptionFor(request) : null;
+                previewAllowed = subscription != null && !homePages.containsKey(request.patch_getBrowserConnection());
             }
             browseId = mode == Mode.SPEED_DIAL ? SPEED_DIAL_BROWSE_ID : "FEmusic_home";
             this.shelfTitle = shelfTitle;
@@ -1174,9 +1178,23 @@ public final class AndroidAutoPatch {
                 if (page.continuation().isEmpty() || !continuations.add(page.continuation())) {
                     finishCollected();
                 } else {
-                    if (continuation.isEmpty() && firstHome != null) showFirstPage(page);
+                    if (continuation.isEmpty() && previewAllowed) showFirstPage(page);
                     requestPage(page.continuation());
                 }
+            });
+        }
+
+        private boolean retryWhenOnline(String continuation) {
+            if (subscription == null || retryContinuation != null || finished.get()) return false;
+
+            retryContinuation = continuation;
+            // The device can stay offline long after the timeout releases this Home load.
+            var reference = new WeakReference<>(this);
+            return NetworkReconnect.runWhenOnline(() -> {
+                var load = reference.get();
+                if (load == null || load.finished.get() || load.subscription != homeSubscriptionFor(load.request)) return;
+
+                BACKGROUND_EXECUTOR.execute(() -> load.requestPage(load.retryContinuation));
             });
         }
 
@@ -1184,7 +1202,7 @@ public final class AndroidAutoPatch {
             var first = homeMediaItems(page.items());
             if (first.isEmpty()) return;
             mainHandler.post(() -> {
-                if (finished.get() || !current(client) || firstHome != homeSubscriptionFor(request)) return;
+                if (finished.get() || !current(client) || subscription != homeSubscriptionFor(request)) return;
                 folderDelivery.deliver(loadNumber, () -> {
                     preview = first;
                     sendHome(request, first, client);
@@ -1239,10 +1257,10 @@ public final class AndroidAutoPatch {
                 return;
             }
             synchronized (AndroidAutoPatch.class) {
-                if (firstHome != homeSubscription || home.size() <= preview.size()) return;
+                if (subscription != homeSubscription || home.size() <= preview.size()) return;
                 // Updating Home under an open group makes Android Auto scroll to the top on Back.
                 preview.update = home;
-                if (preview.openFolder == null) postReload(firstHome);
+                if (preview.openFolder == null) postReload(subscription);
             }
         }
     }
@@ -1470,6 +1488,8 @@ public final class AndroidAutoPatch {
                     try {
                         receive.accept(BrowseResponse.parseFrom(future.get().patch_getResponse().toByteArray()));
                     } catch (Exception ex) {
+                        if (ex instanceof ExecutionException && this instanceof HomeLoad home
+                                && home.retryWhenOnline(continuation)) return;
                         Logger.printException(() -> "Could not read Android Auto page", ex);
                         timedOut();
                     }
