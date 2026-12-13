@@ -647,6 +647,18 @@ internal fun mediaBrowserReloadFingerprint(baseServiceType: String) = Fingerprin
     )
 )
 
+internal fun removeSubscriptionFingerprint(connectionType: String) = Fingerprint(
+    name = "run",
+    returnType = "V",
+    parameters = emptyList(),
+    filters = listOf(
+        checkCast(connectionType),
+        fieldAccess(opcode = Opcode.IGET_OBJECT, location = MatchAfterImmediately()),
+        opcode(Opcode.IF_NEZ, MatchAfterWithin(2)),
+        string("removeSubscription for callback that isn't registered id=", MatchAfterImmediately())
+    )
+)
+
 // Third-party Android Auto apps
 
 /**

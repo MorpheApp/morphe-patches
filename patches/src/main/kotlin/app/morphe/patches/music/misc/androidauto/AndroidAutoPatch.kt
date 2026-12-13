@@ -745,6 +745,17 @@ private fun patchFolderRefresh() {
 
     addRequestConnectionGetter(reloadFingerprint.originalMethod)
     addFolderReload(baseServiceType, reloadFingerprint.method)
+
+    // YTM reuses the connection register for its subscriptions map after the null check.
+    removeSubscriptionFingerprint(reloadFingerprint.originalMethod.parameterTypes[1].toString()).apply {
+        val (_, mediaId, connected) = instructionMatches
+        val connection = connected.getInstruction<OneRegisterInstruction>().registerA
+        val id = mediaId.getInstruction<TwoRegisterInstruction>().registerA
+        method.addInstruction(
+            connected.index,
+            "invoke-static { v$connection, v$id }, $EXTENSION_CLASS->onFolderClosed(Ljava/lang/Object;Ljava/lang/Object;)V"
+        )
+    }
     hookLibraryChangeCompletion()
 }
 
