@@ -1018,100 +1018,116 @@ public final class FeedVideoActionsPatch {
         return findMenuButton(root, learned, null);
     }
 
-    /**
-     * RenderNext draws the menu button as an image, which has no description, so the image
-     * is used only if no view of the card is the menu button. The image with the icon of a menu is used.
-     * Without one, an image of that shape is used only if no other one is in its row, as nothing else tells
-     * which one is the menu. The cards of the "Feed card layout" patch have a save button in that row.
-     */
     @Nullable
     private static MenuButton findMenuButton(ViewGroup root, String learned, @Nullable Rect sideThumbnail) {
-        List<String> videoTexts = learned.isEmpty() ? List.of() : collectVideoTexts(root);
-        MenuButton[] bestMatch = new MenuButton[4];
-        Rect rect = new Rect();
-        // The root of RenderNext can draw the whole card itself, without node views.
-        findMenuImage(root, root, rect, bestMatch, sideThumbnail);
-        if (findMenuButton(root, root, learned, videoTexts, rect, bestMatch, sideThumbnail)) {
-            return bestMatch[0];
-        }
-        if (learned.isEmpty() && bestMatch[0] != null) {
-            return bestMatch[0];
-        }
-        if (bestMatch[3] != null) {
-            return bestMatch[3];
-        }
-        return bestMatch[2] == null ? bestMatch[1] : null;
+        return new MenuButtonSearch(root, learned, sideThumbnail).find();
     }
 
     /**
-     * @param bestMatch The button found, the topmost image of a menu button of RenderNext,
-     *                  another image of that shape in the same row, and the topmost image with the icon of a menu.
-     * @return If a button with the learned pattern was found,
-     *         otherwise the first button of the right shape is kept.
+     * Searches the menu button of a card in its views, and in the images that RenderNext draws on them.
      */
-    private static boolean findMenuButton(ViewGroup root, ViewGroup group, String learned, List<String> videoTexts,
-                                          Rect rect, MenuButton[] bestMatch, @Nullable Rect sideThumbnail) {
-        for (int i = 0, count = group.getChildCount(); i < count; i++) {
-            View child = group.getChildAt(i);
-            if (child.getVisibility() != View.VISIBLE) {
-                continue;
-            }
-            if (child.isClickable() && isMenuButtonShaped(root, child, rect, sideThumbnail)) {
-                if (!learned.isEmpty()) {
-                    CharSequence description = child.getContentDescription();
-                    if (Utils.isNotEmpty(description)
-                            && isSamePattern(getDescriptionPattern(description, videoTexts), learned)) {
-                        bestMatch[0] = new MenuButton(child, null);
-                        return true;
-                    }
-                } else if (bestMatch[0] == null) {
-                    bestMatch[0] = new MenuButton(child, null);
-                }
-            }
-            findMenuImage(root, child, rect, bestMatch, sideThumbnail);
-            // The buttons of a list in the card, such as the cards of a shelf, are of its items.
-            if (child instanceof ViewGroup childGroup && !(child instanceof RecyclerView)
-                    && !FeedVideoCardsPatch.isHorizontalList(child)
-                    && findMenuButton(root, childGroup, learned, videoTexts, rect, bestMatch, sideThumbnail)) {
-                return true;
-            }
-        }
-        return false;
-    }
+    private static final class MenuButtonSearch {
+        private final ViewGroup root;
+        /** The learned pattern of the description of the button, or empty if it is not learned yet. */
+        private final String learned;
+        private final List<String> videoTexts;
+        @Nullable
+        private final Rect sideThumbnail;
+        private final Rect rect = new Rect();
 
-    /**
-     * Keeps the topmost image of a menu button that RenderNext draws on the view,
-     * another image of that shape in the same row, and the topmost image with the icon of a menu.
-     */
-    private static void findMenuImage(ViewGroup root, View view, Rect rect, MenuButton[] bestMatch,
-                                      @Nullable Rect sideThumbnail) {
-        for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
-            MenuButton button = new MenuButton(view, image.unit());
-            button.getRect(root, rect);
-            if (!isMenuButtonShaped(root, rect, sideThumbnail, true)) {
-                continue;
+        /** The view with the learned pattern, or the first view of the right shape if no pattern is learned. */
+        @Nullable
+        private MenuButton viewButton;
+
+        /** The topmost image with the icon of a menu. */
+        @Nullable
+        private MenuButton menuIcon;
+        private int menuIconTop;
+
+        /** The topmost image with the shape of a menu button, with any icon. */
+        @Nullable
+        private MenuButton topImage;
+        private int topImageTop;
+        /** If another image of that shape is in the row of the topmost image. */
+        private boolean topImageHasNeighbor;
+
+        MenuButtonSearch(ViewGroup root, String learned, @Nullable Rect sideThumbnail) {
+            this.root = root;
+            this.learned = learned;
+            this.sideThumbnail = sideThumbnail;
+            videoTexts = learned.isEmpty() ? List.of() : collectVideoTexts(root);
+        }
+
+        /**
+         * RenderNext draws the menu button as an image, which has no description, so the image
+         * is used only if no view of the card is the menu button. The image with the icon of a menu is used.
+         * Without one, an image of that shape is used only if no other one is in its row, as nothing else tells
+         * which one is the menu. The cards of the "Feed card layout" patch have a save button in that row.
+         */
+        @Nullable
+        MenuButton find() {
+            // The root of RenderNext can draw the whole card itself, without node views.
+            searchImages(root);
+            searchChildren(root);
+            if (viewButton != null) {
+                return viewButton;
             }
-            final int top = rect.top;
-            if (isMenuIcon(image.unit())) {
-                if (bestMatch[3] == null) {
-                    bestMatch[3] = button;
-                } else {
-                    bestMatch[3].getRect(root, rect);
-                    if (top < rect.top) {
-                        bestMatch[3] = button;
+            if (menuIcon != null) {
+                return menuIcon;
+            }
+            return topImageHasNeighbor ? null : topImage;
+        }
+
+        /**
+         * @return If a view with the learned pattern was found, which ends the search.
+         */
+        private boolean searchChildren(ViewGroup group) {
+            for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                View child = group.getChildAt(i);
+                if (child.getVisibility() != View.VISIBLE) {
+                    continue;
+                }
+                if (child.isClickable() && isMenuButtonShaped(root, child, rect, sideThumbnail)) {
+                    if (!learned.isEmpty()) {
+                        CharSequence description = child.getContentDescription();
+                        if (Utils.isNotEmpty(description)
+                                && isSamePattern(getDescriptionPattern(description, videoTexts), learned)) {
+                            viewButton = new MenuButton(child, null);
+                            return true;
+                        }
+                    } else if (viewButton == null) {
+                        viewButton = new MenuButton(child, null);
                     }
                 }
+                searchImages(child);
+                // The buttons of a list in the card, such as the cards of a shelf, are of its items.
+                if (child instanceof ViewGroup childGroup && !(child instanceof RecyclerView)
+                        && !FeedVideoCardsPatch.isHorizontalList(child) && searchChildren(childGroup)) {
+                    return true;
+                }
             }
-            if (bestMatch[1] == null) {
-                bestMatch[1] = button;
-                continue;
-            }
-            bestMatch[1].getRect(root, rect);
-            if (top < rect.top) {
-                bestMatch[1] = button;
-                bestMatch[2] = null;
-            } else if (top == rect.top) {
-                bestMatch[2] = button;
+            return false;
+        }
+
+        private void searchImages(View view) {
+            for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
+                MenuButton button = new MenuButton(view, image.unit());
+                button.getRect(root, rect);
+                if (!isMenuButtonShaped(root, rect, sideThumbnail, true)) {
+                    continue;
+                }
+                final int top = rect.top;
+                if (isMenuIcon(image.unit()) && (menuIcon == null || top < menuIconTop)) {
+                    menuIcon = button;
+                    menuIconTop = top;
+                }
+                if (topImage == null || top < topImageTop) {
+                    topImage = button;
+                    topImageTop = top;
+                    topImageHasNeighbor = false;
+                } else if (top == topImageTop) {
+                    topImageHasNeighbor = true;
+                }
             }
         }
     }
