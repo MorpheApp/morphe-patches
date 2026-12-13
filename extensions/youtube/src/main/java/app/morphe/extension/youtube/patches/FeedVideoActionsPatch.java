@@ -131,6 +131,11 @@ public final class FeedVideoActionsPatch {
     /** RenderNext draws the icon of the menu button, which is smaller than the button of Litho. */
     private static final int MENU_ICON_MIN_DP = 16;
     /**
+     * Part of the names of the icon types of the menu button of RenderNext,
+     * such as YTICON_OUTLINE_OVERFLOW_VERTICAL_S24 and YTICON_OUTLINE_OVERFLOW_HORIZONTAL_S24.
+     */
+    private static final String MENU_ICON_TYPE = "_OVERFLOW_";
+    /**
      * The menu button is in the end part of the video: the right part, or the left part
      * in right to left languages, where the channel avatar is in the right part.
      */
@@ -1015,14 +1020,14 @@ public final class FeedVideoActionsPatch {
 
     /**
      * RenderNext draws the menu button as an image, which has no description, so the image
-     * is used only if no view of the card is the menu button, and only if no other image is in its row,
-     * such as the save button of the cards of the "Feed card layout" patch, as nothing tells which one is the menu.
+     * is used only if no view of the card is the menu button. The image with the icon of a menu is used,
+     * otherwise an image of that shape only if no other one is in its row, such as the save button
+     * of the cards of the "Feed card layout" patch, as nothing else tells which one is the menu.
      */
-    // TODO RenderNext: find the menu image by what it is, so the cards with more buttons in its row have the long press.
     @Nullable
     private static MenuButton findMenuButton(ViewGroup root, String learned, @Nullable Rect sideThumbnail) {
         List<String> videoTexts = learned.isEmpty() ? List.of() : collectVideoTexts(root);
-        MenuButton[] bestMatch = new MenuButton[3];
+        MenuButton[] bestMatch = new MenuButton[4];
         Rect rect = new Rect();
         // The root of RenderNext can draw the whole card itself, without node views.
         findMenuImage(root, root, rect, bestMatch, sideThumbnail);
@@ -1032,12 +1037,15 @@ public final class FeedVideoActionsPatch {
         if (learned.isEmpty() && bestMatch[0] != null) {
             return bestMatch[0];
         }
+        if (bestMatch[3] != null) {
+            return bestMatch[3];
+        }
         return bestMatch[2] == null ? bestMatch[1] : null;
     }
 
     /**
      * @param bestMatch The button found, the topmost image of a menu button of RenderNext,
-     *                  and another image of that shape in the same row.
+     *                  another image of that shape in the same row, and the topmost image with the icon of a menu.
      * @return If a button with the learned pattern was found,
      *         otherwise the first button of the right shape is kept.
      */
@@ -1073,7 +1081,7 @@ public final class FeedVideoActionsPatch {
 
     /**
      * Keeps the topmost image of a menu button that RenderNext draws on the view,
-     * and another image of that shape in the same row.
+     * another image of that shape in the same row, and the topmost image with the icon of a menu.
      */
     private static void findMenuImage(ViewGroup root, View view, Rect rect, MenuButton[] bestMatch,
                                       @Nullable Rect sideThumbnail) {
@@ -1084,6 +1092,16 @@ public final class FeedVideoActionsPatch {
                 continue;
             }
             final int top = rect.top;
+            if (isMenuIcon(image.unit())) {
+                if (bestMatch[3] == null) {
+                    bestMatch[3] = button;
+                } else {
+                    bestMatch[3].getRect(root, rect);
+                    if (top < rect.top) {
+                        bestMatch[3] = button;
+                    }
+                }
+            }
             if (bestMatch[1] == null) {
                 bestMatch[1] = button;
                 continue;
@@ -1096,6 +1114,15 @@ public final class FeedVideoActionsPatch {
                 bestMatch[2] = button;
             }
         }
+    }
+
+    private static boolean isMenuIcon(Object imageUnit) {
+        for (String icon : ElementHostsPatch.getImageIcons(imageUnit)) {
+            if (icon.contains(MENU_ICON_TYPE)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

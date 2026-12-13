@@ -8,6 +8,9 @@
 package app.morphe.patches.youtube.misc.litho.rendernext
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
+import app.morphe.patcher.patch.classDefByOrNull
 import app.morphe.patcher.patch.patch
 import app.morphe.patcher.util.addPatchInterface
 import app.morphe.patches.shared.misc.litho.hosts.lithoHostsPatch
@@ -15,8 +18,11 @@ import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_13_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_32_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_42_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_43_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
+import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS =
     "Lapp/morphe/extension/shared/patches/ElementHostsPatch;"
@@ -113,11 +119,68 @@ val renderNextHookPatch = patch(
             }
         }
 
+        // The name of the icon of an image source, as the icon has no resource name or description.
+        // Before 21.42 the loading of the icon is not passed the image source.
+        val imageSourceType = if (is_21_42_or_greater) {
+            ImageSourceIconFingerprint.let {
+                val iconTypeIndex = it.instructionMatches[1].index
+                val iconTypeRegister = it.method.getInstruction<OneRegisterInstruction>(iconTypeIndex).registerA
+                it.method.addInstructions(
+                    iconTypeIndex + 1,
+                    """
+                        invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->setLoadingImageSource(Ljava/lang/Object;)V
+                        invoke-static/range { v$iconTypeRegister .. v$iconTypeRegister }, $EXTENSION_CLASS->setLoadingIcon(Ljava/lang/Object;)V
+                    """
+                )
+                it.method.parameterTypes[1].toString()
+            }
+        } else {
+            null
+        }
+
         ImagePaintUnitDrawFingerprint.matchAll().forEach {
             it.classDef.addPatchInterface(
                 EXTENSION_IMAGE_PAINT_UNIT_INTERFACE,
                 "patch_getDrawable",
                 it.instructionMatches.first().fieldReference
+            )
+
+            // A unit keeps its image sources, or an image that has them, such as the current and the next image.
+            // Smali that puts a source in v1.
+            val sources = if (imageSourceType == null) emptyList() else it.classDef.instanceFields.flatMap { field ->
+                val getField = "iget-object v1, p0, ${field.definingClass}->${field.name}:${field.type}"
+                if (field.type == imageSourceType) return@flatMap listOf(getField)
+
+                generateSequence(classDefByOrNull(field.type)) { classDef ->
+                    classDef.superclass?.let { superclass -> classDefByOrNull(superclass) }
+                }.flatMap { classDef -> classDef.methods }.filter { getter ->
+                    getter.returnType == imageSourceType && getter.parameterTypes.isEmpty()
+                            && AccessFlags.PUBLIC.isSet(getter.accessFlags)
+                            && !AccessFlags.STATIC.isSet(getter.accessFlags)
+                }.mapIndexed { getterIndex, getter ->
+                    """
+                        $getField
+                        if-eqz v1, :no_image_${field.name}_$getterIndex
+                        invoke-virtual { v1 }, ${getter.definingClass}->${getter.name}()${getter.returnType}
+                        move-result-object v1
+                        :no_image_${field.name}_$getterIndex
+                    """.trimIndent()
+                }.toList()
+            }
+
+            it.classDef.addPatchInterface(
+                EXTENSION_IMAGE_PAINT_UNIT_INTERFACE,
+                "patch_getImageSources",
+                buildString {
+                    append("const/16 v0, ${sources.size}\n")
+                    append("new-array v0, v0, [Ljava/lang/Object;\n")
+                    sources.forEachIndexed { index, getSource ->
+                        append(getSource + "\n")
+                        append("const/16 v2, $index\n")
+                        append("aput-object v1, v0, v2\n")
+                    }
+                    append("return-object v0")
+                }
             )
         }
 

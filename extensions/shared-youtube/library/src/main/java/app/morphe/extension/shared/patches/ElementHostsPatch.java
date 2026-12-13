@@ -101,6 +101,12 @@ public final class ElementHostsPatch {
          */
         @Nullable
         Drawable patch_getDrawable();
+
+        /**
+         * @return The image sources of the paint unit, such as the current and the next image.
+         *         An item is null if the paint unit has no such source.
+         */
+        Object[] patch_getImageSources();
     }
 
     /**
@@ -126,6 +132,17 @@ public final class ElementHostsPatch {
      * The element that each RenderNext node tree processor draws, as the list passed it to the processor.
      */
     private static final Map<Object, byte[]> processorElements = Collections.synchronizedMap(new WeakHashMap<>());
+
+    /**
+     * The icon of each RenderNext image source that shows an icon of the app, by the name of its type,
+     * such as YTICON_OUTLINE_OVERFLOW_VERTICAL_S24.
+     */
+    private static final Map<Object, String> imageSourceIcons = Collections.synchronizedMap(new WeakHashMap<>());
+
+    /**
+     * The image source whose icon is being loaded on the thread.
+     */
+    private static final ThreadLocal<Object> loadingImageSource = new ThreadLocal<>();
 
     /**
      * The node tree processor of each RenderNext root view. The processor keeps its root view.
@@ -243,6 +260,45 @@ public final class ElementHostsPatch {
             return drawnTexts;
         }
         return Collections.emptyList();
+    }
+
+    /**
+     * Injection point.
+     * Called when the icon of an image source is loaded, before {@link #setLoadingIcon(Object)}.
+     */
+    public static void setLoadingImageSource(Object source) {
+        loadingImageSource.set(source);
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param iconType The type of the icon of the image source that is loaded, whose name is the icon.
+     */
+    public static void setLoadingIcon(@Nullable Object iconType) {
+        Object source = loadingImageSource.get();
+        loadingImageSource.remove();
+        if (source != null && iconType != null) {
+            imageSourceIcons.put(source, iconType.toString());
+        }
+    }
+
+    /**
+     * @return The names of the icon types of an image paint unit, such as YTICON_OUTLINE_OVERFLOW_VERTICAL_S24.
+     *         Empty if the image is not an icon of the app, such as a thumbnail, or not loaded yet.
+     */
+    public static List<String> getImageIcons(Object unit) {
+        if (!(unit instanceof ImagePaintUnitInterface imageUnit)) {
+            return Collections.emptyList();
+        }
+        List<String> icons = new ArrayList<>();
+        for (Object source : imageUnit.patch_getImageSources()) {
+            String icon = source != null ? imageSourceIcons.get(source) : null;
+            if (icon != null) {
+                icons.add(icon);
+            }
+        }
+        return icons;
     }
 
     /**

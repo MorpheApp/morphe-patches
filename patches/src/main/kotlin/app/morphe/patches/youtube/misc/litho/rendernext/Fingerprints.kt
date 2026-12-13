@@ -8,10 +8,13 @@
 package app.morphe.patches.youtube.misc.litho.rendernext
 
 import app.morphe.patcher.Fingerprint
+import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
+import app.morphe.patcher.InstructionLocation.MatchAfterWithin
 import app.morphe.patcher.InstructionLocation.MatchFirst
 import app.morphe.patcher.checkCast
 import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
+import app.morphe.patcher.opcode
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 
@@ -169,6 +172,27 @@ internal object ImagePaintUnitDrawFingerprint : Fingerprint(
         classDef.interfaces.contains("Landroid/graphics/drawable/Drawable\$Callback;")
                 && classDef.fields.any { it.type == "Landroid/widget/ImageView\$ScaleType;" }
     }
+)
+
+/**
+ * Loads the image of an image source that the app makes itself, such as an icon.
+ * It reads the type of the icon, whose name is the icon, then gets the drawable of that type.
+ * Since 21.42 it is passed the image sources of the image paint unit.
+ */
+internal object ImageSourceIconFingerprint : Fingerprint(
+    strings = listOf("Unknown CustomImageSource extension: "),
+    filters = listOf(
+        methodCall(opcode = Opcode.INVOKE_VIRTUAL, parameters = listOf()),
+        opcode(Opcode.MOVE_RESULT_OBJECT, location = MatchAfterImmediately()),
+        // The value of the icon type.
+        fieldAccess(opcode = Opcode.IGET, type = "I", location = MatchAfterImmediately()),
+        methodCall(opcode = Opcode.INVOKE_STATIC, parameters = listOf("I"), location = MatchAfterImmediately()),
+        methodCall(
+            returnType = "Landroid/graphics/drawable/Drawable;",
+            parameters = listOf("Landroid/content/Context;", "L"),
+            location = MatchAfterWithin(10)
+        )
+    )
 )
 
 /**
