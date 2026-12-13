@@ -537,6 +537,14 @@ public final class NavigationBarPatch {
         ObjectAnimator animator = ObjectAnimator.ofFloat(container, View.TRANSLATION_Y,
                 hide ? container.getHeight() : 0);
         animator.setDuration(NAVIGATION_BAR_SCROLL_ANIMATION_MILLISECONDS);
+        // The blur of the bar draws a copy moved back by the slide (drawNavigationBarBlurSource),
+        // which a slide alone does not draw again.
+        animator.addUpdateListener(animation -> {
+            View navigationBar = blurNavigationBarRef.get();
+            if (navigationBar != null) {
+                navigationBar.invalidate();
+            }
+        });
         animator.addListener(new AnimatorListenerAdapter() {
             private boolean cancelled;
 
@@ -578,6 +586,10 @@ public final class NavigationBarPatch {
             if (container != null) {
                 container.setTranslationY(0);
                 container.setVisibility(View.VISIBLE);
+            }
+            View navigationBar = blurNavigationBarRef.get();
+            if (navigationBar != null) {
+                navigationBar.invalidate();
             }
         } catch (Exception ex) {
             Logger.printException(() -> "showNavigationBarHiddenOnScroll failure", ex);
@@ -1047,7 +1059,8 @@ public final class NavigationBarPatch {
             && Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE;
 
     /**
-     * The navigation bar, which draws the blur again when the copied views change. Android 12 and 13 only.
+     * The navigation bar, which draws the blur again while it slides on scroll,
+     * and on Android 12 and 13 when the copied views change.
      */
     private static WeakReference<View> blurNavigationBarRef = new WeakReference<>(null);
 
@@ -1088,12 +1101,19 @@ public final class NavigationBarPatch {
      * when they change ({@link BlurSourceWatcher}).
      */
     public static void drawNavigationBarBlurSource(View source, Canvas canvas) {
-        if (!BLUR_WITHOUT_SURFACES) {
-            source.draw(canvas);
-            return;
-        }
+        // The app places the copy for the laid out bar, so while the bar slides on scroll the copy is
+        // moved back by the slide. Otherwise, the player surface drawn in the copy is moved with the bar.
+        View container = bottomBarContainerRef.get();
+        final float slide = container == null ? 0 : container.getTranslationY();
+        final int saveCount = canvas.save();
+        canvas.translate(0, -slide);
 
         try {
+            if (!BLUR_WITHOUT_SURFACES) {
+                source.draw(canvas);
+                return;
+            }
+
             // The watch layout holds glass views that draw a blurred copy of the page.
             // Inside such a copy, the blur of the bar is left out.
             if (GlassBackdrop.isRecording()) return;
@@ -1105,6 +1125,8 @@ public final class NavigationBarPatch {
             GlassBackdrop.drawWithoutSurfaceViews(canvas, source);
         } catch (Exception ex) {
             Logger.printException(() -> "drawNavigationBarBlurSource failure", ex);
+        } finally {
+            canvas.restoreToCount(saveCount);
         }
     }
 
@@ -1404,7 +1426,7 @@ public final class NavigationBarPatch {
      * Called whenever the navigation bar is measured.
      */
     public static int getNavigationBarHeightMeasureSpec(View navigationBar, int heightMeasureSpec) {
-        if (BLUR_WITHOUT_SURFACES && blurNavigationBarRef.get() != navigationBar) {
+        if (blurNavigationBarRef.get() != navigationBar) {
             blurNavigationBarRef = new WeakReference<>(navigationBar);
         }
         return YouTubeGlassNavigationBar.getHeightMeasureSpec(navigationBar, heightMeasureSpec);
