@@ -7,12 +7,8 @@
 
 package app.morphe.extension.youtube.videoplayer;
 
-import android.content.res.ColorStateList;
-import android.graphics.Color;
 import android.view.View;
 import android.widget.ImageView;
-
-import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
 
@@ -20,15 +16,11 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.youtube.patches.LegacyPlayerControlsPatch;
 import app.morphe.extension.youtube.patches.PlayerVolumePatch;
 import app.morphe.extension.youtube.settings.Settings;
 
 @SuppressWarnings("unused")
 public class MuteVideoButton {
-
-    @Nullable
-    private static LegacyPlayerControlButton legacy;
 
     private static WeakReference<ImageView> overlayButtonRef = new WeakReference<>(null);
 
@@ -37,52 +29,21 @@ public class MuteVideoButton {
      */
     public static void initializeButton(View controlsView) {
         try {
-            if (LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS
-                    || !Settings.MUTE_VIDEO_BUTTON.get()) {
+            if (!Settings.MUTE_VIDEO_BUTTON.get()) {
                 return;
             }
 
             // YouTube shows its own mute button to some accounts, and then this one is not needed.
-            ImageView button = PlayerOverlayButton.addButton(
+            overlayButtonRef = new WeakReference<>(PlayerOverlayButton.addButton(
                     controlsView,
                     PlayerButton.MUTE_VIDEO,
                     getIconName(),
                     () -> PlayerOverlayButton.getShownMuteButton() == null,
                     view -> toggleMute(),
                     null
-            );
-            if (button != null) {
-                // The icons of the app can be black.
-                button.setImageTintList(ColorStateList.valueOf(Color.WHITE));
-            }
-            overlayButtonRef = new WeakReference<>(button);
+            ));
         } catch (Exception ex) {
             Logger.printException(() -> "initializeButton failure", ex);
-        }
-    }
-
-    /**
-     * Injection point.
-     */
-    public static void initializeLegacyButton(View controlsView) {
-        try {
-            if (!LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS) {
-                return;
-            }
-
-            legacy = new LegacyPlayerControlButton(
-                    controlsView,
-                    "morphe_mute_video_button",
-                    null,
-                    null,
-                    Settings.MUTE_VIDEO_BUTTON,
-                    view -> toggleMute(),
-                    null
-            );
-            // Also sets the color, as the icons of the app can be black.
-            updateButtonIcon();
-        } catch (Exception ex) {
-            Logger.printException(() -> "initializeLegacyButton failure", ex);
         }
     }
 
@@ -130,10 +91,6 @@ public class MuteVideoButton {
         ImageView overlayButton = overlayButtonRef.get();
         if (overlayButton != null) {
             overlayButton.setImageResource(icon);
-        }
-
-        if (legacy != null) {
-            legacy.setIcon(icon);
         }
     }
 

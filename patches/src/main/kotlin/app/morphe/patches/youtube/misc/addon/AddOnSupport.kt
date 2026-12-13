@@ -24,9 +24,3 @@ package app.morphe.patches.youtube.misc.addon
  */
 internal const val EXTENSION_ADD_ON_API_CLASS_DESCRIPTOR =
     "Lapp/morphe/extension/youtube/addon/AddOnApi;"
-
-/**
- * Button slots an add-on can claim at runtime with `AddOnApi.createLegacyButton()`.
- * The slots are hidden until an add-on uses them.
- */
-internal const val LEGACY_BUTTON_SLOTS_RESOURCE_DIRECTORY = "addonbuttons"

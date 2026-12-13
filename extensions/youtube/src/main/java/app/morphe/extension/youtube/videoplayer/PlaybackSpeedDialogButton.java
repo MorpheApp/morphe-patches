@@ -15,15 +15,12 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.view.View;
 import android.widget.TextView;
 
-import androidx.annotation.Nullable;
-
 import java.lang.ref.WeakReference;
 import java.text.DecimalFormat;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.StringSetting;
-import app.morphe.extension.youtube.patches.LegacyPlayerControlsPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.playback.speed.CustomPlaybackSpeedPatch;
 import app.morphe.extension.youtube.settings.Settings;
@@ -35,9 +32,6 @@ public class PlaybackSpeedDialogButton {
      * Two speeds closer than this are the same speed in the cycle list.
      */
     private static final float CYCLE_SPEED_TOLERANCE = 0.01f;
-
-    @Nullable
-    private static LegacyPlayerControlButton legacy;
 
     private static WeakReference<TextView> overlayTextRef = new WeakReference<>(null);
 
@@ -52,41 +46,16 @@ public class PlaybackSpeedDialogButton {
      */
     public static void initializeButton(View controlsView) {
         try {
-            if (LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS ||
-                    !Settings.PLAYBACK_SPEED_DIALOG_BUTTON.get()) {
+            if (!Settings.PLAYBACK_SPEED_DIALOG_BUTTON.get()) {
                 return;
             }
 
-            overlayTextRef = new WeakReference<>(PlayerOverlayButton.addButtonWithTextOverlay(
+            overlayTextRef = new WeakReference<>(PlayerOverlayButton.addTextButton(
                     controlsView,
                     PlayerButton.PLAYBACK_SPEED,
                     getOnClickListener(),
                     getOnLongClickListener()
             ));
-
-            // Set the appropriate icon.
-            updateButtonAppearance();
-        } catch (Exception ex) {
-            Logger.printException(() -> "initializeButton failure", ex);
-        }
-    }
-
-    public static void initializeLegacyButton(View controlsView) {
-        try {
-            if (!LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS) {
-                return;
-            }
-
-            legacy = new LegacyPlayerControlButton(
-                    controlsView,
-                    "morphe_playback_speed_dialog_button_container",
-                    "morphe_playback_speed_dialog_button",
-                    "morphe_playback_speed_dialog_button_text",
-                    null,
-                    Settings.PLAYBACK_SPEED_DIALOG_BUTTON,
-                    getOnClickListener(),
-                    getOnLongClickListener()
-            );
 
             // Set the appropriate icon.
             updateButtonAppearance();
@@ -207,10 +176,6 @@ public class PlaybackSpeedDialogButton {
             Utils.verifyOnMainThread();
 
             String speedText = speedDecimalFormatter.format(VideoInformation.getPlaybackSpeed());
-            if (legacy != null) {
-                legacy.setTextOverlay(speedText);
-            }
-
             TextView overlay = overlayTextRef.get();
             if (overlay != null) {
                 overlay.setText(speedText);

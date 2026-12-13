@@ -19,8 +19,6 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 
-import androidx.annotation.Nullable;
-
 import java.lang.ref.WeakReference;
 
 import app.morphe.extension.shared.Logger;
@@ -28,11 +26,9 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.IntegerSetting;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
-import app.morphe.extension.youtube.patches.LegacyPlayerControlsPatch;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.settings.YouTubeActivityHook;
 import app.morphe.extension.youtube.shared.PipDismissHelper;
-import app.morphe.extension.youtube.videoplayer.LegacyPlayerControlButton;
 import app.morphe.extension.youtube.videoplayer.PlayerButton;
 import app.morphe.extension.youtube.videoplayer.PlayerIcons;
 import app.morphe.extension.youtube.videoplayer.PlayerOverlayButton;
@@ -42,9 +38,6 @@ import app.morphe.extension.youtube.videoplayer.PlayerOverlayButton;
  */
 @SuppressWarnings("unused")
 public final class NiconicoCommentsToggleButton {
-
-    @Nullable
-    private static LegacyPlayerControlButton legacy;
 
     private static WeakReference<ImageView> overlayButtonRef = new WeakReference<>(null);
     private static WeakReference<SheetBottomDialog.SlideDialog> quickSettingsRef = new WeakReference<>(null);
@@ -57,7 +50,7 @@ public final class NiconicoCommentsToggleButton {
      */
     public static void initializeButton(View controlsView) {
         try {
-            if (LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS || !Settings.NICONICO_COMMENTS.get()) {
+            if (!Settings.NICONICO_COMMENTS.get()) {
                 return;
             }
 
@@ -65,8 +58,14 @@ public final class NiconicoCommentsToggleButton {
                     controlsView,
                     PlayerButton.NICONICO_COMMENTS,
                     PlayerIcons.name(getIconBaseName()),
-                    getOnClickListener(),
-                    getOnLongClickListener()
+                    view -> {
+                        NiconicoCommentsController.toggleCommentsShown();
+                        updateButtonIcon();
+                    },
+                    view -> {
+                        showQuickSettings(view.getContext());
+                        return true;
+                    }
             );
             if (button != null) {
                 button.setContentDescription(str("morphe_niconico_comments_screen_title"));
@@ -79,47 +78,6 @@ public final class NiconicoCommentsToggleButton {
         }
     }
 
-    /**
-     * Injection point.
-     */
-    public static void initializeLegacyButton(View controlsView) {
-        try {
-            if (!LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS) {
-                return;
-            }
-
-            legacy = new LegacyPlayerControlButton(
-                    controlsView,
-                    "morphe_niconico_comments_button",
-                    null,
-                    PlayerIcons.name(getIconBaseName()),
-                    Settings.NICONICO_COMMENTS,
-                    getOnClickListener(),
-                    getOnLongClickListener()
-            );
-            View legacyButton = Utils.getChildViewByResourceName(controlsView, "morphe_niconico_comments_button");
-            legacyButton.setContentDescription(str("morphe_niconico_comments_screen_title"));
-            PlayerOverlayButton.setToggleAccessibilityDelegate(
-                    legacyButton, Settings.NICONICO_COMMENTS_SHOWN::get);
-        } catch (Exception ex) {
-            Logger.printException(() -> "initializeLegacyButton failure", ex);
-        }
-    }
-
-    private static View.OnClickListener getOnClickListener() {
-        return view -> {
-            NiconicoCommentsController.toggleCommentsShown();
-            updateButtonIcon();
-        };
-    }
-
-    private static View.OnLongClickListener getOnLongClickListener() {
-        return view -> {
-            showQuickSettings(view.getContext());
-            return true;
-        };
-    }
-
     private static void updateButtonIcon() {
         Utils.verifyOnMainThread();
 
@@ -128,10 +86,6 @@ public final class NiconicoCommentsToggleButton {
         ImageView overlayButton = overlayButtonRef.get();
         if (overlayButton != null) {
             overlayButton.setImageResource(icon);
-        }
-
-        if (legacy != null) {
-            legacy.setIcon(icon);
         }
     }
 

@@ -10,23 +10,17 @@ package app.morphe.extension.youtube.videoplayer;
 import android.view.View;
 import android.widget.ImageView;
 
-import androidx.annotation.Nullable;
-
 import java.lang.ref.WeakReference;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.patches.FullscreenVideoScalePatch;
 import app.morphe.extension.youtube.patches.FullscreenVideoScalePatch.VideoVerticalAlignment;
-import app.morphe.extension.youtube.patches.LegacyPlayerControlsPatch;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
 
 @SuppressWarnings("unused")
 public class FullscreenVideoAlignmentButton {
-
-    @Nullable
-    private static LegacyPlayerControlButton legacy;
 
     private static WeakReference<ImageView> overlayButtonRef = new WeakReference<>(null);
 
@@ -35,47 +29,20 @@ public class FullscreenVideoAlignmentButton {
      */
     public static void initializeButton(View controlsView) {
         try {
-            if (LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS
-                    || !Settings.FULLSCREEN_VIDEO_ALIGNMENT_BUTTON.get()) {
+            if (!Settings.FULLSCREEN_VIDEO_ALIGNMENT_BUTTON.get()) {
                 return;
             }
 
-            ImageView added = PlayerOverlayButton.addButton(
+            overlayButtonRef = new WeakReference<>(PlayerOverlayButton.addButton(
                     controlsView,
                     PlayerButton.FULLSCREEN_VIDEO_ALIGNMENT,
                     PlayerIcons.name(Settings.FULLSCREEN_VIDEO_ALIGNMENT.get().iconBaseName),
                     FullscreenVideoAlignmentButton::isOverlayButtonEnabled,
                     view -> cycleAlignment(),
                     null
-            );
-            overlayButtonRef = new WeakReference<>(added);
+            ));
         } catch (Exception ex) {
             Logger.printException(() -> "initializeButton failure", ex);
-        }
-    }
-
-    /**
-     * Injection point.
-     */
-    public static void initializeLegacyButton(View controlsView) {
-        try {
-            if (!LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS) {
-                return;
-            }
-
-            legacy = new LegacyPlayerControlButton(
-                    controlsView,
-                    "fullscreen_video_alignment_button",
-                    null,
-                    Settings.FULLSCREEN_VIDEO_ALIGNMENT.get().iconBaseName,
-                    () -> isOverlayButtonEnabled()
-                            ? LegacyPlayerControlButton.ButtonVisibility.ENABLED
-                            : LegacyPlayerControlButton.ButtonVisibility.DISABLED,
-                    view -> cycleAlignment(),
-                    null
-            );
-        } catch (Exception ex) {
-            Logger.printException(() -> "initializeLegacyButton failure", ex);
         }
     }
 
@@ -114,10 +81,6 @@ public class FullscreenVideoAlignmentButton {
         ImageView overlayButton = overlayButtonRef.get();
         if (overlayButton != null) {
             overlayButton.setImageResource(icon);
-        }
-
-        if (legacy != null) {
-            legacy.setIcon(icon);
         }
     }
 }

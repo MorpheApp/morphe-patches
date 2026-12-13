@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/6339
+ * https://github.com/MorpheApp/morphe-patches/pull/6359
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -8,6 +9,7 @@
 package app.morphe.extension.youtube.videoplayer;
 
 import android.annotation.SuppressLint;
+import android.content.Context;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.util.TypedValue;
@@ -71,9 +73,7 @@ public final class PlayerTopButtons {
                                 @Nullable View.OnLongClickListener onLongClickListener) {
         Utils.verifyOnMainThread();
 
-        // The SponsorBlock skip button has no controls of its own to find the button in,
-        // and waits for the next player controls.
-        LegacyPlayerControlButton.findSourceButton(controlsView);
+        PlayerControlsVisibility.setControls(controlsView);
 
         ImageView view = new TouchImageView(controlsView.getContext());
         view.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
@@ -157,6 +157,16 @@ public final class PlayerTopButtons {
         return params;
     }
 
+    /**
+     * @return Background of the buttons the app has in the player.
+     */
+    static int getButtonBackgroundId(Context context) {
+        TypedValue background = new TypedValue();
+        context.getTheme().resolveAttribute(ResourceUtils.getIdentifierOrThrow(
+                ResourceType.ATTR, "ytPlayerOverlayButtonBackground"), background, true);
+        return background.resourceId;
+    }
+
     @SuppressLint("ViewConstructor")
     private static final class Row extends LinearLayout implements ViewTreeObserver.OnPreDrawListener {
         private final List<Button> buttons = new ArrayList<>();
@@ -182,11 +192,7 @@ public final class PlayerTopButtons {
             title = Objects.requireNonNull(
                     Utils.getChildViewByResourceName(controlsView, "player_video_heading"));
             collapseButton = Utils.getChildViewByResourceName(controlsView, "player_collapse_button");
-
-            TypedValue background = new TypedValue();
-            getContext().getTheme().resolveAttribute(ResourceUtils.getIdentifierOrThrow(
-                    ResourceType.ATTR, "ytPlayerOverlayButtonBackground"), background, true);
-            buttonBackgroundId = background.resourceId;
+            buttonBackgroundId = getButtonBackgroundId(getContext());
 
             setId(ROW_ID);
             // If the buttons do not fit, the first ones are cut off and not the ones next to the app buttons.

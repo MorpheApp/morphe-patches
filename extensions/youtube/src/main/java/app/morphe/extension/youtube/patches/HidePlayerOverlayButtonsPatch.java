@@ -174,21 +174,15 @@ public final class HidePlayerOverlayButtonsPatch {
     /**
      * Injection point.
      */
-    public static ImageView hideFullscreenButton(ImageView imageView) {
+    public static void hideFullscreenButton(ImageView imageView) {
         if (!HIDE_FULLSCREEN_BUTTON_ENABLED) {
-            return imageView;
+            return;
         }
 
-        if (LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS) {
-            imageView.setVisibility(View.GONE);
-            return null;
-        }
-
-        // Cannot remove the button because the bold overlay player buttons
+        // Cannot remove the button because the overlay player buttons
         // rely on the draw updates to control fade in/out.
         // Move the button offscreen so it's not visible anymore.
         imageView.setY(imageView.getY() - FULLSCREEN_HIDDEN_Y_OFFSET);
-        return imageView;
     }
 
     /**

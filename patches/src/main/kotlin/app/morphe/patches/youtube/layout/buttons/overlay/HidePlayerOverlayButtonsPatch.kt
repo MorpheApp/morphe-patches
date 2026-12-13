@@ -221,16 +221,9 @@ val hidePlayerOverlayButtonsPatch = patch(
                 val insertIndex = castIndex + 1
                 val insertRegister = getInstruction<OneRegisterInstruction>(castIndex).registerA
 
-                addInstructions(
+                addInstruction(
                     insertIndex,
-                    """
-                        invoke-static { v$insertRegister }, $EXTENSION_CLASS->hideFullscreenButton(Landroid/widget/ImageView;)Landroid/widget/ImageView;
-                        move-result-object v$insertRegister
-                        if-nez v$insertRegister, :show
-                        return-void
-                        :show
-                        nop
-                    """
+                    "invoke-static { v$insertRegister }, $EXTENSION_CLASS->hideFullscreenButton(Landroid/widget/ImageView;)V"
                 )
             }
         }
