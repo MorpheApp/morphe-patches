@@ -9,6 +9,8 @@ package app.morphe.extension.youtube.patches;
 
 import androidx.annotation.Nullable;
 
+import com.google.protobuf.MessageLite;
+
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 
@@ -36,11 +38,16 @@ public final class DisableRenderNextPatch {
     private static final byte[] EMPTY_ELEMENT = new byte[0];
 
     /**
-     * Injection point.
-     * <p>
      * Litho cannot style the elements styled with CSS: resolving their CSS classes throws an exception,
      * such as "Align items must have an identifier value", or crashes the app natively.
      * The stock app presents them with RenderNext, when the server enables it for the element.
+     */
+    private static boolean isStyledWithCss(byte[] element) {
+        return STYLE_SHEET.check(element).isFiltered() && CLASS_PROPERTIES.check(element).isFiltered();
+    }
+
+    /**
+     * Injection point.
      *
      * @return The element, if it's styled with CSS, so the RenderNext enablement check reads it.
      *         Otherwise an empty element, so the element is not RenderNext and is presented with Litho.
@@ -51,11 +58,35 @@ public final class DisableRenderNextPatch {
             return null;
         }
 
-        if (STYLE_SHEET.check(element).isFiltered() && CLASS_PROPERTIES.check(element).isFiltered()) {
+        if (isStyledWithCss(element)) {
             Logger.printDebug(() -> "Element styled with CSS, RenderNext enablement check is kept");
             return element;
         }
 
         return EMPTY_ELEMENT;
+    }
+
+    /**
+     * Injection point.
+     *
+     * @param renderNext The RenderNext field of the element config.
+     * @param element    The element with its config.
+     * @return The field, if the element is styled with CSS. Otherwise false, so the element is presented with Litho.
+     */
+    public static boolean isRenderNextConfigEnabled(boolean renderNext, Object element) {
+        if (!renderNext) {
+            return false;
+        }
+
+        try {
+            if (element instanceof MessageLite message && isStyledWithCss(message.toByteArray())) {
+                Logger.printDebug(() -> "Element styled with CSS, RenderNext config field is kept");
+                return true;
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "isRenderNextConfigEnabled failure", ex);
+        }
+
+        return false;
     }
 }
