@@ -549,7 +549,9 @@ public final class PageAmbientColors {
     private static void showPage(Object fragment, Page page) {
         try {
             shownPage = page;
-            Utils.runOnMainThread(() -> {
+            // At once on the main thread, as the page left can be removed in the same frame, as the search page
+            // when the search results are shown. A later frame would show neither page with its glow.
+            Utils.runOnMainThreadNowOrLater(() -> {
                 Object previous = currentFragmentRef.get();
                 currentFragmentRef = new WeakReference<>(fragment);
                 // The page left is given its browse id again before the new page, and stays dark.
@@ -626,7 +628,7 @@ public final class PageAmbientColors {
         if (!ENABLED || view == null) return;
         try {
             fragmentViews.put(fragment, new WeakReference<>(view));
-            Utils.runOnMainThread(() -> apply(fragment));
+            Utils.runOnMainThreadNowOrLater(() -> apply(fragment));
         } catch (Exception ex) {
             Logger.printException(() -> "onViewCreated failure", ex);
         }

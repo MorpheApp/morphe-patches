@@ -176,6 +176,9 @@ public final class ShortsAmbientColors {
                     if (topBarFraction != 0 || bottomBarFraction != 0) {
                         topBarFraction = bottomBarFraction = 0;
                         invalidateAll();
+                    } else if (statusBarLight != null) {
+                        // Its glow goes on from the top of the video.
+                        statusBarLight.invalidateSelf();
                     }
                 }
             }
@@ -670,6 +673,15 @@ public final class ShortsAmbientColors {
         }
     }
 
+    /** The top of the picture of the video, below its own black bars once it stopped moving. */
+    private static int pictureTop(int videoTop, int videoBottom) {
+        return videoTop + (isSettled() ? Math.round((videoBottom - videoTop) * topBarFraction) : 0);
+    }
+
+    private static int pictureBottom(int videoTop, int videoBottom) {
+        return videoBottom - (isSettled() ? Math.round((videoBottom - videoTop) * bottomBarFraction) : 0);
+    }
+
     /**
      * Draws the glow above and below the picture of the video, in a canvas whose origin is at the
      * window position given.
@@ -682,10 +694,8 @@ public final class ShortsAmbientColors {
         final float fraction = fraction();
         final int top = mix(fromTop, toTop, fraction);
         final int bottom = mix(fromBottom, toBottom, fraction);
-        final boolean settled = isSettled();
-        final int height = videoBottom - videoTop;
-        final int pictureTop = videoTop + (settled ? Math.round(height * topBarFraction) : 0);
-        final int pictureBottom = videoBottom - (settled ? Math.round(height * bottomBarFraction) : 0);
+        final int pictureTop = pictureTop(videoTop, videoBottom);
+        final int pictureBottom = pictureBottom(videoTop, videoBottom);
 
         canvas.save();
         canvas.clipRect(bounds);
@@ -722,14 +732,14 @@ public final class ShortsAmbientColors {
         }
     }
 
-    /** The status bar, black with the glow of the top of the video. */
+    /**
+     * The status bar, black with the glow of the top of the video. The glow goes on from where it
+     * is below the status bar, as on the top bar of older targets, which is above the video.
+     */
     private static final class StatusBarLight extends Drawable {
         private final WeakReference<View> decorRef;
         private final Paint paint = new Paint(Paint.DITHER_FLAG);
-        @Nullable
-        private LinearGradient cachedShader;
-        private int cachedInset = -1;
-        private int cachedColor;
+        private final BarShaderCache shaders = new BarShaderCache();
 
         StatusBarLight(View decor) {
             decorRef = new WeakReference<>(decor);
@@ -749,13 +759,7 @@ public final class ShortsAmbientColors {
             paint.setShader(null);
             paint.setColor(Color.BLACK);
             canvas.drawRect(bounds.left, 0, bounds.right, inset, paint);
-            if (cachedShader == null || inset != cachedInset || top != cachedColor) {
-                cachedInset = inset;
-                cachedColor = top;
-                cachedShader = new LinearGradient(0, inset, 0, 0,
-                        withAlpha(top, ALPHA_NEAR), withAlpha(top, ALPHA_FAR), Shader.TileMode.CLAMP);
-            }
-            paint.setShader(cachedShader);
+            paint.setShader(shaders.top(Math.max(inset, pictureTop(videoRect.top, videoRect.bottom)), top));
             canvas.drawRect(bounds.left, 0, bounds.right, inset, paint);
             if (fraction < 1f && fromTop != toTop) invalidateSelf();
         }

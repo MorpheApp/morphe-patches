@@ -316,7 +316,8 @@ public final class PlaylistCleanupPatch {
             Utils.runOnMainThread(() -> {
                 if (playlist == null) {
                     Utils.showToastLong(str("morphe_playlist_cleanup_load_failed"));
-                } else if (!playlist.isEditable && !WATCH_LATER_PLAYLIST_ID.equals(playlistId)) {
+                } else if (!playlist.isEditable && !WATCH_LATER_PLAYLIST_ID.equals(playlistId)
+                        && !PlaylistCleanupRequest.LIKED_VIDEOS_PLAYLIST_ID.equals(playlistId)) {
                     Utils.showToastLong(str("morphe_playlist_cleanup_not_editable"));
                 } else if (playlist.entries.isEmpty()) {
                     Utils.showToastShort(str("morphe_playlist_cleanup_empty"));

@@ -114,7 +114,10 @@ public final class HorizontalShelvesFilter extends Filter {
 
         moviesSection = new ByteArrayFilterGroup(
                 Settings.HIDE_MOVIES_SECTION,
-                "movie_card.e"
+                "movie_card.e",
+                // Shelves of movies shown as videos, such as 'Primetime movies for you',
+                // which open the Movies page with the header and the 'Explore more movies' button.
+                MOVIES_PAGE_BROWSE_ID
         );
     }
 

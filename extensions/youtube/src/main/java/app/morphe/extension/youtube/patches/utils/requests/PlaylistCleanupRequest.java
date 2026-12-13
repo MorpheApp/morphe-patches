@@ -26,6 +26,7 @@ import java.util.function.BooleanSupplier;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
+import app.morphe.extension.shared.requests.Route;
 
 /**
  * Loads all videos of a playlist with what the playlist cleanup decides by, and removes many of them.
@@ -41,6 +42,11 @@ public final class PlaylistCleanupRequest {
      * The header of a playlist has the panel of the playlist editor only for its owner.
      */
     private static final String PLAYLIST_EDITOR_PANEL = "PAplaylist_editor";
+
+    /**
+     * The liked videos can't be edited as a playlist, and a video leaves them when its like is removed.
+     */
+    public static final String LIKED_VIDEOS_PLAYLIST_ID = "LL";
 
     public static final class Entry {
         public final String videoId;
@@ -70,7 +76,8 @@ public final class PlaylistCleanupRequest {
     public static final class Playlist {
         public final String title;
         /**
-         * If the playlist is one the user created. Watch later is not, although it can be edited.
+         * If the playlist is one the user created. Watch later and the liked videos are not,
+         * although videos can be removed from them.
          */
         public final boolean isEditable;
         /**
@@ -203,6 +210,20 @@ public final class PlaylistCleanupRequest {
                              BooleanSupplier isCancelled, ProgressCallback callback) {
         Utils.verifyOffMainThread();
         int removed = 0;
+        if (LIKED_VIDEOS_PLAYLIST_ID.equals(playlistId)) {
+            for (int i = 0, total = entries.size(); i < total && !isCancelled.getAsBoolean(); i++) {
+                RemoveResult result = send(PlaylistRoutes.REMOVE_LIKE,
+                        PlaylistRoutes.removeLikeBody(entries.get(i).videoId), requestHeader);
+                if (result == RemoveResult.SUCCESS) {
+                    removed++;
+                }
+                callback.onProgress(removed, total);
+                if (result == RemoveResult.NETWORK_ERROR) {
+                    break;
+                }
+            }
+            return removed;
+        }
         for (int start = 0, total = entries.size(); start < total && !isCancelled.getAsBoolean(); start += REMOVE_BATCH_SIZE) {
             List<Entry> batch = entries.subList(start, Math.min(total, start + REMOVE_BATCH_SIZE));
             RemoveResult result = sendRemove(playlistId, batch, requestHeader);
@@ -242,15 +263,22 @@ public final class PlaylistCleanupRequest {
             }
         }
 
+        return send(PlaylistRoutes.EDIT_PLAYLIST,
+                PlaylistRoutes.removeVideosBody(playlistId, setVideoIds, videoIds), requestHeader);
+    }
+
+    private static RemoveResult send(Route.CompiledRoute route, byte[] body, Map<String, String> requestHeader) {
         try {
-            byte[] body = PlaylistRoutes.removeVideosBody(playlistId, setVideoIds, videoIds);
-            HttpURLConnection connection = PlaylistRoutes.getConnection(PlaylistRoutes.EDIT_PLAYLIST, requestHeader);
+            HttpURLConnection connection = PlaylistRoutes.getConnection(route, requestHeader);
             connection.setFixedLengthStreamingMode(body.length);
             connection.getOutputStream().write(body);
             final int responseCode = connection.getResponseCode();
             if (responseCode != Requester.HTTP_STATUS_CODE_SUCCESS) {
                 Logger.printInfo(() -> "Remove from playlist failed with code: " + responseCode);
                 return RemoveResult.REJECTED;
+            }
+            if (route != PlaylistRoutes.EDIT_PLAYLIST) {
+                return RemoveResult.SUCCESS;
             }
             JSONObject json = Requester.parseJSONObject(connection);
             return "STATUS_SUCCEEDED".equals(json.optString("status"))
@@ -261,7 +289,7 @@ public final class PlaylistCleanupRequest {
         } catch (IOException ex) {
             Logger.printInfo(() -> "Network error", ex);
         } catch (Exception ex) {
-            Logger.printException(() -> "sendRemove failed", ex);
+            Logger.printException(() -> "send failed", ex);
             return RemoveResult.REJECTED;
         }
         return RemoveResult.NETWORK_ERROR;

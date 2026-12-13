@@ -54,8 +54,7 @@ val hideStatusBarPatch = patch(
         PreferenceScreen.APPEARANCE.addPreferences(
             SwitchPreference("morphe_hide_status_bar", summary = true),
             SwitchPreference("morphe_hide_status_bar_tabletop", summary = true),
-            SwitchPreference("morphe_hide_status_bar_avoid_cutout", summary = true),
-            SwitchPreference("morphe_fix_status_bar_layout", summary = true)
+            SwitchPreference("morphe_hide_status_bar_avoid_cutout", summary = true)
         )
 
         // https://github.com/MorpheApp/morphe-patches/issues/2969
