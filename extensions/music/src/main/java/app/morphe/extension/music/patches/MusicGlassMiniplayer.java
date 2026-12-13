@@ -84,9 +84,9 @@ public final class MusicGlassMiniplayer {
     static final boolean ENABLED = Settings.MINIPLAYER_GLASS.get() && MINI_PLAYER != 0;
 
     /**
-     * The least room between the buttons and the end of the card.
+     * The room between the end-most button icon and the end of the card.
      */
-    private static final int BUTTONS_END_ROOM = Dim.dp8;
+    private static final int BUTTONS_END_ROOM = Dim.dp(12);
     private static final int MIN_ARTWORK_RADIUS = Dim.dp(6);
     private static final int MAX_SCRIM_WIDTH = Dim.dp(32);
     private static final int TEXT_FADE_LENGTH = Dim.dp(16);
@@ -620,7 +620,7 @@ public final class MusicGlassMiniplayer {
     }
 
     /**
-     * Aligns the end-most button with the end of the glass card so its visible gap matches the artwork.
+     * Aligns the end-most button with a fixed visible gap from the end of the glass card.
      */
     private static float getButtonsShift(View miniplayer, int horizontalInset, boolean rtl) {
         View outerButton = null;
@@ -661,7 +661,7 @@ public final class MusicGlassMiniplayer {
                 ? (contentWidth - drawableWidth) / 2f
                 : 0f);
 
-        final float targetEndRoom = artworkPadding - iconInset;
+        final float targetEndRoom = Math.max(0, BUTTONS_END_ROOM - iconInset);
         final float targetOuterEnd = rtl ? cardEnd + targetEndRoom : cardEnd - targetEndRoom;
         return targetOuterEnd - unshiftedOuterEnd;
     }
