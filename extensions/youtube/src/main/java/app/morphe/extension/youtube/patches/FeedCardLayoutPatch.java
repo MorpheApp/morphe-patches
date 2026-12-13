@@ -1535,6 +1535,8 @@ public class FeedCardLayoutPatch {
 
                         List<ThumbnailBadge> badges = overlay.hasThumbnailOverlayBadgeViewModel()
                                 ? overlay.getThumbnailOverlayBadgeViewModel().getThumbnailBadgesList()
+                                : overlay.hasThumbnailNewOverlayBadgeViewModel()
+                                ? overlay.getThumbnailNewOverlayBadgeViewModel().getThumbnailBadgesList()
                                 : overlay.getThumbnailBottomOverlayViewModel().getBadgesList();
                         for (ThumbnailBadge badge : badges) {
                             ThumbnailBadgeViewModel badgeViewModel = badge.getThumbnailBadgeViewModel();
