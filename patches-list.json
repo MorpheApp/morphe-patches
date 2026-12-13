@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "2.6.0-dev.12",
+  "version": "2.6.0-dev.13",
   "patches": [
     {
       "name": "A-B loop",
@@ -13238,7 +13238,7 @@
     },
     {
       "name": "Open other music player links",
-      "description": "Opens Spotify, Apple Music and Deezer song, album, artist and playlist links in YouTube Music. The links must be turned on in the \"Open by default\" settings of the app. Root installation is not supported.",
+      "description": "Opens Spotify, Apple Music, Deezer and TIDAL song, album, artist and playlist links in YouTube Music. The links must be turned on in the \"Open by default\" settings of the app. Root installation is not supported.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -18085,6 +18085,78 @@
     {
       "name": "Skip silence",
       "description": "Adds an option to automatically skip silent pauses in audio playback.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.google.android.youtube",
+          "name": "YouTube",
+          "description": null,
+          "apkFileType": "APK_REQUIRED",
+          "appIconColor": "#FF0033",
+          "signatures": [
+            "5aad2bee6db95d17e05a08d7d1e64c10a1511879154483916b6ae6c7fd9cb0c6",
+            "3d7a1223019aa39d9ea0e3436ab7c0896bfb4fb679f4de5fe7c23f326c8f994a"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "21.49.128",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "21.47.485",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "21.46.524",
+              "versionCodes": null,
+              "isExperimental": true,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "21.35.448",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "21.28.208",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 29,
+              "description": null
+            },
+            {
+              "version": "21.23.492",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 28,
+              "description": null
+            },
+            {
+              "version": "20.26.46",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 26,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Sleep timer button",
+      "description": "Adds an option to display a button in the video player that opens the sleep timer.",
       "default": true,
       "category": null,
       "compatiblePackages": [

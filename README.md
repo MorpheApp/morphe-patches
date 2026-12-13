@@ -35,7 +35,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v2.6.0-dev.12](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.6.0-dev.12)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;310 patches total
+> **[v2.6.0-dev.13](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.6.0-dev.13)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;311 patches total
 <details>
 <summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;71 patches</summary>
 <br>
@@ -88,7 +88,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Navigation bar](#navigation-bar) | Adds options to hide and change the bottom navigation bar (such as the Upgrade button) and the upper navigation toolbar. |  |
 | [Network proxy](#network-proxy) | Adds settings to route supported network requests through an HTTP or HTTPS proxy. Including this patch may cause connectivity problems on certain devices |  |
 | [No automatic mix](#no-automatic-mix) | Adds an option to play a single song without filling the queue with a mix. The mix becomes autoplay songs instead, so the autoplay setting decides whether it plays. |  |
-| [Open other music player links](#open-other-music-player-links) | Opens Spotify, Apple Music and Deezer song, album, artist and playlist links in YouTube Music. The links must be turned on in the "Open by default" settings of the app. Root installation is not supported. |  |
+| [Open other music player links](#open-other-music-player-links) | Opens Spotify, Apple Music, Deezer and TIDAL song, album, artist and playlist links in YouTube Music. The links must be turned on in the "Open by default" settings of the app. Root installation is not supported. |  |
 | [Open system share sheet](#open-system-share-sheet) | Adds an option to always open the system share sheet instead of the in-app share sheet. |  |
 | [Pause when muted](#pause-when-muted) | Adds an option to pause playback when the system volume is muted, and to resume it when the volume is raised. |  |
 | [Play album songs](#play-album-songs) | Adds an option to play the songs of albums instead of their music videos. |  |
@@ -122,7 +122,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 </details>
 
 <details>
-<summary>📦 YouTube&nbsp;&nbsp;•&nbsp;&nbsp;140 patches</summary>
+<summary>📦 YouTube&nbsp;&nbsp;•&nbsp;&nbsp;141 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -256,6 +256,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Shorts autoplay](#shorts-autoplay) | Adds options to automatically play the next Short, and a Shorts player menu item to turn it on or off. |  |
 | [Shorts icon style](#shorts-icon-style) | Adds an option to change the style of the Shorts action button icons. | • Custom icons |
 | [Skip silence](#skip-silence) | Adds an option to automatically skip silent pauses in audio playback. |  |
+| [Sleep timer button](#sleep-timer-button) | Adds an option to display a button in the video player that opens the sleep timer. |  |
 | [Snackbar](#snackbar) | Adds options to hide the snackbar or change its colors and shape. |  |
 | [SponsorBlock](#sponsorblock) | Adds options to enable and configure SponsorBlock, which can skip undesired video segments such as sponsored content. |  |
 | [Spoof app version](#spoof-app-version) | Adds an option to trick the app into thinking you are running an older version. |  |
