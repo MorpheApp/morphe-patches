@@ -98,7 +98,6 @@ public class MuteVideoButton {
         return PlayerVolumePatch.isMuted()
                 ? PlayerIcons.name("morphe_mute_video_button_on",
                         "yt_outline_volume_off_black_24", "yt_outline_experimental_volume_mute_vd_theme_24")
-                : PlayerIcons.name("morphe_mute_video_button_off",
-                        "yt_outline_volume_on_black_24", "yt_outline_experimental_volume_max_vd_theme_24");
+                : PlayerButton.MUTE_VIDEO.getIconName();
     }
 }

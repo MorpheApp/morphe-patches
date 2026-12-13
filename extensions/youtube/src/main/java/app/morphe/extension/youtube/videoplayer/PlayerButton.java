@@ -12,6 +12,8 @@ import androidx.annotation.Nullable;
 
 import java.util.Objects;
 
+import app.morphe.extension.shared.ResourceType;
+import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -97,13 +99,20 @@ public enum PlayerButton {
     }
 
     /**
+     * @return Drawable name of the selected icon style. Only for a button that has an icon.
+     */
+    public String getIconName() {
+        Objects.requireNonNull(iconBaseName);
+        return hasAppIcons()
+                ? PlayerIcons.name(iconBaseName, appRegularIcon, appBoldIcon)
+                : PlayerIcons.name(iconBaseName);
+    }
+
+    /**
      * @return Drawable of the selected icon style. Only for a button that has an icon.
      */
     public int getIconId() {
-        Objects.requireNonNull(iconBaseName);
-        return hasAppIcons()
-                ? PlayerIcons.id(iconBaseName, appRegularIcon, appBoldIcon)
-                : PlayerIcons.id(iconBaseName);
+        return ResourceUtils.getIdentifierOrThrow(ResourceType.DRAWABLE, getIconName());
     }
 
     /**

@@ -20,7 +20,6 @@ import app.morphe.patches.youtube.misc.playercontrols.addPlayerTopButton
 import app.morphe.patches.youtube.misc.playercontrols.playerTopButtonsPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
-import com.android.tools.smali.dexlib2.AccessFlags
 
 private const val EXTENSION_BUTTON = "Lapp/morphe/extension/youtube/videoplayer/SleepTimerButton;"
 private const val EXTENSION_PLAYER_SETTINGS_MENU_INTERFACE =
@@ -52,22 +51,18 @@ val sleepTimerButtonPatch = patch(
         addPlayerTopButton(EXTENSION_BUTTON)
 
         PlayerSettingsMenuShowFingerprint.classDef.apply {
-            // Merges the menu of the video with the menu of the player.
-            val menuType = methods.single {
-                AccessFlags.STATIC.isSet(it.accessFlags) && it.parameterTypes.size == 2 &&
-                        it.parameterTypes.all { type -> type.toString() == it.returnType }
-            }.returnType
+            val menuType = PlayerSettingsMenuMergeFingerprint.method.returnType
             val menuFields = fields.filter { it.type == menuType }
 
             addPatchInterface(
                 EXTENSION_PLAYER_SETTINGS_MENU_INTERFACE,
                 "patch_getMenus",
                 """
-                    const/4 v0, ${menuFields.size}
+                    const/16 v0, ${menuFields.size}
                     new-array v0, v0, [Lcom/google/protobuf/MessageLite;
                 """ + menuFields.withIndex().joinToString("") { (index, field) ->
                     """
-                        const/4 v1, $index
+                        const/16 v1, $index
                         iget-object v2, p0, $field
                         aput-object v2, v0, v1
                     """

@@ -20,6 +20,16 @@ internal object PlayerSettingsMenuShowFingerprint : Fingerprint(
     parameters = listOf("Landroid/view/View;", "I", "Ljava/util/Set;")
 )
 
+/**
+ * Merges the menu of the video with the menu of the player. Its type is the type of the menus.
+ */
+internal object PlayerSettingsMenuMergeFingerprint : Fingerprint(
+    classFingerprint = PlayerSettingsMenuShowFingerprint,
+    accessFlags = listOf(AccessFlags.STATIC),
+    returnType = "L",
+    parameters = listOf("L", "L")
+)
+
 internal object PlayerSettingsMenuConstructorFingerprint : Fingerprint(
     classFingerprint = PlayerSettingsMenuShowFingerprint,
     name = "<init>",
