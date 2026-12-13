@@ -22,6 +22,7 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
@@ -537,14 +538,7 @@ public final class NavigationBarPatch {
         ObjectAnimator animator = ObjectAnimator.ofFloat(container, View.TRANSLATION_Y,
                 hide ? container.getHeight() : 0);
         animator.setDuration(NAVIGATION_BAR_SCROLL_ANIMATION_MILLISECONDS);
-        // The blur of the bar draws a copy moved back by the slide (drawNavigationBarBlurSource),
-        // which a slide alone does not draw again.
-        animator.addUpdateListener(animation -> {
-            View navigationBar = blurNavigationBarRef.get();
-            if (navigationBar != null) {
-                navigationBar.invalidate();
-            }
-        });
+        animator.addUpdateListener(animation -> drawNavigationBarBlurAgain());
         animator.addListener(new AnimatorListenerAdapter() {
             private boolean cancelled;
 
@@ -587,13 +581,29 @@ public final class NavigationBarPatch {
                 container.setTranslationY(0);
                 container.setVisibility(View.VISIBLE);
             }
-            View navigationBar = blurNavigationBarRef.get();
-            if (navigationBar != null) {
-                navigationBar.invalidate();
-            }
+            drawNavigationBarBlurAgain();
         } catch (Exception ex) {
             Logger.printException(() -> "showNavigationBarHiddenOnScroll failure", ex);
         }
+    }
+
+    /**
+     * Draws again the blur of the bar, a copy moved back by the slide ({@link #drawNavigationBarBlurSource(View, Canvas)}),
+     * which a slide alone does not draw again. Depending on the account, the app keeps the copy it recorded
+     * until the size of the page changes, and drops it only when the background of the bar is hidden, so the
+     * background is hidden and shown again. Otherwise, the copy recorded while the bar slid in, moved back by the
+     * slide, stays once the bar is in place, and the blur shows the page below the bar, which is empty.
+     */
+    private static void drawNavigationBarBlurAgain() {
+        View navigationBar = blurNavigationBarRef.get();
+        if (navigationBar == null) return;
+
+        Drawable background = navigationBar.getBackground();
+        if (background != null && background.isVisible()) {
+            background.setVisible(false, false);
+            background.setVisible(true, false);
+        }
+        navigationBar.invalidate();
     }
 
     /**

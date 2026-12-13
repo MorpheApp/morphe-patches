@@ -479,7 +479,7 @@ public final class GlassCapsuleDrawable extends Drawable {
                 : background;
         if (appBackground != null) {
             appBackground.setCallback(appBackgroundCallback);
-            appBackground.setVisible(true, false);
+            appBackground.setVisible(isVisible(), false);
             appBackground.setBounds(getBounds());
         }
         invalidateSelf();
@@ -490,6 +490,20 @@ public final class GlassCapsuleDrawable extends Drawable {
         if (appBackground != null) {
             appBackground.setBounds(bounds);
         }
+    }
+
+    /**
+     * The view hides and shows its background, which here holds the background of the app, as a view does with
+     * its own background. The blurred background of the app drops the copy it recorded when hidden, so it is
+     * recorded again once shown.
+     */
+    @Override
+    public boolean setVisible(boolean visible, boolean restart) {
+        final boolean changed = super.setVisible(visible, restart);
+        if (appBackground != null) {
+            appBackground.setVisible(visible, restart);
+        }
+        return changed;
     }
 
     /**
