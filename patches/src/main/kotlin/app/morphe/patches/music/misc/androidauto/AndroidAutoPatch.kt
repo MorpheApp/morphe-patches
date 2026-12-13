@@ -804,11 +804,16 @@ private fun addFolderReload(
     )
     val rememberSubscriptionMethod = "$EXTENSION_CLASS->rememberSubscription(" +
             FOLDER_RELOAD +
-            "Ljava/lang/String;Ljava/lang/Object;)V"
+            "Ljava/lang/String;Ljava/lang/Object;)Z"
     reloadMethod.addInstructions(
         0,
         """
             invoke-static { p0, p1, p2 }, $rememberSubscriptionMethod
+            move-result v0
+            if-eqz v0, :load
+            return-void
+            :load
+            nop
         """
     )
 }

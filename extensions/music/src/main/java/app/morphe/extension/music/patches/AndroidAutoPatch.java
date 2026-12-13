@@ -426,6 +426,17 @@ public final class AndroidAutoPatch {
                 Utils.runOnMainThread(() -> request.patch_deliverBrowseItems(settingsItems(request, requestedMediaId)));
                 return true;
             }
+            // YTM doesn't recognize our Podcasts tab ID, so forwarding the request to YTM
+            // can leave Android Auto loading indefinitely. Return the cached folders even if
+            // empty and refresh the tab when YTM supplies the podcast folders through Home.
+            if (PODCASTS_MEDIA_ID.equals(requestedMediaId)) {
+                List<MediaBrowserCompat.MediaItem> folders;
+                synchronized (AndroidAutoPatch.class) {
+                    folders = new ArrayList<>(cachedPodcastFolders);
+                }
+                request.patch_deliverBrowseItems(folders);
+                return true;
+            }
             PhoneBrowseClient browseClient = phoneBrowseClient;
             if (browseClient == null) return false;
             if (requestedMediaId == null) return false;
@@ -701,14 +712,34 @@ public final class AndroidAutoPatch {
 
     // Refresh after Library changes
 
-    /** Injection point. Saves folder subscriptions for later refreshes. */
-    public static synchronized void rememberSubscription(FolderReload browserService,
+    /**
+     * Injection point. Saves folder subscriptions for later refreshes.
+     * @return true to defer a restored Home subscription until YTM returns the current tabs.
+     */
+    public static synchronized boolean rememberSubscription(FolderReload browserService,
             @Nullable String parentMediaId, Object connection) {
-        if (parentMediaId == null) return;
+        if (parentMediaId == null) return false;
         if (ANDROID_AUTO_ROOT_ID.equals(parentMediaId)) {
             // Remember it when the root starts loading. Android Auto can reopen Settings before the root loads.
             settingsSubscription = new FolderSubscription(browserService, SETTINGS_MEDIA_ID, connection);
-        } else if (parentMediaId.startsWith(LIBRARY_PREFIX)
+            return false;
+        }
+
+        // Android Auto can reopen Home and Library before YTM returns the tabs.
+        // Loading Home then can give us music in place of the podcast folders.
+        // Other clients use the same container types with different media IDs.
+        if (homeMediaId == null && settingsSubscription != null
+                && settingsSubscription.connection.get() == connection && !isCustomMediaId(parentMediaId)) {
+            switch (containerType(parentMediaId)) {
+                case HOME -> {
+                    homeSubscription = new FolderSubscription(browserService, parentMediaId, connection);
+                    return true;
+                }
+                // We build the Library folders locally, so the tab ID alone is sufficient.
+                case LIBRARY -> libraryMediaId = parentMediaId;
+            }
+        }
+        if (parentMediaId.startsWith(LIBRARY_PREFIX)
                 || parentMediaId.startsWith(PODCAST_COLLECTION_PREFIX)
                 || parentMediaId.startsWith(HOME_SHELF_PREFIX)
                 || SPEED_DIAL_MEDIA_ID.equals(parentMediaId)
@@ -719,6 +750,7 @@ public final class AndroidAutoPatch {
         } else if (parentMediaId.equals(homeMediaId)) {
             homeSubscription = new FolderSubscription(browserService, parentMediaId, connection);
         }
+        return false;
     }
 
     /** Injection point. Refresh Android Auto after a successful request changes the Library. */
@@ -860,7 +892,7 @@ public final class AndroidAutoPatch {
     }
 
     /**
-     * Injection point for Android Auto browse results, including the root tabs and the Podcasts tab.
+     * Injection point for Android Auto browse results, including the root tabs and Home.
      * For Home, the injected code passes this method's podcast folders to {@link #loadHome}.
      * {@link HomeLoad} sends its combined {@link PreparedItems} through {@link BrowseRequest#patch_deliverBrowseItems}.
      * On reentry, that marker skips podcast caching and another Home load; size checks and YTM's delivery still run.
@@ -873,13 +905,11 @@ public final class AndroidAutoPatch {
             if (ANDROID_AUTO_ROOT_ID.equals(parentMediaId)) {
                 return updateTabs(ytmItems);
             }
-            if (PODCASTS_MEDIA_ID.equals(parentMediaId)) {
-                return new ArrayList<>(cachedPodcastFolders);
-            }
             if (parentMediaId != null && parentMediaId.equals(homeMediaId)
                     && ytmItems != null && !(ytmItems instanceof PreparedItems)) {
                 cachePodcastFolders(ytmItems);
-                refreshPodcastsAfterHomeLoad();
+                // New Home results can change the podcast folder IDs.
+                postReload(podcastsSubscription);
                 // Pass the podcast folders to loadHome(), which starts the phone recommendations request.
                 return new ArrayList<>(cachedPodcastFolders);
             }
@@ -938,9 +968,15 @@ public final class AndroidAutoPatch {
             }
         }
 
-        // Android Auto can request the same tabs again, such as from a second connection at startup.
-        // Keep the folder subscriptions and the cached podcast folders.
-        if (!Objects.equals(homeId, homeMediaId) || !Objects.equals(libraryId, libraryMediaId)) {
+        // YTM can return just Offline while loading. Keep the restored subscriptions until the tabs arrive.
+        if (homeId != null && homeMediaId == null) {
+            homeMediaId = homeId;
+            libraryMediaId = libraryId;
+            if (homeSubscription != null && homeId.equals(homeSubscription.parentMediaId)) {
+                postReload(homeSubscription);
+            }
+        } else if ((homeId != null || libraryId != null)
+                && (!Objects.equals(homeId, homeMediaId) || !Objects.equals(libraryId, libraryMediaId))) {
             resetBrowseTabs(homeId, libraryId);
         }
         if (podcastsIndex >= 0 && !hasNativePodcasts) tabs.add(podcastsIndex, podcastsTab());
@@ -1015,15 +1051,12 @@ public final class AndroidAutoPatch {
     }
 
     @GuardedBy("AndroidAutoPatch.class")
-    private static void refreshPodcastsAfterHomeLoad() {
-        FolderSubscription subscription = podcastsSubscription;
+    private static void postReload(@Nullable FolderSubscription subscription) {
         if (subscription == null) return;
-        // New Home results can change the podcast folder IDs.
-        // Always queue the reload so handleBrowseResult releases its lock first.
+        // Release the lock before calling YTM. Skip the reload if Auto already requested the folder again.
         mainHandler.post(() -> {
             synchronized (AndroidAutoPatch.class) {
-                // Only reload the subscription that was active when Home supplied these podcast folders.
-                if (podcastsSubscription != subscription) return;
+                if (homeSubscription != subscription && podcastsSubscription != subscription) return;
             }
             subscription.reload(false);
         });
