@@ -13,6 +13,7 @@ package app.morphe.extension.youtube.sponsorblock;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
+import android.graphics.Color;
 
 import androidx.annotation.Nullable;
 
@@ -61,8 +62,14 @@ public class SponsorBlockSettings {
                     JSONObject categoryObject = barTypesObject.getJSONObject(category.keyValue);
                     // Older Morphe SB exports lack an opacity value.
                     if (categoryObject.has("color") && categoryObject.has("opacity")) {
-                        colors.put(category, categoryObject.getString("color"));
-                        opacities.put(category, categoryObject.getDouble("opacity"));
+                        String color = categoryObject.getString("color");
+                        Color.parseColor(color); // Throws if the color cannot be parsed.
+                        double opacity = categoryObject.getDouble("opacity");
+                        if (opacity < 0 || opacity > 1) {
+                            throw new IllegalArgumentException("invalid opacity: " + opacity);
+                        }
+                        colors.put(category, color);
+                        opacities.put(category, opacity);
                     }
                 }
             }
