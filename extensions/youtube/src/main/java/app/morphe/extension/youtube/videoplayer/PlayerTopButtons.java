@@ -29,6 +29,7 @@ import com.google.android.libraries.youtube.common.ui.TouchImageView;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.BooleanSupplier;
@@ -53,6 +54,12 @@ public final class PlayerTopButtons {
     private static final int ROW_ID = View.generateViewId();
 
     private static final int CONTROLS_ID = ResourceUtils.getIdentifier(ResourceType.ID, "controls_layout");
+    /**
+     * Containers of the app for buttons that are only shown sometimes, such as captions and cast.
+     */
+    private static final List<Integer> BUTTON_CONTAINER_IDS = List.of(
+            ResourceUtils.getIdentifier(ResourceType.ID, "player_additional_view_container"),
+            ResourceUtils.getIdentifier(ResourceType.ID, "ads_additional_view_container"));
     private static final int ICON_PADDING = ResourceUtils.getDimensionPixelSize(
             "controls_overlay_action_button_padding");
 
@@ -173,6 +180,49 @@ public final class PlayerTopButtons {
         return background.resourceId;
     }
 
+    /**
+     * Button of the app at the top.
+     *
+     * @param container Container of the app the button is in, or null if it is in no container.
+     * @param center    Distance from the edge of the player to the center of the button, before it is moved.
+     */
+    private record AppButton(View view, @Nullable ViewGroup container, float center, int width) {
+        /**
+         * @return If the button is more than an icon, such as a button with text, and needs its width.
+         */
+        boolean isWide() {
+            return width > PlayerOverlayButton.BUTTON_SIZE;
+        }
+
+        /**
+         * @param distance Distance to move the button towards the edge of the player.
+         */
+        void move(float distance, boolean isRightToLeft) {
+            final float translation = isRightToLeft ? -distance : distance;
+            if (container == null) {
+                view.setTranslationX(translation);
+                return;
+            }
+            // A container cuts off what is outside it, so it moves with its button closest to the edge,
+            // which is the first one this is called for.
+            if (isClosestToEdge(isRightToLeft)) {
+                container.setTranslationX(translation);
+            }
+            view.setTranslationX(translation - container.getTranslationX());
+        }
+
+        private boolean isClosestToEdge(boolean isRightToLeft) {
+            for (int i = 0; i < container.getChildCount(); i++) {
+                View other = container.getChildAt(i);
+                if (other.getVisibility() == View.VISIBLE && other.getWidth() != 0
+                        && (isRightToLeft ? other.getLeft() < view.getLeft() : other.getLeft() > view.getLeft())) {
+                    return false;
+                }
+            }
+            return true;
+        }
+    }
+
     @SuppressLint("ViewConstructor")
     private static final class Row extends LinearLayout implements ViewTreeObserver.OnPreDrawListener {
         private final List<Button> buttons = new ArrayList<>();
@@ -190,6 +240,7 @@ public final class PlayerTopButtons {
         private final View collapseButton;
         private final int buttonBackgroundId;
         private int buttonWidth = PlayerOverlayButton.BUTTON_SIZE;
+        private final List<AppButton> appButtons = new ArrayList<>();
 
         Row(View controlsView) {
             super(controlsView.getContext());
@@ -225,9 +276,6 @@ public final class PlayerTopButtons {
             addView(view, index, new LayoutParams(buttonWidth, PlayerOverlayButton.BUTTON_SIZE));
         }
 
-        /**
-         * A narrow button has less space around its icon, and the icon keeps its size.
-         */
         private void setIconPadding(View view) {
             // Text needs the whole width.
             if (!(view instanceof ImageView)) return;
@@ -261,30 +309,107 @@ public final class PlayerTopButtons {
                     button.view.setVisibility(isEnabled ? VISIBLE : GONE);
                     if (isEnabled) shownButtons++;
                 }
-                updateButtonWidth(shownButtons);
-                updateTitleMargin(shownButtons * buttonWidth);
+                final int appButtonsShift = updateSpacing(shownButtons);
+                updateTitleMargin(shownButtons * buttonWidth - appButtonsShift);
             }
             return true;
         }
 
         /**
-         * Makes the buttons narrower if they would cover the button at the other end.
+         * Moves all buttons of the top closer together if they would cover the button at the other end.
+         * The buttons of the app are only moved, as the app lays them out by itself.
+         *
+         * @return How far the row moved into the space of the app buttons.
          */
-        private void updateButtonWidth(int shownButtons) {
+        private int updateSpacing(int shownButtons) {
             // Without a right edge the row is not laid out yet.
-            if (shownButtons == 0 || getRight() == 0 || !(getParent() instanceof View controls)) return;
+            if (getRight() == 0 || !(getParent() instanceof ViewGroup controls)) return 0;
 
-            int available = ViewDirection.isRightToLeft(this)
-                    ? controls.getWidth() - getLeft()
-                    : getRight();
+            final boolean isRightToLeft = ViewDirection.isRightToLeft(this);
+            final int rowEnd = isRightToLeft ? getLeft() : controls.getWidth() - getRight();
+            int available = controls.getWidth();
             // A view that is gone keeps the width of its last layout.
             if (collapseButton != null && collapseButton.isAttachedToWindow()
                     && collapseButton.getVisibility() != GONE) {
                 available -= collapseButton.getWidth();
             }
 
-            final int width = Math.min(PlayerOverlayButton.BUTTON_SIZE, available / shownButtons);
-            if (width <= 0 || width == buttonWidth) return;
+            findAppButtons(controls, isRightToLeft, rowEnd);
+            if (appButtons.isEmpty() || rowEnd + shownButtons * PlayerOverlayButton.BUTTON_SIZE <= available) {
+                for (AppButton button : appButtons) {
+                    button.move(0, isRightToLeft);
+                }
+                setTranslationX(0);
+                setButtonWidth(PlayerOverlayButton.BUTTON_SIZE);
+                return 0;
+            }
+
+            // The button at the edge keeps its place, so only half of it takes part.
+            float slots = shownButtons;
+            float space = available - appButtons.get(0).center;
+            for (int i = 0; i < appButtons.size(); i++) {
+                AppButton button = appButtons.get(i);
+                final float part = i == 0 ? 0.5f : 1;
+                if (button.isWide()) {
+                    space -= part * button.width;
+                } else {
+                    slots += part;
+                }
+            }
+            final int width = Math.min(PlayerOverlayButton.BUTTON_SIZE, (int) (space / slots));
+            if (width <= 0) return 0;
+
+            float end = 0;
+            for (int i = 0; i < appButtons.size(); i++) {
+                AppButton button = appButtons.get(i);
+                final float halfWidth = (button.isWide() ? button.width : width) / 2f;
+                final float center = i == 0 ? button.center : end + halfWidth;
+                button.move(button.center - center, isRightToLeft);
+                end = center + halfWidth;
+            }
+
+            final int shift = (int) (rowEnd - end);
+            setTranslationX(isRightToLeft ? -shift : shift);
+            setButtonWidth(width);
+            return shift;
+        }
+
+        /**
+         * Finds the shown buttons of the app between the row and the edge of the player, from the edge.
+         */
+        private void findAppButtons(ViewGroup controls, boolean isRightToLeft, int rowEnd) {
+            appButtons.clear();
+            for (int i = 0; i < controls.getChildCount(); i++) {
+                View view = controls.getChildAt(i);
+                if (view == this || view.getVisibility() != VISIBLE || view.getWidth() == 0
+                        || view.getTop() >= PlayerOverlayButton.BUTTON_SIZE / 2) continue;
+
+                final int start = isRightToLeft ? view.getRight() : controls.getWidth() - view.getLeft();
+                if (start > rowEnd) continue;
+
+                if (!(view instanceof LinearLayout container) || !BUTTON_CONTAINER_IDS.contains(view.getId())) {
+                    appButtons.add(new AppButton(view, null, start - view.getWidth() / 2f, view.getWidth()));
+                    continue;
+                }
+                for (int j = 0; j < container.getChildCount(); j++) {
+                    View button = container.getChildAt(j);
+                    if (button.getVisibility() != VISIBLE || button.getWidth() == 0) continue;
+
+                    final int buttonStart = isRightToLeft
+                            ? view.getLeft() + button.getRight()
+                            : start - button.getLeft();
+                    appButtons.add(new AppButton(button, container,
+                            buttonStart - button.getWidth() / 2f, button.getWidth()));
+                }
+            }
+            appButtons.sort(Comparator.comparingDouble(AppButton::center));
+        }
+
+        /**
+         * A narrow button has less space around its icon, and the icon keeps its size.
+         */
+        private void setButtonWidth(int width) {
+            if (width == buttonWidth) return;
             buttonWidth = width;
 
             for (Button button : buttons) {
