@@ -35,14 +35,14 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 ## 🩹 Patches list
 
 <!-- PATCHES_START -->
-> **[v2.6.0-dev.11](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.6.0-dev.11)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;308 patches total
+> **[v2.6.0-dev.12](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.6.0-dev.12)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;310 patches total
 <details>
 <summary>📦 YouTube Music&nbsp;&nbsp;•&nbsp;&nbsp;71 patches</summary>
 <br>
 
 **🎯 Supported versions:**
 
-| 🧪&nbsp;9.49.53 | 🧪&nbsp;9.47.53 | 🧪&nbsp;9.44.56 | 9.35.54 | 9.15.51 |
+| 🧪&nbsp;9.50.51 | 🧪&nbsp;9.49.54 | 🧪&nbsp;9.44.56 | 9.35.54 | 9.15.51 |
 | :---: | :---: | :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
@@ -127,7 +127,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 
 **🎯 Supported versions:**
 
-| 🧪&nbsp;21.49.127-SECONDARY | 🧪&nbsp;21.47.484 | 🧪&nbsp;21.46.524 | 21.35.448 | 21.28.208 | 21.23.492 | 20.26.46 |
+| 🧪&nbsp;21.49.128 | 🧪&nbsp;21.47.485 | 🧪&nbsp;21.46.524 | 21.35.448 | 21.28.208 | 21.23.492 | 20.26.46 |
 | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 
 | 💊&nbsp;Patch | 📜&nbsp;Description | ⚙️&nbsp;Options |
@@ -276,7 +276,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 </details>
 
 <details>
-<summary>📦 Reddit&nbsp;&nbsp;•&nbsp;&nbsp;92 patches</summary>
+<summary>📦 Reddit&nbsp;&nbsp;•&nbsp;&nbsp;94 patches</summary>
 <br>
 
 **🎯 Supported versions:**
@@ -333,6 +333,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Hide community menu badge](#hide-community-menu-badge) | Adds an option to hide the red dot on the community menu button. |  |
 | [Hide exit hint](#hide-exit-hint) | Adds an option to hide the "swipe again to exit" hint when pressing back on the home feed. |  |
 | [Hide home tabs](#hide-home-tabs) | Adds options to hide the For You, Following and Popular tabs of the home feed. This patch works with Reddit 2026.40.0 and later. |  |
+| [Hide in-app toasts](#hide-in-app-toasts) | Adds an option to hide Reddit's in-app toast messages. |  |
 | [Hide interactive posts](#hide-interactive-posts) | Adds an option to hide game and other interactive app posts from the home feed and other recommended feeds. |  |
 | [Hide media viewer components](#hide-media-viewer-components) | Adds options to hide the "See the conversation" button, the title, buttons and video controls of the media viewer, and the status bar with them. Hiding the title, buttons and video controls requires Reddit 2026.38.0 or newer, and hiding the status bar requires Reddit 2026.40.0 or newer. |  |
 | [Hide navigation buttons](#hide-navigation-buttons) | Adds an editor to reorder, remove and add back buttons or add shortcut buttons in the navigation bar, and an option to show a Create post button in communities when the Create button is removed. |  |
@@ -361,6 +362,7 @@ All modifications made by Morphe, along with their dates, can be found in the Gi
 | [Remove subreddit dialog](#remove-subreddit-dialog) | Adds options to remove the NSFW community warning, mature post and notifications suggestion dialogs by dismissing them automatically. |  |
 | [Rounded post cards](#rounded-post-cards) | Adds an option to show feed posts as rounded cards with space between them, optionally stacked as a deck on home feeds. This patch works with Reddit 2026.40.0 and newer. |  |
 | [Sanitize sharing links](#sanitize-sharing-links) | Adds options to remove tracking query parameters from shared links and to share them with an embed-friendly domain. |  |
+| [Saved tab in Home](#saved-tab-in-home) | Adds an option to show a tab in the home feed tab bar that opens your saved posts. This patch works with Reddit 2026.40.0 and newer. |  |
 | [Search hidden profiles](#search-hidden-profiles) | Adds an option to make the profile search find the posts of profiles that hide their posts or comments. |  |
 | [See-through status bar](#see-through-status-bar) | Adds an option to let the home feed scroll up under the status bar, with an optional fade. This patch works with Reddit 2026.40.0 and newer. |  |
 | [Settings assistant](#settings-assistant) | Adds AI search to the settings search: describe what you want to do, and on-device Gemini Nano or a downloaded AI model finds the settings. |  |

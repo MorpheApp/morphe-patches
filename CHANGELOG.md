@@ -1,3 +1,35 @@
+## [2.6.0-dev.12](https://github.com/MorpheApp/morphe-patches/compare/v2.6.0-dev.11...v2.6.0-dev.12) (2026-12-13)
+
+### ✨ New Features
+
+* **Reddit:** Add `Hide in-app toasts` patch ([#6300](https://github.com/MorpheApp/morphe-patches/issues/6300)) ([569af2e](https://github.com/MorpheApp/morphe-patches/commit/569af2ea698145adaa507517a27bd2e5cec5408b))
+* **Reddit:** Add `Saved tab in Home` patch ([#6297](https://github.com/MorpheApp/morphe-patches/issues/6297)) ([1402380](https://github.com/MorpheApp/morphe-patches/commit/14023800ae35cd4d30892dcd000fee8de415352b))
+* Use the same design for all dialogs and bottom sheets ([aa7d624](https://github.com/MorpheApp/morphe-patches/commit/aa7d624d527fabe3583556b256d5505bf785f8cc))
+* **YouTube Music - Navigation Bar:** Add buttons order ([#6332](https://github.com/MorpheApp/morphe-patches/issues/6332)) ([677c928](https://github.com/MorpheApp/morphe-patches/commit/677c928a96f74dd187bb92055337c43d8ee3492a))
+* **YouTube Music:** Enhanced Playback Speed & Pitch ([#6278](https://github.com/MorpheApp/morphe-patches/issues/6278)) ([42cd0c7](https://github.com/MorpheApp/morphe-patches/commit/42cd0c7a21cb5871ec4130e60cdb18e5b8de003b))
+* **YouTube:** Add setting to move player buttons to the top or bottom ([#6339](https://github.com/MorpheApp/morphe-patches/issues/6339)) ([c4f2f8d](https://github.com/MorpheApp/morphe-patches/commit/c4f2f8d85c3129eb37fd921c8a71afb3461dc101))
+
+### 🐛 Bug Fixes
+
+* **Settings - Credits:** Scroll the contributor popout under the list header ([2aa9826](https://github.com/MorpheApp/morphe-patches/commit/2aa982655e417d6ea77f027b2dea414abdbc95d3))
+* **YouTube - Ambient mode:** Search results page shows a black frame before its glow while it opens ([1b420e2](https://github.com/MorpheApp/morphe-patches/commit/1b420e2dd9af0171a84f35975169e8ab51603c4f))
+* **YouTube - Ambient mode:** Settings open see-through after a channel page ([dd3406d](https://github.com/MorpheApp/morphe-patches/commit/dd3406dc51648a37cf20d9bb9669b752eb61ce5c))
+* **YouTube - Ambient mode:** Status bar of the Shorts does not blend with the top bar on older targets ([#6338](https://github.com/MorpheApp/morphe-patches/issues/6338)) ([579e3cb](https://github.com/MorpheApp/morphe-patches/commit/579e3cb5728bd2f0f8ba5f852fd0e38c40a725c5))
+* **YouTube - Discord Rich Presence:** Discord login is not used if the Discord app is installed ([eaaa3cb](https://github.com/MorpheApp/morphe-patches/commit/eaaa3cbf40f10a0483ea49272fa854ba31da9adc))
+* **YouTube - Glass thumbnail badges:** Duration badge does not follow the thumbnail while a video is swiped to be removed from 'Watch later' ([6f6fa8e](https://github.com/MorpheApp/morphe-patches/commit/6f6fa8e8221a486d9069078834bb710b98f9b8e6))
+* **YouTube - Hide layout components:** Members-only videos, movies shelves and YouTube Premium shelves are not hidden in the Home feed ([7918e67](https://github.com/MorpheApp/morphe-patches/commit/7918e67b5dd60cc2d19cdf8197c9850e8ec6aeb8))
+* **YouTube - Hide status bar:** Remove "Fix status bar covering the top bars" setting and always keep the status bar from covering the top bars ([e5c1590](https://github.com/MorpheApp/morphe-patches/commit/e5c1590371010eee4c6b7ec28578bcf0393e794b))
+* **YouTube - Keyword content filter:** Videos are not hidden by handle keywords on Home and Subscriptions ([#6309](https://github.com/MorpheApp/morphe-patches/issues/6309)) ([f968580](https://github.com/MorpheApp/morphe-patches/commit/f9685808950f95038e48ba6dab1d2473d87368ad))
+* **YouTube - Navigation bar:** Keep the inline player in place while the bar slides on scroll ([b7b5816](https://github.com/MorpheApp/morphe-patches/commit/b7b5816358d4cdd85aee3a9cd542fc134605a8c2)), closes [#6345](https://github.com/MorpheApp/morphe-patches/issues/6345)
+* **YouTube - Open channel of live avatar:** Live avatar opens the live video in landscape on tablets ([69c1f00](https://github.com/MorpheApp/morphe-patches/commit/69c1f00a4989d1c472cf379cd11e43a83303a824))
+* **YouTube - Playlist cleanup:** Clean up the liked videos ([4e902b7](https://github.com/MorpheApp/morphe-patches/commit/4e902b7987e1e389f9af43916381632c713c17b5))
+* **YouTube Music - Third-party lyrics:** minor bugs fix ([#6316](https://github.com/MorpheApp/morphe-patches/issues/6316)) ([c6da2e8](https://github.com/MorpheApp/morphe-patches/commit/c6da2e87e699351388aeb74371cf13f2c916c8c1))
+* **YouTube:** Tinted icons change the shared state of their resource ([4150043](https://github.com/MorpheApp/morphe-patches/commit/41500434e925bf6250c5560ead0181e74a8f839a))
+
+### 🚀 Updated App Support
+
+* **YouTube Music:** Add experimental support for `9.50.51` ([9582b5d](https://github.com/MorpheApp/morphe-patches/commit/9582b5d3aa61b64e43b2f32c0da341402a9abd6f))
+
 ## [2.6.0-dev.11](https://github.com/MorpheApp/morphe-patches/compare/v2.6.0-dev.10...v2.6.0-dev.11) (2026-12-12)
 
 ### ✨ New Features
