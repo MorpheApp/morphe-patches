@@ -525,12 +525,11 @@ public final class LithoRelayoutPatch {
      * Draws the updated texts of the outdated texts that RenderNext laid out, see {@link RelayoutSpan#getUpdatedText(Spanned)}.
      */
     private static void updateRenderNextTexts() {
-        for (Map.Entry<ElementHostsPatch.DrawnText, View> entry : ElementHostsPatch.getRenderNextDrawnTexts().entrySet()) {
-            Object unit = entry.getKey().unit();
-            View view = entry.getValue();
+        ElementHostsPatch.forEachRenderNextDrawnText((view, text) -> {
+            Object unit = text.unit();
             Layout layout = ElementHostsPatch.getTextLayout(unit);
             if (layout == null || !(layout.getText() instanceof Spanned spanned)) {
-                continue;
+                return;
             }
             for (RelayoutSpan span : spanned.getSpans(0, spanned.length(), RelayoutSpan.class)) {
                 if (span.isOutdated() && span.canRelayoutHost(view)) {
@@ -543,7 +542,7 @@ public final class LithoRelayoutPatch {
                     break;
                 }
             }
-        }
+        });
     }
 
     /**

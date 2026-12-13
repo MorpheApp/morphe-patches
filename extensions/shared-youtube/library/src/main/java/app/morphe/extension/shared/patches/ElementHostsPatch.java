@@ -22,10 +22,10 @@ import java.lang.ref.WeakReference;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
+import java.util.function.BiConsumer;
 
 import app.morphe.extension.shared.patches.components.ContextInterface;
 
@@ -630,32 +630,29 @@ public final class ElementHostsPatch {
     }
 
     /**
+     * Calls the action for every text drawn by the RenderNext views of the elements, with the view that draws it,
+     * including the views that are not attached, such as the recycled views of lists.
      * Must be called on the main thread.
-     *
-     * @return The texts drawn by the RenderNext views of the elements, with the views that draw them,
-     *         including the views that are not attached, such as the recycled views of lists.
      */
-    public static Map<DrawnText, View> getRenderNextDrawnTexts() {
+    public static void forEachRenderNextDrawnText(BiConsumer<View, DrawnText> action) {
         List<View> rootViews;
         synchronized (rootViewProcessors) {
             rootViews = new ArrayList<>(rootViewProcessors.keySet());
         }
-        Map<DrawnText, View> drawnTexts = new LinkedHashMap<>();
         for (View rootView : rootViews) {
-            addRenderNextDrawnTexts(rootView, drawnTexts);
+            forEachDrawnText(rootView, action);
         }
-        return drawnTexts;
     }
 
-    private static void addRenderNextDrawnTexts(View view, Map<DrawnText, View> drawnTexts) {
+    private static void forEachDrawnText(View view, BiConsumer<View, DrawnText> action) {
         if (view instanceof PaintUnitsInterface) {
             for (DrawnText text : getDrawnTexts(view)) {
-                drawnTexts.put(text, view);
+                action.accept(view, text);
             }
         }
         if (view instanceof ViewGroup group) {
             for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                addRenderNextDrawnTexts(group.getChildAt(i), drawnTexts);
+                forEachDrawnText(group.getChildAt(i), action);
             }
         }
     }
