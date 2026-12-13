@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/4222
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -249,6 +250,20 @@ public final class LiveChatTranslatePatch {
         public boolean canRelayoutHost(View host) {
             return host.isShown() && isInLiveChat(host);
         }
+
+        /**
+         * RenderNext does not load the text of a row again, so the row is built here.
+         */
+        @Nullable
+        @Override
+        public CharSequence getUpdatedText(Spanned text) {
+            try {
+                return loadRow(text, configHash());
+            } catch (Exception ex) {
+                Logger.printException(() -> "getUpdatedText failure", ex);
+                return null;
+            }
+        }
     }
 
     /**
@@ -345,7 +360,8 @@ public final class LiveChatTranslatePatch {
     /**
      * Injection point.
      * <p>
-     * Called for every Litho text when it is created and when it is reused.
+     * Called for every Litho and RenderNext text when it is created and when it is reused.
+     * The path of a RenderNext text is the identifier of its element, such as 'live_chat_text_message.eml-fe|'.
      */
     @SuppressWarnings("ConstantValue")
     public static CharSequence onLithoTextLoaded(@Nullable ContextInterface contextInterface,

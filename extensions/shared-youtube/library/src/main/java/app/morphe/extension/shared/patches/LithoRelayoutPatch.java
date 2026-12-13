@@ -343,7 +343,7 @@ public final class LithoRelayoutPatch {
     /**
      * Must be called on the main thread.
      *
-     * @return The {@link RelayoutSpan} of the class of the shown Litho texts,
+     * @return The {@link RelayoutSpan} of the class of the shown Litho and RenderNext texts,
      *         such as the texts that are on screen and not scrolled off-screen.
      */
     public static <T extends RelayoutSpan> Set<T> findShownSpans(Class<T> spanClass) {
@@ -360,6 +360,11 @@ public final class LithoRelayoutPatch {
                 }
             }
         }
+        ElementHostsPatch.forEachRenderNextDrawnText((view, text) -> {
+            if (view.isShown() && text.text() instanceof Spanned spanned) {
+                Collections.addAll(shownSpans, spanned.getSpans(0, spanned.length(), spanClass));
+            }
+        });
         return shownSpans;
     }
 
