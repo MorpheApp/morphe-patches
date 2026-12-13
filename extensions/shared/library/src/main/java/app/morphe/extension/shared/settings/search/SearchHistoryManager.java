@@ -101,21 +101,12 @@ public class SearchHistoryManager {
 
         // Initialize search history from settings.
         if (showSettingsSearchHistory) {
-            String entries = SharedSettings.SETTINGS_SEARCH_ENTRIES.get();
-            if (!entries.isBlank()) {
-                // Imports can carry far more than the saved size limit, including blank
-                // segments. Entries are newest first, so keep the first MAX_HISTORY_SIZE
-                // non-blank ones and stop there instead of splitting the whole value.
-                int start = 0;
-                while (searchHistory.size() < MAX_HISTORY_SIZE) {
-                    int entryEnd = entries.indexOf('\n', start);
-                    String entry = (entryEnd == -1)
-                            ? entries.substring(start) : entries.substring(start, entryEnd);
-                    if (!entry.isBlank()) {
-                        searchHistory.add(entry);
-                    }
-                    if (entryEnd == -1) break;
-                    start = entryEnd + 1;
+            // Imported settings can have more entries than the size limit, or blank entries.
+            // Entries are newest first, so keep the first non-blank ones.
+            for (String entry : SharedSettings.SETTINGS_SEARCH_ENTRIES.get().split("\n")) {
+                if (searchHistory.size() >= MAX_HISTORY_SIZE) break;
+                if (!entry.isBlank()) {
+                    searchHistory.add(entry);
                 }
             }
         } else {
