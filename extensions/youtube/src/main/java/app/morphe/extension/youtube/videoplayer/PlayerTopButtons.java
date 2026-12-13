@@ -14,6 +14,7 @@ import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.util.TypedValue;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewParent;
@@ -75,7 +76,12 @@ public final class PlayerTopButtons {
 
         PlayerControlsVisibility.setControls(controlsView);
 
-        ImageView view = new TouchImageView(controlsView.getContext());
+        ImageView view = new TouchImageView(controlsView.getContext()) {
+            @Override
+            public boolean dispatchTouchEvent(MotionEvent event) {
+                return PlayerOverlayButton.acceptsTouch(this, event) && super.dispatchTouchEvent(event);
+            }
+        };
         view.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
         view.setFocusable(true);
         view.setImageResource(id.getIconId());

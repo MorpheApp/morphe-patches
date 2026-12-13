@@ -20,6 +20,7 @@ import android.graphics.drawable.Animatable2;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.DrawableWrapper;
 import android.view.Gravity;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
@@ -574,8 +575,13 @@ public class PlayerOverlayButton {
                                       @Nullable BooleanSupplier isEnabled,
                                       View.OnClickListener onClickListener,
                                       @Nullable View.OnLongClickListener onLongClickListener) {
-        return addButton(sourceButton, id, new ImageView(sourceButton.getContext()),
-                drawableName, isEnabled, onClickListener, onLongClickListener);
+        ImageView button = new ImageView(sourceButton.getContext()) {
+            @Override
+            public boolean dispatchTouchEvent(MotionEvent event) {
+                return acceptsTouch(this, event) && super.dispatchTouchEvent(event);
+            }
+        };
+        return addButton(sourceButton, id, button, drawableName, isEnabled, onClickListener, onLongClickListener);
     }
 
     /**
@@ -622,12 +628,57 @@ public class PlayerOverlayButton {
                                          @Nullable PlayerButton id,
                                          View.OnClickListener onClickListener,
                                          @Nullable View.OnLongClickListener onLongClickListener) {
-        TextView button = new TextView(sourceButton.getContext());
+        TextView button = new TextView(sourceButton.getContext()) {
+            @Override
+            public boolean dispatchTouchEvent(MotionEvent event) {
+                return acceptsTouch(this, event) && super.dispatchTouchEvent(event);
+            }
+        };
         button.setGravity(Gravity.CENTER);
         button.setSingleLine(true);
         PlayerIcons.styleText(button);
         PlayerIcons.setClickListeners(button, onClickListener, onLongClickListener);
         return placeButton(sourceButton, id, button, null) ? button : null;
+    }
+
+    /**
+     * Buttons placed close together overlap, and the app gives a touch to the one on top.
+     * A button that does not accept the touch leaves it to the buttons below.
+     *
+     * @return If no other button of the row is closer to the finger.
+     */
+    static boolean acceptsTouch(View button, MotionEvent event) {
+        if (event.getActionMasked() != MotionEvent.ACTION_DOWN) return true;
+
+        View source = null;
+        for (PlayerOverlayButtonController controller : buttonControllers) {
+            if (controller.buttonRef.get() == button) {
+                source = controller.sourceRef.get();
+                break;
+            }
+        }
+        // The buttons at the top do not overlap.
+        if (source == null) return true;
+
+        final float x = button.getX() + event.getX();
+        final float distance = distanceToCenter(button, x);
+        if (isCloser(source, x, distance) || isCloser(getShownMuteButton(source), x, distance)) {
+            return false;
+        }
+        for (PlayerOverlayButtonController controller : buttonControllers) {
+            if (controller.sourceRef.get() == source && isCloser(controller.buttonRef.get(), x, distance)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static boolean isCloser(@Nullable View button, float x, float distance) {
+        return button != null && button.getVisibility() == View.VISIBLE && distanceToCenter(button, x) < distance;
+    }
+
+    private static float distanceToCenter(View button, float x) {
+        return Math.abs(button.getX() + button.getWidth() / 2f - x);
     }
 
     /**
