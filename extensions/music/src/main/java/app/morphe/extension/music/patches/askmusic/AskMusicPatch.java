@@ -44,7 +44,7 @@ public final class AskMusicPatch {
 
     private static View createToolbarButton(Activity activity) {
         ImageView button = ToolbarButton.create(activity, MENU_ITEM_ID, str("morphe_music_ask_music_screen_title"));
-        button.setImageResource(ResourceUtils.getDrawableIdentifier("yt_outline_sparkle_vd_theme_24"));
+        button.setImageResource(ResourceUtils.getDrawableIdentifier("yt_fill_sparkle_white_24"));
         button.setOnClickListener(v -> openStudio(v.getContext()));
         button.setOnLongClickListener(v -> {
             AskMusicPanelDialogs.showSavedPlaylists(v.getContext());
