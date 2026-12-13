@@ -1,6 +1,7 @@
 /*
  * Copyright 2026 Morphe.
  * https://github.com/MorpheApp/morphe-patches/pull/6213
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -890,7 +891,7 @@ public final class FeedThumbnailScrubPatch {
         if (view instanceof TextView textView) {
             CharSequence text = textView.getText();
             texts = text == null ? List.of() : List.of(new ElementHostsPatch.DrawnText(text,
-                    new Rect(0, 0, view.getWidth(), view.getHeight())));
+                    new Rect(0, 0, view.getWidth(), view.getHeight()), null));
         } else {
             texts = ElementHostsPatch.getDrawnTexts(view);
         }

@@ -226,6 +226,24 @@ val renderNextHookPatch = patch(
             }
         }
 
+        // The layout of a text unit, which can be replaced with a layout of another text, such as a translation.
+        TextPaintUnitSetLayoutFingerprint.let {
+            val layoutField = it.instructionMatches[2].fieldReference
+            it.classDef.addPatchInterface(
+                EXTENSION_TEXT_PAINT_UNIT_INTERFACE,
+                "patch_getLayout",
+                layoutField
+            )
+            it.classDef.addPatchInterface(
+                EXTENSION_TEXT_PAINT_UNIT_INTERFACE,
+                "patch_setLayout",
+                """
+                    iput-object p1, p0, $layoutField
+                    return-void
+                """
+            )
+        }
+
         // The path of element keys of a node view tells which node of the element it draws,
         // such as the second button of a row of buttons.
         if (is_21_23_or_greater) {

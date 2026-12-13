@@ -10,6 +10,7 @@ package app.morphe.extension.shared.patches;
 import android.graphics.Canvas;
 import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
+import android.text.Layout;
 import android.view.View;
 
 import androidx.annotation.Nullable;
@@ -114,6 +115,17 @@ public final class ElementHostsPatch {
          */
         @Nullable
         CharSequence patch_getText();
+
+        /**
+         * @return The layout of the text, or null if the paint unit has no text yet.
+         */
+        @Nullable
+        Layout patch_getLayout();
+
+        /**
+         * Sets the layout the paint unit draws. The view that draws the paint unit must be invalidated.
+         */
+        void patch_setLayout(Layout layout);
     }
 
     /**
@@ -139,8 +151,9 @@ public final class ElementHostsPatch {
      *
      * @param bounds Where the text is drawn, relative to the view. A Litho component host
      *               draws its texts in the whole host, so the bounds are the host.
+     * @param unit   The RenderNext text paint unit that draws the text, or null for a Litho component host.
      */
-    public record DrawnText(CharSequence text, Rect bounds) {
+    public record DrawnText(CharSequence text, Rect bounds, @Nullable Object unit) {
     }
 
     /**
@@ -292,7 +305,7 @@ public final class ElementHostsPatch {
             List<DrawnText> drawnTexts = new ArrayList<>(texts.size());
             for (CharSequence text : texts) {
                 if (text != null) {
-                    drawnTexts.add(new DrawnText(text, new Rect(0, 0, view.getWidth(), view.getHeight())));
+                    drawnTexts.add(new DrawnText(text, new Rect(0, 0, view.getWidth(), view.getHeight()), null));
                 }
             }
             return drawnTexts;
@@ -419,6 +432,26 @@ public final class ElementHostsPatch {
     }
 
     /**
+     * @return The layout of a RenderNext text paint unit, or null if the object is not a text paint unit
+     *         or has no text yet.
+     */
+    @Nullable
+    public static Layout getTextLayout(@Nullable Object unit) {
+        return unit instanceof TextPaintUnitInterface textUnit ? textUnit.patch_getLayout() : null;
+    }
+
+    /**
+     * Sets the layout a RenderNext text paint unit draws, such as a layout of another text with the same size.
+     * Does nothing if the object is not a text paint unit. The view that draws the paint unit must be invalidated.
+     * RenderNext sets the layout again when it lays out the text again.
+     */
+    public static void setTextLayout(@Nullable Object unit, Layout layout) {
+        if (unit instanceof TextPaintUnitInterface textUnit) {
+            textUnit.patch_setLayout(layout);
+        }
+    }
+
+    /**
      * @return The bounds of a paint unit, relative to the view that draws it.
      *         The whole view if the paint unit has no bounds in this app version.
      */
@@ -460,7 +493,7 @@ public final class ElementHostsPatch {
             if (unit instanceof TextPaintUnitInterface textUnit) {
                 CharSequence text = textUnit.patch_getText();
                 if (text != null) {
-                    drawnTexts.add(new DrawnText(text, getBounds(view, unit)));
+                    drawnTexts.add(new DrawnText(text, getBounds(view, unit), unit));
                 }
             } else if (unit instanceof PaintUnitsInterface layer) {
                 // The paint units of a layer have bounds relative to the view too.
