@@ -104,17 +104,20 @@ public class SearchHistoryManager {
         if (showSettingsSearchHistory) {
             String entries = SharedSettings.SETTINGS_SEARCH_ENTRIES.get();
             if (!entries.isBlank()) {
-                // Imports can carry far more than the saved size limit. Entries are
-                // newest first, so keep only the first MAX_HISTORY_SIZE of them.
-                // Trailing newlines are stripped first: with a limited split they would
-                // coalesce into a blank entry instead of being dropped.
-                int end = entries.length();
-                while (end > 0 && entries.charAt(end - 1) == '\n') {
-                    end--;
+                // Imports can carry far more than the saved size limit, including blank
+                // segments. Entries are newest first, so keep the first MAX_HISTORY_SIZE
+                // non-blank ones and stop there instead of splitting the whole value.
+                int start = 0;
+                while (searchHistory.size() < MAX_HISTORY_SIZE) {
+                    int entryEnd = entries.indexOf('\n', start);
+                    String entry = (entryEnd == -1)
+                            ? entries.substring(start) : entries.substring(start, entryEnd);
+                    if (!entry.isBlank()) {
+                        searchHistory.add(entry);
+                    }
+                    if (entryEnd == -1) break;
+                    start = entryEnd + 1;
                 }
-                String[] loadedEntries = entries.substring(0, end).split("\n", MAX_HISTORY_SIZE + 1);
-                searchHistory.addAll(Arrays.asList(loadedEntries).subList(0,
-                        Math.min(MAX_HISTORY_SIZE, loadedEntries.length)));
             }
         } else {
             // Clear old saved history if the feature is disabled.
