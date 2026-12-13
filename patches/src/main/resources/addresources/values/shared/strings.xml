@@ -373,4 +373,23 @@ If you want the most trouble free experience, then &lt;b>uninstall&lt;/b> this a
     <string name="morphe_settings_assistant_builtin_header">In %s\'s own settings</string>
     <string name="morphe_settings_assistant_builtin_help">Tap to open %s\'s settings, then follow the path.</string>
     <string name="morphe_settings_assistant_builtin_open_cd">%1$s, open %2$s settings</string>
+
+    <!-- Settings lock / parental control -->
+    <string name="morphe_settings_lock_unlock_title">Settings locked</string>
+    <string name="morphe_settings_lock_unlock_action">Unlock</string>
+    <string name="morphe_settings_lock_pin_hint">Enter PIN</string>
+    <string name="morphe_settings_lock_wrong_pin">Incorrect PIN</string>
+    <string name="morphe_settings_lock_delay_message">Wait %s seconds to unlock</string>
+    <string name="morphe_settings_lock_delay_ready">You can unlock now</string>
+    <string name="morphe_settings_lock_set_pin_title">Set PIN</string>
+    <string name="morphe_settings_lock_change_pin_title">Change PIN</string>
+    <string name="morphe_settings_lock_new_pin_hint">New PIN</string>
+    <string name="morphe_settings_lock_confirm_pin_hint">Confirm PIN</string>
+    <string name="morphe_settings_lock_pin_length_error">PIN must be %1$s to %2$s characters</string>
+    <string name="morphe_settings_lock_pin_mismatch">PINs do not match</string>
+    <string name="morphe_settings_lock_manage_keys_title">Locked settings</string>
+    <string name="morphe_settings_lock_picker_count">Locked items: %s</string>
+    <string name="morphe_settings_lock_search_hint">Filter settings</string>
+    <string name="morphe_settings_lock_picker_empty">No matching settings</string>
+    <string name="morphe_settings_lock_item_screen">Sub-menu</string>
 </resources>
