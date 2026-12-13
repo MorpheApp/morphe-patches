@@ -8,6 +8,7 @@
 package app.morphe.extension.music.patches;
 
 import android.annotation.SuppressLint;
+import android.app.Activity;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
@@ -28,6 +29,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -49,6 +51,7 @@ import app.morphe.extension.music.shared.PlayerPage;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.Utils;
 
 /**
  * Shows the artwork of a song edge to edge at the top of the player, fading into the player
@@ -160,6 +163,9 @@ public final class AppleMusicPlayerPatch {
         private final List<Bitmap> swipeBitmaps = new ArrayList<>();
         private final List<Float> swipeOffsets = new ArrayList<>();
         private long lastSwipeTime;
+        private long artworkShownTime;
+        private boolean statusBarHidden;
+        private int originalSystemUiVisibility;
         private long thumbnailHiddenTime;
         private boolean addPending;
         private boolean videoPending;
@@ -183,12 +189,14 @@ public final class AppleMusicPlayerPatch {
         public void onViewDetachedFromWindow(@NonNull View view) {
             thumbnail.getViewTreeObserver().removeOnPreDrawListener(this);
             deactivate();
+            setStatusBarHidden(false);
         }
 
         @Override
         public boolean onPreDraw() {
             try {
                 update();
+                updateStatusBar();
             } catch (Exception ex) {
                 Logger.printException(() -> "onPreDraw failure", ex);
             }
@@ -500,6 +508,67 @@ public final class AppleMusicPlayerPatch {
         }
 
         /**
+         * Hides the status bar as long as this player is shown.
+         */
+        private void updateStatusBar() {
+            boolean hide = false;
+            if (Settings.APPLE_MUSIC_PLAYER_HIDE_STATUS_BAR.isAvailable()
+                    && Settings.APPLE_MUSIC_PLAYER_HIDE_STATUS_BAR.get()
+                    && playerPage != null && playerPage.isAttachedToWindow()
+                    && isFullPlayerShown()) {
+                final long now = SystemClock.uptimeMillis();
+                if (active || isSwipeShown() || AnimatedArtworkPatch.isPlayerBackgroundShown()) {
+                    artworkShownTime = now;
+                    hide = true;
+                } else if (statusBarHidden && now - artworkShownTime < SWIPE_SETTLE_MS) {
+                    // Don't flash the status bar while the next song loads.
+                    hide = true;
+                    playerPage.postInvalidateDelayed(SWIPE_SETTLE_MS);
+                }
+            }
+            setStatusBarHidden(hide);
+        }
+
+        @SuppressWarnings("deprecation")
+        private void setStatusBarHidden(boolean hidden) {
+            if (!hidden && !statusBarHidden) return;
+            Activity activity = Utils.getActivity();
+            if (activity == null) return;
+            View decorView = activity.getWindow().getDecorView();
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                WindowInsetsController controller = decorView.getWindowInsetsController();
+                if (controller == null) return;
+                if (hidden) {
+                    // The app can show the status bar again, such as after a dialog.
+                    WindowInsets insets = decorView.getRootWindowInsets();
+                    if (statusBarHidden && insets != null
+                            && !insets.isVisible(WindowInsets.Type.statusBars())) {
+                        return;
+                    }
+                    controller.setSystemBarsBehavior(
+                            WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                    controller.hide(WindowInsets.Type.statusBars());
+                } else {
+                    controller.show(WindowInsets.Type.statusBars());
+                }
+            } else if (hidden) {
+                final int visibility = decorView.getSystemUiVisibility();
+                if (!statusBarHidden) originalSystemUiVisibility = visibility;
+                if ((visibility & View.SYSTEM_UI_FLAG_FULLSCREEN) == 0) {
+                    decorView.setSystemUiVisibility(visibility
+                            | View.SYSTEM_UI_FLAG_FULLSCREEN
+                            | View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+                            | View.SYSTEM_UI_FLAG_LAYOUT_STABLE
+                            | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
+                }
+            } else {
+                decorView.setSystemUiVisibility(originalSystemUiVisibility);
+            }
+            statusBarHidden = hidden;
+        }
+
+        /**
          * Plays the animated album artwork of Apple Music in place of the still artwork.
          * The still artwork shows until the first video frame.
          */
@@ -744,7 +813,7 @@ public final class AppleMusicPlayerPatch {
             WindowInsets insets = view.getRootWindowInsets();
             if (insets == null) return 0;
             return Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
-                    ? insets.getInsets(WindowInsets.Type.statusBars()).top
+                    ? insets.getInsetsIgnoringVisibility(WindowInsets.Type.statusBars()).top
                     : insets.getSystemWindowInsetTop();
         }
 
