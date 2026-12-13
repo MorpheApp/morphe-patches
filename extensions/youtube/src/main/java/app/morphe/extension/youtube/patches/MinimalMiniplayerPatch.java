@@ -704,6 +704,14 @@ public final class MinimalMiniplayerPatch {
                 setContentAlpha(1f);
             }
 
+            // A player that starts minimized, such as a session continued on startup, asks for its
+            // bounds before this layout exists, which is the only way to the window. Without the
+            // navigation bar the bar rests where YouTube rests its own miniplayer, above it with a
+            // margin. Placed again once the layout is in the window.
+            if (minimized && barShapeApplied) {
+                controlsLayout.post(MinimalMiniplayerPatch::reapplyBarBounds);
+            }
+
             Logger.printDebug(() -> "Legacy miniplayer controls attached");
         } catch (Exception ex) {
             Logger.printException(() -> "setLegacyControls failure", ex);

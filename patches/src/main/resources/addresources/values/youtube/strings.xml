@@ -564,6 +564,10 @@ To fix this, turn on \'Spoof video streams\' and change the \'Default client\' t
     <string name="morphe_seekbar_thumbnail_preview_title">Enable seekbar thumbnails</string>
     <string name="morphe_seekbar_thumbnail_preview_summary">Shows a video thumbnail while dragging the seekbar</string>
 
+    <!-- interaction.sleeptimer.sleepTimerButtonPatch -->
+    <string name="morphe_sleep_timer_button_not_available_toast">Sleep timer is not available for this video</string>
+    <string name="morphe_sleep_timer_button_title">Show Sleep timer button</string>
+
     <!-- interaction.swipecontrols.swipeControlsPatch -->
     <string name="morphe_swipe_zones_category_title">Zones</string>
     <string name="morphe_swipe_seek_category_title">Seeking</string>
@@ -776,7 +780,6 @@ To access Settings, enable the Settings button via Navigation → Toolbar → Sh
     <string name="morphe_player_buttons_layout_summary">Drag the buttons to move them to the top or bottom of the player</string>
     <string name="morphe_player_buttons_layout_empty">Turn on a button to choose its position</string>
     <string name="morphe_player_buttons_layout_overlapping">Too many buttons in one row, some of them overlap</string>
-    <string name="morphe_player_buttons_layout_old_style">Buttons of the old style cannot be moved</string>
     <string name="morphe_player_buttons_layout_move_left">Move left</string>
     <string name="morphe_player_buttons_layout_move_right">Move right</string>
     <string name="morphe_hide_autoplay_button_title">Hide Autoplay button</string>

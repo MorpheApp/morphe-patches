@@ -1037,6 +1037,14 @@ public final class WordSweepAnimator {
         }
     }
 
+    public void prewarmRenderStep() {
+        ensureRenderState();
+        if (activeHighlightMode() == Settings.WordHighlightMode.SMOOTH && maskCacheStore != null) {
+            maskCacheStore.prewarmStep(clusters.size(), LyricsGlyphMaskCache.PREWARM_BUDGET_NS,
+                    prewarmLayoutOf, prewarmGlowBlurOf);
+        }
+    }
+
     private Layout clusterLayout(int idx) {
         return clusters.get(idx).subLayout();
     }

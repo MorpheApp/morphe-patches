@@ -119,7 +119,15 @@ public final class PlayerIcons {
 
         final boolean useRegular = STYLE == Style.REGULAR
                 || (STYLE != Style.BOLD && AUTO_SUFFIX.isEmpty());
-        return useRegular ? appRegularName : appBoldName;
+        // Older targets do not have every bold icon.
+        return useRegular || !exists(appBoldName) ? appRegularName : appBoldName;
+    }
+
+    /**
+     * @return Drawable of {@link #name(String, String, String)}, or 0 if the app does not have the icon.
+     */
+    public static int id(String baseName, String appRegularName, String appBoldName) {
+        return ResourceUtils.getIdentifier(ResourceType.DRAWABLE, name(baseName, appRegularName, appBoldName));
     }
 
     /**

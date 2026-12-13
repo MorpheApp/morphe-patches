@@ -13,7 +13,6 @@ import android.view.View;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.youtube.patches.LegacyPlayerControlsPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.videobookmarks.VideoBookmarks;
 import app.morphe.extension.youtube.patches.videobookmarks.VideoBookmarksSheet;
@@ -30,10 +29,6 @@ public class VideoBookmarkButton {
      */
     public static void initializeButton(View controlsView) {
         try {
-            if (LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS) {
-                return;
-            }
-
             if (Settings.VIDEO_BOOKMARKS_BUTTON.get()) {
                 PlayerOverlayButton.addButton(controlsView, PlayerButton.VIDEO_BOOKMARK, PlayerIcons.name(ICON_BOOKMARK),
                         view -> addBookmark(),
@@ -51,41 +46,6 @@ public class VideoBookmarkButton {
             }
         } catch (Exception ex) {
             Logger.printException(() -> "initializeButton failure", ex);
-        }
-    }
-
-    /**
-     * Injection point.
-     */
-    public static void initializeLegacyButton(View controlsView) {
-        try {
-            if (!LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS) {
-                return;
-            }
-
-            new LegacyPlayerControlButton(
-                    controlsView,
-                    "morphe_video_bookmarks_button",
-                    null,
-                    ICON_BOOKMARK,
-                    Settings.VIDEO_BOOKMARKS_BUTTON,
-                    view -> addBookmark(),
-                    view -> {
-                        VideoBookmarksSheet.showCurrentVideo(view.getContext());
-                        return true;
-                    }
-            );
-            new LegacyPlayerControlButton(
-                    controlsView,
-                    "morphe_video_bookmarks_library_button",
-                    null,
-                    ICON_LIBRARY,
-                    Settings.VIDEO_BOOKMARKS_LIBRARY_BUTTON,
-                    view -> VideoBookmarksSheet.showAll(view.getContext()),
-                    null
-            );
-        } catch (Exception ex) {
-            Logger.printException(() -> "initializeLegacyButton failure", ex);
         }
     }
 

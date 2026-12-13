@@ -36,7 +36,6 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.CustomDialogListPreference;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
-import app.morphe.extension.youtube.patches.LegacyPlayerControlsPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.VideoInformation.VideoQualityInterface;
 import app.morphe.extension.youtube.patches.playback.quality.RememberVideoQualityPatch;
@@ -47,9 +46,6 @@ import app.morphe.extension.youtube.shared.PipDismissHelper;
 public class VideoQualityDialogButton {
 
     private static WeakReference<TextView> overlayTextRef = new WeakReference<>(null);
-
-    @Nullable
-    private static LegacyPlayerControlButton legacy;
 
     @Nullable
     private static CharSequence currentOverlayText;
@@ -64,12 +60,11 @@ public class VideoQualityDialogButton {
      */
     public static void initializeButton(View controlsView) {
         try {
-            if (LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS ||
-                    !Settings.VIDEO_QUALITY_DIALOG_BUTTON.get()) {
+            if (!Settings.VIDEO_QUALITY_DIALOG_BUTTON.get()) {
                 return;
             }
 
-            overlayTextRef = new WeakReference<>(PlayerOverlayButton.addButtonWithTextOverlay(
+            overlayTextRef = new WeakReference<>(PlayerOverlayButton.addTextButton(
                     controlsView,
                     PlayerButton.VIDEO_QUALITY,
                     getOnClickListener(),
@@ -82,34 +77,6 @@ public class VideoQualityDialogButton {
             Logger.printException(() -> "initializeButton failure", ex);
         }
     }
-
-    /**
-     * Injection point.
-     */
-    public static void initializeLegacyButton(View controlsView) {
-        try {
-            if (!LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS) {
-                return;
-            }
-
-            legacy = new LegacyPlayerControlButton(
-                    controlsView,
-                    "morphe_video_quality_dialog_button_container",
-                    "morphe_video_quality_dialog_button",
-                    "morphe_video_quality_dialog_button_text",
-                    null,
-                    Settings.VIDEO_QUALITY_DIALOG_BUTTON,
-                    getOnClickListener(),
-                    getOnLongClickListener()
-            );
-
-            // Set initial text.
-            updateButtonText(VideoInformation.getCurrentQuality());
-        } catch (Exception ex) {
-            Logger.printException(() -> "initializeButton failure", ex);
-        }
-    }
-
 
     private static View.OnClickListener getOnClickListener() {
         return view -> {
@@ -161,7 +128,7 @@ public class VideoQualityDialogButton {
             Utils.verifyOnMainThread();
 
             final TextView overlay = overlayTextRef.get();
-            if (overlay == null && legacy == null) return;
+            if (overlay == null) return;
 
             final int resolution = quality == null
                     ? VideoInformation.AUTOMATIC_VIDEO_QUALITY_VALUE // Video is still loading.
@@ -182,8 +149,7 @@ public class VideoQualityDialogButton {
                     Logger.printDebug(() -> "Ignoring stale button text update of: " + text);
                     return;
                 }
-                if (overlay != null) overlay.setText(text);
-                if (legacy != null) legacy.setTextOverlay(text);
+                overlay.setText(text);
             }, 100);
         } catch (Exception ex) {
             Logger.printException(() -> "updateButtonText failure", ex);

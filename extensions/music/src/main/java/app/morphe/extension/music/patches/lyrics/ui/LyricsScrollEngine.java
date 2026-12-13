@@ -121,6 +121,24 @@ final class LyricsScrollEngine {
             layers.add(new FlipLayer(offset, nowMs, wait, remaining, skip, spring));
         }
 
+        private static final int MAX_ACTIVE_LAYERS = 8;
+
+        /** Adds a spring for a new move on top of those still running, so each keeps its own motion. */
+        void addAdditive(float nowMs, float delta, float delayMs, LyricsSpring spring) {
+            if (Math.abs(delta) < MIN_FLIP_DISTANCE_PX) return;
+            for (int i = layers.size() - 1; i >= 0; i--) {
+                if (layers.get(i).isDone(nowMs)) {
+                    layers.remove(i);
+                }
+            }
+            if (layers.size() >= MAX_ACTIVE_LAYERS) {
+                // Only collapse into a single spring under extreme rapid scrub/seek bursts.
+                replaceWithSingleSpring(nowMs, delta, delayMs, spring);
+                return;
+            }
+            add(nowMs, delta, delayMs, spring);
+        }
+
         /**
          * Replaces any in-flight spring layers with a single C0-continuous spring layer
          * starting from the element's exact current visual offset (delta + inFlight).
@@ -295,7 +313,8 @@ final class LyricsScrollEngine {
         return Math.max(0f, st.steps(index) * st.delayIncrementMs - (now - txStartMs));
     }
 
-    void onInnerPlaced(LyricsItemFlip flip, int rowIndex, float topInParent, boolean enabled) {
+    void onInnerPlaced(LyricsItemFlip flip, int rowIndex, float topInParent,
+                       boolean enabled, boolean useScrollStagger) {
         float now = nowMs();
         if (!enabled || now < suppressedUntilMs) {
             flip.reset(topInParent);
@@ -312,7 +331,8 @@ final class LyricsScrollEngine {
         if (Math.abs(delta) < MIN_FLIP_DISTANCE_PX) return;
         LyricsScrollStagger running = (currentStagger != null && now < txEndMs) ? currentStagger : null;
         long dur = (running != null) ? running.durationMs : lastDurationMs;
-        flip.replaceWithSingleSpring(now, delta, remainingStaggerMs(rowIndex, now), currentSpringFor(dur));
+        float delayMs = useScrollStagger ? remainingStaggerMs(rowIndex, now) : 0f;
+        flip.addAdditive(now, delta, delayMs, currentSpringFor(dur));
     }
 
     private void arm(LyricsScrollStagger stagger) {
@@ -518,10 +538,12 @@ final class LyricsScrollEngine {
         pendingGapCloseRowIdx = -1;
 
         boolean userScrolling = callback.isUserScrolling();
+        boolean armedGapCloseStagger = false;
         if (!userScrolling && !rebuildReflow && gapCloseIdx >= 0 && (currentStagger == null || nowMs() >= txEndMs)) {
             // A closing gap, even the intro gap at scroll position 0, cascades the lines below
             // it although the scroll position may not change.
             armStagger(validRows, true, gapCloseIdx, gapCloseIdx, lastDurationMs);
+            armedGapCloseStagger = true;
         }
 
         if (rebuildReflow) {
@@ -567,10 +589,15 @@ final class LyricsScrollEngine {
             }
         }
 
-        syncPlacedPositions(rebuildReflow || !userScrolling, validRows);
+        final boolean useScrollStagger = !layoutDriven || wasPendingScroll || armedGapCloseStagger;
+        syncPlacedPositions(rebuildReflow || !userScrolling, validRows, useScrollStagger);
     }
 
     private void syncPlacedPositions(boolean enabled, List<View> validRows) {
+        syncPlacedPositions(enabled, validRows, true);
+    }
+
+    private void syncPlacedPositions(boolean enabled, List<View> validRows, boolean useScrollStagger) {
         final int viewportH = scrollView.getHeight();
         if (viewportH <= 0 || validRows.isEmpty()) return;
         float now = nowMs();
@@ -606,7 +633,7 @@ final class LyricsScrollEngine {
                 } else {
                     float shift = consumeLayoutShift(flip, i);
                     if (Math.abs(shift) >= MIN_FLIP_DISTANCE_PX) {
-                        flip.replaceWithSingleSpring(now, -shift, 0f, currentSpringFor(lastDurationMs));
+                        flip.addAdditive(now, -shift, 0f, currentSpringFor(lastDurationMs));
                     }
                 }
             } else if (now < suppressedUntilMs) {
@@ -622,7 +649,8 @@ final class LyricsScrollEngine {
                     if (Math.abs(delta) >= MIN_FLIP_DISTANCE_PX) {
                         LyricsScrollStagger running = (currentStagger != null && now < txEndMs) ? currentStagger : null;
                         long dur = (running != null) ? running.durationMs : lastDurationMs;
-                        flip.replaceWithSingleSpring(now, delta, remainingStaggerMs(i, now), currentSpringFor(dur));
+                        float delayMs = useScrollStagger ? remainingStaggerMs(i, now) : 0f;
+                        flip.addAdditive(now, delta, delayMs, currentSpringFor(dur));
                     }
                 }
             }
@@ -634,7 +662,7 @@ final class LyricsScrollEngine {
             if (flip.hasActiveLayers(now)) {
                 anyActive = true;
             }
-            if (syncInnerFlips(row, i, enabled, now)) {
+            if (syncInnerFlips(row, i, enabled, now, useScrollStagger)) {
                 anyActive = true;
             }
         }
@@ -645,17 +673,17 @@ final class LyricsScrollEngine {
         }
     }
 
-    private boolean syncInnerFlips(View row, int rowIndex, boolean enabled, float now) {
+    private boolean syncInnerFlips(View row, int rowIndex, boolean enabled, float now, boolean useScrollStagger) {
         boolean active = false;
         if (row instanceof LyricsLineView llv) {
-            if (llv.syncInnerFlip(this, rowIndex, enabled, now)) {
+            if (llv.syncInnerFlip(this, rowIndex, enabled, now, useScrollStagger)) {
                 active = true;
             }
         } else if (row instanceof ViewGroup vg) {
             for (int c = 0; c < vg.getChildCount(); c++) {
                 View child = vg.getChildAt(c);
                 if (child instanceof LyricsLineView llv) {
-                    if (llv.syncInnerFlip(this, rowIndex, enabled, now)) {
+                    if (llv.syncInnerFlip(this, rowIndex, enabled, now, useScrollStagger)) {
                         active = true;
                     }
                 }

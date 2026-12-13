@@ -128,10 +128,11 @@ public class ThemePatch extends BaseThemePatch {
      * <p>
      * The background color the server sends for a page, such as the gray of the home feed with the light theme,
      * replaces the color of the theme. With the color of the app itself, the page keeps it as unpatched,
-     * and the feed video cards stand out from it.
+     * and the feed video cards stand out from it. A white light theme keeps it too, because the white feed
+     * video cards that YouTube sends with it would not stand out from a white page.
      */
     public static boolean usePageServerBackgroundColor(boolean original) {
-        return original && ThemeColorPatch.isAppDefaultColor();
+        return original && (ThemeColorPatch.isAppDefaultColor() || ThemeColorPatch.isWhiteLightColor());
     }
 
     /**

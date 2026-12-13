@@ -42,8 +42,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-import app.morphe.extension.shared.ResourceType;
-import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.settings.IntegerSetting;
@@ -155,8 +153,7 @@ public final class PlayerButtonsLayoutPreference extends Preference {
         }
 
         int getIconId() {
-            return ResourceUtils.getIdentifier(ResourceType.DRAWABLE,
-                    PlayerIcons.name(styleBaseName, regularIconName, boldIconName));
+            return PlayerIcons.id(styleBaseName, regularIconName, boldIconName);
         }
     }
 
@@ -164,11 +161,6 @@ public final class PlayerButtonsLayoutPreference extends Preference {
     private static final class PlayerView extends FrameLayout {
         // Not black, so the dark circles of the bottom buttons can be seen.
         private static final int BACKGROUND_COLOR = 0xFF3D3D3D;
-        /**
-         * The buttons of the old style cannot be moved.
-         */
-        private static final boolean OLD_STYLE = LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS;
-
         private static final int BORDER_ALPHA = 0x33;
         private static final int HINT_COLOR = 0xB3FFFFFF;
         private static final int DROP_ROW_COLOR = 0x22FFFFFF;
@@ -177,10 +169,9 @@ public final class PlayerButtonsLayoutPreference extends Preference {
         private static final float SEEKBAR_PLAYED_FRACTION = 0.3f;
 
         /**
-         * The buttons of the app are dimmed because they cannot be moved. In the old style no button can,
-         * and the picture only shows what the player looks like.
+         * The buttons of the app are dimmed because they cannot be moved.
          */
-        private static final int APP_BUTTON_ICON_ALPHA = OLD_STYLE ? 0xFF : 0x66;
+        private static final int APP_BUTTON_ICON_ALPHA = 0x66;
         private static final float DRAG_SCALE = 1.3f;
         private static final int ANIMATION_DURATION = 150;
 
@@ -188,7 +179,7 @@ public final class PlayerButtonsLayoutPreference extends Preference {
         private static final int ICON_PADDING = Dim.dp(9);
         private static final int CIRCLE_INSET = Dim.dp4;
         private static final int ROW_MARGIN = Dim.dp4;
-        private static final int PLAYER_FULLSCREEN_BUTTON_WIDTH = OLD_STYLE ? Dim.dp48 : Dim.dp(60);
+        private static final int PLAYER_FULLSCREEN_BUTTON_WIDTH = Dim.dp(60);
         private static final int SEEKBAR_BOTTOM_MARGIN = Dim.dp8;
         private static final String TIME_TEXT = "0:00 / 10:35";
         private static final int TIME_HEIGHT = Dim.dp(22);
@@ -306,17 +297,12 @@ public final class PlayerButtonsLayoutPreference extends Preference {
             }
 
             updateHint();
-            resetButton.setVisibility(!OLD_STYLE && !setting.isSetToDefault() ? VISIBLE : GONE);
+            resetButton.setVisibility(setting.isSetToDefault() ? GONE : VISIBLE);
             if (getWidth() != 0) placeButtons(true);
             invalidate();
         }
 
         private void updateHint() {
-            if (OLD_STYLE) {
-                hintView.setText(str("morphe_player_buttons_layout_old_style"));
-                return;
-            }
-
             final boolean overlapping = isOverlapping(true) || isOverlapping(false);
             hintView.setTextColor(overlapping ? Color.WHITE : HINT_COLOR);
             if (overlapping) {
@@ -365,7 +351,7 @@ public final class PlayerButtonsLayoutPreference extends Preference {
         private View createButtonView(PlayerButton button) {
             final View view;
             if (button.iconBaseName != null) {
-                view = createIconView(PlayerIcons.id(button.iconBaseName));
+                view = createIconView(button.getIconId());
             } else {
                 TextView text = new TextView(getContext());
                 PlayerIcons.styleText(text);
@@ -443,11 +429,8 @@ public final class PlayerButtonsLayoutPreference extends Preference {
             }
 
             final int extraButtons = AppButton.FULLSCREEN.isShown() ? buttonCount : buttonCount - 1;
-            // The buttons of the old style are always side by side.
             final float playerSlotWidth = fullscreenWidth()
-                    * (OLD_STYLE
-                    ? 1
-                    : PlayerOverlayButton.getButtonWidthPercentage(extraButtons, false));
+                    * PlayerOverlayButton.getButtonWidthPercentage(extraButtons, false);
             // The player also places too many buttons closer together to keep them on the screen.
             final float available = fullscreenCenterX() - ROW_MARGIN - BUTTON_SIZE / 2f;
             return Math.min(playerSlotWidth, available / Math.max(1, extraButtons));
@@ -469,7 +452,7 @@ public final class PlayerButtonsLayoutPreference extends Preference {
 
         private static int getButtonBackgroundColor() {
             // The old style has no backgrounds.
-            if (OLD_STYLE) return Color.TRANSPARENT;
+            if (LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS) return Color.TRANSPARENT;
 
             // The player keeps the circles of the bottom buttons if the other backgrounds are hidden,
             // and only does not change their opacity then.
@@ -671,8 +654,6 @@ public final class PlayerButtonsLayoutPreference extends Preference {
          */
         @Nullable
         private PlayerButton findButton(float x, float y) {
-            if (OLD_STYLE) return null;
-
             PlayerButton nearest = null;
             float nearestDistance = BUTTON_SIZE / 2f;
             for (Map.Entry<PlayerButton, View> entry : buttonViews.entrySet()) {
@@ -723,8 +704,6 @@ public final class PlayerButtonsLayoutPreference extends Preference {
             @Override
             public void onInitializeAccessibilityNodeInfo(@NonNull View host, @NonNull AccessibilityNodeInfo info) {
                 super.onInitializeAccessibilityNodeInfo(host, info);
-                if (OLD_STYLE) return;
-
                 final boolean isTop = layout.isTop(button);
                 List<PlayerButton> row = layout.getShownButtons(isTop);
                 final int index = row.indexOf(button);

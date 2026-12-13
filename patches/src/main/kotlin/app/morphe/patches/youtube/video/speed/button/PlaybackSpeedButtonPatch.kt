@@ -20,22 +20,11 @@ import app.morphe.patches.youtube.layout.buttons.overlay.playerOverlayButtonsSet
 import app.morphe.patches.youtube.layout.player.buttons.addPlayerBottomButton
 import app.morphe.patches.youtube.layout.player.buttons.playerOverlayButtonsHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
-import app.morphe.patches.youtube.misc.playercontrols.addLegacyBottomControl
-import app.morphe.patches.youtube.misc.playercontrols.initializeLegacyBottomControl
-import app.morphe.patches.youtube.misc.playercontrols.legacyPlayerControlsPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.video.information.userSelectedPlaybackSpeedHook
 import app.morphe.patches.youtube.video.information.videoInformationPatch
 import app.morphe.patches.youtube.video.information.videoSpeedChangedHook
 import app.morphe.patches.youtube.video.speed.custom.customPlaybackSpeedPatch
-
-private val playbackSpeedButtonResourcePatch = patch {
-    dependsOn(legacyPlayerControlsPatch)
-
-    execute {
-        addLegacyBottomControl("speedbutton")
-    }
-}
 
 private const val EXTENSION_BUTTON =
     "Lapp/morphe/extension/youtube/videoplayer/PlaybackSpeedDialogButton;"
@@ -48,7 +37,6 @@ val playbackSpeedButtonPatch = patch(
         settingsPatch,
         playerOverlayButtonsSettingsPatch,
         customPlaybackSpeedPatch,
-        playbackSpeedButtonResourcePatch,
         playerOverlayButtonsHookPatch,
         videoInformationPatch,
     )
@@ -66,8 +54,6 @@ val playbackSpeedButtonPatch = patch(
         )
 
         addPlayerBottomButton(EXTENSION_BUTTON)
-
-        initializeLegacyBottomControl(EXTENSION_BUTTON)
 
         videoSpeedChangedHook(EXTENSION_BUTTON, "videoSpeedChanged")
         userSelectedPlaybackSpeedHook(EXTENSION_BUTTON, "videoSpeedChanged")

@@ -281,6 +281,7 @@ public final class PlayerLiveLyricsView extends View
     private int lastLineSweepIndex = -2;
     private long lastLineClockPos = Long.MIN_VALUE;
     private float lastLineSweepX;
+    private int lastSweepSeekGen = Integer.MIN_VALUE;
 
     private int tintColor(int alpha) {
         return tintRgb(foregroundRgb, alpha);
@@ -645,6 +646,13 @@ public final class PlayerLiveLyricsView extends View
     @Override
     public void onPlaybackStateChanged(boolean playing) {
         updateFrameLoop();
+        invalidate();
+    }
+
+    @Override
+    public void onExplicitSeek(long lyricPositionMs) {
+        resetLineSweepGuard();
+        pendingInitialScroll = true;
         invalidate();
     }
 
@@ -1177,8 +1185,12 @@ public final class PlayerLiveLyricsView extends View
                         totalTextWidth, positionMs, lineIsRtl)
                 : (lineIsRtl ? 0f : totalTextWidth);
         if (hasWordSweep) {
-            final boolean playing = LyricsManager.getInstance().isPlaying();
-            final boolean sameLine = lastLineSweepIndex == lineIndex;
+            final LyricsManager manager = LyricsManager.getInstance();
+            final boolean playing = manager.isPlaying();
+            final int seekGen = manager.getExplicitSeekGeneration();
+            final boolean explicitSeek = lastSweepSeekGen != Integer.MIN_VALUE && seekGen != lastSweepSeekGen;
+            lastSweepSeekGen = seekGen;
+            final boolean sameLine = !explicitSeek && lastLineSweepIndex == lineIndex;
             final boolean realBackwardSeek = positionMs < lastLineClockPos - 600L;
             if (!sameLine || !playing || realBackwardSeek) {
                 lastLineSweepIndex = lineIndex;

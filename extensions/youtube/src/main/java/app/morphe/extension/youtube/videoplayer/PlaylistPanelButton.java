@@ -7,8 +7,6 @@
 
 package app.morphe.extension.youtube.videoplayer;
 
-import android.content.res.ColorStateList;
-import android.graphics.Color;
 import android.view.View;
 
 import java.util.HashMap;
@@ -37,14 +35,13 @@ public class PlaylistPanelButton {
      */
     public static void initializeTopButton(View controlsView) {
         try {
-            // The icon is the app's own playlist icon, which has the color of the theme.
             PlayerTopButtons.add(
                     controlsView,
                     PlayerButton.PLAYLIST_PANEL,
                     () -> Settings.PLAYLIST_PANEL_BUTTON.get() && !VideoInformation.getPlaylistId().isEmpty(),
                     view -> openPlaylistPanel(),
                     null
-            ).setImageTintList(ColorStateList.valueOf(Color.WHITE));
+            );
         } catch (Exception ex) {
             Logger.printException(() -> "initializeTopButton failure", ex);
         }

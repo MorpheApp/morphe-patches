@@ -91,11 +91,8 @@ final class AppleMusicLinks {
     }
 
     private static Item readPlaylist(String playlistUrl, String country) throws Exception {
-        Matcher data = PLAYLIST_PAGE_DATA.matcher(
-                Requester.parseStringAndDisconnect(MusicLinks.openConnection(playlistUrl)));
-        if (!data.find()) throw new IOException("No data on playlist page: " + playlistUrl);
-
-        JSONArray tracks = new JSONObject(data.group(1)).getJSONArray("track");
+        JSONArray tracks = new JSONObject(MusicLinks.readPageData(playlistUrl, PLAYLIST_PAGE_DATA))
+                .getJSONArray("track");
         List<String> songIds = new ArrayList<>();
         for (int i = 0; i < tracks.length(); i++) {
             Matcher songId = SONG_ID.matcher(tracks.getJSONObject(i).getString("url"));

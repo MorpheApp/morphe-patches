@@ -33,7 +33,7 @@ private const val EXTENSION_RESOLVER_INTERFACE =
 @Suppress("unused")
 val openMusicLinksPatch = patch(
     name = "Open other music player links",
-    description = "Opens Spotify, Apple Music and Deezer song, album, artist and playlist links in YouTube Music. " +
+    description = "Opens Spotify, Apple Music, Deezer and TIDAL song, album, artist and playlist links in YouTube Music. " +
         "The links must be turned on in the \"Open by default\" settings of the app. " +
         "Root installation is not supported.",
     // The share menu lists the app for all shared text, including text without a link.
@@ -120,6 +120,23 @@ val openMusicLinksPatch = patch(
                         listOf(
                             "android:pathPrefix" to "/$type/",
                             "android:pathPattern" to "/.*/$type/.*"
+                        )
+                    }
+                )
+
+                // TIDAL links, such as tidal.com/track/<id> or listen.tidal.com/browse/album/<id>.
+                addIntentFilter(
+                    "android.intent.action.VIEW",
+                    browsable = true,
+                    listOf(
+                        "android:scheme" to "https",
+                        "android:host" to "tidal.com",
+                        "android:host" to "www.tidal.com",
+                        "android:host" to "listen.tidal.com"
+                    ) + listOf("track", "album", "artist", "playlist").flatMap { type ->
+                        listOf(
+                            "android:pathPrefix" to "/$type/",
+                            "android:pathPrefix" to "/browse/$type/"
                         )
                     }
                 )

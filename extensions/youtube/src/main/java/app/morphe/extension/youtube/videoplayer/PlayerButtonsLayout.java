@@ -10,11 +10,8 @@ package app.morphe.extension.youtube.videoplayer;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
-import app.morphe.extension.shared.settings.Setting;
-import app.morphe.extension.youtube.patches.LegacyPlayerControlsPatch;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
@@ -22,16 +19,6 @@ import app.morphe.extension.youtube.settings.Settings;
  * Has every button, also the ones that are turned off, so they keep their place.
  */
 public final class PlayerButtonsLayout {
-
-    /**
-     * The bottom buttons of the old style are in the layout file of the app, and cannot be moved.
-     */
-    public static final class LayoutAvailability implements Setting.Availability {
-        @Override
-        public boolean isAvailable() {
-            return !LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS;
-        }
-    }
 
     private static final String ROW_SEPARATOR = "|";
     private static final String BUTTON_SEPARATOR = ",";
@@ -48,19 +35,8 @@ public final class PlayerButtonsLayout {
     private PlayerButtonsLayout() {
     }
 
-    /**
-     * @return The saved layout, or the fixed layout of the old style.
-     */
     public static PlayerButtonsLayout load() {
-        if (!LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS) {
-            return parse(Settings.PLAYER_BUTTONS_LAYOUT.get());
-        }
-
-        PlayerButtonsLayout layout = parse("");
-        // The layout file has the bottom buttons in the opposite order, but the two scale buttons are a pair.
-        Collections.reverse(layout.bottom);
-        layout.move(PlayerButton.FULLSCREEN_VIDEO_ALIGNMENT, false, PlayerButton.COPY_VIDEO_LINK);
-        return layout;
+        return parse(Settings.PLAYER_BUTTONS_LAYOUT.get());
     }
 
     /**

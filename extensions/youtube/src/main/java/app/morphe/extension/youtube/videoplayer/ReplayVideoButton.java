@@ -13,14 +13,11 @@ import android.os.SystemClock;
 import android.view.View;
 import android.widget.ImageView;
 
-import androidx.annotation.Nullable;
-
 import java.lang.ref.WeakReference;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
-import app.morphe.extension.youtube.patches.LegacyPlayerControlsPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.playback.speed.ReplayVideoController;
 import app.morphe.extension.youtube.settings.Settings;
@@ -29,12 +26,8 @@ import app.morphe.extension.youtube.shared.VideoState;
 
 @SuppressWarnings("unused")
 public final class ReplayVideoButton {
-    private static final String BUTTON_ID = "morphe_replay_video_button";
     private static final String ICON = "morphe_replay_video_button";
     private static final String ICON_ACTIVE = "morphe_replay_video_button_active";
-
-    @Nullable
-    private static LegacyPlayerControlButton legacy;
 
     private static WeakReference<ImageView> overlayButtonRef = new WeakReference<>(null);
 
@@ -88,15 +81,14 @@ public final class ReplayVideoButton {
      */
     public static void initializeButton(View controlsView) {
         try {
-            if (LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS
-                    || !Settings.REPLAY_VIDEO_BUTTON.get()) {
+            if (!Settings.REPLAY_VIDEO_BUTTON.get()) {
                 return;
             }
 
             ImageView button = PlayerOverlayButton.addButton(
                     controlsView,
                     PlayerButton.REPLAY_VIDEO,
-                    getIconName(),
+                    PlayerIcons.name(getIconBaseName()),
                     ReplayVideoButton::isAvailable,
                     view -> toggleReplay(),
                     null
@@ -107,33 +99,6 @@ public final class ReplayVideoButton {
             }
         } catch (Exception ex) {
             Logger.printException(() -> "initializeButton failure", ex);
-        }
-    }
-
-    /**
-     * Injection point.
-     */
-    public static void initializeLegacyButton(View controlsView) {
-        try {
-            if (!LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS
-                    || !Settings.REPLAY_VIDEO_BUTTON.get()) {
-                return;
-            }
-
-            legacy = new LegacyPlayerControlButton(
-                    controlsView,
-                    BUTTON_ID,
-                    null,
-                    getIconName(),
-                    () -> isAvailable()
-                            ? LegacyPlayerControlButton.ButtonVisibility.ENABLED
-                            : LegacyPlayerControlButton.ButtonVisibility.DISABLED,
-                    view -> toggleReplay(),
-                    null
-            );
-            setAccessibility(Utils.getChildViewByResourceName(controlsView, BUTTON_ID));
-        } catch (Exception ex) {
-            Logger.printException(() -> "initializeLegacyButton failure", ex);
         }
     }
 
@@ -276,17 +241,9 @@ public final class ReplayVideoButton {
             if (overlayButton != null) {
                 overlayButton.setImageResource(icon);
             }
-
-            if (legacy != null) {
-                legacy.setIcon(icon);
-            }
         } catch (Exception ex) {
             Logger.printException(() -> "updateButtonIcon failure", ex);
         }
-    }
-
-    private static String getIconName() {
-        return PlayerIcons.name(getIconBaseName());
     }
 
     private static String getIconBaseName() {

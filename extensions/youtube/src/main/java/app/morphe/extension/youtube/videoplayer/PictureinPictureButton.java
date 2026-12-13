@@ -45,8 +45,8 @@ public class PictureinPictureButton {
         if (Settings.PIP_FLYOUT_BUTTON.get() && (isTopFlyout || isShortFlyout)) {
 
             Drawable icon = ResourceUtils.getDrawable(Utils.appIsUsingBoldIcons()
-                    ? "morphe_pip_button_bold"
-                    : "morphe_pip_button");
+                    ? "yt_outline_experimental_picture_in_picture_vd_theme_24"
+                    : "yt_outline_picture_in_picture_black_24");
 
             nextButtonIndex = FlyoutUtils.addFlyoutButton(
                     flyoutPanel,

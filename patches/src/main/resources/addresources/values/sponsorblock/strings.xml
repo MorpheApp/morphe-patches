@@ -22,8 +22,8 @@ Second \"item\" text"</string>
     <string name="morphe_sb_enabled_title">Enable SponsorBlock</string>
     <string name="morphe_sb_enabled_ai_hint">Skip sponsors, intros, outros and other segments automatically</string>
     <string name="morphe_sb_enabled_summary">SponsorBlock is a crowdsourced system for skipping annoying parts of YouTube videos</string>
-    <string name="morphe_sb_voting_button_title">Show voting button</string>
-    <string name="morphe_sb_voting_button_summary">Adds a button to upvote or downvote segments</string>
+    <string name="morphe_sb_player_button_title">Show SponsorBlock button</string>
+    <string name="morphe_sb_player_button_summary">Adds a button to the video player to vote on SponsorBlock segments, or submit new ones</string>
     <string name="morphe_sb_square_layout_title">Use square layout</string>
     <string name="morphe_sb_square_layout_summary">Uses square corners for SponsorBlock buttons and controls</string>
     <string name="morphe_sb_compact_skip_button_title">Use compact Skip button</string>
@@ -45,8 +45,6 @@ Second \"item\" text"</string>
     <!-- Title of the list of chapters shown when the chapter title next to the video time is tapped. -->
     <string name="morphe_sb_chapters_sheet_title">Chapters</string>
     <string name="morphe_sb_create_segment_category_title">Creating new segments</string>
-    <string name="morphe_sb_create_new_segment_title">Show \'Create new segment\' button</string>
-    <string name="morphe_sb_create_new_segment_summary">Adds a button to the video player allowing you to submit new SponsorBlock segments</string>
     <string name="morphe_sb_create_new_segment_step_summary">Seek amount of the time adjustment buttons (in milliseconds)</string>
     <string name="morphe_sb_guidelines_title">Submission guidelines</string>
     <string name="morphe_sb_guidelines_summary">Guidelines contain rules and tips for creating new segments</string>
@@ -80,6 +78,8 @@ Second \"item\" text"</string>
 This includes your private user ID. Be sure to share this wisely"</string>
     <string name="morphe_sb_settings_import_successful">Settings imported successfully</string>
     <string name="morphe_sb_settings_import_failed">Failed to import: %s</string>
+    <string name="morphe_sb_settings_import_partial">"Some settings could not be imported:
+%s"</string>
     <string name="morphe_sb_settings_export_failed">Failed to export: %s</string>
     <string name="morphe_sb_settings_morphe_export_user_id_warning">"Your settings contain a private SponsorBlock user ID.
 
@@ -154,7 +154,6 @@ Already exists"</string>
     <string name="morphe_sb_vote_failed_timeout">Unable to vote for segment (API timed out)</string>
     <string name="morphe_sb_vote_failed_unknown_error">Unable to vote for segment (status: %1$s %2$s)</string>
     <string name="morphe_sb_vote_failed_forbidden">Unable to vote for segment: %s</string>
-    <string name="morphe_sb_vote_title">Vote on segments</string>
     <string name="morphe_sb_vote_category">Change category</string>
     <string name="morphe_sb_vote_no_segments">There are no segments to vote for</string>
     <!-- A segment start and end time, such as "02:10 to 03:40". -->
@@ -168,27 +167,17 @@ Already exists"</string>
     <string name="morphe_sb_new_segment_choose_category">Choose the segment category</string>
     <string name="morphe_sb_new_segment_disabled_category">Category is disabled in settings. Enable category to submit</string>
     <string name="morphe_sb_new_segment_title">New SponsorBlock segment</string>
-    <string name="morphe_sb_new_segment_mark_time_as_question">Set %s as the start or end of a new segment?</string>
+    <string name="morphe_sb_new_segment_create">Create new segment</string>
+    <string name="morphe_sb_new_segment_rewind">Step back</string>
+    <string name="morphe_sb_new_segment_forward">Step forward</string>
+    <string name="morphe_sb_new_segment_preview">Preview segment</string>
     <string name="morphe_sb_new_segment_mark_start">Start</string>
     <string name="morphe_sb_new_segment_mark_end">End</string>
-    <string name="morphe_sb_new_segment_now">Now</string>
     <string name="morphe_sb_new_segment_time_start">Time the segment begins at</string>
     <string name="morphe_sb_new_segment_time_end">Time the segment ends at</string>
-    <string name="morphe_sb_new_segment_confirm_title">Are the times correct?</string>
-    <string name="morphe_sb_new_segment_confirm_content">"The segment is from
-
-%1$s
-to
-%2$s
-
-(%3$s)
-
-Ready to submit?"</string>
     <string name="morphe_sb_new_segment_start_is_before_end">Start must be before the end</string>
     <string name="morphe_sb_new_segment_mark_locations_first">First mark a location on the time bar</string>
     <string name="morphe_sb_new_segment_preview_segment_first">Preview the segment, and ensure it skips smoothly</string>
-    <string name="morphe_sb_new_segment_edit_by_hand_title">Edit timing of segment manually</string>
-    <string name="morphe_sb_new_segment_edit_by_hand_content">Do you want to edit the timing for the start or end of the segment?</string>
     <string name="morphe_sb_new_segment_edit_by_hand_parse_error">Invalid time given</string>
     <string name="morphe_sb_new_segment_highlight_title">Submit highlight</string>
     <string name="morphe_sb_new_segment_highlight_content">"Is the highlight time correct?

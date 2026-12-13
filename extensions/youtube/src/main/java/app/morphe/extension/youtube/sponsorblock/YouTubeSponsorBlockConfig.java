@@ -94,8 +94,8 @@ public final class YouTubeSponsorBlockConfig implements Configuration {
                 SegmentPlaybackController.setCurrentVideoId(null);
             }
             SponsorBlockViewController.updateLayout();
-        } else if (key.equals(Settings.SB_CREATE_NEW_SEGMENT.key)) {
-            if (!Settings.SB_CREATE_NEW_SEGMENT.get()) {
+        } else if (key.equals(Settings.SB_PLAYER_BUTTON.key)) {
+            if (!Settings.SB_PLAYER_BUTTON.get()) {
                 SponsorBlockViewController.hideNewSegmentLayout();
             }
         } else if (key.equals(Settings.SB_SQUARE_LAYOUT.key)
@@ -143,6 +143,7 @@ public final class YouTubeSponsorBlockConfig implements Configuration {
     @SuppressWarnings("unused")
     public static void drawSegmentTimeBars(final Canvas canvas, final float posY) {
         SegmentPlaybackController.drawSegmentTimeBars(canvas, posY);
+        SponsorBlockUtils.drawNewSegment(canvas, posY);
     }
 
     /** Injection point. */

@@ -11,14 +11,11 @@ package app.morphe.extension.youtube.videoplayer;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
-import android.content.res.ColorStateList;
-import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.widget.ImageView;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.youtube.patches.LocalQueuePatch;
@@ -33,12 +30,11 @@ import app.morphe.extension.youtube.settings.Settings;
 @SuppressWarnings("unused")
 public class SaveToWatchLaterButton {
 
-    public static final int addToQueueResourceId =
-            ResourceUtils.getIdentifier(ResourceType.DRAWABLE, PlayerIcons.name(
-                    "morphe_add_to_queue_button",
-                    "yt_outline_list_add_black_24",
-                    "yt_outline_experimental_playlist_add_vd_theme_24"
-            ));
+    public static final int addToQueueResourceId = PlayerIcons.id(
+            "morphe_add_to_queue_button",
+            "yt_outline_list_add_black_24",
+            "yt_outline_experimental_playlist_add_vd_theme_24"
+    );
 
     private static final boolean USE_EXPERIMENTAL_ICONS = VersionCheckPatch.IS_20_31_OR_GREATER
             && !SpoofAppVersionPatch.isSpoofingToLessThan("20.31.00");
@@ -76,8 +72,6 @@ public class SaveToWatchLaterButton {
 
             if (swapSaveAndQueue) {
                 button.setImageResource(addToQueueResourceId);
-                // The icon of the app can be black.
-                button.setImageTintList(ColorStateList.valueOf(Color.WHITE));
             }
         } catch (Exception ex) {
             Logger.printException(() -> "initializeTopButton failure", ex);

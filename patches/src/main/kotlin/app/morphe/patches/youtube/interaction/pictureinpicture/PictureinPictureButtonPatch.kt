@@ -14,7 +14,7 @@ import app.morphe.patches.youtube.layout.buttons.overlay.playerOverlayButtonsSet
 import app.morphe.patches.youtube.layout.flyout.flyoutPatch
 import app.morphe.patches.youtube.layout.hide.player.flyoutmenu.addPlayerFlyoutMenuPreferences
 import app.morphe.patches.youtube.layout.hide.player.flyoutmenu.playerFlyoutPreferences
-import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
+import app.morphe.patches.youtube.layout.player.icons.copyPlayerIconStyles
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playercontrols.addPlayerTopButton
 import app.morphe.patches.youtube.misc.playercontrols.playerTopButtonsPatch
@@ -41,7 +41,8 @@ val pictureinPictureButtonPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        copyPlayerButtonIcons("pictureinpicturebutton", "morphe_pip_button")
+        // The thin and bold icons are in the app.
+        copyPlayerIconStyles("pictureinpicturebutton", "morphe_pip_button")
 
         addPlayerOverlayPreferences(
             SwitchPreference("morphe_pip_button_overlay")

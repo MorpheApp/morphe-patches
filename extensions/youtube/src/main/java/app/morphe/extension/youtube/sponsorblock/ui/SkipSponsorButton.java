@@ -40,7 +40,7 @@ public class SkipSponsorButton extends FrameLayout {
      * new player layouts, and it's not enough for the bold layout and the SB buttons clip
      * the bold player buttons.
      */
-    public static final int SB_BUTTON_EXTRA_VERTICAL_PADDING =
+    private static final int SB_BUTTON_EXTRA_VERTICAL_PADDING =
             LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS
             ? 0
             : Dim.dp10;
@@ -49,8 +49,7 @@ public class SkipSponsorButton extends FrameLayout {
     private final Paint background;
     private final RectF backgroundRect = new RectF();
     private SponsorSegment segment;
-    final int defaultBottomMargin;
-    final int ctaBottomMargin;
+    final int bottomMargin;
 
     public SkipSponsorButton(Context context) {
         this(context, null);
@@ -80,8 +79,7 @@ public class SkipSponsorButton extends FrameLayout {
 
         skipSponsorTextView = Objects.requireNonNull(findViewById(ResourceUtils.getIdentifier(context,
                 ResourceType.ID, "morphe_sb_skip_sponsor_button_text")));
-        ctaBottomMargin = ResourceUtils.getDimensionPixelSize("skip_button_cta_bottom_margin"); // Same as skip_button_default_portrait_bottom_margin
-        defaultBottomMargin = ResourceUtils.getDimensionPixelSize("skip_button_default_bottom_margin")
+        bottomMargin = ResourceUtils.getDimensionPixelSize("skip_button_default_bottom_margin")
                 + SB_BUTTON_EXTRA_VERTICAL_PADDING;
 
         updateLayout();

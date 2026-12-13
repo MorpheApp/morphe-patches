@@ -10,8 +10,6 @@
 
 package app.morphe.extension.shared.sponsorblock.objects;
 
-import static app.morphe.extension.shared.StringRef.sf;
-
 import android.util.Range;
 
 import androidx.annotation.NonNull;
@@ -19,32 +17,18 @@ import androidx.annotation.Nullable;
 
 import java.util.Objects;
 
-import app.morphe.extension.shared.StringRef;
 import app.morphe.extension.shared.sponsorblock.SponsorBlockApi;
 
 public class SponsorSegment implements Comparable<SponsorSegment> {
 
     public enum SegmentVote {
-        UPVOTE(sf("morphe_vote_upvote"), 1,false),
-        DOWNVOTE(sf("morphe_vote_downvote"), 0, true),
-        CATEGORY_CHANGE(sf("morphe_sb_vote_category"), -1, true); // ApiVoteType is not used for category change.
+        UPVOTE(1),
+        DOWNVOTE(0);
 
-        public static final SegmentVote[] voteTypesWithoutCategoryChange = {
-                UPVOTE,
-                DOWNVOTE,
-        };
-
-        public final StringRef title;
         public final int apiVoteType;
-        /**
-         * If the option should be highlighted for VIP users.
-         */
-        public final boolean highlightIfVipAndVideoIsLocked;
 
-        SegmentVote(StringRef title, int apiVoteType, boolean highlightIfVipAndVideoIsLocked) {
-            this.title = title;
+        SegmentVote(int apiVoteType) {
             this.apiVoteType = apiVoteType;
-            this.highlightIfVipAndVideoIsLocked = highlightIfVipAndVideoIsLocked;
         }
     }
 

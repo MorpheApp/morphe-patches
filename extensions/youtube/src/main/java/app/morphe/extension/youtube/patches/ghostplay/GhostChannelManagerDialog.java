@@ -145,9 +145,7 @@ public final class GhostChannelManagerDialog {
             savedScroll.addView(savedListContainer);
             savedPanel.addView(savedScroll);
 
-            savedEmptyText = CustomDialog.createSecondaryText(context, str("morphe_ghost_play_channels_empty"), 14);
-            savedEmptyText.setGravity(Gravity.CENTER);
-            savedEmptyText.setPadding(Dim.dp12, Dim.dp24, Dim.dp12, Dim.dp24);
+            savedEmptyText = CustomDialog.createEmptyText(context, str("morphe_ghost_play_channels_empty"));
 
             // Search panel.
             searchPanel = new LinearLayout(context);
