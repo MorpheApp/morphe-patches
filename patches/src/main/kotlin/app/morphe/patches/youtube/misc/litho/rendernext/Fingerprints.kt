@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -215,6 +215,41 @@ internal object PaintUnitOwnerTouchFingerprint : Fingerprint(
     returnType = "Z",
     parameters = listOf("Landroid/view/MotionEvent;"),
     custom = { _, classDef -> classDef.superclass == "Landroid/view/ViewGroup;" }
+)
+
+private const val ELEMENTS_PACKAGE = "Lcom/google/android/libraries/multiplatform/elements"
+
+internal const val NODE_VIEW_INTERFACE = "$ELEMENTS_PACKAGE/NodeViewInterface;"
+
+private const val NODE_TREE_PROCESSOR_INTERFACE = "$ELEMENTS_PACKAGE/NodeTreeProcessor;"
+
+/**
+ * The node tree processor of a RenderNext node view, which draws the element the view is a node of.
+ */
+internal object NodeViewGetProcessorFingerprint : Fingerprint(
+    definingClass = NODE_VIEW_INTERFACE,
+    returnType = NODE_TREE_PROCESSOR_INTERFACE,
+    parameters = listOf()
+)
+
+/**
+ * The path of element keys of a RenderNext node view, such as
+ * "Key_VideoActionButtonWithVmInputController,1,0,1,0,video_action_bar_cell", given its node tree processor.
+ */
+internal object NodeViewGetKeyPathFingerprint : Fingerprint(
+    definingClass = NODE_VIEW_INTERFACE,
+    returnType = "Ljava/lang/String;",
+    parameters = listOf(NODE_TREE_PROCESSOR_INTERFACE)
+)
+
+/**
+ * Lays out a RenderNext node view group. Matches the node view classes.
+ */
+internal object NodeViewOnLayoutFingerprint : Fingerprint(
+    interfaces = listOf(NODE_VIEW_INTERFACE),
+    name = "onLayout",
+    returnType = "V",
+    parameters = listOf("Z", "I", "I", "I", "I")
 )
 
 private const val NODE_TREE_PROCESSOR_CLASS =

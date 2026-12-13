@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -17,12 +17,15 @@ import app.morphe.patches.shared.misc.litho.hosts.lithoHostsPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_13_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_23_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_28_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_32_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_42_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_43_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
+import app.morphe.util.findInstructionIndicesReversedOrThrow
 import com.android.tools.smali.dexlib2.AccessFlags
+import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val EXTENSION_CLASS =
@@ -36,6 +39,9 @@ private const val EXTENSION_PAINT_UNIT_INTERFACE =
 
 private const val EXTENSION_IMAGE_PAINT_UNIT_INTERFACE =
     $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$ImagePaintUnitInterface;"
+
+private const val EXTENSION_NODE_VIEW_INTERFACE =
+    $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$NodeViewInterface;"
 
 private const val EXTENSION_TEXT_PAINT_UNIT_INTERFACE =
     $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$TextPaintUnitInterface;"
@@ -208,6 +214,30 @@ val renderNextHookPatch = patch(
             }
         }
 
+        // The path of element keys of a node view tells which node of the element it draws,
+        // such as the second button of a row of buttons.
+        if (is_21_23_or_greater) {
+            val getProcessor = NodeViewGetProcessorFingerprint.method
+            val getKeyPath = NodeViewGetKeyPathFingerprint.method
+            NodeViewOnLayoutFingerprint.matchAll().forEach {
+                it.classDef.addPatchInterface(
+                    EXTENSION_NODE_VIEW_INTERFACE,
+                    "patch_getElementKeyPath",
+                    """
+                        invoke-interface { p0 }, $NODE_VIEW_INTERFACE->${getProcessor.name}()${getProcessor.returnType}
+                        move-result-object v0
+                        if-eqz v0, :no_processor
+                        invoke-interface { p0, v0 }, $NODE_VIEW_INTERFACE->${getKeyPath.name}(${getProcessor.returnType})Ljava/lang/String;
+                        move-result-object v0
+                        return-object v0
+                        :no_processor
+                        const/4 v1, 0x0
+                        return-object v1
+                    """
+                )
+            }
+        }
+
         // RenderNext keeps the properties of an element in its native code, so the extension keeps
         // the element of each root view, to find which element a root view draws.
         if (is_21_13_or_greater) {
@@ -228,6 +258,22 @@ val renderNextHookPatch = patch(
                 "invoke-static/range { p0 .. p1 }, " +
                         "$EXTENSION_CLASS->setProcessorRootView(Ljava/lang/Object;Landroid/view/View;)V"
             )
+        }
+    }
+}
+
+/**
+ * Calls a static method with the RenderNext view group, the root view of an element or a node view group in it,
+ * once it has laid out its children.
+ *
+ * @param methodDescriptor A method that takes a [android.view.ViewGroup] and returns void.
+ */
+internal fun hookRenderNextLayout(methodDescriptor: String) {
+    PaintUnitOwnerLayoutFingerprint.matchAll().forEach {
+        it.method.apply {
+            findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
+                addInstruction(index, "invoke-static { p0 }, $methodDescriptor")
+            }
         }
     }
 }

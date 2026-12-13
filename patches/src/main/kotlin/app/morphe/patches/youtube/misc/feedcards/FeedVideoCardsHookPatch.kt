@@ -14,7 +14,7 @@ import app.morphe.patches.shared.misc.litho.relayout.COMPONENT_HOST_CLASS
 import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.youtube.layout.originaltitles.hookCompactVideoTitle
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
-import app.morphe.patches.youtube.misc.litho.rendernext.PaintUnitOwnerLayoutFingerprint
+import app.morphe.patches.youtube.misc.litho.rendernext.hookRenderNextLayout
 import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
@@ -77,17 +77,7 @@ internal val feedVideoCardsHookPatch = patch(
         }
 
         // RenderNext draws the feed videos too, with a view group for each node of the element.
-        PaintUnitOwnerLayoutFingerprint.matchAll().forEach {
-            it.method.apply {
-                findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
-                    addInstruction(
-                        index,
-                        "invoke-static { p0 }, $EXTENSION_CLASS->" +
-                                "onComponentHostLayout(Landroid/view/ViewGroup;)V"
-                    )
-                }
-            }
-        }
+        hookRenderNextLayout("$EXTENSION_CLASS->onComponentHostLayout(Landroid/view/ViewGroup;)V")
 
         // Compact videos are not drawn by Litho, such as the videos of the watch history.
         hookCompactVideoTitle("$EXTENSION_CLASS->onCompactVideoBound")

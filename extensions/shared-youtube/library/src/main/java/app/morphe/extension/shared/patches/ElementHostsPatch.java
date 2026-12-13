@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6375
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
  */
@@ -78,6 +78,19 @@ public final class ElementHostsPatch {
          * Draws the paint unit where its bounds are, on a canvas of the view that draws it.
          */
         void patch_draw(Canvas canvas);
+    }
+
+    /**
+     * Interface added to the RenderNext node view classes during patching.
+     */
+    public interface NodeViewInterface {
+        /**
+         * @return The path of element keys of the node the view draws, from the node to the root of the element,
+         *         such as "Key_VideoActionButtonWithVmInputController,1,0,1,0,video_action_bar_cell".
+         *         Null if the view is not attached to a node tree processor.
+         */
+        @Nullable
+        String patch_getElementKeyPath();
     }
 
     /**
@@ -180,6 +193,31 @@ public final class ElementHostsPatch {
         WeakReference<Object> processor = rootViewProcessors.get(view);
         Object processorObject = processor == null ? null : processor.get();
         return processorObject == null ? null : processorElements.get(processorObject);
+    }
+
+    /**
+     * @return The path of element keys of the node a RenderNext node view draws, see
+     *         {@link NodeViewInterface#patch_getElementKeyPath()}. Null if the view is not a RenderNext node view,
+     *         or the app version has no key paths.
+     */
+    @Nullable
+    public static String getElementKeyPath(@Nullable View view) {
+        return view instanceof NodeViewInterface node ? node.patch_getElementKeyPath() : null;
+    }
+
+    /**
+     * @return The RenderNext root view of a node view, which draws the element, or null if the view is not drawn by RenderNext.
+     */
+    @Nullable
+    public static View getRootView(View view) {
+        if (!(view instanceof PaintUnitsInterface)) {
+            return null;
+        }
+        View root = view;
+        while (root.getParent() instanceof PaintUnitsInterface && root.getParent() instanceof View parent) {
+            root = parent;
+        }
+        return root;
     }
 
     /**
