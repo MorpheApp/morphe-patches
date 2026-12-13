@@ -214,6 +214,7 @@ Il comportamento dell'app non sembra essere controllato da un flag di funzionali
 Il comportamento è scomparso in una fase precedente della ricerca, quindi potrebbero essere coinvolti più flag o una delle risposte era sbagliata"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">Configura le opzioni di MicroG</string>
   <string name="microg_settings_ai_hint">Gestisci l\'accesso all\'account Google, GmsCore e le impostazioni delle notifiche push in background</string>
   <string name="microg_settings_summary">Apri le impostazioni di MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -248,6 +249,9 @@ Se le ottimizzazioni della batteria non vengono modificate, potrebbero verificar
 • L'app potrebbe chiudersi in modo casuale
 • Le notifiche potrebbero non funzionare
 • La riproduzione in background potrebbe non funzionare"</string>
+  <string name="morphe_gms_core_remote_auth_title">Accedi alle app di Google</string>
+  <string name="morphe_gms_core_remote_auth_summary">Consente l\'accesso ad altre app di Google tramite MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Richiede l\'aggiornamento all\'ultima versione di MicroG-RE</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Apri il pannello di condivisione di sistema</string>
   <string name="morphe_open_system_share_sheet_summary">Apre il pannello di condivisione di sistema anziché quello integrato durante la condivisione di un contenuto</string>

@@ -74,6 +74,8 @@ public final class AdsFilter extends Filter {
 
     private final StringFilterGroup buyMovieAd;
     private final ByteArrayFilterGroup buyMovieAdBuffer;
+    private final StringFilterGroup premiumShelf;
+    private final ByteArrayFilterGroup premiumShelfBuffer;
     private final StringFilterGroup premiumVideo;
     private final StringFilterGroup productCard;
     private final ByteArrayFilterGroup productCardBuffer;
@@ -166,6 +168,19 @@ public final class AdsFilter extends Filter {
                 "shorts_disclosures.e"
         );
 
+        // Shelves of videos with a button that opens the Premium page, such as
+        // 'Listen to music in the background with YouTube Premium'.
+        premiumShelf = new StringFilterGroup(
+                Settings.HIDE_YOUTUBE_PREMIUM_PROMOTIONS,
+                "horizontal_shelf.e",
+                "horizontal_shelf_slots.e"
+        );
+
+        premiumShelfBuffer = new ByteArrayFilterGroup(
+                null,
+                PREMIUM_BROWSE_ID
+        );
+
         // Root elements of the videos, which hold the badges of the video.
         // The videos that only YouTube Premium can play are hidden as Premium promotions.
         premiumVideo = new StringFilterGroup(
@@ -225,6 +240,7 @@ public final class AdsFilter extends Filter {
                 merchandise,
                 movieAds,
                 paidPromotionLabel,
+                premiumShelf,
                 premiumVideo,
                 productCard,
                 productSticker,
@@ -251,6 +267,12 @@ public final class AdsFilter extends Filter {
 
         if (matchedGroup == buyMovieAd) {
             return contentIndex == 0 && buyMovieAdBuffer.check(buffer).isFiltered();
+        }
+
+        if (matchedGroup == premiumShelf) {
+            // The Premium page is not a promotion.
+            return contentIndex == 0 && !PREMIUM_BROWSE_ID.equals(LayoutComponentsFilter.browseId)
+                    && premiumShelfBuffer.check(buffer).isFiltered();
         }
 
         if (matchedGroup == premiumVideo) {

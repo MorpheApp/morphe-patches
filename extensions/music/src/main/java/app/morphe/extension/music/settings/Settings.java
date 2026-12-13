@@ -88,11 +88,14 @@ public class Settings extends SharedYouTubeSettings {
 
     // Navigation bar
     public static final BooleanSetting HIDE_NAVIGATION_BAR = new BooleanSetting("morphe_music_hide_navigation_bar", FALSE, true);
+    public static final StringSetting NAVIGATION_BUTTONS_ORDER = new StringSetting("morphe_music_navigation_buttons_order", "", true, parentNot(HIDE_NAVIGATION_BAR));
+    public static final StringSetting NAVIGATION_BUTTONS_DISCOVERED = new StringSetting("morphe_music_navigation_buttons_discovered", "", false, false);
     public static final BooleanSetting HIDE_NAVIGATION_BAR_HOME_BUTTON = new BooleanSetting("morphe_music_hide_navigation_bar_home_button", FALSE, true, parentNot(HIDE_NAVIGATION_BAR));
     public static final BooleanSetting HIDE_NAVIGATION_BAR_SAMPLES_BUTTON = new BooleanSetting("morphe_music_hide_navigation_bar_samples_button", FALSE, true, parentNot(HIDE_NAVIGATION_BAR));
     public static final BooleanSetting HIDE_NAVIGATION_BAR_EXPLORE_BUTTON = new BooleanSetting("morphe_music_hide_navigation_bar_explore_button", FALSE, true, parentNot(HIDE_NAVIGATION_BAR));
     public static final BooleanSetting HIDE_NAVIGATION_BAR_LIBRARY_BUTTON = new BooleanSetting("morphe_music_hide_navigation_bar_library_button", FALSE, true, parentNot(HIDE_NAVIGATION_BAR));
     public static final BooleanSetting HIDE_NAVIGATION_BAR_UPGRADE_BUTTON = new BooleanSetting("morphe_music_hide_navigation_bar_upgrade_button", TRUE, true, parentNot(HIDE_NAVIGATION_BAR));
+    public static final BooleanSetting SHOW_NAVIGATION_BAR_DOWNLOADS_BUTTON = new BooleanSetting("morphe_music_show_navigation_bar_downloads_button", FALSE, true, parentNot(HIDE_NAVIGATION_BAR));
     public static final BooleanSetting SHOW_NAVIGATION_BAR_SETTINGS_BUTTON = new BooleanSetting("morphe_music_show_navigation_bar_settings_button", FALSE, true, parentNot(HIDE_NAVIGATION_BAR));
     public static final BooleanSetting SHOW_NAVIGATION_BAR_SETTINGS_BUTTON_TYPE = new BooleanSetting("morphe_music_show_navigation_bar_settings_button_type", FALSE, true, parentsAll(parent(SHOW_NAVIGATION_BAR_SETTINGS_BUTTON), parentNot(HIDE_NAVIGATION_BAR)));
     public static final BooleanSetting HIDE_NAVIGATION_BAR_LABEL = new BooleanSetting("morphe_music_hide_navigation_bar_labels", FALSE, true, parentNot(HIDE_NAVIGATION_BAR));
@@ -244,6 +247,13 @@ public class Settings extends SharedYouTubeSettings {
     }
     public static final BooleanSetting LYRICS_ROMANIZE = new BooleanSetting("morphe_music_lyrics_romanize", FALSE, false, parent(LYRICS_ENABLED));
     public static final BooleanSetting LYRICS_ROMANIZE_ONLY = new BooleanSetting("morphe_music_lyrics_romanize_only", FALSE, false, parent(LYRICS_ENABLED));
+    /**
+     * Hidden compatibility switch. When on, a translate-only or romanize-only request that has
+     * nothing to convert clears its saved flag again, as it did before the skipped-side fix.
+     */
+    public static final BooleanSetting LYRICS_LEGACY_ONLY_FALLBACK = new BooleanSetting(
+            "morphe_music_lyrics_legacy_only_fallback", FALSE, false, false, null,
+            parent(LYRICS_ENABLED));
     public static final BooleanSetting LYRICS_WORD_SYNC = new BooleanSetting("morphe_music_lyrics_word_sync", TRUE, false, parent(LYRICS_ENABLED));
     /** Word-by-word transition style. */
     public static final String WORD_ANIM_SMOOTH = "smooth";
@@ -323,8 +333,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final IntegerSetting LYRICS_OFFSET_MS = new IntegerSetting("morphe_music_lyrics_offset_ms", 0, false, parent(LYRICS_ENABLED));
     public static final BooleanSetting LYRICS_SB_MATCHING = new BooleanSetting("morphe_music_lyrics_sb_matching", TRUE, false, parent(LYRICS_ENABLED));
     public static final BooleanSetting LYRICS_MEDIASESSION = new BooleanSetting("morphe_music_lyrics_mediasession", FALSE, false, parent(LYRICS_ENABLED));
-    /** Hidden rollback: lets a ColorOS tablet force the plain title-mirroring lock-screen lyrics. */
-    public static final BooleanSetting LYRICS_COLOROS_LOCKSCREEN = new BooleanSetting("morphe_music_lyrics_coloros_lockscreen", TRUE, false, parent(LYRICS_MEDIASESSION));
+    public static final BooleanSetting LYRICS_LYRICINFO_LOCKSCREEN = new BooleanSetting("morphe_music_lyrics_lyricinfo_lockscreen", FALSE, false, parent(LYRICS_ENABLED));
     public static final BooleanSetting LYRICS_MINIPLAYER = new BooleanSetting("morphe_music_lyrics_miniplayer", FALSE, false, parent(LYRICS_ENABLED));
     public static final BooleanSetting LYRICS_PLAYER_LIVE = new BooleanSetting("morphe_music_lyrics_player_live", FALSE, false, parent(LYRICS_ENABLED));
     public static final BooleanSetting LYRICS_FORCE_CAPITALIZE = new BooleanSetting("morphe_music_lyrics_force_capitalize", FALSE, false, parent(LYRICS_ENABLED));
@@ -459,14 +468,17 @@ public class Settings extends SharedYouTubeSettings {
     public static final BooleanSetting HIDE_REPEAT_BUTTON = new BooleanSetting("morphe_music_hide_repeat_button", FALSE, true);
     public static final BooleanSetting HIDE_SHUFFLE_BUTTON = new BooleanSetting("morphe_music_hide_shuffle_button", FALSE, true);
     public static final BooleanSetting NO_AUTOMATIC_MIX = new BooleanSetting("morphe_music_no_automatic_mix", FALSE);
-    public static final IntegerSetting PLAYBACK_SPEED = new IntegerSetting("morphe_music_playback_speed", 100);
-    public static final BooleanSetting PLAYBACK_SPEED_CHANGE_PITCH = new BooleanSetting("morphe_music_playback_speed_change_pitch", FALSE);
+    public static final BooleanSetting PLAYBACK_SPEED_ENABLED = new BooleanSetting("morphe_music_playback_speed_enabled", TRUE, true);
+    public static final FloatSetting PLAYBACK_SPEED = new FloatSetting("morphe_music_playback_speed_factor", 1.0f, parent(PLAYBACK_SPEED_ENABLED));
+    public static final BooleanSetting PLAYBACK_SPEED_CHANGE_PITCH = new BooleanSetting("morphe_music_playback_speed_change_pitch", FALSE, parent(PLAYBACK_SPEED_ENABLED));
+    public static final FloatSetting PLAYBACK_PITCH = new FloatSetting("morphe_music_playback_pitch_factor", 1.0f, parentsAll(parent(PLAYBACK_SPEED_ENABLED), parentNot(PLAYBACK_SPEED_CHANGE_PITCH)));
     public static final EnumSetting<TapAction> PLAYLIST_TRACK_TAP_ACTION = new EnumSetting<>("morphe_music_playlist_track_tap_action", TapAction.DEFAULT);
     public static final BooleanSetting QUEUE_LIKE_FILTER = new BooleanSetting("morphe_music_queue_like_filter", FALSE);
     public static final IntegerSetting QUEUE_LIKE_FILTER_MINIMUM_LIKES = new IntegerSetting("morphe_music_queue_like_filter_minimum_likes", 1000, parent(QUEUE_LIKE_FILTER));
     public static final BooleanSetting REMEMBER_REPEAT_STATE = new BooleanSetting("morphe_music_remember_repeat_state", FALSE, true, parentNot(HIDE_REPEAT_BUTTON));
     public static final BooleanSetting REMEMBER_SHUFFLE_STATE = new BooleanSetting("morphe_music_remember_shuffle_state", FALSE, true, parentNot(HIDE_SHUFFLE_BUTTON));
     public static final BooleanSetting SAVED_SHUFFLE_STATE = new BooleanSetting("morphe_music_saved_shuffle_state", FALSE, parent(REMEMBER_SHUFFLE_STATE));
+    public static final BooleanSetting SHUFFLE_UNPLAYED_ALBUMS = new BooleanSetting("morphe_music_shuffle_unplayed_albums", FALSE, parentNot(HIDE_SHUFFLE_BUTTON));
     public static final BooleanSetting REPLACE_SHUFFLE_WITH_LOOP_BUTTON = new BooleanSetting("morphe_music_replace_shuffle_with_loop_button", FALSE, true, parentNot(HIDE_NOTIFICATION_MEDIA_PREV_NEXT));
 
     // Action buttons
@@ -677,8 +689,10 @@ public class Settings extends SharedYouTubeSettings {
     private static final BooleanSetting DEPRECATED_LYRICS_LOCAL_ROMANIZATION = new BooleanSetting("morphe_music_lyrics_local_romanization", FALSE, false);
     private static final BooleanSetting DEPRECATED_LYRICS_FORCE_CENTER = new BooleanSetting("morphe_music_lyrics_force_center", FALSE, false);
     private static final BooleanSetting DEPRECATED_LYRICS_DUET_OPPOSITE_SIDE = new BooleanSetting("morphe_music_lyrics_duet_opposite_side", TRUE, false);
+    private static final IntegerSetting DEPRECATED_PLAYBACK_SPEED = new IntegerSetting("morphe_music_playback_speed", 100);
     private static final StringSetting DEPRECATED_LYRICS_COPY_BUTTON_MODE = new StringSetting("morphe_music_lyrics_copy_button_mode", "copy", false);
     private static final BooleanSetting DEPRECATED_LYRICS_WORD_SMOOTH_SWEEP = new BooleanSetting("morphe_music_lyrics_word_smooth_sweep", TRUE, false);
+    private static final BooleanSetting DEPRECATED_LYRICS_COLOROS_LOCKSCREEN = new BooleanSetting("morphe_music_lyrics_coloros_lockscreen", TRUE, false);
 
     public static final BooleanSetting CROSSFADE_CAST_DISCLAIMER = new BooleanSetting("morphe_music_crossfade_cast_disclaimer", TRUE);
     public static final BooleanSetting CROSSFADE_ON_SEEK = new BooleanSetting("morphe_music_crossfade_on_seek", TRUE, parentsAll(CROSSFADE_AVAILABILITY, parent(CROSSFADE_ENABLED)));
@@ -704,6 +718,8 @@ public class Settings extends SharedYouTubeSettings {
         migrateLyricsAlignment();
         migrateLyricsCopyButtonMode();
         migrateWordAnimation();
+        migrateOldSettingToNew(DEPRECATED_LYRICS_COLOROS_LOCKSCREEN, LYRICS_LYRICINFO_LOCKSCREEN);
+        migratePlaybackSpeed();
     }
 
     static {
@@ -765,13 +781,24 @@ public class Settings extends SharedYouTubeSettings {
                 -2000, 2000, 100, "ms"));
         SeekBarPreference.register(new SeekBarConfig(ARTWORK_BACKGROUND_BRIGHTNESS,
                 5, 100, 5, "%"));
-        SeekBarPreference.register(new SeekBarConfig(PLAYBACK_SPEED,
-                25, 300, 5, "%"));
         SeekBarPreference.register(new SeekBarConfig(ASK_MUSIC_DEFAULT_TRACK_COUNT,
                 5, 30, 1, " songs"));
-        
+
         // Must run before any code reads a SegmentCategory setting.
         MusicSponsorBlockConfig.install();
+    }
+
+    /**
+     * The playback speed percent was replaced with a speed factor.
+     */
+    private static void migratePlaybackSpeed() {
+        if (DEPRECATED_PLAYBACK_SPEED.isSetToDefault()) {
+            return;
+        }
+        if (PLAYBACK_SPEED.isSetToDefault()) {
+            PLAYBACK_SPEED.save(DEPRECATED_PLAYBACK_SPEED.get() / 100f);
+        }
+        DEPRECATED_PLAYBACK_SPEED.resetToDefault();
     }
 
     /**

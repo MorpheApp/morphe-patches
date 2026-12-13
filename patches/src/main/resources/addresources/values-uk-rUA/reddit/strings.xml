@@ -103,6 +103,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Контрастні кнопки</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Показує невибрані кнопки панелі навігації та верхні вкладки чорним кольором у світлому режимі та білим у темному замість сірого</string>
+  <!-- layout.bottombar.navigationLabelSizePatch -->
+  <string name="morphe_navigation_label_size_title">Розмір підпису</string>
+  <string name="morphe_navigation_label_size_summary">Розмір тексту назв кнопок у навігаційній панелі. Назви, що не поміщаються, закінчуються на \"…\"</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
   <string name="morphe_collapse_all_comments_title">Кнопка згортання всіх коментарів</string>
   <string name="morphe_collapse_all_comments_summary">Показує поруч із кількістю коментарів до допису кнопку, яка згортає або розгортає всі коментарі</string>
@@ -311,6 +314,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_for_you_tab_summary">Приховує вкладку \"Для вас\" на головній стрічці, яка також може називатися \"Відкриття\" або \"Огляд\"</string>
   <string name="morphe_hide_popular_tab_title">Приховати вкладку \"Популярне\"</string>
   <string name="morphe_hide_popular_tab_summary">Приховує вкладку \"Популярне\" на головній стрічці</string>
+  <!-- layout.modern.savedHomeTabPatch -->
+  <string name="morphe_home_saved_tab_title">Показувати вкладку \"Збережене\"</string>
+  <string name="morphe_home_saved_tab_summary">Відображає вкладку \"Збережене\" в панелі вкладок стрічки головної сторінки, яка відкриває ваші збережені дописи, якщо ви авторизовані</string>
   <!-- layout.modern.homeFeedTabsPatch -->
   <string name="morphe_disable_home_feed_swipe_title">Вимкнути жест гортання головної стрічки</string>
   <string name="morphe_disable_home_feed_swipe_summary">Перемикайте вкладки головної стрічки лише натисканням, а не жестом убік</string>
@@ -497,6 +503,9 @@ Second \"item\" text"</string>
   <string name="morphe_nsfw_blocked_message">Цей контент недоступний, оскільки контент NSFW вимкнено назавжди.</string>
   <string name="morphe_remove_nsfw_dialog_title">Видалити діалог попередження NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">Автоматично підтверджує попередження про контент для дорослих під час відвідування сабреддіту</string>
+  <!-- layout.toasts.hideInAppToastsPatch -->
+  <string name="morphe_hide_in_app_toasts_title">Приховати сповіщення в додатку</string>
+  <string name="morphe_hide_in_app_toasts_summary">Приховує повідомлення Reddit, як-от підтвердження збереження дописів або завантаження зображень</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
   <string name="morphe_hide_suspension_banner_title">Приховати банер про блокування облікового запису</string>
   <string name="morphe_hide_suspension_banner_summary">Приховує банер на головному екрані та у \"Вхідних\", поки ваш обліковий запис заблоковано або забанено. Саме блокування все одно діє</string>

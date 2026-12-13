@@ -12,8 +12,6 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Typeface;
-import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.OvalShape;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
@@ -21,6 +19,7 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -83,8 +82,8 @@ public final class GhostChannelManagerDialog {
         final Dialog dialog;
         final LinearLayout root;
 
-        final TextView tabSavedBtn;
-        final TextView tabSearchBtn;
+        final Button tabSavedBtn;
+        final Button tabSearchBtn;
         final LinearLayout savedPanel;
         final LinearLayout searchPanel;
 
@@ -98,7 +97,6 @@ public final class GhostChannelManagerDialog {
 
         // Search tab views.
         final EditText searchQueryInput;
-        final TextView searchActionBtn;
         final TextView searchStatusText;
         final LinearLayout searchResultsContainer;
 
@@ -115,20 +113,10 @@ public final class GhostChannelManagerDialog {
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
             // Tab bar.
-            LinearLayout tabs = new LinearLayout(context);
-            tabs.setOrientation(LinearLayout.HORIZONTAL);
-            LinearLayout.LayoutParams tabsLp = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            tabsLp.bottomMargin = Dim.dp10;
-            tabs.setLayoutParams(tabsLp);
-
-            tabSavedBtn = buildTabButton(context);
-            tabSearchBtn = buildTabButton(context);
-            ((LinearLayout.LayoutParams) tabSavedBtn.getLayoutParams()).rightMargin = Dim.dp6;
-            tabSavedBtn.setOnClickListener(v -> switchTab(TAB_SAVED));
-            tabSearchBtn.setOnClickListener(v -> switchTab(TAB_SEARCH));
-            tabs.addView(tabSavedBtn);
-            tabs.addView(tabSearchBtn);
+            tabSavedBtn = CustomDialog.createButton(context, "", () -> switchTab(TAB_SAVED));
+            tabSearchBtn = CustomDialog.createButton(context, "", () -> switchTab(TAB_SEARCH));
+            LinearLayout tabs = CustomDialog.createButtonRow(context, tabSavedBtn, tabSearchBtn);
+            ((LinearLayout.LayoutParams) tabs.getLayoutParams()).setMargins(0, 0, 0, Dim.dp12);
             root.addView(tabs);
 
             // Saved panel.
@@ -138,7 +126,6 @@ public final class GhostChannelManagerDialog {
             savedFilterInput = CustomDialog.createEditText(context);
             savedFilterInput.setHint(str("morphe_ghost_play_channels_filter_hint"));
             savedFilterInput.setSingleLine(true);
-            savedFilterInput.setTextSize(14f);
             LinearLayout.LayoutParams filterLp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             filterLp.bottomMargin = Dim.dp8;
@@ -158,10 +145,7 @@ public final class GhostChannelManagerDialog {
             savedScroll.addView(savedListContainer);
             savedPanel.addView(savedScroll);
 
-            savedEmptyText = new TextView(context);
-            savedEmptyText.setText(str("morphe_ghost_play_channels_empty"));
-            savedEmptyText.setTextColor(GhostTheme.mutedText());
-            savedEmptyText.setTextSize(13f);
+            savedEmptyText = CustomDialog.createSecondaryText(context, str("morphe_ghost_play_channels_empty"), 14);
             savedEmptyText.setGravity(Gravity.CENTER);
             savedEmptyText.setPadding(Dim.dp12, Dim.dp24, Dim.dp12, Dim.dp24);
 
@@ -181,9 +165,8 @@ public final class GhostChannelManagerDialog {
             searchQueryInput.setHint(str("morphe_ghost_play_channels_search_hint"));
             searchQueryInput.setSingleLine(true);
             searchQueryInput.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
-            searchQueryInput.setTextSize(14f);
             LinearLayout.LayoutParams sqLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-            sqLp.rightMargin = Dim.dp6;
+            sqLp.rightMargin = Dim.dp8;
             searchQueryInput.setLayoutParams(sqLp);
             searchQueryInput.setOnEditorActionListener((v, actionId, event) -> {
                 if (actionId == EditorInfo.IME_ACTION_SEARCH || actionId == EditorInfo.IME_ACTION_DONE) {
@@ -193,23 +176,13 @@ public final class GhostChannelManagerDialog {
                 return false;
             });
 
-            searchActionBtn = new TextView(context);
-            searchActionBtn.setText(str("morphe_search"));
-            searchActionBtn.setTextColor(GhostTheme.onAccent());
-            searchActionBtn.setTextSize(13f);
-            searchActionBtn.setTypeface(null, Typeface.BOLD);
-            searchActionBtn.setPadding(Dim.dp12, Dim.dp10, Dim.dp12, Dim.dp10);
-            searchActionBtn.setBackground(GhostTheme.morpheGradientRect(Dim.dp10));
-            searchActionBtn.setOnClickListener(v -> runChannelSearch());
-
             searchRow.addView(searchQueryInput);
-            searchRow.addView(searchActionBtn);
+            searchRow.addView(CustomDialog.createAccentButton(
+                    context, str("morphe_search"), this::runChannelSearch));
             searchPanel.addView(searchRow);
 
-            searchStatusText = new TextView(context);
-            searchStatusText.setText(str("morphe_ghost_play_channels_search_guide"));
-            searchStatusText.setTextColor(GhostTheme.mutedText());
-            searchStatusText.setTextSize(12f);
+            searchStatusText = CustomDialog.createSecondaryText(
+                    context, str("morphe_ghost_play_channels_search_guide"), 12);
             searchStatusText.setPadding(Dim.dp4, 0, Dim.dp4, Dim.dp8);
             searchPanel.addView(searchStatusText);
 
@@ -244,8 +217,8 @@ public final class GhostChannelManagerDialog {
             tabSavedBtn.setText(str("morphe_ghost_play_channels_tab_saved", count));
             tabSearchBtn.setText(str("morphe_ghost_play_channels_tab_search"));
 
-            styleTab(tabSavedBtn, activeTab == TAB_SAVED);
-            styleTab(tabSearchBtn, activeTab == TAB_SEARCH);
+            CustomDialog.setButtonColors(tabSavedBtn, activeTab == TAB_SAVED);
+            CustomDialog.setButtonColors(tabSearchBtn, activeTab == TAB_SEARCH);
         }
 
         private void triggerDetailFetch(String key, GhostChannelStore.ChannelEntry entry) {
@@ -299,30 +272,17 @@ public final class GhostChannelManagerDialog {
             LinearLayout banner = new LinearLayout(context);
             banner.setOrientation(LinearLayout.HORIZONTAL);
             banner.setGravity(Gravity.CENTER_VERTICAL);
-            banner.setPadding(Dim.dp10, Dim.dp8, Dim.dp10, Dim.dp8);
+            CustomDialog.styleCard(banner);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
             lp.bottomMargin = Dim.dp8;
             banner.setLayoutParams(lp);
-            banner.setBackground(GhostTheme.outlinedRect(
-                    Dim.dp10, GhostTheme.accentSoft(), Dim.dp(1), GhostTheme.accentBorder()));
 
-            TextView label = new TextView(context);
-            label.setText(str("morphe_ghost_play_channels_add_current", channelName));
-            label.setTextColor(ThemeUtils.getAppForegroundColor());
-            label.setTextSize(12.5f);
-            label.setTypeface(null, Typeface.BOLD);
+            TextView label = CustomDialog.toSingleLine(CustomDialog.createBoldText(
+                    context, str("morphe_ghost_play_channels_add_current", channelName), 14));
             label.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-            label.setMaxLines(1);
-            label.setEllipsize(TextUtils.TruncateAt.END);
 
-            TextView addBtn = new TextView(context);
-            addBtn.setText(str("morphe_settings_add"));
-            addBtn.setTextColor(GhostTheme.onAccent());
-            addBtn.setTextSize(12f);
-            addBtn.setTypeface(null, Typeface.BOLD);
-            addBtn.setPadding(Dim.dp10, Dim.dp6, Dim.dp10, Dim.dp6);
-            addBtn.setBackground(GhostTheme.morpheGradientRect(Dim.dp8));
+            Button addBtn = CustomDialog.createAccentButton(context, str("morphe_settings_add"), null);
             addBtn.setOnClickListener(v -> {
                 GhostChannelStore.ChannelEntry base = new GhostChannelStore.ChannelEntry(
                         channelId != null ? channelId : "",
@@ -348,12 +308,11 @@ public final class GhostChannelManagerDialog {
 
             LinearLayout card = new LinearLayout(context);
             card.setOrientation(LinearLayout.VERTICAL);
-            card.setPadding(Dim.dp10, Dim.dp8, Dim.dp10, Dim.dp8);
+            CustomDialog.styleCard(card);
             LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            cardLp.bottomMargin = Dim.dp6;
+            cardLp.bottomMargin = Dim.dp8;
             card.setLayoutParams(cardLp);
-            card.setBackground(GhostTheme.roundedRect(Dim.dp10, GhostTheme.cardSurface()));
 
             // Compact top row: Avatar + Name/Handle + Expand indicator + Delete button.
             LinearLayout top = new LinearLayout(context);
@@ -370,41 +329,22 @@ public final class GhostChannelManagerDialog {
             infoLp.rightMargin = Dim.dp6;
             info.setLayoutParams(infoLp);
 
-            TextView nameView = new TextView(context);
-            nameView.setText(entry.name().isEmpty() ? entry.channelId() : entry.name());
-            nameView.setTextColor(ThemeUtils.getAppForegroundColor());
-            nameView.setTextSize(13.5f);
-            nameView.setTypeface(null, Typeface.BOLD);
-            nameView.setMaxLines(1);
-            nameView.setEllipsize(TextUtils.TruncateAt.END);
+            TextView nameView = CustomDialog.toSingleLine(CustomDialog.createBoldText(
+                    context, entry.name().isEmpty() ? entry.channelId() : entry.name(), 14));
             info.addView(nameView);
 
             String subLine = buildSubLine(entry);
             if (!subLine.isEmpty()) {
-                TextView subView = new TextView(context);
-                subView.setText(subLine);
-                subView.setTextColor(GhostTheme.mutedText());
-                subView.setTextSize(11.5f);
-                subView.setMaxLines(1);
-                subView.setEllipsize(TextUtils.TruncateAt.END);
+                TextView subView = CustomDialog.toSingleLine(CustomDialog.createSecondaryText(context, subLine, 12));
                 info.addView(subView);
             }
             top.addView(info);
 
-            TextView chevron = new TextView(context);
-            chevron.setText(expanded ? "▲" : "▼");
-            chevron.setTextColor(GhostTheme.adjustAlpha(ThemeUtils.getAppForegroundColor(), 0.5f));
-            chevron.setTextSize(11f);
+            TextView chevron = CustomDialog.createSecondaryText(context, expanded ? "▲" : "▼", 12);
             chevron.setPadding(Dim.dp6, Dim.dp4, Dim.dp6, Dim.dp4);
             top.addView(chevron);
 
-            TextView delBtn = new TextView(context);
-            delBtn.setText(str("morphe_settings_remove"));
-            delBtn.setTextColor(GhostTheme.danger());
-            delBtn.setTextSize(11.5f);
-            delBtn.setTypeface(null, Typeface.BOLD);
-            delBtn.setPadding(Dim.dp8, Dim.dp6, Dim.dp8, Dim.dp6);
-            delBtn.setBackground(GhostTheme.roundedRect(Dim.dp8, GhostTheme.dangerSoft()));
+            Button delBtn = CustomDialog.createButton(context, str("morphe_settings_remove"), null);
             delBtn.setOnClickListener(v -> {
                 GhostChannelStore.remove(entry.channelId(), entry.name());
                 expandedKeys.remove(key);
@@ -425,46 +365,33 @@ public final class GhostChannelManagerDialog {
                 detail.setPadding(Dim.dp4, Dim.dp8, Dim.dp4, Dim.dp2);
 
                 if (!entry.description().isEmpty()) {
-                    TextView descView = new TextView(context);
-                    descView.setText(entry.description());
-                    descView.setTextColor(GhostTheme.adjustAlpha(ThemeUtils.getAppForegroundColor(), 0.78f));
-                    descView.setTextSize(11.5f);
+                    TextView descView = CustomDialog.createSecondaryText(context, entry.description(), 12);
                     descView.setMaxLines(3);
                     descView.setEllipsize(TextUtils.TruncateAt.END);
                     detail.addView(descView);
                 }
 
                 if (!entry.recentVideos().isEmpty()) {
-                    TextView hdr = new TextView(context);
-                    hdr.setText(str("morphe_ghost_play_channels_recent_videos"));
-                    hdr.setTextColor(GhostTheme.mutedText());
-                    hdr.setTextSize(11f);
-                    hdr.setTypeface(null, Typeface.BOLD);
+                    TextView hdr = CustomDialog.createSecondaryText(
+                            context, str("morphe_ghost_play_channels_recent_videos"), 12);
+                    hdr.setTypeface(Typeface.DEFAULT_BOLD);
                     hdr.setPadding(0, Dim.dp6, 0, Dim.dp2);
                     detail.addView(hdr);
 
                     for (String videoTitle : entry.recentVideos()) {
-                        TextView vt = new TextView(context);
-                        vt.setText(str("morphe_ghost_play_channels_recent_video_item", videoTitle));
-                        vt.setTextColor(GhostTheme.adjustAlpha(ThemeUtils.getAppForegroundColor(), 0.88f));
-                        vt.setTextSize(11.5f);
-                        vt.setMaxLines(1);
-                        vt.setEllipsize(TextUtils.TruncateAt.END);
+                        TextView vt = CustomDialog.toSingleLine(CustomDialog.createSecondaryText(
+                                context, str("morphe_ghost_play_channels_recent_video_item", videoTitle), 12));
                         vt.setPadding(0, Dim.dp2, 0, 0);
                         detail.addView(vt);
                     }
                 } else if (loadingKeys.contains(key)) {
-                    TextView loading = new TextView(context);
-                    loading.setText(str("morphe_ghost_play_channels_loading_details"));
-                    loading.setTextColor(GhostTheme.mutedText());
-                    loading.setTextSize(11.5f);
+                    TextView loading = CustomDialog.createSecondaryText(
+                            context, str("morphe_ghost_play_channels_loading_details"), 12);
                     loading.setPadding(0, Dim.dp4, 0, 0);
                     detail.addView(loading);
                 } else {
-                    TextView emptyRecent = new TextView(context);
-                    emptyRecent.setText(str("morphe_ghost_play_channels_no_recent_videos"));
-                    emptyRecent.setTextColor(GhostTheme.mutedText());
-                    emptyRecent.setTextSize(11.5f);
+                    TextView emptyRecent = CustomDialog.createSecondaryText(
+                            context, str("morphe_ghost_play_channels_no_recent_videos"), 12);
                     emptyRecent.setPadding(0, Dim.dp4, 0, 0);
                     emptyRecent.setOnClickListener(v -> {
                         fetchedKeys.remove(key);
@@ -526,12 +453,11 @@ public final class GhostChannelManagerDialog {
 
             LinearLayout card = new LinearLayout(context);
             card.setOrientation(LinearLayout.VERTICAL);
-            card.setPadding(Dim.dp10, Dim.dp8, Dim.dp10, Dim.dp8);
+            CustomDialog.styleCard(card);
             LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            cardLp.bottomMargin = Dim.dp6;
+            cardLp.bottomMargin = Dim.dp8;
             card.setLayoutParams(cardLp);
-            card.setBackground(GhostTheme.roundedRect(Dim.dp10, GhostTheme.cardSurface()));
 
             LinearLayout row = new LinearLayout(context);
             row.setOrientation(LinearLayout.HORIZONTAL);
@@ -546,31 +472,17 @@ public final class GhostChannelManagerDialog {
             infoLp.rightMargin = Dim.dp8;
             info.setLayoutParams(infoLp);
 
-            TextView nameView = new TextView(context);
-            nameView.setText(entry.name());
-            nameView.setTextColor(ThemeUtils.getAppForegroundColor());
-            nameView.setTextSize(13.5f);
-            nameView.setTypeface(null, Typeface.BOLD);
-            nameView.setMaxLines(1);
-            nameView.setEllipsize(TextUtils.TruncateAt.END);
+            TextView nameView = CustomDialog.toSingleLine(CustomDialog.createBoldText(context, entry.name(), 14));
             info.addView(nameView);
 
             String sub = buildSubLine(entry);
             if (!sub.isEmpty()) {
-                TextView subView = new TextView(context);
-                subView.setText(sub);
-                subView.setTextColor(GhostTheme.mutedText());
-                subView.setTextSize(11.5f);
-                subView.setMaxLines(1);
-                subView.setEllipsize(TextUtils.TruncateAt.END);
+                TextView subView = CustomDialog.toSingleLine(CustomDialog.createSecondaryText(context, sub, 12));
                 info.addView(subView);
             }
 
             if (!entry.description().isEmpty()) {
-                TextView descView = new TextView(context);
-                descView.setText(entry.description());
-                descView.setTextColor(GhostTheme.adjustAlpha(ThemeUtils.getAppForegroundColor(), 0.72f));
-                descView.setTextSize(11f);
+                TextView descView = CustomDialog.createSecondaryText(context, entry.description(), 12);
                 descView.setMaxLines(2);
                 descView.setEllipsize(TextUtils.TruncateAt.END);
                 descView.setPadding(0, Dim.dp2, 0, 0);
@@ -579,18 +491,10 @@ public final class GhostChannelManagerDialog {
 
             row.addView(info);
 
-            TextView actionBtn = new TextView(context);
-            actionBtn.setText(str(alreadyAdded
+            Button actionBtn = CustomDialog.createButton(context, str(alreadyAdded
                     ? "morphe_ghost_play_channels_added_badge"
-                    : "morphe_settings_add"));
-            actionBtn.setTextColor(alreadyAdded ? GhostTheme.mutedText() : GhostTheme.onAccent());
-            actionBtn.setTextSize(12f);
-            actionBtn.setTypeface(null, Typeface.BOLD);
-            actionBtn.setPadding(Dim.dp10, Dim.dp6, Dim.dp10, Dim.dp6);
-            actionBtn.setBackground(alreadyAdded
-                    ? GhostTheme.roundedRect(Dim.dp8, GhostTheme.subtleSurface())
-                    : GhostTheme.morpheGradientRect(Dim.dp8));
-
+                    : "morphe_settings_add"), null);
+            CustomDialog.setButtonColors(actionBtn, !alreadyAdded);
             actionBtn.setOnClickListener(v -> {
                 if (GhostChannelStore.contains(entry.channelId(), entry.name())) {
                     GhostChannelStore.remove(entry.channelId(), entry.name());
@@ -612,10 +516,7 @@ public final class GhostChannelManagerDialog {
             card.addView(row);
 
             if (!entry.recentVideos().isEmpty()) {
-                TextView rv = new TextView(context);
-                rv.setText(String.join(" / ", entry.recentVideos()));
-                rv.setTextColor(GhostTheme.mutedText());
-                rv.setTextSize(11f);
+                TextView rv = CustomDialog.createSecondaryText(context, String.join(" / ", entry.recentVideos()), 12);
                 rv.setMaxLines(2);
                 rv.setEllipsize(TextUtils.TruncateAt.END);
                 rv.setPadding(Dim.dp4, Dim.dp6, Dim.dp4, 0);
@@ -631,9 +532,7 @@ public final class GhostChannelManagerDialog {
         ImageView iv = new ImageView(context);
         iv.setLayoutParams(new LinearLayout.LayoutParams(size, size));
         iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
-        ShapeDrawable placeholder = new ShapeDrawable(new OvalShape());
-        placeholder.getPaint().setColor(GhostTheme.accentSoft());
-        iv.setBackground(placeholder);
+        iv.setBackground(CustomDialog.createCircleBackground(ThemeUtils.getDialogFaintColor()));
         if (!entry.avatarUrl().isEmpty()) {
             GhostChannelSearchApi.loadAvatar(iv, entry.avatarUrl());
         }
@@ -646,25 +545,5 @@ public final class GhostChannelManagerDialog {
         if (handle.isEmpty()) return subscribers;
         if (subscribers.isEmpty()) return handle;
         return handle + " · " + subscribers;
-    }
-
-    private static TextView buildTabButton(Context context) {
-        TextView tv = new TextView(context);
-        tv.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        tv.setGravity(Gravity.CENTER);
-        tv.setPadding(Dim.dp8, Dim.dp8, Dim.dp8, Dim.dp8);
-        tv.setTextSize(12.5f);
-        tv.setTypeface(null, Typeface.BOLD);
-        return tv;
-    }
-
-    private static void styleTab(TextView tv, boolean active) {
-        if (active) {
-            tv.setBackground(GhostTheme.morpheGradientRect(Dim.dp8));
-            tv.setTextColor(GhostTheme.onAccent());
-        } else {
-            tv.setBackground(GhostTheme.roundedRect(Dim.dp8, GhostTheme.subtleSurface()));
-            tv.setTextColor(GhostTheme.adjustAlpha(ThemeUtils.getAppForegroundColor(), 0.78f));
-        }
     }
 }

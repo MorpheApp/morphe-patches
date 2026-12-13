@@ -8,8 +8,6 @@
 package app.morphe.extension.youtube.patches.utils;
 
 import android.app.Activity;
-import android.content.Context;
-import android.content.ContextWrapper;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Rect;
@@ -1174,11 +1172,8 @@ public final class FeedVideoCardsPatch {
      * of the opened video, so they look like a card. Feeds are in the window of the activity.
      */
     public static boolean isInDialog(ComponentHost host) {
-        Context context = host.getContext();
-        while (context instanceof ContextWrapper wrapper && !(context instanceof Activity)) {
-            context = wrapper.getBaseContext();
-        }
-        if (context instanceof Activity activity && activity.getWindow() != null) {
+        Activity activity = Utils.findActivity(host.getContext());
+        if (activity != null && activity.getWindow() != null) {
             View decorView = activity.getWindow().peekDecorView();
             if (decorView != null && host.getRootView() != decorView) {
                 return true;
@@ -1643,7 +1638,9 @@ public final class FeedVideoCardsPatch {
                         // A row that enters from the top of the list shows the texts below its title first,
                         // such as the channel and the upload time, which other videos show too, so it's known
                         // by its description until its title is shown. Checked again until then.
-                        if (videoId == null && root.getLocalVisibleRect(visibleRect) && visibleRect.top > 0) {
+                        // The rows of a playlist of songs share the channel, and their short titles are
+                        // not enough to know them, so they are known by their description too.
+                        if (videoId == null) {
                             videoId = findVideoIdByDescription(root, true);
                         }
                         cards.add(sideThumbnail);
@@ -1906,10 +1903,10 @@ public final class FeedVideoCardsPatch {
      * Injection point.
      * Called when a compact video is bound, such as a video of the watch history, which is not drawn by Litho.
      * The like count and the view count are drawn on its thumbnail, the same as on the thumbnails beside the texts
-     * of the Litho lists.
+     * of the Litho lists, and its duration is drawn as glass.
      */
     public static void onCompactVideoBound(TextView titleView, @Nullable String videoId) {
-        if (!FeedEngagementCountsPatch.ENABLED && !FeedViewCountPatch.ENABLED) {
+        if (!FeedEngagementCountsPatch.ENABLED && !FeedViewCountPatch.ENABLED && !GlassThumbnailBadgesPatch.ENABLED) {
             return;
         }
         try {
@@ -1945,6 +1942,7 @@ public final class FeedVideoCardsPatch {
             duration = new Rect(0, 0, durationView.getWidth(), durationView.getHeight());
             ((ViewGroup) thumbnail).offsetDescendantRectToMyCoords(durationView, duration);
         }
+        GlassThumbnailBadgesPatch.onCompactVideoLaidOut(thumbnail, durationView);
         final Rect frame = new Rect(0, 0, thumbnail.getWidth(), thumbnail.getHeight());
         if (duration == null) {
             // The duration is not found, so its position is estimated, and the badge does not overlap it.

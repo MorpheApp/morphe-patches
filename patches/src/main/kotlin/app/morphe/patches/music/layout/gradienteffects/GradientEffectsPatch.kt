@@ -16,6 +16,7 @@ import app.morphe.patches.music.layout.miniplayer.SwitchToggleColorLegacyFingerp
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
 import app.morphe.patches.music.misc.litho.filter.lithoFilterPatch
 import app.morphe.patches.music.misc.playservice.is_9_32_or_greater
+import app.morphe.patches.music.misc.playservice.is_9_50_or_greater
 import app.morphe.patches.music.misc.playservice.versionCheckPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
@@ -75,7 +76,12 @@ val gradientEffectsPatch = patch(
             """
         )
 
-        PlayerBottomSheetColorFingerprint.method.addInstructions(
+        val playerBottomSheetColorFingerprint = if (is_9_50_or_greater) {
+            PlayerBottomSheetColorStaticFingerprint
+        } else {
+            PlayerBottomSheetColorFingerprint
+        }
+        playerBottomSheetColorFingerprint.method.addInstructions(
             0,
             """
                 invoke-static {}, $EXTENSION_CLASS->disablePlayerBackgroundGradient()Z

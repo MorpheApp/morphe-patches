@@ -214,6 +214,7 @@ Sovelluksen toiminta ei näytä riippuvan ominaisuuslipusta"</string>
 Toiminta katosi aiemmin haussa, joten mukana voi olla useampi lippu tai jokin vastaus oli väärin"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">Määritä MicroG-asetukset</string>
   <string name="microg_settings_ai_hint">Hallitse Googlen tilin kirjautumista, GmsCorea ja taustalla tapahtuvia push-ilmoitusasetuksia</string>
   <string name="microg_settings_summary">Avaa MicroG-asetukset</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -248,6 +249,9 @@ Jos akun optimointeja ei muuteta, voit kokea:
 • Sovellus saattaa sulkeutua satunnaisesti
 • Ilmoitukset eivät välttämättä toimi
 • Taustalla toistaminen ei välttämättä toimi"</string>
+  <string name="morphe_gms_core_remote_auth_title">Kirjaudu Google-sovelluksiin</string>
+  <string name="morphe_gms_core_remote_auth_summary">Sallii kirjautumisen muihin Google-sovelluksiin MicroG:n kautta</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Vaatii päivityksen uusimpaan MicroG-RE-versioon</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Avaa järjestelmän jakovalikko</string>
   <string name="morphe_open_system_share_sheet_summary">Avaa järjestelmän jakovalikon sovelluksen oman valikon sijasta sisällön jaettaessa</string>

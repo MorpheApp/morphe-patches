@@ -95,6 +95,7 @@ public final class ReplayVideoButton {
 
             ImageView button = PlayerOverlayButton.addButton(
                     controlsView,
+                    PlayerButton.REPLAY_VIDEO,
                     getIconName(),
                     ReplayVideoButton::isAvailable,
                     view -> toggleReplay(),

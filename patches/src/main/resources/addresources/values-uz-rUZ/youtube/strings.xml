@@ -480,6 +480,8 @@ Ma'lumot: Jonli efirlarda ishlamasligi mumkin"</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">Ko\'rib chiqish uchun miniatyuralarni suring</string>
   <string name="morphe_feed_thumbnail_scrub_summary">Lenta videosining miniaturasini qisqa muddat bosib turing va videoni ko\'rib chiqish hamda uni tanlangan vaqtda ochish uchun yon tomonga suring. Bekor qilish uchun miniaturadan tashqari yuqoriga yoki pastga suring</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Srubbing videoni ochadi</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Thumbnail scrubni qo\"yib yuborganda videoni tanlangan vaqtda ochadi. Faqat oldindan ko\"rish uchun o\"chiring</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Bekor qilish uchun qo\'yib yuboring</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Sekish harakatini yoqish</string>
@@ -690,8 +692,6 @@ Sozlamalarga kirish uchun Navigation → Toolbar → Show Settings button orqali
   <string name="morphe_navigation_bar_style_entry_3">Shaffof</string>
   <string name="morphe_navigation_bar_style_entry_4">Yopiq</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Ushbu uslub qurilmangiz yoki YouTube versiyasi tomonidan qo\'llab-quvvatlanmasligi mumkin va bu maket muammolariga yoki ilovaning yopilib qolishiga olib kelishi mumkin</string>
-  <string name="morphe_navigation_buttons_order_title">Navigatsiya tugmalari tartibi</string>
-  <string name="morphe_navigation_buttons_order_summary">Navigatsiya panelidagi tugmalar tartibini o\'zgartirish uchun ularni suring</string>
   <string name="morphe_show_search_button_title">Qidiruv tugmasini koʻrsatish</string>
   <string name="morphe_show_settings_button_type_summary">Yoqilganda bosish Morphe sozlamalarini ochadi, uzoq bosish YouTube sozlamalarini ochadi; almashtirish uchun o\'chiring</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -706,6 +706,13 @@ Sozlamalarga kirish uchun Navigation → Toolbar → Show Settings button orqali
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Qoʻshimcha tugmalar</string>
   <string name="morphe_overlay_buttons_screen_summary">Video pleer ustida qaysi tugmalar ko\'rinishini tanlang</string>
+  <string name="morphe_player_buttons_layout_title">Tugmalarning joylashuvi</string>
+  <string name="morphe_player_buttons_layout_summary">Tugmalarni pleyerning yuqori yoki pastki qismiga ko\'chirish uchun ularni suring</string>
+  <string name="morphe_player_buttons_layout_empty">Joylashuvini tanlash uchun tugmani yoqing</string>
+  <string name="morphe_player_buttons_layout_overlapping">Bir qatorda tugmalar juda ko\'p, ularning ba\'zilari ustma-ust tushib qolmoqda</string>
+  <string name="morphe_player_buttons_layout_old_style">Eski uslubdagi tugmalarni ko\'chirish imkoni yo\'q</string>
+  <string name="morphe_player_buttons_layout_move_left">Chapga surish</string>
+  <string name="morphe_player_buttons_layout_move_right">O\"ngga surish</string>
   <string name="morphe_hide_autoplay_button_title">Avtomatik ijro tugmasini yashirish</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">Yozuvlar tugmasini yashirish</string>
@@ -862,7 +869,6 @@ Qidiruv YouTube kuki-fayllarini yoki akkaunt ma'lumotlarini emas, balki video ID
   <string name="morphe_caption_appearance_shared_layout">Umumiy maket</string>
   <string name="morphe_caption_appearance_bottom">Pastki</string>
   <string name="morphe_caption_appearance_top">Yuqori</string>
-  <string name="morphe_caption_appearance_accessibility_override">Android subtitrlari sozlamalari bilan almashtirilgan.</string>
   <string name="morphe_caption_appearance_auto_save">Oïzgarishlar avtomatik ravishda saqlanadi</string>
   <string name="morphe_caption_appearance_reset_primary">Asosiy uslubni qayta tiklash</string>
   <string name="morphe_caption_appearance_reset_secondary">Yordamchi uslubni qayta tiklash</string>
@@ -1950,8 +1956,6 @@ Cheklovlar:
   <string name="morphe_change_start_page_entry_your_clips">O\'z kliplaringiz</string>
   <string name="morphe_change_start_page_entry_your_videos">Videolaringiz</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">Holat paneli yuqori panellarni yopishini tuzatish</string>
-  <string name="morphe_fix_status_bar_layout_summary">Holat panelining maketini izchil saqlaydi, shunda u yuqori panellarni yopmaydi va pleyer tepasida bo\'sh joy qoldirmaydi. Agar ilova ishdan chiqsa yoki yuqori panellar noto\'g\'ri ko\'rinsa, buni o\'chiring</string>
   <string name="morphe_hide_status_bar_title">Holat panelini yashirish</string>
   <string name="morphe_hide_status_bar_ai_hint">Yuqoridagi soat, batareya va bildirishnomalar joylashgan tizim panelini yashiring</string>
   <string name="morphe_hide_status_bar_summary">Tizim holat panelini yashiradi. Uni bir lahzaga ko\'rish uchun yuqori chetdan pastga suring</string>

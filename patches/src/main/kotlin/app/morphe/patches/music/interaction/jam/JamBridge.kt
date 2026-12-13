@@ -31,15 +31,15 @@ internal fun ProtoAbi.decode(
     """
 }
 
-internal fun invokeKind(reference: MethodReference): String {
-    val owner = classDefByOrNull(reference.definingClass)
-    return when {
-        reference.name == "<init>" -> "invoke-direct"
-        reference is Method && AccessFlags.PRIVATE.isSet(reference.accessFlags) -> "invoke-direct"
-        owner != null && AccessFlags.INTERFACE.isSet(owner.accessFlags) -> "invoke-interface"
+/** The invoke instruction that calls this instance method. */
+internal val MethodReference.invokeOpcode: String
+    get() = when {
+        name == "<init>" -> "invoke-direct"
+        this is Method && AccessFlags.PRIVATE.isSet(accessFlags) -> "invoke-direct"
+        classDefByOrNull(definingClass)?.let { AccessFlags.INTERFACE.isSet(it.accessFlags) } == true ->
+            "invoke-interface"
         else -> "invoke-virtual"
     }
-}
 
 /**
  * Implements an interface method that calls a zero-argument native accessor
@@ -71,7 +71,7 @@ internal fun installNativeAccessor(
         buildString {
             if (opaqueReceiver) appendLine("check-cast p1, ${accessor.definingClass}")
             if (receiverField != null) appendLine("iget-object v0, p0, $receiverField")
-            appendLine("${invokeKind(accessor)} {$receiver}, $accessor")
+            appendLine("${accessor.invokeOpcode} {$receiver}, $accessor")
             appendLine("move-result$suffix v0")
             appendLine("return$suffix v0")
         }

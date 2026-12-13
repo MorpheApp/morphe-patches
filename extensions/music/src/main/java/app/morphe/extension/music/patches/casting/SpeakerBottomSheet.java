@@ -8,26 +8,20 @@
 package app.morphe.extension.music.patches.casting;
 
 import static app.morphe.extension.shared.StringRef.str;
-import static app.morphe.extension.shared.ui.Dim.dp;
 
 import android.app.Activity;
 import android.content.Context;
 import android.content.pm.PackageManager;
-import android.content.res.ColorStateList;
-import android.graphics.Color;
-import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
-import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
@@ -40,22 +34,16 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.cast.CastDeviceFinder;
+import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.CustomDialog;
+import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
 
 /**
  * Bottom sheet that lists the speakers, and controls the connected one.
- * <p>
- * YouTube Music is always dark, so the colors are fixed.
  */
 final class SpeakerBottomSheet {
 
-    private static final int SHEET_COLOR = 0xFF212121;
-    private static final int ROW_COLOR = 0xFF2C2C2C;
-    private static final int ICON_BACKGROUND_COLOR = 0xFF3A3A3A;
-    private static final int PRIMARY_TEXT_COLOR = Color.WHITE;
-    private static final int SECONDARY_TEXT_COLOR = 0xFFAAAAAA;
-    private static final int ACCENT_COLOR = 0xFF3EA6FF;
-    private static final int DISCONNECT_COLOR = 0xFFFF4E45;
     private static final int MAX_LIST_HEIGHT_PERCENT = 40;
     private static final int MAX_VOLUME = 100;
 
@@ -90,8 +78,7 @@ final class SpeakerBottomSheet {
     private SpeakerBottomSheet(View castButton) {
         context = castButton.getContext();
 
-        LinearLayout sheet = SheetBottomDialog.createMainLayout(context, SHEET_COLOR);
-        sheet.setPadding(dp(20), 0, dp(20), dp(24));
+        LinearLayout sheet = SheetBottomDialog.createMainLayout(context, str("morphe_music_casting_sheet_title"));
         dialog = SheetBottomDialog.createSlideDialog(context, sheet);
         dialog.setOnDismissListener(d -> {
             SonosDiscovery.setListener(null);
@@ -103,25 +90,21 @@ final class SpeakerBottomSheet {
             SpeakerManager.setVolumeListener(null);
         });
 
-        sheet.addView(text(str("morphe_music_casting_sheet_title"), 19, PRIMARY_TEXT_COLOR, true),
-                withMargins(dp(16), 0));
-        statusView = text("", 13, SECONDARY_TEXT_COLOR, false);
-        sheet.addView(statusView, withMargins(dp(2), dp(12)));
+        statusView = CustomDialog.createSecondaryText(context, "", 14);
+        statusView.setGravity(Gravity.CENTER_HORIZONTAL);
+        sheet.addView(statusView, withMargins(0, Dim.dp12));
 
         Speaker activeDevice = SpeakerManager.getActiveDevice();
         if (activeDevice != null) {
-            sheet.addView(activeDeviceCard(activeDevice), withMargins(0, dp(16)));
+            sheet.addView(activeDeviceCard(activeDevice));
         }
 
-        TextView header = text(str("morphe_music_casting_speakers_header"), 12, SECONDARY_TEXT_COLOR, true);
-        header.setAllCaps(true);
-        sheet.addView(header, withMargins(0, dp(8)));
+        sheet.addView(CustomDialog.createSectionTitle(context,
+                str("morphe_music_casting_speakers_header")));
 
         deviceList = new LinearLayout(context);
         deviceList.setOrientation(LinearLayout.VERTICAL);
-        ScrollView scrollView = SheetBottomDialog.createCappedScrollView(context, MAX_LIST_HEIGHT_PERCENT);
-        scrollView.addView(deviceList);
-        sheet.addView(scrollView, matchWidth());
+        SheetBottomDialog.addScrollableContent(sheet, deviceList, MAX_LIST_HEIGHT_PERCENT);
 
         View googleCastRow = row(ICON_CAST, str("morphe_music_casting_google_cast"),
                 str("morphe_music_casting_google_cast_summary"), chevron());
@@ -130,7 +113,7 @@ final class SpeakerBottomSheet {
             SpeakerManager.disconnect();
             castButton.post(() -> CastingPatch.openCastDialog(castButton));
         });
-        sheet.addView(googleCastRow, withMargins(dp(8), 0));
+        sheet.addView(googleCastRow, withMargins(Dim.dp8, 0));
     }
 
     private void open() {
@@ -209,53 +192,45 @@ final class SpeakerBottomSheet {
             final boolean isActive = activeDevice != null && activeDevice.id().equals(device.id());
             String subtitle = device.description();
             View trailing = isActive
-                    ? text(str("morphe_music_casting_active"), 12, ACCENT_COLOR, true)
+                    ? CustomDialog.createText(context, str("morphe_music_casting_active"), 14)
                     : chevron();
             View row = row(iconName(device), device.name(), subtitle, trailing);
-            if (isActive) {
-                ((GradientDrawable) row.getBackground()).setStroke(dp(1), ACCENT_COLOR);
-            } else {
+            if (!isActive) {
                 row.setOnClickListener(v -> {
                     dialog.dismiss();
                     SpeakerManager.connect(device);
                 });
             }
-            deviceList.addView(row, withMargins(0, dp(8)));
+            deviceList.addView(row, withMargins(0, Dim.dp8));
         }
     }
 
     private View activeDeviceCard(Speaker device) {
         LinearLayout card = new LinearLayout(context);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(roundedBackground(ROW_COLOR, 12));
-        card.setPadding(dp(14), dp(14), dp(14), dp(10));
+        CustomDialog.styleCard(card);
 
-        TextView disconnect = text(str("morphe_music_casting_disconnect"), 13, DISCONNECT_COLOR, true);
-        disconnect.setBackground(roundedBackground(ICON_BACKGROUND_COLOR, 14));
-        disconnect.setPadding(dp(12), dp(6), dp(12), dp(6));
-        disconnect.setOnClickListener(v -> {
+        Button disconnect = CustomDialog.createButton(context, str("morphe_music_casting_disconnect"), () -> {
             dialog.dismiss();
             SpeakerManager.disconnect();
         });
 
         card.addView(rowContent(iconName(device), device.name(),
-                str("morphe_music_casting_connected"),
-                ACCENT_COLOR, disconnect), matchWidth());
+                str("morphe_music_casting_connected"), disconnect));
 
         LinearLayout volumeRow = new LinearLayout(context);
         volumeRow.setGravity(Gravity.CENTER_VERTICAL);
-        volumeRow.addView(icon(ICON_VOLUME, SECONDARY_TEXT_COLOR), new LinearLayout.LayoutParams(dp(20), dp(20)));
+        volumeRow.addView(icon(ICON_VOLUME, ThemeUtils.getDialogSecondaryTextColor()),
+                new LinearLayout.LayoutParams(Dim.dp20, Dim.dp20));
 
         final int volume = Math.max(0, SpeakerManager.getSpeakerVolume());
-        SeekBar seekBar = new SeekBar(context);
+        SeekBar seekBar = SheetBottomDialog.createSlider(context);
         seekBar.setMax(MAX_VOLUME);
         seekBar.setProgress(volume);
-        seekBar.setProgressTintList(ColorStateList.valueOf(PRIMARY_TEXT_COLOR));
-        seekBar.setThumbTintList(ColorStateList.valueOf(PRIMARY_TEXT_COLOR));
-        volumeRow.addView(seekBar, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        volumeRow.addView(seekBar);
 
-        TextView label = text(volumeText(volume), 12, PRIMARY_TEXT_COLOR, true);
-        label.setMinWidth(dp(36));
+        TextView label = CustomDialog.createText(context, volumeText(volume), 14);
+        label.setMinWidth(Dim.dp36);
         label.setGravity(Gravity.END);
         volumeRow.addView(label);
 
@@ -278,7 +253,7 @@ final class SpeakerBottomSheet {
         });
         volumeSeekBar = seekBar;
         volumeLabel = label;
-        card.addView(volumeRow, withMargins(dp(10), 0));
+        card.addView(volumeRow, withMargins(Dim.dp10, 0));
         return card;
     }
 
@@ -298,37 +273,28 @@ final class SpeakerBottomSheet {
     }
 
     private View row(String iconName, String title, String subtitle, View trailing) {
-        LinearLayout row = rowContent(iconName, title, subtitle, SECONDARY_TEXT_COLOR, trailing);
-        row.setBackground(roundedBackground(ROW_COLOR, 10));
-        row.setPadding(dp(14), dp(10), dp(14), dp(10));
+        LinearLayout row = rowContent(iconName, title, subtitle, trailing);
+        CustomDialog.styleCard(row);
         return row;
     }
 
-    private LinearLayout rowContent(String iconName, String title, String subtitle, int subtitleColor, View trailing) {
+    private LinearLayout rowContent(String iconName, String title, String subtitle, View trailing) {
         LinearLayout row = new LinearLayout(context);
         row.setGravity(Gravity.CENTER_VERTICAL);
 
         FrameLayout iconCircle = new FrameLayout(context);
-        GradientDrawable circle = new GradientDrawable();
-        circle.setShape(GradientDrawable.OVAL);
-        circle.setColor(ICON_BACKGROUND_COLOR);
-        iconCircle.setBackground(circle);
-        iconCircle.addView(icon(iconName, PRIMARY_TEXT_COLOR), new FrameLayout.LayoutParams(dp(20), dp(20), Gravity.CENTER));
-        row.addView(iconCircle, new LinearLayout.LayoutParams(dp(36), dp(36)));
+        iconCircle.setBackground(CustomDialog.createCircleBackground(ThemeUtils.getDialogFaintColor()));
+        iconCircle.addView(icon(iconName, ThemeUtils.getDialogTextColor()),
+                new FrameLayout.LayoutParams(Dim.dp20, Dim.dp20, Gravity.CENTER));
+        row.addView(iconCircle, new LinearLayout.LayoutParams(Dim.dp36, Dim.dp36));
 
         LinearLayout texts = new LinearLayout(context);
         texts.setOrientation(LinearLayout.VERTICAL);
-        TextView titleView = text(title, 15, PRIMARY_TEXT_COLOR, true);
-        titleView.setSingleLine(true);
-        titleView.setEllipsize(TextUtils.TruncateAt.END);
-        texts.addView(titleView);
-        TextView subtitleView = text(subtitle, 12, subtitleColor, false);
-        subtitleView.setSingleLine(true);
-        subtitleView.setEllipsize(TextUtils.TruncateAt.END);
-        texts.addView(subtitleView);
+        texts.addView(CustomDialog.toSingleLine(CustomDialog.createText(context, title, 16)));
+        texts.addView(CustomDialog.toSingleLine(CustomDialog.createSecondaryText(context, subtitle, 12)));
         LinearLayout.LayoutParams textsParams = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
-        textsParams.setMarginStart(dp(12));
-        textsParams.setMarginEnd(dp(8));
+        textsParams.setMarginStart(Dim.dp12);
+        textsParams.setMarginEnd(Dim.dp8);
         row.addView(texts, textsParams);
 
         row.addView(trailing);
@@ -336,8 +302,8 @@ final class SpeakerBottomSheet {
     }
 
     private View chevron() {
-        View chevron = icon(ICON_CHEVRON, SECONDARY_TEXT_COLOR);
-        chevron.setLayoutParams(new LinearLayout.LayoutParams(dp(20), dp(20)));
+        View chevron = icon(ICON_CHEVRON, ThemeUtils.getDialogSecondaryTextColor());
+        chevron.setLayoutParams(new LinearLayout.LayoutParams(Dim.dp20, Dim.dp20));
         return chevron;
     }
 
@@ -347,24 +313,6 @@ final class SpeakerBottomSheet {
         ImageView view = new ImageView(context);
         view.setImageDrawable(drawable);
         return view;
-    }
-
-    private TextView text(String text, float sizeSp, int color, boolean bold) {
-        TextView view = new TextView(context);
-        view.setText(text);
-        view.setTextSize(sizeSp);
-        view.setTextColor(color);
-        if (bold) {
-            view.setTypeface(Typeface.DEFAULT_BOLD);
-        }
-        return view;
-    }
-
-    private static GradientDrawable roundedBackground(int color, int radiusDp) {
-        GradientDrawable background = new GradientDrawable();
-        background.setColor(color);
-        background.setCornerRadius(dp(radiusDp));
-        return background;
     }
 
     private static LinearLayout.LayoutParams matchWidth() {

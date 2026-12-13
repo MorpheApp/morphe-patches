@@ -214,6 +214,7 @@ Chování aplikace pravděpodobně není řízeno žádným příznakem."</strin
 Chování zmizelo dříve v průzkumu, takže může být zapojeno více než jeden příznak nebo jedna z odpovědí byla špatná."</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">Konfigurovat možnosti MicroG</string>
   <string name="microg_settings_ai_hint">Správa přihlášení k účtu Google, GmsCore a nastavení push oznámení na pozadí</string>
   <string name="microg_settings_summary">Otevřte nastavení MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -248,6 +249,9 @@ Pokud se optimalizace baterie nezmění, můžete zaznamenat:
 • Aplikace se může náhodně zavřít
 • Oznámení nemusí fungovat
 • Přehrávání na pozadí nemusí fungovat"</string>
+  <string name="morphe_gms_core_remote_auth_title">Přihlaste se do aplikací Google</string>
+  <string name="morphe_gms_core_remote_auth_summary">Umožňuje přihlášení do jiných aplikací Google prostřednictvím MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Vyžaduje aktualizaci na nejnovější MicroG-RE</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Otevírat systémový panel sdílení</string>
   <string name="morphe_open_system_share_sheet_summary">Při sdílení obsahu otevře systémové menu pro sdílení namísto toho v aplikaci</string>

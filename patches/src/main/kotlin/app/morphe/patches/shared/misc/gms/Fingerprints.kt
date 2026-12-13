@@ -1,6 +1,9 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/3481
+ * https://github.com/MorpheApp/morphe-patches/pull/5145
+ * https://github.com/MorpheApp/morphe-patches/pull/5844
+ * https://github.com/MorpheApp/morphe-patches/pull/6189
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -87,6 +90,7 @@ internal object GnpRegistrationTargetSuspendFingerprint : Fingerprint(
         )
     )
 )
+
 internal object GooglePlayUtilityFingerprint : Fingerprint(
     accessFlags = listOf(AccessFlags.PUBLIC, AccessFlags.STATIC),
     returnType = "I",
@@ -108,7 +112,6 @@ internal object ServiceCheckFingerprint : Fingerprint(
 internal object GmsCoreSupportFingerprint : Fingerprint(
     definingClass = EXTENSION_CLASS,
     name = "getGmsCoreVendorGroupId",
-    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
     returnType = "Ljava/lang/String;",
     parameters = listOf()
 )

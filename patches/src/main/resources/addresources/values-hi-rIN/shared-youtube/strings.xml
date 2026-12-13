@@ -186,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' के लिए एक अलग साइन-इन की आवश्यकता है। जारी रखने के लिए यहाँ टैप करें</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">वर्तमान में \'Android VR\' में साइन इन है</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">इस फ़ीचर का उपयोग करने के लिए, \'Default client\' को \'Android VR\' में बदलें</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">इस सुविधा का उपयोग करने के लिए, \'Default client\' को \'Android VR\' में बदलें</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG-RE द्वारा नियंत्रित
+
+लिगेसी साइन-इन फ्लो का उपयोग करने के लिए, 'Sign in to Google apps' को अक्षम करें"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">\'Android VR\' में साइन इन करें</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"'Android VR' में साइन इन करने से कुछ उपयोगकर्ताओं की प्लेबैक समस्याएं ठीक हो सकती हैं
 
@@ -532,6 +536,8 @@ PotHelper डाउनलोड करने के लिए यहां ट�
   <string name="morphe_navigation_bar_glass_size_height">ऊँचाई</string>
   <string name="morphe_navigation_bar_glass_size_width">अधिकतम चौड़ाई</string>
   <string name="morphe_navigation_bar_glass_title">ग्लास नेविगेशन बार सक्षम करें</string>
+  <string name="morphe_navigation_buttons_order_title">नविगेशन बटन का क्रम</string>
+  <string name="morphe_navigation_buttons_order_summary">नविगेशन बार में उनका क्रम बदलने के लिए बटनों को खींचें</string>
   <string name="morphe_positive_number_invalid">वैल्यू एक पॉजिटिव नंबर होना चाहिए</string>
   <string name="morphe_private_user_id_invalid">प्राइवेट यूजर आईडी कम से कम 30 वर्णों की होनी चाहिए</string>
   <string name="morphe_private_user_id_title">आपका प्राइवेट यूजर ID</string>

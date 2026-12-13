@@ -148,6 +148,34 @@ public class CustomDialogListPreference extends ListPreference implements Settin
         return row;
     }
 
+    /**
+     * Shows the checkmark of a row of {@link #createCheckedListItem(Context)},
+     * or the empty space that keeps the text of all rows aligned.
+     */
+    public static void setItemChecked(View row, boolean checked) {
+        row.findViewById(ID_MORPHE_CHECK_ICON).setVisibility(checked ? View.VISIBLE : View.GONE);
+        row.findViewById(ID_MORPHE_CHECK_ICON_PLACEHOLDER)
+                .setVisibility(checked ? View.GONE : View.INVISIBLE);
+    }
+
+    /**
+     * Adds a dimmed second line below the text of a row of {@link #createCheckedListItem(Context, int)}.
+     */
+    public static TextView addItemSummary(LinearLayout row) {
+        TextView text = row.findViewById(ID_MORPHE_ITEM_TEXT);
+        final int index = row.indexOfChild(text);
+        LinearLayout column = new LinearLayout(row.getContext());
+        column.setOrientation(LinearLayout.VERTICAL);
+        row.removeView(text);
+        row.addView(column, index, text.getLayoutParams());
+
+        TextView summary = CustomDialog.createSecondaryText(row.getContext(), "", 12);
+        column.addView(text, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        column.addView(summary);
+        return summary;
+    }
+
     static LinearLayout createCheckedListItem(Context context, int verticalPadding, int checkMarginEnd) {
         LinearLayout row = new LinearLayout(context);
         row.setOrientation(LinearLayout.HORIZONTAL);

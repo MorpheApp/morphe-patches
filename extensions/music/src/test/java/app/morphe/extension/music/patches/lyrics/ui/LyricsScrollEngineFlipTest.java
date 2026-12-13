@@ -94,6 +94,16 @@ public class LyricsScrollEngineFlipTest {
     }
 
     @Test
+    public void scrolledReflowUsesNoCascadeDelay() {
+        LyricsScrollEngine.LyricsItemFlip flip = new LyricsScrollEngine.LyricsItemFlip();
+        SpringEasing.LyricsSpring spring = new SpringEasing.LyricsSpring(200f);
+
+        flip.replaceWithSingleSpring(0f, -42f, 0f, spring);
+
+        assertEquals(-42f, flip.translation(0f), 0.001f);
+    }
+
+    @Test
     public void lastTopTracksReset() {
         LyricsScrollEngine.LyricsItemFlip flip = new LyricsScrollEngine.LyricsItemFlip();
         flip.reset(250f);

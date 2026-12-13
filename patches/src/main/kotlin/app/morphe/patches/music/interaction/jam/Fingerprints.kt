@@ -860,6 +860,25 @@ internal object BottomSheetPeekHeightFingerprint : Fingerprint(
     )
 )
 
+/**
+ * 9.50+ version of [BottomSheetPeekHeightFingerprint]. The attribute before bottomSheetPeekHeight
+ * was removed, so it is now styleable index 2 and is no longer read right after another dimension.
+ */
+internal object BottomSheetPeekHeight950Fingerprint : Fingerprint(
+    definingClass = "Lcom/google/android/apps/youtube/music/watchpage/ui/WatchWhileLayout;",
+    name = "<init>",
+    parameters = listOf("Landroid/content/Context;", "Landroid/util/AttributeSet;"),
+    filters = listOf(
+        literal(2),
+        methodCall(
+            definingClass = "Landroid/content/res/TypedArray;",
+            name = "getDimensionPixelSize",
+            location = MatchAfterImmediately(),
+        ),
+        opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
+    )
+)
+
 /** The time bar's base view holds the model the setter replaces. */
 internal object ClockModelSetterFingerprint : Fingerprint(
     definingClass = { PlaybackTimeBarFingerprint.originalClassDef.superclass!! },

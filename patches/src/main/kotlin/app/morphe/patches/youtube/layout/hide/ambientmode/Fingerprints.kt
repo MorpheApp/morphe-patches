@@ -10,6 +10,8 @@ import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.literal
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
+import app.morphe.patcher.resource.ResourceType
+import app.morphe.patcher.resourceLiteral
 import app.morphe.patcher.string
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -309,5 +311,29 @@ internal object SetFullScreenBackgroundColorFingerprint : Fingerprint(
     parameters = listOf("Z", "I", "I", "I", "I"),
     filters = listOf(
         methodCall(name = "setBackgroundColor", location = MatchAfterLast())
+    )
+)
+
+/**
+ * Inflates the promo of a page with nothing to show, such as the subscriptions with no channel.
+ */
+internal object BackgroundPromoViewFingerprint : Fingerprint(
+    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC),
+    returnType = "Landroid/view/View;",
+    filters = listOf(
+        resourceLiteral(ResourceType.LAYOUT, "background_promo_zero_state")
+    )
+)
+
+/**
+ * Binds the promo of [BackgroundPromoViewFingerprint] and fills its container with the
+ * background color of the promo.
+ */
+internal object BackgroundPromoBindFingerprint : Fingerprint(
+    classFingerprint = BackgroundPromoViewFingerprint,
+    returnType = "V",
+    filters = listOf(
+        methodCall(smali = "Landroid/view/ViewGroup;->removeAllViews()V"),
+        methodCall(smali = "Landroid/view/ViewGroup;->setBackgroundColor(I)V")
     )
 )

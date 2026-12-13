@@ -214,6 +214,7 @@ Sada je blokirana."</string>
 Ponašanje je nestalo ranije u pretraživanju, pa je možda uključeno više zastavica ili je jedan od odgovora bio pogrešan."</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">Konfigurirajte MicroG opcije</string>
   <string name="microg_settings_ai_hint">Upravljanje prijavom u Google račun, GmsCore-om i postavkama push obavijesti u pozadini</string>
   <string name="microg_settings_summary">Otvorite MicroG postavke </string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -248,6 +249,9 @@ Ako se optimizacija baterije ne promijeni, mogli biste doživjeti:
 • Aplikacija se može nasumično zatvoriti
 • Obavijesti možda neće raditi
 • Reprodukcija u pozadini možda neće raditi"</string>
+  <string name="morphe_gms_core_remote_auth_title">Prijava u Googleove aplikacije</string>
+  <string name="morphe_gms_core_remote_auth_summary">Omogućuje prijavu u druge Googleove aplikacije putem MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Zahtijeva ažuriranje na najnoviji MicroG-RE</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Otvori tablicu dijeljenja sustava</string>
   <string name="morphe_open_system_share_sheet_summary">Otvara sustavni izbornik za dijeljenje umjesto onog unutar aplikacije prilikom dijeljenja sadržaja</string>

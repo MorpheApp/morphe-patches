@@ -360,7 +360,7 @@ private fun resolveMenu(
     return QueueMenuAbi(dispatcher, dispatch, callback.responseType, callback.responseItems)
 }
 
-private fun resolveMutation(removal: Match, move: MethodReference): QueueMutationAbi {
+internal fun resolveMutation(removal: Match, move: MethodReference): QueueMutationAbi {
     val provider = removal.instructionMatches[1].fieldReference
     val providerMethod = removal.instructionMatches[2].methodReference
     val notifierType = removal.instructionMatches[3].castType()

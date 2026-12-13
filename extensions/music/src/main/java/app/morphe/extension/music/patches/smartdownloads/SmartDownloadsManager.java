@@ -11,6 +11,7 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.graphics.Bitmap;
 import android.media.MediaMetadata;
+import android.os.SystemClock;
 
 import androidx.annotation.Nullable;
 
@@ -62,6 +63,10 @@ public final class SmartDownloadsManager {
      */
     private static final long STALE_TRACK_DAYS = 90;
     private static final int THUMBNAIL_SIZE_PX = 120;
+    /**
+     * How long metadata of the next song can wait for its video id.
+     */
+    private static final long NEXT_SONG_METADATA_MAX_WAIT_MS = 2000;
 
     private static final String SERVICE_LIKE = "like/like";
     private static final String SERVICE_REMOVE_LIKE = "like/removelike";
@@ -85,6 +90,17 @@ public final class SmartDownloadsManager {
     private volatile Bitmap metadataThumbnail;
     @Nullable
     private Bitmap metadataArt;
+    /**
+     * Metadata of another song that came before its video id, held for the next video id.
+     * Used only on the main thread.
+     */
+    @Nullable
+    private MediaMetadata nextSongMetadata;
+    private long nextSongMetadataUptimeMs;
+    /**
+     * Metadata of more than one other song came before the video id changed.
+     */
+    private boolean nextSongMetadataIsAmbiguous;
 
     private volatile String activeVideoId = "";
     private long accumulatedPlayMs;
@@ -149,11 +165,71 @@ public final class SmartDownloadsManager {
      */
     void onMetadataUpdated(MediaMetadata metadata) {
         String mediaId = metadata.getString(MediaMetadata.METADATA_KEY_MEDIA_ID);
-        String videoId = mediaId != null && VideoInformation.isVideoId(mediaId)
-                ? mediaId
-                : VideoInformation.getVideoId();
+        final boolean hasMediaId = VideoInformation.isVideoId(mediaId);
+        String videoId = hasMediaId ? mediaId : VideoInformation.getVideoId();
         if (!VideoInformation.isVideoId(videoId)) return;
 
+        // On a skip the app publishes the next song before the video id changes. Without a
+        // media id the only sign is a new title or artist for the same video id.
+        if (!hasMediaId && videoId.equals(metadataVideoId)
+                && isOtherSong(metadataTitle, metadataArtist, metadata)) {
+            MediaMetadata held = nextSongMetadata;
+            if (held != null && isOtherSong(getText(held, MediaMetadata.METADATA_KEY_TITLE),
+                    getText(held, MediaMetadata.METADATA_KEY_ARTIST), metadata)) {
+                // More than one song was skipped, and the next video id can be any of them.
+                nextSongMetadataIsAmbiguous = true;
+            }
+            nextSongMetadata = metadata;
+            nextSongMetadataUptimeMs = SystemClock.uptimeMillis();
+            return;
+        }
+
+        clearNextSongMetadata();
+        applyMetadata(metadata, videoId);
+    }
+
+    /**
+     * @return The trimmed text, or an empty string if the metadata has no text for the key.
+     */
+    private static String getText(MediaMetadata metadata, String key) {
+        String text = metadata.getString(key);
+        return text == null ? "" : text.trim();
+    }
+
+    private static boolean isOtherSong(String title, String artist, MediaMetadata metadata) {
+        if (title.isEmpty()) return false;
+
+        String otherTitle = getText(metadata, MediaMetadata.METADATA_KEY_TITLE);
+        if (!otherTitle.isEmpty() && !otherTitle.equals(title)) return true;
+
+        String otherArtist = getText(metadata, MediaMetadata.METADATA_KEY_ARTIST);
+        return !otherArtist.isEmpty() && !artist.isEmpty() && !otherArtist.equals(artist);
+    }
+
+    private void clearNextSongMetadata() {
+        nextSongMetadata = null;
+        nextSongMetadataIsAmbiguous = false;
+    }
+
+    /**
+     * Applies the held metadata to the next video id if it came in time and belongs to one song.
+     * Otherwise it's dropped, as it can't be told which song it belongs to.
+     */
+    private void applyNextSongMetadata(String newVideoId) {
+        MediaMetadata nextSong = nextSongMetadata;
+        if (nextSong == null) return;
+        final boolean ambiguous = nextSongMetadataIsAmbiguous;
+        clearNextSongMetadata();
+
+        final long waitedMs = SystemClock.uptimeMillis() - nextSongMetadataUptimeMs;
+        if (ambiguous || waitedMs > NEXT_SONG_METADATA_MAX_WAIT_MS || !VideoInformation.isVideoId(newVideoId)) {
+            Logger.printDebug(() -> "Held metadata dropped, ambiguous: " + ambiguous + " waited: " + waitedMs + "ms");
+            return;
+        }
+        applyMetadata(nextSong, newVideoId);
+    }
+
+    private void applyMetadata(MediaMetadata metadata, String videoId) {
         if (!videoId.equals(metadataVideoId)) {
             metadataVideoId = videoId;
             metadataTitle = "";
@@ -164,10 +240,10 @@ public final class SmartDownloadsManager {
 
         // The app publishes metadata without an artist between two calls for the same song,
         // so only text that is there is kept.
-        String title = metadata.getString(MediaMetadata.METADATA_KEY_TITLE);
-        String artist = metadata.getString(MediaMetadata.METADATA_KEY_ARTIST);
-        if (title != null && !title.isBlank()) metadataTitle = title.trim();
-        if (artist != null && !artist.isBlank()) metadataArtist = artist.trim();
+        String title = getText(metadata, MediaMetadata.METADATA_KEY_TITLE);
+        String artist = getText(metadata, MediaMetadata.METADATA_KEY_ARTIST);
+        if (!title.isEmpty()) metadataTitle = title;
+        if (!artist.isEmpty()) metadataArtist = artist;
 
         Bitmap art = metadata.getBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART);
         if (art == null) art = metadata.getBitmap(MediaMetadata.METADATA_KEY_ART);
@@ -218,6 +294,8 @@ public final class SmartDownloadsManager {
     }
 
     private void onNewVideoId(String videoId) {
+        Utils.runOnMainThreadNowOrLater(() -> applyNextSongMetadata(videoId));
+
         activeVideoId = videoId;
         accumulatedPlayMs = 0;
         lastTickWallMs = System.currentTimeMillis();

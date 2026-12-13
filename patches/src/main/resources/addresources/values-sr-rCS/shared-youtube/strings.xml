@@ -186,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">Za \'Android VR\' je potrebna zasebna prijava. Dodirnite ovde da nastavite</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Trenutno ste prijavljeni na \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">Da biste koristili ovu funkciju, promenite \'Podrazumevani klijent\' na \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Da biste koristili ovu funkciju, promenite \'Podrazumevani klijent\' na \'Android VR\'</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Kontroliše MicroG-RE
+
+Da biste koristili zastareli tok prijave, onemogućite 'Prijava u Google aplikacije'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Prijavite se na \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Prijavljivanje na „Android VR” može popraviti probleme sa reprodukcijom za neke korisnike
 
@@ -531,6 +535,8 @@ ID video zapisa koji gledate šalje se Return YouTube Dislike API-ju, a vaši la
   <string name="morphe_navigation_bar_glass_size_height">Visina</string>
   <string name="morphe_navigation_bar_glass_size_width">Maksimalna širina</string>
   <string name="morphe_navigation_bar_glass_title">Omogući staklenu navigacionu traku</string>
+  <string name="morphe_navigation_buttons_order_title">Redosled dugmadi navigacije</string>
+  <string name="morphe_navigation_buttons_order_summary">Prevucite dugmad da biste promenili njihov redosled u navigacionoj traci</string>
   <string name="morphe_positive_number_invalid">Vrednost mora biti pozitivan broj</string>
   <string name="morphe_private_user_id_invalid">Privatni korisnički ID mora da ima najmanje 30 znakova</string>
   <string name="morphe_private_user_id_title">Vaš privatni korisnički ID</string>

@@ -12,6 +12,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.music.misc.extension.sharedExtensionPatch
+import app.morphe.patches.music.misc.playservice.is_9_50_or_greater
 import app.morphe.patches.music.misc.playservice.versionCheckPatch
 import app.morphe.patches.music.misc.settings.PreferenceScreen
 import app.morphe.patches.music.misc.settings.settingsPatch
@@ -83,7 +84,12 @@ val jamQueueSharingPatch = patch(
             "invoke-static { p0 }, $EXTENSION_CLASS->install(Landroid/app/Activity;)V",
         )
 
-        BottomSheetPeekHeightFingerprint.let {
+        val bottomSheetPeekHeightFingerprint = if (is_9_50_or_greater) {
+            BottomSheetPeekHeight950Fingerprint
+        } else {
+            BottomSheetPeekHeightFingerprint
+        }
+        bottomSheetPeekHeightFingerprint.let {
             it.method.apply {
                 val index = it.instructionMatches.last().index
                 val register = getInstruction<OneRegisterInstruction>(index).registerA

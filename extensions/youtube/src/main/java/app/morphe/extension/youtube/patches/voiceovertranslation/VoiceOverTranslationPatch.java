@@ -12,9 +12,7 @@ import static app.morphe.extension.youtube.patches.voiceovertranslation.Transcri
 import static app.morphe.extension.youtube.patches.voiceovertranslation.TranscriptTranslator.TRANSLATION_SERVICE_OPENROUTER;
 
 import android.app.Activity;
-import android.content.Intent;
 import android.media.AudioAttributes;
-import android.net.Uri;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
@@ -922,15 +920,8 @@ public class VoiceOverTranslationPatch {
                     .setTitle(str("morphe_vot_openrouter_credits_title"))
                     .setMessage(str("morphe_vot_openrouter_credits_message"))
                     .setOkButton()
-                    .setNeutralButton(str("morphe_vot_openrouter_open_website"), () -> {
-                        try {
-                            activity.startActivity(
-                                    new Intent(Intent.ACTION_VIEW, Uri.parse("https://openrouter.ai/credits"))
-                                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-                        } catch (Exception ex) {
-                            logError(() -> "Failed to open openrouter.ai", ex);
-                        }
-                    })
+                    .setNeutralButton(str("morphe_vot_openrouter_open_website"),
+                            () -> Utils.openLink("https://openrouter.ai/credits"))
                     .show();
         } catch (Exception ex) {
             logError(() -> "showOpenRouterCreditsDialog failure", ex);

@@ -103,6 +103,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Knappar med hög kontrast</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Visar de omarkerade knapparna i navigeringsfältet och de översta flikarna i svart i ljust läge och vitt i mörkt läge, istället för grått</string>
+  <!-- layout.bottombar.navigationLabelSizePatch -->
+  <string name="morphe_navigation_label_size_title">Etikettstorlek</string>
+  <string name="morphe_navigation_label_size_summary">Textstorlek för knappnamnen i navigeringsfältet. Namn som inte får plats avslutas med \"…\"</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
   <string name="morphe_collapse_all_comments_title">Knapp för att fälla ihop alla kommentarer</string>
   <string name="morphe_collapse_all_comments_summary">Visar en knapp bredvid kommentarsantalet i ett inlägg som fäller ihop eller expanderar alla kommentarer</string>
@@ -311,6 +314,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_for_you_tab_summary">Döljer fliken För dig i hemflödet, som även kan heta Upptäckt eller Utforska</string>
   <string name="morphe_hide_popular_tab_title">Dölj fliken Populärt</string>
   <string name="morphe_hide_popular_tab_summary">Döljer fliken Populärt i hemflödet</string>
+  <!-- layout.modern.savedHomeTabPatch -->
+  <string name="morphe_home_saved_tab_title">Visa fliken Sparade</string>
+  <string name="morphe_home_saved_tab_summary">Visar en flik för Sparade i flikfältet för hemfeedet som öppnar dina sparade inlägg när du är inloggad</string>
   <!-- layout.modern.homeFeedTabsPatch -->
   <string name="morphe_disable_home_feed_swipe_title">Inaktivera svepning i hemflödet</string>
   <string name="morphe_disable_home_feed_swipe_summary">Växla mellan flikar i hemflödet endast genom att trycka på dem, inte genom att svepa åt sidan</string>
@@ -497,6 +503,9 @@ Detta kan inte stängas av i appen. Endast rensning av appdata ångrar detta."</
   <string name="morphe_nsfw_blocked_message">Det här innehållet är inte tillgängligt eftersom NSFW-innehåll är permanent inaktiverat.</string>
   <string name="morphe_remove_nsfw_dialog_title">Ta bort varningsdialogruta för 18+</string>
   <string name="morphe_remove_nsfw_dialog_summary">Accepterar varningen för 18+-innehåll automatiskt när du besöker en subreddit</string>
+  <!-- layout.toasts.hideInAppToastsPatch -->
+  <string name="morphe_hide_in_app_toasts_title">Dölj aviseringar i appen</string>
+  <string name="morphe_hide_in_app_toasts_summary">Döljer Reddit-meddelanden, som bekräftelser för sparade inlägg eller nedladdade bilder</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
   <string name="morphe_hide_suspension_banner_title">Dölj banner för avstängning</string>
   <string name="morphe_hide_suspension_banner_summary">Döljer bannern på Hem och Inkorg medan ditt konto är avstängt eller bannlyst. Själva avstängningen gäller fortfarande</string>

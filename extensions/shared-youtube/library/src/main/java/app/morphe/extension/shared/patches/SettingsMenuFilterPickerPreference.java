@@ -40,6 +40,7 @@ import java.util.Set;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
+import app.morphe.extension.shared.ui.Dim;
 
 /**
  * Selecting a category grays and locks its children because the filter hides descendants
@@ -94,7 +95,7 @@ public class SettingsMenuFilterPickerPreference extends Preference {
             hint.setText(str("morphe_settings_menu_filter_picker_empty"));
             hint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
             hint.setTextColor(ThemeUtils.getAppForegroundColor());
-            hint.setPadding(0, 24, 0, 24);
+            hint.setPadding(0, Dim.dp24, 0, Dim.dp24);
             content.addView(hint, new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT));
@@ -188,20 +189,17 @@ public class SettingsMenuFilterPickerPreference extends Preference {
     private record Row(RowType type, String title, @Nullable String parentTitle) {}
 
     private static final class HierarchyAdapter extends BaseAdapter {
-        private static final int CHILD_INDENT_DP = 24;
         private static final float DISABLED_ALPHA = 0.5f;
 
         private final Context context;
         private final List<Row> rows;
         private final Set<String> selectedLower;
-        private final int childIndentPx;
         private final int foregroundColor;
 
         HierarchyAdapter(Context context, List<Row> rows, Set<String> selectedLower) {
             this.context = context;
             this.rows = rows;
             this.selectedLower = selectedLower;
-            this.childIndentPx = (int) (CHILD_INDENT_DP * context.getResources().getDisplayMetrics().density);
             this.foregroundColor = ThemeUtils.getAppForegroundColor();
         }
 
@@ -236,7 +234,7 @@ public class SettingsMenuFilterPickerPreference extends Preference {
             holder.itemText.setTextColor(foregroundColor);
             holder.itemText.setTypeface(null, row.type() == RowType.CATEGORY ? Typeface.BOLD : Typeface.NORMAL);
             holder.itemText.setPadding(
-                    row.type() == RowType.CHILD ? holder.defaultPaddingLeft + childIndentPx : holder.defaultPaddingLeft,
+                    row.type() == RowType.CHILD ? holder.defaultPaddingLeft + Dim.dp24 : holder.defaultPaddingLeft,
                     holder.itemText.getPaddingTop(),
                     holder.itemText.getPaddingRight(),
                     holder.itemText.getPaddingBottom());

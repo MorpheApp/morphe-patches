@@ -16,23 +16,11 @@ import app.morphe.patches.youtube.layout.hide.player.flyoutmenu.addPlayerFlyoutM
 import app.morphe.patches.youtube.layout.hide.player.flyoutmenu.playerFlyoutPreferences
 import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
-import app.morphe.patches.youtube.misc.playercontrols.addTopControl
-import app.morphe.patches.youtube.misc.playercontrols.initializeTopControl
-import app.morphe.patches.youtube.misc.playercontrols.legacyPlayerControlsPatch
+import app.morphe.patches.youtube.misc.playercontrols.addPlayerTopButton
+import app.morphe.patches.youtube.misc.playercontrols.playerTopButtonsPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.util.setExtensionIsPatchIncluded
-
-private val pictureinPictureButtonResourcePatch = patch {
-    dependsOn(
-        settingsPatch,
-        legacyPlayerControlsPatch,
-    )
-
-    execute {
-        copyPlayerButtonIcons("pictureinpicturebutton", "morphe_pip_button")
-    }
-}
 
 private const val EXTENSION_BUTTON = "Lapp/morphe/extension/youtube/videoplayer/PictureinPictureButton;"
 private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/PictureinPictureButtonPatch;"
@@ -42,27 +30,19 @@ val pictureinPictureButtonPatch = patch(
     description = "Adds an option to display a picture-in-picture button in the video player."
 ) {
     dependsOn(
-        pictureinPictureButtonResourcePatch,
         sharedExtensionPatch,
         settingsPatch,
-        legacyPlayerControlsPatch,
+        playerTopButtonsPatch,
         playerOverlayButtonsSettingsPatch,
         playerFlyoutPreferences,
-        flyoutPatch,
-        patch {
-            finalize {
-                addTopControl(
-                    "pictureinpicturebutton",
-                    "@+id/morphe_pip_button",
-                    "@+id/morphe_pip_button",
-                )
-            }
-        }
+        flyoutPatch
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
+        copyPlayerButtonIcons("pictureinpicturebutton", "morphe_pip_button")
+
         addPlayerOverlayPreferences(
             SwitchPreference("morphe_pip_button_overlay")
         )
@@ -70,7 +50,7 @@ val pictureinPictureButtonPatch = patch(
             SwitchPreference("morphe_pip_button_flyout")
         )
 
-        initializeTopControl(EXTENSION_BUTTON)
+        addPlayerTopButton(EXTENSION_BUTTON)
 
         setExtensionIsPatchIncluded(EXTENSION_CLASS)
     }

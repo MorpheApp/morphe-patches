@@ -12,16 +12,13 @@ import static app.morphe.extension.shared.ui.Dim.dp;
 
 import android.app.Dialog;
 import android.content.Context;
-import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
-import android.text.TextUtils;
-import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.CompoundButton;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -40,25 +37,20 @@ import app.morphe.extension.music.patches.soundproof.domain.ArtistStatus;
 import app.morphe.extension.music.patches.soundproof.domain.VoteMajority;
 import app.morphe.extension.music.patches.soundproof.domain.VoteMajority.VoteSide;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.CustomDialog;
+import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
 
 /**
  * Bottom sheet with the community votes for the artist of the current track, the vote buttons,
  * a switch to whitelist the artist, and a switch for the automatic skip.
  * <p>
- * It follows the current track while open. The player is always dark, so the colors are fixed.
+ * It follows the current track while open.
  */
 final class SoundProofSheet implements SoundProofManager.StateListener {
 
-    private static final int SHEET_COLOR = 0xFF212121;
-    private static final int CHIP_BORDER_COLOR = 0xFF5F5F5F;
-    private static final int PRIMARY_TEXT_COLOR = Color.WHITE;
-    private static final int SECONDARY_TEXT_COLOR = 0xFFB3B3B3;
-    private static final int TERTIARY_TEXT_COLOR = 0xFFA8A8A8;
-    private static final int CHIP_TEXT_COLOR = 0xFFD0D0D0;
-    private static final int EMPTY_BAR_COLOR = 0xFF424242;
-    private static final int SWITCH_OFF_THUMB_COLOR = 0xFFBDBDBD;
-    private static final int SWITCH_OFF_TRACK_COLOR = 0xFF5F5F5F;
     private static final int TINT_ALPHA = 41; // 16 %
     private static final float DISABLED_ALPHA = 0.4f;
     private static final String CHECK_MARK = "✓ ";
@@ -67,9 +59,7 @@ final class SoundProofSheet implements SoundProofManager.StateListener {
     private final Dialog dialog;
     /** Artist and votes, rebuilt for each assessment. */
     private final LinearLayout content;
-    /** Hidden while there is no artist to whitelist. */
-    private final View whitelistRow;
-    /** Kept out of {@link #content}, like {@link #skipSwitch}. */
+    /** Kept out of {@link #content}, like {@link #skipSwitch}. Hidden while there is no artist to whitelist. */
     private final Switch whitelistSwitch;
     /** Kept out of {@link #content}, so that rebuilding it does not cut the switch animation. */
     private final Switch skipSwitch;
@@ -86,22 +76,25 @@ final class SoundProofSheet implements SoundProofManager.StateListener {
         this.context = context;
 
         content = verticalLayout();
-        whitelistSwitch = toggleSwitch((button, isChecked) ->
+        whitelistSwitch = CustomDialog.createSwitch(
+                context, str("morphe_music_soundproof_sheet_never_skip_artist"), false);
+        whitelistSwitch.setOnCheckedChangeListener((button, isChecked) ->
                 SoundProofManager.getInstance().setArtistWhitelisted(isChecked));
-        whitelistRow = switchRow(str("morphe_music_soundproof_sheet_never_skip_artist"), whitelistSwitch);
-        skipSwitch = toggleSwitch((button, isChecked) ->
+        skipSwitch = CustomDialog.createSwitch(
+                context, str("morphe_music_soundproof_skip_ai_artists_title"), false);
+        skipSwitch.setOnCheckedChangeListener((button, isChecked) ->
                 SoundProofManager.getInstance().setSkipEnabled(isChecked));
 
-        LinearLayout switches = verticalLayout();
-        switches.addView(whitelistRow, matchWidth());
-        switches.addView(switchRow(str("morphe_music_soundproof_skip_ai_artists_title"), skipSwitch), matchWidth());
+        LinearLayout body = verticalLayout();
+        body.addView(content);
+        body.addView(whitelistSwitch, withTopMargin(Dim.dp16));
+        body.addView(skipSwitch);
+        body.addView(CustomDialog.createSecondaryText(
+                context, str("morphe_music_soundproof_sheet_source"), 12), withTopMargin(Dim.dp16));
 
-        LinearLayout sheet = SheetBottomDialog.createMainLayout(context, SHEET_COLOR);
-        sheet.setPadding(dp(24), 0, dp(24), dp(24));
-        sheet.addView(content, withTopMargin(dp(16)));
-        sheet.addView(switches, withTopMargin(dp(20)));
-        sheet.addView(text(str("morphe_music_soundproof_sheet_source"), 12, TERTIARY_TEXT_COLOR, false),
-                withTopMargin(dp(16)));
+        LinearLayout sheet = SheetBottomDialog.createMainLayout(
+                context, str("morphe_music_soundproof_screen_title"));
+        SheetBottomDialog.addScrollableContent(sheet, body);
 
         dialog = SheetBottomDialog.createSlideDialog(context, sheet);
         dialog.setOnDismissListener(d -> SoundProofManager.getInstance().removeListener(this));
@@ -121,7 +114,7 @@ final class SoundProofSheet implements SoundProofManager.StateListener {
         // Each does nothing when its switch was the one that changed.
         skipSwitch.setChecked(manager.isSkipEnabled());
         whitelistSwitch.setChecked(manager.isArtistWhitelisted());
-        whitelistRow.setVisibility(manager.getVoteTarget().isPresent() ? View.VISIBLE : View.GONE);
+        whitelistSwitch.setVisibility(manager.getVoteTarget().isPresent() ? View.VISIBLE : View.GONE);
         // Also follows the track while the sheet is open.
         manager.loadLiveStatus();
 
@@ -136,13 +129,13 @@ final class SoundProofSheet implements SoundProofManager.StateListener {
 
         Optional<VoteMajority> majority = artist.flatMap(VoteMajority::of);
         if (majority.isPresent()) {
-            content.addView(votes(artist.get(), majority.get()), withTopMargin(dp(20)));
+            content.addView(votes(artist.get(), majority.get()), withTopMargin(Dim.dp16));
         } else {
-            content.addView(emptyState(assessment.status()), withTopMargin(dp(20)));
+            content.addView(emptyState(assessment.status()), withTopMargin(Dim.dp16));
         }
 
         if (manager.getVoteTarget().isPresent()) {
-            content.addView(voteSection(manager), withTopMargin(dp(20)));
+            content.addView(voteSection(manager), withTopMargin(Dim.dp16));
         }
     }
 
@@ -153,46 +146,35 @@ final class SoundProofSheet implements SoundProofManager.StateListener {
         row.setGravity(Gravity.CENTER_VERTICAL);
 
         FrameLayout iconCircle = new FrameLayout(context);
-        GradientDrawable circle = new GradientDrawable();
-        circle.setShape(GradientDrawable.OVAL);
-        circle.setColor(tinted(StatusAppearance.colorOf(status)));
-        iconCircle.setBackground(circle);
+        iconCircle.setBackground(CustomDialog.createCircleBackground(tinted(StatusAppearance.colorOf(status))));
         ImageView iconView = new ImageView(context);
         iconView.setImageDrawable(StatusAppearance.iconOf(status));
         iconCircle.addView(iconView, new FrameLayout.LayoutParams(dp(24), dp(24), Gravity.CENTER));
         row.addView(iconCircle, new LinearLayout.LayoutParams(dp(44), dp(44)));
 
-        LinearLayout titles = verticalLayout();
-        TextView label = text(str("morphe_music_soundproof_screen_title"), 12, TERTIARY_TEXT_COLOR, false);
-        label.setAllCaps(true);
-        label.setLetterSpacing(0.06f);
-        titles.addView(label);
-        if (artistName != null) {
-            TextView name = text(artistName, 20, PRIMARY_TEXT_COLOR, true);
-            name.setSingleLine(true);
-            name.setEllipsize(TextUtils.TruncateAt.END);
-            titles.addView(name);
-        }
-        LinearLayout.LayoutParams titlesParams = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
-        titlesParams.setMarginStart(dp(14));
-        row.addView(titles, titlesParams);
+        TextView name = CustomDialog.toSingleLine(
+                CustomDialog.createBoldText(context, artistName == null ? "" : artistName, 18));
+        LinearLayout.LayoutParams nameParams = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
+        nameParams.setMarginStart(Dim.dp12);
+        row.addView(name, nameParams);
 
         if (isVerified) {
             LinearLayout.LayoutParams chipParams = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            chipParams.setMarginStart(dp(8));
+            chipParams.setMarginStart(Dim.dp8);
             row.addView(verifiedChip(), chipParams);
         }
         return row;
     }
 
     private View verifiedChip() {
-        TextView chip = text(CHECK_MARK + str("morphe_music_soundproof_sheet_verified"), 12, CHIP_TEXT_COLOR, false);
+        TextView chip = CustomDialog.createSecondaryText(
+                context, CHECK_MARK + str("morphe_music_soundproof_sheet_verified"), 12);
         GradientDrawable border = new GradientDrawable();
         border.setCornerRadius(dp(12));
-        border.setStroke(dp(1), CHIP_BORDER_COLOR);
+        border.setStroke(dp(1), ThemeUtils.getDialogFaintColor());
         chip.setBackground(border);
-        chip.setPadding(dp(8), dp(3), dp(8), dp(3));
+        chip.setPadding(Dim.dp8, dp(3), Dim.dp8, dp(3));
         return chip;
     }
 
@@ -211,11 +193,11 @@ final class SoundProofSheet implements SoundProofManager.StateListener {
                 : str("morphe_music_soundproof_sheet_votes", artist.totalVotes());
         LinearLayout.LayoutParams totalParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        totalParams.setMarginStart(dp(10));
-        headline.addView(text(totalVotes, 14, SECONDARY_TEXT_COLOR, false), totalParams);
+        totalParams.setMarginStart(Dim.dp10);
+        headline.addView(CustomDialog.createSecondaryText(context, totalVotes, 14), totalParams);
         section.addView(headline);
 
-        section.addView(proportionBar(artist), barParams(dp(10), dp(10)));
+        section.addView(proportionBar(artist), barParams(Dim.dp10, Dim.dp10));
 
         LinearLayout counts = horizontalLayout();
         counts.addView(text(str("morphe_music_soundproof_sheet_human_votes", artist.humanVotes()),
@@ -225,7 +207,7 @@ final class SoundProofSheet implements SoundProofManager.StateListener {
                 14, StatusAppearance.AI_COLOR, false);
         aiVotes.setGravity(Gravity.END);
         counts.addView(aiVotes, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        section.addView(counts, withTopMargin(dp(10)));
+        section.addView(counts, withTopMargin(Dim.dp10));
         return section;
     }
 
@@ -244,11 +226,8 @@ final class SoundProofSheet implements SoundProofManager.StateListener {
         return bar;
     }
 
-    private GradientDrawable barShape(int color) {
-        GradientDrawable shape = new GradientDrawable();
-        shape.setCornerRadius(dp(5));
-        shape.setColor(color);
-        return shape;
+    private static Drawable barShape(int color) {
+        return CustomDialog.createRoundedBackground(5, color);
     }
 
     private View emptyState(ArtistStatus status) {
@@ -257,17 +236,17 @@ final class SoundProofSheet implements SoundProofManager.StateListener {
         section.addView(text(str(isUnavailable
                         ? "morphe_music_soundproof_sheet_unavailable_title"
                         : "morphe_music_soundproof_sheet_no_votes_title"),
-                16, PRIMARY_TEXT_COLOR, true));
+                16, ThemeUtils.getDialogTextColor(), true));
         if (isUnavailable) {
-            TextView body = text(str("morphe_music_soundproof_sheet_unavailable_summary"),
-                    14, SECONDARY_TEXT_COLOR, false);
+            TextView body = CustomDialog.createSecondaryText(
+                    context, str("morphe_music_soundproof_sheet_unavailable_summary"), 14);
             body.setLineSpacing(0, 1.3f);
-            section.addView(body, withTopMargin(dp(8)));
+            section.addView(body, withTopMargin(Dim.dp8));
         } else {
             // Empty bar where the proportion bar of a voted artist sits.
             View emptyBar = new View(context);
-            emptyBar.setBackground(barShape(EMPTY_BAR_COLOR));
-            section.addView(emptyBar, barParams(dp(10), dp(10)));
+            emptyBar.setBackground(barShape(ThemeUtils.getDialogFaintColor()));
+            section.addView(emptyBar, barParams(Dim.dp10, Dim.dp10));
         }
         return section;
     }
@@ -275,10 +254,10 @@ final class SoundProofSheet implements SoundProofManager.StateListener {
     private View voteSection(SoundProofManager manager) {
         LiveState liveState = manager.getLiveState();
         if (liveState == LiveState.FAILED) {
-            return text(str("morphe_music_soundproof_sheet_live_failed"), 13, SECONDARY_TEXT_COLOR, false);
+            return CustomDialog.createSecondaryText(context, str("morphe_music_soundproof_sheet_live_failed"), 14);
         }
         if (manager.isVoteLocked()) {
-            return text(str("morphe_music_soundproof_sheet_voting_locked"), 13, SECONDARY_TEXT_COLOR, false);
+            return CustomDialog.createSecondaryText(context, str("morphe_music_soundproof_sheet_voting_locked"), 14);
         }
 
         // The current vote is only known once the server answered.
@@ -286,9 +265,9 @@ final class SoundProofSheet implements SoundProofManager.StateListener {
         Optional<VoteSide> myVote = manager.getMyVote();
         LinearLayout buttons = horizontalLayout();
         buttons.addView(voteButton(VoteSide.HUMAN, myVote.orElse(null), isEnabled), weighted(1, 0));
-        buttons.addView(voteButton(VoteSide.AI, myVote.orElse(null), isEnabled), weighted(1, dp(12)));
+        buttons.addView(voteButton(VoteSide.AI, myVote.orElse(null), isEnabled), weighted(1, Dim.dp8));
         LinearLayout section = verticalLayout();
-        section.addView(buttons, barParams(0, dp(44)));
+        section.addView(buttons, barParams(0, Dim.dp36));
         return section;
     }
 
@@ -305,7 +284,7 @@ final class SoundProofSheet implements SoundProofManager.StateListener {
         TextView button = text(isVoted ? CHECK_MARK + label : label, 15, color, true);
         button.setGravity(Gravity.CENTER);
         GradientDrawable background = new GradientDrawable();
-        background.setCornerRadius(dp(22));
+        background.setCornerRadius(Dim.dp20);
         background.setColor(tinted(color));
         if (isVoted) {
             background.setStroke(dp(2), color);
@@ -317,35 +296,12 @@ final class SoundProofSheet implements SoundProofManager.StateListener {
         return button;
     }
 
-    private Switch toggleSwitch(CompoundButton.OnCheckedChangeListener listener) {
-        Switch toggle = new Switch(context);
-        int[][] states = {{android.R.attr.state_checked}, {}};
-        toggle.setThumbTintList(new ColorStateList(states, new int[]{StatusAppearance.HUMAN_COLOR, SWITCH_OFF_THUMB_COLOR}));
-        toggle.setTrackTintList(new ColorStateList(states, new int[]{StatusAppearance.HUMAN_COLOR, SWITCH_OFF_TRACK_COLOR}));
-        toggle.setOnCheckedChangeListener(listener);
-        return toggle;
-    }
-
-    private View switchRow(String title, Switch toggle) {
-        LinearLayout row = horizontalLayout();
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setMinimumHeight(dp(48));
-        TextView label = text(title, 16, PRIMARY_TEXT_COLOR, false);
-        // The whole row toggles, not only the small switch.
-        label.setOnClickListener(view -> toggle.toggle());
-        row.addView(label, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
-        row.addView(toggle);
-        return row;
-    }
-
     // endregion
 
     // region View helpers
 
     private TextView text(String value, float sizeSp, int color, boolean isBold) {
-        TextView view = new TextView(context);
-        view.setText(value);
-        view.setTextSize(TypedValue.COMPLEX_UNIT_SP, sizeSp);
+        TextView view = CustomDialog.createText(context, value, sizeSp);
         view.setTextColor(color);
         if (isBold) {
             view.setTypeface(Typeface.DEFAULT_BOLD);
@@ -360,7 +316,7 @@ final class SoundProofSheet implements SoundProofManager.StateListener {
     }
 
     private static int tinted(int color) {
-        return Color.argb(TINT_ALPHA, Color.red(color), Color.green(color), Color.blue(color));
+        return Utils.withAlpha(color, TINT_ALPHA);
     }
 
     private LinearLayout verticalLayout() {

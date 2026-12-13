@@ -181,6 +181,23 @@ public class ThemeUtils {
         return customDialogTextColor != null ? customDialogTextColor : getAppForegroundColor();
     }
 
+    /**
+     * @return Color of text that matters less than the surrounding text, such as a summary.
+     */
+    @ColorInt
+    public static int getDialogSecondaryTextColor() {
+        return Utils.withAlpha(getDialogTextColor(), 0xB3);
+    }
+
+    /**
+     * @return Color barely visible over the dialog background, for dividers and for what is behind
+     *         an icon or a thumbnail.
+     */
+    @ColorInt
+    public static int getDialogFaintColor() {
+        return Utils.withAlpha(getDialogTextColor(), 0x1F);
+    }
+
     @ColorInt
     public static int getCancelOrNeutralButtonTextColor() {
         return Objects.requireNonNullElseGet(customCancelButtonTextColor,

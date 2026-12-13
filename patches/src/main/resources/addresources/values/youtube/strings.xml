@@ -757,8 +757,6 @@ To access Settings, enable the Settings button via Navigation → Toolbar → Sh
     <string name="morphe_navigation_bar_style_entry_3">Transparent</string>
     <string name="morphe_navigation_bar_style_entry_4">Opaque</string>
     <string name="morphe_navigation_bar_style_user_dialog_message">This style may not be supported by your device or YouTube version, and can cause layout issues or crashes</string>
-    <string name="morphe_navigation_buttons_order_title">Navigation buttons order</string>
-    <string name="morphe_navigation_buttons_order_summary">Drag the buttons to change their order in the navigation bar</string>
     <string name="morphe_show_search_button_title">Show Search button</string>
     <string name="morphe_show_settings_button_type_summary">When enabled, tap opens Morphe settings and long press opens YouTube settings, disable to swap</string>
     <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -774,6 +772,13 @@ To access Settings, enable the Settings button via Navigation → Toolbar → Sh
     <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
     <string name="morphe_overlay_buttons_screen_title">Overlay buttons</string>
     <string name="morphe_overlay_buttons_screen_summary">Choose which buttons appear over the video player</string>
+    <string name="morphe_player_buttons_layout_title">Button positions</string>
+    <string name="morphe_player_buttons_layout_summary">Drag the buttons to move them to the top or bottom of the player</string>
+    <string name="morphe_player_buttons_layout_empty">Turn on a button to choose its position</string>
+    <string name="morphe_player_buttons_layout_overlapping">Too many buttons in one row, some of them overlap</string>
+    <string name="morphe_player_buttons_layout_old_style">Buttons of the old style cannot be moved</string>
+    <string name="morphe_player_buttons_layout_move_left">Move left</string>
+    <string name="morphe_player_buttons_layout_move_right">Move right</string>
     <string name="morphe_hide_autoplay_button_title">Hide Autoplay button</string>
     <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
     <string name="morphe_hide_captions_button_title">Hide Captions button</string>
@@ -2098,8 +2103,6 @@ To show the \'Audio Track\' menu, change \'Spoof video streams\' to any client e
     <string name="morphe_change_start_page_entry_your_videos">Your videos</string>
 
     <!-- layout.statusbar.hideStatusBarPatch -->
-    <string name="morphe_fix_status_bar_layout_title">Fix status bar covering the top bars</string>
-    <string name="morphe_fix_status_bar_layout_summary">Keeps the layout of the status bar consistent, so it does not cover the top bars and leaves no empty space above the player. Turn this off if the app crashes or the top bars look wrong</string>
     <string name="morphe_hide_status_bar_title">Hide status bar</string>
     <string name="morphe_hide_status_bar_ai_hint">Hide the system bar at the top with the clock, battery and notifications</string>
     <string name="morphe_hide_status_bar_summary">Hides the system status bar. Swipe down from the top edge to show it for a moment</string>

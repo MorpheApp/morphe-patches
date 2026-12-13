@@ -10,10 +10,7 @@ package app.morphe.extension.youtube.whitelist;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
-import android.graphics.Typeface;
-import android.text.TextUtils;
 import android.view.Gravity;
-import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
@@ -23,7 +20,6 @@ import java.util.Map;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
@@ -35,21 +31,16 @@ import app.morphe.extension.youtube.patches.VideoInformation;
 @SuppressWarnings("unused")
 public final class ChannelWhitelistDialog {
 
-    private static final float LABEL_ALPHA = 0.7f;
-    private static final float EMPTY_LABEL_ALPHA = 0.5f;
+    /**
+     * Share of the screen height the list of channels takes up at most.
+     */
+    private static final int LIST_MAX_HEIGHT_PERCENT = 40;
 
     public static void show(Context context, WhitelistType type) {
         try {
             Utils.verifyOnMainThread();
 
-            SheetBottomDialog.DraggableLinearLayout mainLayout =
-                    SheetBottomDialog.createMainLayout(context, null);
-            SheetBottomDialog.setContentPadding(mainLayout);
-
-            TextView titleView = createLabel(context, type.getTitle(), 18, 1f, Dim.dp8, Dim.dp16);
-            titleView.setTypeface(Typeface.DEFAULT_BOLD);
-            titleView.setGravity(Gravity.CENTER_HORIZONTAL);
-            mainLayout.addView(titleView);
+            LinearLayout mainLayout = SheetBottomDialog.createMainLayout(context, type.getTitle());
 
             LinearLayout dynamicContainer = new LinearLayout(context);
             dynamicContainer.setOrientation(LinearLayout.VERTICAL);
@@ -70,8 +61,8 @@ public final class ChannelWhitelistDialog {
 
         String currentChannelId = VideoInformation.getChannelId();
         if (!currentChannelId.isEmpty()) {
-            container.addView(createLabel(context, str("morphe_channel_whitelist_current_channel"),
-                    13, LABEL_ALPHA, 0, Dim.dp4));
+            container.addView(CustomDialog.createSectionTitle(
+                    context, str("morphe_channel_whitelist_current_channel")));
 
             String currentChannelName = VideoInformation.getChannelName();
             final boolean isWhitelisted = ChannelWhitelist.isChannelWhitelisted(type, currentChannelId);
@@ -88,21 +79,20 @@ public final class ChannelWhitelistDialog {
                         buildContent(context, type, container);
                     }
             );
-            ((LinearLayout.LayoutParams) currentRow.getLayoutParams()).bottomMargin = Dim.dp12;
             container.addView(currentRow);
 
-            container.addView(createDivider(context));
+            container.addView(SheetBottomDialog.createDivider(context));
         }
 
-        container.addView(createLabel(context, str("morphe_channel_whitelist_channels_header"),
-                13, LABEL_ALPHA, 0, Dim.dp8));
+        container.addView(CustomDialog.createSectionTitle(context, str("morphe_channel_whitelist_channels_header")));
 
         Map<String, String> channels = ChannelWhitelist.getWhitelistedChannels(type);
 
         if (channels.isEmpty()) {
-            TextView emptyView = createLabel(context, str("morphe_channel_whitelist_empty"),
-                    14, EMPTY_LABEL_ALPHA, Dim.dp8, Dim.dp8);
+            TextView emptyView = CustomDialog.createSecondaryText(
+                    context, str("morphe_channel_whitelist_empty"), 14);
             emptyView.setGravity(Gravity.CENTER_HORIZONTAL);
+            emptyView.setPadding(0, Dim.dp8, 0, Dim.dp8);
             container.addView(emptyView);
         } else {
             container.addView(createChannelList(context, type, container, channels));
@@ -130,12 +120,7 @@ public final class ChannelWhitelistDialog {
             ));
         }
 
-        ScrollView scrollView = new ScrollView(context);
-        scrollView.setVerticalScrollBarEnabled(false);
-        scrollView.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        scrollView.setLayoutParams(new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                Math.min(Dim.pctHeight(40), channels.size() * Dim.dp(44))));
+        ScrollView scrollView = SheetBottomDialog.createCappedScrollView(context, LIST_MAX_HEIGHT_PERCENT);
         scrollView.addView(listContainer);
 
         return scrollView;
@@ -152,14 +137,9 @@ public final class ChannelWhitelistDialog {
         rowParams.bottomMargin = Dim.dp8;
         row.setLayoutParams(rowParams);
 
-        TextView nameText = new TextView(context);
-        nameText.setText(displayName);
-        nameText.setTextSize(14);
-        nameText.setTextColor(ThemeUtils.getAppForegroundColor());
+        TextView nameText = CustomDialog.toSingleLine(CustomDialog.createText(context, displayName, 14));
         nameText.setLayoutParams(new LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-        nameText.setEllipsize(TextUtils.TruncateAt.END);
-        nameText.setSingleLine(true);
         row.addView(nameText);
 
         Button button = isButtonPrimary
@@ -172,30 +152,5 @@ public final class ChannelWhitelistDialog {
         row.addView(button);
 
         return row;
-    }
-
-    private static TextView createLabel(Context context, String text, int textSize,
-                                        float alpha, int topMargin, int bottomMargin) {
-        TextView label = new TextView(context);
-        label.setText(text);
-        label.setTextSize(textSize);
-        label.setTextColor(ThemeUtils.getAppForegroundColor());
-        label.setAlpha(alpha);
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        params.topMargin = topMargin;
-        params.bottomMargin = bottomMargin;
-        label.setLayoutParams(params);
-        return label;
-    }
-
-    private static View createDivider(Context context) {
-        View divider = new View(context);
-        divider.setBackgroundColor(Utils.isDarkModeEnabled() ? 0x26FFFFFF : 0x26000000);
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp1);
-        params.bottomMargin = Dim.dp12;
-        divider.setLayoutParams(params);
-        return divider;
     }
 }

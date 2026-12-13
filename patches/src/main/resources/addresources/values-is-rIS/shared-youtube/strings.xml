@@ -186,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' krefst sérstakrar innskráningar. Ýttu hér til að halda áfram</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Núna skráð inn á \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">Til að nota þennan eiginleika skaltu breyta \'Sjálfgefnum biðlara\' í \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Til að nota þennan eiginleika skaltu breyta \'Sjálfgefnum biðlara\' í \'Android VR\'</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Stýrt af MicroG-RE
+
+Til að nota gamla skráningarferlið skaltu slökkva á 'Skrá inn í Google-forrit'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Skráðu þig inn á \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Innskráning á \"Android VR\" getur lagað spilunarvandamál hjá sumum notendum
 
@@ -532,6 +536,8 @@ Auðkenni myndbandsins sem þú horfir á er sent til Return YouTube Dislike API
   <string name="morphe_navigation_bar_glass_size_height">Hæð</string>
   <string name="morphe_navigation_bar_glass_size_width">Hámarksbreidd</string>
   <string name="morphe_navigation_bar_glass_title">Virkja glerleiðsögustiku</string>
+  <string name="morphe_navigation_buttons_order_title">Röð leiðsögutakka</string>
+  <string name="morphe_navigation_buttons_order_summary">Dragðu hnappana til að breyta röð þeirra í leiðsögustikunni</string>
   <string name="morphe_positive_number_invalid">Gildið verður að vera jákvæð tala</string>
   <string name="morphe_private_user_id_invalid">Persónulegt notendaauðkenni verður að vera að minnsta kosti 30 stafir að lengd</string>
   <string name="morphe_private_user_id_title">Persónulegt notendaauðkenni þitt</string>

@@ -103,6 +103,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Pulsanti ad alto contrasto</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Visualizza i pulsanti non selezionati della barra di navigazione e le schede superiori in nero nella modalità chiara e in bianco nella modalità scura, invece che in grigio</string>
+  <!-- layout.bottombar.navigationLabelSizePatch -->
+  <string name="morphe_navigation_label_size_title">Dimensione etichetta</string>
+  <string name="morphe_navigation_label_size_summary">Dimensione del testo dei nomi dei pulsanti nella barra di navigazione. I nomi che non rientrano terminano con \"…\"</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
   <string name="morphe_collapse_all_comments_title">Pulsante comprimi tutti i commenti</string>
   <string name="morphe_collapse_all_comments_summary">Mostra un pulsante accanto al conteggio dei commenti di un post che comprime o espande tutti i commenti</string>
@@ -311,6 +314,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_for_you_tab_summary">Nasconde la scheda Per te del feed principale, che può anche essere chiamata Scopri o Esplora</string>
   <string name="morphe_hide_popular_tab_title">Nascondi scheda Popolari</string>
   <string name="morphe_hide_popular_tab_summary">Nasconde la scheda Popolari del feed home</string>
+  <!-- layout.modern.savedHomeTabPatch -->
+  <string name="morphe_home_saved_tab_title">Mostra scheda Salvati</string>
+  <string name="morphe_home_saved_tab_summary">Mostra una scheda Salvati nella barra delle schede del feed home che apre i tuoi post salvati, quando hai effettuato l\'accesso</string>
   <!-- layout.modern.homeFeedTabsPatch -->
   <string name="morphe_disable_home_feed_swipe_title">Disattiva lo scorrimento del feed home</string>
   <string name="morphe_disable_home_feed_swipe_summary">Cambia le schede del feed home solo toccandole, non scorrendo lateralmente</string>
@@ -497,6 +503,9 @@ Questa opzione non può essere disattivata dall'app. Solo la cancellazione dei d
   <string name="morphe_nsfw_blocked_message">Questo contenuto non è disponibile perché i contenuti NSFW sono disattivati permanentemente.</string>
   <string name="morphe_remove_nsfw_dialog_title">Rimuovi finestra di dialogo di avviso NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">Accetta automaticamente l\'avviso sui contenuti NSFW quando si visualizza un subreddit</string>
+  <!-- layout.toasts.hideInAppToastsPatch -->
+  <string name="morphe_hide_in_app_toasts_title">Nascondi notifiche in-app</string>
+  <string name="morphe_hide_in_app_toasts_summary">Nasconde i messaggi di Reddit, come le conferme di salvataggio dei post o di download delle immagini</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
   <string name="morphe_hide_suspension_banner_title">Nascondi banner di sospensione</string>
   <string name="morphe_hide_suspension_banner_summary">Nasconde il banner nella Home e nella Posta in arrivo mentre il tuo account è sospeso o bannato. La sospensione stessa rimane attiva</string>

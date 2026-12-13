@@ -19,8 +19,6 @@ import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.PixelFormat;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
 import android.graphics.Rect;
 import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
@@ -35,7 +33,6 @@ import android.widget.FrameLayout;
 import android.widget.GridLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
@@ -61,7 +58,6 @@ import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.patches.components.PlaybackSpeedMenuFilter;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PipDismissHelper;
-import app.morphe.extension.youtube.videoplayer.LegacyPlayerControlButton;
 
 @SuppressWarnings("unused")
 public class CustomPlaybackSpeedPatch {
@@ -441,11 +437,7 @@ public class CustomPlaybackSpeedPatch {
     public static void showModernCustomPlaybackSpeedDialog(Context context) {
         try {
             // # Create main layout.
-            SheetBottomDialog.DraggableLinearLayout mainLayout =
-                    SheetBottomDialog.createMainLayout(context, LegacyPlayerControlButton.getDialogBackgroundColor());
-
-            // Capped so the dialog remains fully usable in landscape, where height is limited.
-            ScrollView scrollView = SheetBottomDialog.createCappedScrollView(context);
+            LinearLayout mainLayout = SheetBottomDialog.createMainLayout(context);
 
             LinearLayout contentLayout = new LinearLayout(context);
             contentLayout.setOrientation(LinearLayout.VERTICAL);
@@ -583,24 +575,21 @@ public class CustomPlaybackSpeedPatch {
                 onPitchChanged = null;
             }
 
-            // Add content layout to main scroll view.
-            scrollView.addView(contentLayout);
-            mainLayout.addView(scrollView);
+            // Scrolls so the dialog remains fully usable in landscape, where height is limited.
+            SheetBottomDialog.addScrollableContent(mainLayout, contentLayout);
 
             // Create dialog.
             SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, mainLayout);
 
             // Unsubscribe from the speed and pitch events when the dialog is dismissed.
-            dialog.setOnDismissListener(d -> {
+            PipDismissHelper.dismissOnPip(dialog, () -> {
                 VideoInformation.onPlaybackSpeedChange.removeObserver(onSpeedChanged);
                 if (onPitchChanged != null) {
                     VideoInformation.onPlaybackAudioPitchChange.removeObserver(onPitchChanged);
                 }
             });
 
-            PipDismissHelper.dismissOnPip(dialog);
             dialog.show();
-
         } catch (Exception ex) {
             Logger.printException(() -> "showModernCustomPlaybackSpeedDialog failure", ex);
         }
@@ -633,10 +622,7 @@ public class CustomPlaybackSpeedPatch {
     }
 
     private static ShapeDrawable createButtonBackground() {
-        // The background color adjusted to the current theme for visual contrast:
-        // lightened for dark themes (1.115f), or darkened by 5% for light themes (0.95f).
-        return CustomDialog.createRoundedBackground(20, Utils.adjustColorBrightness(
-                LegacyPlayerControlButton.getDialogBackgroundColor(), 0.95f, 1.115f));
+        return CustomDialog.createRoundedBackground(20, ThemeUtils.getCancelOrNeutralButtonBackgroundColor());
     }
 
     /**
@@ -659,17 +645,11 @@ public class CustomPlaybackSpeedPatch {
      */
     private static SeekBar createSlider(Context context, float value, UnaryOperator<Float> round,
                                        Consumer<Float> onUserValue) {
-        SeekBar slider = new SeekBar(context);
+        SeekBar slider = SheetBottomDialog.createSlider(context);
         slider.setFocusable(true);
         slider.setFocusableInTouchMode(true);
         slider.setMax(valueToProgress(customPlaybackSpeedsMax));
         slider.setProgress(valueToProgress(value));
-        slider.getProgressDrawable().setColorFilter(
-                new PorterDuffColorFilter(ThemeUtils.getAppForegroundColor(), PorterDuff.Mode.SRC_IN)); // Theme progress bar.
-        slider.getThumb().setColorFilter(
-                new PorterDuffColorFilter(ThemeUtils.getAppForegroundColor(), PorterDuff.Mode.SRC_IN)); // Theme slider thumb.
-        slider.setLayoutParams(new LinearLayout.LayoutParams(
-                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
 
         slider.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override

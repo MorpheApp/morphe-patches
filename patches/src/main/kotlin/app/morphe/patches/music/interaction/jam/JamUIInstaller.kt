@@ -66,7 +66,7 @@ private fun installPlaybackIcon(icon: PlaybackIconAbi) {
       invoke-static {p0, p1}, $PLAYER_STATE->model($PLAYER_ICON${OBJECT})${OBJECT}
       move-result-object p1
       check-cast p1, $modelType
-      ${invokeKind(icon.render)} {p0, p1}, $render
+      ${icon.render.invokeOpcode} {p0, p1}, $render
       return-void
       """
     )
@@ -120,7 +120,7 @@ private fun installClock(clock: ClockAbi) {
             invoke-static {p0, p1}, $CLOCK->model(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
             move-result-object p1
             check-cast p1, ${clock.modelType}
-            ${invokeKind(clock.setModel)} {p0, p1}, $setModel
+            ${clock.setModel.invokeOpcode} {p0, p1}, $setModel
             return-void
         """
     )
@@ -146,7 +146,7 @@ private fun installClock(clock: ClockAbi) {
         "patch_jamRestore",
         """
             check-cast p1, ${clock.modelType}
-            ${invokeKind(clock.setModel)} {p0, p1}, $setModel
+            ${clock.setModel.invokeOpcode} {p0, p1}, $setModel
             invoke-virtual {p0}, Landroid/view/View;->invalidate()V
             return-void
         """
@@ -165,7 +165,7 @@ private fun installClock(clock: ClockAbi) {
             invoke-static {p1, p2}, $CLOCK->offerSeek(J)Z
             move-result v0
             if-nez v0, :done
-            ${invokeKind(clock.seek)} {p0, p1, p2, p3}, $seek
+            ${clock.seek.invokeOpcode} {p0, p1, p2, p3}, $seek
             :done
             return-void
         """
@@ -184,7 +184,7 @@ private fun installPalette(palette: PaletteAbi) {
             invoke-static {p0}, $PALETTE->intercept($PALETTE_SOURCE)Z
             move-result v0
             if-nez v0, :done
-            ${invokeKind(palette.entry)} {p0}, $local
+            ${palette.entry.invokeOpcode} {p0}, $local
             :done
             return-void
         """
@@ -197,7 +197,7 @@ private fun installPalette(palette: PaletteAbi) {
         "patch_jamExtract",
         """
             $loadExtractor
-            ${invokeKind(palette.extract)} {v0, p1}, ${palette.extract}
+            ${palette.extract.invokeOpcode} {v0, p1}, ${palette.extract}
             move-result-object v0
             return-object v0
         """
@@ -208,8 +208,8 @@ private fun installPalette(palette: PaletteAbi) {
         """
             check-cast p1, ${palette.extract.returnType}
             iget-object v0, p0, ${palette.publisher}
-            ${invokeKind(palette.publish)} {v0, p1}, ${palette.publish}
-            ${invokeKind(palette.localPublish)} {p0, p1}, ${palette.localPublish}
+            ${palette.publish.invokeOpcode} {v0, p1}, ${palette.publish}
+            ${palette.localPublish.invokeOpcode} {p0, p1}, ${palette.localPublish}
             return-void
         """
     )
@@ -258,7 +258,7 @@ private fun installPlayback(playback: PlaybackAbi) {
                 if-eqz v0, :local
                 return-void
                 :local
-                ${invokeKind(router.dispatch)} {p0, p1, p2}, $dispatch
+                ${router.dispatch.invokeOpcode} {p0, p1, p2}, $dispatch
                 return-void
             """
         )
@@ -273,7 +273,7 @@ private fun installPlayback(playback: PlaybackAbi) {
             playback.command.decode("p1", "v0") + """
          invoke-static {}, Ljava/util/Collections;->emptyMap()Ljava/util/Map;
          move-result-object v1
-         ${invokeKind(router.dispatch)} {p0, v0, v1}, $dispatch
+         ${router.dispatch.invokeOpcode} {p0, v0, v1}, $dispatch
          return-void
      """
         )
@@ -297,7 +297,7 @@ private fun installCurrentItem(current: CurrentItemAbi) {
             move-result-object v0
             return-object v0
             :local
-            ${invokeKind(current.accessor)} {p0}, $local
+            ${current.accessor.invokeOpcode} {p0}, $local
             move-result-object v0
             return-object v0
         """
@@ -313,7 +313,7 @@ private fun installNowPlaying(now: NowPlayingAbi, item: QueueItemAbi) {
         "patch_jamRefreshNow",
         """
             const/4 v0, 0x0
-            ${invokeKind(now.presenter.entry)} {p0, v0}, $entry
+            ${now.presenter.entry.invokeOpcode} {p0, v0}, $entry
             return-void
         """
     )
@@ -374,7 +374,7 @@ private fun installArtwork(artwork: ArtworkAbi) {
             iget-object v0, p0, ${artwork.image}
             invoke-static {v0, p1}, $JAM_ARTWORK->choose(Landroid/widget/ImageView;Landroid/graphics/Bitmap;)Landroid/graphics/Bitmap;
             move-result-object p1
-            ${invokeKind(artwork.update)} {p0, p1}, $local
+            ${artwork.update.invokeOpcode} {p0, p1}, $local
             return-void
         """
     )
@@ -393,7 +393,7 @@ private fun installQueueRow(row: QueueRowAbi, item: QueueItemAbi) {
         """
             move-object v0, p2
             check-cast v0, ${item.metadataType}
-            ${invokeKind(row.menuAccessor)} {v0}, ${row.menuAccessor}
+            ${row.menuAccessor.invokeOpcode} {v0}, ${row.menuAccessor}
             move-result-object v1
             if-eqz v1, :done
             check-cast p2, $ITEM_ACCESS
@@ -402,7 +402,7 @@ private fun installQueueRow(row: QueueRowAbi, item: QueueItemAbi) {
             iget-object v0, p0, ${row.menuPresenter}
             move-object v2, p1
             iget-object p0, p0, ${row.menuContext}
-            ${invokeKind(row.menuDispatch)} {v0, v1, v2, v3, p0}, ${row.menuDispatch}
+            ${row.menuDispatch.invokeOpcode} {v0, v1, v2, v3, p0}, ${row.menuDispatch}
             :done
             return-void
         """
@@ -415,8 +415,8 @@ private fun installQueueRow(row: QueueRowAbi, item: QueueItemAbi) {
         accessFlags = AccessFlags.getAccessFlagsForMethod(bind.accessFlags).toList(),
         parameters = bind.parameters(),
         smali = """
-            ${invokeKind(row.bind)} {p0, p1, p2, p3}, $bind
-            ${invokeKind(row.rootView)} {p0}, ${row.rootView}
+            ${row.bind.invokeOpcode} {p0, p1, p2, p3}, $bind
+            ${row.rootView.invokeOpcode} {p0}, ${row.rootView}
             move-result-object v0
             invoke-static {v0, p0, p3}, $JAM_MENU->bind(Landroid/view/View;${MENU_ROW}Ljava/lang/Object;)V
             return-void
@@ -435,7 +435,7 @@ private fun installQueueRow(row: QueueRowAbi, item: QueueItemAbi) {
             invoke-static {v0}, $PLAYBACK->queueTap(Ljava/lang/Object;)Z
             move-result v0
             if-nez v0, :done
-            ${invokeKind(row.click)} {p0, p1}, $click
+            ${row.click.invokeOpcode} {p0, p1}, $click
             move-result v0
             :done
             return v0
@@ -458,7 +458,7 @@ private fun installButton(button: ButtonAbi) {
             if-eqz v0, :local
             return-void
             :local
-            ${invokeKind(button.click)} {p0, p1}, $local
+            ${button.click.invokeOpcode} {p0, p1}, $local
             return-void
         """
     )
@@ -490,7 +490,7 @@ private fun installAutoplayUi(abi: AutoplayUiAbi) {
         name = name,
         accessFlags = AccessFlags.getAccessFlagsForMethod(refresh.accessFlags).toList(),
         smali = """
-            ${invokeKind(abi.refresh)} {p0}, $refresh
+            ${abi.refresh.invokeOpcode} {p0}, $refresh
             invoke-static {p0}, $extension->autoplayUi($contract)V
             return-void
         """
@@ -500,10 +500,10 @@ private fun installAutoplayUi(abi: AutoplayUiAbi) {
         "patch_jamAutoplayLimit",
         """
             iget-object v0, p0, ${abi.limiter}
-            ${invokeKind(abi.setLimit)} {v0, p1}, ${abi.setLimit}
+            ${abi.setLimit.invokeOpcode} {v0, p1}, ${abi.setLimit}
             if-nez p1, :done
             iget-object v0, p0, ${abi.header}
-            ${invokeKind(abi.clearHeader)} {v0}, ${abi.clearHeader}
+            ${abi.clearHeader.invokeOpcode} {v0}, ${abi.clearHeader}
             :done
             return-void
         """
@@ -512,7 +512,7 @@ private fun installAutoplayUi(abi: AutoplayUiAbi) {
         contract,
         "patch_jamRefreshAutoplayUi",
         """
-            ${invokeKind(abi.refresh)} {p0}, ${owner.type}->$name()V
+            ${abi.refresh.invokeOpcode} {p0}, ${owner.type}->$name()V
             return-void
         """
     )

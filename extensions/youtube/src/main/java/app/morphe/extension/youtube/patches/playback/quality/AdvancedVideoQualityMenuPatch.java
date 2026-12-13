@@ -19,9 +19,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
-import android.widget.HeaderViewListAdapter;
 import android.widget.LinearLayout;
-import android.widget.ListView;
 
 import androidx.annotation.Nullable;
 
@@ -360,9 +358,6 @@ public final class AdvancedVideoQualityMenuPatch {
      * <p>
      * The list of the qualities has no drag handle, unlike the other sheets of the player.
      * The handle is the one of the sheets of YouTube, with its drawable and sizes.
-     * <p>
-     * The handle is above the header of the current quality, inside the list, so it scrolls with the list
-     * when the sheet is shorter than the list, such as in landscape.
      *
      * @param view The view of the list of the qualities.
      */
@@ -379,27 +374,6 @@ public final class AdvancedVideoQualityMenuPatch {
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(Dim.dp40, Dim.dp4);
             params.gravity = Gravity.CENTER_HORIZONTAL;
             params.topMargin = Dim.dp8;
-
-            if (list.findViewById(ResourceUtils.getIdentifier(ResourceType.ID, "bottom_sheet_list_view"))
-                    instanceof ListView listView
-                    && listView.getAdapter() instanceof HeaderViewListAdapter adapter
-                    && adapter.getHeadersCount() == 1) {
-                View header = adapter.getView(0, null, listView);
-                if (header.getParent() == null) {
-                    LinearLayout headerWithHandle = new LinearLayout(view.getContext());
-                    headerWithHandle.setOrientation(LinearLayout.VERTICAL);
-                    headerWithHandle.addView(handle, params);
-                    headerWithHandle.addView(header);
-
-                    // The app skips exactly one header when a quality is selected, so the header is replaced.
-                    // The list updates whether its headers can be selected only when a header is removed,
-                    // so the header is removed after the new one is added.
-                    listView.addHeaderView(headerWithHandle, adapter.getItem(0), adapter.isEnabled(0));
-                    listView.removeHeaderView(header);
-                    return;
-                }
-            }
-
             list.addView(handle, 0, params);
         } catch (Exception ex) {
             Logger.printException(() -> "addDragHandle failure", ex);

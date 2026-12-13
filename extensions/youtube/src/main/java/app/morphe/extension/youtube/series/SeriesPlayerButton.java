@@ -12,31 +12,23 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.view.View;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.settings.Settings;
-import app.morphe.extension.youtube.videoplayer.LegacyPlayerControlButton;
+import app.morphe.extension.youtube.videoplayer.PlayerButton;
+import app.morphe.extension.youtube.videoplayer.PlayerTopButtons;
 
 @SuppressWarnings("unused")
 public final class SeriesPlayerButton {
-    static {
-        if (SeriesTrackerPatch.ENABLED && Settings.SERIES_TRACKER_BUTTON.get())
-            LegacyPlayerControlButton.incrementUpperButtonCount();
-    }
-
     // The shared top-control hook supports both modern and legacy player styles.
-    public static void initializeLegacyButton(View view) {
+    public static void initializeTopButton(View view) {
         if (!SeriesTrackerPatch.ENABLED) return;
         try {
-            new LegacyPlayerControlButton(
+            PlayerTopButtons.add(
                     view,
-                    "morphe_series_tracker_button",
-                    null,
-                    "morphe_series_tracker_button",
-                    Settings.SERIES_TRACKER_BUTTON,
+                    PlayerButton.SERIES_TRACKER,
+                    Settings.SERIES_TRACKER_BUTTON::get,
                     v -> PlayerSeriesAction.open(v.getContext()),
-                    null);
-            View button = Utils.getChildViewByResourceName(view, "morphe_series_tracker_button");
-            button.setContentDescription(str("morphe_series_tracker_screen_title"));
+                    null
+            ).setContentDescription(str("morphe_series_tracker_screen_title"));
         } catch (Exception e) {
             Logger.printException(() -> "Series top button", e);
         }

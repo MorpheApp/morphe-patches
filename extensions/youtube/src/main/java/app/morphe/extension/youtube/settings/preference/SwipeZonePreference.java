@@ -271,9 +271,9 @@ public final class SwipeZonePreference extends Preference {
 
         private int getActionColor(SwipeZoneAction action, int brightnessColor, int volumeColor, int speedColor) {
             return switch (action) {
-                case VOLUME -> withAlpha(volumeColor, ZONE_FILL_ALPHA);
-                case BRIGHTNESS -> withAlpha(brightnessColor, ZONE_FILL_ALPHA);
-                case SPEED -> withAlpha(speedColor, ZONE_FILL_ALPHA);
+                case VOLUME -> Utils.withAlpha(volumeColor, ZONE_FILL_ALPHA);
+                case BRIGHTNESS -> Utils.withAlpha(brightnessColor, ZONE_FILL_ALPHA);
+                case SPEED -> Utils.withAlpha(speedColor, ZONE_FILL_ALPHA);
                 case OFF -> ZONE_OFF_COLOR;
             };
         }
@@ -284,13 +284,13 @@ public final class SwipeZonePreference extends Preference {
             setClickable(true);
 
             fgColor = ThemeUtils.getAppForegroundColor();
-            final int separatorColor = withAlpha(fgColor, SEPARATOR_ALPHA);
+            final int separatorColor = Utils.withAlpha(fgColor, SEPARATOR_ALPHA);
 
             final int bgColor = ThemeUtils.getAppBackgroundColor();
             screenBgColor  = bgColor;
             edgeBgColor    = Utils.adjustColorBrightness(bgColor, Utils.isDarkModeEnabled() ? 0.90f : 0.97f);
-            dimTextColor   = withAlpha(fgColor, DIM_TEXT_ALPHA);
-            pressedColor   = withAlpha(fgColor, ZONE_PRESSED_ALPHA);
+            dimTextColor   = Utils.withAlpha(fgColor, DIM_TEXT_ALPHA);
+            pressedColor   = Utils.withAlpha(fgColor, ZONE_PRESSED_ALPHA);
 
             fillPaint.setStyle(Paint.Style.FILL);
 
@@ -595,11 +595,6 @@ public final class SwipeZonePreference extends Preference {
             final float g = Color.green(color) / 255f;
             final float b = Color.blue(color)  / 255f;
             return 0.2126f * r + 0.7152f * g + 0.0722f * b;
-        }
-
-        @ColorInt
-        private static int withAlpha(int color, int alpha) {
-            return (color & 0x00FFFFFF) | (alpha << 24);
         }
     }
 }

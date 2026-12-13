@@ -301,6 +301,12 @@ public final class LayoutComponentsFilter extends Filter {
             MEMBERS_ONLY_CHIP_ID
     );
 
+    private static final ByteArrayFilterGroup membersOnlyVideoBuffer = new ByteArrayFilterGroup(
+            null,
+            MEMBERS_ONLY_BADGE_ICON,
+            MEMBERS_ONLY_BADGE_LEGACY_ICON
+    );
+
     private static final ByteArrayFilterGroup mixPlaylistsBuffersExceptions = new ByteArrayFilterGroup(
             null,
             "cell_description_body",
@@ -385,9 +391,30 @@ public final class LayoutComponentsFilter extends Filter {
     private static final AtomicInteger singleItemInformationPanelIndex = new AtomicInteger(-1);
 
     /**
+     * The app ends its tap and hold as soon as the finger moves, before the drag shows the player
+     * controls and their gradient. The grace keeps the gradient hidden while the drag goes on.
+     * It is measured from the hold end, so a drag cannot hide the gradient longer than this, even
+     * if it keeps sending move events.
+     */
+    private static final long TAP_AND_HOLD_GRADIENT_MAX_NANOS = 10_000_000_000L;
+    /**
+     * Longest gap between two panel drag events that is still the same drag. A real finger can
+     * pause between move events, so this is far above the measured cadence (touch events every
+     * 16 ms, drag events measured up to 42 ms apart). This gap check is also what ends the grace:
+     * once the drag events stop, the next one no longer hides the gradient.
+     */
+    private static final long TAP_AND_HOLD_DRAG_GAP_NANOS = 300_000_000L;
+
+    /**
      * Touch and playback speed callbacks all run on the main thread.
      */
     private static boolean tapAndHoldActive;
+    /**
+     * If the gradient stays hidden while the drag that follows a tap and hold is still running.
+     */
+    private static boolean tapAndHoldGradientGrace;
+    private static long tapAndHoldEndNanos;
+    private static long lastPanelDragNanos;
 
     private final StringTrieSearch exceptions = new StringTrieSearch();
 
@@ -420,7 +447,6 @@ public final class LayoutComponentsFilter extends Filter {
     private final StringFilterGroup membersOnlyShelfHeader;
     private final ByteArrayFilterGroup membersOnlyShelfHeaderBuffer;
     private final StringFilterGroup membersOnlyVideo;
-    private final ByteArrayFilterGroup membersOnlyVideoBuffer;
     private final StringFilterGroup notificationsMenuHeader;
     private final ByteArrayFilterGroup notificationsMenuHeaderBuffer;
     private final StringFilterGroup notifyMe;
@@ -550,12 +576,6 @@ public final class LayoutComponentsFilter extends Filter {
                 "grid_video_wrapper.e",
                 "lockup.e",
                 "video_lockup_with_attachment.e"
-        );
-
-        membersOnlyVideoBuffer = new ByteArrayFilterGroup(
-                null,
-                MEMBERS_ONLY_BADGE_ICON,
-                MEMBERS_ONLY_BADGE_LEGACY_ICON
         );
 
         // Header of the 'Members-only videos' shelf of the channel home tab.
@@ -1155,7 +1175,7 @@ public final class LayoutComponentsFilter extends Filter {
      * @param buffer Buffer of a whole video.
      * @return If the video has the 'Members only' badge.
      */
-    private boolean hasMembersOnlyBadge(byte[] buffer) {
+    public static boolean hasMembersOnlyBadge(byte[] buffer) {
         if (!membersOnlyVideoBuffer.check(buffer).isFiltered()) {
             return false;
         }
@@ -2323,7 +2343,25 @@ public final class LayoutComponentsFilter extends Filter {
      * @return If the player controls should not be shown by a vertical drag.
      */
     public static boolean hideTapAndHoldGradient() {
-        return tapAndHoldActive && Settings.HIDE_TAP_AND_HOLD_GRADIENT.get();
+        if (!Settings.HIDE_TAP_AND_HOLD_GRADIENT.get()) {
+            return false;
+        }
+        if (tapAndHoldActive) {
+            return true;
+        }
+        if (!tapAndHoldGradientGrace) {
+            return false;
+        }
+
+        final long now = System.nanoTime();
+        if (now - tapAndHoldEndNanos > TAP_AND_HOLD_GRADIENT_MAX_NANOS
+                || now - lastPanelDragNanos > TAP_AND_HOLD_DRAG_GAP_NANOS) {
+            tapAndHoldGradientGrace = false;
+            return false;
+        }
+
+        lastPanelDragNanos = now;
+        return true;
     }
 
     /**
@@ -2639,6 +2677,14 @@ public final class LayoutComponentsFilter extends Filter {
      * Injection point.
      */
     public static void onTapAndHoldEnd() {
+        if (tapAndHoldActive) {
+            // The drag that follows the hold shows the player controls and their gradient. The app
+            // reports the hold end before that, so keep hiding the gradient while the drag runs.
+            final long now = System.nanoTime();
+            tapAndHoldEndNanos = now;
+            lastPanelDragNanos = now;
+            tapAndHoldGradientGrace = true;
+        }
         tapAndHoldActive = false;
     }
 

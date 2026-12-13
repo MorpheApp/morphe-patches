@@ -16,7 +16,6 @@ import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.View;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.TextView;
 
@@ -195,12 +194,9 @@ public abstract class SeekBarsPreviewPreference extends Preference {
         selector.setOnPicked(profile -> showProfile.run());
         showProfile.run();
 
-        ScrollView scroll = new ScrollView(context);
-        scroll.addView(content);
         new CustomDialog.Builder(context)
                 .setTitle(getTitle() != null ? getTitle().toString() : "")
-                .addContent(scroll, new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1))
+                .addScrollableContent(content)
                 .setOkButton(() -> {
                     saveProfileControls();
                     for (int profile = 0; profile < profiles.size(); profile++) {

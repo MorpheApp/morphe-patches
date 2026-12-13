@@ -7,6 +7,8 @@
 
 package app.morphe.extension.youtube.series;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.content.Context;
 import android.icu.text.CompactDecimalFormat;
 import android.icu.text.RelativeDateTimeFormatter;
@@ -136,7 +138,7 @@ final class EpisodeInfo {
                 CompactDecimalFormat formatter = CompactDecimalFormat.getInstance(
                         ULocale.forLocale(locale), CompactDecimalFormat.CompactStyle.SHORT);
                 formatter.setMaximumSignificantDigits(3);
-                views = UiText.format(count == 1
+                views = str(count == 1
                                 ? "morphe_series_tracker_view_count_one"
                                 : "morphe_series_tracker_view_count",
                         formatter.format(count));
@@ -145,6 +147,13 @@ final class EpisodeInfo {
             if (!relative.isEmpty()) age = relative;
         }
         return views.isEmpty() ? age : age.isEmpty() ? views : views + " · " + age;
+    }
+
+    static String title(TrackerModels.Episode episode) {
+        if (!episode.title.isEmpty()) return episode.title;
+        return str(episode.available
+                ? "morphe_series_tracker_untitled_episode"
+                : "morphe_series_tracker_unavailable_episode");
     }
 
     private EpisodeInfo() {}

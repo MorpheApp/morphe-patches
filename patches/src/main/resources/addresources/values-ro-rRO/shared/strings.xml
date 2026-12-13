@@ -214,6 +214,7 @@ Comportamentul aplicației nu pare să fie controlat de un flag"</string>
 Comportamentul a dispărut mai devreme în căutare, deci poate fi implicat mai mult de un flag sau unul dintre răspunsuri a fost greșit"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">Configure opțiunile MicroG</string>
   <string name="microg_settings_ai_hint">Gestionați autentificarea contului Google, GmsCore și setările notificărilor push în fundal</string>
   <string name="microg_settings_summary">Deschide setările MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -248,6 +249,9 @@ Dacă optimizările bateriei nu sunt modificate, este posibil să aveți următo
 • Aplicația se poate închide aleatoriu
 • Notificările pot să nu funcționeze
 • Redarea în fundal poate să nu funcționeze"</string>
+  <string name="morphe_gms_core_remote_auth_title">Autentificare în aplicațiile Google</string>
+  <string name="morphe_gms_core_remote_auth_summary">Permite autentificarea în alte aplicații Google prin MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Necesită actualizarea la cea mai recentă versiune de MicroG-RE</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Deschide panoul de partajare al sistemului</string>
   <string name="morphe_open_system_share_sheet_summary">Deschide foaia de partajare a sistemului în loc de cea din aplicație când partajați conținut</string>

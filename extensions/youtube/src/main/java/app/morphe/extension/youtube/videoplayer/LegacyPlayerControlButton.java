@@ -24,7 +24,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BooleanSetting;
 
@@ -42,26 +41,6 @@ public class LegacyPlayerControlButton {
     }
 
     private static final List<ViewTreeObserver.OnPreDrawListener> pendingListeners = new ArrayList<>();
-
-    /**
-     * Number of Morphe legacy upper buttons that are enabled.
-     */
-    private static int totalUpperButtonCount;
-
-    public static void incrementUpperButtonCount() {
-        totalUpperButtonCount++;
-    }
-
-    public static int getTotalUpperButtonCount() {
-        return totalUpperButtonCount;
-    }
-
-    /**
-     * Returns the appropriate dialog background color depending on the current theme.
-     */
-    public static int getDialogBackgroundColor() {
-        return ResourceUtils.getColor(Utils.isDarkModeEnabled() ? "yt_black1" : "yt_white1");
-    }
 
     private final WeakReference<View> buttonRef;
     private final WeakReference<TextView> textOverlayRef;
@@ -149,29 +128,13 @@ public class LegacyPlayerControlButton {
             return true;
         };
 
-        View ytButton = ytSourceButtonRef.get();
-        // This check will ensure the destruction of the old button instance after the app enters onResume() mode.
-        if (ytButton != null && !ytButton.isAttachedToWindow()) {
-            ytButton = null;
-            ytSourceButtonRef = new WeakReference<>(null);
-        }
+        View ytButton = findSourceButton(controlsViewGroup);
         if (ytButton == null) {
-            ytButton = Utils.getChildViewByResourceName(controlsViewGroup, "player_overflow_button");
-            if (ytButton == null) {
-                // Currently only happens with SB skip button.
-                Logger.printDebug(() -> "Adding pending listener from an already initialized button");
-                pendingListeners.add(onPreDrawListener);
-            } else {
-                ytSourceButtonRef = new WeakReference<>(ytButton);
-            }
-        }
-        if (ytButton != null) {
-            ViewTreeObserver viewTreeObserver = ytButton.getViewTreeObserver();
-            viewTreeObserver.addOnPreDrawListener(onPreDrawListener);
-            for (ViewTreeObserver.OnPreDrawListener pendingListener : pendingListeners) {
-                viewTreeObserver.addOnPreDrawListener(pendingListener);
-            }
-            pendingListeners.clear();
+            // Currently only happens with SB skip button.
+            Logger.printDebug(() -> "Adding pending listener from an already initialized button");
+            pendingListeners.add(onPreDrawListener);
+        } else {
+            ytButton.getViewTreeObserver().addOnPreDrawListener(onPreDrawListener);
         }
 
         View button = Utils.getChildViewByResourceName(controlsViewGroup, buttonId);
@@ -180,22 +143,7 @@ public class LegacyPlayerControlButton {
             ((ImageView) button).setImageResource(PlayerIcons.id(imageResourceName));
         }
 
-        // Wrap click listener to trigger animation.
-        button.setOnClickListener(view -> {
-            if (onClickListener != null) {
-                onClickListener.onClick(view);
-            }
-            animateIcon();
-        });
-
-        if (longClickListener != null) {
-            // Wrap long click listener to trigger animation.
-            button.setOnLongClickListener(view -> {
-                final boolean consumed = longClickListener.onLongClick(view);
-                animateIcon();
-                return consumed;
-            });
-        }
+        PlayerIcons.setClickListeners(button, onClickListener, longClickListener);
 
         buttonRef = new WeakReference<>(button);
 
@@ -207,6 +155,29 @@ public class LegacyPlayerControlButton {
         textOverlayRef = new WeakReference<>(tempTextOverlay);
     }
 
+    /**
+     * Finds the button of the app that all buttons follow, and starts the buttons that were waiting for it.
+     *
+     * @return The button, or null if no controls with it were created yet.
+     */
+    @Nullable
+    static View findSourceButton(View controlsViewGroup) {
+        View ytButton = ytSourceButtonRef.get();
+        // This check will ensure the destruction of the old button instance after the app enters onResume() mode.
+        if (ytButton == null || !ytButton.isAttachedToWindow()) {
+            ytButton = Utils.getChildViewByResourceName(controlsViewGroup, "player_overflow_button");
+            ytSourceButtonRef = new WeakReference<>(ytButton);
+        }
+        if (ytButton != null) {
+            ViewTreeObserver viewTreeObserver = ytButton.getViewTreeObserver();
+            for (ViewTreeObserver.OnPreDrawListener pendingListener : pendingListeners) {
+                viewTreeObserver.addOnPreDrawListener(pendingListener);
+            }
+            pendingListeners.clear();
+        }
+        return ytButton;
+    }
+
     private void updateLayoutFromSourceButton() {
         View source = ytSourceButtonRef.get();
         View container = containerRef.get();
@@ -215,10 +186,6 @@ public class LegacyPlayerControlButton {
             Logger.printDebug(() -> "Button views are null, source: " + source + " container: " + container);
             return;
         }
-
-        // Ensure to call this method to ensure the correct initialization of the container
-        // field, necessary for the logic that updates the fullscreen title bar margin.
-        PlayerOverlayButton.initializeHeadingFromUpperButton(container);
 
         final float sourceButtonAlpha;
         final int sourceButtonVisibility;
@@ -244,17 +211,6 @@ public class LegacyPlayerControlButton {
 
         if (container.getVisibility() != sourceButtonVisibility) {
             container.setVisibility(sourceButtonVisibility);
-        }
-    }
-
-    /**
-     * Animates the button icon if it's an AnimatedVectorDrawable.
-     */
-    public void animateIcon() {
-        try {
-            PlayerIcons.animate(buttonRef.get());
-        } catch (Exception ex) {
-            Logger.printException(() -> "animateIcon failure", ex);
         }
     }
 

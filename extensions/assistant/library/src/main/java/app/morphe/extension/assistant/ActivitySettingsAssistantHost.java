@@ -15,6 +15,7 @@ import android.content.Context;
 import android.os.Bundle;
 import android.util.TypedValue;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import app.morphe.extension.shared.theme.ThemeUtils;
@@ -41,31 +42,31 @@ public abstract class ActivitySettingsAssistantHost implements SettingsAssistant
         }
         app.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
             @Override
-            public void onActivityCreated(Activity a, @Nullable Bundle savedInstanceState) {
+            public void onActivityCreated(@NonNull Activity a, @Nullable Bundle savedInstanceState) {
             }
 
             @Override
-            public void onActivityStarted(Activity a) {
+            public void onActivityStarted(@NonNull Activity a) {
             }
 
             @Override
-            public void onActivityResumed(Activity a) {
+            public void onActivityResumed(@NonNull Activity a) {
             }
 
             @Override
-            public void onActivityPaused(Activity a) {
+            public void onActivityPaused(@NonNull Activity a) {
             }
 
             @Override
-            public void onActivityStopped(Activity a) {
+            public void onActivityStopped(@NonNull Activity a) {
             }
 
             @Override
-            public void onActivitySaveInstanceState(Activity a, Bundle outState) {
+            public void onActivitySaveInstanceState(@NonNull Activity a, @NonNull Bundle outState) {
             }
 
             @Override
-            public void onActivityDestroyed(Activity a) {
+            public void onActivityDestroyed(@NonNull Activity a) {
                 if (a == targetActivity) {
                     app.unregisterActivityLifecycleCallbacks(this);
                     SettingsAssistant.closeModel();

@@ -980,7 +980,7 @@ public final class LyricsShareCardRenderer {
         String sampleOrig = entries.isEmpty() ? "" : entries.get(0).originalText();
         paint.setLetterSpacing(LyricsViewSupport.lineLetterSpacing(sampleOrig, fontSizeLogicalSp));
 
-        int transColor = withAlpha(palette.secondaryTextColor(), 0xD8);
+        int transColor = Utils.withAlpha(palette.secondaryTextColor(), 0xD8);
         boolean lightSolidCard = options.backgroundMode() == BackgroundMode.SOLID_COLOR
                 && isLightColor(palette.backgroundColor());
         for (int i = 0; i < entries.size(); i++) {
@@ -992,8 +992,9 @@ public final class LyricsShareCardRenderer {
                 rawDuet = darkenColor(rawDuet, 0.42f);
             }
             int entryMainColor = useDuetColor ? rawDuet : palette.textColor();
-            int entrySecondaryColor = useDuetColor ? withAlpha(entryMainColor, 0xCC) : palette.secondaryTextColor();
-            int entryTransColor = useDuetColor ? withAlpha(entryMainColor, 0xD8) : transColor;
+            int entrySecondaryColor = useDuetColor
+                    ? Utils.withAlpha(entryMainColor, 0xCC) : palette.secondaryTextColor();
+            int entryTransColor = useDuetColor ? Utils.withAlpha(entryMainColor, 0xD8) : transColor;
 
             if (options.includeBgVocals() && e.bgBeforeText() != null && !e.bgBeforeText().trim().isEmpty()) {
                 appendStyledSubLine(sb, e.bgBeforeText().trim(), 0.80f, entrySecondaryColor);
@@ -1236,10 +1237,6 @@ public final class LyricsShareCardRenderer {
         return new CardPalette(
                 src.backgroundColor(), src.gradientStartColor(), src.gradientEndColor(),
                 0xFFE8E8F0, 0xFFFFFFFF, 0xD0FFFFFF);
-    }
-
-    private static int withAlpha(int color, int alpha) {
-        return (color & 0x00FFFFFF) | ((alpha & 0xFF) << 24);
     }
 
     private static void drawWordCloud(Canvas canvas,

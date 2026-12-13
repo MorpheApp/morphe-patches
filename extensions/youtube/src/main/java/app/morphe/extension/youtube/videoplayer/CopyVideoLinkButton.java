@@ -36,6 +36,7 @@ public class CopyVideoLinkButton {
             }
 
             PlayerOverlayButton.addButton(controlsView,
+                    PlayerButton.COPY_VIDEO_LINK,
                     PlayerIcons.name(COPY_VIDEO_LINK_WITH_TIMESTAMP_BUTTON ? "morphe_yt_copy_timestamp" : "morphe_yt_copy"),
                     view -> copyLink(COPY_VIDEO_LINK_WITH_TIMESTAMP_BUTTON),
                     view -> {

@@ -83,6 +83,7 @@ Second \"item\" text"</string>
   <!-- Keep short, four of these are shown in one row. -->
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">MicroG விருப்பங்களை உள்ளமைக்கவும்</string>
   <string name="microg_settings_ai_hint">Google கணக்கு உள்நுழைவு, GmsCore மற்றும் பின்னணி புஷ் அறிவிப்பு அமைப்புகளை நிர்வகிக்கவும்</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
   <string name="gms_core_dialog_outdated_message">"உங்கள் MicroG v%1$s பழையதாகிவிட்டது, இது சிக்கல்களை ஏற்படுத்தக்கூடும்.
@@ -94,6 +95,9 @@ Second \"item\" text"</string>
 
 இதை அகற்றத் தட்டவும், பின்னர் இந்த செயலியை மீண்டும் திறந்து MicroG RE-ஐ நிறுவவும்"</string>
   <!-- "Don't kill my app" should be kept in English and not translated -->
+  <string name="morphe_gms_core_remote_auth_title">Google செயலிகளில் உள்நுழையவும்</string>
+  <string name="morphe_gms_core_remote_auth_summary">MicroG வழியாக பிற Google செயலிகளில் உள்நுழைய அனுமதிக்கிறது</string>
+  <string name="morphe_gms_core_remote_auth_not_available">சமீபத்திய MicroG-RE-க்கு புதுப்பிப்பது அவசியம்</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">சிஸ்டம் ஷேர் ஷீட்டைத் திறக்கவும்</string>
   <string name="morphe_open_system_share_sheet_summary">உள்ளடக்கத்தைப் பகிரும்போது ஆப்பிற்குள் இருக்கும் பகிர்வுத் திரைக்குப் பதிலாக கணினி பகிர்வுத் திரையைத் திறக்கிறது</string>

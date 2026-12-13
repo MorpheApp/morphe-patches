@@ -54,8 +54,7 @@ val hideStatusBarPatch = patch(
         PreferenceScreen.APPEARANCE.addPreferences(
             SwitchPreference("morphe_hide_status_bar", summary = true),
             SwitchPreference("morphe_hide_status_bar_tabletop", summary = true),
-            SwitchPreference("morphe_hide_status_bar_avoid_cutout", summary = true),
-            SwitchPreference("morphe_fix_status_bar_layout", summary = true)
+            SwitchPreference("morphe_hide_status_bar_avoid_cutout", summary = true)
         )
 
         // https://github.com/MorpheApp/morphe-patches/issues/2969
@@ -93,6 +92,11 @@ val hideStatusBarPatch = patch(
             WindowInsetsConstructorFingerprint.method.addInstruction(
                 0,
                 "invoke-static { p1, p4 }, $EXTENSION_CLASS->setWindowInsetsTop(Landroid/graphics/Rect;Landroid/graphics/Rect;)V"
+            )
+            // The top bars also make room for the display cutout.
+            DisplayCutoutConstructorFingerprint.method.addInstruction(
+                0,
+                "invoke-static { p1 }, $EXTENSION_CLASS->setDisplayCutoutInsetTop(Landroid/graphics/Rect;)V"
             )
         }
 

@@ -46,11 +46,6 @@ public final class VideoEffectMenuPatch {
      */
     private static final int ICON_TYPE_SPARK_IMAGE = 1100;
 
-    /**
-     * Color of the sheets of the app in dark mode.
-     */
-    private static final int SHEET_DARK_COLOR = 0xFF212121;
-
     private VideoEffectMenuPatch() {
     }
 
@@ -142,7 +137,6 @@ public final class VideoEffectMenuPatch {
 
             VideoEffectDialog.create(
                     activity,
-                    Utils.isDarkModeEnabled() ? SHEET_DARK_COLOR : null,
                     // The app has no way to load the video again.
                     dialog -> Utils.showToastLong(str("morphe_music_video_effect_next_video"))
             ).show();

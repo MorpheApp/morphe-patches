@@ -212,6 +212,7 @@ Atrodo, kad programėlės elgesio nekontroliuoja funkcijų vėliavėlė"</string
 Elgesys išnyko anksčiau paieškos metu, todėl gali būti susijusios kelios vėliavėlės arba vienas iš atsakymų buvo neteisingas"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">Konfigūruoti MicroG parinktis</string>
   <string name="microg_settings_ai_hint">Tvarkykite „Google“ paskyros prisijungimą, „GmsCore“ ir fono stumiamųjų pranešimų nustatymus</string>
   <string name="microg_settings_summary">Atidaryti MicroG nustatymus</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -246,6 +247,9 @@ Jei akumuliatoriaus optimizavimo nustatymai nebus pakeisti, galite susidurti su:
 • Programėlė gali atsitiktinai užsidaryti
 • Pranešimai gali neveikti
 • Atkūrimas fone gali neveikti"</string>
+  <string name="morphe_gms_core_remote_auth_title">Prisijungti prie \"Google\" programėlių</string>
+  <string name="morphe_gms_core_remote_auth_summary">Leidžia prisijungti prie kitų \"Google\" programėlių per MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Reikia atnaujinti iki naujausios MicroG-RE versijos</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Atidaryti sistemos bendrinimo langą</string>
   <string name="morphe_open_system_share_sheet_summary">Dalinantis turiniu, atidaro sistemos bendrinimo langą vietoj programėlės lango</string>

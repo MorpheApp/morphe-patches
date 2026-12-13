@@ -1,12 +1,11 @@
 package app.morphe.extension.shared.settings.preference;
 
 import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
 import android.preference.Preference;
 import android.util.AttributeSet;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 
 /**
  * Simple preference that opens a URL when clicked.
@@ -22,9 +21,7 @@ public class URLLinkPreference extends Preference {
                 Logger.printException(() -> "URL not set " + getClass().getSimpleName());
                 return false;
             }
-            Intent i = new Intent(Intent.ACTION_VIEW);
-            i.setData(Uri.parse(externalURL));
-            pref.getContext().startActivity(i);
+            Utils.openLink(externalURL);
             return true;
         });
     }

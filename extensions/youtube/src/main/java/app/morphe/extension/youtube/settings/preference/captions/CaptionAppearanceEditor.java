@@ -542,7 +542,7 @@ public final class CaptionAppearanceEditor {
     }
 
     private android.widget.Switch toggle(String key, boolean checked, java.util.function.Consumer<Boolean> change) {
-        var toggle = CaptionEditorViews.toggle(context, str(PREFIX + key), checked);
+        var toggle = CustomDialog.createSwitch(context, str(PREFIX + key), checked);
         toggle.setTag("toggle:" + key + ":" + controls.getChildCount());
         toggle.setOnCheckedChangeListener((button, value) -> change.accept(value));
         controls.addView(toggle);

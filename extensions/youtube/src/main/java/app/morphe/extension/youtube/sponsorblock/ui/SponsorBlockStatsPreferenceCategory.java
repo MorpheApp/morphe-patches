@@ -13,8 +13,6 @@ package app.morphe.extension.youtube.sponsorblock.ui;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
 import android.preference.Preference;
 import android.text.Html;
 import android.util.AttributeSet;
@@ -141,9 +139,7 @@ public class SponsorBlockStatsPreferenceCategory extends TitledPreferenceCategor
                     preference.setSelectable(false);
                 } else {
                     preference.setOnPreferenceClickListener(preference1 -> {
-                        Intent i = new Intent(Intent.ACTION_VIEW);
-                        i.setData(Uri.parse("https://sb.ltn.fi/userid/" + stats.publicUserID));
-                        preference1.getContext().startActivity(i);
+                        Utils.openLink("https://sb.ltn.fi/userid/" + stats.publicUserID);
                         return true;
                     });
                 }
@@ -183,9 +179,7 @@ public class SponsorBlockStatsPreferenceCategory extends TitledPreferenceCategor
                 preference.setTitle(Html.fromHtml(stats_saved, Html.FROM_HTML_MODE_COMPACT));
                 preference.setSummary(Html.fromHtml(stats_saved_sum, Html.FROM_HTML_MODE_COMPACT));
                 preference.setOnPreferenceClickListener(preference1 -> {
-                    Intent i = new Intent(Intent.ACTION_VIEW);
-                    i.setData(Uri.parse("https://sponsor.ajay.app/stats/"));
-                    preference1.getContext().startActivity(i);
+                    Utils.openLink("https://sponsor.ajay.app/stats/");
                     return false;
                 });
                 preference.setEnabled(Settings.SB_ENABLED.isAvailable());

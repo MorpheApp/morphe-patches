@@ -10,17 +10,14 @@ package app.morphe.extension.youtube.patches.videobookmarks;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
-import android.graphics.Typeface;
 import android.text.InputType;
 import android.text.TextUtils;
-import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
@@ -31,7 +28,6 @@ import java.util.Locale;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
@@ -91,9 +87,10 @@ public final class VideoBookmarksSheet {
         this.context = context;
         this.videoId = videoId;
 
-        SheetBottomDialog.DraggableLinearLayout mainLayout =
-                SheetBottomDialog.createMainLayout(context, null);
-        mainLayout.addView(createTitle(title));
+        LinearLayout mainLayout = SheetBottomDialog.createMainLayout(context);
+        TextView titleView = SheetBottomDialog.createTitle(context, title);
+        titleView.setPadding(Dim.dp16, 0, Dim.dp16, 0);
+        mainLayout.addView(titleView);
 
         if (videoId == null) {
             EditText searchBar = CustomDialog.createSearchBar(context,
@@ -111,11 +108,7 @@ public final class VideoBookmarksSheet {
         listContainer.setOrientation(LinearLayout.VERTICAL);
         listContainer.setPadding(0, 0, 0, Dim.dp16);
 
-        ScrollView scrollView = SheetBottomDialog.createCappedScrollView(context, LIST_MAX_HEIGHT_PERCENT);
-        scrollView.setLayoutParams(new LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1.0f));
-        scrollView.addView(listContainer);
-        mainLayout.addView(scrollView);
+        SheetBottomDialog.addScrollableContent(mainLayout, listContainer, LIST_MAX_HEIGHT_PERCENT);
 
         showBookmarks();
 
@@ -181,20 +174,11 @@ public final class VideoBookmarksSheet {
     }
 
     private void showMessage(String message) {
-        TextView messageView = createText(message, 14);
+        TextView messageView = CustomDialog.createText(context, message, 14);
         messageView.setAlpha(SECONDARY_TEXT_ALPHA);
         messageView.setGravity(Gravity.CENTER);
         messageView.setPadding(Dim.dp32, Dim.dp24, Dim.dp32, Dim.dp24);
         listContainer.addView(messageView);
-    }
-
-    private TextView createTitle(String title) {
-        TextView titleView = createText(title, 18);
-        titleView.setTypeface(Typeface.DEFAULT_BOLD);
-        titleView.setMaxLines(2);
-        titleView.setEllipsize(TextUtils.TruncateAt.END);
-        titleView.setPadding(Dim.dp16, Dim.dp8, Dim.dp16, Dim.dp12);
-        return titleView;
     }
 
     private View createVideoRow(Video video) {
@@ -220,8 +204,7 @@ public final class VideoBookmarksSheet {
         SearchResultsSheet.loadThumbnail(thumbnail,
                 "https://i.ytimg.com/vi/" + video.videoId + "/mqdefault.jpg");
 
-        TextView title = createText(video.title.isEmpty() ? video.videoId : video.title, 14);
-        title.setTypeface(Typeface.DEFAULT_BOLD);
+        TextView title = CustomDialog.createBoldText(context, video.title.isEmpty() ? video.videoId : video.title, 14);
         title.setMaxLines(2);
         title.setEllipsize(TextUtils.TruncateAt.END);
         row.addView(title, new LinearLayout.LayoutParams(
@@ -239,28 +222,17 @@ public final class VideoBookmarksSheet {
             return true;
         });
 
-        TextView time = createText(VideoBookmarks.formatTime(bookmark.timeMillis), 14);
-        time.setTypeface(Typeface.DEFAULT_BOLD);
+        TextView time = CustomDialog.createBoldText(context, VideoBookmarks.formatTime(bookmark.timeMillis), 14);
         time.setMinWidth(TIME_MIN_WIDTH);
         row.addView(time);
 
         if (!bookmark.label.isEmpty()) {
-            TextView label = createText(bookmark.label, 14);
-            label.setSingleLine();
-            label.setEllipsize(TextUtils.TruncateAt.END);
+            TextView label = CustomDialog.toSingleLine(CustomDialog.createText(context, bookmark.label, 14));
             row.addView(label, new LinearLayout.LayoutParams(
                     0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         }
 
         return row;
-    }
-
-    private TextView createText(String text, int textSizeSp) {
-        TextView view = new TextView(context);
-        view.setText(text);
-        view.setTextColor(ThemeUtils.getAppForegroundColor());
-        view.setTextSize(TypedValue.COMPLEX_UNIT_SP, textSizeSp);
-        return view;
     }
 
     /**

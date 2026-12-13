@@ -186,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' idinga ukungena okuhlukile. Thinta lapha ukuze uqhubeke</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Njengamanje ungena ku-\'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">Ukuze usebenzise le nsizakalo, shintsha \'Iklayenti eliyona kakhulu\' ibe ngu \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Ukuze usebenzise le mpumulo, shintsha i\'Default client\' ibe yi\'Android VR\'</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Ilawulwa yiMicroG-RE
+
+Ukuze usebenzise indlela yokungena yakudala, vala i'Sign in to Google apps'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Ngena ku-\'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Ukungena ku-'Android VR' kungalungisa izinkinga zokudlala kubabukeli abathile
 
@@ -532,6 +536,8 @@ I-ID ye-video oyibukayo ithunyelwa ku-Return YouTube Dislike API, kanti ukuthand
   <string name="morphe_navigation_bar_glass_size_height">Ubude</string>
   <string name="morphe_navigation_bar_glass_size_width">Ubukhulu obukhulu</string>
   <string name="morphe_navigation_bar_glass_title">Vumela ibha yokusebenza yeglasi</string>
+  <string name="morphe_navigation_buttons_order_title">Ukuhleleka kwezin ನೋಡ-navigation</string>
+  <string name="morphe_navigation_buttons_order_summary">Khipha izinkinobho ukuze ushintshe ukuhleleka kwazo kubha ye-navigation</string>
   <string name="morphe_positive_number_invalid">Inani kufanele libe yinombolo eyisizinda</string>
   <string name="morphe_private_user_id_invalid">I-ID yomsebenzisi eyimfihlo kufanele ibe nobude obungaguquki obungaphansi kwama-character ayi-30</string>
   <string name="morphe_private_user_id_title">I-ID yakho yomsebenzisi eyimfihlo</string>

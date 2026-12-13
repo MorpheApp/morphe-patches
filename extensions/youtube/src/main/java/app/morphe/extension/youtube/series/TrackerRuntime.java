@@ -7,6 +7,8 @@
 
 package app.morphe.extension.youtube.series;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
@@ -129,7 +131,7 @@ final class TrackerRuntime {
                         if (!waiting) return;
                         if (SystemClock.elapsedRealtime() - requestedAt >= 15000) {
                             cancelLaunch();
-                            Utils.showSnackbarLong(UiText.get("morphe_series_tracker_error_resume"));
+                            Utils.showSnackbarLong(str("morphe_series_tracker_error_resume"));
                         } else main.postDelayed(this, 250);
                     }
                 },

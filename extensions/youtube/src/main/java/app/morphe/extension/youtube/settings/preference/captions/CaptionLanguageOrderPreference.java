@@ -15,14 +15,12 @@ import android.preference.Preference;
 import android.util.AttributeSet;
 import android.widget.Switch;
 
-
 import java.util.ArrayList;
 import java.util.List;
 
 import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.settings.preference.AbstractPreferenceFragment;
-import app.morphe.extension.shared.theme.ThemeUtils;
-import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.youtube.patches.captions.CaptionLanguage;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -100,12 +98,6 @@ public final class CaptionLanguageOrderPreference extends Preference {
     }
 
     private Switch menuSwitch(String key, BooleanSetting setting) {
-        Switch view = new Switch(getContext());
-        view.setText(str(key));
-        view.setTextSize(16);
-        view.setTextColor(ThemeUtils.getDialogTextColor());
-        view.setMinHeight(Dim.dp48);
-        view.setChecked(setting.get());
-        return view;
+        return CustomDialog.createSwitch(getContext(), str(key), setting.get());
     }
 }

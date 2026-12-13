@@ -42,6 +42,7 @@ public class FullscreenVideoScaleButton {
 
             ImageView added = PlayerOverlayButton.addButton(
                     controlsView,
+                    PlayerButton.FULLSCREEN_VIDEO_SCALE,
                     PlayerIcons.name(Settings.FULLSCREEN_VIDEO_SCALE.get().iconBaseName),
                     FullscreenVideoScaleButton::isOverlayButtonEnabled,
                     view -> cycleScaleMode(),

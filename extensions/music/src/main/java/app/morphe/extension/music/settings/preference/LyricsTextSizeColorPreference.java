@@ -28,9 +28,11 @@ import java.util.Locale;
 
 import app.morphe.extension.music.patches.lyrics.ui.LyricsBackgroundStyle;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference.SeekBarConfig;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 
 /**
@@ -153,7 +155,6 @@ public class LyricsTextSizeColorPreference extends Preference {
         context.getTheme().resolveAttribute(android.R.attr.colorAccent, tv, true);
         int colorAccent = tv.data;
         int fg = ThemeUtils.getDialogTextColor();
-        int mutedFg = LyricsAppearanceUi.withAlpha(fg, 0xA8);
         int dialogBg = ThemeUtils.getDialogBackgroundColor();
 
         LinearLayout container = new LinearLayout(context);
@@ -166,8 +167,6 @@ public class LyricsTextSizeColorPreference extends Preference {
                 str("morphe_music_lyrics_text_color_separate_summary"),
                 draftSeparate,
                 draftTabFullscreen,
-                fg,
-                mutedFg,
                 checked -> {
                     if (checked && !seededFullscreen[0]) {
                         seededFullscreen[0] = true;
@@ -189,8 +188,8 @@ public class LyricsTextSizeColorPreference extends Preference {
         LyricsAppearanceUi.PreviewCard previewCard = LyricsAppearanceUi.createPreviewCard(context, fg);
         container.addView(previewCard.root);
 
-        container.addView(LyricsAppearanceUi.createSectionHeader(
-                context, str("morphe_music_lyrics_text_size_section_label"), fg));
+        container.addView(CustomDialog.createSectionTitle(
+                context, str("morphe_music_lyrics_text_size_section_label")));
 
         SeekBar sizeSeek = new SeekBar(context);
         sizeSeek.setMax((sizeMax - sizeMin) / sizeConfig.step());
@@ -225,8 +224,8 @@ public class LyricsTextSizeColorPreference extends Preference {
         container.addView(sizeRow, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
-        container.addView(LyricsAppearanceUi.createSectionHeader(
-                context, str("morphe_music_lyrics_text_color_swatch_label"), fg));
+        container.addView(CustomDialog.createSectionTitle(
+                context, str("morphe_music_lyrics_text_color_swatch_label")));
         LinearLayout swatchRow = LyricsAppearanceUi.createHorizontalSwatchRow(context, container);
 
         int[] slots = LyricsAppearanceUi.buildTextColorSlots(LyricsBackgroundStyle.textColorPresetCount());
@@ -257,7 +256,7 @@ public class LyricsTextSizeColorPreference extends Preference {
             int customResolved = LyricsBackgroundStyle.resolveTextColor(-1, activeDraft.customHex, false);
             LyricsAppearanceUi.styleSwatchHolder(
                     customSwatch,
-                    activeDraft.slot == -1 ? customResolved : LyricsAppearanceUi.withAlpha(fg, 0x22),
+                    activeDraft.slot == -1 ? customResolved : Utils.withAlpha(fg, 0x22),
                     activeDraft.slot == -1, fg, dialogBg);
 
             int inkColor = LyricsBackgroundStyle.resolveTextColor(

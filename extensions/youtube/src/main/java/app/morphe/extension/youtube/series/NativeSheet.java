@@ -7,6 +7,8 @@
 
 package app.morphe.extension.youtube.series;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.app.Activity;
 import android.app.Application;
 import android.app.Dialog;
@@ -16,11 +18,11 @@ import android.os.Bundle;
 import android.view.Gravity;
 import android.widget.Button;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
@@ -37,19 +39,15 @@ final class NativeSheet {
     final LinearLayout body, footer;
 
     NativeSheet(Context context, String title) {
-        LinearLayout panel = SheetBottomDialog.createMainLayout(context, null);
-        SheetBottomDialog.setContentPadding(panel);
-        panel.addView(SheetBottomDialog.createTitle(context, UiText.get(title), HistoryUi.foreground()));
+        LinearLayout panel = SheetBottomDialog.createMainLayout(context, title);
         body = new LinearLayout(context);
         body.setOrientation(LinearLayout.VERTICAL);
-        ScrollView scroll = new ScrollView(context);
-        scroll.addView(body);
-        panel.addView(scroll, new LinearLayout.LayoutParams(-1, -2, 1));
+        SheetBottomDialog.addScrollableContent(panel, body);
         footer = new LinearLayout(context);
         footer.setPadding(0, Dim.dp16, 0, 0);
         panel.addView(footer);
         dialog = SheetBottomDialog.createSlideDialog(context, panel);
-        Activity owner = HistoryUi.activity(context);
+        Activity owner = Utils.findActivity(context);
         if (owner != null) {
             dialog.setOwnerActivity(owner);
             Application.ActivityLifecycleCallbacks lifecycle = new Application.ActivityLifecycleCallbacks() {
@@ -91,6 +89,8 @@ final class NativeSheet {
     TextView message(String text) {
         TextView label = text(body.getContext(), text, 14);
         label.setTextColor(HistoryUi.secondary());
+        // The title above already has a margin.
+        if (body.getChildCount() == 0) label.setPadding(0, 0, 0, label.getPaddingBottom());
         body.addView(label);
         return label;
     }
@@ -101,8 +101,8 @@ final class NativeSheet {
     TextView action(String title, Runnable work, boolean primary) {
         Context context = body.getContext();
         Button button = primary
-                ? CustomDialog.createAccentButton(context, UiText.get(title), work)
-                : CustomDialog.createButton(context, UiText.get(title), work);
+                ? CustomDialog.createAccentButton(context, title, work)
+                : CustomDialog.createButton(context, title, work);
         LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, Dim.dp36, 1);
         if (footer.getChildCount() > 0) params.setMarginStart(Dim.dp8);
         footer.addView(button, params);
@@ -115,20 +115,20 @@ final class NativeSheet {
 
     static TextView text(Context c, String title, int size) {
         TextView text = new TextView(c);
-        text.setText(UiText.get(title));
+        text.setText(title);
         text.setTextColor(HistoryUi.foreground());
         text.setTextSize(size);
         text.setPadding(0, HistoryUi.dp(8), 0, HistoryUi.dp(8));
         return text;
     }
 
-    static TextView button(Context c, String title, Runnable work, boolean primary) {
+    static TextView button(Context c, String title, Runnable work) {
         TextView button = text(c, title, 14);
         button.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         button.setGravity(Gravity.CENTER);
         button.setMinHeight(HistoryUi.dp(48));
         button.setPadding(HistoryUi.dp(16), 0, HistoryUi.dp(16), 0);
-        button.setBackground(HistoryUi.ripple(primary));
+        button.setBackground(HistoryUi.ripple(false));
         button.setFocusable(true);
         button.setOnClickListener(v -> work.run());
         return button;
@@ -137,7 +137,7 @@ final class NativeSheet {
     static void confirm(Context c, String title, String message, String action, Runnable work) {
         NativeSheet sheet = new NativeSheet(c, title);
         sheet.message(message);
-        sheet.action("morphe_cancel", sheet.dialog::dismiss, false);
+        sheet.action(str("morphe_cancel"), sheet.dialog::dismiss, false);
         sheet.action(
                 action,
                 () -> {

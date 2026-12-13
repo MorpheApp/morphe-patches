@@ -16,16 +16,11 @@ import android.media.MediaExtractor;
 import android.media.MediaFormat;
 import android.net.Uri;
 import android.os.Build;
-import android.text.TextUtils;
 import android.text.format.Formatter;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import android.widget.TextView;
 
-import androidx.annotation.ColorInt;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
@@ -59,11 +54,9 @@ import app.morphe.extension.shared.patches.OfflineVideoExporter.ExportCanceledEx
 import app.morphe.extension.shared.patches.OfflineVideoExporter.ExportNotification;
 import app.morphe.extension.shared.patches.OfflineVideoExporter.ExportResult;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
-import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.spoof.requests.StreamingDataRequest;
 import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.shared.ui.CustomDialog;
-import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
 
 /**
@@ -179,21 +172,20 @@ public final class ExportVideoDownloader {
     }
 
     /**
-     * @see #download(String, Integer, Consumer)
+     * @see #download(String, Consumer)
      */
     public static void download(String videoId) {
-        download(videoId, null, null);
+        download(videoId, null);
     }
 
     /**
      * Fetches the streams of the video and shows the sheet that picks what to download.
      * Must be called from the main thread.
      *
-     * @param backgroundColor Color of the sheet, or null for the default color.
-     * @param onShown         Receives the sheet once it is shown, such as to close it when the player enters
-     *                        picture in picture, which only the app knows.
+     * @param onShown Receives the sheet once it is shown, such as to close it when the player enters
+     *                picture in picture, which only the app knows.
      */
-    public static void download(String videoId, @Nullable @ColorInt Integer backgroundColor,
+    public static void download(String videoId,
                                 @Nullable Consumer<SheetBottomDialog.SlideDialog> onShown) {
         try {
             if (downloading.contains(videoId)) {
@@ -218,7 +210,7 @@ public final class ExportVideoDownloader {
                         Utils.showToastLong(str("morphe_export_video_download_load_failed"));
                         return;
                     }
-                    SheetBottomDialog.SlideDialog sheet = new PickerSheet(activity, fetched).show(backgroundColor);
+                    SheetBottomDialog.SlideDialog sheet = new PickerSheet(activity, fetched).show();
                     if (onShown != null) {
                         onShown.accept(sheet);
                     }
@@ -622,48 +614,32 @@ public final class ExportVideoDownloader {
             return video.tracks.get(0);
         }
 
-        SheetBottomDialog.SlideDialog show(@Nullable @ColorInt Integer backgroundColor) {
+        SheetBottomDialog.SlideDialog show() {
             LinearLayout content = new LinearLayout(context);
             content.setOrientation(LinearLayout.VERTICAL);
 
             // Above the qualities, as the list of qualities can be taller than the screen.
-            addSection(content, str("morphe_export_video_download_format"), formatGroup.getView(), false);
+            addSection(content, str("morphe_export_video_download_format"), formatGroup.getView());
 
             qualityGroup.setOptions(qualityOptions, option -> option == null
                     ? str("morphe_export_video_download_audio_only")
                     : option.label());
             qualityGroup.setChecked(quality);
-            addSection(content, str("morphe_export_video_download_quality"), qualityGroup.getView(), true);
+            addSection(content, str("morphe_export_video_download_quality"), qualityGroup.getView());
 
             if (trackGroup != null) {
                 trackGroup.setOptions(video.tracks, Track::name);
                 trackGroup.setChecked(track);
-                addSection(content, str("morphe_export_video_download_audio_language"),
-                        trackGroup.getView(), true);
+                addSection(content, str("morphe_export_video_download_audio_language"), trackGroup.getView());
             }
             updateFormats();
 
-            SheetBottomDialog.DraggableLinearLayout sheet = SheetBottomDialog.createMainLayout(context, backgroundColor);
-            SheetBottomDialog.setContentPadding(sheet);
-
-            TextView title = SheetBottomDialog.createTitle(context, video.title, ThemeUtils.getDialogTitleColor());
-            title.setMaxLines(2);
-            title.setEllipsize(TextUtils.TruncateAt.END);
-            sheet.addView(title);
-
-            ScrollView scroll = SheetBottomDialog.createCappedScrollView(context);
-            scroll.setOverScrollMode(View.OVER_SCROLL_NEVER);
-            scroll.addView(content);
-            // The weight shrinks the list on a short screen, so the button stays on screen.
-            sheet.addView(scroll, new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+            LinearLayout sheet = SheetBottomDialog.createMainLayout(context, video.title);
+            SheetBottomDialog.addScrollableContent(sheet, content);
 
             Button download = CustomDialog.createAccentButton(context,
                     str("morphe_export_video_download_button"), null);
-            LinearLayout.LayoutParams downloadParams = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, Dim.dp36);
-            downloadParams.topMargin = Dim.dp16;
-            sheet.addView(download, downloadParams);
+            sheet.addView(CustomDialog.createButtonRow(context, download));
 
             SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, sheet);
             download.setOnClickListener(view -> {
@@ -674,14 +650,8 @@ public final class ExportVideoDownloader {
             return dialog;
         }
 
-        private void addSection(LinearLayout content, String title, View group, boolean topMargin) {
-            TextView header = CustomDialog.createSectionTitle(context, title);
-            header.setPadding(Dim.dp4, 0, Dim.dp4, 0);
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            params.topMargin = topMargin ? Dim.dp16 : 0;
-            params.bottomMargin = Dim.dp8;
-            content.addView(header, params);
+        private void addSection(LinearLayout content, String title, View group) {
+            content.addView(CustomDialog.createSectionTitle(context, title));
             content.addView(group);
         }
 

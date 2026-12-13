@@ -46,7 +46,6 @@ public class VideoEffectFlyoutButton {
         try {
             SheetBottomDialog.SlideDialog dialog = VideoEffectDialog.create(
                     context,
-                    LegacyPlayerControlButton.getDialogBackgroundColor(),
                     effectDialog -> {
                         effectDialog.dismiss();
                         LoadVideoPatch.initializeReloadVideo();

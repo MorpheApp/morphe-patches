@@ -13,7 +13,6 @@ package app.morphe.extension.youtube.niconicocomments;
 
 import android.app.Activity;
 import android.content.Context;
-import android.content.ContextWrapper;
 import android.content.res.Configuration;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
@@ -40,6 +39,7 @@ import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.youtube.settings.Settings;
@@ -469,11 +469,8 @@ final class NiconicoCommentsOverlayView extends View {
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
-        Context context = getContext();
-        while (context instanceof ContextWrapper && !(context instanceof Activity)) {
-            context = ((ContextWrapper) context).getBaseContext();
-        }
-        activityWindow = context instanceof Activity activity ? activity.getWindow() : null;
+        Activity activity = Utils.findActivity(getContext());
+        activityWindow = activity != null ? activity.getWindow() : null;
         // Configuration changes are not reported while detached.
         NiconicoCommentsController.onConfigurationChanged(getResources().getConfiguration());
     }

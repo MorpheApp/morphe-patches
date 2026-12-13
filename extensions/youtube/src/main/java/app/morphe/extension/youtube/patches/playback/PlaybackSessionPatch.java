@@ -20,6 +20,7 @@ import android.util.AtomicFile;
 import android.view.MotionEvent;
 import android.view.View;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.google.protobuf.MessageLite;
@@ -130,9 +131,9 @@ public final class PlaybackSessionPatch {
     }
 
     private static final Application.ActivityLifecycleCallbacks LIFECYCLE = new Application.ActivityLifecycleCallbacks() {
-        @Override public void onActivityCreated(Activity activity, Bundle state) {}
-        @Override public void onActivityStarted(Activity activity) {}
-        @Override public void onActivityResumed(Activity activity) {
+        @Override public void onActivityCreated(@NonNull Activity activity, @Nullable Bundle state) {}
+        @Override public void onActivityStarted(@NonNull Activity activity) {}
+        @Override public void onActivityResumed(@NonNull Activity activity) {
             if (activity == owner.get() && checkingStartup && startupDeadline == 0) {
                 startupDeadline = SystemClock.elapsedRealtime() + STARTUP_TIMEOUT_MS;
                 Utils.runOnMainThread(() -> restoreIfReady(activity));
@@ -143,12 +144,12 @@ public final class PlaybackSessionPatch {
             if (activity == owner.get()) save(true);
         }
         // The patch requires YouTube 21.30+, which requires Android 10, so onActivityPrePaused is always called.
-        @Override public void onActivityPaused(Activity activity) {}
-        @Override public void onActivityStopped(Activity activity) {
+        @Override public void onActivityPaused(@NonNull Activity activity) {}
+        @Override public void onActivityStopped(@NonNull Activity activity) {
             if (activity == owner.get()) save(true);
         }
-        @Override public void onActivitySaveInstanceState(Activity activity, Bundle state) {}
-        @Override public void onActivityDestroyed(Activity activity) {
+        @Override public void onActivitySaveInstanceState(@NonNull Activity activity, @NonNull Bundle state) {}
+        @Override public void onActivityDestroyed(@NonNull Activity activity) {
             if (activity == owner.get()) {
                 cancelStartup();
                 owner.clear();

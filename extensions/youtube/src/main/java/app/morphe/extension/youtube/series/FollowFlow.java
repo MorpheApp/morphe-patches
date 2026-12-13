@@ -7,6 +7,8 @@
 
 package app.morphe.extension.youtube.series;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
@@ -14,8 +16,8 @@ import android.text.InputType;
 import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
-import android.widget.CheckBox;
 import android.widget.EditText;
+import android.widget.Switch;
 import android.widget.TextView;
 
 import java.util.List;
@@ -24,6 +26,7 @@ import java.util.function.Consumer;
 
 import app.morphe.extension.shared.misc.MediaTime;
 import app.morphe.extension.shared.ui.ChoiceGroup;
+import app.morphe.extension.shared.ui.CustomDialog;
 
 /** One follow action resolves the catalog and its title. No rename or manual loading step. */
 final class FollowFlow {
@@ -33,14 +36,14 @@ final class FollowFlow {
     private final NativeSheet sheet;
     private final EditText link;
     private final TextView status, follow;
-    private final CheckBox record;
+    private final Switch record;
     private boolean busy, finished;
     private final long consentGeneration;
     private Future<?> preview;
     private final String startVideo;
     private String id = "";
     private CatalogClient.Catalog catalog;
-    private CheckBox watchedBefore, watchedOnAdvance;
+    private Switch watchedBefore, watchedOnAdvance;
     private TextView order, resume;
     private boolean reverse, orderChosen;
 
@@ -58,16 +61,16 @@ final class FollowFlow {
         this.activity = activity;
         this.done = done;
         service = TrackerService.get(activity);
-        sheet = new NativeSheet(activity, "morphe_series_tracker_follow");
+        sheet = new NativeSheet(activity, str("morphe_series_tracker_follow"));
         if (playlist.isEmpty()) {
             link = new EditText(activity);
             link.setSingleLine();
             link.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
             link.setTextColor(HistoryUi.foreground());
             link.setHintTextColor(HistoryUi.secondary());
-            link.setHint(UiText.get("morphe_series_tracker_ui_playlist_link_or_id"));
+            link.setHint(str("morphe_series_tracker_ui_playlist_link_or_id"));
             link.setContentDescription(
-                    UiText.get("morphe_series_tracker_ui_playlist_link_or_id"));
+                    str("morphe_series_tracker_ui_playlist_link_or_id"));
             sheet.body.addView(link);
         } else {
             link = null;
@@ -76,12 +79,9 @@ final class FollowFlow {
         boolean explain =
                 !activity.getSharedPreferences("morphe_series_tracker_ui", Context.MODE_PRIVATE)
                         .getBoolean("follow_explained", false);
-        if (explain) sheet.message("morphe_series_tracker_follow_consent");
+        if (explain) sheet.message(str("morphe_series_tracker_follow_consent"));
         if (!RecordingPrivacy.allowsRecording() && (explain || !startVideo.isEmpty())) {
-            record = new CheckBox(activity);
-            record.setText(UiText.get("morphe_series_tracker_record_short"));
-            record.setTextColor(HistoryUi.foreground());
-            record.setChecked(false);
+            record = CustomDialog.createSwitch(activity, str("morphe_series_tracker_record_short"), false);
             record.setEnabled(RecordingPrivacy.canEnable());
             sheet.body.addView(record);
         } else record = null;
@@ -90,8 +90,8 @@ final class FollowFlow {
         consentGeneration = RecordingPrivacy.generation();
         status = sheet.message("");
         status.setVisibility(View.GONE);
-        sheet.action("morphe_cancel", sheet.dialog::dismiss, false);
-        follow = sheet.action("morphe_series_tracker_follow", this::follow, true);
+        sheet.action(str("morphe_cancel"), sheet.dialog::dismiss, false);
+        follow = sheet.action(str("morphe_series_tracker_follow"), this::follow, true);
         sheet.show();
         sheet.onDismiss(
                 () -> {
@@ -123,7 +123,7 @@ final class FollowFlow {
         follow.setEnabled(false);
         if (link != null) link.setEnabled(false);
         status.setVisibility(View.VISIBLE);
-        status.setText(UiText.get("morphe_series_tracker_ui_loading_episodes"));
+        status.setText(str("morphe_series_tracker_ui_loading_episodes"));
         service.library(
                 rows -> {
                     if (!active()) return;
@@ -173,8 +173,8 @@ final class FollowFlow {
                                         return;
                                     }
                                     busy = false;
-                                    status.setText(UiText.get("morphe_series_tracker_follow_unavailable"));
-                                    follow.setText(UiText.get("morphe_series_tracker_ui_save_bookmark"));
+                                    status.setText(str("morphe_series_tracker_follow_unavailable"));
+                                    follow.setText(str("morphe_series_tracker_ui_save_bookmark"));
                                     follow.setEnabled(true);
                                     follow.setOnClickListener(v -> {
                                         if (!busy) {
@@ -248,7 +248,7 @@ final class FollowFlow {
         if (watchedBefore == null) {
             resume = sheet.message("");
             order = NativeSheet.button(
-                    activity, "morphe_series_tracker_playlist_order", this::chooseOrder, false);
+                    activity, str("morphe_series_tracker_playlist_order"), this::chooseOrder);
             order.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
             order.setPadding(0, HistoryUi.dp(6), 0, HistoryUi.dp(6));
             order.setCompoundDrawablesRelative(
@@ -263,12 +263,8 @@ final class FollowFlow {
             order.setMaxLines(2);
             order.setEllipsize(TextUtils.TruncateAt.END);
             sheet.body.addView(order);
-            watchedBefore = new CheckBox(activity);
-            watchedBefore.setText(UiText.get("morphe_series_tracker_watch_previous"));
-            watchedBefore.setTextColor(HistoryUi.foreground());
-            watchedBefore.setTextSize(14);
-            watchedBefore.setMinHeight(HistoryUi.dp(48));
-            watchedBefore.setChecked(false);
+            watchedBefore = CustomDialog.createSwitch(
+                    activity, str("morphe_series_tracker_watch_previous"), false);
             sheet.body.addView(watchedBefore);
             watchedOnAdvanceOption();
         }
@@ -280,18 +276,15 @@ final class FollowFlow {
                         : -1;
         resume.setVisibility(position >= 0 ? View.VISIBLE : View.GONE);
         if (position >= 0) {
-            resume.setText(UiText.format(
+            resume.setText(str(
                     "morphe_series_tracker_resume_at", MediaTime.format(position)));
         }
         updateOrder();
     }
 
     private void watchedOnAdvanceOption() {
-        watchedOnAdvance = new CheckBox(activity);
-        watchedOnAdvance.setText(UiText.get("morphe_series_tracker_watched_on_advance"));
-        watchedOnAdvance.setTextColor(HistoryUi.foreground());
-        watchedOnAdvance.setTextSize(14);
-        watchedOnAdvance.setMinHeight(HistoryUi.dp(48));
+        watchedOnAdvance = CustomDialog.createSwitch(
+                activity, str("morphe_series_tracker_watched_on_advance"), false);
         sheet.body.addView(watchedOnAdvance);
     }
 
@@ -301,8 +294,8 @@ final class FollowFlow {
 
     private void updateOrder() {
         TrackerModels.Episode first = EpisodeOrder.first(catalog.episodes(), reverse);
-        order.setText(UiText.format("morphe_series_tracker_order_starts_with",
-                first == null ? "" : UiText.episodeTitle(first)));
+        order.setText(str("morphe_series_tracker_order_starts_with",
+                first == null ? "" : EpisodeInfo.title(first)));
         final boolean previous = !FollowStart.previous(catalog.episodes(), startVideo, reverse).isEmpty();
         watchedBefore.setVisibility(previous ? View.VISIBLE : View.GONE);
         if (!previous) watchedBefore.setChecked(false);
@@ -312,7 +305,7 @@ final class FollowFlow {
     @SuppressLint("SetTextI18n")
     private void chooseOrder() {
         if (busy || catalog == null) return;
-        NativeSheet choices = new NativeSheet(activity, "morphe_series_tracker_episode_order");
+        NativeSheet choices = new NativeSheet(activity, str("morphe_series_tracker_episode_order"));
         ChoiceGroup<Boolean> options = ChoiceGroup.list(activity, reversed -> {
             reverse = reversed;
             orderChosen = true;
@@ -321,12 +314,12 @@ final class FollowFlow {
         });
         options.setOptions(List.of(false, true), reversed -> {
             TrackerModels.Episode first = EpisodeOrder.first(catalog.episodes(), reversed);
-            return UiText.get(reversed ? "morphe_series_tracker_reverse_order" : "morphe_series_tracker_playlist_order")
-                    + (first == null ? "" : "\n" + UiText.episodeTitle(first));
+            return str(reversed ? "morphe_series_tracker_reverse_order" : "morphe_series_tracker_playlist_order")
+                    + (first == null ? "" : "\n" + EpisodeInfo.title(first));
         });
         options.setChecked(reverse);
         choices.body.addView(options.getView());
-        choices.action("morphe_cancel", choices.dialog::dismiss, false);
+        choices.action(str("morphe_cancel"), choices.dialog::dismiss, false);
         choices.show();
     }
 
@@ -335,7 +328,7 @@ final class FollowFlow {
         done.accept(id);
     }
 
-    private void failure(String message) {
+    private void failure(String key) {
         if (!active()) return;
         busy = false;
         catalog = null;
@@ -346,11 +339,11 @@ final class FollowFlow {
             resume.setVisibility(View.GONE);
             watchedOnAdvance.setVisibility(View.GONE);
         }
-        follow.setText(UiText.get("morphe_series_tracker_follow"));
+        follow.setText(str("morphe_series_tracker_follow"));
         follow.setOnClickListener(v -> follow());
         follow.setEnabled(true);
         if (link != null) link.setEnabled(true);
         status.setVisibility(View.VISIBLE);
-        status.setText(UiText.get(message));
+        status.setText(str(key));
     }
 }

@@ -23,6 +23,7 @@ import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.RectF;
 import android.graphics.Typeface;
+import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.text.TextUtils;
@@ -51,7 +52,9 @@ import java.util.Set;
 import java.util.function.Consumer;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
 import app.morphe.extension.youtube.patches.LocalQueuePatch;
@@ -99,8 +102,8 @@ public final class LocalQueueSheet {
     private final Context context;
     private final int backgroundColor = ThemeUtils.getDialogBackgroundColor();
     private final int foregroundColor = ThemeUtils.getAppForegroundColor();
-    private final int mutedColor = withAlpha(foregroundColor, 0.62f);
-    private final int placeholderColor = withAlpha(foregroundColor, 0.12f);
+    private final int mutedColor = ThemeUtils.getDialogSecondaryTextColor();
+    private final int placeholderColor = ThemeUtils.getDialogFaintColor();
 
     private SheetBottomDialog.SlideDialog dialog;
     private ScrollView scrollView;
@@ -131,17 +134,17 @@ public final class LocalQueueSheet {
     }
 
     private void show() {
-        SheetBottomDialog.DraggableLinearLayout mainLayout = SheetBottomDialog.createMainLayout(context, null);
+        LinearLayout mainLayout = SheetBottomDialog.createMainLayout(context);
 
         LinearLayout header = new LinearLayout(context);
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        header.setPadding(Dim.dp20, Dim.dp8, Dim.dp12, Dim.dp4);
+        header.setPadding(Dim.dp16, Dim.dp8, Dim.dp16, Dim.dp8);
 
         TextView title = new TextView(context);
         title.setText(str("morphe_queue_title"));
         title.setTextColor(foregroundColor);
-        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
+        title.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
         title.setTypeface(title.getTypeface(), Typeface.BOLD);
         header.addView(title);
 
@@ -155,24 +158,15 @@ public final class LocalQueueSheet {
 
         header.addView(new View(context), new LinearLayout.LayoutParams(0, 1, 1));
 
-        clearButton = new TextView(context);
-        clearButton.setText(str("morphe_clear_all"));
-        clearButton.setTextColor(foregroundColor);
-        clearButton.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
-        clearButton.setTypeface(clearButton.getTypeface(), Typeface.BOLD);
-        clearButton.setPadding(Dim.dp12, Dim.dp10, Dim.dp12, Dim.dp10);
-        clearButton.setBackground(createRipple(Color.TRANSPARENT, Dim.dp(18)));
-        clearButton.setOnClickListener(v -> LocalQueuePatch.clear());
+        clearButton = CustomDialog.createButton(context, str("morphe_clear_all"), LocalQueuePatch::clear);
         header.addView(clearButton);
         mainLayout.addView(header);
 
-        scrollView = SheetBottomDialog.createCappedScrollView(context);
         list = new LinearLayout(context);
         list.setOrientation(LinearLayout.VERTICAL);
         list.setPadding(0, 0, 0, Dim.dp12);
-        scrollView.addView(list);
+        scrollView = SheetBottomDialog.addScrollableContent(mainLayout, list);
         scrollView.setOnScrollChangeListener((v, x, y, oldX, oldY) -> loadVisibleRows());
-        mainLayout.addView(scrollView);
 
         dialog = SheetBottomDialog.createSlideDialog(context, mainLayout);
         render();
@@ -330,7 +324,7 @@ public final class LocalQueueSheet {
         foreground.setOrientation(LinearLayout.HORIZONTAL);
         foreground.setGravity(Gravity.CENTER_VERTICAL);
         foreground.setPadding(Dim.dp16, Dim.dp8, Dim.dp4, Dim.dp8);
-        foreground.setBackground(createRipple(rowColor, 0));
+        foreground.setBackground(createRipple(rowColor));
         root.addView(foreground, new FrameLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
@@ -966,15 +960,9 @@ public final class LocalQueueSheet {
         return before;
     }
 
-    private RippleDrawable createRipple(int color, int radius) {
-        GradientDrawable content = new GradientDrawable();
-        content.setColor(color);
-        content.setCornerRadius(radius);
-        return new RippleDrawable(ColorStateList.valueOf(withAlpha(foregroundColor, 0.16f)), content, null);
-    }
-
-    private static int withAlpha(int color, float alpha) {
-        return Color.argb(Math.round(255 * alpha), Color.red(color), Color.green(color), Color.blue(color));
+    private RippleDrawable createRipple(int color) {
+        return new RippleDrawable(ColorStateList.valueOf(
+                Utils.withAlpha(foregroundColor, 0x29)), new ColorDrawable(color), null);
     }
 
     private static int blend(int base, int over) {

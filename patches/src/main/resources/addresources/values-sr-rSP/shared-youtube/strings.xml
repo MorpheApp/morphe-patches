@@ -186,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">За \'Android VR\' је потребно посебно пријављивање. Додирните овде да наставите</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Тренутно сте пријављени на \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">Да бисте користили ову функцију, промените „Подразумевани клијент“ на \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Да бисте користили ову функцију, промените „Подразумевани клијент“ на „Android VR“</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Контролише MicroG-RE
+
+Да бисте користили старији поступак пријављивања, онемогучите „Пријави се на Google апликације“"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Пријавите се на \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Пријављивање на „Android VR” може да реши проблеме са репродукцијом за неке кориснике
 
@@ -532,6 +536,8 @@ ID видео снимка који гледате шаље се Return YouTube 
   <string name="morphe_navigation_bar_glass_size_height">Висина</string>
   <string name="morphe_navigation_bar_glass_size_width">Максимална ширина</string>
   <string name="morphe_navigation_bar_glass_title">Омогући стаклену навигациону траку</string>
+  <string name="morphe_navigation_buttons_order_title">Редослед дугмади навигације</string>
+  <string name="morphe_navigation_buttons_order_summary">Превуците дугмад да промените њихов редослед у навигационој траци</string>
   <string name="morphe_positive_number_invalid">Вредност мора бити позитиван број</string>
   <string name="morphe_private_user_id_invalid">Приватни кориснички ID мора да има најмање 30 знакова</string>
   <string name="morphe_private_user_id_title">Ваш приватни кориснички ID</string>

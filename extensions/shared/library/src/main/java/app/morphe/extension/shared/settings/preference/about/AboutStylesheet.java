@@ -150,7 +150,8 @@ final class AboutStylesheet {
                 /* Stays in place as the list scrolls on under it, fading the rows out as they reach it. */
                 position: sticky;
                 top: 0;
-                z-index: 2;
+                /* Over the open contribution card too, which scrolls on under it with the list. */
+                z-index: 4;
                 /* As far under the status bar as Morphe itself sets the head of a list. The page can
                    be drawn under the status bar, which the head then takes its band up under. */
                 padding-top: calc(12px + var(--status-bar-height, 0px));
@@ -706,7 +707,8 @@ final class AboutStylesheet {
             }
             .contribution {
                 position: absolute;
-                /* Over the head of the list and the footer, which stand over the list. */
+                /* Over the footer, which stands over the list, but under the head of the list, so it
+                   scrolls away under the head as the rows do. */
                 z-index: 3;
                 width: min(360px, calc(100vw - 24px));
                 padding: 16px;

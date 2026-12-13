@@ -214,6 +214,7 @@ Rakenduse käitumist ei paista kontrollivat ükski funktsioonilipp"</string>
 Käitumine kadus otsingu käigus, seega võib olla kaasatud rohkem kui üks lipp või oli üks vastustest vale"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">Konfigureeri MicroG valikud</string>
   <string name="microg_settings_ai_hint">Halda Google\'i kontole sisselogimist, GmsCore\'i ja taustateavituste sätteid</string>
   <string name="microg_settings_summary">Ava MicroG seaded</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -248,6 +249,9 @@ Kui aku optimeerimist ei muudeta, võib esineda järgmist:
 • Rakendus võib juhuslikult sulguda
 • Teavitused ei pruugi töötada
 • Taustal esitamine ei pruugi töötada"</string>
+  <string name="morphe_gms_core_remote_auth_title">Logi sisse Google\'i rakendustesse</string>
+  <string name="morphe_gms_core_remote_auth_summary">Võimaldab sisselogimist teistesse Google\'i rakendustesse MicroG kaudu</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Vajalik on uuendamine uusima MicroG-RE versioonile</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Ava süsteemi jagamisakend</string>
   <string name="morphe_open_system_share_sheet_summary">Sisu jagamisel avatakse rakenduse sise jagamise ekraani asemel süsteemi jagamise ekraan</string>

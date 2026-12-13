@@ -214,6 +214,7 @@ Hành vi của ứng dụng có vẻ không do một cờ tính năng điều kh
 Hành vi đã biến mất trước đó trong quá trình tìm kiếm, vì vậy có thể có nhiều cờ liên quan hoặc một trong các câu trả lời đã sai"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">Cấu hình các tùy chọn MicroG</string>
   <string name="microg_settings_ai_hint">Quản lý đăng nhập tài khoản Google, GmsCore và cài đặt thông báo đẩy trong nền</string>
   <string name="microg_settings_summary">Mở cài đặt microG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -248,6 +249,9 @@ Nếu bạn vẫn chưa tắt tối ưu hóa pin, một số lỗi có thể x�
 • Ứng dụng tự tắt bất chợt
 • Không nhận được thông báo
 • Không phát được trong nền"</string>
+  <string name="morphe_gms_core_remote_auth_title">Đăng nhập vào các ứng dụng Google</string>
+  <string name="morphe_gms_core_remote_auth_summary">Cho phép đăng nhập vào các ứng dụng Google khác thông qua MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Yêu cầu cập nhật lên MicroG-RE mới nhất</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Mở bảng chia sẻ của hệ thống</string>
   <string name="morphe_open_system_share_sheet_summary">Mở bảng chia sẻ của hệ thống thay vì bảng chia sẻ của ứng dụng khi chia sẻ</string>
