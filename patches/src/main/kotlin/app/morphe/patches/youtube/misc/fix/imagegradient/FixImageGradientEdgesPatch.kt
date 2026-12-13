@@ -20,8 +20,8 @@ private const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/FixIm
 /**
  * Litho draws an image with a gradient over it as two drawings with the shape of the image, each with its own
  * anti-aliased edge, and the image shows through the edge of the gradient as a light arc at the rounded corners.
- * RenderNext, which the app is not rendered with, draws the gradient with the image. An example is the blurred
- * avatar background at the bottom of the feed cards of a newer A/B test.
+ * RenderNext draws the gradient with the image. An example is the blurred avatar background at the bottom of the
+ * feed cards of a newer A/B test.
  */
 val fixImageGradientEdgesPatch = patch(
     description = "Fixes the light edges at the rounded corners of the images with a gradient, such as the feed cards."
