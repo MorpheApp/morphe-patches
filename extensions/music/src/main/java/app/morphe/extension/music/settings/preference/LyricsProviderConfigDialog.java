@@ -843,12 +843,12 @@ final class LyricsProviderConfigDialog {
             return;
         }
         String[] items = models.toArray(new String[0]);
-        CustomDialogListPreference.createListDialog(context,
+        CustomDialogListPreference.createSearchableListDialog(context,
                 str("morphe_music_lyrics_ai_config_fetch_models_success"), items, items,
                 target.getText().toString().trim(), index -> {
                     target.setText(items[index]);
                     target.setSelection(items[index].length());
-                }).show();
+                }, str("morphe_music_lyrics_ai_config_search_models_hint")).show();
     }
 
     private static void addTestButton(Context context, LinearLayout section, Runnable onTest) {

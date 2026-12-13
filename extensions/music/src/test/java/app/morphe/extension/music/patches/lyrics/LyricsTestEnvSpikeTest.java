@@ -32,7 +32,7 @@ public class LyricsTestEnvSpikeTest {
     @Test
     public void settingsLoadWithoutContextNpe() {
         assertTrue(Settings.LYRICS_ENABLED.get());
-        assertEquals("gpt-4o-mini", Settings.LYRICS_AI_MODEL.get());
+        assertEquals("openai/gpt-4o-mini", Settings.LYRICS_AI_MODEL.get());
     }
 
     @Test
