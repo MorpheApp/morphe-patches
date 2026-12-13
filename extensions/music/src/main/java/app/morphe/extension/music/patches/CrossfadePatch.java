@@ -14,7 +14,6 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.BroadcastReceiver;
 import android.content.Context;
-import android.content.ContextWrapper;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.res.Resources;
@@ -51,6 +50,7 @@ import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.shared.AudioVideoModeAccess;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.ExoPlayerInterface;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.spoof.ClientType;
@@ -1300,12 +1300,8 @@ public class CrossfadePatch {
                     }
                 }
             };
-            IntentFilter filter = new IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY);
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                context.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED);
-            } else {
-                context.registerReceiver(receiver, filter);
-            }
+            // Only the system can send this broadcast, so it needs no exported flag.
+            context.registerReceiver(receiver, new IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY));
             noisyReceiverRegistered = true;
         } catch (Exception e) {
             logWarn(() -> "Pause fade: could not register the noisy receiver", e);
@@ -1657,7 +1653,7 @@ public class CrossfadePatch {
         long maxFadeMs = Long.MAX_VALUE;
         long duration = player.patch_getDuration();
         if (duration > 0) {
-            long remaining = duration - player.patch_getCurrentPosition();
+            long remaining = toPlaybackTimeMs(player, duration - player.patch_getCurrentPosition());
             maxFadeMs = remaining - PAUSE_FADE_END_MARGIN_MS;
             if (maxFadeMs < MIN_PAUSE_FADE_MS) {
                 logDebug(() -> "Pause fade: only " + remaining + "ms of the song left, pausing at once");
@@ -1825,15 +1821,6 @@ public class CrossfadePatch {
      */
     private static boolean castDisclaimerBypass = false;
 
-    @Nullable
-    private static Activity findActivity(Context context) {
-        while (context instanceof ContextWrapper) {
-            if (context instanceof Activity activity) return activity;
-            context = ((ContextWrapper) context).getBaseContext();
-        }
-        return null;
-    }
-
     /**
      * Injection point. Returns true to hold back the cast button click while the disclaimer shows.
      */
@@ -1849,7 +1836,7 @@ public class CrossfadePatch {
             // The disclaimer waits for that click, whichever of the two hooks runs first.
             if (CastingPatch.showsSpeakerSheetOnClick()) return false;
 
-            Activity activity = findActivity(castButton.getContext());
+            Activity activity = Utils.findActivity(castButton.getContext());
             if (activity == null || activity.isFinishing() || activity.isDestroyed()) return false;
 
             showCastDisclaimer(activity, castButton, CastingPatch.isOpeningCastDialog());
@@ -2469,10 +2456,17 @@ public class CrossfadePatch {
         resetCrossfade();
     }
 
+    private static long toPlaybackTimeMs(ExoPlayerAccess player, long mediaTimeMs) {
+        return player instanceof ExoPlayerInterface exoPlayer
+                ? PlaybackSpeedPatch.toPlaybackTimeMs(exoPlayer, mediaTimeMs)
+                : mediaTimeMs;
+    }
+
     private static void releaseWhenEnded(ExoPlayerAccess player) {
         long remaining = 0;
         try {
-            remaining = Math.max(0, player.patch_getDuration() - player.patch_getCurrentPosition());
+            remaining = Math.max(0, toPlaybackTimeMs(player,
+                    player.patch_getDuration() - player.patch_getCurrentPosition()));
         } catch (Exception e) {
             logWarn(() -> "releaseWhenEnded: failed to read remaining time", e);
         }
@@ -2550,7 +2544,7 @@ public class CrossfadePatch {
                     long pos = outgoing.patch_getCurrentPosition();
                     long dur = outgoing.patch_getDuration();
                     if (dur > 0 && pos >= 0) {
-                        long actualRemaining = dur - pos;
+                        long actualRemaining = toPlaybackTimeMs(outgoing, dur - pos);
                         logDebug(() -> "onPendingPlayerReady: outgoing remaining=" + actualRemaining
                                                 + "ms fadeDuration=" + fadeDuration + "ms");
                         if (actualRemaining <= 0) {
@@ -2684,7 +2678,9 @@ public class CrossfadePatch {
                         return;
                     }
 
-                    long remaining = dur - pos;
+                    // Player positions are media time. Fade durations and the next-track
+                    // load buffer are measured in elapsed time.
+                    long remaining = toPlaybackTimeMs(exo, dur - pos);
                     long fadeDuration = getCrossfadeDurationMs();
 
                     if (remaining % 5000 < MONITOR_POLL_MS) {
@@ -2693,7 +2689,7 @@ public class CrossfadePatch {
                                                 + "ms trigger@" + (fadeDuration + AUTO_ADVANCE_TRIGGER_BUFFER_MS) + "ms");
                     }
 
-                    if (dur <= fadeDuration + AUTO_ADVANCE_TRIGGER_BUFFER_MS) {
+                    if (toPlaybackTimeMs(exo, dur) <= fadeDuration + AUTO_ADVANCE_TRIGGER_BUFFER_MS) {
                         mainHandler.postDelayed(this, MONITOR_POLL_MS);
                         return;
                     }

@@ -41,6 +41,7 @@ public final class VoiceOverTranslationButton {
 
             ImageView button = PlayerOverlayButton.addButton(
                     controlsView,
+                    PlayerButton.VOICE_OVER_TRANSLATION,
                     PlayerIcons.name("morphe_yt_vot"),
                     view -> {
                         VoiceOverTranslationPatch.toggleTranslation();

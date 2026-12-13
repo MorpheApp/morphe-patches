@@ -480,6 +480,8 @@ Ulwazi: Kungase kungasebenzi kuma-live streams"</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">Sula imifanekiso encane ukuze ubone isibonelo</string>
   <string name="morphe_feed_thumbnail_scrub_summary">Hamba kancane ufake isandla kumifanekiso encane yevidiyo ye-feed bese udonsa ngohlangothi ukuze ubone isibonelo sevidiyo futhi uyivule ngesikhathi esikhethiwe. Sula phezulu noma phansi ngaphandle kwemifanekiso encane ukuze ukhansele</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Ukuhlikihla kuvula ividiyo</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Vula ividiyo ngesikhathi esikhethiwe lapho ukhulula ukuhlikihla kwethumbnail. Cima ukuze ubone isiq hereby kuphela</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Yiyise ukuze ukhansele</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Vumela ukuslayida ukuze ufune</string>
@@ -690,8 +692,6 @@ Ukuze ufike ku-Settings, vula inkinobho ye-Settings nge-Navigation â†’ Toolbar â
   <string name="morphe_navigation_bar_style_entry_3">Okhalisile</string>
   <string name="morphe_navigation_bar_style_entry_4">Engabonakali</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Lesi sitayela lingase lingasekelwa idivayisi yakho noma inguqulo ye-YouTube, futhi lingabangela izinkinga zokuhlela noma ukuphuka kohlelo</string>
-  <string name="morphe_navigation_buttons_order_title">Ukuhlelwa kwezinestu zokuhamba</string>
-  <string name="morphe_navigation_buttons_order_summary">Kudonsa izinestu ukuze ushintshe ukulandelana kwazo kubha yokuhamba</string>
   <string name="morphe_show_search_button_title">Khombisa inkinobho yokusesha</string>
   <string name="morphe_show_settings_button_type_summary">Uma kuvunyelwe, ukuthinta kuvula izilungiselelo ze-Morphe kanti ukuthinta isikhathi eside kuvula izilungiselelo ze-YouTube; khubaza ukuze uguqule</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -706,6 +706,13 @@ Ukuze ufike ku-Settings, vula inkinobho ye-Settings nge-Navigation â†’ Toolbar â
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Izinkinobho zokugubuzela</string>
   <string name="morphe_overlay_buttons_screen_summary">Khetha ukuthi yiziphi izinkinobho ezivela phezu kwesidlali sevidiyo</string>
+  <string name="morphe_player_buttons_layout_title">Izikhundla zezinkinobho</string>
+  <string name="morphe_player_buttons_layout_summary">Hutshela izinkinobho ukuze uzise phezulu noma phansi komdlali</string>
+  <string name="morphe_player_buttons_layout_empty">Vula inkinobho ukuze ukhethe isikhundla sayo</string>
+  <string name="morphe_player_buttons_layout_overlapping">Ziningi kakhulu izinkinobho emugqeni owodwa, ezinye zazo zigubuzela ezinye</string>
+  <string name="morphe_player_buttons_layout_old_style">Izinkinobho zesitayela esidala azikwazi ukuhutshelwa</string>
+  <string name="morphe_player_buttons_layout_move_left">Hambisa kwesobunxele</string>
+  <string name="morphe_player_buttons_layout_move_right">Hambisa kwesokudla</string>
   <string name="morphe_hide_autoplay_button_title">Fihla inkinobho ye-Autoplay</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">Fihla inkinobho ye-Captions</string>
@@ -862,7 +869,6 @@ I-Discovery ithumela i-video ID, hhayi ama-cookies e-YouTube noma imininingwane 
   <string name="morphe_caption_appearance_shared_layout">Ukulungiselelwa okuhlanganyelwe</string>
   <string name="morphe_caption_appearance_bottom">Phansi</string>
   <string name="morphe_caption_appearance_top">Phezulu</string>
-  <string name="morphe_caption_appearance_accessibility_override">Kugwinywe izilungiselelo zemibhalo ze-Android.</string>
   <string name="morphe_caption_appearance_auto_save">Izinguquko zigcinwa ngokuzenzakalela</string>
   <string name="morphe_caption_appearance_reset_primary">Buyisela isitayela esiyinhloko</string>
   <string name="morphe_caption_appearance_reset_secondary">Buyisela isitayela sesibili</string>
@@ -1950,8 +1956,6 @@ Ukuze ubonise imenyu ye-'Audio Track', shintsha 'Spoof video streams' kube yikla
   <string name="morphe_change_start_page_entry_your_clips">Ama-clips akho</string>
   <string name="morphe_change_start_page_entry_your_videos">Amavidiyo akho</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">Lungisa i-status bar emboza imigqa engenhla</string>
-  <string name="morphe_fix_status_bar_layout_summary">Gcina ukuhleleka kwe-status bar kukufana, ukuze ingabozi imigqa engenhla futhi ingashiyi isikhala esingenalutho ngaphezu kwedlala. Cima lokhu uma i-app i-crash noma imigqa engenhla ibukeka ngendlela engalungile</string>
   <string name="morphe_hide_status_bar_title">Fihla i-status bar</string>
   <string name="morphe_hide_status_bar_ai_hint">Fihla ibha yesistimu phezulu enewashi, ibhethri nezaziso</string>
   <string name="morphe_hide_status_bar_summary">Ifihla i-status bar yesistimu. Sula phansi kusukela phezulu ukuze uyibone okwesikhashana</string>

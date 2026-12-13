@@ -10,6 +10,7 @@ package app.morphe.patches.music.layout.gradienteffects
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.InstructionLocation.MatchAfterImmediately
 import app.morphe.patcher.InstructionLocation.MatchAfterWithin
+import app.morphe.patcher.fieldAccess
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.opcode
 import app.morphe.patcher.resource.ResourceType
@@ -44,6 +45,22 @@ internal object PlayerBottomSheetColorFingerprint : Fingerprint(
     parameters = listOf("L"),
     filters = listOf(
         resourceLiteral(ResourceType.ATTR, "ytBaseBackground")
+    )
+)
+
+/**
+ * 9.50+ version of [PlayerBottomSheetColorFingerprint]. The method no longer
+ * checks for the app background color and only returns the album art color.
+ */
+internal object PlayerBottomSheetColorStaticFingerprint : Fingerprint(
+    classFingerprint = MiniPlayerConstructorFingerprint,
+    accessFlags = listOf(AccessFlags.PRIVATE, AccessFlags.STATIC, AccessFlags.FINAL),
+    returnType = "I",
+    parameters = listOf("L"),
+    filters = listOf(
+        fieldAccess(opcode = Opcode.IGET_OBJECT),
+        fieldAccess(opcode = Opcode.IGET, location = MatchAfterImmediately()),
+        opcode(Opcode.RETURN, location = MatchAfterImmediately())
     )
 )
 

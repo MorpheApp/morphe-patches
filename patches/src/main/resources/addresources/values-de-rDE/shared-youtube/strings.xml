@@ -186,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' erfordert eine separate Anmeldung. Tippen Sie hier, um fortzufahren</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Derzeit bei \'Android VR\' angemeldet</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">Um diese Funktion zu nutzen, ändern Sie den \'Standard-Client\' zu \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Um diese Funktion zu nutzen, ändern Sie \"Standard-Client\" zu \"Android VR\"</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Wird von MicroG-RE gesteuert
+
+Um den alten Anmeldefluss zu nutzen, deaktivieren Sie \"In Google-Apps anmelden\""</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Bei \'Android VR\' anmelden</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Die Anmeldung bei \"Android VR\" kann Wiedergabeprobleme für einige Benutzer beheben
 
@@ -532,6 +536,8 @@ Die ID des Videos, das du dir ansiehst, wird an die Return YouTube Dislike-API g
   <string name="morphe_navigation_bar_glass_size_height">Höhe</string>
   <string name="morphe_navigation_bar_glass_size_width">Maximale Breite</string>
   <string name="morphe_navigation_bar_glass_title">Glass-Navigationsleiste aktivieren</string>
+  <string name="morphe_navigation_buttons_order_title">Reihenfolge der Navigationsschaltflächen</string>
+  <string name="morphe_navigation_buttons_order_summary">Ziehe die Schaltflächen, um deren Reihenfolge in der Navigationsleiste zu ändern</string>
   <string name="morphe_positive_number_invalid">Wert muss eine positive Zahl sein</string>
   <string name="morphe_private_user_id_invalid">Private Benutzer-Id muss mindestens 30 Zeichen lang sein</string>
   <string name="morphe_private_user_id_title">Deine private Benutzer-ID</string>

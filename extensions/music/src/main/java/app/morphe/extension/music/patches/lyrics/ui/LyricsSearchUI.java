@@ -8,7 +8,6 @@
 package app.morphe.extension.music.patches.lyrics.ui;
 
 import android.content.Context;
-import android.graphics.drawable.ShapeDrawable;
 import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
@@ -34,13 +33,7 @@ final class LyricsSearchUI {
         input.setHint(hint);
         input.setSingleLine(true);
         input.setThreshold(1);
-        input.setTextSize(16);
-        input.setTextColor(ThemeUtils.getAppForegroundColor());
-
-        ShapeDrawable background = CustomDialog.createRoundedBackground(10, ThemeUtils.getEditTextBackground());
-        input.setPadding(Dim.dp12, Dim.dp8, Dim.dp12, Dim.dp8);
-        input.setBackground(background);
-        input.setClipToOutline(true);
+        CustomDialog.styleEditText(input);
 
         input.addOnLayoutChangeListener((v, left, top, right, bottom,
                                          oldLeft, oldTop, oldRight, oldBottom) -> {

@@ -146,7 +146,7 @@ public final class UnwatchedVideosButton {
             if (drawable == null) {
                 return;
             }
-            drawable.setTint(ThemeUtils.getAppForegroundColor());
+            drawable.mutate().setTint(ThemeUtils.getAppForegroundColor());
 
             ImageView icon = new ImageView(menu.getContext());
             icon.setScaleType(ImageView.ScaleType.FIT_CENTER);

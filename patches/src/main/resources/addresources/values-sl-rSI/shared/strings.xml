@@ -213,6 +213,7 @@ Videti je, da vedenja aplikacije ne nadzoruje nobena funkcijska zastavica"</stri
 Vedenje je med iskanjem izginilo že prej, zato je lahko vpletenih več zastavic ali pa je bil eden od odgovorov napačen"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">Konfigurirajte možnosti MicroG</string>
   <string name="microg_settings_ai_hint">Upravljanje prijave v račun Google, GmsCore in nastavitev potisnih obvestil v ozadju</string>
   <string name="microg_settings_summary">Odprite nastavitve MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -247,6 +248,9 @@ Tapnite gumba Nadaljuj in dovolite spremembe optimizacij"</string>
 • Aplikacija se lahko nenadoma zapre
 • Obvestila morda ne delujejo
 • Ozadna predvajanja morda ne deluje"</string>
+  <string name="morphe_gms_core_remote_auth_title">Prijava v Googlove aplikacije</string>
+  <string name="morphe_gms_core_remote_auth_summary">Omogoča prijavo v druge Googlove aplikacije prek MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Zahteva posodobitev na najnovejši MicroG-RE</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Odpri sistemsko okno za deljenje</string>
   <string name="morphe_open_system_share_sheet_summary">Odpre sistemsko okno za deljenje namesto vgrajenega pri deljenju vsebine</string>

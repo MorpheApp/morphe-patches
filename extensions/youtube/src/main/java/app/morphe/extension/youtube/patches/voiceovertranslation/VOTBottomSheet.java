@@ -8,29 +8,20 @@
 package app.morphe.extension.youtube.patches.voiceovertranslation;
 
 import static app.morphe.extension.shared.StringRef.str;
-import static app.morphe.extension.shared.settings.preference.CustomDialogListPreference.ID_MORPHE_CHECK_ICON;
-import static app.morphe.extension.shared.settings.preference.CustomDialogListPreference.ID_MORPHE_CHECK_ICON_PLACEHOLDER;
 import static app.morphe.extension.shared.settings.preference.CustomDialogListPreference.ID_MORPHE_ITEM_TEXT;
+import static app.morphe.extension.shared.settings.preference.CustomDialogListPreference.addItemSummary;
 import static app.morphe.extension.shared.settings.preference.CustomDialogListPreference.createCheckedListItem;
+import static app.morphe.extension.shared.settings.preference.CustomDialogListPreference.setItemChecked;
 import static app.morphe.extension.youtube.patches.voiceovertranslation.TranscriptTranslator.TRANSLATION_SERVICE_GOOGLE;
 import static app.morphe.extension.youtube.patches.voiceovertranslation.TranscriptTranslator.TRANSLATION_SERVICE_MY_MEMORY;
 import static app.morphe.extension.youtube.patches.voiceovertranslation.TranscriptTranslator.TRANSLATION_SERVICE_OPENROUTER;
 import static app.morphe.extension.youtube.patches.voiceovertranslation.VoiceOverTranslationPatch.TTS_ENGINE_SYSTEM;
-import static app.morphe.extension.youtube.videoplayer.LegacyPlayerControlButton.getDialogBackgroundColor;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
-import android.graphics.Color;
-import android.graphics.PorterDuff;
-import android.graphics.PorterDuffColorFilter;
-import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
-import android.graphics.drawable.ShapeDrawable;
-import android.graphics.drawable.shapes.OvalShape;
 import android.util.Pair;
 import android.view.Gravity;
-import android.view.View;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -40,7 +31,9 @@ import android.widget.TextView;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
@@ -73,11 +66,6 @@ public final class VOTBottomSheet {
     public static void show(Context context) {
         VoiceOverTranslationPatch.ensureTts();
 
-        SheetBottomDialog.DraggableLinearLayout root = SheetBottomDialog
-                .createMainLayout(context, getDialogBackgroundColor());
-
-        final int fg = ThemeUtils.getAppForegroundColor();
-
         String[] langEntries = ResourceUtils.getStringArray(ResourceUtils
                 .getIdentifierOrThrow(ResourceType.ARRAY, "morphe_vot_caption_language_entries"));
         String[] langValues = ResourceUtils.getStringArray(ResourceUtils
@@ -97,36 +85,30 @@ public final class VOTBottomSheet {
 
         final SheetBottomDialog.SlideDialog[] mainRef = {null};
 
-        LinearLayout engineRow = makeValueRow(context, fg, str("morphe_vot_tts_voice_type"));
+        LinearLayout languageRow = makeValueRow(context, str("morphe_vot_caption_language_title"));
+        ((TextView) languageRow.getTag()).setText(
+                getLangDisplayName(Settings.VOT_CAPTION_LANGUAGE.get(), langEntries, langValues));
+        languageRow.setOnClickListener(v -> showLanguagePicker(context, langEntries, langValues, mainRef[0]));
+
+        LinearLayout engineRow = makeValueRow(context, str("morphe_vot_tts_voice_type"));
         engineRow.setOnClickListener(v -> showEnginePicker(context, mainRef[0]));
         EdgeTtsVoiceRepository.load(context, () -> refreshEngineRow(engineRow));
         refreshEngineRow(engineRow);
 
-        LinearLayout translationRow = makeValueRow(context, fg, str("morphe_vot_translation_service_title"));
-        Runnable refreshTranslation = () -> ((TextView) translationRow.getTag())
+        LinearLayout translationRow = makeValueRow(context, str("morphe_vot_translation_service_title"));
+        ((TextView) translationRow.getTag())
                 .setText(str("morphe_vot_service_" + Settings.VOT_TRANSLATION_SERVICE.get()));
         translationRow.setOnClickListener(v -> showTranslationServicePicker(context, mainRef[0]));
-        refreshTranslation.run();
 
-        TextView title = SheetBottomDialog.createTitle(context, str("morphe_vot_screen_title"), fg);
-        ((LinearLayout.LayoutParams) title.getLayoutParams()).setMargins(Dim.dp16, Dim.dp8, Dim.dp16, Dim.dp16);
-        root.addView(title);
-
-        ScrollView scroll = new ScrollView(context);
         LinearLayout content = new LinearLayout(context);
         content.setOrientation(LinearLayout.VERTICAL);
-        content.setPadding(Dim.dp16, 0, Dim.dp16, Dim.dp16);
-        scroll.addView(content);
-
-        content.addView(makeLanguageRow(context, str("morphe_vot_caption_language_title"), fg,
-                langEntries, langValues, mainRef));
+        content.addView(languageRow);
         content.addView(translationRow);
         content.addView(engineRow);
-        content.addView(makeDivider(context, fg));
+        content.addView(SheetBottomDialog.createDivider(context));
         content.addView(SheetBottomDialog.createSliderRow(context,
                 str("morphe_vot_original_audio_volume_title"),
                 Settings.VOT_ORIGINAL_AUDIO_VOLUME,
-                fg,
                 value -> {
                     Settings.VOT_ORIGINAL_AUDIO_VOLUME.save(value);
                     VoiceOverTranslationPatch.updateOriginalAudioMultiplier();
@@ -134,7 +116,6 @@ public final class VOTBottomSheet {
         content.addView(SheetBottomDialog.createSliderRow(context,
                 str("morphe_vot_translation_volume_title"),
                 Settings.VOT_TRANSLATION_VOLUME,
-                fg,
                 value -> {
                     Settings.VOT_TRANSLATION_VOLUME.save(value);
                     VoiceOverTranslationPatch.updatePlaybackVolume();
@@ -142,19 +123,18 @@ public final class VOTBottomSheet {
         content.addView(SheetBottomDialog.createSliderRow(context,
                 str("morphe_vot_max_speech_rate_title"),
                 Settings.VOT_MAX_SPEECH_RATE,
-                fg,
                 Settings.VOT_MAX_SPEECH_RATE::save));
 
-        root.addView(scroll);
-        SheetBottomDialog.SlideDialog dialog =
-                SheetBottomDialog.createSlideDialog(context, root);
+        LinearLayout root = SheetBottomDialog.createMainLayout(context, str("morphe_vot_screen_title"));
+        SheetBottomDialog.addScrollableContent(root, content);
+        SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, root);
         mainRef[0] = dialog;
         PipDismissHelper.dismissOnPip(dialog);
         dialog.show();
     }
 
     // Value TextView is stored in the row tag so callers can refresh it without rebuilding the row.
-    private static LinearLayout makeValueRow(Context context, int fg, String label) {
+    private static LinearLayout makeValueRow(Context context, String label) {
         LinearLayout row = new LinearLayout(context);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
@@ -162,25 +142,19 @@ public final class VOTBottomSheet {
         row.setLayoutParams(new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
-        TextView labelView = new TextView(context);
-        labelView.setText(label);
-        labelView.setTextColor(fg);
-        labelView.setTextSize(16);
-        labelView.setTypeface(Typeface.DEFAULT_BOLD);
+        TextView labelView = CustomDialog.createBoldText(context, label, 16);
         labelView.setLayoutParams(new LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
         row.addView(labelView);
 
-        TextView valueView = new TextView(context);
-        valueView.setTextColor(fg);
-        valueView.setTextSize(14);
+        TextView valueView = CustomDialog.createText(context, "", 14);
         valueView.setLayoutParams(new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         row.addView(valueView);
 
         ImageView chevron = new ImageView(context);
         chevron.setImageResource(Utils.appIsUsingBoldIcons() ? DRAWABLE_CHEVRON_RIGHT_BOLD : DRAWABLE_CHEVRON_RIGHT);
-        chevron.setColorFilter(new PorterDuffColorFilter(secondaryColor(fg), PorterDuff.Mode.SRC_IN));
+        chevron.setColorFilter(ThemeUtils.getDialogSecondaryTextColor());
         chevron.setLayoutParams(new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         row.addView(chevron);
@@ -206,7 +180,17 @@ public final class VOTBottomSheet {
             valueView.setText(defaultVoice != null ? defaultVoice.dialogDisplayName
                     : str("morphe_vot_tts_system"));
         }
+    }
 
+    /**
+     * Shows a picker in place of the main sheet, which is shown again if nothing is picked.
+     */
+    private static void showPicker(Context context, SheetBottomDialog.SlideDialog mainDialog,
+                                   SheetBottomDialog.SlideDialog pickerDialog) {
+        mainDialog.dismiss();
+        pickerDialog.setOnCancelListener(d -> VOTBottomSheet.show(context));
+        PipDismissHelper.dismissOnPip(pickerDialog);
+        pickerDialog.show();
     }
 
     private static void showTranslationServicePicker(Context context, SheetBottomDialog.SlideDialog mainDialog) {
@@ -217,58 +201,25 @@ public final class VOTBottomSheet {
         };
         String[] values = { TRANSLATION_SERVICE_GOOGLE, TRANSLATION_SERVICE_MY_MEMORY, TRANSLATION_SERVICE_OPENROUTER };
 
-        SheetBottomDialog.DraggableLinearLayout pickerRoot =
-                SheetBottomDialog.createMainLayout(context, getDialogBackgroundColor());
-        SheetBottomDialog.setContentPadding(pickerRoot);
-        final int fg = ThemeUtils.getAppForegroundColor();
-        pickerRoot.addView(SheetBottomDialog.createTitle(context, str("morphe_vot_translation_service_title"), fg));
+        LinearLayout pickerRoot = SheetBottomDialog.createMainLayout(
+                context, str("morphe_vot_translation_service_title"));
 
         String selectedService = Settings.VOT_TRANSLATION_SERVICE.get();
 
         SheetBottomDialog.SlideDialog pickerDialog =
                 SheetBottomDialog.createSlideDialog(context, pickerRoot);
 
-        LinearLayout listLayout = new LinearLayout(context);
-        listLayout.setOrientation(LinearLayout.VERTICAL);
-
         for (int i = 0; i < entries.length; i++) {
             final String value = values[i];
             final boolean isOpenRouter = TRANSLATION_SERVICE_OPENROUTER.equals(value);
 
-            LinearLayout row = createCheckedListItem(context);
-
-            ImageView check = row.findViewById(ID_MORPHE_CHECK_ICON);
-            check.setColorFilter(fg);
-            boolean isSelected = value.equals(selectedService);
-            check.setVisibility(isSelected ? View.VISIBLE : View.GONE);
-            row.findViewById(ID_MORPHE_CHECK_ICON_PLACEHOLDER)
-                    .setVisibility(isSelected ? View.GONE : View.VISIBLE);
-
+            LinearLayout row = createCheckedListItem(context, ThemeUtils.getDialogTextColor());
+            setItemChecked(row, value.equals(selectedService));
             TextView itemText = row.findViewById(ID_MORPHE_ITEM_TEXT);
             itemText.setText(entries[i]);
-            itemText.setTextColor(fg);
 
             if (isOpenRouter) {
-                LinearLayout.LayoutParams existingLp = (LinearLayout.LayoutParams) itemText.getLayoutParams();
-
-                LinearLayout textContainer = new LinearLayout(context);
-                textContainer.setOrientation(LinearLayout.VERTICAL);
-                textContainer.setLayoutParams(existingLp);
-
-                itemText.setLayoutParams(new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-
-                int idx = row.indexOfChild(itemText);
-                row.removeView(itemText);
-                textContainer.addView(itemText);
-
-                TextView costView = new TextView(context);
-                costView.setTextColor(secondaryColor(fg));
-                costView.setTextSize(12);
-                textContainer.addView(costView);
-
-                row.addView(textContainer, idx);
-
+                TextView costView = addItemSummary(row);
                 VoiceOverTranslationPatch.fetchOpenRouterModelCost(Settings.VOT_OPENROUTER_MODEL.get(),
                         cost -> costView.setText(cost != null
                                 ? VoiceOverTranslationPatch.formatOpenRouterCostPerHundredHours(cost)
@@ -290,38 +241,23 @@ public final class VOTBottomSheet {
                 pickerDialog.dismiss();
             });
 
-            listLayout.addView(row);
+            pickerRoot.addView(row);
         }
 
-        pickerRoot.addView(listLayout);
-        mainDialog.dismiss();
-        pickerDialog.setOnCancelListener(d -> VOTBottomSheet.show(context));
-        PipDismissHelper.dismissOnPip(pickerDialog);
-        pickerDialog.show();
+        showPicker(context, mainDialog, pickerDialog);
     }
 
     private static void showEnginePicker(Context context, SheetBottomDialog.SlideDialog mainDialog) {
         String lang = VoiceCatalog.getIso639(VoiceOverTranslationPatch.resolveTargetLang());
-        final int fg = ThemeUtils.getAppForegroundColor();
-        SheetBottomDialog.DraggableLinearLayout pickerRoot =
-                SheetBottomDialog.createMainLayout(context, getDialogBackgroundColor());
-        SheetBottomDialog.setContentPadding(pickerRoot);
-        pickerRoot.addView(SheetBottomDialog.createTitle(context, str("morphe_vot_tts_voice_type"), fg));
+        LinearLayout pickerRoot = SheetBottomDialog.createMainLayout(context, str("morphe_vot_tts_voice_type"));
         SheetBottomDialog.SlideDialog pickerDialog =
                 SheetBottomDialog.createSlideDialog(context, pickerRoot);
-        ScrollView scroll = new ScrollView(context);
         LinearLayout listLayout = new LinearLayout(context);
         listLayout.setOrientation(LinearLayout.VERTICAL);
-        scroll.addView(listLayout);
+        ScrollView scroll = SheetBottomDialog.addScrollableContent(pickerRoot, listLayout);
 
-        int speakerRes = Utils.appIsUsingBoldIcons() ? DRAWABLE_SPEAKER_BOLD : DRAWABLE_SPEAKER;
-        final int rippleColor = Color.argb(60, Color.red(fg), Color.green(fg), Color.blue(fg));
-        populateVoiceRows(context, listLayout, pickerDialog, lang, fg, rippleColor, speakerRes);
-        pickerRoot.addView(scroll);
-        mainDialog.dismiss();
-        pickerDialog.setOnCancelListener(d -> VOTBottomSheet.show(context));
-        PipDismissHelper.dismissOnPip(pickerDialog);
-        pickerDialog.show();
+        populateVoiceRows(context, listLayout, pickerDialog, lang);
+        showPicker(context, mainDialog, pickerDialog);
 
         EdgeTtsVoiceRepository.load(context, () -> {
             if (!pickerDialog.isShowing()
@@ -329,14 +265,14 @@ public final class VOTBottomSheet {
                 return;
             }
             int scrollY = scroll.getScrollY();
-            populateVoiceRows(context, listLayout, pickerDialog, lang, fg, rippleColor, speakerRes);
+            populateVoiceRows(context, listLayout, pickerDialog, lang);
             scroll.post(() -> scroll.scrollTo(0, scrollY));
         });
     }
 
     private static void populateVoiceRows(Context context, LinearLayout listLayout,
                                           SheetBottomDialog.SlideDialog pickerDialog,
-                                          String lang, int fg, int rippleColor, int speakerRes) {
+                                          String lang) {
         listLayout.removeAllViews();
         List<VoiceCatalog.Voice> allVoices = VoiceCatalog.getVoicesForLang(lang);
         List<VoiceCatalog.Voice> nativeVoices = new ArrayList<>();
@@ -362,64 +298,40 @@ public final class VOTBottomSheet {
         // With no cached/online voices, System TTS remains a usable option.
         if (selectedValue == null) selectedValue = TTS_ENGINE_SYSTEM;
 
-        int maleCount = 0;
-        int femaleCount = 0;
-        for (VoiceCatalog.Voice v : nativeVoices) {
-            if (v.isMale) maleCount++; else femaleCount++;
-        }
-
-        boolean maleHeaderAdded = false;
-        boolean femaleHeaderAdded = false;
-
-        addVoiceRow(context, listLayout, TTS_ENGINE_SYSTEM, str("morphe_vot_tts_system"), true,
-                selectedValue, fg, rippleColor, speakerRes, pickerDialog);
-
-        for (VoiceCatalog.Voice voice : nativeVoices) {
-            if (!maleHeaderAdded && voice.isMale && maleCount > 1) {
-                listLayout.addView(makeSectionHeader(context, str("morphe_vot_voice_gender_male"), fg));
-                maleHeaderAdded = true;
-            } else if (!femaleHeaderAdded && !voice.isMale && femaleCount > 1) {
-                listLayout.addView(makeSectionHeader(context, str("morphe_vot_voice_gender_female"), fg));
-                femaleHeaderAdded = true;
-            }
-            addVoiceRow(context, listLayout, voice.id, voice.dialogDisplayName, false,
-                    selectedValue, fg, rippleColor, speakerRes, pickerDialog);
-        }
-
-        if (!multilingualVoices.isEmpty()) {
-            boolean multiMaleHeaderAdded = false;
-            boolean multiFemaleHeaderAdded = false;
-
-            for (VoiceCatalog.Voice voice : multilingualVoices) {
-                if (!multiMaleHeaderAdded && voice.isMale) {
-                    listLayout.addView(makeSectionHeader(context,
-                            str("morphe_vot_voice_gender_male_multilingual"), fg));
-                    multiMaleHeaderAdded = true;
-                } else if (!multiFemaleHeaderAdded && !voice.isMale) {
-                    listLayout.addView(makeSectionHeader(context,
-                            str("morphe_vot_voice_gender_female_multilingual"), fg));
-                    multiFemaleHeaderAdded = true;
-                }
-                addVoiceRow(context, listLayout, voice.id, voice.dialogDisplayName, false,
-                        selectedValue, fg, rippleColor, speakerRes, pickerDialog);
-            }
-        }
-
-
+        addVoiceRow(context, listLayout, TTS_ENGINE_SYSTEM, str("morphe_vot_tts_system"),
+                selectedValue, pickerDialog);
+        // A single voice of a gender needs no title.
+        addVoiceRows(context, listLayout, nativeVoices, 2, "morphe_vot_voice_gender_male",
+                "morphe_vot_voice_gender_female", selectedValue, pickerDialog);
+        addVoiceRows(context, listLayout, multilingualVoices, 1, "morphe_vot_voice_gender_male_multilingual",
+                "morphe_vot_voice_gender_female_multilingual", selectedValue, pickerDialog);
     }
 
-    private static void addVoiceRow(Context context, LinearLayout listLayout,
-                                    String value, String label, boolean isSystem,
-                                    String selectedValue, int fg, int rippleColor,
-                                    int speakerRes,
-                                    SheetBottomDialog.SlideDialog pickerDialog) {
-        LinearLayout row = createCheckedListItem(context, fg);
+    /**
+     * @param voices         Sorted voices, with a title above the first one of each gender.
+     * @param minTitleVoices How many voices of a gender there must be to show its title.
+     */
+    private static void addVoiceRows(Context context, LinearLayout listLayout, List<VoiceCatalog.Voice> voices,
+                                     int minTitleVoices, String maleTitleKey, String femaleTitleKey,
+                                     String selectedValue, SheetBottomDialog.SlideDialog pickerDialog) {
+        Set<Boolean> titledGenders = new HashSet<>();
+        for (VoiceCatalog.Voice voice : voices) {
+            if (titledGenders.add(voice.isMale)
+                    && voices.stream().filter(v -> v.isMale == voice.isMale).count() >= minTitleVoices) {
+                TextView title = CustomDialog.createSectionTitle(context,
+                        str(voice.isMale ? maleTitleKey : femaleTitleKey));
+                title.setPadding(Dim.dp16, Dim.dp12, Dim.dp16, Dim.dp4);
+                listLayout.addView(title);
+            }
+            addVoiceRow(context, listLayout, voice.id, voice.dialogDisplayName, selectedValue, pickerDialog);
+        }
+    }
 
-        ImageView check = row.findViewById(ID_MORPHE_CHECK_ICON);
-        boolean isSelected = value.equals(selectedValue);
-        check.setVisibility(isSelected ? View.VISIBLE : View.GONE);
-        row.findViewById(ID_MORPHE_CHECK_ICON_PLACEHOLDER)
-                .setVisibility(isSelected ? View.GONE : View.VISIBLE);
+    private static void addVoiceRow(Context context, LinearLayout listLayout, String value, String label,
+                                    String selectedValue, SheetBottomDialog.SlideDialog pickerDialog) {
+        final int textColor = ThemeUtils.getDialogTextColor();
+        LinearLayout row = createCheckedListItem(context, textColor);
+        setItemChecked(row, value.equals(selectedValue));
         TextView itemText = row.findViewById(ID_MORPHE_ITEM_TEXT);
         itemText.setText(label);
 
@@ -428,22 +340,20 @@ public final class VOTBottomSheet {
         buttonLp.setMarginStart(Dim.dp8);
         speakerButton.setLayoutParams(buttonLp);
 
-        GradientDrawable circle = new GradientDrawable();
-        circle.setShape(GradientDrawable.OVAL);
-        circle.setColor(Color.argb(20, Color.red(fg), Color.green(fg), Color.blue(fg)));
         speakerButton.setBackground(new RippleDrawable(
-                ColorStateList.valueOf(rippleColor), circle, new ShapeDrawable(new OvalShape())));
+                ColorStateList.valueOf(Utils.withAlpha(textColor, 60)),
+                CustomDialog.createCircleBackground(ThemeUtils.getDialogFaintColor()), null));
 
         ImageView speaker = new ImageView(context);
-        speaker.setImageResource(speakerRes);
-        speaker.setColorFilter(new PorterDuffColorFilter(secondaryColor(fg), PorterDuff.Mode.SRC_IN));
+        speaker.setImageResource(Utils.appIsUsingBoldIcons() ? DRAWABLE_SPEAKER_BOLD : DRAWABLE_SPEAKER);
+        speaker.setColorFilter(ThemeUtils.getDialogSecondaryTextColor());
         speaker.setLayoutParams(new FrameLayout.LayoutParams(Dim.dp24, Dim.dp24, Gravity.CENTER));
         speakerButton.addView(speaker);
         speakerButton.setOnClickListener(v -> VoiceOverTranslationPatch.testSpeak(value));
         row.addView(speakerButton);
 
         row.setOnClickListener(v -> {
-            if (isSystem) {
+            if (value.equals(TTS_ENGINE_SYSTEM)) {
                 Settings.VOT_USE_NATIVE_TTS.save(true);
             } else {
                 Settings.VOT_USE_NATIVE_TTS.save(false);
@@ -458,90 +368,10 @@ public final class VOTBottomSheet {
         listLayout.addView(row);
     }
 
-    private static View makeSectionHeader(Context context, String label, int fg) {
-        LinearLayout container = new LinearLayout(context);
-        container.setOrientation(LinearLayout.HORIZONTAL);
-        container.setGravity(Gravity.CENTER_VERTICAL);
-        LinearLayout.LayoutParams containerParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        containerParams.setMargins(0, Dim.dp8, 0, 0);
-        container.setLayoutParams(containerParams);
-
-        int lineColor = Color.argb(30, Color.red(fg), Color.green(fg), Color.blue(fg));
-
-        View lineStart = new View(context);
-        lineStart.setBackgroundColor(lineColor);
-        LinearLayout.LayoutParams lineStartParams = new LinearLayout.LayoutParams(0, Dim.dp1, 1f);
-        lineStartParams.setMarginEnd(Dim.dp8);
-        lineStart.setLayoutParams(lineStartParams);
-        container.addView(lineStart);
-
-        if (!label.isEmpty()) {
-            TextView tv = new TextView(context);
-            tv.setText(label);
-            tv.setTextSize(11);
-            tv.setTextColor(secondaryColor(fg));
-            tv.setLayoutParams(new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-            container.addView(tv);
-
-            View lineEnd = new View(context);
-            lineEnd.setBackgroundColor(lineColor);
-            LinearLayout.LayoutParams lineEndParams = new LinearLayout.LayoutParams(0, Dim.dp1, 1f);
-            lineEndParams.setMarginStart(Dim.dp8);
-            lineEnd.setLayoutParams(lineEndParams);
-            container.addView(lineEnd);
-        }
-
-        return container;
-    }
-
-    private static LinearLayout makeLanguageRow(Context context, String label, int fgColor,
-                                                String[] langEntries, String[] langValues,
-                                                SheetBottomDialog.SlideDialog[] mainRef) {
-        LinearLayout row = new LinearLayout(context);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setMinimumHeight(Dim.dp48);
-        row.setLayoutParams(new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-
-        TextView labelView = new TextView(context);
-        labelView.setText(label);
-        labelView.setTextColor(fgColor);
-        labelView.setTextSize(16);
-        labelView.setTypeface(Typeface.DEFAULT_BOLD);
-        labelView.setLayoutParams(new LinearLayout.LayoutParams(
-                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
-        row.addView(labelView);
-
-        TextView valueView = new TextView(context);
-        valueView.setText(getLangDisplayName(Settings.VOT_CAPTION_LANGUAGE.get(), langEntries, langValues));
-        valueView.setTextColor(fgColor);
-        valueView.setTextSize(14);
-        valueView.setLayoutParams(new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-        row.addView(valueView);
-
-        ImageView chevron = new ImageView(context);
-        chevron.setImageResource(Utils.appIsUsingBoldIcons() ? DRAWABLE_CHEVRON_RIGHT_BOLD : DRAWABLE_CHEVRON_RIGHT);
-        chevron.setColorFilter(new PorterDuffColorFilter(secondaryColor(fgColor), PorterDuff.Mode.SRC_IN));
-        chevron.setLayoutParams(new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-        row.addView(chevron);
-
-        row.setOnClickListener(v -> showLanguagePicker(context, label, langEntries, langValues,
-                mainRef[0]));
-        return row;
-    }
-
-    private static void showLanguagePicker(Context context, String title,
-                                           String[] langEntries, String[] langValues,
+    private static void showLanguagePicker(Context context, String[] langEntries, String[] langValues,
                                            SheetBottomDialog.SlideDialog mainDialog) {
-        SheetBottomDialog.DraggableLinearLayout pickerRoot =
-                SheetBottomDialog.createMainLayout(context, getDialogBackgroundColor());
-        SheetBottomDialog.setContentPadding(pickerRoot);
-        pickerRoot.addView(SheetBottomDialog.createTitle(context, title, ThemeUtils.getAppForegroundColor()));
+        LinearLayout pickerRoot = SheetBottomDialog.createMainLayout(
+                context, str("morphe_vot_caption_language_title"));
 
         ListView listView = new ListView(context);
         listView.setDivider(null);
@@ -563,10 +393,7 @@ public final class VOTBottomSheet {
         });
 
         pickerRoot.addView(listView);
-        mainDialog.dismiss();
-        pickerDialog.setOnCancelListener(d -> VOTBottomSheet.show(context));
-        PipDismissHelper.dismissOnPip(pickerDialog);
-        pickerDialog.show();
+        showPicker(context, mainDialog, pickerDialog);
     }
 
     private static String getLangDisplayName(String code, String[] langEntries, String[] langValues) {
@@ -574,20 +401,5 @@ public final class VOTBottomSheet {
             if (langValues[i].equals(code)) return langEntries[i];
         }
         return langEntries[0];
-    }
-
-    private static View makeDivider(Context context, int fgColor) {
-        View divider = new View(context);
-        divider.setBackgroundColor(Color.argb(30,
-                Color.red(fgColor), Color.green(fgColor), Color.blue(fgColor)));
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp1);
-        params.setMargins(0, Dim.dp4, 0, Dim.dp4);
-        divider.setLayoutParams(params);
-        return divider;
-    }
-
-    private static int secondaryColor(int fg) {
-        return Color.argb(153, Color.red(fg), Color.green(fg), Color.blue(fg));
     }
 }

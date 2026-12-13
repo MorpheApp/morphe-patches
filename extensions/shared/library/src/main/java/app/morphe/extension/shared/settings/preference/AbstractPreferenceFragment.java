@@ -91,7 +91,6 @@ import app.morphe.extension.shared.settings.BaseSettings;
 import app.morphe.extension.shared.settings.Setting;
 import app.morphe.extension.shared.settings.SharedSettings;
 import app.morphe.extension.shared.settings.preference.about.MorpheAboutPreference;
-import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.LanguageDirection;
@@ -962,7 +961,7 @@ public abstract class AbstractPreferenceFragment extends PreferenceFragment {
             logViewer.setDividerHeight(0);
             logViewer.setPadding(0, Dim.dp4, 0, Dim.dp4);
             logViewer.setOverScrollMode(View.OVER_SCROLL_NEVER);
-            logViewer.setBackground(CustomDialog.createRoundedBackground(10, ThemeUtils.getEditTextBackground()));
+            logViewer.setBackground(CustomDialog.createCardBackground());
             logViewer.setClipToOutline(true);
 
             CustomDialog customDialog = new CustomDialog.Builder(context)

@@ -14,14 +14,11 @@ import android.app.Dialog;
 import android.app.Fragment;
 import android.app.FragmentManager;
 import android.content.ClipData;
-import android.content.ClipboardManager;
 import android.content.Context;
-import android.content.ContextWrapper;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.ColorFilter;
 import android.graphics.Paint;
 import android.graphics.PixelFormat;
@@ -34,6 +31,7 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
+import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
@@ -56,7 +54,6 @@ import java.util.Set;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.BooleanSupplier;
-import java.util.function.Consumer;
 
 import app.morphe.extension.music.patches.lyrics.LyricsAvailability;
 import app.morphe.extension.music.patches.lyrics.derive.LyricsAiEndpointConfig;
@@ -79,19 +76,20 @@ import app.morphe.extension.music.patches.lyrics.ui.LyricsShareCardRenderer.Card
 import app.morphe.extension.music.patches.lyrics.ui.LyricsShareCardRenderer.ShareLineEntry;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsShareCardRenderer.ShareRenderOptions;
 import app.morphe.extension.music.settings.Settings;
+import app.morphe.extension.music.settings.preference.LyricsAppearanceUi;
 import app.morphe.extension.music.shared.VideoInformation;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.ColorPickerView;
+import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
 
 /**
- * Fullscreen Share Lyrics preview &amp; customization studio. Pairs a dark tinted preview stage
- * with a grounded matte control sheet for background modes, optional content layers, remembered
- * footer branding, plain-text copy, and high-resolution PNG sharing.
+ * Share Lyrics preview &amp; customization sheet, with controls for background modes, optional
+ * content layers, remembered footer branding, plain-text copy, and high-resolution PNG sharing.
  */
 final class LyricsShareDialog {
 
@@ -99,7 +97,6 @@ final class LyricsShareDialog {
     /** The card shows at most five hashtags; the full weighted list still feeds the word cloud. */
     static final int MAX_CARD_KEYWORDS = 5;
     private static final String PICKER_FRAGMENT_TAG = "MorpheSharePhotoPickerFragment";
-    private static final int SEGMENT_TRACK_COLOR = 0xFF222229;
     private static final String ICON_ROMAJI = "morphe_yt_romanize";
     private static final String ICON_TRANSLATE = "yt_outline_experimental_translate_vd_theme_24";
     private static final String ICON_BG = "morphe_share_bg_tag";
@@ -206,37 +203,37 @@ final class LyricsShareDialog {
     private boolean exportInFlight;
 
     @Nullable
-    private TextView lyricsModeTab;
+    private Button lyricsModeTab;
     @Nullable
-    private TextView wordCloudModeTab;
+    private Button wordCloudModeTab;
     @Nullable
-    private TextView storyModeTab;
+    private Button storyModeTab;
     @Nullable
-    private TextView blurTab;
+    private Button blurTab;
     @Nullable
-    private TextView coverTab;
+    private Button coverTab;
     @Nullable
-    private TextView colorTab;
+    private Button colorTab;
     @Nullable
-    private TextView photoTab;
+    private Button photoTab;
     @Nullable
     private HorizontalScrollView swatchScroll;
     @Nullable
-    private LinearLayout bgSwitch;
+    private Button bgSwitch;
     @Nullable
-    private LinearLayout romaSwitch;
+    private Button romaSwitch;
     @Nullable
-    private LinearLayout transSwitch;
+    private Button transSwitch;
     @Nullable
-    private LinearLayout keywordSwitch;
+    private Button keywordSwitch;
     @Nullable
-    private LinearLayout moodSwitch;
+    private Button moodSwitch;
     @Nullable
-    private LinearLayout storyTextSwitch;
+    private Button storyTextSwitch;
     @Nullable
-    private LinearLayout hookSwitch;
+    private Button hookSwitch;
     @Nullable
-    private LinearLayout sourceSwitch;
+    private Button sourceSwitch;
     @Nullable
     private View copyBtn;
     @Nullable
@@ -308,7 +305,10 @@ final class LyricsShareDialog {
         this.includeRoma = hasRomaOption && initialRomajiOn;
         this.includeTrans = hasTransOption && initialTranslateOn;
 
-        this.sheet = SheetBottomDialog.createMainLayout(context, LyricsSheetChrome.BACKGROUND_COLOR);
+        this.sheet = SheetBottomDialog.createMainLayout(context);
+        this.sheet.setPadding(Dim.dp(20), 0, Dim.dp(20), Dim.dp(16));
+        this.sheet.addView(SheetBottomDialog.createTitle(context,
+                str("morphe_music_lyrics_share_preview_title")));
         this.dialog = SheetBottomDialog.createSlideDialog(context, sheet);
         this.root = new LinearLayout(context);
         this.root.setOrientation(LinearLayout.VERTICAL);
@@ -317,14 +317,6 @@ final class LyricsShareDialog {
         this.loadingLabel = new TextView(context);
         this.customColorTarget = new FrameLayout(context);
         this.customColorDisc = new View(context);
-    }
-
-    /** Computes a guaranteed dark studio stage color regardless of light card swatches (WCAG AAA for header). */
-    static int computeStageBackdropColor(int cardBaseColor) {
-        int r = Math.max(10, Math.min(34, Math.round(((cardBaseColor >>> 16) & 0xFF) * 0.14f) + 10));
-        int g = Math.max(10, Math.min(34, Math.round(((cardBaseColor >>> 8) & 0xFF) * 0.14f) + 10));
-        int b = Math.max(13, Math.min(40, Math.round((cardBaseColor & 0xFF) * 0.14f) + 13));
-        return Color.argb(255, r, g, b);
     }
 
     private static List<CardSwatch> collectSolidSwatches(CardPalette albumPalette) {
@@ -376,37 +368,26 @@ final class LyricsShareDialog {
     }
 
     private void display() {
-        // Top studio header (>= 48dp accessible back button + high-contrast title)
-        LinearLayout topBar = LyricsSheetChrome.createTopBar(context,
-                str("morphe_music_lyrics_share_preview_title"), dialog::dismiss);
-        root.addView(topBar, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-
         buildPreviewStage();
 
-        // Grounded matte bottom control sheet (solid dark surface with crisp hairline divider)
         LinearLayout bottomDock = new LinearLayout(context);
         bottomDock.setOrientation(LinearLayout.VERTICAL);
-        bottomDock.setPadding(Dim.dp16, Dim.dp(14), Dim.dp16, Dim.dp(18));
 
         buildCardModeTabs(bottomDock);
         buildBackgroundControls(bottomDock);
         buildOptionsStrip(bottomDock);
-        buildActionRow(bottomDock);
 
-        root.addView(bottomDock, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        root.addView(bottomDock);
         ScrollView sheetScroll = SheetBottomDialog.createCappedScrollView(context, 85);
-        sheetScroll.addView(root, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-        sheet.addView(sheetScroll, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+        sheetScroll.addView(root);
+        sheet.addView(sheetScroll);
+        addActionRow();
 
         refreshCardModeTabs();
         refreshOptionChips();
         refreshModeTabs();
         updateSwatchBorders();
-        updateBackdropAndPreview();
+        updatePreview();
 
         dialog.setOnDismissListener(d -> onDialogClosed());
         try {
@@ -420,7 +401,7 @@ final class LyricsShareDialog {
     private void buildPreviewStage() {
         // Center preview stage with explicit loading state overlay
         FrameLayout previewContainer = new FrameLayout(context);
-        previewContainer.setPadding(Dim.dp12, Dim.dp4, Dim.dp12, Dim.dp12);
+        previewContainer.setPadding(0, 0, 0, Dim.dp12);
 
         previewImage.setAdjustViewBounds(true);
         previewImage.setScaleType(ImageView.ScaleType.FIT_CENTER);
@@ -464,36 +445,38 @@ final class LyricsShareDialog {
                 LinearLayout.LayoutParams.MATCH_PARENT, previewHeight));
     }
 
-    private LinearLayout createSegmentTrack(LinearLayout bottomDock) {
-        LinearLayout trackLayout = new LinearLayout(context);
-        trackLayout.setOrientation(LinearLayout.HORIZONTAL);
-        trackLayout.setGravity(Gravity.CENTER_VERTICAL);
-        trackLayout.setPadding(Dim.dp4, Dim.dp4, Dim.dp4, Dim.dp4);
-        GradientDrawable trackBg = new GradientDrawable();
-        trackBg.setShape(GradientDrawable.RECTANGLE);
-        trackBg.setCornerRadius(Dim.dp(26));
-        trackBg.setColor(SEGMENT_TRACK_COLOR);
-        trackLayout.setBackground(trackBg);
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+    /** @param tabs A null tab is left out. */
+    private void addTabs(LinearLayout bottomDock, Button... tabs) {
+        LinearLayout row = new LinearLayout(context);
+        row.setOrientation(LinearLayout.HORIZONTAL);
+        boolean first = true;
+        for (Button tab : tabs) {
+            if (tab == null) {
+                continue;
+            }
+            tab.setMinHeight(Dim.dp(48));
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, Dim.dp(48), 1.0f);
+            if (!first) {
+                params.setMarginStart(Dim.dp(8));
+            }
+            first = false;
+            row.addView(tab, params);
+        }
+        LinearLayout.LayoutParams rowParams = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        params.bottomMargin = Dim.dp10;
-        bottomDock.addView(trackLayout, params);
-        return trackLayout;
+        rowParams.setMargins(0, 0, 0, Dim.dp8);
+        row.setLayoutParams(rowParams);
+        bottomDock.addView(row);
     }
 
     private void buildCardModeTabs(LinearLayout bottomDock) {
-        LinearLayout cardModeTrack = createSegmentTrack(bottomDock);
-        lyricsModeTab = createSegmentTab(context, str("morphe_music_lyrics_share_mode_lyrics"));
-        wordCloudModeTab = createSegmentTab(context, str("morphe_music_lyrics_share_mode_word_cloud"));
+        lyricsModeTab = CustomDialog.createButton(context, str("morphe_music_lyrics_share_mode_lyrics"), null);
+        wordCloudModeTab = CustomDialog.createButton(context, str("morphe_music_lyrics_share_mode_word_cloud"), null);
         storyModeTab = storyAvailable
-                ? createSegmentTab(context, str("morphe_music_lyrics_share_mode_story"))
+                ? CustomDialog.createButton(context, str("morphe_music_lyrics_share_mode_story"), null)
                 : null;
 
-        cardModeTrack.addView(lyricsModeTab, segmentTabParams());
-        cardModeTrack.addView(wordCloudModeTab, segmentTabParams());
-        if (storyModeTab != null) {
-            cardModeTrack.addView(storyModeTab, segmentTabParams());
-        }
+        addTabs(bottomDock, lyricsModeTab, wordCloudModeTab, storyModeTab);
 
         lyricsModeTab.setOnClickListener(v -> {
             if (busy) return;
@@ -501,7 +484,7 @@ final class LyricsShareDialog {
             cardMode = CardMode.LYRICS;
             refreshCardModeTabs();
             refreshOptionChips();
-            updateBackdropAndPreview();
+            updatePreview();
         });
         wordCloudModeTab.setOnClickListener(v -> {
             if (busy) return;
@@ -524,18 +507,14 @@ final class LyricsShareDialog {
 
     private void buildBackgroundControls(LinearLayout bottomDock) {
         // 1. Unified segmented background-mode control (Blur | Cover | Color | Photo)
-        LinearLayout modeSegmentTrack = createSegmentTrack(bottomDock);
-        blurTab = createSegmentTab(context, str("morphe_music_lyrics_share_bg_blur"));
+        blurTab = CustomDialog.createButton(context, str("morphe_music_lyrics_share_bg_blur"), null);
         coverTab = hasArtworkCover
-                ? createSegmentTab(context, str("morphe_music_lyrics_share_bg_cover"))
+                ? CustomDialog.createButton(context, str("morphe_music_lyrics_share_bg_cover"), null)
                 : null;
-        colorTab = createSegmentTab(context, str("morphe_music_lyrics_share_bg_color"));
-        photoTab = createSegmentTab(context, str("morphe_music_lyrics_share_bg_photo"));
+        colorTab = CustomDialog.createButton(context, str("morphe_music_lyrics_share_bg_color"), null);
+        photoTab = CustomDialog.createButton(context, str("morphe_music_lyrics_share_bg_photo"), null);
 
-        modeSegmentTrack.addView(blurTab, segmentTabParams());
-        if (coverTab != null) modeSegmentTrack.addView(coverTab, segmentTabParams());
-        modeSegmentTrack.addView(colorTab, segmentTabParams());
-        modeSegmentTrack.addView(photoTab, segmentTabParams());
+        addTabs(bottomDock, blurTab, coverTab, colorTab, photoTab);
 
         // 2. Flat color swatches strip (48dp touch targets; visible only when Color mode is active)
         HorizontalScrollView scroll = new HorizontalScrollView(context);
@@ -569,7 +548,7 @@ final class LyricsShareDialog {
                     : solidSwatches.get(solidIndex).swatchColor());
             refreshModeTabs();
             updateSwatchBorders();
-            updateBackdropAndPreview();
+            updatePreview();
         });
         photoTab.setOnClickListener(v -> openPhotoPicker());
     }
@@ -579,7 +558,7 @@ final class LyricsShareDialog {
         bgMode = mode;
         applyCardBackground(bgMode, null);
         refreshModeTabs();
-        updateBackdropAndPreview();
+        updatePreview();
     }
 
     private void addSolidSwatches(LinearLayout swatchRow) {
@@ -592,7 +571,8 @@ final class LyricsShareDialog {
             hitBox.setFocusable(true);
             hitBox.setContentDescription(String.format(
                     Locale.getDefault(), str("morphe_music_lyrics_share_color_swatch"), i + 1));
-            LyricsSheetChrome.attachInteractiveBackground(hitBox, null, Dim.dp(24), 0x33FFFFFF);
+            hitBox.setBackgroundResource(ThemeUtils.getThemeResourceId(
+                    context, android.R.attr.selectableItemBackgroundBorderless));
 
             View disc = new View(context);
             hitBox.addView(disc, new FrameLayout.LayoutParams(discPx, discPx, Gravity.CENTER));
@@ -604,7 +584,7 @@ final class LyricsShareDialog {
                 LyricsBackgroundStyle.saveColorSlot(idx);
                 applyCardBackground(bgMode, solidSwatches.get(idx).swatchColor());
                 updateSwatchBorders();
-                updateBackdropAndPreview();
+                updatePreview();
             });
             swatchTargets.add(hitBox);
             swatchDiscs.add(disc);
@@ -617,19 +597,21 @@ final class LyricsShareDialog {
         int discPx = Dim.dp(32);
         customColorTarget.setFocusable(true);
         customColorTarget.setContentDescription(str("morphe_music_lyrics_share_custom_color"));
-        LyricsSheetChrome.attachInteractiveBackground(customColorTarget, null, Dim.dp(24), 0x33FFFFFF);
+        customColorTarget.setBackgroundResource(ThemeUtils.getThemeResourceId(
+                context, android.R.attr.selectableItemBackgroundBorderless));
         customColorTarget.addView(customColorDisc, new FrameLayout.LayoutParams(discPx, discPx, Gravity.CENTER));
         customColorTarget.setOnClickListener(v -> {
             if (busy) return;
-            showCustomColorDialog(context, customSolidColor, chosenColor -> {
-                customSolidColor = chosenColor;
-                usingCustomSolid = true;
-                bgMode = BackgroundMode.SOLID_COLOR;
-                LyricsBackgroundStyle.saveColorSlot(-1);
-                applyCardBackground(bgMode, chosenColor);
-                updateSwatchBorders();
-                updateBackdropAndPreview();
-            });
+            LyricsAppearanceUi.showColorPickerDialog(context,
+                    str("morphe_music_lyrics_share_custom_color"), customSolidColor, chosenColor -> {
+                        customSolidColor = chosenColor;
+                        usingCustomSolid = true;
+                        bgMode = BackgroundMode.SOLID_COLOR;
+                        LyricsBackgroundStyle.saveColorSlot(-1);
+                        applyCardBackground(bgMode, chosenColor);
+                        updateSwatchBorders();
+                        updatePreview();
+                    });
         });
         customColorTarget.setOnLongClickListener(v -> {
             if (!busy) showTextColorPicker();
@@ -674,7 +656,7 @@ final class LyricsShareDialog {
                 });
 
         if (aiEnabled) {
-            LinearLayout chip = createOptionChip(context, str("morphe_music_lyrics_share_layer_keyword"));
+            Button chip = createOptionChip(context, str("morphe_music_lyrics_share_layer_keyword"));
             styleOptionChip(chip, false, ICON_KEYWORD);
             chip.setOnClickListener(v -> onKeywordChipClicked());
             optionsRow.addView(chip, iconOptionLayoutParams(optionsRow.getChildCount() > 0));
@@ -705,38 +687,38 @@ final class LyricsShareDialog {
                 });
     }
 
-    private LinearLayout addToggleChip(
+    private Button addToggleChip(
             LinearLayout optionsRow,
             String label,
             String iconName,
             BooleanSupplier initialState,
             BooleanSupplier toggledState) {
-        LinearLayout chip = createOptionChip(context, label);
+        Button chip = createOptionChip(context, label);
         styleOptionChip(chip, initialState.getAsBoolean(), iconName);
         chip.setOnClickListener(v -> {
             if (busy) return;
             styleOptionChip(chip, toggledState.getAsBoolean(), iconName);
-            updateBackdropAndPreview();
+            updatePreview();
         });
         optionsRow.addView(chip, iconOptionLayoutParams(optionsRow.getChildCount() > 0));
         return chip;
     }
 
     private void buildStoryOptionChips(LinearLayout optionsRow) {
-        LinearLayout moodChip = createOptionChip(context, str("morphe_music_lyrics_share_layer_mood"));
+        Button moodChip = createOptionChip(context, str("morphe_music_lyrics_share_layer_mood"));
         styleOptionChip(moodChip, false, ICON_MOOD);
         moodChip.setOnClickListener(v -> onMoodChipClicked());
         optionsRow.addView(moodChip, iconOptionLayoutParams(optionsRow.getChildCount() > 0));
         moodSwitch = moodChip;
 
-        LinearLayout storyTextChip = createOptionChip(context, storyVariantLabel(0));
+        Button storyTextChip = createOptionChip(context, storyVariantLabel(0));
         styleOptionChip(storyTextChip, false, ICON_STORY_TEXT);
         storyTextChip.setOnClickListener(v -> {
             if (busy) return;
             storyVariant = (storyVariant + 1) % 3;
-            ((TextView) storyTextChip.getChildAt(1)).setText(storyVariantLabel(storyVariant));
+            storyTextChip.setText(storyVariantLabel(storyVariant));
             refreshOptionChips();
-            updateBackdropAndPreview();
+            updatePreview();
         });
         optionsRow.addView(storyTextChip, iconOptionLayoutParams(optionsRow.getChildCount() > 0));
         storyTextSwitch = storyTextChip;
@@ -748,7 +730,7 @@ final class LyricsShareDialog {
     }
 
     private void buildTimeChip(LinearLayout optionsRow) {
-        LinearLayout timeChip = addToggleChip(optionsRow, str("morphe_music_lyrics_share_layer_time"),
+        Button timeChip = addToggleChip(optionsRow, str("morphe_music_lyrics_share_layer_time"),
                 ICON_TIME, () -> showTimeOfDay, () -> {
                     showTimeOfDay = !showTimeOfDay;
                     Settings.LYRICS_SHARE_SHOW_TIME_OF_DAY.save(showTimeOfDay);
@@ -770,34 +752,32 @@ final class LyricsShareDialog {
             Settings.LYRICS_SHARE_TIME_MODE.save(timeMode);
             timeModeLabel = timeModeLabelKey(timeMode);
             updateTimeChipDescription(timeChip);
-            updateBackdropAndPreview();
+            updatePreview();
             return true;
         });
     }
 
-    private void updateTimeChipDescription(LinearLayout timeChip) {
+    private void updateTimeChipDescription(Button timeChip) {
         timeChip.setContentDescription(str("morphe_music_lyrics_share_layer_time")
                 + " · " + str(timeModeLabel));
     }
 
-    private void buildActionRow(LinearLayout bottomDock) {
-        // 4. Action row: a rounded secondary button copies the text, a pill button shares the card
-        LinearLayout actionRow = new LinearLayout(context);
-        actionRow.setOrientation(LinearLayout.HORIZONTAL);
-        actionRow.setGravity(Gravity.CENTER_VERTICAL);
-
-        View copy = createActionButton(context, str("morphe_music_lyrics_copy_text_cta"), ICON_COPY, false);
-        LinearLayout.LayoutParams copyParams = new LinearLayout.LayoutParams(0, Dim.dp(44), 1f);
-        copyParams.rightMargin = Dim.dp10;
-        actionRow.addView(copy, copyParams);
-
-        View share = createActionButton(context, str("morphe_music_lyrics_share_card_cta"), ICON_SHARE, true);
-        actionRow.addView(share, new LinearLayout.LayoutParams(0, Dim.dp(44), 1.45f));
-        bottomDock.addView(actionRow, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-
-        copy.setOnClickListener(v -> onCopyClicked());
-        share.setOnClickListener(v -> onShareClicked());
+    private void addActionRow() {
+        Button copy = CustomDialog.createButton(context,
+                str("morphe_music_lyrics_copy_text_cta"), this::onCopyClicked);
+        styleOptionChip(copy, false, ICON_COPY);
+        Button share = CustomDialog.createButton(context,
+                str("morphe_music_lyrics_share_card_cta"), this::onShareClicked);
+        styleOptionChip(share, true, ICON_SHARE);
+        LinearLayout actions = new LinearLayout(context);
+        actions.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams copyParams = new LinearLayout.LayoutParams(0, Dim.dp(48), 1);
+        copyParams.setMarginEnd(Dim.dp(8));
+        copy.setMinHeight(Dim.dp(48));
+        share.setMinHeight(Dim.dp(48));
+        actions.addView(copy, copyParams);
+        actions.addView(share, new LinearLayout.LayoutParams(0, Dim.dp(48), 1));
+        sheet.addView(actions);
         this.copyBtn = copy;
         this.shareBtn = share;
     }
@@ -846,12 +826,8 @@ final class LyricsShareDialog {
                 showSourceLine);
     }
 
-    private void updateBackdropAndPreview() {
+    private void updatePreview() {
         ShareRenderOptions opts = buildOptions();
-        int baseColor = opts.backgroundMode() == BackgroundMode.SOLID_COLOR
-                ? opts.palette().backgroundColor()
-                : albumPalette.backgroundColor();
-        root.setBackgroundColor(computeStageBackdropColor(baseColor));
 
         // A story card without its generated result would fall back to lyric lines and read
         // as a failure. Keep the preview blank until the story is actually available.
@@ -875,7 +851,7 @@ final class LyricsShareDialog {
         showTextColorDialog(context,
                 Settings.LYRICS_SHARE_TEXT_COLOR_SLOT.get(), readTextColor(), () -> {
                     customTextColor = readCardTextColor();
-                    updateBackdropAndPreview();
+                    updatePreview();
                 });
     }
 
@@ -883,11 +859,11 @@ final class LyricsShareDialog {
         for (int i = 0; i < swatchDiscs.size(); i++) {
             boolean active = !usingCustomSolid && i == solidIndex;
             swatchDiscs.get(i).setBackground(
-                    createSwatchCircle(solidSwatches.get(i).swatchColor(), active, 0x44FFFFFF));
+                    createSwatchCircle(solidSwatches.get(i).swatchColor(), active));
             swatchTargets.get(i).setSelected(active);
         }
         if (usingCustomSolid) {
-            customColorDisc.setBackground(createSwatchCircle(customSolidColor, true, 0x44FFFFFF));
+            customColorDisc.setBackground(createSwatchCircle(customSolidColor, true));
         } else {
             customColorDisc.setBackground(customPaletteGlyph);
         }
@@ -911,21 +887,21 @@ final class LyricsShareDialog {
 
     private void refreshCardModeTabs() {
         if (lyricsModeTab != null) {
-            styleSegmentTab(lyricsModeTab, cardMode == CardMode.LYRICS);
+            CustomDialog.setButtonColors(lyricsModeTab, cardMode == CardMode.LYRICS);
         }
         if (wordCloudModeTab != null) {
-            styleSegmentTab(wordCloudModeTab, cardMode == CardMode.WORD_CLOUD);
+            CustomDialog.setButtonColors(wordCloudModeTab, cardMode == CardMode.WORD_CLOUD);
         }
         if (storyModeTab != null) {
-            styleSegmentTab(storyModeTab, cardMode == CardMode.STORY);
+            CustomDialog.setButtonColors(storyModeTab, cardMode == CardMode.STORY);
         }
     }
 
     private void refreshModeTabs() {
-        if (blurTab != null) styleSegmentTab(blurTab, bgMode == BackgroundMode.BLUR_MESH);
-        if (coverTab != null) styleSegmentTab(coverTab, bgMode == BackgroundMode.ALBUM_COVER);
-        if (colorTab != null) styleSegmentTab(colorTab, bgMode == BackgroundMode.SOLID_COLOR);
-        if (photoTab != null) styleSegmentTab(photoTab, bgMode == BackgroundMode.CUSTOM_IMAGE);
+        if (blurTab != null) CustomDialog.setButtonColors(blurTab, bgMode == BackgroundMode.BLUR_MESH);
+        if (coverTab != null) CustomDialog.setButtonColors(coverTab, bgMode == BackgroundMode.ALBUM_COVER);
+        if (colorTab != null) CustomDialog.setButtonColors(colorTab, bgMode == BackgroundMode.SOLID_COLOR);
+        if (photoTab != null) CustomDialog.setButtonColors(photoTab, bgMode == BackgroundMode.CUSTOM_IMAGE);
         if (swatchScroll != null) {
             swatchScroll.setVisibility(bgMode == BackgroundMode.SOLID_COLOR ? View.VISIBLE : View.GONE);
         }
@@ -973,7 +949,7 @@ final class LyricsShareDialog {
         if (keywordEnabled) {
             keywordEnabled = false;
             refreshOptionChips();
-            updateBackdropAndPreview();
+            updatePreview();
             return;
         }
         if (cardMode == CardMode.STORY && moodEnabled) {
@@ -982,7 +958,7 @@ final class LyricsShareDialog {
         if (keywordLine != null) {
             keywordEnabled = true;
             refreshOptionChips();
-            updateBackdropAndPreview();
+            updatePreview();
             return;
         }
         if (allLyricLines == null || allLyricLines.isEmpty()) {
@@ -1055,7 +1031,7 @@ final class LyricsShareDialog {
             keywordEnabled = true;
             moodEnabled = false;
             refreshOptionChips();
-            updateBackdropAndPreview();
+            updatePreview();
         });
     }
 
@@ -1064,7 +1040,7 @@ final class LyricsShareDialog {
         if (moodEnabled) {
             moodEnabled = false;
             refreshOptionChips();
-            updateBackdropAndPreview();
+            updatePreview();
             return;
         }
         if (story == null) {
@@ -1087,13 +1063,13 @@ final class LyricsShareDialog {
         moodEnabled = true;
         keywordEnabled = false;
         refreshOptionChips();
-        updateBackdropAndPreview();
+        updatePreview();
     }
 
     private void requestWordCloud() {
         if (busy) return;
         if (wordCloud.get() != null || allLyricLines == null || allLyricLines.isEmpty()) {
-            updateBackdropAndPreview();
+            updatePreview();
             return;
         }
         int seq = wordCloudSeq.incrementAndGet();
@@ -1130,7 +1106,7 @@ final class LyricsShareDialog {
             if (dismissed || seq != wordCloudSeq.get()) return;
             setBusyState(false);
             wordCloud.set(result);
-            updateBackdropAndPreview();
+            updatePreview();
         });
     }
 
@@ -1149,7 +1125,7 @@ final class LyricsShareDialog {
         // Fetch only when a story card is requested; clear the preview so a stale card is not
         // mistaken for the result.
         if (story != null) {
-            updateBackdropAndPreview();
+            updatePreview();
             return;
         }
         if (allLyricLines == null || allLyricLines.size() < 4) {
@@ -1219,7 +1195,7 @@ final class LyricsShareDialog {
             if (loaded == null) {
                 pendingMood = null;
                 Utils.showToastShort(str("morphe_music_lyrics_share_story_failed"));
-                updateBackdropAndPreview();
+                updatePreview();
                 return;
             }
             story = loaded;
@@ -1228,7 +1204,7 @@ final class LyricsShareDialog {
             if (applyPendingMood != null) {
                 applyPendingMood.run();
             } else {
-                updateBackdropAndPreview();
+                updatePreview();
             }
         });
     }
@@ -1263,22 +1239,18 @@ final class LyricsShareDialog {
         bgMode = BackgroundMode.CUSTOM_IMAGE;
         applyCardBackground(bgMode, null);
         refreshModeTabs();
-        updateBackdropAndPreview();
+        updatePreview();
         recycleBitmap(previousCustom);
     }
 
     private void onCopyClicked() {
         if (busy) return;
-        ClipboardManager cm = (ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
-        if (cm != null) {
-            String plainText = buildCardCopyText(buildOptions(), entries,
-                    displayTitle, displayArtist,
-                    str("morphe_music_lyrics_share_source_line"),
-                    str("morphe_music_lyrics_share_source_ai_line"),
-                    str("morphe_music_lyrics_share_word_cloud_empty"));
-            cm.setPrimaryClip(ClipData.newPlainText("lyrics", plainText));
-            Utils.showToastShort(str("morphe_music_lyrics_copied"));
-        }
+        Utils.setClipboard(buildCardCopyText(buildOptions(), entries,
+                displayTitle, displayArtist,
+                str("morphe_music_lyrics_share_source_line"),
+                str("morphe_music_lyrics_share_source_ai_line"),
+                str("morphe_music_lyrics_share_word_cloud_empty")));
+        Utils.showToastShort(str("morphe_music_lyrics_copied"));
         dialog.dismiss();
         onShared.run();
     }
@@ -1386,11 +1358,12 @@ final class LyricsShareDialog {
         }
     }
 
-    private static GradientDrawable createSwatchCircle(int fillColor, boolean active, int inactiveStrokeColor) {
+    private static GradientDrawable createSwatchCircle(int fillColor, boolean active) {
         GradientDrawable gd = new GradientDrawable();
         gd.setShape(GradientDrawable.OVAL);
         gd.setColor(fillColor);
-        gd.setStroke(active ? Dim.dp(3) : Dim.dp(1), active ? 0xFFFFFFFF : inactiveStrokeColor);
+        gd.setStroke(active ? Dim.dp(3) : Dim.dp(1),
+                Utils.withAlpha(ThemeUtils.getDialogTextColor(), active ? 0xFF : 0x66));
         return gd;
     }
 
@@ -1641,19 +1614,6 @@ final class LyricsShareDialog {
         return color == 0xFFFFFFFF ? null : color;
     }
 
-    /** Keeps palette content reachable on short or narrow screens. */
-    private static void addScrollableColorContent(Context context, CustomDialog dialog, View content) {
-        ScrollView scroll = new ScrollView(context);
-        scroll.setVerticalScrollBarEnabled(false);
-        scroll.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        scroll.addView(content, new ScrollView.LayoutParams(
-                ScrollView.LayoutParams.MATCH_PARENT, ScrollView.LayoutParams.WRAP_CONTENT));
-        int maxHeight = Math.min(Dim.dp(420),
-                context.getResources().getDisplayMetrics().heightPixels * 2 / 3);
-        dialog.addContent(scroll,
-                new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, maxHeight));
-    }
-
     /** Long-press entry: 0=default white, 1=auto, 2..9=presets, -1=custom. */
     private static void showTextColorDialog(Context context, int currentSlot, int initialColor,
                                             Runnable onChanged) {
@@ -1668,8 +1628,7 @@ final class LyricsShareDialog {
         CustomDialog colorDialog = new CustomDialog.Builder(context)
                 .setTitle(str("morphe_music_lyrics_share_text_color"))
                 .setOkButton(str("morphe_settings_save"), () -> {
-                    Settings.LYRICS_SHARE_TEXT_COLOR.save("#"
-                            + Integer.toHexString(pickerView.getColor() & 0x00FFFFFF));
+                    Settings.LYRICS_SHARE_TEXT_COLOR.save(Utils.getColorHexString(pickerView.getColor()));
                     Settings.LYRICS_SHARE_TEXT_COLOR_SLOT.save(-1);
                     onChanged.run();
                 })
@@ -1705,10 +1664,11 @@ final class LyricsShareDialog {
                             : LyricsShareCardRenderer.textColorPreset(slot));
             FrameLayout target = new FrameLayout(context);
             target.setFocusable(true);
-            LyricsSheetChrome.attachInteractiveBackground(target, null, Dim.dp(24), 0x33FFFFFF);
+            target.setBackgroundResource(ThemeUtils.getThemeResourceId(
+                    context, android.R.attr.selectableItemBackgroundBorderless));
             View disc = new View(context);
             boolean active = slot == currentSlot;
-            disc.setBackground(createSwatchCircle(preset, active, 0x66FFFFFF));
+            disc.setBackground(createSwatchCircle(preset, active));
             target.addView(disc, new FrameLayout.LayoutParams(Dim.dp(32), Dim.dp(32), Gravity.CENTER));
             target.setOnClickListener(v -> {
                 Settings.LYRICS_SHARE_TEXT_COLOR_SLOT.save(slot);
@@ -1721,38 +1681,11 @@ final class LyricsShareDialog {
         container.addView(pickerView, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp(220)));
 
-        addScrollableColorContent(context, colorDialog, container);
+        colorDialog.addScrollableContent(container);
         try {
             colorDialog.show();
         } catch (WindowManager.BadTokenException ex) {
             Logger.printException(() -> "Failed to show lyrics text colour picker", ex);
-        }
-    }
-
-    private static void showCustomColorDialog(
-            Context context, int initialColor, Consumer<Integer> onColorSelected) {
-        ColorPickerView pickerView = new ColorPickerView(context);
-        pickerView.setOpacitySliderEnabled(false);
-        pickerView.setColor(0xFF000000 | (initialColor & 0x00FFFFFF));
-
-        LinearLayout container = new LinearLayout(context);
-        container.setOrientation(LinearLayout.VERTICAL);
-        container.setPadding(0, Dim.dp8, 0, Dim.dp8);
-        container.addView(pickerView, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp(240)));
-
-        CustomDialog colorDialog = new CustomDialog.Builder(context)
-                .setTitle(str("morphe_music_lyrics_share_custom_color"))
-                .setOkButton(str("morphe_settings_save"),
-                        () -> onColorSelected.accept(0xFF000000 | (pickerView.getColor() & 0x00FFFFFF)))
-                .setCancelButton(() -> {
-                })
-                .build();
-        addScrollableColorContent(context, colorDialog, container);
-        try {
-            colorDialog.show();
-        } catch (WindowManager.BadTokenException ex) {
-            Logger.printException(() -> "Failed to show custom color picker dialog", ex);
         }
     }
 
@@ -1763,7 +1696,7 @@ final class LyricsShareDialog {
     @SuppressWarnings("deprecation")
     private static void launchGalleryImagePicker(
             Context context, Runnable onDecodeStarted, PhotoPickCallback callback) {
-        Activity activity = unwrapActivity(context);
+        Activity activity = Utils.findActivity(context);
         if (activity == null || activity.isFinishing()) {
             callback.onComplete(null, true);
             return;
@@ -1793,17 +1726,6 @@ final class LyricsShareDialog {
             Logger.printException(() -> "Failed to start gallery photo picker", ex);
             callback.onComplete(null, true);
         }
-    }
-
-    @Nullable
-    private static Activity unwrapActivity(@Nullable Context context) {
-        while (context instanceof ContextWrapper cw) {
-            if (context instanceof Activity act) {
-                return act;
-            }
-            context = cw.getBaseContext();
-        }
-        return null;
     }
 
     @SuppressWarnings("deprecation")
@@ -1867,122 +1789,30 @@ final class LyricsShareDialog {
         }
     }
 
-    private static TextView createSegmentTab(Context context, String label) {
-        TextView tv = new TextView(context);
-        tv.setText(label);
-        tv.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
-        tv.setTypeface(null, Typeface.BOLD);
-        tv.setSingleLine(true);
-        tv.setGravity(Gravity.CENTER);
-        tv.setMinimumHeight(Dim.dp(44));
-        tv.setFocusable(true);
-        return tv;
+    private static LinearLayout.LayoutParams iconOptionLayoutParams(boolean leftSpace) {
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, Dim.dp(48));
+        if (leftSpace) params.leftMargin = Dim.dp8;
+        return params;
     }
 
-    private static LinearLayout.LayoutParams segmentTabParams() {
-        return new LinearLayout.LayoutParams(0, Dim.dp(44), 1f);
-    }
-
-    private static void styleSegmentTab(TextView tab, boolean active) {
-        GradientDrawable bg = new GradientDrawable();
-        bg.setShape(GradientDrawable.RECTANGLE);
-        bg.setCornerRadius(Dim.dp(22));
-        if (active) {
-            bg.setColor(0xFFFFFFFF);
-            tab.setTextColor(0xFF141418);
-        } else {
-            bg.setColor(Color.TRANSPARENT);
-            tab.setTextColor(0xFFD2D2DC);
-        }
-        LyricsSheetChrome.attachInteractiveBackground(tab, bg, Dim.dp(22), active ? 0x22000000 : 0x2AFFFFFF);
-    }
-
-    private static LinearLayout createOptionChip(Context context, String label) {
-        LinearLayout chip = new LinearLayout(context);
-        chip.setOrientation(LinearLayout.HORIZONTAL);
-        chip.setGravity(Gravity.CENTER_VERTICAL);
-        chip.setPadding(Dim.dp8, 0, Dim.dp8, 0);
-        chip.setMinimumHeight(Dim.dp(40));
+    private static Button createOptionChip(Context context, String label) {
+        Button chip = CustomDialog.createButton(context, label, null);
+        chip.setMinHeight(Dim.dp(48));
         chip.setContentDescription(label);
-        chip.setFocusable(true);
-
-        ImageView icon = new ImageView(context);
-        icon.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        chip.addView(icon, new LinearLayout.LayoutParams(Dim.dp(18), Dim.dp(18)));
-
-        TextView text = new TextView(context);
-        text.setText(label);
-        text.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
-        text.setTypeface(null, Typeface.BOLD);
-        text.setSingleLine(true);
-        LinearLayout.LayoutParams textParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        textParams.leftMargin = Dim.dp4;
-        chip.addView(text, textParams);
         return chip;
     }
 
-    private static LinearLayout.LayoutParams iconOptionLayoutParams(boolean leftSpace) {
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, Dim.dp(40));
-        if (leftSpace) lp.leftMargin = Dim.dp8;
-        return lp;
-    }
-
-    private static void styleOptionChip(LinearLayout chip, boolean active, String iconName) {
-        ImageView icon = (ImageView) chip.getChildAt(0);
-        TextView text = (TextView) chip.getChildAt(1);
-        Drawable drawable = ResourceUtils.getDrawable(iconName);
-        if (drawable != null) {
-            drawable = drawable.mutate();
-            drawable.setTint(active ? 0xFF141418 : 0xFFD2D2DC);
-            icon.setImageDrawable(drawable);
-        }
-        text.setTextColor(active ? 0xFF141418 : 0xFFD2D2DC);
-        GradientDrawable bg = new GradientDrawable();
-        bg.setShape(GradientDrawable.RECTANGLE);
-        bg.setCornerRadius(Dim.dp(20));
-        bg.setColor(active ? 0xFFFFFFFF : Color.TRANSPARENT);
-        LyricsSheetChrome.attachInteractiveBackground(chip, bg, Dim.dp(20),
-                active ? 0x22000000 : 0x2AFFFFFF);
-    }
-
-    private static View createActionButton(
-            Context context, String text, String iconName, boolean primary) {
-        LinearLayout btn = new LinearLayout(context);
-        btn.setOrientation(LinearLayout.HORIZONTAL);
-        btn.setGravity(Gravity.CENTER);
-        btn.setMinimumHeight(Dim.dp(44));
-        btn.setFocusable(true);
-
-        ImageView iconView = new ImageView(context);
+    private static void styleOptionChip(Button chip, boolean active, String iconName) {
+        CustomDialog.setButtonColors(chip, active);
         Drawable icon = ResourceUtils.getDrawable(iconName);
-        if (icon != null) {
-            icon = icon.mutate();
-            icon.setTint(primary ? 0xFF0F0F14 : 0xFFD2D2DC);
-            iconView.setImageDrawable(icon);
-        }
-        btn.addView(iconView, new LinearLayout.LayoutParams(Dim.dp20, Dim.dp20));
+        if (icon == null) return;
 
-        TextView label = new TextView(context);
-        label.setText(text);
-        label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 15f);
-        label.setTypeface(null, Typeface.BOLD);
-        label.setGravity(Gravity.CENTER);
-        label.setTextColor(primary ? 0xFF141418 : 0xFFD2D2DC);
-        LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT);
-        labelParams.setMarginStart(Dim.dp8);
-        btn.addView(label, labelParams);
-
-        GradientDrawable bg = new GradientDrawable();
-        bg.setShape(GradientDrawable.RECTANGLE);
-        float radius = Dim.dp(22);
-        bg.setCornerRadius(radius);
-        bg.setColor(primary ? 0xFFFFFFFF : Color.TRANSPARENT);
-        LyricsSheetChrome.attachInteractiveBackground(btn, bg, radius, primary ? 0x22000000 : 0x2AFFFFFF);
-        return btn;
+        icon = icon.mutate();
+        icon.setTint(chip.getCurrentTextColor());
+        icon.setBounds(0, 0, Dim.dp(18), Dim.dp(18));
+        chip.setCompoundDrawablePadding(Dim.dp4);
+        chip.setCompoundDrawablesRelative(icon, null, null, null);
     }
 
     /** Custom color wheel + plus icon drawn without literal text characters. */

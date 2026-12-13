@@ -214,6 +214,7 @@ Ang pag-uugali ng app ay tila hindi kontrolado ng isang flag"</string>
 Nawala ang pag-uugali noong mas maaga sa paghahanap, kaya maaaring kasangkot ang higit sa isang flag o mali ang isa sa mga sagot"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">I-configure ang mga opsyon ng MicroG</string>
   <string name="microg_settings_ai_hint">Pamahalaan ang sign-in sa account ng Google, GmsCore at mga setting ng background push notification</string>
   <string name="microg_settings_summary">Buksan ang mga pagpipilian sa MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -248,6 +249,9 @@ Kung hindi nagbago ang pag-optimize sa baterya, maaaring makaranas ka ng:
 • Maaaring biglang magsara ang app
 • Maaaring hindi gumana ang mga notification
 • Maaaring hindi gumana ang background playback"</string>
+  <string name="morphe_gms_core_remote_auth_title">Mag-sign in sa mga Google app</string>
+  <string name="morphe_gms_core_remote_auth_summary">Pinapayagan ang pag-sign in sa iba pang mga Google app sa pamamagitan ng MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Kinakailangang mag-update sa pinakabagong MicroG-RE</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Buksan ang system share sheet</string>
   <string name="morphe_open_system_share_sheet_summary">Binubuksan ang system share sheet sa halip na ang in-app share sheet kapag nagbabahagi ng content</string>

@@ -103,6 +103,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Botones de alto contraste</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Muestra los botones no seleccionados de la barra de navegación y las pestañas superiores en negro en el modo claro y en blanco en el modo oscuro, en lugar de gris</string>
+  <!-- layout.bottombar.navigationLabelSizePatch -->
+  <string name="morphe_navigation_label_size_title">Tamaño de la etiqueta</string>
+  <string name="morphe_navigation_label_size_summary">Tamaño del texto de los nombres de los botones en la barra de navegación. Los nombres que no quepan terminan en \"…\"</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
   <string name="morphe_collapse_all_comments_title">Botón de contraer todos los comentarios</string>
   <string name="morphe_collapse_all_comments_summary">Muestra un botón junto al recuento de comentarios de una publicación que contrae o expande todos los comentarios</string>
@@ -311,6 +314,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_for_you_tab_summary">Oculta la pestaña Para ti del feed de inicio, que también puede llamarse Descubrir o Explorar</string>
   <string name="morphe_hide_popular_tab_title">Ocultar pestaña Popular</string>
   <string name="morphe_hide_popular_tab_summary">Oculta la pestaña Popular del feed de inicio</string>
+  <!-- layout.modern.savedHomeTabPatch -->
+  <string name="morphe_home_saved_tab_title">Mostrar pestaña Guardados</string>
+  <string name="morphe_home_saved_tab_summary">Muestra una pestaña de Guardados en la barra de pestañas del feed de inicio que abre tus publicaciones guardadas cuando has iniciado sesión</string>
   <!-- layout.modern.homeFeedTabsPatch -->
   <string name="morphe_disable_home_feed_swipe_title">Desactivar el deslizamiento del feed de inicio</string>
   <string name="morphe_disable_home_feed_swipe_summary">Cambia las pestañas del feed de inicio solo tocándolas, no deslizando lateralmente</string>
@@ -497,6 +503,9 @@ Esto no se puede desactivar en la aplicación. Solo borrar los datos de la aplic
   <string name="morphe_nsfw_blocked_message">Este contenido no está disponible porque el contenido NSFW está desactivado permanentemente.</string>
   <string name="morphe_remove_nsfw_dialog_title">Eliminar diálogo de advertencia NSFW</string>
   <string name="morphe_remove_nsfw_dialog_summary">Acepta automáticamente la advertencia de contenido NSFW al visitar un subreddit</string>
+  <!-- layout.toasts.hideInAppToastsPatch -->
+  <string name="morphe_hide_in_app_toasts_title">Ocultar notificaciones emergentes de la aplicación</string>
+  <string name="morphe_hide_in_app_toasts_summary">Oculta los mensajes de Reddit, como las confirmaciones al guardar publicaciones o descargar imágenes</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
   <string name="morphe_hide_suspension_banner_title">Ocultar banner de suspensión</string>
   <string name="morphe_hide_suspension_banner_summary">Oculta el banner en Inicio y Bandeja de entrada mientras tu cuenta esté suspendida o baneada. La suspensión en sí sigue aplicando</string>

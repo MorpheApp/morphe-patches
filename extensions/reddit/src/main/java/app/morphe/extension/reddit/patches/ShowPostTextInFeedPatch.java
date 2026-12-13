@@ -12,7 +12,6 @@ import androidx.annotation.Nullable;
 import com.reddit.domain.model.Link;
 
 import java.util.Collections;
-import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -122,34 +121,19 @@ public final class ShowPostTextInFeedPatch {
     /**
      * Post text by post id, most recently used last.
      */
-    private static final Map<String, PostText> TEXTS = new LinkedHashMap<>(MAX_POSTS, 0.75f, true) {
-        @Override
-        protected boolean removeEldestEntry(Map.Entry<String, PostText> eldest) {
-            return size() > MAX_POSTS;
-        }
-    };
+    private static final Map<String, PostText> TEXTS = Utils.createSizeRestrictedMap(MAX_POSTS, true);
 
     /**
      * Ids of the posts that the text was added to, most recently added last.
      */
     private static final Set<String> POSTS_WITH_ADDED_TEXT = Collections.newSetFromMap(
-            new LinkedHashMap<String, Boolean>(MAX_POSTS, 0.75f, true) {
-                @Override
-                protected boolean removeEldestEntry(Map.Entry<String, Boolean> eldest) {
-                    return size() > MAX_POSTS;
-                }
-            });
+            Utils.createSizeRestrictedMap(MAX_POSTS, true));
 
     /**
      * Ids of the media posts drawn before their text was loaded, most recently added last.
      */
     private static final Set<String> POSTS_WAITING_FOR_TEXT = Collections.newSetFromMap(
-            new LinkedHashMap<String, Boolean>(MAX_POSTS, 0.75f, true) {
-                @Override
-                protected boolean removeEldestEntry(Map.Entry<String, Boolean> eldest) {
-                    return size() > MAX_POSTS;
-                }
-            });
+            Utils.createSizeRestrictedMap(MAX_POSTS, true));
 
     /**
      * Read when a post is drawn before its text is loaded, and changed when the text of such
@@ -170,8 +154,8 @@ public final class ShowPostTextInFeedPatch {
      * Spoilers cannot be nested, so the text of a spoiler does not include >!
      */
     private static final Pattern SPOILER = Pattern.compile(">!(?:[^!>\\n]|!(?!<)|>(?!!)|\\n(?![ \\t]*\\n))*+!<");
-    private static final Pattern IMAGE_LINK = Pattern.compile("!\\[([^\\]]*+)]\\([^)]*+\\)");
-    private static final Pattern LINK = Pattern.compile("\\[([^\\]]++)]\\((?:[^()\\s]++|\\([^()]*+\\))*+(?:\\s+\"[^\"]*+\")?\\)");
+    private static final Pattern IMAGE_LINK = Pattern.compile("!\\[([^]]*+)]\\([^)]*+\\)");
+    private static final Pattern LINK = Pattern.compile("\\[([^]]++)]\\((?:[^()\\s]++|\\([^()]*+\\))*+(?:\\s+\"[^\"]*+\")?\\)");
     private static final Pattern REDDIT_MEDIA_URL = Pattern.compile("https?://(?:preview|i)\\.redd\\.it/\\S+");
     private static final Pattern HORIZONTAL_RULE = Pattern.compile("(?m)^\\s*(?:[-*_]\\s*){3,}$");
     private static final Pattern HEADING = Pattern.compile("(?m)^\\s{0,3}#{1,6}\\s+");
@@ -182,7 +166,7 @@ public final class ShowPostTextInFeedPatch {
             + "|(?<![\\w*])\\*(?=\\S)|(?<=\\S)\\*(?![\\w*])"
             + "|(?<![\\p{L}\\p{N}_])_(?=\\S)|(?<=\\S)_(?![\\p{L}\\p{N}_])"
             + "|(?<!\\S)\\^(?=\\S)");
-    private static final Pattern ESCAPE = Pattern.compile("\\\\([\\\\`*_{}\\[\\]()#+\\-.!>~|^])");
+    private static final Pattern ESCAPE = Pattern.compile("\\\\[\\\\`*_{}\\[\\]()#+\\-.!>~|^]");
     private static final Pattern WHITESPACE = Pattern.compile("[\\s\\u200B]+");
     /**
      * Escaped characters are replaced with characters of this private use range
@@ -411,12 +395,12 @@ public final class ShowPostTextInFeedPatch {
         int end = 0;
         while (escape.find()) {
             unescaped.append(text, end, escape.start())
-                    .append((char) (ESCAPED_CHARACTER_OFFSET + escape.group(1).charAt(0)));
+                    .append((char) (ESCAPED_CHARACTER_OFFSET + text.charAt(escape.end() - 1)));
             end = escape.end();
         }
         text = unescaped.append(text, end, text.length()).toString();
 
-        // Spoilers first, as >![ would otherwise be an image link.
+        // Spoilers first, as the ! of a spoiler that starts with a link would otherwise make it an image link.
         // Spoiler marks that are not closed are shown as they are, like Reddit does.
         text = SPOILER.matcher(text).replaceAll(SPOILER_REPLACEMENT);
         text = IMAGE_LINK.matcher(text).replaceAll("$1");

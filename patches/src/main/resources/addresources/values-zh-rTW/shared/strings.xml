@@ -214,6 +214,7 @@ Second \"item\" text"</string>
 行為在搜尋過程中消失，因此可能涉及多個旗標，或某個答案有誤"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">設定 MicroG 選項</string>
   <string name="microg_settings_ai_hint">管理 Google 帳戶登入、GmsCore 和背景推送通知設定</string>
   <string name="microg_settings_summary">開啟 MicroG 設定</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -248,6 +249,9 @@ Second \"item\" text"</string>
 • 應用程式可能隨機關閉
 • 通知可能無法正常運作
 • 背景播放可能無法正常運作"</string>
+  <string name="morphe_gms_core_remote_auth_title">登入 Google 應用程式</string>
+  <string name="morphe_gms_core_remote_auth_summary">允許透過 MicroG 登入其他 Google 應用程式</string>
+  <string name="morphe_gms_core_remote_auth_not_available">需要更新至最新的 MicroG-RE</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">開啟系統分享面板</string>
   <string name="morphe_open_system_share_sheet_summary">分享內容時，開啟系統分享面板而非應用程式內建的面板</string>

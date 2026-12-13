@@ -396,6 +396,8 @@ public final class GlassMenusPatch {
                 View view = queue.remove();
                 if (view.getBackground() instanceof ShapeDrawable shape
                         && Color.alpha(shape.getPaint().getColor()) == 255) {
+                    // The panel has no size yet, and a drawable without one does not tell its corner radius.
+                    shape.setBounds(0, 0, Dim.getScreenWidth(), Dim.getScreenWidth());
                     GlassSurface.apply(view, CORNERS_AUTO);
                     return;
                 }

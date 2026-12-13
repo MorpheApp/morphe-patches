@@ -186,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' memerlukan log masuk berasingan. Ketik di sini untuk meneruskan</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Kini log masuk ke \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">Untuk menggunakan ciri ini, tukar \'Klien lalai\' kepada \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Untuk menggunakan ciri ini, tukar \'Klien lalai\' kepada \'Android VR\'</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Dikawal oleh MicroG-RE
+
+Untuk menggunakan aliran log masuk legasi, nyahaktifkan 'Log masuk ke aplikasi Google'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Log masuk ke \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Log masuk ke 'Android VR' boleh membaiki isu main balik bagi sesetengah pengguna
 
@@ -530,6 +534,8 @@ ID video yang anda tonton dihantar ke API Return YouTube Dislike, dan suka serta
   <string name="morphe_navigation_bar_glass_size_height">Tinggi</string>
   <string name="morphe_navigation_bar_glass_size_width">Lebar maksimum</string>
   <string name="morphe_navigation_bar_glass_title">Dayakan bar navigasi kaca</string>
+  <string name="morphe_navigation_buttons_order_title">Urutan butang navigasi</string>
+  <string name="morphe_navigation_buttons_order_summary">Seret butang untuk mengubah urutannya dalam bar navigasi</string>
   <string name="morphe_positive_number_invalid">Nilai mestilah nombor positif</string>
   <string name="morphe_private_user_id_invalid">ID pengguna peribadi mestilah sekurang-kurangnya 30 aksara panjang</string>
   <string name="morphe_private_user_id_title">ID pengguna peribadi anda</string>

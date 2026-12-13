@@ -29,6 +29,7 @@ import android.os.Build;
 import android.view.SurfaceView;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 import android.view.WindowManager;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -231,12 +232,26 @@ public final class GlassThumbnailBadgesPatch {
 
     /**
      * Sets the rect to the view, relative to an ancestor, or to itself.
+     * Includes the translation of the views up to the ancestor, such as of a video swiped to be removed
+     * from a playlist, so the glass moves with the thumbnail.
+     *
+     * @return If a view up to the ancestor is translated.
      */
-    private static void getRectIn(View ancestor, View view, Rect rect) {
+    private static boolean getRectIn(View ancestor, View view, Rect rect) {
         rect.set(0, 0, view.getWidth(), view.getHeight());
         if (view != ancestor && ancestor instanceof ViewGroup group) {
+            // Fails if the view is not inside the ancestor, so each parent below is a view.
             group.offsetDescendantRectToMyCoords(view, rect);
+            float translationX = 0;
+            float translationY = 0;
+            for (View current = view; current != ancestor; current = (View) current.getParent()) {
+                translationX += current.getTranslationX();
+                translationY += current.getTranslationY();
+            }
+            rect.offset(Math.round(translationX), Math.round(translationY));
+            return translationX != 0 || translationY != 0;
         }
+        return false;
     }
 
     /**
@@ -1004,6 +1019,41 @@ public final class GlassThumbnailBadgesPatch {
         private WeakReference<View> playerBadgeRef = new WeakReference<>(null);
         @Nullable
         private DurationBadge badge;
+        /** The host where the glass was drawn last, relative to the root host. */
+        private final Rect drawnHostRect = new Rect();
+        private final Rect movedHostRect = new Rect();
+        /**
+         * The observer of the window, while the host is translated, such as while a video is swiped to be removed
+         * from a playlist. Only the translation of the host changes, which does not draw the root host and its overlay
+         * again, so the root host is drawn again when the host moved.
+         */
+        @Nullable
+        private ViewTreeObserver translationObserver;
+        private final ViewTreeObserver.OnPreDrawListener translationListener = () -> {
+            try {
+                View root = rootRef.get();
+                DurationBadge shown = badge;
+                boolean translated = false;
+                if (root != null && shown != null && root.isAttachedToWindow() && isInside(shown.host, root)) {
+                    translated = getRectIn(root, shown.host, movedHostRect);
+                    if (!movedHostRect.equals(drawnHostRect)) {
+                        // Stays until the host is drawn where it is not translated.
+                        translated = true;
+                        root.invalidate();
+                    }
+                }
+                ViewTreeObserver observer = translationObserver;
+                if (!translated && observer != null) {
+                    translationObserver = null;
+                    if (observer.isAlive()) {
+                        observer.removeOnPreDrawListener(this.translationListener);
+                    }
+                }
+            } catch (Exception ex) {
+                Logger.printException(() -> "translationListener failure", ex);
+            }
+            return true;
+        };
 
         DurationGlass() {
             contentPaint.setColorFilter(WHITE_CONTENT_COLORS);
@@ -1149,7 +1199,14 @@ public final class GlassThumbnailBadgesPatch {
                 return;
             }
             View host = shown.host;
-            getRectIn(root, host, hostRect);
+            if (getRectIn(root, host, hostRect) && translationObserver == null) {
+                ViewTreeObserver observer = root.getViewTreeObserver();
+                if (observer.isAlive()) {
+                    translationObserver = observer;
+                    observer.addOnPreDrawListener(translationListener);
+                }
+            }
+            drawnHostRect.set(hostRect);
             shown.getBadgeRect(badgeRect, iconRect);
             if (badgeRect.isEmpty()) {
                 return;

@@ -214,6 +214,7 @@ Second \"item\" text"</string>
 Поведінка зникла раніше в процесі пошуку, тож можливо, задіяно декілька прапорців, або одна з відповідей була неправильною"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">Налаштувати параметри MicroG</string>
   <string name="microg_settings_ai_hint">Керуйте входом в обліковий запис Google, GmsCore та налаштуваннями фонових push-повідомлень</string>
   <string name="microg_settings_summary">Відкриває налаштування MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -248,6 +249,9 @@ Second \"item\" text"</string>
 • Застосунок може випадково закриватися
 • Сповіщення можуть не працювати
 • Фонове відтворення може не працювати"</string>
+  <string name="morphe_gms_core_remote_auth_title">Вхід у застосунки Google</string>
+  <string name="morphe_gms_core_remote_auth_summary">Дозволяє входити в інші застосунки Google через MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Потребує оновлення до останньої версії MicroG-RE</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Відкрити системне меню \"Поділитися\"</string>
   <string name="morphe_open_system_share_sheet_summary">Відкриває системне меню \"Поділитися\" замість вбудованого, коли ви ділитеся вмістом</string>

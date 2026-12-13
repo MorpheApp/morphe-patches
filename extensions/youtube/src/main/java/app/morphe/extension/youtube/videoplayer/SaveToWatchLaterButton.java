@@ -10,11 +10,12 @@ package app.morphe.extension.youtube.videoplayer;
 
 import static app.morphe.extension.shared.StringRef.str;
 
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.graphics.drawable.Drawable;
 import android.view.View;
-
-import java.lang.ref.WeakReference;
-import java.util.function.Function;
+import android.widget.ImageView;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
@@ -50,16 +51,10 @@ public class SaveToWatchLaterButton {
 
     private static final String saveToWatchLaterButtonName = str("morphe_save_to_watch_later_title");
 
-    static {
-        if (Settings.SAVE_TO_WATCH_LATER_OVERLAY_BUTTON.get()) {
-            LegacyPlayerControlButton.incrementUpperButtonCount();
-        }
-    }
-
     /**
      * injection point.
      */
-    public static void initializeLegacyButton(View controlsView) {
+    public static void initializeTopButton(View controlsView) {
         try {
             // Start syncing queue playlist items in the background so that by the time
             // the user opens the queue menu, lastVideoIds is already populated.
@@ -68,45 +63,34 @@ public class SaveToWatchLaterButton {
             }
 
             final boolean swapSaveAndQueue = Settings.SWAP_SAVE_AND_QUEUE_ACTIONS.get();
-            //noinspection ExtractMethodRecommender
-            WeakReference<View> controlsRef = new WeakReference<>(controlsView);
-
-            Function<Boolean, Void> clickAction = openQueue -> {
-                if (openQueue) {
-                    View controls = controlsRef.get();
-                    if (controls == null) {
-                        Logger.printException(() -> "Context is null");
-                        return null;
-                    }
-                    if (LocalQueuePatch.isEnabled()) {
-                        LocalQueueSheet.show(controls.getContext());
-                    } else {
-                        PlaylistPatch.prepareDialogBuilder(controls.getContext(), VideoInformation.getVideoId());
-                    }
-                } else {
-                    SaveToWatchLaterPatch.saveVideo(VideoInformation.getVideoId());
-                }
-                return null;
-            };
-
-            LegacyPlayerControlButton instance = new LegacyPlayerControlButton(
+            ImageView button = PlayerTopButtons.add(
                     controlsView,
-                    "morphe_save_to_watch_later_button",
-                    null,
-                    swapSaveAndQueue ? null : "morphe_save_to_watch_later_button",
-                    Settings.SAVE_TO_WATCH_LATER_OVERLAY_BUTTON,
-                    v -> clickAction.apply(swapSaveAndQueue),
+                    PlayerButton.SAVE_TO_WATCH_LATER,
+                    Settings.SAVE_TO_WATCH_LATER_OVERLAY_BUTTON::get,
+                    v -> handleClick(v.getContext(), swapSaveAndQueue),
                     v -> {
-                        clickAction.apply(!swapSaveAndQueue);
+                        handleClick(v.getContext(), !swapSaveAndQueue);
                         return true;
                     }
             );
 
             if (swapSaveAndQueue) {
-                instance.setIcon(addToQueueResourceId);
+                button.setImageResource(addToQueueResourceId);
+                // The icon of the app can be black.
+                button.setImageTintList(ColorStateList.valueOf(Color.WHITE));
             }
         } catch (Exception ex) {
-            Logger.printException(() -> "initialize failure", ex);
+            Logger.printException(() -> "initializeTopButton failure", ex);
+        }
+    }
+
+    private static void handleClick(Context context, boolean openQueue) {
+        if (!openQueue) {
+            SaveToWatchLaterPatch.saveVideo(VideoInformation.getVideoId());
+        } else if (LocalQueuePatch.isEnabled()) {
+            LocalQueueSheet.show(context);
+        } else {
+            PlaylistPatch.prepareDialogBuilder(context, VideoInformation.getVideoId());
         }
     }
 

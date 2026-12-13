@@ -214,6 +214,7 @@ O comportamento do aplicativo aparentemente não é controlado por uma flag de r
 O comportamento desapareceu no início da busca, portanto, mais de uma flag pode estar envolvida ou uma das respostas estava errada"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">Configure as opções do MicroG</string>
   <string name="microg_settings_ai_hint">Gerencie o login na conta do Google, GmsCore e as configurações de notificações push em segundo plano</string>
   <string name="microg_settings_summary">Abrir as configurações do MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -248,6 +249,9 @@ Se as otimizações de bateria não forem alteradas, você poderá ter:
 • O app pode fechar aleatoriamente
 • As notificações podem não funcionar
 • A reprodução em segundo plano pode não funcionar"</string>
+  <string name="morphe_gms_core_remote_auth_title">Fazer login nos apps do Google</string>
+  <string name="morphe_gms_core_remote_auth_summary">Permite fazer login em outros apps do Google via MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Requer atualização para o MicroG-RE mais recente</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Abrir folha de compartilhamento do sistema</string>
   <string name="morphe_open_system_share_sheet_summary">Abre a folha de compartilhamento do sistema em vez da folha do aplicativo ao compartilhar conteúdo</string>

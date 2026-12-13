@@ -186,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' የተለየ መግቢያ ይፈልጋል። ለመቀጠል እዚህ ይጫኑ</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">በአሁኑ ጊዜ ወደ \'Android VR\' ተገብቷል</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">ይህን ባህሪ ለመጠቀም፣ \'Default client\'ን ወደ \'Android VR\' ይቀይሩ</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">ይህን ባህሪ ለመጠቀም \'Default client\'ን ወደ \'Android VR\' ይቀይሩ</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"በ MicroG-RE ቁጥጥር ስር ነው
+
+የድሮውን የምዝገባ ሂደት ለመጠቀም 'Sign in to Google apps'ን ያጥፉ"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">ወደ \'Android VR\' ይግቡ</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"ወደ 'Android VR' መግባት ለአንዳንድ ተጠቃሚዎች የቪዲዮ ማጫወቻ ችግሮችን ሊያስተካክል ይችላል
 
@@ -532,6 +536,8 @@ PotHelperን ለማውረድ እዚህ ይንኩ"</string>
   <string name="morphe_navigation_bar_glass_size_height">ከፍታ</string>
   <string name="morphe_navigation_bar_glass_size_width">ከፍተኛው ስፋት</string>
   <string name="morphe_navigation_bar_glass_title">የመስታወት ናቪጌሽን ባርን አግብር</string>
+  <string name="morphe_navigation_buttons_order_title">የናቪጌሽን ቁልፎች ቅደም ተከተል</string>
+  <string name="morphe_navigation_buttons_order_summary">በናቪጌሽን አሞሌው ውስጥ ያለውን ቅደም ተከተል ለመቀየር ቁልፎቹን ይጎትቱ</string>
   <string name="morphe_positive_number_invalid">እሴቱ አዎንታዊ ቁጥር መሆን አለበት</string>
   <string name="morphe_private_user_id_invalid">የግል ተጠቃሚ መታወቂያ ቢያንስ 30 ቁምፊዎች ሊኖሩት ይገባል</string>
   <string name="morphe_private_user_id_title">የእርስዎ የግል ተጠቃሚ መታወቂያ</string>

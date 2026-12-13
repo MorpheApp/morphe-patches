@@ -214,6 +214,7 @@ Second \"item\" text"</string>
 Поведение исчезло ранее в поиске, поэтому, возможно, задействовано более одного флага или один из ответов был неверным"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">Настройте параметры MicroG</string>
   <string name="microg_settings_ai_hint">Управление входом в аккаунт Google, GmsCore и настройками фоновых push-уведомлений</string>
   <string name="microg_settings_summary">Откройте настройки MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -248,6 +249,9 @@ Second \"item\" text"</string>
 • Приложение может случайно закрываться
 • Уведомления могут не работать
 • Фоновое воспроизведение может не работать"</string>
+  <string name="morphe_gms_core_remote_auth_title">Вход в приложения Google</string>
+  <string name="morphe_gms_core_remote_auth_summary">Позволяет входить в другие приложения Google через MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Требуется обновление до последней версии MicroG-RE</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Открыть системное окно общего доступа</string>
   <string name="morphe_open_system_share_sheet_summary">Открывает системное меню \"Поделиться\" вместо встроенного при отправке контента</string>

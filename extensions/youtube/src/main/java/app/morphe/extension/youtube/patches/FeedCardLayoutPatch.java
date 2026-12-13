@@ -1012,6 +1012,10 @@ public class FeedCardLayoutPatch {
                         if (LayoutComponentsFilter.filterMixPlaylists(bytes)) {
                             break toCard;
                         }
+                        // The members-only videos are found by the badge, which the cards show in another way.
+                        if (Settings.HIDE_MEMBERS_ONLY_VIDEOS.get() && LayoutComponentsFilter.hasMembersOnlyBadge(bytes)) {
+                            break toCard;
+                        }
                         // The movies are found by the link to the movies page, as in the ads filter.
                         if (Settings.HIDE_MOVIES_SECTION.get() && moviesPageSearch.matches(bytes)) {
                             break toCard;

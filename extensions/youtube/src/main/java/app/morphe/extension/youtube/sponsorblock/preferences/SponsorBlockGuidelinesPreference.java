@@ -8,12 +8,9 @@
 package app.morphe.extension.youtube.sponsorblock.preferences;
 
 import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
 import android.preference.Preference;
 import android.util.AttributeSet;
-
-import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 
 /**
  * Opens the SponsorBlock submission guidelines wiki page when tapped.
@@ -21,7 +18,7 @@ import app.morphe.extension.shared.Logger;
 @SuppressWarnings({"unused", "deprecation"})
 public class SponsorBlockGuidelinesPreference extends Preference {
 
-    private static final Uri GUIDELINES_URI = Uri.parse("https://wiki.sponsor.ajay.app/w/Guidelines");
+    private static final String GUIDELINES_URL = "https://wiki.sponsor.ajay.app/w/Guidelines";
 
     public SponsorBlockGuidelinesPreference(Context context, AttributeSet attrs, int defStyleAttr, int defStyleRes) {
         super(context, attrs, defStyleAttr, defStyleRes);
@@ -45,13 +42,7 @@ public class SponsorBlockGuidelinesPreference extends Preference {
 
     private void installClickListener() {
         setOnPreferenceClickListener(p -> {
-            try {
-                Intent intent = new Intent(Intent.ACTION_VIEW, GUIDELINES_URI);
-                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                getContext().startActivity(intent);
-            } catch (Exception ex) {
-                Logger.printException(() -> "Open guidelines failure", ex);
-            }
+            Utils.openLink(GUIDELINES_URL);
             return true;
         });
     }

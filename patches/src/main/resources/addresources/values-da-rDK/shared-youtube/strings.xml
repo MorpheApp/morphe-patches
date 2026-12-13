@@ -186,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' kræver et separat login. Tryk her for at fortsætte</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Logget ind på \'Android VR\' i øjeblikket</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">For at bruge denne funktion skal du ændre \'Standardklient\' til \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">For at bruge denne funktion skal du ændre \'Standardklient\' til \'Android VR\'</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Kontrolleret af MicroG-RE
+
+For at bruge det gamle login-flow skal du deaktivere 'Log på Google-apps'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Log ind på \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Indlogning på 'Android VR' kan løse afspilningsproblemer for nogle brugere
 
@@ -532,6 +536,8 @@ ID'et på den video, du ser, sendes til Return YouTube Dislike's API, og dine li
   <string name="morphe_navigation_bar_glass_size_height">Højde</string>
   <string name="morphe_navigation_bar_glass_size_width">Maksimal bredde</string>
   <string name="morphe_navigation_bar_glass_title">Aktiver glas-navigationslinje</string>
+  <string name="morphe_navigation_buttons_order_title">Rækkefølge for navigationsknapper</string>
+  <string name="morphe_navigation_buttons_order_summary">Træk i knapperne for at ændre deres rækkefølge i navigationslinjen</string>
   <string name="morphe_positive_number_invalid">Værdien skal være et positivt tal</string>
   <string name="morphe_private_user_id_invalid">Privat bruger-id skal være mindst 30 tegn langt</string>
   <string name="morphe_private_user_id_title">Dit private bruger-id</string>

@@ -214,6 +214,7 @@ Uygulamanın davranışı bir özellik bayrağı tarafından kontrol edilmiyor g
 Davranış, aramanın daha önceki bir adımında ortadan kalktı; bu nedenle birden fazla bayrak söz konusu olabilir veya yanıtlardan biri yanlış olabilir."</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">MicroG seçeneklerini yapılandır</string>
   <string name="microg_settings_ai_hint">Google hesabı oturum açma, GmsCore ve arka plan anlık bildirim ayarlarını yönetin</string>
   <string name="microg_settings_summary">MicroG ayarlarını açın</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -248,6 +249,9 @@ Pil optimizasyonu değiştirilmezse şu durumlarla karşılaşabilirsiniz:
 • Uygulama rastgele kapanabilir
 • Bildirimler çalışmayabilir
 • Arka planda oynatma çalışmayabilir"</string>
+  <string name="morphe_gms_core_remote_auth_title">Google uygulamalarında oturum açın</string>
+  <string name="morphe_gms_core_remote_auth_summary">MicroG üzerinden diğer Google uygulamalarında oturum açılmasına izin verir</string>
+  <string name="morphe_gms_core_remote_auth_not_available">En yeni MicroG-RE sürümüne güncellenmesi gerekir</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Sistem paylaşım sayfasını aç</string>
   <string name="morphe_open_system_share_sheet_summary">İçerik paylaşılırken uygulama içi paylaşım ekranı yerine sistem paylaşım ekranı açılır</string>

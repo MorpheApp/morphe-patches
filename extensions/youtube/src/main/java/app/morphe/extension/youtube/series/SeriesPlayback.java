@@ -7,6 +7,7 @@
 
 package app.morphe.extension.youtube.series;
 
+import static app.morphe.extension.shared.StringRef.str;
 import static app.morphe.extension.youtube.series.TrackerModels.Episode;
 import static app.morphe.extension.youtube.series.TrackerModels.Progress;
 import static app.morphe.extension.youtube.series.TrackerModels.Series;
@@ -118,7 +119,7 @@ final class SeriesPlayback {
                 navigating = false;
                 // Autoplay at the end is consumed, so it does not continue with recommendations.
                 if (!autoplay) {
-                    Utils.showSnackbarLong(UiText.get("morphe_series_tracker_playback_boundary"));
+                    Utils.showSnackbarLong(str("morphe_series_tracker_playback_boundary"));
                 }
                 return;
             }
@@ -158,9 +159,9 @@ final class SeriesPlayback {
         return false;
     }
 
-    private static void fail(String message) {
+    private static void fail(String key) {
         clear();
-        Utils.showSnackbarLong(UiText.get(message));
+        Utils.showSnackbarLong(str(key));
     }
 
     private SeriesPlayback() {}

@@ -23,6 +23,7 @@ import app.morphe.extension.music.patches.lyrics.ui.WordHighlightPreviewView;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.music.settings.Settings.WordHighlightMode;
 import app.morphe.extension.shared.theme.ThemeUtils;
+import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 
 /**
@@ -98,14 +99,13 @@ public class LyricsWordHighlightPreference extends Preference {
 
         final WordHighlightMode[] draftMode = {Settings.wordHighlightMode()};
         int fg = ThemeUtils.getDialogTextColor();
-        int mutedFg = LyricsAppearanceUi.withAlpha(fg, 0xAA);
 
         LinearLayout container = new LinearLayout(context);
         container.setOrientation(LinearLayout.VERTICAL);
         container.setPadding(0, Dim.dp4, 0, Dim.dp4);
 
         // Dark contrast preview card consistent with LyricsAppearanceUi's preview framing.
-        FrameLayout previewRoot = LyricsAppearanceUi.createRoundedPreviewFrame(context, 104, Dim.dp8);
+        FrameLayout previewRoot = LyricsAppearanceUi.createRoundedPreviewFrame(context, 104);
         GradientDrawable cardBg = new GradientDrawable(
                 GradientDrawable.Orientation.TOP_BOTTOM,
                 new int[]{0xFF1A1D24, 0xFF12141A});
@@ -123,13 +123,13 @@ public class LyricsWordHighlightPreference extends Preference {
         LyricsAppearanceUi.addPreviewBorder(previewRoot, fg);
 
         TextView descriptionView = new TextView(context);
-        descriptionView.setTextColor(mutedFg);
+        descriptionView.setTextColor(ThemeUtils.getDialogSecondaryTextColor());
         descriptionView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
         descriptionView.setPadding(Dim.dp(2), 0, Dim.dp(2), Dim.dp8);
         container.addView(descriptionView);
 
-        container.addView(LyricsAppearanceUi.createSectionHeader(
-                context, str("morphe_music_lyrics_word_anim_style_label"), fg));
+        container.addView(CustomDialog.createSectionTitle(
+                context, str("morphe_music_lyrics_word_anim_style_label")));
 
         TextView[] optionChips = new TextView[OPTIONS.length];
         Runnable refreshUi = () -> {
@@ -138,13 +138,13 @@ public class LyricsWordHighlightPreference extends Preference {
             descriptionView.setText(str(selected.descriptionKey()));
             previewView.setHighlightMode(draftMode[0]);
             for (int i = 0; i < OPTIONS.length; i++) {
-                LyricsAppearanceUi.styleModeChip(optionChips[i], OPTIONS[i].mode() == draftMode[0], fg);
+                CustomDialog.setButtonColors(optionChips[i], OPTIONS[i].mode() == draftMode[0]);
             }
         };
 
         for (int i = 0; i < OPTIONS.length; i++) {
             final WordHighlightMode optionMode = OPTIONS[i].mode();
-            TextView chip = LyricsAppearanceUi.createModeChip(context, str(OPTIONS[i].titleKey()));
+            TextView chip = CustomDialog.createButton(context, str(OPTIONS[i].titleKey()), null);
             LinearLayout.LayoutParams chipLp = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
             if (i < OPTIONS.length - 1) {

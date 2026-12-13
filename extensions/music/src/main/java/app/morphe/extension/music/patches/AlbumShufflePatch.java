@@ -9,12 +9,12 @@ package app.morphe.extension.music.patches;
 
 import static app.morphe.extension.music.patches.album.PlayAlbumSongsPatch.YOUTUBE_MUSIC_ALBUM_PREFIX;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -81,12 +81,7 @@ public final class AlbumShufflePatch {
 
     /** Video ID to the playlist ID of its player response. */
     private static final Map<String, String> playlists = Collections.synchronizedMap(
-            new LinkedHashMap<>(PLAYLIST_HISTORY_SIZE, 0.75f, true) {
-                @Override
-                protected boolean removeEldestEntry(Map.Entry<String, String> eldest) {
-                    return size() > PLAYLIST_HISTORY_SIZE;
-                }
-            });
+            Utils.createSizeRestrictedMap(PLAYLIST_HISTORY_SIZE, true));
 
     /** Counts shuffle state changes, so a pending reorder stops when the state changes again. */
     private static final AtomicInteger shuffleChanges = new AtomicInteger();
@@ -117,7 +112,7 @@ public final class AlbumShufflePatch {
     /**
      * Injection point.
      */
-    public static void setQueue(QueueAccess access) {
+    public static void setQueue(@NonNull QueueAccess access) {
         queue = access;
     }
 

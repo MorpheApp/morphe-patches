@@ -48,7 +48,8 @@ final class DiscordAppClient {
         void onReady();
 
         /**
-         * The Discord app refused to show the presence, such as when it is logged out.
+         * The Discord app refused to show the presence, such as when it is logged out,
+         * or it is no longer installed.
          */
         void onRefused();
     }
@@ -93,7 +94,7 @@ final class DiscordAppClient {
 
     /**
      * The RPC service of the Discord app, looked up once since the Discord app
-     * is rarely installed or removed while this app runs.
+     * is rarely installed or removed while this app runs. Looked up again if binding fails.
      *
      * @return The service, or null if the Discord app is not installed or too old.
      */
@@ -134,6 +135,13 @@ final class DiscordAppClient {
     }
 
     /**
+     * @return If connected, connecting or waiting to reconnect.
+     */
+    boolean isConnected() {
+        return binding != null || reconnect != null;
+    }
+
+    /**
      * Connects if not already connected, connecting or waiting to reconnect.
      */
     void connect() {
@@ -144,6 +152,14 @@ final class DiscordAppClient {
         Binding newBinding = new Binding(service.applicationInfo.uid);
         binding = newBinding;
         if (!newBinding.bind(new ComponentName(service.packageName, service.name))) {
+            // The Discord app may have been uninstalled, so it is looked up again.
+            rpcServiceLookedUp = false;
+            if (!isDiscordAppInstalled()) {
+                Logger.printDebug(() -> "Discord app RPC service is gone");
+                unbind();
+                listener.onRefused();
+                return;
+            }
             onConnectionLost(newBinding, "binding failed");
             return;
         }

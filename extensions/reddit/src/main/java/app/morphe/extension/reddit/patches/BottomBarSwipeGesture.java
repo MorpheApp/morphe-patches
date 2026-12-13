@@ -10,14 +10,10 @@ package app.morphe.extension.reddit.patches;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
-import android.content.Context;
-import android.content.ContextWrapper;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowInsets;
-
-import androidx.annotation.Nullable;
 
 import java.lang.ref.WeakReference;
 import java.util.Map;
@@ -68,7 +64,7 @@ final class BottomBarSwipeGesture implements WindowTouchInterceptor.TouchHandler
      * @param view View of the screen with the bottom navigation bar.
      */
     static void onBottomNavAttached(DisableBottomBarAutoHidePatch.BottomNavScreenAccess screen, View view) {
-        Activity activity = findActivity(view.getContext());
+        Activity activity = Utils.findActivity(view.getContext());
         if (activity == null) {
             Logger.printDebug(() -> "No activity for the bottom navigation screen");
             return;
@@ -83,17 +79,6 @@ final class BottomBarSwipeGesture implements WindowTouchInterceptor.TouchHandler
         }
         gesture.screenRef = new WeakReference<>(screen);
         gesture.viewRef = new WeakReference<>(view);
-    }
-
-    @Nullable
-    private static Activity findActivity(Context context) {
-        while (context instanceof ContextWrapper wrapper) {
-            if (wrapper instanceof Activity activity) {
-                return activity;
-            }
-            context = wrapper.getBaseContext();
-        }
-        return null;
     }
 
     @Override

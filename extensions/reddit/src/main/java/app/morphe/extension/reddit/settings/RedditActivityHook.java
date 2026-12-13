@@ -16,7 +16,6 @@ import android.app.Dialog;
 import android.app.DialogFragment;
 import android.app.FragmentManager;
 import android.content.Context;
-import android.content.ContextWrapper;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.graphics.drawable.Drawable;
@@ -321,16 +320,7 @@ public class RedditActivityHook {
      */
     @Nullable
     public static Activity unwrapActivity(@Nullable Object object) {
-        Object context = object;
-        while (context instanceof ContextWrapper) {
-            if (context instanceof Activity) {
-                return (Activity) context;
-            }
-            Context base = ((ContextWrapper) context).getBaseContext();
-            if (base == context) break;
-            context = base;
-        }
-        return null;
+        return object instanceof Context context ? Utils.findActivity(context) : null;
     }
 
     /**
@@ -519,6 +509,7 @@ public class RedditActivityHook {
      * @param composer Compose composer.
      * @param factory  View factory Function1<Context, View>.
      */
+    @SuppressWarnings("SameParameterValue") // The patch passes the parameter to Compose.
     static void drawSearchBar(Object composer, Object factory) {
         // Replaced during patching.
     }
@@ -531,9 +522,12 @@ public class RedditActivityHook {
     static final class SettingsSearchHeaderComposable implements Function2<Object, Object, Object> {
         static final SettingsSearchHeaderComposable EMPTY = new SettingsSearchHeaderComposable(null);
 
-        // Must use anonymous declaration so the extension shrinker keeps invoke().
-        // noinspection Convert2Lambda
-        private static final Function1<Object, Object> SEARCH_BAR_FACTORY = new Function1<>() {
+        private static final Function1<Object, Object> SEARCH_BAR_FACTORY = new SearchBarFactory();
+
+        /**
+         * Not a lambda, so the extension shrinker keeps invoke().
+         */
+        private static final class SearchBarFactory implements Function1<Object, Object> {
             @Override
             public Object invoke(Object context) {
                 try {
@@ -543,7 +537,7 @@ public class RedditActivityHook {
                     return new View((Context) context);
                 }
             }
-        };
+        }
 
         @Nullable
         private final Function2<Object, Object, Object> original;
@@ -625,7 +619,7 @@ public class RedditActivityHook {
             private boolean spun;
 
             @Override
-            public void onViewAttachedToWindow(View view) {
+            public void onViewAttachedToWindow(@NonNull View view) {
                 settingsSearchBarsShown++;
                 // Spin once per search bar, like the search bar of the Morphe settings.
                 if (border != null && !spun && !RedditSettingsAssistantHost.isGuideDismissed()) {
@@ -635,7 +629,7 @@ public class RedditActivityHook {
             }
 
             @Override
-            public void onViewDetachedFromWindow(View view) {
+            public void onViewDetachedFromWindow(@NonNull View view) {
                 settingsSearchBarsShown--;
                 if (border != null) {
                     border.cancelAnimation();

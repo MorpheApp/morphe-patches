@@ -60,6 +60,7 @@ import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.misc.MediaTime;
 import app.morphe.extension.shared.ui.ChoiceGroup;
+import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.youtube.patches.utils.ThumbnailLoader;
 
 /** Activity-scoped native UI. Catalog pages contain at most 100 views. */
@@ -236,9 +237,9 @@ final class LibraryDialog {
         heading.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         toolbar.addView(heading, new LinearLayout.LayoutParams(0, HistoryUi.dp(48), 1));
         heading.setGravity(Gravity.CENTER_VERTICAL);
-        addAction = action("morphe_series_tracker_follow", this::follow);
+        addAction = iconAction(UiIcon.ADD, str("morphe_series_tracker_follow"), this::follow);
         toolbar.addView(addAction);
-        moreAction = action("morphe_series_tracker_ui_more_options", this::menu);
+        moreAction = iconAction(UiIcon.MORE, str("morphe_series_tracker_ui_more_options"), this::menu);
         toolbar.addView(moreAction);
         root.addView(toolbar);
         // Match native History's full-width, 48dp search surface and leading icon.
@@ -261,8 +262,8 @@ final class LibraryDialog {
         search.setTextSize(16);
         search.setTextColor(HistoryUi.foreground());
         search.setHintTextColor(HistoryUi.secondary());
-        search.setHint(UiText.get("morphe_series_tracker_search_series"));
-        search.setContentDescription(UiText.get("morphe_series_tracker_search_series"));
+        search.setHint(str("morphe_series_tracker_search_series"));
+        search.setContentDescription(str("morphe_series_tracker_search_series"));
         search.setBackground(null);
         search.setPadding(HistoryUi.dp(4), 0, 0, 0);
         search.setInputType(InputType.TYPE_CLASS_TEXT);
@@ -273,7 +274,7 @@ final class LibraryDialog {
         ImageButton clear = new ImageButton(activity);
         clear.setImageDrawable(new UiIcon(UiIcon.CLOSE, HistoryUi.foreground(), HistoryUi.dp(24)));
         clear.setBackground(HistoryUi.ripple(false));
-        clear.setContentDescription(UiText.get("morphe_series_tracker_clear_search"));
+        clear.setContentDescription(str("morphe_series_tracker_clear_search"));
         clear.setVisibility(View.GONE);
         clear.setOnClickListener(v -> search.setText(""));
         searchBar.addView(
@@ -351,7 +352,7 @@ final class LibraryDialog {
                 ThumbnailLoader.evictAll();
             }
         });
-        label(content, UiText.get("morphe_series_tracker_ui_loading_saved_series"), 16);
+        label(content, str("morphe_series_tracker_ui_loading_saved_series"), 16);
     }
 
     private void close() {
@@ -411,10 +412,10 @@ final class LibraryDialog {
         moreAction.setVisibility(selected.isEmpty() ? View.VISIBLE : View.GONE);
         episodeReveal.restoreAfterLayout(scroll, y, renderGeneration);
         if (!service.storageError().isEmpty()) {
-            label(content, service.storageError(), 14);
+            label(content, str(service.storageError()), 14);
             button(
                     content,
-                    "morphe_series_tracker_ui_retry_saving",
+                    str("morphe_series_tracker_ui_retry_saving"),
                     () -> service.retryStorage(this::error));
         }
         long currentUndo = service.canUndo() ? service.undoSerial() : -1;
@@ -423,10 +424,10 @@ final class LibraryDialog {
             undoBar.removeAllViews();
             undoBar.setVisibility(currentUndo >= 0 ? View.VISIBLE : View.GONE);
             if (currentUndo >= 0) {
-                undoBar.addView(label(null, service.undoMessage(), 14),
+                undoBar.addView(label(null, str(service.undoMessage()), 14),
                         new LinearLayout.LayoutParams(0, -2, 1));
                 undoBar.addView(action(
-                        "morphe_series_tracker_undo",
+                        str("morphe_series_tracker_undo"),
                         () -> service.undo(this::reload, this::error)));
             }
         }
@@ -434,34 +435,34 @@ final class LibraryDialog {
 
     private void pausedNotice() {
         String status = service.syncStatus();
-        if (!status.isEmpty()) label(content, status, 14);
+        if (!status.isEmpty()) label(content, str(status), 14);
         if (RecordingPrivacy.allowsRecording()) return;
         LinearLayout notice = new LinearLayout(activity);
         notice.setGravity(Gravity.CENTER_VERTICAL);
         notice.addView(
-                label(null, "morphe_series_tracker_tracking_paused", 14),
+                label(null, str("morphe_series_tracker_tracking_paused"), 14),
                 new LinearLayout.LayoutParams(0, -2, 1));
         notice.addView(action(
-                "morphe_series_tracker_enable_short",
+                str("morphe_series_tracker_enable_short"),
                 () -> RecordingPreference.requestEnable(activity, this::reload)));
         content.addView(notice);
     }
 
     private void renderLibrary(List<Series> rows) {
         libraryRows = rows;
-        startRender(UiText.get("morphe_series_tracker_ui_series"));
+        startRender(str("morphe_series_tracker_ui_series"));
         if (rows.isEmpty()) {
             addAction.setVisibility(View.GONE);
             moreAction.setVisibility(View.GONE);
-            label(content, "morphe_series_tracker_empty_library", 14);
-            button(content, "morphe_series_tracker_follow", this::follow);
+            label(content, str("morphe_series_tracker_empty_library"), 14);
+            button(content, str("morphe_series_tracker_follow"), this::follow);
             return;
         }
         pausedNotice();
         List<Series> ordered = new ArrayList<>();
         String query = searchKey(query());
         for (Series row : rows) if (searchKey(row.name()).contains(query)) ordered.add(row);
-        if (ordered.isEmpty()) label(content, "morphe_series_tracker_no_search_results", 14);
+        if (ordered.isEmpty()) label(content, str("morphe_series_tracker_no_search_results"), 14);
         ordered.sort(Comparator.comparingInt(
                 s -> ResumePlanner.plan(s).kind() == ResumePlanner.Kind.CAUGHT_UP ? 1 : 0));
         for (Series s : ordered) {
@@ -475,16 +476,16 @@ final class LibraryDialog {
             if (cover == null && !s.episodes().isEmpty()) cover = s.episodes().get(0);
             String subtitle = plan.playable()
                     ? (plan.ordinal() > 0
-                       ? UiText.format("morphe_series_tracker_episode_position",
+                       ? str("morphe_series_tracker_episode_position",
                     s.episodeNumber(plan.ordinal()),
                     MediaTime.format(plan.positionMs()))
-                       : UiText.format("morphe_series_tracker_saved_position",
+                       : str("morphe_series_tracker_saved_position",
                     MediaTime.format(plan.positionMs())))
-                    : UiText.get(plan.messageKey());
+                    : str(plan.messageKey());
             if (s.newEpisodeCount() > 0 && plan.playable() && plan.positionMs() == 0)
                 subtitle = s.newEpisodeCount() == 1
-                        ? UiText.get("morphe_series_tracker_new_episode")
-                        : UiText.format("morphe_series_tracker_new_episodes", s.newEpisodeCount());
+                        ? str("morphe_series_tracker_new_episode")
+                        : str("morphe_series_tracker_new_episodes", s.newEpisodeCount());
             if (cover != null && cover.available) {
                 String releaseAge = EpisodeInfo.releaseAge(activity, cover.videoInfo, s.fetchedAt());
                 if (!releaseAge.isEmpty()) subtitle += " · " + releaseAge;
@@ -504,7 +505,7 @@ final class LibraryDialog {
                 FrameLayout thumbnail = (FrameLayout) row.getChildAt(0);
                 thumbnailBadge(thumbnail, UiIcon.CHECK);
                 thumbnail.setContentDescription(
-                        s.name() + ", " + UiText.get(plan.messageKey()));
+                        s.name() + ", " + str(plan.messageKey()));
             }
             content.addView(row);
         }
@@ -539,7 +540,7 @@ final class LibraryDialog {
         thumbnailBadge(thumbnail, UiIcon.PLAY);
         thumbnail.setForeground(HistoryUi.ripple(false));
         thumbnail.setFocusable(true);
-        thumbnail.setContentDescription(UiText.format(
+        thumbnail.setContentDescription(str(
                 "morphe_series_tracker_continue_series", series.name()));
         thumbnail.setAccessibilityDelegate(
                 new View.AccessibilityDelegate() {
@@ -554,14 +555,14 @@ final class LibraryDialog {
     }
 
     private void renderSeries(Series s) {
-        startRender(UiText.get("morphe_series_tracker_ui_all_series"));
+        startRender(str("morphe_series_tracker_ui_all_series"));
         LinearLayout header = new LinearLayout(activity);
         header.setGravity(Gravity.TOP);
         TextView title = label(null, s.name(), 20);
         title.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         header.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
         header.addView(
-                action("morphe_series_tracker_ui_more_options", () -> seriesMenu(s)),
+                iconAction(UiIcon.MORE, str("morphe_series_tracker_ui_more_options"), () -> seriesMenu(s)),
                 new LinearLayout.LayoutParams(
                         HistoryUi.dp(48), HistoryUi.dp(48)));
         content.addView(header);
@@ -569,12 +570,12 @@ final class LibraryDialog {
         label(
                 content,
                 plan.kind() == ResumePlanner.Kind.CAUGHT_UP
-                        ? UiText.get(plan.messageKey())
+                        ? str(plan.messageKey())
                         : s.complete()
-                                ? UiText.format("morphe_series_tracker_watched_count",
+                                ? str("morphe_series_tracker_watched_count",
                                         s.watchedCount(),
                                         s.playableCount())
-                                : UiText.get("morphe_series_tracker_ui_playlist_bookmark"),
+                                : str("morphe_series_tracker_ui_playlist_bookmark"),
                 14);
         if (plan.playable()) {
             content.addView(
@@ -582,22 +583,23 @@ final class LibraryDialog {
                     new LinearLayout.LayoutParams(-2, -2));
         } else if (plan.kind() == ResumePlanner.Kind.CHOOSE) {
             recovery(s);
-        } else if (plan.kind() != ResumePlanner.Kind.CAUGHT_UP) label(content, plan.messageKey(), 14);
+        } else if (plan.kind() != ResumePlanner.Kind.CAUGHT_UP) label(content, str(plan.messageKey()), 14);
         pausedNotice();
         if (!s.bookmarkId().isEmpty() && (!s.complete() || plan.kind() == ResumePlanner.Kind.CHOOSE))
             button(
                     content,
-                    "morphe_series_tracker_ui_open_saved_video",
+                    str("morphe_series_tracker_ui_open_saved_video"),
                     () -> play(s, s.bookmarkId(), -1, s.progress(s.bookmarkId()).positionMs(), false));
         if (s.status().equals("loading"))
-            label(content, UiText.get("morphe_series_tracker_ui_refreshing_episodes"), 12);
-        if (!s.error().isEmpty()) label(content, s.error(), 12);
+            label(content, str("morphe_series_tracker_ui_refreshing_episodes"), 12);
+        if (!s.error().isEmpty()) label(content, str(s.error()), 12);
         if (!s.complete()) {
-            label(content, "morphe_series_tracker_catalog_unavailable", 14);
+            label(content, str("morphe_series_tracker_catalog_unavailable"), 14);
             return;
         }
-        Switch hide = optionSwitch("morphe_series_tracker_hide_watched", s.hideWatched());
-        Switch advance = optionSwitch("morphe_series_tracker_watched_on_advance", s.watchedOnAdvance());
+        Switch hide = CustomDialog.createSwitch(activity, str("morphe_series_tracker_hide_watched"), s.hideWatched());
+        Switch advance = CustomDialog.createSwitch(
+                activity, str("morphe_series_tracker_watched_on_advance"), s.watchedOnAdvance());
         hide.setOnCheckedChangeListener(
                 (button, checked) -> {
                     episodeReveal.cancel();
@@ -632,7 +634,7 @@ final class LibraryDialog {
         List<Episode> available = s.visibleEpisodes();
         int currentIndex = episodeReveal.targetIndex(plan, available);
         if (available.isEmpty()) {
-            if (s.playableCount() == 0) label(content, "morphe_series_tracker_no_available_episodes", 14);
+            if (s.playableCount() == 0) label(content, str("morphe_series_tracker_no_available_episodes"), 14);
             return;
         }
         if (currentIndex >= 0) page = currentIndex / 100;
@@ -641,7 +643,7 @@ final class LibraryDialog {
         if (available.size() > 100)
             label(
                     content,
-                    UiText.format("morphe_series_tracker_episode_range",
+                    str("morphe_series_tracker_episode_range",
                             from + 1,
                             to,
                             available.size()),
@@ -649,7 +651,7 @@ final class LibraryDialog {
         if (page > 0)
             button(
                     content,
-                    "morphe_series_tracker_ui_previous_100",
+                    str("morphe_series_tracker_ui_previous_100"),
                     () -> {
                         episodeReveal.cancel();
                         page--;
@@ -662,7 +664,7 @@ final class LibraryDialog {
             LinearLayout row =
                     mediaRow(
                             e.videoId,
-                            UiText.episodeTitle(e),
+                            EpisodeInfo.title(e),
                             EpisodeInfo.format(activity, e.videoInfo, s.fetchedAt()),
                             "",
                             () ->
@@ -680,9 +682,9 @@ final class LibraryDialog {
                 FrameLayout thumbnail = (FrameLayout) row.getChildAt(0);
                 thumbnailBadge(thumbnail, UiIcon.CHECK);
                 thumbnail.setContentDescription(
-                        UiText.episodeTitle(e)
+                        EpisodeInfo.title(e)
                                 + ", "
-                                + UiText.get("morphe_series_tracker_watched"));
+                                + str("morphe_series_tracker_watched"));
             }
             content.addView(row);
             if (i == currentIndex) episodeReveal.revealAfterLayout(scroll, row, renderGeneration);
@@ -690,7 +692,7 @@ final class LibraryDialog {
         if (to < available.size())
             button(
                     content,
-                    "morphe_series_tracker_ui_next_100",
+                    str("morphe_series_tracker_ui_next_100"),
                     () -> {
                         episodeReveal.cancel();
                         page++;
@@ -699,30 +701,19 @@ final class LibraryDialog {
                     });
     }
 
-    private Switch optionSwitch(String key, boolean checked) {
-        Switch option = new Switch(activity);
-        option.setText(UiText.get(key));
-        option.setTextSize(14);
-        option.setTextColor(HistoryUi.foreground());
-        option.setMinHeight(HistoryUi.dp(48));
-        option.setSwitchPadding(HistoryUi.dp(16));
-        option.setChecked(checked);
-        return option;
-    }
-
     /** Shows the saved options again, as the failed switch was already toggled. */
-    private void optionFailed(String message) {
+    private void optionFailed(String key) {
         reload();
-        error(message);
+        error(key);
     }
 
     private void recovery(Series series) {
         List<Episode> matches = new ArrayList<>();
         for (Episode e : series.episodes())
             if (e.available && e.videoId.equals(series.cursorId())) matches.add(e);
-        label(content, matches.size() > 1
+        label(content, str(matches.size() > 1
                 ? "morphe_series_tracker_recovery_duplicate"
-                : "morphe_series_tracker_recovery_missing", 14);
+                : "morphe_series_tracker_recovery_missing"), 14);
         List<Episode> candidates = new ArrayList<>(matches);
         if (candidates.isEmpty() && !series.recoveryId().isEmpty()) {
             for (Episode e : series.episodes()) {
@@ -730,15 +721,15 @@ final class LibraryDialog {
             }
         }
         for (Episode e : candidates) {
-            String caption = UiText.format("morphe_series_tracker_recovery_continue",
-                    series.episodeNumber(e.ordinal), UiText.episodeTitle(e));
+            String caption = str("morphe_series_tracker_recovery_continue",
+                    series.episodeNumber(e.ordinal), EpisodeInfo.title(e));
             Progress progress = series.progress(e.videoId);
             boolean watched = progress.watched();
             button(content, caption, () -> play(series, e.videoId, e.ordinal, watched
                     ? 0
                     : progress.positionMs(), watched));
         }
-        label(content, "morphe_series_tracker_recovery_choose", 14);
+        label(content, str("morphe_series_tracker_recovery_choose"), 14);
     }
 
     private void episodeMenu(Series s, Episode e) {
@@ -747,8 +738,8 @@ final class LibraryDialog {
         Progress p = s.progress(e.videoId);
         if (e.available) {
             labels.add(p.watched()
-                    ? "morphe_series_tracker_ui_play_again_from_0_00"
-                    : UiText.format("morphe_series_tracker_resume_at",
+                    ? str("morphe_series_tracker_ui_play_again_from_0_00")
+                    : str("morphe_series_tracker_resume_at",
                     MediaTime.format(p.positionMs())));
             actions.add(() -> play(
                     s,
@@ -757,33 +748,33 @@ final class LibraryDialog {
                     p.watched() ? 0 : p.positionMs(),
                     p.watched()));
             if (!p.watched() && p.positionMs() > 0) {
-                labels.add("morphe_series_tracker_ui_restart_from_0_00");
+                labels.add(str("morphe_series_tracker_ui_restart_from_0_00"));
                 actions.add(() -> play(s, e.videoId, e.ordinal, 0, true));
             }
         }
         if (e.available) {
-            labels.add("morphe_series_tracker_start_here");
+            labels.add(str("morphe_series_tracker_start_here"));
             actions.add(() -> {
                 TrackerRuntime.flush();
                 service.startHere(s, e, this::reload, this::error);
             });
         }
-        labels.add(p.watched()
+        labels.add(str(p.watched()
                 ? "morphe_series_tracker_ui_mark_unwatched"
-                : "morphe_series_tracker_ui_mark_watched");
+                : "morphe_series_tracker_ui_mark_watched"));
         actions.add(() -> mark(e, p.watched()
                 ? TrackerModels.Override.UNWATCHED
                 : TrackerModels.Override.WATCHED));
         if (p.override() != TrackerModels.Override.AUTO) {
-            labels.add("morphe_series_tracker_ui_use_automatic_status");
+            labels.add(str("morphe_series_tracker_ui_use_automatic_status"));
             actions.add(() -> mark(e, TrackerModels.Override.AUTO));
         }
-        labels.add("morphe_series_tracker_watched_to_here");
+        labels.add(str("morphe_series_tracker_watched_to_here"));
         actions.add(() -> {
             TrackerRuntime.flush();
             service.through(s, e.ordinal, this::reload, this::error);
         });
-        choice(s.episodeNumber(e.ordinal) + ". " + UiText.episodeTitle(e), labels, actions);
+        choice(s.episodeNumber(e.ordinal) + ". " + EpisodeInfo.title(e), labels, actions);
     }
 
     private void mark(Episode e, TrackerModels.Override value) {
@@ -880,13 +871,13 @@ final class LibraryDialog {
 
     private void seriesMenu(Series s) {
         choice(
-                "morphe_series_tracker_ui_series_options",
+                str("morphe_series_tracker_ui_series_options"),
                 Arrays.asList(
-                        "morphe_series_tracker_episode_order",
-                        "morphe_series_tracker_ui_refresh_episodes",
-                        "morphe_rename",
-                        "morphe_series_tracker_ui_open_playlist_in_youtube",
-                        "morphe_series_tracker_ui_remove_from_library"),
+                        str("morphe_series_tracker_episode_order"),
+                        str("morphe_series_tracker_ui_refresh_episodes"),
+                        str("morphe_rename"),
+                        str("morphe_series_tracker_ui_open_playlist_in_youtube"),
+                        str("morphe_series_tracker_ui_remove_from_library")),
                 Arrays.asList(
                         () -> orderMenu(s),
                         () -> service.refresh(s.id(), this::error),
@@ -904,7 +895,7 @@ final class LibraryDialog {
     }
 
     private void orderMenu(Series s) {
-        NativeSheet sheet = new NativeSheet(activity, "morphe_series_tracker_episode_order");
+        NativeSheet sheet = new NativeSheet(activity, str("morphe_series_tracker_episode_order"));
         ChoiceGroup<Boolean> options = ChoiceGroup.list(activity, reverse -> service.seriesOptions(
                 s,
                 reverse,
@@ -918,22 +909,22 @@ final class LibraryDialog {
                     reload();
                 },
                 this::error));
-        options.setOptions(List.of(false, true), reverse -> UiText.get(reverse
+        options.setOptions(List.of(false, true), reverse -> str(reverse
                 ? "morphe_series_tracker_reverse_order"
                 : "morphe_series_tracker_playlist_order"));
         options.setChecked(s.reverseOrder());
         sheet.body.addView(options.getView());
-        sheet.action("morphe_cancel", sheet.dialog::dismiss, false);
+        sheet.action(str("morphe_cancel"), sheet.dialog::dismiss, false);
         children.add(sheet.dialog);
         sheet.onDismiss(() -> children.remove(sheet.dialog));
         sheet.show();
     }
 
     private void rename(Series s) {
-        NativeSheet sheet = new NativeSheet(activity, "morphe_series_tracker_ui_series_name");
+        NativeSheet sheet = new NativeSheet(activity, str("morphe_series_tracker_ui_series_name"));
         EditText name = nameField(sheet.body, s.name());
-        sheet.action("morphe_cancel", sheet.dialog::dismiss, false);
-        sheet.action("morphe_settings_save",
+        sheet.action(str("morphe_cancel"), sheet.dialog::dismiss, false);
+        sheet.action(str("morphe_settings_save"),
                 () -> service.rename(
                         s.id(),
                         name.getText().toString(),
@@ -946,8 +937,8 @@ final class LibraryDialog {
     }
 
     private void menu() {
-        choice("morphe_series_tracker_ui_library_options",
-                List.of("morphe_series_tracker_ui_clear_all_local_progress"),
+        choice(str("morphe_series_tracker_ui_library_options"),
+                List.of(str("morphe_series_tracker_ui_clear_all_local_progress")),
                 List.of(() -> confirmClearProgress(
                         () -> service.clearHistory(
                                 () -> toast("morphe_series_tracker_ui_local_progress_cleared"),
@@ -975,10 +966,10 @@ final class LibraryDialog {
 
     private void confirmClearProgress(Runnable work) {
         if (!alive()) return;
-        NativeSheet sheet = new NativeSheet(activity, "morphe_series_tracker_clear_progress_title");
-        sheet.message("morphe_series_tracker_clear_progress_message");
-        sheet.action("morphe_cancel", sheet.dialog::dismiss, false);
-        sheet.action("morphe_series_tracker_ui_clear_history",
+        NativeSheet sheet = new NativeSheet(activity, str("morphe_series_tracker_clear_progress_title"));
+        sheet.message(str("morphe_series_tracker_clear_progress_message"));
+        sheet.action(str("morphe_cancel"), sheet.dialog::dismiss, false);
+        sheet.action(str("morphe_series_tracker_ui_clear_history"),
                 () -> {
                     sheet.dialog.dismiss();
                     work.run();
@@ -989,22 +980,22 @@ final class LibraryDialog {
         sheet.show();
     }
 
-    private void readError(String message) {
+    private void readError(String key) {
         if (!alive()) return;
         content.removeAllViews();
-        label(content, message, 16);
-        button(content, "morphe_series_tracker_ui_retry_saving", () -> {
+        label(content, str(key), 16);
+        button(content, str("morphe_series_tracker_ui_retry_saving"), () -> {
             service.retryStorage(this::error);
             reload();
         });
     }
 
-    private void error(String message) {
-        if (alive()) toast(message);
+    private void error(String key) {
+        if (alive()) toast(key);
     }
 
-    private void toast(String message) {
-        Utils.showSnackbarLong(UiText.get(message));
+    private void toast(String key) {
+        Utils.showSnackbarLong(str(key));
     }
 
     private LinearLayout column() {
@@ -1017,7 +1008,7 @@ final class LibraryDialog {
 
     private TextView label(LinearLayout parent, String text, int size) {
         TextView v = new TextView(activity);
-        v.setText(UiText.get(text));
+        v.setText(text);
         v.setTextSize(size);
         v.setTextColor(size <= 14 ? HistoryUi.secondary() : HistoryUi.foreground());
         v.setPadding(0, HistoryUi.dp(4), 0, HistoryUi.dp(4));
@@ -1027,7 +1018,7 @@ final class LibraryDialog {
 
     private void button(LinearLayout parent, String text, Runnable action) {
         Button b = new Button(activity);
-        b.setText(UiText.get(text));
+        b.setText(text);
         b.setTextSize(14);
         b.setTextColor(HistoryUi.foreground());
         b.setAllCaps(false);
@@ -1043,7 +1034,7 @@ final class LibraryDialog {
     private Button continueButton(Runnable work) {
         Button button = new Button(activity);
         int ink = HistoryUi.surface();
-        button.setText(UiText.get("morphe_settings_continue"));
+        button.setText(str("morphe_settings_continue"));
         button.setTextSize(14);
         button.setTextColor(ink);
         button.setAllCaps(false);
@@ -1076,21 +1067,17 @@ final class LibraryDialog {
     }
 
     private TextView action(String title, Runnable work) {
-        TextView v = NativeSheet.button(activity, title, work, false);
+        TextView v = NativeSheet.button(activity, title, work);
         v.setMinWidth(HistoryUi.dp(48));
-        if (title.equals("morphe_series_tracker_ui_more_options")
-                || title.equals("morphe_series_tracker_follow")) {
-            v.setText("");
-            v.setPadding(HistoryUi.dp(12), 0, HistoryUi.dp(12), 0);
-            v.setCompoundDrawables(new UiIcon(
-                            title.equals("morphe_series_tracker_follow") ? UiIcon.ADD : UiIcon.MORE,
-                            HistoryUi.foreground(),
-                            HistoryUi.dp(24)),
-                    null,
-                    null,
-                    null);
-            v.setContentDescription(UiText.get(title));
-        }
+        return v;
+    }
+
+    private TextView iconAction(int icon, String description, Runnable work) {
+        TextView v = action("", work);
+        v.setPadding(HistoryUi.dp(12), 0, HistoryUi.dp(12), 0);
+        v.setCompoundDrawables(
+                new UiIcon(icon, HistoryUi.foreground(), HistoryUi.dp(24)), null, null, null);
+        v.setContentDescription(description);
         return v;
     }
 
@@ -1148,7 +1135,7 @@ final class LibraryDialog {
             stats.setEllipsize(TextUtils.TruncateAt.END);
         }
         if (!subtitle.isEmpty()) label(info, subtitle, 12);
-        TextView menu = action("morphe_series_tracker_ui_more_options", more);
+        TextView menu = iconAction(UiIcon.MORE, str("morphe_series_tracker_ui_more_options"), more);
         LinearLayout.LayoutParams mp =
                 new LinearLayout.LayoutParams(
                         HistoryUi.dp(48), HistoryUi.dp(48));
@@ -1164,12 +1151,12 @@ final class LibraryDialog {
     }
 
     private EditText nameField(LinearLayout parent, String value) {
-        String title = "morphe_series_tracker_ui_series_name";
+        String title = str("morphe_series_tracker_ui_series_name");
         label(parent, title, 14);
         EditText edit = new EditText(activity);
         edit.setSingleLine();
         edit.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        edit.setContentDescription(UiText.get(title));
+        edit.setContentDescription(title);
         edit.setText(value);
         parent.addView(edit);
         return edit;

@@ -186,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\"Android VR\" では別途ログインが必要です。こちらをタップして続行してください</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">現在 \"Android VR\" にログインしています</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">この機能を使用するには、\"デフォルトのクライアント\" を \"Android VR\" に変更してください</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">この機能を使用するには、「デフォルトのクライアント」を「Android VR」に変更してください</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"MicroG-RE によって制御されています
+
+レガシーなサインインフローを使用するには、「Google アプリへのサインイン」を無効にしてください"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">\"Android VR\" にログイン</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"\"Android VR\" にログインすると、動画の再生が止まる問題が一部のユーザーで解決する場合があります。
 
@@ -532,6 +536,8 @@ YouTube Premium を利用している場合、この設定は必要ない可能�
   <string name="morphe_navigation_bar_glass_size_height">高さ</string>
   <string name="morphe_navigation_bar_glass_size_width">最大幅</string>
   <string name="morphe_navigation_bar_glass_title">ガラス風ナビゲーション バーを有効にする</string>
+  <string name="morphe_navigation_buttons_order_title">ナビゲーション ボタンの順序</string>
+  <string name="morphe_navigation_buttons_order_summary">ボタンをドラッグして、ナビゲーション バーでの順序を変更します</string>
   <string name="morphe_positive_number_invalid">値は正の数である必要があります</string>
   <string name="morphe_private_user_id_invalid">非公開ユーザー ID は最低 30 文字必要です</string>
   <string name="morphe_private_user_id_title">非公開ユーザー ID</string>

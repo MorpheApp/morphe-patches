@@ -11,11 +11,9 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
 import android.content.Context;
-import android.graphics.Typeface;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.SeekBar;
 import android.widget.Switch;
 import android.widget.TextView;
@@ -36,7 +34,6 @@ import app.morphe.extension.shared.innertube.Menu.MenuItem;
 import app.morphe.extension.shared.innertube.Menu.MenuNavigationItemRenderer;
 import app.morphe.extension.shared.innertube.Menu.MenuText;
 import app.morphe.extension.shared.innertube.Menu.MenuTextRun;
-import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.ChoiceGroup;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
@@ -141,14 +138,9 @@ public final class SmartLoudnessMenuPatch {
             addGainViews(activity, content);
             addSongBoostViews(activity, content);
 
-            ScrollView scroll = new ScrollView(activity);
-            scroll.addView(content);
-            LinearLayout.LayoutParams scrollParams = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f);
-
             new CustomDialog.Builder(activity)
                     .setTitle(str("morphe_music_smart_loudness_title"))
-                    .addContent(scroll, scrollParams)
+                    .addScrollableContent(content)
                     .setOkButton(str("morphe_settings_close"))
                     .show();
         } catch (Exception ex) {
@@ -158,10 +150,11 @@ public final class SmartLoudnessMenuPatch {
 
     private static void addTargetViews(Context context, LinearLayout content) {
         LinearLayout targetRow = new LinearLayout(context);
-        TextView targetLabel = label(context, str("morphe_music_smart_loudness_target_title"), TEXT_SIZE_TITLE);
-        targetLabel.setTypeface(Typeface.DEFAULT_BOLD);
+        TextView targetLabel = CustomDialog.createBoldText(context,
+                str("morphe_music_smart_loudness_target_title"), TEXT_SIZE_TITLE);
         targetRow.addView(targetLabel, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-        TextView targetValue = label(context, targetText(SmartLoudnessPatch.target()), TEXT_SIZE_TITLE);
+        TextView targetValue = CustomDialog.createText(context,
+                targetText(SmartLoudnessPatch.target()), TEXT_SIZE_TITLE);
         targetRow.addView(targetValue);
         content.addView(targetRow);
 
@@ -189,21 +182,22 @@ public final class SmartLoudnessMenuPatch {
         content.addView(slider);
 
         LinearLayout limits = new LinearLayout(context);
-        limits.addView(label(context, targetText(SmartLoudnessPatch.MIN_TARGET), TEXT_SIZE_CAPTION),
+        limits.addView(CustomDialog.createText(context, targetText(SmartLoudnessPatch.MIN_TARGET), TEXT_SIZE_CAPTION),
                 new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-        TextView maxLabel = label(context, targetText(SmartLoudnessPatch.MAX_TARGET), TEXT_SIZE_CAPTION);
+        TextView maxLabel = CustomDialog.createText(context,
+                targetText(SmartLoudnessPatch.MAX_TARGET), TEXT_SIZE_CAPTION);
         maxLabel.setGravity(Gravity.END);
         limits.addView(maxLabel);
         content.addView(limits);
     }
 
     private static void addGainViews(Activity activity, LinearLayout content) {
-        TextView gainLabel = label(activity, str("morphe_music_smart_loudness_max_gain"), TEXT_SIZE_TITLE);
-        gainLabel.setTypeface(Typeface.DEFAULT_BOLD);
+        TextView gainLabel = CustomDialog.createBoldText(activity,
+                str("morphe_music_smart_loudness_max_gain"), TEXT_SIZE_TITLE);
         gainLabel.setPadding(0, Dim.dp16, 0, 0);
         content.addView(gainLabel);
 
-        TextView warning = label(activity, "", TEXT_SIZE_BODY);
+        TextView warning = CustomDialog.createText(activity, "", TEXT_SIZE_BODY);
         warning.setPadding(0, 0, 0, Dim.dp8);
         warning.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
 
@@ -236,12 +230,8 @@ public final class SmartLoudnessMenuPatch {
         content.addView(warning);
         updateGainWarning(warning);
 
-        Switch autoLimit = new Switch(activity);
-        autoLimit.setText(str("morphe_music_smart_loudness_auto_limit"));
-        autoLimit.setTextColor(ThemeUtils.getDialogTextColor());
-        autoLimit.setMinHeight(Dim.dp48);
-        autoLimit.setSwitchPadding(Dim.dp8);
-        autoLimit.setChecked(Settings.SMART_LOUDNESS_AUTO_LIMIT.get());
+        Switch autoLimit = CustomDialog.createSwitch(activity,
+                str("morphe_music_smart_loudness_auto_limit"), Settings.SMART_LOUDNESS_AUTO_LIMIT.get());
         autoLimit.setOnClickListener(view -> {
             final boolean checked = autoLimit.isChecked();
             Runnable apply = () -> {
@@ -259,16 +249,18 @@ public final class SmartLoudnessMenuPatch {
             }
         });
         content.addView(autoLimit);
-        content.addView(label(activity, str("morphe_music_smart_loudness_auto_limit_summary"), TEXT_SIZE_BODY));
+        content.addView(CustomDialog.createText(activity,
+                str("morphe_music_smart_loudness_auto_limit_summary"), TEXT_SIZE_BODY));
     }
 
     private static void addSongBoostViews(Context context, LinearLayout content) {
         LinearLayout boostRow = new LinearLayout(context);
         boostRow.setPadding(0, Dim.dp16, 0, 0);
-        TextView boostLabel = label(context, str("morphe_music_smart_loudness_song_boost"), TEXT_SIZE_TITLE);
-        boostLabel.setTypeface(Typeface.DEFAULT_BOLD);
+        TextView boostLabel = CustomDialog.createBoldText(context,
+                str("morphe_music_smart_loudness_song_boost"), TEXT_SIZE_TITLE);
         boostRow.addView(boostLabel, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1));
-        TextView boostValue = label(context, songBoostText(SmartLoudnessPatch.songBoostPercent()), TEXT_SIZE_TITLE);
+        TextView boostValue = CustomDialog.createText(context,
+                songBoostText(SmartLoudnessPatch.songBoostPercent()), TEXT_SIZE_TITLE);
         boostRow.addView(boostValue);
         content.addView(boostRow);
 
@@ -298,7 +290,8 @@ public final class SmartLoudnessMenuPatch {
             }
         });
         content.addView(slider);
-        content.addView(label(context, str("morphe_music_smart_loudness_song_boost_summary"), TEXT_SIZE_BODY));
+        content.addView(CustomDialog.createText(context,
+                str("morphe_music_smart_loudness_song_boost_summary"), TEXT_SIZE_BODY));
     }
 
     private static void saveSongBoost(SeekBar slider) {
@@ -345,14 +338,6 @@ public final class SmartLoudnessMenuPatch {
 
     private static String targetText(int target) {
         return str("morphe_music_smart_loudness_target_value", target);
-    }
-
-    private static TextView label(Context context, String text, int textSizeSp) {
-        TextView view = new TextView(context);
-        view.setText(text);
-        view.setTextSize(textSizeSp);
-        view.setTextColor(ThemeUtils.getDialogTextColor());
-        return view;
     }
 
     private static void updateGainWarning(TextView warning) {

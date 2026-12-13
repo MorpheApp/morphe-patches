@@ -103,6 +103,9 @@ Second \"item\" text"</string>
   <!-- layout.bottombar.highContrastNavigationButtonsPatch -->
   <string name="morphe_high_contrast_navigation_buttons_title">Tlačidlá s vysokým kontrastom</string>
   <string name="morphe_high_contrast_navigation_buttons_summary">Zobrazuje nevybrané tlačidlá navigačnej lišty a horné karty v čiernej farbe vo svetlom režime a v bielej farbe v tmavom režime namiesto sivej</string>
+  <!-- layout.bottombar.navigationLabelSizePatch -->
+  <string name="morphe_navigation_label_size_title">Veľkosť popisov</string>
+  <string name="morphe_navigation_label_size_summary">Veľkosť textu názvov tlačidiel v navigačnej lište. Názvy, ktoré sa nezmestia, končia znakmi \"…\"</string>
   <!-- layout.collapseall.collapseAllCommentsPatch -->
   <string name="morphe_collapse_all_comments_title">Tlačidlo na z collapse-ovanie všetkých komentárov</string>
   <string name="morphe_collapse_all_comments_summary">Zobrazí tlačidlo vedľa počtu komentárov príspevku, ktoré zcollapse-uje alebo rozbalí všetky komentáre</string>
@@ -311,6 +314,9 @@ Second \"item\" text"</string>
   <string name="morphe_hide_for_you_tab_summary">Skryje kartu Pre vás v hlavnom feede, ktorá môže byť pomenovaná aj Objavovať alebo Preskúmať</string>
   <string name="morphe_hide_popular_tab_title">Skryť kartu Populárne</string>
   <string name="morphe_hide_popular_tab_summary">Skryje kartu Populárne v hlavnom feede</string>
+  <!-- layout.modern.savedHomeTabPatch -->
+  <string name="morphe_home_saved_tab_title">Zobraziť kartu Uložené</string>
+  <string name="morphe_home_saved_tab_summary">Po prihlásení zobrazí v lište s kartami domovského feedu kartu Uložené, ktorá otvorí vaše uložené príspevky</string>
   <!-- layout.modern.homeFeedTabsPatch -->
   <string name="morphe_disable_home_feed_swipe_title">Zakázať potiahnutie feedu na domovkej</string>
   <string name="morphe_disable_home_feed_swipe_summary">Prepínajte karty feedu na domovkej iba klepnutím, nie potiahnutím do strany</string>
@@ -497,6 +503,9 @@ V aplikácii je toto nastavenie možné vypnúť. Operáciu zruší len vymazani
   <string name="morphe_nsfw_blocked_message">Tento obsah nie je k dispozícii, pretože obsah NSFW je trvalo zakázaný.</string>
   <string name="morphe_remove_nsfw_dialog_title">Odstrániť varovanie pre NSFW obsah</string>
   <string name="morphe_remove_nsfw_dialog_summary">Automaticky akceptuje upozornenie na NSFW obsah pri návšteve subredditu</string>
+  <!-- layout.toasts.hideInAppToastsPatch -->
+  <string name="morphe_hide_in_app_toasts_title">Skryť oznámenia v aplikácii</string>
+  <string name="morphe_hide_in_app_toasts_summary">Skryje správy na Reddite, napríklad potvrdenia o uložení príspevkov alebo sťahovaní obrázkov</string>
   <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
   <string name="morphe_hide_suspension_banner_title">Skryť banner o suspendovaní akumulácie</string>
   <string name="morphe_hide_suspension_banner_summary">Skryje banner na Domov wrinkled a v Priamej správe, kým je váš účet suspendovaný alebo zablokovaný. Samotné suspendovanie platí naďalej</string>

@@ -196,6 +196,27 @@ public final class PlayerIcons {
         }
     }
 
+    /**
+     * Sets the click listeners of a player button, and animates its icon after each tap.
+     */
+    public static void setClickListeners(View button,
+                                         @Nullable View.OnClickListener onClickListener,
+                                         @Nullable View.OnLongClickListener onLongClickListener) {
+        button.setOnClickListener(view -> {
+            if (onClickListener != null) {
+                onClickListener.onClick(view);
+            }
+            animate(view);
+        });
+        if (onLongClickListener != null) {
+            button.setOnLongClickListener(view -> {
+                final boolean consumed = onLongClickListener.onLongClick(view);
+                animate(view);
+                return consumed;
+            });
+        }
+    }
+
     public static boolean exists(String drawableName) {
         return ResourceUtils.getIdentifier(ResourceType.DRAWABLE, drawableName) != 0;
     }

@@ -13,7 +13,6 @@ import android.app.Dialog;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.os.Handler;
 import android.os.Looper;
@@ -33,7 +32,6 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
@@ -69,7 +67,6 @@ import app.morphe.extension.youtube.patches.originaltitles.RestoreOriginalTitles
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PipDismissHelper;
 import app.morphe.extension.youtube.shared.VideoState;
-import app.morphe.extension.youtube.videoplayer.LegacyPlayerControlButton;
 
 /**
  * Sheet of the DeArrow titles and thumbnails of the video in the player, to vote on them
@@ -223,26 +220,13 @@ final class DeArrowVoteDialog {
         final long videoLength = VideoInformation.getVideoLength();
         final int foregroundColor = ThemeUtils.getAppForegroundColor();
 
-        SheetBottomDialog.DraggableLinearLayout mainLayout = SheetBottomDialog.createMainLayout(
-                context, LegacyPlayerControlButton.getDialogBackgroundColor());
-
-        LinearLayout contentLayout = new LinearLayout(context);
-        contentLayout.setOrientation(LinearLayout.VERTICAL);
-        contentLayout.setPadding(Dim.dp16, 0, Dim.dp16, Dim.dp16);
-        contentLayout.addView(SheetBottomDialog.createTitle(context,
-                str("morphe_dearrow_vote_title"), foregroundColor));
+        LinearLayout mainLayout = SheetBottomDialog.createMainLayout(context, str("morphe_dearrow_vote_title"));
 
         LinearLayout listLayout = new LinearLayout(context);
         listLayout.setOrientation(LinearLayout.VERTICAL);
         listLayout.addView(createMessage(context, str("morphe_loading"), foregroundColor));
 
-        ScrollView scrollView = SheetBottomDialog.createCappedScrollView(context);
-        scrollView.addView(listLayout);
-        // The weight shrinks the list when the sheet does not fit on screen, such as in landscape,
-        // so the buttons below it stay visible.
-        contentLayout.addView(scrollView, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1.0f));
-        mainLayout.addView(contentLayout);
+        SheetBottomDialog.addScrollableContent(mainLayout, listLayout);
 
         SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, mainLayout);
         MissingFrames missingFrames = new MissingFrames(playerButton, videoId, videoLength);
@@ -260,17 +244,7 @@ final class DeArrowVoteDialog {
         // The new thumbnail dialog shows the frame in the player, which is elsewhere while missing frames are copied.
         missingFrames.setDisabledWhileCopying(newThumbnailButton);
 
-        LinearLayout buttonsLayout = new LinearLayout(context);
-        buttonsLayout.setOrientation(LinearLayout.HORIZONTAL);
-        LinearLayout.LayoutParams newTitleParams = new LinearLayout.LayoutParams(0, Dim.dp36, 1.0f);
-        newTitleParams.setMarginEnd(Dim.dp8);
-        buttonsLayout.addView(newTitleButton, newTitleParams);
-        buttonsLayout.addView(newThumbnailButton, new LinearLayout.LayoutParams(0, Dim.dp36, 1.0f));
-
-        LinearLayout.LayoutParams buttonsParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        buttonsParams.setMargins(0, Dim.dp16, 0, 0);
-        contentLayout.addView(buttonsLayout, buttonsParams);
+        mainLayout.addView(CustomDialog.createButtonRow(context, newTitleButton, newThumbnailButton));
 
         dialog.show();
 
@@ -302,7 +276,7 @@ final class DeArrowVoteDialog {
                 originalTitle[0] = fetchedOriginal;
                 listLayout.removeAllViews();
 
-                listLayout.addView(createSectionHeader(context, str("morphe_dearrow_vote_titles"), foregroundColor));
+                listLayout.addView(CustomDialog.createSectionTitle(context, str("morphe_dearrow_vote_titles")));
                 if (titles.isEmpty()) {
                     listLayout.addView(createMessage(context,
                             str("morphe_dearrow_vote_no_titles"), foregroundColor));
@@ -312,7 +286,7 @@ final class DeArrowVoteDialog {
                             videoLength, foregroundColor));
                 }
 
-                listLayout.addView(createSectionHeader(context, str("morphe_dearrow_vote_thumbnails"), foregroundColor));
+                listLayout.addView(CustomDialog.createSectionTitle(context, str("morphe_dearrow_vote_thumbnails")));
                 for (ListedThumbnail thumbnail : thumbnails) {
                     listLayout.addView(createThumbnailRow(context, dialog, videoId, thumbnail,
                             videoLength, foregroundColor, missingFrames));
@@ -370,17 +344,6 @@ final class DeArrowVoteDialog {
         }
         thumbnails.add(0, original);
         return thumbnails;
-    }
-
-    private static TextView createSectionHeader(Context context, String text, int foregroundColor) {
-        TextView view = new TextView(context);
-        view.setText(text);
-        view.setTextSize(14);
-        view.setTypeface(Typeface.DEFAULT_BOLD);
-        view.setTextColor(foregroundColor);
-        view.setAlpha(DETAILS_ALPHA);
-        view.setPadding(0, Dim.dp16, 0, Dim.dp4);
-        return view;
     }
 
     private static TextView createMessage(Context context, String message, int foregroundColor) {
@@ -683,35 +646,23 @@ final class DeArrowVoteDialog {
                     final long fineStep = Settings.DEARROW_VOTE_TIME_STEP.get();
                     final long[] steps = {-FRAME_STEP_LARGE_MILLISECONDS, -fineStep,
                             fineStep, FRAME_STEP_LARGE_MILLISECONDS};
-                    LinearLayout stepRow = new LinearLayout(context);
-                    stepRow.setOrientation(LinearLayout.HORIZONTAL);
-                    for (int i = 0, count = steps.length; i < count; i++) {
+                    Button[] stepButtons = new Button[steps.length];
+                    for (int i = 0; i < steps.length; i++) {
                         final long step = steps[i];
-                        Button button = CustomDialog.createButton(context, formatFrameStep(step),
+                        stepButtons[i] = CustomDialog.createButton(context, formatFrameStep(step),
                                 () -> stepFrame(playerButton, chosen, step, videoLength, updateViews));
-                        LinearLayout.LayoutParams buttonParams = new LinearLayout.LayoutParams(0, Dim.dp36, 1.0f);
-                        buttonParams.setMargins(i == 0 ? 0 : Dim.dp4, 0, i == count - 1 ? 0 : Dim.dp4, 0);
-                        stepRow.addView(button, buttonParams);
                     }
-                    LinearLayout.LayoutParams stepRowParams = new LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+                    LinearLayout stepRow = CustomDialog.createButtonRow(context, stepButtons);
                     // Extra space below, so a step tap does not hit Cancel or Submit by mistake.
-                    stepRowParams.setMargins(0, Dim.dp16, 0, Dim.dp32);
+                    stepRow.setPadding(0, 0, 0, Dim.dp16);
 
                     LinearLayout contentLayout = new LinearLayout(context);
                     contentLayout.setOrientation(LinearLayout.VERTICAL);
                     contentLayout.addView(messageView);
                     contentLayout.addView(imageView, imageParams);
-                    contentLayout.addView(stepRow, stepRowParams);
+                    contentLayout.addView(stepRow);
 
-                    // Scrolls if the dialog does not fit on screen, as the content of other dialogs does.
-                    ScrollView scrollView = new ScrollView(context);
-                    scrollView.setVerticalScrollBarEnabled(false);
-                    scrollView.setOverScrollMode(View.OVER_SCROLL_NEVER);
-                    scrollView.addView(contentLayout);
-
-                    dialog.addContent(scrollView,
-                            new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f));
+                    dialog.addScrollableContent(contentLayout);
                     dialog.show();
                 } catch (Exception ex) {
                     Logger.printException(() -> "showNewThumbnailDialog result failure", ex);

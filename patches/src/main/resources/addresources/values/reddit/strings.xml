@@ -357,6 +357,10 @@ Second \"item\" text"</string>
     <string name="morphe_hide_popular_tab_title">Hide Popular tab</string>
     <string name="morphe_hide_popular_tab_summary">Hides the Popular tab of the home feed</string>
 
+    <!-- layout.modern.savedHomeTabPatch -->
+    <string name="morphe_home_saved_tab_title">Show Saved tab</string>
+    <string name="morphe_home_saved_tab_summary">Shows a Saved tab in the home feed tab bar that opens your saved posts, when signed in</string>
+
     <!-- layout.modern.homeFeedTabsPatch -->
     <string name="morphe_disable_home_feed_swipe_title">Disable home feed swipe</string>
     <string name="morphe_disable_home_feed_swipe_summary">Switch the home feed tabs only by tapping them, not by swiping sideways</string>
@@ -562,6 +566,10 @@ This cannot be turned off in the app. Only clearing the app data undoes it."</st
     <string name="morphe_nsfw_blocked_message">This content is unavailable because NSFW content is permanently disabled.</string>
     <string name="morphe_remove_nsfw_dialog_title">Remove NSFW warning dialog</string>
     <string name="morphe_remove_nsfw_dialog_summary">Automatically accepts the NSFW content warning when visiting a subreddit</string>
+
+    <!-- layout.toasts.hideInAppToastsPatch -->
+    <string name="morphe_hide_in_app_toasts_title">Hide in-app toasts</string>
+    <string name="morphe_hide_in_app_toasts_summary">Hides Reddit messages such as confirmations for saving posts or downloading images</string>
 
     <!-- layout.suspensionbanner.hideSuspensionBannerPatch -->
     <string name="morphe_hide_suspension_banner_title">Hide suspension banner</string>

@@ -14,14 +14,13 @@ import android.app.Activity;
 import android.app.Application;
 import android.app.Dialog;
 import android.content.Context;
-import android.content.ContextWrapper;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.widget.Button;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import java.io.IOException;
@@ -46,15 +45,15 @@ final class NekoCapPanel {
     @Nullable
     private Dialog communityTracksDialog;
     private final Application.ActivityLifecycleCallbacks lifecycle = new Application.ActivityLifecycleCallbacks() {
-        public void onActivityDestroyed(Activity activity) {
+        public void onActivityDestroyed(@NonNull Activity activity) {
             if (activity == host) close();
         }
-        public void onActivityCreated(Activity activity, Bundle state) {}
-        public void onActivityStarted(Activity activity) {}
-        public void onActivityResumed(Activity activity) {}
-        public void onActivityPaused(Activity activity) {}
-        public void onActivityStopped(Activity activity) {}
-        public void onActivitySaveInstanceState(Activity activity, Bundle state) {}
+        public void onActivityCreated(@NonNull Activity activity, @Nullable Bundle state) {}
+        public void onActivityStarted(@NonNull Activity activity) {}
+        public void onActivityResumed(@NonNull Activity activity) {}
+        public void onActivityPaused(@NonNull Activity activity) {}
+        public void onActivityStopped(@NonNull Activity activity) {}
+        public void onActivitySaveInstanceState(@NonNull Activity activity, @NonNull Bundle state) {}
     };
     @Nullable
     private FutureTask<Void> communityLoad;
@@ -68,7 +67,7 @@ final class NekoCapPanel {
             message("morphe_community_captions_no_video");
             return false;
         }
-        Activity host = findActivity(context);
+        Activity host = Utils.findActivity(context);
         if (host == null || host.isFinishing() || host.isDestroyed()) return false;
         NekoCap.observe(capture.video());
         var panel = new NekoCapPanel(context, host, capture);
@@ -88,15 +87,6 @@ final class NekoCapPanel {
         this.context = context;
         this.host = host;
         this.communitySession = communitySession;
-    }
-
-    @Nullable
-    private static Activity findActivity(Context context) {
-        while (context instanceof ContextWrapper wrapper) {
-            if (context instanceof Activity activity) return activity;
-            context = wrapper.getBaseContext();
-        }
-        return null;
     }
 
     private boolean hostUnavailable() {
@@ -169,12 +159,9 @@ final class NekoCapPanel {
     }
 
     private Dialog panelDialog(LinearLayout panel, String title) {
-        var scroll = new ScrollView(context);
-        scroll.addView(panel);
         var dialog = new CustomDialog.Builder(context)
                 .setTitle(title)
-                .addContent(scroll, new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT, 1))
+                .addScrollableContent(panel)
                 .setCancelButton(this::close)
                 .build().getDialog();
         if (dialog.getWindow() != null) {
@@ -203,10 +190,11 @@ final class NekoCapPanel {
                 var loaded = NekoCap.load(communitySession.video(), track);
                 if (Thread.currentThread().isInterrupted()) return null;
                 var cues = loaded.plain() == null ? null : loaded.plain().timeline();
+                @SuppressWarnings("resource") // Closed below if the load is canceled, otherwise by the playback.
                 var ass = loaded.ass() == null ? null : NekoCapAssLayer.open(loaded.ass());
                 NekoCap.trace(ass == null ? "plain-parsed" : "ass-parsed");
                 Utils.runOnMainThread(() -> {
-                    if (closed || hostUnavailable() || communityLoad.isCancelled()) {
+                    if (closed || hostUnavailable() || communityLoad == null || communityLoad.isCancelled()) {
                         if (ass != null) Utils.runOnBackgroundThread(ass::close);
                         close();
                         return;

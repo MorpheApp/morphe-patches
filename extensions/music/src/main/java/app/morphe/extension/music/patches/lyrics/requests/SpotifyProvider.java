@@ -30,6 +30,7 @@ import java.util.UUID;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 
+import app.morphe.extension.music.patches.animatedartwork.ArtworkDuration;
 import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.model.LyricsLine;
 import app.morphe.extension.music.patches.lyrics.model.TrackInfo;
@@ -382,16 +383,17 @@ public final class SpotifyProvider implements LyricsProvider {
     }
 
     /**
-     * @return The url of the Canvas video of the first Spotify search result, or null if it has none.
+     * @return The url of the Canvas video of the first Spotify search result with the duration
+     * of the played song, or null if it has none.
      */
     @Nullable
-    public String findCanvasUrl(String title, String artist) throws Exception {
+    public String findCanvasUrl(String title, String artist, long expectedDurationMs) throws Exception {
         final String spDc = Settings.SPOTIFY_TOKEN.get();
         if (spDc.trim().isEmpty()) {
             return null;
         }
 
-        SearchHit hit = searchTrack(spDc, title, artist);
+        SearchHit hit = searchTrack(spDc, title, artist, expectedDurationMs);
         if (hit == null) {
             return null;
         }
@@ -439,7 +441,7 @@ public final class SpotifyProvider implements LyricsProvider {
             return null;
         }
 
-        SearchHit hit = searchTrack(spDc, track.title(), track.artist());
+        SearchHit hit = searchTrack(spDc, track.title(), track.artist(), 0);
         if (hit == null) {
             return null;
         }
@@ -456,7 +458,7 @@ public final class SpotifyProvider implements LyricsProvider {
     }
 
     @Nullable
-    private SearchHit searchTrack(String spDc, String title, String artist) throws Exception {
+    private SearchHit searchTrack(String spDc, String title, String artist, long expectedDurationMs) throws Exception {
         final String accessToken = getAccessToken(spDc);
         if (accessToken == null) {
             return null;
@@ -480,7 +482,7 @@ public final class SpotifyProvider implements LyricsProvider {
                             .put("offset", 0))
                     .toString();
 
-            SearchHit hit = executeSearch(accessToken, clientToken, body);
+            SearchHit hit = executeSearch(accessToken, clientToken, body, expectedDurationMs);
             if (hit != null) {
                 return hit;
             }
@@ -491,7 +493,7 @@ public final class SpotifyProvider implements LyricsProvider {
 
     @Nullable
     private SearchHit executeSearch(String accessToken, @Nullable String clientToken,
-                                    String body) throws Exception {
+                                    String body, long expectedDurationMs) throws Exception {
         final byte[] bodyBytes = body.getBytes(StandardCharsets.UTF_8);
         long retryAfterMs = 0;
 
@@ -515,7 +517,7 @@ public final class SpotifyProvider implements LyricsProvider {
                 final String json = Requester.parseString(connection);
                 connection.disconnect();
 
-                SearchHit hit = parseSearchResult(json);
+                SearchHit hit = parseSearchResult(json, expectedDurationMs);
                 if (hit != null) {
                     return hit;
                 }
@@ -538,7 +540,7 @@ public final class SpotifyProvider implements LyricsProvider {
     }
 
     @Nullable
-    private SearchHit parseSearchResult(String json) {
+    private SearchHit parseSearchResult(String json, long expectedDurationMs) {
         try {
             JSONObject root = new JSONObject(json);
             JSONArray errors = root.optJSONArray("errors");
@@ -568,7 +570,7 @@ public final class SpotifyProvider implements LyricsProvider {
                 return null;
             }
 
-            return extractSearchHit(items);
+            return extractSearchHit(items, expectedDurationMs);
         } catch (Exception ex) {
             Logger.printDebug(() -> "Could not search Spotify track ID", ex);
             return null;
@@ -576,7 +578,7 @@ public final class SpotifyProvider implements LyricsProvider {
     }
 
     @Nullable
-    private SearchHit extractSearchHit(JSONArray items) {
+    private SearchHit extractSearchHit(JSONArray items, long expectedDurationMs) {
         for (int i = 0; i < items.length(); i++) {
             JSONObject itemWrapper = items.optJSONObject(i);
             if (itemWrapper == null) continue;
@@ -595,7 +597,11 @@ public final class SpotifyProvider implements LyricsProvider {
             }
             if (id != null && !id.isEmpty()) {
                 final String title = LyricsRequests.optString(node, "name");
-                return new SearchHit(id, title != null ? title : "", artistNames(node));
+                JSONObject trackDuration = node.optJSONObject("trackDuration");
+                long durationMs = trackDuration == null ? 0 : trackDuration.optLong("totalMilliseconds");
+                SearchHit hit = new SearchHit(id, title != null ? title : "", artistNames(node), durationMs);
+                // A podcast episode can share its title and artist with a song, but not its duration.
+                if (ArtworkDuration.matches(expectedDurationMs, durationMs)) return hit;
             }
         }
 
@@ -986,6 +992,6 @@ public final class SpotifyProvider implements LyricsProvider {
         }
     }
 
-    private record SearchHit(String id, String title, List<String> artists) {
+    private record SearchHit(String id, String title, List<String> artists, long durationMs) {
     }
 }

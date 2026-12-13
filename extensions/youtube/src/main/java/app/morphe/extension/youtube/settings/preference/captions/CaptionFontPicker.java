@@ -12,7 +12,6 @@ import static app.morphe.extension.shared.StringRef.str;
 import android.app.Activity;
 import android.app.Fragment;
 import android.content.Context;
-import android.content.ContextWrapper;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -41,11 +40,8 @@ public final class CaptionFontPicker extends Fragment {
     @Nullable private IntConsumer onImported;
 
     static void open(Context context, StringSetting profile, IntConsumer onImported) {
-        while (context instanceof ContextWrapper wrapper && !(context instanceof Activity)) {
-            context = wrapper.getBaseContext();
-        }
-        if (!(context instanceof Activity activity) || activity.isFinishing() || activity.isDestroyed()
-                || IMPORTING.get()) return;
+        Activity activity = Utils.findActivity(context);
+        if (activity == null || activity.isFinishing() || activity.isDestroyed() || IMPORTING.get()) return;
         var manager = activity.getFragmentManager();
         if (manager.isStateSaved() || manager.findFragmentByTag(TAG) != null) return;
         CaptionFontPicker picker = new CaptionFontPicker();

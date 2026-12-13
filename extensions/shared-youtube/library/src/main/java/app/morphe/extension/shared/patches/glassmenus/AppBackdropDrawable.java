@@ -8,8 +8,6 @@
 package app.morphe.extension.shared.patches.glassmenus;
 
 import android.app.Activity;
-import android.content.Context;
-import android.content.ContextWrapper;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.ColorFilter;
@@ -30,6 +28,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.glass.GlassBackdrop;
 
@@ -103,16 +102,12 @@ final class AppBackdropDrawable extends Drawable {
 
     @Nullable
     private static View windowBehind(View menu) {
-        Context context = menu.getContext();
-        while (context instanceof ContextWrapper wrapper) {
-            if (context instanceof Activity activity) {
-                View decor = activity.getWindow().peekDecorView();
-                // A menu in the window of the activity would draw itself into its own background.
-                return decor != menu.getRootView() ? decor : null;
-            }
-            context = wrapper.getBaseContext();
-        }
-        return null;
+        Activity activity = Utils.findActivity(menu.getContext());
+        if (activity == null) return null;
+
+        View decor = activity.getWindow().peekDecorView();
+        // A menu in the window of the activity would draw itself into its own background.
+        return decor != menu.getRootView() ? decor : null;
     }
 
     /**

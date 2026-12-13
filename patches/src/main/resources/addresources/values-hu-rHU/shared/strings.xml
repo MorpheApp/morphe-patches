@@ -214,6 +214,7 @@ Az alkalmazás viselkedése úgy tűnik, nem függ funkciókapcsolótól."</stri
 A viselkedés korábban eltűnt a keresés során, így több funkciókapcsoló is érintett lehet, vagy az egyik válasz helytelen volt."</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">MicroG opciók konfigurálása</string>
   <string name="microg_settings_ai_hint">Kezelje a Google-fiókbejelentkezést, a GmsCore-t és a háttérben futó push-értesítések beállításait</string>
   <string name="microg_settings_summary">Nyissa meg a MicroG beállításait</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -248,6 +249,9 @@ Ha nem módosítják az akkumulátor-optimalizálást, akkor előfordulhat:
 • Az alkalmazás véletlenszerűen lezárulhat
 • Az értesítések nem működhetnek
 • A háttérbeli lejátszás nem működhet"</string>
+  <string name="morphe_gms_core_remote_auth_title">Bejelentkezés a Google alkalmazásokba</string>
+  <string name="morphe_gms_core_remote_auth_summary">Lehetővé teszi a bejelentkezést más Google alkalmazásokba a MicroG segítségével</string>
+  <string name="morphe_gms_core_remote_auth_not_available">A legújabb MicroG-RE verzióra történő frissítést igényli</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Rendszer megosztási ablakának megnyitása</string>
   <string name="morphe_open_system_share_sheet_summary">Tartalom megosztásakor a rendszer megosztási felületét nyitja meg az alkalmazásbelüli helyett</string>

@@ -231,7 +231,40 @@ public class ProcessingProvidersTest {
     }
 
     @Test
+    public void nativePresetsAreAddedWithoutChangingOpenAiCompatiblePresets() {
+        ProcessingProviders.EndpointPreset geminiNative = findPreset("Gemini");
+        assertEquals(AiProtocol.GEMINI, geminiNative.protocol());
+        assertEquals("https://generativelanguage.googleapis.com/v1beta", geminiNative.baseUrl());
+        assertFalse(geminiNative.baseUrl().contains("/chat/completions"));
+        assertFalse(geminiNative.model().isEmpty());
+
+        ProcessingProviders.EndpointPreset claudeNative = findPreset("Anthropic Claude");
+        assertEquals(AiProtocol.ANTHROPIC, claudeNative.protocol());
+        assertEquals("https://api.anthropic.com/v1", claudeNative.baseUrl());
+        assertFalse(claudeNative.baseUrl().contains("/chat/completions"));
+        assertFalse(claudeNative.model().isEmpty());
+
+        ProcessingProviders.EndpointPreset geminiOpenAi = findPreset("Gemini (OpenAI Compatible)");
+        assertEquals(AiProtocol.OPENAI_COMPATIBLE, geminiOpenAi.protocol());
+        assertTrue(geminiOpenAi.baseUrl().endsWith("/v1beta/openai/chat/completions"));
+
+        ProcessingProviders.EndpointPreset claudeOpenAi =
+                findPreset("Anthropic Claude (OpenAI Compatible)");
+        assertEquals(AiProtocol.OPENAI_COMPATIBLE, claudeOpenAi.protocol());
+        assertTrue(claudeOpenAi.baseUrl().endsWith("/v1/chat/completions"));
+    }
+
+    @Test
     public void endpointPresetsNotEmpty() {
         assertTrue(ProcessingProviders.ENDPOINT_PRESETS.size() >= 10);
+    }
+
+    private static ProcessingProviders.EndpointPreset findPreset(String label) {
+        for (ProcessingProviders.EndpointPreset preset : ProcessingProviders.ENDPOINT_PRESETS) {
+            if (preset.label().equals(label)) {
+                return preset;
+            }
+        }
+        throw new AssertionError("No preset named " + label);
     }
 }

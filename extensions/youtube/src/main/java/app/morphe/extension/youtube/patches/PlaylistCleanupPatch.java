@@ -22,7 +22,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
@@ -214,12 +213,10 @@ public final class PlaylistCleanupPatch {
                 ChoiceGroup<Pair<String, String>> choices = ChoiceGroup.list(context);
                 choices.setOptions(playlists, playlist -> playlist.second);
                 choices.setChecked(playlists.get(0));
-                ScrollView scroll = new ScrollView(context);
-                scroll.addView(choices.getView());
 
                 new CustomDialog.Builder(context)
                         .setTitle(str("morphe_playlist_cleanup_choose"))
-                        .addContent(scroll)
+                        .addScrollableContent(choices.getView())
                         .setOkButton(() -> {
                             Pair<String, String> playlist = choices.getChecked();
                             if (playlist != null) {
@@ -319,7 +316,8 @@ public final class PlaylistCleanupPatch {
             Utils.runOnMainThread(() -> {
                 if (playlist == null) {
                     Utils.showToastLong(str("morphe_playlist_cleanup_load_failed"));
-                } else if (!playlist.isEditable && !WATCH_LATER_PLAYLIST_ID.equals(playlistId)) {
+                } else if (!playlist.isEditable && !WATCH_LATER_PLAYLIST_ID.equals(playlistId)
+                        && !PlaylistCleanupRequest.LIKED_VIDEOS_PLAYLIST_ID.equals(playlistId)) {
                     Utils.showToastLong(str("morphe_playlist_cleanup_not_editable"));
                 } else if (playlist.entries.isEmpty()) {
                     Utils.showToastShort(str("morphe_playlist_cleanup_empty"));

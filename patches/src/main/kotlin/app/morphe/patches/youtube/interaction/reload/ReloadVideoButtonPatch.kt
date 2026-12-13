@@ -13,23 +13,11 @@ import app.morphe.patches.youtube.layout.buttons.overlay.addPlayerOverlayPrefere
 import app.morphe.patches.youtube.layout.buttons.overlay.playerOverlayButtonsSettingsPatch
 import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
 import app.morphe.patches.youtube.misc.loadvideo.loadVideoHookPatch
-import app.morphe.patches.youtube.misc.playercontrols.addTopControl
-import app.morphe.patches.youtube.misc.playercontrols.initializeTopControl
-import app.morphe.patches.youtube.misc.playercontrols.legacyPlayerControlsPatch
+import app.morphe.patches.youtube.misc.playercontrols.addPlayerTopButton
+import app.morphe.patches.youtube.misc.playercontrols.playerTopButtonsPatch
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
 import app.morphe.patches.youtube.video.information.videoInformationPatch
-
-private val reloadVideoButtonResourcePatch = patch {
-    dependsOn(
-        settingsPatch,
-        legacyPlayerControlsPatch
-    )
-
-    execute {
-        copyPlayerButtonIcons("reloadbutton", "morphe_reload_video_button")
-    }
-}
 
 private const val EXTENSION_BUTTON =
     "Lapp/morphe/extension/youtube/videoplayer/ReloadVideoButton;"
@@ -39,29 +27,22 @@ val reloadVideoButtonPatch = patch(
     description = "Adds an option to display reload video button in the video player.",
 ) {
     dependsOn(
-        reloadVideoButtonResourcePatch,
-        legacyPlayerControlsPatch,
+        settingsPatch,
+        playerTopButtonsPatch,
         videoInformationPatch,
         playerOverlayButtonsSettingsPatch,
-        loadVideoHookPatch,
-        patch {
-            finalize {
-                addTopControl(
-                    "reloadbutton",
-                    "@+id/morphe_reload_video_button",
-                    "@+id/morphe_reload_video_button"
-                )
-            }
-        }
+        loadVideoHookPatch
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
+        copyPlayerButtonIcons("reloadbutton", "morphe_reload_video_button")
+
         addPlayerOverlayPreferences(
             SwitchPreference("morphe_reload_video_button")
         )
 
-        initializeTopControl(EXTENSION_BUTTON)
+        addPlayerTopButton(EXTENSION_BUTTON)
     }
 }

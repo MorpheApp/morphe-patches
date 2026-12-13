@@ -480,6 +480,8 @@ Second \"item\" text"</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">Плъзгайте по thumbnail-ите за предглеждане</string>
   <string name="morphe_feed_thumbnail_scrub_summary">Задръжте за кратко върху thumbnail на видео в фийда и плъзнете настрани, за да предгледате видеото и да го отворите в избрания момент. Плъзнете нагоре или надолу извън thumbnail-а, за да отмените</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Превъртането отваря видеото</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Отваря видеото в избрания момент при освобождаване на превъртането през thumbnail-а. Изключете, за да бъде само предвизуализация</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Пуснете, за да отмените</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Активиране на превъртане с плъзгане</string>
@@ -690,8 +692,6 @@ Second \"item\" text"</string>
   <string name="morphe_navigation_bar_style_entry_3">Прозрачен</string>
   <string name="morphe_navigation_bar_style_entry_4">Непрозрачен</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Този стил може да не се поддържа от вашето устройство или версия на YouTube и може да причини проблеми с оформянето или сривове</string>
-  <string name="morphe_navigation_buttons_order_title">Ред на бутоните за навигация</string>
-  <string name="morphe_navigation_buttons_order_summary">Плъзгайте бутоните, за да промените техния ред в навигационната лента</string>
   <string name="morphe_show_search_button_title">Показване на бутона „Търсене“</string>
   <string name="morphe_show_settings_button_type_summary">Когато е активирано, докосването отваря настройките на Morphe, а продължителното натискане отваря настройките на YouTube; деактивирайте, за да ги размените</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -706,6 +706,13 @@ Second \"item\" text"</string>
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Бутони върху екрана</string>
   <string name="morphe_overlay_buttons_screen_summary">Изберете кои бутони да се показват над видео плейъра</string>
+  <string name="morphe_player_buttons_layout_title">Позиции на бутоните</string>
+  <string name="morphe_player_buttons_layout_summary">Плъзнете бутоните, за да ги преместите в горната или долната част на плейъра</string>
+  <string name="morphe_player_buttons_layout_empty">Включете бутон, за да изберете позицията му</string>
+  <string name="morphe_player_buttons_layout_overlapping">Твърде много бутони в един ред, някои от тях се застъпват</string>
+  <string name="morphe_player_buttons_layout_old_style">Бутоните в стария стил не могат да бъдат премествани</string>
+  <string name="morphe_player_buttons_layout_move_left">Премести наляво</string>
+  <string name="morphe_player_buttons_layout_move_right">Премести надясно</string>
   <string name="morphe_hide_autoplay_button_title">Скрий бутон „Автоматично възпроизвеждане“</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">Скрий бутон „Субтитри“</string>
@@ -862,7 +869,6 @@ Second \"item\" text"</string>
   <string name="morphe_caption_appearance_shared_layout">Споделен отмест</string>
   <string name="morphe_caption_appearance_bottom">Долу</string>
   <string name="morphe_caption_appearance_top">Горе</string>
-  <string name="morphe_caption_appearance_accessibility_override">Заместено от настройките за субтитри на Android.</string>
   <string name="morphe_caption_appearance_auto_save">Промените се записват автоматично</string>
   <string name="morphe_caption_appearance_reset_primary">Нулиране на основния стил</string>
   <string name="morphe_caption_appearance_reset_secondary">Нулиране на второстепенния стил</string>
@@ -1950,8 +1956,6 @@ Second \"item\" text"</string>
   <string name="morphe_change_start_page_entry_your_clips">Ваши клипове</string>
   <string name="morphe_change_start_page_entry_your_videos">Вашите видеоклипове</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">Оправя статус бара да не покрива горните ленти</string>
-  <string name="morphe_fix_status_bar_layout_summary">Поддържа последователен макет на статус бара, така че той да не покрива горните ленти и да не оставя празно пространство над плеъра. Изключете тази опция, ако приложението се счупи или горните ленти изглеждат неправилно</string>
   <string name="morphe_hide_status_bar_title">Скриване на лентата за състояние</string>
   <string name="morphe_hide_status_bar_ai_hint">Скрийте системната лента най-горе с часовника, батерията и известията</string>
   <string name="morphe_hide_status_bar_summary">Скрива системната лента за състояние. Плъзнете надолу от горния ръб, за да я покажете за момент</string>

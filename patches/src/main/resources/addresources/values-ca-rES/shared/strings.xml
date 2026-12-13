@@ -214,6 +214,7 @@ Sembla que el comportament de l'aplicació no estigui controlat per un indicador
 El comportament ha desaparegut abans a la cerca, per la qual cosa és possible que hi hagi més d'un indicador implicat o que una de les respostes fos incorrecta"</string>
   <!-- Could be its own resource file, but for simplicity it's shared among all apps. -->
   <!-- misc.gms.gmsCoreSupportResourcePatch -->
+  <string name="morphe_gms_core_screen_summary">Configura les opcions de MicroG</string>
   <string name="microg_settings_ai_hint">Gestiona l\'inici de sessió del compte de Google, GmsCore i la configuració de les notificacions push en segon pla</string>
   <string name="microg_settings_summary">Obre els ajusts de MicroG</string>
   <!-- Translations of this should not be longer than the original English text, otherwise the text can be clipped and not entirely shown. -->
@@ -248,6 +249,9 @@ Si no es canvien les optimitzacions de la bateria, és possible que experimenteu
 • L'aplicació es pot tancar aleatòriament
 • Les notificacions podrien no funcionar
 • La reproducció en segon pla podria no funcionar"</string>
+  <string name="morphe_gms_core_remote_auth_title">Inicia sessió a les aplicacions de Google</string>
+  <string name="morphe_gms_core_remote_auth_summary">Permet iniciar sessió a altres aplicacions de Google a través de MicroG</string>
+  <string name="morphe_gms_core_remote_auth_not_available">Requerix actualitzar a la darrera versió de MicroG-RE</string>
   <!-- misc.sharesheet.openSystemShareSheetPatch -->
   <string name="morphe_open_system_share_sheet_title">Obre la fulla de compartició del sistema</string>
   <string name="morphe_open_system_share_sheet_summary">Obre el full de compartició del sistema en lloc del de l\'aplicació quan es comparteix contingut</string>

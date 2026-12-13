@@ -10,17 +10,13 @@ package app.morphe.extension.youtube.settings.preference;
 import static app.morphe.extension.shared.StringRef.str;
 
 import android.content.Context;
-import android.graphics.Color;
-import android.graphics.drawable.ShapeDrawable;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.AttributeSet;
-import android.view.View;
 import android.widget.EditText;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -97,9 +93,6 @@ public class VoiceOverTranslationModelPreference extends CustomDialogListPrefere
         String currentModel = Settings.VOT_OPENROUTER_MODEL.get();
         final boolean isCustom = !isPreset(currentModel);
 
-        final int fg = ThemeUtils.getAppForegroundColor();
-        final int secondaryFg = Color.argb(153, Color.red(fg), Color.green(fg), Color.blue(fg));
-
         LinearLayout contentLayout = new LinearLayout(context);
         contentLayout.setOrientation(LinearLayout.VERTICAL);
 
@@ -122,40 +115,14 @@ public class VoiceOverTranslationModelPreference extends CustomDialogListPrefere
             String value = entryValues[i].toString();
             final boolean isPresetEntry = !value.equals(CUSTOM_SENTINEL);
 
-            LinearLayout row = createCheckedListItem(context);
-
-            ImageView check = row.findViewById(ID_MORPHE_CHECK_ICON);
-            check.setColorFilter(fg);
-            View checkPlaceholder = row.findViewById(ID_MORPHE_CHECK_ICON_PLACEHOLDER);
-
-            final boolean initialSelected = value.equals(currentSelection[0]);
-            check.setVisibility(initialSelected ? View.VISIBLE : View.GONE);
-            checkPlaceholder.setVisibility(initialSelected ? View.GONE : View.VISIBLE);
-            selectionUpdaters.add(() -> {
-                final boolean selected = value.equals(currentSelection[0]);
-                check.setVisibility(selected ? View.VISIBLE : View.GONE);
-                checkPlaceholder.setVisibility(selected ? View.GONE : View.VISIBLE);
-            });
-
+            LinearLayout row = createCheckedListItem(context, ThemeUtils.getDialogTextColor());
             TextView itemText = row.findViewById(ID_MORPHE_ITEM_TEXT);
             itemText.setText(entries[i]);
-            itemText.setTextColor(fg);
+            TextView costView = addItemSummary(row);
 
-            LinearLayout.LayoutParams existingLp = (LinearLayout.LayoutParams) itemText.getLayoutParams();
-            LinearLayout textContainer = new LinearLayout(context);
-            textContainer.setOrientation(LinearLayout.VERTICAL);
-            textContainer.setLayoutParams(existingLp);
-            itemText.setLayoutParams(new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
-            final int idx = row.indexOfChild(itemText);
-            row.removeView(itemText);
-            textContainer.addView(itemText);
-
-            TextView costView = new TextView(context);
-            costView.setTextColor(secondaryFg);
-            costView.setTextSize(12);
-            textContainer.addView(costView);
-            row.addView(textContainer, idx);
+            Runnable updateCheck = () -> setItemChecked(row, value.equals(currentSelection[0]));
+            updateCheck.run();
+            selectionUpdaters.add(updateCheck);
 
             if (isPresetEntry) {
                 VoiceOverTranslationPatch.fetchOpenRouterModelCost(value, cost ->
@@ -229,20 +196,17 @@ public class VoiceOverTranslationModelPreference extends CustomDialogListPrefere
                 .setCancelButton()
                 .build();
 
-        LinearLayout.LayoutParams contentParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        dialog.addContent(contentLayout, contentParams);
+        dialog.addScrollableContent(contentLayout);
         dialog.show();
     }
 
     private EditText createEditText(Context context, String initialValue, boolean isCustom,
                                     Function<String, Void> textChangeCallback) {
-        EditText editText = new EditText(context);
+        EditText editText = CustomDialog.createEditText(context);
         editText.setText(initialValue);
         editText.setSelection(initialValue.length());
         editText.setHint(str("morphe_vot_openrouter_model_hint"));
         editText.setSingleLine(true);
-        editText.setTextSize(16);
         editText.setEnabled(isCustom);
 
         editText.addTextChangedListener(new TextWatcher() {
@@ -253,11 +217,6 @@ public class VoiceOverTranslationModelPreference extends CustomDialogListPrefere
                 textChangeCallback.apply(edit.toString().trim());
             }
         });
-
-        ShapeDrawable background = CustomDialog.createRoundedBackground(10, ThemeUtils.getEditTextBackground());
-        editText.setPadding(Dim.dp8, Dim.dp8, Dim.dp8, Dim.dp8);
-        editText.setBackground(background);
-        editText.setClipToOutline(true);
 
         return editText;
     }

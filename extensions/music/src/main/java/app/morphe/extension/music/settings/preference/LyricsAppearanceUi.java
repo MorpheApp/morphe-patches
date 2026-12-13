@@ -24,7 +24,6 @@ import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.Switch;
 import android.widget.TextView;
 
@@ -37,8 +36,8 @@ import app.morphe.extension.music.patches.lyrics.ui.LyricsSpanBuilder;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsViewSupport;
 import app.morphe.extension.music.settings.Settings;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.preference.ColorPickerView;
-import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 
@@ -46,8 +45,7 @@ import app.morphe.extension.shared.ui.Dim;
  * Shared dialog controls, color swatches, surface tabs, and live preview cards
  * used by {@link LyricsBackgroundPreference} and {@link LyricsTextSizeColorPreference}.
  */
-@SuppressWarnings("deprecation")
-final class LyricsAppearanceUi {
+public final class LyricsAppearanceUi {
 
     private LyricsAppearanceUi() {
     }
@@ -69,7 +67,6 @@ final class LyricsAppearanceUi {
         private final TextView fullscreenBtn;
         private final boolean[] separateHolder;
         private final boolean[] fullscreenTabHolder;
-        private final int fg;
 
         SurfaceTabs(
                 LinearLayout root,
@@ -77,15 +74,13 @@ final class LyricsAppearanceUi {
                 TextView panelBtn,
                 TextView fullscreenBtn,
                 boolean[] separateHolder,
-                boolean[] fullscreenTabHolder,
-                int fg) {
+                boolean[] fullscreenTabHolder) {
             this.root = root;
             this.tabRow = tabRow;
             this.panelBtn = panelBtn;
             this.fullscreenBtn = fullscreenBtn;
             this.separateHolder = separateHolder;
             this.fullscreenTabHolder = fullscreenTabHolder;
-            this.fg = fg;
         }
 
         boolean isEditingFullscreen() {
@@ -96,8 +91,8 @@ final class LyricsAppearanceUi {
             boolean separate = separateHolder[0];
             tabRow.setVisibility(separate ? View.VISIBLE : View.GONE);
             if (separate) {
-                styleModeChip(panelBtn, !fullscreenTabHolder[0], fg);
-                styleModeChip(fullscreenBtn, fullscreenTabHolder[0], fg);
+                CustomDialog.setButtonColors(panelBtn, !fullscreenTabHolder[0]);
+                CustomDialog.setButtonColors(fullscreenBtn, fullscreenTabHolder[0]);
             }
         }
     }
@@ -154,10 +149,10 @@ final class LyricsAppearanceUi {
             LyricsBackgroundStyle.updateDynamicPreviewView(dynamicBlurView, useDynamicBlur, animateBlur);
             backgroundLayer.setBackground(useDynamicBlur ? null : fallbackOrStaticBg);
             activeLine.setTextColor(inkColor | 0xFF000000);
-            subLine.setTextColor(withAlpha(inkColor, 0xCC));
-            nextLine.setTextColor(withAlpha(inkColor, 0x59));
+            subLine.setTextColor(Utils.withAlpha(inkColor, 0xCC));
+            nextLine.setTextColor(Utils.withAlpha(inkColor, 0x59));
             backgroundLine.setTextColor(inkColor | 0xFF000000);
-            backgroundSubLine.setTextColor(withAlpha(inkColor, 0xCC));
+            backgroundSubLine.setTextColor(Utils.withAlpha(inkColor, 0xCC));
             if (badgeText != null && !badgeText.isEmpty()) {
                 badge.setText(badgeText);
                 badge.setVisibility(View.VISIBLE);
@@ -167,7 +162,7 @@ final class LyricsAppearanceUi {
         }
     }
 
-    static FrameLayout createRoundedPreviewFrame(Context context, int heightDp, int bottomMarginPx) {
+    static FrameLayout createRoundedPreviewFrame(Context context, int heightDp) {
         int radiusPx = Dim.dp(14);
         FrameLayout root = new FrameLayout(context);
         root.setClipToOutline(true);
@@ -179,7 +174,7 @@ final class LyricsAppearanceUi {
         });
         LinearLayout.LayoutParams rootLp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp(heightDp));
-        rootLp.bottomMargin = bottomMarginPx;
+        rootLp.bottomMargin = Dim.dp8;
         root.setLayoutParams(rootLp);
         return root;
     }
@@ -212,14 +207,14 @@ final class LyricsAppearanceUi {
         border.setShape(GradientDrawable.RECTANGLE);
         border.setCornerRadius(Dim.dp(14));
         border.setColor(Color.TRANSPARENT);
-        border.setStroke(Dim.dp(1), withAlpha(fg, 0x2C));
+        border.setStroke(Dim.dp(1), Utils.withAlpha(fg, 0x2C));
         borderOverlay.setBackground(border);
         root.addView(borderOverlay, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
     }
 
     static PreviewCard createPreviewCard(Context context, int fg) {
-        FrameLayout root = createRoundedPreviewFrame(context, 224, Dim.dp8);
+        FrameLayout root = createRoundedPreviewFrame(context, 224);
 
         View backgroundLayer = new View(context);
         root.addView(backgroundLayer, new FrameLayout.LayoutParams(
@@ -294,8 +289,6 @@ final class LyricsAppearanceUi {
             String separateSummary,
             boolean[] separateHolder,
             boolean[] fullscreenTabHolder,
-            int fg,
-            int mutedFg,
             Consumer<Boolean> onSeparateToggled,
             Runnable onChanged) {
         LinearLayout root = new LinearLayout(context);
@@ -307,8 +300,6 @@ final class LyricsAppearanceUi {
                 str("morphe_music_lyrics_appearance_separate_title"),
                 separateSummary,
                 separateHolder[0],
-                fg,
-                mutedFg,
                 checked -> {
                     separateHolder[0] = checked;
                     onSeparateToggled.accept(checked);
@@ -326,12 +317,13 @@ final class LyricsAppearanceUi {
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         tabRowLp.bottomMargin = Dim.dp8;
 
-        TextView panelBtn = createTabChip(context, str("morphe_music_lyrics_surface_panel"));
+        TextView panelBtn = CustomDialog.createButton(context, str("morphe_music_lyrics_surface_panel"), null);
         LinearLayout.LayoutParams panelLp = new LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
         panelLp.setMarginEnd(Dim.dp6);
 
-        TextView fullscreenBtn = createTabChip(context, str("morphe_music_lyrics_surface_fullscreen"));
+        TextView fullscreenBtn = CustomDialog.createButton(
+                context, str("morphe_music_lyrics_surface_fullscreen"), null);
         LinearLayout.LayoutParams fullscreenLp = new LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
 
@@ -359,17 +351,10 @@ final class LyricsAppearanceUi {
         root.addView(tabRow, tabRowLp);
 
         SurfaceTabs tabs = new SurfaceTabs(
-                root, tabRow, panelBtn, fullscreenBtn, separateHolder, fullscreenTabHolder, fg);
+                root, tabRow, panelBtn, fullscreenBtn, separateHolder, fullscreenTabHolder);
         holder[0] = tabs;
         tabs.refresh();
         return tabs;
-    }
-
-    private static TextView createTabChip(Context context, String label) {
-        TextView btn = createModeChip(context, label);
-        btn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
-        btn.setPadding(Dim.dp8, Dim.dp8, Dim.dp8, Dim.dp8);
-        return btn;
     }
 
     static String activeSurfaceBadgeSuffix(boolean separate, boolean editingFullscreen) {
@@ -385,7 +370,7 @@ final class LyricsAppearanceUi {
         return str("morphe_music_lyrics_surface_pair_summary", panelLabel, fullscreenLabel);
     }
 
-    static void showColorPickerDialog(
+    public static void showColorPickerDialog(
             Context context, String title, int initialColor, Consumer<Integer> onPicked) {
         ColorPickerView pickerView = new ColorPickerView(context);
         pickerView.setOpacitySliderEnabled(false);
@@ -397,15 +382,9 @@ final class LyricsAppearanceUi {
         wrap.addView(pickerView, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, Dim.dp(220)));
 
-        ScrollView scroll = new ScrollView(context);
-        scroll.setVerticalScrollBarEnabled(false);
-        scroll.addView(wrap);
-        int maxH = Math.min(Dim.dp(320), context.getResources().getDisplayMetrics().heightPixels * 2 / 3);
-
         CustomDialog dialog = new CustomDialog.Builder(context)
                 .setTitle(title)
-                .addContent(scroll, new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT, maxH))
+                .addScrollableContent(wrap)
                 .setOkButton(str("morphe_settings_save"),
                         () -> onPicked.accept(0xFF000000 | (pickerView.getColor() & 0x00FFFFFF)))
                 .setCancelButton()
@@ -436,16 +415,9 @@ final class LyricsAppearanceUi {
             Runnable onReset,
             Runnable onCleanup,
             String errorLogMessage) {
-        ScrollView scroll = new ScrollView(context);
-        scroll.setVerticalScrollBarEnabled(false);
-        scroll.addView(content);
-        LinearLayout.LayoutParams scrollParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f);
-        scrollParams.bottomMargin = Dim.dp12;
-
         CustomDialog dialog = new CustomDialog.Builder(context)
                 .setTitle(title)
-                .addContent(scroll, scrollParams)
+                .addScrollableContent(content)
                 .setOkButton(str("morphe_settings_save"), onSave)
                 .setCancelButton()
                 .setNeutralButton(str("morphe_settings_reset"), onReset)
@@ -463,70 +435,11 @@ final class LyricsAppearanceUi {
         }
     }
 
-    static TextView createSectionHeader(Context context, String text, int fg) {
-        TextView label = new TextView(context);
-        label.setText(text);
-        label.setTextColor(fg);
-        label.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
-        label.setTypeface(null, Typeface.BOLD);
-        label.setPadding(0, Dim.dp10, 0, Dim.dp8);
-        return label;
-    }
-
-    static TextView createModeChip(Context context, String label) {
-        TextView btn = new TextView(context);
-        btn.setText(label);
-        btn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f);
-        btn.setTypeface(null, Typeface.BOLD);
-        btn.setGravity(Gravity.CENTER);
-        btn.setMinimumHeight(Dim.dp(46));
-        btn.setPadding(Dim.dp8, Dim.dp8, Dim.dp8, Dim.dp8);
-        btn.setFocusable(true);
-        return btn;
-    }
-
-    static TextView createActionChip(Context context, String text, int fg) {
-        TextView btn = new TextView(context);
-        btn.setText(text);
-        btn.setTextColor(fg);
-        btn.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13.5f);
-        btn.setTypeface(null, Typeface.BOLD);
-        btn.setGravity(Gravity.CENTER);
-        btn.setMinimumHeight(Dim.dp(44));
-        btn.setPadding(Dim.dp12, Dim.dp8, Dim.dp12, Dim.dp8);
-        btn.setFocusable(true);
-        GradientDrawable bg = new GradientDrawable();
-        bg.setShape(GradientDrawable.RECTANGLE);
-        bg.setCornerRadius(Dim.dp(10));
-        bg.setColor(withAlpha(fg, 0x16));
-        bg.setStroke(Dim.dp(1), withAlpha(fg, 0x38));
-        btn.setBackground(bg);
-        return btn;
-    }
-
-    static void styleModeChip(TextView btn, boolean selected, int fg) {
-        GradientDrawable bg = new GradientDrawable();
-        bg.setShape(GradientDrawable.RECTANGLE);
-        bg.setCornerRadius(Dim.dp(10));
-        if (selected) {
-            bg.setColor(fg);
-            bg.setStroke(Dim.dp(1.5f), fg);
-            btn.setTextColor(ThemeUtils.getDialogBackgroundColor());
-        } else {
-            bg.setColor(withAlpha(fg, 0x10));
-            bg.setStroke(Dim.dp(1), withAlpha(fg, 0x30));
-            btn.setTextColor(fg);
-        }
-        btn.setBackground(bg);
-    }
-
     static ToggleRow createToggleRow(
             Context context,
             String title,
             String summary,
             boolean initialChecked,
-            int fg,
-            int mutedFg,
             Consumer<Boolean> onChanged) {
         LinearLayout row = new LinearLayout(context);
         row.setOrientation(LinearLayout.HORIZONTAL);
@@ -537,17 +450,8 @@ final class LyricsAppearanceUi {
         LinearLayout labels = new LinearLayout(context);
         labels.setOrientation(LinearLayout.VERTICAL);
         labels.setPadding(0, 0, Dim.dp8, 0);
-        TextView titleView = new TextView(context);
-        titleView.setText(title);
-        titleView.setTextColor(fg);
-        titleView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14.5f);
-        titleView.setTypeface(null, Typeface.BOLD);
-        TextView subView = new TextView(context);
-        subView.setText(summary);
-        subView.setTextColor(mutedFg);
-        subView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
-        labels.addView(titleView);
-        labels.addView(subView);
+        labels.addView(CustomDialog.createText(context, title, 16));
+        labels.addView(CustomDialog.createSecondaryText(context, summary, 12));
         row.addView(labels, new LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
 
@@ -609,7 +513,8 @@ final class LyricsAppearanceUi {
         GradientDrawable discDrawable = new GradientDrawable();
         discDrawable.setShape(GradientDrawable.OVAL);
         discDrawable.setColor(color);
-        discDrawable.setStroke(Dim.dp(1), active ? withAlpha(dialogBg, 0xFF) : withAlpha(fg, 0x38));
+        discDrawable.setStroke(Dim.dp(1),
+                active ? Utils.withAlpha(dialogBg, 0xFF) : Utils.withAlpha(fg, 0x38));
         holder.disc.setBackground(discDrawable);
 
         if (holder.badge != null) {
@@ -618,9 +523,5 @@ final class LyricsAppearanceUi {
             holder.badge.setTextColor(opaqueLight
                     ? LyricsBackgroundStyle.DARK_TEXT_COLOR : (opaqueDark ? Color.WHITE : fg));
         }
-    }
-
-    static int withAlpha(int argb, int alpha) {
-        return (alpha << 24) | (argb & 0x00FFFFFF);
     }
 }

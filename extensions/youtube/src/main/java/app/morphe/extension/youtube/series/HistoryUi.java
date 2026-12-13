@@ -7,10 +7,11 @@
 
 package app.morphe.extension.youtube.series;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
-import android.content.ContextWrapper;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
@@ -104,16 +105,6 @@ public final class HistoryUi extends LinearLayout {
                 rounded(Color.WHITE, pill ? 24 : 4));
     }
 
-    static Activity activity(Context c) {
-        while (c instanceof ContextWrapper) {
-            if (c instanceof Activity) return (Activity) c;
-            Context n = ((ContextWrapper) c).getBaseContext();
-            if (n == c) break;
-            c = n;
-        }
-        return null;
-    }
-
     public static void openSeries(Context c, String id) {
         openSeriesId = id;
         // A retained History view may still report isShown() beneath a native playlist.
@@ -153,7 +144,7 @@ public final class HistoryUi extends LinearLayout {
             Logger.printException(() -> "Could not open History", e);
             openSeriesUntil = 0;
             openSeriesId = "";
-            Utils.showSnackbarLong(UiText.get("morphe_series_tracker_ui_open_history_from_you_to_view_your_series"));
+            Utils.showSnackbarLong(str("morphe_series_tracker_ui_open_history_from_you_to_view_your_series"));
         }
     }
 
@@ -161,7 +152,7 @@ public final class HistoryUi extends LinearLayout {
         if (!SeriesTrackerPatch.ENABLED) return view;
 
         PlaylistMenu.bind(view, browseId);
-        if (!"FEhistory".equals(browseId) || activity(view.getContext()) == null) return view;
+        if (!"FEhistory".equals(browseId) || Utils.findActivity(view.getContext()) == null) return view;
         return new HistoryUi(view);
     }
 
@@ -175,8 +166,8 @@ public final class HistoryUi extends LinearLayout {
         tabs.setPadding(
                 dp(16), dp(4),
                 dp(16), dp(4));
-        watchTab = tab(UiText.get("morphe_series_tracker_ui_watch_history"), false);
-        seriesTab = tab(UiText.get("morphe_series_tracker_ui_series"), true);
+        watchTab = tab(str("morphe_series_tracker_ui_watch_history"), false);
+        seriesTab = tab(str("morphe_series_tracker_ui_series"), true);
         switcher = new HistorySwitcher(getContext(), watchTab, seriesTab);
         tabs.addView(switcher, new FrameLayout.LayoutParams(-1, -2));
         pane = new FrameLayout(getContext());
@@ -252,7 +243,7 @@ public final class HistoryUi extends LinearLayout {
         if (!selected && library != null) library.hideSearchKeyboard();
         series = selected;
         if (selected && library == null) {
-            library = LibraryDialog.embedded(activity(getContext()), seriesOnly);
+            library = LibraryDialog.embedded(Utils.findActivity(getContext()), seriesOnly);
             pane.addView(library.view(), new FrameLayout.LayoutParams(-1, -1));
         }
         watch.setVisibility(selected ? GONE : VISIBLE);
@@ -277,7 +268,7 @@ public final class HistoryUi extends LinearLayout {
         int availableBottom = position[1] + window.getHeight();
         WindowInsets insets = getRootWindowInsets();
         if (insets != null) availableBottom -= insets.getStableInsetBottom();
-        Activity activity = activity(getContext());
+        Activity activity = Utils.findActivity(getContext());
         int id = ResourceUtils.getIdIdentifier("bottom_bar_container");
         View navigation = activity == null || id == 0 ? null : activity.findViewById(id);
         if (navigation != null && navigation.isShown()) {
@@ -311,7 +302,7 @@ public final class HistoryUi extends LinearLayout {
                     () -> {
                         if (!HistoryUi.onBack()) {
                             release();
-                            Activity a = activity(view.getContext());
+                            Activity a = Utils.findActivity(view.getContext());
                             if (a != null) a.onBackPressed();
                         }
                     };

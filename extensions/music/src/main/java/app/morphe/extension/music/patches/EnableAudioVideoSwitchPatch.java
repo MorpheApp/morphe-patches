@@ -31,7 +31,6 @@ import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -612,9 +611,7 @@ public final class EnableAudioVideoSwitchPatch {
                 });
             }));
         }
-        ScrollView scroll = new ScrollView(activity);
-        scroll.addView(rows);
-        dialog.addContent(scroll, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1));
+        dialog.addScrollableContent(rows);
 
         versionDialog = new WeakReference<>(dialog);
         dialog.getDialog().setOnDismissListener(ignored -> {

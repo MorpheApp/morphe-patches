@@ -151,7 +151,11 @@ final class LyricsReadingCalc {
         }
         String cleanMain = LyricsTextUtils.stripBidiControls(mainText).trim();
         if (!lineHasRuby) {
+            // Syllable-wise romanization cannot be shifted apart on joining scripts: their
+            // clusters stay at the main syllables' x positions and overlap when wider. Such
+            // lines keep the whole-line romanization instead, which flows naturally.
             if (cleanMain.isEmpty() || ScriptDetector.containsRtl(cleanMain)
+                    || LyricsTextUtils.containsJoiningScript(cleanMain)
                     || (ScriptDetector.detect(cleanMain) == ScriptDetector.Script.OTHER
                     && !ScriptDetector.containsCjk(cleanMain))
                     || LyricsRomanizer.isPurelyLatinScript(cleanMain)) {

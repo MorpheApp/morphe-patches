@@ -15,8 +15,6 @@ import static app.morphe.extension.shared.StringRef.str;
 import static app.morphe.extension.youtube.shared.LithoDrawables.getDrawableView;
 
 import android.app.Activity;
-import android.content.Context;
-import android.content.ContextWrapper;
 import android.content.pm.PackageManager;
 import android.content.res.Resources;
 import android.content.res.TypedArray;
@@ -1053,14 +1051,11 @@ public class ThemePatch extends BaseThemePatch {
                 return;
             }
 
-            Context context = animationView.getContext();
-            while (context instanceof ContextWrapper wrapper && !(context instanceof Activity)) {
-                context = wrapper.getBaseContext();
-            }
+            Activity activity = Utils.findActivity(animationView.getContext());
 
             // The glow animation is drawn on the color of the splash screen, so it continues
             // it. The Rive file is changed to use the color when it is read.
-            int color = context instanceof Activity activity
+            int color = activity != null
                     ? getSplashScreenBackgroundColor(activity)
                     : 0;
             if (Color.alpha(color) != 0xFF) {
@@ -1074,7 +1069,7 @@ public class ThemePatch extends BaseThemePatch {
             float artboardWidth = 0;
             float artboardHeight = 0;
             ViewGroup.LayoutParams params = animationView.getLayoutParams();
-            if (context instanceof Activity activity && params.width > 0) {
+            if (activity != null && params.width > 0) {
                 final float originalArtboardWidth = isRiveGlowLayout()
                         ? RIVE_GLOW_ARTBOARD_WIDTH
                         : RIVE_GLOW_MORPHE_2_ARTBOARD_WIDTH;
@@ -1095,7 +1090,7 @@ public class ThemePatch extends BaseThemePatch {
             riveGlowBackgroundColor = color;
             parent.setBackgroundColor(color);
 
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && context instanceof Activity activity) {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && activity != null) {
                 keepSplashScreenUntilRiveFrame(activity);
             }
 

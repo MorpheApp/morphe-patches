@@ -301,6 +301,12 @@ public final class LayoutComponentsFilter extends Filter {
             MEMBERS_ONLY_CHIP_ID
     );
 
+    private static final ByteArrayFilterGroup membersOnlyVideoBuffer = new ByteArrayFilterGroup(
+            null,
+            MEMBERS_ONLY_BADGE_ICON,
+            MEMBERS_ONLY_BADGE_LEGACY_ICON
+    );
+
     private static final ByteArrayFilterGroup mixPlaylistsBuffersExceptions = new ByteArrayFilterGroup(
             null,
             "cell_description_body",
@@ -441,7 +447,6 @@ public final class LayoutComponentsFilter extends Filter {
     private final StringFilterGroup membersOnlyShelfHeader;
     private final ByteArrayFilterGroup membersOnlyShelfHeaderBuffer;
     private final StringFilterGroup membersOnlyVideo;
-    private final ByteArrayFilterGroup membersOnlyVideoBuffer;
     private final StringFilterGroup notificationsMenuHeader;
     private final ByteArrayFilterGroup notificationsMenuHeaderBuffer;
     private final StringFilterGroup notifyMe;
@@ -571,12 +576,6 @@ public final class LayoutComponentsFilter extends Filter {
                 "grid_video_wrapper.e",
                 "lockup.e",
                 "video_lockup_with_attachment.e"
-        );
-
-        membersOnlyVideoBuffer = new ByteArrayFilterGroup(
-                null,
-                MEMBERS_ONLY_BADGE_ICON,
-                MEMBERS_ONLY_BADGE_LEGACY_ICON
         );
 
         // Header of the 'Members-only videos' shelf of the channel home tab.
@@ -1176,7 +1175,7 @@ public final class LayoutComponentsFilter extends Filter {
      * @param buffer Buffer of a whole video.
      * @return If the video has the 'Members only' badge.
      */
-    private boolean hasMembersOnlyBadge(byte[] buffer) {
+    public static boolean hasMembersOnlyBadge(byte[] buffer) {
         if (!membersOnlyVideoBuffer.check(buffer).isFiltered()) {
             return false;
         }

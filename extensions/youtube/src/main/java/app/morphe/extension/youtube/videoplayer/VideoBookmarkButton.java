@@ -35,7 +35,7 @@ public class VideoBookmarkButton {
             }
 
             if (Settings.VIDEO_BOOKMARKS_BUTTON.get()) {
-                PlayerOverlayButton.addButton(controlsView, PlayerIcons.name(ICON_BOOKMARK),
+                PlayerOverlayButton.addButton(controlsView, PlayerButton.VIDEO_BOOKMARK, PlayerIcons.name(ICON_BOOKMARK),
                         view -> addBookmark(),
                         view -> {
                             VideoBookmarksSheet.showCurrentVideo(view.getContext());
@@ -44,7 +44,7 @@ public class VideoBookmarkButton {
                 );
             }
             if (Settings.VIDEO_BOOKMARKS_LIBRARY_BUTTON.get()) {
-                PlayerOverlayButton.addButton(controlsView, PlayerIcons.name(ICON_LIBRARY),
+                PlayerOverlayButton.addButton(controlsView, PlayerButton.VIDEO_BOOKMARKS_LIBRARY, PlayerIcons.name(ICON_LIBRARY),
                         view -> VideoBookmarksSheet.showAll(view.getContext()),
                         null
                 );

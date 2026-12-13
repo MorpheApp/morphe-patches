@@ -186,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () => {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\'Android VR\' nécessite une connexion distincte. Appuyez ici pour continuer</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Actuellement connecté à \'Android VR\'</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">Pour utiliser cette fonctionnalité, définissez \'Client par défaut\' sur \'Android VR\'</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Pour utiliser cette fonctionnalité, définissez \'Client par défaut\' sur \'Android VR\'</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Contrôlé par MicroG-RE
+
+Pour utiliser l'ancienne méthode de connexion, désactivez 'Se connecter aux applications Google'"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Connexion à \'Android VR\'</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Se connecter à 'Android VR' peut résoudre les problèmes de lecture pour certains utilisateurs
 
@@ -532,6 +536,8 @@ L'identifiant de la vidéo que vous regardez est envoyé à l'API de Return YouT
   <string name="morphe_navigation_bar_glass_size_height">Hauteur</string>
   <string name="morphe_navigation_bar_glass_size_width">Largeur maximale</string>
   <string name="morphe_navigation_bar_glass_title">Activer la barre de navigation en verre</string>
+  <string name="morphe_navigation_buttons_order_title">Ordre des boutons de navigation</string>
+  <string name="morphe_navigation_buttons_order_summary">Faites glisser les boutons pour changer leur ordre dans la barre de navigation</string>
   <string name="morphe_positive_number_invalid">La valeur doit être un nombre positif</string>
   <string name="morphe_private_user_id_invalid">L\'ID utilisateur privé doit comporter au moins 30 caractères</string>
   <string name="morphe_private_user_id_title">Votre ID utilisateur privé</string>

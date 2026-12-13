@@ -81,7 +81,7 @@ public final class ChoiceGroup<T> {
         } else {
             layout.setOrientation(LinearLayout.VERTICAL);
             layout.setPadding(0, Dim.dp4, 0, Dim.dp4);
-            layout.setBackground(CustomDialog.createRoundedBackground(10, ThemeUtils.getEditTextBackground()));
+            layout.setBackground(CustomDialog.createCardBackground());
             // Keeps the touch ripple of the first and last row inside the rounded corners.
             layout.setClipToOutline(true);
         }
@@ -135,6 +135,15 @@ public final class ChoiceGroup<T> {
     }
 
     /**
+     * @return The view of the checked option, such as to scroll to it, or null if none is checked.
+     */
+    @Nullable
+    public View getCheckedView() {
+        final int index = options.indexOf(checked);
+        return index < 0 ? null : views.get(index);
+    }
+
+    /**
      * Shows a dimmed text at the end of the row of a list, such as the size of the option.
      */
     public void setSummary(@Nullable T option, @Nullable CharSequence summary) {
@@ -164,17 +173,14 @@ public final class ChoiceGroup<T> {
             if (chips) {
                 CustomDialog.setButtonColors((TextView) view, isChecked);
             } else {
-                view.findViewById(CustomDialogListPreference.ID_MORPHE_CHECK_ICON)
-                        .setVisibility(isChecked ? View.VISIBLE : View.GONE);
-                view.findViewById(CustomDialogListPreference.ID_MORPHE_CHECK_ICON_PLACEHOLDER)
-                        .setVisibility(isChecked ? View.GONE : View.INVISIBLE);
+                CustomDialogListPreference.setItemChecked(view, isChecked);
             }
         }
     }
 
     private View createRow(CharSequence label) {
-        final int textColor = ThemeUtils.getDialogTextColor();
-        LinearLayout row = CustomDialogListPreference.createCheckedListItem(context, textColor);
+        LinearLayout row = CustomDialogListPreference.createCheckedListItem(
+                context, ThemeUtils.getDialogTextColor());
         row.setMinimumHeight(Dim.dp48);
         row.setBackgroundResource(ThemeUtils.getThemeResourceId(
                 context, android.R.attr.selectableItemBackground));
@@ -182,11 +188,8 @@ public final class ChoiceGroup<T> {
         TextView text = row.findViewById(CustomDialogListPreference.ID_MORPHE_ITEM_TEXT);
         text.setText(label);
 
-        TextView summary = new TextView(context);
+        TextView summary = CustomDialog.createSecondaryText(context, "", 14);
         summary.setId(ID_SUMMARY);
-        summary.setTextSize(14);
-        summary.setTextColor(textColor);
-        summary.setAlpha(0.7f);
         summary.setSingleLine(true);
         summary.setVisibility(View.GONE);
         LinearLayout.LayoutParams summaryParams = new LinearLayout.LayoutParams(

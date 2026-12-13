@@ -24,7 +24,6 @@ import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
@@ -162,7 +161,6 @@ public final class NavigationBarTabsPreference extends Preference implements Set
                 })
                 .build();
 
-
         TextView messageView = new TextView(context);
         messageView.setText(str(NavigationProfileButtonPatch.isPatchIncluded()
                 ? "morphe_navigation_bar_tabs_dialog_summary_profile"
@@ -175,12 +173,7 @@ public final class NavigationBarTabsPreference extends Preference implements Set
         messageParams.bottomMargin = Dim.dp12;
         customDialog.addContent(messageView, messageParams);
 
-        ScrollView scrollView = new ScrollView(context);
-        scrollView.setVerticalScrollBarEnabled(false);
-        scrollView.setOverScrollMode(View.OVER_SCROLL_NEVER);
-        scrollView.addView(editor.content);
-        customDialog.addContent(scrollView,
-                new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1.0f));
+        customDialog.addScrollableContent(editor.content);
 
         customDialog.show();
     }

@@ -11,8 +11,10 @@ import static app.morphe.extension.shared.StringRef.str;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.RippleDrawable;
 import android.text.TextUtils;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -33,9 +35,10 @@ import app.morphe.extension.music.patches.lyrics.model.Lyrics;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsBackgroundStyle;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsDuetColors;
 import app.morphe.extension.music.patches.lyrics.ui.LyricsDuetColors.DuetSlot;
-import app.morphe.extension.music.patches.lyrics.ui.LyricsSheetChrome;
 import app.morphe.extension.music.settings.MusicActivityHook;
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
@@ -57,66 +60,52 @@ public final class LyricsDuetPaletteSheet {
         }
         Map<String, String> agentNames = lyrics == null ? null : lyrics.agentNames();
 
-        LinearLayout sheet = SheetBottomDialog.createMainLayout(
-                context, LyricsSheetChrome.BACKGROUND_COLOR);
+        LinearLayout sheet = SheetBottomDialog.createMainLayout(context);
+        sheet.setPadding(Dim.dp(20), 0, Dim.dp(20), Dim.dp(16));
+        sheet.addView(SheetBottomDialog.createTitle(context,
+                str("morphe_music_lyrics_duet_colors_title")));
         SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, sheet);
-        dialog.setCanceledOnTouchOutside(false);
-
-        LinearLayout sheetRoot = new LinearLayout(context);
-        sheetRoot.setOrientation(LinearLayout.VERTICAL);
-        sheetRoot.addView(LyricsSheetChrome.createTopBar(context,
-                str("morphe_music_lyrics_duet_colors_title"), dialog::dismissImmediately),
-                new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT,
-                        LinearLayout.LayoutParams.WRAP_CONTENT));
 
         TagStrip tagStrip = createTagStrip(context, slots, agentNames, onChanged);
-        ScrollView scroll = SheetBottomDialog.createCappedScrollView(context, 70);
-        scroll.addView(tagStrip.root(), new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT));
-        LinearLayout contentHost = LyricsSheetChrome.createContentHost(context);
-        contentHost.addView(scroll, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT));
+        TextView tagHint = CustomDialog.createSecondaryText(
+                context, str("morphe_music_lyrics_duet_colors_hint"), 14);
+        tagHint.setPadding(0, Dim.dp12, 0, 0);
 
-        TextView tagHint = new TextView(context);
-        tagHint.setText(str("morphe_music_lyrics_duet_colors_hint"));
-        tagHint.setTextColor(LyricsSheetChrome.DIALOG_BUTTON_TEXT_COLOR);
-        tagHint.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
-        tagHint.setPadding(0, Dim.dp10, 0, Dim.dp4);
-        contentHost.addView(tagHint, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT));
-        sheetRoot.addView(contentHost, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
+        LinearLayout content = new LinearLayout(context);
+        content.setOrientation(LinearLayout.VERTICAL);
+        content.addView(tagStrip.root());
+        content.addView(tagHint);
 
-        Button reset = CustomDialog.createAccentButton(
-                context, str("morphe_settings_reset"), () -> {
+        Button reset = pillButton(
+                context, str("morphe_settings_reset"),
+                ThemeUtils.getOkButtonTextColor(), ThemeUtils.getOkButtonBackgroundColor(), () -> {
                     LyricsDuetColors.resetAllToDefaults();
                     tagStrip.refresh().run();
                     if (onChanged != null) {
                         onChanged.run();
                     }
                 });
-        Button openTextSize = CustomDialog.createButton(
-                context, str("morphe_music_lyrics_text_size_title"), () -> {
+        Button openTextSize = pillButton(
+                context, str("morphe_music_lyrics_text_size_title"),
+                ThemeUtils.getCancelOrNeutralButtonTextColor(),
+                ThemeUtils.getCancelOrNeutralButtonBackgroundColor(), () -> {
                     dialog.dismissImmediately();
                     MusicActivityHook.openSettings(context, "morphe_music_lyrics_text_size");
                 });
-        LyricsSheetChrome.stylePrimaryButton(reset);
-        LyricsSheetChrome.styleInvertedButton(openTextSize);
-        LinearLayout buttonRow = CustomDialog.createButtonRow(context, reset, openTextSize);
-        LinearLayout dock = LyricsSheetChrome.createBottomDock(context);
-        dock.addView(buttonRow);
-        sheetRoot.addView(dock, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT));
+        ScrollView scroll = SheetBottomDialog.createCappedScrollView(context, 70);
+        scroll.addView(content);
+        sheet.addView(scroll);
+        LinearLayout actions = new LinearLayout(context);
+        actions.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+        LinearLayout.LayoutParams openParams = new LinearLayout.LayoutParams(0, Dim.dp(48), 1);
+        openParams.setMarginEnd(Dim.dp(8));
+        actions.addView(openTextSize, openParams);
+        actions.addView(reset, new LinearLayout.LayoutParams(0, Dim.dp(48), 1));
+        LinearLayout.LayoutParams actionsParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        actionsParams.topMargin = Dim.dp(12);
+        sheet.addView(actions, actionsParams);
 
-        sheet.addView(sheetRoot, new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT));
         try {
             dialog.show();
         } catch (WindowManager.BadTokenException ex) {
@@ -154,8 +143,8 @@ public final class LyricsDuetPaletteSheet {
                 GradientDrawable background = new GradientDrawable();
                 background.setShape(GradientDrawable.RECTANGLE);
                 background.setCornerRadius(Dim.dp(999));
-                background.setColor(LyricsAppearanceUi.withAlpha(color, 0x1F));
-                background.setStroke(Dim.dp(1), LyricsAppearanceUi.withAlpha(color, 0x80));
+                background.setColor(Utils.withAlpha(color, 0x1F));
+                background.setStroke(Dim.dp(1), Utils.withAlpha(color, 0x80));
                 tag.setBackground(background);
             }
         };
@@ -174,7 +163,7 @@ public final class LyricsDuetPaletteSheet {
             tag.setEllipsize(TextUtils.TruncateAt.END);
             tag.setIncludeFontPadding(false);
             tag.setFocusable(true);
-            tag.setMinHeight(Dim.dp(40));
+            tag.setMinHeight(Dim.dp(48));
             tag.setPadding(Dim.dp12, Dim.dp8, Dim.dp12, Dim.dp8);
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT,
@@ -255,9 +244,7 @@ public final class LyricsDuetPaletteSheet {
 
     private static int resolvedColor(String agentId) {
         if (LyricsDuetColors.AGENT_V1.equalsIgnoreCase(agentId.trim())) {
-            int slot = LyricsBackgroundStyle.savedTextColorSlot(false);
-            String custom = LyricsBackgroundStyle.savedCustomTextColor(false);
-            return LyricsBackgroundStyle.resolveTextColor(slot, custom, false);
+            return LyricsDuetColors.normalLineTextColor();
         }
         return LyricsDuetColors.parseHexOrDefault(
                 LyricsDuetColors.savedHex(agentId), LyricsDuetColors.defaultColor(agentId));
@@ -308,5 +295,27 @@ public final class LyricsDuetPaletteSheet {
             }
         }
         return "v" + Math.max(1, ordinal);
+    }
+
+    /** A 48dp pill action button styled like the playback speed sheet actions. */
+    private static Button pillButton(Context context, String label, int textColor,
+                                     int background, Runnable action) {
+        Button button = new Button(context);
+        button.setText(label);
+        button.setAllCaps(false);
+        button.setTextColor(textColor);
+        button.setMinWidth(0);
+        button.setMinimumWidth(0);
+        button.setMinHeight(0);
+        button.setMinimumHeight(0);
+        button.setPaddingRelative(Dim.dp(8), 0, Dim.dp(8), 0);
+        button.setStateListAnimator(null);
+        GradientDrawable shape = new GradientDrawable();
+        shape.setCornerRadius(Dim.dp(24));
+        shape.setColor(background);
+        int ripple = (textColor & 0x00FFFFFF) | 0x29000000;
+        button.setBackground(new RippleDrawable(ColorStateList.valueOf(ripple), shape, null));
+        button.setOnClickListener(view -> action.run());
+        return button;
     }
 }

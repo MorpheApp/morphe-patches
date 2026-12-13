@@ -22,7 +22,6 @@ import android.graphics.drawable.Animatable;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
-import android.graphics.drawable.ShapeDrawable;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
@@ -64,8 +63,8 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.misc.MediaTime;
 import app.morphe.extension.shared.requests.Requester;
 import app.morphe.extension.shared.theme.ThemeUtils;
-import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.shared.ui.Dim;
+import app.morphe.extension.shared.ui.SheetBottomDialog;
 import app.morphe.extension.youtube.patches.AddToQueuePatch;
 import app.morphe.extension.youtube.patches.CustomSeekbarThumbPatch;
 import app.morphe.extension.youtube.patches.DownloadsPatch;
@@ -250,14 +249,7 @@ final class OnTheGoSheet {
         top.setOnTouchListener(new DragToDismissListener());
         panel.addView(top, matchWidth(0));
 
-        View handle = new View(context);
-        ShapeDrawable handleBackground = CustomDialog.createRoundedBackground(4,
-                Utils.adjustColorBrightness(backgroundColor, 0.9f, 1.25f));
-        handle.setBackground(handleBackground);
-        LinearLayout.LayoutParams handleParams = new LinearLayout.LayoutParams(Dim.dp40, Dim.dp4);
-        handleParams.gravity = Gravity.CENTER_HORIZONTAL;
-        handleParams.topMargin = Dim.dp8;
-        top.addView(handle, handleParams);
+        top.addView(SheetBottomDialog.createHandleBar(context, backgroundColor));
 
         LinearLayout header = new LinearLayout(context);
         header.setOrientation(LinearLayout.HORIZONTAL);
@@ -266,7 +258,7 @@ final class OnTheGoSheet {
         TextView headerTitle = new TextView(context);
         headerTitle.setText(str("morphe_on_the_go_panel_title"));
         headerTitle.setTextColor(foregroundColor);
-        headerTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 20);
+        headerTitle.setTextSize(TypedValue.COMPLEX_UNIT_SP, 18);
         headerTitle.setTypeface(headerTitle.getTypeface(), Typeface.BOLD);
         header.addView(headerTitle, new LinearLayout.LayoutParams(
                 0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
@@ -276,9 +268,7 @@ final class OnTheGoSheet {
         header.addView(closeButton);
         top.addView(header, matchWidth(0));
 
-        View divider = new View(context);
-        divider.setBackgroundColor(buttonBackgroundColor);
-        panel.addView(divider, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Dim.dp1));
+        panel.addView(SheetBottomDialog.createDivider(context));
 
         ScrollView scrollView = createScrollView(context);
         panel.addView(scrollView, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));

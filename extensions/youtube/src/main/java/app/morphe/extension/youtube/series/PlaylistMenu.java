@@ -7,6 +7,8 @@
 
 package app.morphe.extension.youtube.series;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.app.Activity;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -18,6 +20,7 @@ import androidx.annotation.NonNull;
 import java.lang.ref.WeakReference;
 
 import app.morphe.extension.shared.ResourceUtils;
+import app.morphe.extension.shared.Utils;
 
 /** Adds Follow series to the native playlist toolbar. */
 public final class PlaylistMenu {
@@ -88,10 +91,10 @@ public final class PlaylistMenu {
         if (previous != null && previous != target) previous.removeItem(ITEM_ID);
         menu = new WeakReference<>(target);
         if (target.findItem(ITEM_ID) != null) return;
-        Activity activity = HistoryUi.activity(view.getContext());
+        Activity activity = Utils.findActivity(view.getContext());
         if (activity == null) return;
         String id = playlist;
-        MenuItem item = target.add(0, ITEM_ID, 0, UiText.get("morphe_series_tracker_follow"));
+        MenuItem item = target.add(0, ITEM_ID, 0, str("morphe_series_tracker_follow"));
         item.setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
         item.setOnMenuItemClickListener(
                 clicked -> {
@@ -106,7 +109,7 @@ public final class PlaylistMenu {
                     for (TrackerModels.Series s : rows)
                         if (s.id().equals(id)) {
                             item.setTitle(
-                                    UiText.get("morphe_series_tracker_view_series"));
+                                    str("morphe_series_tracker_view_series"));
                             item.setOnMenuItemClickListener(
                                     clicked -> {
                                         HistoryUi.openSeries(activity, id);

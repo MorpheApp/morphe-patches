@@ -14,6 +14,15 @@ import static org.junit.Assert.assertNull;
 
 import org.junit.Test;
 
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.net.InetAddress;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.atomic.AtomicInteger;
+
 public class AiProtocolDetectorTest {
 
     @Test
@@ -80,6 +89,63 @@ public class AiProtocolDetectorTest {
         assertEquals(AiProtocol.GEMINI, guess.protocol());
         assertTrue(guess.locked());
         assertEquals("gemini-2.5-flash", guess.suggestedModel());
+    }
+
+    @Test
+    public void allProbesFailReportsPreferredProtocolErrorNotLastProbe() throws Exception {
+        try (ServerSocket server = new ServerSocket(0, 50, InetAddress.getByName("127.0.0.1"))) {
+            AtomicInteger requestNumber = new AtomicInteger();
+            Thread serverThread = new Thread(() -> {
+                for (int request = 0; request < 4; request++) {
+                    try (Socket socket = server.accept()) {
+                        socket.setSoTimeout(5000);
+                        BufferedReader reader = new BufferedReader(
+                                new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));
+                        reader.readLine(); // request line
+                        int contentLength = 0;
+                        String line;
+                        while ((line = reader.readLine()) != null && !line.isEmpty()) {
+                            int colon = line.indexOf(':');
+                            if (colon > 0 && "Content-Length".equalsIgnoreCase(line.substring(0, colon))) {
+                                contentLength = Integer.parseInt(line.substring(colon + 1).trim());
+                            }
+                        }
+                        if (contentLength > 0) {
+                            reader.skip(contentLength);
+                        }
+
+                        byte[] payload = ("failed " + requestNumber.incrementAndGet())
+                                .getBytes(StandardCharsets.UTF_8);
+                        OutputStream out = socket.getOutputStream();
+                        byte[] headers = ("HTTP/1.1 404 Not Found\r\n"
+                                + "Content-Length: " + payload.length + "\r\n"
+                                + "Content-Type: text/plain\r\n"
+                                + "Connection: close\r\n\r\n").getBytes(StandardCharsets.UTF_8);
+                        out.write(headers);
+                        out.write(payload);
+                        out.flush();
+                    } catch (Exception ignored) {
+                        // The client-side result assertions report which probe went wrong.
+                    }
+                }
+            });
+            serverThread.setDaemon(true);
+            serverThread.start();
+
+            String baseUrl = "http://127.0.0.1:" + server.getLocalPort() + "/v1beta";
+            LyricsAiEndpointConfig.Endpoint endpoint = new LyricsAiEndpointConfig.Endpoint(
+                    baseUrl, "key", "gemini-flash-latest", "", "", "", AiProtocol.GEMINI);
+
+            try {
+                AiProtocolDetector.ValidationResult result = AiProtocolDetector.validateAndDetect(endpoint);
+
+                assertEquals(AiProtocol.GEMINI, result.protocol());
+                assertEquals("failed 1", result.error());
+            } finally {
+                server.close();
+                serverThread.join(2000);
+            }
+        }
     }
 
     @Test

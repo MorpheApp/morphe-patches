@@ -186,7 +186,7 @@ public final class SwipeControlsOverlayLayout extends RelativeLayout implements 
                 ResourceUtils.getIdentifierOrThrow(context, ResourceType.DRAWABLE, PlayerIcons.name(name)),
                 context.getTheme()
         );
-        drawable.setTint(SwipeControlsConfigurationProvider.OVERLAY_TEXT_COLOR);
+        drawable.mutate().setTint(SwipeControlsConfigurationProvider.OVERLAY_TEXT_COLOR);
         return drawable;
     }
 

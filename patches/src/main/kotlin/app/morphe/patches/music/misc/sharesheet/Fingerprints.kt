@@ -33,10 +33,11 @@ internal object ShareEntityServiceEndpointCommandFingerprint : Fingerprint(
     ),
     filters = listOf(
         opcode(Opcode.CHECK_CAST),
+        // 9.50+ reads the network status field between the cast and the call.
         methodCall(
             returnType = "Z",
             parameters = listOf(),
-            location = MatchAfterImmediately()
+            location = MatchAfterWithin(1)
         ),
         opcode(Opcode.MOVE_RESULT, location = MatchAfterImmediately()),
         fieldAccess(

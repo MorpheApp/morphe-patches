@@ -378,12 +378,6 @@ public class LyricsFontAndShareTest {
                 true, true, true, false, "Song - Artist");
         assertEquals("(Ooh)\n夢を見て\n(Yeah)\nYume wo mite\nDreaming\n\nSong - Artist", copied);
 
-        // Stage backdrop stays deep dark (< 45 channel max) even when card swatch is pure white (#FFFFFF)
-        int lightStage = LyricsShareDialog.computeStageBackdropColor(0xFFFFFFFF);
-        assertTrue(((lightStage >>> 16) & 0xFF) <= 40);
-        assertTrue(((lightStage >>> 8) & 0xFF) <= 40);
-        assertTrue((lightStage & 0xFF) <= 45);
-
         // Card width clamping and ShareSnapshot artwork ownership defaults
         assertEquals(120, LyricsShareCardRenderer.clampCardWidthPx(40));
         assertEquals(900, LyricsShareCardRenderer.clampCardWidthPx(900));

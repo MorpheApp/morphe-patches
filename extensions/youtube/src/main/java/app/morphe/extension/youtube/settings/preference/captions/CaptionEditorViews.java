@@ -21,7 +21,6 @@ import android.view.ViewGroup;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
-import android.widget.Switch;
 import android.widget.TextView;
 
 import app.morphe.extension.shared.theme.ThemeUtils;
@@ -127,16 +126,6 @@ final class CaptionEditorViews {
         params.topMargin = Dim.dp8;
         params.bottomMargin = Dim.dp8;
         column.addView(rule, params);
-    }
-
-    static Switch toggle(Context context, CharSequence title, boolean checked) {
-        Switch view = new Switch(context);
-        view.setText(title);
-        view.setTextSize(16);
-        view.setTextColor(ThemeUtils.getAppForegroundColor());
-        view.setMinHeight(Dim.dp48);
-        view.setChecked(checked);
-        return view;
     }
 
     record Focus(Object accessibilityTag, Object keyboardTag) {}

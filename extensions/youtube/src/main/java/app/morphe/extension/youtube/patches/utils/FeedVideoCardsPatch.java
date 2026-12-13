@@ -8,8 +8,6 @@
 package app.morphe.extension.youtube.patches.utils;
 
 import android.app.Activity;
-import android.content.Context;
-import android.content.ContextWrapper;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.Rect;
@@ -1174,11 +1172,8 @@ public final class FeedVideoCardsPatch {
      * of the opened video, so they look like a card. Feeds are in the window of the activity.
      */
     public static boolean isInDialog(ComponentHost host) {
-        Context context = host.getContext();
-        while (context instanceof ContextWrapper wrapper && !(context instanceof Activity)) {
-            context = wrapper.getBaseContext();
-        }
-        if (context instanceof Activity activity && activity.getWindow() != null) {
+        Activity activity = Utils.findActivity(host.getContext());
+        if (activity != null && activity.getWindow() != null) {
             View decorView = activity.getWindow().peekDecorView();
             if (decorView != null && host.getRootView() != decorView) {
                 return true;

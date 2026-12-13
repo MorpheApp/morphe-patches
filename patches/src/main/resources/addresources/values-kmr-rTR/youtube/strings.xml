@@ -480,6 +480,8 @@ Agahî: Dibe ku li ser weşanên zindî nexebite"</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">Ji bo pêşnaviyê thumbnailan bikişîne</string>
   <string name="morphe_feed_thumbnail_scrub_summary">Demekê li thumbnailê vîdyoyeke feedê bigire û ber bi aliyê wan ve bikişîne da ku pêşnaviyê bikişîne û wê di wextê hatî hilbijartin de veke. Ji bo betalkirinê, li derveyî thumbnailê ber bi jor an jî xwarê bikişîne</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Srubkirin vîdyoyê vedike</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Dema ku hûn srubkirina thumbnailê berdidin, vîdyoyê li wextê hatî hilbijartin veke. Ji bo tenê pêşbazkirinê veguherîne \"veguherandine\"</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Berde da ku were betalkirin</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Lêgerîna bi xişandinê çalak bike</string>
@@ -690,8 +692,6 @@ Ji bo gihîştina Mîhengên, bi rêya Navîgasyon → Toolbar → Buttona Mîhe
   <string name="morphe_navigation_bar_style_entry_3">Şefaf</string>
   <string name="morphe_navigation_bar_style_entry_4">Tije</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Dibe ku ev şêwaz ji aliyê cîhaza we an versiyona YouTube ve neyê piştgirîkirin, û dibe sedema pirsgirêkên layoutê an têkçûnê</string>
-  <string name="morphe_navigation_buttons_order_title">Rêza bişkokên navîgasyonê</string>
-  <string name="morphe_navigation_buttons_order_summary">Bişkokan bikşîne da ku rêza wan di şirîta navîgasyonê de biguherîne</string>
   <string name="morphe_show_search_button_title">Bişkoja Search nîşan bide</string>
   <string name="morphe_show_settings_button_type_summary">Dema çalak be, tikandin mîhengên Morphe vedike û pêl girtin mîhengên YouTube vedike; neçalak bike ji bo guhertinê</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -706,6 +706,13 @@ Ji bo gihîştina Mîhengên, bi rêya Navîgasyon → Toolbar → Buttona Mîhe
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Bişkojên pêşandanê</string>
   <string name="morphe_overlay_buttons_screen_summary">Hilbijêre kîjan bişkojan li ser lîstikvanê vîdyoyê xuya bibin</string>
+  <string name="morphe_player_buttons_layout_title">Pozîsyoneya bişkoşkan</string>
+  <string name="morphe_player_buttons_layout_summary">Bişkoşkan bikşîne da ku wan ber bi serê yan binê deryayê ve biguherînî</string>
+  <string name="morphe_player_buttons_layout_empty">Bişkoşkek veke da ku pozîsyona wê hilbijêrî</string>
+  <string name="morphe_player_buttons_layout_overlapping">Di rêzekê de bişkoşkan zêde ne, hin ji wan li ser hev dikevin</string>
+  <string name="morphe_player_buttons_layout_old_style">Bişkoşkan ên şêwaza kevin nayên guhertin</string>
+  <string name="morphe_player_buttons_layout_move_left">Bi çepê bimeşe</string>
+  <string name="morphe_player_buttons_layout_move_right">Bi rastê bimeşe</string>
   <string name="morphe_hide_autoplay_button_title">Bişkoja Autoplay veşêre</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">Bişkoja Captions veşêre</string>
@@ -862,7 +869,6 @@ Discovery tenê ID-ya vîdyoyê dişîne, ne kûkiyên YouTube an agahiyên hesa
   <string name="morphe_caption_appearance_shared_layout">Sêwirana hevpar</string>
   <string name="morphe_caption_appearance_bottom">Jêr</string>
   <string name="morphe_caption_appearance_top">Ser</string>
-  <string name="morphe_caption_appearance_accessibility_override">Ji hêla mîhengên nivîsên Android ve hatine guhertin.</string>
   <string name="morphe_caption_appearance_auto_save">Guhertin bi xweve tên savekirin</string>
   <string name="morphe_caption_appearance_reset_primary">Şêwaza sereke vegerîne</string>
   <string name="morphe_caption_appearance_reset_secondary">Şêwaza ducan vegerîne</string>
@@ -1950,8 +1956,6 @@ Ji bo nîşandana menûya 'Audio Track', 'Spoof video streams' biguherîne her c
   <string name="morphe_change_start_page_entry_your_clips">Klîpên te</string>
   <string name="morphe_change_start_page_entry_your_videos">Vîdyoyên we</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">Status barê ku barên jorîn digire çareser bike</string>
-  <string name="morphe_fix_status_bar_layout_summary">Layouta status barê li hev digire, da ku barên jorîn negire û li ser lîstikvanê valahiyek çênekin. Heke app têk bice an barên jorîn şaş xuya bikin, vê bigûhêre</string>
   <string name="morphe_hide_status_bar_title">Barê statûsê veşêre</string>
   <string name="morphe_hide_status_bar_ai_hint">Astira pergala li jor a bi saet, batarye û agahdarîyan veveşe</string>
   <string name="morphe_hide_status_bar_summary">Barê statûsa sîstemê veşêre. Ji bo demeke kurt xuyabûnê, ji jorê ber bi xwarê ve bikişîne</string>

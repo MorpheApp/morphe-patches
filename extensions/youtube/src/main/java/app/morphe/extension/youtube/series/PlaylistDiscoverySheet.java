@@ -7,6 +7,8 @@
 
 package app.morphe.extension.youtube.series;
 
+import static app.morphe.extension.shared.StringRef.str;
+
 import android.app.Activity;
 import android.text.TextUtils;
 import android.view.Gravity;
@@ -51,10 +53,10 @@ final class PlaylistDiscoverySheet {
         this.activity = activity;
         this.video = video;
         this.done = done;
-        sheet = new NativeSheet(activity, "morphe_series_tracker_follow");
-        sheet.message("morphe_series_tracker_finding_playlists");
-        sheet.action("morphe_cancel", this::dismiss, false);
-        sheet.action("morphe_series_tracker_paste_playlist", () -> choose(""), false);
+        sheet = new NativeSheet(activity, str("morphe_series_tracker_follow"));
+        sheet.message(str("morphe_series_tracker_finding_playlists"));
+        sheet.action(str("morphe_cancel"), this::dismiss, false);
+        sheet.action(str("morphe_series_tracker_paste_playlist"), () -> choose(""), false);
         sheet.onDismiss(
                 () -> {
                     finished = true;

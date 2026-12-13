@@ -186,7 +186,11 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary">\"Android VR\" потребує окремого входу. Натисніть тут, щоб продовжити</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_signed_in">Наразі ви ввійшли в \"Android VR\"</string>
   <!-- "Default client" must be the same translated text as morphe_spoof_video_streams_client_type_title -->
-  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled">Щоб використовувати цю функцію, змініть \"Типовий клієнт\" на \"Android VR\"</string>
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_generic">Щоб використовувати цю функцію, змініть \"Типовий клієнт\" на \"Android VR\"</string>
+  <!-- "Sign in to Google apps" must be the same translated text as morphe_gms_core_remote_auth_title -->
+  <string name="morphe_spoof_video_streams_sign_in_android_vr_about_summary_disabled_remote">"Керується MicroG-RE
+
+Щоб використовувати застарілий процес входу, вимкніть \"Вхід у додатки Google\""</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_title">Вхід у \"Android VR\"</string>
   <string name="morphe_spoof_video_streams_sign_in_android_vr_dialog_not_signed_in_message">"Вхід у \"Android VR\" може виправити проблеми з відтворенням для деяких користувачів
 
@@ -532,6 +536,8 @@ document.addEventListener('DOMContentLoaded', () =&gt; {
   <string name="morphe_navigation_bar_glass_size_height">Висота</string>
   <string name="morphe_navigation_bar_glass_size_width">Максимальна ширина</string>
   <string name="morphe_navigation_bar_glass_title">Увімкнути скляну панель навігації</string>
+  <string name="morphe_navigation_buttons_order_title">Порядок кнопок панелі навігації</string>
+  <string name="morphe_navigation_buttons_order_summary">Перетягуйте кнопки, щоб змінити їхній порядок на панелі навігації</string>
   <string name="morphe_positive_number_invalid">Значення має бути додатним числом</string>
   <string name="morphe_private_user_id_invalid">Особистий ID користувача повинен мати довжину не менше 30 символів</string>
   <string name="morphe_private_user_id_title">Ваш особистий ID користувача</string>

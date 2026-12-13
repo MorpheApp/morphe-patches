@@ -480,6 +480,8 @@ Informacija: gali neveikti tiesioginių transliacijų atveju"</string>
   <!-- interaction.seekbar.feedThumbnailScrubPatch -->
   <string name="morphe_feed_thumbnail_scrub_title">Perverskite miniaturėles, kad peržiūrėtumėte</string>
   <string name="morphe_feed_thumbnail_scrub_summary">Trumpai palaikykite „feed“ vaizdo įrašo miniaturėlę ir vilkite šoniniu kryptimi, kad peržiūrėtumėte vaizdo įrašą ir atidarytumėte jį pasirinktu laiku. Norėdami atšaukti, stumkite į viršų arba žemyn už miniaturėlės ribų</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_title">Peržiūrint atleidus atidaryti vaizdo įrašą</string>
+  <string name="morphe_feed_thumbnail_scrub_open_on_release_summary">Atleidus pirštą nuo peržiūros, vaizdo įrašas bus atidarytas pasirinktu laiku. Išjunkite, jei norite tik peržiūrėti</string>
   <string name="morphe_feed_thumbnail_scrub_release_to_cancel">Atleiskite, kad atšauktumėte</string>
   <!-- interaction.seekbar.enableSlideToSeekPatch -->
   <string name="morphe_slide_to_seek_title">Įjungti perėjimą vilkiant</string>
@@ -690,8 +692,6 @@ Norėdami pasiekti Nustatymus, įjunkite Nustatymų mygtuką per Navigacija → 
   <string name="morphe_navigation_bar_style_entry_3">Skaidrus</string>
   <string name="morphe_navigation_bar_style_entry_4">Nepermatomas</string>
   <string name="morphe_navigation_bar_style_user_dialog_message">Šio stiliaus jūsų įrenginys arba „YouTube“ versija gali nepalaikyti, vilketas gali sukelti išdėstymo problemų arba programos lūžimus</string>
-  <string name="morphe_navigation_buttons_order_title">Navigacijos mygtukų tvarka</string>
-  <string name="morphe_navigation_buttons_order_summary">Vilkite mygtukus, kad pakeistumėte jų tvarką navigacijos juostoje</string>
   <string name="morphe_show_search_button_title">Rodyti paieškos mygtuką</string>
   <string name="morphe_show_settings_button_type_summary">Įjungus šią funkciją, paliesus atsidaro \"Morphe\" nustatymai, o ilgiau paspaudus – \"YouTube\" nustatymai; išjunkite, norėdami pakeisti jų vietą</string>
   <!-- 'Watch later' should be translated using the same localized wording YouTube displays for the playlist. -->
@@ -706,6 +706,13 @@ Norėdami pasiekti Nustatymus, įjunkite Nustatymų mygtuką per Navigacija → 
   <!-- layout.buttons.overlay.hidePlayerOverlayButtonsPatch -->
   <string name="morphe_overlay_buttons_screen_title">Perdangos mygtukai</string>
   <string name="morphe_overlay_buttons_screen_summary">Pasirinkite, kurie mygtukai rodomi virš vaizdo grotuvo</string>
+  <string name="morphe_player_buttons_layout_title">Mygtukų pozicijos</string>
+  <string name="morphe_player_buttons_layout_summary">Vilkite mygtukus, kad perkeltumėte juos į grotuvo viršų arba apačią</string>
+  <string name="morphe_player_buttons_layout_empty">Įjunkite mygtuką, kad pasirinktumėte jo poziciją</string>
+  <string name="morphe_player_buttons_layout_overlapping">Vienoje eilutėje per daug mygtukų, kai kurie jų persidengia</string>
+  <string name="morphe_player_buttons_layout_old_style">Senojo stiliaus mygtukų perkelti negalima</string>
+  <string name="morphe_player_buttons_layout_move_left">Keliauti į kairę</string>
+  <string name="morphe_player_buttons_layout_move_right">Keliauti į dešinę</string>
   <string name="morphe_hide_autoplay_button_title">Slėpti automatinio atkūrimo mygtuką</string>
   <!-- This button does not display any text, but 'Captions' should match the language used in 'morphe_hide_player_flyout_captions_title'. -->
   <string name="morphe_hide_captions_button_title">Slėpti subtitrų mygtuką</string>
@@ -862,7 +869,6 @@ Paieška siunčia vaizdo įrašo ID, o ne YouTube slaptaus raktą ar paskyros du
   <string name="morphe_caption_appearance_shared_layout">Bendras išdėstymas</string>
   <string name="morphe_caption_appearance_bottom">Apačia</string>
   <string name="morphe_caption_appearance_top">Viršuje</string>
-  <string name="morphe_caption_appearance_accessibility_override">Perrašyta „Android“ subtitrų nustatymų.</string>
   <string name="morphe_caption_appearance_auto_save">Klaidios išsaugo automatiškai</string>
   <string name="morphe_caption_appearance_reset_primary">Atstatyti pagrindinį stilių</string>
   <string name="morphe_caption_appearance_reset_secondary">Atstatyti antrinį stilių</string>
@@ -1950,8 +1956,6 @@ Kad būtų rodomas meniu „Garso takelis“, parinktyje „Maskuoti vaizdo įra
   <string name="morphe_change_start_page_entry_your_clips">Jūsų klipai</string>
   <string name="morphe_change_start_page_entry_your_videos">Jūsų vaizdo įrašai</string>
   <!-- layout.statusbar.hideStatusBarPatch -->
-  <string name="morphe_fix_status_bar_layout_title">Ištaisyti būsenos juostą, dengiančią viršutines juostas</string>
-  <string name="morphe_fix_status_bar_layout_summary">Laiko būsenos juostos išdėstymą nuoseklų, kad ji nengeltų viršutinių juostų ir nepaliktų tuščios vietos virš grojimo įrenginio. Išjunkite šią parinktį, jei programėlė žlunga arba viršutinės juostos atrodo netinkamai</string>
   <string name="morphe_hide_status_bar_title">Slėpti būsenos juostą</string>
   <string name="morphe_hide_status_bar_ai_hint">Paslėpkite sistemos juostą viršuje, kurioje yra laikrodis, baterija ir pranešimai</string>
   <string name="morphe_hide_status_bar_summary">Paslepia sistemos būsenos juostą. Braukite žemyn nuo viršutinio krašto, kad ją trumpam parodytumėte</string>

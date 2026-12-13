@@ -9,16 +9,10 @@ package app.morphe.extension.youtube.patches.utils;
 
 import static app.morphe.extension.shared.StringRef.str;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.util.Pair;
-import android.util.TypedValue;
-import android.view.Gravity;
 import android.view.View;
-import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import android.widget.TextView;
 
 import androidx.annotation.GuardedBy;
 
@@ -26,7 +20,6 @@ import org.apache.commons.collections4.BidiMap;
 import org.apache.commons.collections4.bidimap.DualHashBidiMap;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.BiConsumer;
@@ -37,8 +30,6 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.innertube.utils.AuthUtils;
-import app.morphe.extension.shared.theme.ThemeUtils;
-import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.SheetBottomDialog;
 import app.morphe.extension.youtube.patches.LoadVideoPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
@@ -153,65 +144,22 @@ public class PlaylistPatch {
     }
 
     private static void buildBottomSheetDialog(Context context, QueueManager[] queueManagerEntries) {
-        SheetBottomDialog.DraggableLinearLayout mainLayout = SheetBottomDialog
-                .createMainLayout(context, null);
+        LinearLayout mainLayout = SheetBottomDialog.createMainLayout(context);
+        SheetBottomDialog.SlideDialog dialog = SheetBottomDialog.createSlideDialog(context, mainLayout);
 
-        Map<View, Function<Context, Void>> actionsMap = new LinkedHashMap<>(2 * queueManagerEntries.length);
         for (QueueManager queueManager : queueManagerEntries) {
-            View itemLayout = createItemLayout(context, queueManager.label, queueManager.drawableId);
-            actionsMap.put(itemLayout, queueManager.onClickAction);
-            mainLayout.addView(itemLayout);
-        }
-
-        SheetBottomDialog.SlideDialog dialog = SheetBottomDialog
-                .createSlideDialog(context, mainLayout);
-
-        for (Map.Entry<View, Function<Context, Void>> entry : actionsMap.entrySet()) {
-            Function<Context, Void> action = entry.getValue();
-            entry.getKey().setOnClickListener(v -> {
+            mainLayout.addView(createItemLayout(context, queueManager.label, queueManager.drawableId, () -> {
                 dialog.dismiss();
-                action.apply(context);
-            });
+                queueManager.onClickAction.apply(context);
+            }));
         }
 
         dialog.show();
     }
 
-    @SuppressLint("ResourceType")
-    private static View createItemLayout(Context context, String title, int iconId) {
-        LinearLayout row = createRow(context);
-
-        ImageView icon = new ImageView(context);
-        icon.setImageResource(iconId);
-        icon.setColorFilter(ThemeUtils.getAppForegroundColor());
-        LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(Dim.dp24, Dim.dp24);
-        iconParams.setMarginEnd(Dim.dp16);
-        icon.setLayoutParams(iconParams);
-        row.addView(icon);
-
-        TextView text = new TextView(context);
-        text.setText(title);
-        text.setTextColor(ThemeUtils.getAppForegroundColor());
-        text.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
-        LinearLayout.LayoutParams textParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        text.setLayoutParams(textParams);
-        row.addView(text);
-
-        return row;
-    }
-
-    private static LinearLayout createRow(Context context) {
-        LinearLayout row = new LinearLayout(context);
-        row.setOrientation(LinearLayout.HORIZONTAL);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(Dim.dp16, Dim.dp16, Dim.dp16, Dim.dp16);
-        row.setClickable(true);
-        row.setFocusable(true);
-
-        row.setBackgroundResource(ThemeUtils.getThemeResourceId(
-                context, android.R.attr.selectableItemBackground));
-        return row;
+    private static View createItemLayout(Context context, String title, int iconId, Runnable onClick) {
+        return SheetBottomDialog.createActionRow(context,
+                iconId == 0 ? null : context.getDrawable(iconId), title, null, onClick);
     }
 
     private static void fetchQueue(Context context, boolean remove, boolean openPlaylist,
@@ -317,37 +265,22 @@ public class PlaylistPatch {
                 GetPlaylistsRequest.clear();
                 if (playlists == null || playlists.isEmpty()) return;
                 Utils.runOnMainThread(() -> {
-                    SheetBottomDialog.DraggableLinearLayout mainLayout = SheetBottomDialog
-                            .createMainLayout(context, null);
-                    Map<View, Runnable> actionsMap = new LinkedHashMap<>(2 * playlists.size());
+                    LinearLayout mainLayout = SheetBottomDialog.createMainLayout(context);
+                    SheetBottomDialog.SlideDialog dialog =
+                            SheetBottomDialog.createSlideDialog(context, mainLayout);
                     int libraryIconId = QueueManager.SAVE_QUEUE.drawableId;
 
                     LinearLayout listContainer = new LinearLayout(context);
                     listContainer.setOrientation(LinearLayout.VERTICAL);
-
                     for (Pair<String, String> playlist : playlists) {
-                        String listId = playlist.first;
-                        String title = playlist.second;
-                        Runnable action = () -> onSelected.accept(listId, title);
-                        View itemLayout = createItemLayout(context, title, libraryIconId);
-                        actionsMap.put(itemLayout, action);
-                        listContainer.addView(itemLayout);
-                    }
-
-                    ScrollView scrollView = SheetBottomDialog.createCappedScrollView(
-                            context, PLAYLIST_LIST_MAX_HEIGHT_PERCENT);
-                    scrollView.addView(listContainer);
-                    mainLayout.addView(scrollView);
-
-                    SheetBottomDialog.SlideDialog dialog = SheetBottomDialog
-                            .createSlideDialog(context, mainLayout);
-                    for (Map.Entry<View, Runnable> entry : actionsMap.entrySet()) {
-                        Runnable action = entry.getValue();
-                        entry.getKey().setOnClickListener(v -> {
+                        listContainer.addView(createItemLayout(context, playlist.second, libraryIconId, () -> {
                             dialog.dismiss();
-                            action.run();
-                        });
+                            onSelected.accept(playlist.first, playlist.second);
+                        }));
                     }
+
+                    SheetBottomDialog.addScrollableContent(mainLayout, listContainer,
+                            PLAYLIST_LIST_MAX_HEIGHT_PERCENT);
                     dialog.show();
                 });
             });
