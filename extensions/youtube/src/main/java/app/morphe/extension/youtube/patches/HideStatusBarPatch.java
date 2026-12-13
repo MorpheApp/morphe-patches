@@ -17,6 +17,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.view.DisplayCutout;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowInsets;
 import android.view.WindowInsetsController;
@@ -671,13 +672,27 @@ public final class HideStatusBarPatch {
      * <p>
      * The status bar background view is sized with the stable status bar inset,
      * so when the status bar is hidden it covers the search bar and channel page top bar.
+     * <p>
+     * The first height is read from the stable insets of the window before its position is known,
+     * see {@link #watchWindowPosition(Activity)}, so on a window kept below the status bar it still
+     * has the height of the whole status bar and draws an empty bar above the top bars
+     * (<a href="https://github.com/MorpheApp/morphe-patches/issues/2969">issue 2969</a>).
+     * The height is kept within the part of the status bar over the window.
      */
     public static void hideStatusBarBackground(View view) {
         final int height = view.getHeight();
+        final int maxInsetTop = maxWindowInsetTop;
         if (height != lastStatusBarBackgroundHeight) {
             lastStatusBarBackgroundHeight = height;
             Logger.printDebug(() -> "Status bar background height: " + height
-                    + " (largest window inset top: " + maxWindowInsetTop + ")");
+                    + " (largest window inset top: " + maxInsetTop + ")");
+        }
+
+        ViewGroup.LayoutParams params = view.getLayoutParams();
+        if (maxInsetTop >= 0 && params != null && params.height > maxInsetTop) {
+            Logger.printDebug(() -> "Status bar background height limited: " + params.height + " -> " + maxInsetTop);
+            params.height = maxInsetTop;
+            view.setLayoutParams(params);
         }
 
         if (HIDE_STATUS_BAR) {
