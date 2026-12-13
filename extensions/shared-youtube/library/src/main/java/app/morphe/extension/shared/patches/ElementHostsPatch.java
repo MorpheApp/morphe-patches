@@ -357,8 +357,8 @@ public final class ElementHostsPatch {
      */
     @Nullable
     static String findElementIdentifier(byte[] element) {
-        for (int index = indexOf(element, TEMPLATE_EXTENSION, 0); index >= 0;
-             index = indexOf(element, TEMPLATE_EXTENSION, index + 1)) {
+        for (int index = indexOfTemplateExtension(element, 0); index >= 0;
+             index = indexOfTemplateExtension(element, index + 1)) {
             int end = index + TEMPLATE_EXTENSION.length;
             while (end < element.length && isIdentifierChar(element[end])) {
                 end++;
@@ -394,11 +394,11 @@ public final class ElementHostsPatch {
 
     private static final byte[] TEMPLATE_EXTENSION = ".eml".getBytes(StandardCharsets.US_ASCII);
 
-    private static int indexOf(byte[] bytes, byte[] search, int from) {
+    private static int indexOfTemplateExtension(byte[] bytes, int from) {
         outer:
-        for (int i = from, last = bytes.length - search.length; i <= last; i++) {
-            for (int j = 0; j < search.length; j++) {
-                if (bytes[i + j] != search[j]) {
+        for (int i = from, last = bytes.length - TEMPLATE_EXTENSION.length; i <= last; i++) {
+            for (int j = 0; j < TEMPLATE_EXTENSION.length; j++) {
+                if (bytes[i + j] != TEMPLATE_EXTENSION[j]) {
                     continue outer;
                 }
             }

@@ -79,7 +79,7 @@ public final class FeedEngagementCountsPatch {
             && Settings.RYD_FEED_COUNTS_POSITION.get() == FeedCountsPosition.MIDDLE_RIGHT;
 
     /**
-     * @return If the counts are at the top left corner of the thumbnails of the view.
+     * @return If the counts are in the top left corner of the thumbnails of the view.
      */
     public static boolean isAtTopLeft(View view) {
         return ENABLED && !NEXT_TO_VIEW_COUNT && !MIDDLE_RIGHT
@@ -94,7 +94,7 @@ public final class FeedEngagementCountsPatch {
         NEXT_TO_VIEW_COUNT,
         /** Below each other, at the middle of the right edge of the thumbnail, below the Watch later button. */
         MIDDLE_RIGHT,
-        /** Below each other, at the top left corner of the thumbnail. */
+        /** Below each other, in the top left corner of the thumbnail. */
         TOP_LEFT
     }
 
@@ -846,9 +846,10 @@ public final class FeedEngagementCountsPatch {
             final float textSize = FeedViewCountPatch.getBadgeTextSize(host, height);
             final int gap = px(DURATION_GAP_DP);
             // The row does not overlap the duration badge, or the edge of the thumbnail.
+            final int edgeLimit = rtl ? thumbnailLeft + margin : thumbnailRight - margin;
             final int durationLimit = duration != null
                     ? (rtl ? duration.right + gap : duration.left - gap)
-                    : (rtl ? thumbnailLeft + margin : thumbnailRight - margin);
+                    : edgeLimit;
 
             // Right after the view count badge.
             if (viewCount != null && setRow(host, loading, textSize, true,
@@ -871,7 +872,6 @@ public final class FeedEngagementCountsPatch {
             if (aboveTop < (thumbnail != null ? thumbnail.top : 0) + margin) {
                 return false;
             }
-            final int edgeLimit = rtl ? thumbnailLeft + margin : thumbnailRight - margin;
             for (float scale : ROW_TEXT_SCALES) {
                 if (setRow(host, loading, textSize * scale, false, start, aboveTop, aboveBottom, edgeLimit, rtl)) {
                     return true;
@@ -883,7 +883,7 @@ public final class FeedEngagementCountsPatch {
         /**
          * Places the row if it fits.
          *
-         * @param start Where the row starts: its left, or its right in right to left languages.
+         * @param start Where the row starts: the left edge, or the right edge in right to left languages.
          * @param limit Where the row must end at most.
          * @return If the row fits.
          */

@@ -407,7 +407,7 @@ public final class FeedVideoActionsPatch {
             int top = thumbnailTop + dp(host, BADGE_MARGIN_DP);
             int right = host.getWidth() - thumbnailInset - dp(host, BADGE_RIGHT_MARGIN_DP);
             View owner = side == null ? host : side;
-            if (side != null) {
+            if (sideBounds != null) {
                 // The image, including its overlay, moves with the native swipe-to-remove row.
                 top = sideBounds.top + dp(host, BADGE_MARGIN_DP);
                 right = sideBounds.right - dp(host, BADGE_RIGHT_MARGIN_DP);
@@ -425,7 +425,7 @@ public final class FeedVideoActionsPatch {
             }
             final int gap = dp(host, BADGE_MARGIN_DP);
             final int buttonSpan = visibleButtonCount * size + (visibleButtonCount - 1) * gap;
-            final int thumbnailHeight = side == null
+            final int thumbnailHeight = sideBounds == null
                     ? Math.round(host.getWidth() * THUMBNAIL_RATIO) : sideBounds.height();
             final boolean horizontal = visibleButtonCount > 1
                     && thumbnailHeight < buttonSpan + 2 * dp(host, BADGE_MARGIN_DP);
@@ -439,12 +439,11 @@ public final class FeedVideoActionsPatch {
             setBounds(right - width, top, right, top + height);
             if (FeedEngagementCountsPatch.isAtTopLeft(host)) {
                 inlineOffsetX = -dp(host, INLINE_PLAYER_BUTTON_DP) - gap;
-                inlineOffsetY = 0;
             } else {
-                final int left = (side == null ? thumbnailInset : sideBounds.left) + dp(host, BADGE_RIGHT_MARGIN_DP);
+                final int left = (sideBounds == null ? thumbnailInset : sideBounds.left) + dp(host, BADGE_RIGHT_MARGIN_DP);
                 inlineOffsetX = left - (right - width);
-                inlineOffsetY = 0;
             }
+            inlineOffsetY = 0;
             watchLater.setBounds(0, 0, size, size);
             final int queueLeft = showWatchLater && horizontal ? size + gap : 0;
             final int queueTop = showWatchLater && !horizontal ? size + gap : 0;
@@ -873,8 +872,8 @@ public final class FeedVideoActionsPatch {
      * unless a text is shown above it.
      *
      * <p>
-     * The thumbnail of the cards of the "Feed card layout" patch is narrower than the host,
-     * and its duration can be drawn by the host of the whole thumbnail, so it is found
+     * The thumbnail of the cards of the "Feed card layout" patch is narrower than the host.
+     * Its duration can be drawn by the host of the whole thumbnail, so it is found
      * the same way as for the view count badge.
      *
      * @param inset Set to the space between the end of the button and the edge of the host,
@@ -1021,9 +1020,9 @@ public final class FeedVideoActionsPatch {
 
     /**
      * RenderNext draws the menu button as an image, which has no description, so the image
-     * is used only if no view of the card is the menu button. The image with the icon of a menu is used,
-     * otherwise an image of that shape only if no other one is in its row, such as the save button
-     * of the cards of the "Feed card layout" patch, as nothing else tells which one is the menu.
+     * is used only if no view of the card is the menu button. The image with the icon of a menu is used.
+     * Without one, an image of that shape is used only if no other one is in its row, as nothing else tells
+     * which one is the menu. The cards of the "Feed card layout" patch have a save button in that row.
      */
     @Nullable
     private static MenuButton findMenuButton(ViewGroup root, String learned, @Nullable Rect sideThumbnail) {
@@ -1266,9 +1265,9 @@ public final class FeedVideoActionsPatch {
 
         if (menuButton == null) {
             if (card != null) {
-                // Litho mounts only the part of a card that is shown, so the menu button below
-                // the thumbnail, such as of the classic layout, is not mounted while only the
-                // thumbnail is shown, as when the card leaves the screen. The button is kept
+                // Litho mounts only the part of a card that is shown. The menu button below the
+                // thumbnail, such as of the classic layout, is not mounted while only the thumbnail
+                // is shown, as when the card leaves the screen. The button is kept
                 // until the card is fully shown and still has no menu button.
                 if (card.buttons.added && isVideoShaped(host) && FeedVideoCardsPatch.scheduleScrollCheck(host)) {
                     return card;
@@ -1315,9 +1314,9 @@ public final class FeedVideoActionsPatch {
     /**
      * Called when {@link FeedVideoCardsPatch} checks a card, which happens after a host is
      * laid out, and again while the list scrolls and the card is partly shown. Litho mounts
-     * only the part of a card that is shown, so the menu button of a card that enters from
-     * the top of the list may not be found when it is laid out, and the card may not be laid
-     * out again once it is shown.
+     * only the part of a card that is shown. The menu button of a card that enters from the top
+     * of the list may not be found when it is laid out, and the card may not be laid out again
+     * once it is shown.
      *
      * @param videoId    The video of the card, or null if the card is not a known video.
      * @param textsDrawn If the texts of the card are drawn. Litho mounts only the part of a card that is shown,
@@ -1380,10 +1379,10 @@ public final class FeedVideoActionsPatch {
             // A second finger is a zoom or a scroll, never a long press or a scrub.
             if (action == MotionEvent.ACTION_POINTER_DOWN
                     && (gestureMode == GESTURE_PENDING || gestureMode == GESTURE_SCRUBBING)) {
-                // The children get no more of the gesture if their touch was already cancelled.
-                final boolean childrenCancelled = gestureMode == GESTURE_SCRUBBING || scrubState == SCRUB_ARMED;
+                // The children get no more of the gesture if their touch was already canceled.
+                final boolean childrenCanceled = gestureMode == GESTURE_SCRUBBING || scrubState == SCRUB_ARMED;
                 resetGesture();
-                return childrenCancelled;
+                return childrenCanceled;
             }
             switch (gestureMode) {
                 case GESTURE_BADGE -> {

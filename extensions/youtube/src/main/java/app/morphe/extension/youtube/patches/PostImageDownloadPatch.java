@@ -624,10 +624,11 @@ public final class PostImageDownloadPatch {
      * The posts of the community of a channel have a Quote button instead of the Share button.
      */
     private static void markShareOrCommentButton(List<ProtoNode> element, String marker, String identifier) {
-        if (!markCommandButton(element, marker, SHARE_ENDPOINT_FIELD, null)
-                && !markCommandButton(element, marker, ENGAGEMENT_PANEL_FIELD, COMMENTS_PANEL_PREFIX)) {
-            Logger.printDebug(() -> "Post without a Share or Comment button: " + identifier);
+        if (markCommandButton(element, marker, SHARE_ENDPOINT_FIELD, null)
+                || markCommandButton(element, marker, ENGAGEMENT_PANEL_FIELD, COMMENTS_PANEL_PREFIX)) {
+            return;
         }
+        Logger.printDebug(() -> "Post without a Share or Comment button: " + identifier);
     }
 
     /**

@@ -687,11 +687,11 @@ public final class PageAmbientColors {
      * is still drawn with its views until its animation ends.
      */
     private static boolean isDrawn(View view) {
-        View parent = view;
-        while (parent != null && (parent.getVisibility() == View.VISIBLE || parent.getAnimation() != null)) {
-            parent = parentOf(parent);
+        if (!view.isAttachedToWindow()) return false;
+        for (View parent = view; parent != null; parent = parentOf(parent)) {
+            if (parent.getVisibility() != View.VISIBLE && parent.getAnimation() == null) return false;
         }
-        return parent == null && view.isAttachedToWindow();
+        return true;
     }
 
     /** The glow of the page in view, which the toolbar continues. */
@@ -1141,13 +1141,12 @@ public final class PageAmbientColors {
         return Math.max(0, Math.min(sampleSpan, (value - origin) * sampleSpan / span));
     }
 
-    private static void mapRegionToSample(Rect source, Rect union, int sampleWidth, int sampleHeight,
-                                          int[] out, int offset) {
-        final int left = mapSampleStart(source.left, union.left, union.width(), sampleWidth);
+    private static void mapRegionToSample(Rect source, Rect union, int sampleHeight, int[] out, int offset) {
+        final int left = mapSampleStart(source.left, union.left, union.width(), SAMPLE_WIDTH);
         final int top = mapSampleStart(source.top, union.top, union.height(), sampleHeight);
-        int right = mapSampleEnd(source.right, union.left, union.width(), sampleWidth);
+        int right = mapSampleEnd(source.right, union.left, union.width(), SAMPLE_WIDTH);
         int bottom = mapSampleEnd(source.bottom, union.top, union.height(), sampleHeight);
-        if (right <= left) right = Math.min(sampleWidth, left + 1);
+        if (right <= left) right = Math.min(SAMPLE_WIDTH, left + 1);
         if (bottom <= top) bottom = Math.min(sampleHeight, top + 1);
         out[offset] = left;
         out[offset + 1] = top;
@@ -1617,7 +1616,7 @@ public final class PageAmbientColors {
 
         private void updateStatusBarCover(View root) {
             int coverHeight = 0;
-            if (page == Page.CHANNEL && isLit()) {
+            if (page == Page.CHANNEL) {
                 View toolbar = topToolbarRef.get();
                 if (toolbar != null && toolbar.isShown() && isInside(toolbar, root)) {
                     root.getLocationInWindow(location);
@@ -1679,7 +1678,7 @@ public final class PageAmbientColors {
             @Override
             public void draw(@NonNull Canvas canvas) {
                 View root = rootRef.get();
-                if (root == null || page != Page.CHANNEL || !isLit() || !hasColors || isInsideLitPage(root)) return;
+                if (root == null || page != Page.CHANNEL || !hasColors || isInsideLitPage(root)) return;
                 if (!isCurrent() && !isHandingOver()) return;
                 Rect bounds = getBounds();
                 if (bounds.isEmpty()) return;
@@ -2048,13 +2047,13 @@ public final class PageAmbientColors {
                         Math.round(SAMPLE_WIDTH * rect.height() / (float) rect.width())));
                 final int[] sampleRegions;
                 if (!bannerRect.isEmpty() && !avatarRect.isEmpty()) {
-                    mapRegionToSample(bannerRect, rect, sampleWidth, sampleHeight, channelSampleRegions, 0);
-                    mapRegionToSample(avatarRect, rect, sampleWidth, sampleHeight, channelSampleRegions, 4);
+                    mapRegionToSample(bannerRect, rect, sampleHeight, channelSampleRegions, 0);
+                    mapRegionToSample(avatarRect, rect, sampleHeight, channelSampleRegions, 4);
                     sampleRegions = channelSampleRegions;
                 } else {
                     sampleRegions = null;
                 }
-                if (sampleBitmap == null || sampleBitmap.getHeight() != sampleHeight) {
+                if (expectedCanvas == null || sampleBitmap == null || sampleBitmap.getHeight() != sampleHeight) {
                     sampleBitmap = Bitmap.createBitmap(sampleWidth, sampleHeight, Bitmap.Config.ARGB_8888);
                     expectedBitmap = Bitmap.createBitmap(sampleWidth, sampleHeight, Bitmap.Config.ARGB_8888);
                     expectedCanvas = new Canvas(expectedBitmap);

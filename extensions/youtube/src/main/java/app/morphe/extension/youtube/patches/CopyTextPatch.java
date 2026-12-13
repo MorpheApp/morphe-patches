@@ -76,7 +76,7 @@ public final class CopyTextPatch {
     /**
      * RenderNext pads a text it cuts off with an ellipsis with this character, to keep the length of the text.
      */
-    private static final char ELLIPSIS_PADDING = '﻿';
+    private static final char ELLIPSIS_PADDING = '\uFEFF';
     /**
      * Shorter texts of a post are the counts and the buttons, such as "12" or "Like".
      */
@@ -218,7 +218,8 @@ public final class CopyTextPatch {
         }
         // The subtitle with the channel and the views is in the same element.
         StringBuilder path = contextInterface.patch_getPathBuilder();
-        return path.indexOf("video_metadata_inner.e") >= 0
+        return path != null
+                && path.indexOf("video_metadata_inner.e") >= 0
                 && path.indexOf("video_subtitle.e") < 0
                 && Utils.endsWith(path, "|TextType|");
     }
@@ -228,7 +229,7 @@ public final class CopyTextPatch {
      */
     private static boolean isShortsTitle(ContextInterface contextInterface) {
         StringBuilder path = contextInterface.patch_getPathBuilder();
-        return path.indexOf("|shorts_video_title.e") >= 0 && Utils.endsWith(path, "|TextType|");
+        return path != null && path.indexOf("|shorts_video_title.e") >= 0 && Utils.endsWith(path, "|TextType|");
     }
 
     /**
@@ -252,7 +253,8 @@ public final class CopyTextPatch {
             return false;
         }
         // The element of a post can include comments, such as when the post is opened.
-        return contextInterface.patch_getPathBuilder().indexOf("|comment.e") < 0;
+        StringBuilder path = contextInterface.patch_getPathBuilder();
+        return path != null && path.indexOf("|comment.e") < 0;
     }
 
     /**
@@ -284,6 +286,9 @@ public final class CopyTextPatch {
      */
     private static boolean isCommentText(ContextInterface contextInterface) {
         StringBuilder path = contextInterface.patch_getPathBuilder();
+        if (path == null) {
+            return false;
+        }
         final int commentStart = path.lastIndexOf("|comment.e");
         if (commentStart < 0) {
             return false;

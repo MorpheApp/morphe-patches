@@ -447,7 +447,7 @@ public final class FeedThumbnailScrubPatch {
         final long nowMs = System.currentTimeMillis();
         if (!FeedThumbnailStoryboard.beginSpecFetch(videoId, nowMs)) {
             // A fetch of an earlier scrub of the same video gives its result to this scrub when it ends.
-            // Otherwise the spec failed recently and is not fetched again yet.
+            // Otherwise, the spec failed recently and is not fetched again yet.
             if (activeOverlay != null && !FeedThumbnailStoryboard.isSpecFetchInFlight(videoId)) {
                 activeOverlay.setLoading(false);
             }
@@ -635,7 +635,6 @@ public final class FeedThumbnailScrubPatch {
     }
 
     @SuppressWarnings("deprecation")
-    @Nullable
     private static BitmapRegionDecoder getOrCreateDecoder(String sheetUrl, byte[] sheetBytes) throws IOException {
         if (cachedDecoderA != null && !cachedDecoderA.isRecycled() && sheetUrl.equals(cachedDecoderUrlA)) {
             replaceDecoderA = false;
@@ -646,9 +645,6 @@ public final class FeedThumbnailScrubPatch {
             return cachedDecoderB;
         }
         BitmapRegionDecoder decoder = BitmapRegionDecoder.newInstance(sheetBytes, 0, sheetBytes.length, false);
-        if (decoder == null) {
-            return null;
-        }
         if (replaceDecoderA) {
             if (cachedDecoderA != null && !cachedDecoderA.isRecycled()) {
                 cachedDecoderA.recycle();
@@ -671,9 +667,6 @@ public final class FeedThumbnailScrubPatch {
     private static Bitmap decodeFrameOffUiThread(FrameLocation loc, byte[] sheetBytes) {
         try {
             BitmapRegionDecoder decoder = getOrCreateDecoder(loc.sheetUrl(), sheetBytes);
-            if (decoder == null) {
-                return null;
-            }
 
             // Match YouTube's 1-pixel-smaller spec rect contract expected by fixStoryboardFrameRect.
             final int left = loc.column() * loc.specFrameWidth();
@@ -945,7 +938,7 @@ public final class FeedThumbnailScrubPatch {
 
     private static String getReleaseToCancelText() {
         String stock = ResourceUtils.getString(YOUTUBE_SEEK_UNDO_STRING_KEY);
-        if (!stock.isEmpty() && !YOUTUBE_SEEK_UNDO_STRING_KEY.equals(stock)) {
+        if (stock != null && !stock.isEmpty() && !YOUTUBE_SEEK_UNDO_STRING_KEY.equals(stock)) {
             return stock;
         }
         return FALLBACK_RELEASE_TO_CANCEL.toString();
