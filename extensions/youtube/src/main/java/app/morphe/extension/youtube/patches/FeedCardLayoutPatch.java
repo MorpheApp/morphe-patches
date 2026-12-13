@@ -274,6 +274,10 @@ public class FeedCardLayoutPatch {
     private static final VideoTemplate THUMBNAIL_BOTTOM_OVERLAY = new VideoTemplate(
             THUMBNAIL_BOTTOM_OVERLAY_TEMPLATE, null, 413471385, 4, 6);
     /**
+     * Templates whose version is also taken from the resources the app receives, see {@link #onResourceReceived(String)}.
+     */
+    private static final VideoTemplate[] RECEIVED_TEMPLATES = {CLASSIC, CARD, THUMBNAIL_BOTTOM_OVERLAY};
+    /**
      * What follows the template names, before "|hash", such as "-fe" or "-w". Anything can follow the name,
      * as it changes with the A/B tests, except another variant of the template, such as "-js-fe".
      */
@@ -691,7 +695,8 @@ public class FeedCardLayoutPatch {
      * The uri includes the hash of the template version, and the subscriptions of the element write
      * the theme and the capabilities to fields of the model. Both are taken from the elements of the template
      * that the server sends, so they follow the new versions of the template. Until such an element is seen,
-     * the uri is taken from the template cache of the app, and the fields are the known ones.
+     * the uri is taken from the template cache of the app, or from the templates the app receives,
+     * and the fields are the known ones.
      */
     static final class VideoTemplate {
         final String name;
@@ -707,7 +712,8 @@ public class FeedCardLayoutPatch {
         @Nullable
         private volatile String uri;
         /**
-         * Whether the uri and the fields were taken from an element.
+         * Whether the uri was taken from an element, with the fields, or from a template the app received,
+         * which the app can use before it's written to the cache.
          */
         private volatile boolean fromElement;
         /**
@@ -727,6 +733,24 @@ public class FeedCardLayoutPatch {
             this.themeField = themeField;
             this.capabilitiesField = capabilitiesField;
             this.search = new ByteTrieSearch(ByteTrieSearch.convertStringsToBytes(name));
+        }
+
+        /**
+         * The app writes the templates it receives to its cache later, which can be after the first elements
+         * are shown, such as after the data of the app is cleared. The elements would keep the layout of the server.
+         */
+        void onReceived(String receivedUri) {
+            if (uri != null || !isTemplate(receivedUri, name)) {
+                return;
+            }
+            synchronized (this) {
+                if (uri == null) {
+                    Logger.printDebug(() -> "Received template: " + receivedUri);
+                    uri = receivedUri;
+                    fromElement = true;
+                    missingInCache = false;
+                }
+            }
         }
 
         @Nullable
@@ -885,6 +909,26 @@ public class FeedCardLayoutPatch {
             }
         }
         return actionButtonIcons;
+    }
+
+    /**
+     * Injection point.
+     * Called off the main thread for every resource that the app receives, such as a template,
+     * before the elements of the same response are shown.
+     *
+     * @param identifier The name and the version of the resource, such as "lockup.eml-fe|a8d3a40ddfa892c1".
+     */
+    public static void onResourceReceived(@Nullable String identifier) {
+        try {
+            if (LAYOUT == FeedCardLayout.DEFAULT || identifier == null) {
+                return;
+            }
+            for (VideoTemplate template : RECEIVED_TEMPLATES) {
+                template.onReceived(identifier);
+            }
+        } catch (Exception ex) {
+            Logger.printException(() -> "onResourceReceived failure", ex);
+        }
     }
 
     /**

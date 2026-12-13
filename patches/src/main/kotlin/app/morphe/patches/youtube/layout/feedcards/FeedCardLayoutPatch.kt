@@ -110,6 +110,12 @@ val feedCardLayoutPatch = patch(
         // The layout is chosen by the experiments that the server sends in the context of every element.
         hookElement("$EXTENSION_CLASS->setFeedCardLayout")
 
+        // The elements are converted to a template whose version the server sends with the elements.
+        ResourceMetadataConstructorFingerprint.method.addInstruction(
+            0,
+            "invoke-static/range { p1 .. p1 }, $EXTENSION_CLASS->onResourceReceived(Ljava/lang/String;)V"
+        )
+
         // The theme patch changes the background of the cards to the background color of the feed.
         lithoDrawableColorHook("$EXTENSION_CLASS->getCardColor(Landroid/graphics/drawable/Drawable;I)I")
 
