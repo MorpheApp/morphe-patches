@@ -233,7 +233,8 @@ final class AppleMusicCatalog {
      * @return The HLS playlist url of the motion artwork of the album of a song, or null if there is none.
      */
     @Nullable
-    static String findMotionArtwork(String title, String artist, @Nullable String album)
+    static String findMotionArtwork(String title, String artist, @Nullable String album,
+                                    long expectedDurationMs)
             throws IOException, JSONException {
         Set<String> storefronts = new LinkedHashSet<>(Arrays.asList(getStorefront(), DEFAULT_STOREFRONT));
         List<String> albums = album == null
@@ -243,7 +244,7 @@ final class AppleMusicCatalog {
 
         for (String storefront : storefronts) {
             for (String searchAlbum : albums) {
-                String url = findMotionArtwork(storefront, title, artist, searchAlbum, checkedAlbums);
+                String url = findMotionArtwork(storefront, title, artist, searchAlbum, expectedDurationMs, checkedAlbums);
                 if (url != null) return url;
             }
         }
@@ -252,7 +253,8 @@ final class AppleMusicCatalog {
 
     @Nullable
     private static String findMotionArtwork(String storefront, String title, String artist,
-                                            @Nullable String album, Set<String> checkedAlbums)
+                                            @Nullable String album, long expectedDurationMs,
+                                            Set<String> checkedAlbums)
             throws IOException, JSONException {
         String titleQuery = toLowerCase(title).contains(toLowerCase(artist)) ? title : artist + " " + title;
         String query = album != null && !toLowerCase(titleQuery).contains(toLowerCase(album))
@@ -280,7 +282,8 @@ final class AppleMusicCatalog {
             if (attributes == null) continue;
 
             final int score = getScore(attributes, title, artist, album);
-            if (score >= MINIMUM_SCORE) {
+            if (score >= MINIMUM_SCORE
+                    && ArtworkDuration.matches(expectedDurationMs, attributes.optLong("durationInMillis"))) {
                 candidates.add(new Candidate(song, score));
             }
         }

@@ -123,16 +123,22 @@ public final class AnimatedArtworkPatch {
          */
         final String key;
         /**
+         * Duration of the played song in milliseconds, or 0 if the metadata has none.
+         * A podcast episode and a song can share title and artist, but not duration.
+         */
+        final long durationMs;
+        /**
          * If Apple Music was searched before the album was set and had no artwork.
          * The album makes the search more exact, so it is searched again once the album is set.
          */
         volatile boolean appleSearchedWithoutAlbum;
 
-        Song(String title, String artist, @Nullable String album) {
+        Song(String title, String artist, @Nullable String album, long durationMs) {
             this.title = title;
             this.artist = artist;
             this.album = album;
             this.key = title + '|' + artist;
+            this.durationMs = durationMs;
         }
 
         @NonNull
@@ -278,9 +284,10 @@ public final class AnimatedArtworkPatch {
             // The app also sets the metadata without the artist while a song plays.
             if (title == null || artist == null) return;
 
-            Song song = new Song(title, artist, getMetadataString(metadata, MediaMetadata.METADATA_KEY_ALBUM));
+            final long durationMs = Math.max(0, metadata.getLong(MediaMetadata.METADATA_KEY_DURATION));
+            Song song = new Song(title, artist,
+                    getMetadataString(metadata, MediaMetadata.METADATA_KEY_ALBUM), durationMs);
             if (FULLSCREEN_PLAYER) {
-                final long durationMs = metadata.getLong(MediaMetadata.METADATA_KEY_DURATION);
                 if (durationMs > 0) {
                     currentDurationMs = durationMs;
                 }
@@ -542,21 +549,21 @@ public final class AnimatedArtworkPatch {
 
         List<String> variantUrls;
         if (source == ArtworkSource.SPOTIFY_CANVAS) {
-            String url = new SpotifyProvider().findCanvasUrl(song.title, song.artist);
+            String url = new SpotifyProvider().findCanvasUrl(song.title, song.artist, song.durationMs);
             variantUrls = url == null ? List.of() : List.of(url);
         } else if (source == ArtworkSource.YANDEX_MUSIC) {
-            String url = YandexMusicCatalog.findVideoShot(song.title, song.artist, song.album);
+            String url = YandexMusicCatalog.findVideoShot(song.title, song.artist, song.album, song.durationMs);
             variantUrls = url == null ? List.of() : List.of(url);
         } else {
             String album = song.album;
-            String playlistUrl = AppleMusicCatalog.findMotionArtwork(song.title, song.artist, album);
+            String playlistUrl = AppleMusicCatalog.findMotionArtwork(song.title, song.artist, album, song.durationMs);
             if (playlistUrl == null && album == null) {
                 album = song.album;
                 if (album == null) {
                     song.appleSearchedWithoutAlbum = true;
                 } else if (song == currentSong) {
                     // The album was set during the search.
-                    playlistUrl = AppleMusicCatalog.findMotionArtwork(song.title, song.artist, album);
+                    playlistUrl = AppleMusicCatalog.findMotionArtwork(song.title, song.artist, album, song.durationMs);
                 }
             }
             variantUrls = playlistUrl == null ? List.of() : HlsDownloader.getVariantUrls(playlistUrl);
@@ -584,7 +591,10 @@ public final class AnimatedArtworkPatch {
     }
 
     private static String getSongId(Song song) throws NoSuchAlgorithmException {
-        byte[] digest = MessageDigest.getInstance("MD5").digest(song.key.getBytes(StandardCharsets.UTF_8));
+        // The duration is part of the id, so the artwork cached for a song is never
+        // served for a podcast episode with the same title and artist.
+        String idInput = song.key + '|' + song.durationMs / 1000;
+        byte[] digest = MessageDigest.getInstance("MD5").digest(idInput.getBytes(StandardCharsets.UTF_8));
         StringBuilder builder = new StringBuilder(digest.length * 2);
         for (byte b : digest) {
             builder.append(Character.forDigit((b >> 4) & 0xF, 16));

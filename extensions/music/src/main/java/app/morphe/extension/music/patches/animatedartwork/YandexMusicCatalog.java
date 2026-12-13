@@ -72,7 +72,8 @@ final class YandexMusicCatalog {
      * @return The MP4 url of the video shot of a song, or null if it has none.
      */
     @Nullable
-    static String findVideoShot(String title, String artist, @Nullable String album)
+    static String findVideoShot(String title, String artist, @Nullable String album,
+                                long expectedDurationMs)
             throws IOException, JSONException {
         if (searchBlocked) return null;
 
@@ -106,6 +107,8 @@ final class YandexMusicCatalog {
         int bestScore = 0;
         for (int i = 0, length = Math.min(results.length(), MAX_CHECKED_RESULTS); i < length; i++) {
             JSONObject track = results.getJSONObject(i);
+            if (!ArtworkDuration.matches(expectedDurationMs, track.optLong("durationMs"))) continue;
+
             final int score = getScore(track, title, artist, album);
             if (score <= bestScore) continue;
 
