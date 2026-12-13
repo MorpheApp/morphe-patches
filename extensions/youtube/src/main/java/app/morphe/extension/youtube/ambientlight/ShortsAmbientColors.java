@@ -22,7 +22,6 @@ import android.graphics.Rect;
 import android.graphics.Shader;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.os.Handler;
 import android.os.HandlerThread;
@@ -162,7 +161,6 @@ public final class ShortsAmbientColors {
     private static WeakReference<View> statusBarDecorRef = new WeakReference<>(null);
     @Nullable
     private static StatusBarLight statusBarLight;
-    private static WeakReference<View> topScrimRef = new WeakReference<>(null);
     @Nullable
     private static int[] barIds;
     /** The bar drawables of the Shorts, which are given back once the Shorts are closed. */
@@ -190,9 +188,7 @@ public final class ShortsAmbientColors {
                         statusBarLight.invalidateSelf();
                     }
                 }
-                if (statusBarLight != null && statusBarLight.isTopScrimChanged()) {
-                    statusBarLight.invalidateSelf();
-                }
+                if (statusBarLight != null) statusBarLight.updateTopScrim();
             }
         } catch (Exception ex) {
             Logger.printException(() -> "onPreDraw failure", ex);
@@ -242,7 +238,6 @@ public final class ShortsAmbientColors {
             bottomBarFraction = 0f;
             videoRect.setEmpty();
             videoRef = new WeakReference<>(null);
-            topScrimRef = new WeakReference<>(null);
             View observed = observedRef.get();
             if (observed != null && observed.getViewTreeObserver().isAlive()) {
                 observed.getViewTreeObserver().removeOnPreDrawListener(preDrawListener);
@@ -318,11 +313,7 @@ public final class ShortsAmbientColors {
                     if (scan) wrapBackgrounds(decor, centerX, 0);
                     wrapStatusBarScrims(decor);
                     addStatusBarOverlay(decor);
-                    View scrim = topScrimRef.get();
-                    if (scrim == null ? scan : !reachesStatusBar(scrim)) {
-                        topScrimRef = new WeakReference<>(findTopScrim(decor, 0));
-                        statusBarLight.invalidateSelf();
-                    }
+                    statusBarLight.findTopScrim(decor, scan);
                     addVideoOverlay(video);
                     // A Short that is still moving is read once it stopped.
                     if (!captureInFlight && isSettled()) capture(video);
@@ -365,57 +356,6 @@ public final class ShortsAmbientColors {
                 wrapBackgrounds(group.getChildAt(i), minWidth, depth + 1);
             }
         }
-    }
-
-    /** The fade over the top of the Short shown, which is also under the status bar. */
-    @Nullable
-    private static View findTopScrim(View view, int depth) {
-        if (depth > MAX_VIEW_DEPTH || view.getVisibility() != View.VISIBLE) return null;
-        final int id = view.getId();
-        if (isTopScrimId(id) && reachesStatusBar(view)) return view;
-        if (view instanceof ViewGroup group) {
-            for (int i = 0, count = group.getChildCount(); i < count; i++) {
-                View scrim = findTopScrim(group.getChildAt(i), depth + 1);
-                if (scrim != null) return scrim;
-            }
-        }
-        return null;
-    }
-
-    private static boolean isTopScrimId(int id) {
-        return id != 0 && (id == SCRIM_TOP_ID || id == SCRIM_VERTICAL_TOP_ID || id == SCRIM_SHORTS_WHILE_TOP_ID);
-    }
-
-    /** @return If the fade starts under the status bar, or right below it. */
-    private static boolean reachesStatusBar(View view) {
-        if (!view.isShown()) return false;
-        final int inset = statusBarTopInset(view.getRootWindowInsets());
-        Rect rect = getWindowRect(view);
-        return inset > 0 && rect.top <= inset && rect.bottom > inset;
-    }
-
-    private static int statusBarTopInset(@Nullable WindowInsets insets) {
-        if (insets == null) return 0;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            return insets.getInsets(WindowInsets.Type.statusBars()).top;
-        }
-        return legacyTopInset(insets);
-    }
-
-    @SuppressWarnings("deprecation")
-    private static int legacyTopInset(WindowInsets insets) {
-        return insets.getSystemWindowInsetTop();
-    }
-
-    /** @return The alpha the view is drawn with, 0 if it is not shown. */
-    private static float shownAlpha(View view) {
-        if (!view.isShown()) return 0;
-        float alpha = 1;
-        for (View parent = view; parent != null;
-             parent = parent.getParent() instanceof View next ? next : null) {
-            alpha *= parent.getAlpha();
-        }
-        return alpha;
     }
 
     private static void wrapBackground(View view) {
@@ -812,6 +752,8 @@ public final class ShortsAmbientColors {
         private final WeakReference<View> decorRef;
         private final Paint paint = new Paint(Paint.DITHER_FLAG);
         private final BarShaderCache shaders = new BarShaderCache();
+        /** The fade over the top of the Short shown, and where and how strong it was last seen. */
+        private WeakReference<View> scrimRef = new WeakReference<>(null);
         private int scrimTop;
         private float scrimAlpha;
 
@@ -840,39 +782,89 @@ public final class ShortsAmbientColors {
         }
 
         private void drawTopScrim(Canvas canvas, Rect bounds, int inset) {
-            View scrim = topScrimRef.get();
-            scrimAlpha = scrim == null ? 0 : shownAlpha(scrim);
+            View scrim = scrimRef.get();
             Drawable background = scrim == null ? null : scrim.getBackground();
-            if (scrimAlpha <= 0 || background == null) return;
+            if (background == null || scrimAlpha <= 0) return;
             Rect rect = getWindowRect(scrim);
-            scrimTop = rect.top;
             if (rect.top > inset) return;
-            final int save = canvas.save();
+            final int save = canvas.saveLayerAlpha(bounds.left, 0, bounds.right, inset,
+                    Math.round(scrimAlpha * 255));
             canvas.clipRect(bounds.left, 0, bounds.right, inset);
-            // A fade that starts below the status bar goes on over it with its top color.
-            if (rect.top > 0 && background instanceof GradientDrawable gradient) {
-                int[] colors = gradient.getColors();
-                if (colors != null && colors.length > 0) {
-                    paint.setShader(null);
-                    paint.setColor(colors[0]);
-                    paint.setAlpha(Math.round(Color.alpha(colors[0]) * scrimAlpha));
-                    canvas.drawRect(bounds.left, 0, bounds.right, rect.top, paint);
-                }
-            }
-            if (rect.top < inset) {
-                canvas.translate(rect.left, rect.top);
-                canvas.saveLayerAlpha(0, 0, rect.width(), rect.height(), Math.round(scrimAlpha * 255));
+            canvas.translate(rect.left, 0);
+            // A fade that starts below the status bar goes on over it with its top row, stretched.
+            if (rect.top > 0) {
+                canvas.save();
+                canvas.scale(1, rect.top);
+                canvas.clipRect(0, 0, rect.width(), 1);
                 background.draw(canvas);
+                canvas.restore();
             }
+            canvas.translate(0, rect.top);
+            background.draw(canvas);
             canvas.restoreToCount(save);
         }
 
-        /** @return If the fade over the top of the Short moved or faded since it was drawn. */
-        boolean isTopScrimChanged() {
-            View scrim = topScrimRef.get();
+        /**
+         * Looks for the fade again if the one known is no longer at the status bar, as after a swipe.
+         *
+         * @param search If to look for one also when none is known.
+         */
+        void findTopScrim(View decor, boolean search) {
+            View scrim = scrimRef.get();
+            if (scrim == null ? !search : reachesStatusBar(scrim)) return;
+            View found = findTopScrim(decor, 0);
+            if (found != scrim) {
+                scrimRef = new WeakReference<>(found);
+                invalidateSelf();
+            }
+        }
+
+        /** Draws again if the fade moved or faded. */
+        void updateTopScrim() {
+            View scrim = scrimRef.get();
             final float alpha = scrim == null ? 0 : shownAlpha(scrim);
-            if (alpha != scrimAlpha) return true;
-            return alpha > 0 && getWindowRect(scrim).top != scrimTop;
+            final int top = alpha > 0 ? getWindowRect(scrim).top : 0;
+            if (alpha != scrimAlpha || top != scrimTop) {
+                scrimAlpha = alpha;
+                scrimTop = top;
+                invalidateSelf();
+            }
+        }
+
+        @Nullable
+        private static View findTopScrim(View view, int depth) {
+            if (depth > MAX_VIEW_DEPTH || view.getVisibility() != View.VISIBLE) return null;
+            final int id = view.getId();
+            if ((id == SCRIM_TOP_ID || id == SCRIM_VERTICAL_TOP_ID || id == SCRIM_SHORTS_WHILE_TOP_ID)
+                    && reachesStatusBar(view)) {
+                return view;
+            }
+            if (view instanceof ViewGroup group) {
+                for (int i = 0, count = group.getChildCount(); i < count; i++) {
+                    View scrim = findTopScrim(group.getChildAt(i), depth + 1);
+                    if (scrim != null) return scrim;
+                }
+            }
+            return null;
+        }
+
+        /** @return If the fade starts under the status bar, or right below it. */
+        private static boolean reachesStatusBar(View view) {
+            if (!view.isShown()) return false;
+            final int inset = statusBarTopInset(view.getRootWindowInsets());
+            Rect rect = getWindowRect(view);
+            return inset > 0 && rect.top <= inset && rect.bottom > inset;
+        }
+
+        /** @return The alpha the view is drawn with, 0 if it is not shown. */
+        private static float shownAlpha(View view) {
+            if (!view.isShown()) return 0;
+            float alpha = 1;
+            for (View parent = view; parent != null;
+                 parent = parent.getParent() instanceof View next ? next : null) {
+                alpha *= parent.getAlpha();
+            }
+            return alpha;
         }
 
         @Override
@@ -887,6 +879,19 @@ public final class ShortsAmbientColors {
         @Override
         public int getOpacity() {
             return PixelFormat.TRANSLUCENT;
+        }
+
+        private static int statusBarTopInset(@Nullable WindowInsets insets) {
+            if (insets == null) return 0;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                return insets.getInsets(WindowInsets.Type.statusBars()).top;
+            }
+            return legacyTopInset(insets);
+        }
+
+        @SuppressWarnings("deprecation")
+        private static int legacyTopInset(WindowInsets insets) {
+            return insets.getSystemWindowInsetTop();
         }
     }
 
