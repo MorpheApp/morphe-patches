@@ -6,6 +6,8 @@ import static app.morphe.extension.shared.StringRef.sf;
 import static app.morphe.extension.shared.settings.Setting.parentNot;
 
 import app.morphe.extension.shared.patches.PatchesUpdateNoticePatch.UpdateNoticeType;
+import app.morphe.extension.shared.settings.lock.SettingsLockMode.LockScope;
+import app.morphe.extension.shared.settings.lock.SettingsLockMode.UnlockMethod;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference;
 import app.morphe.extension.shared.settings.preference.SeekBarPreference.SeekBarConfig;
 import app.morphe.extension.shared.settings.search.AiSearchAvailability;
@@ -42,6 +44,13 @@ public class SharedSettings extends BaseSettings {
 
     /** Used by YouTube, YouTube Music and Reddit. */
     public static final BooleanSetting OPEN_SYSTEM_SHARE_SHEET = new BooleanSetting("morphe_open_system_share_sheet", FALSE);
+
+    // Settings lock / parental control. Used by YouTube, YouTube Music and Reddit.
+    public static final EnumSetting<LockScope> SETTINGS_LOCK_SCOPE = new EnumSetting<>("morphe_settings_lock_scope", LockScope.OFF);
+    public static final EnumSetting<UnlockMethod> SETTINGS_LOCK_METHOD = new EnumSetting<>("morphe_settings_lock_method", UnlockMethod.PIN);
+    public static final StringSetting SETTINGS_LOCK_PIN_HASH = new StringSetting("morphe_settings_lock_pin_hash", "", false, false);
+    public static final IntegerSetting SETTINGS_LOCK_DELAY_SECONDS = new IntegerSetting("morphe_settings_lock_delay_seconds", 30, false, parentNot(SETTINGS_LOCK_METHOD, UnlockMethod.PIN));
+    public static final StringSetting SETTINGS_LOCK_KEYS = new StringSetting("morphe_settings_lock_keys", "");
 
     // Feature flags manager. Used by YouTube, YouTube Music and Reddit.
     public static final StringSetting DISABLED_FEATURE_FLAGS = new StringSetting("morphe_disabled_feature_flags", "", true, parentNot(DEBUG_LEVEL, DebugLevel.DISABLED));
