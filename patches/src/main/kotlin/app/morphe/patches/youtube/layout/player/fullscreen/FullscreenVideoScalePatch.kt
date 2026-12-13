@@ -21,9 +21,6 @@ import app.morphe.patches.youtube.layout.player.buttons.addPlayerBottomButton
 import app.morphe.patches.youtube.layout.player.buttons.playerOverlayButtonsHookPatch
 import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
-import app.morphe.patches.youtube.misc.playercontrols.addLegacyBottomControl
-import app.morphe.patches.youtube.misc.playercontrols.initializeLegacyBottomControl
-import app.morphe.patches.youtube.misc.playercontrols.legacyPlayerControlsPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -41,27 +38,6 @@ private const val EXTENSION_SCALE_BUTTON =
 private const val EXTENSION_ALIGNMENT_BUTTON =
     "Lapp/morphe/extension/youtube/videoplayer/FullscreenVideoAlignmentButton;"
 
-private val fullscreenVideoScaleResourcePatch = patch {
-    dependsOn(
-        settingsPatch,
-        legacyPlayerControlsPatch
-    )
-
-    execute {
-        copyPlayerButtonIcons(
-            "fullscreenvideoscalebutton",
-            "morphe_fullscreen_video_scale_fit",
-            "morphe_fullscreen_video_scale_stretch",
-            "morphe_fullscreen_video_scale_zoom",
-            "morphe_fullscreen_video_alignment_top",
-            "morphe_fullscreen_video_alignment_center",
-            "morphe_fullscreen_video_alignment_bottom"
-        )
-
-        addLegacyBottomControl("fullscreenvideoscalebutton")
-    }
-}
-
 internal val playerVideoViewPatch = patch {
     dependsOn(sharedExtensionPatch)
 
@@ -77,7 +53,6 @@ internal val playerVideoViewPatch = patch {
                 )
             }
         }
-
     }
 }
 
@@ -107,15 +82,23 @@ val fullscreenVideoScalePatch = patch(
         playerTypeHookPatch,
         playerOverlayButtonsSettingsPatch,
         playerOverlayButtonsHookPatch,
-        legacyPlayerControlsPatch,
         videoFormatPatch,
         playerVideoViewPatch,
-        fullscreenVideoScaleResourcePatch
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
+        copyPlayerButtonIcons(
+            "fullscreenvideoscalebutton",
+            "morphe_fullscreen_video_scale_fit",
+            "morphe_fullscreen_video_scale_stretch",
+            "morphe_fullscreen_video_scale_zoom",
+            "morphe_fullscreen_video_alignment_top",
+            "morphe_fullscreen_video_alignment_center",
+            "morphe_fullscreen_video_alignment_bottom"
+        )
+
         PreferenceScreen.VIDEO_PICTURE.addPreferences(
             ListPreference("morphe_fullscreen_video_scale"),
             ListPreference("morphe_fullscreen_video_alignment")
@@ -131,7 +114,6 @@ val fullscreenVideoScalePatch = patch(
 
         listOf(EXTENSION_SCALE_BUTTON, EXTENSION_ALIGNMENT_BUTTON).forEach { button ->
             addPlayerBottomButton(button)
-            initializeLegacyBottomControl(button)
         }
 
         hookAdaptiveFormat("$EXTENSION_CLASS_VIDEO_SCALE->setVideoAspectRatio")

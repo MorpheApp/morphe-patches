@@ -18,7 +18,6 @@ import android.view.View;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
-import app.morphe.extension.youtube.patches.LegacyPlayerControlsPatch;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.settings.Settings;
 
@@ -31,42 +30,13 @@ public class CopyVideoLinkButton {
      */
     public static void initializeButton(View controlsView) {
         try {
-            if (LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS || !Settings.COPY_VIDEO_LINK_BUTTON.get()) {
+            if (!Settings.COPY_VIDEO_LINK_BUTTON.get()) {
                 return;
             }
 
             PlayerOverlayButton.addButton(controlsView,
                     PlayerButton.COPY_VIDEO_LINK,
                     PlayerIcons.name(COPY_VIDEO_LINK_WITH_TIMESTAMP_BUTTON ? "morphe_yt_copy_timestamp" : "morphe_yt_copy"),
-                    view -> copyLink(COPY_VIDEO_LINK_WITH_TIMESTAMP_BUTTON),
-                    view -> {
-                        copyLink(!COPY_VIDEO_LINK_WITH_TIMESTAMP_BUTTON);
-                        return true;
-                    }
-            );
-        } catch (Exception ex) {
-            Logger.printException(() -> "initializeButton failure", ex);
-        }
-    }
-
-
-    /**
-     * Injection point.
-     */
-    public static void initializeLegacyButton(View controlsView) {
-        try {
-            if (!LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS) {
-                return;
-            }
-
-            new LegacyPlayerControlButton(
-                    controlsView,
-                    "morphe_copy_video_link_button",
-                    null,
-                    COPY_VIDEO_LINK_WITH_TIMESTAMP_BUTTON
-                            ? "morphe_yt_copy_timestamp"
-                            : "morphe_yt_copy",
-                    Settings.COPY_VIDEO_LINK_BUTTON,
                     view -> copyLink(COPY_VIDEO_LINK_WITH_TIMESTAMP_BUTTON),
                     view -> {
                         copyLink(!COPY_VIDEO_LINK_WITH_TIMESTAMP_BUTTON);

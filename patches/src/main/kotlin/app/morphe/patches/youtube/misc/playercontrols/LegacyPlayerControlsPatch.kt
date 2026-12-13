@@ -18,15 +18,10 @@ import app.morphe.patcher.extensions.InstructionExtensions.instructionsOrNull
 import app.morphe.patcher.methodCall
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.patch
-import app.morphe.patcher.patch.readXml
-import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.util.getMutableMethod
 import app.morphe.patcher.util.getReference
 import app.morphe.patcher.util.matchAllMethodIndicesForEach
 import app.morphe.patcher.util.p0Register
-import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
-import app.morphe.patcher.xml.ResourceXml
-import app.morphe.patcher.xml.XmlElement
 import app.morphe.patches.shared.layout.theme.lithoColorHookPatch
 import app.morphe.patches.shared.layout.theme.lithoDrawableColorHook
 import app.morphe.patches.shared.misc.litho.context.conversionContextClassDef
@@ -34,8 +29,6 @@ import app.morphe.patches.shared.misc.litho.context.conversionContextPatch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.spans.addSpanFilter
 import app.morphe.patches.shared.misc.spans.inclusiveSpanPatch
-import app.morphe.patches.youtube.misc.addon.EXTENSION_ADD_ON_API_CLASS_DESCRIPTOR
-import app.morphe.patches.youtube.misc.addon.LEGACY_BUTTON_SLOTS_RESOURCE_DIRECTORY
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playservice.is_20_28_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_20_30_or_greater
@@ -57,7 +50,6 @@ import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.util.findInstructionIndicesReversed
-import app.morphe.util.inputStreamFromBundledResource
 import app.morphe.util.insertLiteralOverride
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -65,83 +57,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
-import java.lang.ref.WeakReference
-
-/**
- * Add a new bottom to the bottom of the YouTube player.
- */
-lateinit var addLegacyBottomControl: (String) -> Unit
-    private set
-
-private val legacyPlayerControlsResourcePatch = patch {
-    /**
-     * The element to the left of the element being added.
-     */
-    var bottomLastLeftOf = "@id/fullscreen_button"
-
-    lateinit var bottomTargetDocument: ResourceXml
-
-    execute {
-        // The old player buttons are only used with the regular layout.
-        // 21.47+ never inflates it, and always uses the exploder layout with the overlay buttons.
-        bottomTargetDocument = resourceXml("res/layout/youtube_controls_bottom_ui_container.xml")
-
-        var bottomInsertBeforeNode: XmlElement = bottomTargetDocument.elementByAttribute(
-            "android:inflatedId",
-            bottomLastLeftOf,
-        )
-
-        // Modify the fullscreen button stub attributes for correct positioning.
-        // The fullscreen button is lower than the Morphe buttons (unpatched app bug).
-        // Issue is only present in later app targets, but this change seems to
-        // do no harm to earlier releases.
-        bottomTargetDocument.elementByAttribute(
-            "android:id",
-            "@id/youtube_controls_fullscreen_button_stub"
-        ).apply {
-            setAttribute("android:layout_marginBottom", "6.0dip")
-            setAttribute("android:layout_width", "48.0dip")
-        }
-
-        addLegacyBottomControl = { resourceDirectoryName ->
-            val resourceFileName = "host/layout/youtube_controls_bottom_ui_container.xml"
-            readXml(
-                inputStreamFromBundledResource(resourceDirectoryName, resourceFileName)
-                    ?: throw PatchException("Could not find $resourceFileName"),
-            ).use { source ->
-                val sourceElements = source.elements("android.support.constraint.ConstraintLayout").first().children
-
-                // Copy the patch layout XML into the target layout file.
-                sourceElements.asReversed().forEach { element ->
-                    // If the element has no attributes there's no point adding it to the destination.
-                    if (element.attributeNames.isEmpty()) return@forEach
-
-                    // Elements do not need to be added in the layout order since a layout constraint is used,
-                    // but in order is easier to make sense of while debugging.
-                    val copy = bottomInsertBeforeNode.parent!!.insertCopy(bottomInsertBeforeNode.index, element)
-                    copy.setAttribute("yt:layout_constraintRight_toLeftOf", bottomLastLeftOf)
-                    bottomLastLeftOf = copy.attribute("android:id")!!
-                    bottomInsertBeforeNode = copy
-                }
-            }
-        }
-
-        // Button slots of add-on patch bundles, which cannot add a button of their own.
-        addLegacyBottomControl(LEGACY_BUTTON_SLOTS_RESOURCE_DIRECTORY)
-    }
-
-    finalize {
-        arrayOf(
-            "@id/bottom_end_container",
-            "@id/multiview_button",
-        ).forEach {
-            bottomTargetDocument.elementByAttributeOrNull("android:id", it)
-                ?.setAttribute("yt:layout_constraintRight_toLeftOf", bottomLastLeftOf)
-        }
-
-        bottomTargetDocument.close()
-    }
-}
 
 private var newPlayerControlsOverride = false
 
@@ -192,35 +107,15 @@ internal fun disableNewPlayerControlsFeatureFlag() {
     }
 }
 
-/**
- * Injects the code to initialize the controls.
- * @param descriptor The descriptor of the method which should be called.
- */
-fun initializeLegacyBottomControl(descriptor: String) {
-    // 21.47+ has no layout with the old player buttons.
-    if (is_21_47_or_greater) return
-
-    inflateBottomControlMethodRef.get()!!.addInstruction(
-        inflateBottomControlInsertIndex++,
-        "invoke-static { v$inflateBottomControlRegister }, $descriptor->" +
-                "initializeLegacyButton(Landroid/view/View;)V",
-    )
-}
-
 internal const val EXTENSION_CLASS = "Lapp/morphe/extension/youtube/patches/LegacyPlayerControlsPatch;"
 
 private const val METAPANEL_TEXT_COLOR_FILTER =
     "Lapp/morphe/extension/youtube/patches/spans/MetapanelTextColorFilter;"
 
-private lateinit var inflateBottomControlMethodRef : WeakReference<MutableMethod>
-private var inflateBottomControlInsertIndex = -1
-private var inflateBottomControlRegister = -1
-
 val legacyPlayerControlsPatch = patch(
     description = "Manages the code for the player controls of the YouTube player.",
 ) {
     dependsOn(
-        legacyPlayerControlsResourcePatch,
         sharedExtensionPatch,
         playerControlsOverlayVisibilityPatch,
         versionCheckPatch,
@@ -426,20 +321,6 @@ val legacyPlayerControlsPatch = patch(
             }
         }
 
-        // Must get methods after overriding flags,
-        // since flag overrides can add instructions and break the indexes used here.
-        if (!is_21_47_or_greater) {
-            PlayerBottomControlsInflateFingerprint.let {
-                it.method.apply {
-                    inflateBottomControlMethodRef = WeakReference(this)
-
-                    val inflateReturnObjectIndex = it.instructionMatches.last().index
-                    inflateBottomControlRegister = getInstruction<OneRegisterInstruction>(inflateReturnObjectIndex).registerA
-                    inflateBottomControlInsertIndex = inflateReturnObjectIndex + 1
-                }
-            }
-        }
-
         if (is_21_05_or_greater) {
             ModernPlayerTopControlsFeatureFlagFingerprint.matchAll().forEach {
                 it.method.insertLiteralOverride(
@@ -448,8 +329,5 @@ val legacyPlayerControlsPatch = patch(
                 )
             }
         }
-
-        // Buttons of add-on patch bundles, which cannot add a button of their own.
-        initializeLegacyBottomControl(EXTENSION_ADD_ON_API_CLASS_DESCRIPTOR)
     }
 }

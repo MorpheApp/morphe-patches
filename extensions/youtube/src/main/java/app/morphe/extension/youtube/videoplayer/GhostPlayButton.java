@@ -17,20 +17,17 @@ import android.view.View;
 import android.view.ViewParent;
 import android.widget.ImageView;
 
-import androidx.annotation.Nullable;
-
 import java.lang.ref.WeakReference;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
-import app.morphe.extension.youtube.patches.LegacyPlayerControlsPatch;
 import app.morphe.extension.youtube.patches.ghostplay.GhostHistoryDialog;
 import app.morphe.extension.youtube.patches.ghostplay.GhostPlayPatch;
 import app.morphe.extension.youtube.patches.ghostplay.GhostTheme;
 import app.morphe.extension.youtube.settings.Settings;
 
 /**
- * Player overlay button for Ghost mode (supports both modern and legacy player controls).
+ * Player overlay button for Ghost mode.
  * Short tap: toggles Ghost mode, or saves the current Ghost video to YouTube watch history
  * if that is the chosen action.
  * Long tap: opens the Ghost mode quick menu (timer, channel rules, local history).
@@ -38,22 +35,18 @@ import app.morphe.extension.youtube.settings.Settings;
 @SuppressWarnings("unused")
 public final class GhostPlayButton {
 
-    @Nullable
-    private static LegacyPlayerControlButton legacy;
-
     private static WeakReference<ImageView> overlayButtonRef = new WeakReference<>(null);
 
     private GhostPlayButton() {
     }
 
     /**
-     * Injection point (modern player overlay button).
+     * Injection point.
      */
     @SuppressLint("ClickableViewAccessibility")
     public static void initializeButton(View controlsView) {
         try {
-            if (LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS
-                    || !GhostPlayPatch.isEnabled()
+            if (!GhostPlayPatch.isEnabled()
                     || !Settings.GHOST_PLAY_PLAYER_BUTTON.get()) {
                 return;
             }
@@ -61,7 +54,7 @@ public final class GhostPlayButton {
             ImageView button = PlayerOverlayButton.addButton(
                     controlsView,
                     PlayerButton.GHOST_PLAY,
-                    getIconName(),
+                    PlayerIcons.name(getIconBaseName()),
                     view -> handleShortClick(),
                     view -> {
                         view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
@@ -86,39 +79,6 @@ public final class GhostPlayButton {
             updateButtonIcon(false);
         } catch (Exception ex) {
             Logger.printException(() -> "GhostPlayButton.initializeButton failure", ex);
-        }
-    }
-
-    /**
-     * Injection point (legacy player overlay button).
-     */
-    public static void initializeLegacyButton(View controlsView) {
-        try {
-            if (!LegacyPlayerControlsPatch.RESTORE_OLD_PLAYER_BUTTONS) {
-                return;
-            }
-            if (!GhostPlayPatch.isEnabled()) {
-                // The button is part of the layout of the legacy controls, so it shows unless it's hidden.
-                Utils.getChildViewByResourceName(controlsView, "morphe_ghost_play_button").setVisibility(View.GONE);
-                return;
-            }
-
-            legacy = new LegacyPlayerControlButton(
-                    controlsView,
-                    "morphe_ghost_play_button",
-                    null,
-                    getIconName(),
-                    Settings.GHOST_PLAY_PLAYER_BUTTON,
-                    view -> handleShortClick(),
-                    view -> {
-                        view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
-                        GhostHistoryDialog.showQuickMenu(view.getContext());
-                        return true;
-                    }
-            );
-            updateButtonIcon(false);
-        } catch (Exception ex) {
-            Logger.printException(() -> "GhostPlayButton.initializeLegacyButton failure", ex);
         }
     }
 
@@ -154,17 +114,9 @@ public final class GhostPlayButton {
                     }
                 }
             }
-
-            if (legacy != null) {
-                legacy.setIcon(icon);
-            }
         } catch (Exception ex) {
             Logger.printException(() -> "GhostPlayButton.updateButtonIcon failure", ex);
         }
-    }
-
-    private static String getIconName() {
-        return PlayerIcons.name(getIconBaseName());
     }
 
     private static String getIconBaseName() {

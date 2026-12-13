@@ -31,8 +31,8 @@ import app.morphe.extension.shared.sponsorblock.SegmentPlaybackController;
 import app.morphe.extension.shared.sponsorblock.objects.SponsorSegment;
 import app.morphe.extension.youtube.settings.Settings;
 import app.morphe.extension.youtube.shared.PlayerType;
-import app.morphe.extension.youtube.videoplayer.LegacyPlayerControlButton;
-import app.morphe.extension.youtube.videoplayer.LegacyPlayerControlButton.ButtonVisibility;
+import app.morphe.extension.youtube.videoplayer.PlayerControlsVisibility;
+import app.morphe.extension.youtube.videoplayer.PlayerControlsVisibility.ButtonVisibility;
 
 @SuppressWarnings("unused")
 public class SponsorBlockViewController {
@@ -107,11 +107,8 @@ public class SponsorBlockViewController {
             skipSponsorButtonRef = new WeakReference<>(skipSponsorButton);
 
             // Handles fading in/out with the player overlay.
-            new LegacyPlayerControlButton(
-                    layout,
-                    "morphe_sb_skip_sponsor_button",
-                    null,
-                    null,
+            PlayerControlsVisibility.follow(
+                    skipSponsorButton,
                     () -> {
                         if (SegmentPlaybackController.forceShowSkipButton()) {
                             return ButtonVisibility.FORCE_SHOW;
@@ -122,15 +119,9 @@ public class SponsorBlockViewController {
                         return SegmentPlaybackController.currentlyInsideSkippableSegment()
                                 ? ButtonVisibility.ENABLED
                                 : ButtonVisibility.DISABLED;
-                    },
-                    view -> {
-                        SkipSponsorButton button = skipSponsorButtonRef.get();
-                        if (button != null) {
-                            button.skipButtonClicked();
-                        }
-                    },
-                    null
+                    }
             );
+            skipSponsorButton.setOnClickListener(view -> skipSponsorButton.skipButtonClicked());
 
             NewSegmentLayout newSegmentLayout = Objects.requireNonNull(layout.findViewById(
                     ResourceUtils.getIdentifier(ResourceType.ID, "morphe_sb_new_segment_view")));

@@ -27,9 +27,6 @@ import app.morphe.patches.youtube.layout.player.buttons.playerOverlayButtonsHook
 import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
 import app.morphe.patches.youtube.layout.sponsorblock.ControlsOverlayFingerprint
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
-import app.morphe.patches.youtube.misc.playercontrols.addLegacyBottomControl
-import app.morphe.patches.youtube.misc.playercontrols.initializeLegacyBottomControl
-import app.morphe.patches.youtube.misc.playercontrols.legacyPlayerControlsPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
@@ -46,19 +43,6 @@ private const val EXTENSION_CLASS =
 private const val EXTENSION_BUTTON =
     "Lapp/morphe/extension/youtube/niconicocomments/NiconicoCommentsToggleButton;"
 
-private val niconicoCommentsResourcePatch = patch {
-    dependsOn(legacyPlayerControlsPatch)
-
-    execute {
-        copyPlayerButtonIcons(
-            "niconicocommentsbutton",
-            "morphe_niconico_comments_button_on",
-            "morphe_niconico_comments_button_off"
-        )
-        addLegacyBottomControl("niconicocommentsbutton")
-    }
-}
-
 val niconicoCommentsPatch = patch(
     name = "Niconico comments",
     description = "Adds an option to show live chat and chat replay as comments that scroll across the video."
@@ -70,13 +54,17 @@ val niconicoCommentsPatch = patch(
         videoIdPatch,
         videoInformationPatch,
         playerOverlayButtonsHookPatch,
-        legacyPlayerControlsPatch,
-        niconicoCommentsResourcePatch,
     )
 
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
+        copyPlayerButtonIcons(
+            "niconicocommentsbutton",
+            "morphe_niconico_comments_button_on",
+            "morphe_niconico_comments_button_off"
+        )
+
         PreferenceScreen.PLAYER.addPreferences(
             PreferenceScreenPreference(
                 key = "morphe_niconico_comments_screen",
@@ -216,7 +204,6 @@ val niconicoCommentsPatch = patch(
         videoTimeHook(EXTENSION_CLASS, "setVideoTime")
 
         addPlayerBottomButton(EXTENSION_BUTTON)
-        initializeLegacyBottomControl(EXTENSION_BUTTON)
 
         // Add the comments overlay to the same player layout as the SponsorBlock overlay.
         ControlsOverlayFingerprint.let {

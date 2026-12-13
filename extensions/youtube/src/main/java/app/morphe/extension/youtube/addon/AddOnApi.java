@@ -9,20 +9,14 @@ package app.morphe.extension.youtube.addon;
 
 import android.view.View;
 
-import androidx.annotation.Nullable;
-
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Consumer;
 import java.util.function.LongConsumer;
 
 import app.morphe.extension.shared.Logger;
-import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.youtube.patches.VideoInformation;
 import app.morphe.extension.youtube.shared.VideoState;
-import app.morphe.extension.youtube.videoplayer.LegacyPlayerControlButton;
 
 /**
  * Hooks that add-on patch bundles can attach to at runtime.
@@ -33,8 +27,9 @@ import app.morphe.extension.youtube.videoplayer.LegacyPlayerControlButton;
  * it added to {@link AddOnManager#registerAddOns()}.
  * <p>
  * All listeners are called on the same thread as the hook that fires them, which for every hook
- * declared here is the main thread. An exception thrown by a listener is logged and does not
- * prevent the remaining listeners from being called.
+ * declared here is the main thread. Anything thrown by a listener is logged and does not prevent
+ * the remaining listeners from being called. That includes errors, since an add-on built against
+ * another version of this bundle throws {@link NoSuchMethodError} for a method that has changed.
  * <p>
  * Every listener declared here uses a functional interface of the Android platform, so that an
  * add-on can use a Java lambda for it. Add-ons must not use a Java lambda for the Kotlin event
@@ -48,21 +43,7 @@ import app.morphe.extension.youtube.videoplayer.LegacyPlayerControlButton;
 @SuppressWarnings("unused")
 public final class AddOnApi {
 
-    /**
-     * Legacy player control button slots added to the bottom controls layout
-     * by the legacy player controls patch. Each add-on claims one slot for the lifetime of the app.
-     */
-    private static final String[] LEGACY_BUTTON_SLOTS = {
-            "morphe_addon_button_1",
-            "morphe_addon_button_2",
-            "morphe_addon_button_3",
-            "morphe_addon_button_4",
-    };
-
-    private static final Map<String, String> legacyButtonSlotByAddOnId = new LinkedHashMap<>();
-
     private static final List<Consumer<View>> playerOverlayButtonsListeners = new CopyOnWriteArrayList<>();
-    private static final List<Consumer<View>> legacyPlayerControlsListeners = new CopyOnWriteArrayList<>();
     private static final List<Runnable> newVideoStartedListeners = new CopyOnWriteArrayList<>();
     private static final List<Consumer<String>> videoIdListeners = new CopyOnWriteArrayList<>();
     private static final List<LongConsumer> videoTimeListeners = new CopyOnWriteArrayList<>();
@@ -85,14 +66,6 @@ public final class AddOnApi {
      */
     public static void addPlayerOverlayButtonsListener(Consumer<View> listener) {
         playerOverlayButtonsListeners.add(listener);
-    }
-
-    /**
-     * Adds a listener that is called when the legacy (old style) player controls are inflated.
-     * The parameter is the controls view group, which can be passed to {@link #createLegacyButton}.
-     */
-    public static void addLegacyPlayerControlsListener(Consumer<View> listener) {
-        legacyPlayerControlsListeners.add(listener);
     }
 
     /**
@@ -124,7 +97,7 @@ public final class AddOnApi {
                 for (Consumer<VideoState> videoStateListener : videoStateListeners) {
                     try {
                         videoStateListener.accept(videoState);
-                    } catch (Exception ex) {
+                    } catch (Throwable ex) {
                         Logger.printException(() -> "Video state listener failure", ex);
                     }
                 }
@@ -141,55 +114,6 @@ public final class AddOnApi {
         videoTimeListeners.add(listener);
     }
 
-    /**
-     * Creates a button in the legacy (old style) player controls, using one of the button slots
-     * the legacy player controls patch adds to the bottom controls' layout.
-     * <p>
-     * The same {@code addOnId} always uses the same slot, and the number of slots is limited.
-     * Call this from a {@link #addLegacyPlayerControlsListener} listener.
-     * <p>
-     * The drawable follows the player icon style the same way as the built-in buttons: a style
-     * variant such as {@code _fluent} if the add-on ships one, otherwise the default icon.
-     *
-     * @param addOnId       Identifier of the add-on, such as its patch name. Must be stable.
-     * @param controlsView  The view passed to the legacy player controls listener.
-     * @param drawableName  Resource name of the button drawable, or null to keep the slot icon.
-     * @return The created button, or null if no slot is available or the slots are not patched in.
-     */
-    @Nullable
-    public static LegacyPlayerControlButton createLegacyButton(String addOnId,
-                                                               View controlsView,
-                                                               @Nullable String drawableName,
-                                                               BooleanSetting setting,
-                                                               View.OnClickListener onClickListener,
-                                                               @Nullable View.OnLongClickListener onLongClickListener) {
-        try {
-            String slotId = legacyButtonSlotByAddOnId.get(addOnId);
-            if (slotId == null) {
-                final int slotIndex = legacyButtonSlotByAddOnId.size();
-                if (slotIndex >= LEGACY_BUTTON_SLOTS.length) {
-                    Logger.printException(() -> "No legacy player button slot is left for add-on: " + addOnId);
-                    return null;
-                }
-                slotId = LEGACY_BUTTON_SLOTS[slotIndex];
-                legacyButtonSlotByAddOnId.put(addOnId, slotId);
-            }
-
-            return new LegacyPlayerControlButton(
-                    controlsView,
-                    slotId,
-                    null,
-                    drawableName,
-                    setting,
-                    onClickListener,
-                    onLongClickListener
-            );
-        } catch (Exception ex) {
-            Logger.printException(() -> "createLegacyButton failure for add-on: " + addOnId, ex);
-            return null;
-        }
-    }
-
     //
     // Injection points.
     //
@@ -202,22 +126,8 @@ public final class AddOnApi {
         for (Consumer<View> listener : playerOverlayButtonsListeners) {
             try {
                 listener.accept(controlsView);
-            } catch (Exception ex) {
+            } catch (Throwable ex) {
                 Logger.printException(() -> "Player overlay buttons listener failure", ex);
-            }
-        }
-    }
-
-    /**
-     * Injection point.
-     */
-    public static void initializeLegacyButton(View controlsView) {
-        AddOnManager.ensureLoaded();
-        for (Consumer<View> listener : legacyPlayerControlsListeners) {
-            try {
-                listener.accept(controlsView);
-            } catch (Exception ex) {
-                Logger.printException(() -> "Legacy player controls listener failure", ex);
             }
         }
     }
@@ -230,7 +140,7 @@ public final class AddOnApi {
         for (Runnable listener : newVideoStartedListeners) {
             try {
                 listener.run();
-            } catch (Exception ex) {
+            } catch (Throwable ex) {
                 Logger.printException(() -> "New video started listener failure", ex);
             }
         }
@@ -244,7 +154,7 @@ public final class AddOnApi {
         for (Consumer<String> listener : videoIdListeners) {
             try {
                 listener.accept(videoId);
-            } catch (Exception ex) {
+            } catch (Throwable ex) {
                 Logger.printException(() -> "Video id listener failure", ex);
             }
         }
@@ -258,7 +168,7 @@ public final class AddOnApi {
         for (LongConsumer listener : videoTimeListeners) {
             try {
                 listener.accept(videoTime);
-            } catch (Exception ex) {
+            } catch (Throwable ex) {
                 Logger.printException(() -> "Video time listener failure", ex);
             }
         }
