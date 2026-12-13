@@ -473,9 +473,6 @@ final class MusicLinks {
     }
 
     /**
-     * Connection for the API requests of the services, which need no browser user agent.
-     */
-    /**
      * @return First group of the first match of {@code data} on the page.
      */
     static String readPageData(String url, Pattern data) throws IOException {
@@ -484,6 +481,9 @@ final class MusicLinks {
         return matcher.group(1);
     }
 
+    /**
+     * Connection for the API requests of the services, which need no browser user agent.
+     */
     static HttpURLConnection openConnection(String url) throws IOException {
         HttpURLConnection connection = Requester.openConnection(url);
         connection.setConnectTimeout(CONNECT_TIMEOUT_MILLISECONDS);
