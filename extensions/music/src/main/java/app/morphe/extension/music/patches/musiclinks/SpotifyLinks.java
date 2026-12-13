@@ -99,38 +99,25 @@ final class SpotifyLinks {
     }
 
     private static Item readPlaylist(String id, String spotifyUrl) throws Exception {
-        HttpURLConnection connection = MusicLinks.openConnection(PLAYLIST_EMBED_URL + id);
-        Matcher data = EMBED_PAGE_DATA.matcher(Requester.parseStringAndDisconnect(connection));
-        if (!data.find()) throw new IOException("No data on embed page of playlist: " + id);
-
-        JSONArray tracks = new JSONObject(data.group(1)).getJSONObject("props").getJSONObject("pageProps")
+        JSONArray tracks = new JSONObject(MusicLinks.readPageData(PLAYLIST_EMBED_URL + id, EMBED_PAGE_DATA))
+                .getJSONObject("props").getJSONObject("pageProps")
                 .getJSONObject("state").getJSONObject("data").getJSONObject("entity").getJSONArray("trackList");
         List<String> queries = new ArrayList<>();
         for (int i = 0; i < tracks.length(); i++) {
             JSONObject track = tracks.getJSONObject(i);
-            // The artists are separated by commas, the first one is enough to find the song.
-            String artist = track.optString("subtitle").split(",")[0].trim();
-            queries.add(Item.query(track.getString("title"), artist));
+            queries.add(Item.query(track.getString("title"), Item.firstArtist(track.optString("subtitle"))));
         }
-
-        int songs = queries.size() < MAX_EMBED_PAGE_SONGS ? queries.size() : readSongCount(spotifyUrl);
-        return new Item(ItemType.PLAYLIST, queries, Math.max(queries.size(), songs));
+        return Item.firstSongs(queries, MAX_EMBED_PAGE_SONGS, "Spotify", () -> readSongCount(spotifyUrl));
     }
 
     /**
      * @return Number of songs of a playlist that can have more songs than its embed page lists.
-     *         Zero if the page does not tell it, as only the listed songs are played anyway.
      */
-    private static int readSongCount(String spotifyUrl) {
-        try {
-            HttpURLConnection connection = MusicLinks.openConnection(spotifyUrl, MOBILE_USER_AGENT);
-            Matcher count = PAGE_SONG_COUNT.matcher(Requester.parseStringAndDisconnect(connection));
-            if (count.find()) return Integer.parseInt(count.group(1));
-            Logger.printInfo(() -> "No song count on: " + spotifyUrl);
-        } catch (Exception ex) {
-            Logger.printInfo(() -> "Could not read the song count of: " + spotifyUrl, ex);
-        }
-        return 0;
+    private static int readSongCount(String spotifyUrl) throws IOException {
+        HttpURLConnection connection = MusicLinks.openConnection(spotifyUrl, MOBILE_USER_AGENT);
+        Matcher count = PAGE_SONG_COUNT.matcher(Requester.parseStringAndDisconnect(connection));
+        if (!count.find()) throw new IOException("No song count on: " + spotifyUrl);
+        return Integer.parseInt(count.group(1));
     }
 
     private static String readTitle(String spotifyUrl) throws Exception {

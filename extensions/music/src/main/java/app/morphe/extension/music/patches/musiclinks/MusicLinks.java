@@ -41,8 +41,8 @@ import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.requests.Requester;
 
 /**
- * Finds the YouTube Music song, album or artist of a Spotify, Apple Music or Deezer link, or the
- * songs of a playlist link.
+ * Finds the YouTube Music song, album or artist of a Spotify, Apple Music, Deezer or TIDAL link, or
+ * the songs of a playlist link.
  * <p>
  * The class of each service reads the type, title and artist of its links. The title and artist
  * are then searched on YouTube Music, and the top result is the match. The songs of a playlist
@@ -53,7 +53,8 @@ final class MusicLinks {
     /** Any link of a supported service, to find one in shared text. */
     private static final Pattern ANY_LINK = Pattern.compile(
             "https?://(?:open\\.spotify\\.com|spotify\\.link|spotify\\.app\\.link|music\\.apple\\.com"
-                    + "|(?:www\\.)?deezer\\.com|link\\.deezer\\.com)/[^\\s\"'<>]+");
+                    + "|(?:www\\.)?deezer\\.com|link\\.deezer\\.com|(?:www\\.|listen\\.)?tidal\\.com)"
+                    + "/[^\\s\"'<>]+");
 
     /**
      * Short links need a desktop browser, for a mobile one they redirect to an intent:// link.
@@ -132,14 +133,41 @@ final class MusicLinks {
      *
      * @param queries One search, or one for each song of a playlist.
      * @param songs   Songs of a playlist, more than the searches if the service lists only the first ones.
+     * @param service Name of the service that lists only the first songs of a playlist, for the toast.
      */
-    record Item(ItemType type, List<String> queries, int songs) {
+    record Item(ItemType type, List<String> queries, int songs, @Nullable String service) {
         Item(ItemType type, List<String> queries) {
-            this(type, queries, queries.size());
+            this(type, queries, queries.size(), null);
         }
 
         static Item of(ItemType type, String title, @Nullable String artist) {
             return new Item(type, List.of(query(title, artist)));
+        }
+
+        /**
+         * Playlist of a service that lists only the first songs of a playlist.
+         *
+         * @param maxListed Songs the service lists at most. A playlist with this many can have more.
+         * @param readSongs Reads the number of songs of the playlist. It is only shown, so the
+         *                  listed songs still play if it fails.
+         */
+        static Item firstSongs(List<String> queries, int maxListed, String service, Callable<Integer> readSongs) {
+            int songs = queries.size();
+            if (songs >= maxListed) {
+                try {
+                    songs = Math.max(songs, readSongs.call());
+                } catch (Exception ex) {
+                    Logger.printInfo(() -> "Could not read the number of songs of a " + service + " playlist", ex);
+                }
+            }
+            return new Item(ItemType.PLAYLIST, queries, songs, service);
+        }
+
+        /**
+         * @return The first of artists separated by commas, which is enough to find a song.
+         */
+        static String firstArtist(String artists) {
+            return artists.split(",")[0].trim();
         }
 
         /**
@@ -217,6 +245,7 @@ final class MusicLinks {
         Item item = SpotifyLinks.read(link);
         if (item == null) item = AppleMusicLinks.read(link);
         if (item == null) item = DeezerLinks.read(link);
+        if (item == null) item = TidalLinks.read(link);
         return item;
     }
 
@@ -276,8 +305,10 @@ final class MusicLinks {
         if (queries.isEmpty()) return null;
 
         List<String> songs = queries.subList(0, Math.min(queries.size(), MAX_PLAYLIST_SONGS));
-        // The service lists only the first songs, such as Spotify, or the playlist is too long.
-        if (songs.size() < playlist.songs()) {
+        if (queries.size() < playlist.songs()) {
+            Utils.showToastLong(str("morphe_music_open_music_links_playlist_service_limit",
+                    playlist.service(), queries.size(), playlist.songs()));
+        } else if (songs.size() < playlist.songs()) {
             Utils.showToastLong(str("morphe_music_open_music_links_playlist_partial", songs.size(), playlist.songs()));
         }
         List<String> firstSongs = songs.subList(0, Math.min(songs.size(), QUEUE_PART_SIZE));
@@ -439,6 +470,15 @@ final class MusicLinks {
             Logger.printInfo(() -> "Search failed: " + query, ex);
             return null;
         }
+    }
+
+    /**
+     * @return First group of the first match of {@code data} on the page.
+     */
+    static String readPageData(String url, Pattern data) throws IOException {
+        Matcher matcher = data.matcher(Requester.parseStringAndDisconnect(openConnection(url)));
+        if (!matcher.find()) throw new IOException("No data on page: " + url);
+        return matcher.group(1);
     }
 
     /**
