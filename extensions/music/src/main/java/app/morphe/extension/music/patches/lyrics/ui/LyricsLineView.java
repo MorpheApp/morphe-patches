@@ -105,6 +105,12 @@ final class LyricsLineView extends TextView {
     @Nullable
     private Long adjustedEndTimeMs = null;
     private long lastDrawnClockPos = Long.MIN_VALUE;
+    @Nullable
+    private SeekState seekState;
+    private int lastHighlightMgrSeekGen = Integer.MIN_VALUE;
+    private int lastHighlightTapSeekGen = Integer.MIN_VALUE;
+    private int lastDrawMgrSeekGen = Integer.MIN_VALUE;
+    private int lastDrawTapSeekGen = Integer.MIN_VALUE;
     private int lastReportedLayoutHeight = -1;
     private void releaseSyllableCache() {
         discardCache(syllableCache);
@@ -314,6 +320,8 @@ final class LyricsLineView extends TextView {
     private boolean isCentered;
     /** How far a background vocal is open. Its measured height follows this. */
     private float secondaryFraction = 1f;
+    /** Paint-level alpha for background vocal reveal, keeping View.alpha at 1.0f to avoid HWUI FBOs. */
+    private float secondaryRevealAlpha = LyricsColors.ACTIVE_BG_ALPHA;
     private int secondaryFullHeight;
     /** Whether the background vocal takes room in the layout, which it gives up at once when closing. */
     private boolean secondaryLayoutVisible = true;
@@ -324,6 +332,10 @@ final class LyricsLineView extends TextView {
     @Nullable
     private ValueAnimator secondaryAnimator;
 
+    static int secondarySpacingPx() {
+        return SECONDARY_SPACING_PX;
+    }
+
     LyricsLineView(Context context) {
         super(context);
     }
@@ -332,16 +344,20 @@ final class LyricsLineView extends TextView {
         this.scrollEngine = engine;
     }
 
+    void setSeekState(@Nullable SeekState seekState) {
+        this.seekState = seekState;
+    }
+
     /**
-     * {@return how much room a background vocal is about to take or give back, which the
-     * layout has not applied yet}
+     * {@return how much room a background vocal is about to take or give back when it opens
+     * or closes to targetVisible, which the layout has not applied yet}
      */
-    int getPendingLayoutDelta() {
+    int getPendingLayoutDelta(boolean targetVisible) {
         if (!isSecondary) {
             return 0;
         }
-            final int fullH = secondaryFullHeight > 0 ? secondaryFullHeight : getMeasuredHeight();
-        final int targetH = secondaryLayoutVisible
+        final int fullH = secondaryFullHeight > 0 ? secondaryFullHeight : getMeasuredHeight();
+        final int targetH = targetVisible
                 ? (fullH > 0 ? fullH + SECONDARY_SPACING_PX : Dim.dp(32))
                 : 0;
         final int committedH = getVisibility() == View.GONE ? 0 : committedSecondaryLayoutH;
@@ -350,8 +366,20 @@ final class LyricsLineView extends TextView {
 
     /** {@return the playback position now, with monotonic clock guard so words do not glitch backwards} */
     private long getLiveClockPositionMs() {
-        long rawPos = LyricsManager.getInstance().getPositionMs();
-        boolean isPlaying = LyricsManager.getInstance().isPlaying();
+        final LyricsManager manager = LyricsManager.getInstance();
+        final boolean isPlaying = manager.isPlaying();
+        final int mgrSeekGen = manager.getExplicitSeekGeneration();
+        final int tapSeekGen = seekState != null ? seekState.tappedSeekGeneration() : 0;
+        if (mgrSeekGen != lastDrawMgrSeekGen || tapSeekGen != lastDrawTapSeekGen) {
+            lastDrawMgrSeekGen = mgrSeekGen;
+            lastDrawTapSeekGen = tapSeekGen;
+            lastDrawnClockPos = Long.MIN_VALUE;
+        }
+        long rawPos = manager.getPositionMs();
+        if (seekState != null) {
+            rawPos = seekState.resolveDrawPosition(
+                    rawPos, SystemClock.uptimeMillis(), isPlaying, manager.isExplicitSeekSettling());
+        }
         if (lastDrawnClockPos != Long.MIN_VALUE) {
             if (!isPlaying) {
                 if (Math.abs(rawPos - lastDrawnClockPos) <= 300L && (rawPos >= 200L || lastDrawnClockPos < 600L)) {
@@ -492,6 +520,7 @@ final class LyricsLineView extends TextView {
         float clamped = Math.max(0f, Math.min(1f, fraction));
         this.secondaryFraction = clamped;
         boolean shouldShowLayout = clamped > 0.001f;
+        this.secondaryRevealAlpha = shouldShowLayout ? LyricsColors.ACTIVE_BG_ALPHA : 0f;
         if (!shouldShowLayout && this.lastSecondaryReportedH < 0) {
             this.lastSecondaryReportedH = 0;
         }
@@ -503,7 +532,7 @@ final class LyricsLineView extends TextView {
         setScaleX(revealScale);
         setScaleY(revealScale);
         setTranslationY(slideY);
-        setAlpha(shouldShowLayout ? LyricsColors.ACTIVE_BG_ALPHA : 0f);
+        resetViewAlpha();
         setVisibility(shouldShowLayout ? View.VISIBLE : View.GONE);
         if (this.secondaryLayoutVisible != shouldShowLayout) {
             this.secondaryLayoutVisible = shouldShowLayout;
@@ -513,8 +542,39 @@ final class LyricsLineView extends TextView {
         invalidate();
     }
 
+    private float effectiveContentAlpha() {
+        return ownsSecondaryExpansionAlpha()
+                ? contentReveal * secondaryRevealAlpha
+                : contentReveal;
+    }
+
+    void prewarmUpcomingSecondary() {
+        if (!isSecondary || !shouldUseSyllableCache()) {
+            return;
+        }
+        int width = getWidth() > 0
+                ? (getWidth() - getPaddingLeft() - getPaddingRight())
+                : (getMeasuredWidth() > 0
+                        ? (getMeasuredWidth() - getPaddingLeft() - getPaddingRight())
+                        : lastContentWidthPx);
+        CharSequence text = getText();
+        if (width > 0 && Utils.isNotEmpty(text)) {
+            SyllableRomanCache cache = syllableCacheFor(width, text);
+            if (cache != null && cache.animator != null) {
+                cache.animator.prewarmRenderStep();
+            }
+        }
+    }
+
     private static float secondaryScale(float fraction) {
         return SECONDARY_CLOSED_SCALE + (1f - SECONDARY_CLOSED_SCALE) * fraction;
+    }
+
+    /** Background vocal fades use paint alpha, so the view itself stays opaque and avoids HWUI layers. */
+    private void resetViewAlpha() {
+        if (getAlpha() != 1.0f) {
+            setAlpha(1.0f);
+        }
     }
 
     private boolean ownsSecondaryExpansionAlpha() {
@@ -550,9 +610,7 @@ final class LyricsLineView extends TextView {
             setScaleX(1f);
             setScaleY(1f);
             setTranslationY(0f);
-            if (getAlpha() != 1.0f) {
-                setAlpha(1.0f);
-            }
+            resetViewAlpha();
             if (getVisibility() != View.VISIBLE) {
                 setVisibility(View.VISIBLE);
             }
@@ -576,13 +634,15 @@ final class LyricsLineView extends TextView {
                 if (getVisibility() != View.GONE) {
                     setVisibility(View.GONE);
                 }
-                setAlpha(0f);
+                secondaryRevealAlpha = 0f;
+                resetViewAlpha();
                 setTranslationY(computeSecondarySlideMaxY());
             } else {
                 if (getVisibility() != View.VISIBLE) {
                     setVisibility(View.VISIBLE);
                 }
-                setAlpha(LyricsColors.ACTIVE_BG_ALPHA);
+                secondaryRevealAlpha = LyricsColors.ACTIVE_BG_ALPHA;
+                resetViewAlpha();
                 setScaleX(1f);
                 setScaleY(1f);
                 setTranslationY(0f);
@@ -612,7 +672,7 @@ final class LyricsLineView extends TextView {
             }
             final int effectiveW = getWidth() > 0 ? getWidth() : getMeasuredWidth();
             final float startProgress = Math.max(0f, Math.min(1f, secondaryFraction));
-            final float startAlpha = getVisibility() == View.VISIBLE ? getAlpha() : 0f;
+            final float startAlpha = getVisibility() == View.VISIBLE ? secondaryRevealAlpha : 0f;
             final float initScale = secondaryScale(startProgress);
             final float initSlideY = computeSecondarySlideMaxY() * (1f - startProgress);
 
@@ -621,7 +681,8 @@ final class LyricsLineView extends TextView {
             setScaleX(initScale);
             setScaleY(initScale);
             setTranslationY(initSlideY);
-            setAlpha(startAlpha);
+            resetViewAlpha();
+            secondaryRevealAlpha = startAlpha;
 
             secondaryLayoutVisible = true;
             secondaryAnimatingExit = false;
@@ -634,10 +695,11 @@ final class LyricsLineView extends TextView {
 
             LyricsSpring spring = SpringEasing.springFor(Math.round(baseDuration), 0L);
             long inScaleMs = Math.max(1L, Math.round(spring.totalMs));
-            float alphaDelayMs = Math.min(60f, baseDuration * 0.08f);
-            float alphaDurMs = Math.max(240f, Math.min(420f, baseDuration * 0.72f));
+            float alphaDelayMs = Math.min(110f, baseDuration * 0.18f);
+            float alphaDurMs = Math.max(220f, Math.min(400f, baseDuration * 0.65f));
             long totalMs = Math.max(inScaleMs, Math.round(alphaDelayMs + alphaDurMs));
 
+            final int[] cachedPivotDims = new int[]{effectiveW, getHeight() > 0 ? getHeight() : secondaryFullHeight};
             ValueAnimator animator = ValueAnimator.ofFloat(0f, (float) totalMs);
             animator.setDuration(totalMs);
             animator.setInterpolator(new LinearInterpolator());
@@ -648,16 +710,24 @@ final class LyricsLineView extends TextView {
                 float scale = secondaryScale(scaleProgress);
                 float slideY = computeSecondarySlideMaxY() * (1f - scaleProgress);
                 int w = getWidth() > 0 ? getWidth() : getMeasuredWidth();
-                setPivotX(computeLinePivotX(w));
-                setPivotY(computeSecondaryPivotY());
+                int h = getHeight() > 0 ? getHeight() : secondaryFullHeight;
+                if (w != cachedPivotDims[0] || h != cachedPivotDims[1]) {
+                    cachedPivotDims[0] = w;
+                    cachedPivotDims[1] = h;
+                    setPivotX(computeLinePivotX(w));
+                    setPivotY(computeSecondaryPivotY());
+                }
                 setScaleX(scale);
                 setScaleY(scale);
                 setTranslationY(slideY);
 
                 float alphaFrac = Math.max(0f, Math.min(1f, (tMs - alphaDelayMs) / alphaDurMs));
                 float easedAlpha = LyricsViewSupport.LINEAR_OUT_SLOW_IN.getInterpolation(alphaFrac);
-                setAlpha(startAlpha + (LyricsColors.ACTIVE_BG_ALPHA - startAlpha) * easedAlpha);
-                invalidate();
+                float nextAlpha = startAlpha + (LyricsColors.ACTIVE_BG_ALPHA - startAlpha) * easedAlpha;
+                if (Math.abs(nextAlpha - secondaryRevealAlpha) > 0.001f) {
+                    secondaryRevealAlpha = nextAlpha;
+                    invalidate();
+                }
             });
             animator.addListener(new AnimatorListenerAdapter() {
                 @Override
@@ -665,7 +735,7 @@ final class LyricsLineView extends TextView {
                     if (secondaryAnimator == animation) {
                         secondaryAnimator = null;
                         secondaryFraction = 1f;
-                        setAlpha(LyricsColors.ACTIVE_BG_ALPHA);
+                        secondaryRevealAlpha = LyricsColors.ACTIVE_BG_ALPHA;
                         setScaleX(1f);
                         setScaleY(1f);
                         setTranslationY(0f);
@@ -676,18 +746,28 @@ final class LyricsLineView extends TextView {
             secondaryAnimator = animator;
             animator.start();
         } else {
+            final int measuredExitH = getHeight() > 0 ? getHeight() : secondaryFullHeight;
+            if (measuredExitH > 0) {
+                secondaryFullHeight = measuredExitH;
+            }
             secondaryLayoutVisible = false;
             secondaryAnimatingExit = true;
             if (getVisibility() != View.VISIBLE) {
                 setVisibility(View.VISIBLE);
             }
-            updateSecondaryLayoutMargins(secondaryFullHeight);
+            resetViewAlpha();
+            updateSecondaryLayoutMargins(measuredExitH);
             reportSecondaryLayoutHeight();
             requestLayout();
 
             long outMs = Math.max(260L, Math.min(360L, Math.round(baseDuration * 0.8f)));
             final float startProgress = Math.max(0.05f, secondaryFraction);
-            final float startAlpha = Math.max(0.05f, getAlpha());
+            final float startAlpha = Math.max(0.05f, secondaryRevealAlpha);
+            final int[] cachedPivotDims = new int[]{
+                    getWidth() > 0 ? getWidth() : getMeasuredWidth(),
+                    measuredExitH};
+            setPivotX(computeLinePivotX(cachedPivotDims[0]));
+            setPivotY(computeSecondaryPivotY());
 
             ValueAnimator animator = ValueAnimator.ofFloat(0f, 1f);
             animator.setDuration(outMs);
@@ -699,14 +779,21 @@ final class LyricsLineView extends TextView {
                 float scale = secondaryScale(val);
                 float slideY = computeSecondarySlideMaxY() * (1f - val);
                 int w = getWidth() > 0 ? getWidth() : getMeasuredWidth();
-                setPivotX(computeLinePivotX(w));
-                setPivotY(computeSecondaryPivotY());
+                int h = getHeight() > 0 ? getHeight() : secondaryFullHeight;
+                if (w != cachedPivotDims[0] || h != cachedPivotDims[1]) {
+                    cachedPivotDims[0] = w;
+                    cachedPivotDims[1] = h;
+                    setPivotX(computeLinePivotX(w));
+                    setPivotY(computeSecondaryPivotY());
+                }
                 setScaleX(scale);
                 setScaleY(scale);
                 setTranslationY(slideY);
-                float alphaFade = Math.min(1f, f / 0.55f);
-                setAlpha(startAlpha * (1f - alphaFade));
-                invalidate();
+                float nextAlpha = startAlpha * (1f - f);
+                if (Math.abs(nextAlpha - secondaryRevealAlpha) > 0.001f) {
+                    secondaryRevealAlpha = nextAlpha;
+                    invalidate();
+                }
             });
             animator.addListener(new AnimatorListenerAdapter() {
                 @Override
@@ -715,12 +802,12 @@ final class LyricsLineView extends TextView {
                         secondaryAnimator = null;
                         secondaryAnimatingExit = false;
                         secondaryFraction = 0f;
+                        secondaryRevealAlpha = 0f;
                         setTranslationY(computeSecondarySlideMaxY());
-                        setVisibility(View.GONE);
-                        setAlpha(0f);
+                        if (getVisibility() != View.GONE) {
+                            setVisibility(View.GONE);
+                        }
                         updateSecondaryLayoutMargins(0);
-                        requestLayout();
-                        invalidate();
                     }
                 }
             });
@@ -925,11 +1012,9 @@ final class LyricsLineView extends TextView {
             }
             setScaleX(lookCurScale);
             setScaleY(lookCurScale);
-            if (getAlpha() != 1.0f) {
-                setAlpha(1.0f);
-            }
-        } else if (!Settings.LYRICS_SPLIT_BACKGROUND.get() && getAlpha() != 1.0f) {
-            setAlpha(1.0f);
+            resetViewAlpha();
+        } else if (!Settings.LYRICS_SPLIT_BACKGROUND.get()) {
+            resetViewAlpha();
         }
         invalidate();
     }
@@ -1020,10 +1105,12 @@ final class LyricsLineView extends TextView {
             LyricsScrollEngine engine,
             int rowIndex,
             boolean enabled,
-            float now) {
+            float now,
+            boolean useScrollStagger) {
         boolean active = false;
         if (!isSecondary) {
-            engine.onInnerPlaced(mainVocalFlip, rowIndex, (float) (getTop() + leadingMainOffsetPx()), enabled);
+            engine.onInnerPlaced(mainVocalFlip, rowIndex, (float) (getTop() + leadingMainOffsetPx()),
+                    enabled, useScrollStagger);
             float mainTransY = enabled ? mainVocalFlip.translation(now) : 0f;
             if (Math.abs(mainTransY - getTranslationY()) > 0.1f) {
                 setTranslationY(mainTransY);
@@ -1033,7 +1120,7 @@ final class LyricsLineView extends TextView {
             }
             float transTop = resolveTranslationBlockTopY();
             if (!Float.isNaN(transTop)) {
-                engine.onInnerPlaced(translationFlip, rowIndex, transTop, enabled);
+                engine.onInnerPlaced(translationFlip, rowIndex, transTop, enabled, useScrollStagger);
                 translationFlipOffsetY = enabled ? translationFlip.translation(now) : 0f;
                 boolean transActive = translationFlip.hasActiveLayers(now);
                 if (Math.abs(translationFlipOffsetY) > 0.1f) {
@@ -1659,16 +1746,28 @@ final class LyricsLineView extends TextView {
 
     void setHighlight(List<WordTiming> timings, long posMs, boolean sung,
                       int unsungCol, int origStart) {
-        if (this.positionMs == posMs && this.allSung == sung
+        final LyricsManager manager = LyricsManager.getInstance();
+        final int mgrSeekGen = manager.getExplicitSeekGeneration();
+        final int tapSeekGen = seekState != null ? seekState.tappedSeekGeneration() : 0;
+        final boolean explicitSeek =
+                (lastHighlightMgrSeekGen != Integer.MIN_VALUE && mgrSeekGen != lastHighlightMgrSeekGen)
+                || (lastHighlightTapSeekGen != Integer.MIN_VALUE && tapSeekGen != lastHighlightTapSeekGen);
+        lastHighlightMgrSeekGen = mgrSeekGen;
+        lastHighlightTapSeekGen = tapSeekGen;
+
+        if (!explicitSeek && this.positionMs == posMs && this.allSung == sung
                 && this.unsungColor == unsungCol
                 && this.originalTextStart == origStart
                 && this.wordTimings == timings) {
             return;
         }
-        final boolean isPlaying = LyricsManager.getInstance().isPlaying();
-        final boolean backwardSeek = (!sung && this.positionMs != Long.MIN_VALUE && posMs != Long.MIN_VALUE
+        final boolean isPlaying = manager.isPlaying();
+        final boolean backwardThreshold = this.positionMs != Long.MIN_VALUE && posMs != Long.MIN_VALUE
                 && ((isPlaying ? posMs < this.positionMs - 600L : posMs < this.positionMs - 400L)
-                || (posMs < 200L && this.positionMs >= 600L)));
+                || (posMs < 200L && this.positionMs >= 600L));
+        final boolean explicitBackwardSeek = explicitSeek && !sung && posMs != Long.MIN_VALUE
+                && (this.positionMs == Long.MIN_VALUE || this.allSung || posMs <= this.positionMs);
+        final boolean backwardSeek = !sung && (backwardThreshold || explicitBackwardSeek);
         List<WordTiming> nextTimings = timings != null ? timings : Collections.emptyList();
         boolean hasRealTimings = false;
         for (WordTiming wt : nextTimings) {
@@ -1687,14 +1786,9 @@ final class LyricsLineView extends TextView {
         }
         this.positionMs = posMs;
         if (posMs == Long.MIN_VALUE || backwardSeek) {
-            this.lastDrawnClockPos = Long.MIN_VALUE;
-            if (syllableCache != null && syllableCache.animator != null) {
-                if (backwardSeek) {
-                    syllableCache.animator.reset();
-                } else {
-                    syllableCache.animator.clearSeekProgress();
-                }
-            }
+            clearWordPaintState(backwardSeek);
+            lastDrawMgrSeekGen = mgrSeekGen;
+            lastDrawTapSeekGen = tapSeekGen;
         }
         final boolean becameAllSung = sung && !this.allSung;
         this.allSung = sung;
@@ -1933,7 +2027,10 @@ final class LyricsLineView extends TextView {
             return false;
         }
 
-        final float contentNow = contentReveal;
+        final float contentNow = effectiveContentAlpha();
+        if (contentNow <= 0f) {
+            return true;
+        }
         final float transShift = translationFlipOffsetY;
         final boolean hasTransShift = Math.abs(transShift) > 0.05f;
 
@@ -2270,7 +2367,7 @@ final class LyricsLineView extends TextView {
             super.onDraw(canvas);
         }
         try {
-            if (contentReveal <= 0f
+            if (effectiveContentAlpha() <= 0f
                     || unsungColor == 0
                     || !hasWordTimings()
                     || !sweepEnabled
@@ -2558,10 +2655,11 @@ final class LyricsLineView extends TextView {
             final boolean smoothSweep = Settings.isWordAnimSmooth();
             final float featherHalf = Math.max(Dim.dp(LyricsTuningConfig.get().gradient().featherDp()), getTextSize() * LyricsTuningConfig.get().gradient().featherEm());
 
+            final float contentNow = effectiveContentAlpha();
             canvas.save();
-            if (contentReveal < 1f) {
+            if (contentNow < 1f) {
                 layerPaint.setColor(Color.WHITE);
-                layerPaint.setAlpha(Math.round(255f * contentReveal));
+                layerPaint.setAlpha(Math.round(255f * contentNow));
                 canvas.saveLayer(0f, 0f, getWidth(), getHeight(), layerPaint);
             }
             canvas.translate(textOriginX(), textOriginY());
@@ -2648,7 +2746,7 @@ final class LyricsLineView extends TextView {
                 canvas.restore();
             }
             canvas.restore();
-            if (contentReveal < 1f) {
+            if (contentNow < 1f) {
                 canvas.restore();
             }
             tp.setShader(prevShader);
@@ -3391,10 +3489,10 @@ final class LyricsLineView extends TextView {
 
     /** Draws and animates a line via {@link WordSweepAnimator}, plus any fallback romanization and translation. */
     private void drawSyllableRomanizedLine(Canvas canvas, SyllableRomanCache cache) {
-        if (contentReveal <= 0f || cache.animator == null) {
+        final float contentNow = effectiveContentAlpha();
+        if (contentNow <= 0f || cache.animator == null) {
             return;
         }
-        final float contentNow = contentReveal;
         final float originX = textOriginX();
         final float originY = textOriginY();
         final float mainY = originY + cache.mainTopY;
