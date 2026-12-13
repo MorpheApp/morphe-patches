@@ -14,6 +14,8 @@ import app.morphe.patches.shared.misc.litho.relayout.COMPONENT_HOST_CLASS
 import app.morphe.patches.shared.misc.proto.hookElement
 import app.morphe.patches.youtube.layout.originaltitles.hookCompactVideoTitle
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.litho.rendernext.PaintUnitOwnerLayoutFingerprint
+import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
 import app.morphe.patches.youtube.misc.playertype.playerTypeHookPatch
 import app.morphe.patches.youtube.misc.proto.elementProtoParserHookPatch
 import app.morphe.patches.youtube.video.information.videoInformationPatch
@@ -50,6 +52,8 @@ internal val feedVideoCardsHookPatch = patch(
         playerTypeHookPatch,
         videoInformationPatch,
         videoIdPatch,
+        // Reads the texts of the cards, drawn by Litho or RenderNext.
+        renderNextHookPatch,
     )
 
     execute {
@@ -67,8 +71,21 @@ internal val feedVideoCardsHookPatch = patch(
                 addInstruction(
                     index,
                     "invoke-static { p0 }, $EXTENSION_CLASS->" +
-                            "onComponentHostLayout(Lcom/facebook/litho/ComponentHost;)V"
+                            "onComponentHostLayout(Landroid/view/ViewGroup;)V"
                 )
+            }
+        }
+
+        // RenderNext draws the feed videos too, with a view group for each node of the element.
+        PaintUnitOwnerLayoutFingerprint.matchAll().forEach {
+            it.method.apply {
+                findInstructionIndicesReversedOrThrow(Opcode.RETURN_VOID).forEach { index ->
+                    addInstruction(
+                        index,
+                        "invoke-static { p0 }, $EXTENSION_CLASS->" +
+                                "onComponentHostLayout(Landroid/view/ViewGroup;)V"
+                    )
+                }
             }
         }
 

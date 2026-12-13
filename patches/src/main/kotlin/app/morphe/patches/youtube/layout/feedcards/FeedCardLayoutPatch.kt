@@ -28,6 +28,7 @@ import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.litho.filter.DividerInfoLookupFingerprint
 import app.morphe.patches.youtube.misc.litho.filter.DividerInfoToStringFingerprint
+import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_14_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_30_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
@@ -91,6 +92,8 @@ val feedCardLayoutPatch = patch(
         settingsPatch,
         elementProtoParserHookPatch,
         versionCheckPatch,
+        // Reads the texts drawn by the views of the cards.
+        renderNextHookPatch,
         lithoColorHookPatch { is_21_30_or_greater },
     )
 

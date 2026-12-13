@@ -55,7 +55,7 @@ val postImageDownloadPatch = patch(
         FeedComponentHostTouchFingerprint.method.addInstructions(
             0,
             """
-                invoke-static { p0, p1 }, $EXTENSION_CLASS->onComponentHostTouch(Lcom/facebook/litho/ComponentHost;Landroid/view/MotionEvent;)Z
+                invoke-static { p0, p1 }, $EXTENSION_CLASS->onComponentHostTouch(Landroid/view/ViewGroup;Landroid/view/MotionEvent;)Z
                 move-result v0
                 if-eqz v0, :original
                 return v0

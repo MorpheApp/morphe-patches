@@ -36,8 +36,6 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.facebook.litho.ComponentHost;
-import com.facebook.litho.TextContent;
 
 import java.io.IOException;
 import java.lang.ref.WeakReference;
@@ -53,6 +51,7 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.StringRef;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.youtube.patches.FeedThumbnailStoryboard.Chapter;
 import app.morphe.extension.youtube.patches.FeedThumbnailStoryboard.FrameLocation;
 import app.morphe.extension.youtube.patches.FeedThumbnailStoryboard.SpecResult;
@@ -141,8 +140,8 @@ public final class FeedThumbnailScrubPatch {
     private static boolean replaceDecoderA = true;
 
     // Active / prepared gesture state (main thread only).
-    private static WeakReference<ComponentHost> rootHostRef = new WeakReference<>(null);
-    private static WeakReference<ComponentHost> cardHostRef = new WeakReference<>(null);
+    private static WeakReference<ViewGroup> rootHostRef = new WeakReference<>(null);
+    private static WeakReference<ViewGroup> cardHostRef = new WeakReference<>(null);
     @Nullable
     private static String activeVideoId;
     private static final Rect activeThumbnailRect = new Rect();
@@ -198,7 +197,7 @@ public final class FeedThumbnailScrubPatch {
      * and records its bounds for potential scrubbing after the hold delay.
      * Must be called on the main thread.
      */
-    static boolean prepareTouchDown(ComponentHost rootHost, float downX, float downY, float downRawX) {
+    static boolean prepareTouchDown(ViewGroup rootHost, float downX, float downY, float downRawX) {
         cleanup();
         if (!ENABLED || !rootHost.isAttachedToWindow() || FeedVideoCardsPatch.isInDialog(rootHost)) {
             return false;
@@ -212,8 +211,8 @@ public final class FeedThumbnailScrubPatch {
             return false;
         }
 
-        ComponentHost innerCard = FeedVideoCardsPatch.findInnerCardAt(rootHost, downX, downY);
-        ComponentHost cardHost = innerCard != null ? innerCard : rootHost;
+        ViewGroup innerCard = FeedVideoCardsPatch.findInnerCardAt(rootHost, downX, downY);
+        ViewGroup cardHost = innerCard != null ? innerCard : rootHost;
         String inlineVideoId = findInlinePlayingVideoId(cardHost);
         if (FeedVideoCardsPatch.hasHorizontalList(cardHost)
                 || (inlineVideoId == null && FeedVideoCardsPatch.isPlaylistCard(cardHost))
@@ -251,8 +250,8 @@ public final class FeedThumbnailScrubPatch {
         return true;
     }
 
-    static boolean canArmPreparedHost(ComponentHost rootHost) {
-        ComponentHost cardHost = cardHostRef.get();
+    static boolean canArmPreparedHost(ViewGroup rootHost) {
+        ViewGroup cardHost = cardHostRef.get();
         return rootHostRef.get() == rootHost
                 && cardHost != null
                 && rootHost.isAttachedToWindow()
@@ -265,7 +264,7 @@ public final class FeedThumbnailScrubPatch {
      * Shows the preview once the thumbnail is held, before the finger is dragged sideways.
      */
     static void startScrubbing(float touchX, float touchY) {
-        ComponentHost rootHost = rootHostRef.get();
+        ViewGroup rootHost = rootHostRef.get();
         String videoId = activeVideoId;
         if (rootHost == null || videoId == null) {
             return;
@@ -299,7 +298,7 @@ public final class FeedThumbnailScrubPatch {
     }
 
     static void updateScrubbing(float touchX, float touchY) {
-        ComponentHost rootHost = rootHostRef.get();
+        ViewGroup rootHost = rootHostRef.get();
         if (!activeScrubbing || rootHost == null || activeOverlay == null) {
             return;
         }
@@ -307,7 +306,7 @@ public final class FeedThumbnailScrubPatch {
     }
 
     static void finishScrubbing(float touchX, float touchY) {
-        ComponentHost rootHost = rootHostRef.get();
+        ViewGroup rootHost = rootHostRef.get();
         if (activeScrubbing && rootHost != null) {
             applyTouchPosition(rootHost, activeSessionId.get(), touchX, touchY);
         }
@@ -329,7 +328,7 @@ public final class FeedThumbnailScrubPatch {
      *
      * @param videoId The video of the host, or null if not known.
      */
-    static void onCardRebound(ComponentHost rootHost, @Nullable String videoId) {
+    static void onCardRebound(ViewGroup rootHost, @Nullable String videoId) {
         if (rootHostRef.get() != rootHost || activeVideoId == null) {
             return;
         }
@@ -344,7 +343,7 @@ public final class FeedThumbnailScrubPatch {
     static void cleanup() {
         activeSessionId.incrementAndGet();
         pendingDecodeRequest.set(null);
-        ComponentHost rootHost = rootHostRef.get();
+        ViewGroup rootHost = rootHostRef.get();
         if (rootHost != null) {
             if (activeOverlay != null) {
                 rootHost.getOverlay().remove(activeOverlay);
@@ -369,7 +368,7 @@ public final class FeedThumbnailScrubPatch {
         cardHostRef = new WeakReference<>(null);
     }
 
-    private static void applyTouchPosition(ComponentHost rootHost, int sessionId, float touchX, float touchY) {
+    private static void applyTouchPosition(ViewGroup rootHost, int sessionId, float touchX, float touchY) {
         ScrubOverlayDrawable overlay = activeOverlay;
         if (overlay == null) {
             return;
@@ -743,7 +742,7 @@ public final class FeedThumbnailScrubPatch {
     }
 
     @Nullable
-    private static String findInlinePlayingVideoId(ComponentHost cardHost) {
+    private static String findInlinePlayingVideoId(ViewGroup cardHost) {
         if (PlayerType.getCurrent() != PlayerType.INLINE_MINIMAL) {
             return null;
         }
@@ -763,7 +762,7 @@ public final class FeedThumbnailScrubPatch {
     }
 
     @Nullable
-    private static String resolveCardVideoId(ComponentHost cardHost) {
+    private static String resolveCardVideoId(ViewGroup cardHost) {
         String known = FeedVideoCardsPatch.getKnownCardVideoId(cardHost);
         if (VideoInformation.isVideoId(known)) {
             return known;
@@ -777,12 +776,12 @@ public final class FeedThumbnailScrubPatch {
     }
 
     @Nullable
-    private static ResolvedThumbnail resolveThumbnail(ComponentHost rootHost, ComponentHost cardHost, String videoId) {
+    private static ResolvedThumbnail resolveThumbnail(ViewGroup rootHost, ViewGroup cardHost, String videoId) {
         FeedViewCountPatch.ThumbnailFrame frame = FeedViewCountPatch.findThumbnailFrame(cardHost);
         Rect thumbInCard = frame.thumbnail() != null ? new Rect(frame.thumbnail()) : null;
         boolean sideCard = false;
         if (thumbInCard == null) {
-            ComponentHost side = FeedVideoCardsPatch.findSideThumbnail(cardHost);
+            ViewGroup side = FeedVideoCardsPatch.findSideThumbnail(cardHost);
             if (side != null) {
                 thumbInCard = new Rect(0, 0, side.getWidth(), side.getHeight());
                 cardHost.offsetDescendantRectToMyCoords(side, thumbInCard);
@@ -836,6 +835,7 @@ public final class FeedThumbnailScrubPatch {
         return new ResolvedThumbnail(rectInRoot, durationSeconds, cornerRadiusPx);
     }
 
+    // TODO RenderNext: only checks image views, also check the images drawn by RenderNext.
     private static boolean hasClippedThumbnailImage(ViewGroup cardHost, Rect thumbInCard) {
         Rect rect = new Rect();
         for (int i = 0, count = cardHost.getChildCount(); i < count; i++) {
@@ -857,30 +857,24 @@ public final class FeedThumbnailScrubPatch {
         return false;
     }
 
-    private static int findDurationSecondsInThumbnail(ComponentHost cardHost, View view, Rect thumbInCard, Rect scratch) {
-        List<CharSequence> texts = null;
-        if (view instanceof ComponentHost host) {
-            TextContent content = host.getTextContent();
-            if (content != null) {
-                texts = content.getTextItems();
-            }
-        } else if (view instanceof TextView textView) {
+    private static int findDurationSecondsInThumbnail(ViewGroup cardHost, View view, Rect thumbInCard, Rect scratch) {
+        List<ElementHostsPatch.DrawnText> texts;
+        if (view instanceof TextView textView) {
             CharSequence text = textView.getText();
-            if (text != null) {
-                texts = List.of(text);
-            }
+            texts = text == null ? List.of() : List.of(new ElementHostsPatch.DrawnText(text,
+                    new Rect(0, 0, view.getWidth(), view.getHeight())));
+        } else {
+            texts = ElementHostsPatch.getDrawnTexts(view);
         }
-        if (texts != null && !texts.isEmpty()) {
-            scratch.set(0, 0, view.getWidth(), view.getHeight());
+        for (ElementHostsPatch.DrawnText text : texts) {
+            scratch.set(text.bounds());
             if (view != cardHost) {
                 cardHost.offsetDescendantRectToMyCoords(view, scratch);
             }
             if (Rect.intersects(thumbInCard, scratch)) {
-                for (CharSequence item : texts) {
-                    final int seconds = FeedThumbnailStoryboard.parseDurationSeconds(item);
-                    if (seconds > 0) {
-                        return seconds;
-                    }
+                final int seconds = FeedThumbnailStoryboard.parseDurationSeconds(text.text());
+                if (seconds > 0) {
+                    return seconds;
                 }
             }
         }
@@ -905,7 +899,7 @@ public final class FeedThumbnailScrubPatch {
      */
     private static boolean isInHorizontalShelf(View host) {
         for (ViewParent parent = host.getParent(); parent instanceof View parentView; parent = parentView.getParent()) {
-            if (parentView instanceof ComponentHost) {
+            if (ElementHostsPatch.isElementHost(parentView)) {
                 continue;
             }
             if (parentView instanceof HorizontalScrollView) {

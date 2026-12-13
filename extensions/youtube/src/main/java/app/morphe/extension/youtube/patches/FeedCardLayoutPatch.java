@@ -32,8 +32,6 @@ import android.view.ViewOutlineProvider;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.facebook.litho.ComponentHost;
-import com.facebook.litho.TextContent;
 import com.google.protobuf.ByteString;
 import com.google.protobuf.CodedInputStream;
 import com.google.protobuf.InvalidProtocolBufferException;
@@ -60,6 +58,7 @@ import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.StringRef;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.AccessibilityContext;
 import app.morphe.extension.youtube.innertube.FeedCardLayoutOuterClass.ActionButton;
@@ -1843,6 +1842,10 @@ public class FeedCardLayoutPatch {
         }
     }
 
+    // TODO RenderNext: the cards of RenderNext get no rounded corners. Their accessibility label, with the marker
+    //  of the converted cards, is kept by the native code of RenderNext and is not on the views (only with
+    //  a screen reader), so hasLabelMarker() never finds it. Find the converted cards by the element that the list
+    //  passes to the NodeTreeProcessor of the root, the views only have the element keys (imp_lockup_root).
     private static void updateCardOutline(View child) {
         if (isCardRow(child)) {
             setCardOutline(child, null);
@@ -2754,6 +2757,17 @@ public class FeedCardLayoutPatch {
         if (view.getVisibility() != View.VISIBLE || view.getWidth() <= 0 || view.getHeight() <= 0) {
             return;
         }
+        if (ElementHostsPatch.isElementHost(view) && !ElementHostsPatch.isLithoHost(view)) {
+            // RenderNext draws the content on the views of the elements, which have no children of their own content.
+            for (ElementHostsPatch.DrawnText text : ElementHostsPatch.getDrawnTexts(view)) {
+                bounds[0] = Math.min(bounds[0], left + text.bounds().left);
+                bounds[1] = Math.max(bounds[1], left + text.bounds().right);
+            }
+            for (ElementHostsPatch.DrawnImage image : ElementHostsPatch.getDrawnImages(view)) {
+                bounds[0] = Math.min(bounds[0], left + image.bounds().left);
+                bounds[1] = Math.max(bounds[1], left + image.bounds().right);
+            }
+        }
         if (depth < 8 && view instanceof ViewGroup group && group.getChildCount() > 0) {
             for (int i = 0, count = group.getChildCount(); i < count; i++) {
                 View child = group.getChildAt(i);
@@ -2761,11 +2775,11 @@ public class FeedCardLayoutPatch {
             }
             return;
         }
-        if (skipEmptyHosts && view instanceof ComponentHost host) {
-            TextContent textContent = host.getTextContent();
-            if (textContent == null || textContent.getTextItems().isEmpty()) {
-                return;
-            }
+        if (ElementHostsPatch.isElementHost(view) && !ElementHostsPatch.isLithoHost(view)) {
+            return;
+        }
+        if (skipEmptyHosts && ElementHostsPatch.isLithoHost(view) && ElementHostsPatch.getTexts(view).isEmpty()) {
+            return;
         }
         bounds[0] = Math.min(bounds[0], left);
         bounds[1] = Math.max(bounds[1], left + view.getWidth());

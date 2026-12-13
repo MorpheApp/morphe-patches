@@ -32,6 +32,8 @@ import java.util.List;
 
 import app.morphe.extension.youtube.patches.VideoInformation;
 
+// TODO RenderNext: check if these views can be RenderNext views and support them with ElementHostsPatch
+//  (texts, images and their bounds), as the feed patches do.
 /**
  * Draws the speed pill, the lock target, the lock badge and the way out of a locked screen
  * over the player. Takes no touches. The controller tells it what to show.

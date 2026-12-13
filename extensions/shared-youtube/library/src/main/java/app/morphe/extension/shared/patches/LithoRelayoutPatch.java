@@ -17,8 +17,6 @@ import android.view.ViewTreeObserver;
 
 import androidx.annotation.Nullable;
 
-import com.facebook.litho.TextContent;
-
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -34,6 +32,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.ElementHostsPatch.TextContentInterface;
 
 /**
  * Forces Litho views to calculate their layout again, which reloads the view.
@@ -334,10 +333,10 @@ public final class LithoRelayoutPatch {
         for (Drawable textDrawable : new ArrayList<>(relayoutTextDrawables)) {
             // The callback is the host, or null if the text was unmounted.
             if (!(textDrawable.getCallback() instanceof View host) || !host.isShown()
-                    || !(textDrawable instanceof TextContent textContent)) {
+                    || !(textDrawable instanceof TextContentInterface textContent)) {
                 continue;
             }
-            for (CharSequence text : textContent.getTextItems()) {
+            for (CharSequence text : textContent.patch_getTextItems()) {
                 if (text instanceof Spanned spanned) {
                     Collections.addAll(shownSpans, spanned.getSpans(0, spanned.length(), spanClass));
                 }
@@ -435,7 +434,7 @@ public final class LithoRelayoutPatch {
             for (Drawable textDrawable : new ArrayList<>(relayoutTextDrawables)) {
                 // The callback is the host, or null if the text was unmounted.
                 if (!(textDrawable.getCallback() instanceof View host)
-                        || !(textDrawable instanceof TextContent textContent)) {
+                        || !(textDrawable instanceof TextContentInterface textContent)) {
                     relayoutTextDrawables.remove(textDrawable);
                     continue;
                 }
@@ -443,7 +442,7 @@ public final class LithoRelayoutPatch {
                 // Drawables are reused for other texts, so the current texts are checked.
                 boolean showsRelayoutText = false;
                 boolean showsOutdatedText = false;
-                for (CharSequence text : textContent.getTextItems()) {
+                for (CharSequence text : textContent.patch_getTextItems()) {
                     Boolean outdated = isOutdated(text, host);
                     if (outdated != null) {
                         showsRelayoutText = true;

@@ -1,0 +1,362 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
+package app.morphe.extension.shared.patches;
+
+import android.graphics.Canvas;
+import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.view.View;
+
+import androidx.annotation.Nullable;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * Reads the views that draw the elements of the app, which are rendered either with Litho
+ * or with RenderNext. Both draw their texts on the views, so a text is not a child view.
+ */
+@SuppressWarnings("unused")
+public final class ElementHostsPatch {
+
+    /**
+     * Interface added to the Litho component host class during patching.
+     */
+    public interface LithoHostInterface {
+        /**
+         * @return The text content of the host, a {@link TextContentInterface}.
+         */
+        @Nullable
+        Object patch_getTextContent();
+    }
+
+    /**
+     * Interface added to the Litho text content interface during patching,
+     * so every Litho text content has it, such as the Litho text drawables.
+     */
+    public interface TextContentInterface {
+        /**
+         * @return The texts drawn by the content.
+         */
+        List<CharSequence> patch_getTextItems();
+    }
+
+    /**
+     * Interface added during patching to the RenderNext views that draw paint units,
+     * and to the RenderNext layers, which are paint units that draw other paint units.
+     */
+    public interface PaintUnitsInterface {
+        /**
+         * @return The paint units drawn, in drawing order.
+         */
+        @Nullable
+        List<?> patch_getPaintUnits();
+    }
+
+    /**
+     * Interface added to the RenderNext paint unit interface during patching,
+     * so every paint unit has it.
+     */
+    public interface PaintUnitInterface {
+        /**
+         * @return The bounds of the paint unit, relative to the view that draws it,
+         *         or null if the app version has no bounds.
+         */
+        @Nullable
+        Rect patch_getBounds();
+
+        /**
+         * Draws the paint unit where its bounds are, on a canvas of the view that draws it.
+         */
+        void patch_draw(Canvas canvas);
+    }
+
+    /**
+     * Interface added to the RenderNext text paint unit class during patching.
+     */
+    public interface TextPaintUnitInterface {
+        /**
+         * @return The text drawn, or null if the paint unit has no text yet.
+         */
+        @Nullable
+        CharSequence patch_getText();
+    }
+
+    /**
+     * Interface added during patching to the RenderNext paint unit classes that draw an image,
+     * such as a thumbnail, an avatar or an icon.
+     */
+    public interface ImagePaintUnitInterface {
+        /**
+         * @return The image drawn, or null if the paint unit has no image yet.
+         */
+        @Nullable
+        Drawable patch_getDrawable();
+    }
+
+    /**
+     * A text drawn by a view.
+     *
+     * @param bounds Where the text is drawn, relative to the view. A Litho component host
+     *               draws its texts in the whole host, so the bounds are the host.
+     */
+    public record DrawnText(CharSequence text, Rect bounds) {
+    }
+
+    /**
+     * An image drawn by a RenderNext view.
+     *
+     * @param unit     The paint unit that draws the image, see {@link #drawUnit(Object, Canvas)}.
+     * @param drawable The image, or null if it is not loaded yet.
+     * @param bounds   Where the image is drawn, relative to the view.
+     */
+    public record DrawnImage(Object unit, @Nullable Drawable drawable, Rect bounds) {
+    }
+
+    /**
+     * @return If the object is a Litho component host, the view group that Litho mounts the
+     *         views and drawables of its components in.
+     */
+    public static boolean isLithoHost(@Nullable Object object) {
+        return object instanceof LithoHostInterface;
+    }
+
+    /**
+     * @return If the object is a view that draws the components of an element: a Litho component host,
+     *         or a RenderNext view. RenderNext draws an element with a view group for each node, as Litho
+     *         does with its hosts, and draws the texts and the images of the node as paint units.
+     */
+    public static boolean isElementHost(@Nullable Object object) {
+        return object instanceof LithoHostInterface
+                || (object instanceof View && object instanceof PaintUnitsInterface);
+    }
+
+    /**
+     * @return If the view can draw texts: a Litho component host, or a RenderNext view.
+     */
+    public static boolean isTextHost(@Nullable View view) {
+        return view instanceof LithoHostInterface || view instanceof PaintUnitsInterface;
+    }
+
+    /**
+     * @return The texts of a Litho text content, such as a Litho text drawable,
+     *         or null if the object is not a Litho text content.
+     */
+    @Nullable
+    public static List<CharSequence> getTextItems(@Nullable Object textContent) {
+        return textContent instanceof TextContentInterface content
+                ? content.patch_getTextItems()
+                : null;
+    }
+
+    /**
+     * @return The texts drawn by the view itself, not by its child views: the texts of
+     *         a Litho component host, or of the paint units of a RenderNext view.
+     *         Empty if the view draws no texts.
+     */
+    public static List<CharSequence> getTexts(@Nullable View view) {
+        if (view instanceof LithoHostInterface host) {
+            List<CharSequence> texts = getTextItems(host.patch_getTextContent());
+            return texts != null ? texts : Collections.emptyList();
+        }
+        if (view instanceof PaintUnitsInterface paintUnits) {
+            List<CharSequence> texts = new ArrayList<>();
+            addPaintUnitTexts(paintUnits, texts);
+            return texts;
+        }
+        return Collections.emptyList();
+    }
+
+    /**
+     * @return The texts drawn by the view itself, not by its child views, and where they are drawn.
+     *         Empty if the view draws no texts. See {@link #getTexts(View)}.
+     */
+    public static List<DrawnText> getDrawnTexts(@Nullable View view) {
+        if (view instanceof LithoHostInterface host) {
+            List<CharSequence> texts = getTextItems(host.patch_getTextContent());
+            if (texts == null || texts.isEmpty()) {
+                return Collections.emptyList();
+            }
+            List<DrawnText> drawnTexts = new ArrayList<>(texts.size());
+            for (CharSequence text : texts) {
+                if (text != null) {
+                    drawnTexts.add(new DrawnText(text, new Rect(0, 0, view.getWidth(), view.getHeight())));
+                }
+            }
+            return drawnTexts;
+        }
+        if (view instanceof PaintUnitsInterface paintUnits) {
+            List<DrawnText> drawnTexts = new ArrayList<>();
+            addDrawnTexts(view, paintUnits, drawnTexts);
+            return drawnTexts;
+        }
+        return Collections.emptyList();
+    }
+
+    /**
+     * @return The images drawn by a RenderNext view itself, not by its child views, and where they are drawn.
+     *         Empty if the view is not a RenderNext view, as Litho shows its images with child views.
+     */
+    public static List<DrawnImage> getDrawnImages(@Nullable View view) {
+        if (!(view instanceof PaintUnitsInterface paintUnits)) {
+            return Collections.emptyList();
+        }
+        List<DrawnImage> drawnImages = new ArrayList<>();
+        addDrawnImages(view, paintUnits, drawnImages);
+        return drawnImages;
+    }
+
+    /** The background of a text, such as of a badge, is at most this many times as tall as the text. */
+    private static final int MAX_BACKGROUND_HEIGHT_OF_TEXT = 2;
+
+    /**
+     * @return Where a text is drawn with its background, such as the duration badge of a thumbnail,
+     *         relative to the view. RenderNext draws the background of a text, and the icons on it,
+     *         as other paint units, which contain the text. A Litho component host draws the text and
+     *         its background in the whole host, so the bounds of the text are returned.
+     */
+    public static Rect getTextBackgroundBounds(View view, DrawnText text) {
+        Rect bounds = new Rect(text.bounds());
+        Rect textBounds = text.bounds();
+        if (textBounds.isEmpty()) {
+            return bounds;
+        }
+        for (Object unit : getDrawnUnits(view)) {
+            if (unit instanceof TextPaintUnitInterface || unit instanceof ImagePaintUnitInterface) {
+                continue;
+            }
+            Rect unitBounds = getBounds(view, unit);
+            if (unitBounds.contains(textBounds)
+                    && unitBounds.height() <= textBounds.height() * MAX_BACKGROUND_HEIGHT_OF_TEXT) {
+                bounds.union(unitBounds);
+            }
+        }
+        return bounds;
+    }
+
+    /**
+     * @return The paint units drawn by a RenderNext view itself, not by its child views, in drawing order,
+     *         such as its texts, images and backgrounds. The paint units of its layers are included,
+     *         not the layers. Empty if the view is not a RenderNext view.
+     */
+    public static List<Object> getDrawnUnits(@Nullable View view) {
+        if (!(view instanceof PaintUnitsInterface paintUnits)) {
+            return Collections.emptyList();
+        }
+        List<Object> drawnUnits = new ArrayList<>();
+        addDrawnUnits(paintUnits, drawnUnits);
+        return drawnUnits;
+    }
+
+    /**
+     * @return If the RenderNext view still draws the paint unit itself.
+     */
+    public static boolean isDrawnBy(@Nullable View view, Object unit) {
+        return view instanceof PaintUnitsInterface paintUnits && isDrawnBy(paintUnits, unit);
+    }
+
+    /**
+     * Draws a paint unit of a RenderNext view where its bounds are, so the canvas must start
+     * where the view starts. Does nothing if the object is not a paint unit.
+     */
+    // TODO RenderNext: check that a unit inside a layer draws in the coordinates of the view that owns it,
+    //  as its bounds are, also for the glass of the badges.
+    public static void drawUnit(Object unit, Canvas canvas) {
+        if (unit instanceof PaintUnitInterface paintUnit) {
+            paintUnit.patch_draw(canvas);
+        }
+    }
+
+    /**
+     * @return The bounds of a paint unit, relative to the view that draws it.
+     *         The whole view if the paint unit has no bounds in this app version.
+     */
+    public static Rect getBounds(View view, Object unit) {
+        Rect bounds = unit instanceof PaintUnitInterface paintUnit ? paintUnit.patch_getBounds() : null;
+        return bounds != null
+                ? new Rect(bounds)
+                : new Rect(0, 0, view.getWidth(), view.getHeight());
+    }
+
+    private static void addDrawnTexts(View view, PaintUnitsInterface paintUnits, List<DrawnText> drawnTexts) {
+        List<?> units = paintUnits.patch_getPaintUnits();
+        if (units == null) {
+            return;
+        }
+        for (Object unit : units) {
+            if (unit instanceof TextPaintUnitInterface textUnit) {
+                CharSequence text = textUnit.patch_getText();
+                if (text != null) {
+                    drawnTexts.add(new DrawnText(text, getBounds(view, unit)));
+                }
+            } else if (unit instanceof PaintUnitsInterface layer) {
+                // The paint units of a layer have bounds relative to the view too.
+                addDrawnTexts(view, layer, drawnTexts);
+            }
+        }
+    }
+
+    private static void addDrawnImages(View view, PaintUnitsInterface paintUnits, List<DrawnImage> drawnImages) {
+        List<?> units = paintUnits.patch_getPaintUnits();
+        if (units == null) {
+            return;
+        }
+        for (Object unit : units) {
+            if (unit instanceof ImagePaintUnitInterface imageUnit) {
+                drawnImages.add(new DrawnImage(unit, imageUnit.patch_getDrawable(), getBounds(view, unit)));
+            } else if (unit instanceof PaintUnitsInterface layer) {
+                addDrawnImages(view, layer, drawnImages);
+            }
+        }
+    }
+
+    private static void addDrawnUnits(PaintUnitsInterface paintUnits, List<Object> drawnUnits) {
+        List<?> units = paintUnits.patch_getPaintUnits();
+        if (units == null) {
+            return;
+        }
+        for (Object unit : units) {
+            if (unit instanceof PaintUnitsInterface layer) {
+                addDrawnUnits(layer, drawnUnits);
+            } else if (unit != null) {
+                drawnUnits.add(unit);
+            }
+        }
+    }
+
+    private static boolean isDrawnBy(PaintUnitsInterface paintUnits, Object unit) {
+        List<?> units = paintUnits.patch_getPaintUnits();
+        if (units == null) {
+            return false;
+        }
+        for (Object item : units) {
+            if (item == unit || (item instanceof PaintUnitsInterface layer && isDrawnBy(layer, unit))) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static void addPaintUnitTexts(PaintUnitsInterface paintUnits, List<CharSequence> texts) {
+        List<?> units = paintUnits.patch_getPaintUnits();
+        if (units == null) {
+            return;
+        }
+        for (Object unit : units) {
+            if (unit instanceof TextPaintUnitInterface textUnit) {
+                CharSequence text = textUnit.patch_getText();
+                if (text != null) {
+                    texts.add(text);
+                }
+            } else if (unit instanceof PaintUnitsInterface layer) {
+                addPaintUnitTexts(layer, texts);
+            }
+        }
+    }
+}

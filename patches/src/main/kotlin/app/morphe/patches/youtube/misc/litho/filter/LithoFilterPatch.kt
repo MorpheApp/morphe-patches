@@ -16,6 +16,7 @@ import app.morphe.patches.youtube.misc.fix.descriptioncounts.fixDescriptionCount
 import app.morphe.patches.youtube.misc.fix.imagegradient.fixImageGradientEdgesPatch
 import app.morphe.patches.youtube.misc.fix.litholayout.fixLithoLayoutLoopPatch
 import app.morphe.patches.youtube.misc.fix.verticalscroll.fixVerticalScrollPatch
+import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
 import app.morphe.patches.youtube.misc.playservice.is_21_06_or_greater
 import app.morphe.patches.youtube.misc.playservice.is_21_15_or_greater
 import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
@@ -36,6 +37,7 @@ val lithoFilterPatch = sharedLithoFilterPatch(
         fixImageGradientEdgesPatch,
         fixLithoLayoutLoopPatch,
         fixVerticalScrollPatch,
+        renderNextHookPatch,
         filteredListItemSpacingPatch,
         keepPagesPatch
     )

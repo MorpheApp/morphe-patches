@@ -13,12 +13,11 @@ import android.content.Context;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewParent;
+import android.view.ViewGroup;
 
 import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
 
-import com.facebook.litho.ComponentHost;
-import com.facebook.litho.TextContent;
 
 import java.lang.ref.WeakReference;
 import java.util.Map;
@@ -27,10 +26,13 @@ import java.util.regex.Pattern;
 
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.ui.CustomDialog;
 import app.morphe.extension.youtube.settings.Settings;
 
+// TODO RenderNext: check if these views can be RenderNext views and support them with ElementHostsPatch
+//  (texts, images and their bounds), as the feed patches do.
 @SuppressWarnings("unused")
 public final class CopyTextPatch {
 
@@ -272,7 +274,7 @@ public final class CopyTextPatch {
     /**
      * Injection point.
      */
-    public static void onComponentHostTouch(ComponentHost host, MotionEvent event) {
+    public static void onComponentHostTouch(ViewGroup host, MotionEvent event) {
         if (!ENABLED || event.getActionMasked() != MotionEvent.ACTION_DOWN) {
             return;
         }
@@ -309,17 +311,12 @@ public final class CopyTextPatch {
         }
     }
 
-    private static boolean findCopyableText(ComponentHost host) {
-        TextContent textContent = host.getTextContent();
-        if (textContent == null) {
-            return false;
-        }
-
+    private static boolean findCopyableText(ViewGroup host) {
         String shown = shownTitle;
         // Restore original titles replaces the shown title when its text hook runs after this one.
         String title = COPY_VIDEO_TITLE ? VideoInformation.getVideoTitle().trim() : "";
 
-        for (CharSequence text : textContent.getTextItems()) {
+        for (CharSequence text : ElementHostsPatch.getTexts(host)) {
             if (text == null) {
                 continue;
             }
@@ -469,7 +466,7 @@ public final class CopyTextPatch {
                 return view;
             }
             ViewParent parent = view.getParent();
-            if (!(parent instanceof ComponentHost)) {
+            if (!ElementHostsPatch.isLithoHost(parent)) {
                 return null;
             }
             view = (View) parent;

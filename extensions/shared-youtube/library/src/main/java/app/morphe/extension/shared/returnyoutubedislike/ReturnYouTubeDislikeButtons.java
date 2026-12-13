@@ -28,8 +28,6 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.facebook.litho.ComponentHost;
-import com.facebook.litho.TextContent;
 import com.facebook.yoga.YogaNative;
 
 import java.util.Map;
@@ -41,11 +39,14 @@ import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceType;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.settings.SharedYouTubeSettings;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
 import app.morphe.extension.shared.ui.ViewDirection;
 
+// TODO RenderNext: check if these views can be RenderNext views and support them with ElementHostsPatch
+//  (texts, images and their bounds), as the feed patches do.
 /**
  * Draws the like and dislike counts over the action bar buttons of YouTube and YouTube Music,
  * which lay out these buttons with the same Litho components.
@@ -265,7 +266,7 @@ public final class ReturnYouTubeDislikeButtons {
      * Litho recycles host views, so the counts are tracked per host and removed when it is reused.
      * Main thread only.
      */
-    private static final Map<ComponentHost, IconButtonCountDrawable> iconButtonCounts = new WeakHashMap<>();
+    private static final Map<ViewGroup, IconButtonCountDrawable> iconButtonCounts = new WeakHashMap<>();
 
     @Nullable
     private static ReturnYouTubeDislike iconButtonPendingFetch;
@@ -291,7 +292,7 @@ public final class ReturnYouTubeDislikeButtons {
      * @return The description the host keeps, which for a dislike button includes the count.
      */
     @Nullable
-    public static CharSequence onComponentHostContentDescription(ComponentHost host,
+    public static CharSequence onComponentHostContentDescription(ViewGroup host,
                                                                  @Nullable CharSequence description) {
         if (!RYD_ENABLED) {
             return description;
@@ -358,7 +359,7 @@ public final class ReturnYouTubeDislikeButtons {
      */
     private static volatile boolean findsUntaggedDislikeButton;
 
-    private static void addCountToUntaggedDislikeButton(ComponentHost host) {
+    private static void addCountToUntaggedDislikeButton(ViewGroup host) {
         try {
             CharSequence description = host.getContentDescription();
             if (description == null || iconButtonCounts.containsKey(host)
@@ -383,7 +384,7 @@ public final class ReturnYouTubeDislikeButtons {
      *         margin, beside the like button with its animated icon. The like button is found by
      *         its place and not by the child order, which a like moves it to the end of.
      */
-    private static boolean isSegmentedDislikeButton(ComponentHost host) {
+    private static boolean isSegmentedDislikeButton(ViewGroup host) {
         if (!host.isClickable() || host.getWidth() <= host.getHeight()
                 || host.getChildCount() != 1 || !(host.getChildAt(0) instanceof ImageView)
                 || !(host.getParent() instanceof ViewGroup parent)) {
@@ -430,9 +431,9 @@ public final class ReturnYouTubeDislikeButtons {
      * YouTube gives the like button no description when the creator hides the likes, so the hook
      * never sees it. It is the button laid out just before the dislike button.
      */
-    private static void addCountToUnlabeledLikeButton(ComponentHost dislikeHost) {
+    private static void addCountToUnlabeledLikeButton(ViewGroup dislikeHost) {
         try {
-            ComponentHost likeHost = buttonBefore(dislikeHost);
+            ViewGroup likeHost = buttonBefore(dislikeHost);
             if (likeHost == null || iconButtonCounts.containsKey(likeHost)
                     || Utils.isNotEmpty(likeHost.getContentDescription())) {
                 return;
@@ -458,7 +459,7 @@ public final class ReturnYouTubeDislikeButtons {
      * ancestor with an earlier sibling of that width holds the previous button.
      */
     @Nullable
-    private static ComponentHost buttonBefore(View button) {
+    private static ViewGroup buttonBefore(View button) {
         View view = button;
         for (int i = 0; i < MAX_BAR_PARENTS; i++) {
             if (!(view.getParent() instanceof ViewGroup parent)) {
@@ -477,8 +478,8 @@ public final class ReturnYouTubeDislikeButtons {
     }
 
     @Nullable
-    private static ComponentHost clickableHostOfSize(View view, View button, int depth) {
-        if (view instanceof ComponentHost host && host.isClickable()
+    private static ViewGroup clickableHostOfSize(View view, View button, int depth) {
+        if (view instanceof ViewGroup host && ElementHostsPatch.isLithoHost(host) && host.isClickable()
                 && host.getWidth() == button.getWidth() && host.getHeight() == button.getHeight()) {
             return host;
         }
@@ -486,7 +487,7 @@ public final class ReturnYouTubeDislikeButtons {
             return null;
         }
         for (int i = 0, childCount = group.getChildCount(); i < childCount; i++) {
-            ComponentHost host = clickableHostOfSize(group.getChildAt(i), button, depth + 1);
+            ViewGroup host = clickableHostOfSize(group.getChildAt(i), button, depth + 1);
             if (host != null) {
                 return host;
             }
@@ -611,23 +612,10 @@ public final class ReturnYouTubeDislikeButtons {
     }
 
     /**
-     * @return If the Litho host has mounted any text, which needs the unobfuscated Litho classes
-     *         since the extension cannot compile against them.
+     * @return If the view draws any text, such as a Litho host that has mounted a text.
      */
     private static boolean hostShowsText(View view) {
-        if (!(view instanceof ComponentHost host)) {
-            return false;
-        }
-        try {
-            TextContent textContent = host.getTextContent();
-            if (textContent == null) {
-                return false;
-            }
-            return !textContent.getTextItems().isEmpty();
-        } catch (Exception ex) {
-            Logger.printDebug(() -> "Could not read the text of: " + host);
-            return false;
-        }
+        return !ElementHostsPatch.getTexts(view).isEmpty();
     }
 
     /**
@@ -635,7 +623,7 @@ public final class ReturnYouTubeDislikeButtons {
      * old action bar dislike button, in the margin {@link #onYogaSetWidth(long, float)} gave it.
      */
     private static final class IconButtonCountDrawable extends Drawable {
-        private final ComponentHost host;
+        private final ViewGroup host;
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
         private int alpha = 255;
         private String label = "";
@@ -657,7 +645,7 @@ public final class ReturnYouTubeDislikeButtons {
          */
         private boolean untagged;
 
-        IconButtonCountDrawable(ComponentHost host) {
+        IconButtonCountDrawable(ViewGroup host) {
             this.host = host;
             paint.setTextAlign(Paint.Align.CENTER);
             paint.setTypeface(COUNT_TYPEFACE);

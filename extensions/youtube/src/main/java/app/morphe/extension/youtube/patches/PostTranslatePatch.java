@@ -27,12 +27,11 @@ import android.text.style.MetricAffectingSpan;
 import android.text.style.ReplacementSpan;
 import android.view.View;
 import android.view.ViewParent;
+import android.view.ViewGroup;
 
 import androidx.annotation.GuardedBy;
 import androidx.annotation.Nullable;
 
-import com.facebook.litho.ComponentHost;
-import com.facebook.litho.TextContent;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -47,6 +46,7 @@ import java.util.regex.Pattern;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.components.ContextInterface;
 import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.shared.translation.TextTranslator;
@@ -57,6 +57,8 @@ import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.settings.Settings;
 
+// TODO RenderNext: check if these views can be RenderNext views and support them with ElementHostsPatch
+//  (texts, images and their bounds), as the feed patches do.
 /**
  * Translates the text of posts.
  * <p>
@@ -404,7 +406,7 @@ public final class PostTranslatePatch {
     /**
      * Collects the texts of the host and its child hosts, with the drawables that show them.
      */
-    private static void collectShownTexts(ComponentHost root, ComponentHost host, List<ShownText> texts) {
+    private static void collectShownTexts(ViewGroup root, ViewGroup host, List<ShownText> texts) {
         List<CharSequence> drawableTexts = new ArrayList<>();
         for (Object content : ((ComponentHostInterface) host).patch_getMountedContents()) {
             if (!(content instanceof TextDrawableInterface drawable)) {
@@ -421,18 +423,16 @@ public final class PostTranslatePatch {
         }
 
         // Texts whose drawable was not found.
-        TextContent textContent = host.getTextContent();
-        if (textContent != null) {
-            for (CharSequence text : textContent.getTextItems()) {
-                if (text != null && !drawableTexts.contains(text)) {
-                    texts.add(new ShownText(text.toString(), null, null));
-                }
+        for (CharSequence text : ElementHostsPatch.getTexts(host)) {
+            if (text != null && !drawableTexts.contains(text)) {
+                texts.add(new ShownText(text.toString(), null, null));
             }
         }
 
         for (int i = 0, count = host.getChildCount(); i < count; i++) {
             View child = host.getChildAt(i);
-            if (child.getVisibility() == View.VISIBLE && child instanceof ComponentHost childHost) {
+            if (child.getVisibility() == View.VISIBLE && child instanceof ViewGroup childHost
+                    && ElementHostsPatch.isLithoHost(childHost)) {
                 collectShownTexts(root, childHost, texts);
             }
         }
@@ -517,12 +517,13 @@ public final class PostTranslatePatch {
      * @return The text of the post that contains the view, or null if the post has no text.
      */
     @Nullable
-    private static PostText findPostText(View sender, ComponentHost root) {
+    private static PostText findPostText(View sender, ViewGroup root) {
         // The hosts around the view are checked from the inside out, as a root host
         // can show many posts, such as a shelf of posts.
-        ViewParent parent = sender instanceof ComponentHost host ? host : sender.getParent();
+        ViewParent parent = sender instanceof ViewGroup host && ElementHostsPatch.isLithoHost(host)
+                ? host : sender.getParent();
         while (parent instanceof View view) {
-            if (view instanceof ComponentHost host) {
+            if (view instanceof ViewGroup host && ElementHostsPatch.isLithoHost(host)) {
                 PostText postText = findPostTextOfHost(host);
                 if (postText != null || host == root) {
                     return postText;
@@ -537,7 +538,7 @@ public final class PostTranslatePatch {
      * @return The text of the post the host shows, or null if it does not show the text of a post.
      */
     @Nullable
-    private static PostText findPostTextOfHost(ComponentHost root) {
+    private static PostText findPostTextOfHost(ViewGroup root) {
         List<ShownText> shownTexts = new ArrayList<>();
         collectShownTexts(root, root, shownTexts);
 
@@ -620,7 +621,7 @@ public final class PostTranslatePatch {
      * Shows the translations again, as Litho can mount the drawables of the post again.
      * Must be called on the main thread.
      */
-    public static void onRootLaidOut(ComponentHost root) {
+    public static void onRootLaidOut(ViewGroup root) {
         if (!ENABLED || !hasTranslations()) {
             return;
         }
@@ -652,21 +653,19 @@ public final class PostTranslatePatch {
     /**
      * @return If the host or its child hosts show an original text that has a translation.
      */
-    private static boolean showsTranslatedText(ComponentHost host) {
-        TextContent textContent = host.getTextContent();
-        if (textContent != null) {
-            for (CharSequence text : textContent.getTextItems()) {
-                if (text == null || text.length() < MIN_TEXT_LENGTH) {
-                    continue;
-                }
-                String original = findPostText(text.toString());
-                if (original != null && getTranslation(normalize(original)) != null) {
-                    return true;
-                }
+    private static boolean showsTranslatedText(ViewGroup host) {
+        for (CharSequence text : ElementHostsPatch.getTexts(host)) {
+            if (text == null || text.length() < MIN_TEXT_LENGTH) {
+                continue;
+            }
+            String original = findPostText(text.toString());
+            if (original != null && getTranslation(normalize(original)) != null) {
+                return true;
             }
         }
         for (int i = 0, count = host.getChildCount(); i < count; i++) {
-            if (host.getChildAt(i) instanceof ComponentHost child && showsTranslatedText(child)) {
+            if (host.getChildAt(i) instanceof ViewGroup child && ElementHostsPatch.isLithoHost(child)
+                    && showsTranslatedText(child)) {
                 return true;
             }
         }
@@ -711,7 +710,7 @@ public final class PostTranslatePatch {
                 return index;
             }
 
-            ComponentHost root = FeedVideoCardsPatch.findTappedRootHost(sender);
+            ViewGroup root = FeedVideoCardsPatch.findTappedRootHost(sender);
             if (root == null) {
                 return index;
             }

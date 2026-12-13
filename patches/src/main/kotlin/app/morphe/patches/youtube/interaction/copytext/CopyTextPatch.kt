@@ -8,13 +8,13 @@
 package app.morphe.patches.youtube.interaction.copytext
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
-import app.morphe.patcher.patch.classDefBy
 import app.morphe.patcher.patch.patch
 import app.morphe.patches.all.misc.resources.addResourcesPatch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.textcomponent.hookLithoSpannableString
 import app.morphe.patches.shared.misc.textcomponent.lithoSpannableStringPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.litho.rendernext.renderNextHookPatch
 import app.morphe.patches.youtube.misc.settings.PreferenceScreen
 import app.morphe.patches.youtube.misc.settings.settingsPatch
 import app.morphe.patches.youtube.shared.Constants.COMPATIBILITY_YOUTUBE
@@ -32,6 +32,8 @@ val copyTextPatch = patch(
         settingsPatch,
         addResourcesPatch,
         lithoSpannableStringPatch,
+        // Reads the texts drawn by the touched views.
+        renderNextHookPatch,
         videoInformationPatch
     )
 
@@ -47,9 +49,6 @@ val copyTextPatch = patch(
             SwitchPreference("morphe_copy_comments", summary = true)
         )
 
-        // Verify stubbed classes are not obfuscated.
-        classDefBy("Lcom/facebook/litho/TextContent;")
-
         // The shown texts are recognized by the path of their component,
         // and the title can be auto-translated, so it is taken from the text that is drawn.
         hookLithoSpannableString(EXTENSION_CLASS)
@@ -59,7 +58,7 @@ val copyTextPatch = patch(
         ComponentHostDispatchTouchEventFingerprint.method.addInstruction(
             0,
             "invoke-static { p0, p1 }, $EXTENSION_CLASS->" +
-                    "onComponentHostTouch(Lcom/facebook/litho/ComponentHost;Landroid/view/MotionEvent;)V"
+                    "onComponentHostTouch(Landroid/view/ViewGroup;Landroid/view/MotionEvent;)V"
         )
     }
 }

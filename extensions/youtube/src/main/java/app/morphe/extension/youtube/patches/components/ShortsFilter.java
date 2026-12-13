@@ -22,8 +22,6 @@ import android.widget.FrameLayout;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.facebook.litho.ComponentHost;
-import com.facebook.litho.TextContent;
 import com.google.android.libraries.youtube.rendering.ui.pivotbar.PivotBar;
 import com.google.protobuf.MessageLite;
 
@@ -40,6 +38,7 @@ import java.util.Map;
 import app.morphe.extension.shared.ByteTrieSearch;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.patches.components.BufferAsciiStrings;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroup;
 import app.morphe.extension.shared.patches.components.ByteArrayFilterGroupList;
@@ -59,6 +58,8 @@ import app.morphe.extension.youtube.shared.NavigationBar;
 import app.morphe.extension.youtube.shared.PlayerType;
 import app.morphe.extension.youtube.shared.ShortsPlayerState;
 
+// TODO RenderNext: check if these views can be RenderNext views and support them with ElementHostsPatch
+//  (texts, images and their bounds), as the feed patches do.
 @SuppressWarnings("unused")
 public final class ShortsFilter extends Filter {
     private static final int CONTENT_TYPE_FIELD = 1;
@@ -1064,12 +1065,7 @@ public final class ShortsFilter extends Filter {
                         if (view.getVisibility() != View.VISIBLE) {
                             continue;
                         }
-                        if (view instanceof ComponentHost host) {
-                            TextContent textContent = host.getTextContent();
-                            if (textContent != null && !textContent.getTextItems().isEmpty()) {
-                                return true;
-                            }
-                        } else if (!(view instanceof ViewGroup)) {
+                        if (!(view instanceof ViewGroup) || !ElementHostsPatch.getTexts(view).isEmpty()) {
                             return true;
                         }
                         ViewGroup group = (ViewGroup) view;

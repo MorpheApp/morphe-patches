@@ -41,8 +41,6 @@ import androidx.annotation.GuardedBy;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.facebook.litho.ComponentHost;
-import com.facebook.litho.TextContent;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -68,6 +66,7 @@ import java.util.regex.Pattern;
 import app.morphe.extension.shared.Logger;
 import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
+import app.morphe.extension.shared.patches.ElementHostsPatch;
 import app.morphe.extension.shared.spoof.SpoofAppVersionPatch;
 import app.morphe.extension.shared.theme.ThemeUtils;
 import app.morphe.extension.shared.ui.Dim;
@@ -76,6 +75,8 @@ import app.morphe.extension.youtube.patches.utils.FlyoutUtils;
 import app.morphe.extension.youtube.patches.utils.ProtoNode;
 import app.morphe.extension.youtube.settings.Settings;
 
+// TODO RenderNext: check if these views can be RenderNext views and support them with ElementHostsPatch
+//  (texts, images and their bounds), as the feed patches do.
 /**
  * Downloads the images and GIFs of posts.
  * <p>
@@ -244,7 +245,7 @@ public final class PostImageDownloadPatch {
     private static int lastPostNumber;
 
     /** Root host -> the post it shows. Used only on the main thread. */
-    private static final Map<ComponentHost, PostCard> cards = new WeakHashMap<>();
+    private static final Map<ViewGroup, PostCard> cards = new WeakHashMap<>();
 
     /**
      * Resets a button moved by {@link PostCard#placeButton}, once Litho removes its view,
@@ -770,13 +771,10 @@ public final class PostImageDownloadPatch {
 
     // region Cards
 
-    private static void collectTexts(ComponentHost host, List<String> texts) {
-        TextContent textContent = host.getTextContent();
-        if (textContent != null) {
-            for (CharSequence text : textContent.getTextItems()) {
-                if (text != null) {
-                    addPostText(texts, text);
-                }
+    private static void collectTexts(ViewGroup host, List<String> texts) {
+        for (CharSequence text : ElementHostsPatch.getTexts(host)) {
+            if (text != null) {
+                addPostText(texts, text);
             }
         }
         for (int i = 0, count = host.getChildCount(); i < count; i++) {
@@ -785,7 +783,7 @@ public final class PostImageDownloadPatch {
             if (description != null) {
                 addPostText(texts, description);
             }
-            if (view instanceof ComponentHost child) {
+            if (view instanceof ViewGroup child && ElementHostsPatch.isLithoHost(child)) {
                 collectTexts(child, texts);
             }
         }
@@ -802,7 +800,7 @@ public final class PostImageDownloadPatch {
      * @return The key of the images of the post the root host shows, or null if it is not a post.
      */
     @Nullable
-    private static String findPostKey(ComponentHost root) {
+    private static String findPostKey(ViewGroup root) {
         List<String> texts = new ArrayList<>();
         collectTexts(root, texts);
         if (texts.isEmpty()) {
@@ -970,7 +968,7 @@ public final class PostImageDownloadPatch {
      *         or another marked button of the post. Null if it is not shown.
      */
     @Nullable
-    private static View findAnchorButton(ComponentHost root, ViewGroup group, Rect rect,
+    private static View findAnchorButton(ViewGroup root, ViewGroup group, Rect rect,
                                         List<String> labels) {
         for (int i = 0, count = group.getChildCount(); i < count; i++) {
             View child = group.getChildAt(i);
@@ -986,7 +984,7 @@ public final class PostImageDownloadPatch {
                     return child;
                 }
             }
-            if (child instanceof ComponentHost host) {
+            if (child instanceof ViewGroup host && ElementHostsPatch.isLithoHost(host)) {
                 View found = findAnchorButton(root, host, rect, labels);
                 if (found != null) {
                     return found;
@@ -999,7 +997,7 @@ public final class PostImageDownloadPatch {
     /**
      * Collects the other buttons in the row of the anchor button, such as the like and comment buttons.
      */
-    private static void collectRowButtons(ComponentHost root, ViewGroup group, View anchor,
+    private static void collectRowButtons(ViewGroup root, ViewGroup group, View anchor,
                                           Rect anchorRect, List<RowButton> row) {
         for (int i = 0, count = group.getChildCount(); i < count; i++) {
             View child = group.getChildAt(i);
@@ -1014,7 +1012,7 @@ public final class PostImageDownloadPatch {
                     row.add(new RowButton(child, rect));
                 }
             }
-            if (child instanceof ComponentHost host) {
+            if (child instanceof ViewGroup host && ElementHostsPatch.isLithoHost(host)) {
                 collectRowButtons(root, host, anchor, anchorRect, row);
             }
         }
@@ -1024,7 +1022,7 @@ public final class PostImageDownloadPatch {
      * Called by {@link FeedVideoCardsPatch} once a root host was laid out.
      * Must be called on the main thread.
      */
-    public static void onRootLaidOut(ComponentHost root) {
+    public static void onRootLaidOut(ViewGroup root) {
         if (!ENABLED) {
             return;
         }
@@ -1081,7 +1079,7 @@ public final class PostImageDownloadPatch {
          *
          * @return If the button was placed.
          */
-        boolean placeButton(ComponentHost root, View anchorView, Rect anchor, Placement placement) {
+        boolean placeButton(ViewGroup root, View anchorView, Rect anchor, Placement placement) {
             resetShiftedButtons(root);
             final int size = Math.max(Dim.dp(MIN_BUTTON_DP), Math.min(Dim.dp(MAX_BUTTON_DP), anchor.height()));
 
@@ -1161,7 +1159,7 @@ public final class PostImageDownloadPatch {
          *
          * @return The right end of the moved buttons, before they were moved.
          */
-        private int shiftButtons(ComponentHost root, View anchorView, Rect anchor,
+        private int shiftButtons(ViewGroup root, View anchorView, Rect anchor,
                                  List<RowButton> row, Rect last, int size) {
             List<View> shifted = new ArrayList<>();
             shifted.add(anchorView);
@@ -1185,7 +1183,7 @@ public final class PostImageDownloadPatch {
             return right;
         }
 
-        private static boolean hasAncestorIn(View view, List<View> views, ComponentHost root) {
+        private static boolean hasAncestorIn(View view, List<View> views, ViewGroup root) {
             for (ViewParent parent = view.getParent(); parent instanceof View parentView && parent != root;
                  parent = parent.getParent()) {
                 if (views.contains(parentView)) {
@@ -1195,7 +1193,7 @@ public final class PostImageDownloadPatch {
             return false;
         }
 
-        private void resetShiftedButtons(ComponentHost root) {
+        private void resetShiftedButtons(ViewGroup root) {
             for (View view : shiftedButtons) {
                 view.removeOnAttachStateChangeListener(SHIFTED_BUTTON_RESET);
                 // The view can be used again for another component.
@@ -1206,7 +1204,7 @@ public final class PostImageDownloadPatch {
             shiftedButtons.clear();
         }
 
-        private static boolean isDescendant(View view, ComponentHost root) {
+        private static boolean isDescendant(View view, ViewGroup root) {
             for (ViewParent parent = view.getParent(); parent != null; parent = parent.getParent()) {
                 if (parent == root) {
                     return true;
@@ -1215,7 +1213,7 @@ public final class PostImageDownloadPatch {
             return false;
         }
 
-        void removeButton(ComponentHost root) {
+        void removeButton(ViewGroup root) {
             resetShiftedButtons(root);
             if (buttonAdded) {
                 root.getOverlay().remove(button);
@@ -1335,8 +1333,8 @@ public final class PostImageDownloadPatch {
      *
      * @return If the touch was handled and must not be given to the children.
      */
-    public static boolean onComponentHostTouch(ComponentHost host, MotionEvent event) {
-        if (!ENABLED || host.getParent() instanceof ComponentHost) {
+    public static boolean onComponentHostTouch(ViewGroup host, MotionEvent event) {
+        if (!ENABLED || ElementHostsPatch.isLithoHost(host.getParent())) {
             return false;
         }
         try {
@@ -1387,7 +1385,7 @@ public final class PostImageDownloadPatch {
      * @return The image the post shows now, or all images if it is not known.
      */
     @Nullable
-    private static List<PostImage> getShownImages(ComponentHost root, @Nullable List<PostImage> images) {
+    private static List<PostImage> getShownImages(ViewGroup root, @Nullable List<PostImage> images) {
         if (images == null || images.size() < 2) {
             return images;
         }
@@ -1471,7 +1469,7 @@ public final class PostImageDownloadPatch {
             return index;
         }
         try {
-            ComponentHost root = FeedVideoCardsPatch.findTappedRootHost(sender);
+            ViewGroup root = FeedVideoCardsPatch.findTappedRootHost(sender);
             if (root == null) {
                 Logger.printDebug(() -> "Menu sender has no root host: " + sender);
                 return index;

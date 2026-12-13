@@ -1,0 +1,142 @@
+/*
+ * Copyright 2026 Morphe.
+ * https://github.com/MorpheApp/morphe-patches
+ *
+ * See the included NOTICE file for GPLv3 Section 7 terms that apply to this code.
+ */
+
+package app.morphe.patches.youtube.misc.litho.rendernext
+
+import app.morphe.patcher.patch.patch
+import app.morphe.patcher.util.addPatchInterface
+import app.morphe.patches.shared.misc.litho.hosts.lithoHostsPatch
+import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
+import app.morphe.patches.youtube.misc.playservice.is_20_51_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_32_or_greater
+import app.morphe.patches.youtube.misc.playservice.is_21_43_or_greater
+import app.morphe.patches.youtube.misc.playservice.versionCheckPatch
+
+private const val EXTENSION_PAINT_UNITS_INTERFACE =
+    $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$PaintUnitsInterface;"
+
+private const val EXTENSION_PAINT_UNIT_INTERFACE =
+    $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$PaintUnitInterface;"
+
+private const val EXTENSION_IMAGE_PAINT_UNIT_INTERFACE =
+    $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$ImagePaintUnitInterface;"
+
+private const val EXTENSION_TEXT_PAINT_UNIT_INTERFACE =
+    $$"Lapp/morphe/extension/shared/patches/ElementHostsPatch$TextPaintUnitInterface;"
+
+/**
+ * Lets the extension read the texts drawn by the views of the app, which are rendered either
+ * with Litho or with RenderNext. RenderNext draws the texts and images as paint units of the views.
+ */
+val renderNextHookPatch = patch(
+    description = "Adds support to read the texts and paint units drawn by RenderNext views."
+) {
+    dependsOn(
+        sharedExtensionPatch,
+        versionCheckPatch,
+        lithoHostsPatch
+    )
+
+    execute {
+        PaintUnitOwnerOnDrawFingerprint.matchAll().forEach {
+            it.classDef.addPatchInterface(
+                EXTENSION_PAINT_UNITS_INTERFACE,
+                "patch_getPaintUnits",
+                it.instructionMatches.first().fieldReference
+            )
+        }
+
+        // 21.43+ draws some paint units in layers.
+        if (is_21_43_or_greater) {
+            PaintUnitLayerGetPaintUnitsFingerprint.let {
+                it.classDef.addPatchInterface(
+                    EXTENSION_PAINT_UNITS_INTERFACE,
+                    "patch_getPaintUnits",
+                    it.method
+                )
+            }
+        }
+
+        // Every paint unit has bounds, relative to the view that draws it, and draws itself there.
+        PaintUnitDrawFingerprint.let {
+            it.classDef.addPatchInterface(
+                EXTENSION_PAINT_UNIT_INTERFACE,
+                "patch_draw",
+                it.method
+            )
+        }
+        // 20.26 has no bounds.
+        if (!is_20_51_or_greater) {
+            PaintUnitDrawFingerprint.classDef.addPatchInterface(
+                EXTENSION_PAINT_UNIT_INTERFACE,
+                "patch_getBounds",
+                """
+                    const/4 v0, 0x0
+                    return-object v0
+                """
+            )
+        } else {
+            PaintUnitGetBoundsFingerprint.let {
+                if (it.method.returnType == "Landroid/graphics/Rect;") {
+                    it.classDef.addPatchInterface(
+                        EXTENSION_PAINT_UNIT_INTERFACE,
+                        "patch_getBounds",
+                        it.method
+                    )
+                } else {
+                    it.classDef.addPatchInterface(
+                        EXTENSION_PAINT_UNIT_INTERFACE,
+                        "patch_getBounds",
+                        """
+                            invoke-interface { p0 }, $PAINT_UNIT_CLASS->${it.method.name}()Landroid/graphics/RectF;
+                            move-result-object v0
+                            if-eqz v0, :no_bounds
+                            new-instance v1, Landroid/graphics/Rect;
+                            invoke-direct { v1 }, Landroid/graphics/Rect;-><init>()V
+                            invoke-virtual { v0, v1 }, Landroid/graphics/RectF;->roundOut(Landroid/graphics/Rect;)V
+                            return-object v1
+                            :no_bounds
+                            const/4 v1, 0x0
+                            return-object v1
+                        """
+                    )
+                }
+            }
+        }
+
+        ImagePaintUnitDrawFingerprint.matchAll().forEach {
+            it.classDef.addPatchInterface(
+                EXTENSION_IMAGE_PAINT_UNIT_INTERFACE,
+                "patch_getDrawable",
+                it.instructionMatches.first().fieldReference
+            )
+        }
+
+        TextPaintUnitSetLayoutFingerprint.let {
+            if (is_21_32_or_greater) {
+                it.classDef.addPatchInterface(
+                    EXTENSION_TEXT_PAINT_UNIT_INTERFACE,
+                    "patch_getText",
+                    TextPaintUnitGetTextFingerprint.method
+                )
+            } else {
+                it.classDef.addPatchInterface(
+                    EXTENSION_TEXT_PAINT_UNIT_INTERFACE,
+                    "patch_getText",
+                    """
+                        iget-object v0, p0, ${it.instructionMatches[2].fieldReference}
+                        if-eqz v0, :no_layout
+                        invoke-virtual { v0 }, Landroid/text/Layout;->getText()Ljava/lang/CharSequence;
+                        move-result-object v0
+                        :no_layout
+                        return-object v0
+                    """
+                )
+            }
+        }
+    }
+}
