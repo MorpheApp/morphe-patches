@@ -42,8 +42,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-import app.morphe.extension.shared.ResourceType;
-import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.shared.settings.BooleanSetting;
 import app.morphe.extension.shared.settings.IntegerSetting;
@@ -155,8 +153,7 @@ public final class PlayerButtonsLayoutPreference extends Preference {
         }
 
         int getIconId() {
-            return ResourceUtils.getIdentifier(ResourceType.DRAWABLE,
-                    PlayerIcons.name(styleBaseName, regularIconName, boldIconName));
+            return PlayerIcons.id(styleBaseName, regularIconName, boldIconName);
         }
     }
 
@@ -365,7 +362,7 @@ public final class PlayerButtonsLayoutPreference extends Preference {
         private View createButtonView(PlayerButton button) {
             final View view;
             if (button.iconBaseName != null) {
-                view = createIconView(PlayerIcons.id(button.iconBaseName));
+                view = createIconView(button.getIconId());
             } else {
                 TextView text = new TextView(getContext());
                 PlayerIcons.styleText(text);

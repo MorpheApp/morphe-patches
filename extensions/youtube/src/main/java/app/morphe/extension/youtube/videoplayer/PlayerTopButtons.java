@@ -8,6 +8,8 @@
 package app.morphe.extension.youtube.videoplayer;
 
 import android.annotation.SuppressLint;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -76,7 +78,10 @@ public final class PlayerTopButtons {
         ImageView view = new TouchImageView(controlsView.getContext());
         view.setScaleType(ImageView.ScaleType.CENTER_INSIDE);
         view.setFocusable(true);
-        view.setImageResource(PlayerIcons.id(Objects.requireNonNull(id.iconBaseName)));
+        view.setImageResource(id.getIconId());
+        if (id.hasAppIcons()) {
+            view.setImageTintList(ColorStateList.valueOf(Color.WHITE));
+        }
         PlayerIcons.setClickListeners(view, onClickListener, onLongClickListener);
 
         // If all buttons are off, the player has no row and the title keeps its margin.

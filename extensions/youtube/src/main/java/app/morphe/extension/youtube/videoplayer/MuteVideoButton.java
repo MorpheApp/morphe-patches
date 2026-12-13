@@ -7,6 +7,8 @@
 
 package app.morphe.extension.youtube.videoplayer;
 
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.view.View;
 import android.widget.ImageView;
 
@@ -15,6 +17,8 @@ import androidx.annotation.Nullable;
 import java.lang.ref.WeakReference;
 
 import app.morphe.extension.shared.Logger;
+import app.morphe.extension.shared.ResourceType;
+import app.morphe.extension.shared.ResourceUtils;
 import app.morphe.extension.shared.Utils;
 import app.morphe.extension.youtube.patches.LegacyPlayerControlsPatch;
 import app.morphe.extension.youtube.patches.PlayerVolumePatch;
@@ -39,14 +43,19 @@ public class MuteVideoButton {
             }
 
             // YouTube shows its own mute button to some accounts, and then this one is not needed.
-            overlayButtonRef = new WeakReference<>(PlayerOverlayButton.addButton(
+            ImageView button = PlayerOverlayButton.addButton(
                     controlsView,
                     PlayerButton.MUTE_VIDEO,
                     getIconName(),
                     () -> PlayerOverlayButton.getShownMuteButton() == null,
                     view -> toggleMute(),
                     null
-            ));
+            );
+            if (button != null) {
+                // The icons of the app can be black.
+                button.setImageTintList(ColorStateList.valueOf(Color.WHITE));
+            }
+            overlayButtonRef = new WeakReference<>(button);
         } catch (Exception ex) {
             Logger.printException(() -> "initializeButton failure", ex);
         }
@@ -65,11 +74,13 @@ public class MuteVideoButton {
                     controlsView,
                     "morphe_mute_video_button",
                     null,
-                    getIconName(),
+                    null,
                     Settings.MUTE_VIDEO_BUTTON,
                     view -> toggleMute(),
                     null
             );
+            // Also sets the color, as the icons of the app can be black.
+            updateButtonIcon();
         } catch (Exception ex) {
             Logger.printException(() -> "initializeLegacyButton failure", ex);
         }
@@ -114,7 +125,7 @@ public class MuteVideoButton {
     private static void updateButtonIcon() {
         Utils.verifyOnMainThread();
 
-        final int icon = PlayerIcons.id(getIconBaseName());
+        final int icon = ResourceUtils.getIdentifierOrThrow(ResourceType.DRAWABLE, getIconName());
 
         ImageView overlayButton = overlayButtonRef.get();
         if (overlayButton != null) {
@@ -127,12 +138,10 @@ public class MuteVideoButton {
     }
 
     private static String getIconName() {
-        return PlayerIcons.name(getIconBaseName());
-    }
-
-    private static String getIconBaseName() {
         return PlayerVolumePatch.isMuted()
-                ? "morphe_mute_video_button_on"
-                : "morphe_mute_video_button_off";
+                ? PlayerIcons.name("morphe_mute_video_button_on",
+                        "yt_outline_volume_off_black_24", "yt_outline_experimental_volume_mute_vd_theme_24")
+                : PlayerIcons.name("morphe_mute_video_button_off",
+                        "yt_outline_volume_on_black_24", "yt_outline_experimental_volume_max_vd_theme_24");
     }
 }

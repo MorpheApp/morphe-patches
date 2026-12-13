@@ -11,7 +11,7 @@ import app.morphe.patcher.patch.patch
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.youtube.layout.buttons.overlay.addPlayerOverlayPreferences
 import app.morphe.patches.youtube.layout.buttons.overlay.playerOverlayButtonsSettingsPatch
-import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
+import app.morphe.patches.youtube.layout.player.icons.copyPlayerIconStyles
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
 import app.morphe.patches.youtube.misc.playercontrols.addLegacyBottomControl
 import app.morphe.patches.youtube.misc.playercontrols.initializeLegacyBottomControl
@@ -35,7 +35,8 @@ private val muteVideoButtonResourcePatch = patch {
     )
 
     execute {
-        copyPlayerButtonIcons("mutevideobutton", "morphe_mute_video_button_off", "morphe_mute_video_button_on")
+        // The thin and bold icons are in the app.
+        copyPlayerIconStyles("mutevideobutton", "morphe_mute_video_button_off", "morphe_mute_video_button_on")
 
         addLegacyBottomControl("mutevideobutton")
     }

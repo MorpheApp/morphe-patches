@@ -16,7 +16,6 @@ import app.morphe.patches.shared.misc.settings.preference.noTitleUnsortedPrefere
 import app.morphe.patches.youtube.layout.buttons.overlay.addPlayerOverlayPreferences
 import app.morphe.patches.youtube.layout.buttons.overlay.playerOverlayButtonsSettingsPatch
 import app.morphe.patches.youtube.layout.flyout.flyoutPatch
-import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
 import app.morphe.patches.youtube.layout.player.icons.copyPlayerIconStyles
 import app.morphe.patches.youtube.misc.auth.authHookPatch
 import app.morphe.patches.youtube.misc.extension.sharedExtensionPatch
@@ -53,8 +52,12 @@ val saveToWatchLaterButtonPatch = patch(
     compatibleWith(COMPATIBILITY_YOUTUBE)
 
     execute {
-        copyPlayerButtonIcons("savetowatchlaterbutton", "morphe_save_to_watch_later_button")
-        copyPlayerIconStyles("savetowatchlaterbutton", "morphe_add_to_queue_button")
+        // The thin and bold icons are in the app.
+        copyPlayerIconStyles(
+            "savetowatchlaterbutton",
+            "morphe_save_to_watch_later_button",
+            "morphe_add_to_queue_button"
+        )
 
         addPlayerOverlayPreferences(
             noTitleUnsortedPreferenceCategory(

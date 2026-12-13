@@ -42,7 +42,7 @@ import app.morphe.patches.shared.misc.settings.preference.NonInteractivePreferen
 import app.morphe.patches.shared.misc.settings.preference.SwitchPreference
 import app.morphe.patches.shared.misc.settings.preference.TextPreference
 import app.morphe.patches.youtube.layout.flyout.flyoutPatch
-import app.morphe.patches.youtube.layout.player.icons.copyPlayerButtonIcons
+import app.morphe.patches.youtube.layout.player.icons.copyPlayerIconStyles
 import app.morphe.patches.youtube.misc.auth.authHookPatch
 import app.morphe.patches.youtube.misc.commandrouter.commandRouterHookPatch
 import app.morphe.patches.youtube.misc.playercontrols.addPlayerTopButton
@@ -97,7 +97,8 @@ private val downloadsResourcePatch = patch {
             SwitchPreference("morphe_external_downloader_mark_watched", summary = true)
         )
 
-        copyPlayerButtonIcons("downloads", "morphe_yt_download_button")
+        // The thin and bold icons are in the app.
+        copyPlayerIconStyles("downloads", "morphe_yt_download_button")
 
         copyResources(
             "downloads",
