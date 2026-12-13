@@ -275,21 +275,25 @@ public final class NewSegmentLayout extends FrameLayout {
                 }
                 return false;
             case MotionEvent.ACTION_MOVE:
-                if (!isDragging) {
-                    float dx = ev.getRawX() - dragStartX;
-                    float dy = ev.getRawY() - dragStartY;
-                    if (dx * dx + dy * dy > touchSlopSquare) {
-                        isDragging = true;
-                        return true;
-                    }
-                }
-                return isDragging;
+                return updateDragging(ev);
             case MotionEvent.ACTION_UP:
             case MotionEvent.ACTION_CANCEL:
                 isDragging = false;
                 return false;
         }
         return false;
+    }
+
+    /**
+     * @return If the finger has moved far enough to drag the panel.
+     */
+    private boolean updateDragging(MotionEvent ev) {
+        if (!isDragging) {
+            final float dx = ev.getRawX() - dragStartX;
+            final float dy = ev.getRawY() - dragStartY;
+            isDragging = dx * dx + dy * dy > touchSlopSquare;
+        }
+        return isDragging;
     }
 
     @Override
@@ -299,16 +303,19 @@ public final class NewSegmentLayout extends FrameLayout {
                 // A tap between the buttons must not reach the player below the panel.
                 return true;
             case MotionEvent.ACTION_MOVE:
-                isDragging = true;
-                setTranslationX(initialTransX + (ev.getRawX() - dragStartX));
-                setTranslationY(initialTransY + (ev.getRawY() - dragStartY));
-                clampTranslationToBounds();
+                if (updateDragging(ev)) {
+                    setTranslationX(initialTransX + (ev.getRawX() - dragStartX));
+                    setTranslationY(initialTransY + (ev.getRawY() - dragStartY));
+                    clampTranslationToBounds();
+                }
                 return true;
             case MotionEvent.ACTION_UP:
-                isDragging = false;
-                clampTranslationToBounds();
-                saveRelativePosition();
-                performClick();
+                if (isDragging) {
+                    isDragging = false;
+                    saveRelativePosition();
+                } else {
+                    performClick();
+                }
                 return true;
             case MotionEvent.ACTION_CANCEL:
                 isDragging = false;

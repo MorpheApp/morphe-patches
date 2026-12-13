@@ -7,7 +7,6 @@
 
 package app.morphe.extension.youtube.patches.utils;
 
-
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.Dialog;

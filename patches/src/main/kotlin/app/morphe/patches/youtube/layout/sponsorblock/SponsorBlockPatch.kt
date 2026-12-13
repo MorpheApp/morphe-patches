@@ -84,7 +84,7 @@ private val sponsorBlockResourcePatch = patch {
                     SwitchPreference(
                         key = "morphe_sb_player_button",
                         summary = true,
-                        tag = "$SB_PREFERENCES_PACKAGE.SponsorBlockCreateSegmentSwitchPreference"
+                        tag = "$SB_PREFERENCES_PACKAGE.SponsorBlockPlayerButtonSwitchPreference"
                     ),
                     SwitchPreference("morphe_sb_compact_skip_button", summary = true),
                     SwitchPreference("morphe_sb_auto_hide_skip_button", summary = true),

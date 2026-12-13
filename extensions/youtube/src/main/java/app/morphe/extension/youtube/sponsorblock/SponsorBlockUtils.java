@@ -66,7 +66,7 @@ public class SponsorBlockUtils {
     /**
      * Low enough to keep the video and the marked times in the seekbar visible above the sheet in portrait.
      */
-    private static final int CATEGORIES_MAX_HEIGHT_PERCENT = 45;
+    private static final int CATEGORIES_MAX_HEIGHT_PERCENT = 35;
     private static final String MANUAL_EDIT_TIME_TEXT_HINT = "hh:mm:ss.sss";
     private static final Pattern manualEditTimePattern
             = Pattern.compile("((\\d{1,2}):)?(\\d{1,2}):(\\d{2})(\\.(\\d{1,3}))?");

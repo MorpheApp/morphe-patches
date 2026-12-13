@@ -51,7 +51,6 @@ public final class VideoBookmarksSheet {
     private static final int THUMBNAIL_HEIGHT = Dim.dp(54);
     private static final int TIME_MIN_WIDTH = Dim.dp(64);
 
-
     private final Context context;
     /**
      * Video whose bookmarks are shown, or null to show the bookmarks of all videos.

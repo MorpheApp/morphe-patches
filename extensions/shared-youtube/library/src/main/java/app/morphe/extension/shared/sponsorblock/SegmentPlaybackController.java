@@ -920,9 +920,11 @@ public class SegmentPlaybackController {
 
     /**
      * Checks if the segment should be auto-skipped _and_ if undo autoskip is not active.
+     * The preview of a new segment is skipped regardless of undo, since its Skip button is not shown.
      */
     private static boolean shouldAutoSkipAndUndoSkipNotActive(SponsorSegment segment, long currentVideoTime) {
-        return segment.shouldAutoSkip() && (undoAutoSkipRange == null
+        return segment.shouldAutoSkip() && (segment.category == SegmentCategory.UNSUBMITTED
+                || undoAutoSkipRange == null
                 || !undoAutoSkipRange.contains(currentVideoTime));
     }
 
