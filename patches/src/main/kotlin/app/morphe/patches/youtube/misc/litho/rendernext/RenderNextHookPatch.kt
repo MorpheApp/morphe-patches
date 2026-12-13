@@ -74,12 +74,15 @@ val renderNextHookPatch = patch(
         }
 
         // Some node views draw a single paint unit of their own after their other paint units.
-        SinglePaintUnitOwnerOnDrawFingerprint.matchAll().forEach {
-            it.classDef.addPatchInterface(
-                EXTENSION_SINGLE_PAINT_UNIT_INTERFACE,
-                "patch_getPaintUnit",
-                it.instructionMatches[1].fieldReference
-            )
+        // 20.26 has no such views.
+        if (is_20_51_or_greater) {
+            SinglePaintUnitOwnerOnDrawFingerprint.matchAll().forEach {
+                it.classDef.addPatchInterface(
+                    EXTENSION_SINGLE_PAINT_UNIT_INTERFACE,
+                    "patch_getPaintUnit",
+                    it.instructionMatches[1].fieldReference
+                )
+            }
         }
 
         // 21.43+ draws some paint units in layers.
