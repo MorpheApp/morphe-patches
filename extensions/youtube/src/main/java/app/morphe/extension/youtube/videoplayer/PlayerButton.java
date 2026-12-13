@@ -23,8 +23,7 @@ import app.morphe.extension.youtube.settings.Settings;
  */
 public enum PlayerButton {
     DEARROW_VOTE(true, Settings.DEARROW_VOTE_BUTTON, "morphe_yt_dearrow"),
-    SPONSOR_BLOCK_VOTING(true, Settings.SB_VOTING_BUTTON, "morphe_sb_voting"),
-    SPONSOR_BLOCK_CREATE_SEGMENT(true, Settings.SB_CREATE_NEW_SEGMENT, "morphe_sb_logo"),
+    SPONSOR_BLOCK_CREATE_SEGMENT(true, Settings.SB_PLAYER_BUTTON, "morphe_sb_logo"),
     SLEEP_TIMER(true, Settings.SLEEP_TIMER_BUTTON, "morphe_sleep_timer_button",
             "yt_outline_moon_z_vd_theme_24", "yt_outline_experimental_sleep_timer_vd_theme_24"),
     SERIES_TRACKER(true, Settings.SERIES_TRACKER_BUTTON, "morphe_series_tracker_button"),

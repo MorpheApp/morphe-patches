@@ -13,11 +13,14 @@
  * https://github.com/MorpheApp/morphe-patches/commit/f5371ca998c019609c2b5558b3408ab1fec065c8
  * https://github.com/MorpheApp/morphe-patches/pull/2638
  * https://github.com/MorpheApp/morphe-patches/pull/5751
+ * https://github.com/MorpheApp/morphe-patches/pull/6374
  *
  * See the included NOTICE file for GPLv3 Section 7 terms that apply to Morphe contributions.
  */
 
 package app.morphe.extension.shared.ui;
+
+import static app.morphe.extension.shared.settings.preference.ColorPickerPreference.DISABLED_ALPHA;
 
 import android.annotation.SuppressLint;
 import android.app.Dialog;
@@ -108,7 +111,6 @@ public final class CustomDialog {
         private CharSequence okButtonText;
         @Nullable
         private Runnable onOkClick;
-        private boolean accentOkButton = true;
         @Nullable
         private CharSequence cancelButtonText;
         @Nullable
@@ -213,14 +215,6 @@ public final class CustomDialog {
         public Builder setOkButton(@Nullable CharSequence text, @Nullable Runnable onClick) {
             this.okButtonText = text;
             this.onOkClick = onClick;
-            return this;
-        }
-
-        /**
-         * @param accented If the OK button uses the accent background, which is the default.
-         */
-        public Builder setOkButtonAccented(boolean accented) {
-            this.accentOkButton = accented;
             return this;
         }
 
@@ -566,7 +560,7 @@ public final class CustomDialog {
         }
         if (builder.onOkClick != null) {
             okButton = createButton(context, dialog, textOrSystemString(builder.okButtonText, "ok"),
-                    builder.onOkClick, builder.accentOkButton, true);
+                    builder.onOkClick, true, true);
             buttons.add(okButton);
         }
 
@@ -870,6 +864,24 @@ public final class CustomDialog {
         TextView view = createText(context, text, sizeSp);
         view.setTextColor(ThemeUtils.getDialogSecondaryTextColor());
         return view;
+    }
+
+    /**
+     * Creates the centered dimmed text shown in place of a list, such as while it is empty or loads.
+     */
+    public static TextView createEmptyText(Context context, CharSequence text) {
+        TextView view = createSecondaryText(context, text, 14);
+        view.setGravity(Gravity.CENTER);
+        view.setPadding(Dim.dp12, Dim.dp24, Dim.dp12, Dim.dp24);
+        return view;
+    }
+
+    /**
+     * Enables or disables a view that keeps its look when disabled, such as a button, and fades it to show it.
+     */
+    public static void setEnabled(View view, boolean enabled) {
+        view.setEnabled(enabled);
+        view.setAlpha(enabled ? 1f : DISABLED_ALPHA);
     }
 
     /**

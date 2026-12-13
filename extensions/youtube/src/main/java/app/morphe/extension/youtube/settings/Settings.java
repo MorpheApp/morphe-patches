@@ -1072,8 +1072,7 @@ public class Settings extends SharedYouTubeSettings {
     public static final StringSetting SB_PRIVATE_USER_ID = new StringSetting("morphe_sb_private_user_id_Do_Not_Share", "", true, parentsAny(SB_ENABLED, DEARROW_VOTE_BUTTON));
     public static final IntegerSetting SB_CREATE_NEW_SEGMENT_STEP = new IntegerSetting("morphe_sb_create_new_segment_step", 150, parent(SB_ENABLED));
     public static final LongSetting SB_NEW_SEGMENT_PANEL_POSITION = new LongSetting("morphe_sb_new_segment_panel_position", 0L);
-    public static final BooleanSetting SB_VOTING_BUTTON = new BooleanSetting("morphe_sb_voting_button", FALSE, true, parent(SB_ENABLED));
-    public static final BooleanSetting SB_CREATE_NEW_SEGMENT = new BooleanSetting("morphe_sb_create_new_segment", FALSE, true, parent(SB_ENABLED));
+    public static final BooleanSetting SB_PLAYER_BUTTON = new BooleanSetting("morphe_sb_player_button", FALSE, true, parent(SB_ENABLED));
     public static final BooleanSetting SB_SQUARE_LAYOUT = new BooleanSetting("morphe_sb_square_layout", FALSE, parent(SB_ENABLED));
     public static final BooleanSetting SB_COMPACT_SKIP_BUTTON = new BooleanSetting("morphe_sb_compact_skip_button", FALSE, parent(SB_ENABLED));
     public static final BooleanSetting SB_AUTO_HIDE_SKIP_BUTTON = new BooleanSetting("morphe_sb_auto_hide_skip_button", TRUE, parent(SB_ENABLED));
@@ -1274,6 +1273,9 @@ public class Settings extends SharedYouTubeSettings {
     private static final BooleanSetting DEPRECATED_FORCE_AVC_CODEC = new BooleanSetting("morphe_force_avc_codec", FALSE, true);
     private static final BooleanSetting DEPRECATED_FORCE_VP9_CODEC = new BooleanSetting("morphe_force_vp9_codec", FALSE, true);
 
+    private static final BooleanSetting DEPRECATED_MORPHE_SB_VOTING_BUTTON = new BooleanSetting("morphe_sb_voting_button", FALSE, true);
+    private static final BooleanSetting DEPRECATED_MORPHE_SB_CREATE_NEW_SEGMENT = new BooleanSetting("morphe_sb_create_new_segment", FALSE, true);
+
     // Unified SponsorBlock keys under the morphe_sb_* namespace (previously raw sb_*).
     private static final BooleanSetting DEPRECATED_SB_ENABLED = new BooleanSetting("sb_enabled", TRUE, false, false);
     private static final StringSetting  DEPRECATED_SB_PRIVATE_USER_ID = new StringSetting("sb_private_user_id_Do_Not_Share", "", false, false);
@@ -1452,8 +1454,15 @@ public class Settings extends SharedYouTubeSettings {
         migrateOldSettingToNew(DEPRECATED_SB_PRIVATE_USER_ID, SB_PRIVATE_USER_ID);
         migrateOldSettingToNew(DEPRECATED_SB_CREATE_NEW_SEGMENT_STEP, SB_CREATE_NEW_SEGMENT_STEP);
         migrateOldSettingToNew(DEPRECATED_SB_NEW_SEGMENT_PANEL_POSITION, SB_NEW_SEGMENT_PANEL_POSITION);
-        migrateOldSettingToNew(DEPRECATED_SB_VOTING_BUTTON, SB_VOTING_BUTTON);
-        migrateOldSettingToNew(DEPRECATED_SB_CREATE_NEW_SEGMENT, SB_CREATE_NEW_SEGMENT);
+        // Voting and creating segments had a button each before they were merged into one.
+        for (BooleanSetting oldButton : new BooleanSetting[]{
+                DEPRECATED_SB_VOTING_BUTTON, DEPRECATED_SB_CREATE_NEW_SEGMENT,
+                DEPRECATED_MORPHE_SB_VOTING_BUTTON, DEPRECATED_MORPHE_SB_CREATE_NEW_SEGMENT}) {
+            if (oldButton.get()) {
+                SB_PLAYER_BUTTON.save(TRUE);
+                oldButton.resetToDefault();
+            }
+        }
         migrateOldSettingToNew(DEPRECATED_SB_SQUARE_LAYOUT, SB_SQUARE_LAYOUT);
         migrateOldSettingToNew(DEPRECATED_SB_COMPACT_SKIP_BUTTON, SB_COMPACT_SKIP_BUTTON);
         migrateOldSettingToNew(DEPRECATED_SB_AUTO_HIDE_SKIP_BUTTON, SB_AUTO_HIDE_SKIP_BUTTON);

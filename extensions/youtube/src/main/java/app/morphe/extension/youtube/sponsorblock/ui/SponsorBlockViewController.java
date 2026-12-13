@@ -1,6 +1,6 @@
 /*
  * Copyright 2026 Morphe.
- * https://github.com/MorpheApp/morphe-patches
+ * https://github.com/MorpheApp/morphe-patches/pull/6374
  *
  * Original hard forked code:
  * https://github.com/ReVanced/revanced-patches/commit/724e6d61b2ecd868c1a9a37d465a688e83a74799
@@ -43,6 +43,7 @@ public class SponsorBlockViewController {
     private static WeakReference<NewSegmentLayout> newSegmentLayoutRef = new WeakReference<>(null);
     private static WeakReference<SkipSponsorButton> skipHighlightButtonRef = new WeakReference<>(null);
     private static WeakReference<SkipSponsorButton> skipSponsorButtonRef = new WeakReference<>(null);
+    private static WeakReference<View> seekbarRef = new WeakReference<>(null);
     private static boolean canShowViewElements;
     private static boolean newSegmentLayoutVisible;
     @Nullable
@@ -110,6 +111,9 @@ public class SponsorBlockViewController {
             PlayerControlsVisibility.follow(
                     skipSponsorButton,
                     () -> {
+                        if (newSegmentLayoutVisible) {
+                            return ButtonVisibility.DISABLED;
+                        }
                         if (SegmentPlaybackController.forceShowSkipButton()) {
                             return ButtonVisibility.FORCE_SHOW;
                         }
@@ -163,10 +167,8 @@ public class SponsorBlockViewController {
 
     public static void showSkipHighlightButton(SponsorSegment segment) {
         skipHighlight = Objects.requireNonNull(segment);
-        NewSegmentLayout newSegmentLayout = newSegmentLayoutRef.get();
         // Don't show highlight button if create new segment is visible.
-        final boolean buttonVisibility = newSegmentLayout == null || newSegmentLayout.getVisibility() != View.VISIBLE;
-        updateSkipButton(skipHighlightButtonRef.get(), segment, buttonVisibility);
+        updateSkipButton(skipHighlightButtonRef.get(), segment, !newSegmentLayoutVisible);
     }
 
     /**
@@ -174,7 +176,7 @@ public class SponsorBlockViewController {
      */
     public static void showSkipSegmentButton(SponsorSegment segment) {
         skipSegment = Objects.requireNonNull(segment);
-        updateSkipButton(skipSponsorButtonRef.get(), segment, true);
+        updateSkipButton(skipSponsorButtonRef.get(), segment, !newSegmentLayoutVisible);
     }
 
     /**
@@ -216,28 +218,69 @@ public class SponsorBlockViewController {
         setViewVisibility(button, visible);
     }
 
-    public static void toggleNewSegmentLayoutVisibility() {
-        NewSegmentLayout newSegmentLayout = newSegmentLayoutRef.get();
-        if (newSegmentLayout == null) { // should never happen
-            Logger.printException(() -> "toggleNewSegmentLayoutVisibility failure");
+    public static boolean isNewSegmentLayoutVisible() {
+        return newSegmentLayoutVisible;
+    }
+
+    public static void showNewSegmentLayout() {
+        NewSegmentLayout layout = newSegmentLayoutRef.get();
+        if (layout == null) { // should never happen
+            Logger.printException(() -> "showNewSegmentLayout failure");
             return;
         }
-        newSegmentLayoutVisible = (newSegmentLayout.getVisibility() != View.VISIBLE);
-        if (skipHighlight != null) {
-            setViewVisibility(skipHighlightButtonRef.get(), !newSegmentLayoutVisible);
-        }
-        if (newSegmentLayoutVisible && canShowViewElements) {
-            newSegmentLayout.showWithAnimation();
-        } else {
-            newSegmentLayout.hideWithAnimation();
+        newSegmentLayoutVisible = true;
+        // The panel is in the place of the skip buttons.
+        setViewVisibility(skipHighlightButtonRef.get(), false);
+        setViewVisibility(skipSponsorButtonRef.get(), false);
+        updateNewSegmentLayout();
+        // The player can be in fullscreen already when the panel is created.
+        setLayoutMargins(layout, PlayerType.getCurrent() == PlayerType.WATCH_WHILE_FULLSCREEN,
+                layout.defaultBottomMargin, layout.ctaBottomMargin);
+        if (canShowViewElements) {
+            layout.showWithAnimation();
         }
     }
 
     public static void hideNewSegmentLayout() {
+        final boolean wasVisible = newSegmentLayoutVisible;
         newSegmentLayoutVisible = false;
         NewSegmentLayout layout = newSegmentLayoutRef.get();
         if (layout != null && layout.getVisibility() == View.VISIBLE) {
             layout.hideWithAnimation();
+        }
+        if (wasVisible) {
+            setViewVisibility(skipHighlightButtonRef.get(), skipHighlight != null);
+            redrawSeekbar();
+        }
+    }
+
+    /**
+     * Shows the marked times of the new segment in the panel and the seekbar.
+     */
+    public static void updateNewSegmentLayout() {
+        NewSegmentLayout layout = newSegmentLayoutRef.get();
+        if (layout != null) {
+            layout.updateTimes();
+        }
+        redrawSeekbar();
+    }
+
+    /**
+     * Injection point.
+     */
+    public static void setSeekbar(View seekbar) {
+        if (seekbarRef.get() != seekbar) {
+            seekbarRef = new WeakReference<>(seekbar);
+        }
+    }
+
+    /**
+     * The seekbar does not redraw on its own while the video is paused.
+     */
+    private static void redrawSeekbar() {
+        View seekbar = seekbarRef.get();
+        if (seekbar != null) {
+            seekbar.invalidate();
         }
     }
 
@@ -267,11 +310,12 @@ public class SponsorBlockViewController {
 
             SkipSponsorButton skipHighlightButton = skipHighlightButtonRef.get();
             setSkipButtonMargins(skipHighlightButton, isWatchFullScreen);
-            setViewVisibility(skipHighlightButton, skipHighlight != null);
+            setViewVisibility(skipHighlightButton, skipHighlight != null && !newSegmentLayoutVisible);
 
             SkipSponsorButton skipSponsorButton = skipSponsorButtonRef.get();
             setSkipButtonMargins(skipSponsorButton, isWatchFullScreen);
-            setViewVisibility(skipSponsorButton, skipSegment != null && SegmentPlaybackController.currentlyInsideSkippableSegment());
+            setViewVisibility(skipSponsorButton, skipSegment != null && !newSegmentLayoutVisible
+                    && SegmentPlaybackController.currentlyInsideSkippableSegment());
         } catch (Exception ex) {
             Logger.printException(() -> "playerTypeChanged failure", ex);
         }
